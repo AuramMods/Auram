@@ -59,6 +59,8 @@ def parse_args():
     parser.add_argument("--java-option", action="append", default=[])
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--seconds", type=int, default=12)
+    parser.add_argument("--command-gap", type=float, default=2.0,
+                        help="Quiet period after a lifecycle command, in addition to explicit waits")
     args = parser.parse_args()
     if args.profile_passes:
         if args.readback not in (None, "perf"):
@@ -284,6 +286,24 @@ def observe(args, command, work, game):
                     if step_index < len(steps):
                         step = steps[step_index]
                         action, _, label = step.partition(" ")
+                        if action == "depth":
+                            if not re.fullmatch(r"[A-Za-z0-9_.-]+", label):
+                                raise ValueError(f"Invalid depth label {label!r}")
+                            if not step_started and time.monotonic() >= next_step_at:
+                                profile_offset = len(trace)
+                                request_readback(game, "depth")
+                                step_started = True
+                            elif step_started:
+                                samples = [event["context"] for event in readback_events(trace[profile_offset:])
+                                           if event["event"] == "depth_readback"]
+                                if len(samples) == 2:
+                                    if any(row["dhOpaque"] <= 0 or row["gl"] != 0 for row in samples):
+                                        raise RuntimeError(f"No valid DH geometry for {label} in {log}")
+                                    (work / f"depth-{label}.json").write_text(json.dumps(samples, indent=2) + "\n")
+                                    step_index += 1
+                                    step_started = False
+                            time.sleep(0.5)
+                            continue
                         if action in ("frames", "profile"):
                             if step_started:
                                 events = readback_events(trace[profile_offset:])
@@ -323,7 +343,7 @@ def observe(args, command, work, game):
                                             raise RuntimeError(f"Expected {key}={value}, got {state_line} in {log}")
                                 step_index += 1
                                 step_started = False
-                                next_step_at = time.monotonic() + 2
+                                next_step_at = time.monotonic() + args.command_gap
                         elif time.monotonic() >= next_step_at and steps[step_index].startswith("wait "):
                             next_step_at = time.monotonic() + float(steps[step_index].split()[1])
                             step_index += 1

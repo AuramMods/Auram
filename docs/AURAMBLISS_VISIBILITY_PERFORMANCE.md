@@ -59,3 +59,28 @@ The first open-view validation formed both smelteries and filled each
 tank with 500 mB. It found 3,551 Vapor cells across the two interpolation
 snapshots and a live RF texture. The capture shows plume and streaks
 over the test base.
+
+### Vapor behind opaque blocks and glass
+
+The three dense-fixture repeats per view kept the Vapor field at 3,551
+cells and a current-density checksum of 3777738315 across all 27 runs.
+Oculus retained the active LPV and DH textures across reloads. The stone
+shutter hid the plumes. The glass capture shows haze around both
+smelteries, which disappears when Vapor rendering is disabled.
+
+| View and shader | Frame median, ms (spread) | Frame p95, ms | GPU composite / composite2 / deferred, ms |
+| --- | ---: | ---: | ---: |
+| Opaque, stock | 7.39 (4.36–7.89) | 17.41 | 0.132 / 0.376 / 0.629 |
+| Opaque, Vapor disabled | 4.65 (4.40–7.21) | 6.50 | 0.000 / 0.464 / 0.612 |
+| Glass, stock | 6.95 (5.62–7.14) | 10.28 | 0.671 / 0.262 / 0.617 |
+| Glass, Vapor disabled | 7.70 (7.09–7.76) | 11.86 | 0.584 / 0.261 / 0.596 |
+| Open, stock | 8.30 (7.38–9.55) | 19.59 | 0.130 / 0.219 / 0.605 |
+| Open, Vapor disabled | 7.20 (7.08–7.34) | 12.66 | 0.129 / 0.211 / 0.600 |
+
+The apparent opaque wall frame-time difference did not recur in the
+affected draws. Composite2 got slower on its median and the GPU frame
+range overlapped between variants. Removing Vapor only from the deferred
+lookup changed its median by about 0.01–0.03 ms, within the spread of
+stock runs. Keep the lookup's Vapor contribution to reflections and
+lighting. The repeatable 0.087 ms cost in the glass transition draw
+depends on visible Vapor and justifies checking empty-space skips.
