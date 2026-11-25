@@ -31,6 +31,42 @@ The largest repeatable GLSL opportunities were voxel-light propagation and
 the sky/fog passes. On the mixed front view, the GPU medians were 0.745 ms
 for LPV propagation, 0.593 ms for `composite3`, and 0.468 ms for
 `deferred`. Captures verified hidden and unfocused windows, live DH and
-LPV texture handles, and zero OpenGL errors in the eight views. The outdoor
-baseline uses flat terrain. A DH-only landmark and depth readback will
-characterize the terrain transition alongside these measurements.
+LPV texture handles, and zero OpenGL errors in the eight views. The original
+outdoor baseline used the flat seed before the landmark was added. The new
+outdoor test uses the same position and draws a three-tower landmark
+161 blocks away, beyond the eight-chunk vanilla render distance.
+
+## Skip lighting for cloud rays that miss the active layers
+
+Intersect each enabled layer once and reuse the intervals when marching.
+Rays with no contribution return transparent cloud color before the shared
+scattering and step-budget calculations. This preserves the unclipped
+interval used for the near-biased sample spacing, the terrain cutoff, and
+the five-block altostratus slab.
+
+Three alternating reload pairs used the 64-chest mixed scene with six
+allays. The candidate ran under the supported `AuramBliss.zip` name, with
+the same options and active compatibility paths as the directory build.
+
+| View and metric | Stock median, ms (range) | Candidate median, ms (range) |
+| --- | ---: | ---: |
+| Front, `deferred` GPU | 0.551 (0.545–0.577) | 0.518 (0.459–0.524) |
+| Front, `composite3` GPU | 0.684 (0.669–0.685) | 0.638 (0.614–0.638) |
+| Front, uninstrumented frame | 6.270 (5.937–7.071) | 6.067 (5.906–9.097) |
+| Front, uninstrumented frame p95 | 7.492 (7.002–9.596) | 10.099 (6.890–12.007) |
+| Outdoors, `deferred` GPU | 0.665 (0.625–0.678) | 0.652 (0.651–0.670) |
+| Outdoors, `composite3` GPU | 0.682 (0.607–0.717) | 0.689 (0.684–0.698) |
+| Outdoors, uninstrumented frame | 3.428 (3.413–5.809) | 3.422 (3.334–3.554) |
+| Outdoors, uninstrumented frame p95 | 6.935 (6.724–7.031) | 7.048 (6.575–7.238) |
+
+The front-view GPU pass improvements exceeded the measured pass spread.
+Frame timing differed substantially between repeats, particularly p95.
+Matched captures showed chest contents, clouds, and the distant three-tower
+silhouette. The measured frames reported no OpenGL errors.
+The Windows source audit linked 821 graphics programs and 24 compute stages
+across the 11 default, compute, and compatibility cases.
+
+An earlier LPV prototype replaced HSV value-only conversions with RGB
+scaling. The front-view LPV pass moved from 0.538 ms to 0.533 ms and the
+outdoor results overlapped. This candidate did not meet the performance
+threshold and was discarded.

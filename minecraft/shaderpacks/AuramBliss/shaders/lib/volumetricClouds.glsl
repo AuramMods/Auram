@@ -290,6 +290,7 @@ vec4 renderLayer(
 	int layer,
 	vec3 rayDirection,
 	float traceDistance,
+	vec2 interval,
 	vec2 dither,
 	int quality,
 	float minHeight,
@@ -308,9 +309,6 @@ vec4 renderLayer(
 	float TOTAL_EXTINCTION = 1.0;
 	if (notVisible || cloudDensity == 0.0) return vec4(COLOR, TOTAL_EXTINCTION);
 
-	// Altostratus uses one sample across its five-block thickness.
-	float halfThickness = layer == 2 ? 2.5 : 0.0;
-	vec2 interval = cloudRayInterval(rayDirection.y, minHeight - halfThickness, maxHeight + halfThickness, maxCloudTraceDistance);
 	float rayEnd = min(interval.y, traceDistance);
 	float rayLength = rayEnd - interval.x;
 	if (rayLength <= 0.0) return vec4(COLOR, TOTAL_EXTINCTION);
@@ -445,7 +443,6 @@ vec4 renderClouds(
 ////// Raymarching stuff 
 //////////////////////////////////////////
 	vec3 viewPos = mat3(gbufferModelViewInverse) * viewDirection;
-	maxIT_clouds = max(1, int(min(float(maxIT_clouds) / sqrt(exp2(viewPos.y)), float(maxIT))));
 
 	#ifdef AETHER_SHADER
 		// Keep the low cloud slab at its real world height even near the void.
@@ -458,6 +455,30 @@ vec4 renderClouds(
 	#ifdef CLOUDS_INTERSECT_TERRAIN
 		if (surfaceDistance >= 0.0) traceDistance = min(traceDistance, surfaceDistance);
 	#endif
+
+	// Test the active slabs before evaluating the scattering shared by their samples.
+	float MinHeight = LAYER0_minHEIGHT;
+	float MaxHeight = LAYER0_maxHEIGHT;
+	float MinHeight1 = LAYER1_minHEIGHT;
+	float MaxHeight1 = LAYER1_maxHEIGHT;
+	float Height2 = LAYER2_HEIGHT;
+	bool hitsCloud = false;
+	#ifdef CloudLayer0
+		vec2 interval0 = cloudRayInterval(dV_view.y, MinHeight, MaxHeight, maxCloudTraceDistance);
+		hitsCloud = LAYER0_DENSITY != 0.0 && min(interval0.y, traceDistance) > interval0.x;
+	#endif
+	#ifdef CloudLayer1
+		vec2 interval1 = cloudRayInterval(dV_view.y, MinHeight1, MaxHeight1, maxCloudTraceDistance);
+		hitsCloud = hitsCloud || (LAYER1_DENSITY != 0.0 && min(interval1.y, traceDistance) > interval1.x);
+	#endif
+	#ifdef CloudLayer2
+		// Altostratus contributes across its five-block slab.
+		vec2 interval2 = cloudRayInterval(dV_view.y, Height2 - 2.5, Height2 + 2.5, maxCloudTraceDistance);
+		hitsCloud = hitsCloud || (LAYER2_DENSITY != 0.0 && min(interval2.y, traceDistance) > interval2.x);
+	#endif
+	if (!hitsCloud) return vec4(0.0, 0.0, 0.0, 1.0);
+
+	maxIT_clouds = max(1, int(min(float(maxIT_clouds) / sqrt(exp2(viewPos.y)), float(maxIT))));
 
 //////////////////////////////////////////
 ////// lighting stuff 
@@ -502,15 +523,6 @@ vec4 renderClouds(
 ////// render Cloud layers and do blending orders
 //////////////////////////////////////////
 
-	// first cloud layer
-	float MinHeight = LAYER0_minHEIGHT; 
-	float MaxHeight = LAYER0_maxHEIGHT;
-
-	float MinHeight1 = LAYER1_minHEIGHT;
-	float MaxHeight1 = LAYER1_maxHEIGHT;
-
-	float Height2 = LAYER2_HEIGHT;
-
 	// int above_Layer0 = int(clamp(cameraPosition.y - MaxHeight,0.0,1.0));
 	int below_Layer0 = int(clamp(MaxHeight - cameraPosition.y,0.0,1.0));
 	int above_Layer1 = int(clamp(MaxHeight1 - cameraPosition.y,0.0,1.0));
@@ -523,7 +535,7 @@ vec4 renderClouds(
 
 	#ifdef CloudLayer0
 		float distance0;
-		vec4 layer0 = renderLayer(0, dV_view, traceDistance, Dither, maxIT_clouds, MinHeight, MaxHeight, dV_Sun, LAYER0_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, false, distance0);
+		vec4 layer0 = renderLayer(0, dV_view, traceDistance, interval0, Dither, maxIT_clouds, MinHeight, MaxHeight, dV_Sun, LAYER0_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, false, distance0);
 		vec4 scattering0 = vec4(layer0.rgb, distance0 * (1.0 - layer0.a));
 		total_extinction *= layer0.a;
 
@@ -537,7 +549,7 @@ vec4 renderClouds(
 
 	#ifdef CloudLayer1
 		float distance1;
-		vec4 layer1 = renderLayer(1, dV_view, traceDistance, Dither, maxIT_clouds, MinHeight1, MaxHeight1, dV_Sun, LAYER1_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, notVisible, distance1);
+		vec4 layer1 = renderLayer(1, dV_view, traceDistance, interval1, Dither, maxIT_clouds, MinHeight1, MaxHeight1, dV_Sun, LAYER1_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, notVisible, distance1);
 		vec4 scattering1 = vec4(layer1.rgb, distance1 * (1.0 - layer1.a));
 		total_extinction *= layer1.a;
 
@@ -547,7 +559,7 @@ vec4 renderClouds(
 
 	#ifdef CloudLayer2
 		float distance2;
-		vec4 layer2 = renderLayer(2, dV_view, traceDistance, Dither, maxIT_clouds, Height2, Height2, dV_Sun, LAYER2_DENSITY, SkyColor, directScattering * (1.0 + rainStrength*3), directMultiScattering * (1.0 + rainStrength*3), distantfog, altoNotVisible, distance2);
+		vec4 layer2 = renderLayer(2, dV_view, traceDistance, interval2, Dither, maxIT_clouds, Height2, Height2, dV_Sun, LAYER2_DENSITY, SkyColor, directScattering * (1.0 + rainStrength*3), directMultiScattering * (1.0 + rainStrength*3), distantfog, altoNotVisible, distance2);
 		vec4 scattering2 = vec4(layer2.rgb, distance2 * (1.0 - layer2.a));
 		total_extinction *= layer2.a;
 	#endif
