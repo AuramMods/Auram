@@ -85,6 +85,33 @@ stock runs. Keep the lookup's Vapor contribution to reflections and
 lighting. The repeatable 0.087 ms cost in the glass transition draw
 depends on visible Vapor and justifies checking empty-space skips.
 
+### Empty-space skips
+
+The trial marked empty 4 × 4 × 4 bricks in the existing Vapor texture's
+alpha channel. A one-cell border and both interpolation snapshots
+contributed to each marker. The shader reused each marker while the
+march stayed inside that brick and kept the original sample positions.
+The GL readback checked all represented neighborhoods against both
+quantized density channels. It found 29 known-empty bricks in the sparse
+layout and 13 in the dense layout. The second trial left the texture
+format alone and rejected empty interpolated samples before fetching
+the solid-cell mask.
+
+| View and shader | Frame median / p95, ms | Glass draw median, ms |
+| --- | ---: | ---: |
+| Sparse glass, stock | 7.30 / 12.17 | 0.626 |
+| Sparse glass, brick mask | 8.44 / 14.96 | 0.638 |
+| Sparse glass, density first | 6.59 / 11.63 | 0.623 |
+| Dense glass, stock | 7.14 / 12.47 | 0.678 |
+| Dense glass, brick mask | 6.83 / 10.53 | 0.695 |
+| Dense glass, density first | 6.52 / 11.99 | 0.744 |
+
+The brick test made the targeted draw slower at both densities, even
+with the mask already available in the same sampler. The density-first
+ordering also raised its cost in the dense test. Both candidates were
+discarded. The brick producer stayed in the disposable CPU test probe,
+so the experiment required no AuramCore release or shader sampler.
+
 ### CPU Vapor upload
 
 The probe timed staging separately from the OpenGL upload call over six
