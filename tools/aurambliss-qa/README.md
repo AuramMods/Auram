@@ -50,9 +50,11 @@ Sort the named passes by GPU median and compare median and p95 frame times acros
 ## Dense base benchmark
 
 Use a disposable Overworld save with clear space around X 29–66, Y 73–89 and
-Z 23–52. A flat creative save works. For outdoor timings, keep a prebuilt DH
-cache for the same seed and use its copy with DH generation disabled. The
-fixture runs locally and places its own platforms, chests, lights and entities.
+Z 23–52 and space for the landmark at Z 208–226. A flat creative save works.
+Use the same seed and DH configuration with distant generation disabled.
+The fixture runs locally and places its own platforms, chests, lights and
+entities. It visits and builds the distant landmark before returning to the
+outdoor camera, 161 blocks away.
 
 ```sh
 qa=tools/aurambliss-qa

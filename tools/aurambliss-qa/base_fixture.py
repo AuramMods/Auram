@@ -29,6 +29,13 @@ SETUP = (
     f"tp @p {VIEWS['front']}",
     "fill 29 73 26 66 73 52 minecraft:stone",
 )
+HORIZON = (
+    "fill 20 74 209 75 76 226 minecraft:stone",
+    "fill 28 77 209 35 116 217 minecraft:orange_terracotta",
+    "fill 40 77 218 49 127 226 minecraft:cyan_terracotta",
+    "fill 54 77 208 67 108 217 minecraft:yellow_terracotta",
+    "execute if block 40 127 218 minecraft:cyan_terracotta",
+)
 KEEP_ENTITIES = '{NoAI:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b,Tags:["auram_base_fixture"]}'
 
 
@@ -98,6 +105,12 @@ def generate(args):
         steps.extend(("wait 2", "verify-chests " + ",".join(map(str, counts))))
         for view in (VIEWS if name == "mixed" else ("front",)):
             label = f"{tag}-{view}"
+            if view == "outdoors":
+                horizon_path = output / "horizon.mcfunction"
+                write_lines(horizon_path, HORIZON)
+                # Visit the distant chunks once so DH has geometry with generation disabled.
+                steps.extend(("server tp @p 48 84 192 0 0", "wait 5",
+                              f"server-batch {horizon_path}", "wait 7"))
             steps.extend((f"server tp @p {VIEWS[view]}", f"wait {args.warmup}",
                           "snapshot lod=positive light=positive", f"capture {label}"))
             for repeat in range(1, args.runs + 1):
