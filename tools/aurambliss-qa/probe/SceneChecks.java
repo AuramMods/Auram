@@ -3,6 +3,7 @@ package dev.auram.bliss.qa;
 import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -37,15 +38,25 @@ public final class SceneChecks {
     }
 
     public static CompletableFuture<Void> command(String statement) throws ReflectiveOperationException {
+        return commands(List.of(statement));
+    }
+
+    public static CompletableFuture<Void> commands(List<String> statements) throws ReflectiveOperationException {
         var client = client();
         var server = client.getClass().getMethod("m_91092_").invoke(client);
         return CompletableFuture.runAsync(() -> {
             try {
                 var commands = server.getClass().getMethod("m_129892_").invoke(server);
                 var source = server.getClass().getMethod("m_129893_").invoke(server);
-                int result = (int) commands.getClass().getMethod("m_230957_", source.getClass(), String.class)
-                        .invoke(commands, source, statement);
-                if (result == 0 && statement.contains("tp @p")) throw new IllegalStateException("Teleport did not run: " + statement);
+                var execute = commands.getClass().getMethod("m_230957_", source.getClass(), String.class);
+                for (String statement : statements) {
+                    if (statement.isBlank() || statement.startsWith("#")) continue;
+                    int result = (int) execute.invoke(commands, source, statement);
+                    if (result == 0 && (statement.contains("tp @p") || statement.startsWith("execute if ")
+                            || statement.startsWith("execute unless "))) {
+                        throw new IllegalStateException("Command failed: " + statement);
+                    }
+                }
             } catch (ReflectiveOperationException error) {
                 throw new CompletionException(error);
             }

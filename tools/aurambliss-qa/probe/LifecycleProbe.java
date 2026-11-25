@@ -1,6 +1,9 @@
 package dev.auram.bliss.test;
 
+import dev.auram.bliss.qa.BaseFixture;
+import dev.auram.bliss.qa.FieldFixture;
 import dev.auram.bliss.qa.SceneChecks;
+import dev.auram.bliss.qa.TerrainReplayFixture;
 import dev.auram.bliss.qa.WindowsShaders;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -58,6 +61,27 @@ abstract class LifecycleProbe {
                     SceneChecks.command(argument).whenComplete((ignored, error) -> completeLifecycle(requested, start, error));
                     return;
                 }
+                case "server-batch" -> {
+                    String requested = command;
+                    SceneChecks.commands(Files.readAllLines(Path.of(argument)))
+                            .whenComplete((ignored, error) -> completeLifecycle(requested, start, error));
+                    return;
+                }
+                case "refresh-chests" -> {
+                    String requested = command;
+                    BaseFixture.refreshChests().whenComplete((ignored, error) -> completeLifecycle(requested, start, error));
+                    return;
+                }
+                case "verify-chests" -> BaseFixture.verifyChests(argument);
+                case "field-fixture" -> {
+                    String requested = command;
+                    FieldFixture.configure(argument).whenComplete((ignored, error) -> completeLifecycle(requested, start, error));
+                    return;
+                }
+                case "field-readback" -> FieldFixture.readback(argument);
+                case "terrain-cull" -> TerrainReplayFixture.begin(argument);
+                case "terrain-readback" -> TerrainReplayFixture.readback(argument);
+                case "hide-hud" -> Minecraft.m_91087_().f_91066_.f_92062_ = true;
                 case "resize" -> {
                     String[] size = argument.split("x");
                     GLFW.glfwSetWindowSize(GLFW.glfwGetCurrentContext(),

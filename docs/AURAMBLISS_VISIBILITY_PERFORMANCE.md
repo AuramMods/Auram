@@ -1,0 +1,45 @@
+# AuramBliss visibility benchmarks
+
+The starting pack was `681368a`. The live Spark recording covered 54 seconds
+on the client render thread. Oculus shadows appeared in 33.2% of sampled
+time, voxel-light occupancy replay in 7.5%, terrain occupancy replay in
+6.1%, and Vapor staging and upload in 0.12%. These paths overlap.
+
+Use the [QA runner](../tools/aurambliss-qa/README.md#dense-base-benchmark)
+for the fixtures. The macOS client ran on an Apple M4 Max at 1280 × 720.
+The minimal renderer used Forge 47.4.10, Oculus 1.8.0, Embeddium 0.3.31,
+Distant Horizons 3.3.3, AuramCore 1.0.45, and the shipped compatibility
+module. The client verified a hidden, unfocused GLFW window.
+
+## Dense base baseline
+
+The probe counted all 512 crystal chests with loaded client display caches.
+The base also contains glass, banners, allays, colored candles, and lit
+campfires. The outdoor camera faces a three-tower landmark outside the
+vanilla render distance. Frame intervals use three separate 90-frame
+repeats per view. GPU pass queries use a separate timing window.
+
+| View | Frame median, ms (spread) | Frame p95, ms | GPU world median, ms |
+| --- | ---: | ---: | ---: |
+| Front | 31.11 (30.61–32.11) | 36.86 | 4.11 |
+| Oblique shadows | 28.26 (27.88–28.74) | 33.49 | 4.35 |
+| Outdoors | 5.76 (4.78–6.86) | 8.81 | 3.02 |
+
+JFR found the shadow path in 250 of 561 front-view samples and crystal
+chest item rendering in 276. The GPU shadow median was 0.76 ms in that
+view. Measure occupancy replay separately to distinguish its cost from
+the original shadow draw and colored-light propagation.
+
+## Vapor and RF fixture
+
+The field replay builds two Tinkers' smelteries and fills their real tanks
+with molten iron through the fluid handler. The denser layout uses larger
+smeltery interiors and 16 RF routes. The sparse layout separates its
+smelteries and uses one route. The probe reports RF through AuramCore's
+route API every server tick. It reads the actual Vapor texture before the
+measured windows.
+
+The first open-view validation formed both smelteries and filled each
+tank with 500 mB. It found 3,551 Vapor cells across the two interpolation
+snapshots and a live RF texture. The capture shows plume and streaks
+over the test base.

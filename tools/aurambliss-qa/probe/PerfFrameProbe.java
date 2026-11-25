@@ -2,6 +2,7 @@ package dev.auram.bliss.test;
 
 import dev.auram.bliss.qa.PerfMetrics;
 import dev.auram.bliss.qa.PassMetrics;
+import dev.auram.bliss.qa.TerrainReplayFixture;
 
 import net.irisshaders.iris.pipeline.IrisRenderingPipeline;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,6 +28,7 @@ abstract class PerfFrameProbe {
     @Inject(method = "renderShadows", at = @At("RETURN"))
     private void endShadows(CallbackInfo callback) {
         PassMetrics.end(auramShadowSpan);
+        TerrainReplayFixture.finishFrame();
     }
 
     @Inject(method = "finalizeLevelRendering", at = @At("TAIL"))

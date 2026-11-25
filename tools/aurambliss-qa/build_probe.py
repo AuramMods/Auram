@@ -21,6 +21,7 @@ def build(instance, output):
         libraries / "org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1.jar",
         libraries / "com/google/guava/guava/31.1-jre/guava-31.1-jre.jar",
         libraries / "it/unimi/dsi/fastutil/8.5.9/fastutil-8.5.9.jar",
+        libraries / "net/minecraftforge/forge/1.20.1-47.4.10/forge-1.20.1-47.4.10-universal.jar",
         libraries / "net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar",
     ]
     config = {
@@ -29,7 +30,8 @@ def build(instance, output):
         "package": "dev.auram.bliss.test",
         "compatibilityLevel": "JAVA_17",
         "client": ["DepthProbe", "LightProbe", "EntityFixture", "PerfFrameProbe", "PerfVolumeProbe", "LifecycleProbe",
-                   "AuditDefines", "PerfProgramNames", "PerfProgramProbe", "PerfFullscreenProbe", "PerfDhProbe"],
+                   "AuditDefines", "PerfProgramNames", "PerfProgramProbe", "PerfFullscreenProbe", "PerfDhProbe",
+                   "FieldFixtureTick", "TerrainReplayProbe"],
         "injectors": {"defaultRequire": 1},
     }
     metadata = """modLoader="lowcodefml"
