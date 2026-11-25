@@ -84,3 +84,18 @@ lookup changed its median by about 0.01–0.03 ms, within the spread of
 stock runs. Keep the lookup's Vapor contribution to reflections and
 lighting. The repeatable 0.087 ms cost in the glass transition draw
 depends on visible Vapor and justifies checking empty-space skips.
+
+### CPU Vapor upload
+
+The probe timed staging separately from the OpenGL upload call over six
+windows per density. At 20 updates per second, the sparse layout
+uploaded 18,848 bytes per update. The dense layout uploaded 37,440
+bytes. Its median window averaged 19.4 µs packing and 25.9 µs uploading
+per update, including driver calls. One dense window averaged 209 µs
+in the upload call, but packing still averaged 16.7 µs in that window.
+
+Median staging and upload together accounted for 0.066% of elapsed
+time with sparse Vapor and 0.092% with dense Vapor. This agrees with
+the low staging cost in the live Spark capture. Moving staging to
+another thread would add a buffer handoff to save roughly 20 µs per
+dense update. The experiment did not warrant a change to AuramCore.
