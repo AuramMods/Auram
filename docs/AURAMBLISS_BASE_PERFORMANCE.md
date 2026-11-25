@@ -116,6 +116,24 @@ fixed measured 13.06 ms (12.34–15.40) with regular tangents and 17.38 ms
 measured gain from the minimal scene did not transfer. The prototype was
 discarded.
 
+## Packed translucent sort prototype
+
+Two local probes sorted packed distance and index keys in place of the
+separate key and index sorts. They matched the exact index order of the
+original vanilla and Embeddium sorters on five array sizes from 1,024 to
+131,072, including ties, signed zero, infinities, and NaN handling. The
+minimal replay exercised a 78,336-quad batch. The full pack exercised the
+vanilla path with a smaller observed 3,072-quad batch.
+
+| Replay | Original frame median, ms (range) | Packed frame median, ms (range) | Original → packed p95, ms |
+| --- | ---: | ---: | ---: |
+| Minimal, 512 loaded crystal chests | 22.72 (22.37–23.50) | 21.67 (21.29–22.61) | 24.34 → 22.93 |
+| Full pack, mixed 512-chest front | 22.72 (19.37–23.62) | 22.63 (21.49–23.23) | 30.61 → 30.00 |
+
+Four alternating pairs showed a 1.05 ms improvement in the minimal scene.
+The full-pack medians differed by 0.09 ms and the within-pair changes varied
+in both directions. The prototype was discarded.
+
 ## Cyclic sound scans
 
 The live-base recording attributed 33 of 219 render-thread samples to Cyclic
@@ -125,3 +143,53 @@ configured search radii are six and eight blocks. A client index of the
 matching block positions per loaded section could reduce those searches.
 It would need to handle chunk unload, block edits, and the existing lookup
 order. The muted test fixture did not reproduce the live sound workload.
+
+## Final full-pack comparison
+
+The full Auram pack at `1607fa9` used the existing compatibility JAR and
+reloaded the original shader and the cloud update in the same hidden client.
+Each view had three warm repeats per shader. The seed included the same DH
+landmark cache for both shaders. The trial sort was disabled during these
+measurements.
+
+| View and metric | Original median, ms (range) | Cloud update median, ms (range) |
+| --- | ---: | ---: |
+| Front frame | 19.75 (18.73–19.81) | 19.63 (19.02–20.16) |
+| Front frame p95 | 24.73 (24.44–25.52) | 28.06 (23.19–28.25) |
+| Front GPU world | 4.85 (4.81–5.17) | 5.14 (4.98–5.25) |
+| Outdoors frame | 27.47 (25.31–28.29) | 27.03 (24.86–28.12) |
+| Outdoors frame p95 | 33.43 (31.82–37.22) | 35.42 (28.05–35.97) |
+| Outdoors GPU world | 4.39 (4.26–4.40) | 4.36 (4.26–4.61) |
+| Outdoors GPU DH | 0.125 (0.123–0.129) | 0.126 (0.123–0.128) |
+| Outdoors GPU `deferred` | 0.653 (0.646–0.656) | 0.627 (0.585–0.628) |
+| Outdoors GPU `composite3` | 0.644 (0.632–0.683) | 0.682 (0.629–0.702) |
+
+The full-pack median frame differences were smaller than the repeat spread.
+Frame p95 was higher in two of three front-view pairs. The outdoor deferred
+pass improved, while the full-pack fog pass and front GPU total did not
+reproduce the minimal replay gains. The change is a measured win in the
+targeted GPU passes and scene. The full-pack measurements do not establish a
+frame-rate gain.
+
+The final full-pack captures showed the chest contents, tinted glass,
+colored light, shadows, campfire Vapor, and the distant towers in both
+versions. Depth readback found 273,096 original and 273,583 updated pixels
+with only opaque DH depth. The packed depth channels matched all 921,600
+source pixels in both shaders. Launcher-state assertions returned
+`visible=0 focused=0 gl=0`.
+
+A separate macOS reflection replay compared the original shader and the
+cloud update over a water pool by day and during rainy night. Both showed
+sky reflections, moving RF streaks, and lit campfire Vapor. The probe
+confirmed live RF and Vapor textures for all four captures.
+
+The full-pack CPU reprofile during the shadow trial still found crystal
+chest item rendering in 1,189 of 2,826 render-thread execution samples and
+Oculus shadows in 903, with overlap. The leading specific costs included
+Embeddium `MergeSort` (165 leaf samples) and Oculus's model-to-entity vertex
+serialization (133 leaf samples). Those paths are the strongest remaining
+opportunities. The 6.40 ms entity-scaling result also supports investigating
+submission and buffering as entity count rises. Voxel-light propagation
+and fog were the largest measured shader costs in the original minimal
+mixed front view. Native rendering ran on macOS. Windows coverage came from
+the transformed-shader source audit.
