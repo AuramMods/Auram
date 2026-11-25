@@ -8,9 +8,12 @@ from base_fixture import SETUP, bounded, write_lines
 
 VAPOR_PASSES = ("composite2.fsh", "fogBehindTranslucent_pass.fsh", "deferred.fsh")
 DIAGNOSTICS = {
+    "AuramBliss-Baseline": ("", ()),
     "AuramBliss-VaporOff": ("VOLUMETRIC_VAPOR", VAPOR_PASSES),
     "AuramBliss-AtlasVaporOff": ("VOLUMETRIC_VAPOR", ("deferred.fsh",)),
     "AuramBliss-RfRenderOff": ("RF_FLOW_STREAKS", ("composite6.fsh", "composite11.fsh")),
+    "AuramBliss-RfBloomOff": ("RF_FLOW_STREAKS", ("composite6.fsh",)),
+    "AuramBliss-RfSharpOff": ("RF_FLOW_STREAKS", ("composite11.fsh",)),
 }
 
 
@@ -67,7 +70,7 @@ def generate(args):
         "setblock 58 74 39 minecraft:blue_candle[candles=4,lit=true]",
     ))
     steps = [f"server-batch {setup}", "hide-hud"]
-    active_shader = args.shaders[0]
+    active_shader = "AuramBliss"
     for density in args.density:
         batch = output / f"{density}.mcfunction"
         layout = ((42, 39, 5), (52, 40, 3)) if density == "dense" else ((34, 40, 2), (57, 40, 2))

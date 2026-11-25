@@ -126,7 +126,16 @@ public final class PassMetrics {
                 idleQueries.addLast(sample.query);
             }
             frameTotals.put("world", total);
+            sumDraws(frameTotals, "rf-bloom", "draw/composite6", "draw/composite7");
+            sumDraws(frameTotals, "rf-sharp-streaks", "draw/composite11", "draw/composite12");
             frameTotals.forEach((name, nanos) -> timings.computeIfAbsent(name, key -> new ArrayList<>()).add(nanos));
+        }
+    }
+
+    private static void sumDraws(Map<String, Long> totals, String name, String draw, String nextDraw) {
+        Long elapsed = totals.get(draw);
+        if (elapsed != null && totals.containsKey(nextDraw)) {
+            totals.put("group/" + name, elapsed + totals.get(nextDraw));
         }
     }
 

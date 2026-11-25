@@ -147,13 +147,38 @@ public final class FieldFixture {
             }
             int gl = glGetError();
             if (gl != 0 || visibleCells == 0) throw new IllegalStateException("Vapor readback " + visibleCells + ", GL " + gl);
-            System.out.printf("QA_EVT {\"event\":\"field_readback\",\"status\":\"pass\",\"context\":{\"label\":\"%s\",\"cells\":%d,\"density\":%d,\"checksum\":%d,\"rfTexture\":%d}}%n",
-                    label, visibleCells, density, checksum.getValue(), rfTexture);
+            RfSnapshot flow = sampleRf(rfTexture);
+            System.out.printf("QA_EVT {\"event\":\"field_readback\",\"status\":\"pass\",\"context\":{\"label\":\"%s\",\"cells\":%d,\"density\":%d,\"checksum\":%d,\"rfTexture\":%d,\"rfCells\":%d,\"rfChecksum\":%d}}%n",
+                    label, visibleCells, density, checksum.getValue(), rfTexture, flow.cells(), flow.checksum());
         } finally {
             MemoryUtil.memFree(data);
             glBindTexture(GL_TEXTURE_3D, binding);
             glBindBuffer(GL_PIXEL_PACK_BUFFER, buffer);
             for (int i = 0; i < packFields.length; i++) glPixelStorei(packFields[i], packState[i]);
+        }
+    }
+
+    private record RfSnapshot(int cells, long checksum) {}
+
+    private static RfSnapshot sampleRf(int texture) {
+        glBindTexture(GL_TEXTURE_3D, texture);
+        final int cells = 64 * 64 * 64;
+        final int stride = 4 * Integer.BYTES;
+        var data = MemoryUtil.memAlloc((cells + 64 * 64) * stride);
+        try {
+            glGetTexImage(GL_TEXTURE_3D, 0, GL_RGBA_INTEGER, GL_UNSIGNED_INT, data);
+            int occupied = 0;
+            for (int offset = 0; offset < cells * stride; offset += stride) {
+                if ((data.getInt(offset) | data.getInt(offset + 4) | data.getInt(offset + 8)) != 0) occupied++;
+            }
+            int error = glGetError();
+            if (error != 0 || occupied == 0) throw new IllegalStateException("RF readback " + occupied + ", GL " + error);
+            var checksum = new CRC32();
+            // Exclude the extra slice containing the clocks that advance every frame.
+            checksum.update(data.limit(cells * stride));
+            return new RfSnapshot(occupied, checksum.getValue());
+        } finally {
+            MemoryUtil.memFree(data);
         }
     }
 

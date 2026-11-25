@@ -126,3 +126,32 @@ time with sparse Vapor and 0.092% with dense Vapor. This agrees with
 the low staging cost in the live Spark capture. Moving staging to
 another thread would add a buffer handoff to save roughly 20 µs per
 dense update. The experiment did not warrant a change to AuramCore.
+
+### RF bloom and sharp streaks
+
+The dense replay produced 208 RF voxels with traffic. The bloom-only
+and streak-only toggles preserved the RF texture, including its route
+checksum. On the M4 Max, GPU queries often attributed work to the draw
+immediately after the one that traces RF. Summing the adjacent draws
+per frame made the independent toggles visible.
+
+| Dense open test | Bloom draws, ms | Streak draws, ms | GPU world, ms |
+| --- | ---: | ---: | ---: |
+| Stock | 0.366 | 0.349 | 4.351 |
+| Bloom trace disabled | 0.039 | 0.346 | 4.158 |
+| Sharp trace disabled | 0.359 | 0.003 | 3.764 |
+| Field bounds checked before scene depth | 0.348 | 0.358 | 4.502 |
+
+Both exact candidates kept vanilla and DH depth clipping. Checking
+the RF volume before fetching those depths raised whole-world GPU time.
+The single-route path reused the packed rates for cells with at most
+one inlet and one outlet. An exhaustive check found identical pulse
+inputs across all 4,096 face masks. The sparse fixture's two RF draw
+groups fell from 0.143 to 0.118 ms. Its frame median rose from 6.11 to
+6.93 ms and its p95 rose from 8.78 to 12.13 ms. The dense
+fixture's RF draw groups were effectively flat at 0.665 and 0.667 ms.
+Both candidates were discarded.
+
+The bloom and sharp passes trace rays through different subpixel
+positions and sample their own scene depth. Sharing a finished
+pixel trace would affect filament sharpness or occlusion at edges.

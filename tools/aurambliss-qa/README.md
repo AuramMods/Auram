@@ -132,6 +132,16 @@ these readbacks to check that the shutters and shader changes leave
 comparable workloads. Inspect the captures through glass and from the
 open view before interpreting timing differences.
 
+For RF, use `--shaders AuramBliss-Baseline AuramBliss-RfBloomOff
+AuramBliss-RfSharpOff` with the same `--diagnostics` source. This reloads
+each variant under the same ZIP name. The field readback counts voxels
+with live traffic and hashes the route slice data separately from the
+clock slice. Inspect the individual `draw/composite6` and
+`draw/composite11` timings along with the next draw in each sequence.
+The profiler also reports sums of those pairs for each sampled frame.
+Use `--upload-timing` to record CPU packing time, upload time and bytes
+per Vapor update in the same replay.
+
 ## Windows shader source audit
 
 Prepare the NVIDIA, AMD and Intel matrix and generate transformed GLSL on any supported host with Oculus 1.8.0. The test builds actual shader-pack programs with a Windows OpenGL 4.6 environment, then passes the resulting stages to `glslangValidator` for linking. Use a disposable client with the test probe from above.
