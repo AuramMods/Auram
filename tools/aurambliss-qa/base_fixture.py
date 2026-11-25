@@ -58,7 +58,7 @@ def chests(kind, count):
     return row_fill(count, 32, 74, 40, 32, block)
 
 
-def details(args):
+def details(args, entities):
     commands = row_fill(args.block_entities, 32, 74, 36, 8, "minecraft:blue_banner[rotation=8]")
     commands += row_fill(args.glass, 58, 74, 35, 6, "minecraft:cyan_stained_glass")
     for i in range(args.lights):
@@ -66,7 +66,7 @@ def details(args):
         commands.append(f"setblock {32 + i} 74 32 minecraft:{color}_candle[candles=4,lit=true]")
     for i in range(args.campfires):
         commands.append(f"setblock {48 + i} 74 34 minecraft:campfire[lit=true]")
-    for i in range(args.entities):
+    for i in range(entities):
         x, z = 33.5 + 2 * (i % 16), 29.5 + 2 * ((i // 16) % 4)
         y = 75.25 + 1.5 * (i // 64)
         commands.append(f"summon minecraft:allay {x} {y} {z} {KEEP_ENTITIES}")
@@ -82,21 +82,25 @@ def generate(args):
     output.mkdir(parents=True, exist_ok=True)
     write_lines(output / "setup.mcfunction", SETUP)
     steps = [f"server-batch {output / 'setup.mcfunction'}", "hide-hud"]
-    matrix = [("loaded", n) for n in sorted(set(min(n, args.chests) for n in (64, 256, args.chests)))]
-    matrix.extend((kind, args.chests) for kind in ("empty", "opaque", "mixed"))
+    matrix = [("loaded", n, 0) for n in sorted(set(min(n, args.chests) for n in (64, 256, args.chests)))]
+    matrix.extend((("empty", args.chests, 0), ("opaque", args.chests, 0), ("mixed", args.chests, args.entities)))
+    if args.case == "entities":
+        matrix = [("entities", args.chests, count) for count in sorted(set(args.entity_counts))]
     cases = []
-    for name, count in matrix:
-        tag = f"{name}-{count}"
+    for name, count, entities in matrix:
+        tag = f"{name}-{entities}" if name == "entities" else f"{name}-{count}"
         if args.case and args.case not in (tag, name):
             continue
-        kind = "loaded" if name == "mixed" else name
+        kind = "loaded" if name in ("mixed", "entities") else name
         commands = [
             "fill 32 74 40 63 89 40 minecraft:air",
             "kill @e[type=minecraft:item,x=48,y=82,z=40,distance=..24]",
             *chests(kind, count),
         ]
-        if name == "mixed":
-            commands.extend(details(args))
+        if name == "entities":
+            commands.append("kill @e[tag=auram_base_fixture]")
+        if name in ("mixed", "entities"):
+            commands.extend(details(args, entities))
         command_path = output / f"{tag}.mcfunction"
         write_lines(command_path, commands)
         steps.append(f"server-batch {command_path}")
@@ -115,15 +119,18 @@ def generate(args):
                           "snapshot lod=positive light=positive", f"capture {label}"))
             for repeat in range(1, args.runs + 1):
                 steps.extend((f"frames {label}.{repeat}", f"profile {label}.{repeat}.gpu"))
-            cases.append({"label": label, "chests": counts, "camera": VIEWS[view]})
+            cases.append({"label": label, "chests": counts, "entities": entities, "camera": VIEWS[view]})
     if not cases:
         raise ValueError(f"No fixture case matched {args.case!r}")
     write_lines(output / "lifecycle.txt", steps)
-    (output / "fixture.json").write_text(json.dumps({
-        "cases": cases, "blockEntities": args.block_entities, "entities": args.entities,
+    fixture = {
+        "cases": cases, "blockEntities": args.block_entities,
         "glass": args.glass, "lights": args.lights, "campfires": args.campfires,
         "runs": args.runs, "warmupSeconds": args.warmup,
-    }, indent=2) + "\n")
+    }
+    if args.case != "entities":
+        fixture["entities"] = args.entities
+    (output / "fixture.json").write_text(json.dumps(fixture, indent=2) + "\n")
 
 
 def bounded(low, high):
@@ -138,10 +145,12 @@ def bounded(low, high):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--case", help="A fixture case such as loaded-256, empty, opaque, or mixed")
+    parser.add_argument("--case", help="A fixture case such as loaded-256, empty, opaque, mixed, or entities")
     parser.add_argument("--chests", type=bounded(1, 512), default=512)
     parser.add_argument("--block-entities", type=bounded(0, 64), default=32)
     parser.add_argument("--entities", type=bounded(0, 128), default=24)
+    parser.add_argument("--entity-counts", type=bounded(0, 128), nargs="+", default=(0, 24, 96),
+                        help="Allay counts for the entities case, with chest count and surroundings held fixed")
     parser.add_argument("--glass", type=bounded(0, 72), default=36)
     parser.add_argument("--lights", type=bounded(0, 32), default=16)
     parser.add_argument("--campfires", type=bounded(0, 16), default=4)

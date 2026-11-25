@@ -70,3 +70,58 @@ An earlier LPV prototype replaced HSV value-only conversions with RGB
 scaling. The front-view LPV pass moved from 0.538 ms to 0.533 ms and the
 outdoor results overlapped. This candidate did not meet the performance
 threshold and was discarded.
+
+## Animated entity scaling
+
+The minimal-client entity sweep held 256 loaded crystal chests, 32 banners,
+36 glass blocks, 16 colored candle clusters, and four campfires fixed. Each
+row uses three repeats of the same front camera on the cloud update.
+
+| Allays | Frame median, ms (range) | Frame p95, ms (range) | GPU world median, ms |
+| ---: | ---: | ---: | ---: |
+| 0 | 13.75 (13.56–13.77) | 14.87 (14.60–14.98) | 3.81 |
+| 24 | 14.28 (14.15–15.09) | 15.78 (15.47–16.40) | 3.82 |
+| 96 | 20.15 (20.06–20.31) | 25.81 (24.30–25.95) | 3.89 |
+
+The frame median grew by 6.40 ms while measured GPU rendering grew by
+about 0.08 ms. The 24-allay scene still fit within 16.67 ms at p95 on all
+three repeats. The 96-allay scene exceeded it on every repeat.
+
+## RF streaks and Vapor under load
+
+An RF prototype intersected the active RF bounds before fetching scene
+depth in the two streak draws. A local AuramCore route ran at 100 million
+RF/t through a bend. The scene also had four lit campfires and colored
+candles. All six runs confirmed active RF and Vapor textures. Daylight and
+rainy-night captures showed moving streaks and illuminated Vapor.
+
+The prototype moved the `composite6` GPU median from 0.036 ms
+(0.034–0.037) to 0.033 ms (0.030–0.035). Median frame time was 9.76 ms
+(9.57–10.15) with the original shader and 9.82 ms (9.18–10.61) with the
+prototype. The ranges overlap and the gain in the target pass was 0.003 ms.
+The prototype was discarded.
+
+## Shadow tangent prototype
+
+The prototype omitted entity tangents during shadows when none of the
+linked shadow programs consumed that vertex input. A test shader that
+consumed the attribute restored regular tangent calculations. The minimal
+512-chest median moved from 23.72 ms (22.92–24.42) to 22.21 ms
+(22.18–24.55). Median p95 moved from 24.75 to 23.10 ms.
+
+In the full pack, the paired front comparison with the cloud shader held
+fixed measured 13.06 ms (12.34–15.40) with regular tangents and 17.38 ms
+(12.90–17.57) with the prototype. Median p95 increased from 17.10 to
+22.25 ms. The full pack uses Flerovium's model submission path and the
+measured gain from the minimal scene did not transfer. The prototype was
+discarded.
+
+## Cyclic sound scans
+
+The live-base recording attributed 33 of 219 render-thread samples to Cyclic
+sound handling. Cyclic 1.13.6's `SoundmufflerBlock` and `BlockSoundRecorder`
+each call `BlockstatesUtil.findBlocks` during Forge sound events. Auram's
+configured search radii are six and eight blocks. A client index of the
+matching block positions per loaded section could reduce those searches.
+It would need to handle chunk unload, block edits, and the existing lookup
+order. The muted test fixture did not reproduce the live sound workload.

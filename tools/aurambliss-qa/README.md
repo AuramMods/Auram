@@ -82,15 +82,21 @@ allays, tinted glass, colored candles and lit campfires. Its three camera
 positions show the chest wall, shadows from an oblique view, and the outdoor
 horizon. Use `--case loaded-256` or `--case mixed` for a faster run. Counts for
 each mixed-base feature are configurable through `base_fixture.py --help`.
+Use `--case entities --chests 256 --entity-counts 0 24 96` to vary animated
+entities while keeping the camera, chest contents, glass and lights fixed.
 
 The probe verifies that the actual Iron Chests display caches match the
 expected contents before timing. Each measured group contains 90 frame
-intervals with GPU queries inactive and a second 90-frame GPU pass capture.
+intervals with named GPU pass queries inactive and a second 90-frame pass
+capture. The first window still reports the LPV timer when LPV is active.
 `profiles.json` keeps the individual runs and UTC brackets for JFR. The
 report summarizes medians and their observed range across repeated runs.
 Matched screenshots are under `minecraft/bliss-frames`, with focus, window
 visibility, DH texture, LPV texture, and OpenGL checks in `lifecycle.log`.
 Use the same save and fixture configuration for baseline and candidate runs.
+For full-pack comparisons, add `--full` and use a disposable copy of the
+save with the landmark already present in Distant Horizons' database. The
+minimal mixed replay can build that cache before the full-pack runs.
 
 ## Windows shader source audit
 
