@@ -1,5 +1,6 @@
 package dev.auram.bliss.test;
 
+import dev.auram.bliss.qa.BaseFixture;
 import dev.auram.bliss.qa.SceneChecks;
 import dev.auram.bliss.qa.WindowsShaders;
 import java.nio.file.Files;
@@ -58,6 +59,19 @@ abstract class LifecycleProbe {
                     SceneChecks.command(argument).whenComplete((ignored, error) -> completeLifecycle(requested, start, error));
                     return;
                 }
+                case "server-batch" -> {
+                    String requested = command;
+                    SceneChecks.commands(Files.readAllLines(Path.of(argument)))
+                            .whenComplete((ignored, error) -> completeLifecycle(requested, start, error));
+                    return;
+                }
+                case "refresh-chests" -> {
+                    String requested = command;
+                    BaseFixture.refreshChests().whenComplete((ignored, error) -> completeLifecycle(requested, start, error));
+                    return;
+                }
+                case "verify-chests" -> BaseFixture.verifyChests(argument);
+                case "hide-hud" -> Minecraft.m_91087_().f_91066_.f_92062_ = true;
                 case "resize" -> {
                     String[] size = argument.split("x");
                     GLFW.glfwSetWindowSize(GLFW.glfwGetCurrentContext(),

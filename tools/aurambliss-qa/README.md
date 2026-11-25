@@ -47,6 +47,49 @@ Add `--profile-passes --max-fps 260 --size 1280x720 --seconds 25` to the replay 
 
 Sort the named passes by GPU median and compare median and p95 frame times across repeated baseline and candidate runs. The draw names match the program files in the pack's dimension directory. For example, AuramBliss's `draw/composite3` runs the volumetric fog and cloud code included by `world0/composite3.fsh`. Compare screenshots from the same pose, time, and weather to verify that an optimization preserves the effect. A feature toggle can estimate a pass's cost.
 
+## Dense base benchmark
+
+Use a disposable Overworld save with clear space around X 29–66, Y 73–89 and
+Z 23–52. A flat creative save works. For outdoor timings, keep a prebuilt DH
+cache for the same seed and use its copy with DH generation disabled. The
+fixture runs locally and places its own platforms, chests, lights and entities.
+
+```sh
+qa=tools/aurambliss-qa
+instance="/path/to/PrismLauncher/instances/Auram"
+work="/path/to/scratch"
+python3 "$qa/build_probe.py" "$instance" "$work/probe.jar"
+python3 "$qa/base_fixture.py" "$work/scene" --runs 3
+python3 "$qa/run.py" "$instance" "/path/to/disposable-flat-save" \
+  --shader minecraft/shaderpacks/AuramBliss --java "/path/to/native/java17" \
+  --lifecycle "$work/scene/lifecycle.txt" --options "$qa/fixtures/dense-base.properties" \
+  --dh-config "/path/to/cached-DH-config.toml" \
+  --companion "$instance/minecraft/mods/auramphoton-compat-0.1.0-dh333.jar" \
+  --probe "$work/probe.jar" --probe "/path/to/AuramCore.jar" --probe "/path/to/IronChests.jar" \
+  --profile-passes --size 1280x720 --max-fps 260 --seconds 1 --timeout 600 \
+  --java-option=-XX:ReservedCodeCacheSize=384m \
+  "--java-option=-XX:StartFlightRecording=name=DenseBase,settings=profile,dumponexit=true,filename=$work/run.jfr" \
+  --work "$work/run"
+java "$qa/CpuSamples.java" "$work/run.jfr" > "$work/cpu.tsv"
+python3 "$qa/base_report.py" "$work/run/profiles.json" --cpu-samples "$work/cpu.tsv" > "$work/result.json"
+```
+
+The defaults test 64, 256 and 512 loaded crystal chests, then 512 empty crystal
+chests and 512 opaque obsidian chests. The mixed base adds banners, animated
+allays, tinted glass, colored candles and lit campfires. Its three camera
+positions show the chest wall, shadows from an oblique view, and the outdoor
+horizon. Use `--case loaded-256` or `--case mixed` for a faster run. Counts for
+each mixed-base feature are configurable through `base_fixture.py --help`.
+
+The probe verifies that the actual Iron Chests display caches match the
+expected contents before timing. Each measured group contains 90 frame
+intervals with GPU queries inactive and a second 90-frame GPU pass capture.
+`profiles.json` keeps the individual runs and UTC brackets for JFR. The
+report summarizes medians and their observed range across repeated runs.
+Matched screenshots are under `minecraft/bliss-frames`, with focus, window
+visibility, DH texture, LPV texture, and OpenGL checks in `lifecycle.log`.
+Use the same save and fixture configuration for baseline and candidate runs.
+
 ## Windows shader source audit
 
 Prepare the NVIDIA, AMD and Intel matrix and generate transformed GLSL on any supported host with Oculus 1.8.0. The test builds actual shader-pack programs with a Windows OpenGL 4.6 environment, then passes the resulting stages to `glslangValidator` for linking. Use a disposable client with the test probe from above.

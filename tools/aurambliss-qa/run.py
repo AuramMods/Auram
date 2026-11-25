@@ -1,6 +1,7 @@
 """Launch a disposable, offline Prism Forge client and observe its renderer log."""
 
 import argparse
+from datetime import datetime, timezone
 import json
 import locale
 import os
@@ -120,6 +121,14 @@ def prepare(args, work):
         "disableUpdateMessage=true\nmaxShadowRenderDistance=12\ncolorSpace=SRGB\n"
     )
     (game / "config/fml.toml").write_text("earlyWindowControl=false\n")
+    forge_client = game / "config/forge-client.toml"
+    if forge_client.exists():
+        contents = forge_client.read_text()
+        contents, changes = re.subn(r"(?m)^(\s*showLoadWarnings\s*=\s*)true\b", r"\g<1>false", contents)
+        if changes:
+            forge_client.write_text(contents)
+    else:
+        forge_client.write_text("[client]\nshowLoadWarnings=false\n")
     profile = game / "options.txt"
     resource_settings = []
     if profile.exists():
@@ -209,6 +218,19 @@ def launch_command(args, work, game):
             "--width", width, "--height", height, "--quickPlaySingleplayer", "ShaderLab"]
 
 
+def request_readback(game, kind, passes=False, motion=None):
+    if motion:
+        (game / "bliss-perf-motion").write_text(motion)
+    if passes:
+        (game / "bliss-profile-passes").touch()
+    (game / f"bliss-read-{kind}").touch()
+
+
+def readback_events(trace):
+    return [json.loads(row.removeprefix("QA_EVT ")) for row in trace.splitlines(keepends=True)
+            if row.startswith("QA_EVT ") and row.endswith("\n")]
+
+
 def observe(args, command, work, game):
     (work / "launch-arguments.json").write_text(json.dumps(command, indent=2) + "\n")
     argfile = work / "java-arguments.txt"
@@ -225,6 +247,10 @@ def observe(args, command, work, game):
     step_started = False
     next_step_at = 0
     command_count = 0
+    profile_offset = 0
+    profile_start = None
+    profiles = []
+    profile_labels = set()
     deadline = time.monotonic() + args.timeout
     with log.open("w") as output:
         child = subprocess.Popen([command[0], f"@{argfile}"], cwd=game, stdout=output, stderr=subprocess.STDOUT)
@@ -250,9 +276,35 @@ def observe(args, command, work, game):
                         ready_at = time.monotonic()
                 if ready_at is not None and time.monotonic() - ready_at >= args.seconds:
                     if step_index < len(steps):
+                        step = steps[step_index]
+                        action, _, label = step.partition(" ")
+                        if action in ("frames", "profile"):
+                            if step_started:
+                                events = readback_events(trace[profile_offset:])
+                                names = {event["event"] for event in events}
+                                if "frame_timing" in names and (action == "frames" or "render_pass_timing" in names):
+                                    profiles.append({
+                                        "label": label,
+                                        "measurement": action,
+                                        "started": profile_start,
+                                        "finished": datetime.now(timezone.utc).isoformat(),
+                                        "events": events,
+                                    })
+                                    (work / "profiles.json").write_text(json.dumps(profiles, indent=2) + "\n")
+                                    step_index += 1
+                                    step_started = False
+                            elif time.monotonic() >= next_step_at:
+                                if not re.fullmatch(r"[A-Za-z0-9_.-]+", label) or label in profile_labels:
+                                    raise ValueError(f"Expected a unique measurement label, got {label!r}")
+                                profile_labels.add(label)
+                                profile_offset = len(trace)
+                                profile_start = datetime.now(timezone.utc).isoformat()
+                                request_readback(game, "perf", action == "profile", args.camera_motion)
+                                step_started = True
+                            time.sleep(0.5)
+                            continue
                         if step_started:
                             if trace.count("\nQA_COMMAND ") > command_count:
-                                step = steps[step_index]
                                 if step.startswith("snapshot"):
                                     state_line = next(row for row in reversed(trace.splitlines()) if row.startswith("QA_STATE "))
                                     state = dict(token.split("=", 1) for token in state_line.split()[1:])
@@ -280,16 +332,11 @@ def observe(args, command, work, game):
                     if steps:
                         (work / "lifecycle.log").write_text("\n".join(line for line in trace.splitlines()
                             if line.startswith(("QA_STATE ", "QA_COMMAND "))) + "\n")
-                    if args.readback:
+                    if args.readback and not profiles:
                         if not readback_requested:
-                            if args.camera_motion:
-                                (game / "bliss-perf-motion").write_text(args.camera_motion)
-                            if args.profile_passes:
-                                (game / "bliss-profile-passes").touch()
-                            (game / f"bliss-read-{args.readback}").touch()
+                            request_readback(game, args.readback, args.profile_passes, args.camera_motion)
                             readback_requested = True
-                        events = [json.loads(row.removeprefix("QA_EVT ")) for row in trace.splitlines()
-                                  if row.startswith("QA_EVT ")]
+                        events = readback_events(trace)
                         if len(events) < (2 if args.readback == "depth" else 1):
                             time.sleep(0.5)
                             continue
