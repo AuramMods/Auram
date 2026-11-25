@@ -3,6 +3,8 @@ package dev.auram.photon.compat.lpv;
 import dev.auram.photon.compat.gl.DrawState;
 import dev.auram.photon.compat.mixin.ShaderPackSourceAccess;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMaps;
+import me.jellysquid.mods.sodium.client.gl.device.MultiDrawBatch;
+import me.jellysquid.mods.sodium.client.render.chunk.data.SectionRenderDataStorage;
 import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.gl.program.ProgramSamplers;
 import net.irisshaders.iris.gl.program.ProgramUniforms;
@@ -19,6 +21,7 @@ import net.irisshaders.iris.uniforms.MatrixUniforms;
 import net.irisshaders.iris.uniforms.SystemTimeUniforms;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
+import org.joml.Vector3f;
 
 import org.lwjgl.system.MemoryUtil;
 
@@ -43,6 +46,10 @@ public final class RasterLightVolume implements AutoCloseable {
     private final int atlasHeight;
     private final LightVolumeTarget[] lights = new LightVolumeTarget[2];
     private final Matrix4f shadowInverse = new Matrix4f();
+    private final Matrix4f terrainToPlayer = new Matrix4f();
+    private final Vector3f terrainSectionCenter = new Vector3f();
+    private final Vector3f terrainSectionRadius = new Vector3f();
+    private final TerrainReplayBatch terrainBatch = new TerrainReplayBatch();
     private final float[] shadowMatrix = new float[16];
     private final float[] drawMatrix = new float[16];
     private final float[] viewMatrix = new float[16];
@@ -74,6 +81,9 @@ public final class RasterLightVolume implements AutoCloseable {
     private int published;
     private boolean capturing;
     private boolean capturedTerrain;
+    private float terrainRegionX;
+    private float terrainRegionY;
+    private float terrainRegionZ;
 
     private RasterLightVolume(IrisRenderingPipeline pipeline, int side, MetalLightVolume metal, boolean bliss) {
         this.pipeline = pipeline;
@@ -298,14 +308,45 @@ public final class RasterLightVolume implements AutoCloseable {
 
     public static void regionOffset(float x, float y, float z) {
         if (active != null && active.capturing && active.occupancyProgram != 0) {
+            active.terrainRegionX = x;
+            active.terrainRegionY = y;
+            active.terrainRegionZ = z;
             glProgramUniform3f(active.occupancyProgram, active.regionOffsetLocation, x, y, z);
         }
     }
 
     public static void replayTerrain(long counts, int type, long indices, int draws, long baseVertices) {
         if (active != null && active.capturing && active.occupancyProgram != 0 && draws > 0) {
-            active.replay(counts, type, indices, draws, baseVertices);
+            MultiDrawBatch filtered = active.bliss
+                    ? active.terrainBatch.filter(active, counts, indices, draws, baseVertices) : null;
+            active.terrainBatch.reset();
+            if (filtered == null) {
+                active.replay(counts, type, indices, draws, baseVertices);
+            } else if (!filtered.isEmpty()) {
+                active.replay(filtered.pElementCount, type, filtered.pElementPointer, filtered.size, filtered.pBaseVertex);
+            }
         }
+    }
+
+    public static void beginTerrainBatch(MultiDrawBatch batch, SectionRenderDataStorage storage) {
+        if (active != null && active.capturing && active.bliss) active.terrainBatch.begin(batch, storage);
+    }
+
+    public static void recordTerrainSection(MultiDrawBatch batch, long section, int previousSize) {
+        if (active != null && active.capturing && active.bliss) active.terrainBatch.record(batch, section, previousSize);
+    }
+
+    boolean terrainSectionOutside(float x, float y, float z) {
+        terrainToPlayer.transformPosition(terrainRegionX + x, terrainRegionY + y, terrainRegionZ + z, terrainSectionCenter);
+        float half = side * 0.5f;
+        return outsideVolume(terrainSectionCenter.x, terrainSectionRadius.x, camera[0], half)
+                || outsideVolume(terrainSectionCenter.y, terrainSectionRadius.y, camera[1], half)
+                || outsideVolume(terrainSectionCenter.z, terrainSectionRadius.z, camera[2], half);
+    }
+
+    private static boolean outsideVolume(float center, float radius, float camera, float half) {
+        float voxelCenter = center + (camera - (float) Math.floor(camera));
+        return voxelCenter + radius < -half || voxelCenter - radius > half;
     }
 
     public static void captureBlissEntityBatch(boolean capture) {
@@ -357,6 +398,7 @@ public final class RasterLightVolume implements AutoCloseable {
 
     private void begin() {
         capturing = false;
+        terrainBatch.reset();
         capturingBlissEntityBatch = false;
         shadowInverse.set(ShadowRenderer.MODELVIEW).invert().get(shadowMatrix);
         try (DrawState draw = new DrawState(0, false)) {
@@ -388,6 +430,18 @@ public final class RasterLightVolume implements AutoCloseable {
         }
         glProgramUniformMatrix4fv(occupancyProgram, modelViewLocation, false, matrix.get(drawMatrix));
         glProgramUniform1i(occupancyProgram, stageLocation, GbufferPrograms.getCurrentPhase().ordinal());
+        if (bliss) {
+            shadowInverse.mul(matrix, terrainToPlayer);
+            terrainSectionRadius.set(terrainExtent(terrainToPlayer.m00(), terrainToPlayer.m10(), terrainToPlayer.m20()),
+                    terrainExtent(terrainToPlayer.m01(), terrainToPlayer.m11(), terrainToPlayer.m21()),
+                    terrainExtent(terrainToPlayer.m02(), terrainToPlayer.m12(), terrainToPlayer.m22()));
+        }
+    }
+
+    private static float terrainExtent(float rowX, float rowY, float rowZ) {
+        // The compact vertex range extends 8 blocks past each side of the section.
+        // at_midBlock adds up to 2 blocks in player space. Allow one more for rounding.
+        return (Math.abs(rowX) + Math.abs(rowY) + Math.abs(rowZ)) * 16.0f + 3.0f;
     }
 
     private void uploadFrameUniforms() {
@@ -471,6 +525,7 @@ public final class RasterLightVolume implements AutoCloseable {
 
     @Override
     public void close() {
+        terrainBatch.close();
         if (active == this) active = null;
         if (metal != null) {
             metal.close();

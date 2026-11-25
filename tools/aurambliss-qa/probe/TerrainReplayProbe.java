@@ -15,14 +15,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class TerrainReplayProbe {
     @Unique private PassMetrics.Span auramTerrainGpu;
 
-    @Inject(method = {"terrainRegionOutside", "terrainSectionOutside"}, at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = "terrainSectionOutside", at = @At("HEAD"), cancellable = true, require = 0)
     private void qaTerrainRegion(float x, float y, float z, CallbackInfoReturnable<Boolean> callback) {
         if (TerrainReplayFixture.disableCull()) callback.setReturnValue(false);
     }
 
-    @Inject(method = "replayTerrain", at = @At(value = "FIELD", target =
-            "Ldev/auram/photon/compat/lpv/RasterLightVolume;terrainReplayOutside:Z",
-            opcode = 180), require = 0)
+    @Inject(method = "replayTerrain", at = @At(value = "INVOKE", target =
+            "Ldev/auram/photon/compat/lpv/TerrainReplayBatch;filter(Ldev/auram/photon/compat/lpv/RasterLightVolume;JJIJ)Lme/jellysquid/mods/sodium/client/gl/device/MultiDrawBatch;"),
+            require = 0)
     private static void qaTerrainAttempt(long counts, int type, long indices, int draws, long baseVertices,
             CallbackInfo callback) {
         TerrainReplayFixture.attempt(draws);

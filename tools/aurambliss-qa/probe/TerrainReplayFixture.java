@@ -8,6 +8,7 @@ import static org.lwjgl.opengl.GL41C.*;
 public final class TerrainReplayFixture {
     private static boolean enabled;
     private static boolean disable;
+    private static boolean unfilteredBinary;
     private static long frames, attempts, draws, submissions, submittedDraws;
 
     private TerrainReplayFixture() {}
@@ -15,9 +16,10 @@ public final class TerrainReplayFixture {
     public static void begin(String mode) {
         disable = switch (mode) {
             case "stock" -> true;
-            case "candidate" -> false;
+            case "candidate", "original" -> false;
             default -> throw new IllegalArgumentException("Unknown terrain cull mode " + mode);
         };
+        unfilteredBinary = mode.equals("original");
         enabled = true;
         frames = attempts = draws = submissions = submittedDraws = 0;
     }
@@ -39,6 +41,7 @@ public final class TerrainReplayFixture {
 
     public static void submission(int count) {
         if (enabled) {
+            if (unfilteredBinary) attempt(count);
             submissions++;
             submittedDraws += count;
         }

@@ -46,6 +46,66 @@ candidate. The standalone guard did not earn a shipping change. The
 section test adds shadow-casting terrain outside the voxel-light volume
 to measure the benefit and bookkeeping cost at the finer granularity.
 
+The section filter uses the exact Embeddium command ranges, with
+conservative bounds for the compact vertex format, block-center offset
+and camera fraction. It keeps the original order of surviving commands
+and submits the normal shadow draw before applying the filter to its
+occupancy replay. It uses the original replay if the section ranges do
+not match the native batch. The standalone region check was removed.
+
+In the minimal client, alternating the filter on and off rejected
+46 of 184 draws per frame in front of the chests, 57 of 160 west of
+the region edge and 50 of 153 east of it. All 18 occupancy readbacks
+matched their counterparts. Replay GPU medians were 0.105 to 0.088 ms
+at the front, 0.392 to 0.337 ms at the west edge and 0.393 to 0.355 ms
+at the east edge. Front-view frame median and p95 improved from
+37.06 / 43.67 to 35.06 / 41.40 ms. Region-edge frame intervals varied.
+
+### Full Auram comparison
+
+The full-pack test used the shipped companion for the original run
+and the exact rebuilt companion for the candidate run. Each client
+loaded the same world fixture and shader options and took three
+90-frame repeats per view. The shader sources were identical.
+
+| View | Original frame median / p95, ms | Candidate frame median / p95, ms | Original → candidate replay GPU median, ms |
+| --- | ---: | ---: | ---: |
+| 512-chest front | 13.58 / 18.08 | 15.66 / 19.32 | 0.109 → 0.084 |
+| Vanilla to DH | 16.03 / 19.42 | 15.85 / 19.33 | 0.044 → 0.052 |
+| Extended shadow terrain | 16.68 / 21.07 | 12.39 / 15.90 | 0.107 → 0.046 |
+| Embeddium region edge | 7.05 / 10.83 | 4.94 / 7.38 | 0.243 → 0.114 |
+
+The candidate culled 46 of 163 replay draws per frame with extended
+terrain and 33 of 136 at the region edge. The occupancy checksums
+matched in all six original/candidate readback pairs. The regular
+front-view median varied from 12.85 to 17.44 ms with the candidate,
+and the median GPU world time fell from 4.68 to 4.23 ms. The repeatable
+win is on the replay path when shadow terrain extends outside the light
+volume. Whole-frame results depend on the scene.
+
+The DH depth probe found over 273,000 visible opaque LOD pixels in both
+runs and matched all 921,600 active packed-depth pixels. The field probe
+found the same 208 active RF cells and route checksum in each render.
+It measured `(0.3, 0, 0)` wind on both CPU backends. The glass-view
+Vapor readback contained 5,853 cells and matched in both runs. Full
+captures cover open space, glass and solid shutters, the wall edge,
+colored voxel lighting and shadows, and the water reflection.
+
+Crystal chest rendering remains the largest sampled CPU path in the
+full front view. JFR found `IronChestRenderer` in 103 of 179 stock
+render-thread samples and 104 of 172 candidate samples.
+
+The full macOS runs used a hidden, unfocused window with master volume
+at zero, narrator off and accessibility onboarding disabled. The
+Windows source audit linked 821 graphics programs and 24 compute
+stages across 11 NVIDIA, AMD and Intel cases. The shipped AuramCore
+Vapor and Wind compute programs also compiled separately.
+
+The tested pack-local companion is
+`auramphoton-compat-0.1.0-dh333.jar` with SHA-256
+`cc8431aba77cc83ed95fdde1af05a6a99f105f590905c186a0f5fad97ebe95cb`.
+The full-pack run used the existing AuramCore 1.0.45 release.
+
 ## Vapor and RF fixture
 
 The field replay builds two Tinkers' smelteries and fills their real tanks
