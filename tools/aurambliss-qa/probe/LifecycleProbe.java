@@ -79,6 +79,7 @@ abstract class LifecycleProbe {
                     return;
                 }
                 case "field-readback" -> FieldFixture.readback(argument);
+                case "vapor-upload" -> FieldFixture.uploadMetrics(argument);
                 case "terrain-cull" -> TerrainReplayFixture.begin(argument);
                 case "terrain-readback" -> TerrainReplayFixture.readback(argument);
                 case "hide-hud" -> Minecraft.m_91087_().f_91066_.f_92062_ = true;

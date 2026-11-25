@@ -24,6 +24,8 @@ public final class FieldFixture {
     private static final BlockPos FAN_OUTLET = new BlockPos(38, 77, 40);
     private static ServerLevel routeLevel;
     private static List<LongConsumer> observers = List.of();
+    private static long uploadCount, uploadBytes, uploadMaxBytes, packNanos, uploadNanos;
+    private static long uploadStarted = System.nanoTime();
 
     private FieldFixture() {}
 
@@ -96,6 +98,22 @@ public final class FieldFixture {
         if (level == routeLevel) {
             for (var observer : observers) observer.accept(100_000_000L);
         }
+    }
+
+    public static void addVaporUpload(long bytes, long packTime, long uploadTime) {
+        uploadCount++;
+        uploadBytes += bytes;
+        uploadMaxBytes = Math.max(bytes, uploadMaxBytes);
+        packNanos += packTime;
+        uploadNanos += uploadTime;
+    }
+
+    public static void uploadMetrics(String label) {
+        long now = System.nanoTime();
+        System.out.printf("QA_EVT {\"event\":\"vapor_upload\",\"status\":\"pass\",\"context\":{\"label\":\"%s\",\"uploads\":%d,\"bytes\":%d,\"maxBytes\":%d,\"packNanos\":%d,\"uploadNanos\":%d,\"elapsedNanos\":%d}}%n",
+                label, uploadCount, uploadBytes, uploadMaxBytes, packNanos, uploadNanos, now - uploadStarted);
+        uploadStarted = now;
+        uploadCount = uploadBytes = uploadMaxBytes = packNanos = uploadNanos = 0;
     }
 
     public static void readback(String label) throws ReflectiveOperationException {

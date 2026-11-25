@@ -30,6 +30,22 @@ chest item rendering in 276. The GPU shadow median was 0.76 ms in that
 view. Measure occupancy replay separately to distinguish its cost from
 the original shadow draw and colored-light propagation.
 
+## Terrain replay bounds
+
+The first candidate checked each Embeddium region before replay, with
+padding for compact vertices and the center-of-block offset. It rejected
+zero submissions over the three recorded camera positions. The front
+camera submitted 3 batches and 72 draws per frame in both modes. The
+region-boundary cameras submitted 5 batches and 70 draws. Occupancy
+texture checksums matched at all three cameras.
+
+The front-view frame median was 25.39 ms with stock replay and 25.24 ms
+with the region guard. The three terrain replay GPU medians were
+0.092, 0.078, and 0.078 ms for stock and 0.110, 0.095, and 0.080 ms for the
+candidate. The standalone guard did not earn a shipping change. The
+section test adds shadow-casting terrain outside the voxel-light volume
+to measure the benefit and bookkeeping cost at the finer granularity.
+
 ## Vapor and RF fixture
 
 The field replay builds two Tinkers' smelteries and fills their real tanks

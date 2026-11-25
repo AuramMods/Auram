@@ -28,6 +28,13 @@ REPLAY_GEOMETRY = (
     "setblock 129 74 39 minecraft:jack_o_lantern",
     "setblock 128 74 39 minecraft:cyan_stained_glass",
 )
+REPLAY_OUTSIDE_TERRAIN = (
+    "fill 0 73 99 95 73 126 minecraft:stone",
+    "fill 0 74 99 95 97 100 minecraft:stone",
+    "fill 0 74 110 95 89 111 minecraft:stone",
+    "fill 0 74 122 95 92 123 minecraft:stone",
+    "execute if block 48 97 100 minecraft:stone",
+)
 SETUP = (
     "gamerule doDaylightCycle false",
     "gamerule doWeatherCycle false",
@@ -123,6 +130,10 @@ def generate(args):
         steps.append("refresh-chests")
         counts = {"loaded": (count, count, 0), "empty": (count, 0, 0), "opaque": (0, 0, count)}[kind]
         steps.extend(("wait 2", "verify-chests " + ",".join(map(str, counts))))
+        if args.extended_terrain:
+            terrain_path = output / "outside-terrain.mcfunction"
+            write_lines(terrain_path, REPLAY_OUTSIDE_TERRAIN)
+            steps.extend(("server tp @p 48 90 111 0 12", "wait 5", f"server-batch {terrain_path}"))
         views = REPLAY_VIEWS if args.terrain_replay else VIEWS if name == "mixed" else {"front": VIEWS["front"]}
         for view, camera in views.items():
             label = f"{tag}-{view}"
@@ -154,6 +165,7 @@ def generate(args):
         "cases": cases, "blockEntities": args.block_entities,
         "glass": args.glass, "lights": args.lights, "campfires": args.campfires,
         "runs": args.runs, "warmupSeconds": args.warmup, "terrainReplay": args.terrain_replay,
+        "extendedTerrain": args.extended_terrain,
     }
     if args.case != "entities":
         fixture["entities"] = args.entities
@@ -183,5 +195,6 @@ if __name__ == "__main__":
     parser.add_argument("--campfires", type=bounded(0, 16), default=4)
     parser.add_argument("--runs", type=bounded(1, 20), default=3)
     parser.add_argument("--terrain-replay", action="store_true", help="Compare replay variants at a render-region boundary")
+    parser.add_argument("--extended-terrain", action="store_true", help="Add shadow-casting terrain outside the light volume")
     parser.add_argument("--warmup", type=float, default=6)
     generate(parser.parse_args())

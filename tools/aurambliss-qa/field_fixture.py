@@ -2,25 +2,41 @@
 
 import argparse
 from pathlib import Path
-from shutil import copytree
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from base_fixture import SETUP, bounded, write_lines
 
 VAPOR_PASSES = ("composite2.fsh", "fogBehindTranslucent_pass.fsh", "deferred.fsh")
+DIAGNOSTICS = {
+    "AuramBliss-VaporOff": ("VOLUMETRIC_VAPOR", VAPOR_PASSES),
+    "AuramBliss-AtlasVaporOff": ("VOLUMETRIC_VAPOR", ("deferred.fsh",)),
+    "AuramBliss-RfRenderOff": ("RF_FLOW_STREAKS", ("composite6.fsh", "composite11.fsh")),
+}
 
 
-def diagnostic_variants(shader, output):
-    for name, passes in (("AuramBliss-VaporOff", VAPOR_PASSES), ("AuramBliss-AtlasVaporOff", ("deferred.fsh",))):
-        target = output / name
-        copytree(shader, target, dirs_exist_ok=True)
+def diagnostic_variants(shader, output, variants):
+    output.mkdir(parents=True, exist_ok=True)
+    for name in variants:
+        if name not in DIAGNOSTICS:
+            continue
+        option, passes = DIAGNOSTICS[name]
+        edits = {}
         for program in passes:
-            shader_file = target / "shaders" / "dimensions" / program
+            relative = Path("shaders/dimensions") / program
+            shader_file = shader / relative
             source = shader_file.read_bytes()
             include = b'#include "/lib/settings.glsl"'
             if source.count(include) != 1:
                 raise ValueError(f"Expected one settings include in {shader_file}")
             newline = b"\r\n" if b"\r\n" in source else b"\n"
-            shader_file.write_bytes(source.replace(include, include + newline + b"#undef VOLUMETRIC_VAPOR"))
+            edits[relative] = source.replace(include, include + newline + f"#undef {option}".encode())
+        with ZipFile(output / (name + ".zip"), "w", ZIP_DEFLATED) as archive:
+            for file in sorted(path for path in shader.rglob("*") if path.is_file()):
+                relative = file.relative_to(shader)
+                if relative in edits:
+                    archive.writestr(relative.as_posix(), edits[relative])
+                else:
+                    archive.write(file, relative.as_posix())
 
 
 def smeltery(x, z, width):
@@ -73,12 +89,20 @@ def generate(args):
                 for shader in args.shaders if attempt % 2 else reversed(args.shaders):
                     tag = f"{density}-{view}-{Path(shader).stem}"
                     if shader != active_shader:
-                        steps.extend((f"shader {shader}", f"wait {args.warmup}"))
+                        if (output / (shader + '.zip')).is_file():
+                            steps.append(f"shader-variant {output / (shader + '.zip')}")
+                        else:
+                            steps.append(f"shader {shader}")
+                        steps.append(f"wait {args.warmup}")
                         active_shader = shader
                     steps.extend(("snapshot lod=positive light=positive", f"field-readback {tag}.{attempt}"))
                     if attempt == 1:
                         steps.append(f"capture {tag}")
+                    if args.upload_timing:
+                        steps.append("vapor-upload warmup")
                     steps.extend((f"frames {tag}.{attempt}", f"profile {tag}.{attempt}.gpu"))
+                    if args.upload_timing:
+                        steps.append(f"vapor-upload {tag}.{attempt}")
     write_lines(output / "lifecycle.txt", steps)
 
 
@@ -91,8 +115,9 @@ if __name__ == "__main__":
     parser.add_argument("--runs", type=bounded(1, 20), default=3)
     parser.add_argument("--warmup", type=float, default=8)
     parser.add_argument("--settle", type=float, default=20, help="Wait for the plume to fill its active volume")
-    parser.add_argument("--diagnostics", type=Path, help="Copy this shaderpack into two Vapor diagnostic variants")
+    parser.add_argument("--diagnostics", type=Path, help="Source shaderpack for the named diagnostic variants")
+    parser.add_argument("--upload-timing", action="store_true", help="Collect CPU Vapor packing and upload times")
     options = parser.parse_args()
     if options.diagnostics:
-        diagnostic_variants(options.diagnostics, options.output)
+        diagnostic_variants(options.diagnostics, options.output, options.shaders)
     generate(options)

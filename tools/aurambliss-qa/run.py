@@ -330,7 +330,15 @@ def observe(args, command, work, game):
                         elif time.monotonic() >= next_step_at:
                             command_count = trace.count("\nQA_COMMAND ")
                             update = game / "bliss-lifecycle-command.pending"
-                            update.write_text(steps[step_index] + "\n")
+                            if action == "shader-variant":
+                                variant = game / "shaderpacks/AuramBliss.zip"
+                                temporary = game / "shaderpacks/AuramBliss.zip.pending"
+                                shutil.copy2(Path(label), temporary)
+                                temporary.replace(variant)
+                                if args.options:
+                                    shutil.copy2(args.options, variant.with_suffix(".zip.txt"))
+                                step = "shader AuramBliss.zip"
+                            update.write_text(step + "\n")
                             update.replace(game / "bliss-lifecycle-command")
                             step_started = True
                         time.sleep(0.5)

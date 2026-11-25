@@ -119,10 +119,11 @@ python3 tools/aurambliss-qa/field_fixture.py "$work/field" \
 ```
 
 Use the dense-base runner command with the generated lifecycle. Add
-the installed Tinkers' Construct and Mantle JARs via `--probe`. Pass
-both generated shader directories with `--additional-shader`, and
-use `--share-shader-options` to apply the same settings. Allow enough
-time for the repeated shader reloads with `--timeout`.
+the installed Tinkers' Construct and Mantle JARs via `--probe`. The
+runner copies each diagnostic archive into the disposable instance
+as `AuramBliss.zip` before reloading it. This keeps the same options
+and the compatibility renderer active. Allow enough time for the
+repeated shader reloads with `--timeout`.
 
 The diagnostic variants disable Vapor in the camera and lookup draws or
 in the lookup draw alone. The fixture samples the actual Vapor texture

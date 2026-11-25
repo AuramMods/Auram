@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class TerrainReplayProbe {
     @Unique private PassMetrics.Span auramTerrainGpu;
 
-    @Inject(method = "terrainRegionOutside", at = @At("HEAD"), cancellable = true, require = 0)
+    @Inject(method = {"terrainRegionOutside", "terrainSectionOutside"}, at = @At("HEAD"), cancellable = true, require = 0)
     private void qaTerrainRegion(float x, float y, float z, CallbackInfoReturnable<Boolean> callback) {
         if (TerrainReplayFixture.disableCull()) callback.setReturnValue(false);
     }
