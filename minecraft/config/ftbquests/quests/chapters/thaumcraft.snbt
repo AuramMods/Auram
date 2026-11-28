@@ -1,0 +1,1667 @@
+{
+  id: "7A4A000000000000"
+  filename: "thaumcraft"
+  title: "Thaumcraft"
+  icon: "thaumaturge:thaumonomicon"
+  order_index: -100
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  quests: [
+    {
+      id: "7A4A000000000100"
+      title: "The Beginning of Thaumcraft"
+      description: ["Coloured crystals grow on stone underground. Find a cluster and keep one of its crystals. If you want the Journal to guide you, mark this introduction now. Finding a crystal also records your start."]
+      icon: "thaumaturge:thaumonomicon"
+      x: 0d
+      y: -12d
+      size: 1.35d
+      shape: "hexagon"
+      tasks: [
+        {
+          id: "7A4A000000000101"
+          type: "checkmark"
+          title: "Begin your field journal"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000110"
+          auto: "disabled"
+          type: "item"
+          item: "minecraft:paper"
+          count: 4
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000200"
+      title: "A Glint in the Stone"
+      description: ["Break a natural crystal cluster or pick up one of its crystals. Watch for the message about your discovery. A sample from another player works too."]
+      icon: "thaumaturge:essentia_crystal"
+      x: 0d
+      y: -9.5d
+      dependencies: ["7A4A000000000100"]
+      tasks: [
+        {
+          id: "7A4A000000000201"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:gotcrystals"
+          discovered: 1b
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000210"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 12
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000300"
+      title: "Strange Dreams"
+      description: ["Sleep after finding a crystal. The dream journal describes Salis Mundus. If dreams are granted immediately on your server, read the journal you already received."]
+      icon: "minecraft:book"
+      x: 0d
+      y: -7d
+      dependencies: ["7A4A000000000200"]
+      tasks: [
+        {
+          id: "7A4A000000000301"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:gotdream"
+          discovered: 1b
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000310"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 18
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000400"
+      title: "The Thaumonomicon"
+      description: ["Make Salis Mundus using the recipe in Strange Dreams. Dust a placed bookshelf with it, then take the Thaumonomicon that appears. Keep it nearby for research recipes."]
+      icon: "thaumaturge:thaumonomicon"
+      x: 0d
+      y: -4.5d
+      dependencies: ["7A4A000000000300"]
+      tasks: [
+        {
+          id: "7A4A000000000401"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:gotthaumonomicon"
+          discovered: 1b
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000410"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 25
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000500"
+      title: "First Instruments"
+      description: ["Dust a wooden table with Salis Mundus to make an Arcane Workbench. Make a Thaumometer and scan something new to earn Basics Observation. Finish First Steps in the Thaumonomicon."]
+      icon: "thaumaturge:thaumometer"
+      x: 0d
+      y: -2d
+      dependencies: ["7A4A000000000400"]
+      size: 1.35d
+      shape: "hexagon"
+      tasks: [
+        {
+          id: "7A4A000000000501"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:first_steps"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000510"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 35
+        },
+        {
+          id: "7A4A000000000511"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:salis_mundus"
+          count: 2
+        },
+        {
+          id: "7A4A000000000512"
+          auto: "disabled"
+          type: "random"
+          table_id: 8811855620903854081L
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000600"
+      title: "A Working Theory"
+      description: ["Set Scribing Tools on a table and follow Research and Research Expertise. Build up inspiration through research cards, then finish a study to bank Theory. Refill the tools when their ink runs low."]
+      icon: "thaumaturge:scribing_tools"
+      x: -4d
+      y: -5d
+      dependencies: ["7A4A000000000500"]
+      tasks: [
+        {
+          id: "7A4A000000000601"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:research_expertise"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000610"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 35
+        },
+        {
+          id: "7A4A000000000611"
+          auto: "disabled"
+          type: "item"
+          item: "minecraft:paper"
+          count: 12
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000700"
+      title: "A Library of Methods"
+      description: ["Complete Research Mastery and Research Duplication. The Basics tab also covers the Deconstructor for breaking items down into research aspects."]
+      icon: "minecraft:paper"
+      x: -7d
+      y: -5d
+      dependencies: ["7A4A000000000600"]
+      tasks: [
+        {
+          id: "7A4A000000000701"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:research_duplication"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000710"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 60
+        },
+        {
+          id: "7A4A000000000711"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 1
+        },
+        {
+          id: "7A4A000000000712"
+          auto: "disabled"
+          type: "item"
+          item: "minecraft:paper"
+          count: 16
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000800"
+      title: "Read the Aura"
+      description: ["Scan a node in the wild and read Aura Nodes in Basics. Record what a node holds before planning a wand supply or moving the node."]
+      icon: "thaumaturge:thaumometer"
+      x: 4d
+      y: -5d
+      dependencies: ["7A4A000000000500"]
+      tasks: [
+        {
+          id: "7A4A000000000801"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:nodes"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000810"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 24
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000900"
+      title: "Fire Beneath the Crucible"
+      description: ["Dust a cauldron with Salis Mundus. Heat the water, dissolve the ingredients in the Alchemy entry, and use a catalyst. Follow through to Alchemy in the Thaumonomicon."]
+      icon: "thaumaturge:nitor_yellow"
+      x: 0d
+      y: 1d
+      dependencies: ["7A4A000000000500"]
+      size: 1.35d
+      shape: "hexagon"
+      tasks: [
+        {
+          id: "7A4A000000000901"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:base_alchemy"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000910"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 40
+        },
+        {
+          id: "7A4A000000000911"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:salis_mundus"
+          count: 2
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000A00"
+      title: "Hedge Alchemy"
+      description: ["Work through Hedge Alchemy. Try tallow first, then open the entries for bath salts, the everfull urn or the potion sprayer. Keep excess essentia low when you empty the crucible."]
+      icon: "thaumaturge:tallow"
+      x: -8d
+      y: 0d
+      dependencies: ["7A4A000000000900"]
+      tasks: [
+        {
+          id: "7A4A000000000A01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:hedge_alchemy"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000A10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 42
+        },
+        {
+          id: "7A4A000000000A11"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:candle_white"
+          count: 4
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000B00"
+      title: "A Boundary for Taint"
+      description: ["Research the Ethereal Bloom after Hedge Alchemy and Magical Plants. The same corner of the Thaumonomicon covers bath salts, sanity soap and the Arcane Spa."]
+      icon: "thaumaturge:ethereal_bloom"
+      x: -11d
+      y: -1.5d
+      dependencies: ["7A4A000000000A00"]
+      tasks: [
+        {
+          id: "7A4A000000000B01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:ethereal_bloom"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000B10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 42
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000C00"
+      title: "Brass and Thaumium"
+      description: ["Follow Metallurgy across all three stages. Alchemical brass makes mechanisms practical. Thaumium opens better tools, smelters, wand caps and armour."]
+      icon: "thaumaturge:ingot_thaumium"
+      x: -4d
+      y: 1d
+      dependencies: ["7A4A000000000900"]
+      tasks: [
+        {
+          id: "7A4A000000000C01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:metallurgy"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000C10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 48
+        },
+        {
+          id: "7A4A000000000C11"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:ingot_brass"
+          count: 4
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000D00"
+      title: "Essentia by the Jar"
+      description: ["Research an Alchemical Smeltery, stack an alembic on it and decant the essentia you make into a warded jar. Finish Warded Jars. Use labels to keep your reserves legible."]
+      icon: "thaumaturge:jar_normal"
+      x: -4d
+      y: 4d
+      dependencies: ["7A4A000000000C00"]
+      tasks: [
+        {
+          id: "7A4A000000000D01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:warded_jars"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000D10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 50
+        },
+        {
+          id: "7A4A000000000D11"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:jar_normal"
+          count: 2
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000E00"
+      title: "Pressure in the Tubes"
+      description: ["Build a short tube run and test which jar pulls essentia. Research the Centrifuge to split compound essentia and consult the crystallizer or mirror entries for alternate ways to move it."]
+      icon: "thaumaturge:centrifuge"
+      x: -7d
+      y: 4d
+      dependencies: ["7A4A000000000D00"]
+      tasks: [
+        {
+          id: "7A4A000000000E01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:centrifuge"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000E10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 52
+        }
+      ]
+    },
+    {
+      id: "7A4A000000000F00"
+      title: "The Patient Crucible"
+      description: ["Research the Thaumatorium after thaumium smelting and centrifuging. Assemble the multiblock and plan how its tubes, catalyst input and recipe selection will share a supply."]
+      icon: "thaumaturge:thaumatorium"
+      x: -10d
+      y: 4d
+      dependencies: ["7A4A000000000E00"]
+      tasks: [
+        {
+          id: "7A4A000000000F01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:thaumatorium"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000000F10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 68
+        },
+        {
+          id: "7A4A000000000F11"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 1
+        },
+        {
+          id: "7A4A000000000F12"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:jar_normal"
+          count: 4
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001000"
+      title: "A Furnace Without Fuel"
+      description: ["Complete Advanced Alchemical Furnace after the void smelter. Build from the dust-trigger diagram and use an essentia supply the workshop can sustain."]
+      icon: "thaumaturge:advanced_alchemical_furnace"
+      x: -13d
+      y: 4d
+      dependencies: ["7A4A000000000F00"]
+      shape: "diamond"
+      tasks: [
+        {
+          id: "7A4A000000001001"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:advanced_alchemical_furnace"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001010"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 110
+        },
+        {
+          id: "7A4A000000001011"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 2
+        },
+        {
+          id: "7A4A000000001012"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:ingot_thaumium"
+          count: 16
+        },
+        {
+          id: "7A4A000000001013"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:jar_normal"
+          count: 8
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001100"
+      title: "Goggles and Gears"
+      description: ["Complete Artifice after the Alchemy entry, brass stage and a scan of Machina and Sensus. Goggles of Revealing let you read jars and instruments at a glance."]
+      icon: "thaumaturge:goggles_revealing"
+      x: -4d
+      y: -2d
+      dependencies: ["7A4A000000000C00"]
+      tasks: [
+        {
+          id: "7A4A000000001101"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:base_artifice"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001110"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 48
+        },
+        {
+          id: "7A4A000000001111"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:ingot_brass"
+          count: 3
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001200"
+      title: "Measure the Workshop"
+      description: ["Build toward the Dioptra and read its aura display. The Artifice branch also contains lamps, relays, ears, the Vis Generator, and automated arcane crafting."]
+      icon: "thaumaturge:dioptra"
+      x: -7d
+      y: -2d
+      dependencies: ["7A4A000000001100"]
+      tasks: [
+        {
+          id: "7A4A000000001201"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:dioptra"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001210"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 48
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001300"
+      title: "The Infernal Furnace"
+      description: ["Visit the Nether and scan for Ignis, then research the Infernal Furnace. Check the multiblock diagram and leave the intake and output clear. Bellows can feed the fire."]
+      icon: "thaumaturge:infernal_furnace"
+      x: -10d
+      y: -4d
+      dependencies: ["7A4A000000001100"]
+      tasks: [
+        {
+          id: "7A4A000000001301"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:infernal_furnace"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001310"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 55
+        },
+        {
+          id: "7A4A000000001311"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:stone_arcane"
+          count: 12
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001400"
+      title: "Across the Glass"
+      description: ["Research mirrors by studying teleportation after lamps and infusion. Link a pair to test the item route. Continue to the Essentia Mirror, hand mirror or shield if your base needs them."]
+      icon: "thaumaturge:mirror"
+      x: -10d
+      y: 1d
+      dependencies: ["7A4A000000001200"]
+      tasks: [
+        {
+          id: "7A4A000000001401"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:mirror"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001410"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 60
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001500"
+      title: "A Bore of Your Own"
+      description: ["Complete Arcane Bore once you know turrets, Breaking and Infusion. Set aside a lens and plan the tunnel before running the bore. Artifice also has turrets, levitators and wards."]
+      icon: "thaumaturge:arcane_bore"
+      x: -13d
+      y: -1.5d
+      dependencies: ["7A4A000000001200"]
+      tasks: [
+        {
+          id: "7A4A000000001501"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:arcane_bore"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001510"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 80
+        },
+        {
+          id: "7A4A000000001511"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 1
+        },
+        {
+          id: "7A4A000000001512"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:ingot_thaumium"
+          count: 8
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001600"
+      title: "Raise the Matrix"
+      description: ["Study Auram and Praecantatio, then follow Infusion. Prepare Aer in a phial and advance the research until you can craft a Runic Matrix. Use the book diagram to place the central and outer pedestals."]
+      icon: "thaumaturge:infusion_matrix"
+      x: 0d
+      y: 4d
+      dependencies: ["7A4A000000000900"]
+      size: 1.35d
+      shape: "hexagon"
+      tasks: [
+        {
+          id: "7A4A000000001601"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:infusion"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001610"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 60
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001700"
+      title: "Hold the Pattern"
+      description: ["Start an infusion with your wand. Put the primary item on the centre pedestal, balance the ingredients on the outer pedestals and leave enough essentia within reach. The matrix must finish and produce the result."]
+      icon: "thaumaturge:pedestal_arcane"
+      x: 0d
+      y: 7d
+      dependencies: ["7A4A000000001600"]
+      tasks: [
+        {
+          id: "7A4A000000001701"
+          type: "auram:thaumcraft_research"
+          first_infusion: 1b
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001710"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 70
+        },
+        {
+          id: "7A4A000000001711"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 1
+        },
+        {
+          id: "7A4A000000001712"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:jar_normal"
+          count: 3
+        },
+        {
+          id: "7A4A000000001713"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:candle_white"
+          count: 6
+        },
+        {
+          id: "7A4A000000001714"
+          auto: "disabled"
+          type: "random"
+          table_id: 8811855620903854082L
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001800"
+      title: "The Weight of Symmetry"
+      description: ["Research Infusion Stabilization after learning about instability. Use balanced stabilizers and watch for dropped items or instability effects. Keep an equal number of objects on opposite sides."]
+      icon: "thaumaturge:stabilizer"
+      x: -3d
+      y: 7d
+      dependencies: ["7A4A000000001600"]
+      tasks: [
+        {
+          id: "7A4A000000001801"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:infusion_stable"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001810"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 52
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001900"
+      title: "Tuning the Matrix"
+      description: ["Research Infusion Boosters and choose your trade-off between speed and essentia. Explore Ancient and Eldritch pedestals in the same branch after scanning their stone."]
+      icon: "thaumaturge:matrix_cost"
+      x: -3d
+      y: 10d
+      dependencies: ["7A4A000000001600"]
+      tasks: [
+        {
+          id: "7A4A000000001901"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:infusion_boost"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001910"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 55
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001A00"
+      title: "Gear That Carries Its Weight"
+      description: ["Research Boots of the Traveller through movement observations and a Recharge Pedestal. This branch leads to fortress armour, elemental tools and the Thaumostatic Harness."]
+      icon: "thaumaturge:traveller_boots"
+      x: 3d
+      y: 7d
+      dependencies: ["7A4A000000001600"]
+      tasks: [
+        {
+          id: "7A4A000000001A01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:boots_traveller"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001A10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 52
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001B00"
+      title: "Runes Under the Skin"
+      description: ["Research Infusion Enchantment and Runic Shielding after elemental tools. Return to the Cloud Ring branch for charms. Use the book to check which accessory or armour piece accepts a runic upgrade."]
+      icon: "thaumaturge:curiosity_band"
+      x: 3d
+      y: 10d
+      dependencies: ["7A4A000000001A00"]
+      shape: "diamond"
+      tasks: [
+        {
+          id: "7A4A000000001B01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:runic_shielding"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001B10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 82
+        },
+        {
+          id: "7A4A000000001B11"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 1
+        },
+        {
+          id: "7A4A000000001B12"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:pedestal_arcane"
+          count: 4
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001C00"
+      title: "Primal Husbandry"
+      description: ["Scan a natural crystal and finish Crystal Farming after discovering ore and infusion. It supplies the crystals that advanced rods, amulets and batteries rely on."]
+      icon: "thaumaturge:essentia_crystal"
+      x: 5d
+      y: 6d
+      dependencies: ["7A4A000000001600"]
+      tasks: [
+        {
+          id: "7A4A000000001C01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:crystal_farmer"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001C10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 48
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001D00"
+      title: "Ink, Fire and Vis"
+      description: ["Record the Deep Down and Up High observations, then unlock Auromancy. Make a wand, grow a focus and follow Basic Auromancy. Try linking Root, Touch and Fire in the Focal Manipulator."]
+      icon: "thaumaturge:focal_manipulator"
+      x: 4d
+      y: 1d
+      dependencies: ["7A4A000000000900"]
+      size: 1.35d
+      shape: "hexagon"
+      tasks: [
+        {
+          id: "7A4A000000001D01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:base_auromancy"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001D10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 52
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001E00"
+      title: "Better Conduits"
+      description: ["Research greatwood rods and gold caps for your everyday wand. Follow the same branch into elemental rods and silverwood, then compare the charge budgets of a wand, sceptre and staff in the book."]
+      icon: "thaumaturge:wand_cap_gold"
+      x: 7d
+      y: 1d
+      dependencies: ["7A4A000000001D00"]
+      tasks: [
+        {
+          id: "7A4A000000001E01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:rod_greatwood"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001E10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 42
+        }
+      ]
+    },
+    {
+      id: "7A4A000000001F00"
+      title: "A Spell With Somewhere to Go"
+      description: ["Study Focus Projectile after scanning motion and observing projectiles. Try a projectile form and an effect of your choice. The focus tree also covers beams, clouds, harvesting, healing and wards."]
+      icon: "thaumaturge:focus_1"
+      x: 8d
+      y: 4d
+      dependencies: ["7A4A000000001D00"]
+      tasks: [
+        {
+          id: "7A4A000000001F01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:focus_projectile"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000001F10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 50
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002000"
+      title: "Room for Another Pattern"
+      description: ["Research Advanced Foci after infusion and experiment with a larger pattern. Watch the complexity and vis bill as you split, echo or amplify an effect."]
+      icon: "thaumaturge:focus_2"
+      x: 9d
+      y: 7d
+      dependencies: ["7A4A000000001F00"]
+      tasks: [
+        {
+          id: "7A4A000000002001"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:focus_advanced"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002010"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 60
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002100"
+      title: "The Greater Focus"
+      description: ["Study a Primordial Pearl, then research Greater Foci and the primal branch. An advanced spell should solve a particular job before it spends a particularly large charge."]
+      icon: "thaumaturge:focus_3"
+      x: 10d
+      y: 10d
+      dependencies: ["7A4A000000002000", "7A4A000000003000"]
+      shape: "diamond"
+      tasks: [
+        {
+          id: "7A4A000000002101"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:focus_primal"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002110"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 112
+        },
+        {
+          id: "7A4A000000002111"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 2
+        },
+        {
+          id: "7A4A000000002112"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:focus_3"
+          count: 1
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002200"
+      title: "An Idle Wand Charges"
+      description: ["Research the Recharge Pedestal so a wand can draw from the surrounding aura between casts. Continue to the Workbench Charger or Vis Amulet as the workshop grows."]
+      icon: "thaumaturge:recharge_pedestal"
+      x: 6d
+      y: -2d
+      dependencies: ["7A4A000000001D00"]
+      tasks: [
+        {
+          id: "7A4A000000002201"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:recharge_pedestal"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002210"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 42
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002300"
+      title: "An Answer from the Node"
+      description: ["Follow node tapping, preservation and stabilization, then complete the Node Transducer. Check Node Jars before moving a node. Use Vis Relays once a stabilized, energized node can supply them."]
+      icon: "thaumaturge:node_transducer"
+      x: 9d
+      y: -2d
+      dependencies: ["7A4A000000002200"]
+      tasks: [
+        {
+          id: "7A4A000000002301"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:node_transducer"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002310"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 72
+        },
+        {
+          id: "7A4A000000002311"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 1
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002400"
+      title: "The Cost of Waste"
+      description: ["Study a polluted chunk or flux rift. Complete Flux Cleanup after learning Vis Batteries and use the Flux Condenser research to plan where the waste will go."]
+      icon: "thaumaturge:condenser"
+      x: 12d
+      y: 0d
+      dependencies: ["7A4A000000002200"]
+      tasks: [
+        {
+          id: "7A4A000000002401"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:flux_cleanup"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002410"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 50
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002500"
+      title: "Close What You Opened"
+      description: ["Scan a flux rift and finish Closing Flux Rifts. Read how stability affects what the Causality Collapser releases before throwing one near a rift."]
+      icon: "thaumaturge:causality_collapser"
+      x: 13d
+      y: 3d
+      dependencies: ["7A4A000000002400"]
+      tasks: [
+        {
+          id: "7A4A000000002501"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:rift_closer"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002510"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 75
+        },
+        {
+          id: "7A4A000000002511"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 1
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002600"
+      title: "Give Clay a Mind"
+      description: ["Unlock Golemancy after Artifice, Auromancy and Infusion. Examine an Iron Golem, then finish Clockwork Minds and use the guide to build the press."]
+      icon: "thaumaturge:golem_builder"
+      x: -6d
+      y: 8d
+      dependencies: ["7A4A000000001600"]
+      size: 1.35d
+      shape: "hexagon"
+      tasks: [
+        {
+          id: "7A4A000000002601"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:mind_clockwork"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002610"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 58
+        },
+        {
+          id: "7A4A000000002611"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:ingot_brass"
+          count: 4
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002700"
+      title: "A Job Worth Doing"
+      description: ["Study Control Seals. Use a Golemancer’s Bell to check assignments and match each seal to a golem with the right traits. A Collect seal and a Store seal make a useful first route."]
+      icon: "thaumaturge:golem_bell"
+      x: -8.5d
+      y: 9.5d
+      dependencies: ["7A4A000000002600"]
+      tasks: [
+        {
+          id: "7A4A000000002701"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:seal_store"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002710"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 48
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002800"
+      title: "A Mind With Initiative"
+      description: ["Finish Biothaumic Minds after scanning a brain and learning infusion. The material studies and modules show when a heavier chassis, a climber, or a flyer earns its cost."]
+      icon: "thaumaturge:mind_biothaumic"
+      x: -6d
+      y: 11d
+      dependencies: ["7A4A000000002600"]
+      tasks: [
+        {
+          id: "7A4A000000002801"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:mind_biothaumic"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002810"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 62
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002900"
+      title: "A Workshop That Runs Itself"
+      description: ["Complete Golem Logistics. Test that a Provide job can satisfy a real request and put some stock back. Guard, Break, Use, Harvest and other seals let you build more specialized crews."]
+      icon: "thaumaturge:golem_bell"
+      x: -9.5d
+      y: 13d
+      dependencies: ["7A4A000000002700", "7A4A000000002800"]
+      shape: "diamond"
+      tasks: [
+        {
+          id: "7A4A000000002901"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:golem_logistics"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002910"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 98
+        },
+        {
+          id: "7A4A000000002911"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 2
+        },
+        {
+          id: "7A4A000000002912"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:ingot_thaumium"
+          count: 12
+        },
+        {
+          id: "7A4A000000002913"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:ingot_brass"
+          count: 12
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002A00"
+      title: "What the Crimson Cult Knows"
+      description: ["Find the cult around an eldritch obelisk. Scan a cultist with the Thaumometer and obtain the Crimson Rites. Read the entry carefully before working with warp."]
+      icon: "thaumaturge:curio_rites"
+      x: 1d
+      y: 12.5d
+      dependencies: ["7A4A000000001D00"]
+      tasks: [
+        {
+          id: "7A4A000000002A01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:crimson_rites"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002A10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 55
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002B00"
+      title: "A Mind Under Pressure"
+      description: ["Study Warp after first experiencing it. The Hedge Alchemy branch leads to sanity soap and a purifying bath. Read which kind of Warp each remedy can address."]
+      icon: "thaumaturge:bath_salts"
+      x: -1d
+      y: 14.5d
+      dependencies: ["7A4A000000002A00"]
+      tasks: [
+        {
+          id: "7A4A000000002B01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:warp"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002B10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 36
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002C00"
+      title: "Metal From the Void"
+      description: ["Examine a Void Seed, study Eldritch Observation, and unlock Eldritch research. Finish its introductory metallurgy to learn the void ingot recipe."]
+      icon: "thaumaturge:ingot_void"
+      x: 2.5d
+      y: 15d
+      dependencies: ["7A4A000000002A00", "7A4A000000000C00"]
+      size: 1.35d
+      shape: "hexagon"
+      tasks: [
+        {
+          id: "7A4A000000002C01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:base_eldritch"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002C10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 72
+        },
+        {
+          id: "7A4A000000002C11"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 1
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002D00"
+      title: "Working With the Rift"
+      description: ["Research the Void Siphon. Its place is at a rift. Leave room to service it and look up void gear, the Primal Crusher and the advanced alchemical furnace."]
+      icon: "thaumaturge:void_siphon"
+      x: 0d
+      y: 17.5d
+      dependencies: ["7A4A000000002C00"]
+      tasks: [
+        {
+          id: "7A4A000000002D01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:void_siphon"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002D10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 62
+        },
+        {
+          id: "7A4A000000002D11"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:ingot_void"
+          count: 3
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002E00"
+      title: "Four Eyes in the Keystone"
+      description: ["Complete The Oculus. Seat four Eldritch Eyes on an intact altar and channel vis with a wand. Guardians stir as you fill the sockets. Bring enough charge to finish the opening."]
+      icon: "thaumaturge:eldritch_eye"
+      x: 4.5d
+      y: 17.5d
+      dependencies: ["7A4A000000002C00"]
+      tasks: [
+        {
+          id: "7A4A000000002E01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:oculus"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002E10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 76
+        }
+      ]
+    },
+    {
+      id: "7A4A000000002F00"
+      title: "Beyond the Obelisk"
+      description: ["Step through the open Eye. Your Thaumonomicon records the Outer Lands on entry. Scan the crystal or glowing crust there to discover Outer Revelations."]
+      icon: "thaumaturge:stone_eldritch_tile"
+      x: 6.5d
+      y: 20d
+      dependencies: ["7A4A000000002E00"]
+      tasks: [
+        {
+          id: "7A4A000000002F01"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:outer_revelations"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000002F10"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 80
+        },
+        {
+          id: "7A4A000000002F11"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 1
+        }
+      ]
+    },
+    {
+      id: "7A4A000000003000"
+      title: "A Pearl From Beyond"
+      description: ["Follow the labyrinth’s trial and use its tablet at the lock. Help defeat the guardian and claim the protected reliquary if you qualify. Scan a Primordial Pearl to finish the study. A pearl found elsewhere also qualifies for this research."]
+      icon: "thaumaturge:primordial_pearl"
+      x: 9d
+      y: 21.5d
+      dependencies: ["7A4A000000002F00"]
+      shape: "diamond"
+      tasks: [
+        {
+          id: "7A4A000000003001"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:primordial_pearl"
+          discovered: 1b
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000003010"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 124
+        },
+        {
+          id: "7A4A000000003011"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 2
+        },
+        {
+          id: "7A4A000000003012"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:ingot_void"
+          count: 8
+        }
+      ]
+    },
+    {
+      id: "7A4A000000003100"
+      title: "Hold All Six Primals"
+      description: ["Study the Staff Core of the Primal once the elemental rods, staves and Eldritch metallurgy are known. Infuse a silverwood rod with the six elemental rods and primal charms, then assemble a staff on the new core."]
+      icon: "thaumaturge:staff_rod_primal"
+      x: 12d
+      y: 14d
+      dependencies: ["7A4A000000002C00", "7A4A000000001E00"]
+      shape: "diamond"
+      tasks: [
+        {
+          id: "7A4A000000003101"
+          type: "item"
+          item: "thaumaturge:staff_rod_primal"
+          consume_items: 0b
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000003110"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 132
+        },
+        {
+          id: "7A4A000000003111"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 2
+        },
+        {
+          id: "7A4A000000003112"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:ingot_void"
+          count: 12
+        },
+        {
+          id: "7A4A000000003113"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:pedestal_arcane"
+          count: 4
+        }
+      ]
+    },
+    {
+      id: "7A4A000000003200"
+      title: "Magister of the Arcane"
+      description: ["Finish the workshops in alchemy, infusion and golemancy and return from the Outer Lands with a studied Pearl. Claim the supplies and take your workshop in whichever direction its next experiment needs."]
+      icon: "thaumaturge:primordial_pearl"
+      x: -0.5d
+      y: 21d
+      dependencies: ["7A4A000000001000", "7A4A000000001B00", "7A4A000000002900", "7A4A000000003000", "7A4A000000001700"]
+      size: 1.65d
+      shape: "hexagon"
+      hide_dependency_lines: 1b
+      progression_mode: "linear"
+      tasks: [
+        {
+          id: "7A4A000000003201"
+          type: "auram:thaumcraft_research"
+          first_infusion: 1b
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000003210"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 160
+        },
+        {
+          id: "7A4A000000003211"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 3
+        },
+        {
+          id: "7A4A000000003212"
+          auto: "disabled"
+          type: "auram:adapt_power"
+          amount: 1
+        },
+        {
+          id: "7A4A000000003213"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:primordial_pearl"
+          count: 1
+        },
+        {
+          id: "7A4A000000003214"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:ingot_void"
+          count: 12
+        },
+        {
+          id: "7A4A000000003215"
+          auto: "disabled"
+          type: "random"
+          table_id: 8811855620903854083L
+        }
+      ]
+    },
+    {
+      id: "7A4A000000003300"
+      title: "Essentia on the Network"
+      description: ["With Applied Energistics 2, open the Thaumic Energistics research. Carry stored essentia into a terminal and check what the network reports. This optional branch covers storage, transport, wireless access, vis and infusion automation."]
+      icon: "thaumaturge:essentia_terminal"
+      x: -12.5d
+      y: 9d
+      dependencies: ["7A4A000000000E00"]
+      optional: 1b
+      tasks: [
+        {
+          id: "7A4A000000003301"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:ae2_essentia"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000003310"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 48
+        }
+      ]
+    },
+    {
+      id: "7A4A000000003400"
+      title: "The Network Runs an Infusion"
+      description: ["Complete the Thaumic Energistics infusion entry. Feed a known infusion through a provider and check that the network returns the result. See the automation and golem pages for related projects."]
+      icon: "thaumaturge:infusion_provider"
+      x: -13d
+      y: 12d
+      dependencies: ["7A4A000000003300"]
+      optional: 1b
+      tasks: [
+        {
+          id: "7A4A000000003401"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:ae2_infusion"
+        }
+      ]
+      rewards: [
+        {
+          id: "7A4A000000003410"
+          auto: "disabled"
+          type: "auram:adapt_skill_xp"
+          skill: "auram:thaumaturge"
+          amount: 70
+        },
+        {
+          id: "7A4A000000003411"
+          auto: "disabled"
+          type: "auram:adapt_knowledge"
+          skill: "auram:thaumaturge"
+          amount: 1
+        },
+        {
+          id: "7A4A000000003412"
+          auto: "disabled"
+          type: "item"
+          item: "thaumaturge:jar_normal"
+          count: 4
+        }
+      ]
+    }
+  ]
+  quest_links: []
+}
