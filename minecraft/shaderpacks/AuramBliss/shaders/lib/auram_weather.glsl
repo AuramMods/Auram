@@ -10,40 +10,67 @@ uniform vec4 auramWeatherBounds;
 uniform vec3 auramWeatherRoof;
 uniform float auramWeatherTime;
 
-vec4 auramSampleWeather(vec2 worldPosition, bool samplePressure, out float lowPressure) {
-    lowPressure = 0.0;
-    if (!auramWeatherActive) return vec4(0.0);
-    vec2 chunk = worldPosition / 16.0;
-    vec2 boundary = min(chunk - auramWeatherBounds.xy, auramWeatherBounds.zw - chunk);
-    float edge = smoothstep(0.0, 2.0, min(boundary.x, boundary.y));
-    if (edge <= 0.0) return vec4(0.0);
-    float side = auramWeatherGrid.z;
-    vec2 cell = clamp(chunk - auramWeatherGrid.xy, vec2(0.5), vec2(side - 0.5));
-    vec2 scale = vec2(max(128.0, side), side * 3.0 + 128.0);
-    vec2 metadataOffset = vec2(0.0, side * 2.0);
-    vec2 clockCell = floor(cell / 16.0) * 16.0 + 8.5;
-    vec2 timing;
-    vec2 pressure = vec2(0.0);
-    if (samplePressure) {
-        vec4 metadata = texture2DLod(auramWeather, (cell + metadataOffset) / scale, 0.0);
-        vec2 inTile = mod(cell, 16.0);
-        bool crossesTile = any(lessThan(inTile, vec2(0.5))) || any(greaterThan(inTile, vec2(15.5)));
-        // One clock serves the tile. Reuse the pressure fetch except where it filters across clocks.
-        timing = crossesTile ? texture2DLod(auramWeather, (clockCell + metadataOffset) / scale, 0.0).rg : metadata.rg;
-        pressure = metadata.ba;
-    } else {
-        timing = texture2DLod(auramWeather, (clockCell + metadataOffset) / scale, 0.0).rg;
-    }
+struct AuramWeatherSample {
+    vec4 field; // Wind x and z, humidity, total precipitation.
+    vec2 detail; // Low pressure, snow.
+};
+
+vec2 auramWeatherAtlasSize(float side) {
+    return vec2(max(128.0, side), side * 3.0 + 128.0 + side / 16.0);
+}
+
+AuramWeatherSample auramMixWeather(AuramWeatherSample a, AuramWeatherSample b, float amount) {
+    return AuramWeatherSample(mix(a.field, b.field, amount), mix(a.detail, b.detail, amount));
+}
+
+AuramWeatherSample auramReadWeather(vec2 cell, float side, vec2 scale, bool fullField) {
+    // This tap stays within its tile, so the filtered snapshots share one update clock.
+    ivec2 clock = ivec2(cell / 16.0) + ivec2(0, int(side * 3.0) + 128);
+    vec2 timing = texelFetch2D(auramWeather, clock, 0).rg;
     float blend = clamp((auramWeatherTime - timing.x) * timing.y, 0.0, 1.0);
     vec4 previous = texture2DLod(auramWeather, cell / scale, 0.0);
     vec4 latest = texture2DLod(auramWeather, (cell + vec2(0.0, side)) / scale, 0.0);
-    lowPressure = mix(pressure.x, pressure.y, blend) * edge;
-    return mix(previous, latest, blend) * edge;
+    vec4 field = mix(previous, latest, blend);
+    vec2 detail = vec2(0.0);
+    if (fullField) {
+        vec4 metadata = texture2DLod(auramWeather, (cell + vec2(0.0, side * 2.0)) / scale, 0.0);
+        detail = mix(metadata.rb, metadata.ga, blend);
+        // Rain and snow are independent amounts. Neither phase can erase the other.
+        field.w += detail.y;
+    }
+    return AuramWeatherSample(field, detail);
 }
 
-vec4 auramSampleWeather(vec2 worldPosition) {
-    float unusedPressure;
-    return auramSampleWeather(worldPosition, false, unusedPressure);
+AuramWeatherSample auramSampleWeather(vec2 worldPosition, bool fullField) {
+    if (!auramWeatherActive) return AuramWeatherSample(vec4(0.0), vec2(0.0));
+    vec2 chunk = worldPosition / 16.0;
+    vec2 boundary = min(chunk - auramWeatherBounds.xy, auramWeatherBounds.zw - chunk);
+    float edge = smoothstep(0.0, 2.0, min(boundary.x, boundary.y));
+    if (edge <= 0.0) return AuramWeatherSample(vec4(0.0), vec2(0.0));
+
+    float side = auramWeatherGrid.z;
+    vec2 scale = auramWeatherAtlasSize(side);
+    vec2 cell = clamp(chunk - auramWeatherGrid.xy, vec2(0.5), vec2(side - 0.5));
+    vec2 first = floor(cell - 0.5) + 0.5;
+    vec2 fraction = cell - first;
+    vec2 inTile = mod(first, 16.0);
+    bool crossX = inTile.x > 15.0 && fraction.x > 0.0;
+    bool crossZ = inTile.y > 15.0 && fraction.y > 0.0;
+    vec2 low = vec2(crossX ? first.x : cell.x, crossZ ? first.y : cell.y);
+    AuramWeatherSample result = auramReadWeather(low, side, scale, fullField);
+    // Resolve each tile's time first, then interpolate across its border.
+    if (crossX) {
+        result = auramMixWeather(result, auramReadWeather(low + vec2(1.0, 0.0), side, scale, fullField), fraction.x);
+    }
+    if (crossZ) {
+        low.y += 1.0;
+        AuramWeatherSample farSide = auramReadWeather(low, side, scale, fullField);
+        if (crossX) {
+            farSide = auramMixWeather(farSide, auramReadWeather(low + vec2(1.0, 0.0), side, scale, fullField), fraction.x);
+        }
+        result = auramMixWeather(result, farSide, fraction.y);
+    }
+    return AuramWeatherSample(result.field * edge, result.detail * edge);
 }
 
 bool auramRainRoof(vec3 position) {
@@ -52,12 +79,12 @@ bool auramRainRoof(vec3 position) {
         return false;
     }
     float side = auramWeatherGrid.z;
-    vec2 uv = (offset + vec2(0.5, side * 3.0 + 0.5)) / vec2(max(128.0, side), side * 3.0 + 128.0);
+    vec2 uv = (offset + vec2(0.5, side * 3.0 + 0.5)) / auramWeatherAtlasSize(side);
     return position.y < texture2DLod(auramWeather, uv, 0.0).r;
 }
 
 vec3 auramWeatherWaving(vec3 base, vec3 position, float time) {
-    vec2 wind = auramSampleWeather(position.xz).xy;
+    vec2 wind = auramSampleWeather(position.xz, false).field.xy;
     float strength = length(wind);
     vec2 phase = position.xz * vec2(0.75, 0.53) + position.y * 0.23;
     float gust = 0.80 + 0.20 * sin(time * (4.4 + 1.9 * strength) + phase.x + phase.y);

@@ -39,7 +39,7 @@ float cloudVol(in vec3 pos, float maxDistance ){
 	float fogSand = sandStorm;
 	#ifdef AURAM_LOCAL_WEATHER
 		if (auramWeatherActive) {
-			fogRain = abs(auramSampleWeather(pos.xz).w);
+			fogRain = auramSampleWeather(pos.xz, true).field.w;
 			float storm = smoothstep(0.0, 0.65, fogRain);
 			fogSnow *= storm;
 			fogSand *= storm;

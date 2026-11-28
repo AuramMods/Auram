@@ -86,10 +86,10 @@ float densityAtPos(in vec3 pos){
 vec3 cloudWeather(vec2 worldPosition) {
     #ifdef AURAM_LOCAL_WEATHER
         if (auramWeatherActive) {
-            float lowPressure;
-            vec4 weather = auramSampleWeather(worldPosition, true, lowPressure);
-            float humidity = smoothstep(0.22, 0.90, max(weather.z - 1.0, 0.0));
-            float rain = smoothstep(0.025, 0.80, abs(weather.w));
+            AuramWeatherSample weather = auramSampleWeather(worldPosition, true);
+            float lowPressure = weather.detail.x;
+            float humidity = smoothstep(0.22, 0.90, weather.field.z);
+            float rain = smoothstep(0.025, 0.80, weather.field.w);
             float lightMultiplier = (1.0 - 0.21 * lowPressure) * (1.0 - 0.60 * rain);
             return vec3(humidity, rain, lightMultiplier);
         }

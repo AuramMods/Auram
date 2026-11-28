@@ -93,7 +93,7 @@ AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
     AuramRainSample sampleHit = AuramRainSample(0.0, 0.0, 0.0, vec3(0.0));
     if (surfaceDistance >= 0.0 && surfaceDistance <= 1.65) return sampleHit;
 
-    vec2 wind = auramSampleWeather(origin.xz).xy;
+    vec2 wind = auramSampleWeather(origin.xz, false).field.xy;
     // One wind vector for the near field keeps neighboring streaks parallel.
     vec2 windSlope = wind * (0.70 / max(1.0, length(wind)));
     float pixelWidth = 2.0 * texelSize.y * abs(gbufferProjectionInverse[1].y);
@@ -101,9 +101,9 @@ AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
     for (int band = 0; band < 7; ++band, along *= 1.80) {
         if (surfaceDistance >= 0.0 && along >= surfaceDistance) break;
         vec3 position = origin + ray * along;
-        float precipitation = auramSampleWeather(position.xz).w;
-        bool snow = precipitation < 0.0;
-        float intensity = abs(precipitation);
+        AuramWeatherSample weather = auramSampleWeather(position.xz, true);
+        float intensity = weather.field.w;
+        bool snow = weather.detail.y > intensity * 0.5;
         #if defined VOLUMETRIC_CLOUDS && defined CloudLayer0
             intensity *= 1.0 - smoothstep(float(CloudLayer0_height) + 18.0,
                                           float(CloudLayer0_height) + 62.0, position.y);

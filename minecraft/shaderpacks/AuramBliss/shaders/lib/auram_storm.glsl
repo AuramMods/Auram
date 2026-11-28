@@ -81,8 +81,8 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
         float phase = mix(0.20, 0.80, fract(dither + float(i) * 0.618034));
         float distance = mix(from, to, phase);
         vec3 position = origin + ray * distance;
-        vec4 weather = auramSampleWeather(position.xz);
-        float rain = smoothstep(0.045, 0.76, abs(weather.w));
+        vec4 weather = auramSampleWeather(position.xz, true).field;
+        float rain = smoothstep(0.045, 0.76, weather.w);
         if (rain > 0.0) {
             float drop = clamp(cloudBase - position.y, 0.0, 185.0);
             vec2 column = position.xz - weather.xy * (drop * 0.19);
