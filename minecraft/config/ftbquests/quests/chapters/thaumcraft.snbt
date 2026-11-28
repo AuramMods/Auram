@@ -6,11 +6,19 @@
   order_index: -100
   default_quest_shape: "circle"
   default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
   quests: [
     {
       id: "7A4A000000000100"
       title: "The Beginning of Thaumcraft"
-      description: ["Coloured crystals grow on stone underground. Find a cluster and keep one of its crystals. If you want the Journal to guide you, mark this introduction now. Finding a crystal also records your start."]
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Find an underground crystal cluster and keep one of its crystals.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Choose the welcome checkmark to start the guide right away.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Discovering a crystal also opens your field journal.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:thaumonomicon"
       x: 0d
       y: -12d
@@ -36,7 +44,14 @@
     {
       id: "7A4A000000000200"
       title: "A Glint in the Stone"
-      description: ["Break a natural crystal cluster or pick up one of its crystals. Watch for the message about your discovery. A sample from another player works too."]
+      description: [
+        "{\"text\":\"Collect a specimen\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Break a natural crystal cluster or pick up one of its crystals.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Watch for Thaumcraft’s discovery message.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"A crystal from another player also counts.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:essentia_crystal"
       x: 0d
       y: -9.5d
@@ -62,7 +77,14 @@
     {
       id: "7A4A000000000300"
       title: "Strange Dreams"
-      description: ["Sleep after finding a crystal. The dream journal describes Salis Mundus. If dreams are granted immediately on your server, read the journal you already received."]
+      description: [
+        "{\"text\":\"Read the dream\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Sleep after finding a crystal.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Read Strange Dreams for the Salis Mundus recipe.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Servers with instant dreams give you the journal when you find the crystal.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "minecraft:book"
       x: 0d
       y: -7d
@@ -88,7 +110,14 @@
     {
       id: "7A4A000000000400"
       title: "The Thaumonomicon"
-      description: ["Make Salis Mundus using the recipe in Strange Dreams. Dust a placed bookshelf with it, then take the Thaumonomicon that appears. Keep it nearby for research recipes."]
+      description: [
+        "{\"text\":\"Make the book\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Mix Salis Mundus using the recipe in Strange Dreams.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Dust a placed bookshelf and collect the Thaumonomicon.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The book records research requirements and gives you the matching recipes.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:thaumonomicon"
       x: 0d
       y: -4.5d
@@ -114,7 +143,14 @@
     {
       id: "7A4A000000000500"
       title: "First Instruments"
-      description: ["Open First Steps in the Thaumonomicon. Dust a crafting table with Salis Mundus to make an Arcane Workbench, then make a Thaumometer. Scan something new for Basics Observation and finish the entry."]
+      description: [
+        "{\"text\":\"Set up a workshop\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Open First Steps and dust a crafting table with Salis Mundus.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Craft a Thaumometer and scan something new for Basics Observation.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Finish the entry\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Return to First Steps to complete the research.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:thaumometer"
       x: 0d
       y: -2d
@@ -161,7 +197,14 @@
     {
       id: "7A4A000000000600"
       title: "A Working Theory"
-      description: ["Set Scribing Tools on a table and follow Research and Research Expertise. Build up inspiration through research cards, then finish a study to bank Theory. Refill the tools when their ink runs low."]
+      description: [
+        "{\"text\":\"Build a theory\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Use Scribing Tools on a wooden table to make a Research Table.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Play research cards and finish a study to bank Theory.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Refill the tools when the ink runs low. Start with Research and Research Expertise.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:scribing_tools"
       x: -4d
       y: -5d
@@ -193,7 +236,13 @@
     {
       id: "7A4A000000000700"
       title: "A Library of Methods"
-      description: ["Complete Research Mastery and Research Duplication. The Basics tab also covers the Deconstructor for breaking items down into research aspects."]
+      description: [
+        "{\"text\":\"Refine your methods\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Finish Research Mastery, then Research Duplication.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The Deconstructor entry explains how to break items down into research aspects.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "minecraft:paper"
       x: -7d
       y: -5d
@@ -232,7 +281,13 @@
     {
       id: "7A4A000000000800"
       title: "Read the Aura"
-      description: ["Scan a node in the wild and read Aura Nodes in Basics. Record what a node holds before planning a wand supply or moving the node."]
+      description: [
+        "{\"text\":\"Read the aura\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Scan a wild node and read Aura Nodes in Basics.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Check which primals a node holds before relying on it for a wand supply.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:thaumometer"
       x: 4d
       y: -5d
@@ -257,7 +312,14 @@
     {
       id: "7A4A000000000900"
       title: "Fire Beneath the Crucible"
-      description: ["Begin Discovering Alchemy in the Thaumonomicon, then dust a cauldron with Salis Mundus. Heat the water, dissolve the listed ingredients and add the catalyst. Follow through to Alchemy."]
+      description: [
+        "{\"text\":\"Light the crucible\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Open Discovering Alchemy and dust a cauldron with Salis Mundus.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Heat the water, dissolve the listed ingredients, then add the catalyst.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Finish the entry\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Complete Alchemy in the Thaumonomicon.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:nitor_yellow"
       x: 0d
       y: 1d
@@ -298,7 +360,13 @@
     {
       id: "7A4A000000000A00"
       title: "Hedge Alchemy"
-      description: ["Work through Hedge Alchemy. Try tallow first, then open the entries for bath salts, the everfull urn or the potion sprayer. Keep excess essentia low when you empty the crucible."]
+      description: [
+        "{\"text\":\"Try hedge alchemy\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Work through Hedge Alchemy and make tallow.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Look up bath salts, the Everfull Urn or the Potion Sprayer for a follow-up project. Empty the crucible before it accumulates too much waste essentia.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:tallow"
       x: -8d
       y: 0d
@@ -330,7 +398,13 @@
     {
       id: "7A4A000000000B00"
       title: "A Boundary for Taint"
-      description: ["Research the Ethereal Bloom after Hedge Alchemy and Magical Plants. The same corner of the Thaumonomicon covers bath salts, sanity soap and the Arcane Spa."]
+      description: [
+        "{\"text\":\"Protect the ground\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Finish Hedge Alchemy and Magical Plants, then research the Ethereal Bloom.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The same corner of the book covers bath salts, sanity soap and the Arcane Spa.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:ethereal_bloom"
       x: -11d
       y: -1.5d
@@ -355,7 +429,14 @@
     {
       id: "7A4A000000000C00"
       title: "Brass and Thaumium"
-      description: ["Follow Metallurgy across all three stages. Alchemical brass makes mechanisms practical. Thaumium opens better tools, smelters, wand caps and armour."]
+      description: [
+        "{\"text\":\"Work both metals\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Follow Metallurgy through its three stages.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Make alchemical brass, then learn to make thaumium.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Brass goes into mechanisms. Thaumium opens better tools, armour, caps and smelters.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:ingot_thaumium"
       x: -4d
       y: 1d
@@ -387,7 +468,14 @@
     {
       id: "7A4A000000000D00"
       title: "Essentia by the Jar"
-      description: ["Research an Alchemical Smeltery, stack an alembic on it and decant the essentia you make into a warded jar. Finish Warded Jars. Use labels to keep your reserves legible."]
+      description: [
+        "{\"text\":\"Separate the essentia\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Research the Alchemical Smeltery and fit an alembic on top.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Finish Warded Jars and decant a batch into a jar.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Label the jar before running a different material through the smeltery.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:jar_normal"
       x: -4d
       y: 4d
@@ -426,7 +514,14 @@
     {
       id: "7A4A000000000E00"
       title: "Pressure in the Tubes"
-      description: ["Build a short tube run and test which jar pulls essentia. Research the Centrifuge to split compound essentia and consult the crystallizer or mirror entries for alternate ways to move it."]
+      description: [
+        "{\"text\":\"Route the essentia\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Make a short tube run and see which jar draws from it.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Research the Centrifuge to split a compound into simpler aspects.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The crystallizer and mirrors offer other ways to store or move essentia.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:centrifuge"
       x: -7d
       y: 4d
@@ -451,7 +546,14 @@
     {
       id: "7A4A000000000F00"
       title: "The Patient Crucible"
-      description: ["Research the Thaumatorium after thaumium smelting and centrifuging. Assemble the multiblock and plan how its tubes, catalyst input and recipe selection will share a supply."]
+      description: [
+        "{\"text\":\"Set a recipe in motion\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Finish Thaumatorium after studying thaumium smelting and centrifuging.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Use the book diagram to assemble the multiblock.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Plan the catalyst input and run tubes from the required jars before selecting a recipe.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:thaumatorium"
       x: -10d
       y: 4d
@@ -490,7 +592,14 @@
     {
       id: "7A4A000000001000"
       title: "A Furnace Without Fuel"
-      description: ["Complete Advanced Alchemical Furnace after the void smelter. Build from the dust-trigger diagram and use an essentia supply the workshop can sustain."]
+      description: [
+        "{\"text\":\"Build beyond fuel\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Finish Advanced Alchemical Furnace after the void smelter.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Assemble it from the dust-trigger diagram in the Thaumonomicon.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Plan a repeatable essentia supply before running it on a large batch.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:advanced_alchemical_furnace"
       x: -13d
       y: 4d
@@ -537,7 +646,14 @@
     {
       id: "7A4A000000001100"
       title: "Goggles and Gears"
-      description: ["Complete Artifice after the Alchemy entry, brass stage and a scan of Machina and Sensus. Goggles of Revealing let you read jars and instruments at a glance."]
+      description: [
+        "{\"text\":\"Read what the workshop is doing\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Advance the brass stage and scan Machina and Sensus.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Finish Artifice to learn the Goggles of Revealing.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The goggles reveal information on jars and instruments as you look at them.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:goggles_revealing"
       x: -4d
       y: -2d
@@ -570,7 +686,13 @@
     {
       id: "7A4A000000001200"
       title: "Measure the Workshop"
-      description: ["Build toward the Dioptra and read its aura display. The Artifice branch also contains lamps, relays, ears, the Vis Generator, and automated arcane crafting."]
+      description: [
+        "{\"text\":\"Measure the aura\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Research the Dioptra and read the local aura on its display.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Artifice also covers lamps, relays, ears, vis generation and automated arcane crafting.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:dioptra"
       x: -7d
       y: -2d
@@ -595,7 +717,14 @@
     {
       id: "7A4A000000001300"
       title: "The Infernal Furnace"
-      description: ["Visit the Nether and scan for Ignis, then research the Infernal Furnace. Check the multiblock diagram and leave the intake and output clear. Bellows can feed the fire."]
+      description: [
+        "{\"text\":\"Build an Infernal Furnace\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Visit the Nether, scan for Ignis and finish Infernal Furnace.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Build from the multiblock diagram and leave the intake and output clear.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Bellows can feed the fire.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:infernal_furnace"
       x: -10d
       y: -5d
@@ -627,7 +756,14 @@
     {
       id: "7A4A000000001400"
       title: "Across the Glass"
-      description: ["Research mirrors by studying teleportation after lamps and infusion. Link a pair to test the item route. Continue to the Essentia Mirror, hand mirror or shield if your base needs them."]
+      description: [
+        "{\"text\":\"Link two mirrors\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Study teleportation after lamps and infusion, then finish Mirror.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Link a pair and send an item through to test the route.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The branch also covers Essentia Mirrors, hand mirrors and shields.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:mirror"
       x: -10d
       y: -2d
@@ -652,7 +788,14 @@
     {
       id: "7A4A000000001500"
       title: "A Bore of Your Own"
-      description: ["Complete Arcane Bore once you know turrets, Breaking and Infusion. Set aside a lens and plan the tunnel before running the bore. Artifice also has turrets, levitators and wards."]
+      description: [
+        "{\"text\":\"Set up a bore\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Finish Arcane Bore after turrets, Breaking and Infusion.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Choose a lens and plan where the tunnel and output will go.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The same Artifice tab covers turrets, levitators and wards.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:arcane_bore"
       x: -13d
       y: -3.25d
@@ -691,7 +834,14 @@
     {
       id: "7A4A000000001600"
       title: "Raise the Matrix"
-      description: ["Study Auram and Praecantatio, then follow Infusion. Prepare Aer in a phial and advance the research until you can craft a Runic Matrix. Use the book diagram to place the central and outer pedestals."]
+      description: [
+        "{\"text\":\"Research the Runic Matrix\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Scan Auram and Praecantatio, then work through Infusion.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Prepare an Aer phial and advance the research until you can craft the matrix.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Build the altar\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Follow the Thaumonomicon diagram for the centre and outer pedestals.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:infusion_matrix"
       x: 0d
       y: 4d
@@ -718,7 +868,14 @@
     {
       id: "7A4A000000001700"
       title: "Hold the Pattern"
-      description: ["Start an infusion with your wand. Put the primary item on the centre pedestal, balance the ingredients on the outer pedestals and leave enough essentia within reach. The matrix must finish and produce the result."]
+      description: [
+        "{\"text\":\"Run an infusion\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Place the primary item in the centre, balance the outer ingredients and supply the listed essentia.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Start the infusion with a wand and wait for a result on the centre pedestal.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"A craft that collapses from instability does not complete this milestone.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:pedestal_arcane"
       x: 0d
       y: 7d
@@ -784,7 +941,14 @@
     {
       id: "7A4A000000001800"
       title: "The Weight of Symmetry"
-      description: ["Research Infusion Stabilization after learning about instability. Use balanced stabilizers and watch for dropped items or instability effects. Keep an equal number of objects on opposite sides."]
+      description: [
+        "{\"text\":\"Balance the altar\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Learn about instability, then study Infusion Stabilization.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Place matching stabilizers on opposite sides of the matrix.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Watch for trouble\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"A dropped ingredient or instability effect means the layout needs attention.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:stabilizer"
       x: -3d
       y: 7d
@@ -809,7 +973,14 @@
     {
       id: "7A4A000000001900"
       title: "Tuning the Matrix"
-      description: ["Research Infusion Boosters and choose your trade-off between speed and essentia. Explore Ancient and Eldritch pedestals in the same branch after scanning their stone."]
+      description: [
+        "{\"text\":\"Tune the matrix\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Research Infusion Boosters after learning the basic altar.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Choose between speeding up a craft and reducing its cost.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Scan Ancient or Eldritch stone to pursue alternate pedestals in the same branch.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:matrix_cost"
       x: -3d
       y: 10d
@@ -834,7 +1005,14 @@
     {
       id: "7A4A000000001A00"
       title: "Gear That Carries Its Weight"
-      description: ["Research Boots of the Traveller through movement observations and a Recharge Pedestal. This branch leads to fortress armour, elemental tools and the Thaumostatic Harness."]
+      description: [
+        "{\"text\":\"Prepare travelling gear\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Collect the movement observations and make a Recharge Pedestal.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Finish Boots of the Traveller research.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"This route leads to fortress armour, elemental tools and the Thaumostatic Harness.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:traveller_boots"
       x: 3d
       y: 7d
@@ -859,7 +1037,14 @@
     {
       id: "7A4A000000001B00"
       title: "Runes Under the Skin"
-      description: ["Research Infusion Enchantment and Runic Shielding after elemental tools. Return to the Cloud Ring branch for charms. Use the book to check which accessory or armour piece accepts a runic upgrade."]
+      description: [
+        "{\"text\":\"Work with runes\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Research Infusion Enchantment and Runic Shielding after elemental tools.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Check the Thaumonomicon for compatible pieces before starting the augmentation.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The Cloud Ring branch offers more charms to work with.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:curiosity_band"
       x: 3d
       y: 10d
@@ -899,7 +1084,13 @@
     {
       id: "7A4A000000001C00"
       title: "Primal Husbandry"
-      description: ["Scan a natural crystal and finish Crystal Farming after discovering ore and infusion. It supplies the crystals that advanced rods, amulets and batteries rely on."]
+      description: [
+        "{\"text\":\"Grow primal crystals\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Scan a natural crystal and complete Crystal Farming after Ore and Infusion.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Growing your own crystals supplies advanced rods, amulets and vis batteries.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:essentia_crystal"
       x: 5d
       y: 6d
@@ -924,7 +1115,14 @@
     {
       id: "7A4A000000001D00"
       title: "Ink, Fire and Vis"
-      description: ["Record the Deep Down and Up High observations, then unlock Auromancy. Make a wand, grow a focus and follow Basic Auromancy. Try linking Root, Touch and Fire in the Focal Manipulator."]
+      description: [
+        "{\"text\":\"Imprint a focus\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Record Deep Down and Up High to unlock Auromancy.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Make a wand and blank focus, then follow Basic Auromancy.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Try a pattern\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Link Root, Touch and Fire in the Focal Manipulator.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:focal_manipulator"
       x: 4d
       y: 1d
@@ -951,7 +1149,13 @@
     {
       id: "7A4A000000001E00"
       title: "Better Conduits"
-      description: ["Research greatwood rods and gold caps for your everyday wand. Follow the same branch into elemental rods and silverwood, then compare the charge budgets of a wand, sceptre and staff in the book."]
+      description: [
+        "{\"text\":\"Upgrade the wand\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Research greatwood rods and look up gold caps.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Compare wand, sceptre and staff capacities when you reach elemental rods and silverwood.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:wand_cap_gold"
       x: 7d
       y: 1d
@@ -976,7 +1180,14 @@
     {
       id: "7A4A000000001F00"
       title: "A Spell With Somewhere to Go"
-      description: ["Study Focus Projectile after scanning motion and observing projectiles. Try a projectile form and an effect of your choice. The focus tree also covers beams, clouds, harvesting, healing and wards."]
+      description: [
+        "{\"text\":\"Send a spell downrange\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Scan motion and observe projectiles to study Focus Projectile.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Try a projectile form with one effect in the Focal Manipulator.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Beams, clouds, healing, harvest and warding are nearby branches in the book.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:focus_1"
       x: 8d
       y: 4d
@@ -1001,7 +1212,14 @@
     {
       id: "7A4A000000002000"
       title: "Room for Another Pattern"
-      description: ["Research Advanced Foci after infusion and experiment with a larger pattern. Watch the complexity and vis bill as you split, echo or amplify an effect."]
+      description: [
+        "{\"text\":\"Expand a focus\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Finish Advanced Foci after Infusion.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Experiment with splitting, echoing or amplifying a pattern.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Watch complexity and vis cost as you add branches.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:focus_2"
       x: 9d
       y: 7d
@@ -1026,7 +1244,13 @@
     {
       id: "7A4A000000002100"
       title: "The Greater Focus"
-      description: ["Study a Primordial Pearl, then research Greater Foci and the primal branch. An advanced spell should solve a particular job before it spends a particularly large charge."]
+      description: [
+        "{\"text\":\"Finish the greater pattern\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Study a Primordial Pearl, then finish Greater Foci and the primal focus branch.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Choose one job for the spell and check how much vis it spends per cast.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:focus_3"
       x: 10d
       y: 10d
@@ -1066,7 +1290,13 @@
     {
       id: "7A4A000000002200"
       title: "An Idle Wand Charges"
-      description: ["Research the Recharge Pedestal so a wand can draw from the surrounding aura between casts. Continue to the Workbench Charger or Vis Amulet as the workshop grows."]
+      description: [
+        "{\"text\":\"Charge between casts\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Research the Recharge Pedestal and put an idle wand on it.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The Workbench Charger and Vis Amulet are related options for a busier workshop.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:recharge_pedestal"
       x: 6d
       y: -2d
@@ -1091,7 +1321,14 @@
     {
       id: "7A4A000000002300"
       title: "An Answer from the Node"
-      description: ["Follow node tapping, preservation and stabilization, then complete the Node Transducer. Check Node Jars before moving a node. Use Vis Relays once a stabilized, energized node can supply them."]
+      description: [
+        "{\"text\":\"Energize a node\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Study tapping, preservation and stabilization.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Finish Node Transducer and look up Vis Relays for an energized node.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Read Node Jars before moving a wild node.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:node_transducer"
       x: 9d
       y: -2d
@@ -1123,7 +1360,14 @@
     {
       id: "7A4A000000002400"
       title: "The Cost of Waste"
-      description: ["Study a polluted chunk or flux rift. Complete Flux Cleanup after learning Vis Batteries and use the Flux Condenser research to plan where the waste will go."]
+      description: [
+        "{\"text\":\"Treat flux at the source\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Study a polluted chunk or flux rift.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Complete Flux Cleanup after learning Vis Batteries.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Read the Flux Condenser entry to plan where the waste will go.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:condenser"
       x: 12d
       y: 0d
@@ -1148,7 +1392,14 @@
     {
       id: "7A4A000000002500"
       title: "Close What You Opened"
-      description: ["Scan a flux rift and finish Closing Flux Rifts. Read how stability affects what the Causality Collapser releases before throwing one near a rift."]
+      description: [
+        "{\"text\":\"Close a rift\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Scan a flux rift and finish Closing Flux Rifts.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Read how stability affects a Causality Collapser before throwing one near the rift.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Give yourself room around the rift and plan for what the collapse can release.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:causality_collapser"
       x: 13d
       y: 3d
@@ -1180,7 +1431,14 @@
     {
       id: "7A4A000000002600"
       title: "Give Clay a Mind"
-      description: ["Unlock Golemancy after Artifice, Auromancy and Infusion. Examine an Iron Golem, then finish Clockwork Minds and use the guide to build the press."]
+      description: [
+        "{\"text\":\"Build a clockwork mind\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Unlock Golemancy after Artifice, Auromancy and Infusion.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Examine an Iron Golem and finish Clockwork Minds.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Set up the press\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Use the book diagram to build a press for your first chassis.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:golem_builder"
       x: -6d
       y: 8d
@@ -1221,7 +1479,14 @@
     {
       id: "7A4A000000002700"
       title: "A Job Worth Doing"
-      description: ["Study Control Seals. Use a Golemancer’s Bell to check assignments and match each seal to a golem with the right traits. A Collect seal and a Store seal make a useful first route."]
+      description: [
+        "{\"text\":\"Assign a job\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Study Control Seals, then Collect and Store.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Use the Golemancer’s Bell to check assignments and match the seal to a golem’s traits.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"A Collect seal linked to a Store job makes a useful first route.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:golem_bell"
       x: -8.5d
       y: 9.5d
@@ -1246,7 +1511,13 @@
     {
       id: "7A4A000000002800"
       title: "A Mind With Initiative"
-      description: ["Finish Biothaumic Minds after scanning a brain and learning infusion. The material studies and modules show when a heavier chassis, a climber, or a flyer earns its cost."]
+      description: [
+        "{\"text\":\"Expand the golem’s capabilities\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Scan a brain, learn infusion and finish Biothaumic Minds.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Check material and movement studies before fitting a heavier chassis, a climber or a flyer.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:mind_biothaumic"
       x: -6d
       y: 11d
@@ -1271,7 +1542,14 @@
     {
       id: "7A4A000000002900"
       title: "A Workshop That Runs Itself"
-      description: ["Complete Golem Logistics. Test that a Provide job can satisfy a real request and put some stock back. Guard, Break, Use, Harvest and other seals let you build more specialized crews."]
+      description: [
+        "{\"text\":\"Set up a supply route\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Complete Golem Logistics after studying the supply seals.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Test a Provide job against a real request and put some stock back.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Guard, Break, Use and Harvest seals can support more specialized crews.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:golem_bell"
       x: -9.5d
       y: 13d
@@ -1318,7 +1596,14 @@
     {
       id: "7A4A000000002A00"
       title: "What the Crimson Cult Knows"
-      description: ["Find the cult around an eldritch obelisk. Scan a cultist with the Thaumometer and obtain the Crimson Rites. Read the entry carefully before working with warp."]
+      description: [
+        "{\"text\":\"Find the Crimson Cult\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Look for the cult around an Eldritch obelisk.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Scan a cultist and obtain the Crimson Rites.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Read the entry before taking on Warp from forbidden research.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:curio_rites"
       x: 1d
       y: 12.5d
@@ -1344,7 +1629,13 @@
     {
       id: "7A4A000000002B00"
       title: "A Mind Under Pressure"
-      description: ["Study Warp after first experiencing it. The Hedge Alchemy branch leads to sanity soap and a purifying bath. Read which kind of Warp each remedy can address."]
+      description: [
+        "{\"text\":\"Study Warp\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Read Warp after first experiencing it.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Hedge Alchemy leads to sanity soap and the purifying bath. Check which types of Warp each remedy addresses.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:bath_salts"
       x: -1d
       y: 14.5d
@@ -1369,7 +1660,14 @@
     {
       id: "7A4A000000002C00"
       title: "Metal From the Void"
-      description: ["Examine a Void Seed, study Eldritch Observation, and unlock Eldritch research. Finish its introductory metallurgy to learn the void ingot recipe."]
+      description: [
+        "{\"text\":\"Study the Void\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Examine a Void Seed and gather Eldritch Observation.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Unlock Eldritch research and finish its introductory metallurgy.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The finished entry gives you the void ingot recipe.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:ingot_void"
       x: 2.5d
       y: 15d
@@ -1403,7 +1701,14 @@
     {
       id: "7A4A000000002D00"
       title: "Working With the Rift"
-      description: ["Research the Void Siphon. Its place is at a rift. Leave room to service it and look up void gear, the Primal Crusher and the advanced alchemical furnace."]
+      description: [
+        "{\"text\":\"Harvest from a rift\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Finish Void Siphon in the Eldritch tab.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Plan a safe position next to a rift, with room to service it.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The same route leads to void gear, the Primal Crusher and the advanced furnace.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:void_siphon"
       x: 0d
       y: 17.5d
@@ -1435,7 +1740,14 @@
     {
       id: "7A4A000000002E00"
       title: "Four Eyes in the Keystone"
-      description: ["Complete The Oculus. Seat four Eldritch Eyes on an intact altar and channel vis with a wand. Guardians stir as you fill the sockets. Bring enough charge to finish the opening."]
+      description: [
+        "{\"text\":\"Open an obelisk\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Finish The Oculus and seat four Eldritch Eyes at an intact altar.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Hold a wand channel until the portal opens.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Guardians may stir as you seat the eyes. Bring enough charge to finish the channel.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:eldritch_eye"
       x: 4.5d
       y: 17.5d
@@ -1460,7 +1772,14 @@
     {
       id: "7A4A000000002F00"
       title: "Beyond the Obelisk"
-      description: ["Step through the open Eye. Your Thaumonomicon records the Outer Lands on entry. Scan the crystal or glowing crust there to discover Outer Revelations."]
+      description: [
+        "{\"text\":\"Explore the Outer Lands\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Step through an open Eye to record the dimension.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Scan the local crystal or glowing crust for Outer Revelations.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Keep track of the route back while you investigate.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:stone_eldritch_tile"
       x: 6.5d
       y: 20d
@@ -1492,7 +1811,14 @@
     {
       id: "7A4A000000003000"
       title: "A Pearl From Beyond"
-      description: ["Follow the labyrinth’s trial and use its tablet at the lock. Help defeat the guardian and claim the protected reliquary if you qualify. Scan a Primordial Pearl to finish the study. A pearl found elsewhere also qualifies for this research."]
+      description: [
+        "{\"text\":\"Study a Primordial Pearl\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Follow the labyrinth tablet to its lock and help defeat the guardian.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Claim the protected reliquary if eligible, then scan a Primordial Pearl.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"A pearl found elsewhere also qualifies for the study.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:primordial_pearl"
       x: 9d
       y: 21.5d
@@ -1540,7 +1866,14 @@
     {
       id: "7A4A000000003100"
       title: "Hold All Six Primals"
-      description: ["Study the Staff Core of the Primal once the elemental rods, staves and Eldritch metallurgy are known. Infuse a silverwood rod with the six elemental rods and primal charms, then assemble a staff on the new core."]
+      description: [
+        "{\"text\":\"Assemble the Primal Staff\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Finish Staff Core of the Primal once the rods, staves and Eldritch metallurgy are known.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Infuse silverwood with all six elemental rods and primal charms to obtain the core.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"Use the core to assemble a staff that can hold all six primals.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:staff_rod_primal"
       x: 10.5d
       y: 1d
@@ -1593,7 +1926,14 @@
     {
       id: "7A4A000000003200"
       title: "Magister of the Arcane"
-      description: ["Finish the workshops in alchemy, infusion and golemancy and return from the Outer Lands with a studied Pearl. Claim the supplies and take your workshop in whichever direction its next experiment needs."]
+      description: [
+        "{\"text\":\"Finish the branches\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Complete the Advanced Alchemical Furnace, Runic Shielding and Golem Logistics milestones.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Finish an infusion and return from the Outer Lands with a studied Pearl.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Claim your reward\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The supplies are for your next large project. The Epic roll adds a batch of high-grade workshop materials.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:primordial_pearl"
       x: -0.5d
       y: 21d
@@ -1669,7 +2009,14 @@
     {
       id: "7A4A000000003300"
       title: "Essentia on the Network"
-      description: ["With Applied Energistics 2, open the Thaumic Energistics research. Carry stored essentia into a terminal and check what the network reports. This optional branch covers storage, transport, wireless access, vis and infusion automation."]
+      description: [
+        "{\"text\":\"Wire essentia storage\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Open the Thaumic Energistics entries with Applied Energistics 2 installed.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Bring essentia into the network and check it at a terminal.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"This optional branch covers storage, wireless access, vis and infusion automation.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:essentia_terminal"
       x: -12.5d
       y: 9d
@@ -1695,7 +2042,14 @@
     {
       id: "7A4A000000003400"
       title: "The Network Runs an Infusion"
-      description: ["Complete the Thaumic Energistics infusion entry. Feed a known infusion through a provider and check that the network returns the result. See the automation and golem pages for related projects."]
+      description: [
+        "{\"text\":\"Automate an infusion\",\"color\":\"#e5bf76\",\"bold\":true}"
+        "{\"text\":\"• Complete the Thaumic Energistics infusion entry.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Send a known infusion through a provider and check that its result reaches the network.\",\"color\":\"#f0ebdf\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+        "{\"text\":\"The automation and golem pages describe upgrades that can extend the workshop.\",\"color\":\"#e2dced\"}"
+      ]
       icon: "thaumaturge:infusion_provider"
       x: -13d
       y: 12d

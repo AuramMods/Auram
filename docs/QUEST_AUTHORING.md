@@ -24,8 +24,8 @@ Extend AuramCore's existing `auram` Adapt addon when registering the lines.
 The bridge can be tested against existing lines from Adapt while these are
 being designed.
 
-Start with curated chapters. The generated Chaos chapters and loot-box tables
-have been removed from the pack. Preserve live quest, task, and reward IDs when
+Start each curated chapter from the mod’s actual progression. Preserve live
+quest, task, and reward IDs when
 editing published chapters, and avoid giving two progression payouts for the
 same milestone.
 
@@ -57,11 +57,9 @@ selection. When a gate is chosen, use the following discovery design.
    nodes that must stay hidden until entry. The chapter appears when it has a
    visible node or link. Keep early backlinks and quest links hidden too, and
    verify visibility as a normal player with quest editing disabled.
-4. Reveal the starting branches together. Inside an unlocked chapter, let
-   players see the next useful steps and record progress on independent
-   branches as they play. Use dependency edges to explain prerequisites that
-   exist in the mod or to structure reveals. Use flexible FTB progression
-   where work should count before a guide node is complete.
+4. Set the chapter field `hide_quest_until_deps_complete: 1b`. Reveal the
+   next quests as their dependencies complete. Use flexible FTB progression
+   so the server can record early work on quests the player has yet to see.
 
 If a mod has no suitable event or persisted state, document the missing signal
 and add a small optional server-side hook later. Record the successful action
@@ -113,6 +111,27 @@ their levels. A completed entry remains complete if a player later loses levels.
   Use separate visual regions for mechanics such as alchemy and infusion, with
   a clear early-game hub and side paths for optional work.
 
+## Journal copy and icons
+
+Use short section headings for actions and for a useful note, result, or
+reference. Write separate bullets for the steps the player can perform. Use
+color sparingly to distinguish the headings and any important terms. Put
+one Minecraft text component JSON string per SNBT description row.
+
+```snbt
+description: [
+  "{\"text\":\"Set up the workshop\",\"color\":\"#e5bf76\",\"bold\":true}"
+  "{\"text\":\"• Prepare the catalyst and set it on the centre pedestal.\"}"
+  ""
+  "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
+  "Check that the jars are within reach before starting the matrix."
+]
+```
+
+Reuse the registered Adapt skill display name and item icon for its XP
+and knowledge rewards. Use a native mod texture or item for a research
+task’s icon. Tooltips can refer to the description below the task row.
+
 ## Chapter-map layout
 
 Sketch the map before assigning coordinates. Give each major system its own
@@ -120,8 +139,8 @@ region and use visible entry, junction, and capstone nodes to establish a
 reading order. Keep related quests close, leave clear space between regions,
 and minimize lines crossing unrelated branches. Place optional projects beside
 the system they extend. Preview the entire chapter and each cluster at common
-GUI scales. Check that icons, dependency lines, and labels stay readable when
-the player first unlocks the chapter and after all branches are visible.
+GUI scales. Check that icons, dependency lines, and labels stay readable at the first
+welcome, when a new set of choices opens, and late in the chapter.
 
 ## Random rewards by progression tier
 
