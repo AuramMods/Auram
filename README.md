@@ -1,5 +1,8 @@
 # Auram
 
+Use `$QuestOut <mod>` from this project to build a Journal chapter. See the
+[Quest authoring guide](docs/QUEST_AUTHORING.md).
+
 ## Publishing a pack update
 
 Requires Git, Python 3.10+, Minisign, authenticated GitHub CLI (`gh`), a configured
