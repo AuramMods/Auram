@@ -196,6 +196,42 @@ system can use diminishing returns and ignore machine-only work and fake
 players. Keep scan, Warp and labyrinth event APIs close to the maintained
 Thaumaturge implementation. AuramCore owns pack-level rewards and Adapt policy.
 
+## FTB Quests research and aspect fields
+
+Add the **Thaumcraft Milestone** task in the editor, or use the following
+task fields with a stable FTB object ID.
+
+```snbt
+{type: "auram:thaumcraft_research", research: "thaumaturge:infusion"}
+{type: "auram:thaumcraft_research", research: "thaumaturge:gotcrystals", discovered: 1b}
+```
+
+By default the task checks completed research. `discovered: 1b` accepts
+the saved knowledge flag, for visits and scans the mod stores that way.
+The task reads durable Thaumaturge research on the server and works in
+any chapter. Use a completed milestone quest as a dependency elsewhere.
+Choose linear progression on a dependent quest when its tasks should
+wait for that requirement. Flexible progression lets early gameplay count.
+
+Add the **Thaumcraft Aspect Points** reward to credit a specific native
+research pool. Give each reward its own stable ID.
+
+```snbt
+{type: "auram:thaumcraft_aspect", aspect: "thaumaturge:ordo", amount: 4, auto: "disabled"}
+```
+
+Use an aspect from the loaded Thaumaturge registry and a positive amount.
+The reward adds the specified points to the claimant’s Thaumonomicon
+pool. Each player claims independently. A player who has yet to discover
+that aspect can return and claim after discovering it. An unknown aspect
+ID or invalid quantity leaves the claim pending. The claimant’s saved
+receipt prevents a second grant after switching teams.
+
+The chapter gives small primal notes for workshop and golem milestones.
+Infusion and the Pearl study also offer compound points once the player
+has discovered Praecantatio or Alienis. The book still handles the
+corresponding scans, research stages and unlocks.
+
 ## Journal playtest
 
 The overview and workshop detail show the player view with editing disabled.
@@ -209,8 +245,11 @@ remain visible in the individual quest panels.
 
 An isolated Forge client recognized saved discovery before opening the
 Journal, assigned Thaumaturge and recorded an out-of-order Warded Jars
-task. That task waited for its Journal predecessors. Testing used the
-installed Thaumaturge, Adapt, and FTB Quests versions.
+task. That task waited for its Journal predecessors. A dedicated Forge
+fixture claimed each of the three reward tiers, tested personal claims
+for a late-joining teammate, and reloaded the original assignment,
+capstone and reward receipt after restart. The preview and dedicated test
+used Thaumaturge 1.1.16, Adapt 3.0.0 and FTB Quests 2001.4.17.
 
 ## Journal milestones and payouts
 
@@ -220,15 +259,15 @@ installed Thaumaturge, Adapt, and FTB Quests versions.
 | A Glint in the Stone (`7A4A000000000200`) | 0, -9.5 | Known gotcrystals | The Beginning of Thaumcraft | 12 / 0 / 0 | — |
 | Strange Dreams (`7A4A000000000300`) | 0, -7 | Known gotdream | A Glint in the Stone | 18 / 0 / 0 | — |
 | The Thaumonomicon (`7A4A000000000400`) | 0, -4.5 | Known gotthaumonomicon | Strange Dreams | 25 / 0 / 0 | — |
-| First Instruments (`7A4A000000000500`) | 0, -2 | first_steps | The Thaumonomicon | 35 / 0 / 0 | salis_mundus:2, Common |
+| First Instruments (`7A4A000000000500`) | 0, -2 | first_steps | The Thaumonomicon | 35 / 0 / 0 | salis_mundus:2, Common, 4 ordo points |
 | A Working Theory (`7A4A000000000600`) | -4, -5 | research_expertise | First Instruments | 35 / 0 / 0 | paper:12 |
 | A Library of Methods (`7A4A000000000700`) | -7, -5 | research_duplication | A Working Theory | 60 / 1 / 0 | paper:16 |
 | Read the Aura (`7A4A000000000800`) | 4, -5 | nodes | First Instruments | 24 / 0 / 0 | — |
-| Fire Beneath the Crucible (`7A4A000000000900`) | 0, 1 | base_alchemy | First Instruments | 40 / 0 / 0 | salis_mundus:2 |
+| Fire Beneath the Crucible (`7A4A000000000900`) | 0, 1 | base_alchemy | First Instruments | 40 / 0 / 0 | salis_mundus:2, 4 ignis points |
 | Hedge Alchemy (`7A4A000000000A00`) | -8, 0 | hedge_alchemy | Fire Beneath the Crucible | 42 / 0 / 0 | candle_white:4 |
 | A Boundary for Taint (`7A4A000000000B00`) | -11, -1.5 | ethereal_bloom | Hedge Alchemy | 42 / 0 / 0 | — |
 | Brass and Thaumium (`7A4A000000000C00`) | -4, 1 | metallurgy | Fire Beneath the Crucible | 48 / 0 / 0 | ingot_brass:4 |
-| Essentia by the Jar (`7A4A000000000D00`) | -4, 4 | warded_jars | Brass and Thaumium | 50 / 0 / 0 | jar_normal:2 |
+| Essentia by the Jar (`7A4A000000000D00`) | -4, 4 | warded_jars | Brass and Thaumium | 50 / 0 / 0 | jar_normal:2, 4 aqua points |
 | Pressure in the Tubes (`7A4A000000000E00`) | -7, 4 | centrifuge | Essentia by the Jar | 52 / 0 / 0 | — |
 | The Patient Crucible (`7A4A000000000F00`) | -10, 4 | thaumatorium | Pressure in the Tubes | 68 / 1 / 0 | jar_normal:4 |
 | A Furnace Without Fuel (`7A4A000000001000`) | -13, 4 | advanced_alchemical_furnace | The Patient Crucible | 110 / 2 / 0 | ingot_thaumium:16, jar_normal:8 |
@@ -238,7 +277,7 @@ installed Thaumaturge, Adapt, and FTB Quests versions.
 | Across the Glass (`7A4A000000001400`) | -10, -2 | mirror | Measure the Workshop | 60 / 0 / 0 | — |
 | A Bore of Your Own (`7A4A000000001500`) | -13, -3.25 | arcane_bore | Measure the Workshop | 80 / 1 / 0 | ingot_thaumium:8 |
 | Raise the Matrix (`7A4A000000001600`) | 0, 4 | infusion | Fire Beneath the Crucible | 60 / 0 / 0 | — |
-| Hold the Pattern (`7A4A000000001700`) | 0, 7 | Successful InfusionCraftedEvent | Raise the Matrix | 70 / 1 / 0 | jar_normal:3, candle_white:6, Rare |
+| Hold the Pattern (`7A4A000000001700`) | 0, 7 | Successful InfusionCraftedEvent | Raise the Matrix | 70 / 1 / 0 | jar_normal:3, candle_white:6, Rare, 4 aer points, 3 praecantatio points |
 | The Weight of Symmetry (`7A4A000000001800`) | -3, 7 | infusion_stable | Raise the Matrix | 52 / 0 / 0 | — |
 | Tuning the Matrix (`7A4A000000001900`) | -3, 10 | infusion_boost | Raise the Matrix | 55 / 0 / 0 | — |
 | Gear That Carries Its Weight (`7A4A000000001A00`) | 3, 7 | boots_traveller | Raise the Matrix | 52 / 0 / 0 | — |
@@ -253,7 +292,7 @@ installed Thaumaturge, Adapt, and FTB Quests versions.
 | An Answer from the Node (`7A4A000000002300`) | 9, -2 | node_transducer | An Idle Wand Charges | 72 / 1 / 0 | — |
 | The Cost of Waste (`7A4A000000002400`) | 12, 0 | flux_cleanup | An Idle Wand Charges | 50 / 0 / 0 | — |
 | Close What You Opened (`7A4A000000002500`) | 13, 3 | rift_closer | The Cost of Waste | 75 / 1 / 0 | — |
-| Give Clay a Mind (`7A4A000000002600`) | -6, 8 | mind_clockwork | Raise the Matrix | 58 / 0 / 0 | ingot_brass:4 |
+| Give Clay a Mind (`7A4A000000002600`) | -6, 8 | mind_clockwork | Raise the Matrix | 58 / 0 / 0 | ingot_brass:4, 4 terra points |
 | A Job Worth Doing (`7A4A000000002700`) | -8.5, 9.5 | seal_store | Give Clay a Mind | 48 / 0 / 0 | — |
 | A Mind With Initiative (`7A4A000000002800`) | -6, 11 | mind_biothaumic | Give Clay a Mind | 62 / 0 / 0 | — |
 | A Workshop That Runs Itself (`7A4A000000002900`) | -9.5, 13 | golem_logistics | A Job Worth Doing, A Mind With Initiative | 98 / 2 / 0 | ingot_thaumium:12, ingot_brass:12 |
@@ -263,13 +302,13 @@ installed Thaumaturge, Adapt, and FTB Quests versions.
 | Working With the Rift (`7A4A000000002D00`) | 0, 17.5 | void_siphon | Metal From the Void | 62 / 0 / 0 | ingot_void:3 |
 | Four Eyes in the Keystone (`7A4A000000002E00`) | 4.5, 17.5 | oculus | Metal From the Void | 76 / 0 / 0 | — |
 | Beyond the Obelisk (`7A4A000000002F00`) | 6.5, 20 | outer_revelations | Four Eyes in the Keystone | 80 / 1 / 0 | — |
-| A Pearl From Beyond (`7A4A000000003000`) | 9, 21.5 | Known primordial_pearl | Beyond the Obelisk | 124 / 2 / 0 | ingot_void:8 |
+| A Pearl From Beyond (`7A4A000000003000`) | 9, 21.5 | Known primordial_pearl | Beyond the Obelisk | 124 / 2 / 0 | ingot_void:8, 4 alienis points |
 | Hold All Six Primals (`7A4A000000003100`) | 10.5, 1 | Possess thaumaturge:staff_rod_primal and finish staff_primal | Better Conduits | 132 / 2 / 0 | ingot_void:12, pedestal_arcane:4 |
-| Magister of the Arcane (`7A4A000000003200`) | -0.5, 21 | All attached quests | A Furnace Without Fuel, Runes Under the Skin, A Workshop That Runs Itself, A Pearl From Beyond, Hold the Pattern | 160 / 3 / 1 | primordial_pearl:1, ingot_void:12, Epic |
+| Magister of the Arcane (`7A4A000000003200`) | -0.5, 21 | All attached quests | A Furnace Without Fuel, Runes Under the Skin, A Workshop That Runs Itself, A Pearl From Beyond, Hold the Pattern | 160 / 3 / 1 | primordial_pearl:1, ingot_void:12, Epic, 6 ordo points, 6 aer points |
 | Essentia on the Network (`7A4A000000003300`) | -12.5, 9 | ae2_essentia | Pressure in the Tubes | 48 / 0 / 0 | — |
 | The Network Runs an Infusion (`7A4A000000003400`) | -13, 12 | ae2_infusion | Essentia on the Network | 70 / 1 / 0 | jar_normal:4 |
 
-Total including optional AE2 nodes is **3,107 XP, 23 Knowledge and 1 Power**.
+Total including optional AE2 nodes is **3,107 XP, 23 Knowledge and 1 Power**, plus **39 Thaumcraft aspect points**.
 
 ## Table contents
 
