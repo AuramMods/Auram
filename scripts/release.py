@@ -136,14 +136,16 @@ def main() -> int:
     parser.add_argument("--output", type=Path, help="Local distribution output directory")
     parser.add_argument("--signing-key", type=Path, help="Private pack signing key outside Git")
     parser.add_argument("--previous-catalog", type=Path, help="Verified immediate predecessor catalog for immutable payload reuse")
+    parser.add_argument("--notes-file", type=Path, help="Markdown changelog for a new GitHub release")
     parser.add_argument("--git-only", action="store_true", help="Explicit legacy Git tag/changelist publication without distribution assets")
     args = parser.parse_args()
 
     try:
+        notes = args.notes_file.read_text(encoding="utf-8") if args.notes_file else None
         if args.build_bundles or args.publish_bundles:
             fetch_releases(ROOT,args.remote)
             version=args.build_bundles or args.publish_bundles
-            distribution(args,version,publish=bool(args.publish_bundles))
+            distribution(args, version, publish=bool(args.publish_bundles), notes=notes)
             return 0
         if args.push_only:
             version = str(json.loads(git(ROOT, "show", "HEAD:auram.json"))["version"])
@@ -164,7 +166,7 @@ def main() -> int:
 
         push_release(ROOT, args.remote, version)
         if not args.git_only:
-            distribution(args,version,publish=True)
+            distribution(args, version, publish=True, notes=notes)
         print(f"Published Auram build {version} to {args.remote}.")
         return 0
     except subprocess.CalledProcessError as error:
@@ -178,7 +180,7 @@ def main() -> int:
         return 1
 
 
-def distribution(args,version: str,publish: bool) -> None:
+def distribution(args, version: str, publish: bool, *, notes: str | None = None) -> None:
     from bundle_build import build, tagged
     from bundle_contract import safe_path
     from bundle_publish import gh
@@ -208,7 +210,7 @@ def distribution(args,version: str,publish: bool) -> None:
     print(json.dumps(info,indent=2),flush=True)
     if publish:
         from bundle_publish import publish as publish_assets
-        print(json.dumps(publish_assets(ROOT,version,output),indent=2),flush=True)
+        print(json.dumps(publish_assets(ROOT, version, output, notes=notes), indent=2), flush=True)
 
 
 if __name__ == "__main__":

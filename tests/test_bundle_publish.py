@@ -30,6 +30,7 @@ class FakeGitHub:
         if action=="create":
             if "--verify-tag" not in args: raise AssertionError("Publication must use a preexisting remote tag")
             self.states[tag]={"tagName":tag,"isDraft":True,"isPrerelease":False,"targetCommitish":args[args.index('--target')+1],"url":f"https://github.com/AuramMods/Auram/releases/tag/{tag}"}
+            self.states[tag]["body"] = Path(args[args.index("--notes-file") + 1]).read_text(encoding="utf-8")
             (self.root/tag).mkdir(); return ""
         if action=="upload":
             for name in args[3:-1]:
@@ -77,6 +78,18 @@ class PublicationTests(unittest.TestCase):
         self.publish()
         self.assertEqual(head,self.f.git('rev-parse','HEAD'))
         self.assertEqual(len([c for c in self.gh.calls if c[1]=='create']),1)
+
+    def test_custom_notes_stay_with_the_draft_through_publication(self):
+        tag = self.f.base["name"]
+        notes = "## Quests\n\n- Removed the generated Chaos chapters.\n"
+        self.gh.fail_upload = True
+        with self.assertRaises(subprocess.CalledProcessError):
+            publish(self.f.root, tag, self.f.cache / tag, self.gh, notes=notes)
+        self.assertEqual(notes, self.gh.states[tag]["body"])
+
+        self.publish()
+        self.assertFalse(self.gh.states[tag]["isDraft"])
+        self.assertEqual(notes, self.gh.states[tag]["body"])
 
     def test_corrupt_local_payload_fails_before_upload(self):
         payload=next((self.f.cache/self.f.base['name']).glob('pack-*.zip'))

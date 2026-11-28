@@ -55,7 +55,7 @@ def verify_remote(tag: str, target: dict, run=gh) -> tuple[dict,dict]:
     return state,document
 
 
-def publish(root: Path, tag: str, directory: Path, run=gh) -> dict:
+def publish(root: Path, tag: str, directory: Path, run=gh, *, notes: str | None = None) -> dict:
     target=tagged(root,tag)
     document,files=verify_local(directory,target)
     existing=release(tag,run)
@@ -79,10 +79,16 @@ def publish(root: Path, tag: str, directory: Path, run=gh) -> dict:
         if any(old_document["bundles"].get(sha) != bundle for sha, bundle in references.items()):
             raise ValueError(f"An inherited payload does not match the published catalog for {older}")
     if existing is None:
+        notes_text = notes or (
+            f"Auram pack {tag}\n\nCommit: {target['sha']}\n\n"
+            "Locally built, signed partial pack payloads and a complete target inventory. "
+            "Java/Minecraft/Forge runtime data is not included. Fresh snapshots use "
+            "sparse Git retrieval; older launchers retain schema-1 tag/changelist support.\n"
+        )
         with tempfile.TemporaryDirectory() as temporary:
-            notes=Path(temporary)/"notes.md"
-            notes.write_text(f"Auram pack {tag}\n\nCommit: {target['sha']}\n\nLocally built, signed partial pack payloads and a complete target inventory. Java/Minecraft/Forge runtime data is not included. Fresh snapshots use sparse Git retrieval; older launchers retain schema-1 tag/changelist support.\n",encoding="utf-8")
-            run("release","create",tag,"--verify-tag","--target",target["sha"],"--title",f"Auram build {tag}","--notes-file",str(notes),"--draft")
+            notes_path = Path(temporary) / "notes.md"
+            notes_path.write_text(notes_text, encoding="utf-8")
+            run("release","create",tag,"--verify-tag","--target",target["sha"],"--title",f"Auram build {tag}","--notes-file",str(notes_path),"--draft")
     # Only drafts may replace assets. No workflow is dispatched or awaited.
     run("release","upload",tag,*[str(directory/name) for name in files],"--clobber")
     verify_remote(tag,target,run)
