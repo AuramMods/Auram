@@ -421,6 +421,14 @@ void main() {
 
 				#if defined CLOUDS_INTERSECT_TERRAIN
 					VolumetricClouds = renderClouds(volumeRay.xyz, volumeRay.w, vec2(noise_1,noise_2), directLightColor, indirectLightColor, cloudDistance);
+					#if defined AURAM_LOCAL_WEATHER && defined VOLUMETRIC_CLOUDS && defined CloudLayer0
+						if (isEyeInWater == 0) {
+							vec3 origin = cameraPosition + gbufferModelViewInverse[3].xyz;
+							vec3 ray = mat3(gbufferModelViewInverse) * volumeRay.xyz;
+							auramComposeRainCurtains(origin, ray, volumeRay.w, LAYER0_minHEIGHT, noise_2,
+								indirectLightColor, VolumetricClouds, cloudDistance);
+						}
+					#endif
 				#endif
 
 				float atmosphereAlpha = 1.0;

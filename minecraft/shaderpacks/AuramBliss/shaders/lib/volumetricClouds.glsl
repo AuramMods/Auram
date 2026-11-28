@@ -1,4 +1,5 @@
 #include "/lib/auram_weather.glsl"
+#include "/lib/auram_storm.glsl"
 
 #ifdef HQ_CLOUDS
 	int maxIT_clouds = minRayMarchSteps;
@@ -268,8 +269,8 @@ float cloudVol(int layer, in vec3 pos, in vec3 samplePos, in float cov, in int L
 	return cloud;
 }
 
-float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, float maxHeight, out float lightMultiplier){
-    lightMultiplier = 1.0;
+float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, float maxHeight, out vec2 cloudLight){
+    cloudLight = vec2(1.0, 0.0);
 
 	#ifdef AETHER_SHADER
 		if (pos.y <= LAYER0_minHEIGHT || pos.y >= LAYER0_maxHEIGHT) return 0.0;
@@ -288,13 +289,13 @@ float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, flo
 	float density = LoD < 0 ? max(coverageSP - 0.27 * erosion, 0.0)
 			: cloudVol(layer, pos, samplePos, coverageSP, LoD, minHeight, maxHeight, erosion);
 	if (!lowDeck && density > 0.0) weather = cloudWeather(pos.xz);
-	lightMultiplier = weather.z;
+	cloudLight = weather.zy;
 	return density * cloudWeatherDensity(weather);
 }
 
 float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, float maxHeight) {
-    float lightMultiplier;
-    return GetCumulusDensity(layer, pos, LoD, minHeight, maxHeight, lightMultiplier);
+    vec2 cloudLight;
+    return GetCumulusDensity(layer, pos, LoD, minHeight, maxHeight, cloudLight);
 }
 
 #ifndef CLOUDSHADOWSONLY
@@ -448,8 +449,8 @@ vec4 renderLayer(
 		#endif
 		float sampleDistance = stepStart + stepLength * sampleOffset;
 		rayProgress = cameraPosition + rayDirection * sampleDistance;
-		float lightMultiplier;
-		float cumulus = GetCumulusDensity(layer, rayProgress, 1, minHeight, maxHeight, lightMultiplier);
+		vec2 cloudLight;
+		float cumulus = GetCumulusDensity(layer, rayProgress, 1, minHeight, maxHeight, cloudLight);
 		float heightInLayer = (rayProgress.y - minHeight) / (maxHeight - minHeight);
 		float fadedDensity = cloudDensity * pow(clamp(heightInLayer * 4.0, 0.0, 1.0), 2.0);
 		float CumulusWithDensity = cloudDensity * cumulus;
@@ -481,7 +482,12 @@ vec4 renderLayer(
 			#endif
 
 			float skyScatter = clamp(1.0 - heightInLayer, 0.0, 1.0);
-			vec3 lighting = DoCloudLighting(CumulusWithDensity, skyLightCol * skylightOcclusion, skyScatter, directLight, sunScatter, sunMultiScatter, distantfog) * lightMultiplier;
+			vec3 lighting = DoCloudLighting(CumulusWithDensity, skyLightCol * skylightOcclusion, skyScatter, directLight, sunScatter, sunMultiScatter, distantfog) * cloudLight.x;
+			#if defined AURAM_LOCAL_WEATHER && defined VOLUMETRIC_CLOUDS && defined CloudLayer0
+				if (layer == 0 && cloudLight.y > 0.42) {
+					lighting += auramStormFlash(rayProgress, minHeight, cloudLight.y);
+				}
+			#endif
 
 			float transmittance = exp(-stepLength * muE);
 			float opacity = (1.0 - transmittance) * TOTAL_EXTINCTION;
