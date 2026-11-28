@@ -10,6 +10,9 @@ uniform vec4 auramWeatherBounds;
 uniform vec3 auramWeatherRoof;
 uniform float auramWeatherTime;
 
+const float auramRainMistStart = 20.0;
+const float auramRainStreakEnd = 40.0;
+
 struct AuramWeatherSample {
     vec4 field; // Wind x and z, humidity, total precipitation.
     vec2 detail; // Low pressure, snow.

@@ -90,7 +90,7 @@ vec3 cloudWeather(vec2 worldPosition) {
             float lowPressure = weather.detail.x;
             float humidity = smoothstep(0.22, 0.90, weather.field.z);
             float rain = smoothstep(0.025, 0.80, weather.field.w);
-            float lightMultiplier = (1.0 - 0.21 * lowPressure) * (1.0 - 0.60 * rain);
+            float lightMultiplier = (1.0 - 0.24 * lowPressure) * (1.0 - 0.80 * rain);
             return vec3(humidity, rain, lightMultiplier);
         }
     #endif
@@ -291,8 +291,10 @@ float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, flo
 			: cloudVol(layer, pos, samplePos, coverageSP, LoD, minHeight, maxHeight, erosion);
     // Keep thin edges translucent. Storm color and density build up in the lower deck's billows.
     float body = smoothstep(0.045, 0.42, density);
-    cloudLight = vec2(mix(1.0, weather.z, body), weather.y);
-    return density * (1.0 + 0.30 * weather.x + 0.70 * weather.y * body);
+    float shade = smoothstep(0.012, 0.24, density);
+    cloudLight = vec2(mix(1.0, weather.z, shade), weather.y);
+    float denseStorm = 0.22 * smoothstep(0.55, 0.98, weather.y);
+    return density * (1.0 + 0.30 * weather.x + (0.70 * weather.y + denseStorm) * body);
 }
 
 float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, float maxHeight) {

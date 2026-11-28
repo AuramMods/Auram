@@ -53,7 +53,6 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
                             float dither, vec3 ambientLight, inout vec4 cloud, inout float cloudDistance) {
     if (!auramWeatherActive) return;
 
-    const float nearRain = 42.0;
     const float farRain = 2048.0;
     vec3 slabMin = vec3(auramWeatherBounds.x * 16.0, min(-96.0, cloudBase - 160.0), auramWeatherBounds.y * 16.0);
     vec3 slabMax = vec3(auramWeatherBounds.z * 16.0, cloudBase + 17.0, auramWeatherBounds.w * 16.0);
@@ -62,7 +61,7 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
     vec3 last = (slabMax - origin) * inverseRay;
     vec3 entry = min(first, last);
     vec3 exit = max(first, last);
-    float start = max(nearRain, max(entry.x, max(entry.y, entry.z)));
+    float start = max(auramRainMistStart, max(entry.x, max(entry.y, entry.z)));
     float end = min(farRain, min(exit.x, min(exit.y, exit.z)));
     if (surfaceDistance >= 0.0) end = min(end, surfaceDistance);
     if (end <= start) return;
@@ -87,12 +86,12 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
             float drop = clamp(cloudBase - position.y, 0.0, 185.0);
             vec2 column = position.xz - weather.xy * (drop * 0.19);
             vec2 fall = vec2(0.00020, 0.00038) * (position.y + auramWeatherTime * 16.0);
-            float streaks = texture2DLod(noisetex, column / vec2(330.0, 465.0) + fall, 0.0).r;
-            float curtain = mix(0.22, 1.0, smoothstep(0.26, 0.72, streaks));
+            float wisps = texture2DLod(noisetex, column / vec2(6400.0, 9200.0) + fall * 0.05, 0.0).r;
+            float curtain = mix(0.27, 1.0, smoothstep(0.20, 0.80, wisps));
             float heightFade = 1.0 - smoothstep(cloudBase - 35.0, cloudBase + 17.0, position.y);
-            float visibility = smoothstep(nearRain, 112.0, distance)
+            float visibility = smoothstep(auramRainMistStart, 94.0, distance)
                              * (1.0 - smoothstep(farRain - 240.0, farRain, distance));
-            float density = 0.016 * rain * curtain * heightFade * visibility;
+            float density = 0.0185 * rain * curtain * heightFade * visibility;
             float midpoint = clamp(split, from, to);
             float frontDepth = density * (midpoint - from);
             float rearDepth = density * (to - midpoint);
@@ -115,7 +114,7 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
     float rearOpacity = frontTransmission * cloud.a * (1.0 - rearTransmission);
     float visibleCloud = frontTransmission * (1.0 - cloud.a);
     float combinedOpacity = frontOpacity + rearOpacity + visibleCloud;
-    vec3 rainLight = ambientLight * vec3(0.48, 0.57, 0.72);
+    vec3 rainLight = ambientLight * vec3(0.38, 0.45, 0.55);
     cloud.rgb = cloud.rgb * frontTransmission + rainLight * (frontOpacity + rearOpacity);
     cloud.a *= frontTransmission * rearTransmission;
     cloudDistance = (visibleCloud * cloudDistance

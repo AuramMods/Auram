@@ -87,7 +87,8 @@ float auramRainStreak(vec3 position, vec2 slope, float spacing,
     float core = (snow ? 0.11 : 0.045) * mix(0.72, 1.20, seed) * taper;
     float radius = length(offset);
     float aa = min(0.06, pixelRadius);
-    float across = 1.0 - smoothstep(max(core - aa, core * 0.30), core + aa, radius);
+    float feather = snow ? aa : max(aa, core * 0.44);
+    float across = 1.0 - smoothstep(max(core - feather, core * 0.30), core + aa, radius);
     if (across <= 0.0) return 0.0;
 
     float streak = snow ? 1.0 - smoothstep(0.20, 1.0, abs(height))
@@ -157,7 +158,7 @@ AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
     float xWeight = smoothstep(-0.23, 0.23, (across.x - across.y) / max(length(acrossRay), 0.001));
     vec2 axisWeights = vec2(xWeight, 1.0 - xWeight);
     float pixelWidth = 2.0 * texelSize.y * abs(gbufferProjectionInverse[1].y);
-    float depthLimit = surfaceDistance < 0.0 ? 82.0 : surfaceDistance;
+    float depthLimit = surfaceDistance < 0.0 ? auramRainStreakEnd : min(surfaceDistance, auramRainStreakEnd);
     const vec3 planeSpacing = vec3(2.35, 7.5, 23.0);
     const vec3 detailRadius = vec3(4.0, 14.0, 38.0);
     const vec3 nearStart = vec3(1.00, 5.5, 22.0);
@@ -181,6 +182,7 @@ AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
                 if (along >= limit) break;
                 float visibility = axisWeight * smoothstep(nearStart[tier], nearEnd[tier], along)
                                  * (1.0 - smoothstep(farStart[tier], farEnd[tier], along))
+                                 * (1.0 - smoothstep(auramRainMistStart, auramRainStreakEnd, along))
                                  * smoothstep(0.0, 0.45, depthLimit - along);
                 if (visibility <= 0.0) continue;
                 vec2 planeSeed = vec2(17.31, 23.47) * vec2(float(axis) + plane * 0.37, float(tier) - plane * 0.61);
@@ -244,5 +246,5 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
     // Against a bright sky, droplets slightly dim the scene along the streak.
     float extinction = mix(0.14, 0.42, smoothstep(-0.05, 0.27, sunElevation));
     color *= 1.0 - extinction * drops.rain * visibility;
-    return color + lit * (highlight * drops.rain + 1.3 * drops.snow) * visibility;
+    return color + lit * (0.80 * highlight * drops.rain + 1.3 * drops.snow) * visibility;
 }
