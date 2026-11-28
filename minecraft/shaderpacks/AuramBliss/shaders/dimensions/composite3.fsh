@@ -84,7 +84,6 @@ uniform float caveDetection;
   #include "/lib/sky_gradient.glsl"
   #include "/lib/lightning_stuff.glsl"
   #include "/lib/climate_settings.glsl"
-  #include "/lib/auram_weather.glsl"
 	// #define CLOUDSHADOWSONLY
   // #include "/lib/volumetricClouds.glsl"
 #endif
@@ -590,15 +589,6 @@ void main() {
   color *= vl.a*cloudAlpha ;
   color += vl.rgb;
 
-  #ifdef AURAM_LOCAL_WEATHER
-    if (isEyeInWater == 0 && auramWeatherActive) {
-      float rainAlpha = auramRainVolume(cameraPosition, np3, linearDistance);
-      vec3 airLight = texelFetch2D(colortex4, ivec2(6, 37), 0).rgb;
-      vec3 scatter = color * 1.4 + clamp(airLight * 0.055 + vl.rgb * 0.18, vec3(0.12), vec3(6.0));
-      vec3 rainColor = color + scatter;
-      color = mix(color, rainColor, rainAlpha);
-    }
-  #endif
   bloomyFogMult *= mix(vl.a,vl.a*0.5 + 0.5, rainStrength);
   
 ////// --------------- VARIOUS FOG EFFECTS (in front of volumetric fog)

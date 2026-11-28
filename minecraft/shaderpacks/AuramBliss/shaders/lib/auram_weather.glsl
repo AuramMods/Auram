@@ -70,42 +70,6 @@ float auramRainHash(vec2 cell) {
     return fract((p.x + p.y) * p.z);
 }
 
-float auramRainVolume(vec3 origin, vec3 ray, float distance) {
-    if (!auramWeatherActive || distance < 0.9) return 0.0;
-    float opacity = 0.0;
-    // Each band represents a longer stretch of air as distance grows.
-    for (int band = 0; band < 7; band++) {
-        float layer = float(band);
-        float along = 1.5 * pow(2.20, layer);
-        if (along >= distance - 0.15) break;
-        vec3 position = origin + ray * along;
-        vec4 weather = auramSampleWeather(position.xz);
-        bool snow = weather.w < 0.0;
-        float intensity = abs(weather.w);
-        #if defined VOLUMETRIC_CLOUDS && defined CloudLayer0
-            intensity *= 1.0 - smoothstep(float(CloudLayer0_height) + 18.0,
-                                          float(CloudLayer0_height) + 62.0, position.y);
-        #endif
-        if (intensity < 0.015 || auramRainRoof(position)) continue;
-
-        float scale = max(0.32, along * 0.012);
-        vec2 tilted = (position.xz + position.y * weather.xy * (snow ? 0.72 : 0.48)) / scale;
-        if (snow) {
-            tilted += vec2(sin(position.y * 0.27 + auramWeatherTime), cos(position.y * 0.33)) * 0.28;
-        }
-        vec2 cell = floor(tilted);
-        float rng = auramRainHash(cell + vec2(layer * 37.0, 0.0));
-        vec2 offset = vec2(rng, auramRainHash(cell - vec2(0.0, 51.0 + layer))) * 0.54 + 0.23;
-        float dropRadius = snow ? 0.12 : 0.056;
-        float drop = 1.0 - smoothstep(dropRadius * 0.40, dropRadius, length(fract(tilted) - offset));
-        float falling = fract((position.y + auramWeatherTime * (snow ? 1.7 : 10.0)) / (scale * 9.0) + rng);
-        float streak = smoothstep(0.03, 0.07, falling)
-                * (1.0 - smoothstep(snow ? 0.11 : 0.25, snow ? 0.17 : 0.39, falling));
-        float visible = 1.0 - smoothstep(intensity * 0.85, intensity * 0.85 + 0.15, rng);
-        opacity += drop * streak * visible * mix(0.24, 0.095, layer / 6.0);
-    }
-    return clamp(opacity, 0.0, 0.75);
-}
 #endif
 
 #endif
