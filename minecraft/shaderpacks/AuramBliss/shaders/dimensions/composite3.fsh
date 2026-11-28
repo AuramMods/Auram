@@ -297,7 +297,14 @@ void ApplyDistortion(inout vec2 Texcoord, vec2 TangentNormals, float lineardista
   float refractionStrength = isTranslucentEntity ? 0.25 : 1.0 ;
 
   // Texcoord = abs(Texcoord + (TangentNormals * clamp((ld(depths.x) - ld(depths.y)) * 0.5,0.0,0.15)) * RENDER_SCALE * refractionStrength );
-  Texcoord = abs(Texcoord + (TangentNormals * mix(0.01, 0.1, pow(clamp(1.0-lineardistance/(32*4),0.0,1.0),2))) * RENDER_SCALE * refractionStrength );
+  Texcoord += TangentNormals * mix(0.01, 0.1, pow(clamp(1.0-lineardistance/(32*4),0.0,1.0),2))
+               * RENDER_SCALE * refractionStrength;
+  vec2 firstCenter = 0.5 * texelSize;
+  vec2 lastCenter = (TAA_VIEWPORT_SIZE(1.0 / texelSize) - 0.5) * texelSize;
+  if (any(lessThan(Texcoord, firstCenter)) || any(greaterThan(Texcoord, lastCenter))) {
+    Texcoord = UnalteredTexcoord;
+    return;
+  }
 
   float DistortedAlpha = decodeVec2(texture2D(colortex11,Texcoord).b).g;
   // float DistortedAlpha = decodeVec2(texelFetch2D(colortex11,ivec2(Texcoord/texelSize),0).b).g;
@@ -559,11 +566,11 @@ void main() {
       linearDistance = length(vec3(p3.x,max(-p3.y,0.0),p3.z));
       float fogfade = exp(-0.001 * linearDistance * linearDistance);
       #ifdef AURAM_VOXY_DEPTH
-        // The tinted absorption below handles near water. Fade distant terrain
-        // gradually past the chunk handoff so the fog does not hide it first.
+        // Use one continuous visibility curve for near and LoD terrain.
+        // Begin fading beyond the terrain overlap, then let the seabed recede into haze.
         if (vxNearRenderDistance > 0.0) {
-          float fadeStart = min(vxNearRenderDistance, 64.0);
-          fogfade = 1.0 - smoothstep(fadeStart, fadeStart + 32.0, linearDistance);
+          float fadeStart = max(vxNearRenderDistance, 48.0);
+          fogfade = 1.0 - smoothstep(fadeStart, fadeStart + max(96.0, fadeStart * 0.5), linearDistance);
         }
       #endif
       vec3 thresholdAbsorbedColor = mix(maxAbsorb, absorbColor, clamp(dot(absorbColor,vec3(0.33333)),0.0,1.0));

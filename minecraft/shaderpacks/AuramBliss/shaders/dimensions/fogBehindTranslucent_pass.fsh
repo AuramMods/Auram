@@ -398,7 +398,8 @@ void main() {
 		float estimatedDepth = Vdiff * abs(VdotU) ;	//assuming water plane
 		float estimatedSunDepth = estimatedDepth / max(abs(WsunVec.y), 0.001); // assuming water plane
         #ifdef AURAM_VOXY_DEPTH
-            if (iswater && auramWaterColumnUsesVoxy(z0, DH_z0, z, DH_z) && (z < 1.0 || auramHasVoxyDepth(DH_z))) {
+            // Keep the optical depth continuous when the renderer changes.
+            if (iswater && (z < 1.0 || auramHasVoxyDepth(DH_z))) {
                 viewPos1 = auramFrontViewPosition(tc / RENDER_SCALE, z, DH_z);
                 vec3 waterColumn = viewPos1 - viewPos0;
                 Vdiff = max(length(viewPos1) - length(viewPos0), 0.0);
