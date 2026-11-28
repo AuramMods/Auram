@@ -1,12 +1,11 @@
 #if defined AURAM_LOCAL_WEATHER && defined VOLUMETRIC_CLOUDS && defined CloudLayer0
 
-vec3 auramStormFlash(vec3 position, float cloudBase, float storm) {
-    // Each world-space cell has its own schedule and a light contained inside it.
-    const float cellSize = 208.0;
-    vec2 grid = position.xz / cellSize;
-    vec2 cell = floor(grid);
+const float auramFlashCellSize = 208.0;
+const float auramFlashRadius = 111.0;
+
+vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness) {
     float seed = auramRainHash(cell + vec2(29.0, 71.0));
-    float period = mix(20.0, 34.0, seed);
+    float period = mix(20.0, 34.0, seed) / 1.40;
     float clock = auramWeatherTime / period + seed;
     float age = fract(clock) * period;
     if (age >= 0.49) return vec3(0.0);
@@ -16,16 +15,37 @@ vec3 auramStormFlash(vec3 position, float cloudBase, float storm) {
     if (eventSeed < 0.37) return vec3(0.0);
 
     vec2 center = vec2(eventSeed, auramRainHash(event + vec2(31.0, 67.0)));
-    center = mix(vec2(0.36), vec2(0.64), center);
-    vec3 offset = vec3((fract(grid) - center) * cellSize, position.y - cloudBase - 32.0 - 32.0 * seed);
-    offset.z *= 1.32;
-    float reach = 1.0 - smoothstep(7.0, 74.0, length(offset));
+    center = (cell + mix(vec2(0.36), vec2(0.64), center)) * auramFlashCellSize;
+    float coreY = base + thickness * mix(0.54, 0.71, seed);
+    vec3 offset = vec3(position.xz - center, (position.y - coreY) * 1.32);
+    float reach = 1.0 - smoothstep(10.5, auramFlashRadius, length(offset));
 
     float first = smoothstep(0.0, 0.024, age) * (1.0 - smoothstep(0.055, 0.21, age));
     float second = smoothstep(0.15, 0.18, age) * (1.0 - smoothstep(0.22, 0.49, age));
-    float flash = (first + 0.46 * second) * reach * reach * smoothstep(0.42, 0.90, storm);
+    float flash = (first + 0.46 * second) * reach * reach;
     vec3 tint = mix(vec3(0.30, 0.30, 1.0), vec3(0.64, 0.31, 1.0), seed);
-    return tint * (4.6 * flash);
+    return tint * (6.9 * flash);
+}
+
+vec3 auramStormFlash(vec3 position, float base, float top, float density, float storm) {
+    float h = (position.y - base) / (top - base);
+    float interior = smoothstep(0.20, 0.50, h) * (1.0 - smoothstep(0.76, 0.96, h))
+                   * smoothstep(0.08, 0.39, density);
+    if (interior <= 0.0 || storm <= 0.42) return vec3(0.0);
+
+    vec2 grid = position.xz / auramFlashCellSize;
+    vec2 cell = floor(grid);
+    vec2 local = fract(grid);
+    vec2 neighbor = sign(local - 0.5);
+    vec2 edge = min(local, 1.0 - local);
+    const float border = auramFlashRadius / auramFlashCellSize - 0.36;
+
+    // A pulse can cross a scheduling-cell boundary without a cut in its glow.
+    vec3 light = auramStormPulse(position, cell, base, top - base);
+    if (edge.x < border) light += auramStormPulse(position, cell + vec2(neighbor.x, 0.0), base, top - base);
+    if (edge.y < border) light += auramStormPulse(position, cell + vec2(0.0, neighbor.y), base, top - base);
+    if (edge.x < border && edge.y < border) light += auramStormPulse(position, cell + neighbor, base, top - base);
+    return light * (interior * smoothstep(0.42, 0.90, storm));
 }
 
 // Trace falling rain in the existing low-resolution scene volume, independent of regular chunk fog range.
