@@ -196,6 +196,22 @@ system can use diminishing returns and ignore machine-only work and fake
 players. Keep scan, Warp and labyrinth event APIs close to the maintained
 Thaumaturge implementation. AuramCore owns pack-level rewards and Adapt policy.
 
+## Journal playtest
+
+The overview and workshop detail show the player view with editing disabled.
+The first render exposed intersecting connectors through the infusion branch.
+The final layout moves the upper Artifice nodes and the Primal Staff and
+omits three long sets of cross-branch connector lines. The dependencies
+remain visible in the individual quest panels.
+
+- [Full chapter in the Journal](thaumaturge/overview.jpg)
+- [Workshop branches at playing zoom](thaumaturge/workshops.jpg)
+
+An isolated Forge client recognized saved discovery before opening the
+Journal, assigned Thaumaturge and recorded an out-of-order Warded Jars
+task. That task waited for its Journal predecessors. Testing used the
+installed Thaumaturge, Adapt, and FTB Quests versions.
+
 ## Journal milestones and payouts
 
 | Journal quest (ID) | Map position | Evidence | Journal predecessors | XP / Knowledge / Power | Items and table |
