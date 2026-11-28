@@ -54,14 +54,14 @@ float auramRainStreak(vec3 position, vec2 slope, float heightFromCamera, float s
                       float intensity, bool snow, vec2 layerOffset, out vec3 normal) {
     normal = vec3(0.0);
     float speed = snow ? 4.0 : 25.0;
-    float period = snow ? 1.45 : max(2.5, spacing * 5.5);
+    float period = snow ? 1.45 : max(3.2, spacing * 6.2);
     float falling = (position.y + auramWeatherTime * speed) / period;
     float phase = fract(falling);
 
     // Keep the streak inside its falling row so it fades out before the next row.
     float extent = snow ? min(0.27, 0.11 + along * 0.0018)
-                        : clamp(0.26 + along * 0.028, 0.26, 1.10);
-    float halfLength = min(extent / period, 0.28);
+                        : min(1.75, 0.55 + along * 0.054) * mix(0.80, 1.10, intensity);
+    float halfLength = min(extent / period, 0.32);
     if (phase < 0.40 - halfLength || phase > 0.60 + halfLength) return 0.0;
 
     // Shear around camera height to avoid large shifts when the wind changes.
@@ -70,19 +70,21 @@ float auramRainStreak(vec3 position, vec2 slope, float heightFromCamera, float s
     vec2 cell = floor(grid) + floor(falling) * vec2(0.703125, 0.4140625);
     float seed = auramRainHash(cell);
     float coverage = smoothstep(seed * 0.88 + 0.035, seed * 0.88 + 0.135, intensity);
-    if (coverage <= 0.0) return 0.0;
+    float height = (phase - mix(0.40, 0.60, seed)) / halfLength;
+    if (coverage <= 0.0 || abs(height) >= 1.0) return 0.0;
 
     vec2 center = 0.24 + 0.52 * vec2(auramRainHash(cell + 13.7), auramRainHash(cell - 28.3));
     vec2 offset = fract(grid) - center;
-    float core = (snow ? 0.11 : 0.043) * mix(0.72, 1.20, seed);
+    // Rain has a bright head and a tapered tail. Snow keeps its round profile.
+    float taper = snow ? 1.0 : mix(1.0, 0.58, smoothstep(-0.20, 1.0, height));
+    float core = (snow ? 0.11 : 0.045) * mix(0.72, 1.20, seed) * taper;
     float radius = length(offset);
     float aa = min(0.06, pixelRadius);
     float across = 1.0 - smoothstep(max(core - aa, core * 0.30), core + aa, radius);
     if (across <= 0.0) return 0.0;
 
-    float head = mix(0.40, 0.60, seed);
-    float height = (phase - head) / halfLength;
-    float streak = 1.0 - smoothstep(snow ? 0.20 : 0.45, 1.0, abs(height));
+    float streak = snow ? 1.0 - smoothstep(0.20, 1.0, abs(height))
+                        : smoothstep(-1.0, -0.50, height) * (1.0 - smoothstep(0.15, 1.0, height));
     normal = vec3(offset.x, dot(offset, slope), offset.y) / max(radius, 0.025);
     return across * streak * coverage * min(1.0, core / max(aa, 0.001));
 }
@@ -115,18 +117,27 @@ AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
         vec3 normal;
         float alpha = auramRainStreak(position, slope, heightFromCamera, spacing, along, pixelRadius,
                                       intensity, snow, vec2(float(band) * 7.31, 0.0), normal);
-        if (!snow && intensity > 0.35) {
-            vec3 extraNormal;
-            float extra = auramRainStreak(position, slope, heightFromCamera, spacing * 0.64, along, pixelRadius / 0.64,
-                                          (intensity - 0.35) / 0.65, false,
-                                          vec2(float(band) * 4.83 + 51.17, 23.43), extraNormal);
-            normal = (normal * alpha + extraNormal * extra) / max(alpha + extra, 0.001);
-            alpha += (1.0 - alpha) * extra;
+        // Progressively add finer drops as precipitation strengthens, using the same weather sample.
+        if (!snow) {
+            for (int layer = 0; layer < 2; ++layer) {
+                float threshold = 0.26 + 0.34 * float(layer);
+                if (intensity <= threshold) break;
+                float spacingScale = 0.62 - 0.13 * float(layer);
+                vec2 offset = vec2(float(band) * 4.83 + 51.17, 23.43) + float(layer) * vec2(37.11, 13.73);
+                vec3 extraNormal;
+                float extra = auramRainStreak(position, slope, heightFromCamera, spacing * spacingScale,
+                                              along, pixelRadius / spacingScale, (intensity - threshold) / (1.0 - threshold),
+                                              false, offset, extraNormal);
+                float added = (1.0 - alpha) * extra;
+                normal = (normal * alpha + extraNormal * added) / max(alpha + added, 0.001);
+                alpha += added;
+            }
         }
         if (alpha < 0.002 || auramRainRoof(position)) continue;
 
         if (surfaceDistance >= 0.0) alpha *= smoothstep(0.0, 0.45, surfaceDistance - along);
-        alpha *= (snow ? 0.42 : 0.56) * (1.0 - smoothstep(10.0, 66.0, along) * 0.75);
+        float farFade = smoothstep(10.0, 66.0, along);
+        alpha *= snow ? 0.42 * (1.0 - 0.75 * farFade) : 0.72 * (1.0 - 0.55 * farFade);
         if (sampleHit.distance == 0.0) sampleHit.distance = along;
         if (snow) {
             sampleHit.snow += (1.0 - sampleHit.snow) * alpha;
@@ -173,9 +184,12 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
                            * clamp(1.0 - darkDistance * darkDistance, 0.0, 1.0), darknessFactor);
     vec3 lit = auramRainLight(origin + ray * drops.distance);
     vec3 refracted = color;
+    float highlight = 1.4;
     if (drops.rain > 0.005) {
         vec3 normal = transpose(viewToWorld) * (drops.normal / drops.rain);
-        vec2 offset = normal.xy * texelSize * (1.5 + 0.8 * drops.rain);
+        // A lit rim and a darker edge keep streaks legible against flat sky and fog.
+        highlight = mix(0.90, 1.90, smoothstep(-0.65, 0.65, dot(normal.xy, vec2(-0.6, 0.8))));
+        vec2 offset = normal.xy * texelSize * (1.7 + 1.0 * drops.rain);
         vec2 warpedUV = clamp(uv + offset, 0.5 * texelSize, 1.0 - 0.5 * texelSize);
         float warpedDepth = auramRainViewRay(warpedUV).w;
         if (warpedDepth < 0.0 || warpedDepth > drops.distance) {
@@ -185,7 +199,7 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
 
     color = mix(color, refracted, drops.rain * visibility);
     // Against a bright sky, droplets slightly dim the scene along the streak.
-    float extinction = mix(0.08, 0.29, smoothstep(-0.05, 0.27, sunElevation));
+    float extinction = mix(0.14, 0.42, smoothstep(-0.05, 0.27, sunElevation));
     color *= 1.0 - extinction * drops.rain * visibility;
-    return color + lit * (drops.rain + 1.3 * drops.snow) * visibility;
+    return color + lit * (highlight * drops.rain + 1.3 * drops.snow) * visibility;
 }
