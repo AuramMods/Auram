@@ -1,5 +1,8 @@
 # Auram
 
+See [Quest authoring](docs/QUEST_AUTHORING.md) for the chapter design and Adapt
+progression conventions.
+
 ## Publishing a pack update
 
 Requires Git, Python 3.10+, Minisign, authenticated GitHub CLI (`gh`), a configured

@@ -1,0 +1,154 @@
+# Auram quest authoring
+
+Give each major content mod a chapter that doubles as a field guide. Players
+should be able to follow it to learn the mod, or play the mod naturally and
+find their completed milestones waiting for them in the Journal. Start with
+milestones that reflect using a system, then add optional projects for depth.
+
+## Chapter and skill plan
+
+| Pack content | Chapter | Adapt skill line |
+| --- | --- | --- |
+| Thaumcraft gameplay in Thaumaturge | Thaumcraft | Thaumaturge (`auram:thaumaturge`) |
+| Botania | Botania | Elven (`auram:elven`) |
+| Blood Magic | Blood Magic | Demonic (`auram:demonic`) |
+| Ars Magica Legacy | Ars Magica | Decide with the chapter |
+
+Reserve these IDs for the future lines. Start the lines without adaptations.
+Quest rewards give the new lines a purpose before abilities are designed.
+Extend AuramCore's existing `auram` Adapt addon when registering the lines.
+The bridge can be tested against existing lines from Adapt while these are
+being designed.
+
+Some mods already have generated Chaos chapters. Review those before adding a
+curated chapter. Decide how each existing quest will coexist with, link to, or
+be migrated into the field guide. Preserve live quest, task, and reward IDs when
+editing existing content and avoid giving two progression payouts for the same
+milestone.
+
+## Discovering a chapter
+
+1. Pick a natural first action in the actual pack version. Opening a mod's
+   specific guidebook, completing its first research, interacting with its first
+   workstation, or using a deliberate starter item are candidates. A shared
+   ingredient such as paper or a flower is rarely a strong enough signal.
+2. Make the chapter's entry quest complete from that action without requiring
+   the Journal to be open. Use an existing advancement, a specific item task, or
+   another built-in task when it can distinguish the action accurately. A
+   vanilla advancement or another persisted milestone can catch up a player
+   who already did the work.
+3. Hide the entry quest until the discovery task completes. In FTB Quests
+   2001.4.17, a single-task entry quest can use `invisible: 1b` with
+   `invisible_until_tasks: 1`. Set `hide_until_deps_complete: 1b` on attached
+   nodes that must stay hidden until entry. The chapter appears when it has a
+   visible node or link. Keep early backlinks and quest links hidden too, and
+   verify visibility as a normal player with quest editing disabled.
+4. Reveal the starting branches together. Inside an unlocked chapter, let
+   players see the next useful steps and record progress on independent
+   branches as they play. Use dependency edges to explain prerequisites that
+   exist in the mod or to structure reveals. Use flexible FTB progression
+   where work should count before a guide node is complete.
+
+If a mod has no suitable event or persisted state, document the missing signal
+and add a small optional server-side hook later. Record the successful action
+and attribute it to the responsible player. Prefer a Forge event, advancement,
+or documented mod API. Use a targeted mixin when the mod has no equivalent hook.
+Prefer one durable record of a milestone over continuous block, inventory, or
+entity scans. An authoring handoff should name the event or state, identify
+which player gets credit, and describe how returning players are handled.
+
+## Soft prerequisites between chapters
+
+Put Adapt level checks on the **entry quest** for a later chapter. Apply them
+sparingly where a little experience with another system will help. For example,
+Ars Magica Legacy could reveal its guide after its own entry action and both
+Elven 5 and Thaumaturge 5. Keep the mod's actual crafting and gameplay available.
+Avoid Adapt level requirements inside a chapter or on quests that supply the
+XP needed to reach that same requirement.
+
+Put all skill requirements into **one** Adapt Skill Level task. A single player
+must meet every listed level. When they do, normal FTB Quests team rules share
+the entry completion. Two teammates each meeting half the list cannot combine
+their levels. A completed entry remains complete if a player later loses levels.
+
+## Coverage and rewards
+
+- Inventory the current mod's guidebook or research tabs, meaningful
+  machines, resource loops, milestone recipes, and late-game systems. Record
+  which node teaches or demonstrates each system. Group cosmetic variants and
+  interchangeable recipes into optional nodes.
+- Use a concrete title and a short description of what to do, where to do it,
+  and why it matters. Link the relevant in-game guide entry where possible.
+  Test that the task distinguishes crafting, owning, placing, and actively
+  using a block when that distinction matters.
+- Give modest skill XP for real progress and more for longer or riskier
+  achievements. Use skill-specific knowledge for substantial milestones.
+  Reserve permanent Ability Power for rare capstones, with a chapter-wide
+  budget. Improve a player's next attempt with supplies appropriate to that
+  stage. Keep rewards within the progression they've reached.
+- For the first successful Thaumcraft infusion, an example reward is
+  Thaumaturge XP plus a few warded jars and candles or skulls appropriate for
+  the altar. The guide should explain stabilizer placement and essentia supply.
+  Qualify altar construction and successful infusion as distinct milestones if
+  the pack exposes both. Check the live item IDs and recipes before assigning
+  reward counts.
+- For Thaumcraft, begin the coverage audit with discovery and scanning, research,
+  arcane crafting, crucible alchemy, essentia processing and storage, infusion
+  and stability, and advanced branches exposed by the installed build. Confirm
+  each system and any pack-specific additions against the JAR and in-game guide.
+  Use separate visual regions for mechanics such as alchemy and infusion, with
+  a clear early-game hub and side paths for optional work.
+
+## Chapter-map layout
+
+Sketch the map before assigning coordinates. Give each major system its own
+region and use visible entry, junction, and capstone nodes to establish a
+reading order. Keep related quests close, leave clear space between regions,
+and minimize lines crossing unrelated branches. Place optional projects beside
+the system they extend. Preview the entire chapter and each cluster at common
+GUI scales. Check that icons, dependency lines, and labels stay readable when
+the player first unlocks the chapter and after all branches are visible.
+
+## FTB Quests authoring fields
+
+The AuramCore bridge adds the following types to the editor and SNBT. Both
+client and server need the same bridge build with Adapt and FTB Quests present.
+
+| Type | Fields |
+| --- | --- |
+| `auram:adapt_skill_xp` | `skill` is a namespaced Adapt skill ID and `amount` is a positive integer. Uses Adapt's administrative award path for the stated quest amount. |
+| `auram:adapt_knowledge` | `skill` and positive integer `amount`. Adds knowledge to that skill only. |
+| `auram:adapt_power` | Positive integer `amount`. Adds permanent capacity to the player's shared Adapt power budget. |
+| `auram:adapt_skill_level` | `requirements` is a list of `namespace:skill=level` strings. All entries must be valid and the level must be positive. |
+
+Illustrative fields for future quests, omitting FTB's required object IDs:
+
+```snbt
+{type:"auram:adapt_skill_level", requirements:["auram:elven=5","auram:thaumaturge=5"]}
+{type:"auram:adapt_skill_xp", skill:"auram:thaumaturge", amount:50}
+{type:"auram:adapt_knowledge", skill:"auram:thaumaturge", amount:2}
+{type:"auram:adapt_power", amount:1}
+```
+
+Progression rewards are personal and pay once per reward ID per Adapt profile.
+Each eligible teammate claims their own share. Use vanilla item or other
+repeatable rewards for repeating quests. Avoid changing a paid reward's ID
+unless the new ID represents a genuinely new milestone. FTB auto-claim can
+pay a ready online player. If their profile is loading, the reward stays
+available for a later manual claim. Use the Journal to claim Adapt rewards.
+
+## Handoff and testing
+
+- List proposed nodes, detection signals, prerequisites, skill IDs, reward
+  amounts, stable quest IDs, and the layout regions in the chapter handoff.
+  Identify any event hooks still needed and where they should live.
+- Test in an isolated copy of the pack with a fresh player and an existing
+  player. Check discovery from natural play, catch-up, out-of-order work,
+  chapter visibility, and the full progression path through the pack's
+  versions of the mods.
+- Verify level thresholds below, exactly at, and above the requirement. Check
+  a party with levels split between members. Claim rewards for two players,
+  reconnect, and check balance persistence and duplicate prevention.
+- Verify the flow in single-player and on a dedicated server. Edit and preview
+  the chapter in the Journal and confirm that missing integrations or invalid
+  skill IDs are visible in testing before distributing a chapter.
