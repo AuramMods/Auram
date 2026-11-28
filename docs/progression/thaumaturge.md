@@ -118,8 +118,8 @@ The successful infusion task listens to Thaumaturge’s public
 `InfusionCraftedEvent`. It records one successful completion for the
 online initiating player. A player with a finished altar from before the
 update can run an infusion again to establish success. The Primal Staff
-quest accepts possession of the crafted core, including an existing or
-shared core. It tracks acquiring the core rather than assembly stats.
+quest requires its research and accepts possession of the crafted core,
+including an existing or shared core. The quest tracks the core itself.
 
 Common rolls start after First Steps and only contain early arcane stone
 or Salis Mundus. Rare rolls start after a completed infusion, so jars and
@@ -218,9 +218,9 @@ Thaumaturge implementation. AuramCore owns pack-level rewards and Adapt policy.
 | A Furnace Without Fuel (`7A4A000000001000`) | -13, 4 | advanced_alchemical_furnace | The Patient Crucible | 110 / 2 / 0 | ingot_thaumium:16, jar_normal:8 |
 | Goggles and Gears (`7A4A000000001100`) | -4, -2 | base_artifice | Brass and Thaumium | 48 / 0 / 0 | ingot_brass:3 |
 | Measure the Workshop (`7A4A000000001200`) | -7, -2 | dioptra | Goggles and Gears | 48 / 0 / 0 | — |
-| The Infernal Furnace (`7A4A000000001300`) | -10, -4 | infernal_furnace | Goggles and Gears | 55 / 0 / 0 | stone_arcane:12 |
-| Across the Glass (`7A4A000000001400`) | -10, 1 | mirror | Measure the Workshop | 60 / 0 / 0 | — |
-| A Bore of Your Own (`7A4A000000001500`) | -13, -1.5 | arcane_bore | Measure the Workshop | 80 / 1 / 0 | ingot_thaumium:8 |
+| The Infernal Furnace (`7A4A000000001300`) | -10, -5 | infernal_furnace | Goggles and Gears | 55 / 0 / 0 | stone_arcane:12 |
+| Across the Glass (`7A4A000000001400`) | -10, -2 | mirror | Measure the Workshop | 60 / 0 / 0 | — |
+| A Bore of Your Own (`7A4A000000001500`) | -13, -3.25 | arcane_bore | Measure the Workshop | 80 / 1 / 0 | ingot_thaumium:8 |
 | Raise the Matrix (`7A4A000000001600`) | 0, 4 | infusion | Fire Beneath the Crucible | 60 / 0 / 0 | — |
 | Hold the Pattern (`7A4A000000001700`) | 0, 7 | Successful InfusionCraftedEvent | Raise the Matrix | 70 / 1 / 0 | jar_normal:3, candle_white:6, Rare |
 | The Weight of Symmetry (`7A4A000000001800`) | -3, 7 | infusion_stable | Raise the Matrix | 52 / 0 / 0 | — |
@@ -232,7 +232,7 @@ Thaumaturge implementation. AuramCore owns pack-level rewards and Adapt policy.
 | Better Conduits (`7A4A000000001E00`) | 7, 1 | rod_greatwood | Ink, Fire and Vis | 42 / 0 / 0 | — |
 | A Spell With Somewhere to Go (`7A4A000000001F00`) | 8, 4 | focus_projectile | Ink, Fire and Vis | 50 / 0 / 0 | — |
 | Room for Another Pattern (`7A4A000000002000`) | 9, 7 | focus_advanced | A Spell With Somewhere to Go | 60 / 0 / 0 | — |
-| The Greater Focus (`7A4A000000002100`) | 10, 10 | focus_primal | Room for Another Pattern, A Pearl From Beyond | 112 / 2 / 0 | focus_3:1 |
+| The Greater Focus (`7A4A000000002100`) | 10, 10 | focus_primal | Room for Another Pattern | 112 / 2 / 0 | focus_3:1 |
 | An Idle Wand Charges (`7A4A000000002200`) | 6, -2 | recharge_pedestal | Ink, Fire and Vis | 42 / 0 / 0 | — |
 | An Answer from the Node (`7A4A000000002300`) | 9, -2 | node_transducer | An Idle Wand Charges | 72 / 1 / 0 | — |
 | The Cost of Waste (`7A4A000000002400`) | 12, 0 | flux_cleanup | An Idle Wand Charges | 50 / 0 / 0 | — |
@@ -241,15 +241,15 @@ Thaumaturge implementation. AuramCore owns pack-level rewards and Adapt policy.
 | A Job Worth Doing (`7A4A000000002700`) | -8.5, 9.5 | seal_store | Give Clay a Mind | 48 / 0 / 0 | — |
 | A Mind With Initiative (`7A4A000000002800`) | -6, 11 | mind_biothaumic | Give Clay a Mind | 62 / 0 / 0 | — |
 | A Workshop That Runs Itself (`7A4A000000002900`) | -9.5, 13 | golem_logistics | A Job Worth Doing, A Mind With Initiative | 98 / 2 / 0 | ingot_thaumium:12, ingot_brass:12 |
-| What the Crimson Cult Knows (`7A4A000000002A00`) | 1, 12.5 | crimson_rites | Ink, Fire and Vis | 55 / 0 / 0 | — |
+| What the Crimson Cult Knows (`7A4A000000002A00`) | 1, 12.5 | crimson_rites | First Instruments | 55 / 0 / 0 | — |
 | A Mind Under Pressure (`7A4A000000002B00`) | -1, 14.5 | warp | What the Crimson Cult Knows | 36 / 0 / 0 | — |
-| Metal From the Void (`7A4A000000002C00`) | 2.5, 15 | base_eldritch | What the Crimson Cult Knows, Brass and Thaumium | 72 / 1 / 0 | — |
+| Metal From the Void (`7A4A000000002C00`) | 2.5, 15 | base_eldritch | What the Crimson Cult Knows | 72 / 1 / 0 | — |
 | Working With the Rift (`7A4A000000002D00`) | 0, 17.5 | void_siphon | Metal From the Void | 62 / 0 / 0 | ingot_void:3 |
 | Four Eyes in the Keystone (`7A4A000000002E00`) | 4.5, 17.5 | oculus | Metal From the Void | 76 / 0 / 0 | — |
 | Beyond the Obelisk (`7A4A000000002F00`) | 6.5, 20 | outer_revelations | Four Eyes in the Keystone | 80 / 1 / 0 | — |
 | A Pearl From Beyond (`7A4A000000003000`) | 9, 21.5 | Known primordial_pearl | Beyond the Obelisk | 124 / 2 / 0 | ingot_void:8 |
-| Hold All Six Primals (`7A4A000000003100`) | 12, 14 | Possess thaumaturge:staff_rod_primal | Metal From the Void, Better Conduits | 132 / 2 / 0 | ingot_void:12, pedestal_arcane:4 |
-| Magister of the Arcane (`7A4A000000003200`) | -0.5, 21 | Successful InfusionCraftedEvent | A Furnace Without Fuel, Runes Under the Skin, A Workshop That Runs Itself, A Pearl From Beyond, Hold the Pattern | 160 / 3 / 1 | primordial_pearl:1, ingot_void:12, Epic |
+| Hold All Six Primals (`7A4A000000003100`) | 10.5, 1 | Possess thaumaturge:staff_rod_primal and finish staff_primal | Better Conduits | 132 / 2 / 0 | ingot_void:12, pedestal_arcane:4 |
+| Magister of the Arcane (`7A4A000000003200`) | -0.5, 21 | All attached quests | A Furnace Without Fuel, Runes Under the Skin, A Workshop That Runs Itself, A Pearl From Beyond, Hold the Pattern | 160 / 3 / 1 | primordial_pearl:1, ingot_void:12, Epic |
 | Essentia on the Network (`7A4A000000003300`) | -12.5, 9 | ae2_essentia | Pressure in the Tubes | 48 / 0 / 0 | — |
 | The Network Runs an Infusion (`7A4A000000003400`) | -13, 12 | ae2_infusion | Essentia on the Network | 70 / 1 / 0 | jar_normal:4 |
 

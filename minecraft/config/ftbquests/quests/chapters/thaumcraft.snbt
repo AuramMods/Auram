@@ -521,6 +521,7 @@
       x: -4d
       y: -2d
       dependencies: ["7A4A000000000C00"]
+      hide_dependency_lines: 1b
       tasks: [
         {
           id: "7A4A000000001101"
@@ -576,7 +577,7 @@
       description: ["Visit the Nether and scan for Ignis, then research the Infernal Furnace. Check the multiblock diagram and leave the intake and output clear. Bellows can feed the fire."]
       icon: "thaumaturge:infernal_furnace"
       x: -10d
-      y: -4d
+      y: -5d
       dependencies: ["7A4A000000001100"]
       tasks: [
         {
@@ -608,7 +609,7 @@
       description: ["Research mirrors by studying teleportation after lamps and infusion. Link a pair to test the item route. Continue to the Essentia Mirror, hand mirror or shield if your base needs them."]
       icon: "thaumaturge:mirror"
       x: -10d
-      y: 1d
+      y: -2d
       dependencies: ["7A4A000000001200"]
       tasks: [
         {
@@ -633,7 +634,7 @@
       description: ["Complete Arcane Bore once you know turrets, Breaking and Infusion. Set aside a lens and plan the tunnel before running the bore. Artifice also has turrets, levitators and wards."]
       icon: "thaumaturge:arcane_bore"
       x: -13d
-      y: -1.5d
+      y: -3.25d
       dependencies: ["7A4A000000001200"]
       tasks: [
         {
@@ -994,7 +995,7 @@
       icon: "thaumaturge:focus_3"
       x: 10d
       y: 10d
-      dependencies: ["7A4A000000002000", "7A4A000000003000"]
+      dependencies: ["7A4A000000002000"]
       shape: "diamond"
       tasks: [
         {
@@ -1279,7 +1280,8 @@
       icon: "thaumaturge:curio_rites"
       x: 1d
       y: 12.5d
-      dependencies: ["7A4A000000001D00"]
+      dependencies: ["7A4A000000000500"]
+      hide_dependency_lines: 1b
       tasks: [
         {
           id: "7A4A000000002A01"
@@ -1329,7 +1331,7 @@
       icon: "thaumaturge:ingot_void"
       x: 2.5d
       y: 15d
-      dependencies: ["7A4A000000002A00", "7A4A000000000C00"]
+      dependencies: ["7A4A000000002A00"]
       size: 1.35d
       shape: "hexagon"
       tasks: [
@@ -1491,9 +1493,9 @@
       title: "Hold All Six Primals"
       description: ["Study the Staff Core of the Primal once the elemental rods, staves and Eldritch metallurgy are known. Infuse a silverwood rod with the six elemental rods and primal charms, then assemble a staff on the new core."]
       icon: "thaumaturge:staff_rod_primal"
-      x: 12d
-      y: 14d
-      dependencies: ["7A4A000000002C00", "7A4A000000001E00"]
+      x: 10.5d
+      y: 1d
+      dependencies: ["7A4A000000001E00"]
       shape: "diamond"
       tasks: [
         {
@@ -1501,6 +1503,11 @@
           type: "item"
           item: "thaumaturge:staff_rod_primal"
           consume_items: 0b
+        },
+        {
+          id: "7A4A000000003102"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:staff_primal"
         }
       ]
       rewards: [
@@ -1550,7 +1557,7 @@
         {
           id: "7A4A000000003201"
           type: "auram:thaumcraft_research"
-          first_infusion: 1b
+          chapter_milestone: 1b
         }
       ]
       rewards: [
