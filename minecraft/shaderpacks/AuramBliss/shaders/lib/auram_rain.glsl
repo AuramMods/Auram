@@ -50,27 +50,30 @@ vec4 auramRainViewRay(vec2 uv) {
 }
 
 float auramRainStreak(vec3 position, vec2 slope, float heightFromCamera, float spacing,
-                      float along, float pixelRadius,
-                      float intensity, bool snow, vec2 layerOffset, out vec3 normal) {
+                      float bandRadius, float pixelRadius, float intensity, float density,
+                      bool snow, vec2 layerOffset, out vec3 normal) {
     normal = vec3(0.0);
+    // The sheared column is constant along the drop's velocity (slope.x, -1, slope.y).
+    vec2 grid = (position.xz + slope * heightFromCamera) / spacing + layerOffset;
+    vec2 column = floor(grid);
+    float columnPhase = auramRainHash(column + vec2(19.19, 83.17));
     float speed = snow ? 4.0 : 25.0;
-    float period = snow ? 1.45 : max(3.2, spacing * 6.2);
-    float falling = (position.y + auramWeatherTime * speed) / period;
+    float depth = min(bandRadius, 40.0);
+    float period = snow ? 1.45 : max(4.8 + depth * 0.035, spacing * 8.4);
+    float falling = (position.y + auramWeatherTime * speed) / period + columnPhase;
     float phase = fract(falling);
 
-    // Keep the streak inside its falling row so it fades out before the next row.
-    float extent = snow ? min(0.27, 0.11 + along * 0.0018)
-                        : min(1.75, 0.55 + along * 0.054) * mix(0.80, 1.10, intensity);
-    float halfLength = min(extent / period, 0.32);
-    if (phase < 0.40 - halfLength || phase > 0.60 + halfLength) return 0.0;
+    // Leave room for the tapered ends to fade before each column's next drop.
+    float extent = snow ? min(0.27, 0.11 + bandRadius * 0.0018)
+                        : mix(0.59 + depth * 0.022, 1.55 + depth * 0.035, intensity);
+    float halfLength = min(extent / period, 0.43);
+    if (phase < 0.45 - halfLength || phase > 0.55 + halfLength) return 0.0;
 
-    // Shear around camera height to avoid large shifts when the wind changes.
-    // The grid stays constant along the drop's velocity (slope.x, -1, slope.y).
-    vec2 grid = (position.xz + slope * heightFromCamera) / spacing + layerOffset;
-    vec2 cell = floor(grid) + floor(falling) * vec2(0.703125, 0.4140625);
+    vec2 cell = column + floor(falling) * vec2(0.703125, 0.4140625);
     float seed = auramRainHash(cell);
-    float coverage = smoothstep(seed * 0.88 + 0.035, seed * 0.88 + 0.135, intensity);
-    float height = (phase - mix(0.40, 0.60, seed)) / halfLength;
+    float onset = seed * 0.80 + 0.035;
+    float coverage = smoothstep(onset, onset + 0.16, density);
+    float height = (phase - mix(0.45, 0.55, seed)) / (halfLength * mix(0.85, 1.0, seed));
     if (coverage <= 0.0 || abs(height) >= 1.0) return 0.0;
 
     vec2 center = 0.24 + 0.52 * vec2(auramRainHash(cell + 13.7), auramRainHash(cell - 28.3));
@@ -84,22 +87,26 @@ float auramRainStreak(vec3 position, vec2 slope, float heightFromCamera, float s
     if (across <= 0.0) return 0.0;
 
     float streak = snow ? 1.0 - smoothstep(0.20, 1.0, abs(height))
-                        : smoothstep(-1.0, -0.50, height) * (1.0 - smoothstep(0.15, 1.0, height));
+                        : smoothstep(-1.0, -0.70, height) * (1.0 - smoothstep(0.18, 1.0, height));
     normal = vec3(offset.x, dot(offset, slope), offset.y) / max(radius, 0.025);
     return across * streak * coverage * min(1.0, core / max(aa, 0.001));
 }
 
 AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
     AuramRainSample sampleHit = AuramRainSample(0.0, 0.0, 0.0, vec3(0.0));
-    if (surfaceDistance >= 0.0 && surfaceDistance <= 1.65) return sampleHit;
-
     vec2 wind = auramSampleWeather(origin.xz, false).field.xy;
     // One wind vector for the near field keeps neighboring streaks parallel.
     vec2 windSlope = wind * (0.70 / max(1.0, length(wind)));
+    // Space bands across the falling direction. A ray can follow the full streak
+    // in one column instead of cutting across columns as its pitch changes.
+    vec2 acrossRay = ray.xz + windSlope * ray.y;
+    // Regularize rays looking almost directly along the falling direction.
+    float inverseRate = inversesqrt(dot(acrossRay, acrossRay) + 0.16 * 0.16);
     float pixelWidth = 2.0 * texelSize.y * abs(gbufferProjectionInverse[1].y);
-    float along = 1.65;
-    for (int band = 0; band < 7; ++band, along *= 1.80) {
-        if (surfaceDistance >= 0.0 && along >= surfaceDistance) break;
+    float bandRadius = 1.65;
+    for (int band = 0; band < 7; ++band, bandRadius *= 1.80) {
+        float along = bandRadius * inverseRate;
+        if (along >= 82.0 || (surfaceDistance >= 0.0 && along >= surfaceDistance)) break;
         vec3 position = origin + ray * along;
         AuramWeatherSample weather = auramSampleWeather(position.xz, true);
         float intensity = weather.field.w;
@@ -110,13 +117,12 @@ AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
         #endif
         if (intensity <= 0.035) continue;
 
-        float spacing = max(snow ? 0.62 : 0.36, along * 0.015);
+        float spacing = max(snow ? 0.62 : 0.36, bandRadius * 0.015);
         float pixelRadius = along * pixelWidth / spacing;
-        vec2 slope = windSlope * (snow ? 0.55 : 1.0);
         float heightFromCamera = ray.y * along;
         vec3 normal;
-        float alpha = auramRainStreak(position, slope, heightFromCamera, spacing, along, pixelRadius,
-                                      intensity, snow, vec2(float(band) * 7.31, 0.0), normal);
+        float alpha = auramRainStreak(position, windSlope, heightFromCamera, spacing, bandRadius, pixelRadius,
+                                      intensity, intensity, snow, vec2(float(band) * 7.31, 0.0), normal);
         // Progressively add finer drops as precipitation strengthens, using the same weather sample.
         if (!snow) {
             for (int layer = 0; layer < 2; ++layer) {
@@ -125,8 +131,9 @@ AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
                 float spacingScale = 0.62 - 0.13 * float(layer);
                 vec2 offset = vec2(float(band) * 4.83 + 51.17, 23.43) + float(layer) * vec2(37.11, 13.73);
                 vec3 extraNormal;
-                float extra = auramRainStreak(position, slope, heightFromCamera, spacing * spacingScale,
-                                              along, pixelRadius / spacingScale, (intensity - threshold) / (1.0 - threshold),
+                float density = (intensity - threshold) / (1.0 - threshold);
+                float extra = auramRainStreak(position, windSlope, heightFromCamera, spacing * spacingScale,
+                                              bandRadius, pixelRadius / spacingScale, intensity, density,
                                               false, offset, extraNormal);
                 float added = (1.0 - alpha) * extra;
                 normal = (normal * alpha + extraNormal * added) / max(alpha + added, 0.001);
@@ -138,6 +145,7 @@ AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
         if (surfaceDistance >= 0.0) alpha *= smoothstep(0.0, 0.45, surfaceDistance - along);
         float farFade = smoothstep(10.0, 66.0, along);
         alpha *= snow ? 0.42 * (1.0 - 0.75 * farFade) : 0.72 * (1.0 - 0.55 * farFade);
+        alpha *= 1.0 - smoothstep(58.0, 82.0, along);
         if (sampleHit.distance == 0.0) sampleHit.distance = along;
         if (snow) {
             sampleHit.snow += (1.0 - sampleHit.snow) * alpha;
