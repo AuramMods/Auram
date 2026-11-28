@@ -248,8 +248,14 @@ Journal, assigned Thaumaturge and recorded an out-of-order Warded Jars
 task. That task waited for its Journal predecessors. A dedicated Forge
 fixture claimed each of the three reward tiers, tested personal claims
 for a late-joining teammate, and reloaded the original assignment,
-capstone and reward receipt after restart. The preview and dedicated test
-used Thaumaturge 1.1.16, Adapt 3.0.0 and FTB Quests 2001.4.17.
+capstone and reward receipt after restart. In a second world with the
+same Adapt profile, a real client completed the welcome automatically and
+claimed the First Instruments reward through the Journal packet. The
+Thaumonomicon pool received exactly four Ordo points. The dedicated
+fixture also held an undiscovered compound reward pending, credited it
+after discovery and confirmed the saved receipt prevented a second grant
+after restart. Tests used Thaumaturge 1.1.16, Adapt 3.0.0 and FTB Quests
+2001.4.17.
 
 ## Journal milestones and payouts
 
