@@ -59,7 +59,7 @@ flowchart TD
 
 - **Basics and research.** Crystal discovery follows a natural break or an
   item pickup. A dream journal teaches Salis Mundus. Dust a bookshelf for
-  the Thaumonomicon and a table for the Arcane Workbench. The early scan
+  the Thaumonomicon and a crafting table for the Arcane Workbench. The early scan
   and Theory loop begins here, while Research Expertise, Mastery and
   Duplication form a side branch. See First Steps and Research.
 - **Alchemy.** Crucible catalysts yield Nitor, tallow, metallurgy and
@@ -148,12 +148,12 @@ study, plus void metal and one point of permanent Adapt Power.
   subject. Deduplicate by native scan identity and preserve research
   prerequisites. Unlock rank 2 after deliberate Thaumometer research.
 - [ ] **Deep Fortitude** · Three ranks. Reduce newly received temporary
-  and permanent Warp by 10%, 20% and 30%. Temporary Warp erodes about
+  and permanent Warp by 10%, 20% and 30%. Apply the same gain reduction
+  to the port’s regular Warp bucket. Temporary Warp erodes about
   17%, 33% and 50% faster at those ranks. Permanent Warp keeps its
   existing permanence. Hook incoming gain at `WarpManager.addWarp`
   and native decay at `WarpEvents.checkWarpEvent`. Use fractional accounting or
-  unbiased rounding for small Warp gains. Leave regular Warp under its
-  own rule until its behavior is chosen. Unlock after firsthand Warp.
+  unbiased rounding for small Warp gains. Unlock after firsthand Warp.
 - [ ] **Steady Hand** · After a successful infusion, give a small
   stability bonus to a matrix the player starts. Clamp it below the
   benefit of an intentionally balanced altar. Keep bad layouts risky.
