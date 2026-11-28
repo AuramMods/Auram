@@ -20,11 +20,10 @@ Extend AuramCore's existing `auram` Adapt addon when registering the lines.
 The bridge can be tested against existing lines from Adapt while these are
 being designed.
 
-Some mods already have generated Chaos chapters. Review those before adding a
-curated chapter. Decide how each existing quest will coexist with, link to, or
-be migrated into the field guide. Preserve live quest, task, and reward IDs when
-editing existing content and avoid giving two progression payouts for the same
-milestone.
+Start with curated chapters. The generated Chaos chapters and loot-box tables
+have been removed from the pack. Preserve live quest, task, and reward IDs when
+editing published chapters, and avoid giving two progression payouts for the
+same milestone.
 
 ## Discovering a chapter
 
