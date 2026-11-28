@@ -1,7 +1,8 @@
 # Auram
 
-See [Quest authoring](docs/QUEST_AUTHORING.md) for the chapter design and Adapt
-progression conventions.
+Use `$QuestOut <mod>` in goal mode from the Auram project to build a quest
+chapter, its Adapt skill line and its tiered rewards. See the
+[quest authoring guide](docs/QUEST_AUTHORING.md).
 
 ## Publishing a pack update
 

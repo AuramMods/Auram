@@ -5,6 +5,10 @@ should be able to follow it to learn the mod, or play the mod naturally and
 find their completed milestones waiting for them in the Journal. Start with
 milestones that reflect using a system, then add optional projects for depth.
 
+From this repository, run `$QuestOut <mod>` in goal mode to author and ship a
+chapter. For example, `$QuestOut Thaumaturge` targets the pack's Thaumcraft
+gameplay. Start each chapter's research in [the progression template](progression/TEMPLATE.md).
+
 ## Chapter and skill plan
 
 | Pack content | Chapter | Adapt skill line |
@@ -25,7 +29,18 @@ have been removed from the pack. Preserve live quest, task, and reward IDs when
 editing published chapters, and avoid giving two progression payouts for the
 same milestone.
 
-## Discovering a chapter
+## Welcome and discovery
+
+Ship the first edition with a visible, ungated welcome that anyone can start.
+Keep its incoming dependencies empty and its chapter group visible. Introduce
+the mod, offer a natural first objective, and let players who have already
+started it receive credit without opening the Journal. Assign the personal
+skill line before its first skill reward can be claimed. Check a late-joining
+teammate too, since FTB team completion and Adapt assignment have different
+owners.
+
+Document possible discovery gates in the mod's progression record for later
+selection. When a gate is chosen, use the following discovery design.
 
 1. Pick a natural first action in the actual pack version. Opening a mod's
    specific guidebook, completing its first research, interacting with its first
@@ -58,7 +73,7 @@ which player gets credit, and describe how returning players are handled.
 
 ## Soft prerequisites between chapters
 
-Put Adapt level checks on the **entry quest** for a later chapter. Apply them
+If a cross-chapter gate is selected, put Adapt level checks on the **entry quest**. Apply them
 sparingly where a little experience with another system will help. For example,
 Ars Magica Legacy could reveal its guide after its own entry action and both
 Elven 5 and Thaumaturge 5. Keep the mod's actual crafting and gameplay available.
@@ -108,6 +123,62 @@ the system they extend. Preview the entire chapter and each cluster at common
 GUI scales. Check that icons, dependency lines, and labels stay readable when
 the player first unlocks the chapter and after all branches are visible.
 
+## Random rewards by progression tier
+
+For a mod with obtainable items or blocks with item forms, create three FTB
+Quests tables in `minecraft/config/ftbquests/quests/reward_tables/`. Name them
+`<modid>_common.snbt`, `<modid>_rare.snbt` and `<modid>_epic.snbt`. Give
+them distinct stable object IDs and titles such as “Thaumcraft · Common”.
+Reference each table from an actual quest's Random Reward. A table can serve
+several quests. A quest-only table needs no `loot_crate` block or world drop.
+
+| Table | First suitable quest | What the player can roll |
+| --- | --- | --- |
+| Common | A first working recipe or tool | Mod materials and consumables available at that point, in useful small stacks |
+| Rare | Demonstrated use of a midgame system | Reagents, refills or components the milestone proves the player can already produce |
+| Epic | Completion of a late branch or capstone | A powerful reward within the mastered branch, a batch of costly supplies, or prestige items |
+
+In the progression document, list every entry's registry ID, count and
+positive relative weight. Record which quests award each table. The earliest
+reachable claim in **each branch** determines the budget for **every** possible
+drop. For example, finishing alchemy can justify a large batch of an expensive
+reagent. A device that opens infusion could still bypass another branch.
+Check recipe conversions, high-value stack sizes and any drops that would
+complete later possession tasks just by claiming. Correct unsafe entries or
+move the roll later. Weight only adjusts odds within the eligible pool.
+Guarantee a promised capstone prize with a fixed reward alongside the roll.
+
+This miniature example shows the on-disk FTB Quests 2001.4.17 format. The
+vanilla items and IDs illustrate the encoding. Use the target mod's real
+items and unique IDs for a chapter.
+
+```snbt
+{
+  id: "000000000000002A",
+  title: "Workshop · Common",
+  loot_size: 1,
+  rewards: [
+    {item: "minecraft:paper", count: 3, weight: 3.0f},
+    {item: "minecraft:ink_sac", weight: 1.0f}
+  ]
+}
+```
+
+Place this object in a quest's `rewards` list. Its own ID tracks the claim.
+The numeric SNBT long `42L` references the table whose hexadecimal ID is
+`000000000000002A`. Use the FTB editor to select an existing table by name
+or convert its ID to a signed 64-bit integer when writing SNBT directly.
+
+```snbt
+{id: "000000000000002B", type: "random", table_id: 42L, auto: "disabled"}
+```
+
+In a test world, preview the entries, complete a representative quest for
+each tier, verify the reward stays pending, then claim and check the actual
+item and quantity. Check the loaded table on each referencing quest. Sampling
+can confirm the wiring. Inspecting the entire pool catches a rare skip even
+if it never comes up in a test roll.
+
 ## FTB Quests authoring fields
 
 The AuramCore bridge adds the following types to the editor and SNBT. Both
@@ -132,9 +203,13 @@ Illustrative fields for future quests, omitting FTB's required object IDs:
 Progression rewards are personal and pay once per reward ID per Adapt profile.
 Each eligible teammate claims their own share. Use vanilla item or other
 repeatable rewards for repeating quests. Avoid changing a paid reward's ID
-unless the new ID represents a genuinely new milestone. FTB auto-claim can
-pay a ready online player. If their profile is loading, the reward stays
-available for a later manual claim. Use the Journal to claim Adapt rewards.
+unless the new ID represents a genuinely new milestone. Auram's
+`data.snbt` uses `progression_mode: "flexible"` and
+`default_autoclaim_rewards: "disabled"`. Keep chapter rewards on manual
+claim. Flexible progression can record early work while dependencies are
+pending. To credit an action that predates the chapter, select a task that
+can read durable evidence, such as an earned advancement. If the Adapt profile
+is loading, an unclaimed skill reward can be retried through the Journal.
 
 ## Handoff and testing
 
