@@ -13,22 +13,26 @@
       title: "The Beginning of Thaumcraft"
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#e5bf76\",\"bold\":true}"
-        "{\"text\":\"• Find an underground crystal cluster and keep one of its crystals.\",\"color\":\"#f0ebdf\"}"
-        "{\"text\":\"• Choose the welcome checkmark to start the guide right away.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Collect a crystal from a cluster to begin your field studies.\",\"color\":\"#f0ebdf\"}"
+        "{\"text\":\"• Follow the crystal discovery into Strange Dreams and your first experiments.\",\"color\":\"#f0ebdf\"}"
         ""
         "{\"text\":\"Field note\",\"color\":\"#c4a8e8\",\"bold\":true}"
-        "{\"text\":\"Discovering a crystal also opens your field journal.\",\"color\":\"#e2dced\"}"
+        "{\"text\":\"Your first crystal discovery opens the Journal and unlocks the Thaumaturge skill.\",\"color\":\"#e2dced\"}"
       ]
       icon: "thaumaturge:thaumonomicon"
       x: 0d
       y: -12d
       size: 1.35d
       shape: "hexagon"
+      invisible: 1b
+      invisible_until_tasks: 1
       tasks: [
         {
           id: "7A4A000000000101"
-          type: "checkmark"
-          title: "Begin your field journal"
+          type: "auram:thaumcraft_research"
+          research: "thaumaturge:gotcrystals"
+          discovered: 1b
+          title: "Discover your first vis crystal"
         }
       ]
       rewards: [

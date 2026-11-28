@@ -1,8 +1,8 @@
 # <Mod display name> progression in Auram
 
 Copy to `docs/progression/<modid>.md`. Replace the prompts with evidence
-and decisions for the installed version. Keep this record current as the
-chapter ships and later proposals are selected.
+and decisions for the installed version. Keep it current as the chapter
+and its adaptations evolve.
 
 ## What this version contains
 
@@ -32,18 +32,16 @@ and list all quests that award it. Fill in one row per possible item.
 Give chapter totals for skill XP, knowledge and permanent Power. Call out each
 capstone's guaranteed reward and any additional roll.
 
-## Ideas for a later pass
+## Implemented adaptations
 
-List at least three unchecked adaptations, usually five to eight. For each,
-describe an observable effect, when it would unlock, and a limit or trade-off.
-Use a separate bullet per idea in this form.
+| Name and ID | Icon | Rank effects and costs | Unlock evidence | Limits and existing saves |
+| --- | --- | --- | --- | --- |
 
-- [ ] **Ability name** — effect, unlock point, balance.
+## Welcome gate and future additions
 
-Offer several possible triggers for the currently open welcome quest.
-Consider a relevant item, visit, earned skill level, or future main-chapter
-milestone. Describe whether combined requirements are alternatives or all
-required, and how players with prior progress would qualify.
+Record the discovery that reveals the chapter and who gets credit. Explain
+how prior progress qualifies and how FTB team visibility interacts with
+personal skill assignment. Add optional ideas for later progression.
 
 For each proposed ongoing XP hook, record the server event or mod state, who
 did the work, and when it deserves another payout. Include the likely owning

@@ -105,10 +105,12 @@ flowchart TD
 
 ## Progress evidence and rewards
 
-The welcome can be checked immediately or completed by saved crystal or
-Thaumonomicon discovery. AuramCore assigns the personal line after that
-discovery, or after an FTB team completes the intro. Once assigned, an
-explicit withdrawal can still be honored. Research tasks read each
+Thaumaturge records the first crystal discovery when a player breaks a
+cluster or picks up an essentia crystal. The Journal reveals the chapter
+when its welcome task sees that saved discovery, including on existing
+saves. The Journal follows FTB's team visibility rules. AuramCore assigns
+the skill when each player makes their own discovery. Existing
+assignments are kept, and a manual withdrawal is still honored. Research tasks read each
 player’s native persistent research through `PlayerResearchAccess` on
 the server. Flexible progression records qualifying evidence from other
 branches before their Journal connections are complete. Adapt XP,
@@ -173,16 +175,14 @@ study, plus void metal and one point of permanent Adapt Power.
 
 ## Future welcome gates and XP hooks
 
-1. Reveal Thaumcraft on first natural crystal discovery. Existing crystal
-   research already qualifies. This preserves the earliest organic start.
-2. Reveal it on receiving Strange Dreams or the Thaumonomicon. This is
+1. Reveal it on receiving Strange Dreams or the Thaumonomicon. This is
    a stronger commitment signal and would leave initial crystal hints to
    the future main chapter.
-3. Accept either a future main-chapter “Investigate the Crystals” milestone
+2. Accept either a future main-chapter “Investigate the Crystals” milestone
    or existing Thaumonomicon discovery. This keeps self-directed play and
    also gives the main chapter a visible route. Optional later mods can ask
    for a modest Thaumaturge level alongside their own discovery.
-4. Visiting the Outer Lands makes sense for a future advanced chapter or
+3. Visiting the Outer Lands makes sense for a future advanced chapter or
    an Eldritch reveal. It comes after too much Thaumcraft to open the
    introductory chapter.
 
@@ -261,7 +261,7 @@ after restart. Tests used Thaumaturge 1.1.16, Adapt 3.0.0 and FTB Quests
 
 | Journal quest (ID) | Map position | Evidence | Journal predecessors | XP / Knowledge / Power | Items and table |
 | --- | --- | --- | --- | --- | --- |
-| The Beginning of Thaumcraft (`7A4A000000000100`) | 0, -12 | Welcome checkmark or saved discovery | Open | 0 / 0 / 0 | paper:4 |
+| The Beginning of Thaumcraft (`7A4A000000000100`) | 0, -12 | Saved crystal discovery | Open | 0 / 0 / 0 | paper:4 |
 | A Glint in the Stone (`7A4A000000000200`) | 0, -9.5 | Known gotcrystals | The Beginning of Thaumcraft | 12 / 0 / 0 | — |
 | Strange Dreams (`7A4A000000000300`) | 0, -7 | Known gotdream | A Glint in the Stone | 18 / 0 / 0 | — |
 | The Thaumonomicon (`7A4A000000000400`) | 0, -4.5 | Known gotthaumonomicon | Strange Dreams | 25 / 0 / 0 | — |

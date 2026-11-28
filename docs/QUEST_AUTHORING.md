@@ -18,11 +18,11 @@ gameplay. Start each chapter's research in [the progression template](progressio
 | Blood Magic | Blood Magic | Demonic (`auram:demonic`) |
 | Ars Magica Legacy | Ars Magica | Decide with the chapter |
 
-Reserve these IDs for the future lines. Start the lines without adaptations.
-Quest rewards give the new lines a purpose before abilities are designed.
-Extend AuramCore's existing `auram` Adapt addon when registering the lines.
-The bridge can be tested against existing lines from Adapt while these are
-being designed.
+Reserve these IDs for the content mods. Extend AuramCore's existing `auram`
+Adapt addon when registering the lines. Ship ranked adaptations with each
+chapter, using distinct icons and descriptions. Connect rank unlocks to
+native milestones, then record exact effects, costs and limits in the mod's
+progression document.
 
 Start each curated chapter from the mod’s actual progression. Preserve live
 quest, task, and reward IDs when
