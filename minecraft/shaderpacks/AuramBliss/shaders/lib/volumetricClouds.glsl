@@ -344,6 +344,21 @@ vec2 cloudRayInterval(float rayY, float minHeight, float maxHeight, float traceD
 		min(max(intersections.x, intersections.y), traceDistance));
 }
 
+// Integral of the squared fade at the bottom of the deck, in units of its fade height.
+float cloudBaseIntegral(float height) {
+    float ramp = clamp(height, 0.0, 1.0);
+    return ramp * ramp * ramp / 3.0 + max(height - 1.0, 0.0);
+}
+
+float cloudBaseFade(float start, float end) {
+    float heightChange = end - start;
+    if (abs(heightChange) < 0.005) {
+        float ramp = clamp((start + end) * 0.5, 0.0, 1.0);
+        return ramp * ramp;
+    }
+    return clamp((cloudBaseIntegral(end) - cloudBaseIntegral(start)) / heightChange, 0.0, 1.0);
+}
+
 vec4 renderLayer(
 	int layer,
 	vec3 rayDirection,
@@ -415,14 +430,21 @@ vec4 renderLayer(
 		return vec4(COLOR, TOTAL_EXTINCTION);
 	}
 
-	// Take closer samples on long rays that enter the layer near the camera.
-	// Use the unclipped layer distance to keep those samples aligned over terrain and sky.
+	// Keep grazing rays dense near the viewer, then grow the spacing into the distance.
+	// Terrain clips the last segment of the nearby march without moving the earlier samples.
 	float openLength = interval.y - interval.x;
-	float nearBias = (1.0 - smoothstep(0.0, 64.0, interval.x)) * smoothstep(128.0, 512.0, openLength);
-	float sampleRange = mix(rayLength, openLength, nearBias);
-	float inverseSteps = 1.0 / float(steps);
-	float firstBoundary = interval.x + mix(inverseSteps, inverseSteps * inverseSteps * inverseSteps, nearBias) * sampleRange;
-	rayProgress = cameraPosition + rayDirection * mix(interval.x, min(firstBoundary, rayEnd), firstSampleOffset);
+	float deckGap = max(max(minHeight - cameraPosition.y, cameraPosition.y - maxHeight), 0.0);
+	float nearDeck = 1.0 - smoothstep(32.0, 128.0, deckGap);
+	float nearMarch = nearDeck * (1.0 - smoothstep(192.0, 896.0, interval.x))
+                               * smoothstep(144.0, 640.0, openLength);
+	float sampleRange = mix(rayLength, openLength, nearMarch);
+	float growth = log2(1.0 + sampleRange / 8.0) * nearMarch;
+	float stepRatio = exp2(growth / float(steps));
+	float stepSize = growth > 0.002
+			? sampleRange * (stepRatio - 1.0) / (exp2(growth) - 1.0)
+			: sampleRange / float(steps);
+	float boundary = interval.x + stepSize;
+	rayProgress = cameraPosition + rayDirection * mix(interval.x, min(boundary, rayEnd), firstSampleOffset);
 
 	float skylightOcclusion = 1.0;
 	#if defined CloudLayer1 && defined CloudLayer0
@@ -435,24 +457,26 @@ vec4 renderLayer(
 
 	float depthMoment = 0.0;
 	float stepStart = interval.x;
+	float inverseFadeHeight = 4.0 / (maxHeight - minHeight);
+	float fadeStart = (cameraPosition.y - minHeight + rayDirection.y * interval.x) * inverseFadeHeight;
 	for (int i = 0; i < steps && stepStart < rayEnd; i++) {
-		float t = float(i + 1) * inverseSteps;
-		float boundary = interval.x + mix(t, t * t * t, nearBias) * sampleRange;
 		float stepEnd = i == steps - 1 ? rayEnd : min(rayEnd, boundary);
 		float stepLength = stepEnd - stepStart;
-		float sampleOffset = dither.y;
+		float sampleSequence = float(i) * 0.6180339887;
+		float sampleOffset = fract(dither.y + sampleSequence);
 		#ifdef BLISS_STABLE_VIEW_CLOUDS
-			// Stagger the position within each step so adjacent steps do not shift together.
-			float sampleSequence = float(i) * 0.6180339887;
+			// Full blue-noise jitter near the camera breaks up visible sampling planes.
+			// Retain the steadier sampling at the horizon, where distant clouds cover few pixels.
 			float stableOffset = mix(fract(0.5 + sampleSequence), fract(spatialPhase + sampleSequence), 0.35);
-			sampleOffset = mix(sampleOffset, stableOffset, stableSamples);
+			sampleOffset = mix(sampleOffset, stableOffset, stableSamples * (1.0 - nearMarch));
 		#endif
 		float sampleDistance = stepStart + stepLength * sampleOffset;
 		rayProgress = cameraPosition + rayDirection * sampleDistance;
 		vec2 cloudLight;
 		float cumulus = GetCumulusDensity(layer, rayProgress, 1, minHeight, maxHeight, cloudLight);
 		float heightInLayer = (rayProgress.y - minHeight) / (maxHeight - minHeight);
-		float fadedDensity = cloudDensity * pow(clamp(heightInLayer * 4.0, 0.0, 1.0), 2.0);
+		float fadeEnd = (cameraPosition.y - minHeight + rayDirection.y * stepEnd) * inverseFadeHeight;
+		float fadedDensity = cloudDensity * cloudBaseFade(fadeStart, fadeEnd);
 		float CumulusWithDensity = cloudDensity * cumulus;
 
 		
@@ -489,15 +513,23 @@ vec4 renderLayer(
 				}
 			#endif
 
-			float transmittance = exp(-stepLength * muE);
-			float opacity = (1.0 - transmittance) * TOTAL_EXTINCTION;
+			float opticalDepth = stepLength * muE;
+			float transmittance = exp(-opticalDepth);
+			float stepOpacity = 1.0 - transmittance;
+			float opacity = stepOpacity * TOTAL_EXTINCTION;
 			COLOR += max(lighting * opacity, 0.0);
-			depthMoment += sampleDistance * opacity;
+			// Center the opacity within the segment, weighted toward its near end when dense.
+			float center = opticalDepth < 0.08 ? 0.5 - opticalDepth / 12.0
+					: 1.0 / opticalDepth - transmittance / stepOpacity;
+			depthMoment += mix(stepStart, stepEnd, center) * opacity;
 			TOTAL_EXTINCTION *= transmittance;
 
 			if (TOTAL_EXTINCTION < 1e-5) break;
 		}
 		stepStart = stepEnd;
+		fadeStart = fadeEnd;
+		stepSize *= stepRatio;
+		boundary += stepSize;
 	}
 
 	if (TOTAL_EXTINCTION < 1.0) layerDistance = depthMoment / (1.0 - TOTAL_EXTINCTION);
@@ -526,7 +558,20 @@ vec4 renderClouds(
 ////// Raymarching stuff 
 //////////////////////////////////////////
 	vec3 viewPos = mat3(gbufferModelViewInverse) * viewDirection;
-	maxIT_clouds = max(1, int(min(float(maxIT_clouds) / sqrt(exp2(viewPos.y)), float(maxIT))));
+	float viewQuality = float(maxIT_clouds) / sqrt(exp2(viewPos.y));
+	#ifdef BLISS_STABLE_VIEW_CLOUDS
+		// Near a deck the step count must be consistent across the horizon.
+		float deckDistance = maxCloudTraceDistance;
+		#ifdef CloudLayer0
+			deckDistance = max(max(LAYER0_minHEIGHT - cameraPosition.y, cameraPosition.y - LAYER0_maxHEIGHT), 0.0);
+		#endif
+		#ifdef CloudLayer1
+			float upperDistance = max(max(LAYER1_minHEIGHT - cameraPosition.y, cameraPosition.y - LAYER1_maxHEIGHT), 0.0);
+			deckDistance = min(deckDistance, upperDistance);
+		#endif
+		viewQuality = mix(float(maxIT_clouds), viewQuality, smoothstep(32.0, 144.0, deckDistance));
+	#endif
+	int viewSteps = max(1, int(min(viewQuality, float(maxIT))));
 
 	#ifdef AETHER_SHADER
 		// Keep the low cloud slab at its real world height even near the void.
@@ -604,7 +649,7 @@ vec4 renderClouds(
 
 	#ifdef CloudLayer0
 		float distance0;
-		vec4 layer0 = renderLayer(0, dV_view, traceDistance, Dither, maxIT_clouds, MinHeight, MaxHeight, dV_Sun, LAYER0_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, false, distance0);
+		vec4 layer0 = renderLayer(0, dV_view, traceDistance, Dither, viewSteps, MinHeight, MaxHeight, dV_Sun, LAYER0_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, false, distance0);
 		vec4 scattering0 = vec4(layer0.rgb, distance0 * (1.0 - layer0.a));
 		total_extinction *= layer0.a;
 
@@ -618,7 +663,7 @@ vec4 renderClouds(
 
 	#ifdef CloudLayer1
 		float distance1;
-		vec4 layer1 = renderLayer(1, dV_view, traceDistance, Dither, maxIT_clouds, MinHeight1, MaxHeight1, dV_Sun, LAYER1_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, notVisible, distance1);
+		vec4 layer1 = renderLayer(1, dV_view, traceDistance, Dither, viewSteps, MinHeight1, MaxHeight1, dV_Sun, LAYER1_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, notVisible, distance1);
 		vec4 scattering1 = vec4(layer1.rgb, distance1 * (1.0 - layer1.a));
 		total_extinction *= layer1.a;
 
@@ -628,7 +673,7 @@ vec4 renderClouds(
 
 	#ifdef CloudLayer2
 		float distance2;
-		vec4 layer2 = renderLayer(2, dV_view, traceDistance, Dither, maxIT_clouds, Height2, Height2, dV_Sun, LAYER2_DENSITY, SkyColor, directScattering * (1.0 + cloudRainStrength*3), directMultiScattering * (1.0 + cloudRainStrength*3), distantfog, altoNotVisible, distance2);
+		vec4 layer2 = renderLayer(2, dV_view, traceDistance, Dither, viewSteps, Height2, Height2, dV_Sun, LAYER2_DENSITY, SkyColor, directScattering * (1.0 + cloudRainStrength*3), directMultiScattering * (1.0 + cloudRainStrength*3), distantfog, altoNotVisible, distance2);
 		vec4 scattering2 = vec4(layer2.rgb, distance2 * (1.0 - layer2.a));
 		total_extinction *= layer2.a;
 	#endif
