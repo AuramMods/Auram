@@ -10,7 +10,8 @@ uniform vec4 auramWeatherBounds;
 uniform vec3 auramWeatherRoof;
 uniform float auramWeatherTime;
 
-vec4 auramSampleWeather(vec2 worldPosition) {
+vec4 auramSampleWeather(vec2 worldPosition, bool samplePressure, out float lowPressure) {
+    lowPressure = 0.0;
     if (!auramWeatherActive) return vec4(0.0);
     vec2 chunk = worldPosition / 16.0;
     vec2 boundary = min(chunk - auramWeatherBounds.xy, auramWeatherBounds.zw - chunk);
@@ -19,13 +20,30 @@ vec4 auramSampleWeather(vec2 worldPosition) {
     float side = auramWeatherGrid.z;
     vec2 cell = clamp(chunk - auramWeatherGrid.xy, vec2(0.5), vec2(side - 0.5));
     vec2 scale = vec2(max(128.0, side), side * 3.0 + 128.0);
-    // The timing plane follows the nearest cell; field amplitudes interpolate across cell centers.
+    vec2 metadataOffset = vec2(0.0, side * 2.0);
     vec2 clockCell = floor(cell / 16.0) * 16.0 + 8.5;
-    vec2 timing = texture2DLod(auramWeather, (clockCell + vec2(0.0, side * 2.0)) / scale, 0.0).rg;
+    vec2 timing;
+    vec2 pressure = vec2(0.0);
+    if (samplePressure) {
+        vec4 metadata = texture2DLod(auramWeather, (cell + metadataOffset) / scale, 0.0);
+        vec2 inTile = mod(cell, 16.0);
+        bool crossesTile = any(lessThan(inTile, vec2(0.5))) || any(greaterThan(inTile, vec2(15.5)));
+        // One clock serves the tile. Reuse the pressure fetch except where it filters across clocks.
+        timing = crossesTile ? texture2DLod(auramWeather, (clockCell + metadataOffset) / scale, 0.0).rg : metadata.rg;
+        pressure = metadata.ba;
+    } else {
+        timing = texture2DLod(auramWeather, (clockCell + metadataOffset) / scale, 0.0).rg;
+    }
     float blend = clamp((auramWeatherTime - timing.x) * timing.y, 0.0, 1.0);
     vec4 previous = texture2DLod(auramWeather, cell / scale, 0.0);
     vec4 latest = texture2DLod(auramWeather, (cell + vec2(0.0, side)) / scale, 0.0);
+    lowPressure = mix(pressure.x, pressure.y, blend) * edge;
     return mix(previous, latest, blend) * edge;
+}
+
+vec4 auramSampleWeather(vec2 worldPosition) {
+    float unusedPressure;
+    return auramSampleWeather(worldPosition, false, unusedPressure);
 }
 
 bool auramRainRoof(vec3 position) {
@@ -64,6 +82,10 @@ float auramRainVolume(vec3 origin, vec3 ray, float distance) {
         vec4 weather = auramSampleWeather(position.xz);
         bool snow = weather.w < 0.0;
         float intensity = abs(weather.w);
+        #if defined VOLUMETRIC_CLOUDS && defined CloudLayer0
+            intensity *= 1.0 - smoothstep(float(CloudLayer0_height) + 18.0,
+                                          float(CloudLayer0_height) + 62.0, position.y);
+        #endif
         if (intensity < 0.015 || auramRainRoof(position)) continue;
 
         float scale = max(0.32, along * 0.012);

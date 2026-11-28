@@ -34,6 +34,17 @@ float cloudVol(in vec3 pos, float maxDistance ){
 	vec3 samplePos2 = pos*vec3(1.0,1./48.,1.0);
 	
 	float uniformFog = 0.0;
+	float fogRain = rainStrength;
+	float fogSnow = snowStorm;
+	float fogSand = sandStorm;
+	#ifdef AURAM_LOCAL_WEATHER
+		if (auramWeatherActive) {
+			fogRain = abs(auramSampleWeather(pos.xz).w);
+			float storm = smoothstep(0.0, 0.65, fogRain);
+			fogSnow *= storm;
+			fogSand *= storm;
+		}
+	#endif
 
 	float low_gradientFog = exp2(-0.3 * max(pos.y - fogYstart,0.0));
 	float medium_gradientFog = exp2(-0.15 * max(pos.y - fogYstart,0.0));
@@ -41,17 +52,17 @@ float cloudVol(in vec3 pos, float maxDistance ){
 	
 	float fog_shape = 0.0;
 	float fog_erosion = 0.0;
-	if(sandStorm < 1.0 && snowStorm < 1.0){
+	if(fogSand < 1.0 && fogSnow < 1.0){
 		fog_shape = 1.0 - densityAtPosFog(samplePos * 24.0);
 		fog_erosion = 1.0 - densityAtPosFog(samplePos2 * 200.0 - vec3(min(max(fog_shape - 0.6 ,0.0) * 2.0 ,1.0)*200.0));
 	}
 	
 	float cloudyFog = max(min(max(fog_shape - 0.6 ,0.0) * 2.0 ,1.0) - fog_erosion * 0.4	, 0.0)	*	exp(-0.05 * max(pos.y - (fogYstart+20),0.0));
-	float rainyFog = (low_gradientFog * 0.5 + exp2(-0.06 * max(pos.y - fogYstart,0.0))) * rainStrength * noPuddleAreas;
+	float rainyFog = (low_gradientFog * 0.5 + exp2(-0.06 * max(pos.y - fogYstart,0.0))) * fogRain * noPuddleAreas;
 	
-	if(sandStorm > 0.0 || snowStorm > 0.0){
-		float IntenseFogs = pow(1.0 - densityAtPosFog( (samplePos2  - vec3(frameTimeCounter,0,frameTimeCounter)*15.0) * 100.0),2.0) * mix(1.0, high_gradientFog, snowStorm);
-		cloudyFog = mix(cloudyFog, IntenseFogs, sandStorm+snowStorm);
+	if(fogSand > 0.0 || fogSnow > 0.0){
+		float IntenseFogs = pow(1.0 - densityAtPosFog( (samplePos2  - vec3(frameTimeCounter,0,frameTimeCounter)*15.0) * 100.0),2.0) * mix(1.0, high_gradientFog, fogSnow);
+		cloudyFog = mix(cloudyFog, IntenseFogs, fogSand+fogSnow);
 
 		medium_gradientFog = 1.0;
 	}

@@ -44,19 +44,22 @@ float LAYER1_maxHEIGHT = LAYER1_width + LAYER1_minHEIGHT;
 
 float LAYER2_HEIGHT = max(CloudLayer2_height, LAYER1_maxHEIGHT); 
 
-// float LAYER0_COVERAGE = mix(pow(dailyWeatherParams0.x*2.0,0.2), 0.9, rainStrength);
-// float LAYER1_COVERAGE = mix(pow(dailyWeatherParams0.y*2.0,0.2), 0.8, rainStrength);
-// float LAYER2_COVERAGE = mix(pow(dailyWeatherParams0.z*2.0,0.2), 1.3, rainStrength);
+#ifdef AURAM_LOCAL_WEATHER
+    // Local storms affect the cloud samples, so the camera cannot switch the deck's geometry.
+    float cloudRainStrength = auramWeatherActive ? 0.0 : rainStrength;
+#else
+    #define cloudRainStrength rainStrength
+#endif
 
-float LAYER0_COVERAGE = mix(dailyWeatherParams0.x, Rain_coverage, rainStrength);
-float LAYER1_COVERAGE = mix(dailyWeatherParams0.y, 0.0, rainStrength);
+float LAYER0_COVERAGE = mix(dailyWeatherParams0.x, Rain_coverage, cloudRainStrength);
+float LAYER1_COVERAGE = mix(dailyWeatherParams0.y, 0.0, cloudRainStrength);
 // Keep texture in the high cloud layer during precipitation.
-float LAYER2_COVERAGE = mix(dailyWeatherParams0.z, 0.9, rainStrength);
+float LAYER2_COVERAGE = mix(dailyWeatherParams0.z, 0.9, cloudRainStrength);
 
-float LAYER0_DENSITY = mix(dailyWeatherParams1.x, 1.0, rainStrength) * lowCloudDensityScale;
+float LAYER0_DENSITY = mix(dailyWeatherParams1.x, 1.0, cloudRainStrength) * lowCloudDensityScale;
 // Full precipitation makes the second cumulus layer transparent.
-float LAYER1_DENSITY = mix(dailyWeatherParams1.y,0.0,rainStrength);
-float LAYER2_DENSITY = mix(dailyWeatherParams1.z,0.05,rainStrength);
+float LAYER1_DENSITY = mix(dailyWeatherParams1.y,0.0,cloudRainStrength);
+float LAYER2_DENSITY = mix(dailyWeatherParams1.z,0.05,cloudRainStrength);
 
 uniform int worldDay;
 
@@ -78,7 +81,38 @@ float densityAtPos(in vec3 pos){
 }
 
 
-float GetAltostratusDensity(vec3 pos){
+// Humidity, storm density, and the resulting light multiplier at this cloud column.
+vec3 cloudWeather(vec2 worldPosition) {
+    #ifdef AURAM_LOCAL_WEATHER
+        if (auramWeatherActive) {
+            float lowPressure;
+            vec4 weather = auramSampleWeather(worldPosition, true, lowPressure);
+            float humidity = smoothstep(0.22, 0.90, max(weather.z - 1.0, 0.0));
+            float rain = smoothstep(0.025, 0.80, abs(weather.w));
+            float lightMultiplier = (1.0 - 0.21 * lowPressure) * (1.0 - 0.60 * rain);
+            return vec3(humidity, rain, lightMultiplier);
+        }
+    #endif
+    return vec3(0.0, 0.0, 1.0);
+}
+
+float cloudWeatherDensity(vec3 weather) {
+    return 1.0 + 0.43 * weather.x + 1.03 * weather.y;
+}
+
+// Grow the low deck through its own coverage and erosion noise. A gradually
+// tapered vertical profile keeps a wet column from filling the entire slab.
+float extendStormCoverage(float coverage, float rain, float smallNoise, float largeNoise,
+                          float altitude, float base, float top) {
+    if (rain <= 0.0) return coverage;
+    float shape = smoothstep(0.14, 0.86, mix(largeNoise, smallNoise, 0.68));
+    float profile = smoothstep(0.0, mix(28.0, 8.0, shape), altitude - base)
+                  * smoothstep(0.0, mix(30.0, 13.0, shape), top - altitude);
+    float stormCoverage = (0.38 + 0.35 * shape) * profile;
+    return mix(coverage, max(coverage, stormCoverage), rain);
+}
+
+float GetAltostratusDensity(vec3 pos, out float lightMultiplier){
 
 	float large = 1.0 - texture2D(noisetex, (pos.xz + cloud_movement)/100000.).b;
 	large = max(large + LAYER2_COVERAGE - 0.7, 0.0);
@@ -87,26 +121,17 @@ float GetAltostratusDensity(vec3 pos){
 
 	float shape = max(large - medium*0.4 * clamp(1.5-large,0.0,1.0),0.0);
 
-	return shape*shape;
+	vec3 weather = shape > 0.0 ? cloudWeather(pos.xz) : vec3(0.0, 0.0, 1.0);
+	lightMultiplier = weather.z;
+	return shape * shape * cloudWeatherDensity(weather);
 }
 
-float cloudCov(int layer, in vec3 pos, vec3 samplePos, float minHeight, float maxHeight){
-    float localRain = rainStrength;
-    float localCoverage = LAYER0_COVERAGE;
-    float densityBoost = 1.0;
-    #ifdef AURAM_LOCAL_WEATHER
-        if (auramWeatherActive) {
-            vec4 weather = auramSampleWeather(pos.xz);
-            float support = min(weather.z, 1.0);
-            float humidity = max(weather.z - support, 0.0);
-            localRain = mix(localRain, abs(weather.w), support);
-            float moistCloud = smoothstep(0.23, 0.85, humidity) * support;
-            localCoverage = mix(LAYER0_COVERAGE, mix(dailyWeatherParams0.x, Rain_coverage, localRain), support)
-                    + 0.34 * moistCloud;
-            densityBoost += 0.35 * moistCloud + 0.30 * abs(weather.w);
-        }
-    #endif
+float GetAltostratusDensity(vec3 pos) {
+    float lightMultiplier;
+    return GetAltostratusDensity(pos, lightMultiplier);
+}
 
+float cloudCov(int layer, in vec3 pos, vec3 samplePos, float maxHeight, float storm){
 	float FinalCloudCoverage = 0.0;
 	float coverage = 0.0;
 	float Topshape = 0.0;
@@ -158,13 +183,15 @@ float cloudCov(int layer, in vec3 pos, vec3 samplePos, float minHeight, float ma
 	if(layer == 0){
 		coverage = abs(CloudLarge*2.0 - 1.2)*0.5 - (1.0-CloudSmall);
 
-		float layer0 = min(min(coverage + localCoverage, clamp(LAYER0_maxHEIGHT_FOG - pos.y,0,1)), 1.0 - clamp(LAYER0_minHEIGHT_FOG - pos.y,0,1));
+		float layerCoverage = extendStormCoverage(coverage + LAYER0_COVERAGE, storm, CloudSmall, CloudLarge, pos.y,
+				LAYER0_minHEIGHT_FOG, LAYER0_maxHEIGHT_FOG);
+		float layer0 = min(min(layerCoverage, clamp(LAYER0_maxHEIGHT_FOG - pos.y,0,1)), 1.0 - clamp(LAYER0_minHEIGHT_FOG - pos.y,0,1));
 
 		Topshape = max(pos.y - (LAYER0_maxHEIGHT_FOG - 75),0.0) / 200.0;
 		Topshape += max(pos.y - (LAYER0_maxHEIGHT_FOG - 10),0.0) / 15.0;
 		Baseshape = max(LAYER0_minHEIGHT_FOG + 12.5 - pos.y, 0.0) / 50.0;
 
-		FinalCloudCoverage = max(layer0 - Topshape - Baseshape * (1.0-localRain),0.0);
+		FinalCloudCoverage = max(layer0 - Topshape - Baseshape * (1.0-cloudRainStrength),0.0);
 	}
 
 	if(layer == 1){
@@ -177,7 +204,7 @@ float cloudCov(int layer, in vec3 pos, vec3 samplePos, float minHeight, float ma
 		Topshape += max(pos.y - (LAYER1_maxHEIGHT_FOG - 10), 0.0) / 15.0;
 		Baseshape = max(LAYER1_minHEIGHT_FOG + 15.5 - pos.y, 0.0) / 50.0;
 
-		FinalCloudCoverage = max(layer1 - Topshape*Topshape - Baseshape * (1.0-localRain), 0.0);
+		FinalCloudCoverage = max(layer1 - Topshape*Topshape - Baseshape * (1.0-cloudRainStrength), 0.0);
 	}
 
 
@@ -185,13 +212,15 @@ float cloudCov(int layer, in vec3 pos, vec3 samplePos, float minHeight, float ma
 	
 		#ifdef CloudLayer0 
 			float layer0_coverage =  abs(CloudLarge*2.0 - 1.2)*0.5 - (1.0-CloudSmall);
-			float layer0 = min(min(layer0_coverage + localCoverage, clamp(LAYER0_maxHEIGHT_FOG - pos.y,0,1)), 1.0 - clamp(LAYER0_minHEIGHT_FOG - pos.y,0,1));
+			float layerCoverage = extendStormCoverage(layer0_coverage + LAYER0_COVERAGE, storm, CloudSmall, CloudLarge, pos.y,
+					LAYER0_minHEIGHT_FOG, LAYER0_maxHEIGHT_FOG);
+			float layer0 = min(min(layerCoverage, clamp(LAYER0_maxHEIGHT_FOG - pos.y,0,1)), 1.0 - clamp(LAYER0_minHEIGHT_FOG - pos.y,0,1));
 
 			Topshape = max(pos.y - (LAYER0_maxHEIGHT_FOG - 75),0.0) / 200.0;
 			Topshape += max(pos.y - (LAYER0_maxHEIGHT_FOG - 10),0.0) / 15.0;
 			Baseshape = max(LAYER0_minHEIGHT_FOG + 12.5 - pos.y, 0.0) / 50.0;
 
-			FinalCloudCoverage = max(layer0 - Topshape - Baseshape * (1.0-localRain),0.0);
+			FinalCloudCoverage = max(layer0 - Topshape - Baseshape * (1.0-cloudRainStrength),0.0);
 		#endif
 		
 		#ifdef CloudLayer1
@@ -202,15 +231,15 @@ float cloudCov(int layer, in vec3 pos, vec3 samplePos, float minHeight, float ma
 			Topshape += max(pos.y - (LAYER1_maxHEIGHT_FOG - 10 ), 0.0) / 50;
 			Baseshape = max(LAYER1_minHEIGHT_FOG + 12.5 - pos.y, 0.0) / 50.0;
 
-			FinalCloudCoverage += max(layer1 - Topshape*Topshape - Baseshape * (1.0-localRain), 0.0);
+			FinalCloudCoverage += max(layer1 - Topshape*Topshape - Baseshape * (1.0-cloudRainStrength), 0.0);
 		#endif
 	}
 
-	return min(FinalCloudCoverage * densityBoost, 1.0);
+	return min(FinalCloudCoverage, 1.0);
 }
 
 //Erode cloud with 3d Perlin-worley noise, actual cloud value
-float cloudVol(int layer, in vec3 pos, in vec3 samplePos, in float cov, in int LoD, float minHeight, float maxHeight){
+float cloudVol(int layer, in vec3 pos, in vec3 samplePos, in float cov, in int LoD, float minHeight, float maxHeight, float erosion){
 	
 	// float curvature = 1-exp(-25*pow(clamp(1.0 - length(pos - cameraPosition)/(32*80),0.0,1.0),2));
 	// curvature = clamp(1.0 - length(pos - cameraPosition)/(32*128),0.0,1.0);
@@ -234,12 +263,13 @@ float cloudVol(int layer, in vec3 pos, in vec3 samplePos, in float cov, in int L
 	}
 
 	noise = noise*noise;
-	float cloud = max(cov - noise*noise*fbmAmount,0.0);
+	float cloud = max(cov - noise * noise * erosion, 0.0);
 
 	return cloud;
 }
 
-float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, float maxHeight){
+float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, float maxHeight, out float lightMultiplier){
+    lightMultiplier = 1.0;
 
 	#ifdef AETHER_SHADER
 		if (pos.y <= LAYER0_minHEIGHT || pos.y >= LAYER0_maxHEIGHT) return 0.0;
@@ -248,15 +278,24 @@ float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, flo
 	#endif
 	vec3 samplePos = pos * vec3(1.0, 1.0 / 48.0, 1.0) / 4.0;
 	
-	float coverageSP = cloudCov(layer, pos,samplePos, minHeight, maxHeight);
+	bool lowDeck = layer == 0 || (layer == -1 && pos.y <= LAYER0_maxHEIGHT);
+	vec3 weather = lowDeck && pos.y >= LAYER0_minHEIGHT && pos.y <= LAYER0_maxHEIGHT
+			? cloudWeather(pos.xz) : vec3(0.0, 0.0, 1.0);
+	float coverageSP = cloudCov(layer, pos, samplePos, maxHeight, weather.y);
 
-	// return coverageSP;
-	if (coverageSP > 0.001) {
-		if (LoD < 0) return max(coverageSP - 0.27*fbmAmount,0.0);
-		return cloudVol(layer, pos,samplePos,coverageSP,LoD	,minHeight, maxHeight) ;
-	} else return 0.0;
+	if (coverageSP <= 0.001) return 0.0;
+	float erosion = fbmAmount * mix(1.0, 0.53, weather.y);
+	float density = LoD < 0 ? max(coverageSP - 0.27 * erosion, 0.0)
+			: cloudVol(layer, pos, samplePos, coverageSP, LoD, minHeight, maxHeight, erosion);
+	if (!lowDeck && density > 0.0) weather = cloudWeather(pos.xz);
+	lightMultiplier = weather.z;
+	return density * cloudWeatherDensity(weather);
 }
 
+float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, float maxHeight) {
+    float lightMultiplier;
+    return GetCumulusDensity(layer, pos, LoD, minHeight, maxHeight, lightMultiplier);
+}
 
 #ifndef CLOUDSHADOWSONLY
 uniform sampler2D colortex4; //Skybox
@@ -281,7 +320,7 @@ vec3 DoCloudLighting(
 	float powder = 1.0 - exp(-10.0 * density);
 	vec3 directLight = sunScatter * exp(-10.0 * sunShadows) + sunMultiScatter * exp(-3.0 * sunShadows) * powder;
 
-	vec3 indirectLight = skyLightCol * mix(1.0,  2.0 * (1.0 - sqrt((skyScatter*skyScatter*skyScatter)*density)) , pow(distantfog,1.0 - rainStrength*0.5));
+	vec3 indirectLight = skyLightCol * mix(1.0,  2.0 * (1.0 - sqrt(min((skyScatter*skyScatter*skyScatter)*density, 1.0))) , pow(distantfog,1.0 - cloudRainStrength*0.5));
 	
 	// return directLight;
 	// #ifndef TEST
@@ -347,7 +386,8 @@ vec4 renderLayer(
 	vec3 rayProgress = cameraPosition + rayDirection * (interval.x + mult * firstSampleOffset);
 
 	if (layer == 2) {
-		float altostratus = GetAltostratusDensity(rayProgress);
+		float lightMultiplier;
+		float altostratus = GetAltostratusDensity(rayProgress, lightMultiplier);
 
 		float AltoWithDensity = altostratus * cloudDensity;
 		
@@ -362,10 +402,10 @@ vec4 renderLayer(
 				directLight += GetAltostratusDensity(shadowSamplePos_high) * cloudDensity * (1.0-abs(dV_Sun.y));
 			}
 
-			vec3 lighting = DoCloudLighting(AltoWithDensity, skyLightCol, 0.5, directLight, sunScatter, sunMultiScatter, distantfog);
+			vec3 lighting = DoCloudLighting(AltoWithDensity, skyLightCol, 0.5, directLight, sunScatter, sunMultiScatter, distantfog) * lightMultiplier;
 
 			// Fade the distant cloud into the sky before the ray limit can produce a hard edge.
-			float fadeStart = mix(0.5, 0.0, rainStrength) * maxCloudTraceDistance;
+			float fadeStart = mix(0.5, 0.0, cloudRainStrength) * maxCloudTraceDistance;
 			float visibility = 1.0 - smoothstep(fadeStart, maxCloudTraceDistance, interval.x);
 			float opacity = (1.0 - exp(-mult * AltoWithDensity)) * visibility;
 			layerDistance = interval.x + mult * firstSampleOffset;
@@ -408,7 +448,8 @@ vec4 renderLayer(
 		#endif
 		float sampleDistance = stepStart + stepLength * sampleOffset;
 		rayProgress = cameraPosition + rayDirection * sampleDistance;
-		float cumulus = GetCumulusDensity(layer, rayProgress, 1, minHeight, maxHeight);
+		float lightMultiplier;
+		float cumulus = GetCumulusDensity(layer, rayProgress, 1, minHeight, maxHeight, lightMultiplier);
 		float heightInLayer = (rayProgress.y - minHeight) / (maxHeight - minHeight);
 		float fadedDensity = cloudDensity * pow(clamp(heightInLayer * 4.0, 0.0, 1.0), 2.0);
 		float CumulusWithDensity = cloudDensity * cumulus;
@@ -440,7 +481,7 @@ vec4 renderLayer(
 			#endif
 
 			float skyScatter = clamp(1.0 - heightInLayer, 0.0, 1.0);
-			vec3 lighting = DoCloudLighting(CumulusWithDensity, skyLightCol * skylightOcclusion, skyScatter, directLight, sunScatter, sunMultiScatter, distantfog);
+			vec3 lighting = DoCloudLighting(CumulusWithDensity, skyLightCol * skylightOcclusion, skyScatter, directLight, sunScatter, sunMultiScatter, distantfog) * lightMultiplier;
 
 			float transmittance = exp(-stepLength * muE);
 			float opacity = (1.0 - transmittance) * TOTAL_EXTINCTION;
@@ -516,7 +557,7 @@ vec4 renderClouds(
 	#endif
 	vec3 approxdistance = dV_view;
 	#ifdef SKY_GROUND
-		float distantfog = mix(1.0, max(1.0 - clamp(exp2(pow(abs(approxdistance.y),mix(1.5, 4.0, rainStrength)) * -mix(100.0, 35.0, rainStrength)),0.0,1.0),0.0), horizonFadeStrength);
+		float distantfog = mix(1.0, max(1.0 - clamp(exp2(pow(abs(approxdistance.y),mix(1.5, 4.0, cloudRainStrength)) * -mix(100.0, 35.0, cloudRainStrength)),0.0,1.0),0.0), horizonFadeStrength);
 	#else
 		float distantfog = 1.0;
 		float distantfog2 = mix(1.0, max(1.0 - clamp(exp(pow(abs(approxdistance.y),1.5) * -35.0),0.0,1.0),0.0), horizonFadeStrength);
@@ -581,7 +622,7 @@ vec4 renderClouds(
 
 	#ifdef CloudLayer2
 		float distance2;
-		vec4 layer2 = renderLayer(2, dV_view, traceDistance, Dither, maxIT_clouds, Height2, Height2, dV_Sun, LAYER2_DENSITY, SkyColor, directScattering * (1.0 + rainStrength*3), directMultiScattering * (1.0 + rainStrength*3), distantfog, altoNotVisible, distance2);
+		vec4 layer2 = renderLayer(2, dV_view, traceDistance, Dither, maxIT_clouds, Height2, Height2, dV_Sun, LAYER2_DENSITY, SkyColor, directScattering * (1.0 + cloudRainStrength*3), directMultiScattering * (1.0 + cloudRainStrength*3), distantfog, altoNotVisible, distance2);
 		vec4 scattering2 = vec4(layer2.rgb, distance2 * (1.0 - layer2.a));
 		total_extinction *= layer2.a;
 	#endif
