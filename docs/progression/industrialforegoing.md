@@ -142,7 +142,7 @@ selected depth. A matching dye lens adds weight, while other valid
 ores can still roll. The base picks an output using Titanium's installed
 item namespace preference before falling back to its first match.
 
-Purpur-colored lens item `industrialforegoing:laser_lens10` is the
+The purple lens item `industrialforegoing:laser_lens10` is the
 Fluid Laser Base catalyst for Ether Gas. Match the Wither to the base's
 native entity box and keep its health above 5. A matched operation
 deals 5 damage and yields 10 mB Ether Gas when accepted into the output
@@ -169,9 +169,11 @@ type capacity. The controller can aggregate compatible units whose
 stored items and quantities remain on their component stacks.
 
 The Bioreactor rewards multiple distinct compatible ingredients. The
-guide example yields 80 mB from one ingredient and 440 mB total from
-four distinct ingredients. The Biofuel Generator supplies 160 FE/t and
-pauses fuel use while its buffer is full. Biofuel also fuels Infinity
+installed formula is `((distinct - 1) × 18 + 93) × distinct + 2`
+mB, giving 95 mB from one ingredient and 590 mB from four. It
+consumes the same amount of water. The guide has older examples.
+The Biofuel Generator supplies 160 FE/t and pauses fuel use while its
+buffer is full. Biofuel also fuels Infinity
 tools. The Mycelial network needs one active instance of each of the
 16 native types. Five-tick activity and reservation are associated with
 the generator and reactor's native placer UUID. The reactor can show
@@ -223,3 +225,100 @@ catch-up can use exact held equipment and reliable craft stats. Any
 machine work paid to a player needs attributable provenance and a repeat
 budget. Keep the native input, capacity, redstone and protections at all
 delivery points.
+
+## Industrialist design
+
+The Adapt line is `auram:industrialist` and uses the Dissolution
+Chamber icon. Open the Journal route after holding the exact manual
+in either hand, including its Akashic form, or beginning Industrial
+Foregoing work. Pity Frame crafting, a placed starter machine and
+reliable earlier crafting statistics provide independent discovery.
+An ordinary manual elsewhere in the inventory and generic Titanium
+activity do not enroll a player. Personal discovery stays available
+after changing the held item, and a deliberate unassignment is
+institutional administration rather than a new discovery.
+
+The chapter has a short central progression route from powered latex
+to the four native frame tiers. Branches radiate from it for crop and
+animal work, industrial refinement, processing and storage, generators,
+Essence and enchanting, and Infinity equipment. Branch visibility
+advances by the immediately completed prerequisites. The first
+Advanced Frame uses Pink Slime from the Slaughter Factory. The first
+Ether Gas uses a manually assembled Wither with the Fluid Laser Base
+and Stasis Chamber, leaving Wither Builder as a later reward route.
+Each branch labels exact inputs and describes how to check the result.
+Independent electives cover machine choices such as dye, fluids, fishing,
+storage and transport without requiring full completion for earlier
+frame progression.
+
+The two permanent Power capstones require actual Ether Gas and
+Supreme Frame work, then actual output from the Mycelial Reactor.
+The Advanced Frame and basic transport phases support equipment
+options before either capstone. The Mycelial reactor route makes the
+16 fuels readable as four groups and uses the native availability view
+to find inactive generators. The Infinity route reaches an actual
+charged tool job. Late capacity and prestige tools have their own
+optional quests.
+
+### Work attribution and XP
+
+New machines use the placer UUID after a successful server-side
+placement. An existing machine can be claimed for progression by an
+eligible operator sneak-using it with the exact manual in the offhand
+where normal block interaction is allowed. This is available only when
+a machine has no recorded owner. Mycelial generators and reactors use
+their native owner when it exists. Changing machine settings, visiting
+the area, looking at a GUI, receiving a material by transport, and
+standing near an unclaimed machine provide no processing XP.
+
+Each qualifying result has a one-time durable receipt. Repeated
+results use the shared per-player activity window across all of the
+player's machines. The machine state persists through ordinary
+Minecraft saves. The quest line can issue collection and hardware
+receipts separately from paid native work. Owner lookup is limited to
+committed operations or a perk's own processing step. Existing setups
+do not need to be torn down to participate.
+
+| Result family | Paid gameplay checks | First XP | Repeat XP and five-minute limit |
+| --- | --- | ---: | --- |
+| Starter work | Accepted Latex flow, actual rubber and Dissolution batches, individual Simple, Advanced and Supreme Frame outputs | 12–28 | 2–3 per successful batch, up to 34–42 |
+| Crop and animal lines | Successful planting, harvesting, fertilizing, husbandry, Hydroponic work, usable Slaughter outputs and successful Mob Duplicator spawn | 12–20 | 2 per accepted operation, up to 32 per family |
+| Refinery and utility | Material StoneWork, finished smelt, ore washing, fermentation, sieving, paid enchantments and other resolved recipe outputs | 13–18 | 2 per result, up to 30 per family |
+| Extraction and logistics | Actual ore result or accepted Fluid Laser tank fill, item or fluid accepted by a Transporter, supported machine settings or upgrades | 14–24 | 2–3 per result, up to 30–42 |
+| Power | Actual Bioreactor output, three distinct inputs as a separate receipt, real fuel use and accepted Mycelial generation | 15–30 | 2–3 per generation batch, up to 30–36 |
+| Field equipment | Paid Infinity Drill or Saw block work, accepted Mob Imprisonment Tool capture and release | 14–18 | 2 per use, up to 32 per action family |
+
+Apply the specific native hook where its base class reports an idle
+result, a preview, or an unaccepted output as a successful visit.
+Crafting ordinary hardware pays minor first-time XP after discovery.
+Quest XP and Knowledge remain independent manual rewards.
+
+### Ranked adaptations
+
+Each adaptation has three ranks, initial cost 1, and base rank cost 2.
+The matching receipt is personal and must precede a purchase.
+
+| Adaptation | Native unlock | Rank I / II / III |
+| --- | --- | --- |
+| Rubber Recovery | Produce actual Tiny Dry Rubber | Saves 25 / 50 / 75 mB Latex per completed batch. The native readiness check and water cost still apply. |
+| Chamber Timing | Finish a real Dissolution batch | Shortens the native recipe interval by 5 / 10 / 15%, with compatible speed and efficiency augments. The batch still needs its ingredients, fluid and result space. |
+| Waterwise Beds | Complete productive work in a Hydroponic Bed | Saves 1 / 2 / 3 mB of the 10 mB water or lava charge on applicable paid growth or harvest. |
+| Laser Economy | Produce ore from a functioning Laser Base | Saves 5 / 10 / 15% of the charge actually spent by an owned Drill after an accepted pulse. |
+| Diverse Brew | Produce Biofuel from at least three distinct native inputs | Gives 5 / 10 / 15% extra Biofuel on qualifying diverse runs, bounded by its real tank space. |
+| Freight Batching | Deliver items through a real Item Transporter | Increases the source batch by 1 / 2 / 3 items. Delivery still checks filters, regulator limits and the destination's ability to receive. |
+| Charge Recovery | Break at least one block in a paid Infinity Drill or Saw operation | Returns 5 / 10 / 15% of FE or 1 / 2 / 3 mB Biofuel spent per paid block, leaving at least one unit spent and honoring Unbreaking. |
+
+### Reward gates
+
+The Common roll follows early paid rubber work. Plastic ×4, Tiny
+Dry Rubber ×9, Iron Gear ×2 and Conveyor ×8 match the first automated
+materials and can be used immediately. The Rare roll follows an
+Advanced Frame, native Pink Slime, and actual Dissolution work.
+Pink Slime Ingots ×2, a Range Addon III, an Efficiency Addon I and
+Item Transporters ×4 extend the established production line. Preserve
+the two addon's actual Titanium augment tags. The Epic roll follows
+the active Mycelial Reactor capstone and Supreme Frame work. A Range
+Addon IX, a Processing Addon II, a Supreme Black Hole Tank and
+Netherite Ingots ×2 support the late factory. Preserve native
+augment tags there as well. Fixed Ether Gas and Mycelial rewards will
+be specified by the authored quest ledger.
