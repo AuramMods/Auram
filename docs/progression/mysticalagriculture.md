@@ -59,6 +59,26 @@ Record firsthand growth, paid seed infusion and awakening, actual jar increases 
 
 Use the smallest native interaction points that resolve those outcomes. Scale chance or cost when the eligible actor and target are known. Bind delayed effects to the specific provided input or a safe native batch identifier. Track true output deltas and distinguish manual taking from dropping a stack. Keep compatibility soft when Mystical Agriculture is absent. Backport the author's size cap for the installed Awakening scanner as part of the altar integration and test both the normal and overfilled layouts.
 
+All adaptation IDs use the `auram:mysticism/` prefix followed by `patient_watering`, `seed_steward`, `focused_infusion`, `soul_resonance`, `reprocessor_calibration`, or `elemental_conservation`. Defaults use Adapt’s normal purchase formula with initial cost 1, base cost 2 and a three-rank maximum. Proof is kept in the player’s durable Mysticism data. Crafting statistics can restore discovery eligibility on an existing save. An older completed altar, crop or machine action without a stored receipt must be demonstrated personally once.
+
+### Gameplay XP
+
+Repeat budgets are XP per player in a five-minute window. The Journal pays a separate manual reward after quest completion.
+
+| Successful action | Native check and recipient | First XP | Repeat XP and cap |
+| --- | --- | --- | --- |
+| Discover the garden | Hold the tagged guide, qualify through recorded prior work, craft a starter tool or complete a first native operation | 10 | — |
+| Craft an applicable item | Forge’s player craft event, for a starter item or a registered Mystical Agriculture or Agradditions craft after discovery | 4 per item ID | 1, capped at 20 |
+| Cut mature crops | Accepted Forge break where the native crop disappears or resets, including a real Scythe harvest | 7 per crop | 1, capped at 30 |
+| Water young crops | Cucumber’s native watering changed the targeted Mystical crop’s age | 12 | 1, capped at 18 |
+| Fertilize an eligible crop | Mystical Fertilizer successfully applied to the crop | 12 | 1, capped at 20 |
+| Infuse and collect | Take the completed altar output, including the paid seed item | 14 for first infusion, 12 for first seed, 6 per distinct seed | 2, capped at 36 |
+| Capture or fill a jar | Native Soulium capture increased a matching jar in the dagger owner’s inventory | 12 for first capture, 9 per mob type, 17 for first full jar | 1, capped at 26 |
+| Collect paid machine goods | Manually take a native Harvester, Seed Reprocessor or Soul Extractor product. A filled jar also grants its separate one-time proof | 16 per machine | 2, capped at 38 across those collections |
+| Enchant and augment | The Enchanter’s product was taken with ingredients paid, or the Tinkering Table applied an actual augment | 17 for each method, 13 more for Mystical Enlightenment | 2, capped at 32 for enchanting and 24 for augments |
+| Spawn from Soulium | The server accepted the spawned mob and the documented input owner was nearby | 20 | 2, capped at 26 |
+| Awaken and collect | Personally take the genuine output of a fully paid Awakening Altar cycle | 24 for the first awakening, 8 per distinct awakened result | 3, capped at 30 |
+
 ### Playtest
 
 Use the installed jar set and two isolated muted fixtures. The baseline tests the exact native guide and normal farm workflow. The optional Cloche fixture adds Auram’s Immersive Engineering, Paxi, YUNG’s API and current datapack to demonstrate a valid crop recipe in that environment. Run a dedicated profile test from first growth and material payment through mobs, a real full jar, machines, enchanting, the Awakening Altar and one real sterile Crux crop. Cover six adaptation denials, ranks and costs, invalid inputs and output capacity, the known altar bounds, party claims and a persisted reload. Render the guide and Journal in the background. Commit and deploy the tested AuramCore and pack changes before beginning Psi.
@@ -151,3 +171,12 @@ Each roll grants one weighted stack. The quest ledger shows all 11 rolls.
 | Common `7AF100000000F001` | Find the Two Overworld Ores | Inferium Essence ×16 (5), Prosperity Shard ×8 (5), Inferium Seeds ×4 (3), Bone Meal ×12 (3), Fertilized Essence ×4 (3), Coal ×8 (3) |
 | Rare `7AF100000000F002` | Step Through the Soil Tiers | Inferium Essence ×32 (5), Prosperity Shard ×20 (5), Prudentium Essence ×8 (4), Infusion Pedestal ×2 (3), Soul Jar ×2 (3), Mystical Fertilizer ×4 (2) |
 | Epic `7AF100000000F003` | Master the Elemental Cycle or Establish a Tier-Six Farm | Inferium Essence ×64 (5), Prudentium Essence ×32 (5), Essence Vessel ×3 (3), Air Essence ×16 (3), Earth Essence ×16 (3), Water Essence ×16 (3), Fire Essence ×16 (3) |
+
+## Verification on AuramCore 1.0.166
+
+- Forge 47.4.10 dedicated server accepted five independent player profiles. Holding the exact Patchouli guide and using the actual Akashic Tome transformation both unlocked Mysticism. A fresh Inferium Seed craft and a returning player's recorded watering-can craft also unlocked it. Loose Essence, an unopened Tome and a guide stored outside either hand left the chapter hidden.
+- Native tests exercised successful crop watering and fertilizer, real mature crop breaks, stone and Nether Star infusion, dagger captures from actual player kills, and paid Reprocessor, Extractor, Harvester, Enchanter, Tinkering Table, Soulium Spawner and Awakening Altar operations. An inserted full jar paid no extractor XP. A genuine extracted jar retained its receipt through native tile serialization. The test exercised all six rank gates, all three benefits for each, and the oversized Awakening input group.
+- The Nether Star crop required its matching Crux, rejected Mystical Fertilizer and dropped one seed even at Seed Steward III. The Immersive Engineering fixture loaded the pack’s active Paxi Cloche recipe for Air Seeds. It verified that recipe resolves in the registry. The physical Cloche was outside this workshop test.
+- The Journal fixture submitted all 72 quests, checked the visibility and dependencies, claimed all 11 configured rolls, and verified that two actual FTB teammates could claim their two permanent Power rewards independently and only once. Adapt XP and Knowledge were separate manual claims. The proof fixture supplied the remaining elective crop harvests and seed infusions. It used installed item IDs and did the Nether Star route through native gameplay. A dedicated restart retained missions, rank III, the two claims and explicit unassignment.
+- The muted client with narrator onboarding disabled rendered the [welcome](mysticalagriculture/welcome.png), [full graph](mysticalagriculture/overview.png), [Awakening workshop](mysticalagriculture/workshop.png), [quest detail](mysticalagriculture/detail.png) and [Patchouli guide](mysticalagriculture/book.png). The layout has six branches, 1.616 as the minimum node spacing and no crossing dependency links. The client loaded all 21 new tips and retained the existing Tips pool.
+- The production build passed 138 checks. A separate Forge run booted with Mystical Agriculture, Agradditions and Cucumber absent.
