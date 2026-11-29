@@ -3,6 +3,7 @@
 #ifdef VOLUMETRIC_VAPOR
 #ifdef AURAM_VAPOR_BACKEND
 #define AURAM_RENDER_VAPOR
+#include "/lib/thaumaturge_flux_light.glsl"
 
 uniform sampler3D auramVaporVolume;
 uniform float auramVaporBlend;
@@ -103,14 +104,18 @@ VaporGrid vaporWorldGrid(ivec3 worldOrigin, vec3 localOrigin, vec3 direction,
     return VaporGrid(bandWidth, bandStart + bandWidth, cellStart, next, spacing);
 }
 
-float vaporDensity(vec3 local, vec3 bendPosition, vec3 detailPosition) {
+float vaporDensity(vec3 local, vec3 bendPosition, vec3 detailPosition, out float fluxFraction) {
+    fluxFraction = 0.0;
     ivec3 size = textureSize(auramVaporVolume, 0);
     ivec3 cell = clamp(ivec3(floor(local)), ivec3(0), size - 1);
     // Full collision cells mask the trilinear filter at glass and walls.
     if (texelFetch(auramVaporVolume, cell, 0).b < 0.5) return 0.0;
-    vec2 densityFrames = textureLod(auramVaporVolume, local / vec3(size), 0.0).rg;
-    float density = mix(densityFrames.x, densityFrames.y, auramVaporBlend);
+    vec4 sampleData = textureLod(auramVaporVolume, local / vec3(size), 0.0);
+    float density = mix(sampleData.r, sampleData.g, auramVaporBlend);
     if (density <= 0.001) return 0.0;
+    #ifdef AURAM_FLUX_VAPOR_BACKEND
+        fluxFraction = min(1.0, sampleData.a / max(sampleData.g, 0.001));
+    #endif
     float bend = vaporDetailNoise(bendPosition) - 0.5;
     float detail = vaporDetailNoise(detailPosition + bend * vec3(2.4, 0.75, -2.0));
     float wisps = smoothstep(0.27, 0.75, detail);
@@ -146,6 +151,7 @@ VaporScattering traceVapor(vec3 origin, vec3 direction, VaporRay ray, float star
     detailOrigin.y -= frameTimeCounter * 0.8 * detailFrequency.y;
     float transmission = 1.0;
     vec3 scattering = vec3(0.0);
+    float fluxGlow = 0.0;
     #if (defined LPV_VL_FOG_ILLUMINATION && defined IS_LPV_ENABLED && defined EXCLUDE_WRITE_TO_LUT) || defined VAPOR_TRANSLUCENT_LPV
         float blockLightScale = (LPV_VL_FOG_ILLUMINATION_BRIGHTNESS / 100.0) * VAPOR_LIGHT_BRIGHTNESS;
         #ifdef OVERWORLD_SHADER
@@ -187,7 +193,9 @@ VaporScattering traceVapor(vec3 origin, vec3 direction, VaporRay ray, float star
                 : midpoint + (i == 0 ? -0.28867513 : 0.28867513) * cellLength;
             vec3 position = origin + direction * sampleDistance;
             vec3 local = localOrigin + direction * sampleDistance;
-            float density = vaporDensity(local, bendOrigin + local * bendFrequency, detailOrigin + local * detailFrequency);
+            float fluxFraction;
+            float density = vaporDensity(local, bendOrigin + local * bendFrequency,
+                detailOrigin + local * detailFrequency, fluxFraction);
             if (density <= 0.001) continue;
             float segmentTransmission = exp(-VAPOR_EXTINCTION * density * sampleLength);
             #if VAPOR_MAX_OPACITY < 100
@@ -209,6 +217,7 @@ VaporScattering traceVapor(vec3 origin, vec3 direction, VaporRay ray, float star
                     scattering += light * ((1.0 - segmentTransmission) * transmission);
                 }
             #endif
+            fluxGlow += fluxFraction * (1.0 - segmentTransmission) * transmission;
             transmission *= segmentTransmission;
             if (transmission < 0.002) break;
             #if VAPOR_MAX_OPACITY < 100
@@ -233,7 +242,7 @@ VaporScattering traceVapor(vec3 origin, vec3 direction, VaporRay ray, float star
         ambientScattering *= 1.0 - VAPOR_AMBIENT_SUPPRESSION * colorStrength / max(ambientStrength + colorStrength, 1e-6);
         scattering = (scattering + extraColor) * mix(1.0, VAPOR_DARK_GLOW, vaporDarkness);
     #endif
-    return VaporScattering(ambientScattering, scattering, transmission);
+    return VaporScattering(ambientScattering, scattering + thaumaturgeFluxLight * (0.16 * fluxGlow), transmission);
 }
 #endif
 #endif

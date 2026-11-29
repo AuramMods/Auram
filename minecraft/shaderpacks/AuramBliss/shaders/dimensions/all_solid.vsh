@@ -48,7 +48,6 @@ varying vec4 normalMat;
 #ifdef MC_NORMAL_MAP
 	varying vec4 tangent;
 	attribute vec4 at_tangent;
-	varying vec3 FlatNormals;
 #endif
 
 uniform float frameTimeCounter;
@@ -246,7 +245,6 @@ void main() {
 	#endif
 
 	normalMat = vec4(normalize(gl_NormalMatrix * gl_Normal), 1.0);
-	FlatNormals = normalMat.xyz;
 
 	blockID = mc_Entity.x ;
 
@@ -332,7 +330,7 @@ void main() {
 
 	#ifdef WAVY_PLANTS
 		// also use normal, so up/down facing geometry does not get detatched from its model parts.
-		bool InterpolateFromBase = gl_MultiTexCoord0.t < max(mc_midTexCoord.t, abs(viewToWorld(FlatNormals).y));
+		bool InterpolateFromBase = gl_MultiTexCoord0.t < max(mc_midTexCoord.t, abs(viewToWorld(normalMat.xyz).y));
 
 		if(	
 			(

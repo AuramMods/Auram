@@ -61,7 +61,6 @@ varying vec4 normalMat;
 #ifdef MC_NORMAL_MAP
 	uniform sampler2D normals;
 	varying vec4 tangent;
-	varying vec3 FlatNormals;
 #endif
 
 
@@ -287,6 +286,11 @@ vec4 texture2D_POMSwitch(
 
 uniform vec3 eyePosition;
 
+#ifdef ENTITIES
+uniform int entityId;
+#include "/lib/thaumaturge_rift.glsl"
+#endif
+
 #ifdef BLOCKENTITIES
 uniform int blockEntityId;
 
@@ -354,6 +358,28 @@ void main() {
 			if (dhMatchesSurface(lodDepth, dhProjectionInverse, fragpos)) discard;
 		}
 	#endif
+
+    #ifdef ENTITIES
+        if (entityId == ENTITY_THAUMATURGE_FLUX_RIFT) {
+            vec3 riftNormal = normalize(cross(dFdx(fragpos), dFdy(fragpos)));
+            if (dot(riftNormal, fragpos) > 0.0) riftNormal = -riftNormal;
+            vec3 viewDirection = -normalize(fragpos);
+            float rim = pow(1.0 - clamp(dot(riftNormal, viewDirection), 0.0, 1.0), 3.0);
+            vec3 color = thaumaturgeRiftColor(normalize(viewToWorld(viewDirection)), rim);
+            vec4 data = clamp(encode(viewToWorld(riftNormal), lmtexcoord.zw), 0.0, 1.0);
+            gl_FragData[0] = vec4(encodeVec2(color.r, data.x), encodeVec2(color.g, data.y),
+                                 encodeVec2(color.b, data.z), encodeVec2(data.w, 0.0));
+            gl_FragData[1] = vec4(0.0, 0.02, 0.0, 0.83);
+            gl_FragData[2] = vec4(riftNormal * 0.5 + 0.5, 0.0);
+            #ifdef PARTICLE_RENDERING_FIX
+                gl_FragData[3] = vec4(0.0);
+            #endif
+            #ifdef POM
+                gl_FragDepth = gl_FragCoord.z;
+            #endif
+            return;
+        }
+    #endif
 
     #ifdef BLOCKENTITIES
         if (blockEntityId == BLOCK_DIMENSIONAL_PORTAL) {
@@ -635,7 +661,7 @@ void main() {
 		
 		gl_FragData[0] = vec4(encodeVec2(Albedo.x,data1.x),	encodeVec2(Albedo.y,data1.y),	encodeVec2(Albedo.z,data1.z),	encodeVec2(data1.w,Albedo.w));
 
-        vec4 normalAndAO = vec4(FlatNormals * 0.5 + 0.5, VanillaAO);
+        vec4 normalAndAO = vec4(normalMat.xyz * 0.5 + 0.5, VanillaAO);
         #ifdef BLISS_COMPAT
             // Keep the original G-buffer precision before the lighting preparation pass packs it.
             normalAndAO = roundEven(clamp(normalAndAO, 0.0, 1.0) * 255.0) / 255.0;

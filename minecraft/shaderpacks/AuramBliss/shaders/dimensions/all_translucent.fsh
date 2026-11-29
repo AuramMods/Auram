@@ -10,6 +10,7 @@
 #endif
 
 #include "/lib/res_params.glsl"
+#include "/lib/thaumaturge_flux_light.glsl"
 
 varying vec4 lmtexcoord;
 varying vec4 color;
@@ -893,7 +894,7 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 	
     if (abs(MATERIALS - 0.6) < 0.01) {
         float surfaceGlow = mix(0.55, 1.0, smoothstep(0.01, 0.36, luma(Albedo)));
-        gl_FragData[0].rgb += vec3(0.055, 0.005, 0.076) * surfaceGlow;
+        gl_FragData[0].rgb += thaumaturgeFluxLight * (0.19 * surfaceGlow);
     }
 
 	#ifndef HAND

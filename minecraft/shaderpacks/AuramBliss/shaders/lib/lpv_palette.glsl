@@ -1,6 +1,7 @@
 #include "/lib/items.glsl"
 #include "/lib/blocks.glsl"
 #include "/lib/entities.glsl"
+#include "/lib/thaumaturge_flux_light.glsl"
 
 const vec3 LightColor_Amethyst = vec3(0.464, 0.227, 0.788);
 const vec3 LightColor_Candles = vec3(1.0, 0.4, 0.1);
@@ -136,8 +137,8 @@ uvec2 blissLpvMaterial(int blockId) {
     }
 
     if (blockId == BLOCK_THAUMATURGE_FLUX_GOO) {
-        lightColor = vec3(0.78, 0.13, 1.0);
-        lightRange = 6.0;
+        lightColor = thaumaturgeFluxLight;
+        lightRange = 10.0;
     }
 
     #ifdef LPV_COLORED_CANDLES
