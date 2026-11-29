@@ -73,6 +73,7 @@ All seven cost 1/2/3 Adapt Knowledge and enforce their real practice prerequisit
 ### Verification
 
 Exercise the exact release artifact using the pack’s Connector/Forgified Fabric environment. Render the Journal and Book of Shadows in a muted isolated background client. On a native dedicated server trigger the real craft, bottle, chalk, Taglock, sigil, fortune, incense, contract, and familiar paths, take at least one meaningful late route through the installed boss mechanics, and record cross-party claims, failures and reload continuity. Verify all ranked effects with native inputs and the release artifact.
+
 ## Quest ledger
 
 | Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
@@ -95,17 +96,17 @@ Exercise the exact release artifact using the pack’s Connector/Forgified Fabri
 | Bottle Heaven Extract (`7AB5000000001000`) | Bottle Earth Ichor | `oil/heaven_extract` | 14 / 2 / 0 | — | Oil recipe · heaven_extract |
 | Bottle Aqua Cerate (`7AB5000000001100`) | Bottle Earth Ichor | `oil/aqua_cerate` | 14 / 2 / 0 | — | Oil recipe · aqua_cerate |
 | Bottle Grim Elixir (`7AB5000000001200`) | Bottle Earth Ichor | `oil/grim_elixir` | 14 / 2 / 0 | — | Oil recipe · grim_elixir |
-| Draw Your First Witch Brew (`7AB5000000001300`) | Set a Cauldron to Boil, Wake a Living Altar | `brew/bottled` | 19 / 3 / 0 | — | WitchCauldronBlockEntity and Book of Shadows · Brewing Basics |
+| Draw Your First Witch Brew (`7AB5000000001300`) | Set a Cauldron to Boil | `brew/bottled` | 19 / 3 / 0 | — | WitchCauldronBlockEntity and Book of Shadows · Brewing Basics |
 | Keep Two Effects in One Bottle (`7AB5000000001400`) | Draw Your First Witch Brew | `brew/compound` | 19 / 3 / 0 | Rare roll | WitchCauldronBlockEntity.getPotion |
 | Clothe an Alchemist (`7AB5000000001500`) | Draw Your First Witch Brew | `bewitchment:alchemist_hat`, `bewitchment:alchemist_robes`, `bewitchment:alchemist_pants` | 15 / 2 / 0 | — | Book of Shadows · Alchemist Armor |
 | Grow a Useful Bramble (`7AB5000000001600`) | Bottle Earth Ichor | `bewitchment:glowing_bramble`, `bewitchment:fruiting_bramble` | 14 / 2 / 0 | — | Book of Shadows · Brambles |
 | Travel Between Two Cauldrons (`7AB5000000001700`) | Draw Your First Witch Brew | `brew/transit` | 22 / 3 / 0 | — | Book of Shadows · Witch Cauldron and CauldronTeleportPacket |
 | Draw the First Circle (`7AB5000000001800`) | Open the Book of Shadows | `bewitchment:chalk`, `bewitchment:golden_chalk` | 14 / 2 / 0 | — | Book of Shadows · Rituals and Golden Chalk recipe |
-| Work a Paid Sunrise Rite (`7AB5000000001900`) | Draw the First Circle, Wake a Living Altar | `circle/turn_to_day` | 18 / 3 / 0 | — | Recipe · rituals/sunrise |
+| Work a Paid Sunrise Rite (`7AB5000000001900`) | Draw the First Circle | `circle/turn_to_day` | 18 / 3 / 0 | — | Recipe · rituals/sunrise |
 | Rouse the Garden (`7AB5000000001A00`) | Work a Paid Sunrise Rite | `circle/grow` | 17 / 2 / 0 | — | Recipe · rituals/propagate |
 | Raise a Salt Barrier (`7AB5000000001B00`) | Work a Paid Sunrise Rite | `circle/push_mobs` | 17 / 2 / 0 | — | Recipe · rituals/barrier |
 | Mix the Coloured Chalks (`7AB5000000001C00`) | Work a Paid Sunrise Rite | `bewitchment:fiery_chalk`, `bewitchment:eldritch_chalk` | 14 / 2 / 0 | — | Book of Shadows · Rituals and chalk recipes |
-| Imbue a Piece of Gear (`7AB5000000001D00`) | Mix the Coloured Chalks | `circle/enchant` | 22 / 3 / 0 | — | Recipe · rituals/imbue |
+| Imbue a Piece of Gear (`7AB5000000001D00`) | Mix the Coloured Chalks | `circle/imbued_gear` | 22 / 3 / 0 | — | Recipe · rituals/imbue |
 | Cleanse a Linked Target (`7AB5000000001E00`) | Mix the Coloured Chalks | `circle/cleanse` | 20 / 3 / 0 | — | Recipe · rituals/cleansing |
 | Warp with a Bound Destination (`7AB5000000001F00`) | Mix the Coloured Chalks | `circle/teleport_entities` | 20 / 3 / 0 | — | Recipe · rituals/warp |
 | Fill a Taglock (`7AB5000000002000`) | Open the Book of Shadows | `signs/taglock` | 13 / 2 / 0 | — | Book of Shadows · Taglock and TaglockItem.useTaglock |
@@ -115,25 +116,25 @@ Exercise the exact release artifact using the pack’s Connector/Forgified Fabri
 | Engrave the Extending Sigil (`7AB5000000002400`) | Lay a Working Sigil | `ward/extending_sigil` | 16 / 2 / 0 | — | Book of Shadows · Extending and Bewitchment sleep callback |
 | Keep a Warded Cabinet (`7AB5000000002500`) | Lay a Working Sigil | `bewitchment:elder_door`, `bewitchment:juniper_chest`, `bewitchment:dragons_blood_door` | 17 / 2 / 0 | — | Book of Shadows · Elder, Juniper and Dragon’s Blood |
 | Wake to Incense (`7AB5000000002600`) | Fill a Taglock | `signs/incense` | 19 / 3 / 0 | — | Air Incense recipe and native sleep callback |
-| Complete a Brazier Curse (`7AB5000000002700`) | Wake to Incense, Fill a Taglock | `signs/curse` | 21 / 3 / 0 | — | Book of Shadows · Conducting Curses and BrazierBlockEntity |
+| Complete a Brazier Curse (`7AB5000000002700`) | Wake to Incense | `signs/curse` | 21 / 3 / 0 | — | Book of Shadows · Conducting Curses and BrazierBlockEntity |
 | Wear a Nazar (`7AB5000000002800`) | Lay a Working Sigil | `bewitchment:nazar` | 16 / 2 / 0 | — | Book of Shadows · Nazar |
 | Start with a Broom (`7AB5000000002900`) | Open the Book of Shadows | `bewitchment:juniper_broom` | 16 / 2 / 0 | — | Juniper Broom recipe and Book of Shadows |
 | Fly a Measured Route (`7AB5000000002A00`) | Start with a Broom | `flight/ride` | 19 / 3 / 0 | — | BroomEntity and TogglePressingForwardPacket |
 | Build a Broom Rack (`7AB5000000002B00`) | Fly a Measured Route | `bewitchment:elder_broom`, `bewitchment:cypress_broom`, `bewitchment:dragons_blood_broom` | 20 / 3 / 0 | — | Native broom recipes and entity classes |
-| Bind a Familiar (`7AB5000000002C00`) | Start with a Broom, Fill a Taglock | `familiar/bound` | 23 / 3 / 0 | — | Recipe · rituals/binding and BindFamiliarRitualFunction |
+| Bind a Familiar (`7AB5000000002C00`) | Start with a Broom | `familiar/bound` | 23 / 3 / 0 | — | Recipe · rituals/binding and BindFamiliarRitualFunction |
 | Wear the Zephyr Harness (`7AB5000000002D00`) | Fly a Measured Route | `bewitchment:zephyr_harness` | 17 / 2 / 0 | — | Book of Shadows · Zephyr Harness |
 | Know Your Familiar’s Gift (`7AB5000000002E00`) | Bind a Familiar | `bewitchment:druid_band` | 18 / 3 / 0 | — | Book of Shadows · Creatures and Druid Band |
 | Follow the Hellhound Trail (`7AB5000000002F00`) | Open the Book of Shadows | `hunt/hellhound`, `bewitchment:demon_horn` | 16 / 2 / 0 | — | Book of Shadows · Hellhound and native loot |
 | Wear Besmirched Armor (`7AB5000000003000`) | Follow the Hellhound Trail | `bewitchment:besmirched_hat`, `bewitchment:besmirched_robes`, `bewitchment:besmirched_pants` | 15 / 2 / 0 | — | Book of Shadows · Besmirched Armor and Demon |
-| Bring a Demon into the Circle (`7AB5000000003100`) | Follow the Hellhound Trail, Mix the Coloured Chalks | `circle/summon_demon` | 24 / 3 / 0 | — | Recipe · rituals/summon_demon |
+| Bring a Demon into the Circle (`7AB5000000003100`) | Follow the Hellhound Trail | `circle/summon_demon` | 24 / 3 / 0 | — | Recipe · rituals/summon_demon |
 | Buy a Demon’s Bargain (`7AB5000000003200`) | Wear Besmirched Armor | `demon/trade` | 19 / 2 / 0 | — | Book of Shadows · Contracts and DemonScreenHandler |
 | Sign a Real Contract (`7AB5000000003300`) | Buy a Demon’s Bargain | `demon/contract` | 20 / 3 / 0 | — | ContractItem.finishUsing |
 | Recover a Demon Heart (`7AB5000000003400`) | Follow the Hellhound Trail | `hunt/demon`, `bewitchment:demon_heart` | 20 / 3 / 0 | — | Demon loot and Book of Shadows |
 | Prepare an Offering of Stew (`7AB5000000003500`) | Recover a Demon Heart | `bewitchment:grotesque_stew` | 14 / 2 / 0 | — | Book of Shadows · Grotesque Stew |
-| Call the Lord of Contracts (`7AB5000000003600`) | Recover a Demon Heart, Mix the Coloured Chalks | `circle/summon_baphomet` | 25 / 4 / 0 | — | Recipe · rituals/summon_baphomet |
-| Call the Lord of Brews (`7AB5000000003700`) | Recover a Demon Heart, Mix the Coloured Chalks | `circle/summon_leonard` | 25 / 4 / 0 | — | Recipe · rituals/summon_leonard |
-| Serve Baphomet for a Price (`7AB5000000003800`) | Call the Lord of Contracts, Prepare an Offering of Stew | `pledge/baphomet` | 22 / 3 / 0 | — | Book of Shadows · Baphomet |
-| Learn from the Lord of Brews (`7AB5000000003900`) | Call the Lord of Brews, Prepare an Offering of Stew | `pledge/leonard` | 22 / 3 / 0 | — | Book of Shadows · Leonard and WitchCauldronBlockEntity |
+| Call the Lord of Contracts (`7AB5000000003600`) | Recover a Demon Heart | `circle/summon_baphomet` | 25 / 4 / 0 | — | Recipe · rituals/summon_baphomet |
+| Call the Lord of Brews (`7AB5000000003700`) | Recover a Demon Heart | `circle/summon_leonard` | 25 / 4 / 0 | — | Recipe · rituals/summon_leonard |
+| Serve Baphomet for a Price (`7AB5000000003800`) | Call the Lord of Contracts | `pledge/baphomet` | 22 / 3 / 0 | — | Book of Shadows · Baphomet |
+| Learn from the Lord of Brews (`7AB5000000003900`) | Call the Lord of Brews | `pledge/leonard` | 22 / 3 / 0 | — | Book of Shadows · Leonard and WitchCauldronBlockEntity |
 | Cast with the Caduceus (`7AB5000000003A00`) | Call the Lord of Contracts | `hunt/baphomet`, `relic/caduceus` | 28 / 4 / 0 | — | Baphomet loot and CaduceusItem |
 | Cast with Leonard’s Scepter (`7AB5000000003B00`) | Call the Lord of Brews | `hunt/leonard`, `relic/scepter` | 28 / 4 / 0 | — | Leonard loot, Scepter recipe and ScepterItem |
 | Summon the Wither by Chalk (`7AB5000000003C00`) | Call the Lord of Contracts | `circle/summon_wither` | 22 / 3 / 0 | — | Recipe · rituals/summon_wither |
@@ -147,5 +148,6 @@ Exercise the exact release artifact using the pack’s Connector/Forgified Fabri
 | Run Under Your Own Moon (`7AB5000000004400`) | Survive Lycanthropy | `pledge/herne`, `moon/wolf` | 24 / 4 / 0 | — | Book of Shadows · Herne and TransformationAbilityPacket |
 | Take Wing Under the Moon (`7AB5000000004500`) | Survive Vampirism | `pledge/lilith`, `moon/bat` | 24 / 4 / 0 | — | Book of Shadows · Lilith and TransformationAbilityPacket |
 | Survive Both Hunts (`7AB5000000004600`) | Answer the Wild Hunt, Meet the Mountain Queen | `hunt/herne`, `hunt/lilith` | 34 / 5 / 1 | Silver Ingot ×8, Epic roll | Herne and Lilith world encounters and native loot |
+| Keep a Poppet Shelf (`7AB5000000004700`) | Keep a Warded Cabinet | `bewitchment:elder_poppet_shelf`, `bewitchment:protection_poppet` | 13 / 2 / 0 | — | Book of Shadows · Poppet Practice and Auram’s nopoppet build |
 
-The Journal awards 1296 Wicked XP, 184 Knowledge, and 2 Power across the chapter.
+The Journal awards 1309 Wicked XP, 186 Knowledge, and 2 Power across the chapter.

@@ -447,8 +447,7 @@
         "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
         "{\"text\":\"The first bottle charges 150 ME per occupied ingredient slot. Wait for the altar to refill between batches. A true brew unlocks Bottle Keeper.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB5000000000C00", "7AB5000000000900"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB5000000000C00"]
       shape: "diamond"
       size: 1.2d
       tasks: [
@@ -595,8 +594,7 @@
         "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
         "{\"text\":\"The effect takes a short time to start. Circle Economy becomes available after a paid rite reaches its effect.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB5000000001800", "7AB5000000000900"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB5000000001800"]
       tasks: [
         {id: "7AB5000000001901", type: "auram:wicked_milestone", milestone: "circle/turn_to_day", icon: "bewitchment:golden_chalk"}
       ]
@@ -683,16 +681,16 @@
       description: [
         "{\"text\":\"The Circles\",\"color\":\"#E3B6EB\",\"bold\":true}"
         "{\"text\":\"• Draw a normal inner ring and eldritch outer ring.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Pay 600 ME after supplying Aqua Cerate, a Lapis Block and a Book, then toss in the gear after the rite begins.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Pay 600 ME after supplying Aqua Cerate, a Lapis Block and a Book, then toss eligible gear near the center during the warmup.\",\"color\":\"#F9F3E6\"}"
         ""
         "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
-        "{\"text\":\"The native ritual charges five experience levels per eligible enchantment attempt. Bring an expendable item for the first one.\",\"color\":\"#EEE9DA\"}"
+        "{\"text\":\"Stay within eight blocks with five experience levels available. Use enchantable gear such as an Iron Sword for your test.\",\"color\":\"#EEE9DA\"}"
       ]
       dependencies: ["7AB5000000001C00"]
       shape: "diamond"
       size: 1.2d
       tasks: [
-        {id: "7AB5000000001D01", type: "auram:wicked_milestone", milestone: "circle/enchant", icon: "minecraft:enchanted_book"}
+        {id: "7AB5000000001D01", type: "auram:wicked_milestone", milestone: "circle/imbued_gear", icon: "minecraft:enchanted_book"}
       ]
       rewards: [
         {id: "7AB5000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 22}
@@ -924,8 +922,7 @@
         "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
         "{\"text\":\"Practise on a consenting target. A Nazar and some wards change the native outcome. Plan a cleansing rite before trying a lasting curse.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB5000000002600", "7AB5000000002000"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB5000000002600"]
       tasks: [
         {id: "7AB5000000002701", type: "auram:wicked_milestone", milestone: "signs/curse", icon: "bewitchment:brazier"}
       ]
@@ -1044,8 +1041,7 @@
         "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
         "{\"text\":\"Stay near the effective center beside your own tamed animal while it resolves. The real persistent familiar bond completes this step.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB5000000002900", "7AB5000000002000"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB5000000002900"]
       shape: "diamond"
       size: 1.2d
       tasks: [
@@ -1166,8 +1162,7 @@
         "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
         "{\"text\":\"A nearby eligible humanoid triggers the native sacrifice path. Wear Besmirched gear if you intend to trade.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB5000000002F00", "7AB5000000001C00"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB5000000002F00"]
       shape: "diamond"
       size: 1.2d
       tasks: [
@@ -1283,8 +1278,7 @@
         "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
         "{\"text\":\"Complete the installed sheep sacrifice with the Athame. Prepare the encounter site before the circle’s warmup ends.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB5000000003400", "7AB5000000001C00"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB5000000003400"]
       shape: "diamond"
       size: 1.2d
       tasks: [
@@ -1309,8 +1303,7 @@
         "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
         "{\"text\":\"Leonard’s pledge helps brewing and cauldron travel. Defeating him is the route to his Scepter.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB5000000003400", "7AB5000000001C00"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB5000000003400"]
       shape: "diamond"
       size: 1.2d
       tasks: [
@@ -1335,8 +1328,7 @@
         "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
         "{\"text\":\"A lost pledge has to be earned natively again. Your earned Journal milestone remembers the service you completed.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB5000000003600", "7AB5000000003500"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB5000000003600"]
       tasks: [
         {id: "7AB5000000003801", type: "auram:wicked_milestone", milestone: "pledge/baphomet", icon: "bewitchment:grotesque_stew"}
       ]
@@ -1359,8 +1351,7 @@
         "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
         "{\"text\":\"Bottle a test brew with Glowstone later to see the native second strength increase Leonard allows.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB5000000003700", "7AB5000000003500"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB5000000003700"]
       tasks: [
         {id: "7AB5000000003901", type: "auram:wicked_milestone", milestone: "pledge/leonard", icon: "bewitchment:aqua_cerate"}
       ]
@@ -1447,8 +1438,8 @@
       id: "7AB5000000003D00"
       title: "Keep the Two Greater Relics"
       icon: "bewitchment:caduceus"
-      x: -29.451d
-      y: 5.859d
+      x: -26.674d
+      y: 10.91d
       description: [
         "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
         "{\"text\":\"• Prove that both greater relics work with your personal ME supply.\",\"color\":\"#F9F3E6\"}"
@@ -1458,7 +1449,6 @@
         "{\"text\":\"Claim Power after the two confirmed casts. Next time you charge the workshop, set aside supplies to keep both relics useful.\",\"color\":\"#EEE9DA\"}"
       ]
       dependencies: ["7AB5000000003B00", "7AB5000000003A00"]
-      hide_dependency_lines: 1b
       shape: "hexagon"
       size: 1.7d
       tasks: [
@@ -1668,8 +1658,8 @@
       id: "7AB5000000004600"
       title: "Survive Both Hunts"
       icon: "bewitchment:horned_spear"
-      x: -19.985d
-      y: 0.907d
+      x: -18.866d
+      y: -0.317d
       description: [
         "{\"text\":\"Moonbound\",\"color\":\"#E3B6EB\",\"bold\":true}"
         "{\"text\":\"• Complete both native Mortal Coil encounters.\",\"color\":\"#F9F3E6\"}"
@@ -1679,7 +1669,6 @@
         "{\"text\":\"Claim Power here after the two fights. You can complete this route through native combat while keeping your ordinary form.\",\"color\":\"#EEE9DA\"}"
       ]
       dependencies: ["7AB5000000003F00", "7AB5000000004000"]
-      hide_dependency_lines: 1b
       shape: "hexagon"
       size: 1.7d
       tasks: [
@@ -1692,6 +1681,30 @@
         {id: "7AB5000000004612", auto: "disabled", type: "auram:adapt_power", amount: 1}
         {id: "7AB5000000004613", auto: "disabled", type: "item", item: "bewitchment:silver_ingot", count: 8}
         {id: "7AB5000000004614", auto: "disabled", type: "random", table_id: 8841973443411898371L}
+      ]
+    }
+    {
+      id: "7AB5000000004700"
+      title: "Keep a Poppet Shelf"
+      icon: "bewitchment:elder_poppet_shelf"
+      x: 18.937d
+      y: 14.067d
+      description: [
+        "{\"text\":\"Signs and Incense\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Build a shelf and a Poppet.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• A filled Taglock can bind a Poppet to a named target in the crafting grid.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Auram’s Bewitchment build disables the item, entity, and potion poppet hooks. Use the shelf for storage and consult the Book of Shadows for the original recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002500"]
+      tasks: [
+        {id: "7AB5000000004701", type: "auram:wicked_milestone", milestone: "gear/elder_poppet_shelf", icon: "bewitchment:elder_poppet_shelf"}
+        {id: "7AB5000000004702", type: "auram:wicked_milestone", milestone: "gear/protection_poppet", icon: "bewitchment:protection_poppet"}
+      ]
+      rewards: [
+        {id: "7AB5000000004710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 13}
+        {id: "7AB5000000004711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
       ]
     }
   ]
