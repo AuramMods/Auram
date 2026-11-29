@@ -131,6 +131,24 @@ A final spacing pass separated the plan rotation and accelerator nodes.
 - [First paid pad at playing zoom](imperium/pad.jpg)
 - [Survey order details](imperium/detail.jpg)
 
+## Dedicated server verification
+
+The release passed 180 Imperium tests and 126 AuramCore tests. A private Forge
+47.4.10 server verified independent discovery by guide, first craft, and
+historical hardware. It canceled an unfunded job and then supplied a linked
+Energy Tap with real Forge Energy. The paid Set jobs proved the scan bill at
+each Survey Prism rank and with the perk inactive. The fixture built a real
+wall and checked all Paced Form multipliers at the scheduler integration.
+
+Actual tilling and replanting, Connection Wand paths, a paid Matter Plan
+paste, six funded pods, an off-site deployment, and five native pod refunds
+exercised the other rank effects. The fixture staged preceding Journal
+orders and used only live work receipts to complete the charter. It claimed
+each reward tier, rejected an unassigned teammate's XP claim, verified the
+personal claim after that teammate enrolled, and checked for duplicate
+Knowledge payouts. Restarting preserved the claimed Power, purchased
+Survey Prism rank and deliberate unassignment.
+
 ## Quest ledger
 
 | Survey order | Prerequisites | Evidence | XP / Knowledge / Power | Parts and roll | Guide entry |
