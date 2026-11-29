@@ -135,6 +135,11 @@ uvec2 blissLpvMaterial(int blockId) {
         mixWeight = 0.6;
     }
 
+    if (blockId == BLOCK_THAUMATURGE_FLUX_GOO) {
+        lightColor = vec3(0.78, 0.13, 1.0);
+        lightRange = 6.0;
+    }
+
     #ifdef LPV_COLORED_CANDLES
         if (blockId >= BLOCK_CANDLES_PLAIN_LIT_1 && blockId <= BLOCK_CANDLES_YELLOW_LIT_4) {
             switch (blockId) {

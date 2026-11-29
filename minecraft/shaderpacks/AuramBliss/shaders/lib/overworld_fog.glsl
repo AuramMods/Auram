@@ -318,7 +318,7 @@ vec4 GetVolumetricFog(
 			float fogDensity = densityVol;
             #if defined AURAM_LOCAL_WEATHER && defined AURAM_FLUX_BACKEND
                 float flux = fogStepLength > 0.0 ? auramSampleFlux(progressW.xz) : 0.0;
-                float fluxFog = smoothstep(0.35, 1.0, flux);
+                float fluxFog = sqrt(smoothstep(0.010, 0.24, flux));
                 fogDensity = fogDensity * (1.0 + 0.18 * fluxFog)
                            + 0.009 * fluxFog * exp2(-0.014 * max(progressW.y - SEA_LEVEL - 48.0, 0.0)) * inACave;
             #endif

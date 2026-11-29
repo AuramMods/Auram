@@ -2,6 +2,7 @@
 #include "/lib/res_params.glsl"
 #include "/lib/bokeh.glsl"
 #include "/lib/items.glsl"
+#include "/lib/blocks.glsl"
 
 uniform float frameTimeCounter;
 #include "/lib/Shadow_Params.glsl"
@@ -145,6 +146,7 @@ void main() {
 	// 0.9 = entity mask
 	// 0.8 = reflective entities
 	// 0.7 = reflective blocks
+	// 0.6 = thaumaturge flux goo
 	float mat = 0.0;
 
 	// water mask
@@ -161,6 +163,7 @@ void main() {
 
 	// translucent blocks
 	if (mc_Entity.x >= 301 && mc_Entity.x <= 321) mat = 0.7;
+	if (mc_Entity.x == BLOCK_THAUMATURGE_FLUX_GOO) mat = 0.6;
 	
 	tangent = vec4(normalize(gl_NormalMatrix *at_tangent.rgb),at_tangent.w);
 

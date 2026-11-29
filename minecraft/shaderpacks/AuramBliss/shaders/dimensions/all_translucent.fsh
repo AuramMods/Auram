@@ -486,6 +486,7 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 	// 0.9 = entity mask
 	// 0.8 = reflective entities
 	// 0.7 = reflective blocks
+	// 0.6 = thaumaturge flux goo
 	// 0.1 = hand mask
 
 	#ifdef HAND
@@ -890,6 +891,11 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 		Emission(gl_FragData[0].rgb, Albedo, SpecularTex.b, exposure);
 	#endif
 	
+    if (abs(MATERIALS - 0.6) < 0.01) {
+        float surfaceGlow = mix(0.55, 1.0, smoothstep(0.01, 0.36, luma(Albedo)));
+        gl_FragData[0].rgb += vec3(0.055, 0.005, 0.076) * surfaceGlow;
+    }
+
 	#ifndef HAND
 		gl_FragData[1] = vec4(Albedo, MATERIALS);
 	#endif

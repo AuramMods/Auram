@@ -393,7 +393,7 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod, vec2 rainWind) {
 
     #ifdef AURAM_FLUX_BACKEND
         float flux = auramSampleFlux((origin + ray * drops.distance).xz);
-        float fluxTint = step(0.75, flux) * mix(0.45, 0.88, smoothstep(0.75, 1.0, flux));
+        float fluxTint = smoothstep(0.020, 0.037, flux) * mix(0.44, 0.88, smoothstep(0.037, 0.25, flux));
     #endif
 
     float blindDistance = drops.distance * (blindness * 0.2);
