@@ -233,8 +233,32 @@ chapter at fit-to-view and the infusion cluster at playing zoom. It also
 checked the quest’s native altar icon, the Malyk Codex reward icon and
 display name, and the styled headings and steps. [New player welcome](malum/welcome.jpg) · [Chapter overview](malum/overview.jpg) · [Infusion at playing zoom](malum/alchemy.jpg) · [Quest detail](malum/detail.jpg)
 
+## Forge playtest
+
+The isolated dedicated server confirmed native Codex use, a starter
+craft event, accepted altar input, and native spirit pickup revealed
+Malum, while an unread dropped book and raw finds left it hidden. The
+fixture exercised all six adaptations at three paid ranks and with the
+adaptations inactive. Native recipe and effect checks covered scythe
+damage, altar and crucible outputs, the Runic Workbench's spared input,
+Soul Ward, both totem types, and accepted and rejected Well offerings.
+Altar and Crucible timing benefits were checked against their native
+threshold calculations. Anonymous altar output paid no personal credit.
+The spirit test hit its repeat XP cap.
+
+The dedicated fixture ran the actual Edge of Deliverance infusion and used
+its receipt for the capstone. It staged the other quests' progress to
+check the full reward ledger. FTB Quests rolled each tier, correctly
+required separate Malyk enrollment from a teammate, paid Knowledge and
+capstone Power on claim, and rejected a duplicate Knowledge claim.
+
+The minimal integrated client logged the same Forge config shutdown
+exception previously observed in the Embers fixture, after it captured the
+Journal and saved the world.
+
 ## Loading screen tips
 
 Auram adds 22 Malum tips covering first reaps, infusion, wards, focusing,
 totems, and practical advice for using the Weeping Well. These use the
-client's existing Tips pool. [Tip resources](../../minecraft/kubejs/assets/auram/tips/malum)
+client's existing Tips pool. The isolated client loaded all 22 IDs through
+Tips along with 81 existing tips. [Tip resources](../../minecraft/kubejs/assets/auram/tips/malum)
