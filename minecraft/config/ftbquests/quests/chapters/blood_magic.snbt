@@ -1,0 +1,1431 @@
+{
+  id: "7A7A000000000000"
+  filename: "blood_magic"
+  title: "Blood Magic"
+  icon: "bloodmagic:weakbloodorb"
+  order_index: -78
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7A7A000000000100"
+      title: "The Red Ledger"
+      icon: "bloodmagic:altar"
+      x: 0.0d
+      y: -19.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Obtain or use a Blood Altar, or carry any Blood Orb in your inventory.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Use the Sanguine Scientiem for build diagrams. The Book of Holding can select Blood Magic’s Tome of Peritia.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"This encounter reveals the Journal chapter and your personal Demonic skill.\",\"color\":\"#e8cfc9\"}"
+      ]
+      shape: "hexagon"
+      size: 1.30d
+      invisible: 1b
+      invisible_until_tasks: 1
+      tasks: [
+        {id: "7A7A000000000101", type: "auram:blood_magic_milestone", milestone: "discovery"}
+      ]
+    }
+    {
+      id: "7A7A000000000200"
+      title: "A First Offering"
+      icon: "bloodmagic:sacrificialdagger"
+      x: 0.0d
+      y: -16.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Place the Blood Altar, craft a Sacrificial Knife, and use it close to the altar in survival.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Check the altar after the offering. Space out attempts so your health can recover.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"An accepted offering teaches Crimson Yield. Your altar and your Soul Network store Life Essence separately.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000100"]
+      tasks: [
+        {id: "7A7A000000000201", type: "auram:blood_magic_milestone", milestone: "offering"}
+      ]
+      rewards: [
+        {id: "7A7A000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 10}
+        {id: "7A7A000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000000212", auto: "disabled", type: "item", item: "minecraft:bread", count: 4}
+      ]
+    }
+    {
+      id: "7A7A000000000300"
+      title: "Stone into Slate"
+      icon: "bloodmagic:blankslate"
+      x: -3.8d
+      y: -13.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Place ordinary stone in the Tier I altar with a right-click.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Keep Life Essence available until the stone becomes a Blank Slate, then withdraw it with an empty hand.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Unfinished progress can drain when the altar runs dry. Several early recipes spend Blank Slates.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000200"]
+      tasks: [
+        {id: "7A7A000000000301", type: "auram:blood_magic_milestone", milestone: "item/blankslate"}
+      ]
+      rewards: [
+        {id: "7A7A000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 12}
+        {id: "7A7A000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 1}
+        {id: "7A7A000000000312", auto: "disabled", type: "random", table_id: "7A7A00000000F001"}
+      ]
+    }
+    {
+      id: "7A7A000000000400"
+      title: "A Vessel for LP"
+      icon: "bloodmagic:weakbloodorb"
+      x: 3.8d
+      y: -13.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Put a diamond into a Tier I altar with 2,000 LP and wait for the Weak Blood Orb.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Use the orb to bind it. Place the bound orb back in the altar to charge your Soul Network.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"An orb can also be carried into this chapter. Later bound orbs qualify for earlier orb milestones.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000200"]
+      tasks: [
+        {id: "7A7A000000000401", type: "auram:blood_magic_milestone", milestone: "item/weakbloodorb"}
+      ]
+      rewards: [
+        {id: "7A7A000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 14}
+        {id: "7A7A000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000000412", auto: "disabled", type: "item", item: "bloodmagic:soulsnare", count: 2}
+      ]
+    }
+    {
+      id: "7A7A000000000500"
+      title: "Your Own Soul Network"
+      icon: "bloodmagic:weakbloodorb"
+      x: 7.3d
+      y: -10.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Use a Blood Orb so it is bound to you and registers its tier.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Charge it in the altar before putting it in an Alchemy Table.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The orb is the link. The network balance stays with its owner.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000400"]
+      tasks: [
+        {id: "7A7A000000000501", type: "auram:blood_magic_milestone", milestone: "bound_orb"}
+      ]
+      rewards: [
+        {id: "7A7A000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 8}
+        {id: "7A7A000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 1}
+      ]
+    }
+    {
+      id: "7A7A000000000600"
+      title: "Eight Runes around the Altar"
+      icon: "bloodmagic:blankrune"
+      x: -3.8d
+      y: -10.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Use the Sanguine Scientiem’s Tier II preview to place eight runes one level below the altar.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Right-click the completed altar to record its accepted tier. A Divination Sigil can read it.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Blank runes work in the multiblock. Swap specialized runes in later.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000300"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A7A000000000601", type: "auram:blood_magic_milestone", milestone: "altar_tier/2"}
+      ]
+      rewards: [
+        {id: "7A7A000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 16}
+        {id: "7A7A000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000000700"
+      title: "Reinforce the Slate"
+      icon: "bloodmagic:reinforcedslate"
+      x: -7.5d
+      y: -7.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Feed a Blank Slate back into the Tier II altar.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Stock Reinforced Slates for advanced runes and infrastructure.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"You can move slates through the altar in sequence with suitable automation.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000600"]
+      tasks: [
+        {id: "7A7A000000000701", type: "auram:blood_magic_milestone", milestone: "item/reinforcedslate"}
+      ]
+      rewards: [
+        {id: "7A7A000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 12}
+        {id: "7A7A000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 1}
+        {id: "7A7A000000000712", auto: "disabled", type: "item", item: "bloodmagic:blankslate", count: 3}
+      ]
+    }
+    {
+      id: "7A7A000000000800"
+      title: "Apprentice’s Reserve"
+      icon: "bloodmagic:apprenticebloodorb"
+      x: -0.2d
+      y: -7.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Transfigure a redstone block in a Tier II altar with 5,000 LP.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Bind the Apprentice Orb and use it for recipes that require a stronger network.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"This orb supports a 25,000 LP Soul Network balance.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000600"]
+      tasks: [
+        {id: "7A7A000000000801", type: "auram:blood_magic_milestone", milestone: "item/apprenticebloodorb"}
+      ]
+      rewards: [
+        {id: "7A7A000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 14}
+        {id: "7A7A000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000000812", auto: "disabled", type: "item", item: "minecraft:redstone", count: 6}
+      ]
+    }
+    {
+      id: "7A7A000000000900"
+      title: "A Sustainable Altar"
+      icon: "bloodmagic:incensealtar"
+      x: -11.3d
+      y: -7.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Build an Incense Altar and its path to increase the benefit of a prepared self-offering.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Turn an iron sword into a Dagger of Sacrifice at the Tier II altar to use the separate creature-offering route.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The knife fuels your own offering. The Dagger of Sacrifice uses valid creatures near the altar.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000600"]
+      tasks: [
+        {id: "7A7A000000000901", type: "item", item: "bloodmagic:incensealtar"}
+        {id: "7A7A000000000902", type: "auram:blood_magic_milestone", milestone: "item/daggerofsacrifice"}
+      ]
+      rewards: [
+        {id: "7A7A000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 12}
+        {id: "7A7A000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 1}
+      ]
+    }
+    {
+      id: "7A7A000000000A00"
+      title: "Tune Flow and Capacity"
+      icon: "bloodmagic:altarcapacityrune"
+      x: -7.5d
+      y: -4.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Make a Speed Rune and a Rune of Capacity. Replace blank runes with them as needed.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Use Displacement for pipe throughput and Rune of the Orb for network capacity.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"A redstone lamp or Bloodstone below the altar selects its comparator and completion behavior. Consult Redstone Automation when laying out pipes.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000700"]
+      tasks: [
+        {id: "7A7A000000000A01", type: "auram:blood_magic_milestone", milestone: "item/speedrune"}
+        {id: "7A7A000000000A02", type: "auram:blood_magic_milestone", milestone: "item/altarcapacityrune"}
+      ]
+      rewards: [
+        {id: "7A7A000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 12}
+        {id: "7A7A000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 1}
+        {id: "7A7A000000000A12", auto: "disabled", type: "item", item: "bloodmagic:blankrune", count: 3}
+      ]
+    }
+    {
+      id: "7A7A000000000B00"
+      title: "Raise Four Pillars"
+      icon: "bloodmagic:magicianbloodorb"
+      x: -3.8d
+      y: -4.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Extend the rune platform and build the four capped pillars shown in the book’s Tier III diagram.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Use the altar and verify it reports Tier III.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"This tier unlocks Imbued Slates, the ritual branch, and the Magician’s Orb.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000600"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A7A000000000B01", type: "auram:blood_magic_milestone", milestone: "altar_tier/3"}
+      ]
+      rewards: [
+        {id: "7A7A000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 22}
+        {id: "7A7A000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000000B12", auto: "disabled", type: "random", table_id: "7A7A00000000F002"}
+      ]
+    }
+    {
+      id: "7A7A000000000C00"
+      title: "Imbued in Red"
+      icon: "bloodmagic:infusedslate"
+      x: -7.5d
+      y: -1.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Infuse a Reinforced Slate in the Tier III altar until it becomes an Imbued Slate.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Keep one for the Common Tartaric Gem and reserve others for advanced reagents.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Higher altar timing, fluid reserves, and rune choices make long conversions easier.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000B00"]
+      tasks: [
+        {id: "7A7A000000000C01", type: "auram:blood_magic_milestone", milestone: "item/infusedslate"}
+      ]
+      rewards: [
+        {id: "7A7A000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 14}
+        {id: "7A7A000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000000C12", auto: "disabled", type: "item", item: "bloodmagic:reinforcedslate", count: 2}
+      ]
+    }
+    {
+      id: "7A7A000000000D00"
+      title: "The Magician’s Network"
+      icon: "bloodmagic:magicianbloodorb"
+      x: 0.0d
+      y: -1.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Put a gold block through the Tier III altar with 25,000 LP.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Bind the result and build up its 150,000 LP Soul Network before large rituals.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Network capacity and altar capacity are separate. Keep feeding LP into the altar during long work.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000B00"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A7A000000000D01", type: "auram:blood_magic_milestone", milestone: "item/magicianbloodorb"}
+      ]
+      rewards: [
+        {id: "7A7A000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 17}
+        {id: "7A7A000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000000E00"
+      title: "The Fourth Circle"
+      icon: "bloodmagic:demonslate"
+      x: -2.0d
+      y: 12.6d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Follow the Tier IV preview and cap the taller pillars with the blocks required by the Sanguine Scientiem.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Use the complete altar to record its new tier. Put Imbued Slates through this tier for Demonic Slates.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Large Bloodstone Bricks cap the Tier IV pillars. A Weak Blood Shard from Saturated Tau is the Master Orb’s catalyst.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000003400"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A7A000000000E01", type: "auram:blood_magic_milestone", milestone: "altar_tier/4"}
+      ]
+      rewards: [
+        {id: "7A7A000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 24}
+        {id: "7A7A000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000000F00"
+      title: "Slate of the Fourth Circle"
+      icon: "bloodmagic:demonslate"
+      x: -8.1d
+      y: 14.7d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Transfigure an Imbued Slate at Tier IV to obtain the Demonic Slate.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Use the new slate tier for the stronger runes, reagents and tools shown in JEI.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Make an extra before you start stockpiling Tier V materials.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000E00"]
+      tasks: [
+        {id: "7A7A000000000F01", type: "auram:blood_magic_milestone", milestone: "item/demonslate"}
+      ]
+      rewards: [
+        {id: "7A7A000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 15}
+        {id: "7A7A000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 1}
+        {id: "7A7A000000000F12", auto: "disabled", type: "item", item: "bloodmagic:infusedslate", count: 2}
+      ]
+    }
+    {
+      id: "7A7A000000001000"
+      title: "The Master’s Blood Orb"
+      icon: "bloodmagic:masterbloodorb"
+      x: -0.3d
+      y: 15.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Supply a Weak Blood Shard and 40,000 LP in a Tier IV altar.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Bind the Master Orb when it finishes to reach a one-million-LP base Soul Network capacity.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"A larger network makes the long upkeep of advanced rituals easier to fund.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000E00"]
+      tasks: [
+        {id: "7A7A000000001001", type: "auram:blood_magic_milestone", milestone: "item/masterbloodorb"}
+      ]
+      rewards: [
+        {id: "7A7A000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 26}
+        {id: "7A7A000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 3}
+      ]
+    }
+    {
+      id: "7A7A000000001100"
+      title: "Hellforged Capstones"
+      icon: "bloodmagic:dungeon_metal"
+      x: -4.1d
+      y: 19.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Refine Demonite from the Mines and make Hellforged Blocks for the outer capstones.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Build the book’s final survival-tier pattern and right-click the altar for confirmation.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Tier V processes Ethereal Slates and takes the Hellforged Block catalyst for the Archmage’s Orb.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000E00", "7A7A000000003900"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A7A000000001101", type: "auram:blood_magic_milestone", milestone: "altar_tier/5"}
+      ]
+      rewards: [
+        {id: "7A7A000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 33}
+        {id: "7A7A000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 3}
+      ]
+    }
+    {
+      id: "7A7A000000001200"
+      title: "The Ethereal Slate"
+      icon: "bloodmagic:etherealslate"
+      x: -8.1d
+      y: 22.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Feed a Demonic Slate to the Tier V altar and supply the full recipe cost.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Keep the Ethereal Slate for final-tier reagents and equipment.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Inspect the LP rate before you leave the altar unattended.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001100", "7A7A000000000F00"]
+      tasks: [
+        {id: "7A7A000000001201", type: "auram:blood_magic_milestone", milestone: "item/etherealslate"}
+      ]
+      rewards: [
+        {id: "7A7A000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 22}
+        {id: "7A7A000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000001300"
+      title: "The Archmage’s Ledger"
+      icon: "bloodmagic:archmagebloodorb"
+      x: -0.3d
+      y: 22.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Put one Hellforged Block into a Tier V altar and keep 80,000 LP flowing through the operation.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Bind the Archmage’s Blood Orb. Its base Soul Network capacity is ten million LP.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The end of the altar ladder is your base for high-tier alchemy, rituals and dungeon supplies.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001100", "7A7A000000001000"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A7A000000001301", type: "auram:blood_magic_milestone", milestone: "item/archmagebloodorb"}
+      ]
+      rewards: [
+        {id: "7A7A000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 44}
+        {id: "7A7A000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 4}
+        {id: "7A7A000000001312", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7A7A000000001313", auto: "disabled", type: "item", item: "bloodmagic:etherealslate", count: 2}
+        {id: "7A7A000000001314", auto: "disabled", type: "random", table_id: "7A7A00000000F003"}
+      ]
+    }
+    {
+      id: "7A7A000000001400"
+      title: "Snare the Will"
+      icon: "bloodmagic:soulsnare"
+      x: -13.0d
+      y: -13.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Make a Soul Snare in the altar, hit a hostile mob with it, then defeat the affected mob.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Collect its Demon Will. A charged Tartaric Gem also proves you have captured Will.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Watch for the snare’s particles before finishing the mob.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000200"]
+      tasks: [
+        {id: "7A7A000000001401", type: "auram:blood_magic_milestone", milestone: "will"}
+      ]
+      rewards: [
+        {id: "7A7A000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 15}
+        {id: "7A7A000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000001412", auto: "disabled", type: "item", item: "bloodmagic:soulsnare", count: 4}
+      ]
+    }
+    {
+      id: "7A7A000000001500"
+      title: "Fire of the Hellforge"
+      icon: "bloodmagic:soulforge"
+      x: -14.0d
+      y: -10.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Craft the Hellfire Forge, place raw Will or a charged Tartaric Gem in the right-hand slot, and load a recipe.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Collect a finished item from the Forge output. A Petty Tartaric Gem is a useful first result.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The minimum Will to start a recipe can be larger than the amount actually consumed.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001400"]
+      tasks: [
+        {id: "7A7A000000001501", type: "auram:blood_magic_milestone", milestone: "hellfire"}
+      ]
+      rewards: [
+        {id: "7A7A000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 18}
+        {id: "7A7A000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000001600"
+      title: "A Blade with a Will"
+      icon: "bloodmagic:soulsword"
+      x: -18.0d
+      y: -7.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Craft a Sentient Sword from an iron sword and a Petty Tartaric Gem in the Hellfire Forge.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Carry another charged gem and defeat a hostile mob with the sword to harvest Will directly.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"This achievement unlocks the Sentient Edge adaptation.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001500"]
+      tasks: [
+        {id: "7A7A000000001601", type: "auram:blood_magic_milestone", milestone: "sentient_kill"}
+      ]
+      rewards: [
+        {id: "7A7A000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 16}
+        {id: "7A7A000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000001700"
+      title: "Room for More Will"
+      icon: "bloodmagic:soulgemlesser"
+      x: -14.0d
+      y: -7.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Fill the Petty Tartaric Gem near its 64 Will cap, then upgrade it at the Forge.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Use the Lesser Tartaric Gem for more advanced operations and preserve leftover Will when upgrading.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The Lesser holds 256 Will. Check JEI for the exact upgrade ingredients.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001500"]
+      tasks: [
+        {id: "7A7A000000001701", type: "auram:blood_magic_milestone", milestone: "item/soulgemlesser"}
+      ]
+      rewards: [
+        {id: "7A7A000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 12}
+        {id: "7A7A000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 1}
+        {id: "7A7A000000001712", auto: "disabled", type: "item", item: "minecraft:lapis_lazuli", count: 4}
+      ]
+    }
+    {
+      id: "7A7A000000001800"
+      title: "A Deeper Tartaric Gem"
+      icon: "bloodmagic:soulgemcommon"
+      x: -14.0d
+      y: -2.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Use a charged Lesser gem and an Imbued Slate to craft the Common Tartaric Gem.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Keep a charged gem for your travel kit and a spare for the workshop.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Common capacity opens the more expensive Will machinery and crafting reagents.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001700"]
+      tasks: [
+        {id: "7A7A000000001801", type: "auram:blood_magic_milestone", milestone: "item/soulgemcommon"}
+      ]
+      rewards: [
+        {id: "7A7A000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 19}
+        {id: "7A7A000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000001900"
+      title: "Will in Your Tools"
+      icon: "bloodmagic:soulpickaxe"
+      x: -18.0d
+      y: -3.5d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Use the Hellfire Forge to craft a Sentient Pickaxe.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Try the other Sentient tools and carry the appropriate Will type in your gems.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Sentient gear changes what it does as your available Will grows.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001600", "7A7A000000001700"]
+      tasks: [
+        {id: "7A7A000000001901", type: "auram:blood_magic_milestone", milestone: "item/soulpickaxe"}
+      ]
+      rewards: [
+        {id: "7A7A000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 12}
+        {id: "7A7A000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 1}
+      ]
+    }
+    {
+      id: "7A7A000000001A00"
+      title: "Put Will into the Air"
+      icon: "bloodmagic:demoncrucible"
+      x: -17.8d
+      y: 1.3d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Build a Demon Crucible and a Demon Will Aura Gauge.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Use charged gems or crystals in the Crucible to introduce Will into the chunk.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Watch the gauge and keep the next machines in the same chunk.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001800"]
+      tasks: [
+        {id: "7A7A000000001A01", type: "item", item: "bloodmagic:demoncrucible"}
+        {id: "7A7A000000001A02", type: "item", item: "bloodmagic:demonwillgauge"}
+      ]
+      rewards: [
+        {id: "7A7A000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 16}
+        {id: "7A7A000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000001B00"
+      title: "Grow a Will Crystal"
+      icon: "bloodmagic:defaultcrystal"
+      x: -18.0d
+      y: 4.6d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Place a Demon Crystallizer in a chunk supplied with raw Will and wait for a spire.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Harvest a crystal with a suitable pickaxe, or keep the central spire when you have enough Will to hand-harvest.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The core spire is the expensive part. Growing extra spires is cheaper than constantly starting over.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001A00"]
+      tasks: [
+        {id: "7A7A000000001B01", type: "item", item: "bloodmagic:defaultcrystal"}
+      ]
+      rewards: [
+        {id: "7A7A000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 16}
+        {id: "7A7A000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000001B12", auto: "disabled", type: "item", item: "bloodmagic:defaultcrystal", count: 1}
+      ]
+    }
+    {
+      id: "7A7A000000001C00"
+      title: "Give Will an Aspect"
+      icon: "bloodmagic:corrosivecatalyst"
+      x: -18.0d
+      y: 8.2d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Set up the guide’s crystal-splitting or catalyst route and cultivate Corrosive Will.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Repeat for Destructive, Steadfast and Vengeful when a recipe or ritual needs a specific type.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Use the Aura Gauge to see which Will types the chunk actually holds.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001B00"]
+      tasks: [
+        {id: "7A7A000000001C01", type: "item", item: "bloodmagic:corrosivecrystal"}
+      ]
+      rewards: [
+        {id: "7A7A000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 20}
+        {id: "7A7A000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000001D00"
+      title: "Greater Reserves"
+      icon: "bloodmagic:soulgemgreater"
+      x: -13.6d
+      y: 2.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Upgrade a Common Tartaric Gem through the Greater recipe.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Use a dedicated gem for an aspect you want a specific machine to consume.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Check the Forge’s minimum requirement before moving the last Will into a new gem.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001800"]
+      tasks: [
+        {id: "7A7A000000001D01", type: "auram:blood_magic_milestone", milestone: "item/soulgemgreater"}
+      ]
+      rewards: [
+        {id: "7A7A000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 19}
+        {id: "7A7A000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000001E00"
+      title: "Route by Intent"
+      icon: "bloodmagic:masterroutingnode"
+      x: -13.6d
+      y: 5.5d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Make the Master Routing Node, a Node Router, and input/output nodes.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Link the network and filter both sides to control where items travel.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Routing logic and speed cores expand the network. Test one input and output before adding more lines.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001D00"]
+      tasks: [
+        {id: "7A7A000000001E01", type: "item", item: "bloodmagic:masterroutingnode"}
+        {id: "7A7A000000001E02", type: "item", item: "bloodmagic:noderouter"}
+      ]
+      rewards: [
+        {id: "7A7A000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 16}
+        {id: "7A7A000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000001F00"
+      title: "A Sorted Ritual Workshop"
+      icon: "bloodmagic:itemrouterfiltercomposite"
+      x: -13.6d
+      y: 9.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Build a Composite Item Filter and a Routing Speed Upgrade.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Combine filters for exact items, tags, mods or enchantments and run the network through one known test batch.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The guide also covers copying filters and reusing their configuration.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001E00"]
+      tasks: [
+        {id: "7A7A000000001F01", type: "item", item: "bloodmagic:itemrouterfiltercomposite"}
+        {id: "7A7A000000001F02", type: "item", item: "bloodmagic:mastercorespeed"}
+      ]
+      rewards: [
+        {id: "7A7A000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 18}
+        {id: "7A7A000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000002000"
+      title: "An Alchemist’s Workbench"
+      icon: "bloodmagic:alchemytable"
+      x: 10.9d
+      y: -10.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Build an Alchemy Table and put your bound, charged Blood Orb in its orb slot.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Run a recipe such as Arcane Ashes. The table spends LP from the orb owner’s Soul Network.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"This recipe unlocks Swift Brewing. A bound and powered orb is the signal that distinguishes a real craft from a preview.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000400"]
+      tasks: [
+        {id: "7A7A000000002001", type: "auram:blood_magic_milestone", milestone: "alchemy"}
+      ]
+      rewards: [
+        {id: "7A7A000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 15}
+        {id: "7A7A000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000002012", auto: "disabled", type: "item", item: "bloodmagic:arcaneashes", count: 1}
+      ]
+    }
+    {
+      id: "7A7A000000002100"
+      title: "Draw a Working Array"
+      icon: "bloodmagic:arcaneashes"
+      x: 11.0d
+      y: -6.7d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Draw a fresh array with Arcane Ashes. Insert the first reagent and the second ingredient in the guide’s order.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Try the Divination Sigil with a Blank Slate and watch the array complete.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"An array may produce a tool or trigger a function. Successful completion unlocks Sigil Frugality.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002000"]
+      tasks: [
+        {id: "7A7A000000002101", type: "auram:blood_magic_milestone", milestone: "array"}
+      ]
+      rewards: [
+        {id: "7A7A000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 15}
+        {id: "7A7A000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000002112", auto: "disabled", type: "item", item: "bloodmagic:arcaneashes", count: 2}
+      ]
+    }
+    {
+      id: "7A7A000000002200"
+      title: "The Sigil Toolbelt"
+      icon: "bloodmagic:sigilofholding"
+      x: 15.0d
+      y: -3.5d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Make a Divination Sigil and a Sigil of Holding. Build Air, Water, Void, or Blood Lamp for the jobs you need.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Carry the active sigil and keep your Soul Network supplied.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Seer’s Sigil and Teleposition appear further along the recipe ladder. Use the guide for item-specific costs and toggles.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002100"]
+      tasks: [
+        {id: "7A7A000000002201", type: "item", item: "bloodmagic:divinationsigil"}
+        {id: "7A7A000000002202", type: "item", item: "bloodmagic:sigilofholding"}
+      ]
+      rewards: [
+        {id: "7A7A000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 16}
+        {id: "7A7A000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000002300"
+      title: "Brew a Refillable Flask"
+      icon: "bloodmagic:alchemy_flask"
+      x: 15.0d
+      y: -9.2d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Add an empty Alchemy Flask and a valid effect recipe to your powered table.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Try potency, duration and refilling recipes before brewing multiple effects.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The Journal records a completed flask craft personally. Other recipes can change a flask to splash or lingering.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002000"]
+      tasks: [
+        {id: "7A7A000000002301", type: "auram:blood_magic_milestone", milestone: "flask"}
+      ]
+      rewards: [
+        {id: "7A7A000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 18}
+        {id: "7A7A000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000002312", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 4}
+      ]
+    }
+    {
+      id: "7A7A000000002400"
+      title: "Dress the Blade"
+      icon: "bloodmagic:melee_anointment"
+      x: 19.0d
+      y: -6.7d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Brew a simple Anointment and apply it to a suitable tool or weapon.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Inspect the remaining uses. Try a mining, bow or repair Anointment when you need a different effect.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Tau Oil can extend these temporary effects once you reach the Antechamber.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002000", "7A7A000000000800"]
+      tasks: [
+        {id: "7A7A000000002401", type: "auram:blood_magic_milestone", milestone: "item/melee_anointment"}
+      ]
+      rewards: [
+        {id: "7A7A000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 14}
+        {id: "7A7A000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 1}
+      ]
+    }
+    {
+      id: "7A7A000000002500"
+      title: "Suit of Living Armour"
+      icon: "bloodmagic:livingplate"
+      x: 9.0d
+      y: -3.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Make Binding Reagent and assemble a fresh Alchemy Array for each iron armor piece.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Wear the complete Living Armour set before training its upgrades.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"It starts with 100 upgrade points in Auram. You can repair it in an anvil with Binding Reagent.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002100"]
+      tasks: [
+        {id: "7A7A000000002501", type: "item", item: "bloodmagic:livinghelmet"}
+        {id: "7A7A000000002502", type: "item", item: "bloodmagic:livingplate"}
+        {id: "7A7A000000002503", type: "item", item: "bloodmagic:livingleggings"}
+        {id: "7A7A000000002504", type: "item", item: "bloodmagic:livingboots"}
+      ]
+      rewards: [
+        {id: "7A7A000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 19}
+        {id: "7A7A000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000002512", auto: "disabled", type: "item", item: "bloodmagic:arcaneashes", count: 2}
+      ]
+    }
+    {
+      id: "7A7A000000002600"
+      title: "Teach the Armour"
+      icon: "bloodmagic:upgradetrainer"
+      x: 10.0d
+      y: -0.1d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Wear the full set and perform an action the guide lists, such as sprinting or melee combat.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Inspect the chestplate while sneaking to watch the upgrade train. Use the Training Bracelet to manage training.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Living Study boosts future training. Choose carefully how you spend the armor’s point budget.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002500"]
+      tasks: [
+        {id: "7A7A000000002601", type: "auram:blood_magic_milestone", milestone: "living_trained"}
+      ]
+      rewards: [
+        {id: "7A7A000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 16}
+        {id: "7A7A000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000002700"
+      title: "Living Evolution"
+      icon: "bloodmagic:ritualdivinerdusk"
+      x: 11.0d
+      y: 3.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Draw the Ritual of Living Evolution with the Dusk Diviner.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Wear the full set on the Master Ritual Stone and activate the ritual with sufficient LP.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Auram raises the point limit to 300. The Sound of the Cleansing Soul can turn unwanted training into reusable tomes.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002600", "7A7A000000002B00"]
+      tasks: [
+        {id: "7A7A000000002701", type: "auram:blood_magic_milestone", milestone: "ritual/ritualArmourEvolve"}
+      ]
+      rewards: [
+        {id: "7A7A000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 27}
+        {id: "7A7A000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 3}
+      ]
+    }
+    {
+      id: "7A7A000000002800"
+      title: "Tomes, Limits, and Downgrades"
+      icon: "bloodmagic:upgradetome"
+      x: 12.2d
+      y: 6.1d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Run the Sound of the Cleansing Soul to extract Living Armour upgrades as tomes.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Apply a tome to teach a prepared chestplate or experiment with the separate downgrade recipes.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The armor needs spare points to accept a new skill. The guide lists the trade-offs of every downgrade.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002700"]
+      tasks: [
+        {id: "7A7A000000002801", type: "item", item: "bloodmagic:upgradetome"}
+      ]
+      rewards: [
+        {id: "7A7A000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 14}
+        {id: "7A7A000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 1}
+      ]
+    }
+    {
+      id: "7A7A000000002900"
+      title: "A Master in the Centre"
+      icon: "bloodmagic:masterritualstone"
+      x: 1.3d
+      y: 2.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Prepare a Master Ritual Stone, ordinary Ritual Stones, a Ritual Diviner, and a bound Weak Activation Crystal.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Select a pattern and use the Diviner to place the elemental stones around the master.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"A ritual has a separate activation cost and may also charge upkeep. Build on open ground.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000000D00"]
+      tasks: [
+        {id: "7A7A000000002901", type: "item", item: "bloodmagic:masterritualstone"}
+        {id: "7A7A000000002902", type: "item", item: "bloodmagic:ritualdiviner"}
+        {id: "7A7A000000002903", type: "item", item: "bloodmagic:activationcrystalweak"}
+      ]
+      rewards: [
+        {id: "7A7A000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 17}
+        {id: "7A7A000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000002912", auto: "disabled", type: "item", item: "bloodmagic:ritualstone", count: 4}
+      ]
+    }
+    {
+      id: "7A7A000000002A00"
+      title: "Let the Pattern Work"
+      icon: "bloodmagic:ritualstone"
+      x: 0.7d
+      y: 5.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Pick an affordable ritual such as the Ritual of the Crusher.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Activate the completed pattern with its crystal and confirm it actually starts.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Use the Ritual Tinkerer to adjust an eligible ritual’s operational area and check ranges in the guide.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002900"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A7A000000002A01", type: "auram:blood_magic_milestone", milestone: "ritual"}
+      ]
+      rewards: [
+        {id: "7A7A000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 19}
+        {id: "7A7A000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000002B00"
+      title: "Inscribe at Dusk"
+      icon: "bloodmagic:ritualdivinerdusk"
+      x: 4.7d
+      y: 4.5d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Craft the Dusk upgrade for the Ritual Diviner using the matching inscription tools.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Check which of the guide’s patterns need Dusk stones.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Dusk expands your building patterns. The ritual’s own crystal and LP requirements still apply.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002900"]
+      tasks: [
+        {id: "7A7A000000002B01", type: "item", item: "bloodmagic:ritualdivinerdusk"}
+      ]
+      rewards: [
+        {id: "7A7A000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 18}
+        {id: "7A7A000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000002C00"
+      title: "Feed the Well of Suffering"
+      icon: "bloodmagic:sacrificerune"
+      x: -3.0d
+      y: 7.5d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Choose the Well of Suffering, build its pattern, and position a receiving Blood Altar in range.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Start the ritual and keep eligible creatures in range to sustain the altar’s supply.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Auram excludes target dummies from this ritual. Use a switch or redstone control when you need to stop it.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002A00", "7A7A000000002B00"]
+      tasks: [
+        {id: "7A7A000000002C01", type: "auram:blood_magic_milestone", milestone: "ritual/ritualWellOfSuffering"}
+      ]
+      rewards: [
+        {id: "7A7A000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 25}
+        {id: "7A7A000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000002C12", auto: "disabled", type: "item", item: "bloodmagic:ritualstone", count: 8}
+      ]
+    }
+    {
+      id: "7A7A000000002D00"
+      title: "Five Kinds of Will"
+      icon: "bloodmagic:demonpylon"
+      x: -13.6d
+      y: 13.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Use the guide’s Ritual of the Geode’s Bounty and provide all five Will types in the aura.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Supply LP, keep the required Will available, and watch the budding blocks respond.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Auram’s default minimum is 50 of each Will type. The ritual consumes more Will as it performs work.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000001C00"]
+      tasks: [
+        {id: "7A7A000000002D01", type: "auram:blood_magic_milestone", milestone: "ritual/ritualGeode"}
+      ]
+      rewards: [
+        {id: "7A7A000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 30}
+        {id: "7A7A000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 3}
+      ]
+    }
+    {
+      id: "7A7A000000002E00"
+      title: "Call a Meteor"
+      icon: "bloodmagic:ritualtinkerer"
+      x: 2.7d
+      y: 18.5d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Use Mark of the Falling Tower with a supported focus from the book’s meteor list.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Clear the impact area and activate the funded pattern well away from builds you want to keep.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"A 250,000 LP start makes the Master Orb a practical preparation step.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002A00", "7A7A000000001000"]
+      tasks: [
+        {id: "7A7A000000002E01", type: "auram:blood_magic_milestone", milestone: "ritual/ritualMeteor"}
+      ]
+      rewards: [
+        {id: "7A7A000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 28}
+        {id: "7A7A000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000002F00"
+      title: "Edge of the Hidden Realm"
+      icon: "bloodmagic:activationcrystalweak"
+      x: 6.0d
+      y: 7.7d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Draw Edge of the Hidden Realm with the Ritual Diviner and reserve 80,000 LP.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Activate it, then use the Inversion Pillar that forms to visit the Antechamber.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The installed config allows normal survival activation. Remember where the return pillar is.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002900"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A7A000000002F01", type: "auram:blood_magic_milestone", milestone: "ritual/ritualSimpleDungeon"}
+      ]
+      rewards: [
+        {id: "7A7A000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 24}
+        {id: "7A7A000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000003000"
+      title: "Through the Inversion Pillar"
+      icon: "bloodmagic:simplekey"
+      x: 8.5d
+      y: 10.4d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Use an Inversion Pillar to enter a Demon Realm dungeon.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Look for chest supplies, Iron Keys and Tau Fruit. The return pillar brings you home.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The Antechamber is the small dungeon. The Endless Realm is needed for the Mines.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002F00"]
+      tasks: [
+        {id: "7A7A000000003001", type: "auram:blood_magic_milestone", milestone: "realm"}
+      ]
+      rewards: [
+        {id: "7A7A000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 18}
+        {id: "7A7A000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000003100"
+      title: "A Crop That Drinks"
+      icon: "bloodmagic:strong_tau"
+      x: 12.3d
+      y: 11.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Plant Tau Fruit and grow an ordinary crop for Tau Oil.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Let a crop mature with a creature standing on it to obtain Saturated Tau.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Keep at least one ordinary Tau Fruit for reseeding. Saturated Tau is the ARC ingredient for Weak Blood Shards.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000003000"]
+      tasks: [
+        {id: "7A7A000000003101", type: "item", item: "bloodmagic:weak_tau"}
+        {id: "7A7A000000003102", type: "item", item: "bloodmagic:strong_tau"}
+      ]
+      rewards: [
+        {id: "7A7A000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 14}
+        {id: "7A7A000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000003112", auto: "disabled", type: "item", item: "bloodmagic:weak_tau", count: 2}
+      ]
+    }
+    {
+      id: "7A7A000000003200"
+      title: "Set Up the Reaction Chamber"
+      icon: "bloodmagic:alchemicalreactionchamber"
+      x: 17.3d
+      y: 1.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Build the Alchemical Reaction Chamber and craft a Sanguine Reverter in the Hellfire Forge.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Use a tool and a matching recipe, then collect a result directly from the output.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The ARC can also revert several upgrades. Check JEI before spending a one-off catalyst.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000002000"]
+      tasks: [
+        {id: "7A7A000000003201", type: "item", item: "bloodmagic:alchemicalreactionchamber"}
+        {id: "7A7A000000003202", type: "item", item: "bloodmagic:sanguinereverter"}
+        {id: "7A7A000000003203", type: "auram:blood_magic_milestone", milestone: "reaction_chamber"}
+      ]
+      rewards: [
+        {id: "7A7A000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 16}
+        {id: "7A7A000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000003300"
+      title: "The Ore Processing Loop"
+      icon: "bloodmagic:basiccuttingfluid"
+      x: 19.4d
+      y: 4.8d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Use Cutting Fluid in the ARC to process an iron-bearing input into iron sand.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Smelt the sand and compare the output to the input recipe.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Intermediate fluid uses Tau Oil. Advanced fluid uses Hellforged Sand and improves the processing loop.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000003200"]
+      tasks: [
+        {id: "7A7A000000003301", type: "item", item: "bloodmagic:basiccuttingfluid"}
+        {id: "7A7A000000003302", type: "item", item: "bloodmagic:ironsand"}
+      ]
+      rewards: [
+        {id: "7A7A000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 15}
+        {id: "7A7A000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 1}
+        {id: "7A7A000000003312", auto: "disabled", type: "item", item: "bloodmagic:basiccuttingfluid", count: 1}
+      ]
+    }
+    {
+      id: "7A7A000000003400"
+      title: "Recover a Weak Blood Shard"
+      icon: "bloodmagic:weakbloodshard"
+      x: 5.4d
+      y: 13.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Run Saturated Tau and the Sanguine Reverter through the Reaction Chamber.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Save the resulting Weak Blood Shard as the Master Orb catalyst.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"You can make this shard from the smaller dungeon’s crop before the later mine expedition.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000003100", "7A7A000000003200"]
+      tasks: [
+        {id: "7A7A000000003401", type: "item", item: "bloodmagic:weakbloodshard"}
+      ]
+      rewards: [
+        {id: "7A7A000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 25}
+        {id: "7A7A000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 3}
+        {id: "7A7A000000003412", auto: "disabled", type: "item", item: "bloodmagic:arcaneashes", count: 2}
+      ]
+    }
+    {
+      id: "7A7A000000003500"
+      title: "Pathway to the Endless Realm"
+      icon: "bloodmagic:activationcrystalweak"
+      x: 9.3d
+      y: 14.3d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Draw the larger Pathway to the Endless Realm ritual and fill a 150,000 LP reserve.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Activate it and take its Inversion Pillar into the full dungeon.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The Magician’s Orb can hold exactly this base activation cost. Build a margin for later work.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000003000"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A7A000000003501", type: "auram:blood_magic_milestone", milestone: "ritual/ritualStandardDungeon"}
+      ]
+      rewards: [
+        {id: "7A7A000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 30}
+        {id: "7A7A000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 3}
+      ]
+    }
+    {
+      id: "7A7A000000003600"
+      title: "Beyond the First Seal"
+      icon: "bloodmagic:simplekey"
+      x: 12.3d
+      y: 15.5d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Use an Iron Key on an unopened seal in the Demon Realm and defeat a hostile mob during the expedition.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Look for a chat message about a Spatial Distortion. Track routes back to special doors.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"A successful new opening consumes the key. Clearing a hostile mob unlocks Realm Ward.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000003500"]
+      tasks: [
+        {id: "7A7A000000003601", type: "auram:blood_magic_milestone", milestone: "key/simplekey"}
+        {id: "7A7A000000003602", type: "auram:blood_magic_milestone", milestone: "realm_combat"}
+      ]
+      rewards: [
+        {id: "7A7A000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 19}
+        {id: "7A7A000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000003612", auto: "disabled", type: "item", item: "bloodmagic:simplekey", count: 2}
+      ]
+    }
+    {
+      id: "7A7A000000003700"
+      title: "Find the Foreman"
+      icon: "bloodmagic:mineentrancekey"
+      x: 13.5d
+      y: 18.5d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Find the Foreman’s Key behind an Iron Key door in the Endless Realm.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Return to the mine entrance’s Spatial Distortion and use the Foreman’s Key to open it.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The entrance may appear before the room containing the key. Miner’s Keys open deeper mine doors.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000003600"]
+      tasks: [
+        {id: "7A7A000000003701", type: "auram:blood_magic_milestone", milestone: "key/mineentrancekey"}
+      ]
+      rewards: [
+        {id: "7A7A000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 27}
+        {id: "7A7A000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 3}
+        {id: "7A7A000000003712", auto: "disabled", type: "item", item: "bloodmagic:simplekey", count: 3}
+      ]
+    }
+    {
+      id: "7A7A000000003800"
+      title: "Delve for Demonite"
+      icon: "bloodmagic:rawdemonite"
+      x: 11.2d
+      y: 21.5d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Bring a suitable pickaxe into the Mines and mine a Demonite Ore block yourself.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Keep extra keys and pay attention to the way out.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Silk Touch can preserve the ore block. Ordinary mining yields Raw Demonite.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000003700"]
+      tasks: [
+        {id: "7A7A000000003801", type: "auram:blood_magic_milestone", milestone: "demonite_mined"}
+      ]
+      rewards: [
+        {id: "7A7A000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 25}
+        {id: "7A7A000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+      ]
+    }
+    {
+      id: "7A7A000000003900"
+      title: "Refine Hellforged Metal"
+      icon: "bloodmagic:ingot_hellforged"
+      x: 5.2d
+      y: 20.2d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Smelt Raw Demonite for Hellforged Ingots or process it through the ARC yield chain.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Stock enough metal for your Tier V altar capstones and for the advanced ARC tools.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Check the cost of a Hellforged Block before committing ingots to optional tools.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000003800"]
+      tasks: [
+        {id: "7A7A000000003901", type: "item", item: "bloodmagic:ingot_hellforged"}
+      ]
+      rewards: [
+        {id: "7A7A000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 22}
+        {id: "7A7A000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000003912", auto: "disabled", type: "item", item: "bloodmagic:ingot_hellforged", count: 1}
+      ]
+    }
+    {
+      id: "7A7A000000003A00"
+      title: "Finish the Hellforged Workshop"
+      icon: "bloodmagic:hellforged_resonator"
+      x: 15.3d
+      y: 21.5d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Craft a Hellforged Resonator and Advanced Cutting Fluid.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Use the upgraded ARC tools on supported recipes and inspect primary and bonus outputs separately.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"Keep the resonance tools supplied and the bonus-output slots clear.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000003900"]
+      tasks: [
+        {id: "7A7A000000003A01", type: "item", item: "bloodmagic:hellforged_resonator"}
+        {id: "7A7A000000003A02", type: "item", item: "bloodmagic:advancedcuttingfluid"}
+      ]
+      rewards: [
+        {id: "7A7A000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 27}
+        {id: "7A7A000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 2}
+        {id: "7A7A000000003A12", auto: "disabled", type: "item", item: "bloodmagic:advancedcuttingfluid", count: 1}
+      ]
+    }
+    {
+      id: "7A7A000000003B00"
+      title: "Precision Charges"
+      icon: "bloodmagic:aug_shaped_charge"
+      x: 18.3d
+      y: 18.6d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#f19a99\",\"bold\":true}"
+        "{\"text\":\"• Craft Augmented Shaped Charges through the Hellfire Forge.\",\"color\":\"#f5e3df\"}"
+        "{\"text\":\"• Consult the guide before trying an anointed charge, Controlled Charge, or Deforester Charge in survival.\",\"color\":\"#f5e3df\"}"
+        ""
+        "{\"text\":\"Sanguine notes\",\"color\":\"#ebba82\",\"bold\":true}"
+        "{\"text\":\"The variants have different patterns and drops. Test them away from your workshop.\",\"color\":\"#e8cfc9\"}"
+      ]
+      dependencies: ["7A7A000000003A00"]
+      tasks: [
+        {id: "7A7A000000003B01", type: "item", item: "bloodmagic:aug_shaped_charge"}
+      ]
+      rewards: [
+        {id: "7A7A000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:demonic", amount: 16}
+        {id: "7A7A000000003B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:demonic", amount: 1}
+      ]
+    }
+  ]
+}
