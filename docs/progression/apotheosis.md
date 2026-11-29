@@ -366,3 +366,45 @@ their native output. Per-rank effects are listed in the design table.
 | Return the Surplus (`7AB2000000004A00`) | Plan for Taller Columns | `minecraft:composter` | 12 / 1 / 0 | — | GardenModule.items |
 
 The Journal awards 1327 Apotheology XP, 187 Knowledge, and 2 Power across the chapter.
+
+## Journal review
+
+The Forge client fixture captures the chapter after discovery and again
+after making all six routes visible. The [opening page](apotheosis/apotheology-welcome.png)
+shows the actual Chronicle icon and the immediately available routes.
+The [overview](apotheosis/apotheology-overview.png) and [Adventure workshop](apotheosis/apotheology-workshop.png)
+show the authored quest spacing. The [Salvaging detail](apotheosis/apotheology-detail.png)
+shows the task instructions, Apotheology skill icon, and manual rewards.
+The same launch loaded all 22 new Tips entries alongside 81 prior tips.
+
+FTB Quests shares chapter completion within a party. Each player needs
+personal Apotheology discovery to claim Apotheology XP or Knowledge.
+Each completed capstone offers one separately claimed point of global
+Adapt Power to each party member with a ready Adapt profile.
+
+## Forge verification
+
+The dedicated-server fixture used the production AuramCore 1.0.146 jar,
+the installed Apotheosis build and its pack config, and actual Forge
+player, block, menu, trade and loot paths. The small fixture provides
+starting equipment and supplies. It verifies results and payments at
+the real workstations and supplies registered items for collection tasks.
+
+It checked ordinary and existing-player discovery, the held and morphed
+Chronicle, availability of the early branches, all 74 quests, and all
+three manually claimed reward tiers. Native actions covered the level-100
+shelf setup, Library of Alexandria and Unbreakable Charm infusions,
+Ancient Endersurge cutting, salvage, Rare and Mythic reforging,
+augmentation, socketing and withdrawal, Spawner handling and modifiers,
+Capturing V, live brewing, Fletching and its XP cap, a generated cache,
+a native boss and its trophy, a paid Wanderer trade, and an Ender Lead
+capture and release. All ranks were purchased and observed after their
+personal unlocks. The team verified separate claims, both capstones,
+and duplicate prevention.
+
+The combined Forge boot loaded eight chapters, 431 quests, and 24 tables.
+All 131 AuramCore unit tests passed.
+
+A clean restart retained the player's discovery and both capstone claims,
+Economical Inscription rank III, native augmentation and Ender Lead
+receipts, and a different player's explicit unassignment.
