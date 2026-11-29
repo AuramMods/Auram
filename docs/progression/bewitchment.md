@@ -151,3 +151,30 @@ Exercise the exact release artifact using the pack’s Connector/Forgified Fabri
 | Keep a Poppet Shelf (`7AB5000000004700`) | Keep a Warded Cabinet | `bewitchment:elder_poppet_shelf`, `bewitchment:protection_poppet` | 13 / 2 / 0 | — | Book of Shadows · Poppet Practice and Auram’s nopoppet build |
 
 The Journal awards 1309 Wicked XP, 186 Knowledge, and 2 Power across the chapter.
+
+## Random rewards
+
+| Table | First roll | Items and weights |
+| --- | --- | --- |
+| Hedge Basket | Plant the Hedge | Mandrake Seeds ×5 (4), Salt ×6 (5), Spruce Bark ×5 (4), Garlic ×4 (3), Belladonna Seeds ×5 (3). |
+| Working Apothecary | Keep Two Effects in One Bottle | Earth Ichor ×2 (5), Aqua Cerate ×2 (5), Heaven Extract ×2 (4), Chalk ×2 (3), Silver Ingot ×4 (3). |
+| Witch’s Reserve | Keep the Two Greater Relics or Survive Both Hunts | Nazar ×1 (4), Silver Candelabra ×2 (5), Alchemist Robes ×1 (2), Heaven Extract ×5 (5), Ectoplasm ×5 (4). |
+
+The oil receipts require bottling, so a reward bottle leaves the relevant native practice intact. Both late capstones have their own Epic roll and one permanent Adapt Power. The greater relics capstone also pays a Netherite Ingot for repair, and the hunt capstone pays eight Silver Ingots.
+
+## Rendered review
+
+The isolated macOS client ran in the background with the narrator prompt and sound disabled. It opened the actual [Book of Shadows](bewitchment/wicked-book.png) and checked the [fresh Journal welcome](bewitchment/wicked-welcome.png), [all seven connected routes](bewitchment/wicked-overview.png), [the cauldron cluster at playing zoom](bewitchment/wicked-workshop.png), and [a formatted brewing quest](bewitchment/wicked-detail.png). The two hexagonal capstones each have two visible predecessors. The layout check found no crossed dependency segments or overlaps and a minimum center distance of 1.702 quest units. The 26 new `auram:bewitchment/*` tips loaded beside 81 other tips.
+
+## Native verification
+
+AuramCore 1.0.153 passed 134 unit tests. The Forge dedicated fixture used the production JAR, installed Bewitchment and the pack’s Connector dependencies. Independent players discovered Wicked with the held book, the transformed-book stack, the Forge starter-craft event or recorded historical crafting. Held Mandrake alone kept the Journal hidden. The fixture tested the following behavior.
+
+- Form an altar with carpet and strip a real log, including the charged durability and all three Bark Reader amounts.
+- Make all six oils by feeding actual items into a heated Witch Cauldron and bottling results. Bottle a compound brew, charge the native 300 ME ingredient cost, and check the increased effect duration at all three ranks.
+- Bind a native Taglock, apply a real Sigil with finite charges, receive a Crystal Ball fortune while paying 500 ME, and receive Air Incense with the Extending Sigil at all ranks.
+- Reject a Sunrise cast when the altar is one ME short. Read the reduced cost on three ranks of successful casts that consume ingredients and actually turn the world to day. Bind a real Cat familiar, verify the stacked familiar and Wicked discounts, and verify that Imbue consumes five levels from the actual payer and yields an enchanted sword.
+- Sign a native contract item at each rank and apply a real merchant offer with its full health cost. Execute the paid Baphomet circle and warmup, pledge using Grotesque Stew, defeat the entity and launch the native Caduceus and Scepter projectiles.
+- Exercise the two greater relics with a supplied Scepter and paid magic. The native transformation component separately recorded the acquired Vampire and Werewolf conditions and the later Bat and Wolf forms. The optional Mortal Coil and multi-cauldron routes were source- and recipe-checked. Their Journal completion path is tested with saved elective progress.
+
+The dedicated fixture exercised all 71 Journal nodes with measured receipts and supplied elective save progress. Both capstones and all four rolls from the three tables paid their configured rewards. A teammate could claim shared Power once but needed personal discovery to claim Wicked XP. The shipped material and gear checks use the same non-consuming possession task and display the actual item name and icon.

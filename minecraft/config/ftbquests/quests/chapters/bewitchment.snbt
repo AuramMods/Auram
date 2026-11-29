@@ -51,10 +51,10 @@
       shape: "diamond"
       size: 1.2d
       tasks: [
-        {id: "7AB5000000000201", type: "item", item: "bewitchment:aconite_seeds"}
-        {id: "7AB5000000000202", type: "item", item: "bewitchment:belladonna_seeds"}
-        {id: "7AB5000000000203", type: "item", item: "bewitchment:garlic"}
-        {id: "7AB5000000000204", type: "item", item: "bewitchment:mandrake_root"}
+        {id: "7AB5000000000201", type: "auram:wicked_milestone", milestone: "gear/aconite_seeds", icon: "bewitchment:aconite_seeds"}
+        {id: "7AB5000000000202", type: "auram:wicked_milestone", milestone: "gear/belladonna_seeds", icon: "bewitchment:belladonna_seeds"}
+        {id: "7AB5000000000203", type: "auram:wicked_milestone", milestone: "gear/garlic", icon: "bewitchment:garlic"}
+        {id: "7AB5000000000204", type: "auram:wicked_milestone", milestone: "gear/mandrake_root", icon: "bewitchment:mandrake_root"}
       ]
       rewards: [
         {id: "7AB5000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 12}
@@ -78,8 +78,8 @@
       ]
       dependencies: ["7AB5000000000200"]
       tasks: [
-        {id: "7AB5000000000301", type: "item", item: "bewitchment:silver_ingot"}
-        {id: "7AB5000000000302", type: "item", item: "bewitchment:salt"}
+        {id: "7AB5000000000301", type: "auram:wicked_milestone", milestone: "gear/silver_ingot", icon: "bewitchment:silver_ingot"}
+        {id: "7AB5000000000302", type: "auram:wicked_milestone", milestone: "gear/salt", icon: "bewitchment:salt"}
       ]
       rewards: [
         {id: "7AB5000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
@@ -147,7 +147,7 @@
       ]
       dependencies: ["7AB5000000000500"]
       tasks: [
-        {id: "7AB5000000000601", type: "item", item: "bewitchment:wood_ash"}
+        {id: "7AB5000000000601", type: "auram:wicked_milestone", milestone: "gear/wood_ash", icon: "bewitchment:wood_ash"}
       ]
       rewards: [
         {id: "7AB5000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
@@ -170,9 +170,9 @@
       ]
       dependencies: ["7AB5000000000200"]
       tasks: [
-        {id: "7AB5000000000701", type: "item", item: "bewitchment:elder_sapling"}
-        {id: "7AB5000000000702", type: "item", item: "bewitchment:cypress_sapling"}
-        {id: "7AB5000000000703", type: "item", item: "bewitchment:juniper_sapling"}
+        {id: "7AB5000000000701", type: "auram:wicked_milestone", milestone: "gear/elder_sapling", icon: "bewitchment:elder_sapling"}
+        {id: "7AB5000000000702", type: "auram:wicked_milestone", milestone: "gear/cypress_sapling", icon: "bewitchment:cypress_sapling"}
+        {id: "7AB5000000000703", type: "auram:wicked_milestone", milestone: "gear/juniper_sapling", icon: "bewitchment:juniper_sapling"}
       ]
       rewards: [
         {id: "7AB5000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
@@ -194,7 +194,7 @@
       ]
       dependencies: ["7AB5000000000700"]
       tasks: [
-        {id: "7AB5000000000801", type: "item", item: "bewitchment:dragons_blood_resin"}
+        {id: "7AB5000000000801", type: "auram:wicked_milestone", milestone: "gear/dragons_blood_resin", icon: "bewitchment:dragons_blood_resin"}
       ]
       rewards: [
         {id: "7AB5000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 16}
@@ -242,7 +242,7 @@
       ]
       dependencies: ["7AB5000000000900"]
       tasks: [
-        {id: "7AB5000000000A01", type: "item", item: "bewitchment:silver_candelabra"}
+        {id: "7AB5000000000A01", type: "auram:wicked_milestone", milestone: "gear/silver_candelabra", icon: "bewitchment:silver_candelabra"}
       ]
       rewards: [
         {id: "7AB5000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
@@ -1117,7 +1117,7 @@
       size: 1.2d
       tasks: [
         {id: "7AB5000000002F01", type: "auram:wicked_milestone", milestone: "hunt/hellhound", icon: "bewitchment:demon_horn"}
-        {id: "7AB5000000002F02", type: "item", item: "bewitchment:demon_horn"}
+        {id: "7AB5000000002F02", type: "auram:wicked_milestone", milestone: "gear/demon_horn", icon: "bewitchment:demon_horn"}
       ]
       rewards: [
         {id: "7AB5000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 16}
@@ -1234,7 +1234,7 @@
       dependencies: ["7AB5000000002F00"]
       tasks: [
         {id: "7AB5000000003401", type: "auram:wicked_milestone", milestone: "hunt/demon", icon: "bewitchment:demon_heart"}
-        {id: "7AB5000000003402", type: "item", item: "bewitchment:demon_heart"}
+        {id: "7AB5000000003402", type: "auram:wicked_milestone", milestone: "gear/demon_heart", icon: "bewitchment:demon_heart"}
       ]
       rewards: [
         {id: "7AB5000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 20}
@@ -1482,7 +1482,7 @@
       size: 1.2d
       tasks: [
         {id: "7AB5000000003E01", type: "auram:wicked_milestone", milestone: "gear/brazier", icon: "bewitchment:brazier"}
-        {id: "7AB5000000003E02", type: "item", item: "bewitchment:demon_heart"}
+        {id: "7AB5000000003E02", type: "auram:wicked_milestone", milestone: "gear/demon_heart", icon: "bewitchment:demon_heart"}
       ]
       rewards: [
         {id: "7AB5000000003E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 17}
