@@ -1,0 +1,1698 @@
+{
+  id: "7AB5000000000000"
+  filename: "bewitchment"
+  title: "Bewitchment"
+  icon: "bewitchment:book_of_shadows"
+  order_index: -63
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AB5000000000100"
+      title: "Open the Book of Shadows"
+      icon: "bewitchment:book_of_shadows"
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"The Book of Shadows\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Hold the Book of Shadows in either hand.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• A Book and Mandrake Root make a copy, or you can switch the Akashic Tome to Bewitchment.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Holding or crafting an Athame or Witch Cauldron, or carrying out native witchcraft, also reveals this guide.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000000101", type: "auram:wicked_milestone", milestone: "discovery", icon: "bewitchment:book_of_shadows"}
+      ]
+      rewards: [
+        {id: "7AB5000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 10}
+        {id: "7AB5000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 1}
+      ]
+    }
+    {
+      id: "7AB5000000000200"
+      title: "Plant the Hedge"
+      icon: "bewitchment:mandrake_root"
+      x: -3.872d
+      y: -4.86d
+      description: [
+        "{\"text\":\"The Hedge\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Break grass for witching seeds, then plant Aconite, Belladonna, Garlic and Mandrake in a protected plot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Save a few mature roots for the Book of Shadows and your first potion batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000000201", type: "item", item: "bewitchment:aconite_seeds"}
+        {id: "7AB5000000000202", type: "item", item: "bewitchment:belladonna_seeds"}
+        {id: "7AB5000000000203", type: "item", item: "bewitchment:garlic"}
+        {id: "7AB5000000000204", type: "item", item: "bewitchment:mandrake_root"}
+      ]
+      rewards: [
+        {id: "7AB5000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 12}
+        {id: "7AB5000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 1}
+        {id: "7AB5000000000212", auto: "disabled", type: "random", table_id: 8841973443411898369L}
+      ]
+    }
+    {
+      id: "7AB5000000000300"
+      title: "Silver and Salt"
+      icon: "bewitchment:silver_ingot"
+      x: -8.514d
+      y: -8.271d
+      description: [
+        "{\"text\":\"The Hedge\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Mine Salt near the surface.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Look near gold levels for Silver and smelt the ore or its raw drop.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Silver Blocks and Salt Lines ward off different dangers. Keep both materials in the workshop.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000200"]
+      tasks: [
+        {id: "7AB5000000000301", type: "item", item: "bewitchment:silver_ingot"}
+        {id: "7AB5000000000302", type: "item", item: "bewitchment:salt"}
+      ]
+      rewards: [
+        {id: "7AB5000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000000400"
+      title: "Grind an Athame"
+      icon: "bewitchment:athame"
+      x: -14.218d
+      y: -10.842d
+      description: [
+        "{\"text\":\"The Hedge\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Craft this blade with Flint and a Silver Ingot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use it on suitable unstripped logs to work the bark.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"The Athame also opens distinctive gathering and ritual interactions.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000300"]
+      tasks: [
+        {id: "7AB5000000000401", type: "auram:wicked_milestone", milestone: "gear/athame", icon: "bewitchment:athame"}
+      ]
+      rewards: [
+        {id: "7AB5000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 12}
+        {id: "7AB5000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000000500"
+      title: "Read the Grain"
+      icon: "bewitchment:spruce_bark"
+      x: -18.696d
+      y: -14.256d
+      description: [
+        "{\"text\":\"The Hedge\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Use an Athame on an unstripped suitable log such as spruce.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep stripping while you need bark for the oils.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"A native cut can miss its bark drop. Completing the cut unlocks Bark Reader for future work.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000400"]
+      tasks: [
+        {id: "7AB5000000000501", type: "auram:wicked_milestone", milestone: "hedge/strip", icon: "bewitchment:spruce_bark"}
+      ]
+      rewards: [
+        {id: "7AB5000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000000600"
+      title: "Make Wood Ash"
+      icon: "bewitchment:wood_ash"
+      x: -24.012d
+      y: -14.366d
+      description: [
+        "{\"text\":\"The Hedge\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Cook Bark on a Campfire and collect Wood Ash.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Toss Wood Ash into a Witch Cauldron to clear a failed batch before starting over.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000500"]
+      tasks: [
+        {id: "7AB5000000000601", type: "item", item: "bewitchment:wood_ash"}
+      ]
+      rewards: [
+        {id: "7AB5000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000000700"
+      title: "Start a Witches’ Grove"
+      icon: "bewitchment:elder_sapling"
+      x: -2.588d
+      y: -10.361d
+      description: [
+        "{\"text\":\"The Hedge\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Bring back Elder, Cypress and Juniper saplings.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Forests and taigas are good places to start looking.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Auram lets you craft Cypress Saplings from a Regions Unexplored Larch Sapling and Aconite Seeds.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000200"]
+      tasks: [
+        {id: "7AB5000000000701", type: "item", item: "bewitchment:elder_sapling"}
+        {id: "7AB5000000000702", type: "item", item: "bewitchment:cypress_sapling"}
+        {id: "7AB5000000000703", type: "item", item: "bewitchment:juniper_sapling"}
+      ]
+      rewards: [
+        {id: "7AB5000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000000800"
+      title: "Tap Dragon’s Blood"
+      icon: "bewitchment:dragons_blood_resin"
+      x: -3.777d
+      y: -15.123d
+      description: [
+        "{\"text\":\"The Hedge\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Find a Dragon’s Blood Sapling in a Nether Fortress chest, grow it and cut a natural log with an Athame.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Come back for the resin after the cut has had time to produce it. The same wood accepts active Sigils.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000700"]
+      tasks: [
+        {id: "7AB5000000000801", type: "item", item: "bewitchment:dragons_blood_resin"}
+      ]
+      rewards: [
+        {id: "7AB5000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 16}
+        {id: "7AB5000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000000900"
+      title: "Wake a Living Altar"
+      icon: "bewitchment:stone_witch_altar"
+      x: -8.342d
+      y: -13.999d
+      description: [
+        "{\"text\":\"The Hedge\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Set down a Witch Altar base and use a compatible carpet on it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Surround it with a mix of plants.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Right-click the completed altar to read its stored ME, maximum capacity, and gain. Variety matters more than repeating a single plant.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000300"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000000901", type: "auram:wicked_milestone", milestone: "hedge/altar", icon: "bewitchment:stone_witch_altar"}
+      ]
+      rewards: [
+        {id: "7AB5000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 17}
+        {id: "7AB5000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000000A00"
+      title: "Furnish the Altar"
+      icon: "bewitchment:silver_candelabra"
+      x: -10.969d
+      y: -18.408d
+      description: [
+        "{\"text\":\"The Hedge\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Craft a Candelabra and try it in the altar’s wand slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the new maximum capacity on the altar.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Swords multiply capacity and skulls or gems improve generation. The altar can hold one of each furnishing category.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000900"]
+      tasks: [
+        {id: "7AB5000000000A01", type: "item", item: "bewitchment:silver_candelabra"}
+      ]
+      rewards: [
+        {id: "7AB5000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000000B00"
+      title: "Dress for Gathering"
+      icon: "bewitchment:hedgewitch_robes"
+      x: -18.885d
+      y: -18.345d
+      description: [
+        "{\"text\":\"The Hedge\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Use the installed wool and tailoring recipes to make Hedgewitch clothing for the garden.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Additional pieces help with crop gathering. Surplus fabric can also become altar carpet.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000500"]
+      tasks: [
+        {id: "7AB5000000000B01", type: "auram:wicked_milestone", milestone: "gear/hedgewitch_robes", icon: "bewitchment:hedgewitch_robes"}
+        {id: "7AB5000000000B02", type: "auram:wicked_milestone", milestone: "gear/hedgewitch_pants", icon: "bewitchment:hedgewitch_pants"}
+      ]
+      rewards: [
+        {id: "7AB5000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000000C00"
+      title: "Set a Cauldron to Boil"
+      icon: "bewitchment:witch_cauldron"
+      x: 3.927d
+      y: -4.834d
+      description: [
+        "{\"text\":\"The Cauldron\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Craft a Witch Cauldron from a vanilla Cauldron and Silver.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place it over a heat source such as Magma and add a Water Bucket.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Wait for a good boil before throwing in ingredients. Elemental oils work before you have an altar.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000000C01", type: "auram:wicked_milestone", milestone: "gear/witch_cauldron", icon: "bewitchment:witch_cauldron"}
+      ]
+      rewards: [
+        {id: "7AB5000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 13}
+        {id: "7AB5000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000000D00"
+      title: "Bottle Earth Ichor"
+      icon: "bewitchment:earth_ichor"
+      x: 4.84d
+      y: -9.871d
+      description: [
+        "{\"text\":\"The Cauldron\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Drop Spruce Bark, Stone and Aconite in a boiling Witch Cauldron.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Draw the matching oil with a Glass Bottle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"One fully filled cauldron can produce three bottles. The native output carries the proof for this quest.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000C00"]
+      tasks: [
+        {id: "7AB5000000000D01", type: "auram:wicked_milestone", milestone: "oil/earth_ichor", icon: "bewitchment:earth_ichor"}
+      ]
+      rewards: [
+        {id: "7AB5000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 15}
+        {id: "7AB5000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+        {id: "7AB5000000000D12", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 6}
+      ]
+    }
+    {
+      id: "7AB5000000000E00"
+      title: "Bottle Fiery Serum"
+      icon: "bewitchment:fiery_serum"
+      x: 0.621d
+      y: -15.393d
+      description: [
+        "{\"text\":\"The Cauldron\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Combine Oak Bark, coal and a Poppy in hot water.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fill a bottle once the cauldron recognizes Fiery Serum.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Save some for fiery chalk and later summons.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000D00"]
+      tasks: [
+        {id: "7AB5000000000E01", type: "auram:wicked_milestone", milestone: "oil/fiery_serum", icon: "bewitchment:fiery_serum"}
+      ]
+      rewards: [
+        {id: "7AB5000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000000F00"
+      title: "Bottle Cleansing Balm"
+      icon: "bewitchment:cleansing_balm"
+      x: 3.247d
+      y: -15.196d
+      description: [
+        "{\"text\":\"The Cauldron\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Drop Elder Bark, Salt and Garlic into clean boiling water.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bottle Cleansing Balm after the recipe settles.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Golden Chalk and some cleansing rites use this oil. Planting an Elder Sapling makes the bark renewable.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000D00"]
+      tasks: [
+        {id: "7AB5000000000F01", type: "auram:wicked_milestone", milestone: "oil/cleansing_balm", icon: "bewitchment:cleansing_balm"}
+      ]
+      rewards: [
+        {id: "7AB5000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000001000"
+      title: "Bottle Heaven Extract"
+      icon: "bewitchment:heaven_extract"
+      x: 5.816d
+      y: -14.736d
+      description: [
+        "{\"text\":\"The Cauldron\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Combine Juniper Bark, a Feather and Mandrake Root in the brewing vessel.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Air Incense, Barrier and later broom recipes use the extract.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000D00"]
+      tasks: [
+        {id: "7AB5000000001001", type: "auram:wicked_milestone", milestone: "oil/heaven_extract", icon: "bewitchment:heaven_extract"}
+      ]
+      rewards: [
+        {id: "7AB5000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000001100"
+      title: "Bottle Aqua Cerate"
+      icon: "bewitchment:aqua_cerate"
+      x: 8.284d
+      y: -14.02d
+      description: [
+        "{\"text\":\"The Cauldron\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Brew Birch Bark, fish and Kelp in boiling water and draw the pale blue oil.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Keep a bottle for the Imbue circle or Water Incense.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000D00"]
+      tasks: [
+        {id: "7AB5000000001101", type: "auram:wicked_milestone", milestone: "oil/aqua_cerate", icon: "bewitchment:aqua_cerate"}
+      ]
+      rewards: [
+        {id: "7AB5000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000001200"
+      title: "Bottle Grim Elixir"
+      icon: "bewitchment:grim_elixir"
+      x: 10.609d
+      y: -13.06d
+      description: [
+        "{\"text\":\"The Cauldron\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Brew Cypress Bark, Snake Tongue and Belladonna for the dark oil.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Keep a few bottles for the greater-demon recipes. Spare Snake Tongue also has mundane uses.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000D00"]
+      tasks: [
+        {id: "7AB5000000001201", type: "auram:wicked_milestone", milestone: "oil/grim_elixir", icon: "bewitchment:grim_elixir"}
+      ]
+      rewards: [
+        {id: "7AB5000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000001300"
+      title: "Draw Your First Witch Brew"
+      icon: "minecraft:potion"
+      x: 11.189d
+      y: -6.101d
+      description: [
+        "{\"text\":\"The Cauldron\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Start with boiling water and drop in a Mandrake Root first.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add a supported effect ingredient from Brewing Basics and fill a Glass Bottle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"The first bottle charges 150 ME per occupied ingredient slot. Wait for the altar to refill between batches. A true brew unlocks Bottle Keeper.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000C00", "7AB5000000000900"]
+      hide_dependency_lines: 1b
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000001301", type: "auram:wicked_milestone", milestone: "brew/bottled", icon: "minecraft:potion"}
+      ]
+      rewards: [
+        {id: "7AB5000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 19}
+        {id: "7AB5000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000001400"
+      title: "Keep Two Effects in One Bottle"
+      icon: "minecraft:splash_potion"
+      x: 14.668d
+      y: -10.481d
+      description: [
+        "{\"text\":\"The Cauldron\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Add two different supported effect ingredients after Mandrake, then bottle them together.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Redstone extends duration and Glowstone modifies intensity. Check the effects before turning the bottle into a splash brew.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000001300"]
+      tasks: [
+        {id: "7AB5000000001401", type: "auram:wicked_milestone", milestone: "brew/compound", icon: "minecraft:splash_potion"}
+      ]
+      rewards: [
+        {id: "7AB5000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 19}
+        {id: "7AB5000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+        {id: "7AB5000000001412", auto: "disabled", type: "random", table_id: 8841973443411898370L}
+      ]
+    }
+    {
+      id: "7AB5000000001500"
+      title: "Clothe an Alchemist"
+      icon: "bewitchment:alchemist_robes"
+      x: 16.332d
+      y: -8.906d
+      description: [
+        "{\"text\":\"The Cauldron\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Tailor three pieces of Alchemist armor.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wear them while bottling a batch with a timed effect.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"The native set extends brew durations. Its behavior combines with Bottle Keeper.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000001300"]
+      tasks: [
+        {id: "7AB5000000001501", type: "auram:wicked_milestone", milestone: "gear/alchemist_hat", icon: "bewitchment:alchemist_hat"}
+        {id: "7AB5000000001502", type: "auram:wicked_milestone", milestone: "gear/alchemist_robes", icon: "bewitchment:alchemist_robes"}
+        {id: "7AB5000000001503", type: "auram:wicked_milestone", milestone: "gear/alchemist_pants", icon: "bewitchment:alchemist_pants"}
+      ]
+      rewards: [
+        {id: "7AB5000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 15}
+        {id: "7AB5000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000001600"
+      title: "Grow a Useful Bramble"
+      icon: "bewitchment:glowing_bramble"
+      x: 12.749d
+      y: -11.874d
+      description: [
+        "{\"text\":\"The Cauldron\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Use the cauldron branch’s bramble crafting recipes to make light and food plants.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Place a few where you can safely tend them before spreading them through a build.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000D00"]
+      tasks: [
+        {id: "7AB5000000001601", type: "auram:wicked_milestone", milestone: "gear/glowing_bramble", icon: "bewitchment:glowing_bramble"}
+        {id: "7AB5000000001602", type: "auram:wicked_milestone", milestone: "gear/fruiting_bramble", icon: "bewitchment:fruiting_bramble"}
+      ]
+      rewards: [
+        {id: "7AB5000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000001700"
+      title: "Travel Between Two Cauldrons"
+      icon: "bewitchment:witch_cauldron"
+      x: 17.713d
+      y: -7.177d
+      description: [
+        "{\"text\":\"The Cauldron\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Name one Witch Cauldron with a named Name Tag.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Prepare the other with hot water and an Ender Pearl, then stand on it and say the destination name.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Keep your first route short and near a well-stocked altar. The cost scales with distance.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000001300"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000001701", type: "auram:wicked_milestone", milestone: "brew/transit", icon: "bewitchment:witch_cauldron"}
+      ]
+      rewards: [
+        {id: "7AB5000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 22}
+        {id: "7AB5000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000001800"
+      title: "Draw the First Circle"
+      icon: "bewitchment:golden_chalk"
+      x: 7.409d
+      y: -0.099d
+      description: [
+        "{\"text\":\"The Circles\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Use the chalk recipes to make ordinary Chalk and Golden Chalk.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place the golden glyph at the center of a clear ritual floor.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Follow the Book of Shadows diagram. Keep the 7-by-7 inner pattern and its optional 11-by-11 outer circle level.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000001801", type: "auram:wicked_milestone", milestone: "gear/chalk", icon: "bewitchment:chalk"}
+        {id: "7AB5000000001802", type: "auram:wicked_milestone", milestone: "gear/golden_chalk", icon: "bewitchment:golden_chalk"}
+      ]
+      rewards: [
+        {id: "7AB5000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000001900"
+      title: "Work a Paid Sunrise Rite"
+      icon: "bewitchment:golden_chalk"
+      x: 13.713d
+      y: -0.184d
+      description: [
+        "{\"text\":\"The Circles\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Draw the normal inner circle and drop Cleansing Balm and a Gold Ingot separately near the golden center.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Activate it at night with at least 150 ME nearby.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"The effect takes a short time to start. Circle Economy becomes available after a paid rite reaches its effect.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000001800", "7AB5000000000900"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AB5000000001901", type: "auram:wicked_milestone", milestone: "circle/turn_to_day", icon: "bewitchment:golden_chalk"}
+      ]
+      rewards: [
+        {id: "7AB5000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 18}
+        {id: "7AB5000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000001A00"
+      title: "Rouse the Garden"
+      icon: "bewitchment:earth_ichor"
+      x: 19.062d
+      y: -4.708d
+      description: [
+        "{\"text\":\"The Circles\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Draw two normal circles.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add Earth Ichor, a Bone Block and Wheat in separate drops, charge the altar to 300 ME, and start Propagate.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Set crops nearby first so you can see the rite working during its active time.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000001900"]
+      tasks: [
+        {id: "7AB5000000001A01", type: "auram:wicked_milestone", milestone: "circle/grow", icon: "bewitchment:earth_ichor"}
+      ]
+      rewards: [
+        {id: "7AB5000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 17}
+        {id: "7AB5000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000001B00"
+      title: "Raise a Salt Barrier"
+      icon: "bewitchment:heaven_extract"
+      x: 19.751d
+      y: -2.515d
+      description: [
+        "{\"text\":\"The Circles\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Use Heaven Extract and Salt in two normal circles with 300 ME to start Barrier.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Observe it from the inside while a hostile mob approaches. It has a native running time and the altar charge is taken on cast.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000001900"]
+      tasks: [
+        {id: "7AB5000000001B01", type: "auram:wicked_milestone", milestone: "circle/push_mobs", icon: "bewitchment:heaven_extract"}
+      ]
+      rewards: [
+        {id: "7AB5000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 17}
+        {id: "7AB5000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000001C00"
+      title: "Mix the Coloured Chalks"
+      icon: "bewitchment:eldritch_chalk"
+      x: 19.853d
+      y: 1.983d
+      description: [
+        "{\"text\":\"The Circles\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Make Fiery Chalk and Eldritch Chalk using the installed recipes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a spare of each by the ritual floor.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Circle colour is checked by recipe. Use the diagrams before drawing expensive rings.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000001900"]
+      tasks: [
+        {id: "7AB5000000001C01", type: "auram:wicked_milestone", milestone: "gear/fiery_chalk", icon: "bewitchment:fiery_chalk"}
+        {id: "7AB5000000001C02", type: "auram:wicked_milestone", milestone: "gear/eldritch_chalk", icon: "bewitchment:eldritch_chalk"}
+      ]
+      rewards: [
+        {id: "7AB5000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000001D00"
+      title: "Imbue a Piece of Gear"
+      icon: "minecraft:enchanted_book"
+      x: 26.321d
+      y: -0.353d
+      description: [
+        "{\"text\":\"The Circles\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Draw a normal inner ring and eldritch outer ring.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Pay 600 ME after supplying Aqua Cerate, a Lapis Block and a Book, then toss in the gear after the rite begins.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"The native ritual charges five experience levels per eligible enchantment attempt. Bring an expendable item for the first one.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000001C00"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000001D01", type: "auram:wicked_milestone", milestone: "circle/enchant", icon: "minecraft:enchanted_book"}
+      ]
+      rewards: [
+        {id: "7AB5000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 22}
+        {id: "7AB5000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000001E00"
+      title: "Cleanse a Linked Target"
+      icon: "bewitchment:cleansing_balm"
+      x: 26.106d
+      y: 2.608d
+      description: [
+        "{\"text\":\"The Circles\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Draw a normal inner ring and fiery outer ring.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply Cleansing Balm, a target’s filled Taglock, and a Golden Apple with 300 ME available.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Curses can resist a cleansing attempt. The cast proves you completed the rite, and the result depends on the target and curse.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000001C00"]
+      tasks: [
+        {id: "7AB5000000001E01", type: "auram:wicked_milestone", milestone: "circle/cleanse", icon: "bewitchment:cleansing_balm"}
+      ]
+      rewards: [
+        {id: "7AB5000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 20}
+        {id: "7AB5000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000001F00"
+      title: "Warp with a Bound Destination"
+      icon: "bewitchment:waystone"
+      x: 25.33d
+      y: 5.514d
+      description: [
+        "{\"text\":\"The Circles\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Bind a native location holder and use it with Earth Ichor in an eldritch inner circle.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Give the altar at least 150 ME.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Pick a safe nearby destination before using a bound Waystone on an active effect.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000001C00"]
+      tasks: [
+        {id: "7AB5000000001F01", type: "auram:wicked_milestone", milestone: "circle/teleport_entities", icon: "bewitchment:waystone"}
+      ]
+      rewards: [
+        {id: "7AB5000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 20}
+        {id: "7AB5000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000002000"
+      title: "Fill a Taglock"
+      icon: "bewitchment:taglock"
+      x: 5.33d
+      y: 3.96d
+      description: [
+        "{\"text\":\"Signs and Incense\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Approach an eligible creature from behind, or use a Taglock with a sleeping target or its bed as described in the book.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"A filled Taglock names the target. Use your own tamed animal to practice before attempting a familiar bond.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000002001", type: "auram:wicked_milestone", milestone: "signs/taglock", icon: "bewitchment:taglock"}
+      ]
+      rewards: [
+        {id: "7AB5000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 13}
+        {id: "7AB5000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000002100"
+      title: "Ask the Crystal Ball"
+      icon: "bewitchment:crystal_ball"
+      x: 12.285d
+      y: 4.691d
+      description: [
+        "{\"text\":\"Signs and Incense\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Set a Crystal Ball near a stocked altar and read it with an empty hand.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• A fortune costs 500 ME and resolves in its own time.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"A pending fortune must resolve before the ball can assign another. Receiving one unlocks Quick Omen.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002000"]
+      tasks: [
+        {id: "7AB5000000002101", type: "auram:wicked_milestone", milestone: "signs/fortune", icon: "bewitchment:crystal_ball"}
+      ]
+      rewards: [
+        {id: "7AB5000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 17}
+        {id: "7AB5000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000002200"
+      title: "Follow a Voluntary Link"
+      icon: "bewitchment:crystal_ball"
+      x: 17.932d
+      y: 6.847d
+      description: [
+        "{\"text\":\"Signs and Incense\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Ask another player for a Taglock and use it on the stocked Crystal Ball.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read the resulting scrying information.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"The linked player must be available. Shadows Sigils can block the reading.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002100"]
+      tasks: [
+        {id: "7AB5000000002201", type: "auram:wicked_milestone", milestone: "signs/scry", icon: "bewitchment:crystal_ball"}
+      ]
+      rewards: [
+        {id: "7AB5000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 19}
+        {id: "7AB5000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000002300"
+      title: "Lay a Working Sigil"
+      icon: "bewitchment:sentinel_sigil"
+      x: 9.866d
+      y: 7.329d
+      description: [
+        "{\"text\":\"Signs and Incense\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Craft and apply a valid Sigil.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Standalone passive ones can be placed on the ground, while active ones use a supported Dragon’s Blood surface.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"A successfully applied Sigil unlocks Sigil Engraving. An active ward can use the native list of linked targets.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002000"]
+      tasks: [
+        {id: "7AB5000000002301", type: "auram:wicked_milestone", milestone: "ward/sigil", icon: "bewitchment:sentinel_sigil"}
+      ]
+      rewards: [
+        {id: "7AB5000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 17}
+        {id: "7AB5000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000002400"
+      title: "Engrave the Extending Sigil"
+      icon: "bewitchment:extending_sigil"
+      x: 16.359d
+      y: 8.877d
+      description: [
+        "{\"text\":\"Signs and Incense\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Place an Extending Sigil near where you sleep.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep your incense brazier close to the same bed.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"The sigil spends one use when it doubles the duration of the native incense effect.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002300"]
+      tasks: [
+        {id: "7AB5000000002401", type: "auram:wicked_milestone", milestone: "ward/extending_sigil", icon: "bewitchment:extending_sigil"}
+      ]
+      rewards: [
+        {id: "7AB5000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 16}
+        {id: "7AB5000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000002500"
+      title: "Keep a Warded Cabinet"
+      icon: "bewitchment:elder_door"
+      x: 14.401d
+      y: 10.698d
+      description: [
+        "{\"text\":\"Signs and Incense\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Try an Elder lock, a Juniper Taglock collector, and a compatible Dragon’s Blood surface.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"An Athame changes the installed access list mode while sneaking. Test with a trusted teammate before protecting shared storage.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002300"]
+      tasks: [
+        {id: "7AB5000000002501", type: "auram:wicked_milestone", milestone: "gear/elder_door", icon: "bewitchment:elder_door"}
+        {id: "7AB5000000002502", type: "auram:wicked_milestone", milestone: "gear/juniper_chest", icon: "bewitchment:juniper_chest"}
+        {id: "7AB5000000002503", type: "auram:wicked_milestone", milestone: "gear/dragons_blood_door", icon: "bewitchment:dragons_blood_door"}
+      ]
+      rewards: [
+        {id: "7AB5000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 17}
+        {id: "7AB5000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000002600"
+      title: "Wake to Incense"
+      icon: "bewitchment:brazier"
+      x: 6.523d
+      y: 9.28d
+      description: [
+        "{\"text\":\"Signs and Incense\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Place a Brazier within 12 blocks of your bed.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Insert Heaven Extract, Wood Ash and Ectoplasm and light it, then sleep and wake while it is active.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Other elemental oils select other effects. Waking with the actual effect unlocks Long Incense.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002000"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000002601", type: "auram:wicked_milestone", milestone: "signs/incense", icon: "bewitchment:brazier"}
+      ]
+      rewards: [
+        {id: "7AB5000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 19}
+        {id: "7AB5000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000002700"
+      title: "Complete a Brazier Curse"
+      icon: "bewitchment:brazier"
+      x: 9.522d
+      y: 13.547d
+      description: [
+        "{\"text\":\"Signs and Incense\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Use a suitable linked target and the exact curse recipe from the Book of Shadows.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Light the Brazier with an altar nearby and let it resolve.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Practise on a consenting target. A Nazar and some wards change the native outcome. Plan a cleansing rite before trying a lasting curse.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002600", "7AB5000000002000"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AB5000000002701", type: "auram:wicked_milestone", milestone: "signs/curse", icon: "bewitchment:brazier"}
+      ]
+      rewards: [
+        {id: "7AB5000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 21}
+        {id: "7AB5000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000002800"
+      title: "Wear a Nazar"
+      icon: "bewitchment:nazar"
+      x: 12.104d
+      y: 12.267d
+      description: [
+        "{\"text\":\"Signs and Incense\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Craft the Nazar and equip it in its trinket slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Refill your internal ME buffer at a Witch Altar.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"The charm can spend 50 ME to shorten a curse. It needs both its wearer and a real charge.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002300"]
+      tasks: [
+        {id: "7AB5000000002801", type: "auram:wicked_milestone", milestone: "gear/nazar", icon: "bewitchment:nazar"}
+      ]
+      rewards: [
+        {id: "7AB5000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 16}
+        {id: "7AB5000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000002900"
+      title: "Start with a Broom"
+      icon: "bewitchment:juniper_broom"
+      x: 1.031d
+      y: 5.645d
+      description: [
+        "{\"text\":\"Familiars and Flight\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Use a Demon Heart, Heaven Extract and the Juniper wood recipe to make a broom.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place it and mount it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"An altar tops up your personal ME nearby. Keep enough in reserve to return from the first flight.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000002901", type: "auram:wicked_milestone", milestone: "gear/juniper_broom", icon: "bewitchment:juniper_broom"}
+      ]
+      rewards: [
+        {id: "7AB5000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 16}
+        {id: "7AB5000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000002A00"
+      title: "Fly a Measured Route"
+      icon: "bewitchment:juniper_broom"
+      x: 3.007d
+      y: 10.293d
+      description: [
+        "{\"text\":\"Familiars and Flight\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Take the broom for a sustained flight with your internal ME ready.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Follow a clear line above the ground for several seconds.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Steer through the direction you look. An owl familiar removes the native fuel cost.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002900"]
+      tasks: [
+        {id: "7AB5000000002A01", type: "auram:wicked_milestone", milestone: "flight/ride", icon: "bewitchment:juniper_broom"}
+      ]
+      rewards: [
+        {id: "7AB5000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 19}
+        {id: "7AB5000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000002B00"
+      title: "Build a Broom Rack"
+      icon: "bewitchment:dragons_blood_broom"
+      x: 5.965d
+      y: 14.701d
+      description: [
+        "{\"text\":\"Familiars and Flight\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Make the other three wood variants.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a quick test route to compare the available brooms.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Keep a Dragon’s Blood Sapling renewable if you use this wood in several workshop branches.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002A00"]
+      tasks: [
+        {id: "7AB5000000002B01", type: "auram:wicked_milestone", milestone: "gear/elder_broom", icon: "bewitchment:elder_broom"}
+        {id: "7AB5000000002B02", type: "auram:wicked_milestone", milestone: "gear/cypress_broom", icon: "bewitchment:cypress_broom"}
+        {id: "7AB5000000002B03", type: "auram:wicked_milestone", milestone: "gear/dragons_blood_broom", icon: "bewitchment:dragons_blood_broom"}
+      ]
+      rewards: [
+        {id: "7AB5000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 20}
+        {id: "7AB5000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000002C00"
+      title: "Bind a Familiar"
+      icon: "bewitchment:taglock"
+      x: -0.319d
+      y: 10.547d
+      description: [
+        "{\"text\":\"Familiars and Flight\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Tame a suitable animal, capture its Taglock and draw fiery inner and eldritch outer circles.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the linked Taglock, Demon Heart, Mandrake and Ectoplasm with 850 ME.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Stay near the effective center beside your own tamed animal while it resolves. The real persistent familiar bond completes this step.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002900", "7AB5000000002000"]
+      hide_dependency_lines: 1b
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000002C01", type: "auram:wicked_milestone", milestone: "familiar/bound", icon: "bewitchment:taglock"}
+      ]
+      rewards: [
+        {id: "7AB5000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 23}
+        {id: "7AB5000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000002D00"
+      title: "Wear the Zephyr Harness"
+      icon: "bewitchment:zephyr_harness"
+      x: 2.786d
+      y: 15.25d
+      description: [
+        "{\"text\":\"Familiars and Flight\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Craft and equip the Zephyr Harness.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try an unarmed hit with a charged internal buffer.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"This trinket counters knockback and can lift targets. Its operation is independent of broom flight.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002A00"]
+      tasks: [
+        {id: "7AB5000000002D01", type: "auram:wicked_milestone", milestone: "gear/zephyr_harness", icon: "bewitchment:zephyr_harness"}
+      ]
+      rewards: [
+        {id: "7AB5000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 17}
+        {id: "7AB5000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000002E00"
+      title: "Know Your Familiar’s Gift"
+      icon: "bewitchment:druid_band"
+      x: -0.466d
+      y: 15.396d
+      description: [
+        "{\"text\":\"Familiars and Flight\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Choose a familiar whose gift fits your route.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• An owl helps flying, a cat helps circles, a snake helps Sigils, and a toad improves status effects.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Ravens influence curses and wolves are protective. The Druid Band is a separate wearable to try alongside your natural magic.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002C00"]
+      tasks: [
+        {id: "7AB5000000002E01", type: "auram:wicked_milestone", milestone: "gear/druid_band", icon: "bewitchment:druid_band"}
+      ]
+      rewards: [
+        {id: "7AB5000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 18}
+        {id: "7AB5000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000002F00"
+      title: "Follow the Hellhound Trail"
+      icon: "bewitchment:demon_horn"
+      x: -5.147d
+      y: 4.1d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Find a Hellhound in the Nether and recover its Demon Horn.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Smite and Silver are helpful against unholy targets.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Keep a horn for demon workings. Separate the safe approach from the encounter floor.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000002F01", type: "auram:wicked_milestone", milestone: "hunt/hellhound", icon: "bewitchment:demon_horn"}
+        {id: "7AB5000000002F02", type: "item", item: "bewitchment:demon_horn"}
+      ]
+      rewards: [
+        {id: "7AB5000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 16}
+        {id: "7AB5000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000003000"
+      title: "Wear Besmirched Armor"
+      icon: "bewitchment:besmirched_robes"
+      x: -2.968d
+      y: 10.3d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Use the Besmirched recipes and wear the full set when you approach a demon for trade.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Test the meeting away from wooden structures. A demon can set its surroundings alight.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002F00"]
+      tasks: [
+        {id: "7AB5000000003001", type: "auram:wicked_milestone", milestone: "gear/besmirched_hat", icon: "bewitchment:besmirched_hat"}
+        {id: "7AB5000000003002", type: "auram:wicked_milestone", milestone: "gear/besmirched_robes", icon: "bewitchment:besmirched_robes"}
+        {id: "7AB5000000003003", type: "auram:wicked_milestone", milestone: "gear/besmirched_pants", icon: "bewitchment:besmirched_pants"}
+      ]
+      rewards: [
+        {id: "7AB5000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 15}
+        {id: "7AB5000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000003100"
+      title: "Bring a Demon into the Circle"
+      icon: "bewitchment:demon_horn"
+      x: -5.027d
+      y: 9.816d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Use the Summon Demon diagram’s Fiery rings with the five listed ingredients and 666 available ME.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Finish the rite with the native Athame sacrifice.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"A nearby eligible humanoid triggers the native sacrifice path. Wear Besmirched gear if you intend to trade.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002F00", "7AB5000000001C00"]
+      hide_dependency_lines: 1b
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000003101", type: "auram:wicked_milestone", milestone: "circle/summon_demon", icon: "bewitchment:demon_horn"}
+      ]
+      rewards: [
+        {id: "7AB5000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 24}
+        {id: "7AB5000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000003200"
+      title: "Buy a Demon’s Bargain"
+      icon: "bewitchment:demonic_contract"
+      x: -4.333d
+      y: 15.035d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Approach a merchant demon with the native protection and accept one valid offer.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Read its exact terms. A contract can trade maximum health for a timed benefit, so start from a healthy reserve.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003000"]
+      tasks: [
+        {id: "7AB5000000003201", type: "auram:wicked_milestone", milestone: "demon/trade", icon: "bewitchment:demonic_contract"}
+      ]
+      rewards: [
+        {id: "7AB5000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 19}
+        {id: "7AB5000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000003300"
+      title: "Sign a Real Contract"
+      icon: "bewitchment:demonic_contract"
+      x: -5.698d
+      y: 19.77d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Accept a genuine offer from a demon or use a valid Demonic Contract item.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the resulting active contract.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"A merchant offer starts the contract directly and can reserve some of your maximum health. Successfully signing unlocks Lasting Pact.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003200"]
+      tasks: [
+        {id: "7AB5000000003301", type: "auram:wicked_milestone", milestone: "demon/contract", icon: "bewitchment:demonic_contract"}
+      ]
+      rewards: [
+        {id: "7AB5000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 20}
+        {id: "7AB5000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000003400"
+      title: "Recover a Demon Heart"
+      icon: "bewitchment:demon_heart"
+      x: -10.953d
+      y: 6.349d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Defeat a true Demon, or summon one at your ritual site, and collect its Heart.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"The Heart supplies the familiar, flight and greater-demon routes. Store the first few until you know which path you want.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000002F00"]
+      tasks: [
+        {id: "7AB5000000003401", type: "auram:wicked_milestone", milestone: "hunt/demon", icon: "bewitchment:demon_heart"}
+        {id: "7AB5000000003402", type: "item", item: "bewitchment:demon_heart"}
+      ]
+      rewards: [
+        {id: "7AB5000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 20}
+        {id: "7AB5000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000003500"
+      title: "Prepare an Offering of Stew"
+      icon: "bewitchment:grotesque_stew"
+      x: -10.161d
+      y: 13.269d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Make Grotesque Stew for a greater demon and bring it to the encounter.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use it near the living being you intend to pledge to.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"A witch can hold only one active pledge. The being must remain alive for its benefit.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003400"]
+      tasks: [
+        {id: "7AB5000000003501", type: "auram:wicked_milestone", milestone: "gear/grotesque_stew", icon: "bewitchment:grotesque_stew"}
+      ]
+      rewards: [
+        {id: "7AB5000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 14}
+        {id: "7AB5000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000003600"
+      title: "Call the Lord of Contracts"
+      icon: "bewitchment:demon_heart"
+      x: -14.994d
+      y: 10.204d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Draw two Fiery circles.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply the Baphomet recipe, including Grim Elixir, Fiery Serum, Heart, Horn, Fire Charge and Paper, and stock 850 ME.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Complete the installed sheep sacrifice with the Athame. Prepare the encounter site before the circle’s warmup ends.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003400", "7AB5000000001C00"]
+      hide_dependency_lines: 1b
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000003601", type: "auram:wicked_milestone", milestone: "circle/summon_baphomet", icon: "bewitchment:demon_heart"}
+      ]
+      rewards: [
+        {id: "7AB5000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 25}
+        {id: "7AB5000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 4}
+      ]
+    }
+    {
+      id: "7AB5000000003700"
+      title: "Call the Lord of Brews"
+      icon: "bewitchment:grim_elixir"
+      x: -18.929d
+      y: 5.014d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Draw two Fiery circles.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply the Leonard recipe, including a Ghast Tear and Blaze Powder, and bring 850 ME plus the native sheep sacrifice.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Leonard’s pledge helps brewing and cauldron travel. Defeating him is the route to his Scepter.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003400", "7AB5000000001C00"]
+      hide_dependency_lines: 1b
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000003701", type: "auram:wicked_milestone", milestone: "circle/summon_leonard", icon: "bewitchment:grim_elixir"}
+      ]
+      rewards: [
+        {id: "7AB5000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 25}
+        {id: "7AB5000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 4}
+      ]
+    }
+    {
+      id: "7AB5000000003800"
+      title: "Serve Baphomet for a Price"
+      icon: "bewitchment:grotesque_stew"
+      x: -16.745d
+      y: 15.625d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Use Grotesque Stew near a living Baphomet.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the encounter secure and try one of the resulting merchant offers.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"A lost pledge has to be earned natively again. Your earned Journal milestone remembers the service you completed.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003600", "7AB5000000003500"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AB5000000003801", type: "auram:wicked_milestone", milestone: "pledge/baphomet", icon: "bewitchment:grotesque_stew"}
+      ]
+      rewards: [
+        {id: "7AB5000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 22}
+        {id: "7AB5000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000003900"
+      title: "Learn from the Lord of Brews"
+      icon: "bewitchment:aqua_cerate"
+      x: -24.142d
+      y: 8.075d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Use Grotesque Stew near a living Leonard.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the timed effects or trip cost in your cauldron work afterward.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Bottle a test brew with Glowstone later to see the native second strength increase Leonard allows.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003700", "7AB5000000003500"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AB5000000003901", type: "auram:wicked_milestone", milestone: "pledge/leonard", icon: "bewitchment:aqua_cerate"}
+      ]
+      rewards: [
+        {id: "7AB5000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 22}
+        {id: "7AB5000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000003A00"
+      title: "Cast with the Caduceus"
+      icon: "bewitchment:caduceus"
+      x: -19.716d
+      y: 13.418d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Defeat Baphomet and use his Caduceus with at least 2 personal ME.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Hold the action until a real fireball is released.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Cast in a clear area and bring a Netherite Ingot when the tool needs repairs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003600"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000003A01", type: "auram:wicked_milestone", milestone: "hunt/baphomet", icon: "bewitchment:caduceus"}
+        {id: "7AB5000000003A02", type: "auram:wicked_milestone", milestone: "relic/caduceus", icon: "bewitchment:caduceus"}
+      ]
+      rewards: [
+        {id: "7AB5000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 28}
+        {id: "7AB5000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 4}
+      ]
+    }
+    {
+      id: "7AB5000000003B00"
+      title: "Cast with Leonard’s Scepter"
+      icon: "bewitchment:scepter"
+      x: -25.486d
+      y: 5.07d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Defeat Leonard.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Apply a supported Splash Potion to his Scepter, charge your personal ME, and complete a cast.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"The native Scepter has four uses per applied potion and each cast consumes 2 ME.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003700"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000003B01", type: "auram:wicked_milestone", milestone: "hunt/leonard", icon: "bewitchment:scepter"}
+        {id: "7AB5000000003B02", type: "auram:wicked_milestone", milestone: "relic/scepter", icon: "bewitchment:scepter"}
+      ]
+      rewards: [
+        {id: "7AB5000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 28}
+        {id: "7AB5000000003B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 4}
+      ]
+    }
+    {
+      id: "7AB5000000003C00"
+      title: "Summon the Wither by Chalk"
+      icon: "minecraft:wither_skeleton_skull"
+      x: -22.202d
+      y: 10.88d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Take a Wither Skeleton Skull, Soul Sand, Snake Tongue and a Demon Horn to two Fiery rings and a 500 ME supply.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"This rite has no creature sacrifice. Build it far from structures you want to keep.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003600"]
+      tasks: [
+        {id: "7AB5000000003C01", type: "auram:wicked_milestone", milestone: "circle/summon_wither", icon: "minecraft:wither_skeleton_skull"}
+      ]
+      rewards: [
+        {id: "7AB5000000003C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 22}
+        {id: "7AB5000000003C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000003D00"
+      title: "Keep the Two Greater Relics"
+      icon: "bewitchment:caduceus"
+      x: -29.451d
+      y: 5.859d
+      description: [
+        "{\"text\":\"Infernal Trade\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Prove that both greater relics work with your personal ME supply.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Plan separate safe practice ranges for fireballs and splash effects.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Claim Power after the two confirmed casts. Next time you charge the workshop, set aside supplies to keep both relics useful.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003B00", "7AB5000000003A00"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.7d
+      tasks: [
+        {id: "7AB5000000003D01", type: "auram:wicked_milestone", milestone: "relic/caduceus", icon: "bewitchment:caduceus"}
+        {id: "7AB5000000003D02", type: "auram:wicked_milestone", milestone: "relic/scepter", icon: "bewitchment:caduceus"}
+      ]
+      rewards: [
+        {id: "7AB5000000003D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 34}
+        {id: "7AB5000000003D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 5}
+        {id: "7AB5000000003D12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AB5000000003D13", auto: "disabled", type: "item", item: "minecraft:netherite_ingot", count: 1}
+        {id: "7AB5000000003D14", auto: "disabled", type: "random", table_id: 8841973443411898371L}
+      ]
+    }
+    {
+      id: "7AB5000000003E00"
+      title: "Prepare Mortal Coil"
+      icon: "bewitchment:brazier"
+      x: -7.286d
+      y: -1.039d
+      description: [
+        "{\"text\":\"Moonbound\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Bring a Demon Heart, Garlic, Aconite and Mandrake Root to a Brazier.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Find a suitable biome before lighting the incense.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"The two hunt routes require different terrain and different creatures. Take an Athame and choose an isolated site.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000003E01", type: "auram:wicked_milestone", milestone: "gear/brazier", icon: "bewitchment:brazier"}
+        {id: "7AB5000000003E02", type: "item", item: "bewitchment:demon_heart"}
+      ]
+      rewards: [
+        {id: "7AB5000000003E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 17}
+        {id: "7AB5000000003E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000003F00"
+      title: "Answer the Wild Hunt"
+      icon: "bewitchment:horned_spear"
+      x: -13.691d
+      y: 0.621d
+      description: [
+        "{\"text\":\"Moonbound\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• At night in a qualifying forest or taiga, light Mortal Coil and kill a Wolf with the Athame near the Brazier.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Defeat Herne when he appears.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"The Brazier is consumed in the encounter. Herne drops the Horned Spear.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003E00"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000003F01", type: "auram:wicked_milestone", milestone: "hunt/herne", icon: "bewitchment:horned_spear"}
+      ]
+      rewards: [
+        {id: "7AB5000000003F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 27}
+        {id: "7AB5000000003F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 4}
+      ]
+    }
+    {
+      id: "7AB5000000004000"
+      title: "Meet the Mountain Queen"
+      icon: "bewitchment:harbinger"
+      x: -13.643d
+      y: -1.08d
+      description: [
+        "{\"text\":\"Moonbound\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• At night in a qualifying mountain or icy biome, light Mortal Coil and use the Athame on a Chicken near the Brazier.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Defeat Lilith when she appears.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Bring a spare Brazier for a later meeting. Lilith drops Harbinger.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003E00"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB5000000004001", type: "auram:wicked_milestone", milestone: "hunt/lilith", icon: "bewitchment:harbinger"}
+      ]
+      rewards: [
+        {id: "7AB5000000004010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 27}
+        {id: "7AB5000000004011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 4}
+      ]
+    }
+    {
+      id: "7AB5000000004100"
+      title: "Make a Daytime Refuge"
+      icon: "bewitchment:white_coffin"
+      x: -13.24d
+      y: -2.753d
+      description: [
+        "{\"text\":\"Moonbound\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Craft and place a Coffin in a shelter.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try sleeping in it by day.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Vampires need a way out of the sun. Native alternate forms have their own sleep restrictions.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003E00"]
+      tasks: [
+        {id: "7AB5000000004101", type: "auram:wicked_milestone", milestone: "gear/white_coffin", icon: "bewitchment:white_coffin"}
+      ]
+      rewards: [
+        {id: "7AB5000000004110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 15}
+        {id: "7AB5000000004111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 2}
+      ]
+    }
+    {
+      id: "7AB5000000004200"
+      title: "Survive Lycanthropy"
+      icon: "bewitchment:aconite"
+      x: -12.492d
+      y: -4.354d
+      description: [
+        "{\"text\":\"Moonbound\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Use the Lycanthropy path from the Book of Shadows only when ready for the moon changes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Make shelter and watch the full moon.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"A living Herne can cure the condition with Aconite, or accept a pledge that grants more control.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003E00"]
+      tasks: [
+        {id: "7AB5000000004201", type: "auram:wicked_milestone", milestone: "moon/werewolf", icon: "bewitchment:aconite"}
+      ]
+      rewards: [
+        {id: "7AB5000000004210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 23}
+        {id: "7AB5000000004211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000004300"
+      title: "Survive Vampirism"
+      icon: "bewitchment:bottle_of_blood"
+      x: -19.326d
+      y: -4.018d
+      description: [
+        "{\"text\":\"Moonbound\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Follow the native Vampirism path and prepare a Coffin and a secure way to replenish blood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"A living Lilith offers a cure with Garlic. Her optional pledge enables the native bat form.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000004100"]
+      tasks: [
+        {id: "7AB5000000004301", type: "auram:wicked_milestone", milestone: "moon/vampire", icon: "bewitchment:bottle_of_blood"}
+      ]
+      rewards: [
+        {id: "7AB5000000004310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 23}
+        {id: "7AB5000000004311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 3}
+      ]
+    }
+    {
+      id: "7AB5000000004400"
+      title: "Run Under Your Own Moon"
+      icon: "bewitchment:horned_spear"
+      x: -18.235d
+      y: -6.356d
+      description: [
+        "{\"text\":\"Moonbound\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Pledge to a living Herne with Grotesque Stew, then use the native transformation key when your Werewolf conditions permit.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Prepare storage for equipment. Voluntary forms carry the native trade-offs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000004200"]
+      tasks: [
+        {id: "7AB5000000004401", type: "auram:wicked_milestone", milestone: "pledge/herne", icon: "bewitchment:horned_spear"}
+        {id: "7AB5000000004402", type: "auram:wicked_milestone", milestone: "moon/wolf", icon: "bewitchment:horned_spear"}
+      ]
+      rewards: [
+        {id: "7AB5000000004410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 24}
+        {id: "7AB5000000004411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 4}
+      ]
+    }
+    {
+      id: "7AB5000000004500"
+      title: "Take Wing Under the Moon"
+      icon: "bewitchment:harbinger"
+      x: -25.413d
+      y: -5.284d
+      description: [
+        "{\"text\":\"Moonbound\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Pledge to a living Lilith with Grotesque Stew.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the transformation key while enough blood remains to enter bat form.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Choose a sheltered starting point and watch the blood buffer during the flight.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000004300"]
+      tasks: [
+        {id: "7AB5000000004501", type: "auram:wicked_milestone", milestone: "pledge/lilith", icon: "bewitchment:harbinger"}
+        {id: "7AB5000000004502", type: "auram:wicked_milestone", milestone: "moon/bat", icon: "bewitchment:harbinger"}
+      ]
+      rewards: [
+        {id: "7AB5000000004510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 24}
+        {id: "7AB5000000004511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 4}
+      ]
+    }
+    {
+      id: "7AB5000000004600"
+      title: "Survive Both Hunts"
+      icon: "bewitchment:horned_spear"
+      x: -19.985d
+      y: 0.907d
+      description: [
+        "{\"text\":\"Moonbound\",\"color\":\"#E3B6EB\",\"bold\":true}"
+        "{\"text\":\"• Complete both native Mortal Coil encounters.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep each trophy and plan future encounters where their effects can be contained.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#A8D6B8\",\"bold\":true}"
+        "{\"text\":\"Claim Power here after the two fights. You can complete this route through native combat while keeping your ordinary form.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB5000000003F00", "7AB5000000004000"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.7d
+      tasks: [
+        {id: "7AB5000000004601", type: "auram:wicked_milestone", milestone: "hunt/herne", icon: "bewitchment:horned_spear"}
+        {id: "7AB5000000004602", type: "auram:wicked_milestone", milestone: "hunt/lilith", icon: "bewitchment:horned_spear"}
+      ]
+      rewards: [
+        {id: "7AB5000000004610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicked", amount: 34}
+        {id: "7AB5000000004611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicked", amount: 5}
+        {id: "7AB5000000004612", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AB5000000004613", auto: "disabled", type: "item", item: "bewitchment:silver_ingot", count: 8}
+        {id: "7AB5000000004614", auto: "disabled", type: "random", table_id: 8841973443411898371L}
+      ]
+    }
+  ]
+}

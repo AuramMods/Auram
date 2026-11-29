@@ -20,14 +20,14 @@
 | Links, wards and divination | A successful Taglock captures a valid target from behind or from a bed. Slippery can block acquisition. An altar-powered Crystal Ball spends 500 ME and can assign a fortune or use a filled player Taglock to scry, subject to Shadows. Sigils may be standalone or applied to Dragon’s Blood blocks. Elder lockable blocks accept silver and Taglocks, while Juniper blocks collect Taglocks from other users. | `TaglockItem`, `CrystalBallBlock`, `SigilHolder`, Elder and Juniper block implementations. Genuine linked stacks preserve target identity and scrying fields. |
 | Incense and curses | Braziers hold four items and light with Flint and Steel. Natural incense effects apply to nearby sleepers when they wake. The Extending Sigil can double their native duration. Curses require the specific recipe, nearby altar, and a filled Taglock for an available target. Cleansing rites and specific boss offerings address curses or transformations. | Seven native incense recipes, thirteen curses, `BrazierBlockEntity` and the sleep event callback in `Bewitchment`. The brazier’s nearest-player lookup is used for native effect rules. It gives no trustworthy caster ownership on its own. |
 | Familiars and flight | Binding uses a Taglock of the eligible tamed creature, Demon Heart, Mandrake Root and Ectoplasm, fiery and eldritch rings, and 850 ME. Cat decreases ritual cost. Owl removes broom fuel cost. Other familiars provide their own benefits. Broom variants differ and use the internal energy buffer while forwarding on a paid movement packet. | `BindFamiliarRitualFunction`, `BWUniversalWorldState`, `BroomEntity` and `TogglePressingForwardPacket`. Broom item ownership and the currently mounted rider are separate facts. |
-| Demons and contracts | Hunt Hellhounds in the Nether for Demon Horns. Besmirched Armor allows trading with demons. Summon Demon uses Fiery rings, 666 ME and an eligible humanoid sacrifice with the Athame. Contract items must be used to create an active player contract. Greater-demon rites cost 850 ME and require a sheep sacrificed with the Athame. Baphomet offers cheaper contracts when pledged and drops the Caduceus. Leonard boosts brews, helps with cauldron transit, and drops the Scepter. | Ritual files, native predicates in `BWRitualFunctions`, `ContractItem`, `GrotestqueStewItem`, demon trading and boss loot. The Scepter stores four uses of an applied splash brew. Both charged relics spend 2 personal ME per cast. |
+| Demons and contracts | Hunt Hellhounds in the Nether for Demon Horns. Besmirched Armor allows trading with demons. Summon Demon uses Fiery rings, 666 ME and an eligible humanoid sacrifice with the Athame. The merchant directly applies an active contract. Contract items can also apply one when used. Greater-demon rites cost 850 ME and require a sheep sacrificed with the Athame. Baphomet offers cheaper contracts when pledged and drops the Caduceus. Leonard boosts brews, helps with cauldron transit, and drops the Scepter. | Ritual files, native predicates in `BWRitualFunctions`, `ContractItem`, `GrotestqueStewItem`, demon trading and boss loot. The Scepter stores four uses of an applied splash brew. Both charged relics spend 2 personal ME per cast. |
 | Transformation and final encounters | Vampirism and Lycanthropy can arise from curses. Summon Herne by performing the Mortal Coil incense workflow with a wolf in a native forest or taiga tag at night. Summon Lilith with a chicken in a native mountain or icy tag. A pledge grants control related to the corresponding form. Herne drops the Horned Spear, and Lilith drops Harbinger. Offer Aconite to Herne or Garlic to Lilith for the native cure. | `Bewitchment` kill callback, Mortal Coil recipe, biome and entity tags, transformation/pledge components and boss loot. The boss loot can exist without a prior pledge or voluntary transformation. |
 
 The twelve native hidden unlock advancements are inventory-based and support book visibility or returning-player discovery. They provide no personal proof of a paid ritual, a bottled brew, a successful spell, or a bond by themselves.
 
 ## Wicked design
 
-Use the Witchcraft chapter group with the Book of Shadows as the chapter and task badge. The center is a private invitation from the player’s first meaningful contact. Seven readable routes spread out from there with short, gated cross-links for ingredients and expertise.
+Use the existing Journal chapter list with the Book of Shadows as the chapter and task badge. The center is a private invitation from the player’s first meaningful contact. Seven readable routes spread out from there with short, gated cross-links for ingredients and expertise.
 
 | Route | Journal sequence |
 | --- | --- |
@@ -68,8 +68,84 @@ All seven cost 1/2/3 Adapt Knowledge and enforce their real practice prerequisit
 | Sigil Engraving | Place or apply an actual native ward | +10 / +20 / +30% charges on newly applied Sigils with finite use counts. Preserves the snake familiar multiplier and actual item consumption. |
 | Quick Omen | Receive a native fortune | −10 / −20 / −30% on the sampled waiting time for future fortunes. Outcome, ME cost and protections are native. |
 | Long Incense | Wake and receive a native incense effect | +8 / +16 / +24% duration on the native effect, applied after the Extending Sigil multiplier. Sleep, recipe and its proximity requirement stay native. |
-| Lasting Pact | Sign an actual valid demon contract | +10 / +20 / +30% to fresh contract duration, including the entire native bargain and its consequences. No free contract or refresh. |
+| Lasting Pact | Sign an actual valid demon contract | +10 / +20 / +30% to fresh contract duration, including the entire native bargain and its consequences. Native merchant costs and duplicate checks remain in force. |
 
 ### Verification
 
 Exercise the exact release artifact using the pack’s Connector/Forgified Fabric environment. Render the Journal and Book of Shadows in a muted isolated background client. On a native dedicated server trigger the real craft, bottle, chalk, Taglock, sigil, fortune, incense, contract, and familiar paths, take at least one meaningful late route through the installed boss mechanics, and record cross-party claims, failures and reload continuity. Verify all ranked effects with native inputs and the release artifact.
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Open the Book of Shadows (`7AB5000000000100`) | — | `discovery` | 10 / 1 / 0 | — | Book of Shadows and native discovery |
+| Plant the Hedge (`7AB5000000000200`) | Open the Book of Shadows | `bewitchment:aconite_seeds`, `bewitchment:belladonna_seeds`, `bewitchment:garlic`, `bewitchment:mandrake_root` | 12 / 1 / 0 | Common roll | Book of Shadows · Crops |
+| Silver and Salt (`7AB5000000000300`) | Plant the Hedge | `bewitchment:silver_ingot`, `bewitchment:salt` | 14 / 2 / 0 | — | Book of Shadows · Salt and Silver |
+| Grind an Athame (`7AB5000000000400`) | Silver and Salt | `bewitchment:athame` | 12 / 2 / 0 | — | Athame recipe and Book of Shadows |
+| Read the Grain (`7AB5000000000500`) | Grind an Athame | `hedge/strip` | 14 / 2 / 0 | — | AthameItem.useOnBlock |
+| Make Wood Ash (`7AB5000000000600`) | Read the Grain | `bewitchment:wood_ash` | 14 / 2 / 0 | — | Wood Ash campfire recipe |
+| Start a Witches’ Grove (`7AB5000000000700`) | Plant the Hedge | `bewitchment:elder_sapling`, `bewitchment:cypress_sapling`, `bewitchment:juniper_sapling` | 14 / 2 / 0 | — | Book of Shadows · Trees and Auram Cypress recipe |
+| Tap Dragon’s Blood (`7AB5000000000800`) | Start a Witches’ Grove | `bewitchment:dragons_blood_resin` | 16 / 2 / 0 | — | Nether Fortress loot and DragonsBloodLogBlock |
+| Wake a Living Altar (`7AB5000000000900`) | Silver and Salt | `hedge/altar` | 17 / 3 / 0 | — | WitchAltarBlock and Book of Shadows |
+| Furnish the Altar (`7AB5000000000A00`) | Wake a Living Altar | `bewitchment:silver_candelabra` | 14 / 2 / 0 | — | Book of Shadows · Altars and Candelabras |
+| Dress for Gathering (`7AB5000000000B00`) | Read the Grain | `bewitchment:hedgewitch_robes`, `bewitchment:hedgewitch_pants` | 14 / 2 / 0 | — | Book of Shadows · Hedgewitch Armor |
+| Set a Cauldron to Boil (`7AB5000000000C00`) | Open the Book of Shadows | `bewitchment:witch_cauldron` | 13 / 2 / 0 | — | Book of Shadows · Witch Cauldron |
+| Bottle Earth Ichor (`7AB5000000000D00`) | Set a Cauldron to Boil | `oil/earth_ichor` | 15 / 2 / 0 | minecraft:glass_bottle ×6 | Oil recipe · earth_ichor |
+| Bottle Fiery Serum (`7AB5000000000E00`) | Bottle Earth Ichor | `oil/fiery_serum` | 14 / 2 / 0 | — | Oil recipe · fiery_serum |
+| Bottle Cleansing Balm (`7AB5000000000F00`) | Bottle Earth Ichor | `oil/cleansing_balm` | 14 / 2 / 0 | — | Oil recipe · cleansing_balm |
+| Bottle Heaven Extract (`7AB5000000001000`) | Bottle Earth Ichor | `oil/heaven_extract` | 14 / 2 / 0 | — | Oil recipe · heaven_extract |
+| Bottle Aqua Cerate (`7AB5000000001100`) | Bottle Earth Ichor | `oil/aqua_cerate` | 14 / 2 / 0 | — | Oil recipe · aqua_cerate |
+| Bottle Grim Elixir (`7AB5000000001200`) | Bottle Earth Ichor | `oil/grim_elixir` | 14 / 2 / 0 | — | Oil recipe · grim_elixir |
+| Draw Your First Witch Brew (`7AB5000000001300`) | Set a Cauldron to Boil, Wake a Living Altar | `brew/bottled` | 19 / 3 / 0 | — | WitchCauldronBlockEntity and Book of Shadows · Brewing Basics |
+| Keep Two Effects in One Bottle (`7AB5000000001400`) | Draw Your First Witch Brew | `brew/compound` | 19 / 3 / 0 | Rare roll | WitchCauldronBlockEntity.getPotion |
+| Clothe an Alchemist (`7AB5000000001500`) | Draw Your First Witch Brew | `bewitchment:alchemist_hat`, `bewitchment:alchemist_robes`, `bewitchment:alchemist_pants` | 15 / 2 / 0 | — | Book of Shadows · Alchemist Armor |
+| Grow a Useful Bramble (`7AB5000000001600`) | Bottle Earth Ichor | `bewitchment:glowing_bramble`, `bewitchment:fruiting_bramble` | 14 / 2 / 0 | — | Book of Shadows · Brambles |
+| Travel Between Two Cauldrons (`7AB5000000001700`) | Draw Your First Witch Brew | `brew/transit` | 22 / 3 / 0 | — | Book of Shadows · Witch Cauldron and CauldronTeleportPacket |
+| Draw the First Circle (`7AB5000000001800`) | Open the Book of Shadows | `bewitchment:chalk`, `bewitchment:golden_chalk` | 14 / 2 / 0 | — | Book of Shadows · Rituals and Golden Chalk recipe |
+| Work a Paid Sunrise Rite (`7AB5000000001900`) | Draw the First Circle, Wake a Living Altar | `circle/turn_to_day` | 18 / 3 / 0 | — | Recipe · rituals/sunrise |
+| Rouse the Garden (`7AB5000000001A00`) | Work a Paid Sunrise Rite | `circle/grow` | 17 / 2 / 0 | — | Recipe · rituals/propagate |
+| Raise a Salt Barrier (`7AB5000000001B00`) | Work a Paid Sunrise Rite | `circle/push_mobs` | 17 / 2 / 0 | — | Recipe · rituals/barrier |
+| Mix the Coloured Chalks (`7AB5000000001C00`) | Work a Paid Sunrise Rite | `bewitchment:fiery_chalk`, `bewitchment:eldritch_chalk` | 14 / 2 / 0 | — | Book of Shadows · Rituals and chalk recipes |
+| Imbue a Piece of Gear (`7AB5000000001D00`) | Mix the Coloured Chalks | `circle/enchant` | 22 / 3 / 0 | — | Recipe · rituals/imbue |
+| Cleanse a Linked Target (`7AB5000000001E00`) | Mix the Coloured Chalks | `circle/cleanse` | 20 / 3 / 0 | — | Recipe · rituals/cleansing |
+| Warp with a Bound Destination (`7AB5000000001F00`) | Mix the Coloured Chalks | `circle/teleport_entities` | 20 / 3 / 0 | — | Recipe · rituals/warp |
+| Fill a Taglock (`7AB5000000002000`) | Open the Book of Shadows | `signs/taglock` | 13 / 2 / 0 | — | Book of Shadows · Taglock and TaglockItem.useTaglock |
+| Ask the Crystal Ball (`7AB5000000002100`) | Fill a Taglock | `signs/fortune` | 17 / 2 / 0 | — | CrystalBallBlock |
+| Follow a Voluntary Link (`7AB5000000002200`) | Ask the Crystal Ball | `signs/scry` | 19 / 3 / 0 | — | Book of Shadows · Crystal Ball |
+| Lay a Working Sigil (`7AB5000000002300`) | Fill a Taglock | `ward/sigil` | 17 / 3 / 0 | — | Book of Shadows · Using Sigils and SigilItem |
+| Engrave the Extending Sigil (`7AB5000000002400`) | Lay a Working Sigil | `ward/extending_sigil` | 16 / 2 / 0 | — | Book of Shadows · Extending and Bewitchment sleep callback |
+| Keep a Warded Cabinet (`7AB5000000002500`) | Lay a Working Sigil | `bewitchment:elder_door`, `bewitchment:juniper_chest`, `bewitchment:dragons_blood_door` | 17 / 2 / 0 | — | Book of Shadows · Elder, Juniper and Dragon’s Blood |
+| Wake to Incense (`7AB5000000002600`) | Fill a Taglock | `signs/incense` | 19 / 3 / 0 | — | Air Incense recipe and native sleep callback |
+| Complete a Brazier Curse (`7AB5000000002700`) | Wake to Incense, Fill a Taglock | `signs/curse` | 21 / 3 / 0 | — | Book of Shadows · Conducting Curses and BrazierBlockEntity |
+| Wear a Nazar (`7AB5000000002800`) | Lay a Working Sigil | `bewitchment:nazar` | 16 / 2 / 0 | — | Book of Shadows · Nazar |
+| Start with a Broom (`7AB5000000002900`) | Open the Book of Shadows | `bewitchment:juniper_broom` | 16 / 2 / 0 | — | Juniper Broom recipe and Book of Shadows |
+| Fly a Measured Route (`7AB5000000002A00`) | Start with a Broom | `flight/ride` | 19 / 3 / 0 | — | BroomEntity and TogglePressingForwardPacket |
+| Build a Broom Rack (`7AB5000000002B00`) | Fly a Measured Route | `bewitchment:elder_broom`, `bewitchment:cypress_broom`, `bewitchment:dragons_blood_broom` | 20 / 3 / 0 | — | Native broom recipes and entity classes |
+| Bind a Familiar (`7AB5000000002C00`) | Start with a Broom, Fill a Taglock | `familiar/bound` | 23 / 3 / 0 | — | Recipe · rituals/binding and BindFamiliarRitualFunction |
+| Wear the Zephyr Harness (`7AB5000000002D00`) | Fly a Measured Route | `bewitchment:zephyr_harness` | 17 / 2 / 0 | — | Book of Shadows · Zephyr Harness |
+| Know Your Familiar’s Gift (`7AB5000000002E00`) | Bind a Familiar | `bewitchment:druid_band` | 18 / 3 / 0 | — | Book of Shadows · Creatures and Druid Band |
+| Follow the Hellhound Trail (`7AB5000000002F00`) | Open the Book of Shadows | `hunt/hellhound`, `bewitchment:demon_horn` | 16 / 2 / 0 | — | Book of Shadows · Hellhound and native loot |
+| Wear Besmirched Armor (`7AB5000000003000`) | Follow the Hellhound Trail | `bewitchment:besmirched_hat`, `bewitchment:besmirched_robes`, `bewitchment:besmirched_pants` | 15 / 2 / 0 | — | Book of Shadows · Besmirched Armor and Demon |
+| Bring a Demon into the Circle (`7AB5000000003100`) | Follow the Hellhound Trail, Mix the Coloured Chalks | `circle/summon_demon` | 24 / 3 / 0 | — | Recipe · rituals/summon_demon |
+| Buy a Demon’s Bargain (`7AB5000000003200`) | Wear Besmirched Armor | `demon/trade` | 19 / 2 / 0 | — | Book of Shadows · Contracts and DemonScreenHandler |
+| Sign a Real Contract (`7AB5000000003300`) | Buy a Demon’s Bargain | `demon/contract` | 20 / 3 / 0 | — | ContractItem.finishUsing |
+| Recover a Demon Heart (`7AB5000000003400`) | Follow the Hellhound Trail | `hunt/demon`, `bewitchment:demon_heart` | 20 / 3 / 0 | — | Demon loot and Book of Shadows |
+| Prepare an Offering of Stew (`7AB5000000003500`) | Recover a Demon Heart | `bewitchment:grotesque_stew` | 14 / 2 / 0 | — | Book of Shadows · Grotesque Stew |
+| Call the Lord of Contracts (`7AB5000000003600`) | Recover a Demon Heart, Mix the Coloured Chalks | `circle/summon_baphomet` | 25 / 4 / 0 | — | Recipe · rituals/summon_baphomet |
+| Call the Lord of Brews (`7AB5000000003700`) | Recover a Demon Heart, Mix the Coloured Chalks | `circle/summon_leonard` | 25 / 4 / 0 | — | Recipe · rituals/summon_leonard |
+| Serve Baphomet for a Price (`7AB5000000003800`) | Call the Lord of Contracts, Prepare an Offering of Stew | `pledge/baphomet` | 22 / 3 / 0 | — | Book of Shadows · Baphomet |
+| Learn from the Lord of Brews (`7AB5000000003900`) | Call the Lord of Brews, Prepare an Offering of Stew | `pledge/leonard` | 22 / 3 / 0 | — | Book of Shadows · Leonard and WitchCauldronBlockEntity |
+| Cast with the Caduceus (`7AB5000000003A00`) | Call the Lord of Contracts | `hunt/baphomet`, `relic/caduceus` | 28 / 4 / 0 | — | Baphomet loot and CaduceusItem |
+| Cast with Leonard’s Scepter (`7AB5000000003B00`) | Call the Lord of Brews | `hunt/leonard`, `relic/scepter` | 28 / 4 / 0 | — | Leonard loot, Scepter recipe and ScepterItem |
+| Summon the Wither by Chalk (`7AB5000000003C00`) | Call the Lord of Contracts | `circle/summon_wither` | 22 / 3 / 0 | — | Recipe · rituals/summon_wither |
+| Keep the Two Greater Relics (`7AB5000000003D00`) | Cast with Leonard’s Scepter, Cast with the Caduceus | `relic/caduceus`, `relic/scepter` | 34 / 5 / 1 | minecraft:netherite_ingot ×1, Epic roll | Caduceus and Scepter native projectile work |
+| Prepare Mortal Coil (`7AB5000000003E00`) | Open the Book of Shadows | `bewitchment:brazier`, `bewitchment:demon_heart` | 17 / 2 / 0 | — | Book of Shadows · Herne, Lilith and Mortal Coil |
+| Answer the Wild Hunt (`7AB5000000003F00`) | Prepare Mortal Coil | `hunt/herne` | 27 / 4 / 0 | — | Bewitchment native combat callback, Herne loot |
+| Meet the Mountain Queen (`7AB5000000004000`) | Prepare Mortal Coil | `hunt/lilith` | 27 / 4 / 0 | — | Bewitchment native combat callback, Lilith loot |
+| Make a Daytime Refuge (`7AB5000000004100`) | Prepare Mortal Coil | `bewitchment:white_coffin` | 15 / 2 / 0 | — | Book of Shadows · Coffins |
+| Survive Lycanthropy (`7AB5000000004200`) | Prepare Mortal Coil | `moon/werewolf` | 23 / 3 / 0 | — | Book of Shadows · Lycanthropy and Herne |
+| Survive Vampirism (`7AB5000000004300`) | Make a Daytime Refuge | `moon/vampire` | 23 / 3 / 0 | — | Book of Shadows · Vampirism and Lilith |
+| Run Under Your Own Moon (`7AB5000000004400`) | Survive Lycanthropy | `pledge/herne`, `moon/wolf` | 24 / 4 / 0 | — | Book of Shadows · Herne and TransformationAbilityPacket |
+| Take Wing Under the Moon (`7AB5000000004500`) | Survive Vampirism | `pledge/lilith`, `moon/bat` | 24 / 4 / 0 | — | Book of Shadows · Lilith and TransformationAbilityPacket |
+| Survive Both Hunts (`7AB5000000004600`) | Answer the Wild Hunt, Meet the Mountain Queen | `hunt/herne`, `hunt/lilith` | 34 / 5 / 1 | Silver Ingot ×8, Epic roll | Herne and Lilith world encounters and native loot |
+
+The Journal awards 1296 Wicked XP, 184 Knowledge, and 2 Power across the chapter.
