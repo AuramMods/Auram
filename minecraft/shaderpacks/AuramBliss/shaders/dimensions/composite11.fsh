@@ -1,5 +1,11 @@
 #include "/lib/settings.glsl"
+
+#if defined AURAM_WEATHER_BACKEND && defined OVERWORLD_SHADER && defined IS_LPV_ENABLED && !defined BLISS_RASTER_LPV
+    #extension GL_ARB_shader_image_load_store: enable
+    #extension GL_ARB_shading_language_packing: enable
+#endif
 #include "/lib/auram_lod_depth.glsl"
+#include "/lib/auram_weather.glsl"
 
 #include "/lib/res_params.glsl"
 
@@ -102,6 +108,10 @@ float bloomWeight(){
 	return result;
 }
 
+#ifdef AURAM_LOCAL_WEATHER
+    #include "/lib/auram_rain.glsl"
+#endif
+
 #define linear_to_srgb(x) (pow(x, vec3(1.0/2.2)))
 
 void main() {
@@ -139,6 +149,16 @@ void main() {
 		col = bcolor/BOKEH_SAMPLES;
 		#endif
 	#endif
+
+    #ifdef AURAM_LOCAL_WEATHER
+        if (auramWeatherActive && isEyeInWater == 0) {
+            #if DOF_QUALITY >= 0 && DOF_QUALITY < 5
+                col = auramResolveRain(col, texcoord, dofLodLevel);
+            #else
+                col = auramResolveRain(col, texcoord, 0.0);
+            #endif
+        }
+    #endif
 
 	vec2 clampedRes = max(vec2(viewWidth,viewHeight),vec2(1920.0,1080.));
 

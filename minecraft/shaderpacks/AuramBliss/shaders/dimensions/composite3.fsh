@@ -595,6 +595,7 @@ void main() {
 
   color *= vl.a*cloudAlpha ;
   color += vl.rgb;
+
   bloomyFogMult *= mix(vl.a,vl.a*0.5 + 0.5, rainStrength);
   
 ////// --------------- VARIOUS FOG EFFECTS (in front of volumetric fog)

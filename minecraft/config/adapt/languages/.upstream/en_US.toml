@@ -24392,6 +24392,66 @@ description = ["Additional ground-friction percentage cancelled at max level, fr
 label = "Sneak Brake Percent"
 description = ["Percentage of horizontal velocity removed immediately when sneak is pressed while grounded, from 0 to 1.", "Effect: The default 1 stops horizontal movement completely; lower values leave some momentum after braking."]
 
+[adapt.config.fields.adaptations.kinetics.mass_shift.playerPreferences]
+label = "Player Preferences"
+description = ["Server defaults and permitted choices for this adaptation's player preferences.", "Effect: Each registered control can be locked or restricted without changing another player's saved choices."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.enabled]
+label = "Enabled"
+description = ["Enables or disables this feature.", "Effect: Set to false to disable behavior without uninstalling files."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.permanent]
+label = "Permanent"
+description = ["Prevents normal player unlearning after this adaptation is purchased.", "Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.showParticles]
+label = "Show Particles"
+description = ["Shows the particle effects for this adaptation."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.showSounds]
+label = "Show Sounds"
+description = ["Plays the sound effects for this adaptation."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.baseCost]
+label = "Base Cost"
+description = ["Base knowledge cost used when learning this adaptation.", "Effect: Higher values make each level cost more knowledge."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.costFactor]
+label = "Cost Factor"
+description = ["Scaling factor applied to higher adaptation levels.", "Effect: Higher values increase level-to-level cost growth."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.maxLevel]
+label = "Max Level"
+description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.initialCost]
+label = "Initial Cost"
+description = ["Knowledge cost required to purchase level 1.", "Effect: Higher values make unlocking the first level more expensive."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.requires]
+label = "Requires"
+description = ["Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.", "Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.setInterval]
+label = "Set Interval"
+description = ["Milliseconds between ticks of this adaptation, when it ticks.", "Effect: Lower values react faster and cost more server time; 0 keeps the adaptation's own interval."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.titanScaleBase]
+label = "Titan Scale Base"
+description = ["Base size increase of the titan form.", "Effect: Higher values make titan form larger."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.titanScaleFactor]
+label = "Titan Scale Factor"
+description = ["Additional titan size increase gained at maximum level.", "Effect: Higher values make max-level titan form larger."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.pocketScaleBase]
+label = "Pocket Scale Base"
+description = ["Base size decrease of the pocket form.", "Effect: Higher values make pocket form smaller."]
+
+[adapt.config.fields.adaptations.kinetics.mass_shift.pocketScaleFactor]
+label = "Pocket Scale Factor"
+description = ["Additional pocket size decrease gained at maximum level.", "Effect: Higher values make max-level pocket form smaller."]
+
 [adapt.config.fields.adaptations.nether.wither_resist.playerPreferences]
 label = "Player Preferences"
 description = ["Server defaults and permitted choices for this adaptation's player preferences.", "Effect: Each registered control can be locked or restricted without changing another player's saved choices."]
