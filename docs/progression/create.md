@@ -427,3 +427,18 @@ rotation, recipes, field equipment, rail, logistics, and troubleshooting.
 | Close the Factory Dispatch Loop (`7AB4000000005A00`) | Make the Factory Request Its Inputs | `freight/receive`, `freight/factory`, `work/craft`, `work/precision` | 33 / 5 / 1 | Factory Gauge ×3, Stock Link ×3, Epic roll | Packager, Factory Gauge, Deployer sequence and Mechanical Crafter commit |
 
 The Journal awards 1530 Creationist XP, 208 Knowledge, and 2 Power across the chapter.
+
+## Journal review
+
+The muted background client rendered the installed
+[Mixer Ponder scene](create/creationist-ponder.png) and loaded 26 new
+Create tips alongside 81 existing tips. With the Journal editor off,
+the chapter started hidden. Holding a Wrench opened the
+[welcome and first branches](create/creationist-welcome.png) while
+late routes stayed gated. The second layout rotates the long factory
+routes into the screen and lets the
+[full overview](create/creationist-overview.png) use more of its width.
+The [dispatch cluster](create/creationist-workshop.png) keeps the
+parcel routes and capstone legible at ordinary zoom. The
+[detail view](create/creationist-detail.png) shows the task and Wrench
+reward icons, colored headings, and wrapped step bullets.
