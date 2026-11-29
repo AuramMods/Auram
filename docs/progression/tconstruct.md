@@ -80,3 +80,158 @@ every native durability hook before committing wear, and `RepairKitItem`
 repairs the exact stack only after validation of material and native repair
 factors. The stock structure advancements record opening formed controllers,
 while the starter acquisition advancements document inventory or placement.
+
+## The workshop and the slimewilds
+
+Forging is `auram:forging`, using the Tinker Station icon and hot copper
+`#DF8756`. The Journal speaks in Selena’s practical bench and field
+notes. The map keeps six independent starting routes for the cold bench,
+metalworking, Traveler’s Gear, ranged tools, the slimewilds and gadgets.
+The first pass at any of them is useful on its own. The optional manual
+collector references the complete native library.
+
+Hold any of the six manuals, use a selected form from the Akashic Tome,
+craft Tinkers’ hardware, perform a successful workshop action, or qualify
+through a native discovery. Natural materials and volumes sitting unread
+in a normal inventory slot leave the chapter hidden. On login the bridge
+reconciles the native evidence that persists, including formed facilities,
+island visits and first steps toward the native Ancient Tools, Plate Armor
+and Slimesuit advancements. The older game saved no personal evidence for
+some individual tool builds, repairs and cast collections. Repeat those
+activities to open the corresponding techniques.
+
+Players can follow several branches with the Journal closed. FTB teams
+share completion, and each member earns their own Adapt line before
+claiming their own Forging XP and Knowledge. The capstone, Mark the Master’s
+Piece, needs real assembled tools, one collected metal part, both formed
+controllers, a broad-tool assembly and a picked-up high-heat alloy. The
+island, gadget, armor and ranged routes remain playable independently.
+
+| Tier | First eligible order | Single weighted draw |
+| --- | --- | --- |
+| Bench Drawer, common | Take a Part off the Table | Pattern ×12 (5), Seared Brick ×8 (5), Blank Sand Cast ×6 (5), Grout ×12 (4) |
+| Stock for the Second Heat, rare | Combine the First Alloy | Seared Channel ×4 (5), Seared Drain ×2 (4), Seared Fuel Tank ×1 (4), Seared Faucet ×3 (5) |
+| The Masters’ Toolroom, epic | Mark the Master’s Piece | Hepatizon Ingot ×8 (4), Manyullyn Ingot ×8 (5), Queen’s Slime Ingot ×8 (5), Cobalt Ingot ×12 (6) |
+
+The common table replenishes supplies from the first Melter and Part
+Builder. Rare adds plumbing the player can already make for the formed
+Smeltery. The high-heat alloy condition ensures the entire epic table is
+within the player’s established toolchain. The capstone guarantees
+four Hepatizon Ingots, six Cobalt Ingots and one permanent Power alongside
+the epic roll. All claims are manual.
+
+## Forging XP and native work
+
+| Activity | Paid evidence and owner | First XP | Repeat in a personal five-minute bucket |
+| --- | --- | ---: | --- |
+| Discover Tinkering | Hold a manual, finish eligible work, or obtain a recorded native milestone | 15 | — |
+| Make a part | Actual Part Builder take by the player | 10 | 2 per result up to 36 |
+| Assemble a tool | Native Station result and material input payment | 16, plus 21 for first broad assembly | 4 per result up to 52 |
+| Repair, swap, modify | A restored tool, replaced material, or applied modifier on a native Station transaction | 13 / 13 / 15 | 3 per result up to 42 / 36 / 45 |
+| Use the Worktable | Active selected option on a paid native Worktable take | 15 | 3 per result up to 36 |
+| Make or collect equipment | Native armor, launcher, and Staff recipes or a qualifying cooled take | 14–20 | Base activity budget applies |
+| Work a foundry or Smeltery | Native open-controller proof for a formed structure | 18 each | — |
+| Collect the cooled cast | Native result in a table or Basin, then a manual pickup by the player | 17, with bonuses for gold cast (12), metal part (16), alloy (20) and high heat (28) | 4 per collected result up to 60 |
+| Harvest with a Tinker tool | Native permitted removal and harvest after Forge validation | 12, plus 15 for the first broad-tool harvest | 2 per block up to 60 |
+| Combat and ranged work | Direct hostile melee hit, or hostile hit by the player’s tracked native projectile | 12 / 15, plus 14 for the first thrown-tool hit | 2 / 3 per hit up to 40 / 45 |
+| Field-tested gear | Hostile attacks while wearing functional Tinker armor; actual fall in supported boots | 12 each | 3 per armor hit up to 36 |
+| Work a Slime Staff | Native paid cast, launch or warp with a Staff | 16 | 3 per launch up to 36 |
+| Fish with a hand-built rod | A nonempty, uncanceled catch from the native combat fishing hook | 14 | 3 per catch up to 36 |
+| Travel and gadgets | Native island, ancient acquisition and Piggybackpack receipts; exact starter and gadget recipes | 9–18 | Gadget crafts 2 each up to 24 |
+
+Field credit goes to the real survival player who completed the action.
+The durability test runs after native mod hooks. Projectile attribution
+follows the thrown entity so a later inventory swap cannot steal or lose
+the proof. For a cooled output, a private block-entity receipt follows the
+native stack through redstone swapping and save/load. No custom data is
+added to the item. A hopper can extract the cast without issuing personal XP.
+A player who retrieves their unfilled pattern earns no casting credit.
+
+## Ranked adaptations
+
+All six use their own 16×16 icon. Knowledge costs are 1, 3 and 5 per
+rank with the normal Adapt Power requirement. Native validation, material
+compatibility, armor integrity and wear hooks still apply.
+
+| Adaptation path | Required play | Ranks I / II / III |
+| --- | --- | --- |
+| `forging/hammer_cadence` | An effective harvest | 2 / 4 / 6 seconds of Haste I after another effective harvest. Existing stronger Haste wins. |
+| `forging/heat_treat` | Hand-collect a cooled Iron or Copper tool part | 5% / 10% / 15% less native tool and armor wear on average after native modifiers, with unbiased rounding. |
+| `forging/field_patch` | A paid repair | 10% / 20% / 30% more repair from compatible kits applied to an inventory stack. It cannot restore more than missing durability. |
+| `forging/true_draw` | A hostile hit with a native Tinker launcher | 10% / 20% / 30% less random spread on subsequent shots. Native range, speed and projectile costs apply. |
+| `forging/plate_temper` | Acquire, make or cast functional Plate armor | 2% / 4% / 6% per intact Plate piece against melee/projectile impacts after native damage handling, capped at four pieces. |
+| `forging/slime_tread` | Take a real fall hit in Traveler’s Boots or Slimeboots | 10% / 20% / 30% reduction on eligible subsequent fall hits. |
+## Quest ledger
+
+| Order | Depends on | Evidence | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| A Place at the Tinker Bench (`7AB0000000000100`) | — | `discovery` | 12 / 1 / 0 | — | Materials & You · Welcome |
+| Cut Your First Patterns (`7AB0000000000200`) | A Place at the Tinker Bench | `tconstruct:pattern`, `tconstruct:part_builder` | 15 / 2 / 0 | — | tables/pattern and tables/part_builder |
+| Shape the Working Parts (`7AB0000000000300`) | Cut Your First Patterns | `work/part` | 18 / 2 / 0 | — | Materials & You · Part Builder |
+| Assemble a First Tool (`7AB0000000000400`) | Shape the Working Parts | `work/assemble` | 21 / 3 / 0 | Pattern ×6 | tools/building/pickaxe |
+| Give the Tool Honest Work (`7AB0000000000500`) | Assemble a First Tool | `field/harvest` | 14 / 2 / 0 | — | ToolHarvestLogic.breakBlock |
+| Compare Reach and Rhythm (`7AB0000000000600`) | Give the Tool Honest Work | `tconstruct:sword`, `field/melee` | 15 / 2 / 0 | — | Materials & You · Tools and Tool damage stats |
+| Put a Blade in the Garden (`7AB0000000000700`) | Give the Tool Honest Work | `tconstruct:kama` | 15 / 2 / 0 | — | tools/building/kama and Encyclopedia · Tools |
+| Mend the Head (`7AB0000000000800`) | Assemble a First Tool | `work/repair` | 20 / 3 / 0 | — | Materials & You · Repairing and RepairKitItem |
+| Keep the Handle, Change the Head (`7AB0000000000900`) | Mend the Head | `work/swap` | 18 / 2 / 0 | — | tables/tinker_station_part_swapping |
+| Separate the Scrap (`7AB0000000000A00`) | Keep the Handle, Change the Head | `tconstruct:venom_bottle` | 13 / 1 / 0 | — | Materials & You · Recycling |
+| Sort Small Parts (`7AB0000000000B00`) | Cut Your First Patterns | `tconstruct:part_chest`, `tconstruct:tinkers_chest`, `tconstruct:crafting_station` | 14 / 1 / 0 | — | Materials & You · Storage |
+| Use an Upgrade Slot (`7AB0000000000C00`) | Assemble a First Tool | `work/modify` | 19 / 3 / 0 | — | Puny Smelting · Upgrades |
+| Give Each Slot a Job (`7AB0000000000D00`) | Use an Upgrade Slot | `tconstruct:seared_reinforcement` | 15 / 2 / 0 | — | Encyclopedia · Protection Defense |
+| Use the Modifier Worktable (`7AB0000000000E00`) | Use an Upgrade Slot | `tconstruct:modifier_worktable`, `work/worktable` | 21 / 3 / 0 | — | Puny Smelting · Modifier Worktable |
+| Bottle a Modifier in Crystal (`7AB0000000000F00`) | Use the Modifier Worktable | `tconstruct:sky_slime_crystal`, `tconstruct:ender_slime_crystal` | 18 / 2 / 0 | — | Puny Smelting · Extract Modifier |
+| Choose What the Tool Leaves Behind (`7AB0000000001000`) | Use an Upgrade Slot | `tconstruct:silky_jewel` | 16 / 2 / 0 | — | Mighty Smelting · Harvest Abilities |
+| Fire the Clay Before the Metal (`7AB0000000001100`) | A Place at the Tinker Bench | `tconstruct:grout`, `tconstruct:seared_brick` | 15 / 2 / 0 | — | smeltery/seared/grout and Puny Smelting |
+| Build the Three-Slot Melter (`7AB0000000001200`) | Fire the Clay Before the Metal | `tconstruct:seared_melter`, `tconstruct:seared_heater`, `tconstruct:seared_table`, `tconstruct:seared_faucet` | 18 / 3 / 0 | — | Puny Smelting · Melter and Faucet |
+| Press a Single-Use Mold (`7AB0000000001300`) | Build the Three-Slot Melter | `tconstruct:blank_sand_cast`, `cast/finished` | 20 / 3 / 0 | Blank Sand Cast ×4 | Puny Smelting · Sand Casts |
+| Spend One Ingot on a Lifetime Mold (`7AB0000000001400`) | Press a Single-Use Mold | `cast/gold` | 20 / 2 / 0 | — | smeltery/casts/gold/pick_head |
+| Take a Part off the Table (`7AB0000000001500`) | Press a Single-Use Mold | `cast/metal` | 22 / 3 / 0 | Common roll | tools/parts/casting/pick_head_*_cast |
+| Carry Out the Last Ingots (`7AB0000000001600`) | Build the Three-Slot Melter | `tconstruct:copper_can`, `tconstruct:seared_casting_tank` | 15 / 2 / 0 | — | Puny Smelting · Casting Tank and Copper Can |
+| Cast the Smeltery’s Brain (`7AB0000000001700`) | Take a Part off the Table | `tconstruct:smeltery_controller`, `tconstruct:seared_basin` | 20 / 2 / 0 | — | smeltery/casting/seared/smeltery_controller |
+| Make the Controller Light (`7AB0000000001800`) | Cast the Smeltery’s Brain | `facility/smeltery` | 22 / 3 / 0 | — | Mighty Smelting · Structure Requirements |
+| Drain, Feed, and Filter (`7AB0000000001900`) | Make the Controller Light | `tconstruct:seared_drain`, `tconstruct:seared_chute`, `tconstruct:seared_duct` | 17 / 2 / 0 | — | Mighty Smelting · Drain, Chute, Duct |
+| Give the Metal Somewhere to Go (`7AB0000000001A00`) | Drain, Feed, and Filter | `tconstruct:seared_channel` | 17 / 2 / 0 | — | Puny Smelting · Casting Automation and Channels |
+| Combine the First Alloy (`7AB0000000001B00`) | Make the Controller Light | `cast/alloy` | 25 / 3 / 0 | Seared Channel ×2, Rare roll | smeltery/alloys/molten_slimesteel |
+| Heat Above Lava (`7AB0000000001C00`) | Combine the First Alloy | `tconstruct:blazing_blood_bucket` | 23 / 3 / 0 | — | Fantastic Foundry · Head Melting and Blazing Blood |
+| Pour a High-Heat Alloy (`7AB0000000001D00`) | Heat Above Lava | `cast/hot_alloy` | 32 / 4 / 0 | — | smeltery/alloys/molten_hepatizon and molten_manyullyn |
+| Set a Lantern at the Pouring Bay (`7AB0000000001E00`) | Pour a High-Heat Alloy | `tconstruct:scorched_lantern` | 15 / 2 / 0 | — | foundry/manyullyn_lanterns |
+| Open a Larger Layout (`7AB0000000001F00`) | Combine the First Alloy | `tconstruct:tinkers_anvil` | 20 / 3 / 0 | — | Mighty Smelting · Tinker’s Anvil and tinker_anvil_material |
+| Take a Broad Tool from the Anvil (`7AB0000000002000`) | Open a Larger Layout | `work/broad` | 22 / 3 / 0 | — | Encyclopedia · Broad Tools and smeltery/tool_forge |
+| Read the Face of the Cut (`7AB0000000002100`) | Take a Broad Tool from the Anvil | `field/broad` | 19 / 2 / 0 | — | ToolHarvestLogic.breakExtraBlock and Mighty Smelting · Designing |
+| Build to a Purpose (`7AB0000000002200`) | Take a Broad Tool from the Anvil | `tconstruct:cleaver`, `tconstruct:scythe` | 20 / 2 / 0 | — | Mighty Smelting · Designing Tools |
+| Lay Scorched Foundations (`7AB0000000002300`) | Make the Controller Light | `tconstruct:nether_grout`, `tconstruct:scorched_brick` | 17 / 2 / 0 | — | Fantastic Foundry · Scorched Blocks |
+| Form a Foundry With Its Corners (`7AB0000000002400`) | Lay Scorched Foundations | `facility/foundry` | 25 / 4 / 0 | — | Fantastic Foundry · Structure Requirements |
+| Separate the Byproduct (`7AB0000000002500`) | Form a Foundry With Its Corners | `tconstruct:cobalt_ingot`, `tconstruct:ingot_cast` | 22 / 2 / 0 | — | Fantastic Foundry · Byproducts and tconstruct-common.toml |
+| Work from Separate Reagent Tanks (`7AB0000000002600`) | Separate the Byproduct | `tconstruct:scorched_alloyer`, `tconstruct:scorched_fuel_tank` | 22 / 2 / 0 | — | Fantastic Foundry · Alloyer and GUI |
+| Fill the Tool’s Own Tank (`7AB0000000002700`) | Work from Separate Reagent Tanks | `tconstruct:scorched_proxy_tank` | 20 / 2 / 0 | — | Fantastic Foundry · Tinker Tank |
+| Mark the Master’s Piece (`7AB0000000002800`) | Pour a High-Heat Alloy | `work/assemble`, `cast/metal`, `facility/smeltery`, `facility/foundry`, `work/broad`, `cast/hot_alloy` | 60 / 6 / 1 | Hepatizon Ingot ×4, Cobalt Ingot ×6, Epic roll | Mighty Smelting and Fantastic Foundry · Commissioning |
+| Fit Traveler’s Gear (`7AB0000000002900`) | A Place at the Tinker Bench | `tconstruct:travelers_boots`, `tconstruct:travelers_chestplate` | 16 / 2 / 0 | — | Puny Smelting · Traveler’s Armor |
+| Take the Workshop into the Field (`7AB0000000002A00`) | Fit Traveler’s Gear | `field/armor` | 17 / 2 / 0 | — | LivingDamageEvent and Encyclopedia · Armor |
+| Land on Your Feet (`7AB0000000002B00`) | Fit Traveler’s Gear | `travel/landing` | 16 / 2 / 0 | — | Traveler’s Boots and Slimesuit |
+| Fit Wearable Plate (`7AB0000000002C00`) | Take the Workshop into the Field | `gear/plate` | 23 / 3 / 0 | — | Fantastic Foundry · Plate Armor and tools/armor/plate |
+| Put the Full Plate Set to Work (`7AB0000000002D00`) | Fit Wearable Plate | `tconstruct:plate_helmet`, `tconstruct:plate_chestplate`, `tconstruct:plate_leggings`, `tconstruct:plate_boots` | 26 / 3 / 0 | — | foundry/plate_armor |
+| Build a Launcher that Holds its Draw (`7AB0000000002E00`) | A Place at the Tinker Bench | `tconstruct:crossbow`, `gear/ranged` | 19 / 2 / 0 | — | tools/building/crossbow and Encyclopedia · Ranged |
+| Prove Your Grouping (`7AB0000000002F00`) | Build a Launcher that Holds its Draw | `field/ranged` | 20 / 3 / 0 | — | ModifiableBowItem and ModifiableCrossbowItem |
+| Plan for the Longer Draw (`7AB0000000003000`) | Prove Your Grouping | `tconstruct:longbow` | 21 / 2 / 0 | — | Encyclopedia · Ranged and tools/building/longbow |
+| Carry a Backup You Can Throw (`7AB0000000003100`) | Prove Your Grouping | `tconstruct:javelin`, `field/throw` | 19 / 2 / 0 | — | tools/building/javelin, throwing_axe, shuriken |
+| Build a Line for Water (`7AB0000000003200`) | Prove Your Grouping | `tconstruct:fishing_rod`, `field/fishing` | 15 / 1 / 0 | — | tools/building/fishing_rod and Encyclopedia |
+| Read the World Outside the Shop (`7AB0000000003300`) | A Place at the Tinker Bench | `tconstruct:tinkers_gadgetry` | 15 / 1 / 0 | — | Tinkers’ Gadgetry · Exploration |
+| Walk an Earthslime Island (`7AB0000000003400`) | Read the World Outside the Shop | `visit/earth` | 18 / 2 / 0 | — | world/earth_island and Tinkers’ Gadgetry |
+| Look Above the Ground (`7AB0000000003500`) | Read the World Outside the Shop | `visit/sky` | 20 / 2 / 0 | — | world/sky_island and Exploration · Skyslime |
+| Survey the Other Shore (`7AB0000000003600`) | Read the World Outside the Shop | `visit/clay` | 16 / 2 / 0 | — | world/clay_island and Exploration · Clay |
+| Go Where Ichor Grows (`7AB0000000003700`) | Read the World Outside the Shop | `tconstruct:ichor_slime_crystal` | 22 / 2 / 0 | — | Tinkers’ Gadgetry · Ichor Geodes |
+| Work the Cobalt Vein (`7AB0000000003800`) | Go Where Ichor Grows | `tconstruct:cobalt_ingot` | 21 / 2 / 0 | — | Tinkers’ Gadgetry · Cobalt Ore and Cobalt Shard |
+| Follow the Bloodshrooms (`7AB0000000003900`) | Go Where Ichor Grows | `visit/blood` | 20 / 2 / 0 | — | world/blood_island and Exploration · Blood Island |
+| Reach the Enderslime Islands (`7AB0000000003A00`) | Read the World Outside the Shop | `visit/ender` | 24 / 3 / 0 | — | world/ender_island and Exploration · Enderslime |
+| Record a Dragon Scale (`7AB0000000003B00`) | Reach the Enderslime Islands | `tconstruct:dragon_scale` | 25 / 3 / 0 | — | Tinkers’ Gadgetry · Dragon Scales and tconstruct-common.toml |
+| Wear an Enderslime Shape (`7AB0000000003C00`) | Reach the Enderslime Islands | `gear/slimesuit` | 24 / 3 / 0 | — | Tinkers’ Gadgetry · Slimesuit |
+| Make Slime into a Tool (`7AB0000000003D00`) | Read the World Outside the Shop | `gear/staff` | 22 / 2 / 0 | — | Tinkers’ Gadgetry · Staffs and Encyclopedia · Staff |
+| Let the Staff Do the Work (`7AB0000000003E00`) | Make Slime into a Tool | `field/staff` | 19 / 2 / 0 | — | Mighty Smelting · Staff abilities and SlingLaunchModifierHook |
+| Recover a Tool with a Past (`7AB0000000003F00`) | Read the World Outside the Shop | `travel/ancient` | 21 / 2 / 0 | — | Tinkers’ Gadgetry · Ancient Tools and world/ancient_tools |
+| Carry a Passenger (`7AB0000000004000`) | A Place at the Tinker Bench | `tconstruct:piggy_backpack`, `travel/piggyback` | 18 / 2 / 0 | — | Tinkers’ Gadgetry · Piggybackpack and world/piggybackpack |
+| Mark a Display with a Fancy Frame (`7AB0000000004100`) | Carry a Passenger | `tconstruct:gold_item_frame`, `tconstruct:clear_item_frame` | 15 / 1 / 0 | — | Tinkers’ Gadgetry · Fancy Frames |
+| Mark the Return Route (`7AB0000000004200`) | Carry a Passenger | `tconstruct:glow_ball` | 14 / 1 / 0 | — | gadgets/glow_ball |
+| Bring One Slice of Slime (`7AB0000000004300`) | Carry a Passenger | `tconstruct:sky_cake` | 14 / 1 / 0 | — | Tinkers’ Gadgetry · Cakes and gadgets/cake |
+| Bind the Shelf of Manuals (`7AB0000000004400`) | A Place at the Tinker Bench | `tconstruct:materials_and_you`, `tconstruct:puny_smelting`, `tconstruct:mighty_smelting`, `tconstruct:fantastic_foundry`, `tconstruct:encyclopedia` | 20 / 2 / 0 | — | data/tconstruct/recipes/common and Encyclopedia · Focus |
+
+The Journal awards 1332 Forging XP, 154 Knowledge, and 1 Power across every quest.

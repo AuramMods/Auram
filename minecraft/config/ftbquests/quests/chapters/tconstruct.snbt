@@ -1,0 +1,1637 @@
+{
+  id: "7AB0000000000000"
+  filename: "tconstruct"
+  title: "Tinkers’ Construct"
+  icon: "tconstruct:tinker_station"
+  order_index: -68
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AB0000000000100"
+      title: "A Place at the Tinker Bench"
+      icon: "tconstruct:tinker_station"
+      x: 0.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Open the shop\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Hold a Tinkers’ manual, select it in your Akashic Tome, or craft a Part Builder.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Materials & You starts with Patterns. Keep the other manuals for their own stations.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Build the kind of shop you need. Each branch teaches something different.\",\"color\":\"#eadad4\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB0000000000101", type: "auram:forging_milestone", milestone: "discovery"}
+      ]
+      rewards: [
+        {id: "7AB0000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 12}
+        {id: "7AB0000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 1}
+      ]
+    }
+    {
+      id: "7AB0000000000200"
+      title: "Cut Your First Patterns"
+      icon: "tconstruct:pattern"
+      x: -44.6d
+      y: 2.55d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Arrange two sticks and two planks diagonally for six Patterns.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Set two Patterns above two matching planks to make a Part Builder.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The pattern and material go in different slots. The button chooses a part.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000100"]
+      tasks: [
+        {id: "7AB0000000000201", type: "item", item: "tconstruct:pattern"}
+        {id: "7AB0000000000202", type: "item", item: "tconstruct:part_builder"}
+      ]
+      rewards: [
+        {id: "7AB0000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 15}
+        {id: "7AB0000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000000300"
+      title: "Shape the Working Parts"
+      icon: "tconstruct:pick_head"
+      x: -50.6d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Place a Pattern and some planks in the Part Builder. Select Pick Head and take the result.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Make a Tool Binding and Tool Handle with more Patterns.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The ordinary Pattern is consumed. The finished part shows its material.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000200"]
+      tasks: [
+        {id: "7AB0000000000301", type: "auram:forging_milestone", milestone: "work/part"}
+      ]
+      rewards: [
+        {id: "7AB0000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 18}
+        {id: "7AB0000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000000400"
+      title: "Assemble a First Tool"
+      icon: "tconstruct:pickaxe"
+      x: -50.6d
+      y: 7.65d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Put a Pick Head, Binding and Handle in the Pickaxe layout of a Tinker Station.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Read the material stats and take the tool out of the result slot.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Swap one part later to change the tool. Early choices are reversible.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000300"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB0000000000401", type: "auram:forging_milestone", milestone: "work/assemble"}
+      ]
+      rewards: [
+        {id: "7AB0000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 21}
+        {id: "7AB0000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+        {id: "7AB0000000000412", auto: "disabled", type: "item", item: "tconstruct:pattern", count: 6}
+      ]
+    }
+    {
+      id: "7AB0000000000500"
+      title: "Give the Tool Honest Work"
+      icon: "tconstruct:pickaxe"
+      x: -56.2d
+      y: 10.2d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Use a suitable Tinker tool to break a block it can actually harvest.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Try a stone head for ordinary stone and vary the handle or binding on your next tool.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Your first effective harvest opens Hammer Cadence in Skills.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000400"]
+      tasks: [
+        {id: "7AB0000000000501", type: "auram:forging_milestone", milestone: "field/harvest"}
+      ]
+      rewards: [
+        {id: "7AB0000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 14}
+        {id: "7AB0000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000000600"
+      title: "Compare Reach and Rhythm"
+      icon: "tconstruct:sword"
+      x: -57.8d
+      y: 12.75d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Assemble a Sword and hit a hostile creature.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Read attack speed and damage together when comparing a Sword or a Dagger.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A harmless target dummy can demonstrate a swing. Forging credits a hostile hit.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000500"]
+      tasks: [
+        {id: "7AB0000000000601", type: "item", item: "tconstruct:sword"}
+        {id: "7AB0000000000602", type: "auram:forging_milestone", milestone: "field/melee"}
+      ]
+      rewards: [
+        {id: "7AB0000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 15}
+        {id: "7AB0000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000000700"
+      title: "Put a Blade in the Garden"
+      icon: "tconstruct:kama"
+      x: -54.6d
+      y: 12.75d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Build a Kama and try the tool’s harvest interaction on mature crops.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Test a strip of crops and give a broad Scythe a larger plot when you make one.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Use the Kama for light garden work. The broad tool has a different footprint.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000500"]
+      tasks: [
+        {id: "7AB0000000000701", type: "item", item: "tconstruct:kama"}
+      ]
+      rewards: [
+        {id: "7AB0000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 15}
+        {id: "7AB0000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000000800"
+      title: "Mend the Head"
+      icon: "tconstruct:repair_kit"
+      x: -51.4d
+      y: 10.2d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Use a matching head material at the Station, or right-click a matching Repair Kit onto the damaged tool in inventory.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Check the durability bar after the result comes out.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Native repair can recover a broken tool. A paid repair opens Field Patch.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000400"]
+      tasks: [
+        {id: "7AB0000000000801", type: "auram:forging_milestone", milestone: "work/repair"}
+      ]
+      rewards: [
+        {id: "7AB0000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 20}
+        {id: "7AB0000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000000900"
+      title: "Keep the Handle, Change the Head"
+      icon: "tconstruct:tool_handle"
+      x: -51.4d
+      y: 12.75d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Add the correct replacement part beside the tool in the Station.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Check the output’s material list, and harvest with the changed head.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Part order matters when a broad tool carries two of the same part.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000800"]
+      tasks: [
+        {id: "7AB0000000000901", type: "auram:forging_milestone", milestone: "work/swap"}
+      ]
+      rewards: [
+        {id: "7AB0000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 18}
+        {id: "7AB0000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000000A00"
+      title: "Separate the Scrap"
+      icon: "tconstruct:venom_bottle"
+      x: -51.4d
+      y: 15.3d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Read Recycling in Materials & You and obtain a little Venom.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Test disassembly on a spare tool at the Part Builder. Use the preview before committing.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Repaired tools can yield an extra part. This is a good use for retired prototypes.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000900"]
+      tasks: [
+        {id: "7AB0000000000A01", type: "item", item: "tconstruct:venom_bottle"}
+      ]
+      rewards: [
+        {id: "7AB0000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 13}
+        {id: "7AB0000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 1}
+      ]
+    }
+    {
+      id: "7AB0000000000B00"
+      title: "Sort Small Parts"
+      icon: "tconstruct:part_chest"
+      x: -38.6d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Put a Part Chest or Tinker’s Chest near the work stations you want it to serve.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Group common handles and bindings so the next repair is easy to find.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A Part Chest wants tool parts. A Tinker’s Chest accepts a wider range of supplies.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000200"]
+      tasks: [
+        {id: "7AB0000000000B01", type: "item", item: "tconstruct:part_chest"}
+        {id: "7AB0000000000B02", type: "item", item: "tconstruct:tinkers_chest"}
+        {id: "7AB0000000000B03", type: "item", item: "tconstruct:crafting_station"}
+      ]
+      rewards: [
+        {id: "7AB0000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 14}
+        {id: "7AB0000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 1}
+      ]
+    }
+    {
+      id: "7AB0000000000C00"
+      title: "Use an Upgrade Slot"
+      icon: "tconstruct:modifier_worktable"
+      x: -45.0d
+      y: 10.2d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Pick a legal upgrade in JEI, such as a Diamond, and put its supplies beside the tool.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Take the resulting tool and read its modifier and remaining upgrade slots.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Traits come from the tool or materials. Upgrades use their own slot budget.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000400"]
+      tasks: [
+        {id: "7AB0000000000C01", type: "auram:forging_milestone", milestone: "work/modify"}
+      ]
+      rewards: [
+        {id: "7AB0000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 19}
+        {id: "7AB0000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000000D00"
+      title: "Give Each Slot a Job"
+      icon: "tconstruct:seared_reinforcement"
+      x: -48.2d
+      y: 12.75d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Make a Seared Reinforcement and inspect a piece of armor for defense slots.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Compare fire protection with other defenses before committing the modifier.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Defense slots belong to armor. Ability and upgrade slots serve different recipes.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000C00"]
+      tasks: [
+        {id: "7AB0000000000D01", type: "item", item: "tconstruct:seared_reinforcement"}
+      ]
+      rewards: [
+        {id: "7AB0000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 15}
+        {id: "7AB0000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000000E00"
+      title: "Use the Modifier Worktable"
+      icon: "tconstruct:modifier_worktable"
+      x: -45.0d
+      y: 12.75d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Place a modified tool and the ingredients for a Worktable recipe.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Select a recipe option, check the tooltip and take the result.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A wet sponge can remove modifiers. A suitable crystal can extract one for later use.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000C00"]
+      tasks: [
+        {id: "7AB0000000000E01", type: "item", item: "tconstruct:modifier_worktable"}
+        {id: "7AB0000000000E02", type: "auram:forging_milestone", milestone: "work/worktable"}
+      ]
+      rewards: [
+        {id: "7AB0000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 21}
+        {id: "7AB0000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000000F00"
+      title: "Bottle a Modifier in Crystal"
+      icon: "tconstruct:sky_slime_crystal"
+      x: -45.0d
+      y: 15.3d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Use a Skyslime Crystal to extract an upgrade, or an Enderslime Crystal for a broader set.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Read the marked crystal and inspect the freed slot on the old tool before applying it elsewhere.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Use Earthslime for defense, Ichor for abilities and Amethyst for slotless modifiers.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000E00"]
+      tasks: [
+        {id: "7AB0000000000F01", type: "item", item: "tconstruct:sky_slime_crystal"}
+        {id: "7AB0000000000F02", type: "item", item: "tconstruct:ender_slime_crystal"}
+      ]
+      rewards: [
+        {id: "7AB0000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 18}
+        {id: "7AB0000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000001000"
+      title: "Choose What the Tool Leaves Behind"
+      icon: "tconstruct:silky_jewel"
+      x: -41.8d
+      y: 12.75d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Check the Silky recipe and compare it with Luck and Autosmelt before spending an ability slot.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Use a separate sample tool to see how block drops change.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A second purpose-built tool can be easier to tune than one overloaded tool.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000C00"]
+      tasks: [
+        {id: "7AB0000000001001", type: "item", item: "tconstruct:silky_jewel"}
+      ]
+      rewards: [
+        {id: "7AB0000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 16}
+        {id: "7AB0000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000001100"
+      title: "Fire the Clay Before the Metal"
+      icon: "tconstruct:grout"
+      x: -21.4d
+      y: 2.55d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Combine clay, sand and gravel for two Grout. Fire the Grout into Seared Bricks.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Craft Puny Smelting from a blank book and Grout if you need the illustrated setup.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Keep some loose bricks for the faucet and the rim of your casting setup.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000100"]
+      tasks: [
+        {id: "7AB0000000001101", type: "item", item: "tconstruct:grout"}
+        {id: "7AB0000000001102", type: "item", item: "tconstruct:seared_brick"}
+      ]
+      rewards: [
+        {id: "7AB0000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 15}
+        {id: "7AB0000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000001200"
+      title: "Build the Three-Slot Melter"
+      icon: "tconstruct:seared_melter"
+      x: -21.4d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Put the Melter above a Seared Heater. Fit a faucet to the Melter, with a Casting Table below the spout.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Put solid fuel in the Heater and an eligible metal in the Melter.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The small tank holds one fluid at a time. Empty it before changing metal.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001100"]
+      tasks: [
+        {id: "7AB0000000001201", type: "item", item: "tconstruct:seared_melter"}
+        {id: "7AB0000000001202", type: "item", item: "tconstruct:seared_heater"}
+        {id: "7AB0000000001203", type: "item", item: "tconstruct:seared_table"}
+        {id: "7AB0000000001204", type: "item", item: "tconstruct:seared_faucet"}
+      ]
+      rewards: [
+        {id: "7AB0000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 18}
+        {id: "7AB0000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000001300"
+      title: "Press a Single-Use Mold"
+      icon: "tconstruct:pick_head_sand_cast"
+      x: -29.8d
+      y: 7.65d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Lay a Blank Sand Cast on the Casting Table and imprint it with a Pick Head.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Remove the original pattern part, pour compatible metal and take the cooled item.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Sand casts are consumed when filled. A native gold cast survives its later pours.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001200"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB0000000001301", type: "item", item: "tconstruct:blank_sand_cast"}
+        {id: "7AB0000000001302", type: "auram:forging_milestone", milestone: "cast/finished"}
+      ]
+      rewards: [
+        {id: "7AB0000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 20}
+        {id: "7AB0000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+        {id: "7AB0000000001312", auto: "disabled", type: "item", item: "tconstruct:blank_sand_cast", count: 4}
+      ]
+    }
+    {
+      id: "7AB0000000001400"
+      title: "Spend One Ingot on a Lifetime Mold"
+      icon: "tconstruct:pick_head_cast"
+      x: -35.4d
+      y: 10.2d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Set a spare Pick Head on an empty table. Pour 90 mB of molten gold over it and collect the cooled mold.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Look for the Pick Head Gold Cast in your hand or inventory.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Gold consumes its template part. Keep the old part if you are still relying on it.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001300"]
+      tasks: [
+        {id: "7AB0000000001401", type: "auram:forging_milestone", milestone: "cast/gold"}
+      ]
+      rewards: [
+        {id: "7AB0000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 20}
+        {id: "7AB0000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000001500"
+      title: "Take a Part off the Table"
+      icon: "tconstruct:pick_head"
+      x: -24.2d
+      y: 10.2d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Fill a compatible mold with Iron or Copper. A Pick Head costs two ingots, or 180 mB.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Once it cools, take the part by hand. Check its material tooltip.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"This is the proof for Heat Treat. Auram’s ore rocks can be combined into Raw Ore first.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001300"]
+      tasks: [
+        {id: "7AB0000000001501", type: "auram:forging_milestone", milestone: "cast/metal"}
+      ]
+      rewards: [
+        {id: "7AB0000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 22}
+        {id: "7AB0000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+        {id: "7AB0000000001512", auto: "disabled", type: "random", table_id: 8840566068528345089L}
+      ]
+    }
+    {
+      id: "7AB0000000001600"
+      title: "Carry Out the Last Ingots"
+      icon: "tconstruct:copper_can"
+      x: -13.0d
+      y: 7.65d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Use a Copper Can on an eligible tank to sample one ingot’s worth of fluid.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Try filling a rigid container in the Casting Tank.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A Proxy Tank suits variable-capacity tools. The Casting Tank suits fixed-size containers.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001200"]
+      tasks: [
+        {id: "7AB0000000001601", type: "item", item: "tconstruct:copper_can"}
+        {id: "7AB0000000001602", type: "item", item: "tconstruct:seared_casting_tank"}
+      ]
+      rewards: [
+        {id: "7AB0000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 15}
+        {id: "7AB0000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000001700"
+      title: "Cast the Smeltery’s Brain"
+      icon: "tconstruct:smeltery_controller"
+      x: -24.2d
+      y: 12.75d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Put a Seared Bricks block in the Basin and pour 360 mB of Copper over it.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Wait for the Controller to cool. Build the surrounding shell from appropriate seared parts.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The Melter can supply the pour. Give its tank four ingots before opening the faucet.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001500"]
+      tasks: [
+        {id: "7AB0000000001701", type: "item", item: "tconstruct:smeltery_controller"}
+        {id: "7AB0000000001702", type: "item", item: "tconstruct:seared_basin"}
+      ]
+      rewards: [
+        {id: "7AB0000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 20}
+        {id: "7AB0000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000001800"
+      title: "Make the Controller Light"
+      icon: "tconstruct:smeltery_controller"
+      x: -24.2d
+      y: 15.3d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Use an opaque floor and a rectangular wall ring with a controller, drain and fuel tank.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Leave the inside hollow, then open the formed controller and locate the fluid layers.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Check Mighty Smelting’s diagram when the GUI stays closed. Seared glass is for walls.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001700"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB0000000001801", type: "auram:forging_milestone", milestone: "facility/smeltery"}
+      ]
+      rewards: [
+        {id: "7AB0000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 22}
+        {id: "7AB0000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000001900"
+      title: "Drain, Feed, and Filter"
+      icon: "tconstruct:seared_duct"
+      x: -32.2d
+      y: 17.85d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Put the drain’s faucet above a table or basin. Put a chute where you want inputs to arrive.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Use a duct filter when several fluids live in the same tank.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Click the fluid in the controller to move that layer to the bottom for a normal drain.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001800"]
+      tasks: [
+        {id: "7AB0000000001901", type: "item", item: "tconstruct:seared_drain"}
+        {id: "7AB0000000001902", type: "item", item: "tconstruct:seared_chute"}
+        {id: "7AB0000000001903", type: "item", item: "tconstruct:seared_duct"}
+      ]
+      rewards: [
+        {id: "7AB0000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 17}
+        {id: "7AB0000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000001A00"
+      title: "Give the Metal Somewhere to Go"
+      icon: "tconstruct:seared_channel"
+      x: -32.2d
+      y: 20.4d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Arrange channels along a horizontal route. Click a side to cycle input, output and closed.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Test the direction arrows and try a hopper under a cooled output.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A channel cannot send fluid upward. Its downward output follows its redstone setting.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001900"]
+      tasks: [
+        {id: "7AB0000000001A01", type: "item", item: "tconstruct:seared_channel"}
+      ]
+      rewards: [
+        {id: "7AB0000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 17}
+        {id: "7AB0000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000001B00"
+      title: "Combine the First Alloy"
+      icon: "tconstruct:slimesteel_ingot"
+      x: -24.2d
+      y: 17.85d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• For Slimesteel, use 90 mB Iron, 250 mB Skyslime and 250 mB Seared Stone in a fueled Smeltery.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Select the alloy layer and cast an ingot by hand.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The same proof accepts a finished cast ingot of several other native alloys.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001800"]
+      tasks: [
+        {id: "7AB0000000001B01", type: "auram:forging_milestone", milestone: "cast/alloy"}
+      ]
+      rewards: [
+        {id: "7AB0000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 25}
+        {id: "7AB0000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+        {id: "7AB0000000001B12", auto: "disabled", type: "item", item: "tconstruct:seared_channel", count: 2}
+        {id: "7AB0000000001B13", auto: "disabled", type: "random", table_id: 8840566068528345090L}
+      ]
+    }
+    {
+      id: "7AB0000000001C00"
+      title: "Heat Above Lava"
+      icon: "tconstruct:blazing_blood_bucket"
+      x: -27.4d
+      y: 20.4d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Melt a Blaze Head above a lava-fed heat source for Blazing Blood, or use a molten entity setup.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Build enough of a reserve to pour into a separate fuel tank.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Blazing Blood is the 1,500°C fuel. Its first few drams are worth keeping separate.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001B00"]
+      tasks: [
+        {id: "7AB0000000001C01", type: "item", item: "tconstruct:blazing_blood_bucket"}
+      ]
+      rewards: [
+        {id: "7AB0000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 23}
+        {id: "7AB0000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000001D00"
+      title: "Pour a High-Heat Alloy"
+      icon: "tconstruct:hepatizon_ingot"
+      x: -27.4d
+      y: 22.95d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Try Hepatizon at 1,400°C with 180 mB Copper, 90 mB Cobalt and 100 mB Quartz.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Alternatively pour Manyullyn from Cobalt and Ancient Debris at 1,200°C. Collect a cooled ingot.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Queen’s Slime and Soulsteel also count. Native temperature and tank capacity govern the batch.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001C00"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB0000000001D01", type: "auram:forging_milestone", milestone: "cast/hot_alloy"}
+      ]
+      rewards: [
+        {id: "7AB0000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 32}
+        {id: "7AB0000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 4}
+      ]
+    }
+    {
+      id: "7AB0000000001E00"
+      title: "Set a Lantern at the Pouring Bay"
+      icon: "tconstruct:scorched_lantern"
+      x: -29.0d
+      y: 25.5d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Use the installed Manyullyn lantern recipe to make a shop light.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Use glass and matching seared or scorched parts to distinguish heat bays.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The two lanterns are excellent reminders of which side of the shop supplies a batch.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001D00"]
+      tasks: [
+        {id: "7AB0000000001E01", type: "item", item: "tconstruct:scorched_lantern"}
+      ]
+      rewards: [
+        {id: "7AB0000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 15}
+        {id: "7AB0000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000001F00"
+      title: "Open a Larger Layout"
+      icon: "tconstruct:tinkers_anvil"
+      x: -21.0d
+      y: 20.4d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Use JEI to choose an alloy block the Tinker’s Anvil recipe accepts.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Open the Anvil and inspect a four-part tool layout.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The Scorched Anvil is another native option. The next proofs come from the tool itself.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001B00"]
+      tasks: [
+        {id: "7AB0000000001F01", type: "item", item: "tconstruct:tinkers_anvil"}
+      ]
+      rewards: [
+        {id: "7AB0000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 20}
+        {id: "7AB0000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000002000"
+      title: "Take a Broad Tool from the Anvil"
+      icon: "tconstruct:sledge_hammer"
+      x: -21.0d
+      y: 22.95d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Assemble a Sledge Hammer, Cleaver, Broad Axe, or another broad tool.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Compare the broad tool’s stats and modifier room with your first tool.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A native four-part recipe shows why the Anvil deserves its extra slots.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001F00"]
+      tasks: [
+        {id: "7AB0000000002001", type: "auram:forging_milestone", milestone: "work/broad"}
+      ]
+      rewards: [
+        {id: "7AB0000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 22}
+        {id: "7AB0000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000002100"
+      title: "Read the Face of the Cut"
+      icon: "tconstruct:vein_hammer"
+      x: -22.6d
+      y: 25.5d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Use a broad tool on the material it was made to harvest.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Observe how a Sledge Hammer differs from a Vein Hammer or Excavator.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Mine from a safe face. The sides and corners can change which blocks your tool reaches.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002000"]
+      tasks: [
+        {id: "7AB0000000002101", type: "auram:forging_milestone", milestone: "field/broad"}
+      ]
+      rewards: [
+        {id: "7AB0000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 19}
+        {id: "7AB0000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000002200"
+      title: "Build to a Purpose"
+      icon: "tconstruct:cleaver"
+      x: -19.4d
+      y: 25.5d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Make a Cleaver for committed melee and a Scythe for sweeping fieldwork.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Use the book’s design advice to choose a head or blade, a repair material, and one key modifier.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The strongest theoretical part matters less when you cannot service it.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002000"]
+      tasks: [
+        {id: "7AB0000000002201", type: "item", item: "tconstruct:cleaver"}
+        {id: "7AB0000000002202", type: "item", item: "tconstruct:scythe"}
+      ]
+      rewards: [
+        {id: "7AB0000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 20}
+        {id: "7AB0000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000002300"
+      title: "Lay Scorched Foundations"
+      icon: "tconstruct:nether_grout"
+      x: -16.2d
+      y: 17.85d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Mix Magma Cream, Soul Sand or Soul Soil, and gravel into Nether Grout.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Fire the Grout and keep enough blocks for the edges and corners.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Fantastic Foundry needs a blank book and Nether Grout if you want the diagram next to you.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001800"]
+      tasks: [
+        {id: "7AB0000000002301", type: "item", item: "tconstruct:nether_grout"}
+        {id: "7AB0000000002302", type: "item", item: "tconstruct:scorched_brick"}
+      ]
+      rewards: [
+        {id: "7AB0000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 17}
+        {id: "7AB0000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000002400"
+      title: "Form a Foundry With Its Corners"
+      icon: "tconstruct:foundry_controller"
+      x: -16.2d
+      y: 20.4d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Pour 1,000 mB Molten Obsidian over a scorched brick block in a Basin to cast the Controller.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Build a sealed rectangular floor and complete every edge and corner. Open the formed controller.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"This tank separates melting products. Leave combined alloys to a Smeltery or Alloyer.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002300"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB0000000002401", type: "auram:forging_milestone", milestone: "facility/foundry"}
+      ]
+      rewards: [
+        {id: "7AB0000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 25}
+        {id: "7AB0000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 4}
+      ]
+    }
+    {
+      id: "7AB0000000002500"
+      title: "Separate the Byproduct"
+      icon: "tconstruct:cobalt_ingot"
+      x: -16.2d
+      y: 22.95d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Melt an ore with a listed byproduct. Copper ore gives Gold, and Cobalt Ore gives Iron.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Choose the main and secondary layers separately and cast each output.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Auram uses nine primary and three secondary nuggets for a metal ore in the Foundry. Check the actual ore’s JEI listing.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002400"]
+      tasks: [
+        {id: "7AB0000000002501", type: "item", item: "tconstruct:cobalt_ingot"}
+        {id: "7AB0000000002502", type: "item", item: "tconstruct:ingot_cast"}
+      ]
+      rewards: [
+        {id: "7AB0000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 22}
+        {id: "7AB0000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000002600"
+      title: "Work from Separate Reagent Tanks"
+      icon: "tconstruct:scorched_alloyer"
+      x: -16.2d
+      y: 25.5d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Put compatible input tanks against a Scorched Alloyer and give it a separate fuel source.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Use an installed alloy recipe and watch the output before moving it to a casting line.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The Alloyer works from neighboring tanks. Store inputs separately until you are ready to mix.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002500"]
+      tasks: [
+        {id: "7AB0000000002601", type: "item", item: "tconstruct:scorched_alloyer"}
+        {id: "7AB0000000002602", type: "item", item: "tconstruct:scorched_fuel_tank"}
+      ]
+      rewards: [
+        {id: "7AB0000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 22}
+        {id: "7AB0000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000002700"
+      title: "Fill the Tool’s Own Tank"
+      icon: "tconstruct:scorched_proxy_tank"
+      x: -16.2d
+      y: 28.05d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Put a suitable fluid-capable tool in the Scorched Tinker Tank.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Fill or empty its own reservoir with a valid fluid. Compare against the bucket or can route.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A Proxy Tank routes the inserted item’s capacity. A bare tool with no tank has nothing to fill.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002600"]
+      tasks: [
+        {id: "7AB0000000002701", type: "item", item: "tconstruct:scorched_proxy_tank"}
+      ]
+      rewards: [
+        {id: "7AB0000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 20}
+        {id: "7AB0000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000002800"
+      title: "Mark the Master’s Piece"
+      icon: "tconstruct:manyullyn_ingot"
+      x: -25.8d
+      y: 25.5d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Commission a Melter and both full controllers, assemble a broad tool, and pour a high-heat alloy.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Collect a real metal part and alloy ingot from a casting station. The mark follows your fieldwork.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Keep a repairable tool and the tools to make replacements. This is the workshop’s signature test.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000001D00"]
+      shape: "diamond"
+      size: 1.85d
+      tasks: [
+        {id: "7AB0000000002801", type: "auram:forging_milestone", milestone: "work/assemble"}
+        {id: "7AB0000000002802", type: "auram:forging_milestone", milestone: "cast/metal"}
+        {id: "7AB0000000002803", type: "auram:forging_milestone", milestone: "facility/smeltery"}
+        {id: "7AB0000000002804", type: "auram:forging_milestone", milestone: "facility/foundry"}
+        {id: "7AB0000000002805", type: "auram:forging_milestone", milestone: "work/broad"}
+        {id: "7AB0000000002806", type: "auram:forging_milestone", milestone: "cast/hot_alloy"}
+      ]
+      rewards: [
+        {id: "7AB0000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 60}
+        {id: "7AB0000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 6}
+        {id: "7AB0000000002812", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AB0000000002813", auto: "disabled", type: "item", item: "tconstruct:hepatizon_ingot", count: 4}
+        {id: "7AB0000000002814", auto: "disabled", type: "item", item: "tconstruct:cobalt_ingot", count: 6}
+        {id: "7AB0000000002815", auto: "disabled", type: "random", table_id: 8840566068528345091L}
+      ]
+    }
+    {
+      id: "7AB0000000002900"
+      title: "Fit Traveler’s Gear"
+      icon: "tconstruct:travelers_boots"
+      x: -8.2d
+      y: 2.55d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Make Traveler’s Boots and a Vest before taking out your heavier tools.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Inspect the gear’s native slots and use it to absorb a real hit later.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Traveler’s Gear offers different utility from Plate or Slimesuit.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000100"]
+      tasks: [
+        {id: "7AB0000000002901", type: "item", item: "tconstruct:travelers_boots"}
+        {id: "7AB0000000002902", type: "item", item: "tconstruct:travelers_chestplate"}
+      ]
+      rewards: [
+        {id: "7AB0000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 16}
+        {id: "7AB0000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000002A00"
+      title: "Take the Workshop into the Field"
+      icon: "tconstruct:travelers_shield"
+      x: -9.8d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Wear functional Tinker armor while a hostile creature hits you.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Watch the remaining durability when you switch to a Shield or a heavier set.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A positive hit in intact armor proves it worked. Keep a spare repair material.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002900"]
+      tasks: [
+        {id: "7AB0000000002A01", type: "auram:forging_milestone", milestone: "field/armor"}
+      ]
+      rewards: [
+        {id: "7AB0000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 17}
+        {id: "7AB0000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000002B00"
+      title: "Land on Your Feet"
+      icon: "tconstruct:travelers_boots"
+      x: -6.6d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Take a small fall you can recover from while wearing Traveler’s Boots.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Later try the same kind of landing in Slimeboots.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"This opens Slime Tread. Its protection stacks with the native gear that still takes a fall hit.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002900"]
+      tasks: [
+        {id: "7AB0000000002B01", type: "auram:forging_milestone", milestone: "travel/landing"}
+      ]
+      rewards: [
+        {id: "7AB0000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 16}
+        {id: "7AB0000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000002C00"
+      title: "Fit Wearable Plate"
+      icon: "tconstruct:plate_chestplate"
+      x: -9.8d
+      y: 7.65d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Prepare a core and cast the proper plating and Maille for a Plate piece.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Check its defenses in the Encyclopedia and compare them with the gear you already wear.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Make or cast a working Plate piece to open Plate Temper.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002A00"]
+      tasks: [
+        {id: "7AB0000000002C01", type: "auram:forging_milestone", milestone: "gear/plate"}
+      ]
+      rewards: [
+        {id: "7AB0000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 23}
+        {id: "7AB0000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000002D00"
+      title: "Put the Full Plate Set to Work"
+      icon: "tconstruct:plate_helmet"
+      x: -9.8d
+      y: 10.2d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Use the four Plate pieces as a complete suit and choose specific defenses for the trip.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Track repair materials for each piece as you choose its construction.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A worn Plate piece protects against combat hits. A broken piece needs service.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002C00"]
+      tasks: [
+        {id: "7AB0000000002D01", type: "item", item: "tconstruct:plate_helmet"}
+        {id: "7AB0000000002D02", type: "item", item: "tconstruct:plate_chestplate"}
+        {id: "7AB0000000002D03", type: "item", item: "tconstruct:plate_leggings"}
+        {id: "7AB0000000002D04", type: "item", item: "tconstruct:plate_boots"}
+      ]
+      rewards: [
+        {id: "7AB0000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 26}
+        {id: "7AB0000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000002E00"
+      title: "Build a Launcher that Holds its Draw"
+      icon: "tconstruct:crossbow"
+      x: -0.2d
+      y: 2.55d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Assemble a Crossbow in its proper layout with the listed limb, grip, and string.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Load an arrow and watch how the captured load behaves before shooting.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The native crossbow keeps its ammunition until it fires. Other types draw when you aim.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000100"]
+      tasks: [
+        {id: "7AB0000000002E01", type: "item", item: "tconstruct:crossbow"}
+        {id: "7AB0000000002E02", type: "auram:forging_milestone", milestone: "gear/ranged"}
+      ]
+      rewards: [
+        {id: "7AB0000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 19}
+        {id: "7AB0000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000002F00"
+      title: "Prove Your Grouping"
+      icon: "tconstruct:bow_limb"
+      x: -0.2d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Hit a hostile creature with a projectile from a Tinker bow or crossbow.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Try the same marked-distance shot with a different limb or projectile modifier.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The hit counts even if you swap tools after firing. This opens True Draw.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002E00"]
+      tasks: [
+        {id: "7AB0000000002F01", type: "auram:forging_milestone", milestone: "field/ranged"}
+      ]
+      rewards: [
+        {id: "7AB0000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 20}
+        {id: "7AB0000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000003000"
+      title: "Plan for the Longer Draw"
+      icon: "tconstruct:longbow"
+      x: -3.4d
+      y: 7.65d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Build a Longbow at the Tinker’s Anvil and compare draw time and projectile velocity.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Choose a useful modifier such as Quick Charge, Power or a different role where the native tool accepts it.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Hold the draw long enough to judge the bow’s behavior. Trial shots also make costs visible.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002F00"]
+      tasks: [
+        {id: "7AB0000000003001", type: "item", item: "tconstruct:longbow"}
+      ]
+      rewards: [
+        {id: "7AB0000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 21}
+        {id: "7AB0000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000003100"
+      title: "Carry a Backup You Can Throw"
+      icon: "tconstruct:javelin"
+      x: -0.2d
+      y: 7.65d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Compare the uses of a Javelin, Throwing Axe and Shuriken.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Land a hit against a hostile creature with a Javelin or thrown tool. Check its native retrieval behavior.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Treat thrown tools and ammo as a separate kit with its own repair bill.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002F00"]
+      tasks: [
+        {id: "7AB0000000003101", type: "item", item: "tconstruct:javelin"}
+        {id: "7AB0000000003102", type: "auram:forging_milestone", milestone: "field/throw"}
+      ]
+      rewards: [
+        {id: "7AB0000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 19}
+        {id: "7AB0000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000003200"
+      title: "Build a Line for Water"
+      icon: "tconstruct:fishing_rod"
+      x: 3.0d
+      y: 7.65d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Build a modifiable Fishing Rod and inspect eligible fishing or line modifiers.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Catch something in open water with the native rod, then compare how it is repaired.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"This is a different tool layout from throwing and ranged combat.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000002F00"]
+      tasks: [
+        {id: "7AB0000000003201", type: "item", item: "tconstruct:fishing_rod"}
+        {id: "7AB0000000003202", type: "auram:forging_milestone", milestone: "field/fishing"}
+      ]
+      rewards: [
+        {id: "7AB0000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 15}
+        {id: "7AB0000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 1}
+      ]
+    }
+    {
+      id: "7AB0000000003300"
+      title: "Read the World Outside the Shop"
+      icon: "tconstruct:tinkers_gadgetry"
+      x: 19.0d
+      y: 2.55d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Read Tinkers’ Gadgetry in the Akashic Tome or craft it from a book and a Skyslime Ball.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Choose an island or a crystal hunt. Follow the materials each region offers.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The maps lead to tools, parts and travel supplies as well as new workshop materials.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000100"]
+      tasks: [
+        {id: "7AB0000000003301", type: "item", item: "tconstruct:tinkers_gadgetry"}
+      ]
+      rewards: [
+        {id: "7AB0000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 15}
+        {id: "7AB0000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 1}
+      ]
+    }
+    {
+      id: "7AB0000000003400"
+      title: "Walk an Earthslime Island"
+      icon: "tconstruct:earth_slime_crystal"
+      x: 6.2d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Reach an Earthslime island and get close enough for the location milestone.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Compare its soil, wood and slime with the supplies of the surrounding biome.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Leave budding blocks intact if you want the crystal cluster to grow back.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000003300"]
+      tasks: [
+        {id: "7AB0000000003401", type: "auram:forging_milestone", milestone: "visit/earth"}
+      ]
+      rewards: [
+        {id: "7AB0000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 18}
+        {id: "7AB0000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000003500"
+      title: "Look Above the Ground"
+      icon: "tconstruct:sky_slime_ball"
+      x: 9.4d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Visit a Skyslime island and pick up balls or growable material if you find them.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Use the slime as a workshop ingredient and investigate its use in travel gadgets.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The location proof comes from reaching the island. A traded slime ball can build supplies.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000003300"]
+      tasks: [
+        {id: "7AB0000000003501", type: "auram:forging_milestone", milestone: "visit/sky"}
+      ]
+      rewards: [
+        {id: "7AB0000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 20}
+        {id: "7AB0000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000003600"
+      title: "Survey the Other Shore"
+      icon: "tconstruct:earth_cake"
+      x: 12.6d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Check the guide’s Clay island entry and reach an actual island.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Collect soil only where you can distinguish the island from ordinary river clay.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The native location proof opens when you explore its area.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000003300"]
+      tasks: [
+        {id: "7AB0000000003601", type: "auram:forging_milestone", milestone: "visit/clay"}
+      ]
+      rewards: [
+        {id: "7AB0000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 16}
+        {id: "7AB0000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000003700"
+      title: "Go Where Ichor Grows"
+      icon: "tconstruct:ichor_slime_crystal"
+      x: 17.4d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Look for high-altitude Ichor geodes in the Nether. Bring a tool with the right harvest tier.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Harvest a mature cluster and keep its budding block in place.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The warm-looking crystals are a resource source as well as a guide to nearby material.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000003300"]
+      tasks: [
+        {id: "7AB0000000003701", type: "item", item: "tconstruct:ichor_slime_crystal"}
+      ]
+      rewards: [
+        {id: "7AB0000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 22}
+        {id: "7AB0000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000003800"
+      title: "Work the Cobalt Vein"
+      icon: "tconstruct:cobalt_shard"
+      x: 15.8d
+      y: 7.65d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Search for exposed Cobalt Ore or an Ichor site with Cobalt Shards.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Check tool tier and the ore’s melting temperature before starting.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Silk Touch and the raw drop can use different recipes. Read the actual JEI listing.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000003700"]
+      tasks: [
+        {id: "7AB0000000003801", type: "item", item: "tconstruct:cobalt_ingot"}
+      ]
+      rewards: [
+        {id: "7AB0000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 21}
+        {id: "7AB0000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000003900"
+      title: "Follow the Bloodshrooms"
+      icon: "tconstruct:blood_cake"
+      x: 19.0d
+      y: 7.65d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Find a Blood island and approach the actual native structure.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Compare its wood with Bloodshroom Planks and the recipe for Blazewood.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A later workshop can use the same material. The expedition can be done with the Journal closed.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000003700"]
+      tasks: [
+        {id: "7AB0000000003901", type: "auram:forging_milestone", milestone: "visit/blood"}
+      ]
+      rewards: [
+        {id: "7AB0000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 20}
+        {id: "7AB0000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000003A00"
+      title: "Reach the Enderslime Islands"
+      icon: "tconstruct:ender_slime_ball"
+      x: 23.8d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Travel to an Enderslime island in the outer End and land on it.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Gather crystals, balls or related material if you can safely bring it home.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The Enderslime island’s advancement records the expedition.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000003300"]
+      tasks: [
+        {id: "7AB0000000003A01", type: "auram:forging_milestone", milestone: "visit/ender"}
+      ]
+      rewards: [
+        {id: "7AB0000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 24}
+        {id: "7AB0000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000003B00"
+      title: "Record a Dragon Scale"
+      icon: "tconstruct:dragon_scale"
+      x: 22.2d
+      y: 7.65d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Read the Dragon Scale entry and use an appropriate in-game explosion during the dragon fight.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Bring back a dropped scale and inspect its equipment or modifier uses in JEI.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The timed opening at an End Crystal is one route described in the guide.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000003A00"]
+      tasks: [
+        {id: "7AB0000000003B01", type: "item", item: "tconstruct:dragon_scale"}
+      ]
+      rewards: [
+        {id: "7AB0000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 25}
+        {id: "7AB0000000003B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000003C00"
+      title: "Wear an Enderslime Shape"
+      icon: "tconstruct:slime_helmet"
+      x: 25.4d
+      y: 7.65d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Use Enderslime casting and the correct base focus to make a Slimesuit piece.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• For a Slimeskull, compare the help entry for the focus you selected.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Slimeskull, Slimelytra, Slimeshell and Slimeboots each give a different job to the material.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000003A00"]
+      tasks: [
+        {id: "7AB0000000003C01", type: "auram:forging_milestone", milestone: "gear/slimesuit"}
+      ]
+      rewards: [
+        {id: "7AB0000000003C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 24}
+        {id: "7AB0000000003C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 3}
+      ]
+    }
+    {
+      id: "7AB0000000003D00"
+      title: "Make Slime into a Tool"
+      icon: "tconstruct:sky_staff"
+      x: 28.6d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Make a named Slime Staff at the bench for its actual layout.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Compare Earthslime, Skyslime, Ichor and Enderslime stats before committing a modifier.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The Modifier Worktable can choose interactions. These are customizable implements.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000003300"]
+      tasks: [
+        {id: "7AB0000000003D01", type: "auram:forging_milestone", milestone: "gear/staff"}
+      ]
+      rewards: [
+        {id: "7AB0000000003D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 22}
+        {id: "7AB0000000003D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000003E00"
+      title: "Let the Staff Do the Work"
+      icon: "tconstruct:ender_staff"
+      x: 28.6d
+      y: 7.65d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Apply a compatible sling ability such as Flinging or Springing to a Slime Staff.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Charge and release it where the movement can finish safely.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A committed launch or warp proves the ability worked. Previewing the modifier leaves it unchanged.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000003D00"]
+      tasks: [
+        {id: "7AB0000000003E01", type: "auram:forging_milestone", milestone: "field/staff"}
+      ]
+      rewards: [
+        {id: "7AB0000000003E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 19}
+        {id: "7AB0000000003E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000003F00"
+      title: "Recover a Tool with a Past"
+      icon: "tconstruct:war_pick"
+      x: 31.8d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Find an Ancient Tool, such as the War Pick from mineshaft loot or a native trade.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Inspect the tool’s special role and material before committing a repair.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Gadgetry also records alternate finds for the Swasher, Battlesign and Melting Pan.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000003300"]
+      tasks: [
+        {id: "7AB0000000003F01", type: "auram:forging_milestone", milestone: "travel/ancient"}
+      ]
+      rewards: [
+        {id: "7AB0000000003F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 21}
+        {id: "7AB0000000003F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000004000"
+      title: "Carry a Passenger"
+      icon: "tconstruct:piggy_backpack"
+      x: 38.2d
+      y: 2.55d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Craft a Piggybackpack and use it to pick up a pig.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Try setting it down on safe ground when the trip is done.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"It can carry supported mobs when the same interaction is allowed. Practice on a pig first.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000100"]
+      tasks: [
+        {id: "7AB0000000004001", type: "item", item: "tconstruct:piggy_backpack"}
+        {id: "7AB0000000004002", type: "auram:forging_milestone", milestone: "travel/piggyback"}
+      ]
+      rewards: [
+        {id: "7AB0000000004010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 18}
+        {id: "7AB0000000004011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+    {
+      id: "7AB0000000004100"
+      title: "Mark a Display with a Fancy Frame"
+      icon: "tconstruct:gold_item_frame"
+      x: 35.0d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Place a Clear Item Frame and compare it with the Golden Item Frame from Gadgetry.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Read the higher-metal frame variants before putting an important object on display.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Use a frame where you want a visible shop sample. The item frame’s material changes its behavior.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000004000"]
+      tasks: [
+        {id: "7AB0000000004101", type: "item", item: "tconstruct:gold_item_frame"}
+        {id: "7AB0000000004102", type: "item", item: "tconstruct:clear_item_frame"}
+      ]
+      rewards: [
+        {id: "7AB0000000004110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 15}
+        {id: "7AB0000000004111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 1}
+      ]
+    }
+    {
+      id: "7AB0000000004200"
+      title: "Mark the Return Route"
+      icon: "tconstruct:glow_ball"
+      x: 38.2d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Make Glowballs and use a few to mark the return route from a mine or an island landing.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Bring the supplies for another light marker before exploring farther.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"A clearly marked route pays for itself when you are trying to get home with a full inventory.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000004000"]
+      tasks: [
+        {id: "7AB0000000004201", type: "item", item: "tconstruct:glow_ball"}
+      ]
+      rewards: [
+        {id: "7AB0000000004210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 14}
+        {id: "7AB0000000004211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 1}
+      ]
+    }
+    {
+      id: "7AB0000000004300"
+      title: "Bring One Slice of Slime"
+      icon: "tconstruct:sky_cake"
+      x: 41.4d
+      y: 5.1d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Make a native slime cake. See Gadgetry for the matching effects before eating.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Compare Skyslime Cake to another available regional variant.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"The slime used to bake the cake determines the result.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000004000"]
+      tasks: [
+        {id: "7AB0000000004301", type: "item", item: "tconstruct:sky_cake"}
+      ]
+      rewards: [
+        {id: "7AB0000000004310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 14}
+        {id: "7AB0000000004311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 1}
+      ]
+    }
+    {
+      id: "7AB0000000004400"
+      title: "Bind the Shelf of Manuals"
+      icon: "tconstruct:encyclopedia"
+      x: 44.6d
+      y: 2.55d
+      description: [
+        "{\"text\":\"At the bench\",\"color\":\"#ffb373\",\"bold\":true}"
+        "{\"text\":\"• Bind the first two books at a crafting table. Cast Mighty Smelting with Seared Stone and the Encyclopedia with gold.\",\"color\":\"#fff2dd\"}"
+        "{\"text\":\"• Use Fantastic Foundry for the hot shop and keep Gadgetry for exploration.\",\"color\":\"#fff2dd\"}"
+        ""
+        "{\"text\":\"Selena’s margin\",\"color\":\"#93d4cc\",\"bold\":true}"
+        "{\"text\":\"Use the procedural books to get started. The Encyclopedia compares build options once the equipment exists.\",\"color\":\"#eadad4\"}"
+      ]
+      dependencies: ["7AB0000000000100"]
+      tasks: [
+        {id: "7AB0000000004401", type: "item", item: "tconstruct:materials_and_you"}
+        {id: "7AB0000000004402", type: "item", item: "tconstruct:puny_smelting"}
+        {id: "7AB0000000004403", type: "item", item: "tconstruct:mighty_smelting"}
+        {id: "7AB0000000004404", type: "item", item: "tconstruct:fantastic_foundry"}
+        {id: "7AB0000000004405", type: "item", item: "tconstruct:encyclopedia"}
+      ]
+      rewards: [
+        {id: "7AB0000000004410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:forging", amount: 20}
+        {id: "7AB0000000004411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:forging", amount: 2}
+      ]
+    }
+  ]
+}
