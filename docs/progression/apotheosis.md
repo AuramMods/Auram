@@ -95,7 +95,7 @@ installed data, not a future Apocalypse-tier release.
 | Salvage | Crushed gems produce Gem Dust. The Salvaging Table uses three copper ingots, an Iron Pickaxe, Smithing Table, Iron Axe, two Gem Dust, and a Lava Bucket. Its native outputs depend on known recipes, rarity, and equipment condition. Salvage common through Mythic gear for the matching material. Horse armor has an independent reclaim recipe. Actual work supplies nonempty outputs. |
 | Reforge | The Simple Reforging Table uses an iron ingot, two Gem Dust, Enchanting Table and three Smooth Stone. It supports Common to Rare. Upgrading it costs a Netherite Ingot, two Epic materials and three Nether Bricks. Each choice charges one, two or three times the rarity's base level, material and sigil costs. Common uses two levels, one material and no sigil for the first option. Mythic uses 50 levels, two materials and five sigils. The native result slot consumes real ingredients when taken. |
 | Socket, add or withdraw | Smith at the native table with an eligible gem and empty socket. A Unique gem cannot be repeated within the same piece. Sigils of Socketing can bring equipment to the recipe’s three-socket cap. A Sigil of Withdrawal returns the socketed gems and keeps the item. A matching preview is not paid work. `SocketingRecipe.assemble` is previewable and `WithdrawalRecipe.onCraft` runs on actual take. |
-| Cut gems | Two copies of the same gem at the same rarity are required. Each cut consumes `1 + 2 × current rarity ordinal` Gem Dust, plus 3 materials of the same grade, 1 from the next grade, or 9 from the previous grade. Each gem has its own maximum grade. The button consumes the inputs before emitting its native criterion, replacing the first socket-table slot with the improved gem. |
+| Cut gems | Two copies of the same gem at the same rarity are required. Each cut consumes `1 + 2 × current rarity ordinal` Gem Dust, plus 3 materials of the same grade, 1 from the next grade, or 9 from the previous grade. Each gem has its own maximum grade. The button consumes the inputs before emitting its native criterion, replacing the first Gem Cutting Table slot with the improved gem. |
 | Augment | The other late station uses a Nether Star, two Godforged Pearls, an Enchanting Table and three Polished Blackstone. One Enhancement Sigil rerolls a selected affix within type, and two upgrade that affix's internal step by 0.25, subject to the native cap. The native menu consumes actual sigils and only edits the selected affix. |
 
 The Ancient loot rarity has a zero stock roll weight and no normal
@@ -149,7 +149,7 @@ six Blaze Powder across the other rows. Active charms replenish the
 effect in intervals and spend durability. Auram allows inventory use
 and the Curios charm route.
 
-Fletching Tabling opens a native crafting menu. Flint, Stick and
+A Fletching Table opens a native crafting menu. Flint, Stick and
 Feather make six plain arrows. Iron Ingot or Obsidian substitutes for
 Flint and makes six Broadhead or Obsidian Arrows. A Fire Charge,
 Gunpowder and plain Arrow make one Explosive Arrow. There are
@@ -187,3 +187,47 @@ block face. The native release spends durability from its 15 uses.
   Use a completed result in the Fletching menu and an actual native
   Ender Lead release in the other two modules. An arbitrary vanilla
   plant pickup says little about the Garden extension.
+
+## Apotheology design
+
+The skill ID is `auram:apotheology`. The icon is Apotheosis’ Sigil of
+Rebirth and the accent is Chronicle violet `#9D7ADF`. First contact can
+come from holding the exact Chronicle, choosing it in the Akashic Tome,
+crafting identifiable native equipment, obtaining an affixed item or
+gem, or completing a real Apotheosis action. The server reconciles what
+the mod records in its native advancements, crafting statistics and
+gear data. The entry gate is personal. FTB completion is shared and
+each member claims their own Adapt XP and Knowledge after enrolling.
+
+The Journal presents six branches around an intake. The library follows
+a shelf route from level 30 to 100. Nether and sea infusions offer two
+independent routes through the first shelf upgrade. Deep Dark and End
+materials open the advanced table, followed by optional archive,
+extraction, curse, and alternate stat targets. Adventure separates the
+field branches from the salvage, reforging, and gem benches. A fully
+paid Mythic reforge, an augmentation and an Ancient cut demonstrate
+master relic work. Spawners split into retrieval, controlled farms,
+and Capturing. Potions split into brewing, ordinary charm use and
+late infusion. Village and garden paths teach Fletching, merchant
+exchange, tall crops and actual animal transport. A player with an old
+enchanting setup can start the other branches independently.
+
+Perks use native successes as their personal prerequisites and
+have three ranks.
+
+| Adaptation | Unlock action | Effect by rank |
+| --- | --- | --- |
+| Economical Inscription | Complete a paid enchant | Spend 5%, 10%, or 15% fewer XP points at Apotheosis’ table. Minimum XP level and lapis use stay at the native values. |
+| Reclaimer’s Eye | Actually reclaim rarity material | Up to one more matching rarity material with a 15%, 30% or 45% chance. The recipe’s intact-item yield sets the ceiling. |
+| Gemcutter’s Hand | Make any accepted cut | Return 1, 2 or 3 Gem Dust from a paid cut, leaving at least one dust spent. Native eligibility and other inputs apply. |
+| Spawner Handling | Silk-harvest an Apotheosis spawner | Cut the extra spawner durability charge by 10%, 20% or 30% of its stock value. |
+| Measured Draught | Get an active effect from a potion charm | 10%, 20% or 30% chance that an accepted refresh spends no charm durability. |
+| Fletcher’s Batch | Take a paid Fletching result | Add one, two or three to the produced standard, Broadhead or Obsidian Arrow batch. |
+
+Paid work and field discoveries provide the main XP. One-time proofs
+record the work, the Journal opens the next routes, and repeat activity
+uses existing per-player limits. The foundational draw follows the
+first actual salvage. The Rare draw follows a paid reforge and a working
+socket. The Epic draw follows master relic work. Separate late successes
+in the library or in the field get fixed native materials appropriate to
+their routes.
