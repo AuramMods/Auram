@@ -1,0 +1,1719 @@
+{
+  id: "7AFB000000000000"
+  filename: "forbidden_arcanus"
+  title: "Forbidden & Arcanus"
+  icon: "forbidden_arcanus:arcane_crystal"
+  order_index: -49
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AFB000000000100"
+      title: "Read the Arcane Landscape"
+      icon: "forbidden_arcanus:arcane_crystal"
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"Forbidden & Arcanus\",\"color\":\"#DCBDFC\",\"bold\":true}"
+        "{\"text\":\"• Mine an Arcane Crystal vein, Runic Stone or an Auram arcane surface rock.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• You can also begin by crafting an Utrem Jar, Gavel or Mundabitur Dust.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Journal will record your own work while it is closed. Start wherever you encounter these materials.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFB000000000101", type: "auram:arcane_milestone", milestone: "discovery", icon: "forbidden_arcanus:arcane_crystal"}
+      ]
+      rewards: [
+        {id: "7AFB000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 10}
+        {id: "7AFB000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 1}
+      ]
+    }
+    {
+      id: "7AFB000000000200"
+      title: "Find Arcane Crystal and Runic Stone"
+      icon: "forbidden_arcanus:arcane_crystal"
+      x: -15.2d
+      y: 2.699d
+      description: [
+        "{\"text\":\"Prospectors’ Route\",\"color\":\"#C9C8FD\",\"bold\":true}"
+        "{\"text\":\"• Look for Arcane Crystal Ore between Y −40 and 14 and Runic Stone below Y 2.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Auram's surface rocks can supply a first Arcane Crystal.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep Runes for blocks, equipment and later Forge tiers. Crystal is the base of most early powders.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFB000000000201", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:arcane_crystal", icon: "forbidden_arcanus:arcane_crystal"}
+        {id: "7AFB000000000202", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:rune", icon: "forbidden_arcanus:rune"}
+      ]
+      rewards: [
+        {id: "7AFB000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 14}
+        {id: "7AFB000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 2}
+        {id: "7AFB000000000212", auto: "disabled", type: "random", table_id: 8861676691781644289L}
+      ]
+    }
+    {
+      id: "7AFB000000000300"
+      title: "Mix the First Arcane Powders"
+      icon: "forbidden_arcanus:mundabitur_dust"
+      x: -21.34d
+      y: 6.348d
+      description: [
+        "{\"text\":\"Prospectors’ Route\",\"color\":\"#C9C8FD\",\"bold\":true}"
+        "{\"text\":\"• Prepare Crystal Dust from Arcane Crystals, then follow JEI to make Mundabitur and Corrupti Dust.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a batch of Mundabitur for multiblocks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Mundabitur transforms patterns when they match the native structure. Corrupti has separate alloy and Black Hole work.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000200"]
+      tasks: [
+        {id: "7AFB000000000301", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:arcane_crystal_dust", icon: "forbidden_arcanus:arcane_crystal_dust"}
+        {id: "7AFB000000000302", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:mundabitur_dust", icon: "forbidden_arcanus:mundabitur_dust"}
+        {id: "7AFB000000000303", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:corrupti_dust", icon: "forbidden_arcanus:corrupti_dust"}
+      ]
+      rewards: [
+        {id: "7AFB000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 16}
+        {id: "7AFB000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+        {id: "7AFB000000000312", auto: "disabled", type: "item", item: "forbidden_arcanus:arcane_crystal_dust", count: 4}
+        {id: "7AFB000000000313", auto: "disabled", type: "random", table_id: 8861676691781644289L}
+      ]
+    }
+    {
+      id: "7AFB000000000400"
+      title: "Make Deorum for the Workshop"
+      icon: "forbidden_arcanus:deorum_ingot"
+      x: -26.974d
+      y: 10.378d
+      description: [
+        "{\"text\":\"Prospectors’ Route\",\"color\":\"#C9C8FD\",\"bold\":true}"
+        "{\"text\":\"• Combine Gold, Charcoal, Crystal Dust and Mundabitur Dust into Deorum.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep ingots for tools and pack spare stock into a block if desired.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Deorum also turns up in Gilded Darkstone and Golden Orchid routes. A block is useful for craft stock and building.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000300"]
+      tasks: [
+        {id: "7AFB000000000401", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:deorum_ingot", icon: "forbidden_arcanus:deorum_ingot"}
+        {id: "7AFB000000000402", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:deorum_block", icon: "forbidden_arcanus:deorum_block"}
+      ]
+      rewards: [
+        {id: "7AFB000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+        {id: "7AFB000000000412", auto: "disabled", type: "random", table_id: 8861676691781644290L}
+      ]
+    }
+    {
+      id: "7AFB000000000500"
+      title: "Assemble a Blacksmith Gavel"
+      icon: "forbidden_arcanus:iron_blacksmith_gavel"
+      x: -28.613d
+      y: 7.334d
+      description: [
+        "{\"text\":\"Prospectors’ Route\",\"color\":\"#C9C8FD\",\"bold\":true}"
+        "{\"text\":\"• Follow the head and handle recipes for an Iron Blacksmith Gavel.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect its ritual-use counter before heading to a completed Forge.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The head and assembled tool are separate. The Gavel can also mine eligible ores with a native chance at bonus output, unless it has Silk Touch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000300"]
+      tasks: [
+        {id: "7AFB000000000501", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:blacksmith_gavel_head", icon: "forbidden_arcanus:blacksmith_gavel_head"}
+        {id: "7AFB000000000502", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:iron_blacksmith_gavel", icon: "forbidden_arcanus:iron_blacksmith_gavel"}
+      ]
+      rewards: [
+        {id: "7AFB000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+        {id: "7AFB000000000512", auto: "disabled", type: "random", table_id: 8861676691781644289L}
+      ]
+    }
+    {
+      id: "7AFB000000000600"
+      title: "Stock Darkstone and Arcane Trim"
+      icon: "forbidden_arcanus:arcane_chiseled_polished_darkstone"
+      x: -22.681d
+      y: 2.319d
+      description: [
+        "{\"text\":\"Prospectors’ Route\",\"color\":\"#C9C8FD\",\"bold\":true}"
+        "{\"text\":\"• Mine Darkstone near the bottom of the Overworld, then prepare both chiseled arcane variants.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the full names as you cut and sort the blocks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The two chiseled variants occupy different positions on the Forge floor. Polished Darkstone Bricks are also useful for the Clibano shell.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000200"]
+      tasks: [
+        {id: "7AFB000000000601", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:darkstone", icon: "forbidden_arcanus:darkstone"}
+        {id: "7AFB000000000602", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:polished_darkstone", icon: "forbidden_arcanus:polished_darkstone"}
+        {id: "7AFB000000000603", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:arcane_chiseled_polished_darkstone", icon: "forbidden_arcanus:arcane_chiseled_polished_darkstone"}
+        {id: "7AFB000000000604", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:chiseled_arcane_polished_darkstone", icon: "forbidden_arcanus:chiseled_arcane_polished_darkstone"}
+      ]
+      rewards: [
+        {id: "7AFB000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 16}
+        {id: "7AFB000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+        {id: "7AFB000000000612", auto: "disabled", type: "random", table_id: 8861676691781644289L}
+      ]
+    }
+    {
+      id: "7AFB000000000700"
+      title: "Recover a Stellarite Piece"
+      icon: "forbidden_arcanus:stellarite_piece"
+      x: -22.864d
+      y: 0.658d
+      description: [
+        "{\"text\":\"Prospectors’ Route\",\"color\":\"#C9C8FD\",\"bold\":true}"
+        "{\"text\":\"• Use a diamond-tier pick to harvest Stella Arcanum in the deep Overworld.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Save the Stellarite Piece for a later tier III ritual.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This ore is a separate find from Arcane Crystal and XPetrified Ore. It is also needed in quantity for the last Forge upgrades.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000200"]
+      tasks: [
+        {id: "7AFB000000000701", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:stellarite_piece", icon: "forbidden_arcanus:stellarite_piece"}
+      ]
+      rewards: [
+        {id: "7AFB000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 16}
+        {id: "7AFB000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+      ]
+    }
+    {
+      id: "7AFB000000000800"
+      title: "Collect Xpetrified Experience"
+      icon: "forbidden_arcanus:xpetrified_orb"
+      x: -22.842d
+      y: -1.009d
+      description: [
+        "{\"text\":\"Prospectors’ Route\",\"color\":\"#C9C8FD\",\"bold\":true}"
+        "{\"text\":\"• Look for XPetrified Ore and collect an Orb.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Save some orbs intact to feed the Forge instead of consuming them all directly.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native input uses 91 experience essence per Orb. Auram's Experience Obelisk also recognizes this item.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000200"]
+      tasks: [
+        {id: "7AFB000000000801", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:xpetrified_orb", icon: "forbidden_arcanus:xpetrified_orb"}
+      ]
+      rewards: [
+        {id: "7AFB000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 16}
+        {id: "7AFB000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+      ]
+    }
+    {
+      id: "7AFB000000000900"
+      title: "Refine Obsidian Ingots"
+      icon: "forbidden_arcanus:obsidian_ingot"
+      x: -32.655d
+      y: 14.088d
+      description: [
+        "{\"text\":\"Prospectors’ Route\",\"color\":\"#C9C8FD\",\"bold\":true}"
+        "{\"text\":\"• Combine compatible Obsidian with the required Iron to get Obsidian With Iron.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Cook that material into Obsidian Ingots.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Obsidian ingots cover skulls, dragon equipment and Dark Nether Stars. Keep native blocks and iron-treated material in separate slots.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000400"]
+      tasks: [
+        {id: "7AFB000000000901", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:obsidian_with_iron", icon: "forbidden_arcanus:obsidian_with_iron"}
+        {id: "7AFB000000000902", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:obsidian_ingot", icon: "forbidden_arcanus:obsidian_ingot"}
+      ]
+      rewards: [
+        {id: "7AFB000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 20}
+        {id: "7AFB000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+        {id: "7AFB000000000912", auto: "disabled", type: "random", table_id: 8861676691781644290L}
+      ]
+    }
+    {
+      id: "7AFB000000000A00"
+      title: "Darken a Pair of Runes"
+      icon: "forbidden_arcanus:dark_rune"
+      x: -29.387d
+      y: 5.219d
+      description: [
+        "{\"text\":\"Prospectors’ Route\",\"color\":\"#C9C8FD\",\"bold\":true}"
+        "{\"text\":\"• Combine a pair of Runes with Corrupti Dust to make Dark Runes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Reserve two for tools and stack the rest in blocks when you have surplus.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Mystical Dagger uses a Dark Rune, and Dark Rune Blocks are reversible storage.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000300"]
+      tasks: [
+        {id: "7AFB000000000A01", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:dark_rune", icon: "forbidden_arcanus:dark_rune"}
+        {id: "7AFB000000000A02", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:dark_rune_block", icon: "forbidden_arcanus:dark_rune_block"}
+      ]
+      rewards: [
+        {id: "7AFB000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+      ]
+    }
+    {
+      id: "7AFB000000000B00"
+      title: "Light a Deorum Workshop"
+      icon: "forbidden_arcanus:deorum_lantern"
+      x: -34.241d
+      y: 11.648d
+      description: [
+        "{\"text\":\"Prospectors’ Route\",\"color\":\"#C9C8FD\",\"bold\":true}"
+        "{\"text\":\"• Craft two Deorum lantern variants and place them in your workshop.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Make a Diamond Blacksmith Gavel for additional ritual work and ore trips.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read the Gavel’s separate ritual-charge counter beside ordinary durability. Keep a light near the focused work area.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000400"]
+      tasks: [
+        {id: "7AFB000000000B01", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:deorum_lantern", icon: "forbidden_arcanus:deorum_lantern"}
+        {id: "7AFB000000000B02", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:deorum_soul_lantern", icon: "forbidden_arcanus:deorum_soul_lantern"}
+        {id: "7AFB000000000B03", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:diamond_blacksmith_gavel", icon: "forbidden_arcanus:diamond_blacksmith_gavel"}
+      ]
+      rewards: [
+        {id: "7AFB000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 20}
+        {id: "7AFB000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000000C00"
+      title: "Lay the Hephaestus Floor"
+      icon: "forbidden_arcanus:hephaestus_forge"
+      x: -1.088d
+      y: -11.971d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Build the nine-row floor below.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set a Smithing Table in the middle, then sneak and use Mundabitur Dust on it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Floor plan, top down\",\"color\":\"#C4ADFF\"}"
+        "{\"text\":\"P   48 Polished Darkstone\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"A   9 Arcane Chiseled Polished Darkstone\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"C   4 Chiseled Arcane Polished Darkstone\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"X   Empty corner\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"XXXPPPXXX\",\"color\":\"#D5C7F8\"}"
+        "{\"text\":\"XPPPAPPPX\",\"color\":\"#D5C7F8\"}"
+        "{\"text\":\"XPAPPPAPX\",\"color\":\"#D5C7F8\"}"
+        "{\"text\":\"PPPPCPPPP\",\"color\":\"#D5C7F8\"}"
+        "{\"text\":\"PAPCACPAP\",\"color\":\"#D5C7F8\"}"
+        "{\"text\":\"PPPPCPPPP\",\"color\":\"#D5C7F8\"}"
+        "{\"text\":\"XPAPPPAPX\",\"color\":\"#D5C7F8\"}"
+        "{\"text\":\"XPPPAPPPX\",\"color\":\"#D5C7F8\"}"
+        "{\"text\":\"XXXPPPXXX\",\"color\":\"#D5C7F8\"}"
+        "{\"text\":\"Smithing Table above the central A.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep all marked floor positions clear above the pattern. The transformed block must be active before it accepts the first ritual.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFB000000000C01", type: "auram:arcane_milestone", milestone: "build/forge", icon: "forbidden_arcanus:hephaestus_forge"}
+      ]
+      rewards: [
+        {id: "7AFB000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 17}
+        {id: "7AFB000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 2}
+        {id: "7AFB000000000C12", auto: "disabled", type: "item", item: "forbidden_arcanus:darkstone_pedestal", count: 2}
+        {id: "7AFB000000000C13", auto: "disabled", type: "random", table_id: 8861676691781644289L}
+      ]
+    }
+    {
+      id: "7AFB000000000D00"
+      title: "Fit the Pedestal Ring"
+      icon: "forbidden_arcanus:darkstone_pedestal"
+      x: -12.076d
+      y: -14.949d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• From the Forge center put pedestals three blocks out on the axes and two blocks out along both axes at each diagonal.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the same height as the Forge block.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Place one item on each pedestal. For example, four Crystals occupy four pedestals. The main ingredient uses the Forge slot.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000C00"]
+      tasks: [
+        {id: "7AFB000000000D01", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:darkstone_pedestal", icon: "forbidden_arcanus:darkstone_pedestal"}
+      ]
+      rewards: [
+        {id: "7AFB000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 16}
+        {id: "7AFB000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+        {id: "7AFB000000000D12", auto: "disabled", type: "item", item: "forbidden_arcanus:polished_darkstone", count: 12}
+        {id: "7AFB000000000D13", auto: "disabled", type: "random", table_id: 8861676691781644290L}
+      ]
+    }
+    {
+      id: "7AFB000000000E00"
+      title: "Use a Magnetized Pedestal"
+      icon: "forbidden_arcanus:magnetized_darkstone_pedestal"
+      x: -29.318d
+      y: -5.444d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Prepare a Magnetized Darkstone Pedestal, place it in the valid ring and try its item handling with a spare material.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Ordinary pedestals work for every ritual in this guide. Keep one ordinary comparison position when building an automated setup.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000000D00"]
+      tasks: [
+        {id: "7AFB000000000E01", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:magnetized_darkstone_pedestal", icon: "forbidden_arcanus:magnetized_darkstone_pedestal"}
+      ]
+      rewards: [
+        {id: "7AFB000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+      ]
+    }
+    {
+      id: "7AFB000000000F00"
+      title: "Bottle Aureal"
+      icon: "forbidden_arcanus:aureal_bottle"
+      x: 11.242d
+      y: -15.329d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Surround a strong Regeneration Potion with Arcane Crystal Dust as shown in JEI to prepare an Aureal Bottle.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put it in the Forge’s Aureal input.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A normal bottle supplies 35 Aureal. You can prepare more or build an Obelisk once you have the floor operating.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000C00"]
+      tasks: [
+        {id: "7AFB000000000F01", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:aureal_bottle", icon: "forbidden_arcanus:aureal_bottle"}
+      ]
+      rewards: [
+        {id: "7AFB000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 16}
+        {id: "7AFB000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+        {id: "7AFB000000000F12", auto: "disabled", type: "random", table_id: 8861676691781644290L}
+      ]
+    }
+    {
+      id: "7AFB000000001000"
+      title: "Find Splash Aureal"
+      icon: "forbidden_arcanus:splash_aureal_bottle"
+      x: 12.198d
+      y: -21.218d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Look for Splash Aureal in eligible simple dungeon loot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare its 30 Aureal with the normal bottle from your workshop.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This is an elective expedition find. The normal bottles and active Obelisk cover the workshop supply.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000000F00"]
+      tasks: [
+        {id: "7AFB000000001001", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:splash_aureal_bottle", icon: "forbidden_arcanus:splash_aureal_bottle"}
+      ]
+      rewards: [
+        {id: "7AFB000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+      ]
+    }
+    {
+      id: "7AFB000000001100"
+      title: "Wake an Arcane Crystal Obelisk"
+      icon: "forbidden_arcanus:arcane_crystal_block"
+      x: 17.299d
+      y: -19.004d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Put two Arcane Crystal Blocks over Arcane Polished Darkstone and transform the stack with Mundabitur Dust.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• First lay Arcane Chiseled Polished Darkstone directly beneath its lower position.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the active lower block within four blocks of your Forge. Leave room in the Aureal bar and wait for a native pulse.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000F00"]
+      tasks: [
+        {id: "7AFB000000001101", type: "auram:arcane_milestone", milestone: "build/obelisk", icon: "forbidden_arcanus:arcane_crystal_block"}
+        {id: "7AFB000000001102", type: "auram:arcane_milestone", milestone: "obelisk/deposit", icon: "forbidden_arcanus:arcane_crystal_block"}
+      ]
+      rewards: [
+        {id: "7AFB000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 21}
+        {id: "7AFB000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+      ]
+    }
+    {
+      id: "7AFB000000001200"
+      title: "Draw a Soul from Soul Sand"
+      icon: "forbidden_arcanus:soul_extractor"
+      x: 16.498d
+      y: -12.194d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Make an Utrem Jar and Soul Extractor, then finish a held extraction while aiming at Soul Sand.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check that the block becomes Soulless Sand and collect the released Soul.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The normal Soul feeds the Forge or the Clibano. Soulkeeper can spare wear on later extractions.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000C00"]
+      tasks: [
+        {id: "7AFB000000001201", type: "auram:arcane_milestone", milestone: "soul/sand", icon: "forbidden_arcanus:soul_extractor"}
+        {id: "7AFB000000001202", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:soul", icon: "forbidden_arcanus:soul"}
+        {id: "7AFB000000001203", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:soulless_sand", icon: "forbidden_arcanus:soulless_sand"}
+      ]
+      rewards: [
+        {id: "7AFB000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 19}
+        {id: "7AFB000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+        {id: "7AFB000000001212", auto: "disabled", type: "item", item: "forbidden_arcanus:soulless_sand", count: 4}
+        {id: "7AFB000000001213", auto: "disabled", type: "random", table_id: 8861676691781644289L}
+      ]
+    }
+    {
+      id: "7AFB000000001300"
+      title: "Find the Lost Souls"
+      icon: "forbidden_arcanus:enchanted_soul"
+      x: 21.747d
+      y: -16.074d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Listen for wandering Lost Souls, then use the Extractor on eligible spirits.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect a Corrupt Soul and an Enchanted Soul.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Enchanted Soul supplies ten Souls in the Forge or lights Enchanted Fire in the Clibano. Save a few for late-tier work.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000001200"]
+      tasks: [
+        {id: "7AFB000000001301", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:corrupt_soul", icon: "forbidden_arcanus:corrupt_soul"}
+        {id: "7AFB000000001302", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:enchanted_soul", icon: "forbidden_arcanus:enchanted_soul"}
+      ]
+      rewards: [
+        {id: "7AFB000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+      ]
+    }
+    {
+      id: "7AFB000000001400"
+      title: "Fill a Blood Test Tube"
+      icon: "forbidden_arcanus:test_tube"
+      x: 19.251d
+      y: -9.512d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Craft a Mystical Dagger and reserve an empty Test Tube.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Land a successful hit on an eligible creature and check the Blood amount in the resulting tube.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Put the tube in the Forge's Blood input and read its stored amount. The tube itself can handle up to 3,000 units.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000C00"]
+      tasks: [
+        {id: "7AFB000000001401", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:mystical_dagger", icon: "forbidden_arcanus:mystical_dagger"}
+        {id: "7AFB000000001402", type: "auram:arcane_milestone", milestone: "blood/tube", icon: "forbidden_arcanus:test_tube"}
+      ]
+      rewards: [
+        {id: "7AFB000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 19}
+        {id: "7AFB000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+      ]
+    }
+    {
+      id: "7AFB000000001500"
+      title: "Feed the Experience Essence Bar"
+      icon: "forbidden_arcanus:xpetrified_orb"
+      x: 21.277d
+      y: -6.471d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Try an Experience Bottle or an Xpetrified Orb in the Forge's experience input.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Watch the fourth bar rather than your ordinary Minecraft experience counter.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The inputs supply 15 and 91 essence respectively. The slot can also strip eligible enchants for essence, so use a spare item if testing that route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000C00"]
+      tasks: [
+        {id: "7AFB000000001501", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:xpetrified_orb", icon: "forbidden_arcanus:xpetrified_orb"}
+        {id: "7AFB000000001502", type: "auram:arcane_milestone", milestone: "gear/minecraft:experience_bottle", icon: "minecraft:experience_bottle"}
+      ]
+      rewards: [
+        {id: "7AFB000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 16}
+        {id: "7AFB000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+      ]
+    }
+    {
+      id: "7AFB000000001600"
+      title: "Finish a Ferrognetic Ritual"
+      icon: "forbidden_arcanus:ferrognetic_mixture"
+      x: -24.444d
+      y: -13.59d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Put a Lodestone in the Forge and offer two Clay Balls, two Wax, two Slimeballs and one Iron Ingot on pedestals.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply 100 Aureal, two Souls and 1,250 Blood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use a Gavel with remaining ritual starts when the green marker appears. Wait for the real mixture result before clearing the bench.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000D00"]
+      tasks: [
+        {id: "7AFB000000001601", type: "auram:arcane_milestone", milestone: "ritual/forbidden_arcanus:ferrognetic_mixture", icon: "forbidden_arcanus:ferrognetic_mixture"}
+      ]
+      rewards: [
+        {id: "7AFB000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 21}
+        {id: "7AFB000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+        {id: "7AFB000000001612", auto: "disabled", type: "random", table_id: 8861676691781644290L}
+      ]
+    }
+    {
+      id: "7AFB000000001700"
+      title: "Smith Magnetized Boots"
+      icon: "forbidden_arcanus:ferrognetic_mixture"
+      x: -34.011d
+      y: -12.041d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Use the Darkstone Upgrade Smithing Template and a compatible pair of boots with your Ferrognetic Mixture.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take the real smithing result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Try collecting loose items while the boots are equipped. The built-in pickup bonus belongs to the modifier on the boots.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000001600"]
+      tasks: [
+        {id: "7AFB000000001701", type: "auram:arcane_milestone", milestone: "modifier/forbidden_arcanus:smithing/apply_magnetized_modifier", icon: "forbidden_arcanus:ferrognetic_mixture"}
+      ]
+      rewards: [
+        {id: "7AFB000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 23}
+        {id: "7AFB000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000001800"
+      title: "Recover Enhancer Relics"
+      icon: "forbidden_arcanus:artisan_relic"
+      x: -5.015d
+      y: -22.877d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Search village armorer, toolsmith and weaponsmith chests for the Artisan Relic and Pillager Outpost chests for a Crimson Stone.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place a relevant relic in a Forge enhancer slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Artisan Relic affects experience and the Crimson Stone affects souls. Use the budget and readiness cues from your native Forge.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000D00"]
+      tasks: [
+        {id: "7AFB000000001801", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:artisan_relic", icon: "forbidden_arcanus:artisan_relic"}
+        {id: "7AFB000000001802", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:crimson_stone", icon: "forbidden_arcanus:crimson_stone"}
+      ]
+      rewards: [
+        {id: "7AFB000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+      ]
+    }
+    {
+      id: "7AFB000000001900"
+      title: "Recover the Elementarium"
+      icon: "forbidden_arcanus:elementarium"
+      x: -9.78d
+      y: -27.8d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Search jungle temple, desert pyramid or underwater ruin treasure for an Elementarium.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put it in a Forge enhancer slot before selecting an elemental prism ritual.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Elementarium is an eligibility requirement for the four native prism rituals. Keep it with the Forge instead of spending it as a pedestal ingredient.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000001800"]
+      tasks: [
+        {id: "7AFB000000001901", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:elementarium", icon: "forbidden_arcanus:elementarium"}
+      ]
+      rewards: [
+        {id: "7AFB000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 20}
+        {id: "7AFB000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000001A00"
+      title: "Recover a Bastion Pact"
+      icon: "forbidden_arcanus:maledictus_pact"
+      x: 8.24d
+      y: -28.094d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Look for a Maledictus Pact in eligible Bastion Treasure chest loot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put it with your advanced enhancer collection.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The pact is a stock survival collectible. Read the exact ritual's enhancer conditions before using a scarce relic.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000001800"]
+      tasks: [
+        {id: "7AFB000000001A01", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:maledictus_pact", icon: "forbidden_arcanus:maledictus_pact"}
+      ]
+      rewards: [
+        {id: "7AFB000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 20}
+        {id: "7AFB000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000001B00"
+      title: "Raise the Forge to Tier II"
+      icon: "forbidden_arcanus:edelwood_planks"
+      x: -28.072d
+      y: -19.057d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Use Edelwood Planks in the center, four Arcane Crystals and four Spawner Scraps on pedestals.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Budget 500 Aureal, ten Souls and 6,000 Blood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Recover scraps from eligible broken spawners. Read the tier on the resulting Forge after the ritual ends.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000001600"]
+      tasks: [
+        {id: "7AFB000000001B01", type: "auram:arcane_milestone", milestone: "ritual/forbidden_arcanus:upgrade_tier_2", icon: "forbidden_arcanus:edelwood_planks"}
+      ]
+      rewards: [
+        {id: "7AFB000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 23}
+        {id: "7AFB000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000001C00"
+      title: "Raise the Forge to Tier III"
+      icon: "forbidden_arcanus:chiseled_polished_darkstone"
+      x: -33.53d
+      y: -22.762d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Use Chiseled Polished Darkstone in the center, four Arcane Crystals and four Deorum Ingots on pedestals.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Budget 1,000 Aureal, 50 Souls and 9,000 Blood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Tier III opens the Eternal Stella and late Elementarium routes. More essence room helps when staging a second ritual.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000001B00"]
+      tasks: [
+        {id: "7AFB000000001C01", type: "auram:arcane_milestone", milestone: "ritual/forbidden_arcanus:upgrade_tier_3", icon: "forbidden_arcanus:chiseled_polished_darkstone"}
+      ]
+      rewards: [
+        {id: "7AFB000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 25}
+        {id: "7AFB000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000001D00"
+      title: "Forge an Eternal Stella"
+      icon: "forbidden_arcanus:eternal_stella"
+      x: -41.249d
+      y: -22.933d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Supply a Diamond in the center, three Xpetrified Orbs and one Stellarite Piece on pedestals.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Charge a tier III Forge with 82 Aureal, one Soul and 1,000 Blood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Orbs here are ingredients. Put them on pedestals so they are not fed into the essence bar.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000001C00"]
+      tasks: [
+        {id: "7AFB000000001D01", type: "auram:arcane_milestone", milestone: "ritual/forbidden_arcanus:eternal_stella", icon: "forbidden_arcanus:eternal_stella"}
+      ]
+      rewards: [
+        {id: "7AFB000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 27}
+        {id: "7AFB000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000001E00"
+      title: "Apply the Eternal Modifier"
+      icon: "forbidden_arcanus:eternal_stella"
+      x: -46.254d
+      y: -25.715d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Craft the Darkstone Upgrade Template using the Netherite template recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• At a Smithing Table, combine it with a compatible damageable item and Eternal Stella.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Take the item and check the variant border and modifier. Choose a tool you intend to keep, because only one native modifier fits.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000001D00"]
+      tasks: [
+        {id: "7AFB000000001E01", type: "auram:arcane_milestone", milestone: "modifier/forbidden_arcanus:smithing/apply_eternal_modifier", icon: "forbidden_arcanus:eternal_stella"}
+      ]
+      rewards: [
+        {id: "7AFB000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 29}
+        {id: "7AFB000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000001F00"
+      title: "Raise the Forge to Tier IV"
+      icon: "forbidden_arcanus:stellarite_piece"
+      x: -34.71d
+      y: -28.632d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Start from tier III.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use Chiseled Polished Darkstone, four Stellarite Pieces and four Runes and budget 2,000 Aureal, 100 Souls and 12,000 Blood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A stockpile and refill route matter more than a single large bottle. Check every pedestal before using Gavel charges.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000001C00"]
+      tasks: [
+        {id: "7AFB000000001F01", type: "auram:arcane_milestone", milestone: "ritual/forbidden_arcanus:upgrade_tier_4", icon: "forbidden_arcanus:stellarite_piece"}
+      ]
+      rewards: [
+        {id: "7AFB000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 27}
+        {id: "7AFB000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000002000"
+      title: "Raise the Forge to Tier V"
+      icon: "forbidden_arcanus:stellarite_block"
+      x: -38.922d
+      y: -32.106d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Set a Stellarite Block in the center and offer four Sculk Catalysts, two Dark Nether Stars and two Dragon Scales.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Budget 5,000 Aureal, 500 Souls and 20,000 Blood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This is a tier IV upgrade ritual. Build a refill route and verify the tier V tooltip when the native result resolves.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000001F00"]
+      tasks: [
+        {id: "7AFB000000002001", type: "auram:arcane_milestone", milestone: "ritual/forbidden_arcanus:upgrade_tier_5", icon: "forbidden_arcanus:stellarite_block"}
+      ]
+      rewards: [
+        {id: "7AFB000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 29}
+        {id: "7AFB000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000002100"
+      title: "Master of the Fifth Forge"
+      icon: "forbidden_arcanus:hephaestus_forge"
+      x: -43.133d
+      y: -35.58d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Finish the actual tier V upgrade and take an Eternal tool through the separate smithing route.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect the resulting Forge and its expanded essence bars.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Completing both operations gives one permanent personal Power and an upper-tier restock roll.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000002000"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AFB000000002101", type: "auram:arcane_milestone", milestone: "ritual/forbidden_arcanus:upgrade_tier_5", icon: "forbidden_arcanus:hephaestus_forge"}
+        {id: "7AFB000000002102", type: "auram:arcane_milestone", milestone: "modifier/forbidden_arcanus:smithing/apply_eternal_modifier", icon: "forbidden_arcanus:hephaestus_forge"}
+      ]
+      rewards: [
+        {id: "7AFB000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 44}
+        {id: "7AFB000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 8}
+        {id: "7AFB000000002112", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AFB000000002113", auto: "disabled", type: "item", item: "forbidden_arcanus:arcane_crystal_block", count: 4}
+        {id: "7AFB000000002114", auto: "disabled", type: "random", table_id: 8861676691781644291L}
+      ]
+    }
+    {
+      id: "7AFB000000002200"
+      title: "Forge the Smelter Prism"
+      icon: "forbidden_arcanus:smelter_prism"
+      x: -23.603d
+      y: -29.218d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Use an Arcane Crystal Block in the center, two Coal and four Blaze Powder on pedestals.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fit Elementarium and supply 200 Aureal, four Souls and 1,250 Blood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the stored Forge preview before committing the Gavel charge. The result can give eligible tools the Fiery modifier.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000001900"]
+      tasks: [
+        {id: "7AFB000000002201", type: "auram:arcane_milestone", milestone: "ritual/forbidden_arcanus:smelter_prism", icon: "forbidden_arcanus:smelter_prism"}
+      ]
+      rewards: [
+        {id: "7AFB000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 25}
+        {id: "7AFB000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000002300"
+      title: "Smith an Auto-Smelting Tool"
+      icon: "forbidden_arcanus:smelter_prism"
+      x: -26.863d
+      y: -33.253d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Use a Smelter Prism with the Darkstone Upgrade Template and an eligible tool, then take the product.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try it on an ore with a normal smelting recipe.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep a second tool when you need raw ore or unsmelted drops. Native compatibility and loot rules still apply.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000002200"]
+      tasks: [
+        {id: "7AFB000000002301", type: "auram:arcane_milestone", milestone: "modifier/forbidden_arcanus:smithing/apply_fiery_modifier", icon: "forbidden_arcanus:smelter_prism"}
+      ]
+      rewards: [
+        {id: "7AFB000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 27}
+        {id: "7AFB000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000002400"
+      title: "Forge the Terrastomp Prism"
+      icon: "forbidden_arcanus:terrastomp_prism"
+      x: -15.818d
+      y: -32.176d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• At tier II or above, fit Elementarium, put a Diamond Block in the center and offer two each of Flint, Dripstone Blocks and Pointed Dripstone.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Budget 300 Aureal, nine Souls and 1,500 Blood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use a compatible tool for the Demolishing modifier. Make one only when you are ready to give it a separate role.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000001900"]
+      tasks: [
+        {id: "7AFB000000002401", type: "auram:arcane_milestone", milestone: "ritual/forbidden_arcanus:terrastomp_prism", icon: "forbidden_arcanus:terrastomp_prism"}
+      ]
+      rewards: [
+        {id: "7AFB000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 25}
+        {id: "7AFB000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000002500"
+      title: "Smith a Demolishing Tool"
+      icon: "forbidden_arcanus:terrastomp_prism"
+      x: -18.002d
+      y: -36.619d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Take the native modified tool from the Smithing Table and test it on a small expendable three-by-three face.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Plan for the area around protected builds.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Native tool and block conditions decide which neighbors can break. Use a different item if you want the Fiery route too.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000002400"]
+      tasks: [
+        {id: "7AFB000000002501", type: "auram:arcane_milestone", milestone: "modifier/forbidden_arcanus:smithing/apply_demolishing_modifier", icon: "forbidden_arcanus:terrastomp_prism"}
+      ]
+      rewards: [
+        {id: "7AFB000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 27}
+        {id: "7AFB000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000002600"
+      title: "Forge the Sea Prism"
+      icon: "forbidden_arcanus:sea_prism"
+      x: -7.436d
+      y: -33.921d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• At tier III with Elementarium, use a Heart of the Sea, two Prismarine Shards, two Scutes and two Lapis Lazuli.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Budget 1,000 Aureal, eight Souls and 2,000 Blood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Reserve the result for the Aquatic smithing recipe and check the matching item restrictions.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000001900"]
+      tasks: [
+        {id: "7AFB000000002601", type: "auram:arcane_milestone", milestone: "ritual/forbidden_arcanus:sea_prism", icon: "forbidden_arcanus:sea_prism"}
+      ]
+      rewards: [
+        {id: "7AFB000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 25}
+        {id: "7AFB000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000002700"
+      title: "Smith an Aquatic Modifier"
+      icon: "forbidden_arcanus:sea_prism"
+      x: -8.463d
+      y: -38.605d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Use the Sea Prism with a compatible helmet and the Darkstone Upgrade Template.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the shown output before spending a rare piece of equipment.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The modifier recipe checks compatibility with the base item. Inspect your equipment's tooltip after you take the result.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000002600"]
+      tasks: [
+        {id: "7AFB000000002701", type: "auram:arcane_milestone", milestone: "modifier/forbidden_arcanus:smithing/apply_aquatic_modifier", icon: "forbidden_arcanus:sea_prism"}
+      ]
+      rewards: [
+        {id: "7AFB000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 27}
+        {id: "7AFB000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000002800"
+      title: "Forge the Whirlwind Prism"
+      icon: "forbidden_arcanus:whirlwind_prism"
+      x: 1.226d
+      y: -34.387d
+      description: [
+        "{\"text\":\"The Hephaestus Forge\",\"color\":\"#EFD6A1\",\"bold\":true}"
+        "{\"text\":\"• At tier III with Elementarium, use White Wool, one Bat Wing, two Feathers and three Phantom Membranes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Budget 1,000 Aureal, three Souls and 2,250 Blood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This is an elective ritual for the prism collection. The installed line ships no Whirlwind application recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000001900"]
+      tasks: [
+        {id: "7AFB000000002801", type: "auram:arcane_milestone", milestone: "ritual/forbidden_arcanus:whirlwind_prism", icon: "forbidden_arcanus:whirlwind_prism"}
+      ]
+      rewards: [
+        {id: "7AFB000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 25}
+        {id: "7AFB000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000002900"
+      title: "Build the Clibano Shell"
+      icon: "forbidden_arcanus:clibano_core"
+      x: 15.528d
+      y: 1.15d
+      description: [
+        "{\"text\":\"Clibano Workshop\",\"color\":\"#FAC6A6\",\"bold\":true}"
+        "{\"text\":\"• Surround a Blast Furnace with eight Darkstone in a crafting grid to make the Core.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Assemble the shell below and use Mundabitur Dust on the outward face of the Core.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Shell layers, top down\",\"color\":\"#FAC6A6\"}"
+        "{\"text\":\"P Polished Darkstone   B Polished Bricks\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"K Core   X Interior air\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Top and bottom      Middle\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"P B P                  B B B\",\"color\":\"#FAD6BE\"}"
+        "{\"text\":\"B B B                  B X B\",\"color\":\"#FAD6BE\"}"
+        "{\"text\":\"P B P                  B K B\",\"color\":\"#FAD6BE\"}"
+        "{\"text\":\"Apply Dust to K from the front.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the center empty. A successful transformation changes the shell and creates the shared controller behind the front.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFB000000002901", type: "auram:arcane_milestone", milestone: "build/clibano", icon: "forbidden_arcanus:clibano_core"}
+      ]
+      rewards: [
+        {id: "7AFB000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 17}
+        {id: "7AFB000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 2}
+        {id: "7AFB000000002912", auto: "disabled", type: "random", table_id: 8861676691781644289L}
+      ]
+    }
+    {
+      id: "7AFB000000002A00"
+      title: "Run a Clibano Batch"
+      icon: "forbidden_arcanus:clibano_core"
+      x: 22.775d
+      y: 1.687d
+      description: [
+        "{\"text\":\"Clibano Workshop\",\"color\":\"#FAC6A6\",\"bold\":true}"
+        "{\"text\":\"• Open the formed front and load a compatible ore or raw metal recipe plus ordinary fuel.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect a real result and check the two cooking lanes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Both lanes use one fuel source and share two results. Leave space in the outputs before running a larger test.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000002900"]
+      tasks: [
+        {id: "7AFB000000002A01", type: "auram:arcane_milestone", milestone: "clibano/fire/fire", icon: "forbidden_arcanus:clibano_core"}
+        {id: "7AFB000000002A02", type: "auram:arcane_milestone", milestone: "clibano/collect", icon: "forbidden_arcanus:clibano_core"}
+      ]
+      rewards: [
+        {id: "7AFB000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 19}
+        {id: "7AFB000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+        {id: "7AFB000000002A12", auto: "disabled", type: "item", item: "minecraft:coal", count: 8}
+        {id: "7AFB000000002A13", auto: "disabled", type: "random", table_id: 8861676691781644290L}
+      ]
+    }
+    {
+      id: "7AFB000000002B00"
+      title: "Light Soul Fire in the Clibano"
+      icon: "forbidden_arcanus:soul"
+      x: 30.021d
+      y: 2.224d
+      description: [
+        "{\"text\":\"Clibano Workshop\",\"color\":\"#FAC6A6\",\"bold\":true}"
+        "{\"text\":\"• Load a Soul or Corrupt Soul in the Soul slot on the next cycle.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Complete a compatible batch before the blue flame runs out.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Soul Fire has a native 1.5× cooking speed and opens recipe residue rolls.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000002A00"]
+      tasks: [
+        {id: "7AFB000000002B01", type: "auram:arcane_milestone", milestone: "clibano/fire/soul_fire", icon: "forbidden_arcanus:soul"}
+      ]
+      rewards: [
+        {id: "7AFB000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 21}
+        {id: "7AFB000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+        {id: "7AFB000000002B12", auto: "disabled", type: "random", table_id: 8861676691781644290L}
+      ]
+    }
+    {
+      id: "7AFB000000002C00"
+      title: "Light Enchanted Fire"
+      icon: "forbidden_arcanus:enchanted_soul"
+      x: 37.337d
+      y: -2.134d
+      description: [
+        "{\"text\":\"Clibano Workshop\",\"color\":\"#FAC6A6\",\"bold\":true}"
+        "{\"text\":\"• Use an Enchanted Soul in the Soul slot and ordinary fuel in its own slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Complete a real batch under the rare Enchanted Fire.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native Enchanted Fire multiplier is 2.5×. Save another Enchanted Soul when you need ten Forge Souls.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000002B00"]
+      tasks: [
+        {id: "7AFB000000002C01", type: "auram:arcane_milestone", milestone: "clibano/fire/enchanted_fire", icon: "forbidden_arcanus:enchanted_soul"}
+      ]
+      rewards: [
+        {id: "7AFB000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 23}
+        {id: "7AFB000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000002D00"
+      title: "Compress Clibano Residue"
+      icon: "minecraft:iron_block"
+      x: 36.122d
+      y: 7.575d
+      description: [
+        "{\"text\":\"Clibano Workshop\",\"color\":\"#FAC6A6\",\"bold\":true}"
+        "{\"text\":\"• Check JEI for matching ore residue types, then process multiple compatible batches at Soul or Enchanted Fire.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Leave a result slot for the eventual compressed output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Most stock residues compress in groups of nine. Deorum is a small exception. Read your storage display and look for the native extra output.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000002B00"]
+      tasks: [
+        {id: "7AFB000000002D01", type: "auram:arcane_milestone", milestone: "clibano/residue", icon: "minecraft:iron_block"}
+      ]
+      rewards: [
+        {id: "7AFB000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 23}
+        {id: "7AFB000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000002E00"
+      title: "Commission the Arcane Workshop"
+      icon: "forbidden_arcanus:clibano_core"
+      x: 43.145d
+      y: 9.048d
+      description: [
+        "{\"text\":\"Clibano Workshop\",\"color\":\"#FAC6A6\",\"bold\":true}"
+        "{\"text\":\"• Finish a first ritual, run a connected Obelisk and compress a real residue batch.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check your Forge's Aureal bar and the stock in the Clibano result slots.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"One permanent personal Power and a workshop restock roll reward these three working stations.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000002D00"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AFB000000002E01", type: "auram:arcane_milestone", milestone: "build/forge", icon: "forbidden_arcanus:clibano_core"}
+        {id: "7AFB000000002E02", type: "auram:arcane_milestone", milestone: "obelisk/deposit", icon: "forbidden_arcanus:clibano_core"}
+        {id: "7AFB000000002E03", type: "auram:arcane_milestone", milestone: "ritual/forbidden_arcanus:ferrognetic_mixture", icon: "forbidden_arcanus:clibano_core"}
+        {id: "7AFB000000002E04", type: "auram:arcane_milestone", milestone: "clibano/residue", icon: "forbidden_arcanus:clibano_core"}
+      ]
+      rewards: [
+        {id: "7AFB000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 44}
+        {id: "7AFB000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 8}
+        {id: "7AFB000000002E12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AFB000000002E13", auto: "disabled", type: "item", item: "forbidden_arcanus:deorum_ingot", count: 6}
+        {id: "7AFB000000002E14", auto: "disabled", type: "random", table_id: 8861676691781644291L}
+      ]
+    }
+    {
+      id: "7AFB000000002F00"
+      title: "Plant Aurum"
+      icon: "forbidden_arcanus:aurum_sapling"
+      x: 8.035d
+      y: 10.286d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Collect an Aurum sapling in an eligible Overworld biome and turn some Aurum logs into planks.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set aside a sapling for a second planting.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This route provides four Fungyss starters for a separate garden. The installed release supplies its growth recipes but has no initial Fungyss world placement.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFB000000002F01", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:aurum_sapling", icon: "forbidden_arcanus:aurum_sapling"}
+        {id: "7AFB000000002F02", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:aurum_planks", icon: "forbidden_arcanus:aurum_planks"}
+      ]
+      rewards: [
+        {id: "7AFB000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 14}
+        {id: "7AFB000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 2}
+        {id: "7AFB000000002F12", auto: "disabled", type: "item", item: "forbidden_arcanus:fungyss", count: 4}
+        {id: "7AFB000000002F13", auto: "disabled", type: "random", table_id: 8861676691781644289L}
+      ]
+    }
+    {
+      id: "7AFB000000003000"
+      title: "Grow Fungyss on Stone"
+      icon: "forbidden_arcanus:fungyss"
+      x: 19.493d
+      y: 9.215d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Plant a starter on a compatible stone block with room above.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use Bone Meal to grow it and process its stems into planks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A two-by-two planting supports a larger growth route. Keep spare starters until you have collected replacements from the grown caps.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000002F00"]
+      tasks: [
+        {id: "7AFB000000003001", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:fungyss", icon: "forbidden_arcanus:fungyss"}
+        {id: "7AFB000000003002", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:fungyss_planks", icon: "forbidden_arcanus:fungyss_planks"}
+      ]
+      rewards: [
+        {id: "7AFB000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 16}
+        {id: "7AFB000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+      ]
+    }
+    {
+      id: "7AFB000000003100"
+      title: "Build Matching Fences and Gates"
+      icon: "forbidden_arcanus:aurum_fence"
+      x: 25.696d
+      y: 12.147d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Use native Aurum and Fungyss planks with wooden rods to make corresponding fences and gates.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try a small enclosure with each material.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"These are ordinary Forge recipes with the original output counts. The wood types stay distinct.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000003000"]
+      tasks: [
+        {id: "7AFB000000003101", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:aurum_fence", icon: "forbidden_arcanus:aurum_fence"}
+        {id: "7AFB000000003102", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:aurum_fence_gate", icon: "forbidden_arcanus:aurum_fence_gate"}
+        {id: "7AFB000000003103", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:fungyss_fence", icon: "forbidden_arcanus:fungyss_fence"}
+        {id: "7AFB000000003104", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:fungyss_fence_gate", icon: "forbidden_arcanus:fungyss_fence_gate"}
+      ]
+      rewards: [
+        {id: "7AFB000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+      ]
+    }
+    {
+      id: "7AFB000000003200"
+      title: "Grow and Work Edelwood"
+      icon: "forbidden_arcanus:edelwood_log"
+      x: 13.31d
+      y: 14.316d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Apply a Corrupt Soul to an Oak Sapling or a Dead Bush.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Let Growing Edelwood mature, then use the native carving interaction on an appropriate log.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use an axe on a vertical ordinary log to carve it. Let one log develop oil, then use an empty Glass Bottle when it is ready.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000002F00"]
+      tasks: [
+        {id: "7AFB000000003201", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:corrupt_soul", icon: "forbidden_arcanus:corrupt_soul"}
+        {id: "7AFB000000003202", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:edelwood_log", icon: "forbidden_arcanus:edelwood_log"}
+        {id: "7AFB000000003203", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:carved_edelwood_log", icon: "forbidden_arcanus:carved_edelwood_log"}
+      ]
+      rewards: [
+        {id: "7AFB000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 16}
+        {id: "7AFB000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+      ]
+    }
+    {
+      id: "7AFB000000003300"
+      title: "Make the Wooden Cargo Boats"
+      icon: "forbidden_arcanus:aurum_chest_boat"
+      x: 31.898d
+      y: 15.079d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Add a wooden chest to an Aurum Boat or Edelwood Boat.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the completed boat for a shore trip and compare its slots with a plain boat.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Ordinary Aurum and Edelwood hull recipes still work. The recovered Forge chest input recognizes compatible wooden chest tags.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000003100"]
+      tasks: [
+        {id: "7AFB000000003301", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:aurum_chest_boat", icon: "forbidden_arcanus:aurum_chest_boat"}
+        {id: "7AFB000000003302", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:edelwood_chest_boat", icon: "forbidden_arcanus:edelwood_chest_boat"}
+      ]
+      rewards: [
+        {id: "7AFB000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 20}
+        {id: "7AFB000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000003400"
+      title: "Make Edelwood Fences and a Ladder"
+      icon: "forbidden_arcanus:edelwood_ladder"
+      x: 22.86d
+      y: 15.133d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Use Edelwood planks and wooden rods for an enclosure.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try the Edelwood Ladder against a vertical workshop wall.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Edelwood ladders have a native faster climb route. The fence family is separate from Aurum and Fungyss.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000003200"]
+      tasks: [
+        {id: "7AFB000000003401", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:edelwood_fence", icon: "forbidden_arcanus:edelwood_fence"}
+        {id: "7AFB000000003402", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:edelwood_fence_gate", icon: "forbidden_arcanus:edelwood_fence_gate"}
+        {id: "7AFB000000003403", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:edelwood_ladder", icon: "forbidden_arcanus:edelwood_ladder"}
+      ]
+      rewards: [
+        {id: "7AFB000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+      ]
+    }
+    {
+      id: "7AFB000000003500"
+      title: "Carry More with an Edelwood Bucket"
+      icon: "forbidden_arcanus:edelwood_bucket"
+      x: 19.444d
+      y: 17.735d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Make Edelwood buckets and test water and lava in separate vessels.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read the bucket fullness display and try the stock capacity crafting method.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use a compatible bucket and the native Permafrost enchantment when preserving appropriate contents. Filled variants are proper container items.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000003200"]
+      tasks: [
+        {id: "7AFB000000003501", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:edelwood_bucket", icon: "forbidden_arcanus:edelwood_bucket"}
+        {id: "7AFB000000003502", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:edelwood_water_bucket", icon: "forbidden_arcanus:edelwood_water_bucket"}
+        {id: "7AFB000000003503", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:edelwood_lava_bucket", icon: "forbidden_arcanus:edelwood_lava_bucket"}
+      ]
+      rewards: [
+        {id: "7AFB000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+      ]
+    }
+    {
+      id: "7AFB000000003600"
+      title: "Build an Utrem Jar and Collect Oil"
+      icon: "forbidden_arcanus:utrem_jar"
+      x: 15.534d
+      y: 19.886d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Craft an Utrem Jar with colorless glass and an Edelwood plank cap.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait until an Edelwood log shows oil, then use an empty Glass Bottle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A spare Utrem Jar is the heart of a Soul Extractor. Edelwood Oil supplies separate recipes from raw sticks and planks.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000003200"]
+      tasks: [
+        {id: "7AFB000000003601", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:utrem_jar", icon: "forbidden_arcanus:utrem_jar"}
+        {id: "7AFB000000003602", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:edelwood_oil", icon: "forbidden_arcanus:edelwood_oil"}
+      ]
+      rewards: [
+        {id: "7AFB000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+        {id: "7AFB000000003612", auto: "disabled", type: "random", table_id: 8861676691781644290L}
+      ]
+    }
+    {
+      id: "7AFB000000003700"
+      title: "Make Moist Magical Farmland"
+      icon: "forbidden_arcanus:arcane_bone_meal"
+      x: 3.241d
+      y: 17.423d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Craft Arcane Bone Meal from Arcane Crystal Dust and Bone Meal.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use it on ordinary farmland and check that the changed block retains its wetness.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use other doses on appropriate plants or crops. Magical Farmland supports eligible enhanced harvests through the native loot rule.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000002F00"]
+      tasks: [
+        {id: "7AFB000000003701", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:arcane_bone_meal", icon: "forbidden_arcanus:arcane_bone_meal"}
+        {id: "7AFB000000003702", type: "auram:arcane_milestone", milestone: "cultivate/farmland", icon: "forbidden_arcanus:arcane_bone_meal"}
+      ]
+      rewards: [
+        {id: "7AFB000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 19}
+        {id: "7AFB000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+        {id: "7AFB000000003712", auto: "disabled", type: "random", table_id: 8861676691781644289L}
+      ]
+    }
+    {
+      id: "7AFB000000003800"
+      title: "Grow a Golden Orchid"
+      icon: "forbidden_arcanus:golden_orchid_seeds"
+      x: 6.638d
+      y: 22.631d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Collect a Yellow Orchid and combine it with a Deorum Ingot to make Golden Orchid Seeds.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Cultivate a planted sample and harvest it when mature.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A mature orchid drops Deorum Nuggets without Silk Touch and returns seed. Leave yourself planting stock before expanding the garden.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000003700"]
+      tasks: [
+        {id: "7AFB000000003801", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:yellow_orchid", icon: "forbidden_arcanus:yellow_orchid"}
+        {id: "7AFB000000003802", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:golden_orchid_seeds", icon: "forbidden_arcanus:golden_orchid_seeds"}
+      ]
+      rewards: [
+        {id: "7AFB000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+        {id: "7AFB000000003812", auto: "disabled", type: "random", table_id: 8861676691781644289L}
+      ]
+    }
+    {
+      id: "7AFB000000003900"
+      title: "Craft the Corrupted Pixie"
+      icon: "forbidden_arcanus:corrupted_pixie"
+      x: 11.228d
+      y: 21.532d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Combine Feathers, Arcane Crystal Dust and a Corrupt Soul using the native Pixie pattern.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Preview the restored recipe in JEI.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This route uses the currently registered Corrupt Soul and preserves the original recipe's ingredients and output count.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000003200"]
+      tasks: [
+        {id: "7AFB000000003901", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:corrupted_pixie", icon: "forbidden_arcanus:corrupted_pixie"}
+      ]
+      rewards: [
+        {id: "7AFB000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+      ]
+    }
+    {
+      id: "7AFB000000003A00"
+      title: "Feed a Black Hole with Experience"
+      icon: "forbidden_arcanus:dark_matter"
+      x: 1.879d
+      y: 23.155d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Drop Dark Matter and Corrupti Dust together over an expendable empty block to form the Black Hole.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test its attraction with a few experience orbs.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep loose stock and other affected entities clear while testing. Wait for the native XPetrified Orb output.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000003700"]
+      tasks: [
+        {id: "7AFB000000003A01", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:dark_matter", icon: "forbidden_arcanus:dark_matter"}
+        {id: "7AFB000000003A02", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:corrupti_dust", icon: "forbidden_arcanus:corrupti_dust"}
+        {id: "7AFB000000003A03", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:xpetrified_orb", icon: "forbidden_arcanus:xpetrified_orb"}
+      ]
+      rewards: [
+        {id: "7AFB000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+      ]
+    }
+    {
+      id: "7AFB000000003B00"
+      title: "Shape Arcane Darkstone Trim"
+      icon: "forbidden_arcanus:arcane_polished_darkstone_pillar"
+      x: 28.378d
+      y: 18.786d
+      description: [
+        "{\"text\":\"Gardens and Woodcraft\",\"color\":\"#B9DDAC\",\"bold\":true}"
+        "{\"text\":\"• Stonecut or craft a small matching palette of Darkstone bricks, pillars and rods.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Leave an accessible margin around the active Forge and its pedestal ring.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Decorating a workshop is an elective route. Only the valid native materials count as its functional ring and shell.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000003400"]
+      tasks: [
+        {id: "7AFB000000003B01", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:arcane_polished_darkstone_pillar", icon: "forbidden_arcanus:arcane_polished_darkstone_pillar"}
+        {id: "7AFB000000003B02", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:arcane_polished_darkstone_rod", icon: "forbidden_arcanus:arcane_polished_darkstone_rod"}
+        {id: "7AFB000000003B03", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:polished_darkstone_bricks", icon: "forbidden_arcanus:polished_darkstone_bricks"}
+      ]
+      rewards: [
+        {id: "7AFB000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 20}
+        {id: "7AFB000000003B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000003C00"
+      title: "Assemble a Kit for Arcane Expeditions"
+      icon: "forbidden_arcanus:obsidian_skull"
+      x: -7.682d
+      y: 10.444d
+      description: [
+        "{\"text\":\"Arcane Expeditions\",\"color\":\"#AECDEC\",\"bold\":true}"
+        "{\"text\":\"• Prepare the Obsidian Skull and its Shield variant using the native skull and Obsidian recipes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bring an appropriate bucket and try the Skull's protection briefly.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native protection has a timed allowance. Keep another escape option when a trip involves sustained fire.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFB000000003C01", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:obsidian_skull", icon: "forbidden_arcanus:obsidian_skull"}
+        {id: "7AFB000000003C02", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:obsidian_skull_shield", icon: "forbidden_arcanus:obsidian_skull_shield"}
+        {id: "7AFB000000003C03", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:edelwood_bucket", icon: "forbidden_arcanus:edelwood_bucket"}
+      ]
+      rewards: [
+        {id: "7AFB000000003C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 14}
+        {id: "7AFB000000003C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 2}
+      ]
+    }
+    {
+      id: "7AFB000000003D00"
+      title: "Catch and Release an Eligible Mob"
+      icon: "forbidden_arcanus:quantum_catcher"
+      x: -2.953d
+      y: 17.453d
+      description: [
+        "{\"text\":\"Arcane Expeditions\",\"color\":\"#AECDEC\",\"bold\":true}"
+        "{\"text\":\"• Prepare a Quantum Catcher with an Arcane Crystal Block and Spawner Scraps.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Capture a permitted mob and release it into a clear safe spot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the native target tooltip after capture. Protected or blacklisted targets cannot be stored.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000003C00"]
+      tasks: [
+        {id: "7AFB000000003D01", type: "auram:arcane_milestone", milestone: "quantum/capture", icon: "forbidden_arcanus:quantum_catcher"}
+        {id: "7AFB000000003D02", type: "auram:arcane_milestone", milestone: "quantum/release", icon: "forbidden_arcanus:quantum_catcher"}
+      ]
+      rewards: [
+        {id: "7AFB000000003D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 19}
+        {id: "7AFB000000003D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+        {id: "7AFB000000003D12", auto: "disabled", type: "random", table_id: 8861676691781644290L}
+      ]
+    }
+    {
+      id: "7AFB000000003E00"
+      title: "Assemble the Draco Arcanus Staff"
+      icon: "forbidden_arcanus:draco_arcanus_staff"
+      x: -11.267d
+      y: 15.318d
+      description: [
+        "{\"text\":\"Arcane Expeditions\",\"color\":\"#AECDEC\",\"bold\":true}"
+        "{\"text\":\"• Make the Staff from Obsidian Ingots, an Ender Pearl and an Ender Pearl Fragment.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep more alloy and a source of Dragon Scales for the larger gear branch.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Staff is a crafting component in this installed build. The Scepter has its own native active use.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000003C00"]
+      tasks: [
+        {id: "7AFB000000003E01", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:draco_arcanus_staff", icon: "forbidden_arcanus:draco_arcanus_staff"}
+        {id: "7AFB000000003E02", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:ender_pearl_fragment", icon: "forbidden_arcanus:ender_pearl_fragment"}
+        {id: "7AFB000000003E03", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:obsidian_ingot", icon: "forbidden_arcanus:obsidian_ingot"}
+      ]
+      rewards: [
+        {id: "7AFB000000003E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 16}
+        {id: "7AFB000000003E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+      ]
+    }
+    {
+      id: "7AFB000000003F00"
+      title: "Recover Dragon Scales"
+      icon: "forbidden_arcanus:dragon_scale"
+      x: -12.786d
+      y: 21.012d
+      description: [
+        "{\"text\":\"Arcane Expeditions\",\"color\":\"#AECDEC\",\"bold\":true}"
+        "{\"text\":\"• Recover scales from the dragon route or use the installed Dragon Head and Mystical Dagger recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Prepare Silver, Golden and Aquatic scales through their separate recipes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the matching metal and prismarine reagents alongside unmodified scales. Late Forge work uses some ordinary Dragon Scales.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000003E00"]
+      tasks: [
+        {id: "7AFB000000003F01", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:dragon_scale", icon: "forbidden_arcanus:dragon_scale"}
+        {id: "7AFB000000003F02", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:silver_dragon_scale", icon: "forbidden_arcanus:silver_dragon_scale"}
+        {id: "7AFB000000003F03", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:golden_dragon_scale", icon: "forbidden_arcanus:golden_dragon_scale"}
+        {id: "7AFB000000003F04", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:aquatic_dragon_scale", icon: "forbidden_arcanus:aquatic_dragon_scale"}
+      ]
+      rewards: [
+        {id: "7AFB000000003F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000003F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+        {id: "7AFB000000003F12", auto: "disabled", type: "random", table_id: 8861676691781644290L}
+      ]
+    }
+    {
+      id: "7AFB000000004000"
+      title: "Make Draco Arcanus Weapons and Tools"
+      icon: "forbidden_arcanus:draco_arcanus_sword"
+      x: -10.477d
+      y: 27.649d
+      description: [
+        "{\"text\":\"Arcane Expeditions\",\"color\":\"#AECDEC\",\"bold\":true}"
+        "{\"text\":\"• Craft the Sword, Pickaxe and Axe through the Staff and dragon materials.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Combine Dragon Breath with Arrows for a separate projectile supply.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Reserve enough Obsidian alloy for the armor work. Each tool has its own JEI pattern and material costs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000003F00"]
+      tasks: [
+        {id: "7AFB000000004001", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:draco_arcanus_sword", icon: "forbidden_arcanus:draco_arcanus_sword"}
+        {id: "7AFB000000004002", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:draco_arcanus_pickaxe", icon: "forbidden_arcanus:draco_arcanus_pickaxe"}
+        {id: "7AFB000000004003", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:draco_arcanus_axe", icon: "forbidden_arcanus:draco_arcanus_axe"}
+        {id: "7AFB000000004004", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:draco_arcanus_arrow", icon: "forbidden_arcanus:draco_arcanus_arrow"}
+      ]
+      rewards: [
+        {id: "7AFB000000004010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 20}
+        {id: "7AFB000000004011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000004100"
+      title: "Assemble the Draco Arcanus Armor"
+      icon: "forbidden_arcanus:draco_arcanus_chestplate"
+      x: -15.872d
+      y: 26.084d
+      description: [
+        "{\"text\":\"Arcane Expeditions\",\"color\":\"#AECDEC\",\"bold\":true}"
+        "{\"text\":\"• Combine Dragon Scales and Obsidian Ingots across all four armor pieces.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip them to inspect the installed equipment behavior and available modifiers.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Each piece is a separate craft and the native slots remain compatible with normal armor handling.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000003F00"]
+      tasks: [
+        {id: "7AFB000000004101", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:draco_arcanus_helmet", icon: "forbidden_arcanus:draco_arcanus_helmet"}
+        {id: "7AFB000000004102", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:draco_arcanus_chestplate", icon: "forbidden_arcanus:draco_arcanus_chestplate"}
+        {id: "7AFB000000004103", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:draco_arcanus_leggings", icon: "forbidden_arcanus:draco_arcanus_leggings"}
+        {id: "7AFB000000004104", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:draco_arcanus_boots", icon: "forbidden_arcanus:draco_arcanus_boots"}
+      ]
+      rewards: [
+        {id: "7AFB000000004110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 20}
+        {id: "7AFB000000004111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+    {
+      id: "7AFB000000004200"
+      title: "Make the Draco Arcanus Scepter"
+      icon: "forbidden_arcanus:draco_arcanus_scepter"
+      x: -20.473d
+      y: 17.036d
+      description: [
+        "{\"text\":\"Arcane Expeditions\",\"color\":\"#AECDEC\",\"bold\":true}"
+        "{\"text\":\"• Surround a Nether Star with Obsidian Ingots to make a Dark Nether Star.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Combine the dark star, Staff, Obsidian alloy and Diamonds into the Scepter.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Test the active item in an open area and keep ordinary tools for other purposes. The remaining Dark Nether Stars have a late ritual use.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFB000000003E00"]
+      tasks: [
+        {id: "7AFB000000004201", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:dark_nether_star", icon: "forbidden_arcanus:dark_nether_star"}
+        {id: "7AFB000000004202", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:draco_arcanus_scepter", icon: "forbidden_arcanus:draco_arcanus_scepter"}
+      ]
+      rewards: [
+        {id: "7AFB000000004210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 18}
+        {id: "7AFB000000004211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 4}
+      ]
+    }
+    {
+      id: "7AFB000000004300"
+      title: "Use an Orb of Temporary Flight"
+      icon: "forbidden_arcanus:orb_of_temporary_flight"
+      x: -17.927d
+      y: 10.936d
+      description: [
+        "{\"text\":\"Arcane Expeditions\",\"color\":\"#AECDEC\",\"bold\":true}"
+        "{\"text\":\"• Search eligible End City treasure for an Orb of Temporary Flight.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Consume it from a safe landing area and observe the native remaining-time indicator.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The stock Orb adds 6,000 ticks at default settings. Plan to land before the cumulative timer runs out.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000003C00"]
+      tasks: [
+        {id: "7AFB000000004301", type: "auram:arcane_milestone", milestone: "flight/orb", icon: "forbidden_arcanus:orb_of_temporary_flight"}
+      ]
+      rewards: [
+        {id: "7AFB000000004310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 19}
+        {id: "7AFB000000004311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 3}
+      ]
+    }
+    {
+      id: "7AFB000000004400"
+      title: "Set an Arcane Dragon Egg on Display"
+      icon: "forbidden_arcanus:arcane_dragon_egg"
+      x: -20.891d
+      y: 23.9d
+      description: [
+        "{\"text\":\"Arcane Expeditions\",\"color\":\"#AECDEC\",\"bold\":true}"
+        "{\"text\":\"• Combine the Dragon Egg and Golden Dragon Scales using the installed recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place the Arcane Dragon Egg on a secure solid stand.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The resulting egg can fall when unsupported. Preserve the original trophy before deciding to use it as a crafting ingredient.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFB000000003F00"]
+      tasks: [
+        {id: "7AFB000000004401", type: "auram:arcane_milestone", milestone: "gear/forbidden_arcanus:arcane_dragon_egg", icon: "forbidden_arcanus:arcane_dragon_egg"}
+      ]
+      rewards: [
+        {id: "7AFB000000004410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:arcane", amount: 20}
+        {id: "7AFB000000004411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:arcane", amount: 5}
+      ]
+    }
+  ]
+}
