@@ -5,13 +5,7 @@ uniform float sunElevation;
 uniform float blindness;
 uniform float darknessFactor;
 uniform float darknessLightFactor;
-#if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
-    uniform sampler2D dhDepthTex1;
-#endif
-
-#define diagonal3(m) vec3((m)[0].x, (m)[1].y, (m)[2].z)
-#define projMAD(m, v) (diagonal3(m) * (v) + (m)[3].xyz)
-#include "/lib/DistantHorizons_projections.glsl"
+#include "/lib/auram_weather_particles.glsl"
 
 #ifdef IS_LPV_ENABLED
     #include "/lib/lpv_samplers.glsl"
@@ -27,27 +21,6 @@ struct AuramRainSample {
     vec3 normal;
 };
 
-vec4 auramRainViewRay(vec2 uv) {
-    vec2 depthUV = uv * RENDER_SCALE;
-    #ifdef TAA
-        depthUV += offsets[framemod8] * texelSize * 0.5;
-    #endif
-    vec2 lastCenter = (TAA_VIEWPORT_SIZE(1.0 / texelSize) - 0.5) * texelSize;
-    depthUV = clamp(depthUV, 0.5 * texelSize, lastCenter);
-    float nearDepth = texture2DLod(depthtex0, depthUV, 0.0).r;
-    float lodDepth = 1.0;
-    #ifdef AURAM_LOD_DEPTH
-        lodDepth = sampleLodDepth(dhDepthTex, depthUV).r;
-        #if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
-            float nearOpaque = texture2DLod(depthtex1, depthUV, 0.0).r;
-            float lodOpaque = sampleLodOpaqueDepth(dhDepthTex1, depthUV);
-            vec2 depths = auramVoxyFogSurface(uv, nearDepth, nearOpaque, lodDepth, lodOpaque);
-            nearDepth = depths.x;
-            lodDepth = depths.y;
-        #endif
-    #endif
-    return volumeViewRay(uv, nearDepth, lodDepth);
-}
 
 const float auramPrecipitationColumnScale = 0.70710678;
 
@@ -130,7 +103,7 @@ float auramRainStreak(vec3 position, vec2 slope, float spacing,
     float area = inner * outer + 0.30 * edgeWidth * edgeWidth;
     float across = 3.0 * area * (body + halo);
 
-    float streak = smoothstep(-1.0, -0.58, height) * (1.0 - smoothstep(0.30, 1.0, height));
+    float streak = auramStreakEnvelope(height);
     // Only the body contributes a refracting rim.
     float refractionWeight = (body / (body + halo)) * (1.0 - contactBlur);
     normal = vec3(offset.x, dot(offset, slope), offset.y) * (refractionWeight / max(sqrt(radiusSquared), 0.025));
@@ -411,7 +384,7 @@ void auramPrecipitationLight(vec3 worldPosition, float cameraSky, out vec3 sky, 
 }
 
 vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod, vec2 rainWind) {
-    vec4 viewRay = auramRainViewRay(uv);
+    vec4 viewRay = auramWeatherViewRay(uv);
     mat3 viewToWorld = mat3(gbufferModelViewInverse);
     vec3 ray = viewToWorld * viewRay.xyz;
     vec3 origin = cameraPosition + gbufferModelViewInverse[3].xyz;
@@ -441,7 +414,7 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod, vec2 rainWind) {
         if (dot(normal.xy, normal.xy) > 0.0) {
             vec2 offset = normal.xy * texelSize * (mix(1.7, 3.8, rainDaylight) + drops.rain);
             vec2 warpedUV = clamp(uv + offset, 0.5 * texelSize, 1.0 - 0.5 * texelSize);
-            float warpedDepth = auramRainViewRay(warpedUV).w;
+            float warpedDepth = auramWeatherViewRay(warpedUV).w;
             if (warpedDepth < 0.0 || warpedDepth > drops.distance) {
                 color = mix(color, texture2DLod(colortex5, warpedUV, sceneLod).rgb, rainOpacity);
             }

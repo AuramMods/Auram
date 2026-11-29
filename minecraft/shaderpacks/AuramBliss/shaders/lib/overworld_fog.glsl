@@ -2,6 +2,9 @@ uniform float noPuddleAreas;
 
 #include "/lib/fog_noise.glsl"
 #include "/lib/vapor.glsl"
+#ifdef AURAM_ATUM_WEATHER
+    #include "/lib/auram_haboob_fog.glsl"
+#endif
 
 #ifdef ATUM_SHADER
     #include "/lib/atum_atmosphere.glsl"
@@ -120,7 +123,12 @@ vec4 GetVolumetricFog(
 		float fogRange = far;
 	#endif
 	float fogEnd = surfaceDistance >= 0.0 ? min(surfaceDistance, fogRange) : fogRange;
-	float rayEnd = fogEnd;
+	float marchEnd = fogEnd;
+    #ifdef AURAM_ATUM_WEATHER
+        float haboobEnd = auramHaboobRange(surfaceDistance);
+        marchEnd = max(fogEnd, haboobEnd);
+    #endif
+	float rayEnd = marchEnd;
 	vec3 worldDirection = mat3(gbufferModelViewInverse) * viewDirection;
 	vec3 vaporOrigin = gbufferModelViewInverse[3].xyz;
 	vec3 worldOrigin = vaporOrigin + cameraPosition;
@@ -143,7 +151,7 @@ vec4 GetVolumetricFog(
 
 	// Keep sample boundaries independent of terrain, clipping just the last step at the surface.
 	const float fogStepScale = 16.0;
-	float stepRatio = pow(1.0 + fogRange / fogStepScale, 1.0 / float(SAMPLECOUNT));
+	float stepRatio = pow(1.0 + max(fogRange, marchEnd) / fogStepScale, 1.0 / float(SAMPLECOUNT));
 	float stepBoundary = fogStepScale * (stepRatio - 1.0);
 	float stepStart = 0.0;
 	bool cloudAdded = false;
@@ -236,9 +244,17 @@ vec4 GetVolumetricFog(
 	// Reserve one segment for local smoke beyond the regular fog distance.
 	for (int i = 0; i <= SAMPLECOUNT; i++) {
 		if (stepStart >= rayEnd) break;
-		float stepEnd = i == SAMPLECOUNT ? rayEnd : (i == SAMPLECOUNT - 1 ? fogEnd : min(fogEnd, stepBoundary));
+		float stepEnd = i == SAMPLECOUNT ? rayEnd : (i == SAMPLECOUNT - 1 ? marchEnd : min(marchEnd, stepBoundary));
 		float stepLength = stepEnd - stepStart;
-		float fogStepLength = i == SAMPLECOUNT ? 0.0 : stepLength;
+		float fogStepLength = i == SAMPLECOUNT ? 0.0 : clamp(fogEnd - stepStart, 0.0, stepLength);
+        #ifdef AURAM_ATUM_WEATHER
+            float haboobStep = clamp(haboobEnd - stepStart, 0.0, stepLength);
+            float haboobDepth = 0.0;
+            if (haboobStep > 0.0) {
+                vec3 sandPosition = worldOrigin + (stepStart + haboobStep * dither.x) * worldDirection;
+                haboobDepth = auramHaboobDensity(sandPosition) * haboobStep * inACave;
+            }
+        #endif
 		float sampleDistance = stepStart + stepLength * dither.x;
 		float beforeCloud = cloud.a < 1.0 ? clamp((cloudDistance - stepStart) / stepLength, 0.0, 1.0) : 1.0;
 		bool crossesCloud = !cloudAdded && cloud.a < 1.0 && cloudDistance <= stepEnd;
@@ -307,6 +323,9 @@ vec4 GetVolumetricFog(
                            + 0.009 * fluxFog * exp2(-0.014 * max(progressW.y - SEA_LEVEL - 48.0, 0.0)) * inACave;
             #endif
 			float fogOpticalDepth = fogDensity * fogStepLength / 8.0;
+            #ifdef AURAM_ATUM_WEATHER
+                fogOpticalDepth += haboobDepth;
+            #endif
 			#ifdef DIMENSION_SMOKE
 				fogOpticalDepth += smokeDepth;
 			#elif defined MIDNIGHT_SHADER && defined MIDNIGHT_SMOKE
@@ -325,6 +344,12 @@ vec4 GetVolumetricFog(
 
 			vec3 Lightning = Iris_Lightningflash_VLfog(progressW-cameraPosition, lightningBoltPosition.xyz);
 			vec3 lighting = DirectLight + indirectLight * (lightLevelZero*0.99 + 0.01) + Lightning;
+            #ifdef AURAM_ATUM_WEATHER
+                if (haboobDepth > 0.0) {
+                    vec3 sandLight = auramHaboobLight(WsunVec.y, DirectLight, indirectLight);
+                    lighting = mix(lighting, sandLight, haboobDepth / max(fogOpticalDepth, 1e-6));
+                }
+            #endif
             #if defined AURAM_LOCAL_WEATHER && defined AURAM_FLUX_BACKEND
                 lighting = auramTintFluxLight(lighting, 0.74 * fluxFog);
             #endif

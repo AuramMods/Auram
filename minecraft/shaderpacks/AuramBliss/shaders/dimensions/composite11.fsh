@@ -111,6 +111,8 @@ float bloomWeight(){
 #ifdef AURAM_LOCAL_WEATHER
     flat varying vec2 auramVisualRainWind;
     #include "/lib/auram_rain.glsl"
+#elif defined AURAM_ATUM_WEATHER
+    #include "/lib/auram_haboob_particles.glsl"
 #endif
 
 #define linear_to_srgb(x) (pow(x, vec3(1.0/2.2)))
@@ -158,6 +160,10 @@ void main() {
             #else
                 col = auramResolveRain(col, texcoord, 0.0, auramVisualRainWind);
             #endif
+        }
+    #elif defined AURAM_ATUM_WEATHER
+        if (auramWeatherActive && !auramWeatherDry && isEyeInWater == 0) {
+            col = auramResolveSand(col, texcoord);
         }
     #endif
 

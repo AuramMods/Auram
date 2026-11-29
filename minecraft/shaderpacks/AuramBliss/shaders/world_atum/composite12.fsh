@@ -1,1 +1,6 @@
-#include "/world0/composite12.fsh"
+#version 120
+
+#define OVERWORLD_SHADER
+#define ATUM_SHADER
+
+#include "/dimensions/composite11.fsh"

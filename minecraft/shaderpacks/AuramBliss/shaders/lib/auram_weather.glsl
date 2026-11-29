@@ -3,6 +3,11 @@
 
 #if defined AURAM_WEATHER_BACKEND && defined OVERWORLD_SHADER && !defined ATUM_SHADER && !defined TWILIGHT_SHADER && !defined MIDNIGHT_SHADER && !defined AETHER_SHADER
 #define AURAM_LOCAL_WEATHER
+#elif defined AURAM_WEATHER_BACKEND && defined ATUM_SHADER
+#define AURAM_ATUM_WEATHER
+#endif
+
+#if defined AURAM_LOCAL_WEATHER || defined AURAM_ATUM_WEATHER
 uniform sampler2D auramWeather;
 uniform bool auramWeatherActive;
 uniform bool auramWeatherDry;
@@ -10,6 +15,12 @@ uniform vec3 auramWeatherGrid;
 uniform vec4 auramWeatherBounds;
 uniform vec3 auramWeatherRoof;
 uniform float auramWeatherTime;
+
+#ifdef AURAM_ATUM_WEATHER
+const ivec2 auramSandDriftPixel = ivec2(5, 37);
+const float auramSandCell = 0.625;
+const float auramSandRepeat = 64.0;
+#endif
 
 const float auramRainMistStart = 20.0;
 const float auramRainStreakEnd = 40.0;
@@ -79,7 +90,7 @@ float auramWeatherEdge(vec2 chunk) {
     return smoothstep(0.0, 2.0, min(boundary.x, boundary.y));
 }
 
-#ifdef AURAM_FLUX_BACKEND
+#if defined AURAM_FLUX_BACKEND && defined AURAM_LOCAL_WEATHER
 uniform sampler2D auramFlux;
 uniform bool auramFluxActive;
 uniform float auramFluxSunAltitude;
