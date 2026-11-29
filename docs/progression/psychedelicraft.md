@@ -113,3 +113,15 @@ Each linked table pays one manual weighted draw. Fixed quest supplies also use m
 | Take the Reserve Home (`7AFE000000002700`) | Draw a Live Reserve | `rift/reserve` | 44 / 8 / 1 | Rift Jar ×1, Epic roll | discoveries/rifts |
 
 The Journal awards 791 Drugs XP, 152 Knowledge, and 2 Power across the chapter.
+
+## Verification
+
+AuramCore 1.0.180 passed all 139 clean-build tests. The reobfuscated production JAR reached world-ready on Forge 47.4.10 with the installed Psychedelicraft 1.20.1-port.5 and also with Psychedelicraft absent. The isolated native fixture shortened server batch timers while exercising actual game interactions. It paid the installed crop, crafting, drying, furnace, trade, resolved vat and cellar recipes through the normal native interactions. The stage-zero Grape criterion and stage-two Cane criterion both passed. Native stages kept their amounts and attributes, refused a blocked distillation receiver, and credited the player who made a successful direct or vessel-menu intake. Anonymous intake remained unattributed.
+
+The dry-bench test measured 3 / 4 / 5 / 6 / 3 ordinary XP for the native, ranked and disabled takes. Native fermentation and maturation stages measured 40 / 36 / 32 / 28 / 40 ticks. A Magma-heated distillation stage measured 51 / 47 / 43 / 39 / 51 ticks. Real non-critical rift collection increased from 0.001 reserve units per full-open tick to 0.0011 / 0.0012 / 0.0013, then returned to the native rate with the perk disabled. Agave harvested its real native leaf drop and added precisely one, two or three inventory leaves per five accepted ranked shears. Early purchase attempts were rejected. Production Forge exercised all 39 quests, 28 manual rolls and two personal Power claims without seeding workshop receipts. The restart verified the saved operating player, Rifts capstone receipt, rank III and personal claim state.
+
+The muted background client opened the native Field Guide through a real Akashic Tome transformation and held use. The Journal started hidden, revealed the expected first options, and showed the full route and connected cellar capstone in read-only mode. The fieldwork icon and tooltip used the required item and pointed below. Skill rewards read Drugs and used the Distillery icon. The client loaded the 39 native Psychedelicraft Tips alongside 81 other Tips. Its existing Forge NightConfig unload exception happened after screenshots and world saves.
+
+- Journal and Field Guide evidence is under `/private/tmp/auram-drugs-qa/client180-layout/screenshots`.
+- Dedicated evidence is in `/private/tmp/auram-drugs-qa/dedicated-native-release180.log` and `/private/tmp/auram-drugs-qa/dedicated-reload-release180.log`.
+- The production JAR SHA-256 is `6d6527031455fd9334977e1ce3908fe1b1928f10e46d4fc3cc0c64d1c1d44fe8`. [AuramCore 1.0.180](https://github.com/AuramMods/AuramCore/releases/tag/1.0.180).
