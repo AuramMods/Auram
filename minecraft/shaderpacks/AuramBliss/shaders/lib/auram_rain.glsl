@@ -85,6 +85,12 @@ float auramRainStreak(vec3 position, vec2 slope, float spacing,
     float height = (phase - mix(0.45, 0.55, seed)) / (halfLength * mix(0.85, 1.0, seed));
     if (coverage <= 0.0 || abs(height) >= 1.0) return 0.0;
 
+    // Fade a stable half of the streaks as each layer reaches peak rain.
+    if (intensity > 0.55 && auramRainHash(cell + vec2(42.17, 97.63)) < 0.5) {
+        coverage *= 1.0 - smoothstep(0.55, 0.95, intensity);
+        if (coverage <= 0.0) return 0.0;
+    }
+
     vec2 center = 0.24 + 0.52 * vec2(auramRainHash(cell + 13.7), auramRainHash(cell - 28.3));
     // Measure the profile in the original units so sparser columns still contain the same size drops.
     vec2 offset = (fract(grid) - center) * 2.0;
