@@ -14,6 +14,7 @@ gameplay. Start each chapter's research in [the progression template](progressio
 | Pack content | Chapter | Adapt skill line |
 | --- | --- | --- |
 | Thaumcraft gameplay in Thaumaturge | Thaumcraft | Thaumaturge (`auram:thaumaturge`) |
+| Astral Sorcery | Astral Sorcery | Astrosorcerer (`auram:astrosorcerer`) |
 | Botania | Botania | Elven (`auram:elven`) |
 | Blood Magic | Blood Magic | Demonic (`auram:demonic`) |
 | Ars Magica Legacy | Ars Magica | Decide with the chapter |
@@ -31,16 +32,16 @@ same milestone.
 
 ## Welcome and discovery
 
-Ship the first edition with a visible, ungated welcome that anyone can start.
-Keep its incoming dependencies empty and its chapter group visible. Introduce
+Give each chapter a welcome with no incoming dependencies. By default,
+reveal it when the player first encounters the mod through normal play. Introduce
 the mod, offer a natural first objective, and let players who have already
 started it receive credit without opening the Journal. Assign the personal
 skill line before its first skill reward can be claimed. Check a late-joining
 teammate too, since FTB team completion and Adapt assignment have different
 owners.
 
-Document possible discovery gates in the mod's progression record for later
-selection. When a gate is chosen, use the following discovery design.
+Record the chosen gate and any returning-player evidence in the mod's
+progression record. Use the following discovery design.
 
 1. Pick a natural first action in the actual pack version. Opening a mod's
    specific guidebook, completing its first research, interacting with its first
