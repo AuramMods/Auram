@@ -134,6 +134,12 @@ assigns Astrosorcerer. The XP amounts above are raw Adapt gameplay XP.
 The Journal supplies the primary Adapt Knowledge and a separate smaller
 XP bonus.
 
+AuramCore 1.0.114 was verified on headless Forge with Astral Sorcery
+2.0.11. The fixture selected the Astral Tome from the Book of Holding,
+mined Aquamarine Shale, discovered a constellation, and completed two
+native Starlight Infuser crafts. The server loaded all 47 quests and
+processed manual XP and Knowledge claims on a representative quest.
+
 ## Implemented adaptations
 
 IDs begin with `auram:astrosorcerer/`. Each has a custom 16×16 sprite

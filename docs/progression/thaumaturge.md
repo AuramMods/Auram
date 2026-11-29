@@ -204,6 +204,14 @@ survival players. An unsuccessful craft or scan that yields no aspect
 points pays zero. Journal milestones pay a smaller separate XP bonus and
 provide the line's primary supply of Adapt Knowledge.
 
+AuramCore 1.0.114 was verified on headless Forge with the installed
+Thaumaturge and Adapt jars. The fixture exercised native crystal mining,
+a 27-point scan and repeat scan, Crucible crafting, a hostile mob defeat,
+and the Arcane Workbench's preview and committed craft. It also exercised
+the successful and denied infusion payouts through the native completion
+event. The server loaded all 52 quests and processed manual XP and
+Knowledge claims on a representative quest.
+
 ## FTB Quests research and aspect fields
 
 Add the **Thaumcraft Milestone** task in the editor, or use the following

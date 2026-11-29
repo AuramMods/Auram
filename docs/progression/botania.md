@@ -143,6 +143,12 @@ These are raw Adapt gameplay amounts. Unattended work without native
 player attribution has no payout. The Journal supplies the primary Adapt
 Knowledge and a smaller personal XP bonus.
 
+AuramCore 1.0.114 was verified on headless Forge with Botania 450.
+The fixture completed a native Apothecary recipe and a native Air Rune,
+and checked failed and unassigned Apothecary actions. The server loaded
+all 46 quests and processed manual XP and Knowledge claims on a
+representative quest.
+
 
 ## Journal milestones and payouts
 
