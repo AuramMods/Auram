@@ -245,8 +245,12 @@ The native milestones follow the player and the Journal shares completion with t
 
 The Forge 47.4.10 production build passed all 101 unit tests. AuramCore
 1.0.110 was tested with the installed Botania, Adapt, FTB Quests and
-Akashic Tome jars. The published and installed AuramCore jars match the
-tested build. [AuramCore release](https://github.com/AuramMods/AuramCore/releases/tag/1.0.110)
+Akashic Tome jars. Its published and deployed jars matched the tested build.
+The subsequent 1.0.111 pack jar contains the same Elven and Botania gameplay
+classes and sprites. It passed a fresh dedicated-server check for plant
+discovery, native Apothecary completion and personal party claims.
+[Botania release](https://github.com/AuramMods/AuramCore/releases/tag/1.0.110)
+[Installed release](https://github.com/AuramMods/AuramCore/releases/tag/1.0.111)
 
 - **Discovery.** On a fresh profile the welcome stayed hidden with the
   closed Book of Holding, vanilla plants and the starting Healing Flask.
