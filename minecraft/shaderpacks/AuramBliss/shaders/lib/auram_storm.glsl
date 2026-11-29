@@ -55,7 +55,7 @@ vec3 auramStormFlash(vec3 position, float base, float top, float density, float 
     return light * interior;
 }
 
-float auramRainCurtainDensity(vec3 position, vec4 weather, float cloudBase) {
+float auramRainCurtainDensity(vec3 position, vec4 weather, float cloudBase, float snowFraction) {
     float haze = smoothstep(0.22, 0.74, weather.w);
     float density = 0.00020 * haze * haze;
     float downpour = smoothstep(0.68, 1.0, weather.w);
@@ -68,7 +68,9 @@ float auramRainCurtainDensity(vec3 position, vec4 weather, float cloudBase) {
     float bend = sin(bands.y * 0.017 + drop * 0.012 + auramWeatherTime * 0.055);
     bands += vec2(11.0 * bend, drop * 0.23) + auramWeatherTime * vec2(1.05, 0.72);
     float noise = texture2DLod(noisetex, bands / vec2(11264.0, 38912.0), 0.0).b;
-    float shaft = mix(0.16, 1.0, smoothstep(0.28, 0.72, noise));
+    // Powder drifts in softer bands than sheets of falling rain.
+    float shaft = mix(mix(0.16, 0.34, snowFraction), 1.0,
+                      smoothstep(mix(0.28, 0.18, snowFraction), mix(0.72, 0.82, snowFraction), noise));
     return density + 0.036 * downpour * downpour * downpour * shaft;
 }
 
@@ -99,6 +101,7 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
     float behind = 0.0;
     float frontMoment = 0.0;
     float rearMoment = 0.0;
+    vec2 snowDepth = vec2(0.0);
     float split = cloud.a < 0.9999 ? cloudDistance : end;
     for (int i = 0; i < samples; ++i) {
         // Fixed distance intervals keep terrain and the weather window from shifting every sample along the ray.
@@ -120,13 +123,15 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
             // Attenuate optical depth after measuring precipitation so the dense-rain threshold doesn't sharpen the feather.
             float visibility = coverage * coverage * nearFade * nearFade * farFade * heightFade;
             if (visibility > 0.0) {
-                vec4 weather = auramSampleWeatherCells(position.xz / 16.0, true).field;
-                float density = auramRainCurtainDensity(position, weather, cloudBase) * visibility;
+                AuramWeatherSample weather = auramSampleWeatherCells(position.xz / 16.0, true);
+                float snowFraction = clamp(weather.detail.y / max(weather.field.w, 1e-5), 0.0, 1.0);
+                float density = auramRainCurtainDensity(position, weather.field, cloudBase, snowFraction) * visibility;
                 float midpoint = clamp(split, firstSample, lastSample);
                 float frontDepth = density * (midpoint - firstSample);
                 float rearDepth = density * (lastSample - midpoint);
                 inFront += frontDepth;
                 behind += rearDepth;
+                snowDepth += vec2(frontDepth, rearDepth) * snowFraction;
                 frontMoment += frontDepth * (firstSample + midpoint) * 0.5;
                 rearMoment += rearDepth * (midpoint + lastSample) * 0.5;
             }
@@ -149,7 +154,11 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
     float visibleCloud = frontTransmission * (1.0 - cloud.a);
     float combinedOpacity = frontOpacity + rearOpacity + visibleCloud;
     vec3 rainLight = ambientLight * vec3(0.38, 0.45, 0.55);
-    cloud.rgb = cloud.rgb * frontTransmission + rainLight * (frontOpacity + rearOpacity);
+    vec3 snowLight = auramSnowScatter(ambientLight) * 0.59;
+    vec2 snowShare = snowDepth / max(vec2(inFront, behind), vec2(1e-5));
+    float snowOpacity = dot(vec2(frontOpacity, rearOpacity), snowShare);
+    cloud.rgb = cloud.rgb * frontTransmission + rainLight * (frontOpacity + rearOpacity - snowOpacity)
+              + snowLight * snowOpacity;
     cloud.a *= frontTransmission * rearTransmission;
     cloudDistance = (visibleCloud * cloudDistance
                    + frontOpacity * (frontMoment / max(inFront, 1e-5))

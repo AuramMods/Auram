@@ -100,6 +100,11 @@ vec3 auramWeatherWaving(vec3 base, vec3 position, float time) {
     return base * (1.0 + strength * 0.9) + vec3(wind.x, 0.0, wind.y) * (0.22 * gust);
 }
 
+vec3 auramSnowScatter(vec3 light) {
+    float luminance = dot(light, vec3(0.2126, 0.7152, 0.0722));
+    return mix(light, vec3(luminance), 0.86);
+}
+
 float auramRainHash(vec2 cell) {
     vec3 p = fract(vec3(cell.x, cell.y, cell.x) * 0.1031);
     p += dot(p, p.yzx + 33.33);
