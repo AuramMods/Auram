@@ -111,27 +111,30 @@ float auramSnowCrystal(vec3 offset, float pixelRatio, float seed) {
     float arm = min(abs(shape.y), min(abs(dot(shape, vec2(0.8660254, 0.5))),
                                      abs(dot(shape, vec2(0.8660254, -0.5)))));
     float crystal = 1.0 - smoothstep(0.04, 0.30 + pixelRatio * 0.6, arm);
-    return mix(1.0, 0.60 + 0.40 * crystal, detail);
+    return mix(1.0, 0.90 + 0.10 * crystal, detail);
 }
 
 float auramSnowFlake(vec3 position, vec2 wind, float spacing, float pixelWidth,
-                     float nearBlur, float intensity, vec2 layerOffset) {
+                     float nearBlur, vec2 layerOffset, out float onset) {
+    onset = 0.0;
     vec2 grid = position.xz / spacing + layerOffset;
     vec2 column = floor(grid);
     float columnSeed = auramRainHash(column + vec2(17.4, 43.1));
+    // Keep one eighth of the columns on each independent depth plane.
+    if (columnSeed >= 0.125) return 0.0;
+    columnSeed *= 8.0;
     const float period = 0.26;
     // Keep the fall speed fixed for each column so individual flakes retain their identity.
     float speed = mix(1.2, 2.6, columnSeed);
     float falling = (position.y + auramWeatherTime * speed) / period + columnSeed;
     float height = (fract(falling) - 0.5) * period;
     float feather = min(spacing * 0.052, pixelWidth * 0.58) + spacing * 0.031 * nearBlur;
-    if (abs(height) > spacing * 0.104 + feather) return 0.0;
+    float blur = min(4.0 * feather, spacing * 0.15);
+    if (abs(height) > length(vec2(spacing * 0.104, blur))) return 0.0;
 
     vec2 cell = column + floor(falling) * vec2(0.421875, 0.796875);
     float seed = auramRainHash(cell + vec2(23.0, 61.0));
-    float onset = seed * 0.76 + 0.025;
-    float coverage = smoothstep(onset, onset + 0.17, intensity);
-    if (coverage <= 0.0) return 0.0;
+    onset = seed * 0.76 + 0.025;
 
     float clock = auramWeatherTime * mix(1.25, 3.10, seed);
     vec2 flutter = sin(vec2(clock, clock * 0.73) + 6.283185 * vec2(seed, columnSeed));
@@ -139,7 +142,9 @@ float auramSnowFlake(vec3 position, vec2 wind, float spacing, float pixelWidth,
     // The wind can move each flake within its cell without changing any particle IDs.
     center += wind * (0.09 + 0.096 * clamp(-height / spacing, -1.0, 1.0));
     float core = spacing * mix(0.052, 0.104, seed);
-    float radius = core + feather;
+    // Spread the flake's brightness over the wider footprint.
+    float radius = length(vec2(core, blur));
+    float coreWeight = core * core / (radius * radius);
     vec2 offset = (fract(grid) - center) * spacing;
     vec3 local = vec3(offset.x, height, offset.y) / radius;
     float distanceSquared = dot(local, local);
@@ -148,13 +153,14 @@ float auramSnowFlake(vec3 position, vec2 wind, float spacing, float pixelWidth,
     float pixelRatio = pixelWidth / core;
     float falloff = 1.0 - distanceSquared;
     float profile = falloff * falloff * mix(1.0, falloff, nearBlur);
-    return profile * auramSnowCrystal(local, pixelRatio, seed) * coverage
+    return profile * auramSnowCrystal(local, pixelRatio, seed) * coreWeight
          * min(1.0, 1.35 / max(pixelRatio, 0.001));
 }
 
 void auramTracePrecipitationPlane(inout AuramRainSample sampleHit, vec3 position, vec2 windSlope,
                                   float along, float bandRadius, float pixelWidth, float visibility,
-                                  vec2 planeSeed, bool snow, inout bool otherPhase) {
+                                  vec2 planeSeed, bool snow, float snowAlpha, float snowOnset,
+                                  inout bool otherPhase) {
     AuramWeatherSample weather = auramSampleWeather(position.xz, true);
     vec2 precipitation = vec2(max(0.0, weather.field.w - weather.detail.y), weather.detail.y);
     #if defined VOLUMETRIC_CLOUDS && defined CloudLayer0
@@ -168,11 +174,7 @@ void auramTracePrecipitationPlane(inout AuramRainSample sampleHit, vec3 position
     float alpha;
     vec3 normal = vec3(0.0);
     if (snow) {
-        float spacing = max(0.55, bandRadius * 0.015) * (auramPrecipitationColumnScale * 0.43);
-        float nearBlur = 1.0 - smoothstep(3.0, 11.0, along);
-        alpha = auramSnowFlake(position, windSlope, spacing, along * pixelWidth, nearBlur,
-                               intensity, planeSeed + vec2(91.7, 15.3));
-        alpha *= smoothstep(2.75, 5.5, along);
+        alpha = snowAlpha * smoothstep(snowOnset, snowOnset + 0.17, intensity);
     } else {
         float spacing = max(0.36, bandRadius * 0.015) * auramPrecipitationColumnScale;
         float pixelRadius = along * pixelWidth / spacing;
@@ -196,7 +198,7 @@ void auramTracePrecipitationPlane(inout AuramRainSample sampleHit, vec3 position
             alpha += added;
         }
     }
-    if (alpha < 0.002 || auramRainRoof(position)) return;
+    if (alpha < (snow ? 0.0005 : 0.002) || auramRainRoof(position)) return;
 
     float farFade = smoothstep(10.0, 66.0, along);
     sampleHit.distance = sampleHit.distance == 0.0 ? along : min(sampleHit.distance, along);
@@ -230,6 +232,7 @@ bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 
     const vec3 nearEnd = vec3(1.75, 8.0, 27.0);
     const vec3 farStart = vec3(5.5, 22.0, 58.0);
     const vec3 farEnd = vec3(8.0, 27.0, 82.0);
+    int subdivisions = snow ? 4 : 1;
     for (int axis = 0; axis < 2; ++axis) {
         float axisWeight = axisWeights[axis];
         float rate = acrossRay[axis];
@@ -237,12 +240,12 @@ bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 
         float direction = sign(rate);
         for (int tier = 0; tier < 3; ++tier) {
             if (depthLimit <= nearStart[tier]) break;
-            float stepSize = planeSpacing[tier];
+            float stepSize = planeSpacing[tier] / float(subdivisions);
             float first = (columnOrigin[axis] + rate * nearStart[tier]) / stepSize - 0.5;
             // Fixed plane IDs keep the same rain visible when the viewpoint moves.
             float plane = direction > 0.0 ? ceil(first) : floor(first);
             float limit = min(depthLimit, farEnd[tier]);
-            for (int i = 0; i < 4; ++i, plane += direction) {
+            for (int i = 0; i < 4 * subdivisions; ++i, plane += direction) {
                 float along = ((plane + 0.5) * stepSize - columnOrigin[axis]) / rate;
                 if (along >= limit) break;
                 float visibility = axisWeight * smoothstep(nearStart[tier], nearEnd[tier], along)
@@ -252,8 +255,19 @@ bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 
                 if (visibility <= 0.0) continue;
                 vec2 planeSeed = vec2(17.31, 23.47) * vec2(float(axis) + plane * 0.37, float(tier) - plane * 0.61);
                 vec3 position = origin + ray * along;
+                float snowAlpha = 0.0;
+                float snowOnset = 0.0;
+                if (snow) {
+                    float spacing = max(0.55, detailRadius[tier] * 0.015) * (auramPrecipitationColumnScale * 0.43);
+                    float nearBlur = 1.0 - smoothstep(3.0, 11.0, along);
+                    snowAlpha = auramSnowFlake(position, windSlope, spacing, along * pixelWidth, nearBlur,
+                                               planeSeed + vec2(91.7, 15.3), snowOnset);
+                    snowAlpha *= smoothstep(2.75, 5.5, along);
+                    // Check for adjacent rain at the original cadence. Empty subdivisions need no atlas lookup.
+                    if (snowAlpha < 0.0005 && i % subdivisions != 0) continue;
+                }
                 auramTracePrecipitationPlane(sampleHit, position, windSlope, along, detailRadius[tier],
-                                              pixelWidth, visibility, planeSeed, snow, otherPhase);
+                                              pixelWidth, visibility, planeSeed, snow, snowAlpha, snowOnset, otherPhase);
             }
         }
     }
