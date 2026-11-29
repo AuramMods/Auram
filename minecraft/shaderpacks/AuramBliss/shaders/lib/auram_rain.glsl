@@ -51,6 +51,10 @@ vec4 auramRainViewRay(vec2 uv) {
 
 const float auramPrecipitationColumnScale = 0.70710678;
 
+float auramPrecipitationDaylight() {
+    return smoothstep(-0.05, 0.27, sunElevation);
+}
+
 vec2 auramRainColumn(vec3 position, vec2 slope) {
     return position.xz + slope * (position.y - 128.0);
 }
@@ -110,7 +114,7 @@ float auramRainStreak(vec3 position, vec2 slope, float spacing,
     if (clearance <= 0.0) return 0.0;
     // Use visible depth for the actual surface and the height map for ground under shallow views.
     float contactBlur = 1.0 - smoothstep(0.0, 1.0, clearance);
-    blurRadius *= mix(1.0, 1.8, contactBlur);
+    blurRadius *= mix(1.0 + 0.08 * auramPrecipitationDaylight(), 1.8, contactBlur);
     // Both halo limits fit inside the doubled column.
     float haloRadius = min(blurRadius * 1.65, mix(0.23, maxHalo, contactBlur));
     float haloRadiusSquared = haloRadius * haloRadius;
@@ -417,6 +421,29 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
     float darkDistance = drops.distance * (darknessFactor * 0.07);
     visibility *= mix(1.0, max(0.0, 1.0 - darknessLightFactor * 2.0)
                            * clamp(1.0 - darkDistance * darkDistance, 0.0, 1.0), darknessFactor);
+    const float atmosphericBlend = 0.20;
+    float daylight = auramPrecipitationDaylight();
+    float rainDaylight = smoothstep(-0.14, 0.10, sunElevation);
+    float rainOpacity = drops.rain * visibility * mix(0.60, 1.0, mix(daylight, rainDaylight, atmosphericBlend))
+                       * (1.0 - 0.10 * daylight);
+    float highlight = 1.4;
+    if (rainOpacity > 0.0 && drops.rain > 0.005) {
+        vec3 normal = transpose(viewToWorld) * (drops.normal / drops.rain);
+        // The streak profile bends the scene behind it like a drop of water on the lens.
+        highlight = mix(0.90, 1.90, smoothstep(-0.65, 0.65, dot(normal.xy, vec2(-0.6, 0.8))));
+        if (dot(normal.xy, normal.xy) > 0.0) {
+            vec2 offset = normal.xy * texelSize * (mix(1.7, 5.0, rainDaylight) + drops.rain);
+            vec2 warpedUV = clamp(uv + offset, 0.5 * texelSize, 1.0 - 0.5 * texelSize);
+            float warpedDepth = auramRainViewRay(warpedUV).w;
+            if (warpedDepth < 0.0 || warpedDepth > drops.distance) {
+                color = mix(color, texture2DLod(colortex5, warpedUV, sceneLod).rgb, rainOpacity);
+            }
+        }
+    }
+
+    float rainLightingOpacity = rainOpacity * (1.0 - rainDaylight);
+    if (rainLightingOpacity <= 0.0 && drops.snow <= 0.0) return color;
+
     float cameraSky = clamp(float(eyeBrightnessSmooth.y) / 240.0, 0.0, 1.0);
     vec3 sky;
     vec3 blockLight;
@@ -429,35 +456,15 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
         // The direct-light LUT follows the sun or moon, including the current moon phase.
         celestialLight = max(texelFetch2D(colortex4, ivec2(6, 37), 0).rgb, vec3(0.0));
     }
-    vec3 refracted = color;
-    float highlight = 1.4;
-    if (drops.rain > 0.005) {
-        vec3 normal = transpose(viewToWorld) * (drops.normal / drops.rain);
-        // Vary the rim highlight across the refracting drop.
-        highlight = mix(0.90, 1.90, smoothstep(-0.65, 0.65, dot(normal.xy, vec2(-0.6, 0.8))));
-        if (dot(normal.xy, normal.xy) > 0.0) {
-            vec2 offset = normal.xy * texelSize * (1.7 + 1.0 * drops.rain);
-            vec2 warpedUV = clamp(uv + offset, 0.5 * texelSize, 1.0 - 0.5 * texelSize);
-            float warpedDepth = auramRainViewRay(warpedUV).w;
-            if (warpedDepth < 0.0 || warpedDepth > drops.distance) {
-                refracted = texture2DLod(colortex5, warpedUV, sceneLod).rgb;
-            }
-        }
+    if (rainLightingOpacity > 0.0) {
+        float openSkyExtinction = 0.14 * (1.0 - rainDaylight) * (1.0 - 0.65 * openSky);
+        float extinction = mix(mix(0.14, 0.42, daylight), openSkyExtinction, atmosphericBlend);
+        color *= 1.0 - extinction * rainLightingOpacity;
+        vec3 rainSky = sky * mix(0.25, 0.55, rainDaylight);
+        if (sunElevation < 0.0) rainSky += celestialLight * (0.16 * (1.0 - rainDaylight));
+        rainSky = mix(sky * (skyExposure * 0.25), rainSky * openSky, atmosphericBlend);
+        color += (blockLight + rainSky) * (0.80 * highlight * mix(1.0, 1.30, daylight)) * rainLightingOpacity;
     }
-
-    const float atmosphericBlend = 0.20;
-    float daylight = smoothstep(-0.05, 0.27, sunElevation);
-    float rainDaylight = smoothstep(-0.14, 0.10, sunElevation);
-    float rainOpacity = drops.rain * visibility * mix(0.60, 1.0, mix(daylight, rainDaylight, atmosphericBlend));
-    color = mix(color, refracted, rainOpacity);
-    float openSkyExtinction = 0.14 * (1.0 - rainDaylight) * (1.0 - 0.65 * openSky);
-    float extinction = mix(mix(0.14, 0.42, daylight), openSkyExtinction, atmosphericBlend);
-    color *= 1.0 - extinction * rainOpacity;
-    // Keep a hint of atmospheric tint across the original translucent streaks.
-    vec3 rainSky = sky * mix(0.25, 0.55, rainDaylight);
-    if (sunElevation < 0.0) rainSky += celestialLight * (0.16 * (1.0 - rainDaylight));
-    rainSky = mix(sky * (skyExposure * 0.25), rainSky * openSky, atmosphericBlend);
-    color += (blockLight + rainSky) * (0.80 * highlight * mix(1.0, 1.30, daylight)) * rainOpacity;
     if (drops.snow > 0.0) {
         vec3 skyScatter = sky * mix(0.30, 0.95, daylight) + celestialLight * mix(0.70, 0.055, daylight);
         vec3 snowLight = auramSnowScatter(skyScatter) * openSky + 1.8 * blockLight;
