@@ -258,6 +258,13 @@ after discovery and confirmed the saved receipt prevented a second grant
 after restart. Tests used Thaumaturge 1.1.16, Adapt 3.0.0 and FTB Quests
 2001.4.17.
 
+A second Journal playtest with the release jars verified the first
+crystal reveal, the immediate quest frontier, and the exact tooltip
+and icon for each side of Raise the Matrix. The task uses Thaumaturge
+research art and says to read below. The reward displays
+`+60 Skill XP (Thaumaturge)` with the line’s Thaumonomicon icon.
+[Raise the Matrix detail](thaumaturge/quest-detail.jpg)
+
 ## Journal milestones and payouts
 
 | Journal quest (ID) | Map position | Evidence | Journal predecessors | XP / Knowledge / Power | Items and table |
