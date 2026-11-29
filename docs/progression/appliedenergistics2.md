@@ -47,7 +47,7 @@ These are extensions of the ME network in this pack. GuideME is the native reade
 | Schematic Energistics | Forge 1.3.2 `xLcDGGsw`. The Cannon Interface block or part exposes ME inventories to Create's Schematicannon, and the Cannon Interface Terminal controls the attached supplies. It ships two GuideME pages. The installed craft uses a native AE2 Interface, brass casings, cogwheels and andesite alloy. [Release](https://modrinth.com/mod/schematic-energistics/version/xLcDGGsw). |
 | AE2 Crafting Tree | Forge 1.1.1. Use its optional tree view while inspecting a real crafting plan and its missing inputs. No standalone materials or reward table are needed for this UI. [Release listing](https://www.curseforge.com/minecraft/mc-mods/ae2-crafting-tree/files/all). |
 
-The natural base routes go from meteorite and Charger work into Flux, processors and a starter powered network. Useful forks are renewable Certus, cells and partitions, buses and routing, autocrafting, wireless, and tools. Spatial IO and quantum expansion use higher energy and materials, and the other content mods add independent specialized ways to use a working network.
+The natural base routes go from meteorite and Charger work into Fluix, processors and a starter powered network. Useful forks are renewable Certus, cells and partitions, buses and routing, autocrafting, wireless, and tools. Spatial IO and quantum expansion use higher energy and materials, and the other content mods add independent specialized ways to use a working network.
 
 ## Networking design
 
@@ -70,9 +70,124 @@ Use exact in-game tools on the chapter cards, short next steps, visible confirma
 | Inscriber Efficiency | Finish a recipe on an owned Inscriber | Reduce the simulated and paid AE per active processing step by 10%, 20% or 30%. Preserve duration, press rules, slot capacity and final press animation. |
 | Bus Scheduling | Commit a transfer on an owned ME Import or Export Bus | Add one, two or three operations to the selected stock and Acceleration Card budget. Preserve energy, filters, insertion limits and redstone. |
 | Cell Migration | Move stock through an owned ME IO Port | Increase the native work budget after stock speed cards by 15%, 30% or 50%. Keep native direction, fullness, transfer units and actual destination capacity. |
-| Assembler Tuning | An owned Molecular Assembler produces a real crafting result | Increase its native powered work-rate request by 15%, 30% or 50%. The original paid power calculation and upgrade tax determine progress, including when supply is low. |
+| Assembler Tuning | An owned Molecular Assembler produces a real crafting result | Increase its native powered work-rate request by 20%, 35% or 50%. The original paid power calculation and upgrade tax determine progress, including when supply is low. |
 | Signal Reach | Open a native bound wireless terminal successfully | Increase the available receiver radius by 20%, 35% or 50%, including the stock booster range. Keep the linked grid, active point, same-dimension and native power requirements. |
 
 Tuning uses owned, online operators whose perk is active. An old AE2 node still exposes its native owner when it has one. A true terminal user gets their own benefit and receipt. Use committed output for Charger, Inscriber, ME Storage item/fluid transfers and ME bus and IO Port work. Use the native player-linked crafting job completion, actual Assembler production, successful wireless opening, and paid spatial transition. Set a bounded repeat credit per activity. Item possession is appropriate for crafted hardware, optional add-ons and demonstrations for which no durable action is recorded. Pick up non-leading hints for incidental device ownership after the chapter starts.
 
 Verify fresh and historical discovery, a real powered grid, actual processor outputs, directions and capacity, processing and crafting, successful and denied wireless access, real spatial output, every rank and disabled state, all three manual reward tiers, FTB party and persistence. Test the base pack installation with optional parts removed and the installed integration stack where practical. Use the muted background client to inspect the expanded chapter, working zoom, text and icons, terminal UI and native guide.
+
+## Gameplay credit and rewards
+
+| Completed work | First-time skill XP | Repeat skill XP and cap per five-minute window |
+| --- | --- | --- |
+| Discover Networking and hold the Guide | 10 on discovery, 6 for holding the Guide | — |
+| Craft AE2 or supported add-on equipment | 9 per kind of starter, 5 per kind after discovery | 1 per craft, 20 XP |
+| Convert equipment or materials in a Charger | 10 for operating the first Charger, 7 per converted item kind | 1 per known kind, 20 XP |
+| Charge a powered item in a Charger | 8 for the first device charge | 1 per further positive charge, 14 XP |
+| Use an Inscriber | 11 for the first finished job, 7 per output kind | 1 per known kind, 20 XP |
+| Insert or extract through native powered storage | 9 per medium and direction | 1 per known movement, 20 XP |
+| Move items using an owned bus | 12 for operating the first bus, 8 per direction | 1 per known direction, 22 XP |
+| Migrate stock through an IO Port | 13 for the first move | 1 per later transfer, 22 XP |
+| Finish a CPU job or run an owned Assembler | 16 for the first CPU job, 13 for the first assembled output | 2 per later CPU job, 26 XP. 1 per later Assembler output, 20 XP. |
+| Dispatch a real external processing pattern | 14 for the first native provider handoff | 1 per later dispatch, 20 XP |
+| Open a bound wireless terminal | 13 for the first successful session | — |
+| Move a measured region through a Spatial IO Port | 20 for the first successful transition | 2 per later transition, 12 XP |
+
+A result is credited to the acting player or to the online, same-level owner of the machine that performed the work. Core uses AE2's native ownership and leaves ordinary machine operation available without a perk. The Inscriber keeps its original output-capacity checks, the Assembler still pays for powered progress, and simulated storage transfers leave the ledger untouched.
+
+Each weighted table pays one stack. Bench Materials offers Certus, Silicon, Sky Stone, Quartz Glass, Fluix or Quartz Fiber. ME Service Spares advances to mid-tier processors, formation and annihilation cores, cable and patterns. Commissioning Stock offers engineering processors, dense energy and cable, 1k Crafting Storage, patterns or Fluix Pearls. There are 10 Common, 10 Rare and 2 Epic manual rolls. Network Service Bench and Spatial Logistics award one Power each. The Guide icon identifies the separately claimable Networking XP and Knowledge rewards. The chapter also adds 22 in-game Tips.
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Open the Applied Energistics Field Guide (`7AFA000000000100`) | — | `discovery` | 10 / 1 / 0 | — | ae2:charger/guide |
+| Power a Charger (`7AFA000000000200`) | Open the Applied Energistics Field Guide | `ae2:charger`, `ae2:crank` | 14 / 2 / 0 | Common roll | Charger and Crank guide |
+| Follow the Meteorite Compass (`7AFA000000000300`) | Power a Charger | `charge/ae2:meteorite_compass` | 19 / 3 / 0 | — | ae2:charger/meteorite_compass and Meteorites |
+| Recover the Four Inscriber Presses (`7AFA000000000400`) | Follow the Meteorite Compass | `ae2:silicon_press`, `ae2:logic_processor_press`, `ae2:calculation_processor_press`, `ae2:engineering_processor_press` | 18 / 4 / 0 | — | Mysterious Cube loot and Inscriber Presses |
+| Charge Certus Quartz (`7AFA000000000500`) | Power a Charger | `charge/ae2:charged_certus_quartz_crystal` | 19 / 3 / 0 | Certus Quartz Crystal ×4, Common roll | ae2:charger/charged_certus_quartz_crystal |
+| Mix Fluix in Water (`7AFA000000000600`) | Charge Certus Quartz | `ae2:fluix_crystal` | 18 / 4 / 0 | — | ae2:transform/fluix_crystals |
+| Repair the Budding Quartz (`7AFA000000000700`) | Charge Certus Quartz | `ae2:chipped_budding_quartz`, `ae2:flawed_budding_quartz` | 18 / 4 / 0 | — | Certus Growth and natural block loot |
+| Accelerate Certus Growth (`7AFA000000000800`) | Repair the Budding Quartz | `ae2:growth_accelerator`, `ae2:quartz_cluster` | 20 / 5 / 0 | — | Growth Accelerator and Certus Growth |
+| Print Circuits and Silicon (`7AFA000000000900`) | Recover the Four Inscriber Presses | `press/ae2:printed_silicon`, `press/ae2:printed_logic_processor`, `press/ae2:printed_calculation_processor`, `press/ae2:printed_engineering_processor` | 23 / 5 / 0 | — | Inscriber print recipes |
+| Finish All Three Processors (`7AFA000000000A00`) | Print Circuits and Silicon | `press/ae2:logic_processor`, `press/ae2:calculation_processor`, `press/ae2:engineering_processor` | 25 / 5 / 0 | Rare roll | Inscriber processor recipes |
+| Tune an Inscriber’s Supply (`7AFA000000000B00`) | Finish All Three Processors | `ae2:speed_card`, `ae2:charged_certus_quartz_crystal` | 24 / 5 / 0 | — | Inscriber upgrade and energy paths |
+| Build a First ME Line (`7AFA000000000C00`) | Open the Applied Energistics Field Guide | `ae2:energy_acceptor`, `ae2:fluix_glass_cable`, `ae2:terminal` | 14 / 2 / 0 | Fluix ME Glass Cable ×8, Common roll | Getting Started and Auram common config |
+| Buffer a Dedicated Power Line (`7AFA000000000D00`) | Build a First ME Line | `ae2:vibration_chamber`, `ae2:energy_cell`, `ae2:dense_energy_cell` | 16 / 3 / 0 | — | AE2 Energy guide and config |
+| Start with an ME Chest (`7AFA000000000E00`) | Build a First ME Line | `ae2:chest`, `ae2:item_storage_cell_1k` | 16 / 3 / 0 | — | ME Chest and storage cells |
+| Install a Drive and Cells (`7AFA000000000F00`) | Build a First ME Line | `ae2:drive`, `ae2:item_storage_cell_4k` | 16 / 3 / 0 | Common roll | Drive and cell guide |
+| Exchange Actual Item Stock (`7AFA000000001000`) | Install a Drive and Cells | `storage/item/in`, `storage/item/out` | 21 / 4 / 0 | Quartz Glass ×6, Rare roll | StorageHelper paid item transfer |
+| Bring a Crafting Terminal Online (`7AFA000000001100`) | Exchange Actual Item Stock | `ae2:crafting_terminal` | 20 / 5 / 0 | — | Crafting Terminal guide |
+| Scale Item Capacity and Type Mix (`7AFA000000001200`) | Exchange Actual Item Stock | `ae2:item_storage_cell_16k`, `ae2:item_storage_cell_64k`, `ae2:item_storage_cell_256k` | 20 / 5 / 0 | — | Bytes and Types guide |
+| Fit Fluid Storage (`7AFA000000001300`) | Build a First ME Line | `ae2:fluid_storage_cell_1k`, `ae2:fluid_cell_housing` | 16 / 3 / 0 | Common roll | Fluid storage cells |
+| Move a Bucket Through the Grid (`7AFA000000001400`) | Fit Fluid Storage | `storage/fluid/in`, `storage/fluid/out` | 21 / 4 / 0 | Rare roll | StorageHelper paid fluid transfer |
+| Partition a Cell in the Workbench (`7AFA000000001500`) | Exchange Actual Item Stock | `ae2:cell_workbench`, `ae2:view_cell`, `ae2:inverter_card` | 20 / 5 / 0 | — | Cell Workbench, View Cell and Upgrade Cards |
+| Carry a Portable Item Cell (`7AFA000000001600`) | Install a Drive and Cells | `ae2:portable_item_cell_1k`, `ae2:portable_fluid_cell_1k` | 18 / 4 / 0 | — | Portable Cells guide |
+| Move Cell Stock Through an IO Port (`7AFA000000001700`) | Exchange Actual Item Stock | `cell/migrate` | 23 / 5 / 0 | Rare roll | Native IO Port transferContents |
+| Use the Network Tool and Illuminated Panels (`7AFA000000001800`) | Build a First ME Line | `ae2:network_tool`, `ae2:monitor`, `ae2:storage_monitor`, `ae2:conversion_monitor` | 16 / 3 / 0 | — | Network Tool and monitors |
+| Make a Colored Cable Workshop (`7AFA000000001900`) | Open the Applied Energistics Field Guide | `ae2:fluix_smart_cable`, `ae2:fluix_covered_cable`, `ae2:fluix_smart_dense_cable`, `ae2:network_tool` | 14 / 2 / 0 | Common roll | AE2 Channels and Cable guide |
+| Lay Out an ME Controller Grid (`7AFA000000001A00`) | Make a Colored Cable Workshop | `ae2:controller`, `ae2:fluix_covered_dense_cable` | 16 / 3 / 0 | — | Controller and Channels guide |
+| Separate Two Grids with Quartz Fiber (`7AFA000000001B00`) | Make a Colored Cable Workshop | `ae2:quartz_fiber`, `ae2:toggle_bus`, `ae2:cable_energy_acceptor` | 16 / 3 / 0 | — | Quartz Fiber and Subnetworks guide |
+| Route a P2P Link with a Memory Card (`7AFA000000001C00`) | Separate Two Grids with Quartz Fiber | `ae2:me_p2p_tunnel`, `ae2:memory_card` | 18 / 4 / 0 | — | Native P2P and Memory Card guide |
+| Tune Redstone, Item and Energy Tunnels (`7AFA000000001D00`) | Route a P2P Link with a Memory Card | `ae2:fe_p2p_tunnel`, `ae2:item_p2p_tunnel`, `ae2:redstone_p2p_tunnel`, `ae2:fluid_p2p_tunnel` | 20 / 5 / 0 | — | Installed native P2P variants and guide |
+| Fit Native Transfer Buses (`7AFA000000001E00`) | Open the Applied Energistics Field Guide | `ae2:import_bus`, `ae2:export_bus`, `ae2:storage_bus` | 14 / 2 / 0 | Common roll | AE2 import/export/storage mechanics |
+| Import Actual Stock (`7AFA000000001F00`) | Fit Native Transfer Buses | `bus/import` | 19 / 3 / 0 | Rare roll | Native committed Import Bus work |
+| Export Actual Stock (`7AFA000000002000`) | Fit Native Transfer Buses | `bus/export` | 19 / 3 / 0 | Rare roll | Native committed Export Bus work |
+| Expose External Storage to ME (`7AFA000000002100`) | Import Actual Stock | `ae2:storage_bus`, `ae2:capacity_card`, `ae2:fuzzy_card` | 18 / 4 / 0 | — | Storage Bus and options |
+| Control Stock with Level Emitters (`7AFA000000002200`) | Export Actual Stock | `ae2:level_emitter`, `ae2:energy_level_emitter`, `ae2:redstone_card` | 18 / 4 / 0 | — | ME Level Emitter types |
+| Keep a Machine Fed with an Interface (`7AFA000000002300`) | Export Actual Stock | `ae2:interface`, `ae2:crafting_card`, `ae2:cable_interface` | 18 / 4 / 0 | — | Interface and autostocking guide |
+| Harvest and Place from a Plane (`7AFA000000002400`) | Expose External Storage to ME | `ae2:annihilation_plane`, `ae2:formation_plane` | 20 / 5 / 0 | — | Native world-facing planes and guide |
+| Encode a Test Pattern (`7AFA000000002500`) | Open the Applied Energistics Field Guide | `ae2:pattern_encoding_terminal`, `ae2:blank_pattern`, `ae2:pattern_provider` | 14 / 2 / 0 | Blank Pattern ×2, Common roll | Native Pattern Encoding and Provider |
+| Build a Working Crafting CPU (`7AFA000000002600`) | Encode a Test Pattern | `ae2:1k_crafting_storage`, `ae2:crafting_unit`, `ae2:crafting_accelerator`, `ae2:molecular_assembler` | 16 / 3 / 0 | — | AE2 Autocrafting and CPU assembly |
+| Request a Real Autocraft (`7AFA000000002700`) | Build a Working Crafting CPU | `assembler/work`, `crafting/complete` | 21 / 4 / 0 | Rare roll | Native Molecular Assembler and committed CPU job |
+| Dispatch an External Processing Recipe (`7AFA000000002800`) | Request a Real Autocraft | `processing/dispatch` | 23 / 5 / 0 | Blank Pattern ×4, Rare roll | Native Processing Pattern dispatch |
+| Inspect Jobs and Pattern Providers (`7AFA000000002900`) | Build a Working Crafting CPU | `ae2:crafting_monitor`, `ae2:pattern_access_terminal`, `ae2:4k_crafting_storage` | 18 / 4 / 0 | — | Crafting Status and installed optional Crafting Tree |
+| Commission the Network Service Bench (`7AFA000000002A00`) | Request a Real Autocraft | `storage/item/in`, `storage/item/out`, `storage/fluid/in`, `bus/import`, `bus/export`, `cell/migrate`, `crafting/complete`, `processing/dispatch` | 44 / 8 / 1 | Engineering Processor ×8, Epic roll | Network Service Bench Power capstone |
+| Bind and Charge a Wireless Terminal (`7AFA000000002B00`) | Open the Applied Energistics Field Guide | `ae2:wireless_access_point`, `ae2:wireless_terminal` | 14 / 2 / 0 | — | Wireless Terminals and pack range |
+| Open a Working Wireless Session (`7AFA000000002C00`) | Bind and Charge a Wireless Terminal | `wireless/open` | 19 / 3 / 0 | Rare roll | Native WirelessTerminalMenuHost |
+| Test Boosters and Portable Crafting (`7AFA000000002D00`) | Open a Working Wireless Session | `ae2:wireless_booster`, `ae2:wireless_crafting_terminal`, `ae2:energy_card` | 18 / 4 / 0 | — | Wireless boosters and energy cards |
+| Produce Matching Entangled Singularities (`7AFA000000002E00`) | Bind and Charge a Wireless Terminal | `ae2:condenser`, `ae2:singularity`, `ae2:tiny_tnt` | 16 / 3 / 0 | — | Condenser and native entanglement recipes |
+| Prepare the Quantum Bridge Pair (`7AFA000000002F00`) | Produce Matching Entangled Singularities | `ae2:quantum_ring`, `ae2:quantum_link`, `ae2:quantum_entangled_singularity`, `ae2:spatial_anchor` | 18 / 4 / 0 | — | Native Quantum Network Bridge |
+| Assemble the First Spatial IO Cell (`7AFA000000003000`) | Open the Applied Energistics Field Guide | `ae2:spatial_pylon`, `ae2:spatial_io_port`, `ae2:spatial_storage_cell_2` | 14 / 2 / 0 | Common roll | Spatial IO multiblock guide |
+| Swap a Marked Volume (`7AFA000000003100`) | Assemble the First Spatial IO Cell | `spatial/transition` | 19 / 3 / 0 | Sky Stone ×8, Rare roll | Native paid spatial transition |
+| Commission Spatial Logistics (`7AFA000000003200`) | Swap a Marked Volume | `spatial/transition`, `ae2:spatial_anchor`, `ae2:spatial_storage_cell_16`, `ae2:dense_energy_cell` | 44 / 8 / 1 | Dense Energy Cell ×1, Epic roll | Spatial Logistics Power capstone |
+| Collect Quartz Tools and Network Trim (`7AFA000000003300`) | Open the Applied Energistics Field Guide | `ae2:certus_quartz_wrench`, `ae2:certus_quartz_cutting_knife`, `ae2:quartz_fixture`, `ae2:quartz_glass` | 14 / 2 / 0 | Common roll | Quartz tools, fixture and glass |
+| Cover Cable Faces Without Blocking the Route (`7AFA000000003400`) | Collect Quartz Tools and Network Trim | `ae2:cable_anchor`, `ae2:color_applicator`, `ae2:fluix_glass_cable` | 16 / 3 / 0 | — | Facades, color and multipart guide |
+| Fit a Sky Stone Tank (`7AFA000000003500`) | Collect Quartz Tools and Network Trim | `ae2:sky_stone_tank`, `ae2:sky_stone_block` | 16 / 3 / 0 | — | Sky Stone Tank guide |
+| Try the Powered AE Tools (`7AFA000000003600`) | Collect Quartz Tools and Network Trim | `ae2:entropy_manipulator`, `ae2:charged_staff`, `ae2:matter_cannon` | 16 / 3 / 0 | — | Entropy recipes and charged tools |
+| Use a Deep Item Storage disK (`7AFA000000003700`) | Partition a Cell in the Workbench | `addon/ae2things`, `ae2things:disk_housing`, `ae2things:disk_drive_1k` | 25 / 5 / 0 | — | AE2 Things 1.2.1 DISK housing and cells |
+| Fit Larger DISK Grades (`7AFA000000003800`) | Use a Deep Item Storage disK | `ae2things:disk_drive_4k`, `ae2things:disk_drive_16k`, `ae2things:disk_drive_64k`, `ae2things:disk_drive_256k` | 24 / 5 / 0 | — | AE2 Things 1.2.1 storage tiers |
+| Make a MEGA Accumulation Processor (`7AFA000000003900`) | Scale Item Capacity and Type Mix | `addon/megacells`, `megacells:accumulation_processor_press`, `megacells:accumulation_processor`, `megacells:cell_component_1m` | 25 / 5 / 0 | — | MEGA Cells native press and component recipes |
+| Make Larger MEGA Storage Cells (`7AFA000000003A00`) | Make a MEGA Accumulation Processor | `megacells:item_storage_cell_1m`, `megacells:fluid_storage_cell_1m`, `megacells:cell_component_16m` | 24 / 5 / 0 | — | MEGA Cells item, fluid and conditional storage recipes |
+| Prototype Single-Item Bulk Storage (`7AFA000000003B00`) | Make a MEGA Accumulation Processor | `megacells:bulk_item_cell`, `megacells:compression_card`, `megacells:decompression_module` | 24 / 5 / 0 | — | MEGA Cells bulk storage and compression |
+| Expand Pattern and Crafting Throughput (`7AFA000000003C00`) | Make a MEGA Accumulation Processor | `megacells:mega_pattern_provider`, `megacells:mega_interface`, `megacells:1m_crafting_storage` | 24 / 5 / 0 | — | MEGA Cells providers, power and Crafting Storage |
+| Add Wireless Pattern Access (`7AFA000000003D00`) | Test Boosters and Portable Crafting | `addon/ae2wtlib`, `ae2wtlib:wireless_pattern_access_terminal`, `ae2wtlib:wireless_pattern_encoding_terminal` | 23 / 5 / 0 | — | AE2WTLib native wireless terminal recipes |
+| Configure a Universal Terminal (`7AFA000000003E00`) | Add Wireless Pattern Access | `ae2wtlib:wireless_universal_terminal`, `ae2wtlib:magnet_card`, `ae2wtlib:quantum_bridge_card` | 22 / 5 / 0 | — | AE2WTLib native combine and upgrade recipes |
+| Store a Mekanism Chemical (`7AFA000000003F00`) | Fit Fluid Storage | `addon/appmek`, `appmek:chemical_cell_housing`, `appmek:chemical_storage_cell_1k`, `appmek:portable_chemical_storage_cell_1k` | 21 / 4 / 0 | — | Applied Mekanistics chemical cells |
+| Build an ME Chemical Route (`7AFA000000004000`) | Store a Mekanism Chemical | `appmek:chemical_p2p_tunnel`, `appmek:chemical_storage_cell_4k` | 20 / 5 / 0 | — | Applied Mekanistics Chemical P2P |
+| Make an Active FE Storage Cell (`7AFA000000004100`) | Buffer a Dedicated Power Line | `addon/appflux`, `appflux:charged_redstone`, `appflux:energy_processor`, `appflux:fe_1k_cell` | 21 / 4 / 0 | — | Applied Flux charger, Inscriber and FE recipes |
+| Use a Flux Accessor and Portable Cell (`7AFA000000004200`) | Make an Active FE Storage Cell | `appflux:flux_accessor`, `appflux:part_flux_accessor`, `appflux:fe_1k_portable_cell`, `appflux:induction_card` | 20 / 5 / 0 | — | Applied Flux block and portable cells |
+| Store Mana in an ME Cell (`7AFA000000004300`) | Fit Fluid Storage | `addon/appbot`, `appbot:mana_cell_housing`, `appbot:mana_storage_cell_1k`, `appbot:fluix_mana_pool` | 21 / 4 / 0 | — | Applied Botanics and Auram Mana Pool recipe |
+| Send Mana Through P2P (`7AFA000000004400`) | Store Mana in an ME Cell | `appbot:mana_p2p_tunnel`, `appbot:portable_mana_storage_cell_1k` | 20 / 5 / 0 | — | Applied Botanics Mana P2P, Spark and Corporea |
+| Store Ars Source in ME (`7AFA000000004500`) | Fit Fluid Storage | `addon/arseng`, `arseng:source_storage_cell_1k`, `arseng:me_source_jar`, `arseng:source_cell_housing` | 21 / 4 / 0 | — | Ars Énergistique source cell and apparatus recipes |
+| Connect Source and Spell P2P (`7AFA000000004600`) | Store Ars Source in ME | `arseng:source_acceptor`, `arseng:source_p2p_tunnel`, `arseng:spell_p2p_tunnel` | 20 / 5 / 0 | — | Ars Énergistique power and P2P keys |
+| Install an EMC Transmutation Module (`7AFA000000004700`) | Keep a Machine Fed with an Interface | `addon/appliede`, `appliede:emc_module`, `appliede:transmutation_terminal` | 23 / 5 / 0 | — | AppliedE native module and terminal guide |
+| Route Known EMC Through a Device (`7AFA000000004800`) | Install an EMC Transmutation Module | `appliede:emc_interface`, `appliede:emc_import_bus`, `appliede:emc_export_bus`, `appliede:learning_card` | 22 / 5 / 0 | — | AppliedE native device guide |
+| Store Pneumatic Air in ME (`7AFA000000004900`) | Fit Fluid Storage | `addon/appliedpneumatics`, `appliedpneumatics:air_cell_1k`, `appliedpneumatics:portable_air_cell_1k` | 21 / 4 / 0 | — | Applied Pneumatics air storage guide |
+| Regulate Pressure and Temperature (`7AFA000000004A00`) | Store Pneumatic Air in ME | `appliedpneumatics:me_pressure_interface_block`, `appliedpneumatics:me_temperature_interface`, `appliedpneumatics:security_card`, `appliedpneumatics:volume_card` | 20 / 5 / 0 | — | Applied Pneumatics pressure and temperature guide |
+| Route Air and Heat Through P2P (`7AFA000000004B00`) | Regulate Pressure and Temperature | `appliedpneumatics:air_p2p_tunel`, `appliedpneumatics:heat_p2p_tunel`, `appliedpneumatics:vacuum_card` | 22 / 5 / 0 | — | Installed Applied Pneumatics P2P and upgrade guides |
+| Dispatch an Amadron Processing Order (`7AFA000000004C00`) | Store Pneumatic Air in ME | `appliedpneumatics:me_amadron_process_station`, `appliedpneumatics:amadron_wireless_terminal`, `appliedpneumatics:amadron_process_upgrade` | 20 / 5 / 0 | — | Applied Pneumatics Amadron order guide |
+| Supply a Schematicannon from ME (`7AFA000000004D00`) | Keep a Machine Fed with an Interface | `addon/schematicenergistics`, `schematicenergistics:cannon_interface`, `schematicenergistics:cannon_interface_terminal` | 23 / 5 / 0 | — | Schematic Energistics 1.3.2 guide and recipe |
+
+The Journal awards 1521 Networking XP, 308 Knowledge, and 2 Power across the chapter.
+
+## Verification
+
+The reobfuscated AuramCore 1.0.176 release passed 139 build tests. The Forge 47.4.10 dedicated fixtures used the exact pack JARs and AE2 config on Java 17. The base configuration completed 54 quests, and the expanded configuration completed all 77. Fixtures supplied required hardware and used native machine actions for every work receipt. The full run checked that all ten installed integration branches could progress. The base run left those 23 quests unavailable.
+
+- Verified fresh discovery through the Guide and its native Akashic Tome morph, old starter craft statistics and actual network work. Stored books, loose quartz and simulated transactions did not qualify. Real item and water transfers paid the acting player.
+- Verified three Charger conversions, four printed circuit and silicon results, all three processors, actual Import and Export destinations and measured IO Port movement. Each rank and the disabled setting changed only the expected charge rate, AE cost or work budget.
+- Verified a bound, charged wireless session and each acceptance radius. The uncharged terminal was denied. Real CPU jobs consumed ingredients and returned the assembled and external processing results. The Assembler's unaccelerated test took 10 ticks at stock speed and 9, 8 and 7 at ranks I through III. A redstone-driven native Spatial IO activation moved a marked block and returned it on the next activation.
+- Claimed all 22 weighted rolls and both Power capstones manually. Party members claimed Power separately and completed their own Networking enrollment before receiving skill XP. Both Power claims, native receipts, the Inscriber's third rank, and deliberate unassignment persisted across a restart.
+- The background client opened the native GuideME book and rendered the Journal at overview and gameplay zoom with 22 registered Tips. The base view kept unavailable add-on branches hidden. The isolated client saved before it hit the preexisting Forge NightConfig unload exception during shutdown. AuramCore also reached world-ready in a separate optional-mod fixture without AE2 or its chapter.
