@@ -12,6 +12,9 @@ uniform int voxel_atlas_columns;
 
 #include "/lib/lpv_common.glsl"
 #include "/lib/voxy_lpv.glsl"
+#ifdef Hand_Held_lights
+    #include "/lib/lpv_held_light.glsl"
+#endif
 
 #if defined RF_FLOW_STREAKS && defined AURAM_RF_BACKEND && defined AURAM_BLISS_RF_LPV
     uniform float frameTimeCounter;
@@ -136,6 +139,9 @@ void main() {
         }
         incoming *= (1.0 / 6.0) * vec4(vec3(LPV_BLOCK_FALLOFF), 0.96);
         incoming.rgb *= tint;
+        #ifdef Hand_Held_lights
+            incoming.rgb += blissHeldLightEmission(voxel);
+        #endif
     }
     if (id != 0u && emission.a > 0.0) {
         vec3 hsv = RgbToHsv(srgbToLinear(emission.rgb));

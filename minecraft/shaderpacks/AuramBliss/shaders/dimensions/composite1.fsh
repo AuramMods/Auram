@@ -140,8 +140,6 @@ flat varying vec3 unsigned_WsunVec;
 flat varying float exposure;
 
 #ifdef IS_LPV_ENABLED
-	uniform int heldItemId;
-	uniform int heldItemId2;
 #endif
 
 
@@ -1337,7 +1335,7 @@ void main() {
             const bool preserveLodBlockLight = false;
         #endif
         vec3 blockLightColor = doBlockLightLighting(vec3(TORCH_R, TORCH_G, TORCH_B), lightmap.x,
-                                                   exposure, feetPlayerPos, lpvPos, preserveLodBlockLight);
+                                                   exposure, lpvPos, preserveLodBlockLight);
 		Indirect_lighting += blockLightColor;
 
 	/////////////////////////////////////////////////////////////////////////////////////

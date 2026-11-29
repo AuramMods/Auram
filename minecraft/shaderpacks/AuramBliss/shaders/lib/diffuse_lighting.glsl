@@ -1,35 +1,6 @@
-#ifdef IS_LPV_ENABLED
-    vec3 GetHandLight(const in int itemId, const in vec3 playerPos, const in vec3 normal) {
-        vec3 lightFinal = vec3(0.0);
-        vec3 lightColor = vec3(0.0);
-        float lightRange = 0.0;
-
-        #ifdef BLISS_RASTER_LPV
-            if (itemId < 0 || itemId >= 2048) return vec3(0.0);
-            int side = int(LpvSize);
-            vec4 lightColorRange = texelFetch(auram_bliss_light, ivec3(itemId % side, itemId / side, side), 0);
-        #else
-            uvec2 blockData = texelFetch(texBlockData, itemId, 0).rg;
-            vec4 lightColorRange = unpackUnorm4x8(blockData.r);
-        #endif
-        lightColor = srgbToLinear(lightColorRange.rgb);
-        lightRange = lightColorRange.a * 255.0;
-
-        if (lightRange > 0.0) {
-            float lightDist = length(playerPos);
-            vec3 lightDir = playerPos / lightDist;
-            float NoL = 1.0;//max(dot(normal, lightDir), 0.0);
-            float falloff = pow(1.0 - lightDist / lightRange, 3.0);
-            lightFinal = lightColor * NoL * max(falloff, 0.0);
-        }
-
-        return lightFinal;
-    }
-#endif
-
 vec3 doBlockLightLighting(
     vec3 lightColor, float lightmap, float exposureValue,
-    vec3 playerPos, vec3 lpvPos, bool preserveLodBlockLight
+    vec3 lpvPos, bool preserveLodBlockLight
 ){
 
     float lightmapCurve = pow(1.0-sqrt(1.0-clamp(lightmap,0.0,1.0)),2.0) * 2.0;
@@ -54,17 +25,6 @@ vec3 doBlockLightLighting(
         
         // outside the voxel volume, lerp to vanilla lighting as a fallback
         blockLight = mix(blockLight, lpvBlockLight, voxelRangeFalloff);
-
-        #ifdef Hand_Held_lights
-            // create handheld lightsources
-            const vec3 normal = vec3(0.0); // TODO
-
-                if (heldItemId > 0)
-                blockLight += GetHandLight(heldItemId, playerPos, normal);
-
-                if (heldItemId2 > 0)
-                blockLight += GetHandLight(heldItemId2, playerPos, normal);
-        #endif
     #endif
 
     // try to make blocklight have consistent visiblity in different light levels.
@@ -74,8 +34,8 @@ vec3 doBlockLightLighting(
     return blockLight * TORCH_AMOUNT;
 }
 
-vec3 doBlockLightLighting(vec3 lightColor, float lightmap, float exposureValue, vec3 playerPos, vec3 lpvPos) {
-    return doBlockLightLighting(lightColor, lightmap, exposureValue, playerPos, lpvPos, false);
+vec3 doBlockLightLighting(vec3 lightColor, float lightmap, float exposureValue, vec3 lpvPos) {
+    return doBlockLightLighting(lightColor, lightmap, exposureValue, lpvPos, false);
 }
 
 vec3 doIndirectLighting(

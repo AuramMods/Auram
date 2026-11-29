@@ -29,6 +29,9 @@ layout (local_size_x = 8, local_size_y = 8, local_size_z = 8) in;
     #include "/lib/lpv_buffer.glsl"
     #include "/lib/voxel_common.glsl"
     #include "/lib/voxy_lpv.glsl"
+    #ifdef Hand_Held_lights
+        #include "/lib/lpv_held_light.glsl"
+    #endif
 
     #if defined RF_FLOW_STREAKS && defined AURAM_RF_BACKEND
         uniform float frameTimeCounter;
@@ -165,6 +168,9 @@ void main() {
             vec4 lightMixed = mixNeighbours(ivec3(gl_LocalInvocationID), mixMask);
             lightMixed.rgb *= tintColor;
             lightValue += lightMixed;
+            #ifdef Hand_Held_lights
+                lightValue.rgb += blissHeldLightEmission(ivec3(imgCoord));
+            #endif
         }
 
         // Add light for current voxel

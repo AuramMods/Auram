@@ -182,6 +182,7 @@ public final class RasterLightVolume implements AutoCloseable {
         ProgramUniforms.Builder builder = ProgramUniforms.builder("AuramPhoton LPV transport", transportProgram);
         CameraUniforms.addCameraUniforms(builder, pipeline.getFrameUpdateNotifier());
         MatrixUniforms.addMatrixUniforms(builder, set.getPackDirectives());
+        if (bliss) HeldLightSources.addUniforms(builder);
         boolean rfLight = bliss && glGetUniformLocation(transportProgram, "auramRfVolume") >= 0;
         boolean fluidLight = bliss && glGetUniformLocation(transportProgram, "auramTinkersFluidLight") >= 0;
         boolean voxyOccupancy = bliss && glGetUniformLocation(transportProgram, "voxyLpvOccupancy") >= 0;
