@@ -1,0 +1,1558 @@
+{
+  id: "7AF2000000000000"
+  filename: "psi"
+  title: "Psi"
+  icon: "psi:programmer"
+  order_index: -58
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AF2000000000100"
+      title: "Open the Encyclopaedia"
+      icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "psi:encyclopaedia_psionica"}}
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"Psi\",\"color\":\"#6AD7CB\",\"bold\":true}"
+        "{\"text\":\"• Hold the Encyclopaedia Psionica or choose it in the Book of Holding.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A completed native operation also opens this Journal. The guide contains the detailed programming lessons.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF2000000000101", type: "auram:psionic_milestone", milestone: "discovery", icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "psi:encyclopaedia_psionica"}}}
+      ]
+      rewards: [
+        {id: "7AF2000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 10}
+        {id: "7AF2000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 1}
+      ]
+    }
+    {
+      id: "7AF2000000000200"
+      title: "Put the Iron Assembly on the Pedestals"
+      icon: "psi:cad_assembly_iron"
+      x: -3.185d
+      y: -4.244d
+      description: [
+        "{\"text\":\"The First Focus\",\"color\":\"#F7CD86\",\"bold\":true}"
+        "{\"text\":\"• Use the powered Combination Crafting setup to make an Iron CAD Assembly.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply a Black Iron Slate, Titanium Quartz, and three Iron Ingots.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The pack recipe takes 100,000 FE. Check JEI for the pedestal order and the Crafting Core input.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF2000000000201", type: "auram:psionic_milestone", milestone: "gear/psi:cad_assembly_iron", icon: "psi:cad_assembly_iron"}
+      ]
+      rewards: [
+        {id: "7AF2000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 14}
+        {id: "7AF2000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 2}
+      ]
+    }
+    {
+      id: "7AF2000000000300"
+      title: "Power the CAD Assembler Recipe"
+      icon: "psi:cad_assembler"
+      x: -5.804d
+      y: -7.734d
+      description: [
+        "{\"text\":\"The First Focus\",\"color\":\"#F7CD86\",\"bold\":true}"
+        "{\"text\":\"• Make the CAD Assembler with a Thermal Machine Frame, Spectral Lens, Coal Singularity and Advanced Control Circuit.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This is the pack's 100,000 FE recipe. Place the finished CAD Assembler next to your workbench.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000200"]
+      tasks: [
+        {id: "7AF2000000000301", type: "auram:psionic_milestone", milestone: "gear/psi:cad_assembler", icon: "psi:cad_assembler"}
+      ]
+      rewards: [
+        {id: "7AF2000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 16}
+        {id: "7AF2000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 3}
+      ]
+    }
+    {
+      id: "7AF2000000000400"
+      title: "Take Your First CAD"
+      icon: "psi:cad"
+      x: -8.424d
+      y: -11.224d
+      description: [
+        "{\"text\":\"The First Focus\",\"color\":\"#F7CD86\",\"bold\":true}"
+        "{\"text\":\"• Insert an Iron Assembly and take the completed CAD from the output slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"An Assembly alone can make a short material-conversion burst. A slotted spell needs more hardware.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000300"]
+      tasks: [
+        {id: "7AF2000000000401", type: "auram:psionic_milestone", milestone: "cad/assembled", icon: "psi:cad"}
+        {id: "7AF2000000000402", type: "auram:psionic_milestone", milestone: "cad/cad_assembly_iron", icon: "psi:cad"}
+      ]
+      rewards: [
+        {id: "7AF2000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000000500"
+      title: "Convert Redstone to Psidust"
+      icon: "psi:psidust"
+      x: -11.043d
+      y: -14.714d
+      description: [
+        "{\"text\":\"The First Focus\",\"color\":\"#F7CD86\",\"bold\":true}"
+        "{\"text\":\"• Drop Redstone Dust within eight blocks.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Cast with a CAD that has no bullet selected and collect the resulting Psidust.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This conversion spends 100 Psi and powers the first components. Look at the Psi meter after it fires.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000400"]
+      tasks: [
+        {id: "7AF2000000000501", type: "auram:psionic_milestone", milestone: "material/psidust", icon: "psi:psidust"}
+        {id: "7AF2000000000502", type: "auram:psionic_milestone", milestone: "gear/psi:psidust", icon: "psi:psidust"}
+      ]
+      rewards: [
+        {id: "7AF2000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 23}
+        {id: "7AF2000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+        {id: "7AF2000000000512", auto: "disabled", type: "item", item: "psi:psidust", count: 4}
+        {id: "7AF2000000000513", auto: "disabled", type: "random", table_id: 8859143416991248385L}
+      ]
+    }
+    {
+      id: "7AF2000000000600"
+      title: "Convert an Ordinary Book"
+      icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "psi:encyclopaedia_psionica"}}
+      x: -19.64d
+      y: -12.565d
+      description: [
+        "{\"text\":\"The First Focus\",\"color\":\"#F7CD86\",\"bold\":true}"
+        "{\"text\":\"• Drop an ordinary Book within eight blocks and cast an unslotted burst.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The result is a physical Encyclopaedia Psionica. With hands free of socketed gear, your Psi master key can also open the same guide.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000500"]
+      tasks: [
+        {id: "7AF2000000000601", type: "auram:psionic_milestone", milestone: "material/guide", icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "psi:encyclopaedia_psionica"}}}
+      ]
+      rewards: [
+        {id: "7AF2000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 25}
+        {id: "7AF2000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000000700"
+      title: "Build a Casting CAD"
+      icon: "psi:cad_core_basic"
+      x: -10.084d
+      y: -18.054d
+      description: [
+        "{\"text\":\"The First Focus\",\"color\":\"#F7CD86\",\"bold\":true}"
+        "{\"text\":\"• Make the Basic CAD Core and Basic CAD Socket.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fit both to an Assembly and take the new CAD from its output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Core provides Complexity and Projection. The Socket determines spell dimensions and how many Spell Bullets you can load.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000500"]
+      tasks: [
+        {id: "7AF2000000000701", type: "auram:psionic_milestone", milestone: "gear/psi:cad_core_basic", icon: "psi:cad_core_basic"}
+        {id: "7AF2000000000702", type: "auram:psionic_milestone", milestone: "gear/psi:cad_socket_basic", icon: "psi:cad_socket_basic"}
+        {id: "7AF2000000000703", type: "auram:psionic_milestone", milestone: "cad/socketed", icon: "psi:cad_core_basic"}
+      ]
+      rewards: [
+        {id: "7AF2000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 25}
+        {id: "7AF2000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+        {id: "7AF2000000000712", auto: "disabled", type: "random", table_id: 8859143416991248385L}
+      ]
+    }
+    {
+      id: "7AF2000000000800"
+      title: "Fit the First Battery"
+      icon: "psi:cad_battery_basic"
+      x: -17.353d
+      y: -17.876d
+      description: [
+        "{\"text\":\"The First Focus\",\"color\":\"#F7CD86\",\"bold\":true}"
+        "{\"text\":\"• Insert a Basic CAD Battery into a casting CAD.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Watch its reserve once the player starts to regenerate.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Batteries provide overflow storage. They refill first by default at two regen points per battery point.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000700"]
+      tasks: [
+        {id: "7AF2000000000801", type: "auram:psionic_milestone", milestone: "gear/psi:cad_battery_basic", icon: "psi:cad_battery_basic"}
+        {id: "7AF2000000000802", type: "auram:psionic_milestone", milestone: "cad/battery", icon: "psi:cad_battery_basic"}
+      ]
+      rewards: [
+        {id: "7AF2000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 27}
+        {id: "7AF2000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000000900"
+      title: "Draw from the Overflow Reserve"
+      icon: "psi:cad_battery_extended"
+      x: -19.422d
+      y: -20.007d
+      description: [
+        "{\"text\":\"The First Focus\",\"color\":\"#F7CD86\",\"bold\":true}"
+        "{\"text\":\"• Fit a charged battery and spend down your personal Psi.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Cast a legal spell whose remaining charge comes from that battery.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the cast within the combined reserve. A deficient cast can overflow and hurt the caster.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000800"]
+      tasks: [
+        {id: "7AF2000000000901", type: "auram:psionic_milestone", milestone: "cad/reserve_used", icon: "psi:cad_battery_extended"}
+      ]
+      rewards: [
+        {id: "7AF2000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 29}
+        {id: "7AF2000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000000A00"
+      title: "Color a Casting Focus"
+      icon: "psi:cad_colorizer_psi"
+      x: -11.449d
+      y: -20.498d
+      description: [
+        "{\"text\":\"The First Focus\",\"color\":\"#F7CD86\",\"bold\":true}"
+        "{\"text\":\"• Fit a CAD Colorizer on the Assembler and take the finished device.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Try it on a visible spell. The change is cosmetic and leaves your compilation limits intact.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000700"]
+      tasks: [
+        {id: "7AF2000000000A01", type: "auram:psionic_milestone", milestone: "cad/colorizer", icon: "psi:cad_colorizer_psi"}
+      ]
+      rewards: [
+        {id: "7AF2000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 27}
+        {id: "7AF2000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000000B00"
+      title: "Compare Iron and Gold"
+      icon: "psi:cad_assembly_gold"
+      x: -4.912d
+      y: -21.988d
+      description: [
+        "{\"text\":\"The First Focus\",\"color\":\"#F7CD86\",\"bold\":true}"
+        "{\"text\":\"• Make the Gold Assembly in the Combination Crafter from Hallowed Gold, Titanium Quartz and Black Iron Slate.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"It takes 500,000 FE. Keep an unassembled copy to upgrade with Trick: Infusion.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000700"]
+      tasks: [
+        {id: "7AF2000000000B01", type: "auram:psionic_milestone", milestone: "gear/psi:cad_assembly_gold", icon: "psi:cad_assembly_gold"}
+      ]
+      rewards: [
+        {id: "7AF2000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 24}
+        {id: "7AF2000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000000C00"
+      title: "Build a Spell Programmer"
+      icon: "psi:programmer"
+      x: 3.281d
+      y: -4.2d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Use the pack's powered recipe with a Tesseract, MV Wire Coil, Redstone Singularity and Draconium Block.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"It takes 100,000 FE. The Programmer is where you write spells, and the CAD Assembler loads them into sockets.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF2000000000C01", type: "auram:psionic_milestone", milestone: "gear/psi:programmer", icon: "psi:programmer"}
+      ]
+      rewards: [
+        {id: "7AF2000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 14}
+        {id: "7AF2000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 2}
+      ]
+    }
+    {
+      id: "7AF2000000000D00"
+      title: "Compile a Two-Piece Program"
+      icon: "psi:spell_bullet"
+      x: 5.979d
+      y: -7.655d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Place Selector: Caster beside Trick: Debug.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Point the Target input at the Selector and wait for the compile checkmark. Imprint it on a Basic Spell Bullet.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Programmer writes onto the bullet. The Assembler then lets you install the bullet into a casting CAD.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000C00"]
+      tasks: [
+        {id: "7AF2000000000D01", type: "auram:psionic_milestone", milestone: "gear/psi:spell_bullet", icon: "psi:spell_bullet"}
+        {id: "7AF2000000000D02", type: "auram:psionic_milestone", milestone: "program/imprinted", icon: "psi:spell_bullet"}
+      ]
+      rewards: [
+        {id: "7AF2000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 19}
+        {id: "7AF2000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 3}
+        {id: "7AF2000000000D12", auto: "disabled", type: "item", item: "psi:spell_bullet", count: 2}
+        {id: "7AF2000000000D13", auto: "disabled", type: "random", table_id: 8859143416991248385L}
+      ]
+    }
+    {
+      id: "7AF2000000000E00"
+      title: "Read Your First Debug Line"
+      icon: "psi:cad"
+      x: 6.194d
+      y: -12.052d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Choose your programmed Basic Bullet with the Psi key and cast it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read the value it prints in chat.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Debug costs no Psi. Add optional numeric labels to distinguish traces without changing which values the spell receives.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000D00"]
+      tasks: [
+        {id: "7AF2000000000E01", type: "auram:psionic_milestone", milestone: "exercise/debug", icon: "psi:cad"}
+      ]
+      rewards: [
+        {id: "7AF2000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000000F00"
+      title: "Take the Program with You"
+      icon: "psi:spell_drive"
+      x: 12.879d
+      y: -8.355d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Use a blank Spell Drive on the Programmer after the spell compiles.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The drive holds a copy. A loaded drive can restore it into another available Programmer and can be copied with the native recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000D00"]
+      tasks: [
+        {id: "7AF2000000000F01", type: "auram:psionic_milestone", milestone: "gear/psi:spell_drive", icon: "psi:spell_drive"}
+        {id: "7AF2000000000F02", type: "auram:psionic_milestone", milestone: "program/drive", icon: "psi:spell_drive"}
+      ]
+      rewards: [
+        {id: "7AF2000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+        {id: "7AF2000000000F12", auto: "disabled", type: "random", table_id: 8859143416991248385L}
+      ]
+    }
+    {
+      id: "7AF2000000001000"
+      title: "Make a Number Flow"
+      icon: "psi:psidust"
+      x: 2.856d
+      y: -16.847d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Put a Number Constant into an arithmetic Operator and send the result to Debug.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the guide's Numbers lesson to check the requested input types and compare your expected value to the chat output.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000E00"]
+      tasks: [
+        {id: "7AF2000000001001", type: "auram:psionic_milestone", milestone: "stage/numbers_intro", icon: "psi:psidust"}
+      ]
+      rewards: [
+        {id: "7AF2000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 23}
+        {id: "7AF2000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000001100"
+      title: "Route Through a Connector"
+      icon: "psi:cad_core_basic"
+      x: 1.21d
+      y: -19.628d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Move two pieces apart and bridge their typed input with a Connector.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try the guide's motion-and-connector exercise in a clear test area.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The linked tutorial shows how different colored parameter arrows connect and how a cross connector crosses two routes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001000"]
+      tasks: [
+        {id: "7AF2000000001101", type: "auram:psionic_milestone", milestone: "stage/tutorial3", icon: "psi:cad_core_basic"}
+      ]
+      rewards: [
+        {id: "7AF2000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 25}
+        {id: "7AF2000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000001200"
+      title: "Read the Caster's Look Vector"
+      icon: "psi:vector_ruler"
+      x: 11.376d
+      y: -14.563d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Follow the guide's vector lesson.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a position or look vector as input and print the resulting value.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A direction gives an axis and length. A position is a point in world coordinates.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000E00"]
+      tasks: [
+        {id: "7AF2000000001201", type: "auram:psionic_milestone", milestone: "stage/vectors_intro", icon: "psi:vector_ruler"}
+      ]
+      rewards: [
+        {id: "7AF2000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 23}
+        {id: "7AF2000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+        {id: "7AF2000000001212", auto: "disabled", type: "random", table_id: 8859143416991248385L}
+      ]
+    }
+    {
+      id: "7AF2000000001300"
+      title: "Resolve an Angle"
+      icon: "psi:vector_ruler"
+      x: 9.392d
+      y: -18.274d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Pick a trigonometry example from the guide and Debug its result at a few known angles.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Compare the result with a calculation using the same units before attaching a paid trick.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001200"]
+      tasks: [
+        {id: "7AF2000000001301", type: "auram:psionic_milestone", milestone: "stage/trigonometry", icon: "psi:vector_ruler"}
+      ]
+      rewards: [
+        {id: "7AF2000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 25}
+        {id: "7AF2000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000001400"
+      title: "Select a Nearby Entity List"
+      icon: "psi:cad_socket_large"
+      x: 14.912d
+      y: -15.955d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Compare Nearby Living with Nearby Animals.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Send the selected list into a small debug exercise.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Selector filters by its category. Focal point and radius determine which entities you can observe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001200"]
+      tasks: [
+        {id: "7AF2000000001401", type: "auram:psionic_milestone", milestone: "stage/entities_intro", icon: "psi:cad_socket_large"}
+      ]
+      rewards: [
+        {id: "7AF2000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 25}
+        {id: "7AF2000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000001500"
+      title: "Inspect an Entity List"
+      icon: "psi:cad_core_conductive"
+      x: 14.938d
+      y: -19.123d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Use the guide's list lesson to retrieve a single value or count from a nearby entity list.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Try one empty case as well. Have your program check the list length before pulling an element.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001400"]
+      tasks: [
+        {id: "7AF2000000001501", type: "auram:psionic_milestone", milestone: "stage/list_operations", icon: "psi:cad_core_conductive"}
+      ]
+      rewards: [
+        {id: "7AF2000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 27}
+        {id: "7AF2000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000001600"
+      title: "Probe Items and Blocks"
+      icon: "psi:vector_ruler"
+      x: 18.808d
+      y: -16.983d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Use a detection selector at a known coordinate or on a known item.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test it with the subject present and absent.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Wire the result into Debug first, then feed that measured value into a conditional.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001400"]
+      tasks: [
+        {id: "7AF2000000001601", type: "auram:psionic_milestone", milestone: "stage/detection_dynamics", icon: "psi:vector_ruler"}
+      ]
+      rewards: [
+        {id: "7AF2000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 27}
+        {id: "7AF2000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000001700"
+      title: "Gate an Action by a Condition"
+      icon: "psi:cad_core_conductive"
+      x: 5.373d
+      y: -19.21d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Build a small conditional program and test both outcomes of its gate.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the guide's Flow Control examples to decide which part of your spell should stop or wait.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001000"]
+      tasks: [
+        {id: "7AF2000000001701", type: "auram:psionic_milestone", milestone: "stage/flow_control", icon: "psi:cad_core_conductive"}
+      ]
+      rewards: [
+        {id: "7AF2000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 25}
+        {id: "7AF2000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000001800"
+      title: "Save and Recall a Vector"
+      icon: "psi:vector_ruler"
+      x: 6.101d
+      y: -21.811d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Store a vector in a legal CAD memory slot, then read that same slot back in another program.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep an unused slot for this test. Saving a position lets a later spell use the same point.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001700"]
+      tasks: [
+        {id: "7AF2000000001801", type: "auram:psionic_milestone", milestone: "stage/memory_management", icon: "psi:vector_ruler"}
+      ]
+      rewards: [
+        {id: "7AF2000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 27}
+        {id: "7AF2000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000001900"
+      title: "Read the Five Spell Limits"
+      icon: "psi:cad_socket_large"
+      x: 14.485d
+      y: -6.619d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Compare the Programmer's Complexity, Potency, Psi cost, Projection and Bandwidth against your CAD's values.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use a new component to address the specific limit shown. A large Socket will not increase the count of Tricks your Core supports.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000D00"]
+      tasks: [
+        {id: "7AF2000000001901", type: "auram:psionic_milestone", milestone: "gear/psi:cad_socket_large", icon: "psi:cad_socket_large"}
+        {id: "7AF2000000001902", type: "auram:psionic_milestone", milestone: "gear/psi:cad_core_conductive", icon: "psi:cad_core_conductive"}
+        {id: "7AF2000000001903", type: "auram:psionic_milestone", milestone: "gear/psi:cad_assembly_gold", icon: "psi:cad_assembly_gold"}
+      ]
+      rewards: [
+        {id: "7AF2000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 18}
+        {id: "7AF2000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000001A00"
+      title: "Test a Recoverable Spell Error"
+      icon: "psi:cad_core_overclocked"
+      x: 18.989d
+      y: -8.678d
+      description: [
+        "{\"text\":\"The Programming Desk\",\"color\":\"#91DFE6\",\"bold\":true}"
+        "{\"text\":\"• Use the guide's advanced tutorial with Entity Position or Vector Raycast.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Correct one intentional error and run the corrected spell.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The red compile indicator reports a structure error. Runtime mistakes give the failing piece's coordinates if errors are visible.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001900"]
+      tasks: [
+        {id: "7AF2000000001A01", type: "auram:psionic_milestone", milestone: "stage/tutorial4", icon: "psi:cad_core_overclocked"}
+      ]
+      rewards: [
+        {id: "7AF2000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 23}
+        {id: "7AF2000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000001B00"
+      title: "Prepare the Infusion Bench"
+      icon: "psi:psimetal"
+      x: 6.316d
+      y: 0.64d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Take a casting CAD and program Trick: Infusion onto a bullet.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Have a stack of ordinary Gold Ingots ready.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The first material upgrade works with an Iron-tier assembly. Keep spare Gold to test a successful batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF2000000001B01", type: "auram:psionic_milestone", milestone: "gear/psi:cad_core_basic", icon: "psi:cad_core_basic"}
+        {id: "7AF2000000001B02", type: "auram:psionic_milestone", milestone: "gear/psi:cad_assembly_iron", icon: "psi:cad_assembly_iron"}
+      ]
+      rewards: [
+        {id: "7AF2000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 14}
+        {id: "7AF2000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 2}
+      ]
+    }
+    {
+      id: "7AF2000000001C00"
+      title: "Infuse Gold into Psimetal"
+      icon: "psi:psimetal"
+      x: 11.51d
+      y: 1.166d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Drop Gold Ingots and cast Trick: Infusion within eight blocks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"When the item entity changes, collect Psimetal. This is different from giving the CAD an ordinary inventory crafting recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001B00"]
+      tasks: [
+        {id: "7AF2000000001C01", type: "auram:psionic_milestone", milestone: "material/psimetal", icon: "psi:psimetal"}
+        {id: "7AF2000000001C02", type: "auram:psionic_milestone", milestone: "gear/psi:psimetal", icon: "psi:psimetal"}
+      ]
+      rewards: [
+        {id: "7AF2000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 19}
+        {id: "7AF2000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 3}
+        {id: "7AF2000000001C12", auto: "disabled", type: "item", item: "psi:psimetal", count: 2}
+        {id: "7AF2000000001C13", auto: "disabled", type: "random", table_id: 8859143416991248386L}
+      ]
+    }
+    {
+      id: "7AF2000000001D00"
+      title: "Infuse the Gold Assembly"
+      icon: "psi:cad_assembly_psimetal"
+      x: 16.704d
+      y: 1.692d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Drop an unassembled Gold CAD Assembly.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Convert it with Trick: Infusion before assembling the Psimetal focus.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This native trick is your route to the first Psimetal-tier CAD. Auram's separate powered recipe needs Psigems already.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001C00"]
+      tasks: [
+        {id: "7AF2000000001D01", type: "auram:psionic_milestone", milestone: "gear/psi:cad_assembly_gold", icon: "psi:cad_assembly_gold"}
+        {id: "7AF2000000001D02", type: "auram:psionic_milestone", milestone: "material/cad_assembly_psimetal", icon: "psi:cad_assembly_psimetal"}
+        {id: "7AF2000000001D03", type: "auram:psionic_milestone", milestone: "gear/psi:cad_assembly_psimetal", icon: "psi:cad_assembly_psimetal"}
+      ]
+      rewards: [
+        {id: "7AF2000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000001E00"
+      title: "Assemble a Psimetal Focus"
+      icon: "psi:cad_assembly_psimetal"
+      x: 21.898d
+      y: 2.218d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Take a real Psimetal CAD from the Assembler and fit an Extended CAD Battery where useful.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the more capable CAD for Greater Infusion and increased program capacity.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001D00"]
+      tasks: [
+        {id: "7AF2000000001E01", type: "auram:psionic_milestone", milestone: "cad/cad_assembly_psimetal", icon: "psi:cad_assembly_psimetal"}
+        {id: "7AF2000000001E02", type: "auram:psionic_milestone", milestone: "gear/psi:cad_battery_extended", icon: "psi:cad_battery_extended"}
+      ]
+      rewards: [
+        {id: "7AF2000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 23}
+        {id: "7AF2000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+        {id: "7AF2000000001E12", auto: "disabled", type: "random", table_id: 8859143416991248386L}
+      ]
+    }
+    {
+      id: "7AF2000000001F00"
+      title: "Make Your First Psigem"
+      icon: "psi:psigem"
+      x: 25.326d
+      y: 2.565d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Drop a Diamond within range.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a Psimetal CAD and a working Greater Infusion spell.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep these crystals for advanced components, reserve batteries and Exosuit hardware.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001E00"]
+      tasks: [
+        {id: "7AF2000000001F01", type: "auram:psionic_milestone", milestone: "material/psigem", icon: "psi:psigem"}
+        {id: "7AF2000000001F02", type: "auram:psionic_milestone", milestone: "gear/psi:psigem", icon: "psi:psigem"}
+      ]
+      rewards: [
+        {id: "7AF2000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 25}
+        {id: "7AF2000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+        {id: "7AF2000000001F12", auto: "disabled", type: "random", table_id: 8859143416991248386L}
+      ]
+    }
+    {
+      id: "7AF2000000002000"
+      title: "Review the Powered Assembly Route"
+      icon: "psi:cad_assembly_psimetal"
+      x: 27.504d
+      y: -7.079d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Try Auram's 1,000,000 FE Combination Crafting route after making Psigems.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply two Terrasteel Nuggets, an Ember Shard, a Psimetal Block and two Psigems.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This recipe is an alternate way to make more assemblies. Your first foil can come from the native Gold conversion.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001F00"]
+      tasks: [
+        {id: "7AF2000000002001", type: "auram:psionic_milestone", milestone: "gear/psi:cad_assembly_psimetal", icon: "psi:cad_assembly_psimetal"}
+      ]
+      rewards: [
+        {id: "7AF2000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 24}
+        {id: "7AF2000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000002100"
+      title: "Upgrade the Core, Socket and Reserve"
+      icon: "psi:cad_battery_ultradense"
+      x: 28.869d
+      y: -2.138d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Build higher tier components and compare reachable Complexity, Projection, Bandwidth and battery storage.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The best combination depends on the program. Save a loadout for large programs and another for high capacity.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001F00"]
+      tasks: [
+        {id: "7AF2000000002101", type: "auram:psionic_milestone", milestone: "gear/psi:cad_core_hyperclocked", icon: "psi:cad_core_hyperclocked"}
+        {id: "7AF2000000002102", type: "auram:psionic_milestone", milestone: "gear/psi:cad_socket_transmissive", icon: "psi:cad_socket_transmissive"}
+        {id: "7AF2000000002103", type: "auram:psionic_milestone", milestone: "gear/psi:cad_battery_ultradense", icon: "psi:cad_battery_ultradense"}
+      ]
+      rewards: [
+        {id: "7AF2000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 24}
+        {id: "7AF2000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+        {id: "7AF2000000002112", auto: "disabled", type: "random", table_id: 8859143416991248386L}
+      ]
+    }
+    {
+      id: "7AF2000000002200"
+      title: "Tune for the End"
+      icon: "psi:ivory_substance"
+      x: 27.166d
+      y: 7.813d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Bring a working Psimetal CAD with Trick: Ebony & Ivory and a small supply of Coal and Quartz to the End.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Both recipes require the End. Gold and Diamond conversions are still separate native routes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000001F00"]
+      tasks: [
+        {id: "7AF2000000002201", type: "auram:psionic_milestone", milestone: "gear/psi:cad_assembly_psimetal", icon: "psi:cad_assembly_psimetal"}
+        {id: "7AF2000000002202", type: "auram:psionic_milestone", milestone: "stage/greater_infusion", icon: "psi:ivory_substance"}
+      ]
+      rewards: [
+        {id: "7AF2000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 27}
+        {id: "7AF2000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000002300"
+      title: "Capture Ebony Substance"
+      icon: "psi:ebony_substance"
+      x: 32.183d
+      y: 3.259d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Drop Coal or Charcoal in the End, then use the Ebony & Ivory trick within eight blocks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Combine the result with Psimetal for Ebony Psimetal. Its assembly recipe costs 10,000,000 FE in Auram.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002200"]
+      tasks: [
+        {id: "7AF2000000002301", type: "auram:psionic_milestone", milestone: "material/ebony_substance", icon: "psi:ebony_substance"}
+        {id: "7AF2000000002302", type: "auram:psionic_milestone", milestone: "gear/psi:ebony_substance", icon: "psi:ebony_substance"}
+      ]
+      rewards: [
+        {id: "7AF2000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 29}
+        {id: "7AF2000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000002400"
+      title: "Capture Ivory Substance"
+      icon: "psi:ivory_substance"
+      x: 30.405d
+      y: 8.745d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Drop Quartz in the End, then use the Ebony & Ivory trick within eight blocks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Combine the result with Psimetal for Ivory Psimetal. Its assembly recipe costs 4,000,000 FE in Auram.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002200"]
+      tasks: [
+        {id: "7AF2000000002401", type: "auram:psionic_milestone", milestone: "material/ivory_substance", icon: "psi:ivory_substance"}
+        {id: "7AF2000000002402", type: "auram:psionic_milestone", milestone: "gear/psi:ivory_substance", icon: "psi:ivory_substance"}
+      ]
+      rewards: [
+        {id: "7AF2000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 29}
+        {id: "7AF2000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000002500"
+      title: "Build the Ivory Shell"
+      icon: "psi:cad_assembly_ivory_psimetal"
+      x: 33.644d
+      y: 9.676d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Use the powered Ivory assembly recipe with the Ivory Block, Blutonium, Elementium, Grandidierite, Solar Diamond and Azurite.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Supply the Black Iron Slate and 4,000,000 FE. Assemble the real CAD and compare its native limits.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002400"]
+      tasks: [
+        {id: "7AF2000000002501", type: "auram:psionic_milestone", milestone: "gear/psi:ivory_psimetal", icon: "psi:ivory_psimetal"}
+        {id: "7AF2000000002502", type: "auram:psionic_milestone", milestone: "gear/psi:cad_assembly_ivory_psimetal", icon: "psi:cad_assembly_ivory_psimetal"}
+        {id: "7AF2000000002503", type: "auram:psionic_milestone", milestone: "cad/cad_assembly_ivory_psimetal", icon: "psi:cad_assembly_ivory_psimetal"}
+      ]
+      rewards: [
+        {id: "7AF2000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 31}
+        {id: "7AF2000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000002600"
+      title: "Build the Ebony Shell"
+      icon: "psi:cad_assembly_ebony_psimetal"
+      x: 35.612d
+      y: 3.606d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Prepare the Ebony Psimetal Block.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put it on the powered assembly pedestals with a Draconium Core, AE2 Singularity, Gaia Spirit Ingot, Eclipse Diamond and Red Matter.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Supply the Black Iron Slate and 10,000,000 FE. Assemble the real CAD to see its alternate stat profile.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002300"]
+      tasks: [
+        {id: "7AF2000000002601", type: "auram:psionic_milestone", milestone: "gear/psi:ebony_psimetal", icon: "psi:ebony_psimetal"}
+        {id: "7AF2000000002602", type: "auram:psionic_milestone", milestone: "gear/psi:cad_assembly_ebony_psimetal", icon: "psi:cad_assembly_ebony_psimetal"}
+        {id: "7AF2000000002603", type: "auram:psionic_milestone", milestone: "cad/cad_assembly_ebony_psimetal", icon: "psi:cad_assembly_ebony_psimetal"}
+      ]
+      rewards: [
+        {id: "7AF2000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 31}
+        {id: "7AF2000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000002700"
+      title: "Master the Material Spectrum"
+      icon: "psi:psigem_block"
+      x: 27.069d
+      y: 13.782d
+      description: [
+        "{\"text\":\"The Material Ladder\",\"color\":\"#D9B5FF\",\"bold\":true}"
+        "{\"text\":\"• Demonstrate successful Greater Infusion and both End conversions yourself.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a working Psimetal CAD.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native conversions and your first advanced focus show the complete material ladder. The final shells remain useful elective upgrades.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002200"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AF2000000002701", type: "auram:psionic_milestone", milestone: "material/psigem", icon: "psi:psigem_block"}
+        {id: "7AF2000000002702", type: "auram:psionic_milestone", milestone: "material/ebony_substance", icon: "psi:psigem_block"}
+        {id: "7AF2000000002703", type: "auram:psionic_milestone", milestone: "material/ivory_substance", icon: "psi:psigem_block"}
+        {id: "7AF2000000002704", type: "auram:psionic_milestone", milestone: "cad/cad_assembly_psimetal", icon: "psi:psigem_block"}
+      ]
+      rewards: [
+        {id: "7AF2000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 44}
+        {id: "7AF2000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 8}
+        {id: "7AF2000000002712", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AF2000000002713", auto: "disabled", type: "random", table_id: 8859143416991248387L}
+      ]
+    }
+    {
+      id: "7AF2000000002800"
+      title: "Choose a Focal Point"
+      icon: "psi:spell_bullet"
+      x: 2.386d
+      y: 4.543d
+      description: [
+        "{\"text\":\"Focal Delivery\",\"color\":\"#9FB9FD\",\"bold\":true}"
+        "{\"text\":\"• Start with an imprinted Basic Bullet.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the guide's Focal Point page to see how a target location differs from the caster.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Load and select a new bullet before performing each route. Debug makes it easy to tell when a delayed spell actually fired.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF2000000002801", type: "auram:psionic_milestone", milestone: "program/imprinted", icon: "psi:spell_bullet"}
+        {id: "7AF2000000002802", type: "auram:psionic_milestone", milestone: "gear/psi:spell_bullet", icon: "psi:spell_bullet"}
+      ]
+      rewards: [
+        {id: "7AF2000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 17}
+        {id: "7AF2000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 2}
+      ]
+    }
+    {
+      id: "7AF2000000002900"
+      title: "Do Work with a Basic Bullet"
+      icon: "psi:cad"
+      x: 8.137d
+      y: 6.369d
+      description: [
+        "{\"text\":\"Focal Delivery\",\"color\":\"#9FB9FD\",\"bold\":true}"
+        "{\"text\":\"• Cast a paid Basic Bullet exercise such as a temporary light or an effect on yourself.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Watch for the intended effect and the Psi spent. A failed compile, unsupported CAD or empty socket will not count.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002800"]
+      tasks: [
+        {id: "7AF2000000002901", type: "auram:psionic_milestone", milestone: "cast/manual", icon: "psi:cad"}
+      ]
+      rewards: [
+        {id: "7AF2000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 19}
+        {id: "7AF2000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 3}
+      ]
+    }
+    {
+      id: "7AF2000000002A00"
+      title: "Resolve a Projectile on Impact"
+      icon: "psi:spell_bullet_projectile"
+      x: 3.491d
+      y: 8.517d
+      description: [
+        "{\"text\":\"Focal Delivery\",\"color\":\"#9FB9FD\",\"bold\":true}"
+        "{\"text\":\"• Imprint a Projectile Spell Bullet.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fire it into a safe surface with a reversible exercise.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The spell uses the projectile as its focal point when it hits. A launch without a resolved spell earns no credit.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002800"]
+      tasks: [
+        {id: "7AF2000000002A01", type: "auram:psionic_milestone", milestone: "gear/psi:spell_bullet_projectile", icon: "psi:spell_bullet_projectile"}
+        {id: "7AF2000000002A02", type: "auram:psionic_milestone", milestone: "cast/projectile", icon: "psi:spell_bullet_projectile"}
+      ]
+      rewards: [
+        {id: "7AF2000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 19}
+        {id: "7AF2000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 3}
+        {id: "7AF2000000002A12", auto: "disabled", type: "random", table_id: 8859143416991248385L}
+      ]
+    }
+    {
+      id: "7AF2000000002B00"
+      title: "Cast on the Fuse"
+      icon: "psi:spell_bullet_grenade"
+      x: 9.784d
+      y: 10.551d
+      description: [
+        "{\"text\":\"Focal Delivery\",\"color\":\"#9FB9FD\",\"bold\":true}"
+        "{\"text\":\"• Run the same exercise with a Grenade Bullet.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place it where it can wait safely for its three-second fuse.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"It follows gravity and resolves when its timer expires. Observe where the effect happens.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002A00"]
+      tasks: [
+        {id: "7AF2000000002B01", type: "auram:psionic_milestone", milestone: "gear/psi:spell_bullet_grenade", icon: "psi:spell_bullet_grenade"}
+        {id: "7AF2000000002B02", type: "auram:psionic_milestone", milestone: "cast/grenade", icon: "psi:spell_bullet_grenade"}
+      ]
+      rewards: [
+        {id: "7AF2000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000002C00"
+      title: "Keep a Circle Working"
+      icon: "psi:spell_bullet_circle"
+      x: 7.518d
+      y: 11.598d
+      description: [
+        "{\"text\":\"Focal Delivery\",\"color\":\"#9FB9FD\",\"bold\":true}"
+        "{\"text\":\"• Aim a Circle Bullet at a nearby solid surface.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a reversible spell that gives an observable result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A placed Circle runs twenty times at four times per second. The world position becomes the focal point.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002A00"]
+      tasks: [
+        {id: "7AF2000000002C01", type: "auram:psionic_milestone", milestone: "gear/psi:spell_bullet_circle", icon: "psi:spell_bullet_circle"}
+        {id: "7AF2000000002C02", type: "auram:psionic_milestone", milestone: "cast/circle", icon: "psi:spell_bullet_circle"}
+      ]
+      rewards: [
+        {id: "7AF2000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000002D00"
+      title: "Use Your Spell Detonator"
+      icon: "psi:detonator"
+      x: 5.066d
+      y: 12.36d
+      description: [
+        "{\"text\":\"Focal Delivery\",\"color\":\"#9FB9FD\",\"bold\":true}"
+        "{\"text\":\"• Place a programmed Charge.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the Spell Detonator to release it and check the actual result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Charge waits for the trigger and has a five-minute native lifespan.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002A00"]
+      tasks: [
+        {id: "7AF2000000002D01", type: "auram:psionic_milestone", milestone: "gear/psi:spell_bullet_charge", icon: "psi:spell_bullet_charge"}
+        {id: "7AF2000000002D02", type: "auram:psionic_milestone", milestone: "gear/psi:detonator", icon: "psi:detonator"}
+        {id: "7AF2000000002D03", type: "auram:psionic_milestone", milestone: "cast/charge", icon: "psi:detonator"}
+      ]
+      rewards: [
+        {id: "7AF2000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000002E00"
+      title: "Trigger a Spell Mine"
+      icon: "psi:spell_bullet_mine"
+      x: 2.49d
+      y: 12.818d
+      description: [
+        "{\"text\":\"Focal Delivery\",\"color\":\"#9FB9FD\",\"bold\":true}"
+        "{\"text\":\"• Use a Mine Bullet with a harmless effect.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Step near it or use a suitable test entity to trigger it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The mine releases on contact and expires after five minutes. Load a harmless Debug demonstration first.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002A00"]
+      tasks: [
+        {id: "7AF2000000002E01", type: "auram:psionic_milestone", milestone: "gear/psi:spell_bullet_mine", icon: "psi:spell_bullet_mine"}
+        {id: "7AF2000000002E02", type: "auram:psionic_milestone", milestone: "cast/mine", icon: "psi:spell_bullet_mine"}
+      ]
+      rewards: [
+        {id: "7AF2000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000002F00"
+      title: "Run and Stop a Loopcast"
+      icon: "psi:spell_bullet_loop"
+      x: 11.809d
+      y: 9.244d
+      description: [
+        "{\"text\":\"Focal Delivery\",\"color\":\"#9FB9FD\",\"bold\":true}"
+        "{\"text\":\"• Use an observable paid spell in a Loopcast Bullet for at least two successful pulses.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Change the selected socket or stop holding the CAD.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"It evaluates four times per second. Keep enough Psi to stop normally and use a spare clear area for testing.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002900"]
+      tasks: [
+        {id: "7AF2000000002F01", type: "auram:psionic_milestone", milestone: "gear/psi:spell_bullet_loop", icon: "psi:spell_bullet_loop"}
+        {id: "7AF2000000002F02", type: "auram:psionic_milestone", milestone: "cast/loop_ended", icon: "psi:spell_bullet_loop"}
+      ]
+      rewards: [
+        {id: "7AF2000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000003000"
+      title: "Measure the Field with a Ruler"
+      icon: "psi:vector_ruler"
+      x: -0.147d
+      y: 12.96d
+      description: [
+        "{\"text\":\"Focal Delivery\",\"color\":\"#9FB9FD\",\"bold\":true}"
+        "{\"text\":\"• Record a position with the Vector Ruler and use a Ruler Vector selector to feed it into a spell.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use a point inside the focal radius. Start by printing the vector before asking a paid trick to use it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000002A00"]
+      tasks: [
+        {id: "7AF2000000003001", type: "auram:psionic_milestone", milestone: "gear/psi:vector_ruler", icon: "psi:vector_ruler"}
+      ]
+      rewards: [
+        {id: "7AF2000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 18}
+        {id: "7AF2000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000003100"
+      title: "Socket a Psimetal Tool"
+      icon: "psi:psimetal_pickaxe"
+      x: -3.654d
+      y: 4.014d
+      description: [
+        "{\"text\":\"Tools and Sensors\",\"color\":\"#EBA39C\",\"bold\":true}"
+        "{\"text\":\"• Craft a Psimetal Pickaxe and socket a program with a demonstrable real effect.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Carry a CAD to supply its Psi.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The tool can pass block or attack data to the program so it responds to the original action.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF2000000003101", type: "auram:psionic_milestone", milestone: "gear/psi:psimetal_pickaxe", icon: "psi:psimetal_pickaxe"}
+        {id: "7AF2000000003102", type: "auram:psionic_milestone", milestone: "gear/psi:spell_bullet", icon: "psi:spell_bullet"}
+      ]
+      rewards: [
+        {id: "7AF2000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 14}
+        {id: "7AF2000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 2}
+      ]
+    }
+    {
+      id: "7AF2000000003200"
+      title: "Cast from a Block Break"
+      icon: "psi:psimetal_pickaxe"
+      x: -4.066d
+      y: 8.364d
+      description: [
+        "{\"text\":\"Tools and Sensors\",\"color\":\"#EBA39C\",\"bold\":true}"
+        "{\"text\":\"• Break a real block with a loaded Psimetal tool whose program performs an observable action.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Compare with a normal basic cast and test the selector that exposes the broken block.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003100"]
+      tasks: [
+        {id: "7AF2000000003201", type: "auram:psionic_milestone", milestone: "cast/tool", icon: "psi:psimetal_pickaxe"}
+      ]
+      rewards: [
+        {id: "7AF2000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 19}
+        {id: "7AF2000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 3}
+      ]
+    }
+    {
+      id: "7AF2000000003300"
+      title: "Inspect the Sword's Attack Target"
+      icon: "psi:psimetal_sword"
+      x: -3.862d
+      y: 12.615d
+      description: [
+        "{\"text\":\"Tools and Sensors\",\"color\":\"#EBA39C\",\"bold\":true}"
+        "{\"text\":\"• Socket a reversible spell in a Psimetal Sword.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the Attack Target selector with a suitable target.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A sword responds to an attack. Keep the original target and its range in mind when assembling the spell.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003200"]
+      tasks: [
+        {id: "7AF2000000003301", type: "auram:psionic_milestone", milestone: "gear/psi:psimetal_sword", icon: "psi:psimetal_sword"}
+        {id: "7AF2000000003302", type: "auram:psionic_milestone", milestone: "stage/tool_casting", icon: "psi:psimetal_sword"}
+      ]
+      rewards: [
+        {id: "7AF2000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000003400"
+      title: "Repair a Stowed Tool"
+      icon: "psi:psimetal_axe"
+      x: -7.845d
+      y: 11.469d
+      description: [
+        "{\"text\":\"Tools and Sensors\",\"color\":\"#EBA39C\",\"bold\":true}"
+        "{\"text\":\"• Wear down a Psimetal tool and stow it away from both hands.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Maintain a Psi pool above half to see it repair.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Native repair spends 150 Psi per damage point in ordinary conditions. Psimetal Tempering reduces just this cost.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003200"]
+      tasks: [
+        {id: "7AF2000000003401", type: "auram:psionic_milestone", milestone: "gear/psi:psimetal_axe", icon: "psi:psimetal_axe"}
+        {id: "7AF2000000003402", type: "auram:psionic_milestone", milestone: "gear/psi:psimetal_shovel", icon: "psi:psimetal_shovel"}
+      ]
+      rewards: [
+        {id: "7AF2000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 18}
+        {id: "7AF2000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000003500"
+      title: "Craft the Psimetal Exosuit"
+      icon: "psi:psimetal_exosuit_chestplate"
+      x: -8.828d
+      y: 5.8d
+      description: [
+        "{\"text\":\"Tools and Sensors\",\"color\":\"#EBA39C\",\"bold\":true}"
+        "{\"text\":\"• Use Psimetal and Psigems to craft the four Exosuit pieces.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Each piece can hold a spell. Choose an easily observed effect while setting up its event.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003100"]
+      tasks: [
+        {id: "7AF2000000003501", type: "auram:psionic_milestone", milestone: "gear/psi:psimetal_exosuit_helmet", icon: "psi:psimetal_exosuit_helmet"}
+        {id: "7AF2000000003502", type: "auram:psionic_milestone", milestone: "gear/psi:psimetal_exosuit_chestplate", icon: "psi:psimetal_exosuit_chestplate"}
+        {id: "7AF2000000003503", type: "auram:psionic_milestone", milestone: "gear/psi:psimetal_exosuit_leggings", icon: "psi:psimetal_exosuit_leggings"}
+        {id: "7AF2000000003504", type: "auram:psionic_milestone", milestone: "gear/psi:psimetal_exosuit_boots", icon: "psi:psimetal_exosuit_boots"}
+      ]
+      rewards: [
+        {id: "7AF2000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 16}
+        {id: "7AF2000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 3}
+      ]
+    }
+    {
+      id: "7AF2000000003600"
+      title: "Wire the Exosuit Controller"
+      icon: "psi:exosuit_controller"
+      x: -12.811d
+      y: 8.417d
+      description: [
+        "{\"text\":\"Tools and Sensors\",\"color\":\"#EBA39C\",\"bold\":true}"
+        "{\"text\":\"• Make an Exosuit Controller, load an armor socket and try the Trigger sensor.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Controller lets you select equipped piece sockets. Check that its active slot matches the piece you want to test.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003500"]
+      tasks: [
+        {id: "7AF2000000003601", type: "auram:psionic_milestone", milestone: "gear/psi:exosuit_controller", icon: "psi:exosuit_controller"}
+        {id: "7AF2000000003602", type: "auram:psionic_milestone", milestone: "gear/psi:exosuit_sensor_trigger", icon: "psi:exosuit_sensor_trigger"}
+      ]
+      rewards: [
+        {id: "7AF2000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 18}
+        {id: "7AF2000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000003700"
+      title: "Resolve a Live Sensor Spell"
+      icon: "psi:exosuit_sensor_light"
+      x: -16.795d
+      y: 11.034d
+      description: [
+        "{\"text\":\"Tools and Sensors\",\"color\":\"#EBA39C\",\"bold\":true}"
+        "{\"text\":\"• Attach a sensor and provoke its native condition with a harmless test spell socketed in the armor.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Try entering a dark room, touching water or triggering your configured sensor. Observe the programmed result.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003600"]
+      tasks: [
+        {id: "7AF2000000003701", type: "auram:psionic_milestone", milestone: "cast/sensor", icon: "psi:exosuit_sensor_light"}
+      ]
+      rewards: [
+        {id: "7AF2000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 23}
+        {id: "7AF2000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+        {id: "7AF2000000003712", auto: "disabled", type: "item", item: "psi:psidust", count: 12}
+      ]
+    }
+    {
+      id: "7AF2000000003800"
+      title: "Compare the Five Sensors"
+      icon: "psi:exosuit_sensor_water"
+      x: -17.176d
+      y: 14.545d
+      description: [
+        "{\"text\":\"Tools and Sensors\",\"color\":\"#EBA39C\",\"bold\":true}"
+        "{\"text\":\"• Compare the Heat, Light, Stress, Water and Trigger sensor inputs with the stock suit triggers.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Choose an event suited to the spell. Avoid spending Psi on reactions you trigger constantly by accident.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003700"]
+      tasks: [
+        {id: "7AF2000000003801", type: "auram:psionic_milestone", milestone: "gear/psi:exosuit_sensor_heat", icon: "psi:exosuit_sensor_heat"}
+        {id: "7AF2000000003802", type: "auram:psionic_milestone", milestone: "gear/psi:exosuit_sensor_light", icon: "psi:exosuit_sensor_light"}
+        {id: "7AF2000000003803", type: "auram:psionic_milestone", milestone: "gear/psi:exosuit_sensor_stress", icon: "psi:exosuit_sensor_stress"}
+        {id: "7AF2000000003804", type: "auram:psionic_milestone", milestone: "gear/psi:exosuit_sensor_water", icon: "psi:exosuit_sensor_water"}
+        {id: "7AF2000000003805", type: "auram:psionic_milestone", milestone: "gear/psi:exosuit_sensor_trigger", icon: "psi:exosuit_sensor_trigger"}
+      ]
+      rewards: [
+        {id: "7AF2000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 22}
+        {id: "7AF2000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 5}
+      ]
+    }
+    {
+      id: "7AF2000000003900"
+      title: "Build a Working Spell Toolkit"
+      icon: "psi:psimetal_exosuit_helmet"
+      x: -21.363d
+      y: 10.774d
+      description: [
+        "{\"text\":\"Tools and Sensors\",\"color\":\"#EBA39C\",\"bold\":true}"
+        "{\"text\":\"• Demonstrate a practical tool cast, an actual Exosuit trigger and a Loopcast that resolves and stops safely.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep a general-purpose program for travel and a distinct one for the tools you use in the workshop.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003700"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AF2000000003901", type: "auram:psionic_milestone", milestone: "cast/tool", icon: "psi:psimetal_exosuit_helmet"}
+        {id: "7AF2000000003902", type: "auram:psionic_milestone", milestone: "cast/sensor", icon: "psi:psimetal_exosuit_helmet"}
+        {id: "7AF2000000003903", type: "auram:psionic_milestone", milestone: "cast/loop_ended", icon: "psi:psimetal_exosuit_helmet"}
+        {id: "7AF2000000003904", type: "auram:psionic_milestone", milestone: "gear/psi:exosuit_controller", icon: "psi:exosuit_controller"}
+      ]
+      rewards: [
+        {id: "7AF2000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 44}
+        {id: "7AF2000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 8}
+        {id: "7AF2000000003912", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AF2000000003913", auto: "disabled", type: "random", table_id: 8859143416991248387L}
+      ]
+    }
+    {
+      id: "7AF2000000003A00"
+      title: "Set Up a Safe Testing Field"
+      icon: "psi:cad"
+      x: -6.361d
+      y: -0.256d
+      description: [
+        "{\"text\":\"Applied Spellcraft\",\"color\":\"#B4DA85\",\"bold\":true}"
+        "{\"text\":\"• Use the same small Debug program as a probe in a clear field with visible reference points.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Practice near a safe wall or open ground. Start with reversible effects and stay inside the native focal radius.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF2000000003A01", type: "auram:psionic_milestone", milestone: "exercise/debug", icon: "psi:cad"}
+      ]
+      rewards: [
+        {id: "7AF2000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 17}
+        {id: "7AF2000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 2}
+      ]
+    }
+    {
+      id: "7AF2000000003B00"
+      title: "Place a Temporary Spell Light"
+      icon: "psi:psidust"
+      x: -11.041d
+      y: 2.76d
+      description: [
+        "{\"text\":\"Applied Spellcraft\",\"color\":\"#B4DA85\",\"bold\":true}"
+        "{\"text\":\"• Give Trick: Conjure Light a replaceable position and a positive time in ticks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The lit construct should appear and expire. Lingering Constructs extends that timer once learned.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003A00"]
+      tasks: [
+        {id: "7AF2000000003B01", type: "auram:psionic_milestone", milestone: "construct/light", icon: "psi:psidust"}
+        {id: "7AF2000000003B02", type: "auram:psionic_milestone", milestone: "construct/timed", icon: "psi:psidust"}
+      ]
+      rewards: [
+        {id: "7AF2000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 19}
+        {id: "7AF2000000003B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 3}
+      ]
+    }
+    {
+      id: "7AF2000000003C00"
+      title: "Build a Temporary Platform"
+      icon: "psi:psimetal_block"
+      x: -16.023d
+      y: 4.005d
+      description: [
+        "{\"text\":\"Applied Spellcraft\",\"color\":\"#B4DA85\",\"bold\":true}"
+        "{\"text\":\"• Use Trick: Conjure Block on a replaceable position to make one temporary scaffold block.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Set a positive timer where useful and test where the block will expire. A solid occupied position cannot be replaced by this trial.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003B00"]
+      tasks: [
+        {id: "7AF2000000003C01", type: "auram:psionic_milestone", milestone: "construct/block", icon: "psi:psimetal_block"}
+      ]
+      rewards: [
+        {id: "7AF2000000003C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000003C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000003D00"
+      title: "Break a Block with a Spell"
+      icon: "psi:psimetal_pickaxe"
+      x: -11.581d
+      y: 0.623d
+      description: [
+        "{\"text\":\"Applied Spellcraft\",\"color\":\"#B4DA85\",\"bold\":true}"
+        "{\"text\":\"• Use Trick: Break Block on a safe harvestable block at known range.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The target must be a loaded, permitted block. Confirm that the old block actually disappeared and the items dropped.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003A00"]
+      tasks: [
+        {id: "7AF2000000003D01", type: "auram:psionic_milestone", milestone: "exercise/block_work", icon: "psi:psimetal_pickaxe"}
+      ]
+      rewards: [
+        {id: "7AF2000000003D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 19}
+        {id: "7AF2000000003D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 3}
+      ]
+    }
+    {
+      id: "7AF2000000003E00"
+      title: "Test Spell Smelting"
+      icon: "psi:psimetal"
+      x: -16.807d
+      y: 0.904d
+      description: [
+        "{\"text\":\"Applied Spellcraft\",\"color\":\"#B4DA85\",\"bold\":true}"
+        "{\"text\":\"• Use the Encyclopaedia's Smeltery example to process a known native target.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the precise result before using this on a room full of resources. Your spell sees the current focal event.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003D00"]
+      tasks: [
+        {id: "7AF2000000003E01", type: "auram:psionic_milestone", milestone: "stage/smeltery", icon: "psi:psimetal"}
+      ]
+      rewards: [
+        {id: "7AF2000000003E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000003E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+    {
+      id: "7AF2000000003F00"
+      title: "Apply a Small Motion Vector"
+      icon: "psi:cad_core_overclocked"
+      x: -11.433d
+      y: -1.551d
+      description: [
+        "{\"text\":\"Applied Spellcraft\",\"color\":\"#B4DA85\",\"bold\":true}"
+        "{\"text\":\"• Use Trick: Add Motion with a small positive real speed and a valid direction on yourself or an eligible nearby target.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Watch for the actual movement to verify that the direction points where you intended.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003A00"]
+      tasks: [
+        {id: "7AF2000000003F01", type: "auram:psionic_milestone", milestone: "exercise/motion", icon: "psi:cad_core_overclocked"}
+      ]
+      rewards: [
+        {id: "7AF2000000003F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 19}
+        {id: "7AF2000000003F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 3}
+      ]
+    }
+    {
+      id: "7AF2000000004000"
+      title: "Apply a Practical Status Effect"
+      icon: "psi:cad_core_radiative"
+      x: -10.605d
+      y: -3.632d
+      description: [
+        "{\"text\":\"Applied Spellcraft\",\"color\":\"#B4DA85\",\"bold\":true}"
+        "{\"text\":\"• Use a positive effect such as Night Vision through a valid targeted spell.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Choose a short duration and verify the active status. Reapplying an equivalent effect can fail to replace the existing one.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003A00"]
+      tasks: [
+        {id: "7AF2000000004001", type: "auram:psionic_milestone", milestone: "exercise/status", icon: "psi:cad_core_radiative"}
+      ]
+      rewards: [
+        {id: "7AF2000000004010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 19}
+        {id: "7AF2000000004011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 3}
+      ]
+    }
+    {
+      id: "7AF2000000004100"
+      title: "Record and Rewind a Moment"
+      icon: "psi:cad_core_hyperclocked"
+      x: -16.592d
+      y: -2.25d
+      description: [
+        "{\"text\":\"Applied Spellcraft\",\"color\":\"#B4DA85\",\"bold\":true}"
+        "{\"text\":\"• Use the guide's Eidos exercise.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Make an anchor, move somewhere safe, and apply the reversal to begin restoring a recorded moment.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Test this with room to move. Eidos has its own history and native limits.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF2000000003F00"]
+      tasks: [
+        {id: "7AF2000000004101", type: "auram:psionic_milestone", milestone: "exercise/eidos", icon: "psi:cad_core_hyperclocked"}
+      ]
+      rewards: [
+        {id: "7AF2000000004110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:psionic", amount: 21}
+        {id: "7AF2000000004111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:psionic", amount: 4}
+      ]
+    }
+  ]
+}
