@@ -1,15 +1,16 @@
 # Thaumcraft progression in Auram
 
-Thaumcraft is the Journal chapter. Thaumaturge 1.1.16 is the installed Forge
-1.20.1 mod, built from [commit 976e95442](https://github.com/AuramMods/Thaumaturge/tree/976e95442).
+Thaumcraft is the Journal chapter. Thaumaturge 1.1.17 is the installed Forge
+1.20.1 mod, built from [commit 8357b1dbf](https://github.com/AuramMods/Thaumaturge/tree/8357b1dbf).
+The ranked adaptations use Adapt 3.0.1 and AuramCore 1.0.100.
 Auram adds the **Thaumaturge** Adapt line (`auram:thaumaturge`) with a
 Thaumonomicon icon and muted violet (`#9367C8`). The description points
 players toward aura, essentia and the Outer Lands. FTB Quests is 2001.4.17.
 
 The Thaumonomicon is the authority for recipes, stages and observations.
 Its text is authored in the port’s
-[English research entries](https://github.com/AuramMods/Thaumaturge/blob/976e95442/src/main/java/com/leclowndu93150/thaumaturge/data/lang/ResearchTextEn.java)
-and [additional guide text](https://github.com/AuramMods/Thaumaturge/blob/976e95442/src/main/java/com/leclowndu93150/thaumaturge/data/lang/TTEnglishProvider.java).
+[English research entries](https://github.com/AuramMods/Thaumaturge/blob/8357b1dbf/src/main/java/com/leclowndu93150/thaumaturge/data/lang/ResearchTextEn.java)
+and [additional guide text](https://github.com/AuramMods/Thaumaturge/blob/8357b1dbf/src/main/java/com/leclowndu93150/thaumaturge/data/lang/TTEnglishProvider.java).
 The pack’s `config/thaumaturge/aspect_index.json` supplies its item-to-aspect
 index. Thaumic Energistics activates alongside the installed AE2. The main
 path also works independently of that optional research tab. Server settings
@@ -105,10 +106,12 @@ flowchart TD
 
 ## Progress evidence and rewards
 
-The welcome can be checked immediately or completed by saved crystal or
-Thaumonomicon discovery. AuramCore assigns the personal line after that
-discovery, or after an FTB team completes the intro. Once assigned, an
-explicit withdrawal can still be honored. Research tasks read each
+Thaumaturge records the first crystal discovery when a player breaks a
+cluster or picks up an essentia crystal. The Journal reveals the chapter
+when its welcome task sees that saved discovery, including on existing
+saves. The Journal follows FTB's team visibility rules. AuramCore assigns
+the skill when each player makes their own discovery. Existing
+assignments are kept, and a manual withdrawal is still honored. Research tasks read each
 player’s native persistent research through `PlayerResearchAccess` on
 the server. Flexible progression records qualifying evidence from other
 branches before their Journal connections are complete. Adapt XP,
@@ -130,59 +133,57 @@ research, realm entry or a first Primordial Pearl. The overall capstone
 guarantees a spare Pearl after the player’s team already earned that
 study, plus void metal and one point of permanent Adapt Power.
 
-## Proposed Adapt adaptations
+## Thaumaturge adaptations
 
-- [ ] **Thaumic Sense** · Two ranks. Rank 1 enables the Goggles of
-  Revealing overlays through Thaumaturge’s `GogglesAccess`. It leaves
-  vis discounts and equipment bonuses to items. Rank 2 lets a discovery
-  through Adapt also perform a normal Thaumometer scan. Include items
-  noticed in chests or picked up, and mobs and blocks the player looks
-  at. Use validated server-side discovery and Thaumaturge’s supported
-  `ScanningManager` API. Once every 60 seconds, process 30% of the
-  eligible historical discoveries still unscanned, rounded up so the
-  last entry can clear. Adapt 3.0 exposes block, item and mob histories
-  through `PlayerData`, while its public profile can record a discovery.
-  Prefer adding a public discovery event and snapshot to Adapt. Historic
-  records contain type IDs, so reconcile type-level aspects and keep
-  position-dependent node and variant-dependent scans tied to a live
-  subject. Deduplicate by native scan identity and preserve research
-  prerequisites. Unlock rank 2 after deliberate Thaumometer research.
-- [ ] **Deep Fortitude** · Three ranks. Reduce newly received temporary
-  and permanent Warp by 10%, 20% and 30%. Apply the same gain reduction
-  to the port’s regular Warp bucket. Temporary Warp erodes about
-  17%, 33% and 50% faster at those ranks. Permanent Warp keeps its
-  existing permanence. Hook incoming gain at `WarpManager.addWarp`
-  and native decay at `WarpEvents.checkWarpEvent`. Use fractional accounting or
-  unbiased rounding for small Warp gains. Unlock after firsthand Warp.
-- [ ] **Steady Hand** · After a successful infusion, give a small
-  stability bonus to a matrix the player starts. Clamp it below the
-  benefit of an intentionally balanced altar. Keep bad layouts risky.
-- [ ] **Essentia Accountant** · After Warded Jars, tag one pinned essentia
-  requirement from a known recipe and show how much of it is present in
-  nearby labelled jars. Refresh only when looking at the altar or jar.
-- [ ] **Primal Conservation** · After building a Recharge Pedestal, refund
-  a small portion of wand vis spent on a non-combat cast. Gate the refund
-  behind a cooldown and charge caps so it cannot create a vis loop.
-- [ ] **Golem Foreman** · After Golem Logistics, show the first blocked
-  step of a route when looking at a golem with a bell. Only report jobs
-  that player can inspect. Keep seal range and action rates as they are.
-- [ ] **Rift Cartographer** · After returning from the Outer Lands, retain
-  one short-lived bearing to the most recently examined local rift.
-  Require a scan and cap the radius so the ability never probes chunks
-  beyond what the player has loaded.
+Adapt indexes these IDs below `auram:thaumaturge/`. Each has a 16×16
+sprite in AuramCore and displays its rank effects in Skills. The default
+first rank costs one Knowledge. Later ranks use Adapt’s normal cost curve
+with base cost 2 and cost factor 0.45, and consume normal Ability Power.
+The game reads the player’s own milestone evidence before purchase and
+before applying a learned rank. Disabling the adaptation in Adapt stops
+its effect without clearing the learned rank.
+
+| Adaptation ID suffix | Required milestone | Rank effects |
+| --- | --- | --- |
+| `thaumic_sense` | Crystal discovery for rank 1. Complete First Steps with a Thaumometer for rank 2. | Rank 1 enables Goggles of Revealing overlays through Thaumaturge’s native goggles check. Rank 2 also scans live Adapt discoveries and reconciles 30% of eligible unscanned history every 60 seconds, rounded up. Worn equipment still determines vis discounts and gear bonuses. |
+| `deep_fortitude` | Experience Warp firsthand. Existing Warp research qualifies. | Ranks 1, 2 and 3 prevent 10%, 20% and 30% of incoming Warp in all three buckets. Native temporary decay is about 17%, 33% and 50% faster. Fractional remainders persist across small gains. Permanent Warp retains its permanence. |
+| `steady_hand` | Personally complete an infusion. | Ranks 1, 2 and 3 add 0.75, 1.25 and 1.75 stability once when you start a valid infusion. The normal stability cap applies and a poorly arranged altar remains unstable. |
+| `essentia_accountant` | Complete Warded Jars and Labels. | Ranks 1, 2 and 3 count matching labelled jars within 8, 12 and 16 blocks of the jar or matrix in view. Pin one required aspect with `/auram essentia pin <infusion-recipe-id> <aspect-id>` and remove it with `/auram essentia clear`. The command suggests entries from known research. |
+| `primal_conservation` | Complete Recharge Pedestal and have crafted or placed one. | Ranks 1, 2 and 3 refund 5%, 8% and 12% of vis actually spent on a successful utility cast, capped at 20, 30 and 40 centivis per aspect and at the wand’s capacity. Cooldowns are 10, 8 and 6 seconds. Mining, harvesting, exchanging, warding and blink effects qualify when every part of the spell is a supported utility part. |
+| `golem_foreman` | Complete Golem Logistics. | With a golem bell held, ranks 1, 2 and 3 inspect your golem from up to 8, 12 and 16 blocks. The action bar identifies its blocked approach or failed work step. Seals are checked against the player’s native access before disclosing the failure. Task range and speed use Thaumaturge’s regular rules. |
+| `rift_cartographer` | Return from the Outer Lands. A saved visit qualifies once you are outside. | Tracks one live flux rift examined with the Thaumometer for 20, 35 or 50 seconds. Ranks 1, 2 and 3 show its relative bearing and distance up to 24, 32 and 48 blocks. Only tracked entities in loaded chunks are considered. |
+
+Thaumic Sense uses Adapt’s server-side discovery events, including
+validated pickups, contents of opened chest menus, and blocks and mobs
+in view. Historical scans share Thaumaturge’s native item and creature
+scan keys. Old block and entity IDs supply base aspects. Aura nodes and
+variant-dependent research still require a live subject. Thaumaturge’s
+normal component-aspect prerequisites and scan rules apply to both.
+
+## Adaptation playtest
+
+A muted Forge 1.20.1 client with the relevant Auram mods opened a new
+world in the background. The Thaumcraft welcome stayed hidden until a
+native crystal pickup. The test verified every Adapt texture, the
+First Steps purchase gate, goggles activation and removal, and native
+Warp gain and decay at rank 3. At the workshop it started a native
+infusion, compared essentia counts at two ranks as a regular player,
+cast a utility spell and checked the actual wand refund, and provoked a
+blocked golem route to check owner-only reporting. It also used native
+rift scans to set and clear a bearing and reconciled eligible historical
+discoveries through the native scan API. The Thaumaturge build passed
+its 1,360 port assertions and 72 Forge GameTests.
 
 ## Future welcome gates and XP hooks
 
-1. Reveal Thaumcraft on first natural crystal discovery. Existing crystal
-   research already qualifies. This preserves the earliest organic start.
-2. Reveal it on receiving Strange Dreams or the Thaumonomicon. This is
+1. Reveal it on receiving Strange Dreams or the Thaumonomicon. This is
    a stronger commitment signal and would leave initial crystal hints to
    the future main chapter.
-3. Accept either a future main-chapter “Investigate the Crystals” milestone
+2. Accept either a future main-chapter “Investigate the Crystals” milestone
    or existing Thaumonomicon discovery. This keeps self-directed play and
    also gives the main chapter a visible route. Optional later mods can ask
    for a modest Thaumaturge level alongside their own discovery.
-4. Visiting the Outer Lands makes sense for a future advanced chapter or
+3. Visiting the Outer Lands makes sense for a future advanced chapter or
    an Eldritch reveal. It comes after too much Thaumcraft to open the
    introductory chapter.
 
@@ -257,11 +258,18 @@ after discovery and confirmed the saved receipt prevented a second grant
 after restart. Tests used Thaumaturge 1.1.16, Adapt 3.0.0 and FTB Quests
 2001.4.17.
 
+A second Journal playtest with the release jars verified the first
+crystal reveal, the immediate quest frontier, and the exact tooltip
+and icon for each side of Raise the Matrix. The task uses Thaumaturge
+research art and says to read below. The reward displays
+`+60 Skill XP (Thaumaturge)` with the line’s Thaumonomicon icon.
+[Raise the Matrix detail](thaumaturge/quest-detail.jpg)
+
 ## Journal milestones and payouts
 
 | Journal quest (ID) | Map position | Evidence | Journal predecessors | XP / Knowledge / Power | Items and table |
 | --- | --- | --- | --- | --- | --- |
-| The Beginning of Thaumcraft (`7A4A000000000100`) | 0, -12 | Welcome checkmark or saved discovery | Open | 0 / 0 / 0 | paper:4 |
+| The Beginning of Thaumcraft (`7A4A000000000100`) | 0, -12 | Saved crystal discovery | Open | 0 / 0 / 0 | paper:4 |
 | A Glint in the Stone (`7A4A000000000200`) | 0, -9.5 | Known gotcrystals | The Beginning of Thaumcraft | 12 / 0 / 0 | — |
 | Strange Dreams (`7A4A000000000300`) | 0, -7 | Known gotdream | A Glint in the Stone | 18 / 0 / 0 | — |
 | The Thaumonomicon (`7A4A000000000400`) | 0, -4.5 | Known gotthaumonomicon | Strange Dreams | 25 / 0 / 0 | — |
