@@ -182,3 +182,25 @@ work, including for players on an FTB team.
 | Sign the Master Ledger (`7AB1000000001E00`) | Balance the First Entry, Pay the Crafting Bill, Read the Slot Count, File a Working Filter, Send the First Item, Count the Change, Bind the Advanced Desk | `desk/withdraw`, `desk/craft`, `network/audit`, `routing/endpoint`, `routing/dispatch`, `stock/signal`, `remote/bound` | 33 / 5 / 1 | Inventory Cable ×24, Inventory Cable Connector (Filtered) ×2, Epic roll | Seven native work receipts |
 
 The Journal awards 461 Accounting XP, 67 Knowledge, and 1 Power across the chapter.
+
+## Journal and tips verification
+
+The muted background Forge client loaded 20 `auram:toms_storage/` tips and
+81 existing tips. The additions are in
+[minecraft/kubejs/assets/auram/tips/toms_storage](../../minecraft/kubejs/assets/auram/tips/toms_storage).
+The test used a fresh local player and editing off. Holding an exact starter
+revealed the welcome and four playable routes. The progressed visual fixture
+exposed every Journal node for layout review. The central master ledger uses a
+larger marker. Its convergence requirements are written in the detail rather
+than drawing seven lines through the four clusters.
+
+- [Fresh welcome](toms_storage/welcome.png)
+- [Complete chapter overview](toms_storage/overview.png)
+- [Dispatch and stock cluster](toms_storage/routing.png)
+- [Level Emitter task and rewards](toms_storage/detail.png)
+
+The milestone title directs the reader below and the reward resolves
+Accounting with the actual connector icon. The standard Forge/NightConfig
+cast exception occurred during integrated-server shutdown, after the
+fixture passed and saved the world. The isolated dedicated server
+started, registered the chapter, and shut down cleanly.
