@@ -1,0 +1,1865 @@
+{
+  id: "7AF4000000000000"
+  filename: "pneumaticcraft"
+  title: "PneumaticCraft"
+  icon: "pneumaticcraft:pressure_gauge"
+  order_index: -56
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AF4000000000100"
+      title: "Open the PneumaticCraft Guide"
+      icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "pneumaticcraft:book"}}
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"PneumaticCraft\",\"color\":\"#E6A05D\",\"bold\":true}"
+        "{\"text\":\"• Hold the PneumaticCraft guide in your main hand or offhand.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Pick it from the Book of Holding or get started with a native PneumaticCraft device.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native manual opens additional pages as you earn its advancements. This Journal records your workshop's fieldwork.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF4000000000101", type: "auram:pneumatics_milestone", milestone: "discovery", icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "pneumaticcraft:book"}}}
+      ]
+      rewards: [
+        {id: "7AF4000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 10}
+        {id: "7AF4000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 1}
+      ]
+    }
+    {
+      id: "7AF4000000000200"
+      title: "Prepare Compressed Iron"
+      icon: "pneumaticcraft:ingot_iron_compressed"
+      x: -2.873d
+      y: -5.47d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Use the Minecraft explosion recipe on some dropped Iron Ingots and collect the compressed result.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Look up the recipe and plan for some loss.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Once you have a Pressure Chamber, it can process Iron Ingots at 2 bar without the early recipe's loss.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF4000000000201", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:ingot_iron_compressed", icon: "pneumaticcraft:ingot_iron_compressed"}
+      ]
+      rewards: [
+        {id: "7AF4000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 14}
+        {id: "7AF4000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 2}
+        {id: "7AF4000000000212", auto: "disabled", type: "random", table_id: 8859706366944669697L}
+      ]
+    }
+    {
+      id: "7AF4000000000300"
+      title: "Supply the First Air Line"
+      icon: "pneumaticcraft:air_compressor"
+      x: -5.113d
+      y: -9.735d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Make an Air Compressor and connect Pressure Tubes to its air port.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add a vanilla burnable fuel and watch its pressure rise.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Close open seams and inspect the tubing connections. The basic line's ordinary working rating is 5 bar.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000200"]
+      tasks: [
+        {id: "7AF4000000000301", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:air_compressor", icon: "pneumaticcraft:air_compressor"}
+        {id: "7AF4000000000302", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pressure_tube", icon: "pneumaticcraft:pressure_tube"}
+      ]
+      rewards: [
+        {id: "7AF4000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 16}
+        {id: "7AF4000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+        {id: "7AF4000000000312", auto: "disabled", type: "random", table_id: 8859706366944669697L}
+      ]
+    }
+    {
+      id: "7AF4000000000400"
+      title: "Complete a Manual Pump Cycle"
+      icon: "pneumaticcraft:manual_compressor"
+      x: -15.037d
+      y: -9.706d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Install a Manual Compressor facing your line.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Work the handle several times, allowing the short stroke cooldown between clicks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A real full cycle adds up to 1,000 mL with Auram's setting. It's a useful first source for a small system.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000300"]
+      tasks: [
+        {id: "7AF4000000000401", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:manual_compressor", icon: "pneumaticcraft:manual_compressor"}
+        {id: "7AF4000000000402", type: "auram:pneumatics_milestone", milestone: "air/manual_cycle", icon: "pneumaticcraft:manual_compressor"}
+      ]
+      rewards: [
+        {id: "7AF4000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 21}
+        {id: "7AF4000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000000500"
+      title: "Read and Regulate the Air"
+      icon: "pneumaticcraft:manometer"
+      x: -5.081d
+      y: -14.585d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Measure pressure with the Manometer and add a Safety Tube Module.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put the narrow end of the Regulator on the lower-rated branch.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The stock Regulator permits 4.9 bar without a redstone signal. Redstone can lower the regulated outlet pressure.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000300"]
+      tasks: [
+        {id: "7AF4000000000501", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:manometer", icon: "pneumaticcraft:manometer"}
+        {id: "7AF4000000000502", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pressure_gauge_module", icon: "pneumaticcraft:pressure_gauge_module"}
+        {id: "7AF4000000000503", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:regulator_tube_module", icon: "pneumaticcraft:regulator_tube_module"}
+        {id: "7AF4000000000504", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:safety_tube_module", icon: "pneumaticcraft:safety_tube_module"}
+      ]
+      rewards: [
+        {id: "7AF4000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+        {id: "7AF4000000000512", auto: "disabled", type: "random", table_id: 8859706366944669697L}
+      ]
+    }
+    {
+      id: "7AF4000000000600"
+      title: "Form a Hollow Pressure Chamber"
+      icon: "pneumaticcraft:pressure_chamber_valve"
+      x: -12.416d
+      y: -17.23d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Build a hollow 3 by 3 by 3 shell and place a correctly oriented Valve at the center of a face.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check that the native chamber recognizes the finished structure.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The corners and edges take walls or Chamber Glass. Put the Valve or Interface on a face.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000500"]
+      tasks: [
+        {id: "7AF4000000000601", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pressure_chamber_wall", icon: "pneumaticcraft:pressure_chamber_wall"}
+        {id: "7AF4000000000602", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pressure_chamber_valve", icon: "pneumaticcraft:pressure_chamber_valve"}
+        {id: "7AF4000000000603", type: "auram:pneumatics_milestone", milestone: "air/chamber_formed", icon: "pneumaticcraft:pressure_chamber_valve"}
+      ]
+      rewards: [
+        {id: "7AF4000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 23}
+        {id: "7AF4000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+        {id: "7AF4000000000612", auto: "disabled", type: "item", item: "pneumaticcraft:pressure_chamber_glass", count: 4}
+      ]
+    }
+    {
+      id: "7AF4000000000700"
+      title: "Compress Iron in the Chamber"
+      icon: "pneumaticcraft:ingot_iron_compressed"
+      x: -17.422d
+      y: -18.446d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Drop an Iron Ingot into the interior as you finish sealing the chamber.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bring the working pressure to at least 2 bar and watch for its compressed output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Start with a single Iron Ingot and keep the chamber otherwise empty while checking personal fieldwork. Later you can load it automatically through an Interface.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000600"]
+      tasks: [
+        {id: "7AF4000000000701", type: "auram:pneumatics_milestone", milestone: "air/chamber_iron", icon: "pneumaticcraft:ingot_iron_compressed"}
+      ]
+      rewards: [
+        {id: "7AF4000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 25}
+        {id: "7AF4000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000000800"
+      title: "Feed the Chamber Through Interfaces"
+      icon: "pneumaticcraft:pressure_chamber_interface"
+      x: -11.103d
+      y: -21.14d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Orient one input and one output Interface on the faces of the chamber.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the import filter and the inventory or tube path that takes the output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Watch both transferred items and measured pressure. The doors need time to cycle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000600"]
+      tasks: [
+        {id: "7AF4000000000801", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pressure_chamber_interface", icon: "pneumaticcraft:pressure_chamber_interface"}
+        {id: "7AF4000000000802", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pressure_chamber_glass", icon: "pneumaticcraft:pressure_chamber_glass"}
+      ]
+      rewards: [
+        {id: "7AF4000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 22}
+        {id: "7AF4000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000000900"
+      title: "Cast Stone and Read a Recipe"
+      icon: "pneumaticcraft:compressed_stone"
+      x: -19.791d
+      y: -20.954d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Check the Pressure Chamber recipes for Compressed Stone and a Turbine Blade.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the pressure required before committing materials.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The same chamber can handle ice, flour and several other useful conversions. Check the exact recipe's inputs first.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000700"]
+      tasks: [
+        {id: "7AF4000000000901", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:compressed_stone", icon: "pneumaticcraft:compressed_stone"}
+        {id: "7AF4000000000902", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:turbine_blade", icon: "pneumaticcraft:turbine_blade"}
+      ]
+      rewards: [
+        {id: "7AF4000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 24}
+        {id: "7AF4000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000000A00"
+      title: "Try a Chamber Enchantment"
+      icon: "pneumaticcraft:pressure_chamber_glass"
+      x: -22.16d
+      y: -23.461d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Review the installed chamber's enchanting or disenchanting recipes and prepare a simple test item.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set aside a reference book so you can check the result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram blocks Quark Ancient Tomes and Tetra items from chamber disenchanting. Check the settings for other restricted items.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000900"]
+      tasks: [
+        {id: "7AF4000000000A01", type: "auram:pneumatics_milestone", milestone: "gear/minecraft:enchanted_book", icon: "minecraft:enchanted_book"}
+        {id: "7AF4000000000A02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pressure_chamber_glass", icon: "pneumaticcraft:pressure_chamber_glass"}
+      ]
+      rewards: [
+        {id: "7AF4000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 26}
+        {id: "7AF4000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000000B00"
+      title: "Separate Higher Pressure Branches"
+      icon: "pneumaticcraft:reinforced_pressure_tube"
+      x: -0.447d
+      y: -19.697d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Use Reinforced Pressure Tubes for a 10-bar branch and Advanced Tubes for a 20-bar branch.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a regulator between different pressure ratings.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Plant produces Reinforced Tubes. The Assembly Laser supplies an Advanced Tube recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000500"]
+      tasks: [
+        {id: "7AF4000000000B01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:reinforced_pressure_tube", icon: "pneumaticcraft:reinforced_pressure_tube"}
+        {id: "7AF4000000000B02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:advanced_pressure_tube", icon: "pneumaticcraft:advanced_pressure_tube"}
+      ]
+      rewards: [
+        {id: "7AF4000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 20}
+        {id: "7AF4000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000000C00"
+      title: "Control Flow and Temperature"
+      icon: "pneumaticcraft:thermostat_module"
+      x: -4.125d
+      y: -22.578d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Install modules for flow, redstone, and thermal control on a test run.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Toggle one input while reading how the output changes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Module Expansion Card enables the extra controls on supported modules. Check which end of the module faces the target.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000B00"]
+      tasks: [
+        {id: "7AF4000000000C01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:flow_detector_module", icon: "pneumaticcraft:flow_detector_module"}
+        {id: "7AF4000000000C02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:redstone_module", icon: "pneumaticcraft:redstone_module"}
+        {id: "7AF4000000000C03", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:thermostat_module", icon: "pneumaticcraft:thermostat_module"}
+        {id: "7AF4000000000C04", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:module_expansion_card", icon: "pneumaticcraft:module_expansion_card"}
+      ]
+      rewards: [
+        {id: "7AF4000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 22}
+        {id: "7AF4000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000000D00"
+      title: "Convert Energy into Air"
+      icon: "pneumaticcraft:flux_compressor"
+      x: 3.098d
+      y: -22.675d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Feed a Flux Compressor with FE and compare its output to an Advanced Air Compressor.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Run the Dynamo from its own regulated test branch.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Dynamo converts air into FE. Meter each direction separately so you can see what each device pays.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000B00"]
+      tasks: [
+        {id: "7AF4000000000D01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:flux_compressor", icon: "pneumaticcraft:flux_compressor"}
+        {id: "7AF4000000000D02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pneumatic_dynamo", icon: "pneumaticcraft:pneumatic_dynamo"}
+        {id: "7AF4000000000D03", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:advanced_air_compressor", icon: "pneumaticcraft:advanced_air_compressor"}
+      ]
+      rewards: [
+        {id: "7AF4000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 22}
+        {id: "7AF4000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000000E00"
+      title: "Build an Alternative Compressor"
+      icon: "pneumaticcraft:solar_compressor"
+      x: 3.519d
+      y: -25.758d
+      description: [
+        "{\"text\":\"The Pressure Workshop\",\"color\":\"#E9C784\",\"bold\":true}"
+        "{\"text\":\"• Try native heat, open-sky solar, or lightning as a power source.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Give each compressor a separate short air line while observing it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Thermal Compressor uses a temperature difference across opposing horizontal faces. Solar and electrostatic machines respond to different conditions.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000D00"]
+      tasks: [
+        {id: "7AF4000000000E01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:thermal_compressor", icon: "pneumaticcraft:thermal_compressor"}
+        {id: "7AF4000000000E02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:solar_compressor", icon: "pneumaticcraft:solar_compressor"}
+        {id: "7AF4000000000E03", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:electrostatic_compressor", icon: "pneumaticcraft:electrostatic_compressor"}
+      ]
+      rewards: [
+        {id: "7AF4000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 24}
+        {id: "7AF4000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000000F00"
+      title: "Start a Thermal Workshop"
+      icon: "pneumaticcraft:thermopneumatic_processing_plant"
+      x: 5.517d
+      y: -4.098d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Make the Thermopneumatic Processing Plant and a run of Heat Pipes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a separate controlled heat or pressure source for the recipes you plan to test.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Oil refining and renewable fuels open as separate routes. Machine tooltips show which conditions are met.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF4000000000F01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:thermopneumatic_processing_plant", icon: "pneumaticcraft:thermopneumatic_processing_plant"}
+        {id: "7AF4000000000F02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:heat_pipe", icon: "pneumaticcraft:heat_pipe"}
+      ]
+      rewards: [
+        {id: "7AF4000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 14}
+        {id: "7AF4000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 2}
+        {id: "7AF4000000000F12", auto: "disabled", type: "random", table_id: 8859706366944669697L}
+      ]
+    }
+    {
+      id: "7AF4000000001000"
+      title: "Find and Sample Crude Oil"
+      icon: "pneumaticcraft:seismic_sensor"
+      x: 6.825d
+      y: -9.093d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Use the Seismic Sensor to find a native Oil deposit and collect a sample in a bucket.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set an output tank aside before setting up the Refinery.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The village source and native Oil trades are extra ways to get started. Keep the amount you need for a first refinery cut.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000F00"]
+      tasks: [
+        {id: "7AF4000000001001", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:oil_bucket", icon: "pneumaticcraft:oil_bucket"}
+        {id: "7AF4000000001002", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:seismic_sensor", icon: "pneumaticcraft:seismic_sensor"}
+      ]
+      rewards: [
+        {id: "7AF4000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 16}
+        {id: "7AF4000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+      ]
+    }
+    {
+      id: "7AF4000000001100"
+      title: "Build a Hot Refinery"
+      icon: "pneumaticcraft:refinery"
+      x: 9.815d
+      y: -13.077d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Place the Refinery Controller with at least two Outputs in a line.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bring it to 373 K with Oil in its input tank.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"With two Outputs, the native recipe gives Diesel and LPG. The product tanks tell you which fraction each position is collecting.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001000"]
+      tasks: [
+        {id: "7AF4000000001101", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:refinery", icon: "pneumaticcraft:refinery"}
+        {id: "7AF4000000001102", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:refinery_output", icon: "pneumaticcraft:refinery_output"}
+      ]
+      rewards: [
+        {id: "7AF4000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000001200"
+      title: "Collect Separate Fuel Fractions"
+      icon: "pneumaticcraft:lpg_bucket"
+      x: 8.479d
+      y: -18.589d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Route the fuels into separate tanks and compare the two, three and four output configurations.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect a sample of each run.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The four-output recipe gives a total of 10 mB of product per 10 mB Oil. Use the individual fractions for the recipes that call for them.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001100"]
+      tasks: [
+        {id: "7AF4000000001201", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:lpg_bucket", icon: "pneumaticcraft:lpg_bucket"}
+        {id: "7AF4000000001202", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:diesel_bucket", icon: "pneumaticcraft:diesel_bucket"}
+        {id: "7AF4000000001203", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:kerosene_bucket", icon: "pneumaticcraft:kerosene_bucket"}
+        {id: "7AF4000000001204", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:gasoline_bucket", icon: "pneumaticcraft:gasoline_bucket"}
+      ]
+      rewards: [
+        {id: "7AF4000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 20}
+        {id: "7AF4000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000001300"
+      title: "Feed a Liquid Compressor"
+      icon: "pneumaticcraft:liquid_compressor"
+      x: 9.813d
+      y: -21.514d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Connect a suitable fuel to the Liquid Compressor and route its air into a regulated line.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect the larger advanced version's requirements separately.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"JEI lists which fluids are valid fuels. The pressure rating and compatible fuel are different checks.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001200"]
+      tasks: [
+        {id: "7AF4000000001301", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:liquid_compressor", icon: "pneumaticcraft:liquid_compressor"}
+        {id: "7AF4000000001302", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:advanced_liquid_compressor", icon: "pneumaticcraft:advanced_liquid_compressor"}
+      ]
+      rewards: [
+        {id: "7AF4000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 22}
+        {id: "7AF4000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000001400"
+      title: "Move Heat Across the Workshop"
+      icon: "pneumaticcraft:heat_pipe"
+      x: 14.811d
+      y: -16.071d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Connect a Heat Pipe or orient a Vortex Tube for a known hot side and cold side.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the machine readouts with and without a Heat Sink.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Insulate the transfer route where ambient temperature is taking heat away. Keep the hot and cold faces identifiable.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001100"]
+      tasks: [
+        {id: "7AF4000000001401", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:heat_pipe", icon: "pneumaticcraft:heat_pipe"}
+        {id: "7AF4000000001402", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:heat_sink", icon: "pneumaticcraft:heat_sink"}
+        {id: "7AF4000000001403", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:vortex_tube", icon: "pneumaticcraft:vortex_tube"}
+      ]
+      rewards: [
+        {id: "7AF4000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 20}
+        {id: "7AF4000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000001500"
+      title: "Make Liquid Plastic"
+      icon: "pneumaticcraft:thermopneumatic_processing_plant"
+      x: 17.142d
+      y: -18.6d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Feed the Thermopneumatic Processing Plant 100 mB LPG and Coal at 373 K or warmer.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check that its output is 1,000 mB Plastic.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A second installed route uses Biodiesel and Charcoal. Keep the liquid for the next cooling exercise.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001400"]
+      tasks: [
+        {id: "7AF4000000001501", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:thermopneumatic_processing_plant", icon: "pneumaticcraft:thermopneumatic_processing_plant"}
+        {id: "7AF4000000001502", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:plastic_bucket", icon: "pneumaticcraft:plastic_bucket"}
+      ]
+      rewards: [
+        {id: "7AF4000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 22}
+        {id: "7AF4000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000001600"
+      title: "Cool a Sheet of Plastic"
+      icon: "pneumaticcraft:heat_frame"
+      x: 16.835d
+      y: -22.43d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Put a Plastic bucket into a container with a Heat Frame and maintain a temperature at or below 273 K.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Recover the solid output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the cold side of a Vortex Tube or a compatible cold source. A colder frame can improve the native yield.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001500"]
+      tasks: [
+        {id: "7AF4000000001601", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:heat_frame", icon: "pneumaticcraft:heat_frame"}
+        {id: "7AF4000000001602", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:plastic", icon: "pneumaticcraft:plastic"}
+      ]
+      rewards: [
+        {id: "7AF4000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 24}
+        {id: "7AF4000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+        {id: "7AF4000000001612", auto: "disabled", type: "random", table_id: 8859706366944669698L}
+      ]
+    }
+    {
+      id: "7AF4000000001700"
+      title: "Make Lubricant from Fuel"
+      icon: "pneumaticcraft:lubricant_bucket"
+      x: 21.941d
+      y: -19.646d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Use the Plant at 373 K with a bucket's worth of Diesel or Biodiesel and Redstone.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect the Lubricant for future materials.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the Plant's input fluid type and leave enough capacity in its output tank.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001500"]
+      tasks: [
+        {id: "7AF4000000001701", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:lubricant_bucket", icon: "pneumaticcraft:lubricant_bucket"}
+      ]
+      rewards: [
+        {id: "7AF4000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 24}
+        {id: "7AF4000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000001800"
+      title: "Crack One Fuel into Another"
+      icon: "pneumaticcraft:kerosene_bucket"
+      x: 24.567d
+      y: -21.997d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Try an installed fuel cracking recipe at its specified heat and 2 bar.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Observe the lighter fuel appearing in the output tank.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Cracking trades some volume for the fuel type you need. That can be worthwhile when the Refinery has too much of one fraction.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001700"]
+      tasks: [
+        {id: "7AF4000000001801", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:kerosene_bucket", icon: "pneumaticcraft:kerosene_bucket"}
+        {id: "7AF4000000001802", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:lpg_bucket", icon: "pneumaticcraft:lpg_bucket"}
+      ]
+      rewards: [
+        {id: "7AF4000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 26}
+        {id: "7AF4000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000001900"
+      title: "Make Yeast Culture"
+      icon: "pneumaticcraft:yeast_culture_bucket"
+      x: 12.052d
+      y: -4.929d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Feed Mushrooms and Water through the warm Plant.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the recipe within the 303 to 333 K window and accumulate a bucket of Culture.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use a thermometer reading to tune a warm process. Heat that suits Plastic can exceed yeast's upper limit.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000F00"]
+      tasks: [
+        {id: "7AF4000000001901", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:yeast_culture_bucket", icon: "pneumaticcraft:yeast_culture_bucket"}
+      ]
+      rewards: [
+        {id: "7AF4000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 16}
+        {id: "7AF4000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+      ]
+    }
+    {
+      id: "7AF4000000001A00"
+      title: "Ferment Ethanol"
+      icon: "pneumaticcraft:ethanol_bucket"
+      x: 15.327d
+      y: -9.434d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Mix a supported crop or Sugar with Yeast Culture using the Plant.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the same temperature window and collect the ethanol.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Sugar and Apples give a different amount per native batch than Melon or ordinary Potatoes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001900"]
+      tasks: [
+        {id: "7AF4000000001A01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:ethanol_bucket", icon: "pneumaticcraft:ethanol_bucket"}
+      ]
+      rewards: [
+        {id: "7AF4000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000001B00"
+      title: "Press Vegetable Oil"
+      icon: "pneumaticcraft:vegetable_oil_bucket"
+      x: 17.332d
+      y: -7.089d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Feed Seeds or a valid crop to the Plant at 2 bar.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Route the Vegetable Oil to its own output tank.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native Seeds recipe gives 50 mB at a time. Many crops give 20 mB.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001900"]
+      tasks: [
+        {id: "7AF4000000001B01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:vegetable_oil_bucket", icon: "pneumaticcraft:vegetable_oil_bucket"}
+      ]
+      rewards: [
+        {id: "7AF4000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000001C00"
+      title: "Mix Renewable Biodiesel"
+      icon: "pneumaticcraft:biodiesel_bucket"
+      x: 19.996d
+      y: -12.308d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Feed Vegetable Oil and Ethanol into the opposite Fluid Mixer inputs and supply 2 bar.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Recover the Biodiesel and Glycerol output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"One batch consumes 25 mB of each fluid. With enough heating, the Biodiesel can supply an independent Plastic route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001A00"]
+      tasks: [
+        {id: "7AF4000000001C01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:vegetable_oil_bucket", icon: "pneumaticcraft:vegetable_oil_bucket"}
+        {id: "7AF4000000001C02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:fluid_mixer", icon: "pneumaticcraft:fluid_mixer"}
+        {id: "7AF4000000001C03", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:biodiesel_bucket", icon: "pneumaticcraft:biodiesel_bucket"}
+        {id: "7AF4000000001C04", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:glycerol", icon: "pneumaticcraft:glycerol"}
+      ]
+      rewards: [
+        {id: "7AF4000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 20}
+        {id: "7AF4000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000001D00"
+      title: "Use the Food Side of Fermentation"
+      icon: "pneumaticcraft:sourdough_bread"
+      x: 18.739d
+      y: -4.499d
+      description: [
+        "{\"text\":\"Heat and Fuels\",\"color\":\"#F2A79A\",\"bold\":true}"
+        "{\"text\":\"• Review the installed Sourdough production recipe and make a batch for the workshop.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check that you have the correct yeast source.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The guide's Renewables section also lists food uses for intermediate fluids.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001900"]
+      tasks: [
+        {id: "7AF4000000001D01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:sourdough_bread", icon: "pneumaticcraft:sourdough_bread"}
+      ]
+      rewards: [
+        {id: "7AF4000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000001E00"
+      title: "Bind an Amadron Tablet"
+      icon: "pneumaticcraft:amadron_tablet"
+      x: 7.274d
+      y: 1.872d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Make the Amadron Tablet and bind it with a right-click to a suitable inventory or tank.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open its offers and check whether the payment is present.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A placed order has a collection stage and a separate delivery. Keep enough room at the bound destination.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF4000000001E01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:amadron_tablet", icon: "pneumaticcraft:amadron_tablet"}
+      ]
+      rewards: [
+        {id: "7AF4000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 14}
+        {id: "7AF4000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 2}
+        {id: "7AF4000000001E12", auto: "disabled", type: "random", table_id: 8859706366944669697L}
+      ]
+    }
+    {
+      id: "7AF4000000001F00"
+      title: "Order the PCB Blueprint"
+      icon: "pneumaticcraft:pcb_blueprint"
+      x: 13.321d
+      y: 2.291d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Prepare eight Emeralds in the bound inventory and select the permanent Blueprint offer.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait for trade delivery through Amadron.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native guide also describes villager options. The Blueprint is an ingredient in the UV Light Box.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001E00"]
+      tasks: [
+        {id: "7AF4000000001F01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pcb_blueprint", icon: "pneumaticcraft:pcb_blueprint"}
+      ]
+      rewards: [
+        {id: "7AF4000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 16}
+        {id: "7AF4000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+      ]
+    }
+    {
+      id: "7AF4000000002000"
+      title: "Make Empty Boards and Components"
+      icon: "pneumaticcraft:empty_pcb"
+      x: 19.157d
+      y: 3.294d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Use the chamber recipes for Empty PCBs, Capacitors and Transistors at their listed pressure.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set the boards aside for exposure.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A batch of Empty PCBs uses Plastic, wiring and Redstone Torches. Check JEI for the active wiring tag.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001F00"]
+      tasks: [
+        {id: "7AF4000000002001", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:empty_pcb", icon: "pneumaticcraft:empty_pcb"}
+        {id: "7AF4000000002002", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:capacitor", icon: "pneumaticcraft:capacitor"}
+        {id: "7AF4000000002003", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:transistor", icon: "pneumaticcraft:transistor"}
+      ]
+      rewards: [
+        {id: "7AF4000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000002100"
+      title: "Expose an Empty PCB"
+      icon: "pneumaticcraft:uv_light_box"
+      x: 24.993d
+      y: 4.297d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Build the UV Light Box from the Blueprint and add a board.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply at least 1 bar and let the exposure run to its configured threshold.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Full exposure removes the normal etching failure chance. The final part of exposure advances more slowly.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002000"]
+      tasks: [
+        {id: "7AF4000000002101", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:uv_light_box", icon: "pneumaticcraft:uv_light_box"}
+        {id: "7AF4000000002102", type: "auram:pneumatics_milestone", milestone: "circuit/exposed", icon: "pneumaticcraft:uv_light_box"}
+      ]
+      rewards: [
+        {id: "7AF4000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 23}
+        {id: "7AF4000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+        {id: "7AF4000000002112", auto: "disabled", type: "item", item: "pneumaticcraft:empty_pcb", count: 2}
+      ]
+    }
+    {
+      id: "7AF4000000002200"
+      title: "Etch Your First PCB"
+      icon: "pneumaticcraft:etching_acid_bucket"
+      x: 28.926d
+      y: 4.974d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Make Etching Acid in the chamber and fill the Etching Tank.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add your exposed board and collect its Unassembled PCB.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A shorter UV exposure can fail. Use a fully exposed board for a predictable first batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002100"]
+      tasks: [
+        {id: "7AF4000000002201", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:etching_acid_bucket", icon: "pneumaticcraft:etching_acid_bucket"}
+        {id: "7AF4000000002202", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:etching_tank", icon: "pneumaticcraft:etching_tank"}
+        {id: "7AF4000000002203", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:unassembled_pcb", icon: "pneumaticcraft:unassembled_pcb"}
+      ]
+      rewards: [
+        {id: "7AF4000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 22}
+        {id: "7AF4000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000002300"
+      title: "Complete a Printed Circuit Board"
+      icon: "pneumaticcraft:printed_circuit_board"
+      x: 32.859d
+      y: 5.65d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Combine the Unassembled PCB with Capacitors and Transistors at a Crafting Table.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep one board for the advanced equipment branch.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This native PCB opens the Assembly Controller, Drone, Armor and other recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002200"]
+      tasks: [
+        {id: "7AF4000000002301", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:printed_circuit_board", icon: "pneumaticcraft:printed_circuit_board"}
+      ]
+      rewards: [
+        {id: "7AF4000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 24}
+        {id: "7AF4000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+        {id: "7AF4000000002312", auto: "disabled", type: "random", table_id: 8859706366944669698L}
+      ]
+    }
+    {
+      id: "7AF4000000002400"
+      title: "Trade a Fuel Sample"
+      icon: "pneumaticcraft:diesel_bucket"
+      x: 10.128d
+      y: 7.039d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Try an active Diesel or another fuel order using the matching bound tank.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check payment and delivery independently.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Permanent offers and rotating ones have different availability. Look at the currently offered quantity before dispatch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000001E00"]
+      tasks: [
+        {id: "7AF4000000002401", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:amadron_tablet", icon: "pneumaticcraft:amadron_tablet"}
+        {id: "7AF4000000002402", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:diesel_bucket", icon: "pneumaticcraft:diesel_bucket"}
+      ]
+      rewards: [
+        {id: "7AF4000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 16}
+        {id: "7AF4000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+      ]
+    }
+    {
+      id: "7AF4000000002500"
+      title: "Assemble the Machine Line"
+      icon: "pneumaticcraft:assembly_controller"
+      x: 37.443d
+      y: 3.383d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Put an Assembly Controller, Platform and both I/O Units into a neighboring line.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Give each I/O Unit a usable adjacent inventory.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the Controller's diagnostics for missing or duplicate parts. The active Program needs at least 3.5 bar.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002300"]
+      tasks: [
+        {id: "7AF4000000002501", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:assembly_controller", icon: "pneumaticcraft:assembly_controller"}
+        {id: "7AF4000000002502", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:assembly_platform", icon: "pneumaticcraft:assembly_platform"}
+        {id: "7AF4000000002503", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:assembly_io_unit_import", icon: "pneumaticcraft:assembly_io_unit_import"}
+        {id: "7AF4000000002504", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:assembly_io_unit_export", icon: "pneumaticcraft:assembly_io_unit_export"}
+      ]
+      rewards: [
+        {id: "7AF4000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 26}
+        {id: "7AF4000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000002600"
+      title: "Install and Run a Laser Program"
+      icon: "pneumaticcraft:assembly_laser"
+      x: 41.726d
+      y: 0.448d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Fit a native Laser and load its Program in the Controller's GUI.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply an Empty PCB in the import chest and wait until the processed board appears in the export chest.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"An operator's direct Program insertion identifies the working session. Other recipes can use the same line with their matching input and Program.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002500"]
+      tasks: [
+        {id: "7AF4000000002601", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:assembly_laser", icon: "pneumaticcraft:assembly_laser"}
+        {id: "7AF4000000002602", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:assembly_program_laser", icon: "pneumaticcraft:assembly_program_laser"}
+        {id: "7AF4000000002603", type: "auram:pneumatics_milestone", milestone: "circuit/assembled", icon: "pneumaticcraft:assembly_laser"}
+      ]
+      rewards: [
+        {id: "7AF4000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 31}
+        {id: "7AF4000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+        {id: "7AF4000000002612", auto: "disabled", type: "random", table_id: 8859706366944669698L}
+      ]
+    }
+    {
+      id: "7AF4000000002700"
+      title: "Commission an Assembly Drill"
+      icon: "pneumaticcraft:assembly_drill"
+      x: 39.574d
+      y: 10.185d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Fit a Drill and use its matching Program with a Compressed Iron Block.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Watch the Export Unit take the result to the destination inventory.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This route can make twenty Pressure Chamber Valves from the block. A Laser can turn those valves into Advanced Tubes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002500"]
+      tasks: [
+        {id: "7AF4000000002701", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:assembly_drill", icon: "pneumaticcraft:assembly_drill"}
+        {id: "7AF4000000002702", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:assembly_program_drill", icon: "pneumaticcraft:assembly_program_drill"}
+      ]
+      rewards: [
+        {id: "7AF4000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 28}
+        {id: "7AF4000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000002800"
+      title: "Finish a Netherite Drill Bit"
+      icon: "pneumaticcraft:drill_bit_netherite"
+      x: 43.395d
+      y: 11.169d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Supply the native Unassembled Netherite Drill Bit under the Drill Program.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the processed bit in the output chest.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The stronger bit offers native Jackhammer modes. Keep the item charged while testing modes that break more than one block.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002700"]
+      tasks: [
+        {id: "7AF4000000002801", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:unassembled_netherite_drill_bit", icon: "pneumaticcraft:unassembled_netherite_drill_bit"}
+        {id: "7AF4000000002802", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:drill_bit_netherite", icon: "pneumaticcraft:drill_bit_netherite"}
+      ]
+      rewards: [
+        {id: "7AF4000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 30}
+        {id: "7AF4000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000002900"
+      title: "Build a Solar Cell"
+      icon: "pneumaticcraft:solar_cell"
+      x: 45.579d
+      y: -3.129d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Press a Solar Wafer in a Chamber at 2.5 bar and use its matching Assembly recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect the Solar Cell at the output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read the installed Assembly requirements for the Cell and keep its operator Program loaded until the result has moved out.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002600"]
+      tasks: [
+        {id: "7AF4000000002901", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:solar_wafer", icon: "pneumaticcraft:solar_wafer"}
+        {id: "7AF4000000002902", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:solar_cell", icon: "pneumaticcraft:solar_cell"}
+      ]
+      rewards: [
+        {id: "7AF4000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 30}
+        {id: "7AF4000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000002A00"
+      title: "Stock Your Upgrade Matrices"
+      icon: "pneumaticcraft:upgrade_matrix"
+      x: 32.55d
+      y: 14.631d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Use the Thermopneumatic Processing Plant recipe for Upgrade Matrices.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a stack for upgrades you actually need on your pressure system.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram also requires Matrices for the Quantum Quarry recipe. Crafting a stack helps both routes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002300"]
+      tasks: [
+        {id: "7AF4000000002A01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:upgrade_matrix", icon: "pneumaticcraft:upgrade_matrix"}
+      ]
+      rewards: [
+        {id: "7AF4000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 26}
+        {id: "7AF4000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000002B00"
+      title: "Commission the Circuit Workshop"
+      icon: "pneumaticcraft:printed_circuit_board"
+      x: 45.447d
+      y: 4.107d
+      description: [
+        "{\"text\":\"Circuit Manufacturing\",\"color\":\"#C8C6F4\",\"bold\":true}"
+        "{\"text\":\"• Show that your chamber processed a personal batch, a UV box produced an exposed board, and the Assembly arm exported a paid result.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a finished PCB ready for service.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Mark the full input and output routes so another player can repeat it. The two manufacturing methods are useful at different stages.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002600"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AF4000000002B01", type: "auram:pneumatics_milestone", milestone: "air/chamber_batch", icon: "pneumaticcraft:printed_circuit_board"}
+        {id: "7AF4000000002B02", type: "auram:pneumatics_milestone", milestone: "circuit/exposed", icon: "pneumaticcraft:printed_circuit_board"}
+        {id: "7AF4000000002B03", type: "auram:pneumatics_milestone", milestone: "circuit/assembled", icon: "pneumaticcraft:printed_circuit_board"}
+        {id: "7AF4000000002B04", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:printed_circuit_board", icon: "pneumaticcraft:printed_circuit_board"}
+      ]
+      rewards: [
+        {id: "7AF4000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 44}
+        {id: "7AF4000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 8}
+        {id: "7AF4000000002B12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AF4000000002B13", auto: "disabled", type: "random", table_id: 8859706366944669699L}
+      ]
+    }
+    {
+      id: "7AF4000000002C00"
+      title: "Prepare a Drone Workbench"
+      icon: "pneumaticcraft:programmer"
+      x: 1.66d
+      y: 5.76d
+      description: [
+        "{\"text\":\"Drone Fieldwork\",\"color\":\"#A4DBCE\",\"bold\":true}"
+        "{\"text\":\"• Make a Programmer, a programmable Drone, and a supply of Programming Puzzle Pieces.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the Drone on a Charging Station before fieldwork.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A native upload checks available puzzle pieces in nearby inventories and distributed storage. Recovering a replaced program can return excess pieces.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF4000000002C01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:programmer", icon: "pneumaticcraft:programmer"}
+        {id: "7AF4000000002C02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:drone", icon: "pneumaticcraft:drone"}
+        {id: "7AF4000000002C03", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:programming_puzzle", icon: "pneumaticcraft:programming_puzzle"}
+      ]
+      rewards: [
+        {id: "7AF4000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 14}
+        {id: "7AF4000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 2}
+        {id: "7AF4000000002C12", auto: "disabled", type: "random", table_id: 8859706366944669697L}
+      ]
+    }
+    {
+      id: "7AF4000000002D00"
+      title: "Upload the First Real Program"
+      icon: "pneumaticcraft:programming_puzzle"
+      x: 7.608d
+      y: 8.718d
+      description: [
+        "{\"text\":\"Drone Fieldwork\",\"color\":\"#A4DBCE\",\"bold\":true}"
+        "{\"text\":\"• Start a program with Start and an actual work action.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Define a small valid area using a GPS Tool or GPS Area Tool, then export to the Drone.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Programmer must have enough Puzzle Pieces. An empty board or a failed upload earns no fieldwork.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002C00"]
+      tasks: [
+        {id: "7AF4000000002D01", type: "auram:pneumatics_milestone", milestone: "drone/programmed", icon: "pneumaticcraft:programming_puzzle"}
+      ]
+      rewards: [
+        {id: "7AF4000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 19}
+        {id: "7AF4000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+        {id: "7AF4000000002D12", auto: "disabled", type: "item", item: "pneumaticcraft:programming_puzzle", count: 8}
+      ]
+    }
+    {
+      id: "7AF4000000002E00"
+      title: "Load a Drone from a Source"
+      icon: "pneumaticcraft:gps_tool"
+      x: 10.941d
+      y: 12.537d
+      description: [
+        "{\"text\":\"Drone Fieldwork\",\"color\":\"#A4DBCE\",\"bold\":true}"
+        "{\"text\":\"• Use Inventory Import with a named source, correct side and a filter for one inexpensive item.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Confirm the count in the source goes down and the Drone's inventory goes up.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Give the Drone enough charge to reach the source. Inspect its debugger if a valid chest appears empty to the script.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002D00"]
+      tasks: [
+        {id: "7AF4000000002E01", type: "auram:pneumatics_milestone", milestone: "drone/import", icon: "pneumaticcraft:gps_tool"}
+        {id: "7AF4000000002E02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:gps_tool", icon: "pneumaticcraft:gps_tool"}
+      ]
+      rewards: [
+        {id: "7AF4000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 21}
+        {id: "7AF4000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000002F00"
+      title: "Deliver a Real Stack"
+      icon: "pneumaticcraft:drone"
+      x: 14.275d
+      y: 16.356d
+      description: [
+        "{\"text\":\"Drone Fieldwork\",\"color\":\"#A4DBCE\",\"bold\":true}"
+        "{\"text\":\"• Follow the source action with Inventory Export to a marked destination.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Confirm the items leave the Drone and appear in the target.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Test with one stack before adding loops and multiple inventories. A full destination is useful for checking your conditions.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002E00"]
+      tasks: [
+        {id: "7AF4000000002F01", type: "auram:pneumatics_milestone", milestone: "drone/export", icon: "pneumaticcraft:drone"}
+      ]
+      rewards: [
+        {id: "7AF4000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 23}
+        {id: "7AF4000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+        {id: "7AF4000000002F12", auto: "disabled", type: "random", table_id: 8859706366944669698L}
+      ]
+    }
+    {
+      id: "7AF4000000003000"
+      title: "Mark a Local Work Area"
+      icon: "pneumaticcraft:gps_area_tool"
+      x: 4.585d
+      y: 9.89d
+      description: [
+        "{\"text\":\"Drone Fieldwork\",\"color\":\"#A4DBCE\",\"bold\":true}"
+        "{\"text\":\"• Select a single point with a GPS Tool and bound a small rectangle with a GPS Area Tool.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Load each into the relevant widget.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Size matters for a Drone checking distant points. Use a small known area while testing a fresh layout.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002C00"]
+      tasks: [
+        {id: "7AF4000000003001", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:gps_area_tool", icon: "pneumaticcraft:gps_area_tool"}
+        {id: "7AF4000000003002", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:gps_tool", icon: "pneumaticcraft:gps_tool"}
+      ]
+      rewards: [
+        {id: "7AF4000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 16}
+        {id: "7AF4000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+      ]
+    }
+    {
+      id: "7AF4000000003100"
+      title: "Guard a Loop with a Condition"
+      icon: "pneumaticcraft:programmable_controller"
+      x: 6.593d
+      y: 14.223d
+      description: [
+        "{\"text\":\"Drone Fieldwork\",\"color\":\"#A4DBCE\",\"bold\":true}"
+        "{\"text\":\"• Practice a Condition, Label and Jump on a tiny program.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Observe the control flow with the native debugger before letting the Drone repeat.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Wait and Standby can be useful when a condition stays false. Watch how Coordinates and Variables change as a loop advances.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003000"]
+      tasks: [
+        {id: "7AF4000000003101", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:programmable_controller", icon: "pneumaticcraft:programmable_controller"}
+        {id: "7AF4000000003102", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:programming_puzzle", icon: "pneumaticcraft:programming_puzzle"}
+      ]
+      rewards: [
+        {id: "7AF4000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000003200"
+      title: "Teach a Drone to Handle Blocks"
+      icon: "pneumaticcraft:harvesting_drone"
+      x: 8.601d
+      y: 18.556d
+      description: [
+        "{\"text\":\"Drone Fieldwork\",\"color\":\"#A4DBCE\",\"bold\":true}"
+        "{\"text\":\"• Give a test Drone an appropriate tool and a bounded Dig or Harvest area.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare pickup, export, and how it reacts to invalid targets.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A packaged Harvesting or Collector Drone offers a simpler fixed-role version of the same workday.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003100"]
+      tasks: [
+        {id: "7AF4000000003201", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:harvesting_drone", icon: "pneumaticcraft:harvesting_drone"}
+        {id: "7AF4000000003202", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:collector_drone", icon: "pneumaticcraft:collector_drone"}
+      ]
+      rewards: [
+        {id: "7AF4000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 20}
+        {id: "7AF4000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000003300"
+      title: "Label a Provider and Requester"
+      icon: "pneumaticcraft:logistics_configurator"
+      x: -0.417d
+      y: 10.495d
+      description: [
+        "{\"text\":\"Drone Fieldwork\",\"color\":\"#A4DBCE\",\"bold\":true}"
+        "{\"text\":\"• Mark one small chest as a provider and another as a requester.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a precise filter and a count limit while checking them.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Storage Frame can buffer extras, and an Active Provider asks the network to clear its matching items.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002C00"]
+      tasks: [
+        {id: "7AF4000000003301", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:logistics_configurator", icon: "pneumaticcraft:logistics_configurator"}
+        {id: "7AF4000000003302", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:logistics_frame_passive_provider", icon: "pneumaticcraft:logistics_frame_passive_provider"}
+        {id: "7AF4000000003303", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:logistics_frame_requester", icon: "pneumaticcraft:logistics_frame_requester"}
+      ]
+      rewards: [
+        {id: "7AF4000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 16}
+        {id: "7AF4000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+      ]
+    }
+    {
+      id: "7AF4000000003400"
+      title: "Run a Logistics Route"
+      icon: "pneumaticcraft:logistics_drone"
+      x: -0.599d
+      y: 15.093d
+      description: [
+        "{\"text\":\"Drone Fieldwork\",\"color\":\"#A4DBCE\",\"bold\":true}"
+        "{\"text\":\"• Use a Logistics Drone or a powered Logistics Module to stock the requester.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test it with real items and a destination with room.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"An installed Logistics Module needs at least 3 bar in Auram. A charged Drone has its own supply and scan behavior.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003300"]
+      tasks: [
+        {id: "7AF4000000003401", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:logistics_drone", icon: "pneumaticcraft:logistics_drone"}
+        {id: "7AF4000000003402", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:logistics_module", icon: "pneumaticcraft:logistics_module"}
+      ]
+      rewards: [
+        {id: "7AF4000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000003500"
+      title: "Give the Work Crew a Charger"
+      icon: "pneumaticcraft:charging_station"
+      x: 2.399d
+      y: 19.613d
+      description: [
+        "{\"text\":\"Drone Fieldwork\",\"color\":\"#A4DBCE\",\"bold\":true}"
+        "{\"text\":\"• Set up a charging station and check the Drone's path to it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the Drone Interface with work you can control through a Programmer.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Store a spare program and inspect real charge behavior before expanding an area.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003400"]
+      tasks: [
+        {id: "7AF4000000003501", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:charging_station", icon: "pneumaticcraft:charging_station"}
+        {id: "7AF4000000003502", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:drone_interface", icon: "pneumaticcraft:drone_interface"}
+      ]
+      rewards: [
+        {id: "7AF4000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 20}
+        {id: "7AF4000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000003600"
+      title: "Transfer a Fluid Through Logistics"
+      icon: "pneumaticcraft:logistics_frame_storage"
+      x: -3.951d
+      y: 19.464d
+      description: [
+        "{\"text\":\"Drone Fieldwork\",\"color\":\"#A4DBCE\",\"bold\":true}"
+        "{\"text\":\"• Use compatible tanks and Logistics Frames to move a small amount of fluid.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect both quantities before enabling a repeating route.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Fluid, item and RF widgets expose different slots or channels. The pressure circuit supplies the robot separately.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003400"]
+      tasks: [
+        {id: "7AF4000000003601", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:logistics_frame_storage", icon: "pneumaticcraft:logistics_frame_storage"}
+        {id: "7AF4000000003602", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:liquid_hopper", icon: "pneumaticcraft:liquid_hopper"}
+      ]
+      rewards: [
+        {id: "7AF4000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 20}
+        {id: "7AF4000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000003700"
+      title: "Commission an Owned Drone Route"
+      icon: "pneumaticcraft:logistics_core"
+      x: 16.521d
+      y: 18.93d
+      description: [
+        "{\"text\":\"Drone Fieldwork\",\"color\":\"#A4DBCE\",\"bold\":true}"
+        "{\"text\":\"• Upload a real program and use an owned Drone to move items from the named source to the named destination.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the air supply suitable for a second run.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the source and destination filters visible so a teammate can inspect or troubleshoot the route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000002F00"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AF4000000003701", type: "auram:pneumatics_milestone", milestone: "drone/programmed", icon: "pneumaticcraft:logistics_core"}
+        {id: "7AF4000000003702", type: "auram:pneumatics_milestone", milestone: "drone/import", icon: "pneumaticcraft:logistics_core"}
+        {id: "7AF4000000003703", type: "auram:pneumatics_milestone", milestone: "drone/export", icon: "pneumaticcraft:logistics_core"}
+      ]
+      rewards: [
+        {id: "7AF4000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 44}
+        {id: "7AF4000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 8}
+        {id: "7AF4000000003712", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AF4000000003713", auto: "disabled", type: "random", table_id: 8859706366944669699L}
+      ]
+    }
+    {
+      id: "7AF4000000003800"
+      title: "Build a Charging Station"
+      icon: "pneumaticcraft:charging_station"
+      x: -5.832d
+      y: 3.832d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Make a Charging Station and an Air Canister.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Feed the station from a stable regulated line and compare the canister's before and after charge.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The interface can move air either way depending on pressure. Check which side starts higher.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF4000000003801", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:charging_station", icon: "pneumaticcraft:charging_station"}
+        {id: "7AF4000000003802", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:air_canister", icon: "pneumaticcraft:air_canister"}
+      ]
+      rewards: [
+        {id: "7AF4000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 14}
+        {id: "7AF4000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 2}
+        {id: "7AF4000000003812", auto: "disabled", type: "random", table_id: 8859706366944669697L}
+      ]
+    }
+    {
+      id: "7AF4000000003900"
+      title: "Personally Charge a Tool"
+      icon: "pneumaticcraft:pneumatic_wrench"
+      x: -7.484d
+      y: 8.781d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Hand-load an empty Charging Station with a supported tool and let it take air.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check its tooltip and the station's pressure before and after.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A dispenser-based charging pad is a separate automation route. Direct use makes your charged item part of your personal fieldwork.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003800"]
+      tasks: [
+        {id: "7AF4000000003901", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pneumatic_wrench", icon: "pneumaticcraft:pneumatic_wrench"}
+        {id: "7AF4000000003902", type: "auram:pneumatics_milestone", milestone: "air/charged_item", icon: "pneumaticcraft:pneumatic_wrench"}
+      ]
+      rewards: [
+        {id: "7AF4000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 19}
+        {id: "7AF4000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+      ]
+    }
+    {
+      id: "7AF4000000003A00"
+      title: "Operate a Charged Wrench"
+      icon: "pneumaticcraft:pneumatic_wrench"
+      x: -7.486d
+      y: 13.959d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Charge the Pneumatic Wrench to at least 3 bar.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Carry it and use it on a compatible connection to inspect orientation or control options.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native criterion records a charged Wrench. Use a local test device so you can see the face change.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003900"]
+      tasks: [
+        {id: "7AF4000000003A01", type: "auram:pneumatics_milestone", milestone: "air/charged_wrench", icon: "pneumaticcraft:pneumatic_wrench"}
+      ]
+      rewards: [
+        {id: "7AF4000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 21}
+        {id: "7AF4000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000003B00"
+      title: "Break a Block with the Jackhammer"
+      icon: "pneumaticcraft:jackhammer"
+      x: -10.763d
+      y: 12.628d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Install a working Drill Bit, charge the Jackhammer, and break a test block.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the consumed air and the resulting drop.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A normal 1×1 action has a base 50 mL charge. Speed and magnet modes affect the actual native cost.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003900"]
+      tasks: [
+        {id: "7AF4000000003B01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:jackhammer", icon: "pneumaticcraft:jackhammer"}
+        {id: "7AF4000000003B02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:drill_bit_iron", icon: "pneumaticcraft:drill_bit_iron"}
+        {id: "7AF4000000003B03", type: "auram:pneumatics_milestone", milestone: "tools/drilled", icon: "pneumaticcraft:jackhammer"}
+      ]
+      rewards: [
+        {id: "7AF4000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 21}
+        {id: "7AF4000000003B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000003C00"
+      title: "Lift Off with Jet Boots"
+      icon: "pneumaticcraft:pneumatic_boots"
+      x: -13.657d
+      y: 10.847d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Install a Jet Boots Upgrade, charge the pressure armor, and engage the native lift mode.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Start in an open area and try a short lift.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The HUD and armor startup show when the suit is ready. The first native lift consumes air and records the flight criterion.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003900"]
+      tasks: [
+        {id: "7AF4000000003C01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pneumatic_boots", icon: "pneumaticcraft:pneumatic_boots"}
+        {id: "7AF4000000003C02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:jet_boots_upgrade_1", icon: "pneumaticcraft:jet_boots_upgrade_1"}
+        {id: "7AF4000000003C03", type: "auram:pneumatics_milestone", milestone: "armor/lift", icon: "pneumaticcraft:pneumatic_boots"}
+      ]
+      rewards: [
+        {id: "7AF4000000003C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 21}
+        {id: "7AF4000000003C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000003D00"
+      title: "Tune the Full Pneumatic Suit"
+      icon: "pneumaticcraft:pneumatic_helmet"
+      x: -17.817d
+      y: 14.151d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Charge each armor piece and explore its different upgrade slots.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect the HUD, the remaining air on each part, and which upgrades are active.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The armor guide covers the repair, magnet, water and targeting functions in the relevant piece's chapter.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003C00"]
+      tasks: [
+        {id: "7AF4000000003D01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pneumatic_helmet", icon: "pneumaticcraft:pneumatic_helmet"}
+        {id: "7AF4000000003D02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pneumatic_chestplate", icon: "pneumaticcraft:pneumatic_chestplate"}
+        {id: "7AF4000000003D03", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pneumatic_leggings", icon: "pneumaticcraft:pneumatic_leggings"}
+      ]
+      rewards: [
+        {id: "7AF4000000003D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 20}
+        {id: "7AF4000000003D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+        {id: "7AF4000000003D12", auto: "disabled", type: "random", table_id: 8859706366944669698L}
+      ]
+    }
+    {
+      id: "7AF4000000003E00"
+      title: "Try a Vortex for Movement"
+      icon: "pneumaticcraft:vortex_cannon"
+      x: -9.766d
+      y: 18.211d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Charge the Vortex Cannon and test its native pushing behavior in a safe in-game work area.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the air cost after a short burst.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Its alternate movement behavior and normal push both rely on the charge in the tool.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003A00"]
+      tasks: [
+        {id: "7AF4000000003E01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:vortex_cannon", icon: "pneumaticcraft:vortex_cannon"}
+      ]
+      rewards: [
+        {id: "7AF4000000003E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 20}
+        {id: "7AF4000000003E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000003F00"
+      title: "Build a Pressure-Controlled Utility"
+      icon: "pneumaticcraft:pneumatic_door"
+      x: -12.446d
+      y: 4.313d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Use the native Pneumatic Door or Elevator at a small workshop and inspect its controls.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try a Universal Sensor with a clear test signal.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep heavier automation separate while tuning the first control line.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003800"]
+      tasks: [
+        {id: "7AF4000000003F01", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pneumatic_door", icon: "pneumaticcraft:pneumatic_door"}
+        {id: "7AF4000000003F02", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:elevator_base", icon: "pneumaticcraft:elevator_base"}
+        {id: "7AF4000000003F03", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:universal_sensor", icon: "pneumaticcraft:universal_sensor"}
+      ]
+      rewards: [
+        {id: "7AF4000000003F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 16}
+        {id: "7AF4000000003F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+      ]
+    }
+    {
+      id: "7AF4000000004000"
+      title: "Connect an Aerial Interface"
+      icon: "pneumaticcraft:aerial_interface"
+      x: -16.064d
+      y: 8.679d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Feed an Aerial Interface from the suitable pressure tier.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Verify that its native inventory routing targets the intended player and side.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Test with expendable items. A Reinforced Chest or a Smart Chest can act as a local buffer.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003F00"]
+      tasks: [
+        {id: "7AF4000000004001", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:aerial_interface", icon: "pneumaticcraft:aerial_interface"}
+        {id: "7AF4000000004002", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:reinforced_chest", icon: "pneumaticcraft:reinforced_chest"}
+        {id: "7AF4000000004003", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:smart_chest", icon: "pneumaticcraft:smart_chest"}
+      ]
+      rewards: [
+        {id: "7AF4000000004010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000004011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000004100"
+      title: "Create a Separate Vacuum Line"
+      icon: "pneumaticcraft:vacuum_pump"
+      x: -17.898d
+      y: 6.202d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Supply positive pressure to the Vacuum Pump's input and use its negative pressure port for the trap.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Measure both sides separately.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The vacuum branch and positive branch do different jobs. A Manometer helps identify a reversed connection.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003F00"]
+      tasks: [
+        {id: "7AF4000000004101", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:vacuum_pump", icon: "pneumaticcraft:vacuum_pump"}
+        {id: "7AF4000000004102", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:vacuum_module", icon: "pneumaticcraft:vacuum_module"}
+        {id: "7AF4000000004103", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:vacuum_trap", icon: "pneumaticcraft:vacuum_trap"}
+      ]
+      rewards: [
+        {id: "7AF4000000004110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000004111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000004200"
+      title: "Obtain a Filled Spawner Core"
+      icon: "pneumaticcraft:spawner_core"
+      x: -23.35d
+      y: 8.091d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Prepare a Spawner Core through the native vacuum or Spawner Extractor route.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check which creature its tooltip records.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the core's contents distinct from the empty shell. A partly filled core may produce fewer useful spawns.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000004100"]
+      tasks: [
+        {id: "7AF4000000004201", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:spawner_core", icon: "pneumaticcraft:spawner_core"}
+        {id: "7AF4000000004202", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:spawner_extractor", icon: "pneumaticcraft:spawner_extractor"}
+      ]
+      rewards: [
+        {id: "7AF4000000004210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 20}
+        {id: "7AF4000000004211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000004300"
+      title: "Power a Pressurized Spawner"
+      icon: "pneumaticcraft:pressurized_spawner"
+      x: -27.025d
+      y: 9.364d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Insert the filled core and feed the Spawner at least 10 bar with a suitable line.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check its enable signal and watch for the first actual spawn.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Agitator serves a separate native spawner function. Use the guide to compare both blocks.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000004200"]
+      tasks: [
+        {id: "7AF4000000004301", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:pressurized_spawner", icon: "pneumaticcraft:pressurized_spawner"}
+        {id: "7AF4000000004302", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:spawner_agitator", icon: "pneumaticcraft:spawner_agitator"}
+      ]
+      rewards: [
+        {id: "7AF4000000004310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 22}
+        {id: "7AF4000000004311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 5}
+      ]
+    }
+    {
+      id: "7AF4000000004400"
+      title: "Review Local Workshop Controls"
+      icon: "pneumaticcraft:security_station"
+      x: -19.094d
+      y: 3.504d
+      description: [
+        "{\"text\":\"Pressure Equipment\",\"color\":\"#9CC0EF\",\"bold\":true}"
+        "{\"text\":\"• Set up the native Security Station for a small test workshop.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect permissions alongside the Tag Workbench's item filters.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native station has its own access rules. Practice with a test vault so the workshop stays accessible.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000003F00"]
+      tasks: [
+        {id: "7AF4000000004401", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:security_station", icon: "pneumaticcraft:security_station"}
+        {id: "7AF4000000004402", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:aphorism_tile", icon: "pneumaticcraft:aphorism_tile"}
+        {id: "7AF4000000004403", type: "auram:pneumatics_milestone", milestone: "gear/pneumaticcraft:tag_workbench", icon: "pneumaticcraft:tag_workbench"}
+      ]
+      rewards: [
+        {id: "7AF4000000004410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000004411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000004500"
+      title: "Join an ME Air Line"
+      icon: "appliedpneumatics:me_pressure_interface_block"
+      x: -7.502d
+      y: -1.227d
+      description: [
+        "{\"text\":\"Applied Pneumatics\",\"color\":\"#B9B4FF\",\"bold\":true}"
+        "{\"text\":\"• Press an Air Cell Shell at 4 bar and combine it with a 1k Cell Component.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Connect the Pressure Interface and cell to a powered ME grid.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"External air flows according to pressure difference. Set a conservative regulator target when connecting a basic line.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF4000000004501", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:air_cell_shell", icon: "appliedpneumatics:air_cell_shell"}
+        {id: "7AF4000000004502", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:air_cell_1k", icon: "appliedpneumatics:air_cell_1k"}
+        {id: "7AF4000000004503", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:me_pressure_interface_block", icon: "appliedpneumatics:me_pressure_interface_block"}
+      ]
+      rewards: [
+        {id: "7AF4000000004510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 14}
+        {id: "7AF4000000004511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 2}
+        {id: "7AF4000000004512", auto: "disabled", type: "item", item: "pneumaticcraft:pressure_tube", count: 8}
+      ]
+    }
+    {
+      id: "7AF4000000004600"
+      title: "Store Air in the ME Drive"
+      icon: "appliedpneumatics:air_cell_4k"
+      x: -13.637d
+      y: -0.458d
+      description: [
+        "{\"text\":\"Applied Pneumatics\",\"color\":\"#B9B4FF\",\"bold\":true}"
+        "{\"text\":\"• Charge a small ME Air Storage Cell from a real input and watch its amount change on the network.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare a Portable Air Cell when it is used as an air tank.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Set up a repeatable supply and read the pressure on the PneumaticCraft side separately from the ME total.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000004500"]
+      tasks: [
+        {id: "7AF4000000004601", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:air_cell_4k", icon: "appliedpneumatics:air_cell_4k"}
+        {id: "7AF4000000004602", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:portable_air_cell_1k", icon: "appliedpneumatics:portable_air_cell_1k"}
+      ]
+      rewards: [
+        {id: "7AF4000000004610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 16}
+        {id: "7AF4000000004611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+      ]
+    }
+    {
+      id: "7AF4000000004700"
+      title: "Maintain a Target Temperature"
+      icon: "appliedpneumatics:me_temperature_interface"
+      x: -13.071d
+      y: -3.026d
+      description: [
+        "{\"text\":\"Applied Pneumatics\",\"color\":\"#B9B4FF\",\"bold\":true}"
+        "{\"text\":\"• Place the Temperature Interface on a powered ME grid with stored air.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Change its target and observe the connected machine's temperature.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This interface consumes both AE power and air. Check both pools if the actual temperature stalls.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000004500"]
+      tasks: [
+        {id: "7AF4000000004701", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:me_temperature_interface", icon: "appliedpneumatics:me_temperature_interface"}
+      ]
+      rewards: [
+        {id: "7AF4000000004710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 16}
+        {id: "7AF4000000004711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+      ]
+    }
+    {
+      id: "7AF4000000004800"
+      title: "Route Air and Heat with P2P"
+      icon: "appliedpneumatics:air_p2p_tunel"
+      x: -19.615d
+      y: 0.593d
+      description: [
+        "{\"text\":\"Applied Pneumatics\",\"color\":\"#B9B4FF\",\"bold\":true}"
+        "{\"text\":\"• Configure matching P2P endpoints for air or heat.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check that the paired endpoint and its network can meet the test line's demand.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the native AE2 link method on the applicable tunnel and check the PneumaticCraft-facing port.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000004600"]
+      tasks: [
+        {id: "7AF4000000004801", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:air_p2p_tunel", icon: "appliedpneumatics:air_p2p_tunel"}
+        {id: "7AF4000000004802", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:heat_p2p_tunel", icon: "appliedpneumatics:heat_p2p_tunel"}
+      ]
+      rewards: [
+        {id: "7AF4000000004810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000004811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+    {
+      id: "7AF4000000004900"
+      title: "Build a MEGA Air Reservoir"
+      icon: "appliedpneumatics:mega_air_cell_shell"
+      x: -19.473d
+      y: -1.906d
+      description: [
+        "{\"text\":\"Applied Pneumatics\",\"color\":\"#B9B4FF\",\"bold\":true}"
+        "{\"text\":\"• Make a MEGA Air Cell Shell at the native 4.95-bar recipe threshold.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Combine it with the installed 1M component route before testing the storage.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the Chamber regulated near its required operating pressure. Auram ships MEGA Cells for the conditional recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000004600"]
+      tasks: [
+        {id: "7AF4000000004901", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:mega_air_cell_shell", icon: "appliedpneumatics:mega_air_cell_shell"}
+        {id: "7AF4000000004902", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:air_cell_1m", icon: "appliedpneumatics:air_cell_1m"}
+      ]
+      rewards: [
+        {id: "7AF4000000004910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000004911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+        {id: "7AF4000000004912", auto: "disabled", type: "random", table_id: 8859706366944669698L}
+      ]
+    }
+    {
+      id: "7AF4000000004A00"
+      title: "Connect an Amadron Process Station"
+      icon: "appliedpneumatics:me_amadron_process_station"
+      x: -12.242d
+      y: -4.644d
+      description: [
+        "{\"text\":\"Applied Pneumatics\",\"color\":\"#B9B4FF\",\"bold\":true}"
+        "{\"text\":\"• Connect the Amadron Process Station to a live ME grid.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Encode a supported known trade with its native Pattern and Process Upgrade.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The grid must supply actual payment and have capacity for the deliveries. Compare status before and after a small order.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000004500"]
+      tasks: [
+        {id: "7AF4000000004A01", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:me_amadron_process_station", icon: "appliedpneumatics:me_amadron_process_station"}
+        {id: "7AF4000000004A02", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:amadron_pattern", icon: "appliedpneumatics:amadron_pattern"}
+        {id: "7AF4000000004A03", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:amadron_process_upgrade", icon: "appliedpneumatics:amadron_process_upgrade"}
+      ]
+      rewards: [
+        {id: "7AF4000000004A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 16}
+        {id: "7AF4000000004A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 3}
+      ]
+    }
+    {
+      id: "7AF4000000004B00"
+      title: "Bind the Wireless Amadron Terminal"
+      icon: "appliedpneumatics:amadron_wireless_terminal"
+      x: -17.606d
+      y: -6.679d
+      description: [
+        "{\"text\":\"Applied Pneumatics\",\"color\":\"#B9B4FF\",\"bold\":true}"
+        "{\"text\":\"• Link the Wireless Amadron Terminal to an authorized ME grid.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect a small supported order while the terminal is in range.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The original Amadron Tablet is still useful at a standalone station. The installed wireless terminal binds to your AE system.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF4000000004A00"]
+      tasks: [
+        {id: "7AF4000000004B01", type: "auram:pneumatics_milestone", milestone: "gear/appliedpneumatics:amadron_wireless_terminal", icon: "appliedpneumatics:amadron_wireless_terminal"}
+      ]
+      rewards: [
+        {id: "7AF4000000004B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:pneumatics", amount: 18}
+        {id: "7AF4000000004B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:pneumatics", amount: 4}
+      ]
+    }
+  ]
+}
