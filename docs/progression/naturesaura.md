@@ -51,3 +51,80 @@ Credit a measured, paid action once at the source, and use bounded repeat budget
 Make early Common supplies support more grafting and setup. Use Rare items for completed infusions, plant controls and specialization. Epic rewards come after practical mastery of both the land and devices. Reserve two personal Power rewards for a Forest and natural-control capstone and a powered-worlds capstone with proven transport or conversion. Avoid early distributions of advanced material and capstones that can be solved by buying or transmuting a machine. Add 10–30 useful loading tips because the mod supplies none.
 
 Verify the exact held book and its Tome form in a quiet minimal client. The dedicated fixture should use accepted native fiber interactions, the real bottle event, actual sapling growth and the native multiblock validators, consumed ingredients, appropriate bottle types, honest offering queues and real RF capability delivery. Check World Eye and other late assets with the pack configuration, native material keys, all perk ranks and disabled controls, personal and team claims, saved proofs after a restart, and boot without the optional mod.
+
+## Journal rewards and Tips
+
+| Tier | Earliest route | Contents as quantity × relative weight |
+| --- | --- | --- |
+| Common Grove Supplies | First graft, bottle, Forest work or basic device order | Brilliant Fiber 1 × 4, Gold Powder 4 × 5, Oak Saplings 5 × 4, Poppies 4 × 4, Bottle and Cork 2 × 4, Bone Meal 8 × 5 |
+| Rare Altar Supplies | Completed advanced craft, infusion, generator or equipment order | Infused Rock 4 × 5, Ancient Planks 8 × 4, Infused Iron 2 × 4, Comparator 1 × 3, Golden Stone Bricks 4 × 5, Redstone 8 × 4 |
+| Epic Naturist Stores | Steward of a Living Grove or Engineer a Powered Sanctuary | Sky Ingots 3 × 4, Tainted Gold 4 × 4, Aura Cache 1 × 3, Ancient Saplings 4 × 5, Creational Catalyst 1 × 4, Redstone Blocks 6 × 5 |
+
+The Grove capstone also gives two Ancient Saplings and a Creational Catalyst. The Sanctuary capstone gives an Aura Trove and four Redstone Blocks. Each includes one personal Power. All rewards, including the one-stack roll from each ordered table, are claimed manually. The chapter uses stable IDs under `7B04`. The 27 new Tips are in `minecraft/kubejs/assets/auram/tips/naturesaura/`.
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Read the Book of Natural Aura (`7B04000000000100`) | — | `discovery` | 10 / 1 / 0 | — | intro/intro |
+| Start a Brilliant Tree (`7B04000000000200`) | Read the Book of Natural Aura | `gold/graft` | 17 / 2 / 0 | minecraft:oak_sapling ×4, Common roll | practices/gold_trees |
+| Harvest Mature Gold Leaf (`7B04000000000300`) | Start a Brilliant Tree | `gold/harvest` | 19 / 3 / 0 | Brilliant Fiber ×2, Common roll | BlockGoldenLeaves and native loot |
+| Bottle Sunlight (`7B04000000000400`) | Harvest Mature Gold Leaf | `bottle/overworld` | 21 / 4 / 0 | Bottle and Cork ×3, Common roll | practices/aura_bottle |
+| Bottle Ghosts in the Nether (`7B04000000000500`) | Bottle Sunlight | `bottle/nether` | 23 / 5 / 0 | Common roll | practices/aura_bottle |
+| Bottle the End's Darkness (`7B04000000000600`) | Bottle Ghosts in the Nether | `bottle/end` | 25 / 5 / 0 | Rare roll | practices/aura_bottle |
+| Observe a Real Vacuum (`7B04000000000700`) | Harvest Mature Gold Leaf | `bottle/vacuum` | 21 / 4 / 0 | Rare roll | practices/aura_bottle |
+| Build a Forest Circle (`7B04000000000800`) | Read the Book of Natural Aura | `naturesaura:wood_stand` | 14 / 2 / 0 | Gold Powder ×4, Common roll | practices/tree_ritual |
+| Grow a Token of Joy (`7B04000000000900`) | Build a Forest Circle | `ritual/token_joy` | 19 / 3 / 0 | Common roll | recipes/tree_ritual/token_joy |
+| Grow a Token of Fear (`7B04000000000A00`) | Grow a Token of Joy | `ritual/token_fear` | 21 / 4 / 0 | Rare roll | recipes/tree_ritual/token_fear |
+| Grow a Token of Anger (`7B04000000000B00`) | Grow a Token of Fear | `ritual/token_anger` | 23 / 5 / 0 | Rare roll | recipes/tree_ritual/token_anger |
+| Grow a Token of Sorrow (`7B04000000000C00`) | Grow a Token of Joy | `ritual/token_sorrow` | 21 / 4 / 0 | Rare roll | recipes/tree_ritual/token_sorrow |
+| Raise an Ancient Grove (`7B04000000000D00`) | Build a Forest Circle | `ritual/ancient_sapling` | 19 / 3 / 0 | Common roll | creating/ancient_tree |
+| Make the Environmental Eye (`7B04000000000E00`) | Grow a Token of Joy | `ritual/eye` | 21 / 4 / 0 | Common roll | items/eye |
+| Construct a Natural Altar (`7B04000000000F00`) | Grow a Token of Joy | `ritual/nature_altar` | 21 / 4 / 0 | Common roll | using/altar |
+| Infuse the First Iron (`7B04000000001000`) | Construct a Natural Altar | `infusion/infused_iron` | 23 / 5 / 0 | minecraft:stone ×8, Common roll | recipes/altar/infused_iron |
+| Prepare Infused Rock (`7B04000000001100`) | Infuse the First Iron | `infusion/infused_stone` | 25 / 5 / 0 | Common roll | recipes/altar/infused_stone |
+| Slow Gold Infusion (`7B04000000001200`) | Infuse the First Iron | `infusion/tainted_gold` | 25 / 5 / 0 | Rare roll | recipes/altar/tainted_gold |
+| Fit the Crumbling Catalyst (`7B04000000001300`) | Prepare Infused Rock | `infusion/crushing` | 27 / 5 / 0 | Rare roll | using/crushing_catalyst |
+| Try a Transmutation (`7B04000000001400`) | Fit the Crumbling Catalyst | `infusion/conversion` | 29 / 5 / 0 | Rare roll | using/conversion_catalyst |
+| Fill a Portable Aura Cache (`7B04000000001500`) | Infuse the First Iron | `storage/charged` | 25 / 5 / 0 | Rare roll | items/aura_cache |
+| Mend a Botanist's Tool (`7B04000000001600`) | Fill a Portable Aura Cache | `storage/mended` | 27 / 5 / 0 | Rare roll | using/aura_mending |
+| Take Your Botanist Kit Outside (`7B04000000001700`) | Fill a Portable Aura Cache | `naturesaura:infused_iron_hoe`, `naturesaura:infused_iron_helmet` | 24 / 5 / 0 | Rare roll | items/infused_iron_tools and armor |
+| Set a Flower Ring (`7B04000000001800`) | Read the Book of Natural Aura | `naturesaura:offering_table` | 14 / 2 / 0 | Common roll | practices/offering |
+| Receive an Ingot of the Skies (`7B04000000001900`) | Set a Flower Ring | `offering/sky` | 19 / 3 / 0 | Rare roll | recipes/offering/sky_ingot |
+| Offer Tainted Gold for Two (`7B04000000001A00`) | Receive an Ingot of the Skies | `offering/double` | 21 / 4 / 0 | Rare roll | recipes/offering/sky_ingot_from_gold |
+| Refine the Four Emotions (`7B04000000001B00`) | Receive an Ingot of the Skies | `offering/token_euphoria`, `offering/token_terror`, `offering/token_rage`, `offering/token_grief` | 21 / 4 / 0 | Rare roll | practices/offering |
+| Forge Ingots of the Depths (`7B04000000001C00`) | Receive an Ingot of the Skies | `naturesaura:depth_ingot` | 18 / 4 / 0 | Rare roll | items/depth_ingot |
+| Use the Soulstrider Kit (`7B04000000001D00`) | Forge Ingots of the Depths | `naturesaura:depth_pickaxe`, `naturesaura:depth_helmet` | 20 / 5 / 0 | Rare roll | items/depth_tools and armor |
+| Make a Skyseeker Kit (`7B04000000001E00`) | Receive an Ingot of the Skies | `naturesaura:sky_pickaxe`, `naturesaura:sky_helmet` | 18 / 4 / 0 | Rare roll | items/sky_tools and armor |
+| Carry an Aura Trove (`7B04000000001F00`) | Receive an Ingot of the Skies | `naturesaura:aura_trove` | 18 / 4 / 0 | Rare roll | items/aura_trove |
+| Survey by Staff (`7B04000000002000`) | Carry an Aura Trove | `naturesaura:range_visualizer`, `naturesaura:light_staff` | 20 / 5 / 0 | Rare roll | items/light_staff and range_visualizer |
+| Carry Natural Protection (`7B04000000002100`) | Carry an Aura Trove | `naturesaura:break_prevention`, `naturesaura:pet_reviver` | 20 / 5 / 0 | Rare roll | items/break_prevention and pet_reviver |
+| Set Up an Aura Detector (`7B04000000002200`) | Read the Book of Natural Aura | `naturesaura:aura_detector` | 14 / 2 / 0 | Common roll | devices/aura_detector |
+| Protect a Working Area (`7B04000000002300`) | Set Up an Aura Detector | `naturesaura:lower_limiter` | 16 / 3 / 0 | minecraft:comparator ×1, Rare roll | using/lower_limiter |
+| Feed a Varied Flower Line (`7B04000000002400`) | Set Up an Aura Detector | `generation/flowers` | 19 / 3 / 0 | Rare roll | creating/flower_generator |
+| Reclaim Aura from Moss (`7B04000000002500`) | Feed a Varied Flower Line | `naturesaura:moss_generator` | 18 / 4 / 0 | Rare roll | creating/moss_generator and oak_generator |
+| Cycle the Shooting Mark (`7B04000000002600`) | Feed a Varied Flower Line | `generation/projectile` | 21 / 4 / 0 | Rare roll | creating/projectile_generator |
+| Use a New Generator Feed (`7B04000000002700`) | Cycle the Shooting Mark | `naturesaura:firework_generator`, `naturesaura:potion_generator` | 20 / 5 / 0 | Rare roll | creating/firework_generator and potion_generator |
+| Compare Organism Generators (`7B04000000002800`) | Cycle the Shooting Mark | `naturesaura:slime_split_generator`, `naturesaura:animal_generator` | 20 / 5 / 0 | Rare roll | creating/slime_split_generator and animal_generator |
+| Renew Ender Aura (`7B04000000002900`) | Cycle the Shooting Mark | `naturesaura:chorus_generator`, `naturesaura:end_flower` | 20 / 5 / 0 | Rare roll | creating/chorus_generator and end_flower |
+| Raise the Generation Limit (`7B04000000002A00`) | Feed a Varied Flower Line | `naturesaura:generator_limit_remover`, `environment/surplus` | 21 / 4 / 0 | Rare roll | creating/generator_limit_remover |
+| Choose an Imbalance Powder (`7B04000000002B00`) | Raise the Generation Limit | `ritual/powder` | 23 / 5 / 0 | Rare roll | effects/effect_powder |
+| Read the Full Environment (`7B04000000002C00`) | Raise the Generation Limit | `ritual/eye_improved` | 23 / 5 / 0 | Rare roll | items/eye_improved |
+| Steward of a Living Grove (`7B04000000002D00`) | Choose an Imbalance Powder | `ritual/ancient_sapling`, `generation/flowers`, `generation/projectile`, `environment/surplus`, `infusion/infused_iron` | 44 / 8 / 1 | Ancient Sapling ×2, Creational Catalyst ×1, Epic roll | Grove capstone |
+| Build the First Aura Device (`7B04000000002E00`) | Read the Book of Natural Aura | `naturesaura:grated_chute` | 14 / 2 / 0 | Common roll | devices/grated_chute |
+| Apply Living Heat (`7B04000000002F00`) | Build the First Aura Device | `naturesaura:furnace_heater`, `naturesaura:blast_furnace_booster` | 16 / 3 / 0 | Rare roll | using/furnace_heater and blast_furnace_booster |
+| Route and Hold Item Flow (`7B04000000003000`) | Build the First Aura Device | `naturesaura:item_distributor`, `naturesaura:pickup_stopper` | 16 / 3 / 0 | Rare roll | devices/item_distributor and pickup_stopper |
+| Make a Frame-Guided Builder (`7B04000000003100`) | Route and Hold Item Flow | `naturesaura:placer`, `naturesaura:farming_stencil` | 18 / 4 / 0 | Rare roll | using/placer |
+| Set Up an Automatic Constructor (`7B04000000003200`) | Make a Frame-Guided Builder | `naturesaura:auto_crafter`, `devices/constructor` | 23 / 5 / 0 | Rare roll | devices/auto_crafter |
+| Convert Surplus Aura to FE (`7B04000000003300`) | Build the First Aura Device | `devices/fe_output` | 19 / 3 / 0 | Rare roll | using/rf_converter |
+| Draw from an Everlasting Spring (`7B04000000003400`) | Convert Surplus Aura to FE | `devices/spring` | 21 / 4 / 0 | Rare roll | using/spring |
+| Bind a Pair of Field Creators (`7B04000000003500`) | Convert Surplus Aura to FE | `devices/field` | 21 / 4 / 0 | Rare roll | using/field_creator |
+| Complete an Altar of Birthing Recipe (`7B04000000003600`) | Convert Surplus Aura to FE | `devices/birth` | 21 / 4 / 0 | Rare roll | using/animal_spawner |
+| Shape a Safe Animal Area (`7B04000000003700`) | Complete an Altar of Birthing Recipe | `naturesaura:animal_container`, `naturesaura:spawn_lamp` | 20 / 5 / 0 | Rare roll | devices/animal_container and using/spawn_lamp |
+| Time the Aura Vaporizer (`7B04000000003800`) | Route and Hold Item Flow | `naturesaura:aura_timer`, `naturesaura:powder_placer` | 18 / 4 / 0 | Rare roll | devices/aura_timer and powder_placer |
+| Link Across Worlds (`7B04000000003900`) | Convert Surplus Aura to FE | `naturesaura:ender_crate`, `naturesaura:ender_access`, `naturesaura:dimension_rail_nether` | 18 / 4 / 0 | Rare roll | using/ender_crate and dimension_rail |
+| Keep the Route Running (`7B04000000003A00`) | Link Across Worlds | `naturesaura:chunk_loader`, `naturesaura:mover_cart` | 20 / 5 / 0 | Rare roll | using/chunk_loader and devices/mover_cart |
+| Shift Weather and Time (`7B04000000003B00`) | Link Across Worlds | `naturesaura:weather_changer`, `naturesaura:time_changer`, `naturesaura:snow_creator` | 20 / 5 / 0 | Rare roll | using/weather_changer, time_changer and snow_creator |
+| Engineer a Powered Sanctuary (`7B04000000003C00`) | Link Across Worlds | `devices/fe_output`, `devices/field`, `devices/birth`, `devices/spring`, `devices/constructor` | 44 / 8 / 1 | Aura Trove ×1, minecraft:redstone_block ×4, Epic roll | Powered worlds capstone |
+
+The Journal awards 1257 Naturist XP, 249 Knowledge, and 2 Power across the chapter.
