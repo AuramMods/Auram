@@ -187,15 +187,22 @@ its 1,360 port assertions and 72 Forge GameTests.
    an Eldritch reveal. It comes after too much Thaumcraft to open the
    introductory chapter.
 
-Native XP could come from first-time aspect discoveries credited to the
-scanner, a completed book research entry credited to the researcher, a novel
-successful infusion recipe credited to its initiating player, and the first
-protected reliquary claim credited to each eligible participant. Read the
-stored research flag or record a one-time player/recipe key. Resolve which
-path pays if a quest already gives XP for the same action. An optional repeat
-system can use diminishing returns and ignore machine-only work and fake
-players. Keep scan, Warp and labyrinth event APIs close to the maintained
-Thaumaturge implementation. AuramCore owns pack-level rewards and Adapt policy.
+## Gameplay XP
+
+| Action | Base Thaumaturge XP | Attribution and repeat limit |
+| --- | --- | --- |
+| Thaumometer scan | 3 per aspect point actually gained | Scan owner. The native scan and aspect pool rules govern repeat gains. |
+| Arcane Workbench or Arcane Crafting Terminal | 14 | Crafter, after a successful root transaction. Up to 240 XP per five-minute window. |
+| Runic Matrix infusion | 40 | Player recorded on the finished infusion. Up to 240 XP per window. |
+| Crucible alchemy | 8 plus 1 per 4 essentia consumed, capped at 20 | Crafter. Shares the 240-XP alchemy budget with the Thaumatorium. |
+| Thaumatorium job | 12 | The recipe's attributed player when the batch completes. Shares the Crucible budget. |
+| Mine an aspect crystal | 5 | Miner. Up to 60 XP per window. A first crystal can also discover the skill. |
+| Defeat a hostile Thaumaturge mob | 8, 16, or 32 | Attributed killer. Higher tiers start at 40 and 100 max health. Up to 120 XP per window. |
+
+These are raw Adapt gameplay amounts for personally assigned, eligible
+survival players. An unsuccessful craft or scan that yields no aspect
+points pays zero. Journal milestones pay a smaller separate XP bonus and
+provide the line's primary supply of Adapt Knowledge.
 
 ## FTB Quests research and aspect fields
 
@@ -261,8 +268,7 @@ after restart. Tests used Thaumaturge 1.1.16, Adapt 3.0.0 and FTB Quests
 A second Journal playtest with the release jars verified the first
 crystal reveal, the immediate quest frontier, and the exact tooltip
 and icon for each side of Raise the Matrix. The task uses Thaumaturge
-research art and says to read below. The reward displays
-`+60 Skill XP (Thaumaturge)` with the line’s Thaumonomicon icon.
+research art and says to read below. The reward in that capture displays the Thaumaturge name and Thaumonomicon icon.
 [Raise the Matrix detail](thaumaturge/quest-detail.jpg)
 
 ## Journal milestones and payouts
@@ -270,59 +276,59 @@ research art and says to read below. The reward displays
 | Journal quest (ID) | Map position | Evidence | Journal predecessors | XP / Knowledge / Power | Items and table |
 | --- | --- | --- | --- | --- | --- |
 | The Beginning of Thaumcraft (`7A4A000000000100`) | 0, -12 | Saved crystal discovery | Open | 0 / 0 / 0 | paper:4 |
-| A Glint in the Stone (`7A4A000000000200`) | 0, -9.5 | Known gotcrystals | The Beginning of Thaumcraft | 12 / 0 / 0 | — |
-| Strange Dreams (`7A4A000000000300`) | 0, -7 | Known gotdream | A Glint in the Stone | 18 / 0 / 0 | — |
-| The Thaumonomicon (`7A4A000000000400`) | 0, -4.5 | Known gotthaumonomicon | Strange Dreams | 25 / 0 / 0 | — |
-| First Instruments (`7A4A000000000500`) | 0, -2 | first_steps | The Thaumonomicon | 35 / 0 / 0 | salis_mundus:2, Common, 4 ordo points |
-| A Working Theory (`7A4A000000000600`) | -4, -5 | research_expertise | First Instruments | 35 / 0 / 0 | paper:12 |
-| A Library of Methods (`7A4A000000000700`) | -7, -5 | research_duplication | A Working Theory | 60 / 1 / 0 | paper:16 |
-| Read the Aura (`7A4A000000000800`) | 4, -5 | nodes | First Instruments | 24 / 0 / 0 | — |
-| Fire Beneath the Crucible (`7A4A000000000900`) | 0, 1 | base_alchemy | First Instruments | 40 / 0 / 0 | salis_mundus:2, 4 ignis points |
-| Hedge Alchemy (`7A4A000000000A00`) | -8, 0 | hedge_alchemy | Fire Beneath the Crucible | 42 / 0 / 0 | candle_white:4 |
-| A Boundary for Taint (`7A4A000000000B00`) | -11, -1.5 | ethereal_bloom | Hedge Alchemy | 42 / 0 / 0 | — |
-| Brass and Thaumium (`7A4A000000000C00`) | -4, 1 | metallurgy | Fire Beneath the Crucible | 48 / 0 / 0 | ingot_brass:4 |
-| Essentia by the Jar (`7A4A000000000D00`) | -4, 4 | warded_jars | Brass and Thaumium | 50 / 0 / 0 | jar_normal:2, 4 aqua points |
-| Pressure in the Tubes (`7A4A000000000E00`) | -7, 4 | centrifuge | Essentia by the Jar | 52 / 0 / 0 | — |
-| The Patient Crucible (`7A4A000000000F00`) | -10, 4 | thaumatorium | Pressure in the Tubes | 68 / 1 / 0 | jar_normal:4 |
-| A Furnace Without Fuel (`7A4A000000001000`) | -13, 4 | advanced_alchemical_furnace | The Patient Crucible | 110 / 2 / 0 | ingot_thaumium:16, jar_normal:8 |
-| Goggles and Gears (`7A4A000000001100`) | -4, -2 | base_artifice | Brass and Thaumium | 48 / 0 / 0 | ingot_brass:3 |
-| Measure the Workshop (`7A4A000000001200`) | -7, -2 | dioptra | Goggles and Gears | 48 / 0 / 0 | — |
-| The Infernal Furnace (`7A4A000000001300`) | -10, -5 | infernal_furnace | Goggles and Gears | 55 / 0 / 0 | stone_arcane:12 |
-| Across the Glass (`7A4A000000001400`) | -10, -2 | mirror | Measure the Workshop | 60 / 0 / 0 | — |
-| A Bore of Your Own (`7A4A000000001500`) | -13, -3.25 | arcane_bore | Measure the Workshop | 80 / 1 / 0 | ingot_thaumium:8 |
-| Raise the Matrix (`7A4A000000001600`) | 0, 4 | infusion | Fire Beneath the Crucible | 60 / 0 / 0 | — |
-| Hold the Pattern (`7A4A000000001700`) | 0, 7 | Successful InfusionCraftedEvent | Raise the Matrix | 70 / 1 / 0 | jar_normal:3, candle_white:6, Rare, 4 aer points, 3 praecantatio points |
-| The Weight of Symmetry (`7A4A000000001800`) | -3, 7 | infusion_stable | Raise the Matrix | 52 / 0 / 0 | — |
-| Tuning the Matrix (`7A4A000000001900`) | -3, 10 | infusion_boost | Raise the Matrix | 55 / 0 / 0 | — |
-| Gear That Carries Its Weight (`7A4A000000001A00`) | 3, 7 | boots_traveller | Raise the Matrix | 52 / 0 / 0 | — |
-| Runes Under the Skin (`7A4A000000001B00`) | 3, 10 | runic_shielding | Gear That Carries Its Weight | 82 / 1 / 0 | pedestal_arcane:4 |
-| Primal Husbandry (`7A4A000000001C00`) | 5, 6 | crystal_farmer | Raise the Matrix | 48 / 0 / 0 | — |
-| Ink, Fire and Vis (`7A4A000000001D00`) | 4, 1 | base_auromancy | Fire Beneath the Crucible | 52 / 0 / 0 | — |
-| Better Conduits (`7A4A000000001E00`) | 7, 1 | rod_greatwood | Ink, Fire and Vis | 42 / 0 / 0 | — |
-| A Spell With Somewhere to Go (`7A4A000000001F00`) | 8, 4 | focus_projectile | Ink, Fire and Vis | 50 / 0 / 0 | — |
-| Room for Another Pattern (`7A4A000000002000`) | 9, 7 | focus_advanced | A Spell With Somewhere to Go | 60 / 0 / 0 | — |
-| The Greater Focus (`7A4A000000002100`) | 10, 10 | focus_primal | Room for Another Pattern | 112 / 2 / 0 | focus_3:1 |
-| An Idle Wand Charges (`7A4A000000002200`) | 6, -2 | recharge_pedestal | Ink, Fire and Vis | 42 / 0 / 0 | — |
-| An Answer from the Node (`7A4A000000002300`) | 9, -2 | node_transducer | An Idle Wand Charges | 72 / 1 / 0 | — |
-| The Cost of Waste (`7A4A000000002400`) | 12, 0 | flux_cleanup | An Idle Wand Charges | 50 / 0 / 0 | — |
-| Close What You Opened (`7A4A000000002500`) | 13, 3 | rift_closer | The Cost of Waste | 75 / 1 / 0 | — |
-| Give Clay a Mind (`7A4A000000002600`) | -6, 8 | mind_clockwork | Raise the Matrix | 58 / 0 / 0 | ingot_brass:4, 4 terra points |
-| A Job Worth Doing (`7A4A000000002700`) | -8.5, 9.5 | seal_store | Give Clay a Mind | 48 / 0 / 0 | — |
-| A Mind With Initiative (`7A4A000000002800`) | -6, 11 | mind_biothaumic | Give Clay a Mind | 62 / 0 / 0 | — |
-| A Workshop That Runs Itself (`7A4A000000002900`) | -9.5, 13 | golem_logistics | A Job Worth Doing, A Mind With Initiative | 98 / 2 / 0 | ingot_thaumium:12, ingot_brass:12 |
-| What the Crimson Cult Knows (`7A4A000000002A00`) | 1, 12.5 | crimson_rites | First Instruments | 55 / 0 / 0 | — |
-| A Mind Under Pressure (`7A4A000000002B00`) | -1, 14.5 | warp | What the Crimson Cult Knows | 36 / 0 / 0 | — |
-| Metal From the Void (`7A4A000000002C00`) | 2.5, 15 | base_eldritch | What the Crimson Cult Knows | 72 / 1 / 0 | — |
-| Working With the Rift (`7A4A000000002D00`) | 0, 17.5 | void_siphon | Metal From the Void | 62 / 0 / 0 | ingot_void:3 |
-| Four Eyes in the Keystone (`7A4A000000002E00`) | 4.5, 17.5 | oculus | Metal From the Void | 76 / 0 / 0 | — |
-| Beyond the Obelisk (`7A4A000000002F00`) | 6.5, 20 | outer_revelations | Four Eyes in the Keystone | 80 / 1 / 0 | — |
-| A Pearl From Beyond (`7A4A000000003000`) | 9, 21.5 | Known primordial_pearl | Beyond the Obelisk | 124 / 2 / 0 | ingot_void:8, 4 alienis points |
-| Hold All Six Primals (`7A4A000000003100`) | 10.5, 1 | Possess thaumaturge:staff_rod_primal and finish staff_primal | Better Conduits | 132 / 2 / 0 | ingot_void:12, pedestal_arcane:4 |
-| Magister of the Arcane (`7A4A000000003200`) | -0.5, 21 | All attached quests | A Furnace Without Fuel, Runes Under the Skin, A Workshop That Runs Itself, A Pearl From Beyond, Hold the Pattern | 160 / 3 / 1 | primordial_pearl:1, ingot_void:12, Epic, 6 ordo points, 6 aer points |
-| Essentia on the Network (`7A4A000000003300`) | -12.5, 9 | ae2_essentia | Pressure in the Tubes | 48 / 0 / 0 | — |
-| The Network Runs an Infusion (`7A4A000000003400`) | -13, 12 | ae2_infusion | Essentia on the Network | 70 / 1 / 0 | jar_normal:4 |
+| A Glint in the Stone (`7A4A000000000200`) | 0, -9.5 | Known gotcrystals | The Beginning of Thaumcraft | 5 / 0 / 0 | — |
+| Strange Dreams (`7A4A000000000300`) | 0, -7 | Known gotdream | A Glint in the Stone | 7 / 0 / 0 | — |
+| The Thaumonomicon (`7A4A000000000400`) | 0, -4.5 | Known gotthaumonomicon | Strange Dreams | 10 / 0 / 0 | — |
+| First Instruments (`7A4A000000000500`) | 0, -2 | first_steps | The Thaumonomicon | 14 / 1 / 0 | salis_mundus:2, Common, 4 ordo points |
+| A Working Theory (`7A4A000000000600`) | -4, -5 | research_expertise | First Instruments | 14 / 1 / 0 | paper:12 |
+| A Library of Methods (`7A4A000000000700`) | -7, -5 | research_duplication | A Working Theory | 24 / 2 / 0 | paper:16 |
+| Read the Aura (`7A4A000000000800`) | 4, -5 | nodes | First Instruments | 10 / 0 / 0 | — |
+| Fire Beneath the Crucible (`7A4A000000000900`) | 0, 1 | base_alchemy | First Instruments | 16 / 1 / 0 | salis_mundus:2, 4 ignis points |
+| Hedge Alchemy (`7A4A000000000A00`) | -8, 0 | hedge_alchemy | Fire Beneath the Crucible | 17 / 1 / 0 | candle_white:4 |
+| A Boundary for Taint (`7A4A000000000B00`) | -11, -1.5 | ethereal_bloom | Hedge Alchemy | 17 / 1 / 0 | — |
+| Brass and Thaumium (`7A4A000000000C00`) | -4, 1 | metallurgy | Fire Beneath the Crucible | 19 / 1 / 0 | ingot_brass:4 |
+| Essentia by the Jar (`7A4A000000000D00`) | -4, 4 | warded_jars | Brass and Thaumium | 20 / 1 / 0 | jar_normal:2, 4 aqua points |
+| Pressure in the Tubes (`7A4A000000000E00`) | -7, 4 | centrifuge | Essentia by the Jar | 21 / 1 / 0 | — |
+| The Patient Crucible (`7A4A000000000F00`) | -10, 4 | thaumatorium | Pressure in the Tubes | 27 / 2 / 0 | jar_normal:4 |
+| A Furnace Without Fuel (`7A4A000000001000`) | -13, 4 | advanced_alchemical_furnace | The Patient Crucible | 44 / 3 / 0 | ingot_thaumium:16, jar_normal:8 |
+| Goggles and Gears (`7A4A000000001100`) | -4, -2 | base_artifice | Brass and Thaumium | 19 / 1 / 0 | ingot_brass:3 |
+| Measure the Workshop (`7A4A000000001200`) | -7, -2 | dioptra | Goggles and Gears | 19 / 1 / 0 | — |
+| The Infernal Furnace (`7A4A000000001300`) | -10, -5 | infernal_furnace | Goggles and Gears | 22 / 1 / 0 | stone_arcane:12 |
+| Across the Glass (`7A4A000000001400`) | -10, -2 | mirror | Measure the Workshop | 24 / 1 / 0 | — |
+| A Bore of Your Own (`7A4A000000001500`) | -13, -3.25 | arcane_bore | Measure the Workshop | 32 / 2 / 0 | ingot_thaumium:8 |
+| Raise the Matrix (`7A4A000000001600`) | 0, 4 | infusion | Fire Beneath the Crucible | 24 / 1 / 0 | — |
+| Hold the Pattern (`7A4A000000001700`) | 0, 7 | Successful InfusionCraftedEvent | Raise the Matrix | 28 / 2 / 0 | jar_normal:3, candle_white:6, Rare, 4 aer points, 3 praecantatio points |
+| The Weight of Symmetry (`7A4A000000001800`) | -3, 7 | infusion_stable | Raise the Matrix | 21 / 1 / 0 | — |
+| Tuning the Matrix (`7A4A000000001900`) | -3, 10 | infusion_boost | Raise the Matrix | 22 / 1 / 0 | — |
+| Gear That Carries Its Weight (`7A4A000000001A00`) | 3, 7 | boots_traveller | Raise the Matrix | 21 / 1 / 0 | — |
+| Runes Under the Skin (`7A4A000000001B00`) | 3, 10 | runic_shielding | Gear That Carries Its Weight | 33 / 2 / 0 | pedestal_arcane:4 |
+| Primal Husbandry (`7A4A000000001C00`) | 5, 6 | crystal_farmer | Raise the Matrix | 19 / 1 / 0 | — |
+| Ink, Fire and Vis (`7A4A000000001D00`) | 4, 1 | base_auromancy | Fire Beneath the Crucible | 21 / 1 / 0 | — |
+| Better Conduits (`7A4A000000001E00`) | 7, 1 | rod_greatwood | Ink, Fire and Vis | 17 / 1 / 0 | — |
+| A Spell With Somewhere to Go (`7A4A000000001F00`) | 8, 4 | focus_projectile | Ink, Fire and Vis | 20 / 1 / 0 | — |
+| Room for Another Pattern (`7A4A000000002000`) | 9, 7 | focus_advanced | A Spell With Somewhere to Go | 24 / 1 / 0 | — |
+| The Greater Focus (`7A4A000000002100`) | 10, 10 | focus_primal | Room for Another Pattern | 45 / 3 / 0 | focus_3:1 |
+| An Idle Wand Charges (`7A4A000000002200`) | 6, -2 | recharge_pedestal | Ink, Fire and Vis | 17 / 1 / 0 | — |
+| An Answer from the Node (`7A4A000000002300`) | 9, -2 | node_transducer | An Idle Wand Charges | 29 / 2 / 0 | — |
+| The Cost of Waste (`7A4A000000002400`) | 12, 0 | flux_cleanup | An Idle Wand Charges | 20 / 1 / 0 | — |
+| Close What You Opened (`7A4A000000002500`) | 13, 3 | rift_closer | The Cost of Waste | 30 / 2 / 0 | — |
+| Give Clay a Mind (`7A4A000000002600`) | -6, 8 | mind_clockwork | Raise the Matrix | 23 / 1 / 0 | ingot_brass:4, 4 terra points |
+| A Job Worth Doing (`7A4A000000002700`) | -8.5, 9.5 | seal_store | Give Clay a Mind | 19 / 1 / 0 | — |
+| A Mind With Initiative (`7A4A000000002800`) | -6, 11 | mind_biothaumic | Give Clay a Mind | 25 / 1 / 0 | — |
+| A Workshop That Runs Itself (`7A4A000000002900`) | -9.5, 13 | golem_logistics | A Job Worth Doing, A Mind With Initiative | 39 / 3 / 0 | ingot_thaumium:12, ingot_brass:12 |
+| What the Crimson Cult Knows (`7A4A000000002A00`) | 1, 12.5 | crimson_rites | First Instruments | 22 / 1 / 0 | — |
+| A Mind Under Pressure (`7A4A000000002B00`) | -1, 14.5 | warp | What the Crimson Cult Knows | 14 / 1 / 0 | — |
+| Metal From the Void (`7A4A000000002C00`) | 2.5, 15 | base_eldritch | What the Crimson Cult Knows | 29 / 2 / 0 | — |
+| Working With the Rift (`7A4A000000002D00`) | 0, 17.5 | void_siphon | Metal From the Void | 25 / 1 / 0 | ingot_void:3 |
+| Four Eyes in the Keystone (`7A4A000000002E00`) | 4.5, 17.5 | oculus | Metal From the Void | 30 / 1 / 0 | — |
+| Beyond the Obelisk (`7A4A000000002F00`) | 6.5, 20 | outer_revelations | Four Eyes in the Keystone | 32 / 2 / 0 | — |
+| A Pearl From Beyond (`7A4A000000003000`) | 9, 21.5 | Known primordial_pearl | Beyond the Obelisk | 50 / 3 / 0 | ingot_void:8, 4 alienis points |
+| Hold All Six Primals (`7A4A000000003100`) | 10.5, 1 | Possess thaumaturge:staff_rod_primal and finish staff_primal | Better Conduits | 53 / 3 / 0 | ingot_void:12, pedestal_arcane:4 |
+| Magister of the Arcane (`7A4A000000003200`) | -0.5, 21 | All attached quests | A Furnace Without Fuel, Runes Under the Skin, A Workshop That Runs Itself, A Pearl From Beyond, Hold the Pattern | 64 / 3 / 1 | primordial_pearl:1, ingot_void:12, Epic, 6 ordo points, 6 aer points |
+| Essentia on the Network (`7A4A000000003300`) | -12.5, 9 | ae2_essentia | Pressure in the Tubes | 19 / 1 / 0 | — |
+| The Network Runs an Infusion (`7A4A000000003400`) | -13, 12 | ae2_infusion | Essentia on the Network | 28 / 2 / 0 | jar_normal:4 |
 
-Total including optional AE2 nodes is **3,107 XP, 23 Knowledge and 1 Power**, plus **39 Thaumcraft aspect points**.
+Total including optional AE2 nodes is **1,244 XP, 69 Knowledge and 1 Power**, plus **39 Thaumcraft aspect points**.
 
 ## Table contents
 

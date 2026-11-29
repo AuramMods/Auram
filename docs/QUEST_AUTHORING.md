@@ -94,14 +94,15 @@ their levels. A completed entry remains complete if a player later loses levels.
   and why it matters. Link the relevant in-game guide entry where possible.
   Test that the task distinguishes crafting, owning, placing, and actively
   using a block when that distinction matters.
-- Give modest skill XP for real progress and more for longer or riskier
-  achievements. Use skill-specific knowledge for substantial milestones.
-  Reserve permanent Ability Power for rare capstones, with a chapter-wide
-  budget. Improve a player's next attempt with supplies appropriate to that
+- Make gameplay the repeatable skill XP source. Keep a modest XP bonus for
+  Journal milestones and make the Journal the main source of skill Knowledge.
+  Award Knowledge throughout the major branches so players can afford
+  adaptations as they advance. Reserve permanent Ability Power for rare
+  capstones, with a chapter-wide budget. Improve a player's next attempt with supplies appropriate to that
   stage. Keep rewards within the progression they've reached.
 - For the first successful Thaumcraft infusion, an example reward is
-  Thaumaturge XP plus a few warded jars and candles or skulls appropriate for
-  the altar. The guide should explain stabilizer placement and essentia supply.
+  a small Thaumaturge XP bonus, Thaumaturge Knowledge, and a few warded jars
+  and candles or skulls appropriate for the altar. The guide should explain stabilizer placement and essentia supply.
   Qualify altar construction and successful infusion as distinct milestones if
   the pack exposes both. Check the live item IDs and recipes before assigning
   reward counts.
@@ -230,6 +231,22 @@ claim. Flexible progression can record early work while dependencies are
 pending. To credit an action that predates the chapter, select a task that
 can read durable evidence, such as an earned advancement. If the Adapt profile
 is loading, an unclaimed skill reward can be retried through the Journal.
+
+## Gameplay XP
+
+Use AuramCore's gameplay XP bridge for successful actions that a server can
+attribute to a real player. Example sources include a finished starlight
+craft, a Thaumometer scan that adds aspect points, and a Gaia defeat with
+confirmed participants. Award after the native result commits. Keep XP
+independent of the Journal and keep Adapt Knowledge in manually claimed
+quest rewards. Both can credit the same milestone.
+
+Use the mod's own discovery ledger when it already prevents duplicate credit.
+For other discoveries, record a durable first-time receipt. For repeatable
+work, set a per-player budget for each activity and use an identifiable
+Adapt XP source. Avoid inferring credit from mere proximity, machine output
+or pooled team progress. Document what earns XP, who receives it, the
+payouts and limits, and what happens when the operation fails or repeats.
 
 ## Handoff and testing
 

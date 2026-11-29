@@ -114,12 +114,25 @@ real gateway travel from the native events. A completed action of that
 type predating this integration can be repeated to record personal credit
 if it has no native persisted marker. Personal recipe credit uses the player recorded as the recipe owner.
 
-Native research events are potential XP hooks for first constellation
-traces and first lumen discoveries, keyed by the player and native ID.
-Successful player-owned altar craft and infusion events can support a
-one-time recipe award. For later design, check overlap with the Journal's
-manual XP claims before making any of these repeatable. Qualifying
-different types is useful progression. Repeated work needs its own budget.
+## Gameplay XP
+
+| Action | Base Astrosorcerer XP | Attribution and repeat limit |
+| --- | --- | --- |
+| Astral crafting-grid recipe | 6 | Crafter. Up to 100 XP per five-minute window. |
+| Mine Aquamarine Shale, Rock Crystal Ore, or Starmetal Ore | 4 / 9 / 7 | Miner. Shared budget of 64 XP per window. |
+| Complete a Starlight Altar craft | 15 / 22 / 32 / 44 | Stored recipe owner, by altar tier. Up to 260 XP per window. |
+| Finish a Starlight Infuser recipe | 26 | Stored recipe owner. Up to 240 XP per window. |
+| Complete a focal-point craft | 16 | One owner across all contributing items. Up to 160 XP per window. |
+| Finish a liquid-starlight recipe | 10 | Owner of its consumed input. Up to 120 XP per window. |
+| Attune an item | 20 | Owner credited by the native attunement. Up to 140 XP per window. |
+| Discover a constellation, focal point, or lumen | 18 / 12 / 15 | Discoverer, once per registered discovery. |
+| Attune the player | 36 | Attuned player, once per constellation. |
+| Arrive through a Celestial Gateway | 30 | Traveler, once per player. |
+
+Switching the Book of Holding to the Astral Tome welcomes the player and
+assigns Astrosorcerer. The XP amounts above are raw Adapt gameplay XP.
+The Journal supplies the primary Adapt Knowledge and a separate smaller
+XP bonus.
 
 ## Implemented adaptations
 
@@ -164,77 +177,77 @@ Native completion evidence and Adapt rewards are personal.
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
 | A Stone That Remembers Light (`7A5A000000000100`) | `discovery` | — | 0 / 0 / 0 | `parchment` ×2 |
-| The Astral Tome (`7A5A000000000200`) | `tome` | A Stone That Remembers Light | 12 / 0 / 0 | — |
-| Stone for the Observatory (`7A5A000000000300`) | `item/marble_raw` | The Astral Tome | 16 / 0 / 0 | — |
-| A Map of the Stars (`7A5A000000000400`) | `memorized` | The Astral Tome | 20 / 0 / 0 | — |
-| Raise the Astrolabe (`7A5A000000000500`) | `item/astrolabe` | The Astral Tome | 20 / 0 / 0 | — |
-| Connect the Stars (`7A5A000000000600`) | `charted` | A Map of the Stars, Raise the Astrolabe | 36 / 1 / 0 | — |
-| Where Starlight Falls (`7A5A000000000700`) | `focal_point` | Raise the Astrolabe | 34 / 0 / 0 | — |
-| A Tuning Fork for Starlight (`7A5A000000000800`) | `item/wand` | Where Starlight Falls, Stone for the Observatory | 35 / 0 / 0 | — |
-| The Illuminated Crafting Table (`7A5A000000000900`) | `tier/illumination` | Where Starlight Falls, Stone for the Observatory | 50 / 1 / 0 | Common |
-| Cut the Sooty Floor (`7A5A000000000A00`) | `item/sooty_marble_raw` | Stone for the Observatory | 19 / 0 / 0 | `marble_raw` ×6 |
+| The Astral Tome (`7A5A000000000200`) | `tome` | A Stone That Remembers Light | 5 / 0 / 0 | — |
+| Stone for the Observatory (`7A5A000000000300`) | `item/marble_raw` | The Astral Tome | 6 / 0 / 0 | — |
+| A Map of the Stars (`7A5A000000000400`) | `memorized` | The Astral Tome | 8 / 0 / 0 | — |
+| Raise the Astrolabe (`7A5A000000000500`) | `item/astrolabe` | The Astral Tome | 8 / 0 / 0 | — |
+| Connect the Stars (`7A5A000000000600`) | `charted` | A Map of the Stars, Raise the Astrolabe | 14 / 1 / 0 | — |
+| Where Starlight Falls (`7A5A000000000700`) | `focal_point` | Raise the Astrolabe | 14 / 1 / 0 | — |
+| A Tuning Fork for Starlight (`7A5A000000000800`) | `item/wand` | Where Starlight Falls, Stone for the Observatory | 14 / 1 / 0 | — |
+| The Illuminated Crafting Table (`7A5A000000000900`) | `tier/illumination` | Where Starlight Falls, Stone for the Observatory | 20 / 2 / 0 | Common |
+| Cut the Sooty Floor (`7A5A000000000A00`) | `item/sooty_marble_raw` | Stone for the Observatory | 8 / 0 / 0 | `marble_raw` ×6 |
 
 ### Illumination workshop
 
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
-| Listen Below the Stone (`7A5A000000000B00`) | `advancement/rock_crystal` | A Tuning Fork for Starlight | 32 / 0 / 0 | — |
-| Starlight in a Bucket (`7A5A000000000C00`) | `item/liquid_starlight_bucket` | The Illuminated Crafting Table, A Tuning Fork for Starlight | 45 / 0 / 0 | `aquamarine` ×2 |
-| A Ring of Relays (`7A5A000000000D00`) | `item/focus_relay` | The Illuminated Crafting Table, A Tuning Fork for Starlight | 27 / 0 / 0 | `marble_runed` ×4 |
-| Write Starlight into Iron (`7A5A000000000E00`) | `item/starmetal_ingot` | The Illuminated Crafting Table | 35 / 0 / 0 | — |
-| Dust from an Ingot (`7A5A000000000F00`) | `item/stardust` | Write Starlight into Iron | 32 / 0 / 0 | — |
-| Grow a Celestial Crystal (`7A5A000000001000`) | `advancement/celestial_crystal` | Listen Below the Stone, Starlight in a Bucket, Dust from an Ingot | 54 / 1 / 0 | — |
-| Tools Cut from Crystal (`7A5A000000001100`) | `item/crystal_pickaxe` | Listen Below the Stone, The Illuminated Crafting Table | 38 / 0 / 0 | — |
-| Wood Steeped in Starlight (`7A5A000000001200`) | `item/infused_wood_infused` | Starlight in a Bucket | 30 / 0 / 0 | — |
-| Build and Exchange (`7A5A000000001300`) | `item/exchange_wand` | The Illuminated Crafting Table | 32 / 0 / 0 | — |
-| A Pocketful of Starlight (`7A5A000000001400`) | `item/illumination_powder` | Dust from an Ingot | 29 / 0 / 0 | — |
-| Follow the Falling Star (`7A5A000000002000`) | `artifact` | The Illuminated Crafting Table | 55 / 1 / 0 | — |
+| Listen Below the Stone (`7A5A000000000B00`) | `advancement/rock_crystal` | A Tuning Fork for Starlight | 13 / 1 / 0 | — |
+| Starlight in a Bucket (`7A5A000000000C00`) | `item/liquid_starlight_bucket` | The Illuminated Crafting Table, A Tuning Fork for Starlight | 18 / 1 / 0 | `aquamarine` ×2 |
+| A Ring of Relays (`7A5A000000000D00`) | `item/focus_relay` | The Illuminated Crafting Table, A Tuning Fork for Starlight | 11 / 0 / 0 | `marble_runed` ×4 |
+| Write Starlight into Iron (`7A5A000000000E00`) | `item/starmetal_ingot` | The Illuminated Crafting Table | 14 / 1 / 0 | — |
+| Dust from an Ingot (`7A5A000000000F00`) | `item/stardust` | Write Starlight into Iron | 13 / 1 / 0 | — |
+| Grow a Celestial Crystal (`7A5A000000001000`) | `advancement/celestial_crystal` | Listen Below the Stone, Starlight in a Bucket, Dust from an Ingot | 22 / 2 / 0 | — |
+| Tools Cut from Crystal (`7A5A000000001100`) | `item/crystal_pickaxe` | Listen Below the Stone, The Illuminated Crafting Table | 15 / 1 / 0 | — |
+| Wood Steeped in Starlight (`7A5A000000001200`) | `item/infused_wood_infused` | Starlight in a Bucket | 12 / 0 / 0 | — |
+| Build and Exchange (`7A5A000000001300`) | `item/exchange_wand` | The Illuminated Crafting Table | 13 / 1 / 0 | — |
+| A Pocketful of Starlight (`7A5A000000001400`) | `item/illumination_powder` | Dust from an Ingot | 12 / 0 / 0 | — |
+| Follow the Falling Star (`7A5A000000002000`) | `artifact` | The Illuminated Crafting Table | 22 / 2 / 0 | — |
 
 ### Resonance and attunement
 
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
-| Raise the Resonating Table (`7A5A000000001500`) | `tier/resonance` | Starlight in a Bucket, A Ring of Relays, Cut the Sooty Floor | 72 / 1 / 0 | `sooty_marble_raw` ×12 |
-| Lay Out an Attunement Plaza (`7A5A000000001600`) | `item/attunement_altar` | Raise the Resonating Table | 48 / 0 / 0 | — |
-| Enter a Constellation (`7A5A000000001700`) | `attuned` | Lay Out an Attunement Plaza | 70 / 2 / 0 | — |
-| Bottle a Pattern in Crystal (`7A5A000000001800`) | `advancement/attune_crystal` | Lay Out an Attunement Plaza | 58 / 1 / 0 | — |
-| Build a Perk Path (`7A5A000000001900`) | `advancement/perk_level_10` | Enter a Constellation | 54 / 1 / 0 | — |
-| Cut and Socket a Dynamism Gem (`7A5A000000001A00`) | `advancement/socket_gem` | Enter a Constellation | 56 / 1 / 0 | — |
-| Keep a Starlight Reserve (`7A5A000000001B00`) | `item/chalice` | Raise the Resonating Table | 34 / 0 / 0 | `aquamarine` ×3 |
-| Build the Starlight Infuser (`7A5A000000001C00`) | `item/infuser` | Raise the Resonating Table, Dust from an Ingot | 43 / 0 / 0 | — |
-| Pressure into a Gem (`7A5A000000001D00`) | `recipe/infusion/resonating_gem` | Build the Starlight Infuser, Keep a Starlight Reserve | 64 / 1 / 0 | Rare |
-| Two Gates, One Sky (`7A5A000000001E00`) | `gateway` | Raise the Resonating Table | 63 / 1 / 0 | — |
-| Leave Light Behind (`7A5A000000001F00`) | `item/tree_beacon` | Raise the Resonating Table | 40 / 0 / 0 | — |
+| Raise the Resonating Table (`7A5A000000001500`) | `tier/resonance` | Starlight in a Bucket, A Ring of Relays, Cut the Sooty Floor | 29 / 2 / 0 | `sooty_marble_raw` ×12 |
+| Lay Out an Attunement Plaza (`7A5A000000001600`) | `item/attunement_altar` | Raise the Resonating Table | 19 / 1 / 0 | — |
+| Enter a Constellation (`7A5A000000001700`) | `attuned` | Lay Out an Attunement Plaza | 28 / 3 / 0 | — |
+| Bottle a Pattern in Crystal (`7A5A000000001800`) | `advancement/attune_crystal` | Lay Out an Attunement Plaza | 23 / 2 / 0 | — |
+| Build a Perk Path (`7A5A000000001900`) | `advancement/perk_level_10` | Enter a Constellation | 22 / 2 / 0 | — |
+| Cut and Socket a Dynamism Gem (`7A5A000000001A00`) | `advancement/socket_gem` | Enter a Constellation | 22 / 2 / 0 | — |
+| Keep a Starlight Reserve (`7A5A000000001B00`) | `item/chalice` | Raise the Resonating Table | 14 / 1 / 0 | `aquamarine` ×3 |
+| Build the Starlight Infuser (`7A5A000000001C00`) | `item/infuser` | Raise the Resonating Table, Dust from an Ingot | 17 / 1 / 0 | — |
+| Pressure into a Gem (`7A5A000000001D00`) | `recipe/infusion/resonating_gem` | Build the Starlight Infuser, Keep a Starlight Reserve | 26 / 2 / 0 | Rare |
+| Two Gates, One Sky (`7A5A000000001E00`) | `gateway` | Raise the Resonating Table | 25 / 2 / 0 | — |
+| Leave Light Behind (`7A5A000000001F00`) | `item/tree_beacon` | Raise the Resonating Table | 16 / 1 / 0 | — |
 
 ### Lumen workshop
 
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
-| Flowers from a Focal Point (`7A5A000000002100`) | `item/hyacinth` | Raise the Resonating Table | 36 / 0 / 0 | — |
-| Charge a Lumen Array (`7A5A000000002200`) | `item/lumen_array` | Flowers from a Focal Point, Keep a Starlight Reserve | 40 / 0 / 0 | `sooty_marble_raw` ×8 |
-| Harvest Solid Lumen (`7A5A000000002300`) | `item/lumen_crystal` | Charge a Lumen Array | 54 / 0 / 0 | — |
-| Bind a Lumen Charge (`7A5A000000002400`) | `bound_lumen` | Harvest Solid Lumen | 48 / 0 / 0 | — |
-| Join the Lumen Workshops (`7A5A000000002500`) | `item/lumen_filament` | Charge a Lumen Array | 39 / 0 / 0 | — |
+| Flowers from a Focal Point (`7A5A000000002100`) | `item/hyacinth` | Raise the Resonating Table | 14 / 1 / 0 | — |
+| Charge a Lumen Array (`7A5A000000002200`) | `item/lumen_array` | Flowers from a Focal Point, Keep a Starlight Reserve | 16 / 1 / 0 | `sooty_marble_raw` ×8 |
+| Harvest Solid Lumen (`7A5A000000002300`) | `item/lumen_crystal` | Charge a Lumen Array | 22 / 1 / 0 | — |
+| Bind a Lumen Charge (`7A5A000000002400`) | `bound_lumen` | Harvest Solid Lumen | 19 / 1 / 0 | — |
+| Join the Lumen Workshops (`7A5A000000002500`) | `item/lumen_filament` | Charge a Lumen Array | 16 / 1 / 0 | — |
 
 ### Luminance and networks
 
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
-| Raise the Luminous Altar (`7A5A000000002600`) | `tier/luminance` | Raise the Resonating Table, Pressure into a Gem | 100 / 2 / 0 | `sooty_marble_runed` ×8 |
-| Put a Star to Work (`7A5A000000002700`) | `item/starlight_focus_rock_crystal` | Raise the Luminous Altar, Bottle a Pattern in Crystal | 62 / 0 / 0 | — |
-| Bend the Starlight (`7A5A000000002800`) | `item/linking_tool`, `item/lens`, `item/prism` | Put a Star to Work | 59 / 1 / 0 | — |
-| Reforge an Iridescent Tool (`7A5A000000002900`) | `iridescent_tool` | Raise the Luminous Altar, Bottle a Pattern in Crystal | 89 / 2 / 0 | — |
-| Tune a Resplendent Prism (`7A5A000000002A00`) | `item/enchantment_amulet` | Raise the Luminous Altar, Bottle a Pattern in Crystal | 65 / 1 / 0 | — |
-| Blend New Aspects (`7A5A000000002B00`) | `item/lumen_alchemy_array`, `advancement/lumen` | Raise the Luminous Altar, Harvest Solid Lumen | 76 / 1 / 0 | — |
+| Raise the Luminous Altar (`7A5A000000002600`) | `tier/luminance` | Raise the Resonating Table, Pressure into a Gem | 40 / 3 / 0 | `sooty_marble_runed` ×8 |
+| Put a Star to Work (`7A5A000000002700`) | `item/starlight_focus_rock_crystal` | Raise the Luminous Altar, Bottle a Pattern in Crystal | 25 / 1 / 0 | — |
+| Bend the Starlight (`7A5A000000002800`) | `item/linking_tool`, `item/lens`, `item/prism` | Put a Star to Work | 24 / 2 / 0 | — |
+| Reforge an Iridescent Tool (`7A5A000000002900`) | `iridescent_tool` | Raise the Luminous Altar, Bottle a Pattern in Crystal | 36 / 3 / 0 | — |
+| Tune a Resplendent Prism (`7A5A000000002A00`) | `item/enchantment_amulet` | Raise the Luminous Altar, Bottle a Pattern in Crystal | 26 / 2 / 0 | — |
+| Blend New Aspects (`7A5A000000002B00`) | `item/lumen_alchemy_array`, `advancement/lumen` | Raise the Luminous Altar, Harvest Solid Lumen | 30 / 2 / 0 | — |
 
 ### Radiance and capstones
 
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
-| Raise the Iridescent Altar (`7A5A000000002C00`) | `tier/radiance` | Raise the Luminous Altar, Bend the Starlight, Harvest Solid Lumen | 150 / 2 / 0 | Epic |
-| Make the Prismatic Spectrum (`7A5A000000002D00`) | `advancement/lumen_prismatic` | Blend New Aspects | 113 / 2 / 0 | — |
-| Raise a Crown of Filaments (`7A5A000000002E00`) | `recipe/altar/stellar_filament` | Raise the Iridescent Altar | 119 / 2 / 0 | `stellar_filament` ×1, Epic |
-| A Work Beyond the Last Page (`7A5A000000002F00`) | `artifact_enhanced` | Raise the Iridescent Altar, Make the Prismatic Spectrum | 170 / 3 / 1 | `stardust` ×16, `stellar_filament` ×3, Epic |
+| Raise the Iridescent Altar (`7A5A000000002C00`) | `tier/radiance` | Raise the Luminous Altar, Bend the Starlight, Harvest Solid Lumen | 60 / 3 / 0 | Epic |
+| Make the Prismatic Spectrum (`7A5A000000002D00`) | `advancement/lumen_prismatic` | Blend New Aspects | 45 / 3 / 0 | — |
+| Raise a Crown of Filaments (`7A5A000000002E00`) | `recipe/altar/stellar_filament` | Raise the Iridescent Altar | 48 / 3 / 0 | `stellar_filament` ×1, Epic |
+| A Work Beyond the Last Page (`7A5A000000002F00`) | `artifact_enhanced` | Raise the Iridescent Altar, Make the Prismatic Spectrum | 68 / 3 / 1 | `stardust` ×16, `stellar_filament` ×3, Epic |
 
 ## Tiered rewards
 
@@ -258,7 +271,7 @@ Native completion evidence and Adapt rewards are personal.
 | Epic | `astralsorcery:sooty_marble_runed` | 24 | 2 | This is a spare construction material for the final floor. |
 | Epic | `astralsorcery:focus_relay` | 12 | 1 | The Luminous upgrade already required two relay rings. |
 
-The chapter grants 2,473 Skill XP, 28 Knowledge, and 1 permanent Ability Power in total.
+The chapter grants 992 Skill XP, 64 Knowledge, and 1 permanent Ability Power in total.
 The final enhancement guarantees sixteen Stardust and three Stellar Filaments.
 The first filament craft supplies a useful extra filament and an Epic roll.
 The pools contain supplies from stages already reached.

@@ -126,11 +126,22 @@ automated crafts. Players who already completed fieldwork can quickly repeat
 one Apothecary craft and one Runic Altar finish. Early item tasks accept
 already-owned equipment and native advancements remain eligible.
 
-There are no repeatable XP payouts in this delivery. A future earned XP
-source could use the player-attributed completion hooks paired with unique
-recipe discovery or a bounded cooldown. Dropped ingredient stacks, unattended
-machines, recurring spark transfers and generic item imports lack meaningful
-player attribution by themselves.
+## Gameplay XP
+
+| Action | Base Elven XP | Attribution and repeat limit |
+| --- | --- | --- |
+| Craft a Botania item in a crafting grid | 4 plus occupied ingredient slots | Crafter. Two or more occupied slots. Up to 120 XP per five-minute window. |
+| Petal Apothecary | 12 | Player whose successful seed completes the recipe. Up to 240 XP per window. |
+| Runic Altar | 16 plus 1 per 1,000 mana, capped at 36 | Player who finishes the recipe. Up to 240 XP per window. |
+| Mana Pool infusion | 6 plus 1 per 2,000 mana, capped at 24 | Player attributed by Botania on completion. Up to 240 XP per window. |
+| Terrestrial Agglomeration | 45 | Player attributed by Botania on completion. Up to 240 XP per window. |
+| Open the funded Alfheim Portal | 45 | Opener, once per player. |
+| Deliver a Corporea request | 2 plus the floor of log₂ of items delivered, capped at 12 | Request owner. Up to 36 XP per window across nonempty requests. |
+| Defeat a Gaia Guardian | 75 normal / 120 harder | Each confirmed attacking participant still in the dimension. Up to 360 XP per window. |
+
+These are raw Adapt gameplay amounts. Unattended work without native
+player attribution has no payout. The Journal supplies the primary Adapt
+Knowledge and a smaller personal XP bonus.
 
 
 ## Journal milestones and payouts
@@ -144,76 +155,76 @@ Native completion evidence and Adapt rewards are personal.
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
 | Field Notes in Green (`7A6A000000000100`) | `discovery` | — | 0 / 0 / 0 | `white_petal` ×2 |
-| Open the Lexica (`7A6A000000000200`) | `advancement/main/lexicon_use` | Field Notes in Green | 12 / 0 / 0 | — |
-| A Field of Colors (`7A6A000000000300`) | `item/flower_bag` | Field Notes in Green | 18 / 0 / 0 | `minecraft:bone_meal` ×6 |
-| Seed the Stone Basin (`7A6A000000000400`) | `item/apothecary_default` | Field Notes in Green | 20 / 0 / 0 | — |
-| Four Pale Petals (`7A6A000000000500`) | `apothecary_craft`, `item/pure_daisy` | Seed the Stone Basin | 40 / 1 / 0 | Common |
-| Wood and Stone That Grow (`7A6A000000000600`) | `item/livingwood_log`, `item/livingrock` | Four Pale Petals | 49 / 0 / 0 | `minecraft:wheat_seeds` ×12 |
-| Grow a Crystal Nursery (`7A6A000000000700`) | `item/tconstruct:earth_slime_crystal`, `item/minecraft:amethyst_shard` | Four Pale Petals | 15 / 0 / 0 | — |
-| Teach the Forest a Direction (`7A6A000000000800`) | `item/twig_wand` | Wood and Stone That Grow | 24 / 0 / 0 | — |
+| Open the Lexica (`7A6A000000000200`) | `advancement/main/lexicon_use` | Field Notes in Green | 5 / 0 / 0 | — |
+| A Field of Colors (`7A6A000000000300`) | `item/flower_bag` | Field Notes in Green | 7 / 0 / 0 | `minecraft:bone_meal` ×6 |
+| Seed the Stone Basin (`7A6A000000000400`) | `item/apothecary_default` | Field Notes in Green | 8 / 0 / 0 | — |
+| Four Pale Petals (`7A6A000000000500`) | `apothecary_craft`, `item/pure_daisy` | Seed the Stone Basin | 16 / 1 / 0 | Common |
+| Wood and Stone That Grow (`7A6A000000000600`) | `item/livingwood_log`, `item/livingrock` | Four Pale Petals | 20 / 1 / 0 | `minecraft:wheat_seeds` ×12 |
+| Grow a Crystal Nursery (`7A6A000000000700`) | `item/tconstruct:earth_slime_crystal`, `item/minecraft:amethyst_shard` | Four Pale Petals | 6 / 0 / 0 | — |
+| Teach the Forest a Direction (`7A6A000000000800`) | `item/twig_wand` | Wood and Stone That Grow | 10 / 0 / 0 | — |
 
 ### Mana Workshop
 
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
-| Catch the First Mana (`7A6A000000000900`) | `item/diluted_pool`, `item/mana_spreader`, `item/endoflame` | Wood and Stone That Grow | 54 / 1 / 0 | — |
-| Metal and Gems in the Bowl (`7A6A000000000A00`) | `item/manasteel_ingot`, `item/mana_pearl`, `item/mana_diamond` | Catch the First Mana | 58 / 1 / 0 | — |
-| Flowers With a Different Diet (`7A6A000000000B00`) | `item/hydroangeas`, `item/mana_detector` | Catch the First Mana | 25 / 0 / 0 | `minecraft:redstone` ×8 |
-| Bring Mana With You (`7A6A000000000C00`) | `item/mana_tablet` | Metal and Gems in the Bowl | 33 / 0 / 0 | `mana_powder` ×2 |
-| A Reservoir for Real Work (`7A6A000000000D00`) | `item/mana_pool` | Metal and Gems in the Bowl | 63 / 1 / 0 | — |
-| A Spark Over the Water (`7A6A000000000E00`) | `advancement/main/spark_craft` | A Reservoir for Real Work | 41 / 0 / 0 | — |
-| Shape a Mana Burst (`7A6A000000000F00`) | `item/lens_speed`, `item/redstone_spreader` | Catch the First Mana | 36 / 0 / 0 | — |
+| Catch the First Mana (`7A6A000000000900`) | `item/diluted_pool`, `item/mana_spreader`, `item/endoflame` | Wood and Stone That Grow | 22 / 2 / 0 | — |
+| Metal and Gems in the Bowl (`7A6A000000000A00`) | `item/manasteel_ingot`, `item/mana_pearl`, `item/mana_diamond` | Catch the First Mana | 23 / 2 / 0 | — |
+| Flowers With a Different Diet (`7A6A000000000B00`) | `item/hydroangeas`, `item/mana_detector` | Catch the First Mana | 10 / 0 / 0 | `minecraft:redstone` ×8 |
+| Bring Mana With You (`7A6A000000000C00`) | `item/mana_tablet` | Metal and Gems in the Bowl | 13 / 1 / 0 | `mana_powder` ×2 |
+| A Reservoir for Real Work (`7A6A000000000D00`) | `item/mana_pool` | Metal and Gems in the Bowl | 25 / 2 / 0 | — |
+| A Spark Over the Water (`7A6A000000000E00`) | `advancement/main/spark_craft` | A Reservoir for Real Work | 16 / 1 / 0 | — |
+| Shape a Mana Burst (`7A6A000000000F00`) | `item/lens_speed`, `item/redstone_spreader` | Catch the First Mana | 14 / 1 / 0 | — |
 
 ### Runes and Terrasteel
 
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
-| The Table That Listens (`7A6A000000001000`) | `advancement/main/runic_altar_pickup` | Metal and Gems in the Bowl | 55 / 0 / 0 | — |
-| The Four Elements and Mana (`7A6A000000001100`) | `rune_craft`, `item/rune_water`, `item/rune_fire`, `item/rune_earth`, `item/rune_air`, `item/rune_mana` | The Table That Listens | 83 / 2 / 0 | Rare |
-| A Rune for Every Season (`7A6A000000001200`) | `item/rune_spring`, `item/rune_summer`, `item/rune_autumn`, `item/rune_winter` | The Four Elements and Mana | 79 / 1 / 0 | `livingrock` ×10 |
-| Seven Difficult Runes (`7A6A000000001300`) | `item/rune_lust`, `item/rune_gluttony`, `item/rune_greed`, `item/rune_sloth`, `item/rune_wrath`, `item/rune_envy`, `item/rune_pride` | A Rune for Every Season, Answers From Alfheim | 114 / 2 / 0 | Rare |
-| Half a Pool of Green Steel (`7A6A000000001400`) | `advancement/main/terrasteel_pickup` | The Four Elements and Mana, A Reservoir for Real Work | 100 / 2 / 0 | `livingrock` ×8, Rare |
-| Tools That Drink Mana (`7A6A000000001500`) | `advancement/main/terrasteel_weapon_craft` | Half a Pool of Green Steel | 65 / 1 / 0 | — |
+| The Table That Listens (`7A6A000000001000`) | `advancement/main/runic_altar_pickup` | Metal and Gems in the Bowl | 22 / 1 / 0 | — |
+| The Four Elements and Mana (`7A6A000000001100`) | `rune_craft`, `item/rune_water`, `item/rune_fire`, `item/rune_earth`, `item/rune_air`, `item/rune_mana` | The Table That Listens | 33 / 3 / 0 | Rare |
+| A Rune for Every Season (`7A6A000000001200`) | `item/rune_spring`, `item/rune_summer`, `item/rune_autumn`, `item/rune_winter` | The Four Elements and Mana | 32 / 2 / 0 | `livingrock` ×10 |
+| Seven Difficult Runes (`7A6A000000001300`) | `item/rune_lust`, `item/rune_gluttony`, `item/rune_greed`, `item/rune_sloth`, `item/rune_wrath`, `item/rune_envy`, `item/rune_pride` | A Rune for Every Season, Answers From Alfheim | 46 / 3 / 0 | Rare |
+| Half a Pool of Green Steel (`7A6A000000001400`) | `advancement/main/terrasteel_pickup` | The Four Elements and Mana, A Reservoir for Real Work | 40 / 3 / 0 | `livingrock` ×8, Rare |
+| Tools That Drink Mana (`7A6A000000001500`) | `advancement/main/terrasteel_weapon_craft` | Half a Pool of Green Steel | 26 / 2 / 0 | — |
 
 ### Flower Engineering
 
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
-| Keep the Fuel Moving (`7A6A000000001600`) | `item/hourglass`, `item/open_crate`, `item/hopperhock` | Shape a Mana Burst | 51 / 1 / 0 | — |
-| The Garden Does the Work (`7A6A000000001700`) | `item/agricarnation`, `item/rannuncarpus` | Keep the Fuel Moving | 48 / 0 / 0 | — |
-| A Flower That Finds Ore (`7A6A000000001800`) | `item/orechid` | Keep the Fuel Moving, The Four Elements and Mana | 62 / 0 / 0 | `minecraft:stone` ×32 |
-| A Pool With a Catalyst (`7A6A000000001900`) | `item/alchemy_catalyst` | A Reservoir for Real Work | 45 / 0 / 0 | — |
-| Bottle a Garden Remedy (`7A6A000000001A00`) | `item/brewery`, `item/brew_vial` | The Four Elements and Mana | 56 / 1 / 0 | `vial` ×3 |
-| Keep the Enchanted Book (`7A6A000000001B00`) | `advancement/main/enchanter_make` | The Four Elements and Mana | 68 / 1 / 0 | — |
-| A Burst Carries a Signal (`7A6A000000001C00`) | `item/animated_torch`, `item/crafty_crate` | Keep the Fuel Moving | 44 / 0 / 0 | — |
-| Feed the Hungrier Flowers (`7A6A000000001D00`) | `item/gourmaryllis`, `item/munchdew` | Keep the Fuel Moving | 53 / 0 / 0 | — |
+| Keep the Fuel Moving (`7A6A000000001600`) | `item/hourglass`, `item/open_crate`, `item/hopperhock` | Shape a Mana Burst | 20 / 2 / 0 | — |
+| The Garden Does the Work (`7A6A000000001700`) | `item/agricarnation`, `item/rannuncarpus` | Keep the Fuel Moving | 19 / 1 / 0 | — |
+| A Flower That Finds Ore (`7A6A000000001800`) | `item/orechid` | Keep the Fuel Moving, The Four Elements and Mana | 25 / 1 / 0 | `minecraft:stone` ×32 |
+| A Pool With a Catalyst (`7A6A000000001900`) | `item/alchemy_catalyst` | A Reservoir for Real Work | 18 / 1 / 0 | — |
+| Bottle a Garden Remedy (`7A6A000000001A00`) | `item/brewery`, `item/brew_vial` | The Four Elements and Mana | 22 / 2 / 0 | `vial` ×3 |
+| Keep the Enchanted Book (`7A6A000000001B00`) | `advancement/main/enchanter_make` | The Four Elements and Mana | 27 / 2 / 0 | — |
+| A Burst Carries a Signal (`7A6A000000001C00`) | `item/animated_torch`, `item/crafty_crate` | Keep the Fuel Moving | 18 / 1 / 0 | — |
+| Feed the Hungrier Flowers (`7A6A000000001D00`) | `item/gourmaryllis`, `item/munchdew` | Keep the Fuel Moving | 21 / 1 / 0 | — |
 
 ### Alfheim and Corporea
 
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
-| A Door to Trade (`7A6A000000001E00`) | `alfheim` | Half a Pool of Green Steel | 112 / 2 / 0 | — |
-| Answers From Alfheim (`7A6A000000001F00`) | `advancement/main/elf_lexicon_pickup`, `item/elementium_ingot`, `item/dragonstone`, `item/pixie_dust`, `item/dreamwood_log` | A Door to Trade | 115 / 2 / 0 | Rare |
-| Spreading Power After Alfheim (`7A6A000000002000`) | `item/elven_spreader` | Answers From Alfheim | 83 / 1 / 0 | — |
-| Route Mana Into Tools (`7A6A000000002100`) | `item/mana_mirror`, `item/spark_upgrade_dominant` | A Door to Trade, Bring Mana With You | 62 / 0 / 0 | — |
-| Let Storage Answer (`7A6A000000002200`) | `item/corporea_index`, `item/corporea_spark_master`, `item/corporea_spark` | Answers From Alfheim, Bottle the Air of the End | 80 / 1 / 0 | — |
-| Make a Request Physical (`7A6A000000002300`) | `item/corporea_funnel`, `item/corporea_interceptor`, `item/red_string_container` | Let Storage Answer | 76 / 1 / 0 | — |
-| A Thousand Stacks by Corporea (`7A6A000000002400`) | `advancement/challenge/super_corporea_request` | Let Storage Answer | 130 / 2 / 0 | Epic |
-| A Flower With an Unusual Harvest (`7A6A000000002500`) | `item/loonium`, `item/spectranthemum` | Answers From Alfheim | 69 / 1 / 0 | — |
-| Travel by Living Light (`7A6A000000002600`) | `advancement/main/luminizer_ride`, `item/travel_belt` | Answers From Alfheim | 58 / 0 / 0 | — |
-| Export Mana to the Rest of Auram (`7A6A000000002700`) | `item/mana_fluxfield`, `item/appbot:mana_cell_housing` | Answers From Alfheim | 67 / 0 / 0 | — |
-| Bottle the Air of the End (`7A6A000000002E00`) | `advancement/main/ender_air_make` | A Door to Trade | 44 / 0 / 0 | `minecraft:glass_bottle` ×6 |
+| A Door to Trade (`7A6A000000001E00`) | `alfheim` | Half a Pool of Green Steel | 45 / 3 / 0 | — |
+| Answers From Alfheim (`7A6A000000001F00`) | `advancement/main/elf_lexicon_pickup`, `item/elementium_ingot`, `item/dragonstone`, `item/pixie_dust`, `item/dreamwood_log` | A Door to Trade | 46 / 3 / 0 | Rare |
+| Spreading Power After Alfheim (`7A6A000000002000`) | `item/elven_spreader` | Answers From Alfheim | 33 / 2 / 0 | — |
+| Route Mana Into Tools (`7A6A000000002100`) | `item/mana_mirror`, `item/spark_upgrade_dominant` | A Door to Trade, Bring Mana With You | 25 / 1 / 0 | — |
+| Let Storage Answer (`7A6A000000002200`) | `item/corporea_index`, `item/corporea_spark_master`, `item/corporea_spark` | Answers From Alfheim, Bottle the Air of the End | 32 / 2 / 0 | — |
+| Make a Request Physical (`7A6A000000002300`) | `item/corporea_funnel`, `item/corporea_interceptor`, `item/red_string_container` | Let Storage Answer | 30 / 2 / 0 | — |
+| A Thousand Stacks by Corporea (`7A6A000000002400`) | `advancement/challenge/super_corporea_request` | Let Storage Answer | 52 / 3 / 0 | Epic |
+| A Flower With an Unusual Harvest (`7A6A000000002500`) | `item/loonium`, `item/spectranthemum` | Answers From Alfheim | 28 / 2 / 0 | — |
+| Travel by Living Light (`7A6A000000002600`) | `advancement/main/luminizer_ride`, `item/travel_belt` | Answers From Alfheim | 23 / 1 / 0 | — |
+| Export Mana to the Rest of Auram (`7A6A000000002700`) | `item/mana_fluxfield`, `item/appbot:mana_cell_housing` | Answers From Alfheim | 27 / 1 / 0 | — |
+| Bottle the Air of the End (`7A6A000000002E00`) | `advancement/main/ender_air_make` | A Door to Trade | 18 / 1 / 0 | `minecraft:glass_bottle` ×6 |
 
 ### The Gaia Trials
 
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
-| A Garden Worth Defending (`7A6A000000002800`) | `advancement/main/gaia_guardian_kill` | Answers From Alfheim | 140 / 2 / 0 | — |
-| Call the Guardian Back (`7A6A000000002900`) | `advancement/challenge/gaia_guardian_hardmode` | A Garden Worth Defending | 170 / 3 / 1 | Epic |
-| A Roll of Your Own (`7A6A000000002A00`) | `item/dice` | Call the Guardian Back | 70 / 1 / 0 | `life_essence` ×3 |
-| Wings With a Time Limit (`7A6A000000002B00`) | `item/flight_tiara`, `advancement/main/tiara_wings` | A Garden Worth Defending | 84 / 1 / 0 | — |
-| Larger Bursts for a Larger Garden (`7A6A000000002C00`) | `item/gaia_spreader` | A Garden Worth Defending, Spreading Power After Alfheim | 100 / 1 / 0 | — |
-| A Guardian Without Armor (`7A6A000000002D00`) | `advancement/challenge/gaia_guardian_no_armor` | Call the Guardian Back | 140 / 2 / 0 | Epic |
+| A Garden Worth Defending (`7A6A000000002800`) | `advancement/main/gaia_guardian_kill` | Answers From Alfheim | 56 / 3 / 0 | — |
+| Call the Guardian Back (`7A6A000000002900`) | `advancement/challenge/gaia_guardian_hardmode` | A Garden Worth Defending | 68 / 3 / 1 | Epic |
+| A Roll of Your Own (`7A6A000000002A00`) | `item/dice` | Call the Guardian Back | 28 / 2 / 0 | `life_essence` ×3 |
+| Wings With a Time Limit (`7A6A000000002B00`) | `item/flight_tiara`, `advancement/main/tiara_wings` | A Garden Worth Defending | 34 / 2 / 0 | — |
+| Larger Bursts for a Larger Garden (`7A6A000000002C00`) | `item/gaia_spreader` | A Garden Worth Defending, Spreading Power After Alfheim | 40 / 2 / 0 | — |
+| A Guardian Without Armor (`7A6A000000002D00`) | `advancement/challenge/gaia_guardian_no_armor` | Call the Guardian Back | 56 / 3 / 0 | Epic |
 
 ## Tiered rewards
 
@@ -237,7 +248,7 @@ Native completion evidence and Adapt rewards are personal.
 | Epic | `botania:elementium_ingot` | 8 | 2 | A refill of the Alfheim trade required by all Epic routes. |
 | Epic | `botania:dreamwood_log` | 16 | 2 | A refill of the same trade material, before its later combination recipe. |
 
-The chapter grants 3,011 Skill XP, 35 Knowledge, and 1 permanent Ability Power in total.
+The chapter grants 1,205 Skill XP, 72 Knowledge, and 1 permanent Ability Power in total.
 Each table contains repeat supplies from its own progression bracket.
 The native milestones follow the player and the Journal shares completion with their FTB team.
 

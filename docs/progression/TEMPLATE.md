@@ -43,9 +43,16 @@ Record the discovery that reveals the chapter and who gets credit. Explain
 how prior progress qualifies and how FTB team visibility interacts with
 personal skill assignment. Add optional ideas for later progression.
 
-For each proposed ongoing XP hook, record the server event or mod state, who
-did the work, and when it deserves another payout. Include the likely owning
-repo and any automation or repeat-action concerns.
+## Gameplay XP
+
+| Activity | Successful native event or committed output | Player attribution | Raw XP | Repeat policy and exclusions |
+| --- | --- | --- | --- | --- |
+
+Cover the main ways players use the mod from discovery onward. Record
+attribution and denial cases, durable first-time credit and any repeatable
+per-player caps. Record how gameplay payouts and manual Journal claims
+were tested independently. Summarize the Knowledge budget, including when
+players can afford their first adaptations.
 
 ## Playtest and delivery
 
