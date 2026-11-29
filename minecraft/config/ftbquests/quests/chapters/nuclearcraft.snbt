@@ -1,0 +1,1924 @@
+{
+  id: "7AF5000000000000"
+  filename: "nuclearcraft"
+  title: "NuclearCraft · Overhauled"
+  icon: "nuclearcraft:geiger_counter"
+  order_index: -55
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AF5000000000100"
+      title: "Read the NuclearCraft Guide"
+      icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "nuclearcraft:guide"}}
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"NuclearCraft\",\"color\":\"#D3EF78\",\"bold\":true}"
+        "{\"text\":\"• Hold the NuclearCraft Guide in either hand, select it in the Book of Holding, or build your first workshop part.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native Patchouli guide includes diagrams and exact machine identifiers. Look for a working route from this page.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF5000000000101", type: "auram:nuclear_milestone", milestone: "discovery", icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "nuclearcraft:guide"}}}
+      ]
+      rewards: [
+        {id: "7AF5000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 10}
+        {id: "7AF5000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 1}
+      ]
+    }
+    {
+      id: "7AF5000000000200"
+      title: "Build a Compact Workshop"
+      icon: "nuclearcraft:chassis"
+      x: -4.157d
+      y: -5.428d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Make a Machine Chassis and use it to craft a Manufactory.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a front face open for the menu.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Compact machines accept Forge Energy. Separate operating power from the item inputs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF5000000000201", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:chassis", icon: "nuclearcraft:chassis"}
+        {id: "7AF5000000000202", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:manufactory", icon: "nuclearcraft:manufactory"}
+      ]
+      rewards: [
+        {id: "7AF5000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 14}
+        {id: "7AF5000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 2}
+      ]
+    }
+    {
+      id: "7AF5000000000300"
+      title: "Put the First FE on the Bench"
+      icon: "nuclearcraft:voltaic_pile_basic"
+      x: -8.561d
+      y: -8.998d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Try a Basic Solar Panel with an unobstructed sky and a Basic Voltaic Pile between the panel and your machine.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A compatible external FE source also runs the workshop. Check the store and machine energy readings separately.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000200"]
+      tasks: [
+        {id: "7AF5000000000301", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:voltaic_pile_basic", icon: "nuclearcraft:voltaic_pile_basic"}
+        {id: "7AF5000000000302", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:solar_panel_basic", icon: "nuclearcraft:solar_panel_basic"}
+      ]
+      rewards: [
+        {id: "7AF5000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 16}
+        {id: "7AF5000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+        {id: "7AF5000000000312", auto: "disabled", type: "random", table_id: 8859987841921380353L}
+      ]
+    }
+    {
+      id: "7AF5000000000400"
+      title: "Run a Paid Manufactory Batch"
+      icon: "nuclearcraft:manufactory"
+      x: -13.891d
+      y: -11.909d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Load a supported item yourself through the Manufactory menu.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply enough FE for the batch and leave the output free.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Watch the actual output arrow complete. A machine with both input and power can still pause if it cannot put the product anywhere.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000300"]
+      tasks: [
+        {id: "7AF5000000000401", type: "auram:nuclear_milestone", milestone: "shop/process", icon: "nuclearcraft:manufactory"}
+      ]
+      rewards: [
+        {id: "7AF5000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 21}
+        {id: "7AF5000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+        {id: "7AF5000000000412", auto: "disabled", type: "item", item: "nuclearcraft:chassis", count: 1}
+        {id: "7AF5000000000413", auto: "disabled", type: "random", table_id: 8859987841921380353L}
+      ]
+    }
+    {
+      id: "7AF5000000000500"
+      title: "Make an Alloy in Two Slots"
+      icon: "nuclearcraft:alloy_furnace"
+      x: -20.016d
+      y: -14.059d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Load three Copper and one Tin into an Alloy Furnace's distinct inputs.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the installed tags and result in JEI.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Copper dust and ingots can work in the stock recipe. Material providers can change the exact item returned.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000400"]
+      tasks: [
+        {id: "7AF5000000000501", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:alloy_furnace", icon: "nuclearcraft:alloy_furnace"}
+      ]
+      rewards: [
+        {id: "7AF5000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 20}
+        {id: "7AF5000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+        {id: "7AF5000000000512", auto: "disabled", type: "random", table_id: 8859987841921380353L}
+      ]
+    }
+    {
+      id: "7AF5000000000600"
+      title: "Separate and Compress Materials"
+      icon: "nuclearcraft:separator"
+      x: -13.757d
+      y: -17.965d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Run a supported split through the Separator.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Then use the Pressurizer for a compatible dust, plate or fuel form.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Look at both outputs when you split a compound. The inactive side can be the one preventing the next batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000400"]
+      tasks: [
+        {id: "7AF5000000000601", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:separator", icon: "nuclearcraft:separator"}
+        {id: "7AF5000000000602", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:pressurizer", icon: "nuclearcraft:pressurizer"}
+      ]
+      rewards: [
+        {id: "7AF5000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 20}
+        {id: "7AF5000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000000700"
+      title: "Send a Liquid Between Machines"
+      icon: "nuclearcraft:melter"
+      x: -25.224d
+      y: -14.463d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Use a Melter to produce a compatible molten material and send it through a dedicated fluid line to the Ingot Former.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A regular Ice block also yields 1,000 mB of Water in the Melter. Use a matching product filter when changing recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000500"]
+      tasks: [
+        {id: "7AF5000000000701", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:melter", icon: "nuclearcraft:melter"}
+        {id: "7AF5000000000702", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:ingot_former", icon: "nuclearcraft:ingot_former"}
+      ]
+      rewards: [
+        {id: "7AF5000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 22}
+        {id: "7AF5000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000000800"
+      title: "Tune a Compact Machine"
+      icon: "nuclearcraft:speed_upgrade"
+      x: -15.967d
+      y: -20.851d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Try a Speed Upgrade and an Energy Upgrade in a machine that accepts them.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the batch time and FE demand in its menu.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Rate upgrades preserve recipe outputs. A faster job can still need more up-front energy in its internal buffer.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000600"]
+      tasks: [
+        {id: "7AF5000000000801", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:speed_upgrade", icon: "nuclearcraft:speed_upgrade"}
+        {id: "7AF5000000000802", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:energy_upgrade", icon: "nuclearcraft:energy_upgrade"}
+      ]
+      rewards: [
+        {id: "7AF5000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 22}
+        {id: "7AF5000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000000900"
+      title: "Route Through a Machine Interface"
+      icon: "nuclearcraft:machine_interface"
+      x: -18.177d
+      y: -23.738d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Connect a Machine Interface to a compatible compact machine and expose a filtered resource through its correct face.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Multitool copies supported processor settings. Use one trunk for a single material before adding the next.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000800"]
+      tasks: [
+        {id: "7AF5000000000901", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:machine_interface", icon: "nuclearcraft:machine_interface"}
+        {id: "7AF5000000000902", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:multitool", icon: "nuclearcraft:multitool"}
+      ]
+      rewards: [
+        {id: "7AF5000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 24}
+        {id: "7AF5000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000000A00"
+      title: "Join a Battery Bank"
+      icon: "nuclearcraft:lithium_ion_battery_basic"
+      x: -6.806d
+      y: -15.119d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Join compatible battery blocks to grow a shared energy bank.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Configure and test one exterior input and output face.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Native comparator output can be read from the bank, and adjacent blocks must belong to the right family.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000300"]
+      tasks: [
+        {id: "7AF5000000000A01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:lithium_ion_battery_basic", icon: "nuclearcraft:lithium_ion_battery_basic"}
+        {id: "7AF5000000000A02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:lithium_ion_battery_advanced", icon: "nuclearcraft:lithium_ion_battery_advanced"}
+      ]
+      rewards: [
+        {id: "7AF5000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000000B00"
+      title: "Smelt with the Nuclear Furnace"
+      icon: "nuclearcraft:nuclear_furnace"
+      x: -1.942d
+      y: -11.049d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Load a valid smelting ingredient and put a Uranium fuel item in the furnace's fuel slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait for the first smelt and collect the item.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native Nuclear Furnace accepts tagged Uranium blocks, ingots or dusts. Its private fuel is separate from the FE processors.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000200"]
+      tasks: [
+        {id: "7AF5000000000B01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:nuclear_furnace", icon: "nuclearcraft:nuclear_furnace"}
+        {id: "7AF5000000000B02", type: "auram:nuclear_milestone", milestone: "shop/furnace", icon: "nuclearcraft:nuclear_furnace"}
+      ]
+      rewards: [
+        {id: "7AF5000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 19}
+        {id: "7AF5000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+        {id: "7AF5000000000B12", auto: "disabled", type: "random", table_id: 8859987841921380353L}
+      ]
+    }
+    {
+      id: "7AF5000000000C00"
+      title: "Stock Up on Plating"
+      icon: "nuclearcraft:plate_advanced"
+      x: -21.01d
+      y: -18.012d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Follow the installed Basic and Advanced Plating recipes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set aside enough for the processor branch you want to build next.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Plating is a recurring cost for later machines. A partly built branch can still make useful spare shop stock.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000500"]
+      tasks: [
+        {id: "7AF5000000000C01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:plate_basic", icon: "nuclearcraft:plate_basic"}
+        {id: "7AF5000000000C02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:plate_advanced", icon: "nuclearcraft:plate_advanced"}
+      ]
+      rewards: [
+        {id: "7AF5000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 22}
+        {id: "7AF5000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+        {id: "7AF5000000000C12", auto: "disabled", type: "random", table_id: 8859987841921380354L}
+      ]
+    }
+    {
+      id: "7AF5000000000D00"
+      title: "Open the Wet Chemistry Bench"
+      icon: "nuclearcraft:chemical_reactor"
+      x: 2.531d
+      y: -5.992d
+      description: [
+        "{\"text\":\"Material Chemistry\",\"color\":\"#A9E8D1\",\"bold\":true}"
+        "{\"text\":\"• Set up an Electrolyzer, Chemical Reactor and Infuser, each with its own input routes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test a simple installed non-fuel recipe first.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A fluid input is a precise registry identity. A lookalike bucket and an empty output tank tell you different things about a stopped batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF5000000000D01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:chemical_reactor", icon: "nuclearcraft:chemical_reactor"}
+        {id: "7AF5000000000D02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:electrolyzer", icon: "nuclearcraft:electrolyzer"}
+        {id: "7AF5000000000D03", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:infuser", icon: "nuclearcraft:infuser"}
+      ]
+      rewards: [
+        {id: "7AF5000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 14}
+        {id: "7AF5000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 2}
+        {id: "7AF5000000000D12", auto: "disabled", type: "random", table_id: 8859987841921380353L}
+      ]
+    }
+    {
+      id: "7AF5000000000E00"
+      title: "Keep Acid and Water in Separate Loops"
+      icon: "nuclearcraft:hydrofluoric_acid_bucket"
+      x: 2.142d
+      y: -11.028d
+      description: [
+        "{\"text\":\"Material Chemistry\",\"color\":\"#A9E8D1\",\"bold\":true}"
+        "{\"text\":\"• Follow the installed Acid recipes and label the input reservoirs at their tanks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use JEI's chemistry page to confirm each stage's required tagged materials and exact outlet, especially when a recipe has two products.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000D00"]
+      tasks: [
+        {id: "7AF5000000000E01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:hydrofluoric_acid_bucket", icon: "nuclearcraft:hydrofluoric_acid_bucket"}
+        {id: "7AF5000000000E02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:sulfuric_acid_bucket", icon: "nuclearcraft:sulfuric_acid_bucket"}
+      ]
+      rewards: [
+        {id: "7AF5000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 16}
+        {id: "7AF5000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000000F00"
+      title: "Enrich, Separate and Recover"
+      icon: "nuclearcraft:enricher"
+      x: 6.693d
+      y: -9.89d
+      description: [
+        "{\"text\":\"Material Chemistry\",\"color\":\"#A9E8D1\",\"bold\":true}"
+        "{\"text\":\"• Try a recipe in each of the Enricher, Extractor and Crystallizer to see how the input forms vary.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The recipes can take a tag, return a fluid byproduct, or require a particular count. Keep enough capacity for the whole batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000D00"]
+      tasks: [
+        {id: "7AF5000000000F01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:enricher", icon: "nuclearcraft:enricher"}
+        {id: "7AF5000000000F02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:extractor", icon: "nuclearcraft:extractor"}
+        {id: "7AF5000000000F03", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:crystallizer", icon: "nuclearcraft:crystallizer"}
+      ]
+      rewards: [
+        {id: "7AF5000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 16}
+        {id: "7AF5000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000001000"
+      title: "Work with Lithium and Boron"
+      icon: "nuclearcraft:salt_mixer"
+      x: 3.074d
+      y: -15.824d
+      description: [
+        "{\"text\":\"Material Chemistry\",\"color\":\"#A9E8D1\",\"bold\":true}"
+        "{\"text\":\"• Use your compact chemistry line to make and collect FLiBe for its future branch.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read the quantity and exact recipe in JEI.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Store the carrier separately from a loaded or spent salt. The port filters distinguish these even when their names are similar.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000E00"]
+      tasks: [
+        {id: "7AF5000000001001", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:salt_mixer", icon: "nuclearcraft:salt_mixer"}
+        {id: "7AF5000000001002", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:flibe_bucket", icon: "nuclearcraft:flibe_bucket"}
+      ]
+      rewards: [
+        {id: "7AF5000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000001100"
+      title: "Set Up Depleted Fuel Recovery"
+      icon: "nuclearcraft:fuel_reprocessor"
+      x: 9.604d
+      y: -14.192d
+      description: [
+        "{\"text\":\"Material Chemistry\",\"color\":\"#A9E8D1\",\"bold\":true}"
+        "{\"text\":\"• Prepare a Fuel Reprocessor for solid depleted fuel and a separate Centrifuge for fluid feeds.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Label the outlets before loading either one.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The routes keep their own input families. The Fuel Reprocessor can return several isotopes in one batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000F00"]
+      tasks: [
+        {id: "7AF5000000001101", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fuel_reprocessor", icon: "nuclearcraft:fuel_reprocessor"}
+        {id: "7AF5000000001102", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:centrifuge", icon: "nuclearcraft:centrifuge"}
+      ]
+      rewards: [
+        {id: "7AF5000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000001200"
+      title: "Prepare Elite Shop Components"
+      icon: "nuclearcraft:plate_elite"
+      x: 12.516d
+      y: -18.494d
+      description: [
+        "{\"text\":\"Material Chemistry\",\"color\":\"#A9E8D1\",\"bold\":true}"
+        "{\"text\":\"• Make Elite Plating and look at the inputs for the Assembler and Supercooler.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Build one controlled circuit at a time.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Supercooler uses distinct fluid grades. An empty coolant loop will not stand in for the cold side of a different machine.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001100"]
+      tasks: [
+        {id: "7AF5000000001201", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:plate_elite", icon: "nuclearcraft:plate_elite"}
+        {id: "7AF5000000001202", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:assembler", icon: "nuclearcraft:assembler"}
+        {id: "7AF5000000001203", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:supercooler", icon: "nuclearcraft:supercooler"}
+      ]
+      rewards: [
+        {id: "7AF5000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 20}
+        {id: "7AF5000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+        {id: "7AF5000000001212", auto: "disabled", type: "random", table_id: 8859987841921380354L}
+      ]
+    }
+    {
+      id: "7AF5000000001300"
+      title: "Take a Geiger Reading"
+      icon: "nuclearcraft:geiger_counter"
+      x: 7.02d
+      y: -3.245d
+      description: [
+        "{\"text\":\"Radiation Fieldwork\",\"color\":\"#C2ED8F\",\"bold\":true}"
+        "{\"text\":\"• Use the handheld Geiger Counter to read your dose and surroundings through the native report.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A personal dose accumulates. The surrounding rate reports current exposure, so a clean route can still leave a dose from earlier work.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF5000000001301", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:geiger_counter", icon: "nuclearcraft:geiger_counter"}
+        {id: "7AF5000000001302", type: "auram:nuclear_milestone", milestone: "field/survey", icon: "nuclearcraft:geiger_counter"}
+      ]
+      rewards: [
+        {id: "7AF5000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 17}
+        {id: "7AF5000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 2}
+        {id: "7AF5000000001312", auto: "disabled", type: "random", table_id: 8859987841921380353L}
+      ]
+    }
+    {
+      id: "7AF5000000001400"
+      title: "Fit Radiation Protection"
+      icon: "nuclearcraft:chest_hazmat"
+      x: 11.845d
+      y: -6.427d
+      description: [
+        "{\"text\":\"Radiation Fieldwork\",\"color\":\"#C2ED8F\",\"bold\":true}"
+        "{\"text\":\"• Equip a Hazmat piece or actual Radiation Shielding after taking a reading.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Observe the resulting exposure rate under the same conditions.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Shielding adds equipped resistance. Keep protective apparel equipped while traveling between the shelter and the worksite.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001300"]
+      tasks: [
+        {id: "7AF5000000001401", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:chest_hazmat", icon: "nuclearcraft:chest_hazmat"}
+        {id: "7AF5000000001402", type: "auram:nuclear_milestone", milestone: "field/shield", icon: "nuclearcraft:chest_hazmat"}
+      ]
+      rewards: [
+        {id: "7AF5000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 19}
+        {id: "7AF5000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+        {id: "7AF5000000001412", auto: "disabled", type: "item", item: "nuclearcraft:radaway", count: 1}
+        {id: "7AF5000000001413", auto: "disabled", type: "random", table_id: 8859987841921380354L}
+      ]
+    }
+    {
+      id: "7AF5000000001500"
+      title: "Watch Radiation in a Chunk"
+      icon: "nuclearcraft:geiger_block"
+      x: 14.052d
+      y: -2.735d
+      description: [
+        "{\"text\":\"Radiation Fieldwork\",\"color\":\"#C2ED8F\",\"bold\":true}"
+        "{\"text\":\"• Put a Geiger Counter Block where you can reach its readout and compare it to a wearable Radiation Badge.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The fixed block reports its chunk and can drive a comparator. The badge keeps its own accumulated reading.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001300"]
+      tasks: [
+        {id: "7AF5000000001501", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:geiger_block", icon: "nuclearcraft:geiger_block"}
+        {id: "7AF5000000001502", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:radiation_badge", icon: "nuclearcraft:radiation_badge"}
+      ]
+      rewards: [
+        {id: "7AF5000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 16}
+        {id: "7AF5000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000001600"
+      title: "Complete Personal RadAway Treatment"
+      icon: "nuclearcraft:radaway"
+      x: 13.972d
+      y: -11.853d
+      description: [
+        "{\"text\":\"Radiation Fieldwork\",\"color\":\"#C2ED8F\",\"bold\":true}"
+        "{\"text\":\"• Use a valid RadAway dose while your meter actually reports accumulated radiation.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a safe place for the treatment to run.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"RadAway treats existing dose over time. Rad-X temporarily raises resistance to exposure. Check the native medicine cooldowns between uses.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001400"]
+      tasks: [
+        {id: "7AF5000000001601", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:radaway", icon: "nuclearcraft:radaway"}
+        {id: "7AF5000000001602", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:rad_x", icon: "nuclearcraft:rad_x"}
+        {id: "7AF5000000001603", type: "auram:nuclear_milestone", milestone: "field/treat", icon: "nuclearcraft:radaway"}
+      ]
+      rewards: [
+        {id: "7AF5000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 21}
+        {id: "7AF5000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000001700"
+      title: "Run a Charged Radiation Scrubber"
+      icon: "nuclearcraft:radiation_scrubber"
+      x: 20.164d
+      y: -3.925d
+      description: [
+        "{\"text\":\"Radiation Fieldwork\",\"color\":\"#C2ED8F\",\"bold\":true}"
+        "{\"text\":\"• Give the Scrubber FE, personally load a supported solid treatment medium, and provide any required fluid.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Leave room for returned products.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Scrubber reads open directions and local exposure on its own schedule. Inspect actual removal in an affected chunk.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001500"]
+      tasks: [
+        {id: "7AF5000000001701", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:radiation_scrubber", icon: "nuclearcraft:radiation_scrubber"}
+        {id: "7AF5000000001702", type: "auram:nuclear_milestone", milestone: "field/scrub", icon: "nuclearcraft:radiation_scrubber"}
+      ]
+      rewards: [
+        {id: "7AF5000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 21}
+        {id: "7AF5000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000001800"
+      title: "Assemble a Wasteland Field Kit"
+      icon: "nuclearcraft:helm_hazmat"
+      x: 16.997d
+      y: -9.223d
+      description: [
+        "{\"text\":\"Radiation Fieldwork\",\"color\":\"#C2ED8F\",\"bold\":true}"
+        "{\"text\":\"• Bring the rest of the protective kit, spare treatment and a trusted readout.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Confirm the gate back before leaving the shelter.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A higher shielding grade is useful on long routes. Monitor your dose separately from what you put in your pockets.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001400"]
+      tasks: [
+        {id: "7AF5000000001801", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:helm_hazmat", icon: "nuclearcraft:helm_hazmat"}
+        {id: "7AF5000000001802", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:legs_hazmat", icon: "nuclearcraft:legs_hazmat"}
+        {id: "7AF5000000001803", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:boots_hazmat", icon: "nuclearcraft:boots_hazmat"}
+        {id: "7AF5000000001804", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:rad_shielding_medium", icon: "nuclearcraft:rad_shielding_medium"}
+      ]
+      rewards: [
+        {id: "7AF5000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000001900"
+      title: "Cross into the Nuclear Wasteland"
+      icon: "nuclearcraft:wasteland_portal"
+      x: 20.945d
+      y: -13.234d
+      description: [
+        "{\"text\":\"Radiation Fieldwork\",\"color\":\"#C2ED8F\",\"bold\":true}"
+        "{\"text\":\"• Find a native Wasteland portal and step into the dimension.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Carry a counter and identify the return portal before going farther.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A portal uses a dry nearby arrival point when it can. The dimension's surface responds differently to precipitation.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001800"]
+      tasks: [
+        {id: "7AF5000000001901", type: "auram:nuclear_milestone", milestone: "field/wasteland", icon: "nuclearcraft:wasteland_portal"}
+      ]
+      rewards: [
+        {id: "7AF5000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 23}
+        {id: "7AF5000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000001A00"
+      title: "Catalog a Native Wasteland Sample"
+      icon: "nuclearcraft:glowing_mushroom"
+      x: 24.31d
+      y: -15.36d
+      description: [
+        "{\"text\":\"Radiation Fieldwork\",\"color\":\"#C2ED8F\",\"bold\":true}"
+        "{\"text\":\"• Find a Glowing Mushroom and a Wasteland Earth sample.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Return by the portal you marked if your meter shows rising dose.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The local wildlife and the region's soil can respond to radiation. Keep the first trip short while learning its effects.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001900"]
+      tasks: [
+        {id: "7AF5000000001A01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:glowing_mushroom", icon: "nuclearcraft:glowing_mushroom"}
+        {id: "7AF5000000001A02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:wasteland_earth", icon: "nuclearcraft:wasteland_earth"}
+      ]
+      rewards: [
+        {id: "7AF5000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 22}
+        {id: "7AF5000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000001B00"
+      title: "Fit Heavy Radiation Shielding"
+      icon: "nuclearcraft:rad_shielding_heavy"
+      x: 23.234d
+      y: -10.739d
+      description: [
+        "{\"text\":\"Radiation Fieldwork\",\"color\":\"#C2ED8F\",\"bold\":true}"
+        "{\"text\":\"• Follow the installed heavy shielding recipe and apply it to a compatible armor piece.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare an actual dose rate after swapping that piece in.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The crafting outcome preserves the individual armor item. Check the resistance tooltip before committing more supplies.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001800"]
+      tasks: [
+        {id: "7AF5000000001B01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:rad_shielding_heavy", icon: "nuclearcraft:rad_shielding_heavy"}
+      ]
+      rewards: [
+        {id: "7AF5000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 20}
+        {id: "7AF5000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000001C00"
+      title: "Form a Solid Fuel Reactor"
+      icon: "nuclearcraft:solid_fission_controller"
+      x: 7.392d
+      y: 2.712d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Build a valid closed fission shell with the solid controller, a cell, and appropriate input and output ports.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Right-click the formed controller with your main hand.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native guide includes the shell and component rules. Read the assembly diagnostic after closing the final face.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF5000000001C01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:solid_fission_controller", icon: "nuclearcraft:solid_fission_controller"}
+        {id: "7AF5000000001C02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fission_casing", icon: "nuclearcraft:fission_casing"}
+        {id: "7AF5000000001C03", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:solid_fission_cell", icon: "nuclearcraft:solid_fission_cell"}
+        {id: "7AF5000000001C04", type: "auram:nuclear_milestone", milestone: "assembly/solid", icon: "nuclearcraft:solid_fission_controller"}
+      ]
+      rewards: [
+        {id: "7AF5000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 17}
+        {id: "7AF5000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 2}
+      ]
+    }
+    {
+      id: "7AF5000000001D00"
+      title: "Plumb the Coolant Loop"
+      icon: "nuclearcraft:fission_vent"
+      x: 14.194d
+      y: 2.261d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Keep the coolant supply and return route separate from the fuel ports.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place appropriate Heat Sinks where their actual neighbors satisfy the rules.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The controller can forecast heat flow with fuel waiting. A forecast does not spend any fuel or produce hot coolant.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001C00"]
+      tasks: [
+        {id: "7AF5000000001D01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fission_vent", icon: "nuclearcraft:fission_vent"}
+        {id: "7AF5000000001D02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fission_cell_port", icon: "nuclearcraft:fission_cell_port"}
+        {id: "7AF5000000001D03", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:water_heat_sink", icon: "nuclearcraft:water_heat_sink"}
+      ]
+      rewards: [
+        {id: "7AF5000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 16}
+        {id: "7AF5000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000001E00"
+      title: "Shape the In-Game Neutron Path"
+      icon: "nuclearcraft:beryllium_carbon_reflector"
+      x: 20.786d
+      y: -0.586d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Learn the moderator, reflector and source placement cues from the native guide.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare a layout before and after running its assembly diagnostics.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A wall source can help prime a compatible stock fuel. The controller forecast reflects the parts that actually participate.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001D00"]
+      tasks: [
+        {id: "7AF5000000001E01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:graphite_block", icon: "nuclearcraft:graphite_block"}
+        {id: "7AF5000000001E02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:beryllium_carbon_reflector", icon: "nuclearcraft:beryllium_carbon_reflector"}
+        {id: "7AF5000000001E03", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fission_source_radium_beryllium", icon: "nuclearcraft:fission_source_radium_beryllium"}
+      ]
+      rewards: [
+        {id: "7AF5000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+        {id: "7AF5000000001E12", auto: "disabled", type: "random", table_id: 8859987841921380354L}
+      ]
+    }
+    {
+      id: "7AF5000000001F00"
+      title: "Inspect a Live Solid Fuel Reactor"
+      icon: "nuclearcraft:solid_fission_cell"
+      x: 19.714d
+      y: 5.103d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Choose a stock compatible fuel and feed cooling with an available outlet.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Enable the assembled reactor and open its controller while it produces a live coolant reading.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Compare the Predicted label with the live output. Keep some hot coolant in the outlet for the inspection. Give depleted fuel a separate destination.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001D00"]
+      tasks: [
+        {id: "7AF5000000001F01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:leu_235_oxide", icon: "nuclearcraft:leu_235_oxide"}
+        {id: "7AF5000000001F02", type: "auram:nuclear_milestone", milestone: "inspect/solid", icon: "nuclearcraft:solid_fission_cell"}
+      ]
+      rewards: [
+        {id: "7AF5000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 21}
+        {id: "7AF5000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000002000"
+      title: "Try the Irradiator"
+      icon: "nuclearcraft:fission_irradiator"
+      x: 27.087d
+      y: -0.764d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Set up a native Irradiator where the running reactor can supply the route it requires.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try an installed recipe with room for its product.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"An Irradiator can participate in the in-game neutron path. Read its input receipt and flux independently in its interface.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001E00"]
+      tasks: [
+        {id: "7AF5000000002001", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fission_irradiator", icon: "nuclearcraft:fission_irradiator"}
+        {id: "7AF5000000002002", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fission_monitor", icon: "nuclearcraft:fission_monitor"}
+      ]
+      rewards: [
+        {id: "7AF5000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 20}
+        {id: "7AF5000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000002100"
+      title: "Prepare a Readable Shutdown"
+      icon: "nuclearcraft:boron_silver_shield"
+      x: 26.542d
+      y: 4.228d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Set up a shield control and a monitored alarm.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try shutting an active cell path and reading the controller after it settles.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A shutdown can leave stored heat and active coolant flow. Observe the actual sensor numbers before clearing or disconnecting a loop.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001F00"]
+      tasks: [
+        {id: "7AF5000000002101", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:boron_silver_shield", icon: "nuclearcraft:boron_silver_shield"}
+        {id: "7AF5000000002102", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fission_shield_manager", icon: "nuclearcraft:fission_shield_manager"}
+        {id: "7AF5000000002103", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fission_monitor", icon: "nuclearcraft:fission_monitor"}
+      ]
+      rewards: [
+        {id: "7AF5000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 20}
+        {id: "7AF5000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000002200"
+      title: "Form a Pebble-Bed Reactor"
+      icon: "nuclearcraft:pebble_fission_controller"
+      x: 11.217d
+      y: 7.062d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Form the variant's shell with a Pebble-Bed Controller, fuel chambers, and usable wall ports.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open the formed controller personally.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Pebble-bed fuel chambers share a filtered item bank. A molten-salt vessel is a different recipe and port family.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001C00"]
+      tasks: [
+        {id: "7AF5000000002201", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:pebble_fission_controller", icon: "nuclearcraft:pebble_fission_controller"}
+        {id: "7AF5000000002202", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:pebble_fission_chamber", icon: "nuclearcraft:pebble_fission_chamber"}
+        {id: "7AF5000000002203", type: "auram:nuclear_milestone", milestone: "assembly/pebble", icon: "nuclearcraft:pebble_fission_controller"}
+      ]
+      rewards: [
+        {id: "7AF5000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 19}
+        {id: "7AF5000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000002300"
+      title: "Connect the Gas Cooler"
+      icon: "nuclearcraft:pebble_fission_cooler_helium"
+      x: 16.096d
+      y: 10.134d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Match the Helium Cooler and its wall port.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Give the heated gas a separate output buffer and inspect both sides.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A cooler placement rule and a fuel filter are independent. The matching gaseous coolant does not act as liquid NaK.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002200"]
+      tasks: [
+        {id: "7AF5000000002301", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:pebble_fission_cooler_helium", icon: "nuclearcraft:pebble_fission_cooler_helium"}
+        {id: "7AF5000000002302", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fission_cooler_port_helium", icon: "nuclearcraft:fission_cooler_port_helium"}
+        {id: "7AF5000000002303", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:helium_bucket", icon: "nuclearcraft:helium_bucket"}
+      ]
+      rewards: [
+        {id: "7AF5000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+        {id: "7AF5000000002312", auto: "disabled", type: "item", item: "nuclearcraft:pebble_fission_cooler_helium", count: 2}
+      ]
+    }
+    {
+      id: "7AF5000000002400"
+      title: "Read the Running Pebble-Bed"
+      icon: "nuclearcraft:pebble_fission_chamber"
+      x: 20.975d
+      y: 13.206d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Load a stocked Pebble-Bed fuel and a working gas circuit.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read the controller when the setup reports actual positive output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep a little hot gas in the outlet during inspection. Give depleted fuel its own discharge slot.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002300"]
+      tasks: [
+        {id: "7AF5000000002401", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:leu_235_triso", icon: "nuclearcraft:leu_235_triso"}
+        {id: "7AF5000000002402", type: "auram:nuclear_milestone", milestone: "inspect/pebble", icon: "nuclearcraft:pebble_fission_chamber"}
+      ]
+      rewards: [
+        {id: "7AF5000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 23}
+        {id: "7AF5000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000002500"
+      title: "Form a Molten Salt Reactor"
+      icon: "nuclearcraft:salt_fission_controller"
+      x: 8.703d
+      y: 8.916d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Complete a molten-salt shell with its matching controller, fuel vessels, and usable fuel-fluid ports.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open the formed controller with your main hand.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Filter the tank by the exact salt you intend to run. The reactor keeps separate fuel and coolant circuits.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001C00"]
+      tasks: [
+        {id: "7AF5000000002501", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:salt_fission_controller", icon: "nuclearcraft:salt_fission_controller"}
+        {id: "7AF5000000002502", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:salt_fission_vessel", icon: "nuclearcraft:salt_fission_vessel"}
+        {id: "7AF5000000002503", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fission_vessel_port", icon: "nuclearcraft:fission_vessel_port"}
+        {id: "7AF5000000002504", type: "auram:nuclear_milestone", milestone: "assembly/salt", icon: "nuclearcraft:salt_fission_controller"}
+      ]
+      rewards: [
+        {id: "7AF5000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 19}
+        {id: "7AF5000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000002600"
+      title: "Filter a NaK Heater Circuit"
+      icon: "nuclearcraft:fission_heater_port_iron"
+      x: 12.489d
+      y: 12.795d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Install the matching heater and heater port for a compatible NaK variant.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Feed cold coolant and leave a destination for the heated result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Changing the fuel filter does not change the heater circuit. Read the two saved tank gauges independently after reassembly.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002500"]
+      tasks: [
+        {id: "7AF5000000002601", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fission_heater_port_iron", icon: "nuclearcraft:fission_heater_port_iron"}
+        {id: "7AF5000000002602", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:iron_nak_bucket", icon: "nuclearcraft:iron_nak_bucket"}
+      ]
+      rewards: [
+        {id: "7AF5000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000002700"
+      title: "Read the Running Salt Reactor"
+      icon: "nuclearcraft:salt_fission_vessel"
+      x: 16.274d
+      y: 16.673d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Send a compatible fuel salt through the assembled vessel bank and attach the separate coolant loop.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read actual positive output while operating.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Leave room for both outputs. Read the controller while it holds some heated NaK and continues to run.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002600"]
+      tasks: [
+        {id: "7AF5000000002701", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:leu_235_fluoride_flibe_bucket", icon: "nuclearcraft:leu_235_fluoride_flibe_bucket"}
+        {id: "7AF5000000002702", type: "auram:nuclear_milestone", milestone: "inspect/salt", icon: "nuclearcraft:salt_fission_vessel"}
+      ]
+      rewards: [
+        {id: "7AF5000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 23}
+        {id: "7AF5000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000002800"
+      title: "Save the Spent Fuel Products"
+      icon: "nuclearcraft:depleted_leu_235_oxide"
+      x: 24.465d
+      y: 8.976d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Store the depleted fuel in a labeled buffer and use the installed Fuel Reprocessor recipe when you have a whole batch.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Make room for each product. The installed reprocessor returns different isotope groups for different grades.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001F00"]
+      tasks: [
+        {id: "7AF5000000002801", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:depleted_leu_235_oxide", icon: "nuclearcraft:depleted_leu_235_oxide"}
+        {id: "7AF5000000002802", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:fuel_reprocessor", icon: "nuclearcraft:fuel_reprocessor"}
+      ]
+      rewards: [
+        {id: "7AF5000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 20}
+        {id: "7AF5000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000002900"
+      title: "Form a Heat Exchanger"
+      icon: "nuclearcraft:heat_exchanger_controller"
+      x: 0.998d
+      y: 6.253d
+      description: [
+        "{\"text\":\"Steam and Heat\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Use the native guide diagram for the Heat Exchanger shell, its separate feed faces and the exchanger tubes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open the assembled controller.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A valid exchanger can still have incompatible hot or cold fluids. Look up the recipe and keep each output tank independent.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF5000000002901", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:heat_exchanger_controller", icon: "nuclearcraft:heat_exchanger_controller"}
+        {id: "7AF5000000002902", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:heat_exchanger_casing", icon: "nuclearcraft:heat_exchanger_casing"}
+        {id: "7AF5000000002903", type: "auram:nuclear_milestone", milestone: "assembly/exchanger", icon: "nuclearcraft:heat_exchanger_controller"}
+      ]
+      rewards: [
+        {id: "7AF5000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 17}
+        {id: "7AF5000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 2}
+      ]
+    }
+    {
+      id: "7AF5000000002A00"
+      title: "Exchange Heat Across Separate Sides"
+      icon: "nuclearcraft:heat_exchanger_tube_copper"
+      x: 5.78d
+      y: 10.225d
+      description: [
+        "{\"text\":\"Steam and Heat\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Route a listed hot fluid and a compatible cold fluid through separate exchanger paths.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check both outputs after it starts.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Inspect the selected side and face before changing the pipes. A multitool can show information about acceptable tube faces.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002900"]
+      tasks: [
+        {id: "7AF5000000002A01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:heat_exchanger_tube_copper", icon: "nuclearcraft:heat_exchanger_tube_copper"}
+        {id: "7AF5000000002A02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:heat_exchanger_inlet", icon: "nuclearcraft:heat_exchanger_inlet"}
+        {id: "7AF5000000002A03", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:heat_exchanger_outlet", icon: "nuclearcraft:heat_exchanger_outlet"}
+      ]
+      rewards: [
+        {id: "7AF5000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 16}
+        {id: "7AF5000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000002B00"
+      title: "Condense the Return Stream"
+      icon: "nuclearcraft:condenser_controller"
+      x: 8.294d
+      y: 14.673d
+      description: [
+        "{\"text\":\"Steam and Heat\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Form the condenser from the native plan, then give its vapor side and shell side the listed fluids.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Record where the condensate exits. The pressure class of the vapor must match a live condenser recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002A00"]
+      tasks: [
+        {id: "7AF5000000002B01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:condenser_controller", icon: "nuclearcraft:condenser_controller"}
+        {id: "7AF5000000002B02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:heat_exchanger_glass", icon: "nuclearcraft:heat_exchanger_glass"}
+        {id: "7AF5000000002B03", type: "auram:nuclear_milestone", milestone: "assembly/condenser", icon: "nuclearcraft:condenser_controller"}
+      ]
+      rewards: [
+        {id: "7AF5000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 21}
+        {id: "7AF5000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000002C00"
+      title: "Assemble a Steam Turbine"
+      icon: "nuclearcraft:turbine_controller"
+      x: 1.766d
+      y: 11.067d
+      description: [
+        "{\"text\":\"Steam and Heat\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Set opposed rotor bearings, shaft sections and appropriate blades inside a complete turbine enclosure.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open the assembled controller.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Position input and output according to the native axis rules. The dynamo coils occupy their own allowed spots around a bearing.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002900"]
+      tasks: [
+        {id: "7AF5000000002C01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:turbine_controller", icon: "nuclearcraft:turbine_controller"}
+        {id: "7AF5000000002C02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:turbine_casing", icon: "nuclearcraft:turbine_casing"}
+        {id: "7AF5000000002C03", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:turbine_rotor_bearing", icon: "nuclearcraft:turbine_rotor_bearing"}
+        {id: "7AF5000000002C04", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:turbine_rotor_shaft", icon: "nuclearcraft:turbine_rotor_shaft"}
+        {id: "7AF5000000002C05", type: "auram:nuclear_milestone", milestone: "assembly/turbine", icon: "nuclearcraft:turbine_controller"}
+      ]
+      rewards: [
+        {id: "7AF5000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 19}
+        {id: "7AF5000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000002D00"
+      title: "Make a Valid Dynamo Coil Stack"
+      icon: "nuclearcraft:turbine_dynamo_coil_magnesium"
+      x: 4.502d
+      y: 15.621d
+      description: [
+        "{\"text\":\"Steam and Heat\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Follow the coil attachment order from the guide.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare which coils activate when you connect one layer at a time.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A placed coil can remain inactive when neighboring prerequisites fail. Read the controller and actual FE output.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002C00"]
+      tasks: [
+        {id: "7AF5000000002D01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:turbine_dynamo_coil_magnesium", icon: "nuclearcraft:turbine_dynamo_coil_magnesium"}
+        {id: "7AF5000000002D02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:turbine_dynamo_coil_beryllium", icon: "nuclearcraft:turbine_dynamo_coil_beryllium"}
+        {id: "7AF5000000002D03", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:turbine_dynamo_coil_copper", icon: "nuclearcraft:turbine_dynamo_coil_copper"}
+        {id: "7AF5000000002D04", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:turbine_coil_connector", icon: "nuclearcraft:turbine_coil_connector"}
+      ]
+      rewards: [
+        {id: "7AF5000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000002E00"
+      title: "Inspect a Turbine Making FE"
+      icon: "nuclearcraft:turbine_rotor_blade_steel"
+      x: 0.544d
+      y: 15.995d
+      description: [
+        "{\"text\":\"Steam and Heat\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Provide compatible steam, an exhaust tank, and room for FE.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open the controller during a run with positive power output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Steam can back up at the exhaust. Check that your FE cable and the fluid return line are open before changing the rotor.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002C00"]
+      tasks: [
+        {id: "7AF5000000002E01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:turbine_rotor_blade_steel", icon: "nuclearcraft:turbine_rotor_blade_steel"}
+        {id: "7AF5000000002E02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:high_pressure_steam_bucket", icon: "nuclearcraft:high_pressure_steam_bucket"}
+        {id: "7AF5000000002E03", type: "auram:nuclear_milestone", milestone: "inspect/turbine", icon: "nuclearcraft:turbine_rotor_blade_steel"}
+      ]
+      rewards: [
+        {id: "7AF5000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 21}
+        {id: "7AF5000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+        {id: "7AF5000000002E12", auto: "disabled", type: "random", table_id: 8859987841921380354L}
+      ]
+    }
+    {
+      id: "7AF5000000002F00"
+      title: "Close the Steam Return Loop"
+      icon: "nuclearcraft:exhaust_steam_bucket"
+      x: 0.71d
+      y: 20.843d
+      description: [
+        "{\"text\":\"Steam and Heat\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Route compatible turbine exhaust into a condenser.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Route its output through an exchanger or another matching return step.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the two tank readings to tell circulation from a blocked outlet. Keep an independent way to pause either side.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002E00"]
+      tasks: [
+        {id: "7AF5000000002F01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:exhaust_steam_bucket", icon: "nuclearcraft:exhaust_steam_bucket"}
+        {id: "7AF5000000002F02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:preheated_water_bucket", icon: "nuclearcraft:preheated_water_bucket"}
+        {id: "7AF5000000002F03", type: "auram:nuclear_milestone", milestone: "assembly/condenser", icon: "nuclearcraft:exhaust_steam_bucket"}
+      ]
+      rewards: [
+        {id: "7AF5000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 23}
+        {id: "7AF5000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000003000"
+      title: "Commission the Reactor-to-Turbine Line"
+      icon: "nuclearcraft:turbine_controller"
+      x: 0.824d
+      y: 24.192d
+      description: [
+        "{\"text\":\"Steam and Heat\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Bring a real solid-fuel coolant plant and a power-producing Turbine through live operation.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the working controllers and label the two fluid routes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Record that the reactor produced coolant while the turbine made FE. Both controller inspections must happen during actual work.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002F00"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AF5000000003001", type: "auram:nuclear_milestone", milestone: "inspect/solid", icon: "nuclearcraft:turbine_controller"}
+        {id: "7AF5000000003002", type: "auram:nuclear_milestone", milestone: "inspect/turbine", icon: "nuclearcraft:turbine_controller"}
+      ]
+      rewards: [
+        {id: "7AF5000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 44}
+        {id: "7AF5000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 8}
+        {id: "7AF5000000003012", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AF5000000003013", auto: "disabled", type: "random", table_id: 8859987841921380355L}
+      ]
+    }
+    {
+      id: "7AF5000000003100"
+      title: "Build a Decay Pool"
+      icon: "nuclearcraft:decay_pool_controller"
+      x: -2.392d
+      y: 10.997d
+      description: [
+        "{\"text\":\"Steam and Heat\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Assemble the Decay Pool, container and appropriate reservoir and process ports using the native Large Machine shape rules.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The plant uses an in-game heat source and water. Follow port modes and check power or flow before loading additional media.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002900"]
+      tasks: [
+        {id: "7AF5000000003101", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:decay_pool_controller", icon: "nuclearcraft:decay_pool_controller"}
+        {id: "7AF5000000003102", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:decay_pool_container", icon: "nuclearcraft:decay_pool_container"}
+        {id: "7AF5000000003103", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:machine_reservoir_port", icon: "nuclearcraft:machine_reservoir_port"}
+        {id: "7AF5000000003104", type: "auram:nuclear_milestone", milestone: "assembly/pool", icon: "nuclearcraft:decay_pool_controller"}
+      ]
+      rewards: [
+        {id: "7AF5000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 19}
+        {id: "7AF5000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000003200"
+      title: "Collect Heat from a Decay Pool Batch"
+      icon: "nuclearcraft:decay_generator"
+      x: -3.433d
+      y: 15.781d
+      description: [
+        "{\"text\":\"Steam and Heat\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Use a matching decay source and a water input, then compare the heat and the final steam in the native menu.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Decay Generators and the Decay Pool have distinct purposes. Give the pool's finished product a tank and inspect its recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003100"]
+      tasks: [
+        {id: "7AF5000000003201", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:decay_generator", icon: "nuclearcraft:decay_generator"}
+        {id: "7AF5000000003202", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:low_pressure_steam_bucket", icon: "nuclearcraft:low_pressure_steam_bucket"}
+      ]
+      rewards: [
+        {id: "7AF5000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000003300"
+      title: "Start the Large Machine Bay"
+      icon: "nuclearcraft:machine_frame"
+      x: -5.154d
+      y: 4.896d
+      description: [
+        "{\"text\":\"Chemical Multiblocks\",\"color\":\"#E0B7EC\",\"bold\":true}"
+        "{\"text\":\"• Prepare frame, glass, power and process access for a large machine.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Choose either the Distiller, Electrolyzer or Infiltrator first.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native assemblies follow their own layer and geometry rules. Keep the machine bay accessible so you can adjust its ports.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF5000000003301", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:machine_frame", icon: "nuclearcraft:machine_frame"}
+        {id: "7AF5000000003302", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:machine_glass", icon: "nuclearcraft:machine_glass"}
+        {id: "7AF5000000003303", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:machine_process_port", icon: "nuclearcraft:machine_process_port"}
+        {id: "7AF5000000003304", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:machine_power_port", icon: "nuclearcraft:machine_power_port"}
+      ]
+      rewards: [
+        {id: "7AF5000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 14}
+        {id: "7AF5000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 2}
+      ]
+    }
+    {
+      id: "7AF5000000003400"
+      title: "Form a Multiblock Distiller"
+      icon: "nuclearcraft:distiller_controller"
+      x: -5.371d
+      y: 10.356d
+      description: [
+        "{\"text\":\"Chemical Multiblocks\",\"color\":\"#E0B7EC\",\"bold\":true}"
+        "{\"text\":\"• Stack protected Distiller trays and their sieve assemblies inside uniform layers.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open the controller once the structure forms.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The roof and floor accessories affect the supported recipe rate. Both fluid outlets need enough space for the pair of products.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003300"]
+      tasks: [
+        {id: "7AF5000000003401", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:distiller_controller", icon: "nuclearcraft:distiller_controller"}
+        {id: "7AF5000000003402", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:distiller_sieve_tray", icon: "nuclearcraft:distiller_sieve_tray"}
+        {id: "7AF5000000003403", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:steel_sieve_assembly", icon: "nuclearcraft:steel_sieve_assembly"}
+        {id: "7AF5000000003404", type: "auram:nuclear_milestone", milestone: "assembly/distiller", icon: "nuclearcraft:distiller_controller"}
+      ]
+      rewards: [
+        {id: "7AF5000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 19}
+        {id: "7AF5000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+        {id: "7AF5000000003412", auto: "disabled", type: "item", item: "nuclearcraft:steel_sieve_assembly", count: 2}
+      ]
+    }
+    {
+      id: "7AF5000000003500"
+      title: "Concentrate the Heavy Water Stream"
+      icon: "nuclearcraft:heavy_water_bucket"
+      x: -7.708d
+      y: 14.861d
+      description: [
+        "{\"text\":\"Chemical Multiblocks\",\"color\":\"#E0B7EC\",\"bold\":true}"
+        "{\"text\":\"• Complete the native Distiller sequence using its hot streams and recycled sulfide.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect a sample of the final Heavy Water.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read the paired products at every stage in JEI and return the regenerated chemistry to the appropriate input. Never combine the separate tank outputs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003400"]
+      tasks: [
+        {id: "7AF5000000003501", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:heavy_water_bucket", icon: "nuclearcraft:heavy_water_bucket"}
+        {id: "7AF5000000003502", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:hydrogen_sulfide_bucket", icon: "nuclearcraft:hydrogen_sulfide_bucket"}
+        {id: "7AF5000000003503", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:depleted_hydrogen_sulfide_bucket", icon: "nuclearcraft:depleted_hydrogen_sulfide_bucket"}
+      ]
+      rewards: [
+        {id: "7AF5000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000003600"
+      title: "Form a Large Electrolyzer"
+      icon: "nuclearcraft:electrolyzer_controller"
+      x: -9.122d
+      y: 8.665d
+      description: [
+        "{\"text\":\"Chemical Multiblocks\",\"color\":\"#E0B7EC\",\"bold\":true}"
+        "{\"text\":\"• Match the floor and roof electrodes, add the correct diaphragm separation, and inspect the completed controller.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The electrolyte reservoir persists between batches. A shorted or unmatched terminal means the process should be adjusted before it starts.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003300"]
+      tasks: [
+        {id: "7AF5000000003601", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:electrolyzer_controller", icon: "nuclearcraft:electrolyzer_controller"}
+        {id: "7AF5000000003602", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:electrolyzer_anode_terminal", icon: "nuclearcraft:electrolyzer_anode_terminal"}
+        {id: "7AF5000000003603", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:electrolyzer_cathode_terminal", icon: "nuclearcraft:electrolyzer_cathode_terminal"}
+        {id: "7AF5000000003604", type: "auram:nuclear_milestone", milestone: "assembly/electrolyzer", icon: "nuclearcraft:electrolyzer_controller"}
+      ]
+      rewards: [
+        {id: "7AF5000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 19}
+        {id: "7AF5000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000003700"
+      title: "Supply an Electrolyte Feed"
+      icon: "nuclearcraft:sintered_steel_diaphragm"
+      x: -13.09d
+      y: 12.434d
+      description: [
+        "{\"text\":\"Chemical Multiblocks\",\"color\":\"#E0B7EC\",\"bold\":true}"
+        "{\"text\":\"• Set the correct reservoirs and mount the native diaphragm.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Run the installed basic water process and compare the Hydrogen and Oxygen output tanks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Reserve storage for both products. The current recipe and the electrode materials determine the rate and FE demand.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003600"]
+      tasks: [
+        {id: "7AF5000000003701", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:sintered_steel_diaphragm", icon: "nuclearcraft:sintered_steel_diaphragm"}
+        {id: "7AF5000000003702", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:hydrogen_bucket", icon: "nuclearcraft:hydrogen_bucket"}
+        {id: "7AF5000000003703", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:oxygen_bucket", icon: "nuclearcraft:oxygen_bucket"}
+      ]
+      rewards: [
+        {id: "7AF5000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+        {id: "7AF5000000003712", auto: "disabled", type: "random", table_id: 8859987841921380354L}
+      ]
+    }
+    {
+      id: "7AF5000000003800"
+      title: "Form a Pressure Infiltrator"
+      icon: "nuclearcraft:infiltrator_controller"
+      x: -12.052d
+      y: 6.195d
+      description: [
+        "{\"text\":\"Chemical Multiblocks\",\"color\":\"#E0B7EC\",\"bold\":true}"
+        "{\"text\":\"• Put the Infiltrator's pressure chambers and heating units inside the valid enclosure.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Form and inspect the native controller.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Heated neighbors and the reservoir pressure affect production. The required item and fluid still need their own routes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003300"]
+      tasks: [
+        {id: "7AF5000000003801", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:infiltrator_controller", icon: "nuclearcraft:infiltrator_controller"}
+        {id: "7AF5000000003802", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:infiltrator_heating_unit", icon: "nuclearcraft:infiltrator_heating_unit"}
+        {id: "7AF5000000003803", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:infiltrator_pressure_chamber", icon: "nuclearcraft:infiltrator_pressure_chamber"}
+        {id: "7AF5000000003804", type: "auram:nuclear_milestone", milestone: "assembly/infiltrator", icon: "nuclearcraft:infiltrator_controller"}
+      ]
+      rewards: [
+        {id: "7AF5000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 19}
+        {id: "7AF5000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000003900"
+      title: "Run a Pressured Material Recipe"
+      icon: "nuclearcraft:infiltrator_pressure_chamber"
+      x: -17.295d
+      y: 8.889d
+      description: [
+        "{\"text\":\"Chemical Multiblocks\",\"color\":\"#E0B7EC\",\"bold\":true}"
+        "{\"text\":\"• Choose an installed Infiltrator recipe and reserve the reusable pressure medium.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Monitor its FE and the returned item or fluid.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The reservoir fluid can change the recipe rate. Change one setting at a time and leave room for the whole output.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003800"]
+      tasks: [
+        {id: "7AF5000000003901", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:machine_reservoir_port", icon: "nuclearcraft:machine_reservoir_port"}
+        {id: "7AF5000000003902", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:infiltrator_pressure_chamber", icon: "nuclearcraft:infiltrator_pressure_chamber"}
+      ]
+      rewards: [
+        {id: "7AF5000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000003A00"
+      title: "Commission the Protected Chemistry Bay"
+      icon: "nuclearcraft:radiation_scrubber"
+      x: -14.861d
+      y: 17.437d
+      description: [
+        "{\"text\":\"Chemical Multiblocks\",\"color\":\"#E0B7EC\",\"bold\":true}"
+        "{\"text\":\"• Finish a Distiller and an Electrolyzer bay, then confirm shielding, treatment and a paid Scrubber run using the introductory fieldwork path.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Personal fieldwork shows that each part of the bay is ready. Keep treatment, fresh media and the used products in their own storage.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003700"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AF5000000003A01", type: "auram:nuclear_milestone", milestone: "assembly/distiller", icon: "nuclearcraft:radiation_scrubber"}
+        {id: "7AF5000000003A02", type: "auram:nuclear_milestone", milestone: "field/scrub", icon: "nuclearcraft:radiation_scrubber"}
+        {id: "7AF5000000003A03", type: "auram:nuclear_milestone", milestone: "field/treat", icon: "nuclearcraft:radiation_scrubber"}
+        {id: "7AF5000000003A04", type: "auram:nuclear_milestone", milestone: "field/shield", icon: "nuclearcraft:radiation_scrubber"}
+      ]
+      rewards: [
+        {id: "7AF5000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 44}
+        {id: "7AF5000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 8}
+        {id: "7AF5000000003A12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AF5000000003A13", auto: "disabled", type: "random", table_id: 8859987841921380355L}
+      ]
+    }
+    {
+      id: "7AF5000000003B00"
+      title: "Set Up the Native Quantum Bench"
+      icon: "nuclearcraft:quantum_computer_controller"
+      x: -7.853d
+      y: 1.789d
+      description: [
+        "{\"text\":\"Quantum Bench\",\"color\":\"#B9B4FF\",\"bold\":true}"
+        "{\"text\":\"• Place one controller and qubits connected face to face.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Observe the configured controller and keep the circuit small for its first tests.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Native Quantum Computer hardware is enabled in Auram. Gate execution uses single-player or a dedicated world with its own quantum setting enabled.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF5000000003B01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:quantum_computer_controller", icon: "nuclearcraft:quantum_computer_controller"}
+        {id: "7AF5000000003B02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:quantum_computer_qubit", icon: "nuclearcraft:quantum_computer_qubit"}
+      ]
+      rewards: [
+        {id: "7AF5000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 14}
+        {id: "7AF5000000003B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 2}
+      ]
+    }
+    {
+      id: "7AF5000000003C00"
+      title: "Configure a Single-Qubit Gate"
+      icon: "nuclearcraft:quantum_computer_gate_single_h"
+      x: -13.898d
+      y: 3.167d
+      description: [
+        "{\"text\":\"Quantum Bench\",\"color\":\"#B9B4FF\",\"bold\":true}"
+        "{\"text\":\"• Sneak-use the Multitool on a gate to start a target selection.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Select a connected qubit, then use the tool on the gate to save.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A rising redstone edge queues one command in worlds that enable gate execution. Separate the pulse from the reset control.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003B00"]
+      tasks: [
+        {id: "7AF5000000003C01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:quantum_computer_gate_single_h", icon: "nuclearcraft:quantum_computer_gate_single_h"}
+        {id: "7AF5000000003C02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:multitool", icon: "nuclearcraft:multitool"}
+      ]
+      rewards: [
+        {id: "7AF5000000003C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 16}
+        {id: "7AF5000000003C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000003D00"
+      title: "Read a Real Quantum Measurement"
+      icon: "nuclearcraft:quantum_computer_qubit"
+      x: -19.319d
+      y: 5.929d
+      description: [
+        "{\"text\":\"Quantum Bench\",\"color\":\"#B9B4FF\",\"bold\":true}"
+        "{\"text\":\"• In single-player or an opted-in server, pulse the configured hardware and measure a qubit.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open its native readout after a measurement has actually occurred.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"An unmeasured qubit reports an unset result. This elective branch is independent of factory and reactor commissioning.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003C00"]
+      tasks: [
+        {id: "7AF5000000003D01", type: "auram:nuclear_milestone", milestone: "quantum/measure", icon: "nuclearcraft:quantum_computer_qubit"}
+      ]
+      rewards: [
+        {id: "7AF5000000003D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 21}
+        {id: "7AF5000000003D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000003E00"
+      title: "Pair Controls and Targets"
+      icon: "nuclearcraft:quantum_computer_gate_control_cx"
+      x: -20.4d
+      y: 3.121d
+      description: [
+        "{\"text\":\"Quantum Bench\",\"color\":\"#B9B4FF\",\"bold\":true}"
+        "{\"text\":\"• Prepare a controlled-X gate and a Swap gate.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use separate selection lists for controls and targets, saving each in turn.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The two lists in a Swap pair their members in selection order. A control belongs on a separate qubit from its target.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003C00"]
+      tasks: [
+        {id: "7AF5000000003E01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:quantum_computer_gate_control_cx", icon: "nuclearcraft:quantum_computer_gate_control_cx"}
+        {id: "7AF5000000003E02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:quantum_computer_gate_swap_swap", icon: "nuclearcraft:quantum_computer_gate_swap_swap"}
+      ]
+      rewards: [
+        {id: "7AF5000000003E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000003E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000003F00"
+      title: "Trace and Export a Quantum Circuit"
+      icon: "nuclearcraft:quantum_computer_code_generator_qasm"
+      x: -25.175d
+      y: 7.726d
+      description: [
+        "{\"text\":\"Quantum Bench\",\"color\":\"#B9B4FF\",\"bold\":true}"
+        "{\"text\":\"• Use a connected code generator to record a deliberate sequence of gates in a world that supports them.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Toggle recording again to save the result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The generator exports a trace for the format on its block. Plan a short sequence with known inputs before exporting a longer one.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003D00"]
+      tasks: [
+        {id: "7AF5000000003F01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:quantum_computer_code_generator_qasm", icon: "nuclearcraft:quantum_computer_code_generator_qasm"}
+        {id: "7AF5000000003F02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:quantum_computer_code_generator_qiskit", icon: "nuclearcraft:quantum_computer_code_generator_qiskit"}
+      ]
+      rewards: [
+        {id: "7AF5000000003F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 20}
+        {id: "7AF5000000003F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000004000"
+      title: "Make the Workshop Pocket Kit"
+      icon: "nuclearcraft:multitool"
+      x: -7.98d
+      y: -1.417d
+      description: [
+        "{\"text\":\"Workshop Utilities\",\"color\":\"#FFD0B0\",\"bold\":true}"
+        "{\"text\":\"• Prepare the Multitool to inspect and configure compatible machines.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place a Universal Bin in a deliberate disposal line.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Some inputs flow through side-specific connections. Keep the Bin disconnected from any output you still need.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF5000000004001", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:multitool", icon: "nuclearcraft:multitool"}
+        {id: "7AF5000000004002", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:bin", icon: "nuclearcraft:bin"}
+      ]
+      rewards: [
+        {id: "7AF5000000004010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 14}
+        {id: "7AF5000000004011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 2}
+        {id: "7AF5000000004012", auto: "disabled", type: "random", table_id: 8859987841921380353L}
+      ]
+    }
+    {
+      id: "7AF5000000004100"
+      title: "Power Quiet Lights and Small Collectors"
+      icon: "nuclearcraft:solar_panel_advanced"
+      x: -8.869d
+      y: -19.702d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Try the Advanced Solar Panel and a Tritium Lamp in a work area.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the sky for useful panel generation and separate fixtures from active plant parts.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Stock collectors and lamps can make maintenance spaces easy to read. Give every hazardous test a clear way back out.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000A00"]
+      tasks: [
+        {id: "7AF5000000004101", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:solar_panel_advanced", icon: "nuclearcraft:solar_panel_advanced"}
+        {id: "7AF5000000004102", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:tritium_lamp", icon: "nuclearcraft:tritium_lamp"}
+      ]
+      rewards: [
+        {id: "7AF5000000004110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 20}
+        {id: "7AF5000000004111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000004200"
+      title: "Link a Portable Ender Chest"
+      icon: "nuclearcraft:portable_ender_chest"
+      x: -14.493d
+      y: -0.195d
+      description: [
+        "{\"text\":\"Workshop Utilities\",\"color\":\"#FFD0B0\",\"bold\":true}"
+        "{\"text\":\"• Build and open the Portable Ender Chest.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare its contents to an ordinary Ender Chest on the same player.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use it for personal equipment like meters and spare protection. Shared machine output belongs in separately accessible storage.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000004000"]
+      tasks: [
+        {id: "7AF5000000004201", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:portable_ender_chest", icon: "nuclearcraft:portable_ender_chest"}
+      ]
+      rewards: [
+        {id: "7AF5000000004210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 16}
+        {id: "7AF5000000004211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000004300"
+      title: "Install a Compact RTG"
+      icon: "nuclearcraft:rtg_uranium"
+      x: -14.123d
+      y: -2.508d
+      description: [
+        "{\"text\":\"Workshop Utilities\",\"color\":\"#FFD0B0\",\"bold\":true}"
+        "{\"text\":\"• Place a compatible RTG on a local test circuit and make room in the receiving battery.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check FE throughput and read the surrounding exposure.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"RTGs have separate fuel-derived block families and can contribute local radiation. Read the source setting for the exact block you use.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000004000"]
+      tasks: [
+        {id: "7AF5000000004301", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:rtg_uranium", icon: "nuclearcraft:rtg_uranium"}
+        {id: "7AF5000000004302", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:voltaic_pile_advanced", icon: "nuclearcraft:voltaic_pile_advanced"}
+      ]
+      rewards: [
+        {id: "7AF5000000004310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 16}
+        {id: "7AF5000000004311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000004400"
+      title: "Compare Another RTG Family"
+      icon: "nuclearcraft:rtg_plutonium"
+      x: -20.267d
+      y: -3.599d
+      description: [
+        "{\"text\":\"Workshop Utilities\",\"color\":\"#FFD0B0\",\"bold\":true}"
+        "{\"text\":\"• Compare the output and nearby rate of at least two different RTG families.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep them on separate circuits so the readings are useful.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Put a meter outside the plant as a reference. Changing the complete test arrangement at once makes comparisons harder.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000004300"]
+      tasks: [
+        {id: "7AF5000000004401", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:rtg_plutonium", icon: "nuclearcraft:rtg_plutonium"}
+        {id: "7AF5000000004402", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:rtg_americium", icon: "nuclearcraft:rtg_americium"}
+      ]
+      rewards: [
+        {id: "7AF5000000004410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000004411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000004500"
+      title: "Finish NuclearCraft Field Equipment"
+      icon: "nuclearcraft:spaxelhoe_boron_nitride"
+      x: 19.203d
+      y: -6.149d
+      description: [
+        "{\"text\":\"Radiation Fieldwork\",\"color\":\"#C2ED8F\",\"bold\":true}"
+        "{\"text\":\"• Follow an equipment recipe for the Boron Nitride Spaxelhoe and one matching protective gear piece.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try the combined tool on terrain appropriate to it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native guide lists each of its tool materials. Check standard armor and optional shielding as separate protections.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001400"]
+      tasks: [
+        {id: "7AF5000000004501", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:spaxelhoe_boron_nitride", icon: "nuclearcraft:spaxelhoe_boron_nitride"}
+        {id: "7AF5000000004502", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:chest_boron_nitride", icon: "nuclearcraft:chest_boron_nitride"}
+      ]
+      rewards: [
+        {id: "7AF5000000004510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 18}
+        {id: "7AF5000000004511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 4}
+      ]
+    }
+    {
+      id: "7AF5000000004600"
+      title: "Make a Workshop S'more"
+      icon: "nuclearcraft:smore"
+      x: -13.137d
+      y: -4.712d
+      description: [
+        "{\"text\":\"Workshop Utilities\",\"color\":\"#FFD0B0\",\"bold\":true}"
+        "{\"text\":\"• Craft Marshmallow and try the installed S'more recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep this on a separate kitchen bench from the plant inputs.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The mod has a few additional S'more recipes for larger batches. A short snack break can wait until after a controlled shutdown.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000004000"]
+      tasks: [
+        {id: "7AF5000000004601", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:marshmallow", icon: "nuclearcraft:marshmallow"}
+        {id: "7AF5000000004602", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:smore", icon: "nuclearcraft:smore"}
+      ]
+      rewards: [
+        {id: "7AF5000000004610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 16}
+        {id: "7AF5000000004611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 3}
+      ]
+    }
+    {
+      id: "7AF5000000004700"
+      title: "Split a Workshop Distribution Network"
+      icon: "nuclearcraft:distributor_buffer"
+      x: -20.388d
+      y: -26.624d
+      description: [
+        "{\"text\":\"Compact Workshop\",\"color\":\"#E8D486\",\"bold\":true}"
+        "{\"text\":\"• Use a Distributor Buffer between matched inlet and outlet components.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Send one known resource through and check how the outlets divide it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Set up separate routes when testing fluid, item and FE distribution. Measure the actual received amount so backpressure is visible.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000000900"]
+      tasks: [
+        {id: "7AF5000000004701", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:distributor_buffer", icon: "nuclearcraft:distributor_buffer"}
+        {id: "7AF5000000004702", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:distributor_inlet", icon: "nuclearcraft:distributor_inlet"}
+        {id: "7AF5000000004703", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:distributor_outlet", icon: "nuclearcraft:distributor_outlet"}
+      ]
+      rewards: [
+        {id: "7AF5000000004710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 26}
+        {id: "7AF5000000004711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000004800"
+      title: "Compare a Complete Isotope Recovery Batch"
+      icon: "nuclearcraft:plutonium_239_ingot"
+      x: 28.395d
+      y: 10.418d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Compare the installed reprocessing products and collect the two sample isotopes for the reference shelf.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Item tags accept interchangeable providers where JEI shows them. Keep any radioactive samples in an appropriate remote container.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002800"]
+      tasks: [
+        {id: "7AF5000000004801", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:plutonium_239_ingot", icon: "nuclearcraft:plutonium_239_ingot"}
+        {id: "7AF5000000004802", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:uranium_238_ingot", icon: "nuclearcraft:uranium_238_ingot"}
+      ]
+      rewards: [
+        {id: "7AF5000000004810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 22}
+        {id: "7AF5000000004811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000004900"
+      title: "Read the Deuterium Process"
+      icon: "nuclearcraft:deuterium_bucket"
+      x: -19.082d
+      y: 14.807d
+      description: [
+        "{\"text\":\"Chemical Multiblocks\",\"color\":\"#E0B7EC\",\"bold\":true}"
+        "{\"text\":\"• Choose the supported Large Electrolyzer recipe that produces a Deuterium stream.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Reserve tanks for its outputs before connecting the selected stock.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"In a working factory, a different feed can share equipment while using its own route and return tank. Follow the native recipe readout.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000003700"]
+      tasks: [
+        {id: "7AF5000000004901", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:heavy_water_bucket", icon: "nuclearcraft:heavy_water_bucket"}
+        {id: "7AF5000000004902", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:deuterium_bucket", icon: "nuclearcraft:deuterium_bucket"}
+      ]
+      rewards: [
+        {id: "7AF5000000004910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 20}
+        {id: "7AF5000000004911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000004A00"
+      title: "Link Reactor Heat Across Clusters"
+      icon: "nuclearcraft:heavy_water_moderator"
+      x: 30.806d
+      y: 4.907d
+      description: [
+        "{\"text\":\"Fission Reactors\",\"color\":\"#F5AB83\",\"bold\":true}"
+        "{\"text\":\"• Compare a moderator and reflector layout in the diagnostics.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Learn how a conductor path changes which components share a heat cluster.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read the count and cooling capacity of the separate clusters. Their stored heat responds to the parts that really connect them.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002100"]
+      tasks: [
+        {id: "7AF5000000004A01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:heavy_water_moderator", icon: "nuclearcraft:heavy_water_moderator"}
+        {id: "7AF5000000004A02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:graphite_block", icon: "nuclearcraft:graphite_block"}
+        {id: "7AF5000000004A03", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:lead_steel_reflector", icon: "nuclearcraft:lead_steel_reflector"}
+      ]
+      rewards: [
+        {id: "7AF5000000004A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 22}
+        {id: "7AF5000000004A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000004B00"
+      title: "Compare a Second Turbine Blade"
+      icon: "nuclearcraft:turbine_rotor_blade_sic_sic_cmc"
+      x: 5.867d
+      y: 20.356d
+      description: [
+        "{\"text\":\"Steam and Heat\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Review the higher blade grade and the Stator.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test rotor layout and watch the controller's coil, flow and efficiency readings.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A shaft stage uses compatible blades in its allowed spaces. Change one rotor section per comparison.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000002D00"]
+      tasks: [
+        {id: "7AF5000000004B01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:turbine_rotor_blade_sic_sic_cmc", icon: "nuclearcraft:turbine_rotor_blade_sic_sic_cmc"}
+        {id: "7AF5000000004B02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:turbine_rotor_stator", icon: "nuclearcraft:turbine_rotor_stator"}
+      ]
+      rewards: [
+        {id: "7AF5000000004B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 20}
+        {id: "7AF5000000004B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000004C00"
+      title: "Fit an Alternate Diaphragm"
+      icon: "nuclearcraft:zirfon_diaphragm"
+      x: -22.148d
+      y: 17.186d
+      description: [
+        "{\"text\":\"Chemical Multiblocks\",\"color\":\"#E0B7EC\",\"bold\":true}"
+        "{\"text\":\"• Compare two available diaphragms for the installed Electrolyzer build.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Recheck the terminals, separation and electrolyte after replacing a layer.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A working current path depends on both the matched terminal and the intervening structure. Check the controller before supplying a full tank.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000004900"]
+      tasks: [
+        {id: "7AF5000000004C01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:zirfon_diaphragm", icon: "nuclearcraft:zirfon_diaphragm"}
+        {id: "7AF5000000004C02", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:polyethersulfone_diaphragm", icon: "nuclearcraft:polyethersulfone_diaphragm"}
+      ]
+      rewards: [
+        {id: "7AF5000000004C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 22}
+        {id: "7AF5000000004C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+    {
+      id: "7AF5000000004D00"
+      title: "Bring a Survey Back to the Workshop"
+      icon: "nuclearcraft:radiation_badge"
+      x: 27.675d
+      y: -17.487d
+      description: [
+        "{\"text\":\"Radiation Fieldwork\",\"color\":\"#C2ED8F\",\"bold\":true}"
+        "{\"text\":\"• After a Wasteland expedition, return to the survey bench and read your Geiger Counter again.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the badge reading to see the total recorded during the trip.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A clean chunk can have a low local reading while your accumulated dose is still present. Keep the two numbers distinct in follow-up checks.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF5000000001A00"]
+      tasks: [
+        {id: "7AF5000000004D01", type: "auram:nuclear_milestone", milestone: "gear/nuclearcraft:radiation_badge", icon: "nuclearcraft:radiation_badge"}
+        {id: "7AF5000000004D02", type: "auram:nuclear_milestone", milestone: "field/wasteland", icon: "nuclearcraft:radiation_badge"}
+        {id: "7AF5000000004D03", type: "auram:nuclear_milestone", milestone: "field/survey", icon: "nuclearcraft:radiation_badge"}
+      ]
+      rewards: [
+        {id: "7AF5000000004D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nuclear", amount: 27}
+        {id: "7AF5000000004D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nuclear", amount: 5}
+      ]
+    }
+  ]
+}

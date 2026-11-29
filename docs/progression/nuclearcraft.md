@@ -34,7 +34,7 @@ Ten original advancements use actual formed-multiblock action triggers. The norm
 
 ## Journal and Adapt design
 
-Register `auram:nuclear` as **Nuclear**, using the actual Geiger Counter icon. Holding the exact tagged guide in either hand, including the genuine Book of Holding transform, starts the chapter. Crafting an initial assembled Machine Chassis or Manufactory, complete personal milestones, and native assembly advancements also qualify. The automatic Overworld advancement, ordinary books and incidental raw ore leave it hidden. Reconcile saving and deliberate unassignment with AuramCore's existing Adapt API. Store native activity receipts separately from faction or party progress.
+Register `auram:nuclear` as **Nuclear**, using the actual Geiger Counter icon. Holding the exact tagged guide in either hand, including the genuine Book of Holding transform, starts the chapter. Crafting a Machine Chassis, Manufactory, Multitool or Geiger Counter can start the chapter. Personal milestones and native assembly advancements can do the same. If the native starter grant lands in the selected slot, the chapter waits for deliberate use, selection, or other qualifying work. The automatic Overworld advancement, ordinary books and incidental raw ore leave it hidden. Reconcile saving and deliberate unassignment with AuramCore's existing Adapt API. Store native activity receipts separately from faction or party progress.
 
 Lay out the Journal around the welcome node with early materials, power, and personally processed work branching into factory chemistry, protective fieldwork, three separate reactor variants, steam and thermal exchange, and large-machine process control. Place the native quantum branch and Wasteland excursions off the main material chain. Keep the accessible portable devices, gear, collectors and culinary curiosities in short side branches. A new player sees immediate available work. Material providers can change with the pack, so use exact hardware and native recipe or controller evidence where ownership alone would be ambiguous.
 
@@ -52,17 +52,143 @@ Offer tiered manual reward rolls. Common pools supply attainable shop stock afte
 
 ### Ranked adaptations
 
+The six perk IDs are under `auram:nuclear/`. Their default Adapt configuration uses an initial cost of 1, a base cost of 2, and a maximum level of 3. The active-rank preference applies to each effect.
+
 | Adaptation | Learn after | Native effect at Ranks I, II, and III |
 | --- | --- | --- |
-| Processor Calibration | Complete a paid compact processor batch with a personally supplied input | Pay 94%, 87%, or 80% of stock FE on the same locally loaded batches. Preserve recipe time, outputs, operating modes, upgrade caps, and input/output eligibility. |
+| Processor Calibration | Complete a paid compact processor batch with a personally supplied solid input | Pay 94%, 87%, or 80% of stock FE on locally loaded, item-fed batches. Preserve recipe time, outputs, operating modes, upgrade caps, and input/output eligibility. |
 | Sustained Heat | Collect or complete a true Nuclear Furnace smelt | Gain 110%, 120%, or 132% of the native burn duration when the furnace actually starts consuming personally supplied Uranium fuel. Preserve fuel compatibility and item consumption. |
 | Shield Fit | Take a native Geiger reading and equip a stock protective piece | Apply 108%, 116%, or 125% of positive equipped resistance in NuclearCraft's personal exposure calculation. Preserve staged immunity, food, fatal-dose rules, and the stock Radiation Shielding curve. |
-| Field Medicine | Complete an eligible RadAway treatment on nonzero dose | Apply 90%, 80%, or 70% of the regular or slow RadAway shared cooldown. Preserve treatment quantities, accepted item use and Rad-X behavior. |
+| Field Medicine | Complete an eligible RadAway treatment on nonzero dose | Remove dose at 110%, 125%, or 145% of the regular or slow RadAway treatment rate. Preserve total treatment quantities, normal cooldown, accepted item use, and Rad-X behavior. The default cooldown is zero. |
 | Filter Tuning | Operate a paid Radiation Scrubber that consumes its media and completes a batch | Pay 95%, 90%, or 85% of stock FE while the Scrubber processes your locally loaded medium. Preserve openness, radiation caps, treatment duration, and products. |
 | Wasteland Surefoot | Arrive in NuclearCraft's actual Wasteland dimension | Gain 4%, 8%, or 12% movement speed while in the Wasteland. Use a transient attribute modifier removed on leaving, toggling, unlearning, or losing eligibility. |
 
-Use the native Geiger report and accepted medicine call for direct attribution. For the equipment milestone, measure genuine equipped resistance after the Geiger reading. For compact processors, furnace and Scrubber, observe the normal player menu committing a charge or consumed ingredient and associate bonuses with the exact accepted work in a bounded local session. Pay only after observed native completion, or for a collected native output where the format supports it. A full output, failed insertion, simulation, idle preview, Creative mode, and FakePlayer automation cannot produce personal effects or credit. Work receipts stay durable while temporary machine leases expire or invalidate when the player, destination or input changes.
+Use the native Geiger report and accepted medicine call for direct attribution. For the equipment milestone, measure genuine equipped resistance after the Geiger reading. For compact processors, furnace and Scrubber, observe the normal player menu committing a charge or consumed ingredient and associate bonuses with the exact accepted work in a bounded local session. Pay only after observed native completion, or for a collected native output where the format supports it. A full output, failed insertion, simulation, idle preview, Creative mode, and FakePlayer automation cannot produce personal effects or credit. Work receipts stay durable. Unused local input leases expire after three minutes. Valid native reservations retain their exact material eligibility until completion or cancellation, and effects still require an eligible nearby participant. A Borax batch can run for ten minutes under the stock settings.
 
-Reuse ten native assembly advancements as durable assembly evidence. Read the live native reactor/turbine menu state for personal field inspection while productive, and name those tasks as inspections. Credit quantum activity only when a privately attributed gate setup or direct native activation actually records a measurement. Capture native Wasteland travel through the dimension boundary and recovered direct visits. Pay bounded repeat XP for committed processing, radiation surveying, treatment and personal native interactions. Leave independent Journal Knowledge and personal Power to manual claims. Validate preserved operation with all ranked effects disabled and each optional dependency absent as relevant.
+Reuse ten native assembly advancements as durable assembly evidence. Require a live reactor with positive output and a hot product in the native readout. A Turbine inspection requires actual processing with positive FE output. Credit the player who uses the native qubit readout after a real measurement. Stock dedicated worlds need their own quantum setting enabled for gate operation. Capture native Wasteland travel through the dimension boundary and recovered direct visits. Pay bounded repeat XP for committed processing, radiation surveying, treatment and personal native interactions. Leave independent Journal Knowledge and personal Power to manual claims. Validate preserved operation with all ranked effects disabled and each optional dependency absent as relevant.
 
 The stock mod already includes 38 Tips resources. Supplement the gaps with original Auram advice on resource-provider output, connecting the port's machines to installed transport, separating variants, and avoiding idle diagnostics as operational proof.
+
+## Gameplay XP and reward tables
+
+The native milestones use the shared five-minute repeat-budget service. Journal rewards are separate manual claims. The skill records the real actor for meter use, treatment, machine input and commissioning. A former participant must still qualify and stay within 16 blocks for their attributed machine benefit. Exact item equality, the same machine, and a native committed batch keep idle machines and anonymous automation outside the repeat allowance.
+
+| Action | First XP | Repeat XP and cap |
+| --- | ---: | --- |
+| Discover the NuclearCraft workshop | 10 | — |
+| Craft a distinct in-mod result | 4 | 1, up to 16 for fabrication |
+| Complete a powered, locally supplied compact processor batch | 12 | 2, up to 24 for processors |
+| Complete a Nuclear Furnace smelt with personal fuel, or first collect a real output | 14 | 2, up to 20 for personally fueled smelts |
+| Open a formed device for its native assembly goal | 18 per machine family | — |
+| Inspect live solid, pebble-bed, or molten-salt output | 19 per variant | — |
+| Inspect a real steam-fed Turbine making FE | 20 | — |
+| Take a native Geiger reading | 10 | 1, up to 8 for survey |
+| Equip positive native resistance after a meter reading | 12 | — |
+| Complete RadAway intake on existing dose | 12 | 1, up to 10 for treatment |
+| Complete a paid Scrubber batch with your Borax | 16 | 2, up to 20 for scrubbing |
+| Arrive in the Wasteland | 18 | — |
+| Inspect a real measured native qubit | 18 | — |
+
+The Journal uses 77 fixed IDs across eight sectors, with a closest node separation of 2.342 and no crossing dependency lines. Two capstones pay personal Power. Fifteen weighted rewards each pick one item stack. These make a useful spare stock in any branch while preserving the work needed to commission native machines.
+
+| Table | Quantity and weight |
+| --- | --- |
+| Common, Bench Supplies | Graphite Dust ×4 (5), Basic Plating ×2 (4), Copper Ingots ×8 (5), Redstone ×8 (4), Iron Ingots ×8 (4), Coal ×12 (3) |
+| Rare, Factory Stock | Advanced Plating ×4 (6), Fission Casing ×8 (5), Machine Glass ×6 (5), Graphite Blocks ×4 (4), Redstone ×16 (4), Ferroboron Ingots ×4 (3) |
+| Epic, Commissioning Spares | Elite Plating ×4 (4), Fission Casing ×20 (5), Heat Exchanger Glass ×16 (6), Machine Frames ×16 (5), Turbine Casing ×16 (4), Thermoconducting Ingots ×6 (3) |
+
+The twelve supplemental Tips are in `minecraft/kubejs/assets/auram/tips/nuclearcraft`. They refer to current Auram output selection, personally loaded work, actual production readings, and other practical machine or menu behavior.
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Read the NuclearCraft Guide (`7AF5000000000100`) | — | `discovery` | 10 / 1 / 0 | — | Exact tagged guide and personal discovery |
+| Build a Compact Workshop (`7AF5000000000200`) | Read the NuclearCraft Guide | `nuclearcraft:chassis`, `nuclearcraft:manufactory` | 14 / 2 / 0 | — | Native chassis and Manufactory |
+| Put the First FE on the Bench (`7AF5000000000300`) | Build a Compact Workshop | `nuclearcraft:voltaic_pile_basic`, `nuclearcraft:solar_panel_basic` | 16 / 3 / 0 | Common roll | Native collectors and energy storage |
+| Run a Paid Manufactory Batch (`7AF5000000000400`) | Put the First FE on the Bench | `shop/process` | 21 / 4 / 0 | Machine Chassis ×1, Common roll | Native processing and personal input |
+| Make an Alloy in Two Slots (`7AF5000000000500`) | Run a Paid Manufactory Batch | `nuclearcraft:alloy_furnace` | 20 / 5 / 0 | Common roll | Installed Bronze Alloy Furnace recipe |
+| Separate and Compress Materials (`7AF5000000000600`) | Run a Paid Manufactory Batch | `nuclearcraft:separator`, `nuclearcraft:pressurizer` | 20 / 5 / 0 | — | Native Separator and Pressurizer |
+| Send a Liquid Between Machines (`7AF5000000000700`) | Make an Alloy in Two Slots | `nuclearcraft:melter`, `nuclearcraft:ingot_former` | 22 / 5 / 0 | — | Native Melter and Ingot Former |
+| Tune a Compact Machine (`7AF5000000000800`) | Separate and Compress Materials | `nuclearcraft:speed_upgrade`, `nuclearcraft:energy_upgrade` | 22 / 5 / 0 | — | Native machine upgrades |
+| Route Through a Machine Interface (`7AF5000000000900`) | Tune a Compact Machine | `nuclearcraft:machine_interface`, `nuclearcraft:multitool` | 24 / 5 / 0 | — | Native Interface and processor settings |
+| Join a Battery Bank (`7AF5000000000A00`) | Put the First FE on the Bench | `nuclearcraft:lithium_ion_battery_basic`, `nuclearcraft:lithium_ion_battery_advanced` | 18 / 4 / 0 | — | Native energy bank grouping |
+| Smelt with the Nuclear Furnace (`7AF5000000000B00`) | Build a Compact Workshop | `nuclearcraft:nuclear_furnace`, `shop/furnace` | 19 / 3 / 0 | Common roll | Native paid Nuclear Furnace smelt |
+| Stock Up on Plating (`7AF5000000000C00`) | Make an Alloy in Two Slots | `nuclearcraft:plate_basic`, `nuclearcraft:plate_advanced` | 22 / 5 / 0 | Rare roll | Native grade-based plating |
+| Open the Wet Chemistry Bench (`7AF5000000000D00`) | Read the NuclearCraft Guide | `nuclearcraft:chemical_reactor`, `nuclearcraft:electrolyzer`, `nuclearcraft:infuser` | 14 / 2 / 0 | Common roll | Native compact chemistry |
+| Keep Acid and Water in Separate Loops (`7AF5000000000E00`) | Open the Wet Chemistry Bench | `nuclearcraft:hydrofluoric_acid_bucket`, `nuclearcraft:sulfuric_acid_bucket` | 16 / 3 / 0 | — | Installed acid routes |
+| Enrich, Separate and Recover (`7AF5000000000F00`) | Open the Wet Chemistry Bench | `nuclearcraft:enricher`, `nuclearcraft:extractor`, `nuclearcraft:crystallizer` | 16 / 3 / 0 | — | Native compact material processing |
+| Work with Lithium and Boron (`7AF5000000001000`) | Keep Acid and Water in Separate Loops | `nuclearcraft:salt_mixer`, `nuclearcraft:flibe_bucket` | 18 / 4 / 0 | — | Native Salt Mixer and carrier recipes |
+| Set Up Depleted Fuel Recovery (`7AF5000000001100`) | Enrich, Separate and Recover | `nuclearcraft:fuel_reprocessor`, `nuclearcraft:centrifuge` | 18 / 4 / 0 | — | Installed item and fluid recovery paths |
+| Prepare Elite Shop Components (`7AF5000000001200`) | Set Up Depleted Fuel Recovery | `nuclearcraft:plate_elite`, `nuclearcraft:assembler`, `nuclearcraft:supercooler` | 20 / 5 / 0 | Rare roll | Native late compact manufacturing |
+| Take a Geiger Reading (`7AF5000000001300`) | Read the NuclearCraft Guide | `nuclearcraft:geiger_counter`, `field/survey` | 17 / 2 / 0 | Common roll | Native meter action |
+| Fit Radiation Protection (`7AF5000000001400`) | Take a Geiger Reading | `nuclearcraft:chest_hazmat`, `field/shield` | 19 / 3 / 0 | RadAway ×1, Rare roll | Native equipped resistance |
+| Watch Radiation in a Chunk (`7AF5000000001500`) | Take a Geiger Reading | `nuclearcraft:geiger_block`, `nuclearcraft:radiation_badge` | 16 / 3 / 0 | — | Native stationary meter and badge |
+| Complete Personal RadAway Treatment (`7AF5000000001600`) | Fit Radiation Protection | `nuclearcraft:radaway`, `nuclearcraft:rad_x`, `field/treat` | 21 / 4 / 0 | — | Native treatment on nonzero dose |
+| Run a Charged Radiation Scrubber (`7AF5000000001700`) | Watch Radiation in a Chunk | `nuclearcraft:radiation_scrubber`, `field/scrub` | 21 / 4 / 0 | — | Native Scrubber batch and exposure |
+| Assemble a Wasteland Field Kit (`7AF5000000001800`) | Fit Radiation Protection | `nuclearcraft:helm_hazmat`, `nuclearcraft:legs_hazmat`, `nuclearcraft:boots_hazmat`, `nuclearcraft:rad_shielding_medium` | 18 / 4 / 0 | — | Native Hazmat and shield upgrades |
+| Cross into the Nuclear Wasteland (`7AF5000000001900`) | Assemble a Wasteland Field Kit | `field/wasteland` | 23 / 5 / 0 | — | Native dimension arrival |
+| Catalog a Native Wasteland Sample (`7AF5000000001A00`) | Cross into the Nuclear Wasteland | `nuclearcraft:glowing_mushroom`, `nuclearcraft:wasteland_earth` | 22 / 5 / 0 | — | Native Wasteland flora and soil |
+| Fit Heavy Radiation Shielding (`7AF5000000001B00`) | Assemble a Wasteland Field Kit | `nuclearcraft:rad_shielding_heavy` | 20 / 5 / 0 | — | Native heavy shielding upgrade |
+| Form a Solid Fuel Reactor (`7AF5000000001C00`) | Read the NuclearCraft Guide | `nuclearcraft:solid_fission_controller`, `nuclearcraft:fission_casing`, `nuclearcraft:solid_fission_cell`, `assembly/solid` | 17 / 2 / 0 | — | Native solid fission assembly |
+| Plumb the Coolant Loop (`7AF5000000001D00`) | Form a Solid Fuel Reactor | `nuclearcraft:fission_vent`, `nuclearcraft:fission_cell_port`, `nuclearcraft:water_heat_sink` | 16 / 3 / 0 | — | Native solid cell filters and heat sink rules |
+| Shape the In-Game Neutron Path (`7AF5000000001E00`) | Plumb the Coolant Loop | `nuclearcraft:graphite_block`, `nuclearcraft:beryllium_carbon_reflector`, `nuclearcraft:fission_source_radium_beryllium` | 18 / 4 / 0 | Rare roll | Native moderator and source blocks |
+| Inspect a Live Solid Fuel Reactor (`7AF5000000001F00`) | Plumb the Coolant Loop | `nuclearcraft:leu_235_oxide`, `inspect/solid` | 21 / 4 / 0 | — | Native live solid fission menu |
+| Try the Irradiator (`7AF5000000002000`) | Shape the In-Game Neutron Path | `nuclearcraft:fission_irradiator`, `nuclearcraft:fission_monitor` | 20 / 5 / 0 | — | Native fission irradiation use |
+| Prepare a Readable Shutdown (`7AF5000000002100`) | Inspect a Live Solid Fuel Reactor | `nuclearcraft:boron_silver_shield`, `nuclearcraft:fission_shield_manager`, `nuclearcraft:fission_monitor` | 20 / 5 / 0 | — | Native shield and monitoring controls |
+| Form a Pebble-Bed Reactor (`7AF5000000002200`) | Form a Solid Fuel Reactor | `nuclearcraft:pebble_fission_controller`, `nuclearcraft:pebble_fission_chamber`, `assembly/pebble` | 19 / 3 / 0 | — | Native pebble-bed assembly |
+| Connect the Gas Cooler (`7AF5000000002300`) | Form a Pebble-Bed Reactor | `nuclearcraft:pebble_fission_cooler_helium`, `nuclearcraft:fission_cooler_port_helium`, `nuclearcraft:helium_bucket` | 18 / 4 / 0 | Helium Gas Cooler ×2 | Native filtered gas cooling |
+| Read the Running Pebble-Bed (`7AF5000000002400`) | Connect the Gas Cooler | `nuclearcraft:leu_235_triso`, `inspect/pebble` | 23 / 5 / 0 | — | Native live pebble fieldwork |
+| Form a Molten Salt Reactor (`7AF5000000002500`) | Form a Solid Fuel Reactor | `nuclearcraft:salt_fission_controller`, `nuclearcraft:salt_fission_vessel`, `nuclearcraft:fission_vessel_port`, `assembly/salt` | 19 / 3 / 0 | — | Native molten-salt assembly |
+| Filter a NaK Heater Circuit (`7AF5000000002600`) | Form a Molten Salt Reactor | `nuclearcraft:fission_heater_port_iron`, `nuclearcraft:iron_nak_bucket` | 18 / 4 / 0 | — | Native NaK port matches |
+| Read the Running Salt Reactor (`7AF5000000002700`) | Filter a NaK Heater Circuit | `nuclearcraft:leu_235_fluoride_flibe_bucket`, `inspect/salt` | 23 / 5 / 0 | — | Native live molten-salt fieldwork |
+| Save the Spent Fuel Products (`7AF5000000002800`) | Inspect a Live Solid Fuel Reactor | `nuclearcraft:depleted_leu_235_oxide`, `nuclearcraft:fuel_reprocessor` | 20 / 5 / 0 | — | Native depleted output and reprocessing |
+| Form a Heat Exchanger (`7AF5000000002900`) | Read the NuclearCraft Guide | `nuclearcraft:heat_exchanger_controller`, `nuclearcraft:heat_exchanger_casing`, `assembly/exchanger` | 17 / 2 / 0 | — | Native exchanger assembly |
+| Exchange Heat Across Separate Sides (`7AF5000000002A00`) | Form a Heat Exchanger | `nuclearcraft:heat_exchanger_tube_copper`, `nuclearcraft:heat_exchanger_inlet`, `nuclearcraft:heat_exchanger_outlet` | 16 / 3 / 0 | — | Native tube geometry and recipe pairs |
+| Condense the Return Stream (`7AF5000000002B00`) | Exchange Heat Across Separate Sides | `nuclearcraft:condenser_controller`, `nuclearcraft:heat_exchanger_glass`, `assembly/condenser` | 21 / 4 / 0 | — | Native condenser assembly and coolant |
+| Assemble a Steam Turbine (`7AF5000000002C00`) | Form a Heat Exchanger | `nuclearcraft:turbine_controller`, `nuclearcraft:turbine_casing`, `nuclearcraft:turbine_rotor_bearing`, `nuclearcraft:turbine_rotor_shaft`, `assembly/turbine` | 19 / 3 / 0 | — | Native turbine assembly |
+| Make a Valid Dynamo Coil Stack (`7AF5000000002D00`) | Assemble a Steam Turbine | `nuclearcraft:turbine_dynamo_coil_magnesium`, `nuclearcraft:turbine_dynamo_coil_beryllium`, `nuclearcraft:turbine_dynamo_coil_copper`, `nuclearcraft:turbine_coil_connector` | 18 / 4 / 0 | — | Native dynamo validation |
+| Inspect a Turbine Making FE (`7AF5000000002E00`) | Assemble a Steam Turbine | `nuclearcraft:turbine_rotor_blade_steel`, `nuclearcraft:high_pressure_steam_bucket`, `inspect/turbine` | 21 / 4 / 0 | Rare roll | Native positive turbine processing |
+| Close the Steam Return Loop (`7AF5000000002F00`) | Inspect a Turbine Making FE | `nuclearcraft:exhaust_steam_bucket`, `nuclearcraft:preheated_water_bucket`, `assembly/condenser` | 23 / 5 / 0 | — | Native turbine exhaust to condensation |
+| Commission the Reactor-to-Turbine Line (`7AF5000000003000`) | Close the Steam Return Loop | `inspect/solid`, `inspect/turbine` | 44 / 8 / 1 | Epic roll | Independent steam commissioning Power |
+| Build a Decay Pool (`7AF5000000003100`) | Form a Heat Exchanger | `nuclearcraft:decay_pool_controller`, `nuclearcraft:decay_pool_container`, `nuclearcraft:machine_reservoir_port`, `assembly/pool` | 19 / 3 / 0 | — | Native decay pool assembly and thermal route |
+| Collect Heat from a Decay Pool Batch (`7AF5000000003200`) | Build a Decay Pool | `nuclearcraft:decay_generator`, `nuclearcraft:low_pressure_steam_bucket` | 18 / 4 / 0 | — | Native decay heat products |
+| Start the Large Machine Bay (`7AF5000000003300`) | Read the NuclearCraft Guide | `nuclearcraft:machine_frame`, `nuclearcraft:machine_glass`, `nuclearcraft:machine_process_port`, `nuclearcraft:machine_power_port` | 14 / 2 / 0 | — | Native Large Machine structure families |
+| Form a Multiblock Distiller (`7AF5000000003400`) | Start the Large Machine Bay | `nuclearcraft:distiller_controller`, `nuclearcraft:distiller_sieve_tray`, `nuclearcraft:steel_sieve_assembly`, `assembly/distiller` | 19 / 3 / 0 | Steel Sieve Assembly ×2 | Native Distiller assembly |
+| Concentrate the Heavy Water Stream (`7AF5000000003500`) | Form a Multiblock Distiller | `nuclearcraft:heavy_water_bucket`, `nuclearcraft:hydrogen_sulfide_bucket`, `nuclearcraft:depleted_hydrogen_sulfide_bucket` | 18 / 4 / 0 | — | Four installed Distiller recipes |
+| Form a Large Electrolyzer (`7AF5000000003600`) | Start the Large Machine Bay | `nuclearcraft:electrolyzer_controller`, `nuclearcraft:electrolyzer_anode_terminal`, `nuclearcraft:electrolyzer_cathode_terminal`, `assembly/electrolyzer` | 19 / 3 / 0 | — | Native Large Electrolyzer assembly |
+| Supply an Electrolyte Feed (`7AF5000000003700`) | Form a Large Electrolyzer | `nuclearcraft:sintered_steel_diaphragm`, `nuclearcraft:hydrogen_bucket`, `nuclearcraft:oxygen_bucket` | 18 / 4 / 0 | Rare roll | Native paid dual output chemistry |
+| Form a Pressure Infiltrator (`7AF5000000003800`) | Start the Large Machine Bay | `nuclearcraft:infiltrator_controller`, `nuclearcraft:infiltrator_heating_unit`, `nuclearcraft:infiltrator_pressure_chamber`, `assembly/infiltrator` | 19 / 3 / 0 | — | Native Infiltrator assembly |
+| Run a Pressured Material Recipe (`7AF5000000003900`) | Form a Pressure Infiltrator | `nuclearcraft:machine_reservoir_port`, `nuclearcraft:infiltrator_pressure_chamber` | 18 / 4 / 0 | — | Native Infiltrator pressure medium |
+| Commission the Protected Chemistry Bay (`7AF5000000003A00`) | Supply an Electrolyte Feed | `assembly/distiller`, `field/scrub`, `field/treat`, `field/shield` | 44 / 8 / 1 | Epic roll | Independent protected plant commissioning Power |
+| Set Up the Native Quantum Bench (`7AF5000000003B00`) | Read the NuclearCraft Guide | `nuclearcraft:quantum_computer_controller`, `nuclearcraft:quantum_computer_qubit` | 14 / 2 / 0 | — | NuclearCraft Quantum Computer configuration |
+| Configure a Single-Qubit Gate (`7AF5000000003C00`) | Set Up the Native Quantum Bench | `nuclearcraft:quantum_computer_gate_single_h`, `nuclearcraft:multitool` | 16 / 3 / 0 | — | Native gate target setup |
+| Read a Real Quantum Measurement (`7AF5000000003D00`) | Configure a Single-Qubit Gate | `quantum/measure` | 21 / 4 / 0 | — | Native measured qubit inspection |
+| Pair Controls and Targets (`7AF5000000003E00`) | Configure a Single-Qubit Gate | `nuclearcraft:quantum_computer_gate_control_cx`, `nuclearcraft:quantum_computer_gate_swap_swap` | 18 / 4 / 0 | — | Native controlled and Swap hardware |
+| Trace and Export a Quantum Circuit (`7AF5000000003F00`) | Read a Real Quantum Measurement | `nuclearcraft:quantum_computer_code_generator_qasm`, `nuclearcraft:quantum_computer_code_generator_qiskit` | 20 / 5 / 0 | — | Native code recording and exports |
+| Make the Workshop Pocket Kit (`7AF5000000004000`) | Read the NuclearCraft Guide | `nuclearcraft:multitool`, `nuclearcraft:bin` | 14 / 2 / 0 | Common roll | Native Multitool and disposal |
+| Power Quiet Lights and Small Collectors (`7AF5000000004100`) | Join a Battery Bank | `nuclearcraft:solar_panel_advanced`, `nuclearcraft:tritium_lamp` | 20 / 5 / 0 | — | Native collectors and lighting |
+| Link a Portable Ender Chest (`7AF5000000004200`) | Make the Workshop Pocket Kit | `nuclearcraft:portable_ender_chest` | 16 / 3 / 0 | — | Native portable storage |
+| Install a Compact RTG (`7AF5000000004300`) | Make the Workshop Pocket Kit | `nuclearcraft:rtg_uranium`, `nuclearcraft:voltaic_pile_advanced` | 16 / 3 / 0 | — | Native RTG fieldwork |
+| Compare Another RTG Family (`7AF5000000004400`) | Install a Compact RTG | `nuclearcraft:rtg_plutonium`, `nuclearcraft:rtg_americium` | 18 / 4 / 0 | — | Native RTG families |
+| Finish NuclearCraft Field Equipment (`7AF5000000004500`) | Fit Radiation Protection | `nuclearcraft:spaxelhoe_boron_nitride`, `nuclearcraft:chest_boron_nitride` | 18 / 4 / 0 | — | Native equipment families |
+| Make a Workshop S'more (`7AF5000000004600`) | Make the Workshop Pocket Kit | `nuclearcraft:marshmallow`, `nuclearcraft:smore` | 16 / 3 / 0 | — | Native food recipes |
+| Split a Workshop Distribution Network (`7AF5000000004700`) | Route Through a Machine Interface | `nuclearcraft:distributor_buffer`, `nuclearcraft:distributor_inlet`, `nuclearcraft:distributor_outlet` | 26 / 5 / 0 | — | Native Distributor multiblock and Forge capabilities |
+| Compare a Complete Isotope Recovery Batch (`7AF5000000004800`) | Save the Spent Fuel Products | `nuclearcraft:plutonium_239_ingot`, `nuclearcraft:uranium_238_ingot` | 22 / 5 / 0 | — | Native multi-output isotope recovery |
+| Read the Deuterium Process (`7AF5000000004900`) | Supply an Electrolyte Feed | `nuclearcraft:heavy_water_bucket`, `nuclearcraft:deuterium_bucket` | 20 / 5 / 0 | — | Large Electrolyzer deuterium recipes |
+| Link Reactor Heat Across Clusters (`7AF5000000004A00`) | Prepare a Readable Shutdown | `nuclearcraft:heavy_water_moderator`, `nuclearcraft:graphite_block`, `nuclearcraft:lead_steel_reflector` | 22 / 5 / 0 | — | Native conductors and shared fission clusters |
+| Compare a Second Turbine Blade (`7AF5000000004B00`) | Make a Valid Dynamo Coil Stack | `nuclearcraft:turbine_rotor_blade_sic_sic_cmc`, `nuclearcraft:turbine_rotor_stator` | 20 / 5 / 0 | — | Native advanced turbine rotors |
+| Fit an Alternate Diaphragm (`7AF5000000004C00`) | Read the Deuterium Process | `nuclearcraft:zirfon_diaphragm`, `nuclearcraft:polyethersulfone_diaphragm` | 22 / 5 / 0 | — | Native diaphragm grades |
+| Bring a Survey Back to the Workshop (`7AF5000000004D00`) | Catalog a Native Wasteland Sample | `nuclearcraft:radiation_badge`, `field/wasteland`, `field/survey` | 27 / 5 / 0 | — | Native personal Wasteland and meter evidence |
+
+The Journal awards 1510 Nuclear XP, 303 Knowledge, and 2 Power across the chapter.
+
+## Verification
+
+The release-shaped Forge 47.4.10 test with the exact installed NuclearCraft port and AuramCore 1.0.171 verified that a passive starter-book grant leaves the Journal hidden. It then exercised explicit selection, native Book of Holding transformation, a real starter recipe receipt, returning-player enrollment, and the loose-Uranium and root-advancement negatives. It also verified the branch opens after a guide in either hand.
+
+The dedicated fixture used actual connected server-player profiles. It ran the Manufactory, Nuclear Furnace, and Borax Scrubber to their real committed outputs, used the real Geiger and RadAway routes, and read direct movement attributes during a test trip into the Wasteland. All six adaptations passed each rank with the expected effect and returned to stock behavior when disabled. The Scrubber was advanced through native ticks without waiting in real time. The fluid-only Electrolyzer retained normal inventory clicks.
+
+The server formed three actual fission variants and a Turbine. Empty or predictive menus withheld operating credit. The Pebble-Bed and Molten Salt plants produced actual hot products. The solid reactor delivered 1,200 mB of high-pressure steam through native Forge handlers into the Turbine, which made positive FE. On the separate opted-in server setting, a real redstone pulse measured a qubit and the player's actual native readout earned personal credit. The fixture placed and supplied these builds using the released layout examples, including the Salt fuel filters.
+
+All 77 Journal quests completed through real FTB progress methods with data editing off in the rendered Journal. The test supplied the inventory hardware and sent the six other assembly proofs for the Exchanger, Condenser, Decay Pool, Distiller, Electrolyzer, and Infiltrator. The released NuclearCraft port independently verifies those native assembly triggers. The player claimed all 15 tiered rolls, and two party members independently claimed the two Power rewards. The fixture checked that an unassigned member had to personally enroll before receiving skill XP. The muted background client captured the native guide, gated welcome, overview, plant cluster, capstone detail and native Nuclear Furnace. The Tips API loaded 12 supplemental resources, all 38 mod resources and the base pool.
