@@ -195,11 +195,11 @@ Native completion evidence and Adapt rewards are personal.
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
 | Raise the Resonating Table (`7A5A000000001500`) | `tier/resonance` | Starlight in a Bucket, A Ring of Relays, Cut the Sooty Floor | 72 / 1 / 0 | `sooty_marble_raw` ×12 |
-| Lay Out an Attunement Plaza (`7A5A000000001600`) | `item/attunement_altar` | Raise the Resonating Table, Connect the Stars | 48 / 0 / 0 | — |
+| Lay Out an Attunement Plaza (`7A5A000000001600`) | `item/attunement_altar` | Raise the Resonating Table | 48 / 0 / 0 | — |
 | Enter a Constellation (`7A5A000000001700`) | `attuned` | Lay Out an Attunement Plaza | 70 / 2 / 0 | — |
 | Bottle a Pattern in Crystal (`7A5A000000001800`) | `advancement/attune_crystal` | Lay Out an Attunement Plaza | 58 / 1 / 0 | — |
 | Build a Perk Path (`7A5A000000001900`) | `advancement/perk_level_10` | Enter a Constellation | 54 / 1 / 0 | — |
-| Cut and Socket a Dynamism Gem (`7A5A000000001A00`) | `advancement/socket_gem` | Enter a Constellation, A Pocketful of Starlight | 56 / 1 / 0 | — |
+| Cut and Socket a Dynamism Gem (`7A5A000000001A00`) | `advancement/socket_gem` | Enter a Constellation | 56 / 1 / 0 | — |
 | Keep a Starlight Reserve (`7A5A000000001B00`) | `item/chalice` | Raise the Resonating Table | 34 / 0 / 0 | `aquamarine` ×3 |
 | Build the Starlight Infuser (`7A5A000000001C00`) | `item/infuser` | Raise the Resonating Table, Dust from an Ingot | 43 / 0 / 0 | — |
 | Pressure into a Gem (`7A5A000000001D00`) | `recipe/infusion/resonating_gem` | Build the Starlight Infuser, Keep a Starlight Reserve | 64 / 1 / 0 | Rare |
@@ -210,7 +210,7 @@ Native completion evidence and Adapt rewards are personal.
 
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
-| Flowers from a Focal Point (`7A5A000000002100`) | `item/hyacinth` | Raise the Resonating Table, Where Starlight Falls | 36 / 0 / 0 | — |
+| Flowers from a Focal Point (`7A5A000000002100`) | `item/hyacinth` | Raise the Resonating Table | 36 / 0 / 0 | — |
 | Charge a Lumen Array (`7A5A000000002200`) | `item/lumen_array` | Flowers from a Focal Point, Keep a Starlight Reserve | 40 / 0 / 0 | `sooty_marble_raw` ×8 |
 | Harvest Solid Lumen (`7A5A000000002300`) | `item/lumen_crystal` | Charge a Lumen Array | 54 / 0 / 0 | — |
 | Bind a Lumen Charge (`7A5A000000002400`) | `bound_lumen` | Harvest Solid Lumen | 48 / 0 / 0 | — |
@@ -220,10 +220,10 @@ Native completion evidence and Adapt rewards are personal.
 
 | Quest | Evidence | Journal prerequisites | Skill XP / Knowledge / Power | Other rewards |
 | --- | --- | --- | ---: | --- |
-| Raise the Luminous Altar (`7A5A000000002600`) | `tier/luminance` | Raise the Resonating Table, Pressure into a Gem, Dust from an Ingot, A Ring of Relays | 100 / 2 / 0 | `sooty_marble_runed` ×8 |
-| Put a Star to Work (`7A5A000000002700`) | `item/starlight_focus_rock_crystal` | Raise the Luminous Altar, Bottle a Pattern in Crystal, Where Starlight Falls | 62 / 0 / 0 | — |
+| Raise the Luminous Altar (`7A5A000000002600`) | `tier/luminance` | Raise the Resonating Table, Pressure into a Gem | 100 / 2 / 0 | `sooty_marble_runed` ×8 |
+| Put a Star to Work (`7A5A000000002700`) | `item/starlight_focus_rock_crystal` | Raise the Luminous Altar, Bottle a Pattern in Crystal | 62 / 0 / 0 | — |
 | Bend the Starlight (`7A5A000000002800`) | `item/linking_tool`, `item/lens`, `item/prism` | Put a Star to Work | 59 / 1 / 0 | — |
-| Reforge an Iridescent Tool (`7A5A000000002900`) | `iridescent_tool` | Raise the Luminous Altar, Bottle a Pattern in Crystal, Tools Cut from Crystal | 89 / 2 / 0 | — |
+| Reforge an Iridescent Tool (`7A5A000000002900`) | `iridescent_tool` | Raise the Luminous Altar, Bottle a Pattern in Crystal | 89 / 2 / 0 | — |
 | Tune a Resplendent Prism (`7A5A000000002A00`) | `item/enchantment_amulet` | Raise the Luminous Altar, Bottle a Pattern in Crystal | 65 / 1 / 0 | — |
 | Blend New Aspects (`7A5A000000002B00`) | `item/lumen_alchemy_array`, `advancement/lumen` | Raise the Luminous Altar, Harvest Solid Lumen | 76 / 1 / 0 | — |
 
@@ -234,7 +234,7 @@ Native completion evidence and Adapt rewards are personal.
 | Raise the Iridescent Altar (`7A5A000000002C00`) | `tier/radiance` | Raise the Luminous Altar, Bend the Starlight, Harvest Solid Lumen | 150 / 2 / 0 | Epic |
 | Make the Prismatic Spectrum (`7A5A000000002D00`) | `advancement/lumen_prismatic` | Blend New Aspects | 113 / 2 / 0 | — |
 | Raise a Crown of Filaments (`7A5A000000002E00`) | `recipe/altar/stellar_filament` | Raise the Iridescent Altar | 119 / 2 / 0 | `stellar_filament` ×1, Epic |
-| A Work Beyond the Last Page (`7A5A000000002F00`) | `artifact_enhanced` | Raise the Iridescent Altar, Make the Prismatic Spectrum, Follow the Falling Star | 170 / 3 / 1 | `stardust` ×16, `stellar_filament` ×3, Epic |
+| A Work Beyond the Last Page (`7A5A000000002F00`) | `artifact_enhanced` | Raise the Iridescent Altar, Make the Prismatic Spectrum | 170 / 3 / 1 | `stardust` ×16, `stellar_filament` ×3, Epic |
 
 ## Tiered rewards
 

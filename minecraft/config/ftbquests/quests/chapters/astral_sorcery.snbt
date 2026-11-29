@@ -399,7 +399,6 @@
         "{\"text\":\"Facet Keeper affects normal wear on all native crystal and iridescent tools, including the other tools in this branch.\",\"color\":\"#ced9f6\"}"
       ]
       dependencies: ["7A5A000000000B00", "7A5A000000000900"]
-      hide_dependency_lines: 1b
       tasks: [
         {id: "7A5A000000001101", type: "item", item: "astralsorcery:crystal_pickaxe"}
       ]
@@ -514,8 +513,7 @@
         "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
         "{\"text\":\"A continuous glow on the pattern confirms that the constellation is overhead and the plaza is ready.\",\"color\":\"#ced9f6\"}"
       ]
-      dependencies: ["7A5A000000001500", "7A5A000000000600"]
-      hide_dependency_lines: 1b
+      dependencies: ["7A5A000000001500"]
       tasks: [
         {id: "7A5A000000001601", type: "item", item: "astralsorcery:attunement_altar"}
       ]
@@ -610,8 +608,7 @@
         "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
         "{\"text\":\"Changing your constellation or perk path can affect available socket nodes.\",\"color\":\"#ced9f6\"}"
       ]
-      dependencies: ["7A5A000000001700", "7A5A000000001400"]
-      hide_dependency_lines: 1b
+      dependencies: ["7A5A000000001700"]
       tasks: [
         {id: "7A5A000000001A01", type: "auram:astral_milestone", milestone: "advancement/socket_gem"}
       ]
@@ -658,7 +655,6 @@
         "{\"text\":\"The Infuser runs under a roof or during the day. The basin pattern supplies the starlight.\",\"color\":\"#ced9f6\"}"
       ]
       dependencies: ["7A5A000000001500", "7A5A000000000F00"]
-      hide_dependency_lines: 1b
       tasks: [
         {id: "7A5A000000001C01", type: "item", item: "astralsorcery:infuser"}
       ]
@@ -744,8 +740,8 @@
       id: "7A5A000000002000"
       title: "Follow the Falling Star"
       icon: "astralsorcery:artifact"
-      x: 17.0d
-      y: 3.0d
+      x: 15.0d
+      y: -0.5d
       description: [
         "{\"text\":\"Recover an Artifact\",\"color\":\"#9cc9ff\",\"bold\":true}"
         "{\"text\":\"• Watch for a shooting star around midnight above an open-sky dimension.\",\"color\":\"#e7edff\"}"
@@ -756,7 +752,6 @@
         "{\"text\":\"The native artifact discovery opens the Artifact pages. Keep it safely in inventory until you are ready to wake it.\",\"color\":\"#ced9f6\"}"
       ]
       dependencies: ["7A5A000000000900"]
-      hide_dependency_lines: 1b
       tasks: [
         {id: "7A5A000000002001", type: "auram:astral_milestone", milestone: "artifact"}
       ]
@@ -779,8 +774,7 @@
         "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
         "{\"text\":\"Each flower carries its own aspect for the Lumen Array.\",\"color\":\"#ced9f6\"}"
       ]
-      dependencies: ["7A5A000000001500", "7A5A000000000700"]
-      hide_dependency_lines: 1b
+      dependencies: ["7A5A000000001500"]
       tasks: [
         {id: "7A5A000000002101", type: "item", item: "astralsorcery:hyacinth"}
       ]
@@ -892,10 +886,9 @@
         "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
         "{\"text\":\"Luminance gives your altar a slot for an attuned crystal. Some recipes consume that focus.\",\"color\":\"#ced9f6\"}"
       ]
-      dependencies: ["7A5A000000001500", "7A5A000000001D00", "7A5A000000000F00", "7A5A000000000D00"]
+      dependencies: ["7A5A000000001500", "7A5A000000001D00"]
       shape: "hexagon"
       size: 1.35d
-      hide_dependency_lines: 1b
       tasks: [
         {id: "7A5A000000002601", type: "auram:astral_milestone", milestone: "tier/luminance"}
       ]
@@ -919,8 +912,7 @@
         "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
         "{\"text\":\"An active focus offers local flight and produces its constellation’s light when that constellation is overhead.\",\"color\":\"#ced9f6\"}"
       ]
-      dependencies: ["7A5A000000002600", "7A5A000000001800", "7A5A000000000700"]
-      hide_dependency_lines: 1b
+      dependencies: ["7A5A000000002600", "7A5A000000001800"]
       tasks: [
         {id: "7A5A000000002701", type: "item", item: "astralsorcery:starlight_focus_rock_crystal"}
       ]
@@ -968,10 +960,9 @@
         "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
         "{\"text\":\"Each tool has a different ability. Sneak can suppress the broad action on the axe or shovel.\",\"color\":\"#ced9f6\"}"
       ]
-      dependencies: ["7A5A000000002600", "7A5A000000001800", "7A5A000000001100"]
+      dependencies: ["7A5A000000002600", "7A5A000000001800"]
       shape: "diamond"
       size: 1.15d
-      hide_dependency_lines: 1b
       tasks: [
         {id: "7A5A000000002901", type: "auram:astral_milestone", milestone: "iridescent_tool"}
       ]
@@ -996,7 +987,6 @@
         "{\"text\":\"An artifact can enhance a prism later, after you decide which bonuses to keep.\",\"color\":\"#ced9f6\"}"
       ]
       dependencies: ["7A5A000000002600", "7A5A000000001800"]
-      hide_dependency_lines: 1b
       tasks: [
         {id: "7A5A000000002A01", type: "item", item: "astralsorcery:enchantment_amulet"}
       ]
@@ -1125,10 +1115,9 @@
         "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
         "{\"text\":\"The finished item becomes unique and can be enhanced only once. This completes the main Astrosorcery chapter.\",\"color\":\"#ced9f6\"}"
       ]
-      dependencies: ["7A5A000000002C00", "7A5A000000002D00", "7A5A000000002000"]
+      dependencies: ["7A5A000000002C00", "7A5A000000002D00"]
       shape: "hexagon"
       size: 1.35d
-      hide_dependency_lines: 1b
       tasks: [
         {id: "7A5A000000002F01", type: "auram:astral_milestone", milestone: "artifact_enhanced"}
       ]
