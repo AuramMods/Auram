@@ -1,0 +1,1403 @@
+{
+  id: "7AF8000000000000"
+  filename: "refinedstorage"
+  title: "Refined Storage"
+  icon: "refinedstorage:controller"
+  order_index: -52
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AF8000000000100"
+      title: "Open the Storagous Field Guide"
+      icon: "refinedstorage:controller"
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"Refined Storage\",\"color\":\"#79BFE7\",\"bold\":true}"
+        "{\"text\":\"• Craft a Refined Storage device or operate a working storage network.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Begin with the kind of work you need. Items, fluids, transport, crafting and remote access have separate branches.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF8000000000101", type: "auram:storagous_milestone", milestone: "discovery", icon: "refinedstorage:controller"}
+      ]
+      rewards: [
+        {id: "7AF8000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 10}
+        {id: "7AF8000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 1}
+      ]
+    }
+    {
+      id: "7AF8000000000200"
+      title: "Prepare the Component Bench"
+      icon: "refinedstorage:quartz_enriched_iron"
+      x: -5.48d
+      y: -4.682d
+      description: [
+        "{\"text\":\"Component Bench\",\"color\":\"#B8E1EC\",\"bold\":true}"
+        "{\"text\":\"• Combine Quartz and Iron for Quartz Enriched Iron, then smelt Quartz to make Silicon.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the installed Processor Binding recipe.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep Silicon and binding in separate bins. They go into more than one processor grade.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF8000000000201", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:quartz_enriched_iron", icon: "refinedstorage:quartz_enriched_iron"}
+        {id: "7AF8000000000202", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:silicon", icon: "refinedstorage:silicon"}
+        {id: "7AF8000000000203", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:processor_binding", icon: "refinedstorage:processor_binding"}
+      ]
+      rewards: [
+        {id: "7AF8000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 14}
+        {id: "7AF8000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 2}
+        {id: "7AF8000000000212", auto: "disabled", type: "random", table_id: 8860832266851512321L}
+      ]
+    }
+    {
+      id: "7AF8000000000300"
+      title: "Fabricate the Three Processor Grades"
+      icon: "refinedstorage:advanced_processor"
+      x: -11.727d
+      y: -6.554d
+      description: [
+        "{\"text\":\"Component Bench\",\"color\":\"#B8E1EC\",\"bold\":true}"
+        "{\"text\":\"• Make the raw Basic, Improved and Advanced Processors from their named crafting materials.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Smelt each before using it in a device.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The three cooked processor grades have different jobs. Reserve some Advanced Processors for control and wireless work.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000200"]
+      tasks: [
+        {id: "7AF8000000000301", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:basic_processor", icon: "refinedstorage:basic_processor"}
+        {id: "7AF8000000000302", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:improved_processor", icon: "refinedstorage:improved_processor"}
+        {id: "7AF8000000000303", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:advanced_processor", icon: "refinedstorage:advanced_processor"}
+      ]
+      rewards: [
+        {id: "7AF8000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 16}
+        {id: "7AF8000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+        {id: "7AF8000000000312", auto: "disabled", type: "random", table_id: 8860832266851512321L}
+      ]
+    }
+    {
+      id: "7AF8000000000400"
+      title: "Make the Opposing Cores"
+      icon: "refinedstorage:construction_core"
+      x: -16.828d
+      y: -9.405d
+      description: [
+        "{\"text\":\"Component Bench\",\"color\":\"#B8E1EC\",\"bold\":true}"
+        "{\"text\":\"• Make the Construction and Destruction Cores from the installed recipes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep several available for the first network devices.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Importing, exporting, interfaces and world interaction each require their own component combination.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000300"]
+      tasks: [
+        {id: "7AF8000000000401", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:construction_core", icon: "refinedstorage:construction_core"}
+        {id: "7AF8000000000402", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:destruction_core", icon: "refinedstorage:destruction_core"}
+      ]
+      rewards: [
+        {id: "7AF8000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000000500"
+      title: "Build the Controller"
+      icon: "refinedstorage:controller"
+      x: -8.52d
+      y: -9.021d
+      description: [
+        "{\"text\":\"Component Bench\",\"color\":\"#B8E1EC\",\"bold\":true}"
+        "{\"text\":\"• Craft a Machine Casing and Controller.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Run Cable from the Controller to the planned storage position.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep an open face for power and one for expansion. Adjacent devices can connect directly.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000200"]
+      tasks: [
+        {id: "7AF8000000000501", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:controller", icon: "refinedstorage:controller"}
+        {id: "7AF8000000000502", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:machine_casing", icon: "refinedstorage:machine_casing"}
+        {id: "7AF8000000000503", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:cable", icon: "refinedstorage:cable"}
+      ]
+      rewards: [
+        {id: "7AF8000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 16}
+        {id: "7AF8000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+        {id: "7AF8000000000512", auto: "disabled", type: "item", item: "refinedstorage:cable", count: 12}
+        {id: "7AF8000000000513", auto: "disabled", type: "random", table_id: 8860832266851512321L}
+      ]
+    }
+    {
+      id: "7AF8000000000600"
+      title: "Bring the Network Online"
+      icon: "refinedstorage:controller"
+      x: -13.918d
+      y: -11.89d
+      description: [
+        "{\"text\":\"Component Bench\",\"color\":\"#B8E1EC\",\"bold\":true}"
+        "{\"text\":\"• Give the Controller Forge Energy from an installed power source.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open a working network Grid after linking it to the Controller.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The default buffer holds 32,000 FE. Check its power and device list before trying diagnostics.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000500"]
+      tasks: [
+        {id: "7AF8000000000601", type: "auram:storagous_milestone", milestone: "network/view", icon: "refinedstorage:controller"}
+      ]
+      rewards: [
+        {id: "7AF8000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 21}
+        {id: "7AF8000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+        {id: "7AF8000000000612", auto: "disabled", type: "random", table_id: 8860832266851512322L}
+      ]
+    }
+    {
+      id: "7AF8000000000700"
+      title: "Set Up the Cable Tools"
+      icon: "refinedstorage:wrench"
+      x: -10.4d
+      y: -13.856d
+      description: [
+        "{\"text\":\"Component Bench\",\"color\":\"#B8E1EC\",\"bold\":true}"
+        "{\"text\":\"• Make the Wrench and test a pair of cover recipes before hiding a working cable run.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Native covers retain the base block’s surface. Use the hollow option wherever the connection needs an opening.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000500"]
+      tasks: [
+        {id: "7AF8000000000701", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:wrench", icon: "refinedstorage:wrench"}
+        {id: "7AF8000000000702", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:cover", icon: "refinedstorage:cover"}
+        {id: "7AF8000000000703", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:hollow_cover", icon: "refinedstorage:hollow_cover"}
+      ]
+      rewards: [
+        {id: "7AF8000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000000800"
+      title: "Seat the First Item Disk"
+      icon: "refinedstorage:1k_storage_disk"
+      x: 0.571d
+      y: -6.285d
+      description: [
+        "{\"text\":\"Item Networks\",\"color\":\"#87D7FE\",\"bold\":true}"
+        "{\"text\":\"• Craft a Disk Drive and 1k Storage Disk, then connect the drive and Grid to a powered Controller.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A 1k disk holds a thousand items. Its space is shared among the stocked items.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF8000000000801", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:disk_drive", icon: "refinedstorage:disk_drive"}
+        {id: "7AF8000000000802", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:1k_storage_disk", icon: "refinedstorage:1k_storage_disk"}
+        {id: "7AF8000000000803", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:grid", icon: "refinedstorage:grid"}
+      ]
+      rewards: [
+        {id: "7AF8000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 14}
+        {id: "7AF8000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 2}
+        {id: "7AF8000000000812", auto: "disabled", type: "item", item: "refinedstorage:storage_housing", count: 1}
+        {id: "7AF8000000000813", auto: "disabled", type: "random", table_id: 8860832266851512321L}
+      ]
+    }
+    {
+      id: "7AF8000000000900"
+      title: "Move Items Through the Grid"
+      icon: "refinedstorage:grid"
+      x: -2.392d
+      y: -10.997d
+      description: [
+        "{\"text\":\"Item Networks\",\"color\":\"#87D7FE\",\"bold\":true}"
+        "{\"text\":\"• Place a known stack into a powered Grid and draw some of it back out.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the stored and carried counts.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Only an actual transfer counts. A preview, a full destination, or an unpowered device has no matching receipt.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000800"]
+      tasks: [
+        {id: "7AF8000000000901", type: "auram:storagous_milestone", milestone: "grid/item/in", icon: "refinedstorage:grid"}
+        {id: "7AF8000000000902", type: "auram:storagous_milestone", milestone: "grid/item/out", icon: "refinedstorage:grid"}
+      ]
+      rewards: [
+        {id: "7AF8000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 19}
+        {id: "7AF8000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+        {id: "7AF8000000000912", auto: "disabled", type: "random", table_id: 8860832266851512322L}
+      ]
+    }
+    {
+      id: "7AF8000000000A00"
+      title: "Connect the Crafting Grid"
+      icon: "refinedstorage:crafting_grid"
+      x: 2.142d
+      y: -11.028d
+      description: [
+        "{\"text\":\"Item Networks\",\"color\":\"#87D7FE\",\"bold\":true}"
+        "{\"text\":\"• Upgrade the ordinary Grid using the shipped Crafting Grid recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try a recipe with ingredients already in the network.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the crafting matrix and store your prepared parts before rearranging the workstation.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000800"]
+      tasks: [
+        {id: "7AF8000000000A01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:crafting_grid", icon: "refinedstorage:crafting_grid"}
+      ]
+      rewards: [
+        {id: "7AF8000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 16}
+        {id: "7AF8000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+      ]
+    }
+    {
+      id: "7AF8000000000B00"
+      title: "Grow the Disk Bank"
+      icon: "refinedstorage:16k_storage_disk"
+      x: -6.6d
+      y: -15.173d
+      description: [
+        "{\"text\":\"Item Networks\",\"color\":\"#87D7FE\",\"bold\":true}"
+        "{\"text\":\"• Craft higher storage parts in order.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fit a suitable size to the next disk or physical block.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The storage part inside a disk and its housing are separate ingredients. Check the storage indicator before replacing a populated disk.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000900"]
+      tasks: [
+        {id: "7AF8000000000B01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:4k_storage_part", icon: "refinedstorage:4k_storage_part"}
+        {id: "7AF8000000000B02", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:16k_storage_part", icon: "refinedstorage:16k_storage_part"}
+        {id: "7AF8000000000B03", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:64k_storage_part", icon: "refinedstorage:64k_storage_part"}
+      ]
+      rewards: [
+        {id: "7AF8000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000000C00"
+      title: "Add Storage Without a Drive Bay"
+      icon: "refinedstorage:4k_storage_block"
+      x: 4.359d
+      y: -10.634d
+      description: [
+        "{\"text\":\"Item Networks\",\"color\":\"#87D7FE\",\"bold\":true}"
+        "{\"text\":\"• Connect a Storage Block directly to the network using the appropriate part and Machine Casing.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A physical storage block adds capacity beside Disk Drives. Track its use with its own device settings.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000800"]
+      tasks: [
+        {id: "7AF8000000000C01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:1k_storage_block", icon: "refinedstorage:1k_storage_block"}
+        {id: "7AF8000000000C02", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:4k_storage_block", icon: "refinedstorage:4k_storage_block"}
+      ]
+      rewards: [
+        {id: "7AF8000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 16}
+        {id: "7AF8000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+      ]
+    }
+    {
+      id: "7AF8000000000D00"
+      title: "Connect External Item Storage"
+      icon: "refinedstorage:external_storage"
+      x: -3.433d
+      y: -15.781d
+      description: [
+        "{\"text\":\"Item Networks\",\"color\":\"#87D7FE\",\"bold\":true}"
+        "{\"text\":\"• Face External Storage into an inventory capability.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Choose its priority and test what the Grid shows after joining it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Try access mode and exact matching on a small example. Check the native filter direction before connecting your main pantry.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000900"]
+      tasks: [
+        {id: "7AF8000000000D01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:external_storage", icon: "refinedstorage:external_storage"}
+      ]
+      rewards: [
+        {id: "7AF8000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000000E00"
+      title: "Build a Portable Grid"
+      icon: "refinedstorage:portable_grid"
+      x: 6.468d
+      y: -9.979d
+      description: [
+        "{\"text\":\"Item Networks\",\"color\":\"#87D7FE\",\"bold\":true}"
+        "{\"text\":\"• Put a disk into a charged Portable Grid.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use it by itself and compare the same disk in the network drive.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Portable Grid operates on its own inserted disk. Keep its battery charged and remember which disk you carried away.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000800"]
+      tasks: [
+        {id: "7AF8000000000E01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:portable_grid", icon: "refinedstorage:portable_grid"}
+      ]
+      rewards: [
+        {id: "7AF8000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 16}
+        {id: "7AF8000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+      ]
+    }
+    {
+      id: "7AF8000000000F00"
+      title: "Show a Stock Count"
+      icon: "refinedstorage:storage_monitor"
+      x: -0.182d
+      y: -15.999d
+      description: [
+        "{\"text\":\"Item Networks\",\"color\":\"#87D7FE\",\"bold\":true}"
+        "{\"text\":\"• Attach a Storage Monitor and configure an item to display.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add or remove some stock and watch the count change.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Put the monitor where the rest of the workshop can read it easily.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000900"]
+      tasks: [
+        {id: "7AF8000000000F01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:storage_monitor", icon: "refinedstorage:storage_monitor"}
+      ]
+      rewards: [
+        {id: "7AF8000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000001000"
+      title: "Set Up Fluid Storage"
+      icon: "refinedstorage:64k_fluid_storage_disk"
+      x: 6.086d
+      y: -4.216d
+      description: [
+        "{\"text\":\"Fluid Networks\",\"color\":\"#97E5D9\",\"bold\":true}"
+        "{\"text\":\"• Connect a Fluid Grid and install a 64k Fluid Storage Disk.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a Bucket ready for the first exchange.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Refined Storage uses millibuckets. The starter fluid disk holds 64,000 mB.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF8000000001001", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:fluid_grid", icon: "refinedstorage:fluid_grid"}
+        {id: "7AF8000000001002", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:64k_fluid_storage_disk", icon: "refinedstorage:64k_fluid_storage_disk"}
+      ]
+      rewards: [
+        {id: "7AF8000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 14}
+        {id: "7AF8000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 2}
+        {id: "7AF8000000001012", auto: "disabled", type: "random", table_id: 8860832266851512321L}
+      ]
+    }
+    {
+      id: "7AF8000000001100"
+      title: "Exchange a Measured Bucket"
+      icon: "refinedstorage:fluid_grid"
+      x: 9.824d
+      y: -8.199d
+      description: [
+        "{\"text\":\"Fluid Networks\",\"color\":\"#97E5D9\",\"bold\":true}"
+        "{\"text\":\"• Insert a filled container through the Fluid Grid and draw fluid back into an empty Bucket.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native handler verifies available output, network permissions and actual container volume.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001000"]
+      tasks: [
+        {id: "7AF8000000001101", type: "auram:storagous_milestone", milestone: "grid/fluid/in", icon: "refinedstorage:fluid_grid"}
+        {id: "7AF8000000001102", type: "auram:storagous_milestone", milestone: "grid/fluid/out", icon: "refinedstorage:fluid_grid"}
+      ]
+      rewards: [
+        {id: "7AF8000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 19}
+        {id: "7AF8000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+        {id: "7AF8000000001112", auto: "disabled", type: "item", item: "minecraft:bucket", count: 2}
+        {id: "7AF8000000001113", auto: "disabled", type: "random", table_id: 8860832266851512322L}
+      ]
+    }
+    {
+      id: "7AF8000000001200"
+      title: "Fit a Fluid Interface"
+      icon: "refinedstorage:fluid_interface"
+      x: 12.614d
+      y: -12.722d
+      description: [
+        "{\"text\":\"Fluid Networks\",\"color\":\"#97E5D9\",\"bold\":true}"
+        "{\"text\":\"• Use a Fluid Interface or attach External Storage to a tank capability.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set the device’s mode before pumping fluid.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A container, a connected tank, and a stored fluid entry have different roles. Start with a fluid you can easily replace.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001100"]
+      tasks: [
+        {id: "7AF8000000001201", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:fluid_interface", icon: "refinedstorage:fluid_interface"}
+        {id: "7AF8000000001202", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:external_storage", icon: "refinedstorage:external_storage"}
+      ]
+      rewards: [
+        {id: "7AF8000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000001300"
+      title: "Increase the Tank Capacity"
+      icon: "refinedstorage:1024k_fluid_storage_disk"
+      x: 15.457d
+      y: -10.706d
+      description: [
+        "{\"text\":\"Fluid Networks\",\"color\":\"#97E5D9\",\"bold\":true}"
+        "{\"text\":\"• Craft the larger fluid storage parts and choose a disk or storage block for your reserve.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Label each bank with millibuckets or bucket equivalents. Keep spare capacity for machine returns.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001100"]
+      tasks: [
+        {id: "7AF8000000001301", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:256k_fluid_storage_part", icon: "refinedstorage:256k_fluid_storage_part"}
+        {id: "7AF8000000001302", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:1024k_fluid_storage_part", icon: "refinedstorage:1024k_fluid_storage_part"}
+        {id: "7AF8000000001303", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:4096k_fluid_storage_part", icon: "refinedstorage:4096k_fluid_storage_part"}
+      ]
+      rewards: [
+        {id: "7AF8000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000001400"
+      title: "Make Direct Fluid Storage"
+      icon: "refinedstorage:64k_fluid_storage_block"
+      x: 12.381d
+      y: -5.798d
+      description: [
+        "{\"text\":\"Fluid Networks\",\"color\":\"#97E5D9\",\"bold\":true}"
+        "{\"text\":\"• Try a native fluid storage block and expand that route with the next part tier.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the same connected Fluid Grid to view the new space. The interface remains a separate transfer device.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001000"]
+      tasks: [
+        {id: "7AF8000000001401", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:64k_fluid_storage_block", icon: "refinedstorage:64k_fluid_storage_block"}
+        {id: "7AF8000000001402", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:256k_fluid_storage_block", icon: "refinedstorage:256k_fluid_storage_block"}
+      ]
+      rewards: [
+        {id: "7AF8000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 16}
+        {id: "7AF8000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+      ]
+    }
+    {
+      id: "7AF8000000001500"
+      title: "Filter an External Fluid Route"
+      icon: "refinedstorage:filter"
+      x: 16.438d
+      y: -16.578d
+      description: [
+        "{\"text\":\"Fluid Networks\",\"color\":\"#97E5D9\",\"bold\":true}"
+        "{\"text\":\"• Pick one fluid for an External Storage filter and test the route with a known tank.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Configure input and output behavior deliberately. A filter slot is a rule about content, not a place to store a full Bucket.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001200"]
+      tasks: [
+        {id: "7AF8000000001501", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:filter", icon: "refinedstorage:filter"}
+      ]
+      rewards: [
+        {id: "7AF8000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 20}
+        {id: "7AF8000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 5}
+      ]
+    }
+    {
+      id: "7AF8000000001600"
+      title: "Build the Two Transfer Buses"
+      icon: "refinedstorage:importer"
+      x: 8.19d
+      y: -0.055d
+      description: [
+        "{\"text\":\"Transfer and Automation\",\"color\":\"#F3CD8E\",\"bold\":true}"
+        "{\"text\":\"• Make an Importer and an Exporter using the matching cores.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set them against test inventories and power the network.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Importer pulls from its adjoining face. The Exporter needs a selected destination item or fluid.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF8000000001601", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:importer", icon: "refinedstorage:importer"}
+        {id: "7AF8000000001602", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:exporter", icon: "refinedstorage:exporter"}
+      ]
+      rewards: [
+        {id: "7AF8000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 14}
+        {id: "7AF8000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 2}
+        {id: "7AF8000000001612", auto: "disabled", type: "random", table_id: 8860832266851512321L}
+      ]
+    }
+    {
+      id: "7AF8000000001700"
+      title: "Import Real Stock"
+      icon: "refinedstorage:importer"
+      x: 13.612d
+      y: -3.832d
+      description: [
+        "{\"text\":\"Transfer and Automation\",\"color\":\"#F3CD8E\",\"bold\":true}"
+        "{\"text\":\"• Place your Importer against a stocked inventory and let a real item enter the network.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Match the configured filter, facing, and redstone mode before adding upgrades.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001600"]
+      tasks: [
+        {id: "7AF8000000001701", type: "auram:storagous_milestone", milestone: "bus/import/item", icon: "refinedstorage:importer"}
+      ]
+      rewards: [
+        {id: "7AF8000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 19}
+        {id: "7AF8000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+        {id: "7AF8000000001712", auto: "disabled", type: "item", item: "refinedstorage:filter", count: 1}
+        {id: "7AF8000000001713", auto: "disabled", type: "random", table_id: 8860832266851512322L}
+      ]
+    }
+    {
+      id: "7AF8000000001800"
+      title: "Export Real Stock"
+      icon: "refinedstorage:exporter"
+      x: 14.494d
+      y: -0.097d
+      description: [
+        "{\"text\":\"Transfer and Automation\",\"color\":\"#F3CD8E\",\"bold\":true}"
+        "{\"text\":\"• Connect your Exporter to a spare inventory and select an item that the network actually contains.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the receiving space once the network begins to export. A blocked destination earns no transfer receipt.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001600"]
+      tasks: [
+        {id: "7AF8000000001801", type: "auram:storagous_milestone", milestone: "bus/export/item", icon: "refinedstorage:exporter"}
+      ]
+      rewards: [
+        {id: "7AF8000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 19}
+        {id: "7AF8000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+        {id: "7AF8000000001812", auto: "disabled", type: "random", table_id: 8860832266851512322L}
+      ]
+    }
+    {
+      id: "7AF8000000001900"
+      title: "Calibrate Transfer Speed"
+      icon: "refinedstorage:speed_upgrade"
+      x: 19.533d
+      y: -5.499d
+      description: [
+        "{\"text\":\"Transfer and Automation\",\"color\":\"#F3CD8E\",\"bold\":true}"
+        "{\"text\":\"• Fit a native Speed Upgrade and compare the interval.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try a Stack Upgrade with a larger known supply.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Bus Calibration requires a real transfer through a device placed by you. The native Stack Upgrade controls amounts separately.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001700"]
+      tasks: [
+        {id: "7AF8000000001901", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:upgrade", icon: "refinedstorage:upgrade"}
+        {id: "7AF8000000001902", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:speed_upgrade", icon: "refinedstorage:speed_upgrade"}
+        {id: "7AF8000000001903", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:stack_upgrade", icon: "refinedstorage:stack_upgrade"}
+      ]
+      rewards: [
+        {id: "7AF8000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000001A00"
+      title: "Route Fluids Through Buses"
+      icon: "refinedstorage:fluid_interface"
+      x: 20.465d
+      y: -2.861d
+      description: [
+        "{\"text\":\"Transfer and Automation\",\"color\":\"#F3CD8E\",\"bold\":true}"
+        "{\"text\":\"• Set owned buses to their fluid mode.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Pull from a prepared tank and export the same fluid to another tank.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use a clear fluid whitelist and check the destination capacity. The interface and tank must support native fluid handling.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001800"]
+      tasks: [
+        {id: "7AF8000000001A01", type: "auram:storagous_milestone", milestone: "bus/import/fluid", icon: "refinedstorage:fluid_interface"}
+        {id: "7AF8000000001A02", type: "auram:storagous_milestone", milestone: "bus/export/fluid", icon: "refinedstorage:fluid_interface"}
+      ]
+      rewards: [
+        {id: "7AF8000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 21}
+        {id: "7AF8000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000001B00"
+      title: "Hold a Destination Stock Level"
+      icon: "refinedstorage:regulator_upgrade"
+      x: 20.799d
+      y: -0.14d
+      description: [
+        "{\"text\":\"Transfer and Automation\",\"color\":\"#F3CD8E\",\"bold\":true}"
+        "{\"text\":\"• Set a desired stock level on an Exporter and fit a Regulator Upgrade.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare with the Crafting Upgrade when a pattern can replenish missing stock.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use a small limit first. The Crafting Upgrade can request a pattern, and the Regulator follows the destination reserve setting.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001800"]
+      tasks: [
+        {id: "7AF8000000001B01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:regulator_upgrade", icon: "refinedstorage:regulator_upgrade"}
+        {id: "7AF8000000001B02", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:crafting_upgrade", icon: "refinedstorage:crafting_upgrade"}
+      ]
+      rewards: [
+        {id: "7AF8000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000001C00"
+      title: "Make a Stock Alarm"
+      icon: "refinedstorage:detector"
+      x: 13.697d
+      y: 3.648d
+      description: [
+        "{\"text\":\"Transfer and Automation\",\"color\":\"#F3CD8E\",\"bold\":true}"
+        "{\"text\":\"• Choose an item or fluid and configure a Detector threshold.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add stock until the output changes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Connect the signal to a lamp during the first comparison. Its current rule determines whether a high or low amount activates it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001600"]
+      tasks: [
+        {id: "7AF8000000001C01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:detector", icon: "refinedstorage:detector"}
+      ]
+      rewards: [
+        {id: "7AF8000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 16}
+        {id: "7AF8000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+      ]
+    }
+    {
+      id: "7AF8000000001D00"
+      title: "Switch a Cable Branch"
+      icon: "refinedstorage:relay"
+      x: 19.655d
+      y: 5.235d
+      description: [
+        "{\"text\":\"Transfer and Automation\",\"color\":\"#F3CD8E\",\"bold\":true}"
+        "{\"text\":\"• Wire a Relay between two parts of a network.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Change its redstone state while watching a connected device.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the native redstone controls to prove an expected device returns on the same branch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001C00"]
+      tasks: [
+        {id: "7AF8000000001D01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:relay", icon: "refinedstorage:relay"}
+      ]
+      rewards: [
+        {id: "7AF8000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000001E00"
+      title: "Expose a Workshop Interface"
+      icon: "refinedstorage:interface"
+      x: 20.527d
+      y: 2.586d
+      description: [
+        "{\"text\":\"Transfer and Automation\",\"color\":\"#F3CD8E\",\"bold\":true}"
+        "{\"text\":\"• Attach an Interface and use its settings to expose a known stock item to an adjoining machine.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Interface presents items without turning the machine into a Grid. Check which side and inventory are involved.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001800"]
+      tasks: [
+        {id: "7AF8000000001E01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:interface", icon: "refinedstorage:interface"}
+      ]
+      rewards: [
+        {id: "7AF8000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000001F00"
+      title: "Install the Disk Manipulator"
+      icon: "refinedstorage:disk_manipulator"
+      x: 6.83d
+      y: 3.477d
+      description: [
+        "{\"text\":\"Disk Migration\",\"color\":\"#BCD1F7\",\"bold\":true}"
+        "{\"text\":\"• Place and power the Disk Manipulator.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect the modes with a small spare disk.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The mode controls whether the network fills the disk or receives its contents. Keep enough space on the destination.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF8000000001F01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:disk_manipulator", icon: "refinedstorage:disk_manipulator"}
+        {id: "7AF8000000001F02", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:storage_housing", icon: "refinedstorage:storage_housing"}
+      ]
+      rewards: [
+        {id: "7AF8000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 14}
+        {id: "7AF8000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 2}
+        {id: "7AF8000000001F12", auto: "disabled", type: "random", table_id: 8860832266851512321L}
+      ]
+    }
+    {
+      id: "7AF8000000002000"
+      title: "Migrate Item Stock"
+      icon: "refinedstorage:1k_storage_disk"
+      x: 12.087d
+      y: 6.154d
+      description: [
+        "{\"text\":\"Disk Migration\",\"color\":\"#BCD1F7\",\"bold\":true}"
+        "{\"text\":\"• Choose one direction and move a named item between a disk and the network through your Disk Manipulator.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Compare the before and after totals. The disk retains its identity when it arrives in the output area.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000001F00"]
+      tasks: [
+        {id: "7AF8000000002001", type: "auram:storagous_milestone", milestone: "disk/item", icon: "refinedstorage:1k_storage_disk"}
+      ]
+      rewards: [
+        {id: "7AF8000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 19}
+        {id: "7AF8000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+      ]
+    }
+    {
+      id: "7AF8000000002100"
+      title: "Migrate Fluid Stock"
+      icon: "refinedstorage:64k_fluid_storage_disk"
+      x: 17.345d
+      y: 8.831d
+      description: [
+        "{\"text\":\"Disk Migration\",\"color\":\"#BCD1F7\",\"bold\":true}"
+        "{\"text\":\"• Set the preview and filter to the correct fluid.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Migrate a small known volume with your Disk Manipulator.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the volume in the receiving network. Disk Service shortens the interval on completed native transfers.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002000"]
+      tasks: [
+        {id: "7AF8000000002101", type: "auram:storagous_milestone", milestone: "disk/fluid", icon: "refinedstorage:64k_fluid_storage_disk"}
+      ]
+      rewards: [
+        {id: "7AF8000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 21}
+        {id: "7AF8000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000002200"
+      title: "Connect World-Facing Tools"
+      icon: "refinedstorage:constructor"
+      x: 4.756d
+      y: 5.129d
+      description: [
+        "{\"text\":\"Physical Network Tools\",\"color\":\"#A9DFA4\",\"bold\":true}"
+        "{\"text\":\"• Face a Constructor and Destructor toward a controlled block position.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Configure their filter to a replaceable test block.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use redstone control to stop the tools before changing the configuration. Check which way each device faces.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF8000000002201", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:constructor", icon: "refinedstorage:constructor"}
+        {id: "7AF8000000002202", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:destructor", icon: "refinedstorage:destructor"}
+      ]
+      rewards: [
+        {id: "7AF8000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 14}
+        {id: "7AF8000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 2}
+        {id: "7AF8000000002212", auto: "disabled", type: "random", table_id: 8860832266851512321L}
+      ]
+    }
+    {
+      id: "7AF8000000002300"
+      title: "Fit Special Harvest Upgrades"
+      icon: "refinedstorage:silk_touch_upgrade"
+      x: 9.557d
+      y: 8.383d
+      description: [
+        "{\"text\":\"Physical Network Tools\",\"color\":\"#A9DFA4\",\"bold\":true}"
+        "{\"text\":\"• Review the native Fortune and Silk Touch upgrade recipes before choosing a test block and filter.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"These upgrades depend on enchantment books. Compare the different outcomes in a controlled collection cell.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002200"]
+      tasks: [
+        {id: "7AF8000000002301", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:silk_touch_upgrade", icon: "refinedstorage:silk_touch_upgrade"}
+        {id: "7AF8000000002302", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:fortune_1_upgrade", icon: "refinedstorage:fortune_1_upgrade"}
+        {id: "7AF8000000002303", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:fortune_2_upgrade", icon: "refinedstorage:fortune_2_upgrade"}
+        {id: "7AF8000000002304", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:fortune_3_upgrade", icon: "refinedstorage:fortune_3_upgrade"}
+      ]
+      rewards: [
+        {id: "7AF8000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 16}
+        {id: "7AF8000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+      ]
+    }
+    {
+      id: "7AF8000000002400"
+      title: "Branch Across a Wired Link"
+      icon: "refinedstorage:network_card"
+      x: 7.193d
+      y: 9.68d
+      description: [
+        "{\"text\":\"Physical Network Tools\",\"color\":\"#A9DFA4\",\"bold\":true}"
+        "{\"text\":\"• Bind a Network Card to a Receiver and place that card in the linked Transmitter.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check that the remote devices appear on the same network.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This bridge connects devices. The Wireless Transmitter has a separate purpose for handheld tools.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002200"]
+      tasks: [
+        {id: "7AF8000000002401", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:network_receiver", icon: "refinedstorage:network_receiver"}
+        {id: "7AF8000000002402", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:network_transmitter", icon: "refinedstorage:network_transmitter"}
+        {id: "7AF8000000002403", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:network_card", icon: "refinedstorage:network_card"}
+      ]
+      rewards: [
+        {id: "7AF8000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 16}
+        {id: "7AF8000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+      ]
+    }
+    {
+      id: "7AF8000000002500"
+      title: "Set Up the Pattern Grid"
+      icon: "refinedstorage:pattern_grid"
+      x: 0.286d
+      y: 6.296d
+      description: [
+        "{\"text\":\"Patterns and Processing\",\"color\":\"#E2B9F3\",\"bold\":true}"
+        "{\"text\":\"• Make the Pattern Grid, blanks and your first Crafter.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the matrix to encode a straightforward crafting recipe.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the correct crafting or processing pattern mode. The recipe preview helps check what will actually be encoded.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF8000000002501", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:pattern_grid", icon: "refinedstorage:pattern_grid"}
+        {id: "7AF8000000002502", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:pattern", icon: "refinedstorage:pattern"}
+        {id: "7AF8000000002503", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:crafter", icon: "refinedstorage:crafter"}
+      ]
+      rewards: [
+        {id: "7AF8000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 14}
+        {id: "7AF8000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 2}
+        {id: "7AF8000000002512", auto: "disabled", type: "item", item: "refinedstorage:pattern", count: 3}
+        {id: "7AF8000000002513", auto: "disabled", type: "random", table_id: 8860832266851512321L}
+      ]
+    }
+    {
+      id: "7AF8000000002600"
+      title: "Finish a Real Autocraft"
+      icon: "refinedstorage:crafter"
+      x: 2.268d
+      y: 11.013d
+      description: [
+        "{\"text\":\"Patterns and Processing\",\"color\":\"#E2B9F3\",\"bold\":true}"
+        "{\"text\":\"• Install a known Crafting Pattern in the Crafter you placed.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Request a small batch from a working Grid and collect the actual output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the recipe and required inventory if the Crafting Monitor reports a shortage. A preview alone earns no work receipt.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002500"]
+      tasks: [
+        {id: "7AF8000000002601", type: "auram:storagous_milestone", milestone: "craft/execute", icon: "refinedstorage:crafter"}
+      ]
+      rewards: [
+        {id: "7AF8000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 19}
+        {id: "7AF8000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+        {id: "7AF8000000002612", auto: "disabled", type: "random", table_id: 8860832266851512322L}
+      ]
+    }
+    {
+      id: "7AF8000000002700"
+      title: "Hand Off a Processing Job"
+      icon: "refinedstorage:crafting_monitor"
+      x: 5.733d
+      y: 15.38d
+      description: [
+        "{\"text\":\"Patterns and Processing\",\"color\":\"#E2B9F3\",\"bold\":true}"
+        "{\"text\":\"• Encode the ingredients and expected output for a furnace or other machine.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Aim your Crafter at a compatible input and send a request.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Return the expected output to the Refined Storage network so the request can finish.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002600"]
+      tasks: [
+        {id: "7AF8000000002701", type: "auram:storagous_milestone", milestone: "craft/dispatch", icon: "refinedstorage:crafting_monitor"}
+        {id: "7AF8000000002702", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:crafting_monitor", icon: "refinedstorage:crafting_monitor"}
+      ]
+      rewards: [
+        {id: "7AF8000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 21}
+        {id: "7AF8000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000002800"
+      title: "Inspect Available Work"
+      icon: "refinedstorage:crafting_monitor"
+      x: -3.014d
+      y: 10.906d
+      description: [
+        "{\"text\":\"Patterns and Processing\",\"color\":\"#E2B9F3\",\"bold\":true}"
+        "{\"text\":\"• Use the Crafting Monitor for current operations, then inspect your linked patterns through the Crafter Manager.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Review job quantities and missing ingredients before committing a large request.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002500"]
+      tasks: [
+        {id: "7AF8000000002801", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:crafting_monitor", icon: "refinedstorage:crafting_monitor"}
+        {id: "7AF8000000002802", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:crafter_manager", icon: "refinedstorage:crafter_manager"}
+      ]
+      rewards: [
+        {id: "7AF8000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 16}
+        {id: "7AF8000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+      ]
+    }
+    {
+      id: "7AF8000000002900"
+      title: "Choose a Pattern’s Matching Rules"
+      icon: "refinedstorage:pattern"
+      x: 0.726d
+      y: 15.99d
+      description: [
+        "{\"text\":\"Patterns and Processing\",\"color\":\"#E2B9F3\",\"bold\":true}"
+        "{\"text\":\"• Encode a recipe with the native exact or tag options and compare its preview with the ingredients on hand.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep at least one known working pattern while testing interchangeable resources.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002600"]
+      tasks: [
+        {id: "7AF8000000002901", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:pattern", icon: "refinedstorage:pattern"}
+        {id: "7AF8000000002902", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:crafting_upgrade", icon: "refinedstorage:crafting_upgrade"}
+      ]
+      rewards: [
+        {id: "7AF8000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000002A00"
+      title: "Commission the Automation Workshop"
+      icon: "refinedstorage:crafter_manager"
+      x: 7.471d
+      y: 20.042d
+      description: [
+        "{\"text\":\"Patterns and Processing\",\"color\":\"#E2B9F3\",\"bold\":true}"
+        "{\"text\":\"• Complete a native craft, dispatch a real processing job, and move stock in both directions through your connected buses.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Workshop awards one personal Power. Keep the supplier inputs and output return line easy to trace.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002700"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AF8000000002A01", type: "auram:storagous_milestone", milestone: "craft/execute", icon: "refinedstorage:crafter_manager"}
+        {id: "7AF8000000002A02", type: "auram:storagous_milestone", milestone: "craft/dispatch", icon: "refinedstorage:crafter_manager"}
+        {id: "7AF8000000002A03", type: "auram:storagous_milestone", milestone: "bus/import/item", icon: "refinedstorage:crafter_manager"}
+        {id: "7AF8000000002A04", type: "auram:storagous_milestone", milestone: "bus/export/item", icon: "refinedstorage:crafter_manager"}
+      ]
+      rewards: [
+        {id: "7AF8000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 44}
+        {id: "7AF8000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 8}
+        {id: "7AF8000000002A12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AF8000000002A13", auto: "disabled", type: "random", table_id: 8860832266851512323L}
+      ]
+    }
+    {
+      id: "7AF8000000002B00"
+      title: "Install a Wireless Transmitter"
+      icon: "refinedstorage:wireless_transmitter"
+      x: -6.134d
+      y: 4.175d
+      description: [
+        "{\"text\":\"Wireless and Security\",\"color\":\"#99B3F8\",\"bold\":true}"
+        "{\"text\":\"• Connect a Wireless Transmitter and bind a charged Wireless Grid to the Controller.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test the device near its antenna.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The stock antenna begins at 16 blocks. Both battery and native access permissions matter.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF8000000002B01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:wireless_transmitter", icon: "refinedstorage:wireless_transmitter"}
+        {id: "7AF8000000002B02", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:wireless_grid", icon: "refinedstorage:wireless_grid"}
+      ]
+      rewards: [
+        {id: "7AF8000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 14}
+        {id: "7AF8000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 2}
+      ]
+    }
+    {
+      id: "7AF8000000002C00"
+      title: "Open a Working Wireless Session"
+      icon: "refinedstorage:wireless_grid"
+      x: -9.581d
+      y: 8.367d
+      description: [
+        "{\"text\":\"Wireless and Security\",\"color\":\"#99B3F8\",\"bold\":true}"
+        "{\"text\":\"• Open the linked Grid from within range.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Move a stack and compare the battery charge with its original value.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Signal Tuning improves range after a real open. Wireless Efficiency improves paid actions after a real charge.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002B00"]
+      tasks: [
+        {id: "7AF8000000002C01", type: "auram:storagous_milestone", milestone: "wireless/open", icon: "refinedstorage:wireless_grid"}
+        {id: "7AF8000000002C02", type: "auram:storagous_milestone", milestone: "wireless/paid", icon: "refinedstorage:wireless_grid"}
+      ]
+      rewards: [
+        {id: "7AF8000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 19}
+        {id: "7AF8000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+        {id: "7AF8000000002C12", auto: "disabled", type: "random", table_id: 8860832266851512322L}
+      ]
+    }
+    {
+      id: "7AF8000000002D00"
+      title: "Extend the Antenna"
+      icon: "refinedstorage:range_upgrade"
+      x: -9.483d
+      y: 14.24d
+      description: [
+        "{\"text\":\"Wireless and Security\",\"color\":\"#99B3F8\",\"bold\":true}"
+        "{\"text\":\"• Add a Range Upgrade to the transmitter and check where the linked tool still opens.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"In this version each native Range Upgrade adds eight blocks. Keep the tool in the antenna’s dimension.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002C00"]
+      tasks: [
+        {id: "7AF8000000002D01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:range_upgrade", icon: "refinedstorage:range_upgrade"}
+      ]
+      rewards: [
+        {id: "7AF8000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000002E00"
+      title: "Carry a Wireless Fluid Grid"
+      icon: "refinedstorage:wireless_fluid_grid"
+      x: -13.748d
+      y: 12.006d
+      description: [
+        "{\"text\":\"Wireless and Security\",\"color\":\"#99B3F8\",\"bold\":true}"
+        "{\"text\":\"• Bind and charge the Wireless Fluid Grid.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a filled container to test the same connected fluid stock from the handheld display.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the access rights for fluid work separate when inspecting security and cached stock.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002C00"]
+      tasks: [
+        {id: "7AF8000000002E01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:wireless_fluid_grid", icon: "refinedstorage:wireless_fluid_grid"}
+      ]
+      rewards: [
+        {id: "7AF8000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000002F00"
+      title: "Monitor Jobs Wirelessly"
+      icon: "refinedstorage:wireless_crafting_monitor"
+      x: -17.167d
+      y: 9.034d
+      description: [
+        "{\"text\":\"Wireless and Security\",\"color\":\"#99B3F8\",\"bold\":true}"
+        "{\"text\":\"• Make and bind a Wireless Crafting Monitor.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open it while a small request is running.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native monitor checks both modify and autocrafting permission. Cancel only the demonstration request when testing.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002C00"]
+      tasks: [
+        {id: "7AF8000000002F01", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:wireless_crafting_monitor", icon: "refinedstorage:wireless_crafting_monitor"}
+      ]
+      rewards: [
+        {id: "7AF8000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000003000"
+      title: "Set Network Permissions"
+      icon: "refinedstorage:security_manager"
+      x: -13.61d
+      y: 3.836d
+      description: [
+        "{\"text\":\"Wireless and Security\",\"color\":\"#99B3F8\",\"bold\":true}"
+        "{\"text\":\"• Bind a Security Card and inspect its settings in a powered Security Manager.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test the permissions with a trusted second player.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Try a small isolated network. The native permissions define whether the other user can insert, extract, modify or request crafting.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002B00"]
+      tasks: [
+        {id: "7AF8000000003001", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:security_manager", icon: "refinedstorage:security_manager"}
+        {id: "7AF8000000003002", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:security_card", icon: "refinedstorage:security_card"}
+      ]
+      rewards: [
+        {id: "7AF8000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 16}
+        {id: "7AF8000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+      ]
+    }
+    {
+      id: "7AF8000000003100"
+      title: "Commission the Network Desk"
+      icon: "refinedstorage:wireless_grid"
+      x: -12.358d
+      y: 18.557d
+      description: [
+        "{\"text\":\"Wireless and Security\",\"color\":\"#99B3F8\",\"bold\":true}"
+        "{\"text\":\"• Run a working Grid, move real items and fluid, migrate item stock, and open the linked handheld tool.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Network Desk awards one personal Power. Keep the drive and permissions labeled where teammates can verify them.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF8000000002D00"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AF8000000003101", type: "auram:storagous_milestone", milestone: "network/view", icon: "refinedstorage:wireless_grid"}
+        {id: "7AF8000000003102", type: "auram:storagous_milestone", milestone: "grid/item/in", icon: "refinedstorage:wireless_grid"}
+        {id: "7AF8000000003103", type: "auram:storagous_milestone", milestone: "grid/item/out", icon: "refinedstorage:wireless_grid"}
+        {id: "7AF8000000003104", type: "auram:storagous_milestone", milestone: "grid/fluid/in", icon: "refinedstorage:wireless_grid"}
+        {id: "7AF8000000003105", type: "auram:storagous_milestone", milestone: "disk/item", icon: "refinedstorage:wireless_grid"}
+        {id: "7AF8000000003106", type: "auram:storagous_milestone", milestone: "wireless/open", icon: "refinedstorage:wireless_grid"}
+      ]
+      rewards: [
+        {id: "7AF8000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 44}
+        {id: "7AF8000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 8}
+        {id: "7AF8000000003112", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AF8000000003113", auto: "disabled", type: "random", table_id: 8860832266851512323L}
+      ]
+    }
+    {
+      id: "7AF8000000003200"
+      title: "Survey the Installed Expansions"
+      icon: "refinedstorage:advanced_processor"
+      x: -8.1d
+      y: -0.931d
+      description: [
+        "{\"text\":\"Installed Expansions\",\"color\":\"#DDD2EA\",\"bold\":true}"
+        "{\"text\":\"• Inspect the installed controller, wireless and ExtraStorage recipe tabs.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Confirm which upgraded paths are available on your instance.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The base network and Automation Workshop can be completed without the add-on devices.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AF8000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF8000000003201", type: "auram:storagous_milestone", milestone: "gear/refinedstorage:advanced_processor", icon: "refinedstorage:advanced_processor"}
+      ]
+      rewards: [
+        {id: "7AF8000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 14}
+        {id: "7AF8000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 2}
+      ]
+    }
+    {
+      id: "7AF8000000003300"
+      title: "Fit the Wireless Crafting Grid"
+      icon: "refinedstorageaddons:wireless_crafting_grid"
+      x: -14.357d
+      y: 1.533d
+      description: [
+        "{\"text\":\"Installed Expansions\",\"color\":\"#DDD2EA\",\"bold\":true}"
+        "{\"text\":\"• Make the Refined Storage Addons grid and bind it to the same powered Controller.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare its crafting matrix with the base Wireless Grid.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The upgraded handheld tool still follows the native link, check, and charge rules.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      invisible: 1b
+      invisible_until_tasks: 1
+      dependencies: ["7AF8000000003200"]
+      tasks: [
+        {id: "7AF8000000003301", type: "auram:storagous_milestone", milestone: "addon/refinedstorageaddons", icon: "refinedstorageaddons:wireless_crafting_grid"}
+        {id: "7AF8000000003302", type: "auram:storagous_milestone", milestone: "gear/refinedstorageaddons:wireless_crafting_grid", icon: "refinedstorageaddons:wireless_crafting_grid"}
+      ]
+      rewards: [
+        {id: "7AF8000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 19}
+        {id: "7AF8000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+      ]
+    }
+    {
+      id: "7AF8000000003400"
+      title: "Make the Neural Processor"
+      icon: "extrastorage:neural_processor"
+      x: -14.146d
+      y: -2.432d
+      description: [
+        "{\"text\":\"Installed Expansions\",\"color\":\"#DDD2EA\",\"bold\":true}"
+        "{\"text\":\"• Prepare the raw Neural Processor and process it in the furnace.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check which expanded storage tiers will use it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Save one for the native ExtraStorage device route. It is separate from the base Advanced Processor.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      invisible: 1b
+      invisible_until_tasks: 1
+      dependencies: ["7AF8000000003200"]
+      tasks: [
+        {id: "7AF8000000003401", type: "auram:storagous_milestone", milestone: "addon/extrastorage", icon: "extrastorage:neural_processor"}
+        {id: "7AF8000000003402", type: "auram:storagous_milestone", milestone: "gear/extrastorage:raw_neural_processor", icon: "extrastorage:raw_neural_processor"}
+        {id: "7AF8000000003403", type: "auram:storagous_milestone", milestone: "gear/extrastorage:neural_processor", icon: "extrastorage:neural_processor"}
+      ]
+      rewards: [
+        {id: "7AF8000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 19}
+        {id: "7AF8000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 3}
+      ]
+    }
+    {
+      id: "7AF8000000003500"
+      title: "Set Up Advanced Transfer Buses"
+      icon: "extrastorage:advanced_importer"
+      x: -20.8d
+      y: -0.084d
+      description: [
+        "{\"text\":\"Installed Expansions\",\"color\":\"#DDD2EA\",\"bold\":true}"
+        "{\"text\":\"• Build the two advanced buses.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Arrange their filter rows for a larger controlled transfer job.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Their native filters and timing belong to the add-on device. Check its specific configuration before replacing a base bus.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AF8000000003400"]
+      tasks: [
+        {id: "7AF8000000003501", type: "auram:storagous_milestone", milestone: "gear/extrastorage:advanced_importer", icon: "extrastorage:advanced_importer"}
+        {id: "7AF8000000003502", type: "auram:storagous_milestone", milestone: "gear/extrastorage:advanced_exporter", icon: "extrastorage:advanced_exporter"}
+      ]
+      rewards: [
+        {id: "7AF8000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000003600"
+      title: "Upgrade the Crafter Stack"
+      icon: "extrastorage:iron_crafter"
+      x: -20.572d
+      y: -2.365d
+      description: [
+        "{\"text\":\"Installed Expansions\",\"color\":\"#DDD2EA\",\"bold\":true}"
+        "{\"text\":\"• Work through the installed Iron, Gold, Diamond and Netherite Crafters.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare their available pattern positions.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The add-on determines their schedule and pattern capacity. Load a known recipe when comparing the different tiers.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AF8000000003400"]
+      tasks: [
+        {id: "7AF8000000003601", type: "auram:storagous_milestone", milestone: "gear/extrastorage:iron_crafter", icon: "extrastorage:iron_crafter"}
+        {id: "7AF8000000003602", type: "auram:storagous_milestone", milestone: "gear/extrastorage:gold_crafter", icon: "extrastorage:gold_crafter"}
+        {id: "7AF8000000003603", type: "auram:storagous_milestone", milestone: "gear/extrastorage:diamond_crafter", icon: "extrastorage:diamond_crafter"}
+        {id: "7AF8000000003604", type: "auram:storagous_milestone", milestone: "gear/extrastorage:netherite_crafter", icon: "extrastorage:netherite_crafter"}
+      ]
+      rewards: [
+        {id: "7AF8000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000003700"
+      title: "Expand the Item Bank"
+      icon: "extrastorage:disk_256k"
+      x: -19.923d
+      y: -4.598d
+      description: [
+        "{\"text\":\"Installed Expansions\",\"color\":\"#DDD2EA\",\"bold\":true}"
+        "{\"text\":\"• Make the first expanded item part and either style of storage.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try one of each when you have the material.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"ExtraStorage offers 256k, 1024k, 4096k and 16384k item tiers. Choose the part size for your store’s actual growth.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AF8000000003400"]
+      tasks: [
+        {id: "7AF8000000003701", type: "auram:storagous_milestone", milestone: "gear/extrastorage:storagepart_256k", icon: "extrastorage:storagepart_256k"}
+        {id: "7AF8000000003702", type: "auram:storagous_milestone", milestone: "gear/extrastorage:disk_256k", icon: "extrastorage:disk_256k"}
+        {id: "7AF8000000003703", type: "auram:storagous_milestone", milestone: "gear/extrastorage:block_256k", icon: "extrastorage:block_256k"}
+      ]
+      rewards: [
+        {id: "7AF8000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+    {
+      id: "7AF8000000003800"
+      title: "Expand the Fluid Bank"
+      icon: "extrastorage:disk_65536k_fluid"
+      x: -18.867d
+      y: -6.737d
+      description: [
+        "{\"text\":\"Installed Expansions\",\"color\":\"#DDD2EA\",\"bold\":true}"
+        "{\"text\":\"• Build the first ExtraStorage fluid part and inspect the disk and block variants.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test a small fluid transfer before filling the new capacity.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The fluid tiers in the installed add-on use millibuckets. Read the exact numeric size on each part before committing resources.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AF8000000003400"]
+      tasks: [
+        {id: "7AF8000000003801", type: "auram:storagous_milestone", milestone: "gear/extrastorage:storagepart_65536k_fluid", icon: "extrastorage:storagepart_65536k_fluid"}
+        {id: "7AF8000000003802", type: "auram:storagous_milestone", milestone: "gear/extrastorage:disk_65536k_fluid", icon: "extrastorage:disk_65536k_fluid"}
+        {id: "7AF8000000003803", type: "auram:storagous_milestone", milestone: "gear/extrastorage:block_65536k_fluid", icon: "extrastorage:block_65536k_fluid"}
+      ]
+      rewards: [
+        {id: "7AF8000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:storagous", amount: 18}
+        {id: "7AF8000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:storagous", amount: 4}
+      ]
+    }
+  ]
+}
