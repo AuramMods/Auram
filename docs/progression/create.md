@@ -211,3 +211,118 @@ last advancement. Recurring XP and owned adaptations need a separate
 durable placement record when the source has no appropriate native
 owner. Train instances carry their native owner UUID.
 [Native advancement definitions](https://github.com/Creators-of-Create/Create/blob/1a1a9a2819b4f89f78caec41b55ed8cb222fa24b/src/main/java/com/simibubi/create/foundation/advancement/AllAdvancements.java)
+
+## Creationist design
+
+Creationist is `auram:creationist`, with the Create Wrench as its
+icon and warm brass `#DEAC63`. The welcome teaches Ponder on an actual
+piece of equipment. Personal discovery comes from crafting or holding a
+selected starter tool or operating an early native machine. Existing
+players qualify through a recorded starter craft, relevant native
+advancement, or the same discovery items and actions. The special
+introductory advancement, generic Zinc, and random world materials
+leave the chapter hidden.
+
+The chapter will use IDs in the reserved `7AB4` range and the following
+regions. The root is a short central workshop. Each main region has
+separate late objectives and keeps the next available work legible.
+
+```text
+First working drive, Wrench, and dependable starter stock
+├── Brass and factory production
+│   ├── Press, Millstone, Saw, fan and Crushing Wheels
+│   ├── Hot Basin, Brass, Precision Mechanism and Crafter grid
+│   └── Track assembly
+├── Rotation and instruments
+│   ├── Small and large wheels, gearing and stress measurement
+│   ├── Clutch, Gearshift and Sequenced Gearshift
+│   └── Windmill or Steam Engine
+├── Fluids and equipment
+│   ├── Pipes, pump, tank, drains, spout and Hose Pulley
+│   └── Backtank, Diving Gear and Extendo Grip
+├── Contraptions and construction
+│   ├── Glue, bearing, piston, Gantry, Pulley and Elevator
+│   ├── Cart, harvester, saw, drill, roller and portable exchange
+│   └── Schematic Table and a material-paid Schematicannon build
+├── Sorting and visual controls
+│   ├── Belt, funnels, smart chutes, tunnels, arms and vaults
+│   └── Links, display boards, thresholds and requests
+└── Advanced dispatch
+    ├── Assembled railway, signals, schedule, freight and portal
+    └── Packagers, Stock Links, ports, Stock Ticker and Factory Gauges
+```
+
+Rail and logistics can each pay a distinct late Adapt Power reward.
+Scheduled train service earns one when an actual owner reports a
+scheduled arrival. A packaged production loop earns one after output
+has been produced, addressed to a real destination and received, and
+the owner has completed an actual Factory Gauge ingredient dispatch.
+Both require the player's relevant factory work. The Epic table
+belongs to the finished dispatch route. Availability may depend on
+a different branch's physical result, but an appropriate personal
+receipt or material objective keeps later nodes in their own route.
+
+### Gameplay XP and owner attribution
+
+Use selected durable native advancements as evidence of their
+specific operations, accepting ones earned before the patch. Add
+work receipts for actual owned output where the native signal is
+only a preview, inventory grant, request submission or temporary
+owner. Credit successful personal starter crafts and uses first.
+Processing XP then comes from committed rotary, fluid, item, mobile,
+rail, logistics and construction results. Most work buckets pay
+2–3 repeat XP per accepted result, with 30–42 XP per five minutes
+for each player's activity. First milestones pay 12–28 XP depending
+on the route. The exact table will follow the implemented hooks.
+
+Existing Create machines that lack a persistent operator can be
+commissioned by sneak-using with a Wrench in the offhand and an empty
+main hand. Only eligible, unowned machines where normal block
+interaction is allowed accept the action. Native persistent train
+ownership takes precedence for trains. A block preview, recipe
+simulation, unproductive timer, failed package, spectator or fake
+player does not pay XP. An offline operator's stock machine keeps
+working at native rates. The Journal awards separate manually
+claimed Knowledge and XP for the recorded work.
+
+### Ranked adaptations
+
+All seven rank lines have three levels. Each level uses the normal
+Adapt purchase path, with initial cost 1 and base rank cost 2. The
+native proofs remain personal and can be earned before opening the
+Journal.
+
+| Adaptation | Personal prerequisite | Rank I / II / III |
+| --- | --- | --- |
+| Millstone Clock | Produce an actual Millstone output | 8 / 16 / 24% less recipe timer on owned Millstones. Speed, input consumption, and output space remain native. |
+| Mixer Dwell | Complete a paid Basin mix | 10 / 20 / 30% less recipe dwell on owned Mixers after the head lowers. Rotation, heat and output checks stand. |
+| Spout Metering | Fill a valid item with a supplied Spout | Return 5 / 10 / 15% of the liquid actually charged for a filled item. The full amount must be present to start and at least 1 mB is spent. |
+| Dispatch Clock | Make a paid, nonempty package | A standalone owned Packager can make its next redstone-triggered packet 4 / 8 / 12 ticks sooner after packing stock. |
+| Air Metering | Spend air during real diving or gear use | 10 / 20 / 30% less backtank air per native charge. Air remains required, and the native reserve/depletion warnings use the reduced bill. |
+| Rail Stoker | Complete an owned railway fuel transaction | 8 / 16 / 24% more powered ticks from actually consumed train fuel. Speed, station limits and returned fuel containers remain native. |
+| Printer Cadence | Launch a material-paid Schematicannon build | Reduce delay between owned, paid shots by 10 / 20 / 30%, with a one-tick delay floor. Native target and material checks remain active. |
+
+### Reward tiers
+
+The Common roll follows proven Press work. It supports the first
+workshop with Andesite Alloy, Shafts, belts or Iron Sheets. The Rare
+roll follows productive brass and Precision Mechanism work. It gives
+stock for expansion, with no late infrastructure needed to make the
+prize useful. The Epic roll follows the actual packaging production
+loop and paid advanced machining. It supports an existing factory or
+further routes.
+
+| Table | Item and count | Weight | Earliest legitimate use |
+| --- | --- | ---: | --- |
+| Common | Andesite Alloy ×8 | 4 | First hand or basin alloy |
+| Common | Shaft ×16 | 4 | First rotary drive |
+| Common | Belt Connector ×3 | 3 | First workshop materials and basic item transport |
+| Common | Iron Sheet ×5 | 4 | Paid Press run |
+| Rare | Brass Sheet ×6 | 5 | Active hot Basin and Press |
+| Rare | Polished Rose Quartz ×3 | 4 | Quartz preparation and brass-era factory components |
+| Rare | Brass Funnel ×2 | 3 | Paid brass-era processing and filterable freight |
+| Rare | Sturdy Sheet ×2 | 2 | Build-tested sheet line using native obsidian powder, Lava and Press |
+| Epic | Precision Mechanism ×4 | 5 | Proven precision loop and actual factory dispatch |
+| Epic | Brass Casing ×16 | 4 | Native brass production and casing work |
+| Epic | Mechanical Crafter ×4 | 3 | First actual network-fueled production cycle |
+| Epic | Packager ×2 | 3 | First physical package delivery and stock loop |
