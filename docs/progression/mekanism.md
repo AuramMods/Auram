@@ -203,3 +203,26 @@ orders appear.
 - [Fully revealed layout review](mekanism/overview.jpg)
 - [Steel and ore processing route](mekanism/ore-line.jpg)
 - [Enrichment work order and Mekanist reward icons](mekanism/detail.jpg)
+
+## Forge verification
+
+A dedicated Forge fixture tested initial discovery from either hand,
+crafting and a returning inventory. It exercised native energy and
+reagent costs, full outputs, unowned machines, all 15 adaptation ranks,
+and the five personal commissioning receipts. The first Miner run used
+its full native scan. The rank checks supplied individual scan results
+to the native extraction routine. The fixture supplied power, machines
+and Antimatter gas to verify paid work, including the full 1,000 mB
+Crystallizer batch. Reactor and SPS stages were reviewed against the
+installed recipes and JEI multiblock diagrams.
+
+The FTB run checked distinct starter and late reward pools, voluntary
+claims, the one-time Power reward, and separate enrollment for a late
+teammate. The background client loaded all 18 new notices. Forge logged
+a NightConfig exception on integrated-server shutdown after reporting
+that the test world was saved.
+
+AuramCore 1.0.137 passed 127 unit tests. A restart with the release jar
+preserved the claimed Power, the Adapt rank and a separate player's
+explicit unassignment. The combined Forge run loaded all five new
+chapters, 259 quests and 15 reward pools.
