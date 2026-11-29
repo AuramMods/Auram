@@ -7,13 +7,43 @@ description: Build or revise an Auram field-guide quest chapter for a named cont
 
 Use in the Auram pack. In goal mode, carry the named chapter through research, implementation, playtesting, commits, and delivery. A user can supply a gameplay name such as “Thaumcraft” even when the installed mod is called Thaumaturge. If the request names no target and the conversation supplies none, ask which mod to cover.
 
-## Trace the mod as it plays in Auram
+## Research the installed mod before planning the chapter
 
-Read the [pack quest guide](../../../docs/QUEST_AUTHORING.md) and start or update [the progression record](../../../docs/progression/TEMPLATE.md) at `docs/progression/<modid>.md`. Record the installed version and which Auram configs, scripts, recipes, or disabled features change its progression.
+Read the [pack quest guide](../../../docs/QUEST_AUTHORING.md) and start the
+[progression record](../../../docs/progression/TEMPLATE.md). Complete the
+research pass before drafting the quest graph, quests, or reward tables.
 
-Look in the local `AuramMods` organization checkout, usually `~/development/workspace/AuramMods`. Match the source to the installed Forge port and release. For example, there are both historical and ported Astral Sorcery sources. Use the mod's actual guidebook, research entries, advancements, recipes and code to trace the path from first contact through endgame. Use the installed JAR for third-party mods or where a checkout differs. Cite the guide entry, source file at a revision, or first-party documentation beside the mechanics it supports.
+1. Identify the exact JAR, loader, and game version in Auram. Check the pack's
+   recipes, tags, scripts, and server settings where they affect progression.
+   Match the source to that release or revision. Look in the local
+   `~/development/workspace/AuramMods` checkouts, then upstream sources or the
+   installed JAR. A related mod, previous port, or newer guide can describe a
+   different game.
+2. Read the actual in-game guide, including localized page text, screenshots,
+   recipes, and multiblock diagrams. Trace first contact, a full starter
+   workflow, each major branch, and the endgame. Open relevant part, item,
+   research, and encounter pages for the examples the chapter will teach.
+   A guide index identifies what to read. The pages explain what a player does.
+3. Cross-check each planned milestone against installed recipes, tags,
+   advancements, loot, world generation where relevant, and the matching
+   implementation. Trace the native success path and what it persists.
+   Record real costs, prerequisites, output, ownership, and one observable
+   sign of success. Distinguish a suggested level or recommended tactic from a
+   requirement. If a guide and installed behavior disagree, document which
+   version or config causes the difference and test the relevant action.
+4. Write down the evidence before choosing the quest sequence. Map every
+   major playable system to a cluster, give each branch meaningful examples,
+   and record optional, disabled, or unobtainable routes. Turn this into a
+   directed progression map with actual prerequisites and independent routes.
+   Use the map to decide when a reward is safe and which native actions
+   deserve XP or Adapt unlocks. Cite the guide entry, installed data key or
+   source revision beside the conclusions.
 
-Draw a directed graph with meaningful milestones as nodes. Show true prerequisites, alternative routes, optional projects, parallel systems and genuine endpoints. Describe what changes for the player at each junction. Map every playable major system to a quest or cluster and account for any pack-disabled content. Use this graph when designing the Journal layout and deciding when rewards are safe.
+For example, Ars Magica: Legacy’s Compendium recommends Projectile + Dig.
+The installed skill tree also requires Touch, and the recipe requires three
+undamaged iron tools. That evidence gives the chapter a cheaper alternative
+and makes both tutorials usable. The [Ars Magica progression record](../../../docs/progression/arsmagicalegacy.md#research-before-authoring)
+shows how to turn a guide and source discrepancy into a concrete instruction.
 
 ## Register the skill and make the chapter playable
 

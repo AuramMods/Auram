@@ -19,7 +19,7 @@ gameplay. Start each chapter's research in [the progression template](progressio
 | [Blood Magic](progression/bloodmagic.md) | Blood Magic | Demonic (`auram:demonic`) |
 | [Embers Rekindled](progression/embers.md) | Embers Rekindled | Pyrosmith (`auram:pyrosmith`) |
 | [Malum](progression/malum.md) | Malum | Malyk (`auram:malyk`) |
-| Ars Magica Legacy | Ars Magica | Decide with the chapter |
+| [Ars Magica: Legacy](progression/arsmagicalegacy.md) | Ars Magica | Archmage (`auram:archmage`) |
 
 Reserve these IDs for the content mods. Extend AuramCore's existing `auram`
 Adapt addon when registering the lines. Ship ranked adaptations with each
@@ -111,10 +111,9 @@ any conditions in the progression guide.
 
 ## Soft prerequisites between chapters
 
-If a cross-chapter gate is selected, put Adapt level checks on the **entry quest**. Apply them
-sparingly where a little experience with another system will help. For example,
-Ars Magica Legacy could reveal its guide after its own entry action and both
-Elven 5 and Thaumaturge 5. Keep the mod's actual crafting and gameplay available.
+If a cross-chapter gate is selected, put Adapt level checks on the **entry quest**.
+Apply them sparingly where experience with another system will help. Make sure
+the player can still craft and play the mod before the Journal entry opens.
 Avoid Adapt level requirements inside a chapter or on quests that supply the
 XP needed to reach that same requirement.
 
