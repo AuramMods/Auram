@@ -48,3 +48,31 @@ These are extensions of the ME network in this pack. GuideME is the native reade
 | AE2 Crafting Tree | Forge 1.1.1. Use its optional tree view while inspecting a real crafting plan and its missing inputs. No standalone materials or reward table are needed for this UI. [Release listing](https://www.curseforge.com/minecraft/mc-mods/ae2-crafting-tree/files/all). |
 
 The natural base routes go from meteorite and Charger work into Flux, processors and a starter powered network. Useful forks are renewable Certus, cells and partitions, buses and routing, autocrafting, wireless, and tools. Spatial IO and quantum expansion use higher energy and materials, and the other content mods add independent specialized ways to use a working network.
+
+## Networking design
+
+Register `auram:networking` as **Networking**, use the AE2 Guide icon and `0x90ADEB`. Reveal the chapter when a player holds the exact Guide, personally crafts starter hardware, or completes a real job on a network. Reconcile old characters from stable native craft or transfer statistics. A loose crystal, unpowered terminal or simulated action leaves the chapter hidden. A person in an FTB team must qualify on their own for Networking rewards and perks.
+
+| Map region | Opening and endpoint |
+| --- | --- |
+| Prospecting and materials | Charged guide and compass, meteorite and native presses, budding quartz and Fluix, Crank and Growth Accelerator, Silicon and all three processors. |
+| Storage and power | Energy Acceptor or Vibration Chamber, stored power, actual item and fluid exchanges, bare network, terminal variants, partitions, View Cells, portable access and IO Port migration. |
+| Network routing and peripherals | Colored cables, Smart Cable indicators, Controller topology under the pack's infinite channel setting, Quartz Fiber and isolated subnets, actual buses, level control, the Interface and P2P routes. |
+| Autocrafting | Blank Pattern and Encoder, Pattern Provider, Assembler, Crafting CPU, Monitor and Access Terminal, real output and an external processing return. The optional Crafting Tree is a visual aide. |
+| Wireless, quantum and spatial | Bound and charged terminals, Booster effects, Quantum Bridge pair, paid Spatial IO round trip, safe measured volume and Anchor. |
+| Utility and add-ons | Certus tooling and decoration, energy and charged tools, independent extensions for DISKs, higher cells, wireless modules, chemicals, FE, mana, Source, EMC, compressed air and the Schematicannon. |
+
+Use exact in-game tools on the chapter cards, short next steps, visible confirmation cues and separate late milestones. Offer the **Network Service Bench** Power for a built-and-operated storage, transfer and autocrafting setup. Offer a second Power at **Spatial Logistics** for an actual first native spatial transition and advanced network preparation. Neither capstone requires an external mod's technology. Give raw materials and ordinary Fluix components in Common, medium-stage circuitry and utility spares in Rare, and larger construction reserves in Epic. Keep finished high-storage cells, linked quantum pairs and specialized add-on breakers out of early rewards.
+
+| Adaptation | A player's prerequisite | Ranks I, II and III |
+| --- | --- | --- |
+| Charge Control | Convert an item or pay a positive device charge through an owned Charger | Increase the operating charge rate for chargeable tools by 15%, 30% or 50%. Native recipe outputs and charge limit still apply. |
+| Inscriber Efficiency | Finish a recipe on an owned Inscriber | Reduce the simulated and paid AE per active processing step by 10%, 20% or 30%. Preserve duration, press rules, slot capacity and final press animation. |
+| Bus Scheduling | Commit a transfer on an owned ME Import or Export Bus | Add one, two or three operations to the selected stock and Acceleration Card budget. Preserve energy, filters, insertion limits and redstone. |
+| Cell Migration | Move stock through an owned ME IO Port | Increase the native work budget after stock speed cards by 15%, 30% or 50%. Keep native direction, fullness, transfer units and actual destination capacity. |
+| Assembler Tuning | An owned Molecular Assembler produces a real crafting result | Increase its native powered work-rate request by 15%, 30% or 50%. The original paid power calculation and upgrade tax determine progress, including when supply is low. |
+| Signal Reach | Open a native bound wireless terminal successfully | Increase the available receiver radius by 20%, 35% or 50%, including the stock booster range. Keep the linked grid, active point, same-dimension and native power requirements. |
+
+Tuning uses owned, online operators whose perk is active. An old AE2 node still exposes its native owner when it has one. A true terminal user gets their own benefit and receipt. Use committed output for Charger, Inscriber, ME Storage item/fluid transfers and ME bus and IO Port work. Use the native player-linked crafting job completion, actual Assembler production, successful wireless opening, and paid spatial transition. Set a bounded repeat credit per activity. Item possession is appropriate for crafted hardware, optional add-ons and demonstrations for which no durable action is recorded. Pick up non-leading hints for incidental device ownership after the chapter starts.
+
+Verify fresh and historical discovery, a real powered grid, actual processor outputs, directions and capacity, processing and crafting, successful and denied wireless access, real spatial output, every rank and disabled state, all three manual reward tiers, FTB party and persistence. Test the base pack installation with optional parts removed and the installed integration stack where practical. Use the muted background client to inspect the expanded chapter, working zoom, text and icons, terminal UI and native guide.
