@@ -197,3 +197,27 @@ a Forge configuration exception during shutdown, after the capture and save.
 - [Chapter fit to view](arsnouveau/overview.jpg)
 - [Apparatus branch at playing zoom](arsnouveau/apparatus.jpg)
 - [Magebloom task, notes, and rewards](arsnouveau/detail.jpg)
+
+## Dedicated Forge verification
+
+In the isolated 4.12.7 and Adapt 3.0.1 fixture, a plain Notebook, a selected
+Akashic copy in the offhand, an early craft, and existing Imbuement Chamber
+stock could each reveal the chapter. A generic book, Sourceberries and an
+unselected inventory guide kept it hidden. A real spell mined blocks and
+credited XP from actual mana payments. An empty mana pool earned no
+credit. The real Adapt profile stayed bound through the mining event.
+
+The fixture used a real Glyph of Light, landed hostile spell damage, paid
+all four Apparatus pedestals, ran Sunrise and used the native familiar
+summon. A rejected Apparatus recipe left no receipt. The earned effects
+were checked at all three ranks and disabled. The augmented Wilden ritual
+spawned a Chimera, which went through every phase and awarded its receipt
+only after the player's finishing hit. The advanced volume checks used
+the native inventory criteria with provisioned books.
+
+The reward run staged unrelated possession exercises, submitted the real
+fieldwork to FTB, claimed a correct weighted result from each tier, and
+verified separate teammate eligibility and one-time Knowledge and Power.
+Dedicated restart preserved the assignment, purchased rank, completed
+entry and personal Power claim. A deliberately unassigned player stayed
+unassigned. All 127 AuramCore unit tests passed.
