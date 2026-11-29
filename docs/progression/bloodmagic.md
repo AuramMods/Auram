@@ -240,8 +240,11 @@ Knowledge icon.
 
 AuramCore 1.0.117 passed the production build and 106 unit tests. A dedicated
 Forge fixture exercised native altar use, knife offerings, transfigurations,
-Alchemy Table crafts, the Divination Array, Hellfire and Reaction Chamber
-outputs, ritual activation, Demon Realm arrival and Demonite mining.
+Alchemy Table crafts and flasks, the Divination Array, Hellfire and Reaction
+Chamber outputs, ritual activation, Demon Realm arrival and Demonite mining.
+A deterministic room-placement fixture exercised native key consumption for
+both ordinary and predesignated rooms and confirmed that a rejected key
+awards zero XP.
 The fixture placed the native Tier V structure and produced the Archmage's
 Blood Orb by paying the full recipe. Each of the six adaptations was
 checked at ranks I through III and with its effect inactive.
