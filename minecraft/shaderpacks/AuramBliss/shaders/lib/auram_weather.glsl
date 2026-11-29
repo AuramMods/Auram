@@ -7,12 +7,12 @@
 #define AURAM_ATUM_WEATHER
 #endif
 
+#include "/lib/auram_flux.glsl"
+
 #if defined AURAM_LOCAL_WEATHER || defined AURAM_ATUM_WEATHER
 uniform sampler2D auramWeather;
 uniform bool auramWeatherActive;
 uniform bool auramWeatherDry;
-uniform vec3 auramWeatherGrid;
-uniform vec4 auramWeatherBounds;
 uniform vec3 auramWeatherRoof;
 uniform float auramWeatherTime;
 
@@ -84,45 +84,6 @@ AuramWeatherSample auramSampleWeatherCells(vec2 chunk, bool fullField) {
     }
     return result;
 }
-
-float auramWeatherEdge(vec2 chunk, float featherWidth) {
-    vec2 boundary = min(chunk - auramWeatherBounds.xy, auramWeatherBounds.zw - chunk);
-    return smoothstep(0.0, featherWidth, min(boundary.x, boundary.y));
-}
-
-#if defined AURAM_FLUX_BACKEND && defined AURAM_LOCAL_WEATHER
-uniform sampler2D auramFlux;
-uniform bool auramFluxActive;
-uniform float auramFluxTime;
-uniform float auramFluxSunAltitude;
-
-float auramSampleFlux(vec2 worldPosition) {
-    if (!auramFluxActive) return 0.0;
-    vec2 chunk = worldPosition / 16.0;
-    float edge = auramWeatherEdge(chunk, 6.0);
-    if (edge <= 0.0) return 0.0;
-    vec2 uv = (chunk - auramWeatherGrid.xy) / auramWeatherGrid.z;
-    return texture2DLod(auramFlux, uv, 0.0).r * edge;
-}
-
-vec3 auramTintFluxLight(vec3 light, float amount) {
-    float luma = dot(light, vec3(0.2126, 0.7152, 0.0722));
-    return mix(light, luma * vec3(1.10, 0.39, 1.80), amount);
-}
-
-vec3 auramFluxCloudGlow(vec3 position) {
-    float night = 1.0 - smoothstep(-0.14, 0.015, auramFluxSunAltitude);
-    if (night <= 0.0) return vec3(0.0);
-
-    float flux = auramSampleFlux(position.xz);
-    if (flux <= 0.003) return vec3(0.0);
-    float pulse = sin(dot(position, vec3(0.012, 0.022, -0.017)) + auramFluxTime * 0.17453293);
-    float wave = sin(dot(position, vec3(0.021, -0.016, 0.006)) - auramFluxTime * 0.10471976);
-    float shimmer = mix(0.46, 1.0, smoothstep(-0.90, 0.85, 0.65 * pulse + 0.35 * wave));
-    float glow = flux * inversesqrt(max(flux, 0.05)) * smoothstep(0.003, 0.035, flux) * shimmer;
-    return vec3(0.072, 0.008, 0.106) * (night * glow);
-}
-#endif
 
 AuramWeatherSample auramSampleWeather(vec2 worldPosition, bool fullField) {
     if (!auramWeatherActive) return AuramWeatherSample(vec4(0.0), vec2(0.0));

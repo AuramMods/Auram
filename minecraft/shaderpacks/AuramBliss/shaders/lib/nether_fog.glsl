@@ -1,5 +1,6 @@
 #include "/lib/fog_noise.glsl"
 #include "/lib/vapor.glsl"
+#include "/lib/auram_flux.glsl"
 
 #include "/lib/nether_smoke.glsl"
 
@@ -46,6 +47,7 @@ vec4 GetVolumetricFog(
 		float smokeLength = min(stepEnd, smokeInterval.y) - smokeStart;
 		float fogLength = max(min(stepEnd, fogEnd) - stepStart, 0.0);
 		float ceilingTransmission = 1.0;
+		vec3 ceilingLight = vec3(1.0);
 		if (smokeLength > 0.0) {
 			float distance = smokeStart + smokeLength * dither;
 			vec3 progressW = origin + cameraPosition + distance * direction;
@@ -56,6 +58,13 @@ vec4 GetVolumetricFog(
 			float plumeTransmission = exp(-plumeDensity * smokeWeight);
 			float clearArea = clamp(distance / 24.0, 0.0, 1.0);
 			vec3 lighting = vec3(1.0, 0.4, 0.2) * netherSmokePlumeLight(densityVol) * (clearArea * clearArea * 0.9 + 0.1);
+            #ifdef AURAM_FLUX_BACKEND
+                float flux = auramSampleFlux(progressW.xz);
+                vec3 glow = auramFluxCloudGlow(progressW, flux);
+                float tint = 0.74 * auramFluxFogStrength(flux);
+                lighting = auramTintFluxLight(lighting, tint) + glow;
+                ceilingLight = auramTintFluxLight(ceilingLight, tint) + glow;
+            #endif
 			color += lighting * (1.0 - plumeTransmission) * absorbance;
 			absorbance *= plumeTransmission;
 
@@ -67,9 +76,16 @@ vec4 GetVolumetricFog(
 			#ifndef ReflectedFog
 				hazeDensity *= NETHER_HAZE_DENSITY;
 			#endif
-			color += hazeColor * (1.0 - exp(-hazeDensity * fogLength)) * absorbance;
+			vec3 lighting = hazeColor;
+            #ifdef AURAM_FLUX_BACKEND
+                vec3 fogPosition = origin + cameraPosition + (stepStart + fogLength * dither) * direction;
+                float fluxFog = auramFluxFogStrength(auramSampleFlux(fogPosition.xz));
+                lighting = auramTintFluxLight(lighting, 0.74 * fluxFog);
+                auramCompositeFluxMist(fluxFog, fogLength, color, absorbance);
+            #endif
+			color += lighting * (1.0 - exp(-hazeDensity * fogLength)) * absorbance;
 		}
-		color += vec3(1.0 - ceilingTransmission) * (absorbance * 0.5 + 0.5);
+		color += ceilingLight * (1.0 - ceilingTransmission) * (absorbance * 0.5 + 0.5);
 		absorbance *= ceilingTransmission;
 		#if defined LPV_VL_FOG_ILLUMINATION && defined EXCLUDE_WRITE_TO_LUT
 			if (fogLength > 0.0) {

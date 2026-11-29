@@ -94,6 +94,7 @@ vec3 LightSourcePosition(vec3 worldPos, vec3 cameraPos, float vortexBounds){
 
 #include "/lib/fog_noise.glsl"
 #include "/lib/vapor.glsl"
+#include "/lib/auram_flux.glsl"
 
 // Create a rising swirl centered around some origin.
 void SwirlAroundOrigin(inout vec3 alteredOrigin, vec3 origin){
@@ -280,6 +281,12 @@ vec4 GetVolumetricFog(
 			vec3 lightsources = LightSourceLighting(progressW, lightPosition, dither2, volumeDensity, lightColors, vortexBounds);
 			vec3 indirect = vec3(0.5,0.75,1.0) * 0.2 * (exp((volumeDensity*volumeDensity) * -50) * 0.9 + 0.1);
 			vec3 stormLighting = indirect + lightsources;
+            #ifdef AURAM_FLUX_BACKEND
+                float flux = auramSampleFlux(progressW.xz);
+                float fluxFog = auramFluxFogStrength(flux);
+                stormLighting = auramTintFluxLight(stormLighting, 0.74 * fluxFog) + auramFluxCloudGlow(progressW, flux);
+                auramCompositeFluxMist(fluxFog, dd * dL, color, absorbance);
+            #endif
 			
 			color += (stormLighting - stormLighting*volumeCoeff) * absorbance;
         	absorbance *= volumeCoeff;
@@ -288,6 +295,9 @@ vec4 GetVolumetricFog(
 			// dont make haze contrube to absorbance.
 			float hazeDensity = 0.001* END_HAZE_DENSTIY;
 			vec3 hazeLighting = vec3(0.3,0.6,1.0) * skyPhase;
+            #ifdef AURAM_FLUX_BACKEND
+                hazeLighting = auramTintFluxLight(hazeLighting, 0.74 * fluxFog);
+            #endif
 			color += (hazeLighting - hazeLighting*exp(-hazeDensity*dd*dL)) * absorbance;
 
 

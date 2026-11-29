@@ -6,10 +6,6 @@ uniform float noPuddleAreas;
     #include "/lib/auram_haboob_fog.glsl"
 #endif
 
-#ifdef ATUM_SHADER
-    #include "/lib/atum_atmosphere.glsl"
-#endif
-
 #ifdef TWILIGHT_SHADER
     #ifdef TWILIGHT_SMOKE
         #define DIMENSION_SMOKE
@@ -107,11 +103,7 @@ vec4 GetVolumetricFog(
 	inout float atmosphereAlpha
 ){
 	#ifndef TOGGLE_VL_FOG
-		#ifdef ATUM_SHADER
-			return vec4(tintAtumAtmosphere(cloud.rgb), 1.0);
-		#else
-			return vec4(cloud.rgb, 1.0);
-		#endif
+		return vec4(cloud.rgb, 1.0);
 	#endif
 	
 	/// -------------  RAYMARCHING STUFF ------------- \\\
@@ -161,6 +153,9 @@ vec4 GetVolumetricFog(
 	vec3 color = vec3(0.0);
 	#ifdef ATUM_SHADER
 		vec3 localLight = vec3(0.0);
+	#endif
+	#ifdef AURAM_ATUM_WEATHER
+		vec3 sandScattering = vec3(0.0);
 	#endif
 	float totalAbsorbance = 1.0;
 	float fogAbsorbance = 1.0;
@@ -250,9 +245,12 @@ vec4 GetVolumetricFog(
         #ifdef AURAM_ATUM_WEATHER
             float haboobStep = clamp(haboobEnd - stepStart, 0.0, stepLength);
             float haboobDepth = 0.0;
+            float haboobExposure = 0.0;
             if (haboobStep > 0.0) {
                 vec3 sandPosition = worldOrigin + (stepStart + haboobStep * dither.x) * worldDirection;
-                haboobDepth = auramHaboobDensity(sandPosition) * haboobStep * inACave;
+                vec2 dust = auramHaboobSample(sandPosition);
+                haboobDepth = dust.x * haboobStep;
+                haboobExposure = dust.y;
             }
         #endif
 		float sampleDistance = stepStart + stepLength * dither.x;
@@ -316,9 +314,9 @@ vec4 GetVolumetricFog(
 		//------ MAIN FOG EFFECT
 		//------------------------------------
 			float fogDensity = densityVol;
-            #if defined AURAM_LOCAL_WEATHER && defined AURAM_FLUX_BACKEND
+            #ifdef AURAM_FLUX_BACKEND
                 float flux = fogStepLength > 0.0 ? auramSampleFlux(progressW.xz) : 0.0;
-                float fluxFog = sqrt(smoothstep(0.010, 0.24, flux));
+                float fluxFog = auramFluxFogStrength(flux);
                 fogDensity = fogDensity * (1.0 + 0.18 * fluxFog)
                            + 0.009 * fluxFog * exp2(-0.014 * max(progressW.y - SEA_LEVEL - 48.0, 0.0)) * inACave;
             #endif
@@ -344,21 +342,15 @@ vec4 GetVolumetricFog(
 
 			vec3 Lightning = Iris_Lightningflash_VLfog(progressW-cameraPosition, lightningBoltPosition.xyz);
 			vec3 lighting = DirectLight + indirectLight * (lightLevelZero*0.99 + 0.01) + Lightning;
-            #ifdef AURAM_ATUM_WEATHER
-                if (haboobDepth > 0.0) {
-                    vec3 sandLight = auramHaboobLight(WsunVec.y, DirectLight, indirectLight);
-                    lighting = mix(lighting, sandLight, haboobDepth / max(fogOpticalDepth, 1e-6));
-                }
-            #endif
-            #if defined AURAM_LOCAL_WEATHER && defined AURAM_FLUX_BACKEND
-                lighting = auramTintFluxLight(lighting, 0.74 * fluxFog);
-            #endif
 			#if defined TWILIGHT_SHADER && defined TWILIGHT_SMOKE
 				// Diffuse canopy light catches the drafts, even away from the low sun.
 				vec3 smokeLight = vec3(TWILIGHT_SMOKE_R, TWILIGHT_SMOKE_G, TWILIGHT_SMOKE_B) * (0.25 + 0.75 * lightLevelZero);
 				#ifdef ReflectedFog
 					smokeLight *= 5.0; // The sky lookup stores fog lighting at one fifth of its input scale.
 				#endif
+                #ifdef AURAM_FLUX_BACKEND
+                    smokeLight += auramFluxCloudGlow(progressW, flux);
+                #endif
 				lighting += smokeLight * (smokeDepth / max(fogOpticalDepth, 1e-6));
 			#elif defined MIDNIGHT_SHADER
 				float purpleScattering = 0.004 * MIDNIGHT_SKY_BRIGHTNESS;
@@ -369,14 +361,48 @@ vec4 GetVolumetricFog(
 					purpleScattering *= 5.0;
 				#endif
 				lighting += midnightTint * (purpleScattering * lightLevelZero);
+                #if defined AURAM_FLUX_BACKEND && defined MIDNIGHT_SMOKE
+                    lighting += auramFluxCloudGlow(progressW, flux) * (smokeDepth.x / max(fogOpticalDepth, 1e-6));
+                #endif
 			#endif
 
-			color += lighting * ((1.0 - fogToCloud) + (fogToCloud - fogVolumeCoeff) * cloud.a) * fogAbsorbance;
+			float scatteringWeight = ((1.0 - fogToCloud) + (fogToCloud - fogVolumeCoeff) * cloud.a) * fogAbsorbance;
+            #ifdef AURAM_ATUM_WEATHER
+                if (haboobDepth > 0.0) {
+                    float sandShare = haboobDepth / max(fogOpticalDepth, 1e-6);
+                    lighting *= 1.0 - sandShare;
+                    vec3 sandLight = auramHaboobLight(sunElevation, haboobExposure, DirectLight, indirectLight);
+                    #ifdef AURAM_FLUX_BACKEND
+                        sandLight = auramTintFluxLight(sandLight, 0.55 * fluxFog);
+                    #endif
+                    sandScattering += sandLight * (scatteringWeight * sandShare);
+                }
+            #endif
+            #ifdef AURAM_FLUX_BACKEND
+                float fluxTint = 0.74 * fluxFog;
+                #ifdef ATUM_SHADER
+                    // The desert palette applies to the ordinary haze. Preserve the flux hue separately.
+                    localLight += (auramTintFluxLight(lighting, 1.0) * fluxTint + auramFluxMistColor * fluxFog)
+                                * scatteringWeight;
+                    lighting *= 1.0 - fluxTint;
+                #else
+                    lighting = auramTintFluxLight(lighting, fluxTint) + auramFluxMistColor * fluxFog;
+                #endif
+            #endif
+			color += lighting * scatteringWeight;
 			fogAbsorbance *= fogVolumeCoeff;
 
-			// kill fog absorbance when in caves.
-			float fogTransmittanceAtCloud = totalAbsorbance * mix(1.0, fogToCloud, lightLevelZero);
-			totalAbsorbance *= mix(1.0, fogVolumeCoeff, lightLevelZero);
+			// Preserve the normal skylight fade for haze. Sand still blocks the view in low light.
+			float dustTransmission = 1.0;
+			float dustToCloud = 1.0;
+			#ifdef AURAM_ATUM_WEATHER
+				if (haboobDepth > 0.0) {
+					dustTransmission = exp(-haboobDepth);
+					dustToCloud = beforeCloud == 1.0 ? dustTransmission : exp(-haboobDepth * beforeCloud);
+				}
+			#endif
+			float fogTransmittanceAtCloud = totalAbsorbance * mix(dustToCloud, fogToCloud, lightLevelZero);
+			totalAbsorbance *= mix(dustTransmission, fogVolumeCoeff, lightLevelZero);
 			#ifdef AURAM_RENDER_VAPOR
 				if (vaporRay.visible.y > vaporStart && vaporRay.visible.x < stepEnd) {
 					vec3 vaporLight = indirectLight * (0.08 + 0.92 * lightLevelZero) + DirectLight * 0.25;
@@ -426,7 +452,12 @@ vec4 GetVolumetricFog(
 				+ (airToCloud - atmosphereVolumeCoeff) * (cloud.a * totalAbsorbance);
 			color += Atmosphere / (rL + m + 1e-6) * atmosphereAbsorbance * airScattering;
 			if (crossesCloud) {
-				color += cloud.rgb * fogTransmittanceAtCloud * atmosphereAbsorbance * dot(airToCloud, vec3(1.0 / 3.0));
+				vec3 cloudScattering = cloud.rgb * fogTransmittanceAtCloud * atmosphereAbsorbance * dot(airToCloud, vec3(1.0 / 3.0));
+                #ifdef ATUM_SHADER
+                    localLight += cloudScattering;
+                #else
+                    color += cloudScattering;
+                #endif
 				cloudAdded = true;
 			}
 			atmosphereAbsorbance *= dot(atmosphereVolumeCoeff, vec3(0.33333));
@@ -497,10 +528,13 @@ vec4 GetVolumetricFog(
 					float distantfade = 1- exp( -10*pow(clamp(1.0 - length(progressW - cameraPosition)/(32*65),0.0,1.0),2));
 					vec3 cloudlighting = DoCloudLighting(DUAL_DENSITY * cumulus, SkyLightColor*skylightOcclusion, skyScatter, directLight, directScattering*sh_forClouds, directMultiScattering*sh_forClouds, 1);
 
-                    #if defined AURAM_LOCAL_WEATHER && defined AURAM_FLUX_BACKEND
-                        cloudlighting += auramFluxCloudGlow(progressW);
+					cloudlighting = auramAtmosphericCloudLighting(cloudlighting, progressW);
+					vec3 cloudScattering = max(cloudlighting - cloudlighting*exp(-muE*fogStepLength),0.0) * totalAbsorbance * lightLevelZero * mix(cloud.a, 1.0, beforeCloud);
+                    #ifdef ATUM_SHADER
+                        localLight += cloudScattering;
+                    #else
+                        color += cloudScattering;
                     #endif
-					color += max(cloudlighting - cloudlighting*exp(-muE*fogStepLength),0.0) * totalAbsorbance * lightLevelZero * mix(cloud.a, 1.0, beforeCloud);
 					totalAbsorbance *= max(exp(-muE*fogStepLength),1.0-lightLevelZero);
 				}
 			}
@@ -508,9 +542,14 @@ vec4 GetVolumetricFog(
 			if (totalAbsorbance < 1e-5) break;
 		#endif
 	}
-	if (!cloudAdded) color += cloud.rgb * atmosphereAbsorbance * totalAbsorbance;
+	vec3 backgroundClouds = cloudAdded ? vec3(0.0) : cloud.rgb * atmosphereAbsorbance * totalAbsorbance;
 	#ifdef ATUM_SHADER
 		color = tintAtumAtmosphere(color) + localLight;
+	#endif
+	color += backgroundClouds;
+	#ifdef AURAM_ATUM_WEATHER
+		// Sand has its own scattering tint, like the colored local lights.
+		color += sandScattering;
 	#endif
 	atmosphereAlpha = atmosphereAbsorbance;
 	return vec4(color, totalAbsorbance);

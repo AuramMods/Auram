@@ -1,5 +1,18 @@
 #include "/lib/auram_weather.glsl"
 #include "/lib/auram_storm.glsl"
+#ifdef ATUM_SHADER
+    #include "/lib/atum_atmosphere.glsl"
+#endif
+
+vec3 auramAtmosphericCloudLighting(vec3 light, vec3 position) {
+    #ifdef ATUM_SHADER
+        light = tintAtumAtmosphere(light);
+    #endif
+    #ifdef AURAM_FLUX_BACKEND
+        light += auramFluxCloudGlow(position);
+    #endif
+    return light;
+}
 
 #ifdef HQ_CLOUDS
 	int maxIT_clouds = minRayMarchSteps;
@@ -422,9 +435,7 @@ vec4 renderLayer(
 			}
 
 			vec3 lighting = DoCloudLighting(AltoWithDensity, skyLightCol, 0.5, directLight, sunScatter, sunMultiScatter, distantfog);
-            #if defined AURAM_LOCAL_WEATHER && defined AURAM_FLUX_BACKEND
-                lighting += auramFluxCloudGlow(rayProgress);
-            #endif
+			lighting = auramAtmosphericCloudLighting(lighting, rayProgress);
 
 			// Fade the distant cloud into the sky before the ray limit can produce a hard edge.
 			float fadeStart = mix(0.5, 0.0, cloudRainStrength) * maxCloudTraceDistance;
@@ -519,9 +530,7 @@ vec4 renderLayer(
 				}
 			#endif
 
-            #if defined AURAM_LOCAL_WEATHER && defined AURAM_FLUX_BACKEND
-                lighting += auramFluxCloudGlow(rayProgress);
-            #endif
+			lighting = auramAtmosphericCloudLighting(lighting, rayProgress);
 			float opticalDepth = stepLength * muE;
 			float transmittance = exp(-opticalDepth);
 			float stepOpacity = 1.0 - transmittance;
