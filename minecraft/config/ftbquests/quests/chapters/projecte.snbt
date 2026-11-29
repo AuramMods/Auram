@@ -1,0 +1,1510 @@
+{
+  id: "7B01000000000000"
+  filename: "projecte"
+  title: "ProjectE"
+  icon: "projecte:philosophers_stone"
+  order_index: -43
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7B01000000000100"
+      title: "The Philosopher's Stone"
+      icon: "projecte:philosophers_stone"
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"ProjectE\",\"color\":\"#F4BDAE\",\"bold\":true}"
+        "{\"text\":\"• Combine a Diamond with four Redstone Dust and four Glowstone Dust.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Hold the resulting Philosopher's Stone in either hand.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Real ProjectE work also opens this chapter. The Tome of Knowledge has no crafting recipe in Auram.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000101", type: "auram:equivalence_milestone", milestone: "discovery", icon: "projecte:philosophers_stone"}
+      ]
+      rewards: [
+        {id: "7B01000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 10}
+        {id: "7B01000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 1}
+      ]
+    }
+    {
+      id: "7B01000000000200"
+      title: "Open the Transmutation Table"
+      icon: "projecte:transmutation_table"
+      x: -15.448d
+      y: 1.436d
+      description: [
+        "{\"text\":\"Personal Exchange\",\"color\":\"#F6CFA0\",\"bold\":true}"
+        "{\"text\":\"• Craft and place a Transmutation Table with your Stone, Obsidian and Stone blocks.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open its interface and locate the burn slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The account belongs to you. Another Table in the same world reads the same personal knowledge and credit.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000201", type: "auram:equivalence_milestone", milestone: "gear/projecte:transmutation_table", icon: "projecte:transmutation_table"}
+        {id: "7B01000000000202", type: "auram:equivalence_milestone", milestone: "exchange/open", icon: "projecte:transmutation_table"}
+      ]
+      rewards: [
+        {id: "7B01000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 17}
+        {id: "7B01000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 2}
+        {id: "7B01000000000212", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000000300"
+      title: "Matter into a Balance"
+      icon: "projecte:transmutation_table"
+      x: -22.271d
+      y: 2.071d
+      description: [
+        "{\"text\":\"Personal Exchange\",\"color\":\"#F6CFA0\",\"bold\":true}"
+        "{\"text\":\"• Put positively priced material into the burn slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the EMC gain and look for the learned item on the output wheel.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Learned item appears in the right output wheel\",\"color\":\"#F1C7B8\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram gives Cobblestone no EMC. Plain Stone has 1 EMC, or use something with the amount shown in JEI.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000301", type: "auram:equivalence_milestone", milestone: "exchange/burn", icon: "projecte:transmutation_table"}
+      ]
+      rewards: [
+        {id: "7B01000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 19}
+        {id: "7B01000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000000312", auto: "disabled", type: "item", item: "minecraft:stone", count: 16}
+        {id: "7B01000000000313", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000000400"
+      title: "Exchange in Both Directions"
+      icon: "projecte:transmutation_table"
+      x: -29.094d
+      y: 2.705d
+      description: [
+        "{\"text\":\"Personal Exchange\",\"color\":\"#F6CFA0\",\"bold\":true}"
+        "{\"text\":\"• Choose an affordable learned target in the output wheel and take it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the balance goes down by the amount you paid.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the search field or focus stack to find a target. The target still needs native knowledge and enough stored EMC.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000401", type: "auram:equivalence_milestone", milestone: "exchange/buy", icon: "projecte:transmutation_table"}
+      ]
+      rewards: [
+        {id: "7B01000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 21}
+        {id: "7B01000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000000412", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000000500"
+      title: "Take the Account With You"
+      icon: "projecte:transmutation_tablet"
+      x: -35.917d
+      y: 3.339d
+      description: [
+        "{\"text\":\"Personal Exchange\",\"color\":\"#F6CFA0\",\"bold\":true}"
+        "{\"text\":\"• Use the placed Table in the Tablet recipe with four Dark Matter Blocks and Stone.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open the Tablet from your hand and inspect your previous account.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The handheld Tablet reads the same account. Another player's Tablet opens their own knowledge.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000501", type: "auram:equivalence_milestone", milestone: "gear/projecte:transmutation_tablet", icon: "projecte:transmutation_tablet"}
+        {id: "7B01000000000502", type: "auram:equivalence_milestone", milestone: "exchange/tablet", icon: "projecte:transmutation_tablet"}
+      ]
+      rewards: [
+        {id: "7B01000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 23}
+        {id: "7B01000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000000512", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000000600"
+      title: "Keep EMC in the Network"
+      icon: "appliede:emc_module"
+      x: -42.74d
+      y: 3.974d
+      description: [
+        "{\"text\":\"Personal Exchange\",\"color\":\"#F6CFA0\",\"bold\":true}"
+        "{\"text\":\"• Attach AppliedE's Transmutation Module to a powered ME system and open its Terminal.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Follow the companion Networking orders for the Interface and EMC buses.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Installed values still use the server ledger. Inspect the ME power and EMC settings if a specific export cannot complete.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      optional: 1b
+      invisible: 1b
+      invisible_until_tasks: 1
+      dependencies: ["7B01000000000500"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000601", type: "auram:equivalence_milestone", milestone: "gear/appliede:emc_module", icon: "appliede:emc_module"}
+        {id: "7B01000000000602", type: "auram:equivalence_milestone", milestone: "gear/appliede:transmutation_terminal", icon: "appliede:transmutation_terminal"}
+      ]
+      rewards: [
+        {id: "7B01000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 22}
+        {id: "7B01000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+      ]
+    }
+    {
+      id: "7B01000000000700"
+      title: "Change the Block in Front of You"
+      icon: "projecte:philosophers_stone"
+      x: -9.711d
+      y: -8.077d
+      description: [
+        "{\"text\":\"Matter Fieldwork\",\"color\":\"#B7D9EA\",\"bold\":true}"
+        "{\"text\":\"• Try a permitted world transmutation with the Stone on an ordinary convertible block.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check that the block actually changes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"JEI's world-transmutation category shows valid inputs. Use the extra-function key for the pocket grid.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000701", type: "auram:equivalence_milestone", milestone: "field/transmute", icon: "projecte:philosophers_stone"}
+      ]
+      rewards: [
+        {id: "7B01000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 17}
+        {id: "7B01000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 2}
+        {id: "7B01000000000712", auto: "disabled", type: "item", item: "minecraft:glowstone_dust", count: 6}
+        {id: "7B01000000000713", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000000800"
+      title: "Survey a Face"
+      icon: "projecte:divining_rod_1"
+      x: -18.968d
+      y: -7.994d
+      description: [
+        "{\"text\":\"Matter Fieldwork\",\"color\":\"#B7D9EA\",\"bold\":true}"
+        "{\"text\":\"• Craft the low Divining Rod and use it on a solid face.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read the reported average EMC over the surveyed blocks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The rod's direction follows the clicked face. Pick a wall facing into an actual terrain sample.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000801", type: "auram:equivalence_milestone", milestone: "gear/projecte:divining_rod_1", icon: "projecte:divining_rod_1"}
+        {id: "7B01000000000802", type: "auram:equivalence_milestone", milestone: "survey/scan", icon: "projecte:divining_rod_1"}
+      ]
+      rewards: [
+        {id: "7B01000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 19}
+        {id: "7B01000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000000812", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000000900"
+      title: "Compare the Deeper Readings"
+      icon: "projecte:divining_rod_2"
+      x: -24.779d
+      y: -10.443d
+      description: [
+        "{\"text\":\"Matter Fieldwork\",\"color\":\"#B7D9EA\",\"bold\":true}"
+        "{\"text\":\"• Upgrade the Divining Rod and switch its native mode to compare a longer sample.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read the greatest EMC value alongside the average.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Distance and report detail are separate. A high reading reflects the native block drops and mappings.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000901", type: "auram:equivalence_milestone", milestone: "gear/projecte:divining_rod_2", icon: "projecte:divining_rod_2"}
+      ]
+      rewards: [
+        {id: "7B01000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 18}
+        {id: "7B01000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000000912", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000000A00"
+      title: "Inspect the Top Readings"
+      icon: "projecte:divining_rod_3"
+      x: -30.59d
+      y: -12.892d
+      description: [
+        "{\"text\":\"Matter Fieldwork\",\"color\":\"#B7D9EA\",\"bold\":true}"
+        "{\"text\":\"• Craft the high Rod.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Select its longer mode and compare the average with the three leading distinct values.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Deep Divining extends the chosen mode while keeping the normal width and reporting rules.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000900"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000A01", type: "auram:equivalence_milestone", milestone: "gear/projecte:divining_rod_3", icon: "projecte:divining_rod_3"}
+      ]
+      rewards: [
+        {id: "7B01000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 20}
+        {id: "7B01000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000000A12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000000B00"
+      title: "Work with a Charged Matter Pick"
+      icon: "projecte:dm_pick"
+      x: -10.903d
+      y: -13.013d
+      description: [
+        "{\"text\":\"Matter Fieldwork\",\"color\":\"#B7D9EA\",\"bold\":true}"
+        "{\"text\":\"• Craft the Dark Matter Pickaxe and mine material it can harvest.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Find the native Charge and Change Mode keys before trying a wider pattern.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Some special actions use a carried EMC source. Auram also includes the Matter Pickaxes in its vein-tool tags.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000B01", type: "auram:equivalence_milestone", milestone: "gear/projecte:dm_pick", icon: "projecte:dm_pick"}
+        {id: "7B01000000000B02", type: "auram:equivalence_milestone", milestone: "field/mined/dm_pick", icon: "projecte:dm_pick"}
+      ]
+      rewards: [
+        {id: "7B01000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 19}
+        {id: "7B01000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000000B12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000000C00"
+      title: "Upgrade the Matter Pick"
+      icon: "projecte:rm_pick"
+      x: -14.244d
+      y: -16.999d
+      description: [
+        "{\"text\":\"Matter Fieldwork\",\"color\":\"#B7D9EA\",\"bold\":true}"
+        "{\"text\":\"• Follow the Red Matter Pickaxe upgrade and work a valid block with it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the charged patterns listed by the native mode tooltip.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"If you use Auram's vein-mining key, the native ProjectE right-click action still has its own controls.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000C01", type: "auram:equivalence_milestone", milestone: "gear/projecte:rm_pick", icon: "projecte:rm_pick"}
+        {id: "7B01000000000C02", type: "auram:equivalence_milestone", milestone: "field/mined/rm_pick", icon: "projecte:rm_pick"}
+      ]
+      rewards: [
+        {id: "7B01000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 21}
+        {id: "7B01000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000000C12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000000D00"
+      title: "Bring Tools Together"
+      icon: "projecte:rm_morning_star"
+      x: -22.579d
+      y: -18.778d
+      description: [
+        "{\"text\":\"Matter Fieldwork\",\"color\":\"#B7D9EA\",\"bold\":true}"
+        "{\"text\":\"• Combine the Red Hammer, Pick and Shovel into the Red Morningstar.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Mine compatible material and try a selected mode away from storage.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The mode changes the targeted area. Look before charging a large cut near a build.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000D01", type: "auram:equivalence_milestone", milestone: "gear/projecte:rm_morning_star", icon: "projecte:rm_morning_star"}
+        {id: "7B01000000000D02", type: "auram:equivalence_milestone", milestone: "field/mined/rm_morning_star", icon: "projecte:rm_morning_star"}
+      ]
+      rewards: [
+        {id: "7B01000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 23}
+        {id: "7B01000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000000D12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000000E00"
+      title: "The Red Katar"
+      icon: "projecte:rm_katar"
+      x: -12.107d
+      y: -22.618d
+      description: [
+        "{\"text\":\"Matter Fieldwork\",\"color\":\"#B7D9EA\",\"bold\":true}"
+        "{\"text\":\"• Craft the Red Katar from the listed Red Matter tools.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read its hostile-target and all-target modes before trying its special action.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Carry a charged native source when the action requires EMC. Check the server's Katar rules before using the broad ability.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000000C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000E01", type: "auram:equivalence_milestone", milestone: "gear/projecte:rm_katar", icon: "projecte:rm_katar"}
+      ]
+      rewards: [
+        {id: "7B01000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 20}
+        {id: "7B01000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000000E12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000000F00"
+      title: "Gather Light into EMC"
+      icon: "projecte:collector_mk1"
+      x: 7.563d
+      y: -9.026d
+      description: [
+        "{\"text\":\"Collection and Storage\",\"color\":\"#D1E39F\",\"bold\":true}"
+        "{\"text\":\"• Build the first Energy Collector and place it in strong light.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Watch the internal stock rise in its native display.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Generation depends on the light reaching the block. Its separate tray can upgrade fuel or charge an item.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000000F01", type: "auram:equivalence_milestone", milestone: "gear/projecte:collector_mk1", icon: "projecte:collector_mk1"}
+      ]
+      rewards: [
+        {id: "7B01000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 14}
+        {id: "7B01000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 2}
+        {id: "7B01000000000F12", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000001000"
+      title: "A Better Collector"
+      icon: "projecte:collector_mk2"
+      x: 1.079d
+      y: -14.861d
+      description: [
+        "{\"text\":\"Collection and Storage\",\"color\":\"#D1E39F\",\"bold\":true}"
+        "{\"text\":\"• Use the first Collector in the MK2 recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check generation and buffer when it is placed in comparably strong light.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The MK2's base generation rate is 12 EMC per tick before the native light calculation.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001001", type: "auram:equivalence_milestone", milestone: "gear/projecte:collector_mk2", icon: "projecte:collector_mk2"}
+      ]
+      rewards: [
+        {id: "7B01000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 16}
+        {id: "7B01000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000001012", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000001100"
+      title: "The Largest Collector"
+      icon: "projecte:collector_mk3"
+      x: 1.41d
+      y: -19.414d
+      description: [
+        "{\"text\":\"Collection and Storage\",\"color\":\"#D1E39F\",\"bold\":true}"
+        "{\"text\":\"• Build MK3 and examine its current generation rate and stored EMC.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Make sure your receiver can keep up.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The maximum tier has a native baseline of 40 EMC per tick and a 60,000 EMC buffer.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001000"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001101", type: "auram:equivalence_milestone", milestone: "gear/projecte:collector_mk3", icon: "projecte:collector_mk3"}
+      ]
+      rewards: [
+        {id: "7B01000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 18}
+        {id: "7B01000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000001112", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000001200"
+      title: "Upgrade Fuel in Light"
+      icon: "projecte:mobius_fuel"
+      x: 7.784d
+      y: -13.958d
+      description: [
+        "{\"text\":\"Collection and Storage\",\"color\":\"#D1E39F\",\"bold\":true}"
+        "{\"text\":\"• Put a compatible lower fuel in a Collector you placed.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Observe a true upgrade in the output tray.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Open the native Collector Fuel JEI category. The upgrade spends the difference in mapped EMC.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001201", type: "auram:equivalence_milestone", milestone: "collector/fuel", icon: "projecte:mobius_fuel"}
+      ]
+      rewards: [
+        {id: "7B01000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 19}
+        {id: "7B01000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000001212", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000001300"
+      title: "Route Stored Energy"
+      icon: "projecte:relay_mk1"
+      x: 16.314d
+      y: -10.241d
+      description: [
+        "{\"text\":\"Collection and Storage\",\"color\":\"#D1E39F\",\"bold\":true}"
+        "{\"text\":\"• Place a Relay next to your powered Collector.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Clear the Collector's charge tray and check that it actually sends EMC.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Collector processes a chargeable item or fuel before feeding an adjacent acceptor.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001301", type: "auram:equivalence_milestone", milestone: "gear/projecte:relay_mk1", icon: "projecte:relay_mk1"}
+        {id: "7B01000000001302", type: "auram:equivalence_milestone", milestone: "collector/feed", icon: "projecte:relay_mk1"}
+      ]
+      rewards: [
+        {id: "7B01000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 19}
+        {id: "7B01000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000001312", auto: "disabled", type: "item", item: "minecraft:obsidian", count: 5}
+        {id: "7B01000000001313", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000001400"
+      title: "Step up the Relay"
+      icon: "projecte:relay_mk2"
+      x: 17.987d
+      y: -15.368d
+      description: [
+        "{\"text\":\"Collection and Storage\",\"color\":\"#D1E39F\",\"bold\":true}"
+        "{\"text\":\"• Craft the second Anti-Matter Relay tier.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read its larger storage and transfer limit while using the same controlled circuit.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Leave just one receiving output when comparing throughput between tiers.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001401", type: "auram:equivalence_milestone", milestone: "gear/projecte:relay_mk2", icon: "projecte:relay_mk2"}
+      ]
+      rewards: [
+        {id: "7B01000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 18}
+        {id: "7B01000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000001412", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000001500"
+      title: "Build the Full Relay"
+      icon: "projecte:relay_mk3"
+      x: 22.205d
+      y: -18.972d
+      description: [
+        "{\"text\":\"Collection and Storage\",\"color\":\"#D1E39F\",\"bold\":true}"
+        "{\"text\":\"• Upgrade to MK3 and connect a receiver or charge tray.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Follow the native storage and transfer readouts.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The stock MK3 buffer is ten million EMC. Its own transfer limit still applies.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001501", type: "auram:equivalence_milestone", milestone: "gear/projecte:relay_mk3", icon: "projecte:relay_mk3"}
+      ]
+      rewards: [
+        {id: "7B01000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 20}
+        {id: "7B01000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000001512", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000001600"
+      title: "Store EMC in a Klein Star"
+      icon: "projecte:klein_star_ein"
+      x: 24.14d
+      y: -11.078d
+      description: [
+        "{\"text\":\"Collection and Storage\",\"color\":\"#D1E39F\",\"bold\":true}"
+        "{\"text\":\"• Insert a Klein Star Ein in the charge slot of a Relay you placed.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Verify the Star holds more EMC after the transfer.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Charge slot holds the Star; burn slots hold priced input\",\"color\":\"#E3EBC2\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Relay charges only what fits. Klein Calibration changes speed without adding extra EMC to the source.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001601", type: "auram:equivalence_milestone", milestone: "gear/projecte:klein_star_ein", icon: "projecte:klein_star_ein"}
+        {id: "7B01000000001602", type: "auram:equivalence_milestone", milestone: "relay/charge_klein", icon: "projecte:klein_star_ein"}
+      ]
+      rewards: [
+        {id: "7B01000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 21}
+        {id: "7B01000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000001612", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000001700"
+      title: "Carry More with Zwei and Drei"
+      icon: "projecte:klein_star_drei"
+      x: 29.801d
+      y: -13.677d
+      description: [
+        "{\"text\":\"Collection and Storage\",\"color\":\"#D1E39F\",\"bold\":true}"
+        "{\"text\":\"• Craft a Klein Star Zwei, then combine the required Zwei stars into a Drei.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect the items before and after the upgrade.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Stored charge combines under the native recipe rules. Your account balance stays separate from a loose Star.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001701", type: "auram:equivalence_milestone", milestone: "gear/projecte:klein_star_zwei", icon: "projecte:klein_star_zwei"}
+        {id: "7B01000000001702", type: "auram:equivalence_milestone", milestone: "gear/projecte:klein_star_drei", icon: "projecte:klein_star_drei"}
+      ]
+      rewards: [
+        {id: "7B01000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 20}
+        {id: "7B01000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000001712", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000001800"
+      title: "The Vier and the Sphere"
+      icon: "projecte:klein_star_sphere"
+      x: 35.462d
+      y: -16.275d
+      description: [
+        "{\"text\":\"Collection and Storage\",\"color\":\"#D1E39F\",\"bold\":true}"
+        "{\"text\":\"• Upgrade from Drei to Vier and to the Sphere.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the capacity in the item tooltip before you choose a charging setup.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The larger Star has more room. A small Relay can still charge it at the Relay's available rate.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001801", type: "auram:equivalence_milestone", milestone: "gear/projecte:klein_star_vier", icon: "projecte:klein_star_vier"}
+        {id: "7B01000000001802", type: "auram:equivalence_milestone", milestone: "gear/projecte:klein_star_sphere", icon: "projecte:klein_star_sphere"}
+      ]
+      rewards: [
+        {id: "7B01000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 22}
+        {id: "7B01000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000001812", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000001900"
+      title: "The Klein Star Omega"
+      icon: "projecte:klein_star_omega"
+      x: 40.483d
+      y: -18.578d
+      description: [
+        "{\"text\":\"Collection and Storage\",\"color\":\"#D1E39F\",\"bold\":true}"
+        "{\"text\":\"• Make an Omega from Sphere stars and charge it for your larger jobs.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect how much EMC it actually holds.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Gem Armor uses an Omega per piece. Auram's recipes accept an uncharged Omega.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001901", type: "auram:equivalence_milestone", milestone: "gear/projecte:klein_star_omega", icon: "projecte:klein_star_omega"}
+      ]
+      rewards: [
+        {id: "7B01000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 24}
+        {id: "7B01000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000001912", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000001A00"
+      title: "Build the Alchemical Chest"
+      icon: "projecte:alchemical_chest"
+      x: 15.562d
+      y: 0.72d
+      description: [
+        "{\"text\":\"Workshop Processing\",\"color\":\"#CFC7F3\",\"bold\":true}"
+        "{\"text\":\"• Make all three Covalence Dust grades and craft the Alchemical Chest.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place it and open its larger inventory.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A finished Chest is one of the Energy Condenser's real ingredients.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001A01", type: "auram:equivalence_milestone", milestone: "gear/projecte:alchemical_chest", icon: "projecte:alchemical_chest"}
+        {id: "7B01000000001A02", type: "auram:equivalence_milestone", milestone: "storage/chest", icon: "projecte:alchemical_chest"}
+      ]
+      rewards: [
+        {id: "7B01000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 17}
+        {id: "7B01000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 2}
+        {id: "7B01000000001A12", auto: "disabled", type: "item", item: "projecte:low_covalence_dust", count: 20}
+        {id: "7B01000000001A13", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000001B00"
+      title: "Pack an Alchemical Bag"
+      icon: "projecte:white_alchemical_bag"
+      x: 21.884d
+      y: -3.431d
+      description: [
+        "{\"text\":\"Workshop Processing\",\"color\":\"#CFC7F3\",\"bold\":true}"
+        "{\"text\":\"• Craft and open an Alchemical Bag in any color.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Store a test stack, close it, and reopen the same color.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Each color maps to its own set of contents for you. Dyeing a Bag changes which contents it opens.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001B01", type: "auram:equivalence_milestone", milestone: "storage/bag", icon: "projecte:white_alchemical_bag"}
+      ]
+      rewards: [
+        {id: "7B01000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 19}
+        {id: "7B01000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000001B12", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000001C00"
+      title: "Produce a Condenser Target"
+      icon: "projecte:condenser_mk1"
+      x: 22.435d
+      y: 1.038d
+      description: [
+        "{\"text\":\"Workshop Processing\",\"color\":\"#CFC7F3\",\"bold\":true}"
+        "{\"text\":\"• Place your Energy Condenser and set an eligible item in its target slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add positively priced input and wait for a paid copy.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"One priced sample sets the target\",\"color\":\"#CFC7F3\"}"
+        "{\"text\":\"Keep the remaining stock and result slots clear\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"MK1 shares its input and output inventory. Leave space for the target and take the produced item.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001C01", type: "auram:equivalence_milestone", milestone: "gear/projecte:condenser_mk1", icon: "projecte:condenser_mk1"}
+        {id: "7B01000000001C02", type: "auram:equivalence_milestone", milestone: "condenser/condenser_mk1", icon: "projecte:condenser_mk1"}
+      ]
+      rewards: [
+        {id: "7B01000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 19}
+        {id: "7B01000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000001C12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000001D00"
+      title: "Separate Inputs and Results"
+      icon: "projecte:condenser_mk2"
+      x: 29.308d
+      y: 1.356d
+      description: [
+        "{\"text\":\"Workshop Processing\",\"color\":\"#CFC7F3\",\"bold\":true}"
+        "{\"text\":\"• Craft the MK2 with the two Matter block types.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set a target and observe the separate output while stock is processed.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"MK2 can make a batch from available EMC and has independent input and output sides.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001D01", type: "auram:equivalence_milestone", milestone: "gear/projecte:condenser_mk2", icon: "projecte:condenser_mk2"}
+        {id: "7B01000000001D02", type: "auram:equivalence_milestone", milestone: "condenser/condenser_mk2", icon: "projecte:condenser_mk2"}
+      ]
+      rewards: [
+        {id: "7B01000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 21}
+        {id: "7B01000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000001D12", auto: "disabled", type: "item", item: "projecte:mobius_fuel", count: 12}
+        {id: "7B01000000001D13", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000001E00"
+      title: "Run the Dark Matter Furnace"
+      icon: "projecte:dm_furnace"
+      x: 20.949d
+      y: 5.413d
+      description: [
+        "{\"text\":\"Workshop Processing\",\"color\":\"#CFC7F3\",\"bold\":true}"
+        "{\"text\":\"• Place your Dark Matter Furnace and smelt a valid input.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the actual product, then try a solid fuel or a compatible charged source.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Native raw ores and ore blocks have different bonus output chances. Refined Heat changes solid fuel duration.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001E01", type: "auram:equivalence_milestone", milestone: "gear/projecte:dm_furnace", icon: "projecte:dm_furnace"}
+        {id: "7B01000000001E02", type: "auram:equivalence_milestone", milestone: "furnace/dm_furnace", icon: "projecte:dm_furnace"}
+      ]
+      rewards: [
+        {id: "7B01000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 19}
+        {id: "7B01000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000001E12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000001F00"
+      title: "Run the Red Matter Furnace"
+      icon: "projecte:rm_furnace"
+      x: 27.367d
+      y: 7.071d
+      description: [
+        "{\"text\":\"Workshop Processing\",\"color\":\"#CFC7F3\",\"bold\":true}"
+        "{\"text\":\"• Upgrade to the Red Matter Furnace and smelt a real batch.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Route input and output separately by its supported sides.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native Red cycle is three ticks. Leave room for output before connecting large inputs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001E00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000001F01", type: "auram:equivalence_milestone", milestone: "gear/projecte:rm_furnace", icon: "projecte:rm_furnace"}
+        {id: "7B01000000001F02", type: "auram:equivalence_milestone", milestone: "furnace/rm_furnace", icon: "projecte:rm_furnace"}
+      ]
+      rewards: [
+        {id: "7B01000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 21}
+        {id: "7B01000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000001F12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000002000"
+      title: "A Working Exchange Workshop"
+      icon: "projecte:condenser_mk2"
+      x: 36.182d
+      y: 1.674d
+      description: [
+        "{\"text\":\"Workshop Processing\",\"color\":\"#CFC7F3\",\"bold\":true}"
+        "{\"text\":\"• Spend EMC on a known target, move Collector EMC into your charging system, fill a Star and smelt with your Red Matter Furnace.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This ties both workshop routes to personal exchange. Claim one Adapt Power and a late Workshop draw.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000001D00"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B01000000002001", type: "auram:equivalence_milestone", milestone: "exchange/buy", icon: "projecte:condenser_mk2"}
+        {id: "7B01000000002002", type: "auram:equivalence_milestone", milestone: "collector/feed", icon: "projecte:condenser_mk2"}
+        {id: "7B01000000002003", type: "auram:equivalence_milestone", milestone: "relay/charge_klein", icon: "projecte:condenser_mk2"}
+        {id: "7B01000000002004", type: "auram:equivalence_milestone", milestone: "furnace/rm_furnace", icon: "projecte:condenser_mk2"}
+      ]
+      rewards: [
+        {id: "7B01000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 44}
+        {id: "7B01000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 8}
+        {id: "7B01000000002012", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7B01000000002013", auto: "disabled", type: "item", item: "projecte:dark_matter", count: 4}
+        {id: "7B01000000002014", auto: "disabled", type: "random", table_id: 8863365541641908227L}
+      ]
+    }
+    {
+      id: "7B01000000002100"
+      title: "Concentrate the First Fuel"
+      icon: "projecte:alchemical_coal"
+      x: 7.203d
+      y: 9.154d
+      description: [
+        "{\"text\":\"Fuels and Matter\",\"color\":\"#ECADAD\",\"bold\":true}"
+        "{\"text\":\"• Use the Stone to craft Alchemical Coal.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare its recipe with the reverse coal conversion in JEI.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the Stone available. Native fuel upgrade recipes are four of the preceding grade to one.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002101", type: "auram:equivalence_milestone", milestone: "gear/projecte:alchemical_coal", icon: "projecte:alchemical_coal"}
+      ]
+      rewards: [
+        {id: "7B01000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 14}
+        {id: "7B01000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 2}
+        {id: "7B01000000002112", auto: "disabled", type: "item", item: "minecraft:coal", count: 12}
+        {id: "7B01000000002113", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000002200"
+      title: "Move Up to Mobius Fuel"
+      icon: "projecte:mobius_fuel"
+      x: 10.385d
+      y: 13.197d
+      description: [
+        "{\"text\":\"Fuels and Matter\",\"color\":\"#ECADAD\",\"bold\":true}"
+        "{\"text\":\"• Combine four Alchemical Coal with the reusable Stone to make one Mobius Fuel.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare with the Collector's alternative.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Both routes produce real fuel. Use the block or item form a later recipe asks for.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000002100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002201", type: "auram:equivalence_milestone", milestone: "gear/projecte:mobius_fuel", icon: "projecte:mobius_fuel"}
+      ]
+      rewards: [
+        {id: "7B01000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 16}
+        {id: "7B01000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000002212", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000002300"
+      title: "Stock Aeternalis Fuel"
+      icon: "projecte:aeternalis_fuel"
+      x: 13.566d
+      y: 17.24d
+      description: [
+        "{\"text\":\"Fuels and Matter\",\"color\":\"#ECADAD\",\"bold\":true}"
+        "{\"text\":\"• Craft Aeternalis Fuel from four Mobius Fuel with the Stone.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a reserve for Dark and Red Matter.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The recipe consumes the fuel inputs. Place the lowest tier in the Collector if you want the light-powered route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000002200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002301", type: "auram:equivalence_milestone", milestone: "gear/projecte:aeternalis_fuel", icon: "projecte:aeternalis_fuel"}
+      ]
+      rewards: [
+        {id: "7B01000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 18}
+        {id: "7B01000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000002312", auto: "disabled", type: "item", item: "projecte:aeternalis_fuel", count: 2}
+        {id: "7B01000000002313", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000002400"
+      title: "Make Dark Matter"
+      icon: "projecte:dark_matter"
+      x: 16.748d
+      y: 21.283d
+      description: [
+        "{\"text\":\"Fuels and Matter\",\"color\":\"#ECADAD\",\"bold\":true}"
+        "{\"text\":\"• Combine eight Aeternalis Fuel with a Diamond Block.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compact four Dark Matter when you need a Matter Block.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check block versus item in the later Tablet, Furnace and Condenser recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000002300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002401", type: "auram:equivalence_milestone", milestone: "gear/projecte:dark_matter", icon: "projecte:dark_matter"}
+        {id: "7B01000000002402", type: "auram:equivalence_milestone", milestone: "gear/projecte:dark_matter_block", icon: "projecte:dark_matter_block"}
+      ]
+      rewards: [
+        {id: "7B01000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 20}
+        {id: "7B01000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000002412", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000002500"
+      title: "Make Red Matter"
+      icon: "projecte:red_matter"
+      x: 28.739d
+      y: 21.301d
+      description: [
+        "{\"text\":\"Fuels and Matter\",\"color\":\"#ECADAD\",\"bold\":true}"
+        "{\"text\":\"• Assemble Red Matter using Dark Matter and Aeternalis Fuel, then make the block form.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the alternate pattern in JEI.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The next workshop tiers use compacted Matter blocks as real ingredients.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000002400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002501", type: "auram:equivalence_milestone", milestone: "gear/projecte:red_matter", icon: "projecte:red_matter"}
+        {id: "7B01000000002502", type: "auram:equivalence_milestone", milestone: "gear/projecte:red_matter_block", icon: "projecte:red_matter_block"}
+      ]
+      rewards: [
+        {id: "7B01000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 22}
+        {id: "7B01000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000002512", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000002600"
+      title: "Put on Dark Matter"
+      icon: "projecte:dm_chestplate"
+      x: 9.892d
+      y: 27.792d
+      description: [
+        "{\"text\":\"Fuels and Matter\",\"color\":\"#ECADAD\",\"bold\":true}"
+        "{\"text\":\"• Make the four Dark Matter armor pieces.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try the finished set alongside a usable EMC source for your active tools.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the pieces for the Red tier upgrade. Every armor slot has a separate recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000002400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002601", type: "auram:equivalence_milestone", milestone: "gear/projecte:dm_helmet", icon: "projecte:dm_helmet"}
+        {id: "7B01000000002602", type: "auram:equivalence_milestone", milestone: "gear/projecte:dm_chestplate", icon: "projecte:dm_chestplate"}
+        {id: "7B01000000002603", type: "auram:equivalence_milestone", milestone: "gear/projecte:dm_leggings", icon: "projecte:dm_leggings"}
+        {id: "7B01000000002604", type: "auram:equivalence_milestone", milestone: "gear/projecte:dm_boots", icon: "projecte:dm_boots"}
+      ]
+      rewards: [
+        {id: "7B01000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 22}
+        {id: "7B01000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000002612", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000002700"
+      title: "Outfit with Red Matter"
+      icon: "projecte:rm_chestplate"
+      x: 11.293d
+      y: 31.726d
+      description: [
+        "{\"text\":\"Fuels and Matter\",\"color\":\"#ECADAD\",\"bold\":true}"
+        "{\"text\":\"• Upgrade the four slots into Red Matter armor.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Reserve the Red pieces for the corresponding Gem later.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Red Matter Armor and the Gem ingredients have different native recipes for each slot.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000002600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002701", type: "auram:equivalence_milestone", milestone: "gear/projecte:rm_helmet", icon: "projecte:rm_helmet"}
+        {id: "7B01000000002702", type: "auram:equivalence_milestone", milestone: "gear/projecte:rm_chestplate", icon: "projecte:rm_chestplate"}
+        {id: "7B01000000002703", type: "auram:equivalence_milestone", milestone: "gear/projecte:rm_leggings", icon: "projecte:rm_leggings"}
+        {id: "7B01000000002704", type: "auram:equivalence_milestone", milestone: "gear/projecte:rm_boots", icon: "projecte:rm_boots"}
+      ]
+      rewards: [
+        {id: "7B01000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 24}
+        {id: "7B01000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000002712", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000002800"
+      title: "Complete the Gem Set"
+      icon: "projecte:gem_chestplate"
+      x: 12.693d
+      y: 35.661d
+      description: [
+        "{\"text\":\"Fuels and Matter\",\"color\":\"#ECADAD\",\"bold\":true}"
+        "{\"text\":\"• Combine each Red piece and an Omega with that slot's native special items.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the full Gem set in your equipment slots.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram disables offensive Gem powers. The mode and passive movement or support effects follow the current server settings.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000002700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002801", type: "auram:equivalence_milestone", milestone: "gear/projecte:gem_helmet", icon: "projecte:gem_helmet"}
+        {id: "7B01000000002802", type: "auram:equivalence_milestone", milestone: "gear/projecte:gem_chestplate", icon: "projecte:gem_chestplate"}
+        {id: "7B01000000002803", type: "auram:equivalence_milestone", milestone: "gear/projecte:gem_leggings", icon: "projecte:gem_leggings"}
+        {id: "7B01000000002804", type: "auram:equivalence_milestone", milestone: "gear/projecte:gem_boots", icon: "projecte:gem_boots"}
+      ]
+      rewards: [
+        {id: "7B01000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 26}
+        {id: "7B01000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000002812", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000002900"
+      title: "Master of Equivalence"
+      icon: "projecte:klein_star_omega"
+      x: 14.094d
+      y: 39.595d
+      description: [
+        "{\"text\":\"Fuels and Matter\",\"color\":\"#ECADAD\",\"bold\":true}"
+        "{\"text\":\"• Finish the two Red Matter multi-tools, retain an Omega, and demonstrate portable transmutation and a working MK2 Condenser.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This is a complete late-game exchange kit. Claim one Adapt Power and a late Matter draw.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000002800"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B01000000002901", type: "auram:equivalence_milestone", milestone: "gear/projecte:klein_star_omega", icon: "projecte:klein_star_omega"}
+        {id: "7B01000000002902", type: "auram:equivalence_milestone", milestone: "gear/projecte:rm_morning_star", icon: "projecte:rm_morning_star"}
+        {id: "7B01000000002903", type: "auram:equivalence_milestone", milestone: "gear/projecte:rm_katar", icon: "projecte:rm_katar"}
+        {id: "7B01000000002904", type: "auram:equivalence_milestone", milestone: "exchange/tablet", icon: "projecte:klein_star_omega"}
+        {id: "7B01000000002905", type: "auram:equivalence_milestone", milestone: "condenser/condenser_mk2", icon: "projecte:klein_star_omega"}
+      ]
+      rewards: [
+        {id: "7B01000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 44}
+        {id: "7B01000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 8}
+        {id: "7B01000000002912", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7B01000000002913", auto: "disabled", type: "item", item: "projecte:red_matter", count: 4}
+        {id: "7B01000000002914", auto: "disabled", type: "random", table_id: 8863365541641908227L}
+      ]
+    }
+    {
+      id: "7B01000000002A00"
+      title: "Activate a Pedestal"
+      icon: "projecte:dm_pedestal"
+      x: -7.563d
+      y: 9.026d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Place a Dark Matter Pedestal and insert a compatible artifact.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use it again with an empty hand to activate it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Activation toggles the device. Read what the installed item does in a pedestal before leaving it on.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002A01", type: "auram:equivalence_milestone", milestone: "gear/projecte:dm_pedestal", icon: "projecte:dm_pedestal"}
+        {id: "7B01000000002A02", type: "auram:equivalence_milestone", milestone: "pedestal/active", icon: "projecte:dm_pedestal"}
+      ]
+      rewards: [
+        {id: "7B01000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 17}
+        {id: "7B01000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 2}
+        {id: "7B01000000002A12", auto: "disabled", type: "random", table_id: 8863365541641908225L}
+      ]
+    }
+    {
+      id: "7B01000000002B00"
+      title: "Repair a Damaged Tool"
+      icon: "projecte:repair_talisman"
+      x: -3.13d
+      y: 14.733d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Carry a Repair Talisman with a compatible damaged tool, or stand at an active Talisman Pedestal.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait for a real durability increase.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native effect skips incompatible gear and a tool you are actively swinging. Careful Repair can improve a valid cycle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B01000000002A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002B01", type: "auram:equivalence_milestone", milestone: "gear/projecte:repair_talisman", icon: "projecte:repair_talisman"}
+        {id: "7B01000000002B02", type: "auram:equivalence_milestone", milestone: "repair/action", icon: "projecte:repair_talisman"}
+      ]
+      rewards: [
+        {id: "7B01000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 19}
+        {id: "7B01000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000002B12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000002C00"
+      title: "Set the Watch of Flowing Time"
+      icon: "projecte:watch_of_flowing_time"
+      x: -5.441d
+      y: 14.436d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Put a Watch of Flowing Time in the Pedestal and test activation beside one controlled machine.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram enables its configured acceleration. Verify one machine behaves well before applying it to a production line.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000002A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002C01", type: "auram:equivalence_milestone", milestone: "gear/projecte:watch_of_flowing_time", icon: "projecte:watch_of_flowing_time"}
+        {id: "7B01000000002C02", type: "auram:equivalence_milestone", milestone: "pedestal/watch_of_flowing_time", icon: "projecte:watch_of_flowing_time"}
+      ]
+      rewards: [
+        {id: "7B01000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 19}
+        {id: "7B01000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000002C12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000002D00"
+      title: "Fly with Swiftwolf"
+      icon: "projecte:swiftwolf_rending_gale"
+      x: -7.692d
+      y: 13.981d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Craft Swiftwolf's Rending Gale and consult its active flight and protection controls.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Carry fuel or native stored EMC.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Flight and projectile handling depend on the selected mode, your power, and where you wear or hold the ring.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000002A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002D01", type: "auram:equivalence_milestone", milestone: "gear/projecte:swiftwolf_rending_gale", icon: "projecte:swiftwolf_rending_gale"}
+      ]
+      rewards: [
+        {id: "7B01000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 16}
+        {id: "7B01000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000002D12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000002E00"
+      title: "Try the Harvest Ring"
+      icon: "projecte:harvest_goddess_band"
+      x: -10.049d
+      y: 18.264d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Try the Harvest Goddess Band beside a small farm or on a compatible Pedestal.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Watch a real growth or harvest action.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram disables the optional casual grass and flower growth setting. Use crops you actually wish to gather.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000002D00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002E01", type: "auram:equivalence_milestone", milestone: "gear/projecte:harvest_goddess_band", icon: "projecte:harvest_goddess_band"}
+      ]
+      rewards: [
+        {id: "7B01000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 18}
+        {id: "7B01000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000002E12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000002F00"
+      title: "Choose a Ring of Arcana Mode"
+      icon: "projecte:arcana_ring"
+      x: -12.405d
+      y: 22.547d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Combine the listed Harvest, Zero, Ignition and Swiftwolf rings.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect mode labels for each effect before testing it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The selected native mode determines which utility responds to the active controls.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000002E00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000002F01", type: "auram:equivalence_milestone", milestone: "gear/projecte:arcana_ring", icon: "projecte:arcana_ring"}
+      ]
+      rewards: [
+        {id: "7B01000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 20}
+        {id: "7B01000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000002F12", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000003000"
+      title: "Compact a Known Output"
+      icon: "projecte:gem_of_eternal_density"
+      x: -9.859d
+      y: 13.372d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Set the Gem of Eternal Density's target and filters, then run it with one small stockpile of known feed.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Its own tooltip describes the mode and target. Use a test stockpile before allowing it to consume a full bag.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000002A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000003001", type: "auram:equivalence_milestone", milestone: "gear/projecte:gem_of_eternal_density", icon: "projecte:gem_of_eternal_density"}
+      ]
+      rewards: [
+        {id: "7B01000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 16}
+        {id: "7B01000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000003012", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000003100"
+      title: "Pair the Gem with a Black Hole"
+      icon: "projecte:void_ring"
+      x: -12.879d
+      y: 17.469d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Build the Void Ring with the Gem and Black Hole Band.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try the inventory behavior on a small controlled set of items.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The ring combines native pickup and compaction functions. Check filters and carried capacity.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000003000"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000003101", type: "auram:equivalence_milestone", milestone: "gear/projecte:void_ring", icon: "projecte:void_ring"}
+      ]
+      rewards: [
+        {id: "7B01000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 18}
+        {id: "7B01000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000003112", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000003200"
+      title: "Carry Life and Memory"
+      icon: "projecte:life_stone"
+      x: -11.918d
+      y: 12.617d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Combine the Soul and Body Stones into a Life Stone.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Make a Mind Stone and inspect its native stored XP control.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Life support and XP storage are distinct item behaviors. The native tooltips and keybinds show the difference.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000002A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000003201", type: "auram:equivalence_milestone", milestone: "gear/projecte:life_stone", icon: "projecte:life_stone"}
+        {id: "7B01000000003202", type: "auram:equivalence_milestone", milestone: "gear/projecte:mind_stone", icon: "projecte:mind_stone"}
+      ]
+      rewards: [
+        {id: "7B01000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 16}
+        {id: "7B01000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000003212", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000003300"
+      title: "Carry Water and Lava"
+      icon: "projecte:evertide_amulet"
+      x: -14.755d
+      y: 11.229d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Make the two amulets and try filling a supported tank.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the held item's cost and projectile control.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native water actions are free where allowed. The Volcanite Amulet's standard operations cost 32 EMC.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000002A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000003301", type: "auram:equivalence_milestone", milestone: "gear/projecte:evertide_amulet", icon: "projecte:evertide_amulet"}
+        {id: "7B01000000003302", type: "auram:equivalence_milestone", milestone: "gear/projecte:volcanite_amulet", icon: "projecte:volcanite_amulet"}
+      ]
+      rewards: [
+        {id: "7B01000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 16}
+        {id: "7B01000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000003312", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000003400"
+      title: "Work at a Distance"
+      icon: "projecte:catalytic_lens"
+      x: -18.088d
+      y: 15.316d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Craft the Destruction Catalyst and the two lenses.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare their native mode, charge and resource requirements in an isolated area.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Separate terrain work from combat tools. Use native targeting with a valid EMC source.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000003300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000003401", type: "auram:equivalence_milestone", milestone: "gear/projecte:destruction_catalyst", icon: "projecte:destruction_catalyst"}
+        {id: "7B01000000003402", type: "auram:equivalence_milestone", milestone: "gear/projecte:catalytic_lens", icon: "projecte:catalytic_lens"}
+        {id: "7B01000000003403", type: "auram:equivalence_milestone", milestone: "gear/projecte:hyperkinetic_lens", icon: "projecte:hyperkinetic_lens"}
+      ]
+      rewards: [
+        {id: "7B01000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 18}
+        {id: "7B01000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000003412", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000003500"
+      title: "Set a Pattern with the Mercury Eye"
+      icon: "projecte:mercurial_eye"
+      x: -20.409d
+      y: 13.981d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Open the Mercury Eye inventory and select a small block pattern and target.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test one native operation before expanding the pattern.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Its mode changes the placement or substitution shape. Check the selected block and available EMC first.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000003300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000003501", type: "auram:equivalence_milestone", milestone: "gear/projecte:mercurial_eye", icon: "projecte:mercurial_eye"}
+      ]
+      rewards: [
+        {id: "7B01000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 18}
+        {id: "7B01000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 4}
+        {id: "7B01000000003512", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000003600"
+      title: "Protect a Workshop Approach"
+      icon: "projecte:interdiction_torch"
+      x: -17.228d
+      y: 9.563d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Place an Interdiction Torch away from the benches.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Observe its native protection against a hostile target or projectile.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram uses the hostile-target mode. The Torch is a separate placed tool with no pedestal activation.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000002A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000003601", type: "auram:equivalence_milestone", milestone: "gear/projecte:interdiction_torch", icon: "projecte:interdiction_torch"}
+      ]
+      rewards: [
+        {id: "7B01000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 16}
+        {id: "7B01000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 3}
+        {id: "7B01000000003612", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+    {
+      id: "7B01000000003700"
+      title: "Study the Nova Blocks"
+      icon: "projecte:nova_cataclysm"
+      x: -22.33d
+      y: 18.908d
+      description: [
+        "{\"text\":\"Alchemical Tools\",\"color\":\"#FCDAA8\",\"bold\":true}"
+        "{\"text\":\"• Craft the two Nova devices and read their installed tooltips before taking either to a test area.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep them away from the workshop. Their native drops and effects differ from ordinary mining.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B01000000003400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B01000000003701", type: "auram:equivalence_milestone", milestone: "gear/projecte:nova_catalyst", icon: "projecte:nova_catalyst"}
+        {id: "7B01000000003702", type: "auram:equivalence_milestone", milestone: "gear/projecte:nova_cataclysm", icon: "projecte:nova_cataclysm"}
+      ]
+      rewards: [
+        {id: "7B01000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:equivalence", amount: 20}
+        {id: "7B01000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:equivalence", amount: 5}
+        {id: "7B01000000003712", auto: "disabled", type: "random", table_id: 8863365541641908226L}
+      ]
+    }
+  ]
+}
