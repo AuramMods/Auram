@@ -346,6 +346,11 @@ if (gl_FragCoord.x > 18.+257. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+
 		suncol = vec3(0.0);
 	#endif
 	
+	if (auramTentInterior) {
+		// The scene fog pass composites local vapor against actual depth.
+		gl_FragData[0] = vec4(sky, 1.0);
+		return;
+	}
 	vec3 viewDirection = normalize(mat3(gbufferModelView) * viewVector);
 	float cloudDistance;
 	vec4 clouds = renderClouds(viewDirection, -1.0, vec2(fract(frameCounter/1.6180339887),1-fract(frameCounter/1.6180339887)), suncol*2.0, skyGroundCol/30.0, cloudDistance);

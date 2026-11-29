@@ -1,5 +1,6 @@
 uniform float noPuddleAreas;
 
+#include "/lib/auram_tent.glsl"
 #include "/lib/fog_noise.glsl"
 #include "/lib/vapor.glsl"
 #ifdef AURAM_ATUM_WEATHER
@@ -102,6 +103,21 @@ vec4 GetVolumetricFog(
 	vec3 AveragedAmbientColor,
 	inout float atmosphereAlpha
 ){
+	if (auramTentInterior) {
+		atmosphereAlpha = 1.0;
+		#ifdef AURAM_RENDER_VAPOR
+			vec3 origin = gbufferModelViewInverse[3].xyz;
+			vec3 direction = mat3(gbufferModelViewInverse) * viewDirection;
+			VaporRay ray = vaporRayInterval(origin, direction, surfaceDistance);
+			float transmission = 1.0;
+			float skyExposure = clamp(float(eyeBrightnessSmooth.y) / 240.0, 0.0, 1.0);
+			vec3 ambient = auramTentNeutralLight(AmbientColor) * mix(0.04, 0.25, skyExposure) + vec3(0.003);
+			VaporScattering vapor = traceVapor(origin, direction, ray, 0.0, ray.visible.y, ambient, transmission);
+			return vec4(vapor.ambient + vapor.blockLight, vapor.transmission);
+		#else
+			return vec4(0.0, 0.0, 0.0, 1.0);
+		#endif
+	}
 	#ifndef TOGGLE_VL_FOG
 		return vec4(cloud.rgb, 1.0);
 	#endif

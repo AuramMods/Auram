@@ -172,6 +172,7 @@ vec3 viewToWorld(vec3 viewPos) {
 }
 
 #include "/lib/Shadow_Params.glsl"
+#include "/lib/auram_tent.glsl"
 
 
 const float PI = 3.141592653589793238462643383279502884197169;
@@ -529,7 +530,7 @@ void main() {
 		if (nearReceiver) gl_FragData[0] = vec4(minshadowfilt, 0.1, 0.0, 0.0);
 
 		#ifdef Variable_Penumbra_Shadows
-			if (LabSSS > -1) {
+			if (!auramTentInterior && LabSSS > -1) {
 				
 				vec3 feetPlayerPos = cameraRelativePos + gbufferModelViewInverse[3].xyz;
 				vec3 projectedShadowPosition = mat3(shadowModelView) * feetPlayerPos  + shadowModelView[3].xyz;

@@ -113,6 +113,7 @@ vec2 calcWave(in vec3 pos) {
     return ret;
 }
 
+#include "/lib/auram_tent.glsl"
 #include "/lib/auram_weather.glsl"
 
 vec3 calcMovePlants(in vec3 pos) {
@@ -343,7 +344,7 @@ void main() {
 				// these wave off of the air. they wave uniformly
 				|| (mc_Entity.x == BLOCK_GRASS_TALL_UPPER || mc_Entity.x == BLOCK_AIR_WAVING)
 
-			) && abs(position.z) < 64.0
+			) && abs(position.z) < 64.0 && !auramTentInterior
 		){
    			vec3 worldpos = mat3(gbufferModelViewInverse) * position + gbufferModelViewInverse[3].xyz;
 			vec3 UnalteredWorldpos = worldpos;

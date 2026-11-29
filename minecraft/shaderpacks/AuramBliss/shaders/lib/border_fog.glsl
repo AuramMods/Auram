@@ -1,4 +1,7 @@
+#include "/lib/auram_tent.glsl"
+
 float borderFogFactor(vec3 playerPosition, float renderDistance) {
+    if (auramTentInterior) return 0.0;
     // Preserve the original radial fade for Distant Horizons.
     #ifdef DISTANT_HORIZONS
         float distanceToCamera = length(playerPosition);

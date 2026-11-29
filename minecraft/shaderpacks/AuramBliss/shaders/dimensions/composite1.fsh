@@ -1042,6 +1042,10 @@ void main() {
 				DirectLightColor = mix(DirectLightColor, biomeDirect, maxDistance);
 			#endif
 
+			if (auramTentInterior) {
+				AmbientLightColor = auramTentNeutralLight(AmbientLightColor);
+				DirectLightColor = auramTentNeutralLight(DirectLightColor);
+			}
 			bool inShadowmapBounds = false;
 		#endif
 
@@ -1198,14 +1202,15 @@ void main() {
 		projectedShadowPosition = projectedShadowPosition * vec3(0.5,0.5,0.5/6.0) + vec3(0.5,0.5,0.5) ;
 
 		float ShadowAlpha = 0.0; // this is for subsurface scattering later.
-		Shadows = ComputeShadowMap(projectedShadowPosition, distortFactor, noise_2, filteredShadow.x, flatNormNdotL, shadowMapFalloff, DirectLightColor, ShadowAlpha, LabSSS > 0.0);
-
-		// transition to fallback lightmap shadow mask.
-		Shadows = mix(isWater ? lightLeakFix : LM_shadowMapFallback, Shadows, shadowMapFalloff);
-
-		#ifdef OLD_LIGHTLEAK_FIX
-			if (isEyeInWater == 0) Shadows *= lightLeakFix; // light leak fix
-		#endif
+		if (auramTentInterior) {
+			Shadows = auramTentSunExposure(lightmap.y);
+		} else {
+			Shadows = ComputeShadowMap(projectedShadowPosition, distortFactor, noise_2, filteredShadow.x, flatNormNdotL, shadowMapFalloff, DirectLightColor, ShadowAlpha, LabSSS > 0.0);
+			Shadows = mix(isWater ? lightLeakFix : LM_shadowMapFallback, Shadows, shadowMapFalloff);
+			#ifdef OLD_LIGHTLEAK_FIX
+				if (isEyeInWater == 0) Shadows *= lightLeakFix;
+			#endif
+		}
 	#endif
 	
 	////////////////////////////////////////////////////////////////////////////////////////////
@@ -1432,7 +1437,7 @@ void main() {
 						skipContactTrace = skipContactTrace && (!hasSunScattering || shadowMapFalloff2 == 1.0);
 					#endif
 				#endif
-				if (!skipContactTrace) {
+				if (!auramTentInterior && !skipContactTrace) {
 					vec2 contact = SSRT_Shadows(auramSurfaceViewPosition(texcoord/RENDER_SCALE, z, DH_depth1), isDHrange, normalize(WsunVec*mat3(gbufferModelViewInverse)), interleaved_gradientNoise(), isLeaf || isGrass, hand);
 					Shadows = min(Shadows, contact.r);
 					ShadowBlockerDepth = mix(contact.g, ShadowBlockerDepth, shadowMapFalloff2);
@@ -1442,7 +1447,7 @@ void main() {
 			
             #if SSS_TYPE != 0
 			float scatteringAngle = clamp(dot(feetPlayerPos_normalized, WsunVec), 0.0, 1.0);
-			if (hasSunScattering) {
+			if (!auramTentInterior && hasSunScattering) {
 				Direct_SSS = SubsurfaceScattering_sun(albedo, ShadowBlockerDepth, sunSSS_density, scatteringAngle, SSS_shadow, shadowMapFalloff2);
 			}
 

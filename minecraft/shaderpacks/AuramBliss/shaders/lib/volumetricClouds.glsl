@@ -1,3 +1,4 @@
+#include "/lib/auram_tent.glsl"
 #include "/lib/auram_weather.glsl"
 #include "/lib/auram_storm.glsl"
 #ifdef ATUM_SHADER
@@ -563,6 +564,7 @@ vec4 renderClouds(
 	out float cloudDistance
 ){
 	cloudDistance = maxCloudTraceDistance;
+	if (auramTentInterior) return vec4(0.0, 0.0, 0.0, 1.0);
 	#ifndef VOLUMETRIC_CLOUDS
 		return vec4(0.0,0.0,0.0,1.0);
 	#endif
@@ -760,6 +762,7 @@ float getLowCloudShadowDensity(vec3 worldPos, vec3 lightDirection) {
 #endif
 
 float GetCloudShadow(vec3 feetPlayerPos){
+	if (auramTentInterior) return 1.0;
 #ifdef CLOUDS_SHADOWS
 	vec3 playerPos = feetPlayerPos + cameraPosition;
 
@@ -793,6 +796,7 @@ float GetCloudShadow(vec3 feetPlayerPos){
 
 
 float GetCloudShadow_VLFOG(vec3 WorldPos, vec3 WorldSpace_sunVec){
+	if (auramTentInterior) return 1.0;
 #ifdef CLOUDS_SHADOWS
 
 	float shadow = 0.0;

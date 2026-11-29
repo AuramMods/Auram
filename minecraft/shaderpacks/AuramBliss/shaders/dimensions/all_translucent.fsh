@@ -653,15 +653,19 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 
 		vec3 shadowPlayerPos = mat3(gbufferModelViewInverse) * viewPos + gbufferModelViewInverse[3].xyz;
 
-		Shadows = ComputeShadowMap(DirectLightColor, shadowPlayerPos, shadowMapFalloff, blueNoise());
-
-		Shadows = mix(LM_shadowMapFallback, Shadows, shadowMapFalloff2);
-
-		Shadows *= pow(GetCloudShadow(feetPlayerPos),3);
+		if (auramTentInterior) {
+			DirectLightColor = auramTentNeutralLight(DirectLightColor);
+			Shadows = auramTentSunExposure(lightmap.y);
+		} else {
+			Shadows = ComputeShadowMap(DirectLightColor, shadowPlayerPos, shadowMapFalloff, blueNoise());
+			Shadows = mix(LM_shadowMapFallback, Shadows, shadowMapFalloff2);
+			Shadows *= pow(GetCloudShadow(feetPlayerPos),3);
+		}
 
 		Direct_lighting = DirectLightColor * NdotL * Shadows;
 
 		vec3 AmbientLightColor = averageSkyCol_Clouds/30.0;
+		if (auramTentInterior) AmbientLightColor = auramTentNeutralLight(AmbientLightColor);
 
 		vec3 ambientcoefs = worldSpaceNormal / dot(abs(worldSpaceNormal), vec3(1.0));
 		float SkylightDir = ambientcoefs.y*1.5;

@@ -316,6 +316,7 @@ void ApplyDistortion(inout vec2 Texcoord, vec2 TangentNormals, float lineardista
 uniform int dhRenderDistance;
 uniform float eyeAltitude;
 
+#include "/lib/auram_tent.glsl"
 #include "/lib/auram_warp_mist.glsl"
 
 void main() {
@@ -511,7 +512,7 @@ void main() {
 //////////// blindness, nightvision, liquid fogs and misc fogs
 
 #if defined OVERWORLD_SHADER && defined CAVE_FOG
-    if (isEyeInWater == 0 && eyeAltitude < 1500){
+    if (!auramTentInterior && isEyeInWater == 0 && eyeAltitude < 1500){
 
       vec3 cavefogCol = vec3(CaveFogColor_R, CaveFogColor_G, CaveFogColor_B);
 

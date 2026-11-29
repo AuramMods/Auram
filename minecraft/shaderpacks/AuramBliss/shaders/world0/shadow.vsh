@@ -50,6 +50,7 @@ uniform int blockEntityId;
 uniform int entityId;
 
 #include "/lib/Shadow_Params.glsl"
+#include "/lib/auram_tent.glsl"
 #include "/lib/bokeh.glsl"
 #include "/lib/blocks.glsl"
 #include "/lib/entities.glsl"
@@ -217,6 +218,12 @@ void main() {
 	#ifdef IS_LPV_ENABLED
 		PopulateShadowVoxel(playerpos);
 	#endif
+
+	if (auramTentInterior) {
+		// Keep voxel writes for local lighting and clip the shadow geometry.
+		gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+		return;
+	}
 
 	// #ifdef WAVY_PLANTS
   	// 	bool istopv = gl_MultiTexCoord0.t < mc_midTexCoord.t;
