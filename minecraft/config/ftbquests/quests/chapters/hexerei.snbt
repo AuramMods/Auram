@@ -1,0 +1,1489 @@
+{
+  id: "7AF9000000000000"
+  filename: "hexerei"
+  title: "Hexerei"
+  icon: "hexerei:book_of_shadows"
+  order_index: -51
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AF9000000000100"
+      title: "Open the Hexerei Field Guide"
+      icon: "hexerei:book_of_shadows"
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"Hexerei\",\"color\":\"#DFBEF3\",\"bold\":true}"
+        "{\"text\":\"• Hold Hexerei’s Book of Shadows, including an Akashic Tome set to that book.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• You can also discover Wicken by finishing witchwork or crafting starter equipment.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A raw herb on the roadside can wait until you decide to practice.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF9000000000101", type: "auram:wicken_milestone", milestone: "discovery", icon: "hexerei:book_of_shadows"}
+      ]
+      rewards: [
+        {id: "7AF9000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 10}
+        {id: "7AF9000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 1}
+      ]
+    }
+    {
+      id: "7AF9000000000200"
+      title: "Make an Altar and Read the Book"
+      icon: "hexerei:book_of_shadows_altar"
+      x: -8.578d
+      y: -2.337d
+      description: [
+        "{\"text\":\"The Field Guide\",\"color\":\"#C6DEC2\",\"bold\":true}"
+        "{\"text\":\"• Place the Book of Shadows on any Hexerei Altar, then right-click again to open it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Follow the Index, use the bottom-corner arrows, and bookmark a page.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Crouch-right-click the altar to take the guide back. Recipe and use links support JEI.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF9000000000201", type: "auram:wicken_milestone", milestone: "guide/altar", icon: "hexerei:book_of_shadows_altar"}
+      ]
+      rewards: [
+        {id: "7AF9000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 17}
+        {id: "7AF9000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 2}
+        {id: "7AF9000000000212", auto: "disabled", type: "item", item: "minecraft:book", count: 1}
+      ]
+    }
+    {
+      id: "7AF9000000000300"
+      title: "Find Wood in Willow Swamp"
+      icon: "hexerei:willow_log"
+      x: -15.467d
+      y: -2.205d
+      description: [
+        "{\"text\":\"The Field Guide\",\"color\":\"#C6DEC2\",\"bold\":true}"
+        "{\"text\":\"• Collect Willow Logs and a sapling in Willow Swamp.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check Witch Huts for workshop supplies and look for the larger Dark Coven in swamp country.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Grow the sapling back home for boat parts, woodcuts and Willow Broom materials.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000200"]
+      tasks: [
+        {id: "7AF9000000000301", type: "auram:wicken_milestone", milestone: "gear/hexerei:willow_log", icon: "hexerei:willow_log"}
+        {id: "7AF9000000000302", type: "auram:wicken_milestone", milestone: "gear/hexerei:willow_sapling", icon: "hexerei:willow_sapling"}
+      ]
+      rewards: [
+        {id: "7AF9000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 16}
+        {id: "7AF9000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+      ]
+    }
+    {
+      id: "7AF9000000000400"
+      title: "Bring Home Mahogany"
+      icon: "hexerei:mahogany_log"
+      x: -14.828d
+      y: -4.039d
+      description: [
+        "{\"text\":\"The Field Guide\",\"color\":\"#C6DEC2\",\"bold\":true}"
+        "{\"text\":\"• Save a supply of Mahogany Logs and a sapling.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check forest routes around the Nature Coven and Owl Post Office for relevant fieldwork.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Mahogany planks and slabs can make the original Book of Shadows Altar.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000200"]
+      tasks: [
+        {id: "7AF9000000000401", type: "auram:wicken_milestone", milestone: "gear/hexerei:mahogany_log", icon: "hexerei:mahogany_log"}
+        {id: "7AF9000000000402", type: "auram:wicken_milestone", milestone: "gear/hexerei:mahogany_sapling", icon: "hexerei:mahogany_sapling"}
+      ]
+      rewards: [
+        {id: "7AF9000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 16}
+        {id: "7AF9000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+      ]
+    }
+    {
+      id: "7AF9000000000500"
+      title: "Find Witch Hazel in Birch Country"
+      icon: "hexerei:witch_hazel_log"
+      x: -13.824d
+      y: -5.774d
+      description: [
+        "{\"text\":\"The Field Guide\",\"color\":\"#C6DEC2\",\"bold\":true}"
+        "{\"text\":\"• Look in Birch Forest for the Witch Hazel tree.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bring back a log and a sapling for a renewable supply.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"It has its own Woodcutter, furnishings and the middle tier of broom travel.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000200"]
+      tasks: [
+        {id: "7AF9000000000501", type: "auram:wicken_milestone", milestone: "gear/hexerei:witch_hazel_log", icon: "hexerei:witch_hazel_log"}
+        {id: "7AF9000000000502", type: "auram:wicken_milestone", milestone: "gear/hexerei:witch_hazel_sapling", icon: "hexerei:witch_hazel_sapling"}
+      ]
+      rewards: [
+        {id: "7AF9000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 16}
+        {id: "7AF9000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+      ]
+    }
+    {
+      id: "7AF9000000000600"
+      title: "Start a Supply of Field Herbs"
+      icon: "hexerei:sage_seed"
+      x: -6.148d
+      y: -5.161d
+      description: [
+        "{\"text\":\"Herb and Drying Work\",\"color\":\"#B0E4B1\",\"bold\":true}"
+        "{\"text\":\"• Gather Sage Seeds, Belladonna, Mandrake, Mugwort and Yellow Dock.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Plant Sage on farmland and reserve the flowers and leaves for drying.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The flower byproducts also feed Wax Blend. A Nature Coven can help you find a first stock of herbs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF9000000000601", type: "auram:wicken_milestone", milestone: "gear/hexerei:sage_seed", icon: "hexerei:sage_seed"}
+        {id: "7AF9000000000602", type: "auram:wicken_milestone", milestone: "gear/hexerei:belladonna_berries", icon: "hexerei:belladonna_berries"}
+        {id: "7AF9000000000603", type: "auram:wicken_milestone", milestone: "gear/hexerei:mandrake_root", icon: "hexerei:mandrake_root"}
+        {id: "7AF9000000000604", type: "auram:wicken_milestone", milestone: "gear/hexerei:mugwort_leaves", icon: "hexerei:mugwort_leaves"}
+        {id: "7AF9000000000605", type: "auram:wicken_milestone", milestone: "gear/hexerei:yellow_dock_leaves", icon: "hexerei:yellow_dock_leaves"}
+      ]
+      rewards: [
+        {id: "7AF9000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 14}
+        {id: "7AF9000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 2}
+        {id: "7AF9000000000612", auto: "disabled", type: "random", table_id: 8861113741828222977L}
+      ]
+    }
+    {
+      id: "7AF9000000000700"
+      title: "Hang the First Drying Rack"
+      icon: "hexerei:herb_drying_rack"
+      x: -10.627d
+      y: -8.921d
+      description: [
+        "{\"text\":\"Herb and Drying Work\",\"color\":\"#B0E4B1\",\"bold\":true}"
+        "{\"text\":\"• Put up an Herb Drying Rack and right-click an empty slot with Sage.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set aside the other two slots for a different herb or a wet brush.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A stock rack can hold three stacks of three. Empty slots and finished products are easiest to manage with an empty hand.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000600"]
+      tasks: [
+        {id: "7AF9000000000701", type: "auram:wicken_milestone", milestone: "gear/hexerei:herb_drying_rack", icon: "hexerei:herb_drying_rack"}
+      ]
+      rewards: [
+        {id: "7AF9000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 16}
+        {id: "7AF9000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+        {id: "7AF9000000000712", auto: "disabled", type: "item", item: "hexerei:sage_seed", count: 2}
+        {id: "7AF9000000000713", auto: "disabled", type: "random", table_id: 8861113741828222977L}
+      ]
+    }
+    {
+      id: "7AF9000000000800"
+      title: "Dry a Kitchen’s Worth of Sage"
+      icon: "hexerei:dried_sage"
+      x: -15.106d
+      y: -12.681d
+      description: [
+        "{\"text\":\"Herb and Drying Work\",\"color\":\"#B0E4B1\",\"bold\":true}"
+        "{\"text\":\"• Hang Sage and wait for it to become Dried Sage.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Remove the finished stack with a right-click.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Sage takes 2,000 ticks at the stock rate. The Airing Rack adaptation unlocks when your first work finishes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000700"]
+      tasks: [
+        {id: "7AF9000000000801", type: "auram:wicken_milestone", milestone: "rack/dry", icon: "hexerei:dried_sage"}
+        {id: "7AF9000000000802", type: "auram:wicken_milestone", milestone: "dry/hexerei:dried_sage", icon: "hexerei:dried_sage"}
+      ]
+      rewards: [
+        {id: "7AF9000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 21}
+        {id: "7AF9000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+        {id: "7AF9000000000812", auto: "disabled", type: "random", table_id: 8861113741828222978L}
+      ]
+    }
+    {
+      id: "7AF9000000000900"
+      title: "Keep a Dry Herb Collection"
+      icon: "hexerei:dried_belladonna_flowers"
+      x: -19.585d
+      y: -16.441d
+      description: [
+        "{\"text\":\"Herb and Drying Work\",\"color\":\"#B0E4B1\",\"bold\":true}"
+        "{\"text\":\"• Dry Belladonna and Mandrake Flowers alongside Mugwort and Yellow Dock Leaves.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a color-coded Herb Jar to keep the drying products easy to identify.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The installed pack restricts Herb Jars to herbs. Preserve enough fresh ingredients for blends and liquid recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000800"]
+      tasks: [
+        {id: "7AF9000000000901", type: "auram:wicken_milestone", milestone: "gear/hexerei:dried_belladonna_flowers", icon: "hexerei:dried_belladonna_flowers"}
+        {id: "7AF9000000000902", type: "auram:wicken_milestone", milestone: "gear/hexerei:dried_mandrake_flowers", icon: "hexerei:dried_mandrake_flowers"}
+        {id: "7AF9000000000903", type: "auram:wicken_milestone", milestone: "gear/hexerei:dried_mugwort_leaves", icon: "hexerei:dried_mugwort_leaves"}
+        {id: "7AF9000000000904", type: "auram:wicken_milestone", milestone: "gear/hexerei:dried_yellow_dock_leaves", icon: "hexerei:dried_yellow_dock_leaves"}
+      ]
+      rewards: [
+        {id: "7AF9000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 20}
+        {id: "7AF9000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000000A00"
+      title: "Set Out the Mixing Cauldron"
+      icon: "hexerei:mixing_cauldron"
+      x: 0.238d
+      y: -6.998d
+      description: [
+        "{\"text\":\"The Cauldron and the Moon\",\"color\":\"#D7AFED\",\"bold\":true}"
+        "{\"text\":\"• Craft the iron and torch Mixing Cauldron.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put it in a working spot where you can reach the tank, its eight input positions, and the result slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The tank holds two buckets. Add ingredients through the menu, from above, or using the installed JEI recipe transfer.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF9000000000A01", type: "auram:wicken_milestone", milestone: "gear/hexerei:mixing_cauldron", icon: "hexerei:mixing_cauldron"}
+      ]
+      rewards: [
+        {id: "7AF9000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 14}
+        {id: "7AF9000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 2}
+        {id: "7AF9000000000A12", auto: "disabled", type: "random", table_id: 8861113741828222977L}
+      ]
+    }
+    {
+      id: "7AF9000000000B00"
+      title: "Complete the First Fabric Mix"
+      icon: "hexerei:infused_fabric"
+      x: -5.541d
+      y: -11.324d
+      description: [
+        "{\"text\":\"The Cauldron and the Moon\",\"color\":\"#D7AFED\",\"bold\":true}"
+        "{\"text\":\"• Fill the Cauldron with water and set the Infused Fabric ingredients around its ring using the recipe display.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait for the finished pair of Infused Fabric in the side slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Secure the tank and leave result space before repeating the batch. A personally loaded mix opens Stirring Rhythm.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000A00"]
+      tasks: [
+        {id: "7AF9000000000B01", type: "auram:wicken_milestone", milestone: "mix/hexerei:infused_fabric", icon: "hexerei:infused_fabric"}
+      ]
+      rewards: [
+        {id: "7AF9000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 19}
+        {id: "7AF9000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+        {id: "7AF9000000000B12", auto: "disabled", type: "random", table_id: 8861113741828222978L}
+      ]
+    }
+    {
+      id: "7AF9000000000C00"
+      title: "Set Up a Heated Mix"
+      icon: "hexerei:pestle_and_mortar"
+      x: 2.427d
+      y: -11.955d
+      description: [
+        "{\"text\":\"The Cauldron and the Moon\",\"color\":\"#D7AFED\",\"bold\":true}"
+        "{\"text\":\"• Put a lit Campfire or Magma Block below the Cauldron, fill it with lava, and set out Quartz, Iron and Stone for the Pestle and Mortar recipe.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The cauldron starts stirring only while the actual conditions match. Check that a Campfire is lit.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000A00"]
+      tasks: [
+        {id: "7AF9000000000C01", type: "auram:wicken_milestone", milestone: "mix/hexerei:pestle_and_mortar", icon: "hexerei:pestle_and_mortar"}
+      ]
+      rewards: [
+        {id: "7AF9000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 19}
+        {id: "7AF9000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+        {id: "7AF9000000000C12", auto: "disabled", type: "item", item: "minecraft:campfire", count: 1}
+        {id: "7AF9000000000C13", auto: "disabled", type: "random", table_id: 8861113741828222978L}
+      ]
+    }
+    {
+      id: "7AF9000000000D00"
+      title: "Sew Witchwear"
+      icon: "hexerei:witch_helmet"
+      x: -7.876d
+      y: -16.098d
+      description: [
+        "{\"text\":\"The Cauldron and the Moon\",\"color\":\"#D7AFED\",\"bold\":true}"
+        "{\"text\":\"• Turn Infused Fabric into the Witch’s Hat, Robe, and Boots.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use their recipes for the required rings and tooling.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Witchwear can be dyed. Its pieces also make good display samples for the workshop.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000B00"]
+      tasks: [
+        {id: "7AF9000000000D01", type: "auram:wicken_milestone", milestone: "gear/hexerei:witch_helmet", icon: "hexerei:witch_helmet"}
+        {id: "7AF9000000000D02", type: "auram:wicken_milestone", milestone: "gear/hexerei:witch_chestplate", icon: "hexerei:witch_chestplate"}
+        {id: "7AF9000000000D03", type: "auram:wicken_milestone", milestone: "gear/hexerei:witch_boots", icon: "hexerei:witch_boots"}
+      ]
+      rewards: [
+        {id: "7AF9000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 18}
+        {id: "7AF9000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000000E00"
+      title: "Mix a Blood Sigil"
+      icon: "hexerei:blood_sigil"
+      x: -2.289d
+      y: -17.11d
+      description: [
+        "{\"text\":\"The Cauldron and the Moon\",\"color\":\"#D7AFED\",\"bold\":true}"
+        "{\"text\":\"• Alternate four Redstone and four Polished Blackstone around the Lava-filled Cauldron ring and keep the heat source active.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Seat the completed sigil in the upper-left slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The sigil slot is separate from the eight ingredient slots and should be clear when fitting a fresh sigil.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000C00"]
+      tasks: [
+        {id: "7AF9000000000E01", type: "auram:wicken_milestone", milestone: "mix/hexerei:blood_sigil", icon: "hexerei:blood_sigil"}
+      ]
+      rewards: [
+        {id: "7AF9000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 21}
+        {id: "7AF9000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000000F00"
+      title: "Bottle Blood from the Sigil"
+      icon: "hexerei:blood_bottle"
+      x: -2.967d
+      y: -22.183d
+      description: [
+        "{\"text\":\"The Cauldron and the Moon\",\"color\":\"#D7AFED\",\"bold\":true}"
+        "{\"text\":\"• With the Blood Sigil fitted, let a living entity touch the working inner region of the Cauldron while its tank is empty or contains blood.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Draw some with a Glass Bottle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native action damages the entity and adds 250 mB when it has room. Change fluids before the next process.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000E00"]
+      tasks: [
+        {id: "7AF9000000000F01", type: "auram:wicken_milestone", milestone: "decant/hexerei:blood_bottle", icon: "hexerei:blood_bottle"}
+      ]
+      rewards: [
+        {id: "7AF9000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 23}
+        {id: "7AF9000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000001000"
+      title: "Read the Crystal Ball"
+      icon: "hexerei:crystal_ball"
+      x: 3.45d
+      y: -16.994d
+      description: [
+        "{\"text\":\"The Cauldron and the Moon\",\"color\":\"#D7AFED\",\"bold\":true}"
+        "{\"text\":\"• Mix a Crystal Ball over heated Lava and place it where you can see it from the workshop.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the moon image to find a full-moon window.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Crystal Ball shows the Sun by day. Use the phase shown at night to schedule the Moon Dust batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000C00"]
+      tasks: [
+        {id: "7AF9000000001001", type: "auram:wicken_milestone", milestone: "mix/hexerei:crystal_ball", icon: "hexerei:crystal_ball"}
+      ]
+      rewards: [
+        {id: "7AF9000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 21}
+        {id: "7AF9000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000001100"
+      title: "Stir a Full-Moon Batch"
+      icon: "hexerei:moon_dust"
+      x: 4.473d
+      y: -22.033d
+      description: [
+        "{\"text\":\"The Cauldron and the Moon\",\"color\":\"#D7AFED\",\"bold\":true}"
+        "{\"text\":\"• Set alternating Glowstone Dust and Redstone in the water-filled Cauldron ring.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait for the full-moon recipe to start and take the four Moon Dust.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Crystal Ball makes it easier to get the timing right. Save a portion for the Moon Dust Brush.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001000"]
+      tasks: [
+        {id: "7AF9000000001101", type: "auram:wicken_milestone", milestone: "mix/hexerei:moon_dust", icon: "hexerei:moon_dust"}
+      ]
+      rewards: [
+        {id: "7AF9000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 23}
+        {id: "7AF9000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000001200"
+      title: "Craft the Warhammer and Mushroom Hat"
+      icon: "hexerei:warhammer"
+      x: 8.961d
+      y: -15.758d
+      description: [
+        "{\"text\":\"The Cauldron and the Moon\",\"color\":\"#D7AFED\",\"bold\":true}"
+        "{\"text\":\"• Make the Warhammer in heated Lava and use a full water tank for the Mushroom Witch Hat.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Clear the previous product before changing recipes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The hat uses a 2,000 mB recipe. The Warhammer is a separate high-cost project for a melee kit.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000C00"]
+      tasks: [
+        {id: "7AF9000000001201", type: "auram:wicken_milestone", milestone: "mix/hexerei:warhammer", icon: "hexerei:warhammer"}
+        {id: "7AF9000000001202", type: "auram:wicken_milestone", milestone: "mix/hexerei:mushroom_witch_hat", icon: "hexerei:warhammer"}
+      ]
+      rewards: [
+        {id: "7AF9000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 21}
+        {id: "7AF9000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000001300"
+      title: "Learn the Pestle and Mortar"
+      icon: "hexerei:pestle_and_mortar"
+      x: 0.714d
+      y: 6.978d
+      description: [
+        "{\"text\":\"Workshop Blends\",\"color\":\"#F9DAA4\",\"bold\":true}"
+        "{\"text\":\"• Place the Pestle and Mortar from your Cauldron or a native workshop.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Right-click to load ingredients one at a time.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Complete the recipe before removing the contents. The working mortar moves, then exposes the finished blend.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF9000000001301", type: "auram:wicken_milestone", milestone: "gear/hexerei:pestle_and_mortar", icon: "hexerei:pestle_and_mortar"}
+      ]
+      rewards: [
+        {id: "7AF9000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 14}
+        {id: "7AF9000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 2}
+        {id: "7AF9000000001312", auto: "disabled", type: "random", table_id: 8861113741828222977L}
+      ]
+    }
+    {
+      id: "7AF9000000001400"
+      title: "Grind Two Wax Blends"
+      icon: "hexerei:wax_blend"
+      x: 7.409d
+      y: 10.674d
+      description: [
+        "{\"text\":\"Workshop Blends\",\"color\":\"#F9DAA4\",\"bold\":true}"
+        "{\"text\":\"• Put Glow Berries and a Hexerei flower byproduct in a Pestle and Mortar.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait 200 stock ticks for a pair of Wax Blends.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep one blend for building. The completed grind opens Steady Pestle for your next batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001300"]
+      tasks: [
+        {id: "7AF9000000001401", type: "auram:wicken_milestone", milestone: "grind/hexerei:wax_blend", icon: "hexerei:wax_blend"}
+      ]
+      rewards: [
+        {id: "7AF9000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 19}
+        {id: "7AF9000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+        {id: "7AF9000000001412", auto: "disabled", type: "random", table_id: 8861113741828222978L}
+      ]
+    }
+    {
+      id: "7AF9000000001500"
+      title: "Mix a Mindful Trance Blend"
+      icon: "hexerei:mindful_trance_blend"
+      x: 4.415d
+      y: 11.614d
+      description: [
+        "{\"text\":\"Workshop Blends\",\"color\":\"#F9DAA4\",\"bold\":true}"
+        "{\"text\":\"• Grind Belladonna Flowers, three Belladonna Berries and Sage.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the finished blend for candle work.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This one uses a 300-tick stock grind. It is the native ingredient for a Growth candle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001300"]
+      tasks: [
+        {id: "7AF9000000001501", type: "auram:wicken_milestone", milestone: "grind/hexerei:mindful_trance_blend", icon: "hexerei:mindful_trance_blend"}
+      ]
+      rewards: [
+        {id: "7AF9000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 19}
+        {id: "7AF9000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+      ]
+    }
+    {
+      id: "7AF9000000001600"
+      title: "Prepare Seed Mixture Fresh"
+      icon: "hexerei:seed_mixture"
+      x: -1.999d
+      y: 12.002d
+      description: [
+        "{\"text\":\"Workshop Blends\",\"color\":\"#F9DAA4\",\"bold\":true}"
+        "{\"text\":\"• Grind Wheat, Pumpkin, Melon, Beetroot and Sage Seeds together.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take the Seed Mixture when the grinding animation ends.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Save several batches for Crow taming; a single snack may not be enough.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001300"]
+      tasks: [
+        {id: "7AF9000000001601", type: "auram:wicken_milestone", milestone: "grind/hexerei:seed_mixture", icon: "hexerei:seed_mixture"}
+      ]
+      rewards: [
+        {id: "7AF9000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 19}
+        {id: "7AF9000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+      ]
+    }
+    {
+      id: "7AF9000000001700"
+      title: "Melt a Tank of Tallow"
+      icon: "hexerei:tallow_bucket"
+      x: 7.632d
+      y: -3.812d
+      description: [
+        "{\"text\":\"The Candle Workshop\",\"color\":\"#FFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Use water, real heat and eight meltable items in the Cauldron.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Honeycomb, ordinary candles and Animal Fat are accepted.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The fluid turns into Tallow. A spare tank or bucket makes it easier to switch between Tallow and potion recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF9000000001701", type: "auram:wicken_milestone", milestone: "fluid/hexerei:tallow_fluid", icon: "hexerei:tallow_bucket"}
+      ]
+      rewards: [
+        {id: "7AF9000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 17}
+        {id: "7AF9000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 2}
+      ]
+    }
+    {
+      id: "7AF9000000001800"
+      title: "Make a Candle in Three Dips"
+      icon: "hexerei:candle_dipper"
+      x: 13.192d
+      y: -6.59d
+      description: [
+        "{\"text\":\"The Candle Workshop\",\"color\":\"#FFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Fit the Candle Dipper above the Tallow Cauldron and hang String.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait through three dips and collect a finished candle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A plain candle pays 50 mB on each wet step. Each of the Dipper’s three slots follows its own cycle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001700"]
+      tasks: [
+        {id: "7AF9000000001801", type: "auram:wicken_milestone", milestone: "dip/hexerei:candle", icon: "hexerei:candle_dipper"}
+      ]
+      rewards: [
+        {id: "7AF9000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 19}
+        {id: "7AF9000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+        {id: "7AF9000000001812", auto: "disabled", type: "item", item: "minecraft:string", count: 8}
+        {id: "7AF9000000001813", auto: "disabled", type: "random", table_id: 8861113741828222978L}
+      ]
+    }
+    {
+      id: "7AF9000000001900"
+      title: "Customize a Candle"
+      icon: "hexerei:candle"
+      x: 13.843d
+      y: -13.507d
+      description: [
+        "{\"text\":\"The Candle Workshop\",\"color\":\"#FFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Dye a stock candle and use the Candle Dipper or crafting recipe display to inspect effect, base and height customization.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the candle in your hand and after placement.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Test base and dye choices on a spare candle before decorating your finished batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001800"]
+      tasks: [
+        {id: "7AF9000000001901", type: "auram:wicken_milestone", milestone: "make/hexerei:candle", icon: "hexerei:candle"}
+      ]
+      rewards: [
+        {id: "7AF9000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 21}
+        {id: "7AF9000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000001A00"
+      title: "Infuse a Regeneration Candle"
+      icon: "hexerei:candle"
+      x: 19.967d
+      y: -7.742d
+      description: [
+        "{\"text\":\"The Candle Workshop\",\"color\":\"#FFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Use regular Regeneration Potion fluid in the tank and hang a candle in the Dipper.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Once finished, light the candle to use its nearby effect.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The dipper preserves the input candle and adds the effect. Keep other potion grades separate.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001800"]
+      tasks: [
+        {id: "7AF9000000001A01", type: "auram:wicken_milestone", milestone: "candle/minecraft:regeneration", icon: "hexerei:candle"}
+      ]
+      rewards: [
+        {id: "7AF9000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 21}
+        {id: "7AF9000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000001B00"
+      title: "Brew a Cauldron of Potions"
+      icon: "hexerei:crystal_ball"
+      x: 22.45d
+      y: -14.109d
+      description: [
+        "{\"text\":\"The Candle Workshop\",\"color\":\"#FFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Heat Water and supply two Nether Wart via the potion recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Once the fluid changes, bottle a sample or prepare it for a follow-up brew.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the same bottle form and resulting potion in your Dipper recipe. JEI shows Hexerei’s fluid inputs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001A00"]
+      tasks: [
+        {id: "7AF9000000001B01", type: "auram:wicken_milestone", milestone: "brew/minecraft:awkward", icon: "hexerei:crystal_ball"}
+      ]
+      rewards: [
+        {id: "7AF9000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 23}
+        {id: "7AF9000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000001C00"
+      title: "Infuse Sunshine with a Thick Potion"
+      icon: "hexerei:candle"
+      x: 25.887d
+      y: -10.037d
+      description: [
+        "{\"text\":\"The Candle Workshop\",\"color\":\"#FFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Use regular Thick Potion fluid and dip a candle.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a finished Sunshine candle and light it during rain to see its effect.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Treat this as a separate batch from Regeneration. Use the tooltip to identify an infused candle after collecting it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001A00"]
+      tasks: [
+        {id: "7AF9000000001C01", type: "auram:wicken_milestone", milestone: "candle/hexerei:sunshine_effect", icon: "hexerei:candle"}
+      ]
+      rewards: [
+        {id: "7AF9000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 23}
+        {id: "7AF9000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000001D00"
+      title: "Make a Slow Falling Candle"
+      icon: "hexerei:candle"
+      x: 28.098d
+      y: -5.489d
+      description: [
+        "{\"text\":\"The Candle Workshop\",\"color\":\"#FFD6A1\",\"bold\":true}"
+        "{\"text\":\"• Fill the Dipper’s Cauldron with regular Slow Falling Potion fluid and dip a candle through to completion.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Light it somewhere you can safely test the radius.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The candle’s reaction is local. Recheck your effects before committing to a long drop.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001A00"]
+      tasks: [
+        {id: "7AF9000000001D01", type: "auram:wicken_milestone", milestone: "candle/minecraft:slow_falling", icon: "hexerei:candle"}
+      ]
+      rewards: [
+        {id: "7AF9000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 23}
+        {id: "7AF9000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000001E00"
+      title: "Light the Growth Blend"
+      icon: "hexerei:mindful_trance_blend"
+      x: 6.276d
+      y: 16.509d
+      description: [
+        "{\"text\":\"Workshop Blends\",\"color\":\"#F9DAA4\",\"bold\":true}"
+        "{\"text\":\"• Use the installed recipe to combine a Hexerei candle and Mindful Trance Blend.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect the effect in the tooltip, then light it near plants you want to grow.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Potion dipping and a crafting blend are separate routes to treating a candle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001500"]
+      tasks: [
+        {id: "7AF9000000001E01", type: "auram:wicken_milestone", milestone: "gear/hexerei:candle", icon: "hexerei:candle"}
+        {id: "7AF9000000001E02", type: "auram:wicken_milestone", milestone: "gear/hexerei:mindful_trance_blend", icon: "hexerei:mindful_trance_blend"}
+      ]
+      rewards: [
+        {id: "7AF9000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 18}
+        {id: "7AF9000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000001F00"
+      title: "Tie a Sage Bundle"
+      icon: "hexerei:sage_bundle"
+      x: 9.094d
+      y: 0.244d
+      description: [
+        "{\"text\":\"Protect the Workshop\",\"color\":\"#B6E4D0\",\"bold\":true}"
+        "{\"text\":\"• Surround one String with eight Sage to make a bundle, then put it on a Drying Rack.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the bundle separate from ordinary Dried Sage.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The bundle uses a longer drying recipe than loose leaves.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF9000000001F01", type: "auram:wicken_milestone", milestone: "gear/hexerei:sage_bundle", icon: "hexerei:sage_bundle"}
+      ]
+      rewards: [
+        {id: "7AF9000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 14}
+        {id: "7AF9000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 2}
+        {id: "7AF9000000001F12", auto: "disabled", type: "random", table_id: 8861113741828222977L}
+      ]
+    }
+    {
+      id: "7AF9000000002000"
+      title: "Light the Sage Ward"
+      icon: "hexerei:sage_burning_plate"
+      x: 15.72d
+      y: 0.422d
+      description: [
+        "{\"text\":\"Protect the Workshop\",\"color\":\"#B6E4D0\",\"bold\":true}"
+        "{\"text\":\"• Put the dried bundle on a Sage Burning Plate and use Flint and Steel.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Cycle to the ring display to see the radius of the lit ward.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram uses a 48-block radius for natural hostile spawns. A flame in the mount lets you see the plate is running.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001F00"]
+      tasks: [
+        {id: "7AF9000000002001", type: "auram:wicken_milestone", milestone: "dry/hexerei:dried_sage_bundle", icon: "hexerei:sage_burning_plate"}
+        {id: "7AF9000000002002", type: "auram:wicken_milestone", milestone: "sage/ignite", icon: "hexerei:sage_burning_plate"}
+      ]
+      rewards: [
+        {id: "7AF9000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 19}
+        {id: "7AF9000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+        {id: "7AF9000000002012", auto: "disabled", type: "item", item: "hexerei:sage", count: 6}
+      ]
+    }
+    {
+      id: "7AF9000000002100"
+      title: "Make a Woodcutter Bench"
+      icon: "hexerei:willow_woodcutter"
+      x: 8.214d
+      y: 3.014d
+      description: [
+        "{\"text\":\"The Woodcutter’s Bench\",\"color\":\"#E9D3A7\",\"bold\":true}"
+        "{\"text\":\"• Build the Willow Woodcutter using Iron, Andesite and Willow Planks.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the preview to choose a cut and take the finished block.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Mahogany and Witch Hazel also have cutters. Use a stock plank for your first trial.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF9000000002101", type: "auram:wicken_milestone", milestone: "gear/hexerei:willow_woodcutter", icon: "hexerei:willow_woodcutter"}
+      ]
+      rewards: [
+        {id: "7AF9000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 14}
+        {id: "7AF9000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 2}
+        {id: "7AF9000000002112", auto: "disabled", type: "random", table_id: 8861113741828222977L}
+      ]
+    }
+    {
+      id: "7AF9000000002200"
+      title: "Cut an Actual Connected Block"
+      icon: "hexerei:willow_connected"
+      x: 14.198d
+      y: 5.209d
+      description: [
+        "{\"text\":\"The Woodcutter’s Bench\",\"color\":\"#E9D3A7\",\"bold\":true}"
+        "{\"text\":\"• Select a connected panel, window or polished profile and collect its Woodcutter result.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• See how the quantity changes in the paid input slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Position two pieces together to inspect a continuous face.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002100"]
+      tasks: [
+        {id: "7AF9000000002201", type: "auram:wicken_milestone", milestone: "wood/cut", icon: "hexerei:willow_connected"}
+      ]
+      rewards: [
+        {id: "7AF9000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 19}
+        {id: "7AF9000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+        {id: "7AF9000000002212", auto: "disabled", type: "random", table_id: 8861113741828222978L}
+      ]
+    }
+    {
+      id: "7AF9000000002300"
+      title: "Compare Polished and Layered Profiles"
+      icon: "hexerei:polished_willow_pillar"
+      x: 21.173d
+      y: 5.529d
+      description: [
+        "{\"text\":\"The Woodcutter’s Bench\",\"color\":\"#E9D3A7\",\"bold\":true}"
+        "{\"text\":\"• Cut one polished connected panel, one layered finish and a pillar profile.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place samples against each other to see how each connection rule works.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Layered and pillar styles follow different adjoining faces. Use orientation to keep a seam where you want one.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002200"]
+      tasks: [
+        {id: "7AF9000000002301", type: "auram:wicken_milestone", milestone: "gear/hexerei:polished_willow_connected", icon: "hexerei:polished_willow_connected"}
+        {id: "7AF9000000002302", type: "auram:wicken_milestone", milestone: "gear/hexerei:polished_willow_layered", icon: "hexerei:polished_willow_layered"}
+        {id: "7AF9000000002303", type: "auram:wicken_milestone", milestone: "gear/hexerei:polished_willow_pillar", icon: "hexerei:polished_willow_pillar"}
+      ]
+      rewards: [
+        {id: "7AF9000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 18}
+        {id: "7AF9000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000002400"
+      title: "Wax a Connection"
+      icon: "hexerei:waxing_kit"
+      x: 18.91d
+      y: 9.178d
+      description: [
+        "{\"text\":\"The Woodcutter’s Bench\",\"color\":\"#E9D3A7\",\"bold\":true}"
+        "{\"text\":\"• Make a Waxing Kit in the Cauldron, load it with a Wax Blend and apply it to an eligible connected surface.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the seam with an unwaxed neighbor.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The kit can also remove wax. Waxed panels connect with compatible waxed panels.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002200"]
+      tasks: [
+        {id: "7AF9000000002401", type: "auram:wicken_milestone", milestone: "gear/hexerei:waxing_kit", icon: "hexerei:waxing_kit"}
+      ]
+      rewards: [
+        {id: "7AF9000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 18}
+        {id: "7AF9000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000002500"
+      title: "Store and Move a Coffer"
+      icon: "hexerei:coffer"
+      x: 6.148d
+      y: 5.161d
+      description: [
+        "{\"text\":\"Workshop Storage\",\"color\":\"#D0DFEE\",\"bold\":true}"
+        "{\"text\":\"• Put an herb sample in a Herb Jar and other supplies in a Coffer.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Pick up the Coffer and place it back to see its contents and dye preserved.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The crow switch is available on both. Use an expendable test item for your first Gather route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF9000000002501", type: "auram:wicken_milestone", milestone: "gear/hexerei:coffer", icon: "hexerei:coffer"}
+        {id: "7AF9000000002502", type: "auram:wicken_milestone", milestone: "gear/hexerei:herb_jar", icon: "hexerei:herb_jar"}
+      ]
+      rewards: [
+        {id: "7AF9000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 14}
+        {id: "7AF9000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 2}
+        {id: "7AF9000000002512", auto: "disabled", type: "random", table_id: 8861113741828222977L}
+      ]
+    }
+    {
+      id: "7AF9000000002600"
+      title: "Furnish the Witch’s Workshop"
+      icon: "hexerei:witch_hazel_chest"
+      x: 10.627d
+      y: 8.921d
+      description: [
+        "{\"text\":\"Workshop Storage\",\"color\":\"#D0DFEE\",\"bold\":true}"
+        "{\"text\":\"• Prepare a Hexerei Chest, a Chest Boat, and a carpet sample.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use them to move supplies between a woodland source and the workshop.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Woodcutter can instead finish supports, rails, shutters and other trim.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002500"]
+      tasks: [
+        {id: "7AF9000000002601", type: "auram:wicken_milestone", milestone: "gear/hexerei:witch_hazel_chest", icon: "hexerei:witch_hazel_chest"}
+        {id: "7AF9000000002602", type: "auram:wicken_milestone", milestone: "gear/hexerei:willow_chest_boat", icon: "hexerei:willow_chest_boat"}
+        {id: "7AF9000000002603", type: "auram:wicken_milestone", milestone: "gear/hexerei:infused_fabric_carpet", icon: "hexerei:infused_fabric_carpet"}
+      ]
+      rewards: [
+        {id: "7AF9000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 16}
+        {id: "7AF9000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+      ]
+    }
+    {
+      id: "7AF9000000002700"
+      title: "Commission the Witchwork Atelier"
+      icon: "hexerei:witch_helmet"
+      x: 22.346d
+      y: 0.6d
+      description: [
+        "{\"text\":\"Protect the Workshop\",\"color\":\"#B6E4D0\",\"bold\":true}"
+        "{\"text\":\"• Show you can mix and dry materials, grind a blend, then make an infused candle and light a Sage Ward.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Finish a Woodcutter job for your workshop.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The fieldwork receipts stay on the character who did the work. Claim a permanent Power and a stocked supply roll.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002000"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AF9000000002701", type: "auram:wicken_milestone", milestone: "cauldron/batch", icon: "hexerei:witch_helmet"}
+        {id: "7AF9000000002702", type: "auram:wicken_milestone", milestone: "mortar/grind", icon: "hexerei:witch_helmet"}
+        {id: "7AF9000000002703", type: "auram:wicken_milestone", milestone: "rack/dry", icon: "hexerei:witch_helmet"}
+        {id: "7AF9000000002704", type: "auram:wicken_milestone", milestone: "dipper/finish", icon: "hexerei:witch_helmet"}
+        {id: "7AF9000000002705", type: "auram:wicken_milestone", milestone: "candle/minecraft:regeneration", icon: "hexerei:witch_helmet"}
+        {id: "7AF9000000002706", type: "auram:wicken_milestone", milestone: "sage/ignite", icon: "hexerei:witch_helmet"}
+        {id: "7AF9000000002707", type: "auram:wicken_milestone", milestone: "wood/cut", icon: "hexerei:witch_helmet"}
+      ]
+      rewards: [
+        {id: "7AF9000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 44}
+        {id: "7AF9000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 8}
+        {id: "7AF9000000002712", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AF9000000002713", auto: "disabled", type: "item", item: "hexerei:infused_fabric", count: 8}
+        {id: "7AF9000000002714", auto: "disabled", type: "random", table_id: 8861113741828222979L}
+      ]
+    }
+    {
+      id: "7AF9000000002800"
+      title: "Prepare a Brush and Willow Broom"
+      icon: "hexerei:willow_broom"
+      x: -8.81d
+      y: 1.753d
+      description: [
+        "{\"text\":\"Broom Flight\",\"color\":\"#C3D9FA\",\"bold\":true}"
+        "{\"text\":\"• Mix a Willow Broom from its water recipe using the ring layout, including Gold Blocks and Bottles of Blood.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Make its Wet Broom Brush and dry it before installing.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A fitted brush enables flight. Crouch-right-click the placed broom to open its bag and attachment slots.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF9000000002801", type: "auram:wicken_milestone", milestone: "gear/hexerei:willow_broom", icon: "hexerei:willow_broom"}
+        {id: "7AF9000000002802", type: "auram:wicken_milestone", milestone: "dry/hexerei:broom_brush", icon: "hexerei:willow_broom"}
+      ]
+      rewards: [
+        {id: "7AF9000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 17}
+        {id: "7AF9000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 2}
+        {id: "7AF9000000002812", auto: "disabled", type: "random", table_id: 8861113741828222977L}
+      ]
+    }
+    {
+      id: "7AF9000000002900"
+      title: "Fly Through a Brush Wear Step"
+      icon: "hexerei:broom_brush"
+      x: -15.229d
+      y: 3.03d
+      description: [
+        "{\"text\":\"Broom Flight\",\"color\":\"#C3D9FA\",\"bold\":true}"
+        "{\"text\":\"• Place and mount the Willow Broom with the working brush equipped.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Sustain a short flight until it uses its brush.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Jump climbs. Use the Broom Descend binding for a controlled landing. Brushkeeper can help on later flights.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002800"]
+      tasks: [
+        {id: "7AF9000000002901", type: "auram:wicken_milestone", milestone: "flight/willow", icon: "hexerei:broom_brush"}
+      ]
+      rewards: [
+        {id: "7AF9000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 19}
+        {id: "7AF9000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+        {id: "7AF9000000002912", auto: "disabled", type: "random", table_id: 8861113741828222978L}
+      ]
+    }
+    {
+      id: "7AF9000000002A00"
+      title: "Upgrade to Witch Hazel Flight"
+      icon: "hexerei:witch_hazel_broom"
+      x: -19.345d
+      y: 8.626d
+      description: [
+        "{\"text\":\"Broom Flight\",\"color\":\"#C3D9FA\",\"bold\":true}"
+        "{\"text\":\"• Mix the Witch Hazel Broom using a Diamond, local logs and the guide’s ordered ring.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fit a brush and fly the new broom to prove its handling.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This is the middle tier for speed. Its recipe opens an upgrade path without netherite.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002900"]
+      tasks: [
+        {id: "7AF9000000002A01", type: "auram:wicken_milestone", milestone: "gear/hexerei:witch_hazel_broom", icon: "hexerei:witch_hazel_broom"}
+        {id: "7AF9000000002A02", type: "auram:wicken_milestone", milestone: "flight/witch_hazel", icon: "hexerei:witch_hazel_broom"}
+      ]
+      rewards: [
+        {id: "7AF9000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 21}
+        {id: "7AF9000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000002B00"
+      title: "Ride the Mahogany Broom"
+      icon: "hexerei:mahogany_broom"
+      x: -25.081d
+      y: 11.184d
+      description: [
+        "{\"text\":\"Broom Flight\",\"color\":\"#C3D9FA\",\"bold\":true}"
+        "{\"text\":\"• Spend a Netherite Ingot on the Mahogany Broom recipe and take the new broom for a real flight.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use its shorter travel time to build a route between two places.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Unload valuables and keep a spare brush before taking a first long trip.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002A00"]
+      tasks: [
+        {id: "7AF9000000002B01", type: "auram:wicken_milestone", milestone: "gear/hexerei:mahogany_broom", icon: "hexerei:mahogany_broom"}
+        {id: "7AF9000000002B02", type: "auram:wicken_milestone", milestone: "flight/mahogany", icon: "hexerei:mahogany_broom"}
+      ]
+      rewards: [
+        {id: "7AF9000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 23}
+        {id: "7AF9000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000002C00"
+      title: "Dry an Enhanced Broom Brush"
+      icon: "hexerei:herb_enhanced_broom_brush"
+      x: -20.688d
+      y: 6.527d
+      description: [
+        "{\"text\":\"Broom Flight\",\"color\":\"#C3D9FA\",\"bold\":true}"
+        "{\"text\":\"• Mix the Wet Enhanced Broom Brush and dry it on the rack.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fit the dry result in the broom’s Brush module.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The pack gives the Enhanced Broom Brush twice the stock durability.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002900"]
+      tasks: [
+        {id: "7AF9000000002C01", type: "auram:wicken_milestone", milestone: "dry/hexerei:herb_enhanced_broom_brush", icon: "hexerei:herb_enhanced_broom_brush"}
+      ]
+      rewards: [
+        {id: "7AF9000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 21}
+        {id: "7AF9000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000002D00"
+      title: "Dry the Lunar Brush"
+      icon: "hexerei:moon_dust_brush"
+      x: -26.822d
+      y: 8.462d
+      description: [
+        "{\"text\":\"Broom Flight\",\"color\":\"#C3D9FA\",\"bold\":true}"
+        "{\"text\":\"• Use Moon Dust and the Cauldron recipe to create a wet lunar brush, then dry it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare a regular ride with a full-moon one.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Moon Dust Brush matches enhanced durability and can give a speed boost.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002C00"]
+      tasks: [
+        {id: "7AF9000000002D01", type: "auram:wicken_milestone", milestone: "dry/hexerei:moon_dust_brush", icon: "hexerei:moon_dust_brush"}
+      ]
+      rewards: [
+        {id: "7AF9000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 23}
+        {id: "7AF9000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000002E00"
+      title: "Fit a Broom Satchel"
+      icon: "hexerei:small_satchel"
+      x: -21.648d
+      y: 4.307d
+      description: [
+        "{\"text\":\"Broom Flight\",\"color\":\"#C3D9FA\",\"bold\":true}"
+        "{\"text\":\"• Mixed in water, Small, Medium and Large Satchels add storage.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test each type in the middle module slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Each ordinary size adds nine more slots. For long trips, decide between space and an automatic replacement brush.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002900"]
+      tasks: [
+        {id: "7AF9000000002E01", type: "auram:wicken_milestone", milestone: "gear/hexerei:small_satchel", icon: "hexerei:small_satchel"}
+        {id: "7AF9000000002E02", type: "auram:wicken_milestone", milestone: "gear/hexerei:medium_satchel", icon: "hexerei:medium_satchel"}
+        {id: "7AF9000000002E03", type: "auram:wicken_milestone", milestone: "gear/hexerei:large_satchel", icon: "hexerei:large_satchel"}
+      ]
+      rewards: [
+        {id: "7AF9000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 18}
+        {id: "7AF9000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000002F00"
+      title: "Pack Spare Brushes and Ender Storage"
+      icon: "hexerei:replacer_satchel"
+      x: -28.067d
+      y: 5.583d
+      description: [
+        "{\"text\":\"Broom Flight\",\"color\":\"#C3D9FA\",\"bold\":true}"
+        "{\"text\":\"• Mix an Ender Satchel in heated Lava and a Replacer Satchel using Thick Potion fluid.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test each on the broom while on the ground.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Replacer Satchel can pick a spare brush from its storage. The Ender Satchel links your Ender Chest.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002E00"]
+      tasks: [
+        {id: "7AF9000000002F01", type: "auram:wicken_milestone", milestone: "gear/hexerei:ender_satchel", icon: "hexerei:ender_satchel"}
+        {id: "7AF9000000002F02", type: "auram:wicken_milestone", milestone: "gear/hexerei:replacer_satchel", icon: "hexerei:replacer_satchel"}
+      ]
+      rewards: [
+        {id: "7AF9000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 20}
+        {id: "7AF9000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000003000"
+      title: "Choose a Tip for the Route"
+      icon: "hexerei:broom_waterproof_tip"
+      x: -22.207d
+      y: 2.007d
+      description: [
+        "{\"text\":\"Broom Flight\",\"color\":\"#C3D9FA\",\"bold\":true}"
+        "{\"text\":\"• Compare the Waterproof Tip, Netherite Tip and passenger seat in the first module slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Pick for the route and how many riders you need.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"These attachments occupy the same module slot. Check the item’s own conditions before taking it into water or Lava.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002900"]
+      tasks: [
+        {id: "7AF9000000003001", type: "auram:wicken_milestone", milestone: "gear/hexerei:broom_waterproof_tip", icon: "hexerei:broom_waterproof_tip"}
+        {id: "7AF9000000003002", type: "auram:wicken_milestone", milestone: "gear/hexerei:broom_netherite_tip", icon: "hexerei:broom_netherite_tip"}
+        {id: "7AF9000000003003", type: "auram:wicken_milestone", milestone: "gear/hexerei:broom_seat", icon: "hexerei:broom_seat"}
+      ]
+      rewards: [
+        {id: "7AF9000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 18}
+        {id: "7AF9000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000003100"
+      title: "Tune the Thruster Brush"
+      icon: "hexerei:broom_thruster_brush"
+      x: -30.817d
+      y: 13.741d
+      description: [
+        "{\"text\":\"Broom Flight\",\"color\":\"#C3D9FA\",\"bold\":true}"
+        "{\"text\":\"• Follow the installed Thruster Brush recipe, fit it, and practice starting and stopping above a clear landing area.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The pack gives it 400 stock wear steps. Keep room for a swap when it wears down.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002B00"]
+      tasks: [
+        {id: "7AF9000000003101", type: "auram:wicken_milestone", milestone: "gear/hexerei:broom_thruster_brush", icon: "hexerei:broom_thruster_brush"}
+      ]
+      rewards: [
+        {id: "7AF9000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 22}
+        {id: "7AF9000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000003200"
+      title: "Park and Summon a Broom"
+      icon: "hexerei:broom_whistle"
+      x: -22.356d
+      y: -0.33d
+      description: [
+        "{\"text\":\"Broom Flight\",\"color\":\"#C3D9FA\",\"bold\":true}"
+        "{\"text\":\"• Put up a Broom Stand and try it on a wall or floor.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bind a Broom Whistle to a placed broom, and fit a Broom Chain if you want a visual marker.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Whistle calls have their own distance and linkage. Test near the stand first.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000002900"]
+      tasks: [
+        {id: "7AF9000000003201", type: "auram:wicken_milestone", milestone: "gear/hexerei:broom_whistle", icon: "hexerei:broom_whistle"}
+        {id: "7AF9000000003202", type: "auram:wicken_milestone", milestone: "gear/hexerei:willow_broom_stand", icon: "hexerei:willow_broom_stand"}
+        {id: "7AF9000000003203", type: "auram:wicken_milestone", milestone: "gear/hexerei:broom_keychain", icon: "hexerei:broom_keychain"}
+      ]
+      rewards: [
+        {id: "7AF9000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 18}
+        {id: "7AF9000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000003300"
+      title: "Tame a Crow with Seed Mixture"
+      icon: "hexerei:seed_mixture"
+      x: -2.841d
+      y: 17.061d
+      description: [
+        "{\"text\":\"Workshop Blends\",\"color\":\"#F9DAA4\",\"bold\":true}"
+        "{\"text\":\"• Feed Seed Mixture to a wild Crow or drop your own mixture on the ground near it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait for hearts and check its owned commands.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Dropping food gives a better chance in this release. A Nature Coven is one place to find Crows.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000001600"]
+      tasks: [
+        {id: "7AF9000000003301", type: "auram:wicken_milestone", milestone: "familiar/crow", icon: "hexerei:seed_mixture"}
+      ]
+      rewards: [
+        {id: "7AF9000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 21}
+        {id: "7AF9000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+        {id: "7AF9000000003312", auto: "disabled", type: "item", item: "hexerei:seed_mixture", count: 2}
+        {id: "7AF9000000003313", auto: "disabled", type: "random", table_id: 8861113741828222978L}
+      ]
+    }
+    {
+      id: "7AF9000000003400"
+      title: "Select and Perch a Crow"
+      icon: "hexerei:crow_flute"
+      x: -3.684d
+      y: 22.119d
+      description: [
+        "{\"text\":\"Workshop Blends\",\"color\":\"#F9DAA4\",\"bold\":true}"
+        "{\"text\":\"• Crouch-right-click the Crow Flute to set a command.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use Select on your tame Crow, switch to Perch, and right-click a block for the new perch.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Select up to nine Crows if you want commands to affect a chosen crew.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000003300"]
+      tasks: [
+        {id: "7AF9000000003401", type: "auram:wicken_milestone", milestone: "gear/hexerei:crow_flute", icon: "hexerei:crow_flute"}
+      ]
+      rewards: [
+        {id: "7AF9000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 20}
+        {id: "7AF9000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000003500"
+      title: "Set Up a Gather Coffer"
+      icon: "hexerei:coffer"
+      x: 2.795d
+      y: 27.316d
+      description: [
+        "{\"text\":\"Workshop Blends\",\"color\":\"#F9DAA4\",\"bold\":true}"
+        "{\"text\":\"• Enable the Crow switch on a Coffer, seed it with the item you want gathered, and set the Crow to Help and Gather.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Drop a matching sample within its area.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"If its perch is set to that Coffer, it can collect a broader set of items. Test one item type first.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000003400"]
+      tasks: [
+        {id: "7AF9000000003501", type: "auram:wicken_milestone", milestone: "gear/hexerei:coffer", icon: "hexerei:coffer"}
+        {id: "7AF9000000003502", type: "auram:wicken_milestone", milestone: "gear/hexerei:herb_jar", icon: "hexerei:herb_jar"}
+      ]
+      rewards: [
+        {id: "7AF9000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 22}
+        {id: "7AF9000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000003600"
+      title: "Split Harvest and Gather Duties"
+      icon: "hexerei:mugwort_flowers"
+      x: -4.526d
+      y: 27.178d
+      description: [
+        "{\"text\":\"Workshop Blends\",\"color\":\"#F9DAA4\",\"bold\":true}"
+        "{\"text\":\"• Pick a plot of ripe crops or Hexerei herbs and set one Crow to Help and Harvest.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Give a second tame Crow the Gather role to bring back the drops.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Harvest leaves items on the ground. A nearby enabled container makes the second job worthwhile.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000003400"]
+      tasks: [
+        {id: "7AF9000000003601", type: "auram:wicken_milestone", milestone: "gear/hexerei:mugwort_flowers", icon: "hexerei:mugwort_flowers"}
+      ]
+      rewards: [
+        {id: "7AF9000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 22}
+        {id: "7AF9000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000003700"
+      title: "Try the Crow’s Village Help Mode"
+      icon: "hexerei:crow_ankh_amulet"
+      x: -11.656d
+      y: 25.892d
+      description: [
+        "{\"text\":\"Workshop Blends\",\"color\":\"#F9DAA4\",\"bold\":true}"
+        "{\"text\":\"• Use Help and Pickpocket near a villager and see what the Crow brings back.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Prepare an Ankh Amulet for a useful familiar accessory.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram’s stock cooldown is 1,800 ticks per Crow, and the loot pool depends on villager profession.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000003400"]
+      tasks: [
+        {id: "7AF9000000003701", type: "auram:wicken_milestone", milestone: "gear/hexerei:crow_ankh_amulet", icon: "hexerei:crow_ankh_amulet"}
+      ]
+      rewards: [
+        {id: "7AF9000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 22}
+        {id: "7AF9000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 5}
+      ]
+    }
+    {
+      id: "7AF9000000003800"
+      title: "Tame an Owl at the Post Office"
+      icon: "hexerei:courier_letter"
+      x: -5.91d
+      y: 5.323d
+      description: [
+        "{\"text\":\"Owl Courier Work\",\"color\":\"#F0BEDA\",\"bold\":true}"
+        "{\"text\":\"• Find a wild Owl around a forest Post Office or another native spawn.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Feed it raw Cod or Salmon by hand or drop your own food nearby.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Confirm that the Owl responds to you after the tame. Rabbits are breeding food.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF9000000003801", type: "auram:wicken_milestone", milestone: "familiar/owl", icon: "hexerei:courier_letter"}
+      ]
+      rewards: [
+        {id: "7AF9000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 17}
+        {id: "7AF9000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 2}
+      ]
+    }
+    {
+      id: "7AF9000000003900"
+      title: "Name a Courier Depot"
+      icon: "hexerei:willow_courier_depot"
+      x: -8.625d
+      y: 10.119d
+      description: [
+        "{\"text\":\"Owl Courier Work\",\"color\":\"#F0BEDA\",\"bold\":true}"
+        "{\"text\":\"• Place and name a Willow Courier Depot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Confirm the name shows up as a destination after opening the courier picker through your Owl.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep a slot clear for the first parcel and check it when the Owl arrives.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000003800"]
+      tasks: [
+        {id: "7AF9000000003901", type: "auram:wicken_milestone", milestone: "gear/hexerei:willow_courier_depot", icon: "hexerei:willow_courier_depot"}
+      ]
+      rewards: [
+        {id: "7AF9000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 16}
+        {id: "7AF9000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+        {id: "7AF9000000003912", auto: "disabled", type: "item", item: "hexerei:courier_letter", count: 2}
+      ]
+    }
+    {
+      id: "7AF9000000003A00"
+      title: "Send a Real Courier Letter"
+      icon: "hexerei:courier_letter"
+      x: -11.644d
+      y: 8.136d
+      description: [
+        "{\"text\":\"Owl Courier Work\",\"color\":\"#F0BEDA\",\"bold\":true}"
+        "{\"text\":\"• Write a message, use the Courier Letter on your owned Owl, and choose a valid destination.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the letter leaves your hand and the Owl begins its trip.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Make the first delivery short enough to follow and inspect on arrival.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000003800"]
+      tasks: [
+        {id: "7AF9000000003A01", type: "auram:wicken_milestone", milestone: "post/hexerei:courier_letter", icon: "hexerei:courier_letter"}
+      ]
+      rewards: [
+        {id: "7AF9000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 19}
+        {id: "7AF9000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 3}
+        {id: "7AF9000000003A12", auto: "disabled", type: "random", table_id: 8861113741828222978L}
+      ]
+    }
+    {
+      id: "7AF9000000003B00"
+      title: "Pack and Send Five-Slot Mail"
+      icon: "hexerei:courier_package"
+      x: -12.26d
+      y: 14.384d
+      description: [
+        "{\"text\":\"Owl Courier Work\",\"color\":\"#F0BEDA\",\"bold\":true}"
+        "{\"text\":\"• Put some useful items in a Courier Package and use it on the Owl.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Send it to a named Depot or a recipient who can receive the package.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native package has five slots. At the destination, place and open a sealed one to recover the contents.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000003900"]
+      tasks: [
+        {id: "7AF9000000003B01", type: "auram:wicken_milestone", milestone: "post/hexerei:courier_package", icon: "hexerei:courier_package"}
+      ]
+      rewards: [
+        {id: "7AF9000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 21}
+        {id: "7AF9000000003B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 4}
+      ]
+    }
+    {
+      id: "7AF9000000003C00"
+      title: "Open the Familiar Post"
+      icon: "hexerei:willow_courier_depot"
+      x: -15.895d
+      y: 18.649d
+      description: [
+        "{\"text\":\"Owl Courier Work\",\"color\":\"#F0BEDA\",\"bold\":true}"
+        "{\"text\":\"• Finish two distinct jobs: train a Crow and send both a letter and a package through an Owl you own.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set up convenient storage at the receiving station.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check that the Owl actually delivered your test payload before using it to send something important. Claim the last Power here.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF9000000003B00"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AF9000000003C01", type: "auram:wicken_milestone", milestone: "familiar/crow", icon: "hexerei:willow_courier_depot"}
+        {id: "7AF9000000003C02", type: "auram:wicken_milestone", milestone: "familiar/owl", icon: "hexerei:willow_courier_depot"}
+        {id: "7AF9000000003C03", type: "auram:wicken_milestone", milestone: "owl/dispatch", icon: "hexerei:willow_courier_depot"}
+        {id: "7AF9000000003C04", type: "auram:wicken_milestone", milestone: "post/hexerei:courier_letter", icon: "hexerei:willow_courier_depot"}
+        {id: "7AF9000000003C05", type: "auram:wicken_milestone", milestone: "post/hexerei:courier_package", icon: "hexerei:willow_courier_depot"}
+      ]
+      rewards: [
+        {id: "7AF9000000003C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:wicken", amount: 44}
+        {id: "7AF9000000003C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:wicken", amount: 8}
+        {id: "7AF9000000003C12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AF9000000003C13", auto: "disabled", type: "item", item: "hexerei:courier_package", count: 3}
+        {id: "7AF9000000003C14", auto: "disabled", type: "random", table_id: 8861113741828222979L}
+      ]
+    }
+  ]
+}

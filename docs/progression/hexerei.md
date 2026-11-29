@@ -52,3 +52,102 @@ Common supplies cover raw workshop costs after starter evidence. Rare rolls give
 Each perk has three ranks, initial cost 1 and base cost 2. The station effects use the exact player attached to a successful input or ignition rather than the closest player. The timed operations verify the committed input or the paid output. Record single-slot work separately on shared drying racks and Dippers. Valid inputs on legacy stations can establish this attribution without rebuilding the block. Unattended automation can process at the native speed and leaves no personal receipt. Preserve active jobs and native item, fluid, fuel, cooldown and ownership rules.
 
 Award XP for evidenced guide use, native personal crafts, returned Woodcutter results, completed Cauldron item or fluid work, grinding, rack and Dipper output, Ward ignition, brush service in flight, confirmed Crow and Owl ownership, and actual paid parcel dispatch. Use exact first-output receipts and bounded repeat credit. Make late broom, familiar and lunar requirements reflect what players actually do. Verify failed heat, moon, tool prerequisites, denied ownership, inactive adaptations, old placement behavior, and native costs before releasing. Render the Journal and the installed book in the muted test client. Verify the release with Hexerei installed and Core's optional boot without Hexerei.
+
+## Chapter, skill and rewards
+
+The Journal chapter is `minecraft/config/ftbquests/quests/chapters/hexerei.snbt`, with IDs reserved under `7AF9000000000000`. It contains 60 quests. Dependency visibility reveals the next available quests. The nearest pair of nodes is 1.942 map units apart and no dependency lines cross. The Power branches are **Commission the Witchwork Atelier** with eight guaranteed Infused Fabric, and **Open the Familiar Post** with three guaranteed Courier Packages. Each also pays one manual Epic roll and one permanent Power. The book, tasks and skill reward use native Hexerei icons and the player sees Wicken named in the reward title.
+
+Personal gameplay receipts live in the player's persistent data. The exact held guide includes a native Hexerei book and a morphed Akashic Tome exposing it. A previously crafted starter or ownership of a familiar can help returning players establish the chapter. Hexerei never recorded a player history for batches completed before this patch. Perform another batch to log the associated adaptation prerequisite. Enrollment persists separately from that work, which also preserves a deliberate administrator unassignment.
+
+| Activity | What counts | XP before scaling | Per-player repeat budget |
+| --- | --- | --- | --- |
+| Discover Wicken | Successful initial personal assignment | 10 once | — |
+| Guide study | Hold the exact Hexerei book or open it on its native altar | 6 for holding, 8 for opening | — |
+| Craft work | Personal crafted output with a Hexerei ID. First-start crafts are restricted to configured guide stations and tools | 9 for a first starter craft, 5 for other qualifying outputs | 1 per repeat up to 20 per five minutes |
+| Mixing | Exact personally supplied Cauldron input reaches native completion. Separate first receipts track its output or changed fluid including brewed potion identity | 12 for the first batch, 7 per output, 8 per new fluid, 6 per recorded brew | 1 per matching repeat up to 18 for mixing and 20 for products per five minutes |
+| Bottling | Native committed payment in `MixingCauldron.emptyToItem` | 9 for each first resulting item | 1 per repeat up to 20 per five minutes |
+| Rack | A supported slot reaches its finished new item with the latest personally loaded input | 11 for the first dry, 6 per output | 1 per repeat up to 18 for drying and 20 for products per five minutes |
+| Mortar | The loaded set finishes into the native result slot | 12 for the first grind, 7 per output | 1 per repeat up to 18 for grinding and 20 for products per five minutes |
+| Dipper | The inserted item finishes after the final paid native immersion, retaining its original candle and effect NBT where applicable | 13 for the first finish, 6 per item, 8 per effect | 1 per repeat up to 18 for dipping and 20 for products per five minutes |
+| Sage plate | A player lights a fueled plate and its native state becomes lit | 14 for first ignition | 1 per repeat up to 12 per five minutes |
+| Brush flight | The controlling rider reaches Hexerei's normal brush wear step with a valid brush | 14 for the first wear step, 8 per broom type | 1 per repeat up to 14 per five minutes |
+| Familiars | Native completed tame or existing verified personal ownership when interacting | 14 per familiar species | — |
+| Couriers | A valid native Letter or Package is paid and queued on the player's own Owl | 16 for the first dispatch and 6 per parcel type | 1 per repeat up to 14 for dispatch and 20 for parcels per five minutes |
+| Woodcutter | Player selects and collects a Woodcutter result and the original recipe consumes its input | 10 for first cut, 5 per output | 1 per repeat up to 18 for cutting and 20 for products per five minutes |
+
+### Workshop supplies
+
+| Tier | First eligible clusters | Every possible stack and weight |
+| --- | --- | --- |
+| Common · Field Ingredients `7AF900000000F001` | Herbs, Cauldron, rack, Woodcutter, storage, ward, flight preparation or mortar | `sage_seed` ×4 (5), `willow_planks` ×12 (5), `animal_fat` ×4 (4), `mahogany_planks` ×12 (4), `witch_hazel_planks` ×12 (4), `sage` ×4 (5) |
+| Rare · Workshop Supplies `7AF900000000F002` | First completed drying, fabric, heated mix, wax, candle, woodcut, flight, Crow tame or letter | `mugwort_flowers` ×4 (5), `yellow_dock_leaves` ×6 (4), `belladonna_berries` ×6 (4), `mandrake_flowers` ×4 (4), `dried_sage` ×6 (5), `tallow_bottle` ×3 (4) |
+| Epic · Coven Reserves `7AF900000000F003` | Witchwork Atelier or Familiar Post | `infused_fabric` ×10 (5), `dried_sage_bundle` ×2 (4), `wax_blend` ×8 (4), `gold_rings` ×4 (4), `polished_witch_hazel_planks` ×32 (5), `tallow_bucket` ×2 (4) |
+
+All entries use the `hexerei:` namespace. Every roll pays one weighted stack. Common wood, leaves and animal fat feed starter and building work. Rare ingredients can replenish existing stocks but still need the native rack, mortar, Cauldron or Dipper to produce further receipts. The post and atelier reserve can offer processed fuel and supplies because both appear after substantial personal work. The reserve cannot substitute for a native ward ignition, brush flight or infusion proof. The twenty new gameplay Tips are in `minecraft/kubejs/assets/auram/tips/hexerei/`.
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Open the Hexerei Field Guide (`7AF9000000000100`) | — | `discovery` | 10 / 1 / 0 | — | hexerei:book_of_shadows and native workshop actions |
+| Make an Altar and Read the Book (`7AF9000000000200`) | Open the Hexerei Field Guide | `guide/altar` | 17 / 2 / 0 | minecraft:book ×1 | Book of Shadows Index and Introduction |
+| Find Wood in Willow Swamp (`7AF9000000000300`) | Make an Altar and Read the Book | `hexerei:willow_log`, `hexerei:willow_sapling` | 16 / 3 / 0 | — | Willow settings and swamp structure data |
+| Bring Home Mahogany (`7AF9000000000400`) | Make an Altar and Read the Book | `hexerei:mahogany_log`, `hexerei:mahogany_sapling` | 16 / 3 / 0 | — | Native tree entries and altar recipe |
+| Find Witch Hazel in Birch Country (`7AF9000000000500`) | Make an Altar and Read the Book | `hexerei:witch_hazel_log`, `hexerei:witch_hazel_sapling` | 16 / 3 / 0 | — | Witch Hazel Sapling guide and world generation |
+| Start a Supply of Field Herbs (`7AF9000000000600`) | Open the Hexerei Field Guide | `hexerei:sage_seed`, `hexerei:belladonna_berries`, `hexerei:mandrake_root`, `hexerei:mugwort_leaves`, `hexerei:yellow_dock_leaves` | 14 / 2 / 0 | Common roll | Herbs and flower byproduct tag |
+| Hang the First Drying Rack (`7AF9000000000700`) | Start a Supply of Field Herbs | `hexerei:herb_drying_rack` | 16 / 3 / 0 | Sage Seeds ×2, Common roll | Drying Rack guide and recipe |
+| Dry a Kitchen’s Worth of Sage (`7AF9000000000800`) | Hang the First Drying Rack | `rack/dry`, `dry/hexerei:dried_sage` | 21 / 4 / 0 | Rare roll | dried_sage_from_drying_rack |
+| Keep a Dry Herb Collection (`7AF9000000000900`) | Dry a Kitchen’s Worth of Sage | `hexerei:dried_belladonna_flowers`, `hexerei:dried_mandrake_flowers`, `hexerei:dried_mugwort_leaves`, `hexerei:dried_yellow_dock_leaves` | 20 / 5 / 0 | — | Native herb drying recipes and Auram jar settings |
+| Set Out the Mixing Cauldron (`7AF9000000000A00`) | Open the Hexerei Field Guide | `hexerei:mixing_cauldron` | 14 / 2 / 0 | Common roll | Mixing Cauldron recipe and interface |
+| Complete the First Fabric Mix (`7AF9000000000B00`) | Set Out the Mixing Cauldron | `mix/hexerei:infused_fabric` | 19 / 3 / 0 | Rare roll | infused_fabric_from_mixing_cauldron |
+| Set Up a Heated Mix (`7AF9000000000C00`) | Set Out the Mixing Cauldron | `mix/hexerei:pestle_and_mortar` | 19 / 3 / 0 | minecraft:campfire ×1, Rare roll | pestle_and_mortar_from_mixing_cauldron and heat tag |
+| Sew Witchwear (`7AF9000000000D00`) | Complete the First Fabric Mix | `hexerei:witch_helmet`, `hexerei:witch_chestplate`, `hexerei:witch_boots` | 18 / 4 / 0 | — | Witch outfit guide and recipes |
+| Mix a Blood Sigil (`7AF9000000000E00`) | Set Up a Heated Mix | `mix/hexerei:blood_sigil` | 21 / 4 / 0 | — | blood_sigil_from_mixing_cauldron |
+| Bottle Blood from the Sigil (`7AF9000000000F00`) | Mix a Blood Sigil | `decant/hexerei:blood_bottle` | 23 / 5 / 0 | — | Blood Sigil guide and native bottled fluid recipe |
+| Read the Crystal Ball (`7AF9000000001000`) | Set Up a Heated Mix | `mix/hexerei:crystal_ball` | 21 / 4 / 0 | — | crystal_ball_from_mixing_cauldron and Crystal Ball guide |
+| Stir a Full-Moon Batch (`7AF9000000001100`) | Read the Crystal Ball | `mix/hexerei:moon_dust` | 23 / 5 / 0 | — | moon_dust_from_mixing_cauldron |
+| Craft the Warhammer and Mushroom Hat (`7AF9000000001200`) | Set Up a Heated Mix | `mix/hexerei:warhammer`, `mix/hexerei:mushroom_witch_hat` | 21 / 4 / 0 | — | warhammer and mushroom_witch_hat Cauldron recipes |
+| Learn the Pestle and Mortar (`7AF9000000001300`) | Open the Hexerei Field Guide | `hexerei:pestle_and_mortar` | 14 / 2 / 0 | Common roll | Pestle and Mortar guide |
+| Grind Two Wax Blends (`7AF9000000001400`) | Learn the Pestle and Mortar | `grind/hexerei:wax_blend` | 19 / 3 / 0 | Rare roll | wax_blend_from_pestle_and_mortar |
+| Mix a Mindful Trance Blend (`7AF9000000001500`) | Learn the Pestle and Mortar | `grind/hexerei:mindful_trance_blend` | 19 / 3 / 0 | — | mindful_trance_blend_from_pestle_and_mortar |
+| Prepare Seed Mixture Fresh (`7AF9000000001600`) | Learn the Pestle and Mortar | `grind/hexerei:seed_mixture` | 19 / 3 / 0 | — | seed_mixture_from_pestle_and_mortar |
+| Melt a Tank of Tallow (`7AF9000000001700`) | Open the Hexerei Field Guide | `fluid/hexerei:tallow_fluid` | 17 / 2 / 0 | — | tallow_from_mixing_cauldron and tallow_meltable tag |
+| Make a Candle in Three Dips (`7AF9000000001800`) | Melt a Tank of Tallow | `dip/hexerei:candle` | 19 / 3 / 0 | minecraft:string ×8, Rare roll | candle_from_dipper |
+| Customize a Candle (`7AF9000000001900`) | Make a Candle in Three Dips | `make/hexerei:candle` | 21 / 4 / 0 | — | Native candle crafting and coloring recipes |
+| Infuse a Regeneration Candle (`7AF9000000001A00`) | Make a Candle in Three Dips | `candle/minecraft:regeneration` | 21 / 4 / 0 | — | apply_regeneration_to_candle_from_dipper |
+| Brew a Cauldron of Potions (`7AF9000000001B00`) | Infuse a Regeneration Candle | `brew/minecraft:awkward` | 23 / 5 / 0 | — | Native PotionMixingRecipes |
+| Infuse Sunshine with a Thick Potion (`7AF9000000001C00`) | Infuse a Regeneration Candle | `candle/hexerei:sunshine_effect` | 23 / 5 / 0 | — | apply_sunshine_effect_to_candle_from_dipper |
+| Make a Slow Falling Candle (`7AF9000000001D00`) | Infuse a Regeneration Candle | `candle/minecraft:slow_falling` | 23 / 5 / 0 | — | apply_slow_falling_to_candle_from_dipper |
+| Light the Growth Blend (`7AF9000000001E00`) | Mix a Mindful Trance Blend | `hexerei:candle`, `hexerei:mindful_trance_blend` | 18 / 4 / 0 | — | Native add_to_candle recipes and Growth effect |
+| Tie a Sage Bundle (`7AF9000000001F00`) | Open the Hexerei Field Guide | `hexerei:sage_bundle` | 14 / 2 / 0 | Common roll | sage_bundle |
+| Light the Sage Ward (`7AF9000000002000`) | Tie a Sage Bundle | `dry/hexerei:dried_sage_bundle`, `sage/ignite` | 19 / 3 / 0 | Sage ×6 | Sage Burning Plate guide and spawn event |
+| Make a Woodcutter Bench (`7AF9000000002100`) | Open the Hexerei Field Guide | `hexerei:willow_woodcutter` | 14 / 2 / 0 | Common roll | willow_woodcutter |
+| Cut an Actual Connected Block (`7AF9000000002200`) | Make a Woodcutter Bench | `wood/cut` | 19 / 3 / 0 | Rare roll | WoodcutterContainer output and woodcutting catalog |
+| Compare Polished and Layered Profiles (`7AF9000000002300`) | Cut an Actual Connected Block | `hexerei:polished_willow_connected`, `hexerei:polished_willow_layered`, `hexerei:polished_willow_pillar` | 18 / 4 / 0 | — | Willow Woodcutter variants |
+| Wax a Connection (`7AF9000000002400`) | Cut an Actual Connected Block | `hexerei:waxing_kit` | 18 / 4 / 0 | — | Waxing Kit recipes and connected block guide |
+| Store and Move a Coffer (`7AF9000000002500`) | Open the Hexerei Field Guide | `hexerei:coffer`, `hexerei:herb_jar` | 14 / 2 / 0 | Common roll | Coffer and Herb Jar guide |
+| Furnish the Witch’s Workshop (`7AF9000000002600`) | Store and Move a Coffer | `hexerei:witch_hazel_chest`, `hexerei:willow_chest_boat`, `hexerei:infused_fabric_carpet` | 16 / 3 / 0 | — | Wood set recipes and Infused Fabric carpet |
+| Commission the Witchwork Atelier (`7AF9000000002700`) | Light the Sage Ward | `cauldron/batch`, `mortar/grind`, `rack/dry`, `dipper/finish`, `candle/minecraft:regeneration`, `sage/ignite`, `wood/cut` | 44 / 8 / 1 | Infused Fabric ×8, Epic roll | Workshop fieldwork Power capstone |
+| Prepare a Brush and Willow Broom (`7AF9000000002800`) | Open the Hexerei Field Guide | `hexerei:willow_broom`, `dry/hexerei:broom_brush` | 17 / 2 / 0 | Common roll | willow_broom and broom_brush recipes |
+| Fly Through a Brush Wear Step (`7AF9000000002900`) | Prepare a Brush and Willow Broom | `flight/willow` | 19 / 3 / 0 | Rare roll | BroomEntity movement and brush wear |
+| Upgrade to Witch Hazel Flight (`7AF9000000002A00`) | Fly Through a Brush Wear Step | `hexerei:witch_hazel_broom`, `flight/witch_hazel` | 21 / 4 / 0 | — | witch_hazel_broom_from_mixing_cauldron |
+| Ride the Mahogany Broom (`7AF9000000002B00`) | Upgrade to Witch Hazel Flight | `hexerei:mahogany_broom`, `flight/mahogany` | 23 / 5 / 0 | — | mahogany_broom_from_mixing_cauldron |
+| Dry an Enhanced Broom Brush (`7AF9000000002C00`) | Fly Through a Brush Wear Step | `dry/hexerei:herb_enhanced_broom_brush` | 21 / 4 / 0 | — | herb_enhanced_broom_brush_from_drying_rack |
+| Dry the Lunar Brush (`7AF9000000002D00`) | Dry an Enhanced Broom Brush | `dry/hexerei:moon_dust_brush` | 23 / 5 / 0 | — | moon_brush_from_drying_rack |
+| Fit a Broom Satchel (`7AF9000000002E00`) | Fly Through a Brush Wear Step | `hexerei:small_satchel`, `hexerei:medium_satchel`, `hexerei:large_satchel` | 18 / 4 / 0 | — | Native satchel progression |
+| Pack Spare Brushes and Ender Storage (`7AF9000000002F00`) | Fit a Broom Satchel | `hexerei:ender_satchel`, `hexerei:replacer_satchel` | 20 / 5 / 0 | — | ender_satchel and replacer_satchel Cauldron recipes |
+| Choose a Tip for the Route (`7AF9000000003000`) | Fly Through a Brush Wear Step | `hexerei:broom_waterproof_tip`, `hexerei:broom_netherite_tip`, `hexerei:broom_seat` | 18 / 4 / 0 | — | Native broom tip and Broom Seat recipes |
+| Tune the Thruster Brush (`7AF9000000003100`) | Ride the Mahogany Broom | `hexerei:broom_thruster_brush` | 22 / 5 / 0 | — | Native Thruster Brush and Hexerei config |
+| Park and Summon a Broom (`7AF9000000003200`) | Fly Through a Brush Wear Step | `hexerei:broom_whistle`, `hexerei:willow_broom_stand`, `hexerei:broom_keychain` | 18 / 4 / 0 | — | Broom Stand, Whistle and Keychain guide |
+| Tame a Crow with Seed Mixture (`7AF9000000003300`) | Prepare Seed Mixture Fresh | `familiar/crow` | 21 / 4 / 0 | Seed Mixture ×2, Rare roll | Crow native tames and entity guide |
+| Select and Perch a Crow (`7AF9000000003400`) | Tame a Crow with Seed Mixture | `hexerei:crow_flute` | 20 / 5 / 0 | — | Crow Flute guide |
+| Set Up a Gather Coffer (`7AF9000000003500`) | Select and Perch a Crow | `hexerei:coffer`, `hexerei:herb_jar` | 22 / 5 / 0 | — | Native CrowGatherItems and CrowDepositCoffer |
+| Split Harvest and Gather Duties (`7AF9000000003600`) | Select and Perch a Crow | `hexerei:mugwort_flowers` | 22 / 5 / 0 | — | Crow Harvest and Gather guide |
+| Try the Crow’s Village Help Mode (`7AF9000000003700`) | Select and Perch a Crow | `hexerei:crow_ankh_amulet` | 22 / 5 / 0 | — | Native Crow Pickpocket, Ankh Amulet recipe and config |
+| Tame an Owl at the Post Office (`7AF9000000003800`) | Open the Hexerei Field Guide | `familiar/owl` | 17 / 2 / 0 | — | Owl native tames and entity guide |
+| Name a Courier Depot (`7AF9000000003900`) | Tame an Owl at the Post Office | `hexerei:willow_courier_depot` | 16 / 3 / 0 | Courier Letter ×2 | Courier Depot and native name editor |
+| Send a Real Courier Letter (`7AF9000000003A00`) | Tame an Owl at the Post Office | `post/hexerei:courier_letter` | 19 / 3 / 0 | Rare roll | Native paid letter dispatch |
+| Pack and Send Five-Slot Mail (`7AF9000000003B00`) | Name a Courier Depot | `post/hexerei:courier_package` | 21 / 4 / 0 | — | Native paid package dispatch |
+| Open the Familiar Post (`7AF9000000003C00`) | Pack and Send Five-Slot Mail | `familiar/crow`, `familiar/owl`, `owl/dispatch`, `post/hexerei:courier_letter`, `post/hexerei:courier_package` | 44 / 8 / 1 | Courier Package ×3, Epic roll | Personal familiar and courier Power capstone |
+
+The Journal awards 1181 Wicken XP, 223 Knowledge, and 2 Power across the chapter.
