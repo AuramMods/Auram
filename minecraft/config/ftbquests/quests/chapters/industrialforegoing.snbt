@@ -237,8 +237,7 @@
         "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
         "{\"text\":\"The actual paid Chamber result opens the advanced and rare stock. The Slaughter Factory is your earliest local Pink Slime source.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB3000000000800", "7AB3000000001800"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB3000000000800"]
       shape: "diamond"
       size: 1.2d
       tasks: [
@@ -263,8 +262,7 @@
         "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
         "{\"text\":\"Use one bucket-sized reserve to support both this run and your later high-end machines. A finished frame is usable even while other branches remain open.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB3000000000A00", "7AB3000000002B00"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB3000000000A00"]
       shape: "diamond"
       size: 1.2d
       tasks: [
@@ -288,8 +286,7 @@
         "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
         "{\"text\":\"Keep the Stasis Chamber powered before leaving a Wither well unattended. Keep some output for new production recipes.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB3000000000B00", "7AB3000000001100"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB3000000000B00"]
       shape: "hexagon"
       size: 1.7d
       tasks: [
@@ -639,8 +636,7 @@
         "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
         "{\"text\":\"The Duplicator caps nearby populations and rejects unsuitable captures. Use an ordinary animal for the first trial.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB3000000001A00", "7AB3000000004600"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB3000000001A00"]
       tasks: [
         {id: "7AB3000000001B01", type: "auram:industrialist_milestone", milestone: "farm/duplicate", icon: "industrialforegoing:mob_duplicator"}
       ]
@@ -850,8 +846,7 @@
         "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
         "{\"text\":\"Use a new line for each ore so the next refinery tanks do not fill with the wrong material.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB3000000001D00", "7AB3000000001700"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB3000000001D00"]
       shape: "diamond"
       size: 1.2d
       tasks: [
@@ -1014,8 +1009,7 @@
         "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
         "{\"text\":\"A valid cycle draws 10 mB and damages the Wither. Keep its health above five and leave space in the fluid output tank.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB3000000002A00", "7AB3000000000A00"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB3000000002A00"]
       shape: "hexagon"
       size: 1.2d
       tasks: [
@@ -1280,12 +1274,12 @@
         "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
         "{\"text\":\"Transfer items through its interface or neighbor inventory and keep separate units for separate item types.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB3000000003500", "7AB3000000000B00"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB3000000003500"]
       shape: "hexagon"
       size: 1.2d
       tasks: [
-        {id: "7AB3000000003601", type: "auram:industrialist_milestone", milestone: "hardware/black_hole_controller", icon: "industrialforegoing:black_hole_controller"}
+        {id: "7AB3000000003601", type: "auram:industrialist_milestone", milestone: "frame/supreme", icon: "industrialforegoing:black_hole_controller"}
+        {id: "7AB3000000003602", type: "auram:industrialist_milestone", milestone: "hardware/black_hole_controller", icon: "industrialforegoing:black_hole_controller"}
       ]
       rewards: [
         {id: "7AB3000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 20}
@@ -1492,8 +1486,8 @@
       id: "7AB3000000003F00"
       title: "Bring the Mycelial Grid Online"
       icon: "industrialforegoing:mycelial_reactor"
-      x: -3.797d
-      y: 19.178d
+      x: -11.928d
+      y: 15.489d
       description: [
         "{\"text\":\"Generators and the Mycelial Grid\",\"color\":\"#F3B66E\",\"bold\":true}"
         "{\"text\":\"• Build the Mycelial Reactor and run one of each of the sixteen Mycelial Generators together under your UUID.\",\"color\":\"#F9F3E6\"}"
@@ -1501,12 +1495,12 @@
         "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
         "{\"text\":\"Sneak-use the Reactor to list missing generators. Leave room for its output and route some of the 25 million FE/t to a real load.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB3000000003B00", "7AB3000000003C00", "7AB3000000003D00", "7AB3000000003E00", "7AB3000000000B00"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB3000000003E00"]
       shape: "hexagon"
       size: 1.7d
       tasks: [
-        {id: "7AB3000000003F01", type: "auram:industrialist_milestone", milestone: "power/reactor", icon: "industrialforegoing:mycelial_reactor"}
+        {id: "7AB3000000003F01", type: "auram:industrialist_milestone", milestone: "frame/supreme", icon: "industrialforegoing:mycelial_reactor"}
+        {id: "7AB3000000003F02", type: "auram:industrialist_milestone", milestone: "power/reactor", icon: "industrialforegoing:mycelial_reactor"}
       ]
       rewards: [
         {id: "7AB3000000003F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 37}
@@ -1528,7 +1522,7 @@
         "{\"text\":\"• Feed a powered Enchantment Factory an enchantable item and enough Essence for a full cycle.\",\"color\":\"#F9F3E6\"}"
         ""
         "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
-        "{\"text\":\"The factory applies a level-30 enchant. Get Essence from a Crusher or compatible plant and refinement machines that supply it.\",\"color\":\"#EEE9DA\"}"
+        "{\"text\":\"The factory spends Essence equivalent to level 30 and rolls an internal level-50 enchant. Get Essence from a Crusher or a Resourceful Furnace.\",\"color\":\"#EEE9DA\"}"
       ]
       dependencies: ["7AB3000000000100"]
       shape: "diamond"
@@ -1856,12 +1850,12 @@
         "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
         "{\"text\":\"Use only a suitable test world or a build-free area for in-game experiments. The pack’s native claim checks still apply.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7AB3000000004B00", "7AB3000000000B00"]
-      hide_dependency_lines: 1b
+      dependencies: ["7AB3000000004B00"]
       shape: "hexagon"
       size: 1.2d
       tasks: [
-        {id: "7AB3000000004E01", type: "auram:industrialist_milestone", milestone: "hardware/infinity_nuke", icon: "industrialforegoing:infinity_nuke"}
+        {id: "7AB3000000004E01", type: "auram:industrialist_milestone", milestone: "frame/supreme", icon: "industrialforegoing:infinity_nuke"}
+        {id: "7AB3000000004E02", type: "auram:industrialist_milestone", milestone: "hardware/infinity_nuke", icon: "industrialforegoing:infinity_nuke"}
       ]
       rewards: [
         {id: "7AB3000000004E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 19}
