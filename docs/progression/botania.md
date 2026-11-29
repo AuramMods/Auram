@@ -240,3 +240,36 @@ Native completion evidence and Adapt rewards are personal.
 The chapter grants 3,011 Skill XP, 35 Knowledge, and 1 permanent Ability Power in total.
 Each table contains repeat supplies from its own progression bracket.
 The native milestones follow the player and the Journal shares completion with their FTB team.
+
+## Playtest and delivery
+
+The Forge 47.4.10 production build passed all 101 unit tests. AuramCore
+1.0.110 was tested with the installed Botania, Adapt, FTB Quests and
+Akashic Tome jars. The published and installed AuramCore jars match the
+tested build. [AuramCore release](https://github.com/AuramMods/AuramCore/releases/tag/1.0.110)
+
+- **Discovery.** On a fresh profile the welcome stayed hidden with the
+  closed Book of Holding, vanilla plants and the starting Healing Flask.
+  Selecting the Astral Tome discovered that chapter. Selecting the Lexica
+  then discovered Botania and assigned Elven. The first view showed just the
+  welcome and its three next options.
+- **Gameplay.** A background client exercised real seed and Livingrock
+  consumption, rank purchases and inactive baselines, armor wear, the funded
+  portal and Lexica exchange, fall damage with a worn sash, Guardian
+  damage and an actual pool readout. A dedicated server with Auram's recipe
+  scripts confirmed the Golden Oak and Mossy Holystone conversions, the
+  10,000-mana Thermal Steel infusion and the full Mana Pool recipe.
+- **Journal and claims.** An early hard-mode milestone stayed locked behind
+  its prerequisites. A staged walkthrough with native items and flags
+  completed all 46 quests through FTB's detection path. Claims from the
+  Pure Daisy, Terrasteel and Gaia II quests each granted one correctly sized
+  roll from their tier. The dedicated party shared quest progress, and each
+  player discovered Elven to claim their XP. Restarting with 1.0.110
+  preserved the assignments, learned rank and claim receipts.
+
+Rendered in a muted background client with the narrator prompt disabled
+and Journal editing off. The [welcome](botania/welcome.jpg) shows discovery
+and its first choices. The [full map](botania/overview.jpg), [workshop
+cluster](botania/workshop.jpg) and [rune lesson](botania/rune-lesson.jpg)
+show the fitted chapter, branch spacing at playing zoom and the formatted
+quest panel with Lexica icons.
