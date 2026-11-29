@@ -426,13 +426,13 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
     float rainDaylight = smoothstep(-0.14, 0.10, sunElevation);
     float rainOpacity = drops.rain * visibility * mix(0.60, 1.0, mix(daylight, rainDaylight, atmosphericBlend))
                        * (1.0 - 0.10 * daylight);
-    float highlight = 1.4;
+    float rim = 0.5;
     if (rainOpacity > 0.0 && drops.rain > 0.005) {
         vec3 normal = transpose(viewToWorld) * (drops.normal / drops.rain);
         // The streak profile bends the scene behind it like a drop of water on the lens.
-        highlight = mix(0.90, 1.90, smoothstep(-0.65, 0.65, dot(normal.xy, vec2(-0.6, 0.8))));
+        rim = smoothstep(-0.65, 0.65, dot(normal.xy, vec2(-0.6, 0.8)));
         if (dot(normal.xy, normal.xy) > 0.0) {
-            vec2 offset = normal.xy * texelSize * (mix(1.7, 5.0, rainDaylight) + drops.rain);
+            vec2 offset = normal.xy * texelSize * (mix(1.7, 3.8, rainDaylight) + drops.rain);
             vec2 warpedUV = clamp(uv + offset, 0.5 * texelSize, 1.0 - 0.5 * texelSize);
             float warpedDepth = auramRainViewRay(warpedUV).w;
             if (warpedDepth < 0.0 || warpedDepth > drops.distance) {
@@ -441,8 +441,7 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
         }
     }
 
-    float rainLightingOpacity = rainOpacity * (1.0 - rainDaylight);
-    if (rainLightingOpacity <= 0.0 && drops.snow <= 0.0) return color;
+    if (rainOpacity <= 0.0 && drops.snow <= 0.0) return color;
 
     float cameraSky = clamp(float(eyeBrightnessSmooth.y) / 240.0, 0.0, 1.0);
     vec3 sky;
@@ -451,11 +450,22 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
     auramPrecipitationLight(origin + ray * drops.distance, cameraSky, sky, blockLight, skyExposure);
     // Open-air precipitation retains skylight where the local volume has dark or missing cells.
     float openSky = max(skyExposure, cameraSky);
+    if (rainOpacity > 0.0 && rainDaylight > 0.0) {
+        // The rim catches sky color over dark terrain while the opposite side softens bright backgrounds.
+        vec3 reflectedSky = sky * mix(0.045, 0.16, rim) * mix(0.35, 1.0, openSky);
+        const vec3 lumaWeights = vec3(0.2126, 0.7152, 0.0722);
+        float skyLuma = max(dot(sky, lumaWeights), 0.10);
+        float backlit = smoothstep(0.85, 2.6, dot(color, lumaWeights) / skyLuma);
+        float transmission = mix(0.72, 0.91, rim) - 0.19 * backlit;
+        vec3 tintedScene = color * transmission + reflectedSky + 0.60 * blockLight;
+        color = mix(color, tintedScene, rainOpacity * rainDaylight);
+    }
     vec3 celestialLight = vec3(0.0);
     if (sunElevation < 0.0 || drops.snow > 0.0) {
         // The direct-light LUT follows the sun or moon, including the current moon phase.
         celestialLight = max(texelFetch2D(colortex4, ivec2(6, 37), 0).rgb, vec3(0.0));
     }
+    float rainLightingOpacity = rainOpacity * (1.0 - rainDaylight);
     if (rainLightingOpacity > 0.0) {
         float openSkyExtinction = 0.14 * (1.0 - rainDaylight) * (1.0 - 0.65 * openSky);
         float extinction = mix(mix(0.14, 0.42, daylight), openSkyExtinction, atmosphericBlend);
@@ -463,6 +473,7 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
         vec3 rainSky = sky * mix(0.25, 0.55, rainDaylight);
         if (sunElevation < 0.0) rainSky += celestialLight * (0.16 * (1.0 - rainDaylight));
         rainSky = mix(sky * (skyExposure * 0.25), rainSky * openSky, atmosphericBlend);
+        float highlight = mix(0.90, 1.90, rim);
         color += (blockLight + rainSky) * (0.80 * highlight * mix(1.0, 1.30, daylight)) * rainLightingOpacity;
     }
     if (drops.snow > 0.0) {
