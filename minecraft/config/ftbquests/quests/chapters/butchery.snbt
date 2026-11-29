@@ -1,0 +1,1318 @@
+{
+  id: "7AD7000000000000"
+  filename: "butchery"
+  title: "Butchery"
+  icon: "butchery:iron_cleaver"
+  order_index: -61
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AD7000000000100"
+      title: "Open the Butchers Guide"
+      icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "butchery:butchers_guide"}}
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"The Butchers Guide\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Hold the Butchers Guide in either hand.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Switch the Akashic Tome to Butchery to use the included copy.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Crafting a cleaver or beginning native workshop work also reveals this Journal chapter.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AD7000000000101", type: "auram:butcher_milestone", milestone: "discovery", icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "butchery:butchers_guide"}}}
+      ]
+      rewards: [
+        {id: "7AD7000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 9}
+        {id: "7AD7000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 1}
+      ]
+    }
+    {
+      id: "7AD7000000000200"
+      title: "Forge a First Cleaver"
+      icon: "butchery:bone_cleaver"
+      x: -2.412d
+      y: -5.389d
+      description: [
+        "{\"text\":\"From Cleaver to Cuts\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Make a Bone Cleaver following JEI.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use it on a suitable mob to collect the native carcass.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A few weapons with Butcher’s Touch also qualify. The Bone Cleaver keeps the starter recipe inexpensive.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AD7000000000201", type: "auram:butcher_milestone", milestone: "gear/bone_cleaver", icon: "butchery:bone_cleaver"}
+      ]
+      rewards: [
+        {id: "7AD7000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 11}
+        {id: "7AD7000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000000300"
+      title: "Stock the Tool Rail"
+      icon: "butchery:copper_cleaver"
+      x: -10.351d
+      y: -6.921d
+      description: [
+        "{\"text\":\"From Cleaver to Cuts\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Make Copper and Iron Cleavers to understand the material options at the bench.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Copper is included in the installed Cleaver tag. Later Gold and Diamond tools use the same general stages.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000200"]
+      tasks: [
+        {id: "7AD7000000000301", type: "auram:butcher_milestone", milestone: "gear/copper_cleaver", icon: "butchery:copper_cleaver"}
+        {id: "7AD7000000000302", type: "auram:butcher_milestone", milestone: "gear/iron_cleaver", icon: "butchery:iron_cleaver"}
+      ]
+      rewards: [
+        {id: "7AD7000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 14}
+        {id: "7AD7000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000000400"
+      title: "Prepare the Full Cutting Set"
+      icon: "butchery:iron_skinning_knife"
+      x: -15.109d
+      y: -10.103d
+      description: [
+        "{\"text\":\"From Cleaver to Cuts\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Craft a Skinning Knife and a Hammer from the installed JEI recipes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A cleaver opens and portions carcasses. Use the knife for a skinning stage and the hammer for hard shells.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000300"]
+      tasks: [
+        {id: "7AD7000000000401", type: "auram:butcher_milestone", milestone: "gear/iron_skinning_knife", icon: "butchery:iron_skinning_knife"}
+        {id: "7AD7000000000402", type: "auram:butcher_milestone", milestone: "gear/iron_hammer", icon: "butchery:iron_hammer"}
+      ]
+      rewards: [
+        {id: "7AD7000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 15}
+        {id: "7AD7000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+        {id: "7AD7000000000412", auto: "disabled", type: "random", table_id: 8851543592620060673L}
+      ]
+    }
+    {
+      id: "7AD7000000000500"
+      title: "Upgrade the Workshop Blades"
+      icon: "butchery:diamond_cleaver"
+      x: -19.868d
+      y: -13.285d
+      description: [
+        "{\"text\":\"From Cleaver to Cuts\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Make the Gold and Diamond tools when you have their materials.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set Diamond aside for the later smithing upgrades.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A clear tool rack lets you switch between knife, cleaver and hammer without ending an in-progress stage.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000400"]
+      tasks: [
+        {id: "7AD7000000000501", type: "auram:butcher_milestone", milestone: "gear/gold_cleaver", icon: "butchery:gold_cleaver"}
+        {id: "7AD7000000000502", type: "auram:butcher_milestone", milestone: "gear/diamond_cleaver", icon: "butchery:diamond_cleaver"}
+        {id: "7AD7000000000503", type: "auram:butcher_milestone", milestone: "gear/diamond_skinning_knife", icon: "butchery:diamond_skinning_knife"}
+        {id: "7AD7000000000504", type: "auram:butcher_milestone", milestone: "gear/diamond_hammer", icon: "butchery:diamond_hammer"}
+      ]
+      rewards: [
+        {id: "7AD7000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 14}
+        {id: "7AD7000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000000600"
+      title: "Recover Your First Carcass"
+      icon: "butchery:cow_carcass"
+      x: -2.145d
+      y: -10.42d
+      description: [
+        "{\"text\":\"From Cleaver to Cuts\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Use a cleaver for a Cow kill, then collect its carcass.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the appearance of the held item before placing it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Carcasses can slow you down while carried. Build the first workshop close to the animals you are using.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000200"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AD7000000000601", type: "auram:butcher_milestone", milestone: "gear/cow_carcass", icon: "butchery:cow_carcass"}
+      ]
+      rewards: [
+        {id: "7AD7000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 14}
+        {id: "7AD7000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000000700"
+      title: "Hang a Carcass to Work"
+      icon: "butchery:hook"
+      x: -6.518d
+      y: -14.561d
+      description: [
+        "{\"text\":\"From Cleaver to Cuts\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Fit a Hook to a suitable support, then use a Cow carcass on it to hang it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A horizontal chain is another support option. Leave a block below the hanging carcass for a collecting grate.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000600"]
+      tasks: [
+        {id: "7AD7000000000701", type: "auram:butcher_milestone", milestone: "gear/hook", icon: "butchery:hook"}
+        {id: "7AD7000000000702", type: "auram:butcher_milestone", milestone: "work/hang", icon: "butchery:hook"}
+      ]
+      rewards: [
+        {id: "7AD7000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 16}
+        {id: "7AD7000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000000800"
+      title: "Start the Native Drain"
+      icon: "butchery:drained_cow_carcass"
+      x: -8.571d
+      y: -19.147d
+      description: [
+        "{\"text\":\"From Cleaver to Cuts\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Use a cleaver on the hanging Cow carcass and wait until it reaches the drained stage.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram uses timed draining. Use a Blood Grate while it runs if you want to save the fluid.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000700"]
+      tasks: [
+        {id: "7AD7000000000801", type: "auram:butcher_milestone", milestone: "work/drain", icon: "butchery:drained_cow_carcass"}
+        {id: "7AD7000000000802", type: "auram:butcher_milestone", milestone: "gear/drained_cow_carcass", icon: "butchery:drained_cow_carcass"}
+      ]
+      rewards: [
+        {id: "7AD7000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 17}
+        {id: "7AD7000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000000900"
+      title: "Build a Pair of Butcher Tables"
+      icon: "butchery:oak_butchers_table"
+      x: -14.748d
+      y: -20.466d
+      description: [
+        "{\"text\":\"From Cleaver to Cuts\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Make a wooden and a metal Butchers Table.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a drained carcass on a table to work through its physical stages.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Choose a table material or wood variant to suit your workshop and leave room to reach it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000800"]
+      tasks: [
+        {id: "7AD7000000000901", type: "auram:butcher_milestone", milestone: "gear/oak_butchers_table", icon: "butchery:oak_butchers_table"}
+        {id: "7AD7000000000902", type: "auram:butcher_milestone", milestone: "gear/metal_butchers_table", icon: "butchery:metal_butchers_table"}
+      ]
+      rewards: [
+        {id: "7AD7000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 15}
+        {id: "7AD7000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000000A00"
+      title: "Remove a Skin with the Right Knife"
+      icon: "butchery:cow_skin"
+      x: -4.759d
+      y: -23.112d
+      description: [
+        "{\"text\":\"From Cleaver to Cuts\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Work the drained Cow carcass with a Cleaver until the next step calls for a Skinning Knife.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use it to take the skin.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The body and skin are collected separately. Keep the skin for the rack and return to the cleaver for the remaining cuts.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000800"]
+      tasks: [
+        {id: "7AD7000000000A01", type: "auram:butcher_milestone", milestone: "gear/cow_skin", icon: "butchery:cow_skin"}
+        {id: "7AD7000000000A02", type: "auram:butcher_milestone", milestone: "work/skin", icon: "butchery:cow_skin"}
+      ]
+      rewards: [
+        {id: "7AD7000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 17}
+        {id: "7AD7000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000000B00"
+      title: "Portion the Whole Carcass"
+      icon: "butchery:raw_ribeye_steak"
+      x: -5.399d
+      y: -26.223d
+      description: [
+        "{\"text\":\"From Cleaver to Cuts\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Finish the cleaver sequence and collect the head, intestines and prime cuts as they appear.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The organs toggle is on in Auram. Keep some intestines for making sausage.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000A00"]
+      tasks: [
+        {id: "7AD7000000000B01", type: "auram:butcher_milestone", milestone: "gear/raw_ribeye_steak", icon: "butchery:raw_ribeye_steak"}
+        {id: "7AD7000000000B02", type: "auram:butcher_milestone", milestone: "gear/cow_head", icon: "butchery:cow_head"}
+        {id: "7AD7000000000B03", type: "auram:butcher_milestone", milestone: "gear/intestines", icon: "butchery:intestines"}
+        {id: "7AD7000000000B04", type: "auram:butcher_milestone", milestone: "work/cut", icon: "butchery:raw_ribeye_steak"}
+      ]
+      rewards: [
+        {id: "7AD7000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 20}
+        {id: "7AD7000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000000C00"
+      title: "Practice Chicken and Sheep Cuts"
+      icon: "butchery:chicken_carcass"
+      x: 3.82d
+      y: -15.117d
+      description: [
+        "{\"text\":\"From Cleaver to Cuts\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Use a cleaver on a Chicken and a Sheep.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare their stages with a Cow before choosing which tools to lay out.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep any feet and wishbones for the Pestle and Mortar. Keep sheep cuts for the grinder.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000600"]
+      tasks: [
+        {id: "7AD7000000000C01", type: "auram:butcher_milestone", milestone: "gear/chicken_carcass", icon: "butchery:chicken_carcass"}
+        {id: "7AD7000000000C02", type: "auram:butcher_milestone", milestone: "gear/sheep_carcass", icon: "butchery:sheep_carcass"}
+      ]
+      rewards: [
+        {id: "7AD7000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 15}
+        {id: "7AD7000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000000D00"
+      title: "Collect Blood Beneath the Hook"
+      icon: "butchery:blood_grate"
+      x: 5.995d
+      y: -3.35d
+      description: [
+        "{\"text\":\"Brine and Blood\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Craft a Blood Grate and place it directly under a hanging carcass.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a Cleaver to start the drain above.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Leave room to stand next to the grate. A station built this way can supply the sausage line.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AD7000000000D01", type: "auram:butcher_milestone", milestone: "gear/blood_grate", icon: "butchery:blood_grate"}
+        {id: "7AD7000000000D02", type: "auram:butcher_milestone", milestone: "gear/hook", icon: "butchery:hook"}
+      ]
+      rewards: [
+        {id: "7AD7000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 14}
+        {id: "7AD7000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000000E00"
+      title: "Bottle and Bucket a Grate"
+      icon: "butchery:bottle_of_blood"
+      x: 7.945d
+      y: -8.6d
+      description: [
+        "{\"text\":\"Brine and Blood\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Allow enough fluid to collect.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Right-click the grate with a Glass Bottle and also fill an empty bucket.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Bottled blood can be a sausage input. Use the block’s native draw rules to avoid spilling it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000D00"]
+      tasks: [
+        {id: "7AD7000000000E01", type: "auram:butcher_milestone", milestone: "gear/bottle_of_blood", icon: "butchery:bottle_of_blood"}
+        {id: "7AD7000000000E02", type: "auram:butcher_milestone", milestone: "gear/blood_bucket", icon: "butchery:blood_bucket"}
+        {id: "7AD7000000000E03", type: "auram:butcher_milestone", milestone: "grate/draw", icon: "butchery:bottle_of_blood"}
+      ]
+      rewards: [
+        {id: "7AD7000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 18}
+        {id: "7AD7000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000000F00"
+      title: "Try the Butchers Papers"
+      icon: "butchery:butchers_papers"
+      x: 9.767d
+      y: -13.443d
+      description: [
+        "{\"text\":\"Brine and Blood\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Craft Butchers Papers and use them on the grate to cycle the fluid format.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try it on a spare grate before switching the main station.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read the native format message. Cross-mod blood options depend on the installed mods.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000E00"]
+      tasks: [
+        {id: "7AD7000000000F01", type: "auram:butcher_milestone", milestone: "gear/butchers_papers", icon: "butchery:butchers_papers"}
+      ]
+      rewards: [
+        {id: "7AD7000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 16}
+        {id: "7AD7000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000001000"
+      title: "Handle Infected Blood Separately"
+      icon: "butchery:bottle_of_infected_blood"
+      x: 13.292d
+      y: -11.516d
+      description: [
+        "{\"text\":\"Brine and Blood\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Use an infected carcass such as a supported Zombie source with a separate grate.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Withdraw its fluid once the level is high enough.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The infected containers have distinct IDs. Keep the ordinary Grate for your usual sausage recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000E00"]
+      tasks: [
+        {id: "7AD7000000001001", type: "auram:butcher_milestone", milestone: "gear/bottle_of_infected_blood", icon: "butchery:bottle_of_infected_blood"}
+      ]
+      rewards: [
+        {id: "7AD7000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 17}
+        {id: "7AD7000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000001100"
+      title: "Wash Down a Workshop"
+      icon: "butchery:rag"
+      x: 11.096d
+      y: -6.201d
+      description: [
+        "{\"text\":\"Brine and Blood\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Make a Rag or use a Sponge.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wet it at a source block or full cauldron, then clean a real blood stain.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Rags are easy to replace. The wetness meter shows how much cleaning or curing you can do before rewetting.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000D00"]
+      tasks: [
+        {id: "7AD7000000001101", type: "auram:butcher_milestone", milestone: "gear/rag", icon: "butchery:rag"}
+        {id: "7AD7000000001102", type: "auram:butcher_milestone", milestone: "work/clean", icon: "butchery:rag"}
+      ]
+      rewards: [
+        {id: "7AD7000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 16}
+        {id: "7AD7000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000001200"
+      title: "Follow the Salt Deposits"
+      icon: "butchery:salt"
+      x: 13.087d
+      y: -3.155d
+      description: [
+        "{\"text\":\"Brine and Blood\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Collect salt from underwater deposits or coastal formations.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Follow the light deposits on the floor of a lake or along an ocean shore.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The forge:salt or c:salt tags are accepted by the hide rack. Keep a Basin if you want a renewable route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000D00"]
+      tasks: [
+        {id: "7AD7000000001201", type: "auram:butcher_milestone", milestone: "gear/salt", icon: "butchery:salt"}
+      ]
+      rewards: [
+        {id: "7AD7000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 13}
+        {id: "7AD7000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000001300"
+      title: "Harvest an Evaporating Basin"
+      icon: "butchery:basin"
+      x: 18.346d
+      y: -6.165d
+      description: [
+        "{\"text\":\"Brine and Blood\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Fill a Basin with water in an open sunny spot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait for the full evaporation sequence, then take the accumulated salt.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Night, rain and covered placement stop evaporation. Right-click to take salt from the native Basin.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001200"]
+      tasks: [
+        {id: "7AD7000000001301", type: "auram:butcher_milestone", milestone: "gear/basin", icon: "butchery:basin"}
+        {id: "7AD7000000001302", type: "auram:butcher_milestone", milestone: "basin/filled", icon: "butchery:basin"}
+        {id: "7AD7000000001303", type: "auram:butcher_milestone", milestone: "basin/salt", icon: "butchery:basin"}
+      ]
+      rewards: [
+        {id: "7AD7000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 20}
+        {id: "7AD7000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+        {id: "7AD7000000001312", auto: "disabled", type: "random", table_id: 8851543592620060673L}
+      ]
+    }
+    {
+      id: "7AD7000000001400"
+      title: "Cure a Hide into Leather"
+      icon: "butchery:skin_rack"
+      x: 19.639d
+      y: -2.991d
+      description: [
+        "{\"text\":\"Brine and Blood\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Place skin on a rack, apply a compatible Salt, and use a wet Rag or Sponge.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Return for the leather when it finishes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"In this installed release, salt goes on first. The normal cure is 1,800 ticks, or ninety seconds at full tick rate.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001200"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AD7000000001401", type: "auram:butcher_milestone", milestone: "gear/skin_rack", icon: "butchery:skin_rack"}
+        {id: "7AD7000000001402", type: "auram:butcher_milestone", milestone: "gear/cow_skin", icon: "butchery:cow_skin"}
+        {id: "7AD7000000001403", type: "auram:butcher_milestone", milestone: "rack/leather", icon: "butchery:skin_rack"}
+      ]
+      rewards: [
+        {id: "7AD7000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 22}
+        {id: "7AD7000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000001500"
+      title: "Store Your Salt Reserves"
+      icon: "butchery:salt_block"
+      x: 24.123d
+      y: -8.107d
+      description: [
+        "{\"text\":\"Brine and Blood\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Compress spare Salt into a block for storage or construction.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep separate loose salt for workshop use, and leave space above any active Basin.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001300"]
+      tasks: [
+        {id: "7AD7000000001501", type: "auram:butcher_milestone", milestone: "gear/salt_block", icon: "butchery:salt_block"}
+      ]
+      rewards: [
+        {id: "7AD7000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 14}
+        {id: "7AD7000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000001600"
+      title: "Build a Meat Grinder"
+      icon: "butchery:meat_grinder"
+      x: 6.033d
+      y: 3.31d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Craft and place a Meat Grinder.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open its screen to identify the meat, intestines, attachment, blood and output slots.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Grinder advances while it has a supported setup. Read the installed JEI entries for each product.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AD7000000001601", type: "auram:butcher_milestone", milestone: "gear/meat_grinder", icon: "butchery:meat_grinder"}
+      ]
+      rewards: [
+        {id: "7AD7000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 14}
+        {id: "7AD7000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000001700"
+      title: "Grind Beef and Mutton"
+      icon: "butchery:raw_beef_mince"
+      x: 13.514d
+      y: 1.802d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Process compatible beef and mutton separately.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Remove the finished Beef Mince and Lamb Mince from the output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native recipes normally take 150 ticks. Steady Crank applies while you are using the station.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001600"]
+      tasks: [
+        {id: "7AD7000000001701", type: "auram:butcher_milestone", milestone: "grinder/raw_beef_mince", icon: "butchery:raw_beef_mince"}
+        {id: "7AD7000000001702", type: "auram:butcher_milestone", milestone: "grinder/raw_lamb_mince", icon: "butchery:raw_beef_mince"}
+      ]
+      rewards: [
+        {id: "7AD7000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 18}
+        {id: "7AD7000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000001800"
+      title: "Turn Offcuts into Meat Scraps"
+      icon: "butchery:meat_scraps"
+      x: 11.986d
+      y: 5.128d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Use a supported offcut, spare head or other scrap material in a Grinder.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect the finished Meat Scraps.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Consult JEI for the accepted tag. Scraps feed Wolves and are useful when you have a surplus of cuts.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001600"]
+      tasks: [
+        {id: "7AD7000000001801", type: "auram:butcher_milestone", milestone: "grinder/meat_scraps", icon: "butchery:meat_scraps"}
+      ]
+      rewards: [
+        {id: "7AD7000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 15}
+        {id: "7AD7000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000001900"
+      title: "Make a String of Sausages"
+      icon: "butchery:raw_sausage"
+      x: 19.984d
+      y: 0.918d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Fit the Sausage Attachment.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Combine a tagged pork ingredient and intestines in the Grinder and remove the result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The attachment stays installed. Cook the sausage with a supported recipe when you are ready to eat it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001700"]
+      tasks: [
+        {id: "7AD7000000001901", type: "auram:butcher_milestone", milestone: "gear/sausage_attachment", icon: "butchery:sausage_attachment"}
+        {id: "7AD7000000001902", type: "auram:butcher_milestone", milestone: "grinder/raw_sausage", icon: "butchery:raw_sausage"}
+      ]
+      rewards: [
+        {id: "7AD7000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 18}
+        {id: "7AD7000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000001A00"
+      title: "Make Blood Sausage"
+      icon: "butchery:raw_blood_sausage"
+      x: 26.278d
+      y: 1.207d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Include a Bottle of Blood with the pork, intestines and Sausage Attachment.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Remove the finished Blood Sausage.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use ordinary bottled blood from a regular Grate. Keep a few empty bottles for your next batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001900"]
+      tasks: [
+        {id: "7AD7000000001A01", type: "auram:butcher_milestone", milestone: "grinder/raw_blood_sausage", icon: "butchery:raw_blood_sausage"}
+      ]
+      rewards: [
+        {id: "7AD7000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 21}
+        {id: "7AD7000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+        {id: "7AD7000000001A12", auto: "disabled", type: "random", table_id: 8851543592620060674L}
+      ]
+    }
+    {
+      id: "7AD7000000001B00"
+      title: "Cook Several Cuts"
+      icon: "butchery:cooked_ribeye_steak"
+      x: 19.22d
+      y: 4.309d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Cook cuts and mince through their furnace, smoker or campfire recipes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Many raw cuts have an individual cook recipe. Keep the raw Grinder ingredients out of the cooked storage chest.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001700"]
+      tasks: [
+        {id: "7AD7000000001B01", type: "auram:butcher_milestone", milestone: "gear/cooked_ribeye_steak", icon: "butchery:cooked_ribeye_steak"}
+        {id: "7AD7000000001B02", type: "auram:butcher_milestone", milestone: "gear/cooked_beef_mince", icon: "butchery:cooked_beef_mince"}
+        {id: "7AD7000000001B03", type: "auram:butcher_milestone", milestone: "gear/cooked_lamb_mince", icon: "butchery:cooked_lamb_mince"}
+      ]
+      rewards: [
+        {id: "7AD7000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 16}
+        {id: "7AD7000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000001C00"
+      title: "Set Up the Wooden Rotisserie"
+      icon: "butchery:wooden_spit_rotisserie"
+      x: 10.206d
+      y: 7.048d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Build a Wooden Spit Rotisserie with a campfire underneath.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place a drained Pig carcass on the spit.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native heat check happens when the carcass goes on. Stay near the station while it cooks.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001600"]
+      tasks: [
+        {id: "7AD7000000001C01", type: "auram:butcher_milestone", milestone: "gear/wooden_spit_rotisserie", icon: "butchery:wooden_spit_rotisserie"}
+        {id: "7AD7000000001C02", type: "auram:butcher_milestone", milestone: "spit/loaded", icon: "butchery:wooden_spit_rotisserie"}
+      ]
+      rewards: [
+        {id: "7AD7000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 18}
+        {id: "7AD7000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000001D00"
+      title: "Serve a Full Pig Roast"
+      icon: "butchery:cooked_ham"
+      x: 14.897d
+      y: 10.288d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Let the spit reach its cooked stage.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a cleaver to retrieve the roast before it becomes burnt.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native cook and burn delays are 1,800 ticks each. Even Heat increases the second interval.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001C00"]
+      tasks: [
+        {id: "7AD7000000001D01", type: "auram:butcher_milestone", milestone: "spit/cooked", icon: "butchery:cooked_ham"}
+        {id: "7AD7000000001D02", type: "auram:butcher_milestone", milestone: "gear/cooked_ham", icon: "butchery:cooked_ham"}
+      ]
+      rewards: [
+        {id: "7AD7000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 22}
+        {id: "7AD7000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 4}
+      ]
+    }
+    {
+      id: "7AD7000000001E00"
+      title: "Use the Pestle and Mortar"
+      icon: "butchery:pestle_and_mortar"
+      x: 6.614d
+      y: 9.242d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Craft a Pestle and Mortar.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Grind a hoof or a suitable bone-derived ingredient and remove the product.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Hooves make Slime Balls. Wishbones and Chicken Feet make Bone Meal.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001600"]
+      tasks: [
+        {id: "7AD7000000001E01", type: "auram:butcher_milestone", milestone: "gear/pestle_and_mortar", icon: "butchery:pestle_and_mortar"}
+        {id: "7AD7000000001E02", type: "auram:butcher_milestone", milestone: "mortar/output", icon: "butchery:pestle_and_mortar"}
+      ]
+      rewards: [
+        {id: "7AD7000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 16}
+        {id: "7AD7000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000001F00"
+      title: "Sort Specialty Bone Meals"
+      icon: "butchery:wither_bone_meal"
+      x: 11.554d
+      y: 12.576d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Use the Icy, Wither, and Sculk bone recipes in the Pestle and Mortar.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Grind each material in its own batch.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep specialty outputs separate and check their native item uses before applying them.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001E00"]
+      tasks: [
+        {id: "7AD7000000001F01", type: "auram:butcher_milestone", milestone: "gear/icey_bone_meal", icon: "butchery:icey_bone_meal"}
+        {id: "7AD7000000001F02", type: "auram:butcher_milestone", milestone: "gear/wither_bone_meal", icon: "butchery:wither_bone_meal"}
+        {id: "7AD7000000001F03", type: "auram:butcher_milestone", milestone: "gear/sculkbonemeal", icon: "butchery:sculkbonemeal"}
+      ]
+      rewards: [
+        {id: "7AD7000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 21}
+        {id: "7AD7000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000002000"
+      title: "Process Sulfur Supplies"
+      icon: "butchery:sulfur"
+      x: 7.634d
+      y: 14.236d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Gather Sulfur Ore or Deepslate Sulfur Ore and process it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Follow the installed Bottle of Sulfuric Acid recipe in JEI.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram also uses native Butchery Sulfur in its Sulfauram gunpowder recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001E00"]
+      tasks: [
+        {id: "7AD7000000002001", type: "auram:butcher_milestone", milestone: "gear/sulfur", icon: "butchery:sulfur"}
+        {id: "7AD7000000002002", type: "auram:butcher_milestone", milestone: "gear/bottle_of_sulfuric_acid", icon: "butchery:bottle_of_sulfuric_acid"}
+      ]
+      rewards: [
+        {id: "7AD7000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 17}
+        {id: "7AD7000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000002100"
+      title: "Run a Complete Workshop"
+      icon: "butchery:cooked_blood_sausage"
+      x: 30.366d
+      y: 1.395d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Complete the native grate, curing rack, Basin, Grinder, Rotisserie and Pestle work.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the other Journal branches to fill in any missing station.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Collect your workshop Power after the confirmed products. Keep spare supplies for the next order.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001A00"]
+      shape: "hexagon"
+      size: 1.7d
+      tasks: [
+        {id: "7AD7000000002101", type: "auram:butcher_milestone", milestone: "grate/draw", icon: "butchery:cooked_blood_sausage"}
+        {id: "7AD7000000002102", type: "auram:butcher_milestone", milestone: "rack/leather", icon: "butchery:cooked_blood_sausage"}
+        {id: "7AD7000000002103", type: "auram:butcher_milestone", milestone: "basin/salt", icon: "butchery:cooked_blood_sausage"}
+        {id: "7AD7000000002104", type: "auram:butcher_milestone", milestone: "grinder/raw_blood_sausage", icon: "butchery:cooked_blood_sausage"}
+        {id: "7AD7000000002105", type: "auram:butcher_milestone", milestone: "spit/cooked", icon: "butchery:cooked_blood_sausage"}
+        {id: "7AD7000000002106", type: "auram:butcher_milestone", milestone: "mortar/output", icon: "butchery:cooked_blood_sausage"}
+      ]
+      rewards: [
+        {id: "7AD7000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 34}
+        {id: "7AD7000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 5}
+        {id: "7AD7000000002112", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AD7000000002113", auto: "disabled", type: "random", table_id: 8851543592620060675L}
+      ]
+    }
+    {
+      id: "7AD7000000002200"
+      title: "Cross-Check Cutting Board Recipes"
+      icon: "butchery:raw_cod_fillet"
+      x: 25.273d
+      y: 5.667d
+      description: [
+        "{\"text\":\"Working Kitchen\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Use JEI with Farmer’s Delight installed to compare its cutting board and the Butchery fish work.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Save a Cod Fillet from a native route.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Optional shared drops use Farmer’s Delight item IDs. Butchery’s own fish food remains available.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000001B00"]
+      tasks: [
+        {id: "7AD7000000002201", type: "auram:butcher_milestone", milestone: "gear/raw_cod_fillet", icon: "butchery:raw_cod_fillet"}
+      ]
+      rewards: [
+        {id: "7AD7000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 14}
+        {id: "7AD7000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000002300"
+      title: "Keep Aquatic Specimens"
+      icon: "butchery:turtle_carcass"
+      x: -2.534d
+      y: 5.356d
+      description: [
+        "{\"text\":\"Field Hunts and Shells\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Take suitable aquatic carcasses from supported finds.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check their tool stages when brought to a work area.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Fish can use different stages from larger animals. Save the Turtle specimen for hammer work.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AD7000000002301", type: "auram:butcher_milestone", milestone: "gear/turtle_carcass", icon: "butchery:turtle_carcass"}
+        {id: "7AD7000000002302", type: "auram:butcher_milestone", milestone: "gear/pufferfish", icon: "butchery:pufferfish"}
+      ]
+      rewards: [
+        {id: "7AD7000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 16}
+        {id: "7AD7000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000002400"
+      title: "Break Open a Hard Shell"
+      icon: "butchery:empty_turtle_shell"
+      x: 1.719d
+      y: 10.467d
+      description: [
+        "{\"text\":\"Field Hunts and Shells\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Follow the native Turtle stages until the Hammer can open the shell.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect the shell and recover its fragments.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Native armor recipes reuse fragments. Set aside a whole shell if you want to try the travel route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002300"]
+      tasks: [
+        {id: "7AD7000000002401", type: "auram:butcher_milestone", milestone: "gear/empty_turtle_shell", icon: "butchery:empty_turtle_shell"}
+        {id: "7AD7000000002402", type: "auram:butcher_milestone", milestone: "work/shell", icon: "butchery:empty_turtle_shell"}
+      ]
+      rewards: [
+        {id: "7AD7000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 19}
+        {id: "7AD7000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000002500"
+      title: "Assemble Turtle Shell Gear"
+      icon: "butchery:turtle_shell_armor_chestplate"
+      x: 2.509d
+      y: 15.279d
+      description: [
+        "{\"text\":\"Field Hunts and Shells\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Use the Turtle Shell Fragments in the installed armor recipes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the separate Turtle Helmet recipe in JEI.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"You can make useful shell pieces one at a time, rather than waiting for a full set.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002400"]
+      tasks: [
+        {id: "7AD7000000002501", type: "auram:butcher_milestone", milestone: "gear/turtle_shell_fragment", icon: "butchery:turtle_shell_fragment"}
+        {id: "7AD7000000002502", type: "auram:butcher_milestone", milestone: "gear/turtle_shell_armor_boots", icon: "butchery:turtle_shell_armor_boots"}
+        {id: "7AD7000000002503", type: "auram:butcher_milestone", milestone: "gear/turtle_shell_armor_leggings", icon: "butchery:turtle_shell_armor_leggings"}
+        {id: "7AD7000000002504", type: "auram:butcher_milestone", milestone: "gear/turtle_shell_armor_chestplate", icon: "butchery:turtle_shell_armor_chestplate"}
+      ]
+      rewards: [
+        {id: "7AD7000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 21}
+        {id: "7AD7000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+        {id: "7AD7000000002512", auto: "disabled", type: "random", table_id: 8851543592620060674L}
+      ]
+    }
+    {
+      id: "7AD7000000002600"
+      title: "Process the Ocean Catch"
+      icon: "butchery:raw_salmon"
+      x: -1.529d
+      y: 10.484d
+      description: [
+        "{\"text\":\"Field Hunts and Shells\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Check the Salmon, Cod and Squid families.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bring your catch to an appropriate processing surface.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Different fish and squid use their own part yields. Use the in-game hints when the next stage is unclear.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002300"]
+      tasks: [
+        {id: "7AD7000000002601", type: "auram:butcher_milestone", milestone: "gear/raw_salmon", icon: "butchery:raw_salmon"}
+        {id: "7AD7000000002602", type: "auram:butcher_milestone", milestone: "gear/raw_cod_fillet", icon: "butchery:raw_cod_fillet"}
+        {id: "7AD7000000002603", type: "auram:butcher_milestone", milestone: "gear/squid_head", icon: "butchery:squid_head"}
+      ]
+      rewards: [
+        {id: "7AD7000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 17}
+        {id: "7AD7000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000002700"
+      title: "Work Hostile Specimens"
+      icon: "butchery:creeper_carcass"
+      x: -7.59d
+      y: 8.787d
+      description: [
+        "{\"text\":\"Field Hunts and Shells\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Find supported hostile targets and use the correct cleaver for their carcass.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set up the workstation before returning with the drops.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Look up the matching spawn biome. Wither Bones and specialty parts have separate recipes from ordinary cuts.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002300"]
+      tasks: [
+        {id: "7AD7000000002701", type: "auram:butcher_milestone", milestone: "gear/creeper_carcass", icon: "butchery:creeper_carcass"}
+        {id: "7AD7000000002702", type: "auram:butcher_milestone", milestone: "gear/wither_skeleton_corpse", icon: "butchery:wither_skeleton_corpse"}
+      ]
+      rewards: [
+        {id: "7AD7000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 20}
+        {id: "7AD7000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000002800"
+      title: "Survey the Nether Carcass Routes"
+      icon: "butchery:piglin_corpse"
+      x: -6.847d
+      y: 14.471d
+      description: [
+        "{\"text\":\"Field Hunts and Shells\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Compare Piglin, Piglin Brute and Magma Cube carcass results.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set out the appropriate tools before processing them.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Save distinctive equipment or materials for the workbench. The shell and magma routes can need a Hammer.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002700"]
+      tasks: [
+        {id: "7AD7000000002801", type: "auram:butcher_milestone", milestone: "gear/piglin_corpse", icon: "butchery:piglin_corpse"}
+        {id: "7AD7000000002802", type: "auram:butcher_milestone", milestone: "gear/piglin_brute_corpse", icon: "butchery:piglin_brute_corpse"}
+        {id: "7AD7000000002803", type: "auram:butcher_milestone", milestone: "gear/magma_chunks", icon: "butchery:magma_chunks"}
+      ]
+      rewards: [
+        {id: "7AD7000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 21}
+        {id: "7AD7000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 4}
+      ]
+    }
+    {
+      id: "7AD7000000002900"
+      title: "Keep End Materials"
+      icon: "butchery:shulker_carcass"
+      x: -11.079d
+      y: 12.827d
+      description: [
+        "{\"text\":\"Field Hunts and Shells\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Recover suitable Enderman and Shulker materials.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a Hammer for a hard Shulker shell stage.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Track your safe return route before gathering heavy drops.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002700"]
+      tasks: [
+        {id: "7AD7000000002901", type: "auram:butcher_milestone", milestone: "gear/shulker_carcass", icon: "butchery:shulker_carcass"}
+        {id: "7AD7000000002902", type: "auram:butcher_milestone", milestone: "gear/raw_enderman_steak", icon: "butchery:raw_enderman_steak"}
+      ]
+      rewards: [
+        {id: "7AD7000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 20}
+        {id: "7AD7000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000002A00"
+      title: "Smith Netherite Butchery Tools"
+      icon: "butchery:netherite_cleaver"
+      x: -14.568d
+      y: 16.867d
+      description: [
+        "{\"text\":\"Field Hunts and Shells\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Upgrade Diamond versions of the three tools with the native smithing recipes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Consult JEI for the template and ingot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the high-tier set for the advanced processing routes, including boss stages that expect strong tools.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002900"]
+      tasks: [
+        {id: "7AD7000000002A01", type: "auram:butcher_milestone", milestone: "gear/netherite_cleaver", icon: "butchery:netherite_cleaver"}
+        {id: "7AD7000000002A02", type: "auram:butcher_milestone", milestone: "gear/netherite_skinning_knife", icon: "butchery:netherite_skinning_knife"}
+        {id: "7AD7000000002A03", type: "auram:butcher_milestone", milestone: "gear/netherite_hammer", icon: "butchery:netherite_hammer"}
+      ]
+      rewards: [
+        {id: "7AD7000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 23}
+        {id: "7AD7000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 4}
+      ]
+    }
+    {
+      id: "7AD7000000002B00"
+      title: "Process an End Dragon Carcass"
+      icon: "butchery:ender_dragon_carcass"
+      x: -16.834d
+      y: 19.49d
+      description: [
+        "{\"text\":\"Field Hunts and Shells\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Bring a qualifying cleaver to the End Dragon fight, then wait for its delayed specimen to fall.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the native Dragon carcass stages to recover scales.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Give the carcass and your tools room to work. You can complete the trophy and equipment routes separately after recovering parts.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002A00"]
+      shape: "hexagon"
+      size: 1.2d
+      tasks: [
+        {id: "7AD7000000002B01", type: "auram:butcher_milestone", milestone: "gear/ender_dragon_carcass", icon: "butchery:ender_dragon_carcass"}
+        {id: "7AD7000000002B02", type: "auram:butcher_milestone", milestone: "gear/dragon_scale", icon: "butchery:dragon_scale"}
+      ]
+      rewards: [
+        {id: "7AD7000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 28}
+        {id: "7AD7000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 4}
+      ]
+    }
+    {
+      id: "7AD7000000002C00"
+      title: "Make Dragon Scale Armor"
+      icon: "butchery:dragon_scale_armor_chestplate"
+      x: -19.1d
+      y: 22.114d
+      description: [
+        "{\"text\":\"Field Hunts and Shells\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Process Dragon Scales as shown in JEI.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the ingots and native recipes for all four armor pieces.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Reserve the Dragon head for the Taxidermy branch if you want a mount as well.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002B00"]
+      tasks: [
+        {id: "7AD7000000002C01", type: "auram:butcher_milestone", milestone: "gear/dragon_scale_ingot", icon: "butchery:dragon_scale_ingot"}
+        {id: "7AD7000000002C02", type: "auram:butcher_milestone", milestone: "gear/dragon_scale_armor_helmet", icon: "butchery:dragon_scale_armor_helmet"}
+        {id: "7AD7000000002C03", type: "auram:butcher_milestone", milestone: "gear/dragon_scale_armor_chestplate", icon: "butchery:dragon_scale_armor_chestplate"}
+        {id: "7AD7000000002C04", type: "auram:butcher_milestone", milestone: "gear/dragon_scale_armor_leggings", icon: "butchery:dragon_scale_armor_leggings"}
+        {id: "7AD7000000002C05", type: "auram:butcher_milestone", milestone: "gear/dragon_scale_armor_boots", icon: "butchery:dragon_scale_armor_boots"}
+      ]
+      rewards: [
+        {id: "7AD7000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 29}
+        {id: "7AD7000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 4}
+      ]
+    }
+    {
+      id: "7AD7000000002D00"
+      title: "Collect Illager Workshop Materials"
+      icon: "butchery:pillager_corpse"
+      x: -14.689d
+      y: 10.463d
+      description: [
+        "{\"text\":\"Field Hunts and Shells\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Work with native Pillager and Evoker specimens.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the retained clothing and tools in JEI and the recovered loot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Vindicator, Pillager and Evoker gear families use their own part or recovery paths.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002700"]
+      tasks: [
+        {id: "7AD7000000002D01", type: "auram:butcher_milestone", milestone: "gear/pillager_corpse", icon: "butchery:pillager_corpse"}
+        {id: "7AD7000000002D02", type: "auram:butcher_milestone", milestone: "gear/evoker_corpse", icon: "butchery:evoker_corpse"}
+      ]
+      rewards: [
+        {id: "7AD7000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 19}
+        {id: "7AD7000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000002E00"
+      title: "Build a Taxidermy Table"
+      icon: "butchery:taxidermy_table"
+      x: -7.403d
+      y: 0.249d
+      description: [
+        "{\"text\":\"Trophies and Travel\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Make a Taxidermy Table and open its work area.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a head, mounting material and any additional items JEI shows.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The preview uses three inputs. Taking the final mount pays the native cost.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AD7000000002E01", type: "auram:butcher_milestone", milestone: "gear/taxidermy_table", icon: "butchery:taxidermy_table"}
+      ]
+      rewards: [
+        {id: "7AD7000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 15}
+        {id: "7AD7000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+      ]
+    }
+    {
+      id: "7AD7000000002F00"
+      title: "Mount a Workshop Trophy"
+      icon: "butchery:cow_head_mount"
+      x: -13.025d
+      y: 3.304d
+      description: [
+        "{\"text\":\"Trophies and Travel\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Use a Cow Head in the native mount recipe and remove the completed trophy.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Choose a flat spot to display it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the installed variants as a catalogue for other specimens. A wall mount also helps identify what you have processed.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002E00"]
+      tasks: [
+        {id: "7AD7000000002F01", type: "auram:butcher_milestone", milestone: "gear/cow_head_mount", icon: "butchery:cow_head_mount"}
+        {id: "7AD7000000002F02", type: "auram:butcher_milestone", milestone: "taxidermy/mount", icon: "butchery:cow_head_mount"}
+      ]
+      rewards: [
+        {id: "7AD7000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 20}
+        {id: "7AD7000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000003000"
+      title: "Build a Mixed Trophy Wall"
+      icon: "butchery:turtle_head_mount"
+      x: -19.013d
+      y: 4.823d
+      description: [
+        "{\"text\":\"Trophies and Travel\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Try a shell-bearing specimen and a hostile-mob head in the native Taxidermy Table.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The mounted shapes and colors depend on the original registered variant. Check JEI before spending a rare head.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002F00"]
+      tasks: [
+        {id: "7AD7000000003001", type: "auram:butcher_milestone", milestone: "gear/turtle_head_mount", icon: "butchery:turtle_head_mount"}
+        {id: "7AD7000000003002", type: "auram:butcher_milestone", milestone: "gear/wither_skeleton_head_mount", icon: "butchery:wither_skeleton_head_mount"}
+      ]
+      rewards: [
+        {id: "7AD7000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 20}
+        {id: "7AD7000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000003100"
+      title: "Furnish a Butcher’s Shop"
+      icon: "butchery:oak_butcher_display"
+      x: -13.655d
+      y: -0.988d
+      description: [
+        "{\"text\":\"Trophies and Travel\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Fit a Butcher Display to the counter and make a Cash Register.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try a shop arrangement with your choice of wood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Native wood variants and decorative barrels can mark raw and finished supply shelves.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002E00"]
+      tasks: [
+        {id: "7AD7000000003101", type: "auram:butcher_milestone", milestone: "gear/oak_butcher_display", icon: "butchery:oak_butcher_display"}
+        {id: "7AD7000000003102", type: "auram:butcher_milestone", milestone: "gear/cash_register", icon: "butchery:cash_register"}
+      ]
+      rewards: [
+        {id: "7AD7000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 15}
+        {id: "7AD7000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 2}
+        {id: "7AD7000000003112", auto: "disabled", type: "random", table_id: 8851543592620060673L}
+      ]
+    }
+    {
+      id: "7AD7000000003200"
+      title: "Sew an Apron and a Fur Suit"
+      icon: "butchery:butchers_apron_chestplate"
+      x: -12.793d
+      y: -3.802d
+      description: [
+        "{\"text\":\"Trophies and Travel\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Use the installed Apron and Fur Suit recipes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep work clothing near your usable tools and cleaning station.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Fur pieces and aprons have different crafting sources. Auram includes the Fur Suit leggings in its introductory equipment script.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000002E00"]
+      tasks: [
+        {id: "7AD7000000003201", type: "auram:butcher_milestone", milestone: "gear/butchers_apron_chestplate", icon: "butchery:butchers_apron_chestplate"}
+        {id: "7AD7000000003202", type: "auram:butcher_milestone", milestone: "gear/fur_suit_helmet", icon: "butchery:fur_suit_helmet"}
+        {id: "7AD7000000003203", type: "auram:butcher_milestone", milestone: "gear/fur_suit_chestplate", icon: "butchery:fur_suit_chestplate"}
+        {id: "7AD7000000003204", type: "auram:butcher_milestone", milestone: "gear/fur_suit_leggings", icon: "butchery:fur_suit_leggings"}
+        {id: "7AD7000000003205", type: "auram:butcher_milestone", milestone: "gear/fur_suit_boots", icon: "butchery:fur_suit_boots"}
+      ]
+      rewards: [
+        {id: "7AD7000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 19}
+        {id: "7AD7000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000003300"
+      title: "Find the Frog Balloon"
+      icon: "butchery:green_frog_balloon"
+      x: -19.932d
+      y: -1.443d
+      description: [
+        "{\"text\":\"Trophies and Travel\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Follow the native Frog route for the Balloon.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try its effect from an open area.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Other Frog variants provide alternate colors. The hidden Breathless advancement records the discovery.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000003100"]
+      tasks: [
+        {id: "7AD7000000003301", type: "auram:butcher_milestone", milestone: "gear/green_frog_balloon", icon: "butchery:green_frog_balloon"}
+      ]
+      rewards: [
+        {id: "7AD7000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 17}
+        {id: "7AD7000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000003400"
+      title: "Float in a Recovered Shell"
+      icon: "butchery:empty_turtle_shell"
+      x: -23.636d
+      y: 8.917d
+      description: [
+        "{\"text\":\"Trophies and Travel\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Keep an empty Turtle Shell and use its native floating interaction at a suitable water surface.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The It’s a Floater advancement identifies this interaction. Use the ordinary shell gear route for fragments.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000003000"]
+      tasks: [
+        {id: "7AD7000000003401", type: "auram:butcher_milestone", milestone: "adv/itsafloater", icon: "butchery:empty_turtle_shell"}
+      ]
+      rewards: [
+        {id: "7AD7000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 18}
+        {id: "7AD7000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 3}
+      ]
+    }
+    {
+      id: "7AD7000000003500"
+      title: "Finish the Hunt and Trophy Collection"
+      icon: "butchery:ender_dragon_head_mount"
+      x: -25.895d
+      y: 3.647d
+      description: [
+        "{\"text\":\"Trophies and Travel\",\"color\":\"#EDB18D\",\"bold\":true}"
+        "{\"text\":\"• Recover Dragon Scale armor, mount a Dragon head, and keep a Turtle Shell from the hammer route.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Claim a Power reward for the combined hunt and preservation work. Use the field hunts and smithing route to prepare your tools.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AD7000000003000"]
+      shape: "hexagon"
+      size: 1.7d
+      tasks: [
+        {id: "7AD7000000003501", type: "auram:butcher_milestone", milestone: "gear/dragon_scale_armor_chestplate", icon: "butchery:dragon_scale_armor_chestplate"}
+        {id: "7AD7000000003502", type: "auram:butcher_milestone", milestone: "gear/ender_dragon_head_mount", icon: "butchery:ender_dragon_head_mount"}
+        {id: "7AD7000000003503", type: "auram:butcher_milestone", milestone: "taxidermy/mount", icon: "butchery:ender_dragon_head_mount"}
+        {id: "7AD7000000003504", type: "auram:butcher_milestone", milestone: "gear/empty_turtle_shell", icon: "butchery:empty_turtle_shell"}
+      ]
+      rewards: [
+        {id: "7AD7000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:butcher", amount: 35}
+        {id: "7AD7000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:butcher", amount: 5}
+        {id: "7AD7000000003512", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AD7000000003513", auto: "disabled", type: "random", table_id: 8851543592620060675L}
+      ]
+    }
+  ]
+}
