@@ -181,6 +181,32 @@ for the Tips mod. They cover the Compendium, early runes, altar work,
 Etherium, affinity, and the Guardian hunts. Some also appear in the loading
 rotation before a player discovers the chapter.
 
+## Verification
+
+AuramCore 1.0.128 passed 123 automated tests. An isolated Minecraft
+1.20.1 Forge 47.4.10 client ran in the background with audio and the
+narrator prompt disabled. It opened the actual Compendium from a
+transformed Akashic Tome, showed the welcome and immediate choices,
+kept the capstone hidden on fresh progress, and loaded the 22 new tips
+alongside 81 existing ones. Forge logged a NightConfig exception during
+integrated-server shutdown after the world had saved.
+
+The dedicated Forge fixture verified independent discovery, native
+inscription and first altar pickup, paid casts and failed casts, the
+Crystal Wrench link, both generator conversions, all six adaptations
+at every rank and disabled, all ten Guardian defeat credits, and one
+manual roll from each loot table. It checked per-player rewards and
+repeat claims, then restarted the server to verify discovery, deliberate
+unassignment, purchased rank and the claimed capstone Power persisted.
+The full-map image uses staged quest progress. Guardian defeat checks
+used prepared encounters, and the capstone test staged the preceding
+Journal progress.
+
+- [Fresh welcome and available choices](arsmagicalegacy/welcome.jpg)
+- [Whole chapter overview](arsmagicalegacy/overview.jpg)
+- [Spellcraft cluster at playing zoom](arsmagicalegacy/alchemy.jpg)
+- [First completed spell instructions and Archmage reward icons](arsmagicalegacy/detail.jpg)
+
 ## Quest and reward ledger
 
 | Quest | Journal prerequisites | Evidence | XP / Knowledge / Power | Other rewards | Arcane Compendium entry |
