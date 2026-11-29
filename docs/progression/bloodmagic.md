@@ -19,7 +19,7 @@ icon and a muted crimson accent (`#A83D50`).
 
 ```mermaid
 flowchart TD
-  Start[Altar acquisition or use, or Blood Orb in inventory] --> Offering[First Life Essence offering]
+  Start[Blood Altar, Blood Orb or held Blood Magic book] --> Offering[First Life Essence offering]
   Offering --> Slate[Blank Slate] --> Second[Tier II and reinforced runes] --> Third[Tier III and Imbued Slates]
   Offering --> Weak[Weak Orb and Soul Network] --> Table[Alchemy Table]
   Offering --> Snare[Snare and harvest Demon Will] --> Forge[Hellfire Forge]
@@ -83,13 +83,13 @@ flowchart TD
 
 ## Entry and personal evidence
 
-Obtaining or successfully interacting with a Blood Altar or holding any
-Blood Orb records discovery. The login and inventory fallback also
-recognizes a returning player's saved, previously used orb tier even if
-the orb is no longer carried. A neutral Book of Holding, the Tome of
-Peritia, and generic materials do not reveal the chapter. Survival activity
-enrolls that player in Demonic. Previously recorded discoveries survive
-death and reconnect. The enrollment receipt respects deliberate skill
+Obtaining or successfully interacting with a Blood Altar, carrying a Blood
+Orb, or holding the Sanguine Scientiem or Tome of Peritia in either hand
+records discovery. Selecting Blood Magic in the Book of Holding counts
+when the Tome of Peritia appears in hand. The login and inventory fallback
+also recognizes a returning player who previously used a bound Blood Orb.
+Survival discovery enrolls that player in Demonic. Previously recorded
+discoveries survive death and reconnect. The enrollment receipt respects deliberate skill
 removal. FTB shares chapter task completion with the team, while every
 player needs their own discovery and assignment before claiming Demonic
 XP and Knowledge.
