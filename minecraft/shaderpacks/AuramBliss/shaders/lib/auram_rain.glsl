@@ -356,12 +356,18 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
     vec3 blockLight;
     float skyExposure;
     auramPrecipitationLight(origin + ray * drops.distance, cameraSky, sky, blockLight, skyExposure);
-    vec3 lit = blockLight + sky * (skyExposure * 0.25);
+    // Open-air precipitation retains skylight where the local volume has dark or missing cells.
+    float openSky = max(skyExposure, cameraSky);
+    vec3 celestialLight = vec3(0.0);
+    if (sunElevation < 0.0 || drops.snow > 0.0) {
+        // The direct-light LUT follows the sun or moon, including the current moon phase.
+        celestialLight = max(texelFetch2D(colortex4, ivec2(6, 37), 0).rgb, vec3(0.0));
+    }
     vec3 refracted = color;
     float highlight = 1.4;
     if (drops.rain > 0.005) {
         vec3 normal = transpose(viewToWorld) * (drops.normal / drops.rain);
-        // A lit rim and a darker edge keep streaks legible against flat sky and fog.
+        // Vary the rim highlight across the refracting drop.
         highlight = mix(0.90, 1.90, smoothstep(-0.65, 0.65, dot(normal.xy, vec2(-0.6, 0.8))));
         vec2 offset = normal.xy * texelSize * (1.7 + 1.0 * drops.rain);
         vec2 warpedUV = clamp(uv + offset, 0.5 * texelSize, 1.0 - 0.5 * texelSize);
@@ -372,17 +378,16 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
     }
 
     float daylight = smoothstep(-0.05, 0.27, sunElevation);
-    float rainOpacity = drops.rain * visibility * mix(0.60, 1.0, daylight);
+    float rainDaylight = smoothstep(-0.14, 0.10, sunElevation);
+    float rainOpacity = drops.rain * visibility * mix(0.60, 1.0, rainDaylight);
     color = mix(color, refracted, rainOpacity);
-    // Against a bright sky, droplets slightly dim the scene along the streak.
-    float extinction = mix(0.14, 0.42, daylight);
+    float extinction = 0.14 * (1.0 - rainDaylight) * (1.0 - 0.65 * openSky);
     color *= 1.0 - extinction * rainOpacity;
-    color += lit * (0.80 * highlight * mix(1.0, 1.30, daylight)) * rainOpacity;
+    // Daylight highlights take their color from the clouded atmosphere, with a weaker lunar rim at night.
+    vec3 rainSky = sky * mix(0.25, 0.55, rainDaylight);
+    if (sunElevation < 0.0) rainSky += celestialLight * (0.16 * (1.0 - rainDaylight));
+    color += (blockLight + rainSky * openSky) * (0.80 * highlight * mix(1.0, 1.30, daylight)) * rainOpacity;
     if (drops.snow > 0.0) {
-        // The direct-light LUT follows the sun or moon, including the current moon phase.
-        vec3 celestialLight = max(texelFetch2D(colortex4, ivec2(6, 37), 0).rgb, vec3(0.0));
-        // Open-air flakes retain skylight when the local lighting volume has dark or missing cells.
-        float openSky = max(skyExposure, cameraSky);
         vec3 skyScatter = sky * mix(0.30, 0.95, daylight) + celestialLight * mix(0.70, 0.055, daylight);
         vec3 snowLight = auramSnowScatter(skyScatter) * openSky + 1.8 * blockLight;
         float flakeScatter = mix(0.78, 0.38, daylight);
