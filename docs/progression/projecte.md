@@ -134,3 +134,13 @@ The two capstones pay one personal Power each and a single Epic draw. The Worksh
 | Study the Nova Blocks (`7B01000000003700`) | Work at a Distance | `projecte:nova_catalyst`, `projecte:nova_cataclysm` | 20 / 5 / 0 | Rare roll | recipes/nova_cataclysm |
 
 The Journal awards 1093 Equivalence XP, 212 Knowledge, and 2 Power across the chapter.
+
+## Verification and delivery
+
+The production build passed 139 tests. The Forge 47.4.10 fixture verified deliberate discovery from the held Stone and a surviving craft statistic. Glowstone Dust and a carried Tome kept a fresh Journal hidden. Actual clicks and quick moves matched Auram's EMC pricing, and the Tablet opened the same account. A blocked world conversion gave no credit. Dark and Red Matter Pickaxes and the Morningstar earned valid harvest proof. A real Collector fed an adjacent Relay and made upgraded fuel. Relay and Star balances matched every debit and credited charge. Both Condenser tiers produced real priced output, and a full MK1 tray gave no receipt. Matter Furnaces paid solid fuel or EMC through their native code. An occupied Pedestal activated and a Talisman repaired an actual damaged inventory item. Each of the six adaptation tracks passed all three ranks and a disabled control.
+
+All 55 quest requirements completed in the fixture with native gameplay receipts and registered hardware where possession was the actual requirement. This includes the optional AppliedE equipment route. All 53 manual weighted rewards granted exactly one configured stack. Both Power payouts rejected a duplicate claim. A teammate's independent discovery unlocked their own XP claim. The saved profile retained a ranked adaptation, exchange, charging and repair receipts, and Journal progress after a restart. Forge also started with ProjectE absent.
+
+The muted, read-only client checked the fresh welcome, Journal fit-to-view, workshop branch, and a representative quest with its real task and skill icon. It opened the native Tablet screen. It loaded 24 authored tips alongside 81 existing tips. The requested views are under `/private/tmp/auram-equivalence-qa/client183/screenshots/`, and server proof logs are in `/private/tmp/auram-equivalence-qa/`. The isolated client emitted the Forge NightConfig unload cast error after the screenshots and save.
+
+AuramCore 1.0.183 production SHA-256 is `0581d40f81afb9084143fe425b8bf57fd57acb639f17b63d5b08368b74e05d19`. [AuramCore 1.0.183](https://github.com/AuramMods/AuramCore/releases/tag/1.0.183)
