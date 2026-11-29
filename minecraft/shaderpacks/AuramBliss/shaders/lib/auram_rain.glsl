@@ -49,6 +49,8 @@ vec4 auramRainViewRay(vec2 uv) {
     return volumeViewRay(uv, nearDepth, lodDepth);
 }
 
+const float auramRainColumnScale = 0.70710678;
+
 vec2 auramRainColumn(vec3 position, vec2 slope) {
     return position.xz + slope * (position.y - 128.0);
 }
@@ -62,7 +64,8 @@ float auramRainStreak(vec3 position, vec2 slope, float spacing,
     vec2 column = floor(grid);
     float columnPhase = auramRainHash(column + vec2(19.19, 83.17));
     float depth = min(bandRadius, 40.0);
-    float period = max(4.8 + depth * 0.035, spacing * 8.4);
+    // Preserve the vertical cadence while fitting two columns into the old horizontal area.
+    float period = max(4.8 + depth * 0.035, (spacing / auramRainColumnScale) * 8.4);
     float falling = (position.y + auramWeatherTime * 25.0) / period + columnPhase;
     float phase = fract(falling);
 
@@ -140,7 +143,7 @@ void auramTraceRainPlane(inout AuramRainSample sampleHit, vec3 position, vec2 wi
     // Add independent grids as the storm strengthens. The last two grids
     // together add half as many columns as the original three grids.
     if (intensity > 0.035) {
-        float spacing = max(0.36, bandRadius * 0.015);
+        float spacing = max(0.36, bandRadius * 0.015) * auramRainColumnScale;
         float pixelRadius = along * pixelWidth / spacing;
         alpha = auramRainStreak(position, windSlope, spacing, bandRadius, pixelRadius,
                                 intensity, intensity, planeSeed, normal);
@@ -277,11 +280,13 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
         }
     }
 
-    color = mix(color, refracted, drops.rain * visibility);
+    float daylight = smoothstep(-0.05, 0.27, sunElevation);
+    float rainOpacity = drops.rain * visibility * mix(0.60, 1.0, daylight);
+    color = mix(color, refracted, rainOpacity);
     // Against a bright sky, droplets slightly dim the scene along the streak.
-    float extinction = mix(0.14, 0.42, smoothstep(-0.05, 0.27, sunElevation));
-    color *= 1.0 - extinction * drops.rain * visibility;
-    color += lit * (0.80 * highlight * drops.rain) * visibility;
+    float extinction = mix(0.14, 0.42, daylight);
+    color *= 1.0 - extinction * rainOpacity;
+    color += lit * (0.80 * highlight * mix(1.0, 1.30, daylight)) * rainOpacity;
     // Flakes scatter soft white skylight and pick up the actual hue of nearby block light.
     vec3 snowLight = (lit - skylight) + auramSnowScatter(skylight);
     return mix(color, snowLight * 2.6, drops.snow * visibility * 0.8);

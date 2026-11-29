@@ -55,23 +55,57 @@ vec3 auramStormFlash(vec3 position, float base, float top, float density, float 
     return light * interior;
 }
 
-float auramRainCurtainDensity(vec3 position, vec4 weather, float cloudBase, float snowFraction) {
-    float haze = smoothstep(0.22, 0.74, weather.w);
-    float density = 0.00020 * haze * haze;
-    float downpour = smoothstep(0.68, 1.0, weather.w);
-    if (downpour <= 0.0) return density;
+void auramAddRainCurtainCorner(vec2 chunk, float weight, inout vec4 optics, inout vec2 wind, inout float coverage) {
+    if (weight <= 0.0) return;
+    chunk = clamp(chunk, auramWeatherBounds.xy + 0.5, auramWeatherBounds.zw - 0.5);
+    float side = auramWeatherGrid.z;
+    // Anchors sit at chunk centers and need only their own tile's update clock.
+    vec2 cell = chunk - auramWeatherGrid.xy;
+    AuramWeatherSample weather = auramReadWeather(cell, side, auramWeatherAtlasSize(side), true);
+    float precipitation = weather.field.w;
+    float haze = smoothstep(0.22, 0.74, precipitation);
+    float downpour = smoothstep(0.68, 1.0, precipitation);
+    vec2 density = vec2(0.00020 * haze * haze, 0.036 * downpour * downpour * downpour) * weight;
+    float snowFraction = clamp(weather.detail.y / max(precipitation, 1e-5), 0.0, 1.0);
+    optics += vec4(density, density * snowFraction);
+    wind += weather.field.xy * density.y;
+    coverage += weight * smoothstep(0.65, 0.80, precipitation);
+}
 
+float auramRainCurtainBands(vec3 position, vec2 wind, float cloudBase, float snowFraction) {
     // Stretch the fog along the front, with slow lateral drift and a changing bend.
     float drop = clamp(cloudBase - position.y, 0.0, 185.0);
-    vec2 column = position.xz - weather.xy * (drop * 0.19);
+    vec2 column = position.xz - wind * (drop * 0.19);
     vec2 bands = vec2(dot(column, vec2(0.8, 0.6)), dot(column, vec2(-0.6, 0.8)));
     float bend = sin(bands.y * 0.017 + drop * 0.012 + auramWeatherTime * 0.055);
     bands += vec2(11.0 * bend, drop * 0.23) + auramWeatherTime * vec2(1.05, 0.72);
     float noise = texture2DLod(noisetex, bands / vec2(11264.0, 38912.0), 0.0).b;
     // Powder drifts in softer bands than sheets of falling rain.
-    float shaft = mix(mix(0.16, 0.34, snowFraction), 1.0,
-                      smoothstep(mix(0.28, 0.18, snowFraction), mix(0.72, 0.82, snowFraction), noise));
-    return density + 0.036 * downpour * downpour * downpour * shaft;
+    return mix(mix(0.16, 0.34, snowFraction), 1.0,
+               smoothstep(mix(0.28, 0.18, snowFraction), mix(0.72, 0.82, snowFraction), noise));
+}
+
+vec2 auramRainCurtainDensity(vec3 position, float cloudBase) {
+    // Blend extinction on a wider grid. Applying the downpour curve after blending
+    // precipitation would push most of the opacity back into a thin rim.
+    const float spacing = 5.0; // Chunks between fog samples.
+    vec2 chunk = position.xz / 16.0;
+    vec2 bend = 1.15 * sin(chunk.yx * vec2(0.17, 0.13) + position.y * vec2(0.023, -0.018));
+    vec2 grid = (chunk + bend - 0.5) / spacing;
+    vec2 first = floor(grid) * spacing + 0.5;
+    vec2 part = fract(grid);
+    vec2 middle = first + (part.x > part.y ? vec2(spacing, 0.0) : vec2(0.0, spacing));
+    vec4 optics = vec4(0.0); // Haze and dense fog, then the snow portion of each.
+    vec2 wind = vec2(0.0);
+    float coverage = 0.0;
+    auramAddRainCurtainCorner(first, 1.0 - max(part.x, part.y), optics, wind, coverage);
+    auramAddRainCurtainCorner(middle, abs(part.x - part.y), optics, wind, coverage);
+    auramAddRainCurtainCorner(first + spacing, min(part.x, part.y), optics, wind, coverage);
+    if (optics.y <= 0.0) return optics.xz;
+
+    float band = auramRainCurtainBands(position, wind / optics.y, cloudBase, optics.w / optics.y);
+    // Dim the fringe where only part of the neighborhood contains a downpour.
+    return optics.xz + optics.yw * (band * coverage * coverage);
 }
 
 // Trace falling rain in the existing low-resolution scene volume, independent of regular chunk fog range.
@@ -95,7 +129,7 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
     const int samples = 10;
     const float spacingBias = 128.0;
     const float stepGrowth = 1.31;
-    vec2 featherWidth = min(vec2(224.0), (slabMax.xz - slabMin.xz) * 0.28);
+    vec2 featherWidth = min(vec2(320.0), (slabMax.xz - slabMin.xz) * 0.36);
     float from = auramRainMistStart;
     float inFront = 0.0;
     float behind = 0.0;
@@ -123,15 +157,14 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
             // Attenuate optical depth after measuring precipitation so the dense-rain threshold doesn't sharpen the feather.
             float visibility = coverage * coverage * nearFade * nearFade * farFade * heightFade;
             if (visibility > 0.0) {
-                AuramWeatherSample weather = auramSampleWeatherCells(position.xz / 16.0, true);
-                float snowFraction = clamp(weather.detail.y / max(weather.field.w, 1e-5), 0.0, 1.0);
-                float density = auramRainCurtainDensity(position, weather.field, cloudBase, snowFraction) * visibility;
+                vec2 density = auramRainCurtainDensity(position, cloudBase) * visibility;
                 float midpoint = clamp(split, firstSample, lastSample);
-                float frontDepth = density * (midpoint - firstSample);
-                float rearDepth = density * (lastSample - midpoint);
+                vec2 lengths = vec2(midpoint - firstSample, lastSample - midpoint);
+                float frontDepth = density.x * lengths.x;
+                float rearDepth = density.x * lengths.y;
                 inFront += frontDepth;
                 behind += rearDepth;
-                snowDepth += vec2(frontDepth, rearDepth) * snowFraction;
+                snowDepth += density.y * lengths;
                 frontMoment += frontDepth * (firstSample + midpoint) * 0.5;
                 rearMoment += rearDepth * (midpoint + lastSample) * 0.5;
             }
