@@ -124,9 +124,10 @@ different types is useful progression. Repeated work needs its own budget.
 ## Implemented adaptations
 
 IDs begin with `auram:astrosorcerer/`. Each has a custom 16×16 sprite
-named by its ID suffix. All use Adapt's initial Knowledge cost of 1,
-base cost of 2, normal cost factor of 0.45, and normal Ability Power.
-Native milestone checks apply before purchase and while the rank is active.
+named by its ID suffix. With Adapt's default cost formula, ranks I, II
+and III cost 3, 3 and 4 Knowledge. The first rank of each adaptation
+uses one Ability Power. Native milestone checks apply before purchase
+and while the rank is active.
 
 | Adaptation and icon | Unlock | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
