@@ -82,14 +82,14 @@ AuramWeatherSample auramSampleWeather(vec2 worldPosition, bool fullField) {
     return AuramWeatherSample(result.field * edge, result.detail * edge);
 }
 
-bool auramRainRoof(vec3 position) {
+float auramRainRoofClearance(vec3 position) {
     vec2 offset = floor(position.xz - auramWeatherRoof.xy);
     if (auramWeatherRoof.z == 0.0 || any(lessThan(offset, vec2(0.0))) || any(greaterThanEqual(offset, vec2(128.0)))) {
-        return false;
+        return 2.0;
     }
     float side = auramWeatherGrid.z;
     vec2 uv = (offset + vec2(0.5, side * 3.0 + 0.5)) / auramWeatherAtlasSize(side);
-    return position.y < texture2DLod(auramWeather, uv, 0.0).r;
+    return position.y - texture2DLod(auramWeather, uv, 0.0).r;
 }
 
 vec3 auramWeatherWaving(vec3 base, vec3 position, float time) {
