@@ -96,7 +96,7 @@ credits. Prior paid work must be repeated once if it predates receipt tracking.
 Every adaptation uses a distinct 16-pixel site glyph. Ranks cost Adapt's
 initial 1 and base 2, with a maximum rank of 3. New jobs quote the current
 scan perk. An active rate perk is checked during application and the
-Impact follows the actor's available rank.
+benefit follows the actor's available rank.
 
 ## Site supply schedules
 
@@ -110,6 +110,27 @@ All draws require an explicit claim. The charter also pays one permanent
 Adapt Power, a Roh Core and two Matter Pylons. The native 42 tips remain
 available. Twelve additional survey notices live in
 `minecraft/kubejs/assets/auram/tips/imperium/`.
+## Rendered Journal
+
+Forge 47.4.10 rendered the stock chapter in a muted background instance with
+the narrator prompt disabled. The selected Book of Holding form opened the
+actual Imperium Patchouli guide and revealed the welcome. The pending charter
+remained hidden on a fresh profile. With the route staged, the detail view
+showed the Roh Wand as the task and reward icon, the localized Alteration
+name, and the instructions below the tasks. The tips loader found all
+twelve new notices, 42 native Imperium tips, and 81 other tips. Forge logged
+its config exception during integrated-world teardown after the world saved.
+
+The initial overview had seven strict dependency-line crossings. The
+revised map places supplies on the left, plan work in the center, and
+geometry and farming on the right, with separate lines into the charter.
+A final spacing pass separated the plan rotation and accelerator nodes.
+
+- [District admission](imperium/welcome.jpg)
+- [District overview at fit-to-view](imperium/overview.jpg)
+- [First paid pad at playing zoom](imperium/pad.jpg)
+- [Survey order details](imperium/detail.jpg)
+
 ## Quest ledger
 
 | Survey order | Prerequisites | Evidence | XP / Knowledge / Power | Parts and roll | Guide entry |
@@ -153,7 +174,7 @@ available. Twelve additional survey notices live in
 | Prepay a Deployment (`7AAD000000002500`) | Build from Your Own Plan | `pod/funded` | 20 / 5 / 0 | — | `commands/pod` |
 | Build Where the Core Cannot Reach (`7AAD000000002600`) | Prepay a Deployment | `pod/deployed` | 21 / 5 / 0 | — | `networks/matter_pod` |
 | Reclaim an Unspent Bill (`7AAD000000002700`) | Prepay a Deployment | `pod/decomposed` | 15 / 4 / 0 | — | `commands/unpod` |
-| Sign Off the Survey District (`7AAD000000002800`) | Keep Spare Network Parts, Account for What Comes Out, Skin a Worksite, Reap, Then Restore the Row, Route Around the Pier, Build Where the Core Cannot Reach | `edit/set`, `edit/wall`, `edit/replant`, `edit/connect`, `edit/paste`, `pod/deployed` | 34 / 8 / 1 | Roh Core ×1, Matter Pylon ×2, Epic roll | `networks/feedback` |
+| Sign Off the Survey District (`7AAD000000002800`) | Account for What Comes Out, Skin a Worksite, Reap, Then Restore the Row, Route Around the Pier, Build Where the Core Cannot Reach | `edit/set`, `edit/wall`, `edit/replant`, `edit/connect`, `edit/paste`, `pod/deployed` | 34 / 8 / 1 | Roh Core ×1, Matter Pylon ×2, Epic roll | `networks/feedback` |
 
 - Charter and standard fieldwork awards 365 Alteration XP, 102 Knowledge and 1 permanent Power.
 - Electives awards 162 Alteration XP, 43 Knowledge and 0 permanent Power.
