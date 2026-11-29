@@ -119,25 +119,27 @@ float auramSnowFlake(vec3 position, vec2 wind, float spacing, float pixelWidth,
     onset = 0.0;
     vec2 grid = position.xz / spacing + layerOffset;
     vec2 column = floor(grid);
-    float columnSeed = auramRainHash(column + vec2(17.4, 43.1));
-    // Keep one eighth of the columns on each independent depth plane.
-    if (columnSeed >= 0.125) return 0.0;
-    columnSeed *= 8.0;
+    vec2 group = floor(column * 0.5);
+    float groupSeed = auramRainHash(group + vec2(17.4, 43.1));
     const float period = 0.26;
-    // Keep the fall speed fixed for each column so individual flakes retain their identity.
-    float speed = mix(1.2, 2.6, columnSeed);
-    float falling = (position.y + auramWeatherTime * speed) / period + columnSeed;
+    // Adjacent columns share the falling interval so there is one flake per group.
+    float speed = mix(1.2, 2.6, groupSeed);
+    float falling = (position.y + auramWeatherTime * speed) / period + groupSeed;
     float height = (fract(falling) - 0.5) * period;
     float feather = min(spacing * 0.052, pixelWidth * 0.58) + spacing * 0.031 * nearBlur;
     float blur = min(4.0 * feather, spacing * 0.15);
     if (abs(height) > length(vec2(spacing * 0.104, blur))) return 0.0;
 
-    vec2 cell = column + floor(falling) * vec2(0.421875, 0.796875);
+    vec2 cell = group + floor(falling) * vec2(0.421875, 0.796875);
+    vec2 member = column - 2.0 * group;
+    // Each falling slot picks a fresh column within the group.
+    float picked = floor(4.0 * auramRainHash(cell + vec2(8.43, 26.19)));
+    if (dot(member, vec2(1.0, 2.0)) != picked) return 0.0;
     float seed = auramRainHash(cell + vec2(23.0, 61.0));
     onset = seed * 0.76 + 0.025;
 
     float clock = auramWeatherTime * mix(1.25, 3.10, seed);
-    vec2 flutter = sin(vec2(clock, clock * 0.73) + 6.283185 * vec2(seed, columnSeed));
+    vec2 flutter = sin(vec2(clock, clock * 0.73) + 6.283185 * vec2(seed, groupSeed));
     vec2 center = 0.32 + 0.36 * vec2(auramRainHash(cell + 13.7), auramRainHash(cell - 28.3)) + 0.08 * flutter;
     // The wind can move each flake within its cell without changing any particle IDs.
     center += wind * (0.09 + 0.096 * clamp(-height / spacing, -1.0, 1.0));
@@ -215,15 +217,28 @@ void auramTracePrecipitationPlane(inout AuramRainSample sampleHit, vec3 position
 
 bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 ray,
                              float surfaceDistance, vec2 windSlope, bool snow) {
-    // Snow follows fixed planes. A change of wind must not move the entire bank of flakes.
-    vec2 planeSlope = snow ? vec2(0.0) : windSlope;
-    vec2 columnOrigin = auramRainColumn(origin, planeSlope);
-    vec2 acrossRay = ray.xz + planeSlope * ray.y;
+    vec3 columnOrigin;
+    vec3 acrossRay;
+    vec3 axisWeights;
+    if (snow) {
+        // Tilt a fixed orthonormal frame so rays looking straight up still cross snow planes.
+        const mat3 snowAxes = mat3(vec3(0.81649658, 0.57735027, 0.0),
+                                  vec3(-0.40824829, 0.57735027, 0.70710678),
+                                  vec3(-0.40824829, 0.57735027, -0.70710678));
+        columnOrigin = origin * snowAxes;
+        acrossRay = ray * snowAxes;
+        vec3 rate = abs(acrossRay);
+        vec3 weight = rate * smoothstep(vec3(0.22), vec3(0.52), rate);
+        // Intersection frequency varies with the view angle, so normalize the combined density.
+        axisWeights = weight / max(dot(rate, weight), 0.001);
+    } else {
+        columnOrigin = vec3(auramRainColumn(origin, windSlope), 0.0);
+        acrossRay = vec3(ray.xz + windSlope * ray.y, 0.0);
+        vec2 across = abs(acrossRay.xy);
+        float xWeight = smoothstep(-0.23, 0.23, (across.x - across.y) / max(length(acrossRay.xy), 0.001));
+        axisWeights = vec3(xWeight, 1.0 - xWeight, 0.0);
+    }
     bool otherPhase = false;
-    vec2 across = abs(acrossRay);
-    // Switch between crossed plane stacks gradually near a diagonal view.
-    float xWeight = smoothstep(-0.23, 0.23, (across.x - across.y) / max(length(acrossRay), 0.001));
-    vec2 axisWeights = vec2(xWeight, 1.0 - xWeight);
     float pixelWidth = 2.0 * texelSize.y * abs(gbufferProjectionInverse[1].y);
     float depthLimit = surfaceDistance < 0.0 ? auramRainStreakEnd : min(surfaceDistance, auramRainStreakEnd);
     const vec3 planeSpacing = vec3(2.35, 7.5, 23.0);
@@ -233,7 +248,7 @@ bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 
     const vec3 farStart = vec3(5.5, 22.0, 58.0);
     const vec3 farEnd = vec3(8.0, 27.0, 82.0);
     int subdivisions = snow ? 4 : 1;
-    for (int axis = 0; axis < 2; ++axis) {
+    for (int axis = 0; axis < (snow ? 3 : 2); ++axis) {
         float axisWeight = axisWeights[axis];
         float rate = acrossRay[axis];
         if (axisWeight <= 0.0 || abs(rate) < 0.001) continue;
@@ -242,7 +257,7 @@ bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 
             if (depthLimit <= nearStart[tier]) break;
             float stepSize = planeSpacing[tier] / float(subdivisions);
             float first = (columnOrigin[axis] + rate * nearStart[tier]) / stepSize - 0.5;
-            // Fixed plane IDs keep the same rain visible when the viewpoint moves.
+            // Fixed plane IDs keep the particles in world space when the viewpoint moves.
             float plane = direction > 0.0 ? ceil(first) : floor(first);
             float limit = min(depthLimit, farEnd[tier]);
             for (int i = 0; i < 4 * subdivisions; ++i, plane += direction) {
@@ -357,7 +372,7 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
         vec3 celestialLight = max(texelFetch2D(colortex4, ivec2(6, 37), 0).rgb, vec3(0.0));
         // Open-air flakes retain skylight when the local lighting volume has dark or missing cells.
         float openSky = max(skyExposure, cameraSky);
-        vec3 skyScatter = sky * mix(1.20, 0.95, daylight) + celestialLight * mix(2.8, 0.055, daylight);
+        vec3 skyScatter = sky * mix(0.30, 0.95, daylight) + celestialLight * mix(0.70, 0.055, daylight);
         vec3 snowLight = auramSnowScatter(skyScatter) * openSky + 1.8 * blockLight;
         float flakeScatter = mix(0.78, 0.38, daylight);
         color += snowLight * (drops.snow * visibility * flakeScatter);
