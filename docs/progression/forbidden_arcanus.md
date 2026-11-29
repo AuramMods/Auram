@@ -23,3 +23,31 @@ A dedicated baseline reproduced nine upstream recipe parse errors. Six Aurum, Ed
 | Adventuring tools | Find a temporary-flight orb in End City treasure. It adds to a native timed flight counter and the installed default is 6,000 ticks. Learn to use a Quantum Catcher with eligible mobs and deploy it where it can be safely released. Teach the Draco Arcanus Staff as a component, the Scepter as an active item, and the dragon-scale tool and armor families. Obsidian Skull and Skull Shield provide a native timed fire-protection route. Arcane Dragon Egg is a crafted falling display block in this version. Add the End routes for Dragon Scales, Ender fragments, Obsidian alloys, arrows and Dark Nether Stars without requiring decorative or optional utility tasks to commission the Forge. |
 
 The native block transformation reports a successful Dust interaction after it applies. Register structure receipts from the actual changed blocks. The Forge distinguishes a paid start, a committed ritual result and failure. Clibano's result take event reports the actor and the recipe path, while the server tick checks fuel, input, output capacity and fire type. Soul and blood hooks should read native paid outcomes. Smithing credit belongs to the exact modifier recipe after the player takes the result. These paths make personal progress possible in single-player and on a shared server.
+
+## Arcane design
+
+Register `auram:arcane` as **Arcane**, use the Arcane Crystal icon and `0xBA9AEC`. Open the chapter after mining a registered native ore or corresponding Auram rock, crafting starter equipment, or completing an attributable native technique. Reconcile saved native mining and starter-crafting statistics. A piece of crystal handed to a new player stays an ordinary ingredient. FTB parties can share chapter progress. Each person earns their own XP and must enroll to claim Arcane knowledge, XP and adaptations.
+
+| Chapter region | Playable progression |
+| --- | --- |
+| Prospectors' route | Arcane Crystal, Dust, Runic Stones, Xpetrified Ore, Stella Arcanum, Darkstone, gilded stone, Deorum, gavels, Obsidian alloy and first equipment. |
+| The ritual floor | Counted base diagram, native activation, pedestals, Aureal from bottles and an activated Obelisk, Souls, Blood, Experience, first Ferrognetic ritual and relic expeditions. |
+| The five Forge tiers | Distinct paid ritual recipes, progression supplies, four Elementarium prisms, Stella and all five real modifier applications. Preserve each material choice in the smithing examples. |
+| A Clibano workshop | Exact Foundry shell and placement, shared fuel and two processing lanes, ordinary, Soul and Enchanted fire, and genuine residue accumulation. |
+| Gardens, wood and containers | Aurum and Fungyss, growing and carving Edelwood, large containers and Utrem Jars, Arcane Bone Meal, Magical Farmland, Golden Orchids, Black Hole and decorative electives. The Journal can cover the restored fence and boat recipes. |
+| Expedition tools | Quantum Catcher, Scepter, Obsidian protection, the three dragon-scale alloys, full Draco Arcanus kit, native timed flight and End trophy work. |
+
+The early **Arcane Workshop** capstone requires meaningful work on the Forge, Clibano and essence supply. The late **Master of the Fifth Forge** capstone requires the full independent tier sequence and a native completed Eternal application. Each grants one manually claimed personal Power. Supply rolls use basic stone, powders and crystals in Common. Rare advances to ordinary prepared Deorum, treated obsidian and setup helpers. Epic supplies bulk ingredients, prepared ritual hardware and ordinary essentia stock for long builds. Progression relics, rare Stellarite, finished prisms and granted tiers stay out of the random tables.
+
+| Adaptation | Personal prerequisite | Ranks I, II and III |
+| --- | --- | --- |
+| Soulkeeper | Extract a Soul from real Soul Sand | 15%, 30% or 45% chance for a completed sand extraction to preserve the Soul Extractor's ordinary wear. The sand still changes and yields one stock Soul. |
+| Sanguine Collection | Actually fill a Test Tube through the native Mystical Dagger path | Increases transferred blood by 15%, 30% or 50%, with the native tube cap. Empty hits and absent or full tubes have no benefit. |
+| Clibano Keeper | Complete an owned batch or take a real Clibano result | New fuel charges in an owned Clibano last 15%, 30% or 50% longer. Keep stock ignition, cook times, Soul consumption and slots. |
+| Obelisk Attunement | Produce Aureal with an Obelisk in a commissioned Forge | Adds one extra Aureal on one, two or three of every four regular pulses to that owned receiving Forge. Preserve physical range and storage cap. |
+| Ritual Reclamation | Finish a native Hephaestus ritual | Return 10%, 20% or 30% of actually debited Aureal only after the player's successfully completed ritual. Preserve the initiation requirements, ingredients, failures, and completed result. |
+| Aerial Reservoir | Use a real Orb of Temporary Flight | Add 15%, 30% or 45% to the new ticks paid by an actual consumed orb. Keep the native cumulative timer and flight permission lifecycle. |
+
+Ownership is written through native construction, with first actual use able to claim older unowned machines. Other users can still operate shared equipment and earn personal receipts for results they actually take. Record in-progress ritual operator and measured rebate in Forge data, and clear the receipt on either terminal result. Passive Obelisk generation awards a single commissioning receipt, not indefinite farming XP. Actual mining, craft, powder use, Soul Sand, blood collection, modifiers, Clibano, rituals, flight, and earned utility outcomes supply bounded gameplay XP as appropriate.
+
+Repair the nine rejected native recipes in Auram data with exact shipped patterns, recipe IDs and outputs. Verify with the real KubeJS data loader on Forge. Test fresh and veteran entry, native block formation and rejected invalid shapes, all six perks at three ranks and disabled, actual work and Power receipts, party boundaries, repeat bounds and save/reload. Use a muted nonactivating background client to inspect the chapter diagrams and native GUIs.
