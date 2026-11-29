@@ -1,15 +1,16 @@
 # Thaumcraft progression in Auram
 
-Thaumcraft is the Journal chapter. Thaumaturge 1.1.16 is the installed Forge
-1.20.1 mod, built from [commit 976e95442](https://github.com/AuramMods/Thaumaturge/tree/976e95442).
+Thaumcraft is the Journal chapter. Thaumaturge 1.1.17 is the installed Forge
+1.20.1 mod, built from [commit 8357b1dbf](https://github.com/AuramMods/Thaumaturge/tree/8357b1dbf).
+The ranked adaptations use Adapt 3.0.1 and AuramCore 1.0.100.
 Auram adds the **Thaumaturge** Adapt line (`auram:thaumaturge`) with a
 Thaumonomicon icon and muted violet (`#9367C8`). The description points
 players toward aura, essentia and the Outer Lands. FTB Quests is 2001.4.17.
 
 The Thaumonomicon is the authority for recipes, stages and observations.
 Its text is authored in the port’s
-[English research entries](https://github.com/AuramMods/Thaumaturge/blob/976e95442/src/main/java/com/leclowndu93150/thaumaturge/data/lang/ResearchTextEn.java)
-and [additional guide text](https://github.com/AuramMods/Thaumaturge/blob/976e95442/src/main/java/com/leclowndu93150/thaumaturge/data/lang/TTEnglishProvider.java).
+[English research entries](https://github.com/AuramMods/Thaumaturge/blob/8357b1dbf/src/main/java/com/leclowndu93150/thaumaturge/data/lang/ResearchTextEn.java)
+and [additional guide text](https://github.com/AuramMods/Thaumaturge/blob/8357b1dbf/src/main/java/com/leclowndu93150/thaumaturge/data/lang/TTEnglishProvider.java).
 The pack’s `config/thaumaturge/aspect_index.json` supplies its item-to-aspect
 index. Thaumic Energistics activates alongside the installed AE2. The main
 path also works independently of that optional research tab. Server settings
@@ -158,6 +159,20 @@ in view. Historical scans share Thaumaturge’s native item and creature
 scan keys. Old block and entity IDs supply base aspects. Aura nodes and
 variant-dependent research still require a live subject. Thaumaturge’s
 normal component-aspect prerequisites and scan rules apply to both.
+
+## Adaptation playtest
+
+A muted Forge 1.20.1 client with the relevant Auram mods opened a new
+world in the background. The Thaumcraft welcome stayed hidden until a
+native crystal pickup. The test verified every Adapt texture, the
+First Steps purchase gate, goggles activation and removal, and native
+Warp gain and decay at rank 3. At the workshop it started a native
+infusion, compared essentia counts at two ranks as a regular player,
+cast a utility spell and checked the actual wand refund, and provoked a
+blocked golem route to check owner-only reporting. It also used native
+rift scans to set and clear a bearing and reconciled eligible historical
+discoveries through the native scan API. The Thaumaturge build passed
+its 1,360 port assertions and 72 Forge GameTests.
 
 ## Future welcome gates and XP hooks
 
