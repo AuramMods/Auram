@@ -251,6 +251,8 @@ its receipt for the capstone. It staged the other quests' progress to
 check the full reward ledger. FTB Quests rolled each tier, correctly
 required separate Malyk enrollment from a teammate, paid Knowledge and
 capstone Power on claim, and rejected a duplicate Knowledge claim.
+Restarting the actual server preserved enrollment, a purchased rank,
+and the manual XP claim. Deliberate skill removal also survived the restart.
 
 The minimal integrated client logged the same Forge config shutdown
 exception previously observed in the Embers fixture, after it captured the
