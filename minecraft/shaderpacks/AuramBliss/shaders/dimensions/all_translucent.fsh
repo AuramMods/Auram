@@ -285,18 +285,23 @@ vec3 rayTrace(vec3 dir, vec3 position,float dither, float fresnel, bool inwater,
 	float minZ = clipPosition.z;
 	float maxZ = spos.z+stepv.z*0.5;
 	
-	spos.xy += offsets[framemod8]*texelSize*0.5/RENDER_SCALE;
+    #ifdef TAA
+        spos.xy += offsets[framemod8] * texelSize * 0.5;
+    #endif
 
 	float dist = 1.0 + clamp(position.z*position.z/50.0,0,2); // shrink sample size as distance increases
     for (int i = 0; i <= int(quality); i++) {
 
-		// decode depth buffer
-		// float sp = sqrt(texelFetch2D(colortex4,ivec2(spos.xy/texelSize/4),0).w/65000.0);
+        if (any(lessThan(spos.xy, vec2(0.0))) || any(greaterThanEqual(spos.xy, RENDER_SCALE))) break;
 
-		float sp = sqrt(texelFetch2D(colortex4,ivec2(spos.xy/texelSize/4.0),0).a/65000.0);
-		sp = invLinZ(sp);
-
-        if(sp <= max(maxZ,minZ) && sp >= min(maxZ,minZ)) return vec3(spos.xy/RENDER_SCALE,sp);
+        // Each quarter-resolution depth texel represents pixel (4n + 2).
+        ivec2 pixel = ivec2(spos.xy / texelSize / 4.0);
+        vec2 depthCenter = (vec2(pixel) * 4.0 + 2.5) * texelSize;
+        if (any(greaterThanEqual(depthCenter, RENDER_SCALE))) break;
+        float sp = invLinZ(sqrt(texelFetch2D(colortex4, pixel, 0).a / 65000.0));
+        if (sp > 0.0 && sp < 0.9999 && sp <= max(maxZ,minZ) && sp >= min(maxZ,minZ)) {
+            return vec3(spos.xy / RENDER_SCALE, sp);
+        }
 
 
 
@@ -837,8 +842,10 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 					vec3 previousPosition = mat3(gbufferModelViewInverse) * toScreenSpace(rtPos) + gbufferModelViewInverse[3].xyz + cameraPosition-previousCameraPosition;
 					previousPosition = mat3(gbufferPreviousModelView) * previousPosition + gbufferPreviousModelView[3].xyz;
 					previousPosition.xy = projMAD(gbufferPreviousProjection, previousPosition).xy / -previousPosition.z * 0.5 + 0.5;
-					if (previousPosition.x > 0.0 && previousPosition.y > 0.0 && previousPosition.x < 1.0 && previousPosition.x < 1.0) {
-						Reflections.a = 1.0; 
+					vec2 historyEdge = min(previousPosition.xy, 1.0 - previousPosition.xy) / texelSize;
+                    float historyCoverage = smoothstep(0.5, 16.0, min(historyEdge.x, historyEdge.y));
+                    if (historyCoverage > 0.0) {
+                        Reflections.a = historyCoverage;
 						#ifdef AURAM_VOXY_WATER_TRANSITION
 						if (isWater && vxNearRenderDistance > 0.0) {
 							Reflections.a *= 1.0 - voxyWaterCoverage(dhChunkDistance(feetPlayerPos), vxNearRenderDistance);

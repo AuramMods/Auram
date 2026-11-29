@@ -1235,8 +1235,8 @@ void main() {
 		float estimatedSunDepth = Vdiff; //assuming water plane
 		Absorbtion = mix(exp(-2.0 * totEpsilon * estimatedDepth), exp(-8.0 * totEpsilon), depthfalloff);
         #ifdef AURAM_VOXY_DEPTH
-            if (isEyeInWater == 0 && auramWaterColumnUsesVoxy(z0, DH_depth0, z, DH_depth1)) {
-                // The water surface and the bed can come from different renderers.
+            if (isEyeInWater == 0 && (z < 1.0 || auramHasVoxyDepth(DH_depth1))) {
+                // A renderer handoff should not change the sun path through the water.
                 vec2 uv = texcoord / RENDER_SCALE - TAA_Offset * texelSize * 0.5;
                 vec3 bedPosition = auramFrontViewPosition(uv, z, DH_depth1);
                 vec3 waterColumn = mat3(gbufferModelViewInverse) * (bedPosition - viewPos0);
@@ -1535,7 +1535,12 @@ void main() {
   	  gl_FragData[0].rgb = mix(gl_FragData[0].rgb, borderFogColor, fog);
   	#endif
 
-	if(hasTranslucency){
+	bool blendBehindTranslucency = hasTranslucency;
+    #ifdef AURAM_VOXY_DEPTH
+        // The front water fog has already integrated to the underside.
+        blendBehindTranslucency = blendBehindTranslucency && !(isEyeInWater == 1 && isWater);
+    #endif
+	if(blendBehindTranslucency){
 		#ifdef AURAM_LOD_DEPTH
 			vec4 vlBehingTranslucents = BilateralUpscale_VLFOG(colortex13, colortex12, gl_FragCoord.xy - 1.5, sqrt(texture2D(colortex12,texcoord).a/65000.0));
     	#else

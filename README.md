@@ -1,6 +1,7 @@
 # Auram
 
-Use `$QuestOut <mod>` from this project to build a Journal chapter. See the
+Use `$QuestOut <mod>` in goal mode from the Auram project to build a Journal
+chapter, its Adapt skill line, and its tiered rewards. See the
 [Quest authoring guide](docs/QUEST_AUTHORING.md).
 
 ## Publishing a pack update
