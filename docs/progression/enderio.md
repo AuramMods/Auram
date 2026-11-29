@@ -174,6 +174,18 @@ workshop regions fit together in the full overview.
 - [Starter workbench at playing zoom](enderio/workbench.jpg)
 - [Wiring checklist, machine task, and Enderneering rewards](enderio/detail.jpg)
 
+## Dedicated server verification
+
+The release passed 127 AuramCore tests. An isolated Forge 47.4.10 server
+exercised fresh and returning discovery, all three ranks of six adaptations,
+blocked and completed machine jobs, soul capture, real conduit energy
+delivery, and charged travel and flight. The Journal accepted the tagged
+Energy Conduit and rejected the Item Conduit for the same task. With the
+preceding quests staged, the four real commissioning receipts completed
+the capstone. The fixture also verified personal reward claims in an FTB
+team, duplicate-claim rejection, unassignment, and persistence across a
+restart.
+
 ## Quest and reward ledger
 
 | Quest | Journal prerequisites | Evidence | XP / Knowledge / Power | Other rewards | Ender IO Guide entry |
