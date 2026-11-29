@@ -86,14 +86,20 @@ float auramRainStreak(vec3 position, vec2 slope, float spacing,
     // Rain has a bright head and a tapered tail.
     float taper = mix(1.0, 0.58, smoothstep(-0.20, 1.0, height));
     float core = 0.045 * mix(0.72, 1.20, seed) * taper;
-    float radius = length(offset);
     float aa = min(0.06, pixelRadius);
-    float feather = max(aa, core * 0.44);
-    float across = 1.0 - smoothstep(max(core - feather, core * 0.30), core + aa, radius);
-    if (across <= 0.0) return 0.0;
+    float inner = max(core - max(aa, core * 0.44), core * 0.30);
+    float outer = core + aa;
+    float blurRadius = max(core * 1.95, outer * 1.40);
+    float radiusSquared = dot(offset, offset);
+    float profile = 1.0 - radiusSquared / (blurRadius * blurRadius);
+    if (profile <= 0.0) return 0.0;
+    // Spread the old cross-section's integrated opacity into a wider, softer profile.
+    float edgeWidth = outer - inner;
+    float area = inner * outer + 0.30 * edgeWidth * edgeWidth;
+    float across = profile * profile * min(1.0, 3.0 * area / (blurRadius * blurRadius));
 
     float streak = smoothstep(-1.0, -0.70, height) * (1.0 - smoothstep(0.18, 1.0, height));
-    normal = vec3(offset.x, dot(offset, slope), offset.y) / max(radius, 0.025);
+    normal = vec3(offset.x, dot(offset, slope), offset.y) / max(sqrt(radiusSquared), 0.025);
     return across * streak * coverage * min(1.0, core / max(aa, 0.001));
 }
 
@@ -377,16 +383,19 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
         }
     }
 
+    const float atmosphericBlend = 0.20;
     float daylight = smoothstep(-0.05, 0.27, sunElevation);
     float rainDaylight = smoothstep(-0.14, 0.10, sunElevation);
-    float rainOpacity = drops.rain * visibility * mix(0.60, 1.0, rainDaylight);
+    float rainOpacity = drops.rain * visibility * mix(0.60, 1.0, mix(daylight, rainDaylight, atmosphericBlend));
     color = mix(color, refracted, rainOpacity);
-    float extinction = 0.14 * (1.0 - rainDaylight) * (1.0 - 0.65 * openSky);
+    float openSkyExtinction = 0.14 * (1.0 - rainDaylight) * (1.0 - 0.65 * openSky);
+    float extinction = mix(mix(0.14, 0.42, daylight), openSkyExtinction, atmosphericBlend);
     color *= 1.0 - extinction * rainOpacity;
-    // Daylight highlights take their color from the clouded atmosphere, with a weaker lunar rim at night.
+    // Keep a hint of atmospheric tint across the original translucent streaks.
     vec3 rainSky = sky * mix(0.25, 0.55, rainDaylight);
     if (sunElevation < 0.0) rainSky += celestialLight * (0.16 * (1.0 - rainDaylight));
-    color += (blockLight + rainSky * openSky) * (0.80 * highlight * mix(1.0, 1.30, daylight)) * rainOpacity;
+    rainSky = mix(sky * (skyExposure * 0.25), rainSky * openSky, atmosphericBlend);
+    color += (blockLight + rainSky) * (0.80 * highlight * mix(1.0, 1.30, daylight)) * rainOpacity;
     if (drops.snow > 0.0) {
         vec3 skyScatter = sky * mix(0.30, 0.95, daylight) + celestialLight * mix(0.70, 0.055, daylight);
         vec3 snowLight = auramSnowScatter(skyScatter) * openSky + 1.8 * blockLight;
