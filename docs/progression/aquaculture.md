@@ -99,3 +99,25 @@ The Field Atlas gives a guaranteed Diamond Hook. Deepwater Works gives two guara
 | The Deepwater Works (`7B03000000002600`) | Try the Underwater Tools | `treasure/bounty`, `deepwater/dive`, `deepwater/mined`, `catch/neptunium_rod`, `galley/neptunium_fillet` | 44 / 8 / 1 | Neptunium Ingot ×2, Epic roll | Neptunium capstone |
 
 The Journal awards 803 Fishing XP, 144 Knowledge, and 2 Power across the chapter.
+
+## Gameplay XP
+
+| Activity | Successful game action | Raw Fishing XP |
+| --- | --- | --- |
+| Discovery and equipment | Personal enrollment, a paid fishing gear recipe, or a real Tackle Box change | 10 once for discovery, 7 per gear ID, 1 repeat up to 12, 8 for fitting a Hook and 6 for fitting a dyed line or float |
+| Retrieve and survey | An Aquaculture rod receives accepted loot, or a vanilla rod receives Aquaculture loot. Survey uses the bobber's biome and species. | 8 for the first successful retrieve and 2 per repeat up to 40. First fish 9, each surveyed habitat 12 and each newly surveyed species 3 |
+| Tackle fieldwork | On accepted loot, inspect the hook snapshot, the live rod and loaded bait | 10 for the first Aquaculture-rod fish, 8 for fitted Hook, 9 for a specialized Hook, 14 for Nether Star, 9 for bait, 8 for Leech or Minnow, 8 for Gold or Diamond rod, and 14 for a Neptunium rod |
+| Worms and aquarium | Manual Worm Farm spawn, successful native fish release, or a fish genuinely added to a Mount | 10 / 11 / 9 first. Repeats pay 2 up to 20 for Worms, 2 up to 12 for aquarium releases, and 1 up to 8 for displays |
+| Galley | Paid crafting output, manual cooked fillet collection, collected native aquatic brew, or consumed meal | 10 each for dressing fish, Sushi and Soup, 13 for cutting with Neptunium, and 8 for cooked fillets. Cooking repeats pay 1 up to 16. First finished brew 12 and 2 per repeat up to 10. First meal 7 and 1 per repeat up to 12 |
+| Salvage and treasure | Native bottle use, real cache roll, and authentic open-water loot | 7 for Aquaculture junk from the line, 8 for reading the bottle, 11 for a rolled cache, 10 for a Nugget find and 26 for a filled Bounty. Junk repeats pay 1 up to 10. Bottle and cache share a budget of 12 |
+| Deepwater equipment | Native diving activation, committed underwater harvest, water-arrow spawn, or real native Aquaculture Farmland | 14 / 12 / 10 / 9 first. Mining, archery and tilling repeat at 1 up to 15 / 12 / 10 |
+
+Repeat limits are per five minutes and per activity. Multiple outputs of one retrieve can record new individual discoveries. Repeat payout for the same activity is limited to once per game tick. Gear tasks recognize exact item IDs in inventory or the player's native crafting record. The field, meal and survey receipts are personal even when FTB team progression is shared.
+
+Adaptation IDs are `auram:fishing/patient_float`, `auram:fishing/bait_keeper`, `auram:fishing/sturdy_ferrule`, `auram:fishing/worm_cultivator`, `auram:fishing/dockside_cook`, and `auram:fishing/current_rider`. Ranks use Adapt's initial cost 1, base cost 2 and maximum 3. The three chance-based effects roll only on native charges or manual Worm harvests. Actual native redstone float timing and equipment traits are the starting point for the added effects.
+
+## Verification and delivery
+
+AuramCore 1.0.185 passed all 139 Gradle tests and the native dedicated scenario on Forge 47.4.10 with Aquaculture 2.5.7. The fixture used the actual native cast, bite branch, reel, fishing tables, Tackle Box clicks, Worm Farm yields, crafting and brewing results, food, both bucket release paths, paid underwater harvesting and Water Arrows. The scenario exercised unassigned and returning profiles, ordinary loot and the filled open-water Bounty, all six perk ranks and disabled controls, seven actual habitat pools, 38 quests, 37 single-stack random claims, and both personal Power rewards. The earned criteria, rank, and stocked Bounty survived world restart. The same jar booted on a dedicated Forge server with Aquaculture absent.
+
+The muted background client used an actual paid Iron Fishing Rod to discover the chapter. The read-only Journal captures cover the welcome, overview, deepwater cluster, and underwater tools detail. The task tooltip referred to instructions below, the milestone showed a native pickaxe, the Fishing reward used the registered rod icon, and all 26 Aquaculture Tips loaded alongside base Tips. The existing Forge NightConfig shutdown exception occurred after world and screenshot save.
