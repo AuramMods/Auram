@@ -321,8 +321,109 @@ further routes.
 | Rare | Brass Sheet ×6 | 5 | Active hot Basin and Press |
 | Rare | Polished Rose Quartz ×3 | 4 | Quartz preparation and brass-era factory components |
 | Rare | Brass Funnel ×2 | 3 | Paid brass-era processing and filterable freight |
-| Rare | Sturdy Sheet ×2 | 2 | Build-tested sheet line using native obsidian powder, Lava and Press |
+| Rare | Brass Tunnel ×2 | 2 | Working Brass supply and a transport line to split |
 | Epic | Precision Mechanism ×4 | 5 | Proven precision loop and actual factory dispatch |
 | Epic | Brass Casing ×16 | 4 | Native brass production and casing work |
 | Epic | Mechanical Crafter ×4 | 3 | First actual network-fueled production cycle |
 | Epic | Packager ×2 | 3 | First physical package delivery and stock loop |
+
+The 26 original Create Workshop tips live in
+`minecraft/kubejs/assets/auram/tips/create`. They cover Ponder,
+rotation, recipes, field equipment, rail, logistics, and troubleshooting.
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Ponder Your First Workshop (`7AB4000000000100`) | — | `discovery` | 12 / 1 / 0 | — | Installed Ponder item pages and native discovery |
+| Turn the First Shaft (`7AB4000000000200`) | Ponder Your First Workshop | `create:shaft`, `create:hand_crank` | 13 / 2 / 0 | — | Andesite Alloy, Shaft and Hand Crank recipes · Ponder hand_crank |
+| Put Water to Work (`7AB4000000000300`) | Turn the First Shaft | `native/water_wheel` | 14 / 2 / 0 | — | Ponder water_wheel · WaterWheelBlockEntity |
+| Trade Speed for Torque (`7AB4000000000400`) | Put Water to Work | `power/large_wheel` | 15 / 2 / 0 | — | Ponder large_water_wheel · AllBlocks |
+| Step Up the Gear Ratio (`7AB4000000000500`) | Put Water to Work | `native/shifting_gears` | 15 / 2 / 0 | — | Ponder cogwheel and large_cogwheel · IRotate |
+| Read the Working Drive (`7AB4000000000600`) | Step Up the Gear Ratio | `native/stressometer`, `create:speedometer` | 15 / 2 / 0 | — | Ponder stressometer and speedometer |
+| Give the Workshop a Stop Lever (`7AB4000000000700`) | Step Up the Gear Ratio | `power/clutch` | 14 / 2 / 0 | — | Ponder clutch |
+| Reverse a Line Safely (`7AB4000000000800`) | Give the Workshop a Stop Lever | `power/gearshift` | 14 / 2 / 0 | — | Ponder gearshift |
+| Program a Repeatable Move (`7AB4000000000900`) | Reverse a Line Safely | `create:sequenced_gearshift` | 15 / 2 / 0 | — | Ponder sequenced_gearshift |
+| Dial In a Recipe Speed (`7AB4000000000A00`) | Step Up the Gear Ratio | `native/speed_controller` | 17 / 2 / 0 | — | Ponder rotation_speed_controller |
+| Raise a Working Windmill (`7AB4000000000B00`) | Trade Speed for Torque | `native/windmill` | 18 / 3 / 0 | — | Ponder windmill_source and windmill_structure |
+| Relay Rotation by Chain (`7AB4000000000C00`) | Dial In a Recipe Speed | `power/chain_drive`, `create:adjustable_chain_gearshift` | 14 / 2 / 0 | — | Ponder chain_drive and chain_gearshift |
+| Make the First Sheet (`7AB4000000000D00`) | Ponder Your First Workshop | `work/press` | 16 / 2 / 0 | Common roll | Ponder mechanical_press · onItemPressed result |
+| Clad the Workshop (`7AB4000000000E00`) | Make the First Sheet | `native/andesite_casing` | 13 / 2 / 0 | — | Ponder casing material methods · item application data |
+| Mill a Useful Ingredient (`7AB4000000000F00`) | Clad the Workshop | `work/mill` | 15 / 2 / 0 | — | MillstoneBlockEntity · milling/wheat |
+| Wash Materials in a Fan Current (`7AB4000000001000`) | Mill a Useful Ingredient | `work/fan` | 17 / 2 / 0 | — | Ponder fan_direction and fan_processing |
+| Set a Saw’s Recipe (`7AB4000000001100`) | Mill a Useful Ingredient | `native/saw_processing` | 15 / 2 / 0 | — | Ponder mechanical_saw_processing |
+| Compact a Batch in a Basin (`7AB4000000001200`) | Make the First Sheet | `work/compact` | 15 / 2 / 0 | — | Ponder mechanical_press_compacting |
+| Stir a Working Basin (`7AB4000000001300`) | Clad the Workshop | `work/mix` | 16 / 2 / 0 | — | Ponder mechanical_mixer · CKinetics mediumSpeed |
+| Capture a Useful Heat Source (`7AB4000000001400`) | Stir a Working Basin | `create:blaze_burner` | 15 / 2 / 0 | — | Ponder empty_blaze_burner and blaze_burner |
+| Run the First Brass Heat (`7AB4000000001500`) | Capture a Useful Heat Source | `work/brass`, `native/brass_casing` | 21 / 3 / 0 | — | mixing/brass_ingot · brass casing item application |
+| Teach the Deployer a Part (`7AB4000000001600`) | Run the First Brass Heat | `work/deploy` | 17 / 2 / 0 | — | Ponder deployer_processing · BeltDeployerCallbacks |
+| Close the Precision Loop (`7AB4000000001700`) | Teach the Deployer a Part | `work/precision` | 23 / 3 / 0 | Rare roll | sequenced_assembly/precision_mechanism |
+| Make a Mechanical Crafting Grid (`7AB4000000001800`) | Run the First Brass Heat | `work/craft` | 21 / 3 / 0 | — | Ponder mechanical_crafter and mechanical_crafter_covers |
+| Crush Through a Real Pair (`7AB4000000001900`) | Make a Mechanical Crafting Grid | `work/crush` | 19 / 3 / 0 | — | Ponder crushing_wheels · CrushingWheelControllerBlockEntity |
+| Make a Sturdy Sheet (`7AB4000000001A00`) | Crush Through a Real Pair | `create:sturdy_sheet` | 20 / 3 / 0 | — | sequenced assembly sturdy_sheet and track recipes |
+| Polish the Control Material (`7AB4000000001B00`) | Run the First Brass Heat | `create:polished_rose_quartz` | 15 / 2 / 0 | — | sandpaper_polishing/rose_quartz |
+| Build a Working Fluid Line (`7AB4000000001C00`) | Ponder Your First Workshop | `fluid/pump`, `native/water_supply` | 16 / 2 / 0 | — | Ponder mechanical_pump_flow · OpenEndedPipe |
+| Build a Shared Tank (`7AB4000000001D00`) | Build a Working Fluid Line | `create:fluid_tank`, `create:fluid_valve` | 14 / 2 / 0 | — | Ponder fluid_tank_sizes and valve_pipe |
+| Empty a Container in Motion (`7AB4000000001E00`) | Build a Working Fluid Line | `native/drain` | 15 / 2 / 0 | — | Ponder item_drain · ItemDrainBlockEntity |
+| Fill an Item from the Line (`7AB4000000001F00`) | Build a Shared Tank | `fluid/fill` | 17 / 2 / 0 | — | Ponder spout_filling · SpoutBlockEntity |
+| Stock the Workshop Snack Shelf (`7AB4000000002000`) | Fill an Item from the Line | `native/foods` | 18 / 3 / 0 | — | Filling recipes and Create Foods advancement |
+| Pump from a Reservoir (`7AB4000000002100`) | Build a Shared Tank | `native/hose_pulley` | 17 / 2 / 0 | — | Ponder hose_pulley_infinite |
+| Bring a Boiler Online (`7AB4000000002200`) | Build a Shared Tank | `native/steam_engine` | 22 / 3 / 0 | — | Ponder steam_engine · BoilerData |
+| Sound the Working Boiler (`7AB4000000002300`) | Bring a Boiler Online | `native/steam_whistle` | 15 / 2 / 0 | — | Ponder steam_whistle |
+| Give Items a Continuous Path (`7AB4000000002400`) | Ponder Your First Workshop | `native/belt` | 14 / 2 / 0 | — | Ponder belt_connector and belt_transport |
+| Load and Unload the Lane (`7AB4000000002500`) | Give Items a Continuous Path | `native/funnel` | 15 / 2 / 0 | — | Ponder funnel_intro · native Funnel transaction |
+| Filter and Split Stock (`7AB4000000002600`) | Load and Unload the Lane | `create:brass_funnel`, `create:brass_tunnel` | 17 / 2 / 0 | — | Ponder Brass Funnel and Tunnel modes |
+| Move Stock between Floors (`7AB4000000002700`) | Load and Unload the Lane | `native/chute`, `create:smart_chute` | 15 / 2 / 0 | — | Ponder chute and chute_upward |
+| Give an Arm Its Rounds (`7AB4000000002800`) | Filter and Split Stock | `native/mechanical_arm` | 18 / 3 / 0 | — | Ponder mechanical_arm and mechanical_arm_modes |
+| Automate the Burner Feed (`7AB4000000002900`) | Give an Arm Its Rounds | `native/arm_blaze_burner` | 16 / 2 / 0 | — | Create arm_blaze_burner advancement |
+| Buffer a Production Lane (`7AB4000000002A00`) | Filter and Split Stock | `create:item_vault` | 15 / 2 / 0 | — | Ponder item_vault_storage |
+| Signal When Stock Is Ready (`7AB4000000002B00`) | Buffer a Production Lane | `create:stockpile_switch` | 15 / 2 / 0 | — | Ponder threshold_switch |
+| Send an Alert Across the Workshop (`7AB4000000002C00`) | Signal When Stock Is Ready | `native/linked_controller` | 16 / 2 / 0 | — | Ponder redstone_link · Linked Controller |
+| Put Stock on the Wall (`7AB4000000002D00`) | Signal When Stock Is Ready | `native/display_link`, `create:display_board` | 16 / 2 / 0 | — | Ponder display_link and display_board |
+| Throw a Stack to a Receiver (`7AB4000000002E00`) | Move Stock between Floors | `create:weighted_ejector` | 14 / 2 / 0 | — | Ponder weighted_ejector |
+| Join a Moving Frame (`7AB4000000002F00`) | Ponder Your First Workshop | `native/super_glue` | 15 / 2 / 0 | — | Ponder super_glue and linear_chassis_attachment |
+| Turn a Glued Assembly (`7AB4000000003000`) | Join a Moving Frame | `create:mechanical_bearing` | 15 / 2 / 0 | — | Ponder mechanical_bearing and bearing_modes |
+| Push and Retract a Moving Load (`7AB4000000003100`) | Turn a Glued Assembly | `create:sticky_mechanical_piston`, `create:piston_extension_pole` | 16 / 2 / 0 | — | Ponder mechanical_piston and mechanical_piston_modes |
+| Turn a Shaft into a Gantry (`7AB4000000003200`) | Push and Retract a Moving Load | `create:gantry_shaft`, `create:gantry_carriage` | 16 / 2 / 0 | — | Ponder gantry and gantry_redstone |
+| Raise a Load into Position (`7AB4000000003300`) | Turn a Glued Assembly | `create:rope_pulley` | 17 / 2 / 0 | — | Ponder rope_pulley_attachment |
+| Build Stops for an Elevator (`7AB4000000003400`) | Raise a Load into Position | `create:elevator_pulley`, `create:redstone_contact` | 18 / 3 / 0 | — | Ponder elevator_pulley and elevator contact setup |
+| Put a Harvester on the Move (`7AB4000000003500`) | Turn a Glued Assembly | `native/contraption_actors`, `create:mechanical_harvester` | 18 / 2 / 0 | — | Ponder mechanical_harvester |
+| Unload a Passing Harvester (`7AB4000000003600`) | Put a Harvester on the Move | `native/portable_storage_interface` | 19 / 3 / 0 | — | Ponder portable_storage_interface and redstone control |
+| Dock a Traveling Tank (`7AB4000000003700`) | Unload a Passing Harvester | `create:portable_fluid_interface` | 18 / 2 / 0 | — | Ponder portable_fluid_interface |
+| Put an Assembly on Rails (`7AB4000000003800`) | Put a Harvester on the Move | `create:cart_assembler` | 17 / 2 / 0 | — | Ponder cart_assembler and cart_assembler_modes |
+| Clear and Pave a Test Strip (`7AB4000000003900`) | Put an Assembly on Rails | `create:mechanical_roller` | 17 / 2 / 0 | — | Ponder mechanical_roller_pave and mechanical_roller_fill |
+| Time a Moving Structure (`7AB4000000003A00`) | Turn a Glued Assembly | `native/clockwork_bearing` | 16 / 2 / 0 | — | ClockworkBearingBlockEntity and native advancement |
+| Save a Small Blueprint (`7AB4000000003B00`) | Ponder Your First Workshop | `create:schematic_and_quill`, `create:schematic_table` | 15 / 2 / 0 | — | Installed Schematic Table and Schematicannon UI |
+| Build from the Deployed Plan (`7AB4000000003C00`) | Save a Small Blueprint | `build/paid_shot` | 22 / 3 / 0 | — | SchematicannonBlockEntity tickPrinter |
+| Request the Missing Materials (`7AB4000000003D00`) | Build from the Deployed Plan | `create:clipboard`, `create:stock_ticker` | 16 / 2 / 0 | — | Ponder stock_ticker and Schematicannon checklist |
+| Set Up a Field Kit (`7AB4000000003E00`) | Ponder Your First Workshop | `create:goggles`, `create:wrench` | 14 / 2 / 0 | — | Ponder gauges and Create item tooltips |
+| Restock from a Toolbox (`7AB4000000003F00`) | Set Up a Field Kit | `create:orange_toolbox` | 15 / 2 / 0 | — | Create toolbox item and client use |
+| Charge a Copper Backtank (`7AB4000000004000`) | Set Up a Field Kit | `native/backtank` | 16 / 2 / 0 | — | BacktankBlockEntity and Create item tooltip |
+| Use the Stored Air (`7AB4000000004100`) | Charge a Copper Backtank | `gear/air`, `native/diving_suit` | 18 / 3 / 0 | — | DivingHelmetItem and BacktankUtil |
+| Work at a Safer Reach (`7AB4000000004200`) | Charge a Copper Backtank | `native/extendo_grip` | 17 / 2 / 0 | — | ExtendoGripItem and native advancement |
+| Test a Recycled Suit (`7AB4000000004300`) | Set Up a Field Kit | `native/cardboard_armor` | 15 / 2 / 0 | — | CardboardArmorHandler and native advancement |
+| Build the First Rail Line (`7AB4000000004400`) | Ponder Your First Workshop | `rail/track` | 19 / 3 / 0 | — | sequenced_assembly/track · Ponder track_placement |
+| Assemble a Train at the Station (`7AB4000000004500`) | Build the First Rail Line | `native/train`, `native/train_casing_00` | 23 / 3 / 0 | — | Ponder train_assembly · StationBlockEntity |
+| Divide the Route into Blocks (`7AB4000000004600`) | Assemble a Train at the Station | `native/track_signal` | 16 / 2 / 0 | — | Ponder train_signal_placement and train_signal_signaling |
+| Detect Passing Freight (`7AB4000000004700`) | Divide the Route into Blocks | `create:track_observer` | 16 / 2 / 0 | — | Ponder track_observer |
+| Give a Conductor a Route (`7AB4000000004800`) | Assemble a Train at the Station | `native/conductor` | 18 / 2 / 0 | — | Ponder train_schedule · ScheduleItem |
+| Fuel a Working Train (`7AB4000000004900`) | Assemble a Train at the Station | `rail/fuel` | 18 / 3 / 0 | — | Train.burnFuel and Ponder train_assembly |
+| Put the Line into Scheduled Service (`7AB4000000004A00`) | Give a Conductor a Route | `rail/arrival`, `rail/fuel` | 30 / 5 / 1 | Train Track ×16, Train Signal ×2 | Native Train.arriveAt and ScheduleRuntime |
+| Publish the Next Departure (`7AB4000000004B00`) | Put the Line into Scheduled Service | `native/display_board_0` | 18 / 2 / 0 | — | StationSummaryDisplaySource and Ponder display_link |
+| Link a Line across Dimensions (`7AB4000000004C00`) | Put the Line into Scheduled Service | `native/train_portal` | 22 / 3 / 0 | — | Ponder track_portal · native Train portal advancement |
+| Put Mail on the Timetable (`7AB4000000004D00`) | Put the Line into Scheduled Service | `create:white_postbox`, `freight/receive` | 21 / 3 / 0 | — | Ponder postbox · GlobalStation mail transfer |
+| Make the First Dispatch Supplies (`7AB4000000004E00`) | Ponder Your First Workshop | `create:cardboard` | 14 / 2 / 0 | — | Installed Cardboard recipes and Create Part and Parcel |
+| Wrap Stock for Dispatch (`7AB4000000004F00`) | Make the First Dispatch Supplies | `freight/pack` | 17 / 2 / 0 | — | Ponder packager · native Packager attemptToSend |
+| Give a Package Its Address (`7AB4000000005000`) | Wrap Stock for Dispatch | `freight/address` | 16 / 2 / 0 | — | Ponder packager_address |
+| Receive a Real Delivery (`7AB4000000005100`) | Give a Package Its Address | `freight/receive` | 19 / 3 / 0 | — | Packager unwrap; Frogport insertion |
+| Link Two Stock Sources (`7AB4000000005200`) | Wrap Stock for Dispatch | `create:stock_link` | 16 / 2 / 0 | — | Ponder stock_link |
+| Place a Stock Order That Ships (`7AB4000000005300`) | Link Two Stock Sources | `freight/order` | 19 / 3 / 0 | — | Ponder stock_ticker · Packager native stock extraction |
+| Repeat an Order with a Pulse (`7AB4000000005400`) | Place a Stock Order That Ships | `create:redstone_requester` | 16 / 2 / 0 | — | Ponder redstone_requester |
+| Drive a Chain Conveyor (`7AB4000000005500`) | Wrap Stock for Dispatch | `freight/conveyor` | 16 / 2 / 0 | — | Ponder chain_conveyor |
+| Catch a Parcel at the Frogport (`7AB4000000005600`) | Drive a Chain Conveyor | `freight/frogport` | 19 / 3 / 0 | — | Ponder package_frogport · successful insertion |
+| Bring Split Shipments Together (`7AB4000000005700`) | Place a Stock Order That Ships | `create:repackager` | 16 / 2 / 0 | — | Ponder repackager |
+| Set up a Cloth Shop (`7AB4000000005800`) | Wrap Stock for Dispatch | `native/table_cloth_shop` | 16 / 2 / 0 | — | Create TableClothBlock and shop advancement |
+| Make the Factory Request Its Inputs (`7AB4000000005900`) | Place a Stock Order That Ships | `freight/factory` | 23 / 4 / 0 | — | Ponder factory_gauge_recipe and factory_gauge_crafting |
+| Close the Factory Dispatch Loop (`7AB4000000005A00`) | Make the Factory Request Its Inputs | `freight/receive`, `freight/factory`, `work/craft`, `work/precision` | 33 / 5 / 1 | Factory Gauge ×3, Stock Link ×3, Epic roll | Packager, Factory Gauge, Deployer sequence and Mechanical Crafter commit |
+
+The Journal awards 1530 Creationist XP, 208 Knowledge, and 2 Power across the chapter.
