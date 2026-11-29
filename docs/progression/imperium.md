@@ -37,3 +37,123 @@ or stage override. The stock command and flag paths needed for the introductory
 course are enabled. Any authored milestone must report the actual owner's
 committed work and keep Imperium's stage, claim, rollback, and resource
 decisions authoritative.
+
+## Survey district work orders
+
+The Journal lives in
+`minecraft/config/ftbquests/quests/chapters/imperium.snbt`.
+Alteration is `auram:alteration`, with the Roh Wand icon and a lapis-blue
+`#77C2FA` skill color. The survey uses blue order headings and copper site notes.
+
+Hold the Imperium guide directly or in the Book of Holding's selected form,
+or craft a starter component such as a Wand, Core, Pylon or Tap. Deliberately
+held hardware also catches up returning players. The Journal verifies the
+exact Patchouli ID, and the skill and the enrollment receipt remain personal.
+FTB teams share work order completion and each player claims their own XP,
+Knowledge and Power. Books and standard building materials on their own leave
+the course hidden.
+
+The center route follows the first bound network and a paid pad. The left
+branch provisions storage, funding sources and hardware upgrades. Shapes,
+curves, connectivity and a field experiment run down the right branch.
+The clipboard runs from a sketch through a material report, a reusable paste,
+and a prepaid Matter Pod. The charter requires a real pad, wall, replant,
+Connection Wand route, paste and pod deployment. Shared storage integrations,
+alternative energy sources, a cross-dimension experiment, separate salvage,
+and Echo are elective study. The stock route uses a single dimension and
+a small series of ordinary survival worksites.
+
+## Gameplay XP and adaptations
+
+Imperium 1.0.12 publishes native receipts through its optional server
+integration in `RohProgress`. The reported actor comes from the captured
+owner. The receipt uses a direct command, Connection Wand route, or
+Matter Plan application and the strictly positive number of committed
+positions. Echo playback and canceled, simulated or empty jobs earn no work
+receipt. Native paid pods report funding, deployment and decomposition.
+AuramCore keeps the receipts, knowledge and rank permissions. The bridge
+uses standard Java functional interfaces and works without sharing a
+compile-time dependency on Imperium's private repository.
+
+Discovery pays 15 XP. Each crafted native hardware type pays 10 XP once.
+The first complete job of a command pays 10 XP, with one additional 10 XP
+for the first geometry, field and routing proofs. Repeated paid edits award
+`2 + min(16, floor(sqrt(applied blocks)))` XP per edit up to 140 per
+five-minute window. Undo earns the first proof. Native pod operations pay
+16 XP each on first success. Deployments additionally pay
+`3 + min(12, floor(sqrt(applied blocks)))`, capped at 70 per five minutes.
+The fixture and server exclude creative, spectator, fake-player and offline
+credits. Prior paid work must be repeated once if it predates receipt tracking.
+
+| Adaptation ID | Evidence | Ranks I / II / III |
+| --- | --- | --- |
+| `auram:alteration/survey_prism` | A completed Set job | 8% / 16% / 24% lower scanning fee on new jobs. Native work fees, hardware, and material counts stay authoritative. |
+| `auram:alteration/paced_form` | A completed shape | 5% / 10% / 15% more Applying speed below the same native per-tick ceiling. |
+| `auram:alteration/field_hand` | A committed till, sow, reap or replant operation | 5 / 10 / 15 seconds of Haste I after a qualifying job. |
+| `auram:alteration/line_runner` | A completed spline or Connection Wand route | 3 / 6 / 9 seconds of Speed I after a qualifying route. |
+| `auram:alteration/salvage_ledger` | A committed return of an unused Matter Pod | 10% / 20% / 30% reduction of the configured refund tax. A 5% base tax becomes 4.5%, 4%, or 3.5%. |
+
+Every adaptation uses a distinct 16-pixel site glyph. Ranks cost Adapt's
+initial 1 and base 2, with a maximum rank of 3. New jobs quote the current
+scan perk. An active rate perk is checked during application and the
+Impact follows the actor's available rank.
+
+## Site supply schedules
+
+| Tier and issuing order | Draws with relative weights |
+| --- | --- |
+| Lapis-Side Field Supplies (`7AAD00000000F001`) after Complete the Test Pad | Wand ×1 (4), Lapis Lazuli ×9 (6), Copper Ingot ×8 (5). Each result replenishes material or tools used on the test pad. |
+| Roh Yard Stores (`7AAD00000000F002`) after Keep Spare Network Parts | Matter Pylon ×2 (5), Roh Enhancer ×1 (4), Roh Amplifier ×1 (3), Roh Accelerator ×1 (3). The prerequisites have introduced all four devices. |
+| District Commissioning Stock (`7AAD00000000F003`) after Sign Off the Survey District | Roh Core ×2 (4), Roh Enhancer ×2 (5), Roh Accelerator ×2 (4), Roh Amplifier ×2 (4). These are usable spare components for a second district. |
+
+All draws require an explicit claim. The charter also pays one permanent
+Adapt Power, a Roh Core and two Matter Pylons. The native 42 tips remain
+available. Twelve additional survey notices live in
+`minecraft/kubejs/assets/auram/tips/imperium/`.
+## Quest ledger
+
+| Survey order | Prerequisites | Evidence | XP / Knowledge / Power | Parts and roll | Guide entry |
+| --- | --- | --- | --- | --- | --- |
+| Register a New Worksite (`7AAD000000000100`) | — | `discovery` | 0 / 0 / 0 | — | `networks/getting_started` |
+| Cut a Lapis Wand (`7AAD000000000200`) | Register a New Worksite | `imperium:wand` | 8 / 2 / 0 | minecraft:lapis_lazuli ×3 | `networks/wand` |
+| Give the Network a Name (`7AAD000000000300`) | Register a New Worksite | `imperium:roh_core` | 10 / 3 / 0 | — | `networks/roh_core` |
+| Put a Tap on the Supply (`7AAD000000000400`) | Give the Network a Name | `imperium:roh_energy_tap` | 11 / 3 / 0 | — | `networks/energy_tap` |
+| Complete the Test Pad (`7AAD000000000500`) | Cut a Lapis Wand, Put a Tap on the Supply | `edit/set` | 14 / 4 / 0 | Common roll | `commands/set` |
+| Mark the Ground Before Moving It (`7AAD000000000600`) | Complete the Test Pad | `imperium:wand` | 8 / 2 / 0 | — | `commands/measure` |
+| Stop, Inspect, Restart (`7AAD000000000700`) | Mark the Ground Before Moving It | `imperium:roh_core` | 8 / 2 / 0 | — | `commands/abort` |
+| Stock the Pylon (`7AAD000000000800`) | Complete the Test Pad | `imperium:matter_pylon` | 10 / 3 / 0 | — | `networks/matter_pylon` |
+| Change the Source, Keep the Core (`7AAD000000000900`) | Stock the Pylon | `imperium:roh_mana_tap` | 11 / 3 / 0 | — | `networks/mana_tap` |
+| Survey Local Aura (`7AAD000000000A00`) | Change the Source, Keep the Core | `imperium:roh_vis_tap` | 12 / 3 / 0 | — | `networks/vis_tap` |
+| Draw from the Altar Ledger (`7AAD000000000B00`) | Change the Source, Keep the Core | `imperium:roh_blood_tap` | 12 / 3 / 0 | — | `networks/blood_tap` |
+| Set the Night Shift (`7AAD000000000C00`) | Change the Source, Keep the Core | `imperium:roh_starlight_tap` | 12 / 3 / 0 | — | `networks/starlight_tap` |
+| Bring a Network Inventory Online (`7AAD000000000D00`) | Stock the Pylon | `imperium:matter_pylon` | 12 / 3 / 0 | — | `interactions/ae2` |
+| Lower a Real Work Quote (`7AAD000000000E00`) | Stock the Pylon | `imperium:roh_enhancer` | 12 / 4 / 0 | — | `networks/roh_enhancer` |
+| Schedule a Faster Front (`7AAD000000000F00`) | Lower a Real Work Quote | `imperium:roh_accelerator` | 13 / 4 / 0 | — | `networks/roh_accelerator` |
+| Move the Worksite Boundary (`7AAD000000001000`) | Lower a Real Work Quote | `imperium:roh_amplifier` | 13 / 4 / 0 | — | `networks/roh_amplifier` |
+| Keep Spare Network Parts (`7AAD000000001100`) | Schedule a Faster Front, Move the Worksite Boundary | `imperium:roh_enhancer`, `imperium:roh_accelerator`, `imperium:roh_amplifier` | 14 / 4 / 0 | Rare roll | `networks/configuration` |
+| Extend the Survey Across Dimensions (`7AAD000000001200`) | Move the Worksite Boundary | `imperium:roh_multiversal_amplifier` | 20 / 5 / 0 | — | `networks/roh_multiversal_amplifier` |
+| Pour a Plain Form (`7AAD000000001300`) | Complete the Test Pad | `shape` | 12 / 4 / 0 | — | `commands/cyl` |
+| Draw a Hollow Section (`7AAD000000001400`) | Pour a Plain Form | `edit/hcyl` | 13 / 4 / 0 | — | `commands/hcyl` |
+| Run a Second Shape Family (`7AAD000000001500`) | Pour a Plain Form | `edit/pyramid` | 13 / 3 / 0 | — | `commands/pyramid` |
+| Skin a Worksite (`7AAD000000001600`) | Draw a Hollow Section | `edit/overlay`, `edit/wall` | 15 / 4 / 0 | — | `commands/overlay` |
+| Lay a Curve from Three Points (`7AAD000000001700`) | Pour a Plain Form | `imperium:spline_wand`, `edit/line` | 16 / 5 / 0 | — | `commands/line` |
+| Route Around the Pier (`7AAD000000001800`) | Lay a Curve from Three Points | `imperium:connection_wand`, `edit/connect` | 17 / 5 / 0 | — | `networks/connection_wand` |
+| Let an Echo Mirror the Test (`7AAD000000001900`) | Route Around the Pier | `imperium:echo_wand` | 15 / 4 / 0 | — | `networks/echo_wand` |
+| Account for What Comes Out (`7AAD000000001A00`) | Keep Spare Network Parts | `edit/replace` | 13 / 4 / 0 | — | `commands/replace` |
+| Clear a Source with a Bucket (`7AAD000000001B00`) | Account for What Comes Out | `minecraft:water_bucket` | 10 / 3 / 0 | — | `commands/fluids` |
+| Till a Survey Row (`7AAD000000001C00`) | Draw a Hollow Section | `edit/till` | 11 / 3 / 0 | — | `commands/till` |
+| Sow Something You Can Replant (`7AAD000000001D00`) | Till a Survey Row | `edit/sow` | 12 / 3 / 0 | — | `commands/sow` |
+| Reap, Then Restore the Row (`7AAD000000001E00`) | Sow Something You Can Replant | `edit/reap`, `edit/replant` | 17 / 5 / 0 | — | `commands/replant` |
+| Lift a Pattern into the Clipboard (`7AAD000000001F00`) | Complete the Test Pad | `imperium:plan` | 10 / 3 / 0 | — | `networks/matter_plan` |
+| Turn a Pattern Before You Pay (`7AAD000000002000`) | Lift a Pattern into the Clipboard | `imperium:plan` | 11 / 3 / 0 | — | `commands/mirror` |
+| Run the Missing Materials Report (`7AAD000000002100`) | Lift a Pattern into the Clipboard | `imperium:plan` | 10 / 3 / 0 | — | `commands/missing` |
+| Build from Your Own Plan (`7AAD000000002200`) | Run the Missing Materials Report | `edit/paste` | 18 / 5 / 0 | — | `commands/paste` |
+| Put the Last Change Back (`7AAD000000002300`) | Build from Your Own Plan | `edit/undo` | 15 / 4 / 0 | — | `commands/undo` |
+| Make and Unlink a Plan Copy (`7AAD000000002400`) | Run the Missing Materials Report | `imperium:plan` | 9 / 3 / 0 | — | `networks/matter_plan` |
+| Prepay a Deployment (`7AAD000000002500`) | Build from Your Own Plan | `pod/funded` | 20 / 5 / 0 | — | `commands/pod` |
+| Build Where the Core Cannot Reach (`7AAD000000002600`) | Prepay a Deployment | `pod/deployed` | 21 / 5 / 0 | — | `networks/matter_pod` |
+| Reclaim an Unspent Bill (`7AAD000000002700`) | Prepay a Deployment | `pod/decomposed` | 15 / 4 / 0 | — | `commands/unpod` |
+| Sign Off the Survey District (`7AAD000000002800`) | Keep Spare Network Parts, Account for What Comes Out, Skin a Worksite, Reap, Then Restore the Row, Route Around the Pier, Build Where the Core Cannot Reach | `edit/set`, `edit/wall`, `edit/replant`, `edit/connect`, `edit/paste`, `pod/deployed` | 34 / 8 / 1 | Roh Core ×1, Matter Pylon ×2, Epic roll | `networks/feedback` |
+
+- Charter and standard fieldwork awards 365 Alteration XP, 102 Knowledge and 1 permanent Power.
+- Electives awards 162 Alteration XP, 43 Knowledge and 0 permanent Power.
