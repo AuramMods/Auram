@@ -1,0 +1,1296 @@
+{
+  id: "7A9A000000000000"
+  filename: "malum"
+  title: "Malum"
+  icon: "malum:encyclopedia_arcana"
+  order_index: -76
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7A9A000000000100"
+      title: "Something in the Soul"
+      icon: "malum:encyclopedia_arcana"
+      x: 0.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Open the Encyclopedia Arcana, collect a spirit, or start with a Malum recipe or workstation.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Your first slain undead can leave the guide behind. A book and Processed Soulstone also make a copy.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Discovery reveals this chapter and enrolls you in Malyk. Follow the Encyclopedia’s diagrams for individual builds.\",\"color\":\"#d7cedd\"}"
+      ]
+      shape: "hexagon"
+      size: 1.30d
+      invisible: 1b
+      invisible_until_tasks: 1
+      tasks: [
+        {id: "7A9A000000000101", type: "auram:malum_milestone", milestone: "discovery", icon: "malum:encyclopedia_arcana"}
+      ]
+    }
+    {
+      id: "7A9A000000000200"
+      title: "Ore Out of Phase"
+      icon: "malum:raw_soulstone"
+      x: 3.0d
+      y: -2.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Look for Soulstone ore underground and mine the raw material. Smelt it into Processed Soulstone.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Keep the refined stone for your scythe, altar and later steel recipes.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Brilliance, Natural Quartz and Cthonic Gold are separate finds. Save samples before using them in a recipe.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000100"]
+      tasks: [
+        {id: "7A9A000000000201", type: "item", item: "malum:processed_soulstone"}
+      ]
+      rewards: [
+        {id: "7A9A000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 7}
+        {id: "7A9A000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 1}
+        {id: "7A9A000000000212", auto: "disabled", type: "item", item: "minecraft:coal", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000000300"
+      title: "The Amber Canopy"
+      icon: "malum:runewood_log"
+      x: 3.0d
+      y: 2.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Look for orange-yellow Runewood in open terrain and forests. Take a few logs and replant a sapling when you have one.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Strip a sappy log and bottle the exposed sap with an empty bottle.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"The wood will become your first Altar and pedestals. The sap and charcoal also have their own recipes.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000100"]
+      tasks: [
+        {id: "7A9A000000000301", type: "item", item: "malum:runewood_log"}
+      ]
+      rewards: [
+        {id: "7A9A000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 7}
+        {id: "7A9A000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 1}
+        {id: "7A9A000000000312", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000000400"
+      title: "A Blade for Two Worlds"
+      icon: "malum:crude_scythe"
+      x: 6.0d
+      y: -2.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Craft a Crude Scythe with iron, sticks and Processed Soulstone.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Use the blade on a hostile creature. Watch a soul break into small lights that home toward the harvester.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"The same strike reaches the body and soul. Follow the connected fieldwork to prove yourself as a reaper.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000200"]
+      tasks: [
+        {id: "7A9A000000000401", type: "item", item: "malum:crude_scythe"}
+      ]
+      rewards: [
+        {id: "7A9A000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 9}
+        {id: "7A9A000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 1}
+        {id: "7A9A000000000412", auto: "disabled", type: "item", item: "minecraft:iron_ingot", count: 3}
+      ]
+    }
+    {
+      id: "7A9A000000000500"
+      title: "The Work of a Reaper"
+      icon: "malum:wicked_spirit"
+      x: 9.0d
+      y: -2.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Defeat a hostile mob with a Malum scythe and collect a spirit. Check the item name to see what kind of arcana it carries.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Try zombies, skeletons and other enemies with different spirit profiles.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"A confirmed scythe kill qualifies you for Scythecraft. The Journal can accept an earlier harvest.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000400"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A9A000000000501", type: "auram:malum_milestone", milestone: "reap", icon: "malum:wicked_spirit"}
+        {id: "7A9A000000000502", type: "auram:malum_milestone", milestone: "spirit", icon: "malum:wicked_spirit"}
+      ]
+      rewards: [
+        {id: "7A9A000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 11}
+        {id: "7A9A000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000000512", auto: "disabled", type: "random", table_id: 8834373619040710657L}
+      ]
+    }
+    {
+      id: "7A9A000000000600"
+      title: "Count the Lights"
+      icon: "malum:spirit_pouch"
+      x: 12.0d
+      y: -5.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Carry a Spirit Pouch while harvesting. Open it to inspect the spirits gathered inside.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Use a Spirit Jar to give a particular spirit a home in your workshop or to stock a display.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Separate Arcane and Wicked from the elemental spirits so you can see what your next recipe needs.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000500"]
+      tasks: [
+        {id: "7A9A000000000601", type: "item", item: "malum:spirit_pouch"}
+      ]
+      rewards: [
+        {id: "7A9A000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 9}
+        {id: "7A9A000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 1}
+        {id: "7A9A000000000612", auto: "disabled", type: "item", item: "malum:runewood_log", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000000700"
+      title: "What the Body Leaves"
+      icon: "malum:rotting_essence"
+      x: 12.0d
+      y: -8.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Reap zombies and skeletons and inspect their altered drops after the spirit settles.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Keep Rotting Essence and Grim Talc. The reaping table also lists Astral Weave and Warp Flux from other creatures.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Malum can transform a mob’s normal drop in addition to yielding spirits. JEI lists where the reagents are spent.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000500"]
+      tasks: [
+        {id: "7A9A000000000701", type: "item", item: "malum:rotting_essence"}
+        {id: "7A9A000000000702", type: "item", item: "malum:grim_talc"}
+      ]
+      rewards: [
+        {id: "7A9A000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 11}
+        {id: "7A9A000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+      ]
+    }
+    {
+      id: "7A9A000000000800"
+      title: "Four Ways to Read a Soul"
+      icon: "malum:earthen_spirit"
+      x: 12.0d
+      y: -2.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Collect Aerial, Aqueous, Earthen and Infernal spirits. Use the Encyclopedia’s spirit entries and JEI to pick targets.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Keep one sample of each while you learn the different reactions.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Arbitrary creatures do not give the same spirits. World and Cursed rites also make useful sources later.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000500"]
+      tasks: [
+        {id: "7A9A000000000801", type: "item", item: "malum:aerial_spirit"}
+        {id: "7A9A000000000802", type: "item", item: "malum:aqueous_spirit"}
+        {id: "7A9A000000000803", type: "item", item: "malum:earthen_spirit"}
+        {id: "7A9A000000000804", type: "item", item: "malum:infernal_spirit"}
+      ]
+      rewards: [
+        {id: "7A9A000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 10}
+        {id: "7A9A000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000000812", auto: "disabled", type: "item", item: "minecraft:bread", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000000900"
+      title: "Set a Table for Spirits"
+      icon: "malum:spirit_altar"
+      x: 7.0d
+      y: 1.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Craft a Spirit Altar and a Runewood Item Pedestal. Place the pedestal within four blocks of the Altar.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Feed the central item and spirits into the Altar. Put extra ingredients from the recipe on nearby holders.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Spirits should start circling once the recipe matches. Leave clear access to withdraw a wrong ingredient.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000200", "7A9A000000000300"]
+      tasks: [
+        {id: "7A9A000000000901", type: "item", item: "malum:spirit_altar"}
+        {id: "7A9A000000000902", type: "item", item: "malum:runewood_item_pedestal"}
+      ]
+      rewards: [
+        {id: "7A9A000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 10}
+        {id: "7A9A000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000000912", auto: "disabled", type: "item", item: "malum:runewood_planks", count: 8}
+      ]
+    }
+    {
+      id: "7A9A000000000A00"
+      title: "First Infusion"
+      icon: "malum:spirit_altar"
+      x: 13.0d
+      y: 1.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Place one Iron Ingot on the Altar and four Processed Soulstone on a nearby holder for Soulstained Steel.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Feed three Wicked, one Earthen and one Arcane Spirit. Wait for the Altar to pull its ingredients and eject the alloy.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Supply the central input by hand for personal credit. A completed recipe qualifies you for Infusion Rhythm.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000900", "7A9A000000000500"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A9A000000000A01", type: "auram:malum_milestone", milestone: "infusion", icon: "malum:spirit_altar"}
+      ]
+      rewards: [
+        {id: "7A9A000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 14}
+        {id: "7A9A000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000000A12", auto: "disabled", type: "item", item: "malum:processed_soulstone", count: 6}
+      ]
+    }
+    {
+      id: "7A9A000000000B00"
+      title: "Metal Between Worlds"
+      icon: "malum:soul_stained_steel_ingot"
+      x: 17.0d
+      y: -2.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Make Soulstained Steel from Iron, Processed Soulstone and spirit arcana. Craft a small reserve before making equipment.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Compare the Altar recipes for Hallowed Gold. Use the metals for the recipes that call for their distinct properties.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"The steel upgrades your tools and armour. Hallowed Gold is a different alloy used in runework and gear.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000A00"]
+      tasks: [
+        {id: "7A9A000000000B01", type: "item", item: "malum:soul_stained_steel_ingot"}
+      ]
+      rewards: [
+        {id: "7A9A000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 13}
+        {id: "7A9A000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000000B12", auto: "disabled", type: "item", item: "minecraft:iron_ingot", count: 6}
+      ]
+    }
+    {
+      id: "7A9A000000000C00"
+      title: "Gold, Receptive to Arcana"
+      icon: "malum:hallowed_gold_ingot"
+      x: 17.0d
+      y: 1.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Put a Gold Ingot on the Altar and four Quartz on a holder. Supply two Sacred and one Arcane Spirit.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Collect the Hallowed Gold Ingot and put it aside for a Runic Workbench or jewellery.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Keep Cthonic Gold separately. The two materials have different paths into Malum’s machinery.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000A00"]
+      tasks: [
+        {id: "7A9A000000000C01", type: "item", item: "malum:hallowed_gold_ingot"}
+      ]
+      rewards: [
+        {id: "7A9A000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 11}
+        {id: "7A9A000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000000C12", auto: "disabled", type: "item", item: "minecraft:quartz", count: 5}
+      ]
+    }
+    {
+      id: "7A9A000000000D00"
+      title: "Stone of Opposite Natures"
+      icon: "malum:twisted_rock"
+      x: 17.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse stone into Tainted and Twisted Rock. Compare the two Altar listings before allocating your Sacred and Wicked Spirits.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Save eight of each for the Crucible. Try a stone pedestal when you need another Altar input holder.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"The two stones are paired in focusing machinery and several armour recipes.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000A00"]
+      tasks: [
+        {id: "7A9A000000000D01", type: "item", item: "malum:tainted_rock"}
+        {id: "7A9A000000000D02", type: "item", item: "malum:twisted_rock"}
+      ]
+      rewards: [
+        {id: "7A9A000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 12}
+        {id: "7A9A000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000000D12", auto: "disabled", type: "item", item: "minecraft:stone", count: 12}
+      ]
+    }
+    {
+      id: "7A9A000000000E00"
+      title: "The Soulstained Edge"
+      icon: "malum:soul_stained_steel_scythe"
+      x: 21.0d
+      y: -5.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Upgrade to a Soulstained Steel Scythe and try its attack pattern in an open area.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Review the scythe enchantments in the Encyclopedia. Keep the weapon as the base for a late Void infusion.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Some enchanted attacks change how you collect spirits. Compare them before spending your only weapon.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000B00"]
+      tasks: [
+        {id: "7A9A000000000E01", type: "item", item: "malum:soul_stained_steel_scythe"}
+      ]
+      rewards: [
+        {id: "7A9A000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 14}
+        {id: "7A9A000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000000E12", auto: "disabled", type: "item", item: "malum:processed_soulstone", count: 5}
+      ]
+    }
+    {
+      id: "7A9A000000000F00"
+      title: "Weave a Second Defence"
+      icon: "malum:soul_stained_steel_chestplate"
+      x: 21.0d
+      y: -2.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Craft and equip Soulstained armour. Let its Soul Ward fill, then take a controlled hit from a weaker foe.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Watch the Ward hearts deplete, then wait out the recovery.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Ward absorbs some physical damage and is especially effective against magic. An absorbed hit unlocks Wardweaver.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000B00", "7A9A000000000D00"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A9A000000000F01", type: "item", item: "malum:soul_stained_steel_chestplate"}
+        {id: "7A9A000000000F02", type: "auram:malum_milestone", milestone: "ward", icon: "malum:soul_stained_steel_chestplate"}
+      ]
+      rewards: [
+        {id: "7A9A000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 15}
+        {id: "7A9A000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000000F12", auto: "disabled", type: "item", item: "malum:soul_stained_steel_ingot", count: 2}
+        {id: "7A9A000000000F13", auto: "disabled", type: "random", table_id: 8834373619040710658L}
+      ]
+    }
+    {
+      id: "7A9A000000001000"
+      title: "Weft and Spirit"
+      icon: "malum:spirit_fabric"
+      x: 23.0d
+      y: -9.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse Spirit Fabric and craft the Weaver’s Workbench. Use JEI to choose the components for a weave.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Try the Soulhunter equipment line if you prefer power and mobility over the Soulstained set.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Decorative and functional recipes share the workshop. Look at the displayed result before spending your weave.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000B00"]
+      tasks: [
+        {id: "7A9A000000001001", type: "item", item: "malum:spirit_fabric"}
+        {id: "7A9A000000001002", type: "item", item: "malum:weavers_workbench"}
+      ]
+      rewards: [
+        {id: "7A9A000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 10}
+        {id: "7A9A000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+      ]
+    }
+    {
+      id: "7A9A000000001100"
+      title: "Trinkets that Listen"
+      icon: "malum:gilded_ring"
+      x: 21.0d
+      y: 1.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Make a Gilded Ring. Inspect one of the spirit trinket recipes and try it in a compatible Curios slot.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Compare reactive trinkets for spirit collection, spells and utility. Some effects only work on a specific trigger.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"A ring in the inventory is not an equipped curio. Check the slot and the effect description.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000C00"]
+      tasks: [
+        {id: "7A9A000000001101", type: "item", item: "malum:gilded_ring"}
+      ]
+      rewards: [
+        {id: "7A9A000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 10}
+        {id: "7A9A000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+      ]
+    }
+    {
+      id: "7A9A000000001200"
+      title: "Letters into Stone"
+      icon: "malum:runic_workbench"
+      x: 25.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse the Runic Workbench. Put a Runewood Tablet into it and use the required spirit stack on the blank.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• For a Rune of Warding, start with 32 Earthen Spirits. Watch the Workbench consume the proper inputs and eject the rune.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Your first completed recipe qualifies you for Careful Etching. More tablet materials expand your runes.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000C00"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A9A000000001201", type: "auram:malum_milestone", milestone: "runework", icon: "malum:runic_workbench"}
+      ]
+      rewards: [
+        {id: "7A9A000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 14}
+        {id: "7A9A000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000001212", auto: "disabled", type: "item", item: "malum:runewood_tablet", count: 2}
+      ]
+    }
+    {
+      id: "7A9A000000001300"
+      title: "Make the Protection Wearable"
+      icon: "malum:rune_of_warding"
+      x: 29.0d
+      y: -2.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Make a Rune of Warding at the Workbench and read how its equipment or compatible Curio interacts with it.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Compare it with another Runewood rune such as Culling or Reinforcement before investing in advanced tablets.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"A rune’s tooltip describes its effect. Check the exact attachment rules in JEI and the Codex.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000001200"]
+      tasks: [
+        {id: "7A9A000000001301", type: "item", item: "malum:rune_of_warding"}
+      ]
+      rewards: [
+        {id: "7A9A000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 10}
+        {id: "7A9A000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000001312", auto: "disabled", type: "item", item: "malum:earthen_spirit", count: 5}
+      ]
+    }
+    {
+      id: "7A9A000000001400"
+      title: "An Obelisk at Every Corner"
+      icon: "malum:runewood_obelisk"
+      x: 21.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Place a Runewood Obelisk within range of the Spirit Altar, then right-click the Altar to recalibrate.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Try a Brilliant Obelisk after refining Brilliance and compare the interval between infusions.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Use the Codex diagram for placement and spacing. Adding more obelisks has diminishing returns.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000D00"]
+      tasks: [
+        {id: "7A9A000000001401", type: "item", item: "malum:runewood_obelisk"}
+      ]
+      rewards: [
+        {id: "7A9A000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 10}
+        {id: "7A9A000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 1}
+        {id: "7A9A000000001412", auto: "disabled", type: "item", item: "malum:runewood_log", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000001500"
+      title: "A Furnace with an Opinion"
+      icon: "malum:spirit_crucible"
+      x: 23.0d
+      y: 7.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse a Furnace into a Spirit Crucible using Tainted Rock, Twisted Rock, Hex Ash and the listed spirits.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Place it with the clear space shown in its preview. Make an Alchemical Impetus for the primary slot.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Focusing creates a new product while wearing down the reusable impetus. The cracked core can be repaired.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000D00"]
+      tasks: [
+        {id: "7A9A000000001501", type: "item", item: "malum:spirit_crucible"}
+        {id: "7A9A000000001502", type: "item", item: "malum:alchemical_impetus"}
+      ]
+      rewards: [
+        {id: "7A9A000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 12}
+        {id: "7A9A000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000001512", auto: "disabled", type: "item", item: "malum:hex_ash", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000001600"
+      title: "The First Focus"
+      icon: "malum:blazing_quartz"
+      x: 27.0d
+      y: 7.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Hand-feed the Alchemical Impetus into the Crucible. Add two Infernal and two Arcane Spirits to produce Blazing Quartz.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Watch the cycle drop its product below the core. Inspect the remaining durability on the impetus.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Successful focusing qualifies you for Steady Focus. Try Arcane alone for a redstone recipe.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000001500"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A9A000000001601", type: "auram:malum_milestone", milestone: "focusing", icon: "malum:blazing_quartz"}
+      ]
+      rewards: [
+        {id: "7A9A000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 15}
+        {id: "7A9A000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000001612", auto: "disabled", type: "item", item: "malum:arcane_spirit", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000001700"
+      title: "More Than an Ore"
+      icon: "malum:iron_node"
+      x: 31.0d
+      y: 9.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse an Alchemical Impetus into an Iron Impetus with the listed iron, gunpowder and Cthonic Gold.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Focus it with two Earthen and two Infernal Spirits. Cook the resulting Iron Nodes for usable metal.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Copper and gold have related paths. Check JEI for what the installed recipes support with your available metals.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000001600"]
+      tasks: [
+        {id: "7A9A000000001701", type: "item", item: "malum:iron_impetus"}
+        {id: "7A9A000000001702", type: "item", item: "malum:iron_node"}
+      ]
+      rewards: [
+        {id: "7A9A000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 14}
+        {id: "7A9A000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000001712", auto: "disabled", type: "item", item: "malum:earthen_spirit", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000001800"
+      title: "Put a Tune to It"
+      icon: "malum:spirit_catalyzer"
+      x: 31.0d
+      y: 6.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Build a Spirit Catalyzer and place it to reach the Crucible. Use a Tuning Fork on the Crucible to cycle its tuning.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Try a Blazing Diode or Accelerating Inlay and compare focusing speed and spirit use.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Augments can alter durability, yield and following cycles. Test each with a spare impetus before running a long batch.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000001600"]
+      tasks: [
+        {id: "7A9A000000001801", type: "item", item: "malum:spirit_catalyzer"}
+        {id: "7A9A000000001802", type: "item", item: "malum:tuning_fork"}
+      ]
+      rewards: [
+        {id: "7A9A000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 12}
+        {id: "7A9A000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+      ]
+    }
+    {
+      id: "7A9A000000001900"
+      title: "When the Impetus Cracks"
+      icon: "malum:repair_pylon"
+      x: 35.0d
+      y: 9.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse a Tainted Rock Item Pedestal into a Repair Pylon. Find a valid cracked or worn item in JEI’s Spirit Repair recipes.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Put the item and the matching repair supply into the pylon. Check that it returns the restored item.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Artifice repair covers Malum tools and several compatible equipment sets. The material varies by item.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000001700"]
+      tasks: [
+        {id: "7A9A000000001901", type: "item", item: "malum:repair_pylon"}
+      ]
+      rewards: [
+        {id: "7A9A000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 11}
+        {id: "7A9A000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000001912", auto: "disabled", type: "item", item: "malum:tainted_rock", count: 6}
+      ]
+    }
+    {
+      id: "7A9A000000001A00"
+      title: "Raise the First Totem"
+      icon: "malum:runewood_totem_base"
+      x: 21.0d
+      y: 10.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse Runewood logs into Totem Bases. Stack Runewood poles above a base and engrave them with spirits in the listed order.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Orient every pole consistently. Right-click the base to start its scan.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Invalid stacks go idle. Start with one of the simple aura rites shown in the Encyclopedia.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000A00"]
+      tasks: [
+        {id: "7A9A000000001A01", type: "item", item: "malum:runewood_totem_base"}
+      ]
+      rewards: [
+        {id: "7A9A000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 11}
+        {id: "7A9A000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000001A12", auto: "disabled", type: "item", item: "malum:runewood_log", count: 6}
+      ]
+    }
+    {
+      id: "7A9A000000001B00"
+      title: "Rite of First Resonance"
+      icon: "malum:totemic_staff"
+      x: 25.0d
+      y: 11.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Assemble and trigger one valid Runewood rite. Wait until the base recognises the complete set of engraved poles.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Use a Totemic Staff to inspect the effect’s reach. Try an aura rite in an open workshop.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Aura rites affect nearby entities. Other rites act on blocks or execute once. Check the Codex recipe for your chosen effect.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000001A00"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A9A000000001B01", type: "auram:malum_milestone", milestone: "rite", icon: "malum:totemic_staff"}
+      ]
+      rewards: [
+        {id: "7A9A000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 14}
+        {id: "7A9A000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000001B12", auto: "disabled", type: "item", item: "malum:arcane_spirit", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000001C00"
+      title: "Arcana Unchained"
+      icon: "malum:arcane_spirit"
+      x: 29.0d
+      y: 12.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Set up the five-Arcane-pole rite on isolated ground. Trigger it and let the surroundings convert to Blight.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Recover Blighted Gunk and plan a contained area before experimenting further.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Corruption changes both the ground and the totem’s wood. Build far enough from structures and machines you want to protect.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000001B00"]
+      tasks: [
+        {id: "7A9A000000001C01", type: "item", item: "malum:blighted_gunk"}
+      ]
+      rewards: [
+        {id: "7A9A000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 14}
+        {id: "7A9A000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000001C12", auto: "disabled", type: "item", item: "malum:runewood_log", count: 6}
+      ]
+    }
+    {
+      id: "7A9A000000001D00"
+      title: "The Crooked Grove"
+      icon: "malum:soulwood_log"
+      x: 33.0d
+      y: 12.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Convert some Runewood in a Blight area or grow Soulwood in a contained plot.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Look for its purple-red leaves and collect logs for the corrupted Totem Base, runic tablets and gear.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Growing Soulwood can spread Blight around it. Give the sapling space reserved for this branch.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000001C00"]
+      tasks: [
+        {id: "7A9A000000001D01", type: "item", item: "malum:soulwood_log"}
+      ]
+      rewards: [
+        {id: "7A9A000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 13}
+        {id: "7A9A000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000001D12", auto: "disabled", type: "item", item: "minecraft:bone_meal", count: 5}
+      ]
+    }
+    {
+      id: "7A9A000000001E00"
+      title: "A Rite Reversed"
+      icon: "malum:soulwood_totem_base"
+      x: 37.0d
+      y: 12.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Build a Soulwood base and compatible poles. Engrave one of the corrupted rite patterns from the Codex.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Activate it and observe the changed effect. For a first test, pick a contained location with a visible target.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"A corrupted totem can behave very differently from its Runewood counterpart. A valid completed rite records the milestone.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000001D00"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A9A000000001E01", type: "auram:malum_milestone", milestone: "eldritch_rite", icon: "malum:soulwood_totem_base"}
+      ]
+      rewards: [
+        {id: "7A9A000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 17}
+        {id: "7A9A000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000001E12", auto: "disabled", type: "item", item: "malum:soulwood_log", count: 5}
+      ]
+    }
+    {
+      id: "7A9A000000001F00"
+      title: "What the Night Leaves"
+      icon: "malum:astral_weave"
+      x: 16.0d
+      y: -11.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Reap phantoms or ghasts for Astral Weave and endermen for Warp Flux. Check the altered drops after the spirit settles.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Keep the weave for equipment. Warp Flux participates in later focusing and tinkering recipes.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Bring open-sky targets to a clear area and take a reliable scythe. Consult JEI for the installed spirit-drop recipes.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000700"]
+      tasks: [
+        {id: "7A9A000000001F01", type: "item", item: "malum:astral_weave"}
+        {id: "7A9A000000001F02", type: "item", item: "malum:warp_flux"}
+      ]
+      rewards: [
+        {id: "7A9A000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 12}
+        {id: "7A9A000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+      ]
+    }
+    {
+      id: "7A9A000000002000"
+      title: "A Fire from Runewood"
+      icon: "malum:arcane_charcoal"
+      x: 8.0d
+      y: 5.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Smelt a Runewood Log into Arcane Charcoal. Try it as furnace fuel for your next stack of Soulstone.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Hold onto bottled Runic Sap for the recipes that use it.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Arcane Charcoal burns longer than regular charcoal. This is a useful early way to fuel the workshop.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000300"]
+      tasks: [
+        {id: "7A9A000000002001", type: "item", item: "malum:arcane_charcoal"}
+      ]
+      rewards: [
+        {id: "7A9A000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 8}
+        {id: "7A9A000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 1}
+        {id: "7A9A000000002012", auto: "disabled", type: "item", item: "malum:runewood_log", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000002100"
+      title: "Light in Hand"
+      icon: "malum:lamplighters_tongs"
+      x: 16.0d
+      y: -7.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Hold Lamplighter’s Tongs and a spirit in opposite hands. Use them to tune a Spirit Mote.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Place the mote in your workshop. Try another spirit to compare its light.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Spirited Glass and Ether make companion lighting and decoration projects.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000A00"]
+      tasks: [
+        {id: "7A9A000000002101", type: "item", item: "malum:lamplighters_tongs"}
+        {id: "7A9A000000002102", type: "item", item: "malum:spirit_mote"}
+      ]
+      rewards: [
+        {id: "7A9A000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 9}
+        {id: "7A9A000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 1}
+        {id: "7A9A000000002112", auto: "disabled", type: "item", item: "malum:aerial_spirit", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000002200"
+      title: "A Blade with a Past"
+      icon: "malum:tyrving"
+      x: 41.0d
+      y: 9.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• At the Altar, hand-feed a Soulstained Steel Sword. Supply the Twisted Rock, Soulwood, Obsidian, Hex Ash and spirit counts from JEI.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Collect Tyrving and read its Codex entry before trying it in combat.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Tyrving is an optional branch of Soulwood equipment. The Void has its own axe and scythe endpoints.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000001D00", "7A9A000000000E00"]
+      tasks: [
+        {id: "7A9A000000002201", type: "auram:malum_milestone", milestone: "made/tyrving", icon: "malum:tyrving"}
+      ]
+      rewards: [
+        {id: "7A9A000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 16}
+        {id: "7A9A000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000002212", auto: "disabled", type: "item", item: "malum:twisted_rock", count: 8}
+      ]
+    }
+    {
+      id: "7A9A000000002300"
+      title: "Something Answers Below"
+      icon: "malum:encyclopedia_esoterica"
+      x: 37.0d
+      y: -4.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Find a naturally generated Weeping Well. Throw an Encyclopedia Arcana into the dark pool and wait for the ejection near the structure.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Recover the Encyclopedia Esoterica and read its Void chapter. Other accepted offerings can also demonstrate your first exchange.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Offerings with no matching recipe are returned. A successful exchange unlocks Void Temper.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000000A00"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A9A000000002301", type: "auram:malum_milestone", milestone: "well", icon: "malum:encyclopedia_esoterica"}
+      ]
+      rewards: [
+        {id: "7A9A000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 18}
+        {id: "7A9A000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000002312", auto: "disabled", type: "item", item: "malum:processed_soulstone", count: 5}
+      ]
+    }
+    {
+      id: "7A9A000000002400"
+      title: "The Other Encyclopedia"
+      icon: "malum:encyclopedia_esoterica"
+      x: 41.0d
+      y: -8.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Exchange an Encyclopedia Arcana at the Well if you started with another offering.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Open the Encyclopedia Esoterica and use its Void view to find the new studies.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Keep a copy or mark your best Well location. You will revisit it with different inputs.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002300"]
+      tasks: [
+        {id: "7A9A000000002401", type: "item", item: "malum:encyclopedia_esoterica"}
+      ]
+      rewards: [
+        {id: "7A9A000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 10}
+        {id: "7A9A000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+      ]
+    }
+    {
+      id: "7A9A000000002500"
+      title: "Three New Reagents"
+      icon: "malum:null_slate"
+      x: 41.0d
+      y: -3.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Offer Processed Soulstone, Cthonic Gold and Hex Ash separately. Collect Null Slate, Malignant Lead and Void Salts.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Use small test stacks until you know each output and can retrieve it safely.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"The ejection point is separate from the pool. Check JEI’s Favor of the Void category for exact offerings.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002300"]
+      tasks: [
+        {id: "7A9A000000002501", type: "item", item: "malum:null_slate"}
+        {id: "7A9A000000002502", type: "item", item: "malum:malignant_lead"}
+        {id: "7A9A000000002503", type: "item", item: "malum:void_salts"}
+      ]
+      rewards: [
+        {id: "7A9A000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 14}
+        {id: "7A9A000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000002512", auto: "disabled", type: "item", item: "malum:hex_ash", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000002600"
+      title: "What Brilliance Remembered"
+      icon: "malum:mnemonic_fragment"
+      x: 42.0d
+      y: -5.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Take Brilliance and Blaze Powder to the Well. Collect Mnemonic Fragments and Auric Embers from the return point.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• A Cluster of Brilliance can be more efficient for its trade when you have one to spare.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Void staves use these products to model different forms of arcana.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002300"]
+      tasks: [
+        {id: "7A9A000000002601", type: "item", item: "malum:mnemonic_fragment"}
+        {id: "7A9A000000002602", type: "item", item: "malum:auric_embers"}
+      ]
+      rewards: [
+        {id: "7A9A000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 13}
+        {id: "7A9A000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000002612", auto: "disabled", type: "item", item: "malum:chunk_of_brilliance", count: 3}
+      ]
+    }
+    {
+      id: "7A9A000000002700"
+      title: "A Shape that Should Not Fit"
+      icon: "malum:anomalous_design"
+      x: 41.0d
+      y: 1.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Offer an Iron Block to the Well for an Anomalous Design.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Hand-feed it to the Spirit Altar with four of each of the eight ordinary spirits to assemble the Complete Design.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Exchange the Complete Design at the Well for Fused Consciousness.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Keep a written list of which ordinary spirits still need restocking. Read the resulting item’s guide entry before using it.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002300"]
+      tasks: [
+        {id: "7A9A000000002701", type: "item", item: "malum:anomalous_design"}
+        {id: "7A9A000000002702", type: "item", item: "malum:complete_design"}
+        {id: "7A9A000000002703", type: "item", item: "malum:fused_consciousness"}
+      ]
+      rewards: [
+        {id: "7A9A000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 13}
+        {id: "7A9A000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000002712", auto: "disabled", type: "item", item: "minecraft:iron_ingot", count: 6}
+      ]
+    }
+    {
+      id: "7A9A000000002800"
+      title: "A Device on the Other Side"
+      icon: "malum:the_vessel"
+      x: 44.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Craft The Device from Tainted and Twisted Rock.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Offer The Device to the Well and retrieve The Vessel. Read the Codex and JEI before experimenting with its contents.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"This branch investigates the odd tools of Void artifice. It is parallel to Pewter smithing.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002300", "7A9A000000000D00"]
+      tasks: [
+        {id: "7A9A000000002801", type: "item", item: "malum:the_vessel"}
+      ]
+      rewards: [
+        {id: "7A9A000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 16}
+        {id: "7A9A000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000002812", auto: "disabled", type: "item", item: "malum:null_slate", count: 3}
+      ]
+    }
+    {
+      id: "7A9A000000002900"
+      title: "A Crystal of Absence"
+      icon: "malum:umbral_spirit"
+      x: 49.0d
+      y: 3.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Enter the Weeping Well’s dark pool with enough health and a clear place to land. Wait for it to eject you.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Collect the first-rejection Umbral Spirit and read its Esoterica entry. Keep it separate from the ordinary arcana.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"This is a distinct spirit, despite its unusual appearance and lore. The Journal remembers the first rejection even after the spirit is spent.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002300"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A9A000000002901", type: "auram:malum_milestone", milestone: "umbral", icon: "malum:umbral_spirit"}
+      ]
+      rewards: [
+        {id: "7A9A000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 16}
+        {id: "7A9A000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+      ]
+    }
+    {
+      id: "7A9A000000002A00"
+      title: "A Tablet that Unwrites"
+      icon: "malum:void_tablet"
+      x: 45.0d
+      y: -1.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse a Tainted Rock Tablet with Null Slate, Void Salts and Eldritch Spirits.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Use the result in the Runic Workbench instead of the starter tablet for the Voidish rune recipes.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"The etched result can do something quite different from a superficially similar basic rune.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002500", "7A9A000000001200"]
+      tasks: [
+        {id: "7A9A000000002A01", type: "item", item: "malum:void_tablet"}
+      ]
+      rewards: [
+        {id: "7A9A000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 13}
+        {id: "7A9A000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000002A12", auto: "disabled", type: "item", item: "malum:tainted_rock_tablet", count: 2}
+      ]
+    }
+    {
+      id: "7A9A000000002B00"
+      title: "Bend the Alphabet"
+      icon: "malum:rune_of_spell_mastery"
+      x: 49.0d
+      y: -1.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Make a Rune of Spell Mastery with its Void Tablet recipe. Inspect the effect before fitting it to a piece of equipment.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Try the same workbench with a Void rune for mobility or protection when its matched spirit is plentiful.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Voidish runecraft is a branch of endgame equipment. It can complement a staff or an armour build.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002A00"]
+      tasks: [
+        {id: "7A9A000000002B01", type: "item", item: "malum:rune_of_spell_mastery"}
+      ]
+      rewards: [
+        {id: "7A9A000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 15}
+        {id: "7A9A000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000002B12", auto: "disabled", type: "item", item: "malum:void_salts", count: 3}
+      ]
+    }
+    {
+      id: "7A9A000000002C00"
+      title: "Alloy of the Impossible"
+      icon: "malum:malignant_pewter_ingot"
+      x: 46.0d
+      y: -6.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Hand-feed Iron into the Spirit Altar, then add Malignant Lead, Null Slate, Netherite Scrap and the recipe’s spirits.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Wait for Malignant Pewter and save enough for a full equipment project.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"The alloy is the common material for the Stronghold armour and the two late melee weapons.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002500"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A9A000000002C01", type: "auram:malum_milestone", milestone: "made/malignant_pewter_ingot", icon: "malum:malignant_pewter_ingot"}
+      ]
+      rewards: [
+        {id: "7A9A000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 18}
+        {id: "7A9A000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000002C12", auto: "disabled", type: "item", item: "malum:null_slate", count: 5}
+      ]
+    }
+    {
+      id: "7A9A000000002D00"
+      title: "Wear the Stronghold"
+      icon: "malum:malignant_stronghold_chestplate"
+      x: 50.0d
+      y: -10.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse your Soulstained chestplate into Malignant Stronghold armour. Verify its item before adding Curios or runes.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Equip the result and compare your Ward with the previous set.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Void Temper applies when you wear this chestplate. The outfit still has its own native effects.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002C00", "7A9A000000000F00"]
+      tasks: [
+        {id: "7A9A000000002D01", type: "item", item: "malum:malignant_stronghold_chestplate"}
+      ]
+      rewards: [
+        {id: "7A9A000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 17}
+        {id: "7A9A000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000002D12", auto: "disabled", type: "item", item: "malum:malignant_pewter_plating", count: 3}
+      ]
+    }
+    {
+      id: "7A9A000000002E00"
+      title: "The Weight of Worlds"
+      icon: "malum:weight_of_worlds"
+      x: 51.0d
+      y: -6.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Hand-feed a Soulstained Steel Axe into the Altar and supply two Malignant Pewter Ingots.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Add 32 Earthen, 32 Wicked and 16 Eldritch Spirits. Collect the finished axe and inspect its kill-triggered swing effect.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"This is the heavy weapon endpoint. Try the alternate Edge of Deliverance if you prefer a scythe.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002C00"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A9A000000002E01", type: "auram:malum_milestone", milestone: "made/weight_of_worlds", icon: "malum:weight_of_worlds"}
+      ]
+      rewards: [
+        {id: "7A9A000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 18}
+        {id: "7A9A000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000002E12", auto: "disabled", type: "item", item: "malum:mnemonic_fragment", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000002F00"
+      title: "The Edge of Deliverance"
+      icon: "malum:edge_of_deliverance"
+      x: 51.0d
+      y: -3.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Feed the Soulstained Steel Scythe into the Altar by hand. Place two Malignant Pewter Ingots within reach.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Add 32 Earthen, 32 Wicked and 16 Eldritch Spirits. Recover the Edge and try its changing attack strength in combat.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"A personal, successful infusion proves the final milestone. Manually claim your Power and the Epic workshop roll.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002C00", "7A9A000000000E00"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7A9A000000002F01", type: "auram:malum_milestone", milestone: "made/edge_of_deliverance", icon: "malum:edge_of_deliverance"}
+      ]
+      rewards: [
+        {id: "7A9A000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 20}
+        {id: "7A9A000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 4}
+        {id: "7A9A000000002F12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7A9A000000002F13", auto: "disabled", type: "item", item: "malum:malignant_pewter_ingot", count: 3}
+        {id: "7A9A000000002F14", auto: "disabled", type: "random", table_id: 8834373619040710659L}
+      ]
+    }
+    {
+      id: "7A9A000000003000"
+      title: "Memory as a Focus"
+      icon: "malum:mnemonic_hex_staff"
+      x: 47.0d
+      y: -10.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse a Mnemonic Hex Staff and try the charged ranged cast with enough space around you.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Inspect the Ring of the Endless Well for stored charges and compare it with standard staff recovery.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Auric Flame and the Erosion Scepter are parallel specialisations of the Hex Staff.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002600"]
+      tasks: [
+        {id: "7A9A000000003001", type: "item", item: "malum:mnemonic_hex_staff"}
+      ]
+      rewards: [
+        {id: "7A9A000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 15}
+        {id: "7A9A000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 3}
+        {id: "7A9A000000003012", auto: "disabled", type: "item", item: "malum:mnemonic_fragment", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000003100"
+      title: "A Different Kind of Blaze"
+      icon: "malum:staff_of_the_auric_flame"
+      x: 52.0d
+      y: -13.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Use the Hex Staff and Auric Embers in the installed Auric Flame infusion. Take it to a clear range and try its attack.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"The Void equipment branch covers several arcana. Keep a spare Hex Staff around if you want the Erosion variant too.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000003000"]
+      tasks: [
+        {id: "7A9A000000003101", type: "item", item: "malum:staff_of_the_auric_flame"}
+      ]
+      rewards: [
+        {id: "7A9A000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 15}
+        {id: "7A9A000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000003112", auto: "disabled", type: "item", item: "malum:auric_embers", count: 3}
+      ]
+    }
+    {
+      id: "7A9A000000003200"
+      title: "Aiming at the Arcana"
+      icon: "malum:erosion_scepter"
+      x: 56.0d
+      y: -10.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse an Erosion Scepter using the Hex Staff and its listed late ingredients. Try its effect on suitable targets.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Experiment with the Catalyst Lobber as a separate throwable tool when you have spare parts.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Compare the native effect descriptions. The two projects have separate applications even though both launch ranged effects.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000003000", "7A9A000000002C00"]
+      tasks: [
+        {id: "7A9A000000003201", type: "item", item: "malum:erosion_scepter"}
+      ]
+      rewards: [
+        {id: "7A9A000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 15}
+        {id: "7A9A000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000003212", auto: "disabled", type: "item", item: "malum:mnemonic_fragment", count: 4}
+      ]
+    }
+    {
+      id: "7A9A000000003300"
+      title: "The Void Looks Back"
+      icon: "malum:necklace_of_the_watcher"
+      x: 55.0d
+      y: -1.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse a Necklace of the Watcher and equip it in Curios. Read how its detection works before testing it in combat.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Try related Void rings such as Echoing Arcana when you want to specialize in ranged magic.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"Test one accessory at a time so you can tell which item produced the effect.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000002B00"]
+      tasks: [
+        {id: "7A9A000000003301", type: "item", item: "malum:necklace_of_the_watcher"}
+      ]
+      rewards: [
+        {id: "7A9A000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 15}
+        {id: "7A9A000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+      ]
+    }
+    {
+      id: "7A9A000000003400"
+      title: "Cloth for a Soulhunter"
+      icon: "malum:soul_hunter_robe"
+      x: 27.0d
+      y: -9.0d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"#cbbbda\",\"bold\":true}"
+        "{\"text\":\"• Infuse a Soulhunter Robe and compare its properties with the heavier Soulstained armour.\",\"color\":\"#eee8f1\"}"
+        "{\"text\":\"• Check the rest of the Soulhunter set and choose equipment that fits your style of reaping.\",\"color\":\"#eee8f1\"}"
+        ""
+        "{\"text\":\"Arcana notes\",\"color\":\"#cfafd3\",\"bold\":true}"
+        "{\"text\":\"The Soulhunter project is an alternative build. The Void’s hybrid gear uses Soulstained equipment as a base.\",\"color\":\"#d7cedd\"}"
+      ]
+      dependencies: ["7A9A000000001000"]
+      tasks: [
+        {id: "7A9A000000003401", type: "item", item: "malum:soul_hunter_robe"}
+      ]
+      rewards: [
+        {id: "7A9A000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:malyk", amount: 12}
+        {id: "7A9A000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:malyk", amount: 2}
+        {id: "7A9A000000003412", auto: "disabled", type: "item", item: "malum:spirit_fabric", count: 3}
+      ]
+    }
+  ]
+}
