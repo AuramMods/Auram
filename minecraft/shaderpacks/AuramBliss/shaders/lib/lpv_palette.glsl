@@ -75,16 +75,15 @@ uvec2 blissLpvMaterial(int blockId) {
         case BLOCK_GRASS_SHORT:
         case BLOCK_GRASS_TALL_UPPER:
         case BLOCK_GRASS_TALL_LOWER:
-            mixWeight = 0.85;
-            break;
-
         case BLOCK_GROUND_WAVING:
         case BLOCK_GROUND_WAVING_VERTICAL:
-        case BLOCK_AIR_WAVING:
-            mixWeight = 0.9;
+        case BLOCK_SAPLING:
+        case BLOCK_VINE:
+        case BLOCK_VINE_OTHER:
+            mixWeight = 1.0;
             break;
 
-        case BLOCK_SAPLING:
+        case BLOCK_AIR_WAVING:
             mixWeight = 0.9;
             break;
     }

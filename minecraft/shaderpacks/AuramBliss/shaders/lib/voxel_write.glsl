@@ -27,13 +27,16 @@ void PopulateShadowVoxel(const in vec3 playerPos) {
 		renderStage == MC_RENDER_STAGE_TERRAIN_SOLID || renderStage == MC_RENDER_STAGE_TERRAIN_TRANSLUCENT ||
 		renderStage == MC_RENDER_STAGE_TERRAIN_CUTOUT || renderStage == MC_RENDER_STAGE_TERRAIN_CUTOUT_MIPPED
 	) {
-		voxelId = uint(mc_Entity.x + 0.5);
+		voxelId = uint(max(mc_Entity.x, 0.0) + 0.5);
 
 		#ifdef IRIS_FEATURE_BLOCK_EMISSION_ATTRIBUTE
 			if (voxelId == 0u && at_midBlock.w > 0) voxelId = uint(BLOCK_LIGHT_1 + at_midBlock.w - 1);
 		#endif
 
-		if (voxelId == 0u) voxelId = 1u;
+		// Unmapped cutout and translucent terrain should not fill an opaque lighting voxel.
+		if (voxelId == 0u) {
+			voxelId = renderStage == MC_RENDER_STAGE_TERRAIN_SOLID ? BLOCK_LPV_SOLID : BLOCK_LPV_IGNORE;
+		}
 
 		originPos += at_midBlock.xyz/64.0;
 	}

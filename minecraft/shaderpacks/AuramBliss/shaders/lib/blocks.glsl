@@ -1,3 +1,4 @@
+#define BLOCK_LPV_SOLID 1
 #define BLOCK_WATER 8
 #define BLOCK_BAMBOO 11
 #define BLOCK_GRASS_SHORT 12
