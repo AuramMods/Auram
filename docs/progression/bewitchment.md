@@ -24,3 +24,52 @@
 | Transformation and final encounters | Vampirism and Lycanthropy can arise from curses. Summon Herne by performing the Mortal Coil incense workflow with a wolf in a native forest or taiga tag at night. Summon Lilith with a chicken in a native mountain or icy tag. A pledge grants control related to the corresponding form. Herne drops the Horned Spear, and Lilith drops Harbinger. Offer Aconite to Herne or Garlic to Lilith for the native cure. | `Bewitchment` kill callback, Mortal Coil recipe, biome and entity tags, transformation/pledge components and boss loot. The boss loot can exist without a prior pledge or voluntary transformation. |
 
 The twelve native hidden unlock advancements are inventory-based and support book visibility or returning-player discovery. They provide no personal proof of a paid ritual, a bottled brew, a successful spell, or a bond by themselves.
+
+## Wicked design
+
+Use the Witchcraft chapter group with the Book of Shadows as the chapter and task badge. The center is a private invitation from the player’s first meaningful contact. Seven readable routes spread out from there with short, gated cross-links for ingredients and expertise.
+
+| Route | Journal sequence |
+| --- | --- |
+| The Hedge | Mandrake and Book of Shadows, four herbs, silver and salt, Athame, bark and Wood Ash, all four wood families, resin, commissioned living altar and furnishings. |
+| The Cauldron | Heat, water and first elemental oil, six oils, first true brew and compound brew, Alchemist/Hedgewitch/Besmirched gear, a named cauldron and a witnessed teleport. |
+| The Circles | Normal and Golden Chalk, a paid simple rite, Propagate or Barrier, coloured rings, linked targets, Imbue, Cleansing and an optional Wither rite. |
+| Signs and Incense | Fill a Taglock, cast a fortune, scry or use a Waystone, sigils and Dragon’s Blood surfaces, lockable or collecting wood, cast a supported curse, wake to incense and ward against curses. |
+| Familiars and Flight | Befriend native animals, bind a valid familiar, learn each creature’s trade-off, make a broom, sustained flight, variants and the flight harness. |
+| Infernal Trade | Hellhound hunt, Demon Horn, Besmirched equipment, summon or encounter a lesser demon, real contract trade and pact, summon/defeat or pledge to each greater demon, and use their relics. |
+| Moonbound | Mortal Coil, Herne and Lilith’s independent biome routes, their cures and optional transformations, Coffin, voluntary form control and the trophy relics. A caster and a hunter path will each have an independent endgame. |
+
+### Discovery and rewards
+
+Learn Wicked when holding the actual Book of Shadows in either hand, including the corresponding transformed Akashic Tome, or after obtaining and holding an Athame or Witch Cauldron through play. Successful native work can enroll the player immediately even with the Journal closed. Progressed saves qualify from retained equipment, charged relics, live native pledges, transformations or a confirmed familiar upon login. Raw ore, salt, naturally dropped herbs and ambient enemies remain incidental. Record discrete personal proofs when products, native effects or valid committed casts occur. Early possession milestones may match ownership through trades, while tasks that ask the player to do the work require a work receipt. Per-recipe and per-encounter receipts exclude fake players and simulations. Use FTB completion visibility and personal reward eligibility, and keep every XP, Knowledge, loot or Power payment manual.
+
+Common random rewards go to the early hedge route and contain plants, bark, salts and workshop consumables. Rare goes after working oils and ward or rite competence and contains prepared oils, basic chalk and secondary supplies. Epic goes on a proven late encounter or mastery and contains useful crafted gear plus late consumables. Legendary boss relics and each route’s required drops remain earned natively. Each independent final capstone pays one permanent Power.
+
+### Gameplay pay and attribution
+
+| Work | Real payment condition and attribution | XP |
+| --- | --- | --- |
+| Athame and hedge | Native bark extraction/stripping, collected resin, crafted signature gear and confirmed altar or ward setup. Award the player who performed it. | First 6–16, repeating leatherwork/hedge actions 1–2 up to 24 per activity in five minutes. |
+| Oils and brewing | Successful native item delivery after a matching cauldron recipe and full native cost, distinct oil receipts, original brewer for each bottled result. | First 12–18, repeating 1–2 up to 30 per activity. |
+| Glyphs | Distinct accepted, paid casts retain caster UUID until the native ritual begins, including starting after a server restart. Binding separately checks the actual persistent familiar bond. | First 16 per rite group, finisher/summons 22–28, repeating 2 up to 36. |
+| Divination and wards | Fortune committed to player component, successful filled Taglock/scry result, consumed or applied native Sigil, successful paid curse and actual incense effect on its recipient. | First 10–19, repeating 1–2 up to 30. |
+| Brooms | Mounted passenger and actual travel sustained across server sample intervals, with a short grace for stopped or teleported riders. | First 18, repeating 2 up to 28. |
+| Infernal and moonbound | Actual trade, signed contract, changed pledge or native transformation, attributed kills and native relic projectiles. | First 14–32, repeating attacks or trades 1–2 up to 32. |
+
+### Ranked adaptations
+
+All seven cost 1/2/3 Adapt Knowledge and enforce their real practice prerequisite on the server. Activation also requires the player’s personal Wicked line and proof. Disabling removes future benefits. Add dedicated sprites for each rank line.
+
+| Adaptation | Proof | Rank I / II / III |
+| --- | --- | --- |
+| Bark Reader | Strip a valid log with the Athame | +8 / +16 / +24 percentage points to native bark recovery chance. Uses the accepted recipe’s existing durability charge. |
+| Bottle Keeper | Bottle a true Witch Cauldron brew | +8 / +16 / +24% duration to beneficial timed effects in newly bottled brews. Instant, harmful and indefinite effects keep native behavior. |
+| Circle Economy | Complete a paid glyph rite | −8 / −16 / −24% on genuine paid circle casts, applied after the native Cat discount. Gives no free positive-cost cast. |
+| Sigil Engraving | Place or apply an actual native ward | +10 / +20 / +30% charges on newly applied Sigils with finite use counts. Preserves the snake familiar multiplier and actual item consumption. |
+| Quick Omen | Receive a native fortune | −10 / −20 / −30% on the sampled waiting time for future fortunes. Outcome, ME cost and protections are native. |
+| Long Incense | Wake and receive a native incense effect | +8 / +16 / +24% duration on the native effect, applied after the Extending Sigil multiplier. Sleep, recipe and its proximity requirement stay native. |
+| Lasting Pact | Sign an actual valid demon contract | +10 / +20 / +30% to fresh contract duration, including the entire native bargain and its consequences. No free contract or refresh. |
+
+### Verification
+
+Exercise the exact release artifact using the pack’s Connector/Forgified Fabric environment. Render the Journal and Book of Shadows in a muted isolated background client. On a native dedicated server trigger the real craft, bottle, chalk, Taglock, sigil, fortune, incense, contract, and familiar paths, take at least one meaningful late route through the installed boss mechanics, and record cross-party claims, failures and reload continuity. Verify all ranked effects with native inputs and the release artifact.
