@@ -96,3 +96,15 @@ Every roll pays one manually claimed stack. Both capstones have a separate perso
 | A Workshop Beyond the Door (`7AFF000000001B00`) | The Mega Workshop, Open the Fifth Layer | `pocket/mega`, `pocket/layer_5` | 44 / 8 / 1 | Diamond Crossbeams ×1, Epic roll | TentPlacer.placeOrUpgradeTent |
 
 The Journal awards 573 Nomadic XP, 104 Knowledge, and 2 Power across the chapter.
+
+## Verification
+
+AuramCore 1.0.181 passed all 139 clean-build tests. The reobfuscated production JAR booted on dedicated Forge 47.4.10 with the stock Nomadic Tents 20.1.1 and with it absent. The native fixture tested interrupted and paid pitch, incomplete and unauthorized doorway use, normal and Golden Mallets, and successful dimension crossings. It verified that the same tent ID moved to a different campsite and later grew from Tiny to Mega with all five floor purchases while retaining the same pocket and chest contents. The saved Mega door, pocket, inventory, capstone claims and active rank III survived server restart. The stock config gates continued to apply.
+
+All five adaptations passed their three rank checks, including native frame progress, saving 3 / 6 / 9 of 25 wear calls, exact 2 / 4 / 6-second travel effects and their cooldown, case-matched beam refunds, and 1 / 2 / 3 dirt returns. Disabling each restored stock behavior. Isolated native Forge exercised the five starter style recipes, the entire size and depth route, and a paid dye change. It completed all 27 quests, claimed 24 manual loot rolls across all three tiers and verified two once-only personal Power payouts for both team members. The fixture provided supplies for gear checks and ran real native actions for the workshop milestones.
+
+The muted client showed the chapter initially hidden, its actual reveal from a paid Mallet craft, and the completed map in read-only mode. The workshop and capstone views show connected lines, the real task and skill icons and formatted step text. It also rendered the native exterior and entered the furnished pocket. The 18 new Tips loaded alongside 81 existing Tips. The known Forge NightConfig unload exception appeared on isolated client shutdown after screenshots and world saves.
+
+- Journal, exterior, and pocket views are under `/private/tmp/auram-nomadic-qa/client181-layout/screenshots`.
+- Dedicated evidence is under `/private/tmp/auram-nomadic-qa/dedicated-native-release181.log` and `/private/tmp/auram-nomadic-qa/dedicated-reload-release181.log`.
+- The production JAR SHA-256 is `2cd726f455c2fadd36e257c7dbe280697aaa8f1c9e8f397665c3a7025f587db1`. [AuramCore 1.0.181](https://github.com/AuramMods/AuramCore/releases/tag/1.0.181).
