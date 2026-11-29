@@ -38,7 +38,11 @@ blocks, and 1.20.1's raw ore recipes have separate inputs and outputs.
 Auram's tracked CraftTweaker recipes use Mekanism materials in cross-mod
 parts, including storage cells and quarry tiers. The original basic Infuser,
 Enrichment Chamber, ore and pellet examples still use their installed native
-recipes. Mekanist can use a configured early service item or stock workshop
+recipes. Auram's `RockLootModifier` replaces mapped ore drops with rock
+stacks, including a Digital Miner extraction. Four matching Iron Rocks
+craft one Raw Iron and four matching Osmium Rocks craft one Raw Osmium in
+the shipped cache. A Rock Catalyst can perform the same conversion. See
+`auram:gen_iron_rock` and `config/auram/rock_recipes.json`. Mekanist can use a configured early service item or stock workshop
 hardware rather than use the Raw Osmium advancement as a proxy.
 
 The common native `RecipeCacheLookupMonitor` constructs recipe caches
@@ -186,3 +190,16 @@ Circuits. The 18 shop notes live under
 
 - Commissioning and standard work award 883 Mekanist XP, 85 Knowledge and 1 permanent Power.
 - Electives award 384 Mekanist XP, 33 Knowledge and 0 permanent Power.
+
+## Rendered Journal
+
+The muted background Forge client opened the chapter through the in-game
+Journal. The images show the first work order, the workbench route, and a
+fully revealed review of the branch layout. The layout review found no
+crossing prerequisite lines. In normal play only the next eligible work
+orders appear.
+
+- [First work order](mekanism/welcome.jpg)
+- [Fully revealed layout review](mekanism/overview.jpg)
+- [Steel and ore processing route](mekanism/ore-line.jpg)
+- [Enrichment work order and Mekanist reward icons](mekanism/detail.jpg)
