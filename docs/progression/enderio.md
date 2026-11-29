@@ -78,6 +78,63 @@ Conduit Probe and its color is signal green (`#69B867`). The Journal uses
 bench checklists, connector colors, and machine readouts as its vocabulary.
 
 
+## Discovery and personal credit
+
+A player can hold or open the exact `enderio:guide` in either hand,
+including a transformed Akashic Tome with that entry. Crafting or acquiring
+a Void Chassis, Basic Capacitor, starter machine, known Ender IO Conduit, or
+Conduit Probe is another route. Placing or interacting with a starter machine
+can also open the Journal. Reconnect checks starter hardware and the native
+bank advancements. The persisted discovery and Adapt assignment receipt
+respect deliberate skill withdrawal. The Journal shares completion progress
+with FTB team members. Each player needs their own assigned Enderneering line
+for personal XP and Knowledge claims.
+
+Native Ender IO machine ownership supplies the recipient for a completed
+job, fuel ignition, or accepted conduit delivery. A hired or automated
+workcell can process stock while the owner is offline. Those jobs accrue
+no personal XP. Older unowned machines can be placed anew to adopt the
+current native owner. A full output, a simulated transfer, a denied travel
+target or an ineligible Soul Vial target earns no credit.
+
+## Gameplay XP
+
+| Activity | Personal evidence | Raw XP policy |
+| --- | --- | --- |
+| Workshop discovery | First guide or starter hardware route after Adapt profile enrollment | 18 once |
+| Fabrication | The player's finished multi-input Ender IO craft | 6 per distinct item, then 3 up to 48 XP in five minutes |
+| Layout and storage | Player places a mod block or earns a native bank advancement | 5 per placed block type, 12 per native bank advancement |
+| Fuel and routing | Owned Stirling consumes fuel or owned endpoint participates in actual Ender IO conduit FE delivery | 16 first burn, 4 per burn up to 40 XP per five minutes, 22 first accepted route |
+| Processing | Native task placed its outputs and consumed its inputs | First job bonus of 14–26 XP depending on machine, first named native recipe worth 5 XP, subsequent jobs 8–20 XP up to 120 per machine type per five minutes |
+| Soul Vials | Player's accepted native capture | 18 first capture, 7 per species |
+| Travel and flight | Accepted Ender IO teleport, native glider deployment or paid levity tick | 18 first teleport then 3 up to 36 XP per five minutes, 18 first glide, 26 first powered lift |
+
+## Ranked adaptations
+
+Purchase costs use the Adapt initial cost of 1, base cost of 2, and
+normal rank scaling. Each adaptation has three ranks and an
+Ender IO item fallback plus an original 16×16 workshop icon. Machine
+bonuses apply to the player's own machines while the player is online.
+The job cost is calculated when Ender IO prepares the batch. Its recipe,
+outputs, ingredient rules, access, redstone and capacitor checks remain
+native. Already-started jobs use the cost saved by the native task.
+
+| Suffix under `auram:enderneering/` | Unlock evidence | Rank I / II / III |
+| --- | --- | --- |
+| `furnace_draft` | Burn fuel in an owned Stirling Generator | 8% / 16% / 24% longer burn, with native fuel efficiency rounding |
+| `crucible_control` | Complete an owned Alloy Smelter job | 5% / 10% / 15% less FE per job |
+| `balanced_rotor` | Complete an owned SAG Mill job | 5% / 10% / 15% less FE per job |
+| `culture_clock` | Complete an owned VAT batch | 8% / 16% / 24% shorter batch time |
+| `soul_impedance` | Complete an owned Soul Binder job | 6% / 12% / 18% less FE per job |
+| `storm_timing` | Change the weather with an owned Weather Obelisk | 10% / 20% / 30% shorter charge time |
+
+## Tips
+
+The installed Ender IO release has 42 Tips resources. Auram adds 12
+[workshop field notes](../../minecraft/kubejs/assets/auram/tips/enderio)
+on Journal entry, owned machine proofs, live FE, binding, and the levity
+fuel chain.
+
 ## Tiered workshop stock
 
 The 70 quests grant 923 Enderneering XP, 207 Enderneering Knowledge, and
