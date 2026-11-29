@@ -220,3 +220,18 @@ A plain `item:` key is an FTB possession task.
 | Refine Hellforged Metal (`7A7A000000003900`) | Delve for Demonite | `item:ingot_hellforged` | 22 / 2 / 0 | Hellforged Ingot ×1 | `dungeons/demonite` |
 | Finish the Hellforged Workshop (`7A7A000000003A00`) | Refine Hellforged Metal | `item:hellforged_resonator`, `item:advancedcuttingfluid` | 27 / 2 / 0 | Advanced Cutting Fluid ×1 | `utility/ore_processing` |
 | Precision Charges (`7A7A000000003B00`) | Finish the Hellforged Workshop | `item:aug_shaped_charge` | 16 / 1 / 0 | — | `demon_will/demonic_items/explosive_charges` |
+
+## In-game layout
+
+The normal Journal initially hides the chapter. Adding a Blood Orb to a
+fresh test character's inventory revealed the welcome while the Archmage
+capstone stayed hidden. The overview shows all regions on a fixture with
+progress staged to inspect them. Long dependencies that duplicated the native
+recipe ladder were removed during layout review. The final alchemy lesson
+shows the formatted steps, a Blood Magic task icon, and the Demonic XP and
+Knowledge icon.
+
+- [Fresh welcome](bloodmagic/welcome.jpg)
+- [Whole chapter](bloodmagic/overview.jpg)
+- [Alchemy and ritual workshop](bloodmagic/alchemy-wing.jpg)
+- [Alchemy lesson at playing zoom](bloodmagic/alchemy-detail.jpg)
