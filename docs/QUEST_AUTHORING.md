@@ -18,6 +18,7 @@ gameplay. Start each chapter's research in [the progression template](progressio
 | [Botania](progression/botania.md) | Botania | Elven (`auram:elven`) |
 | [Blood Magic](progression/bloodmagic.md) | Blood Magic | Demonic (`auram:demonic`) |
 | [Embers Rekindled](progression/embers.md) | Embers Rekindled | Pyrosmith (`auram:pyrosmith`) |
+| [Malum](progression/malum.md) | Malum | Malyk (`auram:malyk`) |
 | Ars Magica Legacy | Ars Magica | Decide with the chapter |
 
 Reserve these IDs for the content mods. Extend AuramCore's existing `auram`
@@ -45,9 +46,16 @@ Record the chosen gate and any returning-player evidence in the mod's
 progression record. Use the following discovery design.
 
 1. Pick a natural first action in the actual pack version. Opening a mod's
-   specific guidebook, completing its first research, interacting with its first
-   workstation, or using a deliberate starter item are candidates. A shared
-   ingredient such as paper or a flower is rarely a strong enough signal.
+   specific guidebook, completing its first research, successfully feeding its
+   first workstation, completing a verified recipe, or collecting a deliberate
+   progression item are candidates. Test a transformed Akashic Tome if the
+   installed tome delegates its book interaction. Use exact items or actions
+   so raw ore, random flowers, and common materials stay outside the gate.
+   Give players who skip the book an independent entry route when the mod offers
+   one. Match a named book’s requested holding or reading behavior to the way
+   it is obtained. For example, Malum’s first undead can drop an unread
+   Encyclopedia Arcana, so Malum's gate recognizes using that book, crafting
+   it, or taking a separate step such as collecting a spirit.
 2. Make the chapter's entry quest complete from that action without requiring
    the Journal to be open. Use an existing advancement, a specific item task, or
    another built-in task when it can distinguish the action accurately. A
@@ -70,6 +78,36 @@ or documented mod API. Use a targeted mixin when the mod has no equivalent hook.
 Prefer one durable record of a milestone over continuous block, inventory, or
 entity scans. An authoring handoff should name the event or state, identify
 which player gets credit, and describe how returning players are handled.
+
+## In-game tips
+
+Check the installed JAR for `assets/<modid>/tips/`. When the mod has no Tips
+resources, add 10–30 original tips about normal use in Auram. Native tips can
+stay in the same pool. Supplement them wherever this pack changes a mechanic
+or the native tips leave an important stage uncovered.
+
+Create one JSON resource per tip in
+`minecraft/kubejs/assets/auram/tips/<modid>/<descriptive_id>.json`. KubeJS
+exposes this as a client resource and Tips registers it as
+`auram:<modid>/<descriptive_id>`. This gives each tip a stable ID and leaves
+ownership of the native namespace with the mod. The game's loading screens
+can display the resources with the installed Tips mod.
+
+```json
+{
+  "title": {"text": "Malum Tip", "color": "#B6A7C4"},
+  "tip": {"text": "A cracked impetus has its own repair recipe. Check JEI before making a new one. Your past self already paid for the expensive part."}
+}
+```
+
+Cover concrete first steps, common mistakes, useful midgame mechanics, and
+late projects. Use short standalone lines, exact item names, and occasional
+humor. Use Tips' documented screen, biome, dimension or advancement filters
+when a real game condition determines whether advice is relevant. Keep
+spoilery lore out of tips available to every player. For localized tips, use
+translatable components with pack-owned language keys. Check the client’s
+loaded tip IDs and make sure stock tips still load. Record the resources and
+any conditions in the progression guide.
 
 ## Soft prerequisites between chapters
 
