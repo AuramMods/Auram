@@ -427,7 +427,7 @@ void main() {
 							vec3 origin = cameraPosition + gbufferModelViewInverse[3].xyz;
 							vec3 ray = mat3(gbufferModelViewInverse) * volumeRay.xyz;
 							auramComposeRainCurtains(origin, ray, volumeRay.w, LAYER0_minHEIGHT, noise_2,
-								indirectLightColor, VolumetricClouds, cloudDistance);
+								indirectLightColor, directLightColor, VolumetricClouds, cloudDistance);
 						}
 					#endif
 				#endif

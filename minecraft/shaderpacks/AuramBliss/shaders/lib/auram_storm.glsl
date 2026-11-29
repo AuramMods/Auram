@@ -63,13 +63,14 @@ void auramAddRainCurtainCorner(vec2 chunk, float weight, inout vec4 optics, inou
     vec2 cell = chunk - auramWeatherGrid.xy;
     AuramWeatherSample weather = auramReadWeather(cell, side, auramWeatherAtlasSize(side), true);
     float precipitation = weather.field.w;
-    float haze = smoothstep(0.22, 0.74, precipitation);
-    float downpour = smoothstep(0.68, 1.0, precipitation);
-    vec2 density = vec2(0.00020 * haze * haze, 0.036 * downpour * downpour * downpour) * weight;
     float snowFraction = clamp(weather.detail.y / max(precipitation, 1e-5), 0.0, 1.0);
+    float haze = smoothstep(0.22, 0.74, precipitation);
+    float downpour = smoothstep(mix(0.68, 0.58, snowFraction), mix(1.0, 0.98, snowFraction), precipitation);
+    vec2 density = vec2(mix(0.00020, 0.00058, snowFraction) * haze * haze,
+                        mix(0.036, 0.048, snowFraction) * downpour * downpour * downpour) * weight;
     optics += vec4(density, density * snowFraction);
     wind += weather.field.xy * density.y;
-    coverage += weight * smoothstep(0.65, 0.80, precipitation);
+    coverage += weight * smoothstep(mix(0.65, 0.58, snowFraction), mix(0.80, 0.74, snowFraction), precipitation);
 }
 
 float auramRainCurtainBands(vec3 position, vec2 wind, float cloudBase, float snowFraction) {
@@ -110,7 +111,7 @@ vec2 auramRainCurtainDensity(vec3 position, float cloudBase) {
 
 // Trace falling rain in the existing low-resolution scene volume, independent of regular chunk fog range.
 void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, float cloudBase,
-                            float dither, vec3 ambientLight, inout vec4 cloud, inout float cloudDistance) {
+                            float dither, vec3 ambientLight, vec3 directLight, inout vec4 cloud, inout float cloudDistance) {
     if (!auramWeatherActive || auramWeatherDry) return;
 
     const float farRain = 2048.0;
@@ -150,14 +151,19 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
             vec2 margin = min(position.xz - slabMin.xz, slabMax.xz - position.xz);
             vec2 edge = smoothstep(vec2(0.0), featherWidth, margin);
             float coverage = edge.x * edge.y;
-            float nearFade = smoothstep(auramRainMistStart, 180.0, distance);
+            float rainFade = smoothstep(auramRainMistStart, 180.0, distance);
+            float snowFade = smoothstep(auramRainMistStart, 130.0, distance);
             float farFade = 1.0 - smoothstep(farRain - 440.0, farRain, distance);
             float heightFade = smoothstep(slabMin.y, slabMin.y + 64.0, position.y)
                              * (1.0 - smoothstep(cloudBase - 62.0, slabMax.y, position.y));
             // Attenuate optical depth after measuring precipitation so the dense-rain threshold doesn't sharpen the feather.
-            float visibility = coverage * coverage * nearFade * nearFade * farFade * heightFade;
+            float visibility = coverage * coverage * farFade * heightFade;
             if (visibility > 0.0) {
                 vec2 density = auramRainCurtainDensity(position, cloudBase) * visibility;
+                // Snow can fill in closer to the camera than a distant rain curtain.
+                float rain = (density.x - density.y) * rainFade * rainFade;
+                density.y *= snowFade * snowFade;
+                density.x = rain + density.y;
                 float midpoint = clamp(split, firstSample, lastSample);
                 vec2 lengths = vec2(midpoint - firstSample, lastSample - midpoint);
                 float frontDepth = density.x * lengths.x;
@@ -187,9 +193,10 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
     float visibleCloud = frontTransmission * (1.0 - cloud.a);
     float combinedOpacity = frontOpacity + rearOpacity + visibleCloud;
     vec3 rainLight = ambientLight * vec3(0.38, 0.45, 0.55);
-    vec3 snowLight = auramSnowScatter(ambientLight) * 0.59;
     vec2 snowShare = snowDepth / max(vec2(inFront, behind), vec2(1e-5));
     float snowOpacity = dot(vec2(frontOpacity, rearOpacity), snowShare);
+    // Powder scatters the same sun or moon light as the scene. There is no emission floor.
+    vec3 snowLight = auramSnowScatter(ambientLight * 1.45 + directLight * 0.24);
     cloud.rgb = cloud.rgb * frontTransmission + rainLight * (frontOpacity + rearOpacity - snowOpacity)
               + snowLight * snowOpacity;
     cloud.a *= frontTransmission * rearTransmission;
