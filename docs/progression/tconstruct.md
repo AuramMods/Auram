@@ -239,3 +239,42 @@ wear hooks still apply.
 | Bind the Shelf of Manuals (`7AB0000000004400`) | A Place at the Tinker Bench | `tconstruct:materials_and_you`, `tconstruct:puny_smelting`, `tconstruct:mighty_smelting`, `tconstruct:fantastic_foundry`, `tconstruct:tinkers_gadgetry`, `tconstruct:encyclopedia` | 20 / 2 / 0 | — | data/tconstruct/recipes/common and Encyclopedia · Focus |
 
 The Journal awards 1332 Forging XP, 154 Knowledge, and 1 Power across every quest.
+
+## Journal and playtest
+
+AuramCore 1.0.140 passed 128 unit tests. The dedicated Forge fixture used
+the installed Tinkers’ releases to make tool parts, assemble tools, pay
+for repairs, mine with proper permissions, hit a hostile creature with
+a Longbow, and pick up a pig. A separate pass on the release jar
+exercised a charged Springing Staff and a native Fishing Rod catch.
+Tests covered all 18 rank effects, including
+blocked learning before the relevant work and effects disabled afterward.
+A formed Smeltery alloyed Hepatizon from its native reagents and Blazing
+Blood. A separate formed Foundry opened its own controller.
+
+Casting tests used the real table ticker and native fluid payment.
+A simulated fill, an unfilled mold, and an automation result removed and
+reinserted into a table earned no personal credit. A cooled part remained
+eligible through a native block-entity save and load. The server accepted
+all six capstone receipts and verified the three tiers, personal teammate
+enrollment, and one-time manual claims. A restart with the release jar
+preserved the purchased rank, the Power claim, and the explicitly revoked
+assignment. The combined server registered all six recent skill lines and
+loaded 327 quests and 18 reward tables.
+
+The muted background client loaded all 20 Bench Notes and 81 existing
+tips alongside them. The first fit-to-view clipped the longest
+horizontal routes. The revised map brings the clusters around the
+welcome, with the hot shop extending down. Native material data renders
+the parts and tools in the Journal, and the casting task uses a Copper
+Pick Head icon. Normal players see the welcome and ready choices. The
+overview uses a progressed fixture to show the full map. Forge logged
+a NightConfig exception after the integrated server reported its save
+complete.
+
+- [Fresh welcome](tconstruct/welcome.jpg)
+- [Full chapter](tconstruct/overview.jpg)
+- [Casting workshop](tconstruct/casting-workshop.jpg)
+- [Copper casting task and Forging rewards](tconstruct/detail.jpg)
+
+The tips are under `minecraft/kubejs/assets/auram/tips/tconstruct`.
