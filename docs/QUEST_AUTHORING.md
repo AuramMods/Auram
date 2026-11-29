@@ -25,6 +25,7 @@ gameplay. Start each chapter's research in [the progression template](progressio
 | [Imperium](progression/imperium.md) | Imperium | Alteration (`auram:alteration`) |
 | [Ars Nouveau](progression/arsnouveau.md) | Ars Nouveau | Nouveoua (`auram:nouveoua`) |
 | [Mekanism](progression/mekanism.md) | Mekanism | Mekanist (`auram:mekanist`) |
+| [Tinkers’ Construct](progression/tconstruct.md) | Tinkers’ Construct | Forging (`auram:forging`) |
 
 Reserve these IDs for the content mods. Extend AuramCore's existing `auram`
 Adapt addon when registering the lines. Ship ranked adaptations with each
