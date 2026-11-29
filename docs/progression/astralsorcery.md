@@ -92,8 +92,7 @@ receipt.
 
 Find Astral Aquamarine, break its native shale as a player, or switch the
 Book of Holding to the Astral Tome. The server recognizes the morphed
-Astral item once the selection reaches the player's hand. The closed Book
-of Holding does not qualify. Auram also recognizes existing native Tome
+Astral item once the selection reaches the player's hand. Auram also recognizes existing native Tome
 navigation, research tiers, focal point and constellation records, or prior
 attunement. A player who climbed to a high peak has an opportunity to build
 an observatory and still needs one of the chapter's discovery actions.
@@ -108,13 +107,12 @@ the chapter.
 
 Native research tiers, advancements, discovered constellations and
 attunements already exist in saved player progress. Item tasks accept the
-matching inventory item without consuming it. The binding milestone uses
-the mod's stored-lumen binding rather than possession of an empty flask.
+matching inventory item and leave it available for crafting. The binding milestone reads
+the mod's stored-lumen binding on an item.
 AuramCore saves attribution for new successful altar crafts, infusions and
 real gateway travel from the native events. A completed action of that
 type predating this integration can be repeated to record personal credit
-if it has no native persisted marker. Automation with no player owner
-earns no personal recipe credit.
+if it has no native persisted marker. Personal recipe credit uses the player recorded as the recipe owner.
 
 Native research events are potential XP hooks for first constellation
 traces and first lumen discoveries, keyed by the player and native ID.
@@ -148,7 +146,7 @@ Native milestone checks apply before purchase and while the rank is active.
   stage and structure checks still run.
 - Facet Keeper applies before ordinary item wear processing on native
   crystal and iridescent tools. Fractional savings accumulate on the
-  player across uses. Creative play needs no wear reduction.
+  player across uses. The effect applies to Survival and Adventure tool wear.
 - Gateway Stride activates after a successful native trip and follows
   normal Minecraft status effect behavior. Astral Momentum boosts only
   positive native perk XP while currently attuned under a clear night
@@ -262,5 +260,5 @@ Native completion evidence and Adapt rewards are personal.
 The chapter grants 2,473 Skill XP, 28 Knowledge, and 1 permanent Ability Power in total.
 The final enhancement guarantees sixteen Stardust and three Stellar Filaments.
 The first filament craft supplies a useful extra filament and an Epic roll.
-The reward pools contain supplies, with no altar, attuned crystal, artifact,
-or infused output that can substitute for a native completion.
+The pools contain supplies from stages already reached.
+Native completion milestones still require evidence of the actual actions.
