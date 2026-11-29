@@ -48,6 +48,23 @@ vec3 auramStormFlash(vec3 position, float base, float top, float density, float 
     return light * (interior * smoothstep(0.42, 0.90, storm));
 }
 
+float auramRainCurtainDensity(vec3 position, vec4 weather, float cloudBase) {
+    float rain = smoothstep(0.045, 0.88, weather.w);
+    float density = 0.0055 * rain * rain;
+    float downpour = smoothstep(0.48, 0.94, weather.w);
+    if (downpour <= 0.0) return density;
+
+    // Stretch the fog along the front, with slow lateral drift and a changing bend.
+    float drop = clamp(cloudBase - position.y, 0.0, 185.0);
+    vec2 column = position.xz - weather.xy * (drop * 0.19);
+    vec2 bands = vec2(dot(column, vec2(0.8, 0.6)), dot(column, vec2(-0.6, 0.8)));
+    float bend = sin(bands.y * 0.017 + drop * 0.012 + auramWeatherTime * 0.055);
+    bands += vec2(11.0 * bend, drop * 0.23) + auramWeatherTime * vec2(1.05, 0.72);
+    float noise = texture2DLod(noisetex, bands / vec2(11264.0, 38912.0), 0.0).b;
+    float shaft = mix(0.16, 1.0, smoothstep(0.28, 0.72, noise));
+    return density + 0.036 * downpour * shaft;
+}
+
 // Trace falling rain in the existing low-resolution scene volume, independent of regular chunk fog range.
 void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, float cloudBase,
                             float dither, vec3 ambientLight, inout vec4 cloud, inout float cloudDistance) {
@@ -81,17 +98,12 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
         float distance = mix(from, to, phase);
         vec3 position = origin + ray * distance;
         vec4 weather = auramSampleWeather(position.xz, true).field;
-        float rain = smoothstep(0.045, 0.76, weather.w);
-        if (rain > 0.0) {
-            float drop = clamp(cloudBase - position.y, 0.0, 185.0);
-            vec2 column = position.xz - weather.xy * (drop * 0.19);
-            vec2 fall = vec2(0.00020, 0.00038) * (position.y + auramWeatherTime * 16.0);
-            float wisps = texture2DLod(noisetex, column / vec2(6400.0, 9200.0) + fall * 0.05, 0.0).r;
-            float curtain = mix(0.27, 1.0, smoothstep(0.20, 0.80, wisps));
+        float density = auramRainCurtainDensity(position, weather, cloudBase);
+        if (density > 0.0) {
             float heightFade = 1.0 - smoothstep(cloudBase - 35.0, cloudBase + 17.0, position.y);
             float visibility = smoothstep(auramRainMistStart, 94.0, distance)
                              * (1.0 - smoothstep(farRain - 240.0, farRain, distance));
-            float density = 0.0185 * rain * curtain * heightFade * visibility;
+            density *= heightFade * visibility;
             float midpoint = clamp(split, from, to);
             float frontDepth = density * (midpoint - from);
             float rearDepth = density * (to - midpoint);
@@ -101,13 +113,15 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
             rearMoment += rearDepth * (midpoint + to) * 0.5;
         }
         from = to;
-        if (inFront >= 2.2) break;
     }
 
     float depth = inFront + behind;
     if (depth < 1e-4) return;
     // Rain ahead of the cloud veils it. Rain on the far side only shows through gaps in the cloud.
-    float limit = min(1.0, 1.65 / depth);
+    // Soften the optical-depth ceiling so nearby strong bands stay distinct at a distance.
+    float excess = max(0.0, depth - 1.2);
+    float limitedDepth = min(depth, 1.2) + 1.6 * excess / (1.6 + excess);
+    float limit = limitedDepth / depth;
     float frontTransmission = exp(-inFront * limit);
     float rearTransmission = exp(-behind * limit);
     float frontOpacity = 1.0 - frontTransmission;

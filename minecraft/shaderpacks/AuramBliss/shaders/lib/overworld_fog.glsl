@@ -43,6 +43,7 @@ float cloudVol(in vec3 pos, float maxDistance ){
 			float storm = smoothstep(0.0, 0.65, fogRain);
 			fogSnow *= storm;
 			fogSand *= storm;
+			fogRain *= fogRain; // Keep light local rain from filling the terrain with haze.
 		}
 	#endif
 
