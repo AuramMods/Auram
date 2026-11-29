@@ -1,0 +1,1822 @@
+{
+  id: "7AFC000000000000"
+  filename: "immersiveengineering"
+  title: "Immersive Engineering"
+  icon: "immersiveengineering:manual"
+  order_index: -48
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AFC000000000100"
+      title: "An Engineer’s Field Manual"
+      icon: "immersiveengineering:manual"
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"Immersive Engineering\",\"color\":\"#EDC784\",\"bold\":true}"
+        "{\"text\":\"• Hold the Engineer’s Manual in either hand or begin a documented shop task.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Make the book from a Book and Lever, or switch your Akashic Tome to the Manual.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Open the Manual's multiblock previews when laying out a machine. The Journal records the work you complete in the field.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFC000000000101", type: "auram:engineer_milestone", milestone: "discovery", icon: "immersiveengineering:manual"}
+      ]
+      rewards: [
+        {id: "7AFC000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 10}
+        {id: "7AFC000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 1}
+      ]
+    }
+    {
+      id: "7AFC000000000200"
+      title: "The Brickworks"
+      icon: "immersiveengineering:cokebrick"
+      x: -12.037d
+      y: -7.633d
+      description: [
+        "{\"text\":\"The Brickworks\",\"color\":\"#E9AF85\",\"bold\":true}"
+        "{\"text\":\"• Make the Engineer’s Hammer and prepare Coke Bricks.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use clay, brick and sandstone for the firebox.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The same Hammer forms machines and works plates from ingots in your crafting grid.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFC000000000201", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:hammer", icon: "immersiveengineering:hammer"}
+        {id: "7AFC000000000202", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:cokebrick", icon: "immersiveengineering:cokebrick"}
+      ]
+      rewards: [
+        {id: "7AFC000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 14}
+        {id: "7AFC000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 2}
+        {id: "7AFC000000000212", auto: "disabled", type: "random", table_id: 8861958166758354945L}
+      ]
+    }
+    {
+      id: "7AFC000000000300"
+      title: "A Coal Oven That Pays Twice"
+      icon: "immersiveengineering:coal_coke"
+      x: -19.68d
+      y: -8.977d
+      description: [
+        "{\"text\":\"The Brickworks\",\"color\":\"#E9AF85\",\"bold\":true}"
+        "{\"text\":\"• Build a solid 3×3×3 cube out of 27 Coke Bricks and use the Engineer’s Hammer on a side center.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Process Coal into Coal Coke and collect the Creosote Oil.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Three layers, all positions filled\",\"color\":\"#E9AF85\"}"
+        "{\"text\":\"3 Coke Bricks × 3 rows × 3 layers\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Use the Hammer on the middle of one side.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use an empty Bucket on the oven's fluid slot. The first batch unlocks Coking Practice.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000200"]
+      tasks: [
+        {id: "7AFC000000000301", type: "auram:engineer_milestone", milestone: "form/coke_oven", icon: "immersiveengineering:coal_coke"}
+        {id: "7AFC000000000302", type: "auram:engineer_milestone", milestone: "work/coke_oven", icon: "immersiveengineering:coal_coke"}
+      ]
+      rewards: [
+        {id: "7AFC000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 19}
+        {id: "7AFC000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000000312", auto: "disabled", type: "item", item: "immersiveengineering:cokebrick", count: 4}
+      ]
+    }
+    {
+      id: "7AFC000000000400"
+      title: "Boards That Hold Up"
+      icon: "immersiveengineering:treated_wood_horizontal"
+      x: -27.997d
+      y: -8.628d
+      description: [
+        "{\"text\":\"The Brickworks\",\"color\":\"#E9AF85\",\"bold\":true}"
+        "{\"text\":\"• Surround a Creosote Bucket with ordinary planks to make Treated Wood.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Cut some into Treated Sticks for your tools and wiring.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Other board layouts, scaffolds, fences and supports use the same treated stock.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000300"]
+      tasks: [
+        {id: "7AFC000000000401", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:treated_wood_horizontal", icon: "immersiveengineering:treated_wood_horizontal"}
+        {id: "7AFC000000000402", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:stick_treated", icon: "immersiveengineering:stick_treated"}
+      ]
+      rewards: [
+        {id: "7AFC000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+        {id: "7AFC000000000412", auto: "disabled", type: "item", item: "immersiveengineering:stick_treated", count: 8}
+        {id: "7AFC000000000413", auto: "disabled", type: "random", table_id: 8861958166758354945L}
+      ]
+    }
+    {
+      id: "7AFC000000000500"
+      title: "Workshop Furniture"
+      icon: "immersiveengineering:crate"
+      x: -35.723d
+      y: -8.62d
+      description: [
+        "{\"text\":\"The Brickworks\",\"color\":\"#E9AF85\",\"bold\":true}"
+        "{\"text\":\"• Put in an Engineer’s Crafting Table, Wooden Storage Crate and Treated Wood Scaffolding.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the table to stage repeat recipes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use reinforced crates and minecart versions where you need transport or storage in the field.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000000400"]
+      tasks: [
+        {id: "7AFC000000000501", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:craftingtable", icon: "immersiveengineering:craftingtable"}
+        {id: "7AFC000000000502", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:crate", icon: "immersiveengineering:crate"}
+        {id: "7AFC000000000503", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:treated_scaffold", icon: "immersiveengineering:treated_scaffold"}
+      ]
+      rewards: [
+        {id: "7AFC000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 20}
+        {id: "7AFC000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000000600"
+      title: "A Shop With Real Walls"
+      icon: "immersiveengineering:hempcrete"
+      x: -33.579d
+      y: -12.738d
+      description: [
+        "{\"text\":\"The Brickworks\",\"color\":\"#E9AF85\",\"bold\":true}"
+        "{\"text\":\"• Try a wall of Hempcrete or Clinker and fit a Powered Lantern.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Dress the shop with metal catwalks or Treated Wood supports.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A powered lantern has uses beyond its light. Give it steady power and read its manual entry for its area effect.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000000400"]
+      tasks: [
+        {id: "7AFC000000000601", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:hempcrete", icon: "immersiveengineering:hempcrete"}
+        {id: "7AFC000000000602", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:clinker_brick", icon: "immersiveengineering:clinker_brick"}
+        {id: "7AFC000000000603", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:electric_lantern", icon: "immersiveengineering:electric_lantern"}
+      ]
+      rewards: [
+        {id: "7AFC000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 20}
+        {id: "7AFC000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000000700"
+      title: "The Fiber Plot"
+      icon: "immersiveengineering:hemp_fiber"
+      x: -13.849d
+      y: -14.01d
+      description: [
+        "{\"text\":\"The Brickworks\",\"color\":\"#E9AF85\",\"bold\":true}"
+        "{\"text\":\"• Find Industrial Hemp Seeds, grow a tall plant and harvest its fiber.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Reserve some seeds for replanting and make Tough Fabric.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Leave the lower plant block for a renewable top harvest. Hemp seeds also press into Plant Oil.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000200"]
+      tasks: [
+        {id: "7AFC000000000701", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:seed", icon: "immersiveengineering:seed"}
+        {id: "7AFC000000000702", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:hemp_fiber", icon: "immersiveengineering:hemp_fiber"}
+        {id: "7AFC000000000703", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:hemp_fabric", icon: "immersiveengineering:hemp_fabric"}
+      ]
+      rewards: [
+        {id: "7AFC000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 16}
+        {id: "7AFC000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000000712", auto: "disabled", type: "item", item: "immersiveengineering:hemp_fabric", count: 2}
+        {id: "7AFC000000000713", auto: "disabled", type: "random", table_id: 8861958166758354945L}
+      ]
+    }
+    {
+      id: "7AFC000000000800"
+      title: "A Pair of Metals"
+      icon: "immersiveengineering:alloybrick"
+      x: -10.888d
+      y: -15.479d
+      description: [
+        "{\"text\":\"The Brickworks\",\"color\":\"#E9AF85\",\"bold\":true}"
+        "{\"text\":\"• Check the Alloy Kiln preview, form it with your Hammer and smelt copper and nickel into Constantan, or use the gold and silver Electrum recipe.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Build a 2×2×2 cube of Kiln Bricks. The paired inputs teach the alloy recipes before powered processing.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000200"]
+      tasks: [
+        {id: "7AFC000000000801", type: "auram:engineer_milestone", milestone: "form/alloy_smelter", icon: "immersiveengineering:alloybrick"}
+        {id: "7AFC000000000802", type: "auram:engineer_milestone", milestone: "work/alloy_smelter", icon: "immersiveengineering:alloybrick"}
+      ]
+      rewards: [
+        {id: "7AFC000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 19}
+        {id: "7AFC000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000000812", auto: "disabled", type: "random", table_id: 8861958166758354945L}
+      ]
+    }
+    {
+      id: "7AFC000000000900"
+      title: "Ore Chest Labels"
+      icon: "immersiveengineering:raw_aluminum"
+      x: -14.353d
+      y: -20.405d
+      description: [
+        "{\"text\":\"The Brickworks\",\"color\":\"#E9AF85\",\"bold\":true}"
+        "{\"text\":\"• Recognize Bauxite and Lead as distinct ore products and add Copper and Nickel to your supplies.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the ore entries for their installed generation and forge tags.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A common tag can accept equivalent ore or ingot sources across Auram. The listed IE stacks may also be acquired from an appropriate trade.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000000800"]
+      tasks: [
+        {id: "7AFC000000000901", type: "auram:engineer_milestone", milestone: "gear/minecraft:raw_copper", icon: "minecraft:raw_copper"}
+        {id: "7AFC000000000902", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:raw_aluminum", icon: "immersiveengineering:raw_aluminum"}
+        {id: "7AFC000000000903", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:raw_lead", icon: "immersiveengineering:raw_lead"}
+        {id: "7AFC000000000904", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:ingot_nickel", icon: "immersiveengineering:ingot_nickel"}
+      ]
+      rewards: [
+        {id: "7AFC000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+        {id: "7AFC000000000912", auto: "disabled", type: "random", table_id: 8861958166758354945L}
+      ]
+    }
+    {
+      id: "7AFC000000000A00"
+      title: "First Steel"
+      icon: "immersiveengineering:blastbrick"
+      x: -23.272d
+      y: -14.757d
+      description: [
+        "{\"text\":\"The Brickworks\",\"color\":\"#E9AF85\",\"bold\":true}"
+        "{\"text\":\"• Assemble 27 Blast Bricks in a 3×3×3 cube and hammer a side center.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Load Iron and Coal Coke, then retrieve Steel and clear the Slag slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Crude Blast Furnace needs manual input and output. Keep the Slag for recycling into useful building stock.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000300"]
+      tasks: [
+        {id: "7AFC000000000A01", type: "auram:engineer_milestone", milestone: "form/blast_furnace", icon: "immersiveengineering:blastbrick"}
+        {id: "7AFC000000000A02", type: "auram:engineer_milestone", milestone: "work/blast_furnace", icon: "immersiveengineering:blastbrick"}
+      ]
+      rewards: [
+        {id: "7AFC000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 21}
+        {id: "7AFC000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+        {id: "7AFC000000000A12", auto: "disabled", type: "random", table_id: 8861958166758354946L}
+      ]
+    }
+    {
+      id: "7AFC000000000B00"
+      title: "Steel by the Hopper"
+      icon: "immersiveengineering:blastbrick_reinforced"
+      x: -30.638d
+      y: -16.553d
+      description: [
+        "{\"text\":\"The Brickworks\",\"color\":\"#E9AF85\",\"bold\":true}"
+        "{\"text\":\"• Build the reinforced version from the Manual with a Hopper on top.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Feed iron and high-carbon fuel from above, take Steel at the front and Slag at the rear.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Use the Improved Blast Furnace preview.\",\"color\":\"#E9AF85\"}"
+        "{\"text\":\"Top input   •   Front steel   •   Rear slag\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Test one full batch before you attach the automatic lines. Keep both outputs clear.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000A00"]
+      tasks: [
+        {id: "7AFC000000000B01", type: "auram:engineer_milestone", milestone: "form/advanced_blast_furnace", icon: "immersiveengineering:blastbrick_reinforced"}
+        {id: "7AFC000000000B02", type: "auram:engineer_milestone", milestone: "work/advanced_blast_furnace", icon: "immersiveengineering:blastbrick_reinforced"}
+      ]
+      rewards: [
+        {id: "7AFC000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 23}
+        {id: "7AFC000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+        {id: "7AFC000000000B12", auto: "disabled", type: "random", table_id: 8861958166758354946L}
+      ]
+    }
+    {
+      id: "7AFC000000000C00"
+      title: "Give the Blast Furnace Air"
+      icon: "immersiveengineering:blastfurnace_preheater"
+      x: -36.595d
+      y: -19.772d
+      description: [
+        "{\"text\":\"The Brickworks\",\"color\":\"#E9AF85\",\"bold\":true}"
+        "{\"text\":\"• Fit Blast Furnace Preheaters to the Improved Furnace's matching side faces.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply 32 FE/t per unit at the installed default.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use one or two. The side faces and their heat path are shown in the Manual.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000000B00"]
+      tasks: [
+        {id: "7AFC000000000C01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:blastfurnace_preheater", icon: "immersiveengineering:blastfurnace_preheater"}
+      ]
+      rewards: [
+        {id: "7AFC000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 22}
+        {id: "7AFC000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000000D00"
+      title: "From Slag to Floors"
+      icon: "immersiveengineering:slag_brick"
+      x: -26.97d
+      y: -19.976d
+      description: [
+        "{\"text\":\"The Brickworks\",\"color\":\"#E9AF85\",\"bold\":true}"
+        "{\"text\":\"• Turn Slag into construction stock or route it into the Manual’s recycling options.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use plain and brick variants to tell shop bays apart.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Make room in the furnace before its Slag output fills up.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000000A00"]
+      tasks: [
+        {id: "7AFC000000000D01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:slag", icon: "immersiveengineering:slag"}
+        {id: "7AFC000000000D02", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:slag_brick", icon: "immersiveengineering:slag_brick"}
+      ]
+      rewards: [
+        {id: "7AFC000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 20}
+        {id: "7AFC000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000000E00"
+      title: "Wire the First Span"
+      icon: "immersiveengineering:wirecoil_copper"
+      x: 0.408d
+      y: -11.996d
+      description: [
+        "{\"text\":\"The Electrical Yard\",\"color\":\"#E8D273\",\"bold\":true}"
+        "{\"text\":\"• Fasten an LV Wire Coil to one installed matching terminal, then attach the other end to a second.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the catenary unobstructed and verify that the span appears.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A real link earns Engineer XP and unlocks the Line Surveyor perk. Relays continue a circuit while connectors move energy into or out of machines.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFC000000000E01", type: "auram:engineer_milestone", milestone: "wire/connection", icon: "immersiveengineering:wirecoil_copper"}
+      ]
+      rewards: [
+        {id: "7AFC000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 17}
+        {id: "7AFC000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 2}
+        {id: "7AFC000000000E12", auto: "disabled", type: "item", item: "immersiveengineering:connector_lv", count: 2}
+      ]
+    }
+    {
+      id: "7AFC000000000F00"
+      title: "Safe Low Voltage"
+      icon: "immersiveengineering:wirecoil_copper_ins"
+      x: -6.804d
+      y: -16.804d
+      description: [
+        "{\"text\":\"The Electrical Yard\",\"color\":\"#E8D273\",\"bold\":true}"
+        "{\"text\":\"• Craft insulated copper wire for a span near foot traffic and use a relay to turn an exposed route.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Reserve connectors for machine input and output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Insulation and voltage remain independent. Stock LV spans are 16 blocks and LV connectors are rated at 256 FE/t.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000E00"]
+      tasks: [
+        {id: "7AFC000000000F01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:wirecoil_copper_ins", icon: "immersiveengineering:wirecoil_copper_ins"}
+        {id: "7AFC000000000F02", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:connector_lv_relay", icon: "immersiveengineering:connector_lv_relay"}
+      ]
+      rewards: [
+        {id: "7AFC000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 16}
+        {id: "7AFC000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000000F12", auto: "disabled", type: "random", table_id: 8861958166758354945L}
+      ]
+    }
+    {
+      id: "7AFC000000001000"
+      title: "Read the Grid"
+      icon: "immersiveengineering:voltmeter"
+      x: -1.277d
+      y: -17.573d
+      description: [
+        "{\"text\":\"The Electrical Yard\",\"color\":\"#E8D273\",\"bold\":true}"
+        "{\"text\":\"• Use the Engineer’s Multimeter to inspect stored energy and check live links.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Connect a Current Transformer to measure flow and diagnose a stalled load.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A cable can carry more than one connector supplies. Find the lowest rating along the whole route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000E00"]
+      tasks: [
+        {id: "7AFC000000001001", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:voltmeter", icon: "immersiveengineering:voltmeter"}
+        {id: "7AFC000000001002", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:current_transformer", icon: "immersiveengineering:current_transformer"}
+      ]
+      rewards: [
+        {id: "7AFC000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 16}
+        {id: "7AFC000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+      ]
+    }
+    {
+      id: "7AFC000000001100"
+      title: "A Bank With Sides"
+      icon: "immersiveengineering:capacitor_lv"
+      x: -1.684d
+      y: -23.164d
+      description: [
+        "{\"text\":\"The Electrical Yard\",\"color\":\"#E8D273\",\"bold\":true}"
+        "{\"text\":\"• Buffer energy with an LV Accumulator and put a Breaker Switch in the line.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set the storage faces to input or output with the Hammer.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Put the breaker where you can isolate the shop and still reach the supply.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000001000"]
+      tasks: [
+        {id: "7AFC000000001101", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:capacitor_lv", icon: "immersiveengineering:capacitor_lv"}
+        {id: "7AFC000000001102", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:breaker_switch", icon: "immersiveengineering:breaker_switch"}
+      ]
+      rewards: [
+        {id: "7AFC000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000001200"
+      title: "Rise Through the Voltages"
+      icon: "immersiveengineering:transformer"
+      x: -5.146d
+      y: -28.527d
+      description: [
+        "{\"text\":\"The Electrical Yard\",\"color\":\"#E8D273\",\"bold\":true}"
+        "{\"text\":\"• Build an MV leg from an LV supply or storage bank.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Route it through the matched transformer terminals and run Electrum wire on the MV side.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Switch to MV wiring and connectors where more current is useful. Insulated Electrum is available for a busy aisle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000001100"]
+      tasks: [
+        {id: "7AFC000000001201", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:connector_mv", icon: "immersiveengineering:connector_mv"}
+        {id: "7AFC000000001202", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:transformer", icon: "immersiveengineering:transformer"}
+        {id: "7AFC000000001203", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:capacitor_mv", icon: "immersiveengineering:capacitor_mv"}
+      ]
+      rewards: [
+        {id: "7AFC000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 20}
+        {id: "7AFC000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+        {id: "7AFC000000001212", auto: "disabled", type: "random", table_id: 8861958166758354946L}
+      ]
+    }
+    {
+      id: "7AFC000000001300"
+      title: "A High-Voltage Yard"
+      icon: "immersiveengineering:wirecoil_steel"
+      x: -6.147d
+      y: -34.074d
+      description: [
+        "{\"text\":\"The Electrical Yard\",\"color\":\"#E8D273\",\"bold\":true}"
+        "{\"text\":\"• Prepare the HV Transformer, HV connectors and wire.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Hang the line away from normal movement and keep it clear of structural connectors.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The stock HV span can reach 32 blocks and HV connectors handle up to 4,096 FE/t. Wire transfer and connector limits differ.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000001200"]
+      tasks: [
+        {id: "7AFC000000001301", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:transformer_hv", icon: "immersiveengineering:transformer_hv"}
+        {id: "7AFC000000001302", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:connector_hv", icon: "immersiveengineering:connector_hv"}
+        {id: "7AFC000000001303", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:wirecoil_steel", icon: "immersiveengineering:wirecoil_steel"}
+      ]
+      rewards: [
+        {id: "7AFC000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 22}
+        {id: "7AFC000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000001400"
+      title: "Put the River to Work"
+      icon: "immersiveengineering:watermill"
+      x: 4.327d
+      y: -17.282d
+      description: [
+        "{\"text\":\"The Electrical Yard\",\"color\":\"#E8D273\",\"bold\":true}"
+        "{\"text\":\"• Place a Kinetic Dynamo next to a Water Wheel and guide water around a portion of its outer edge.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test the wheel turns and connect an LV load.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Up to three wheels can drive one dynamo. Falling water around the edge generally gives a better turning force than a static pool.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000E00"]
+      tasks: [
+        {id: "7AFC000000001401", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:watermill", icon: "immersiveengineering:watermill"}
+        {id: "7AFC000000001402", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:dynamo", icon: "immersiveengineering:dynamo"}
+      ]
+      rewards: [
+        {id: "7AFC000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 16}
+        {id: "7AFC000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+      ]
+    }
+    {
+      id: "7AFC000000001500"
+      title: "Sails to the Weather"
+      icon: "immersiveengineering:windmill"
+      x: 5.703d
+      y: -22.781d
+      description: [
+        "{\"text\":\"The Electrical Yard\",\"color\":\"#E8D273\",\"bold\":true}"
+        "{\"text\":\"• Build a Windmill and give its face room for open air.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fit Tough Fabric sails and connect the Dynamo to the grid.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram uses its local overworld wind for power and rotation. Put your build where airflow can reach it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000001400"]
+      tasks: [
+        {id: "7AFC000000001501", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:windmill", icon: "immersiveengineering:windmill"}
+        {id: "7AFC000000001502", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:windmill_sail", icon: "immersiveengineering:windmill_sail"}
+      ]
+      rewards: [
+        {id: "7AFC000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000001600"
+      title: "A Quiet Power Pair"
+      icon: "immersiveengineering:thermoelectric_generator"
+      x: 7.938d
+      y: -16.507d
+      description: [
+        "{\"text\":\"The Electrical Yard\",\"color\":\"#E8D273\",\"bold\":true}"
+        "{\"text\":\"• Place a Thermoelectric Generator between suitable hot and cold sources on opposite sides.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the output with another native temperature pair.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the Manual's temperature list. The difference across each usable axis supplies the generator.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000E00"]
+      tasks: [
+        {id: "7AFC000000001601", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:thermoelectric_generator", icon: "immersiveengineering:thermoelectric_generator"}
+      ]
+      rewards: [
+        {id: "7AFC000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 16}
+        {id: "7AFC000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+      ]
+    }
+    {
+      id: "7AFC000000001700"
+      title: "Weather Into Storage"
+      icon: "immersiveengineering:lightning_rod"
+      x: -6.995d
+      y: -38.778d
+      description: [
+        "{\"text\":\"The Electrical Yard\",\"color\":\"#E8D273\",\"bold\":true}"
+        "{\"text\":\"• Assemble the Lightning Rod and extend a mast of Steel Fences high above it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Distribute the side outputs into a buffer that can accept a bolt's charge.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A fence net connected high on the rod can help catch strikes. Let the weather charge the rig naturally.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000001300"]
+      tasks: [
+        {id: "7AFC000000001701", type: "auram:engineer_milestone", milestone: "form/lightning_rod", icon: "immersiveengineering:lightning_rod"}
+      ]
+      rewards: [
+        {id: "7AFC000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 27}
+        {id: "7AFC000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000001800"
+      title: "Light the Service Yard"
+      icon: "immersiveengineering:floodlight"
+      x: 0.98d
+      y: -28.79d
+      description: [
+        "{\"text\":\"The Electrical Yard\",\"color\":\"#E8D273\",\"bold\":true}"
+        "{\"text\":\"• Connect a Floodlight or Powered Lantern to dependable shop power.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the Hammer to set the Floodlight’s aim and keep its face clear.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Separate the yard load with a breaker so you can service the machinery in daylight.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000001100"]
+      tasks: [
+        {id: "7AFC000000001801", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:floodlight", icon: "immersiveengineering:floodlight"}
+        {id: "7AFC000000001802", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:electric_lantern", icon: "immersiveengineering:electric_lantern"}
+      ]
+      rewards: [
+        {id: "7AFC000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 20}
+        {id: "7AFC000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000001900"
+      title: "The Workbench and Blueprints"
+      icon: "immersiveengineering:workbench"
+      x: 15.429d
+      y: -1.774d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Build the Engineer’s Workbench and find or craft an Engineer’s Blueprint.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Insert the right blueprint and look for the output when the native inputs are present.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The item looks similar for each print. Read the specific print's tooltip before collecting the ingredients.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFC000000001901", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:workbench", icon: "immersiveengineering:workbench"}
+        {id: "7AFC000000001902", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:blueprint", icon: "immersiveengineering:blueprint"}
+      ]
+      rewards: [
+        {id: "7AFC000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 14}
+        {id: "7AFC000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 2}
+        {id: "7AFC000000001912", auto: "disabled", type: "random", table_id: 8861958166758354945L}
+      ]
+    }
+    {
+      id: "7AFC000000001A00"
+      title: "A Useful Impression"
+      icon: "immersiveengineering:mold_plate"
+      x: 16.226d
+      y: -12.409d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Form the Metal Press using its Manual layers, install a Plate Mold and connect power overhead.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Send an Iron Ingot onto the input belt and collect the pressed plate at the other end.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the other end clear or direct it to storage. Rod, wire, gear and packing molds use the same machine.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000001900"]
+      tasks: [
+        {id: "7AFC000000001A01", type: "auram:engineer_milestone", milestone: "form/metal_press", icon: "immersiveengineering:mold_plate"}
+        {id: "7AFC000000001A02", type: "auram:engineer_milestone", milestone: "work/metal_press", icon: "immersiveengineering:mold_plate"}
+      ]
+      rewards: [
+        {id: "7AFC000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 19}
+        {id: "7AFC000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000001A12", auto: "disabled", type: "item", item: "immersiveengineering:plate_iron", count: 4}
+        {id: "7AFC000000001A13", auto: "disabled", type: "random", table_id: 8861958166758354946L}
+      ]
+    }
+    {
+      id: "7AFC000000001B00"
+      title: "A Rack of Dies"
+      icon: "immersiveengineering:mold_gear"
+      x: 16.451d
+      y: -19.445d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Prepare dies for Gears, Wire and reversible 2×2 packing.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Choose the die matching the JEI recipe before feeding the belt.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the Engineer’s Workbench to make molds from the right blueprint. Accidentally packing your plates is a routing lesson.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000001A00"]
+      tasks: [
+        {id: "7AFC000000001B01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:mold_gear", icon: "immersiveengineering:mold_gear"}
+        {id: "7AFC000000001B02", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:mold_wire", icon: "immersiveengineering:mold_wire"}
+        {id: "7AFC000000001B03", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:mold_packing_4", icon: "immersiveengineering:mold_packing_4"}
+        {id: "7AFC000000001B04", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:mold_unpacking", icon: "immersiveengineering:mold_unpacking"}
+      ]
+      rewards: [
+        {id: "7AFC000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000001C00"
+      title: "Ore Through the Crusher"
+      icon: "immersiveengineering:crusher"
+      x: 22.146d
+      y: -4.423d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Build the Crusher and route material into its top.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the native grit or secondary output at the discharge side.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Fence the intake and use hoppers or conveyors when possible. Consult JEI for the installed secondary output chances.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000001900"]
+      tasks: [
+        {id: "7AFC000000001C01", type: "auram:engineer_milestone", milestone: "form/crusher", icon: "immersiveengineering:crusher"}
+        {id: "7AFC000000001C02", type: "auram:engineer_milestone", milestone: "work/crusher", icon: "immersiveengineering:crusher"}
+      ]
+      rewards: [
+        {id: "7AFC000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 19}
+        {id: "7AFC000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000001C12", auto: "disabled", type: "random", table_id: 8861958166758354946L}
+      ]
+    }
+    {
+      id: "7AFC000000001D00"
+      title: "Logs Through the Sawmill"
+      icon: "immersiveengineering:sawmill"
+      x: 22.835d
+      y: 1.109d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Form the Sawmill, fit a Sawblade and feed a compatible log.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Pick up the main result and route Sawdust from the side output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Inspect the missing-blade behavior and reserve replacement blades. A real completed output records the job.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000001900"]
+      tasks: [
+        {id: "7AFC000000001D01", type: "auram:engineer_milestone", milestone: "form/sawmill", icon: "immersiveengineering:sawmill"}
+        {id: "7AFC000000001D02", type: "auram:engineer_milestone", milestone: "work/sawmill", icon: "immersiveengineering:sawmill"}
+      ]
+      rewards: [
+        {id: "7AFC000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 19}
+        {id: "7AFC000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000001D12", auto: "disabled", type: "random", table_id: 8861958166758354946L}
+      ]
+    }
+    {
+      id: "7AFC000000001E00"
+      title: "A Recipe on Repeat"
+      icon: "immersiveengineering:assembler"
+      x: 21.388d
+      y: -16.357d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Build the Assembler and set a simple recipe in a pattern slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Deliver the actual ingredients and take a result from the configured output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Feed stable supplies first. If you use two patterns together, decide where the intermediate result should go.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000001A00"]
+      tasks: [
+        {id: "7AFC000000001E01", type: "auram:engineer_milestone", milestone: "form/assembler", icon: "immersiveengineering:assembler"}
+        {id: "7AFC000000001E02", type: "auram:engineer_milestone", milestone: "work/assembler", icon: "immersiveengineering:assembler"}
+      ]
+      rewards: [
+        {id: "7AFC000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 21}
+        {id: "7AFC000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000001F00"
+      title: "A Blueprint on Repeat"
+      icon: "immersiveengineering:auto_workbench"
+      x: 26.551d
+      y: -20.305d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Form the Automated Engineer’s Workbench, select an output from its loaded blueprint and supply the indicated parts and power.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Route its product to an open output. Standard crafting and blueprint crafting use different multiblocks.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000001E00"]
+      tasks: [
+        {id: "7AFC000000001F01", type: "auram:engineer_milestone", milestone: "form/auto_workbench", icon: "immersiveengineering:auto_workbench"}
+        {id: "7AFC000000001F02", type: "auram:engineer_milestone", milestone: "work/auto_workbench", icon: "immersiveengineering:auto_workbench"}
+      ]
+      rewards: [
+        {id: "7AFC000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 23}
+        {id: "7AFC000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000002000"
+      title: "Mix a Pourable Floor"
+      icon: "immersiveengineering:mixer"
+      x: 28.229d
+      y: -8.167d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Form the Mixer, add water, two Sand, Gravel and Clay, and feed power.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Send the resulting Liquid Concrete to a storage or pouring line.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The stock small recipe uses 500 mB water. Keep the fluid output available so the process can finish.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000001C00"]
+      tasks: [
+        {id: "7AFC000000002001", type: "auram:engineer_milestone", milestone: "form/mixer", icon: "immersiveengineering:mixer"}
+        {id: "7AFC000000002002", type: "auram:engineer_milestone", milestone: "work/mixer", icon: "immersiveengineering:mixer"}
+      ]
+      rewards: [
+        {id: "7AFC000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 21}
+        {id: "7AFC000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000002100"
+      title: "Bottling Line"
+      icon: "immersiveengineering:bottling_machine"
+      x: 35.044d
+      y: -10.138d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Build the Bottling Machine and choose a listed item/fluid combination.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply the input through its feed side, then catch the finished item at the discharge.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use JEI for compatible families. A charged line ensures the first item completes before you automate it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000002000"]
+      tasks: [
+        {id: "7AFC000000002101", type: "auram:engineer_milestone", milestone: "form/bottling_machine", icon: "immersiveengineering:bottling_machine"}
+        {id: "7AFC000000002102", type: "auram:engineer_milestone", milestone: "work/bottling_machine", icon: "immersiveengineering:bottling_machine"}
+      ]
+      rewards: [
+        {id: "7AFC000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 23}
+        {id: "7AFC000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000002200"
+      title: "Carbon for the Arc"
+      icon: "immersiveengineering:graphite_electrode"
+      x: 29.829d
+      y: -3.429d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Crush Coal Coke into Coke Dust, then use the Squeezer and follow the HOP Graphite smelting recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Form Graphite Electrodes using the native Workbench print.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Save an entire set for the Arc Furnace. Each operating electrode has a wear budget.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000001C00"]
+      tasks: [
+        {id: "7AFC000000002201", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:ingot_hop_graphite", icon: "immersiveengineering:ingot_hop_graphite"}
+        {id: "7AFC000000002202", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:graphite_electrode", icon: "immersiveengineering:graphite_electrode"}
+      ]
+      rewards: [
+        {id: "7AFC000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000002300"
+      title: "Make the Arc Strike"
+      icon: "immersiveengineering:arc_furnace"
+      x: 37.029d
+      y: -4.257d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Form the Arc Furnace from the Manual.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Load Graphite Electrodes, supply enough power and run an eligible material with room at the outputs.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Compare its recycling list with the installed recipe registry. Retrieve the output and check electrode condition after the first operation.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7AFC000000002200", "7AFC000000001300"]
+      tasks: [
+        {id: "7AFC000000002301", type: "auram:engineer_milestone", milestone: "form/arc_furnace", icon: "immersiveengineering:arc_furnace"}
+        {id: "7AFC000000002302", type: "auram:engineer_milestone", milestone: "work/arc_furnace", icon: "immersiveengineering:arc_furnace"}
+      ]
+      rewards: [
+        {id: "7AFC000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 23}
+        {id: "7AFC000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000002400"
+      title: "A Second Life for Alloy"
+      icon: "immersiveengineering:ingot_steel"
+      x: 44.229d
+      y: -5.085d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Try a JEI-listed recycling recipe in your finished Arc Furnace and route the usable output back into stock.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram builds Arc Furnace recycling from the installed recipes. Look for a real recycle entry before putting an item in the input bank.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000002300"]
+      tasks: [
+        {id: "7AFC000000002401", type: "auram:engineer_milestone", milestone: "work/arc_recycling", icon: "immersiveengineering:ingot_steel"}
+        {id: "7AFC000000002402", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:ingot_steel", icon: "immersiveengineering:ingot_steel"}
+        {id: "7AFC000000002403", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:plate_steel", icon: "immersiveengineering:plate_steel"}
+      ]
+      rewards: [
+        {id: "7AFC000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 25}
+        {id: "7AFC000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000002500"
+      title: "A Guided Conveyor"
+      icon: "immersiveengineering:conveyor_basic"
+      x: 20.233d
+      y: 8.217d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Move an item across a basic belt, up a Vertical Conveyor and into storage below a Dropper.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a covered belt when the line needs protection.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Sneak-use the Engineer’s Hammer for supported conveyor orientation changes. The Manual shows the variants and valid joins.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000001900"]
+      tasks: [
+        {id: "7AFC000000002501", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:conveyor_basic", icon: "immersiveengineering:conveyor_basic"}
+        {id: "7AFC000000002502", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:conveyor_vertical", icon: "immersiveengineering:conveyor_vertical"}
+        {id: "7AFC000000002503", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:conveyor_dropper", icon: "immersiveengineering:conveyor_dropper"}
+      ]
+      rewards: [
+        {id: "7AFC000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 16}
+        {id: "7AFC000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000002512", auto: "disabled", type: "random", table_id: 8861958166758354945L}
+      ]
+    }
+    {
+      id: "7AFC000000002600"
+      title: "Choose the Item’s Exit"
+      icon: "immersiveengineering:sorter"
+      x: 29.032d
+      y: 6.287d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Fit an Item Router and configure a filter.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use an Item Batcher to wait for a complete order, and use extractors or splitters elsewhere on the line.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check a mixed input before trusting your crafting supply. Empty filters follow the native default routing rules.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000002500"]
+      tasks: [
+        {id: "7AFC000000002601", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:sorter", icon: "immersiveengineering:sorter"}
+        {id: "7AFC000000002602", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:item_batcher", icon: "immersiveengineering:item_batcher"}
+        {id: "7AFC000000002603", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:conveyor_splitter", icon: "immersiveengineering:conveyor_splitter"}
+        {id: "7AFC000000002604", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:conveyor_extract", icon: "immersiveengineering:conveyor_extract"}
+      ]
+      rewards: [
+        {id: "7AFC000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+        {id: "7AFC000000002612", auto: "disabled", type: "random", table_id: 8861958166758354946L}
+      ]
+    }
+    {
+      id: "7AFC000000002700"
+      title: "A Pump With Somewhere to Send It"
+      icon: "immersiveengineering:fluid_pump"
+      x: 25.036d
+      y: 12.936d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Build a line from a Fluid Pump to a Metal Barrel using Fluid Pipes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Configure the port sides and fill a Jerrycan for manual transfers.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the pump's energy input if drawing from the world. Wooden Barrel storage has a narrower set of safe fluids.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000002500"]
+      tasks: [
+        {id: "7AFC000000002701", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:fluid_pipe", icon: "immersiveengineering:fluid_pipe"}
+        {id: "7AFC000000002702", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:fluid_pump", icon: "immersiveengineering:fluid_pump"}
+        {id: "7AFC000000002703", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:metal_barrel", icon: "immersiveengineering:metal_barrel"}
+        {id: "7AFC000000002704", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:jerrycan", icon: "immersiveengineering:jerrycan"}
+      ]
+      rewards: [
+        {id: "7AFC000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000002800"
+      title: "Bulk Storage in Two Forms"
+      icon: "immersiveengineering:tank"
+      x: 33.109d
+      y: 13.447d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Build a Fluid Tank and an Item Silo from their Manual plans.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test the bottom ports and use a comparator to watch stored stock.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The fluid and item machines use different ports. Put them somewhere you can get to the bottom safely.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000002700"]
+      tasks: [
+        {id: "7AFC000000002801", type: "auram:engineer_milestone", milestone: "form/tank", icon: "immersiveengineering:tank"}
+        {id: "7AFC000000002802", type: "auram:engineer_milestone", milestone: "form/silo", icon: "immersiveengineering:tank"}
+      ]
+      rewards: [
+        {id: "7AFC000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 23}
+        {id: "7AFC000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000002900"
+      title: "Send Liquids to the Right Bay"
+      icon: "immersiveengineering:fluid_sorter"
+      x: 28.704d
+      y: 18.491d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Use the Fluid Router filters to keep water, oil and useful product streams apart.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Configure a Fluid Outlet for a compatible fluid into a contained space.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A badly arranged outlet can fill the works with its product. Route liquids through test storage before committing to the main run.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000002700"]
+      tasks: [
+        {id: "7AFC000000002901", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:fluid_sorter", icon: "immersiveengineering:fluid_sorter"}
+        {id: "7AFC000000002902", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:fluid_placer", icon: "immersiveengineering:fluid_placer"}
+        {id: "7AFC000000002903", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:wooden_barrel", icon: "immersiveengineering:wooden_barrel"}
+      ]
+      rewards: [
+        {id: "7AFC000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 20}
+        {id: "7AFC000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000002A00"
+      title: "Carry Redstone Across the Shop"
+      icon: "immersiveengineering:wirecoil_redstone"
+      x: 36.039d
+      y: 7.804d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Build and connect signal wire and color its channels to keep jobs separate.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a Probe or Redstone Breaker to measure a source and disable a line.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Don't connect the redstone coil to a power terminal. The paired colors and probe mode determine what the line reports.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000002600"]
+      tasks: [
+        {id: "7AFC000000002A01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:wirecoil_redstone", icon: "immersiveengineering:wirecoil_redstone"}
+        {id: "7AFC000000002A02", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:connector_redstone", icon: "immersiveengineering:connector_redstone"}
+        {id: "7AFC000000002A03", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:connector_probe", icon: "immersiveengineering:connector_probe"}
+        {id: "7AFC000000002A04", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:redstone_breaker", icon: "immersiveengineering:redstone_breaker"}
+      ]
+      rewards: [
+        {id: "7AFC000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 20}
+        {id: "7AFC000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000002B00"
+      title: "A Workshop That Makes Decisions"
+      icon: "immersiveengineering:logic_circuit"
+      x: 43.047d
+      y: 9.321d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Write a Logic Circuit at the Engineer’s Circuit Table and fit it into a Logic Unit.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a condition to route a test signal, and try the Turntable for timed rotation.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The circuit table supports native inputs, outputs and operations. Label the channel colors beside your machines.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000002A00"]
+      tasks: [
+        {id: "7AFC000000002B01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:circuit_table", icon: "immersiveengineering:circuit_table"}
+        {id: "7AFC000000002B02", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:logic_circuit", icon: "immersiveengineering:logic_circuit"}
+        {id: "7AFC000000002B03", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:logic_unit", icon: "immersiveengineering:logic_unit"}
+        {id: "7AFC000000002B04", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:turntable", icon: "immersiveengineering:turntable"}
+      ]
+      rewards: [
+        {id: "7AFC000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 22}
+        {id: "7AFC000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000002C00"
+      title: "Commission the Works"
+      icon: "immersiveengineering:component_steel"
+      x: 25.374d
+      y: -12.541d
+      description: [
+        "{\"text\":\"Production and Logistics\",\"color\":\"#A9CAD2\",\"bold\":true}"
+        "{\"text\":\"• Commission steel production, attach a working wire span and finish a powered press job.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put the workshop's next supply run through the combined system.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Claim one personal Adapt Power point for the finished workshop. The Steel, wiring and Press records can be completed in any order.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7AFC000000001A00", "7AFC000000000A00", "7AFC000000000E00"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AFC000000002C01", type: "auram:engineer_milestone", milestone: "work/metal_press", icon: "immersiveengineering:component_steel"}
+        {id: "7AFC000000002C02", type: "auram:engineer_milestone", milestone: "work/blast_furnace", icon: "immersiveengineering:component_steel"}
+        {id: "7AFC000000002C03", type: "auram:engineer_milestone", milestone: "wire/connection", icon: "immersiveengineering:component_steel"}
+      ]
+      rewards: [
+        {id: "7AFC000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 44}
+        {id: "7AFC000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 8}
+        {id: "7AFC000000002C12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AFC000000002C13", auto: "disabled", type: "item", item: "immersiveengineering:component_steel", count: 6}
+        {id: "7AFC000000002C14", auto: "disabled", type: "random", table_id: 8861958166758354947L}
+      ]
+    }
+    {
+      id: "7AFC000000002D00"
+      title: "A Wet Workshop"
+      icon: "immersiveengineering:cloche"
+      x: 5.717d
+      y: 11.165d
+      description: [
+        "{\"text\":\"Farms and Fluids\",\"color\":\"#B3DCA1\",\"bold\":true}"
+        "{\"text\":\"• Assemble a Garden Cloche and give it a clean water supply, soil and stable power.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Industrial Fertilizer helps stretch the growing schedule.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Wheat Seeds and Dirt make a good first compatible pair. Water alone can run a cycle at normal speed.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFC000000002D01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:cloche", icon: "immersiveengineering:cloche"}
+        {id: "7AFC000000002D02", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:fertilizer", icon: "immersiveengineering:fertilizer"}
+      ]
+      rewards: [
+        {id: "7AFC000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 14}
+        {id: "7AFC000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 2}
+      ]
+    }
+    {
+      id: "7AFC000000002E00"
+      title: "An Actual Crop Under Glass"
+      icon: "minecraft:wheat_seeds"
+      x: 13.73d
+      y: 14.079d
+      description: [
+        "{\"text\":\"Farms and Fluids\",\"color\":\"#B3DCA1\",\"bold\":true}"
+        "{\"text\":\"• Run the Cloche until it puts a real crop in its output, then attach storage to the hatch.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try an eligible second soil/seed pairing after the first crop is collected.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This is the proof for Glasshouse Timing. The Journal tracks your first running crop and can share that progress with your team.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000002D00"]
+      tasks: [
+        {id: "7AFC000000002E01", type: "auram:engineer_milestone", milestone: "work/cloche", icon: "minecraft:wheat_seeds"}
+      ]
+      rewards: [
+        {id: "7AFC000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 19}
+        {id: "7AFC000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000002E12", auto: "disabled", type: "random", table_id: 8861958166758354946L}
+      ]
+    }
+    {
+      id: "7AFC000000002F00"
+      title: "A Botanist’s Glasshouse"
+      icon: "mysticalagriculture:air_seeds"
+      x: 18.098d
+      y: 18.559d
+      description: [
+        "{\"text\":\"Farms and Fluids\",\"color\":\"#B3DCA1\",\"bold\":true}"
+        "{\"text\":\"• When the Mystical Agriculture integration is installed, check the registered Air Seeds recipe and its Farmland requirement in JEI.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try that soil and seed in a powered Cloche.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the recipe present in your world. A wrong soil can leave the Cloche watered and powered with no growth.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      invisible: 1b
+      invisible_until_tasks: 1
+      dependencies: ["7AFC000000002E00"]
+      tasks: [
+        {id: "7AFC000000002F01", type: "auram:engineer_milestone", milestone: "gear/mysticalagriculture:air_seeds", icon: "mysticalagriculture:air_seeds"}
+      ]
+      rewards: [
+        {id: "7AFC000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000003000"
+      title: "Press Hemp for Oil"
+      icon: "immersiveengineering:plantoil_bucket"
+      x: 8.386d
+      y: 16.375d
+      description: [
+        "{\"text\":\"Farms and Fluids\",\"color\":\"#B3DCA1\",\"bold\":true}"
+        "{\"text\":\"• Form the Squeezer and feed it Hemp Seeds.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Accumulate Plant Oil in a barrel or tank and keep the output route free of other fluids.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native hemp recipe gives 120 mB per seed. The Squeezer also has graphite and other material recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000002D00"]
+      tasks: [
+        {id: "7AFC000000003001", type: "auram:engineer_milestone", milestone: "form/squeezer", icon: "immersiveengineering:plantoil_bucket"}
+        {id: "7AFC000000003002", type: "auram:engineer_milestone", milestone: "work/squeezer", icon: "immersiveengineering:plantoil_bucket"}
+      ]
+      rewards: [
+        {id: "7AFC000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 19}
+        {id: "7AFC000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000003012", auto: "disabled", type: "item", item: "minecraft:bucket", count: 2}
+        {id: "7AFC000000003013", auto: "disabled", type: "random", table_id: 8861958166758354946L}
+      ]
+    }
+    {
+      id: "7AFC000000003100"
+      title: "Ferment the Sugars"
+      icon: "immersiveengineering:ethanol_bucket"
+      x: 2.441d
+      y: 17.5d
+      description: [
+        "{\"text\":\"Farms and Fluids\",\"color\":\"#B3DCA1\",\"bold\":true}"
+        "{\"text\":\"• Form the Fermenter and feed it Sugar Cane or another listed input.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Send Ethanol into a second labeled tank.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Sugar Cane recipe gives 80 mB of Ethanol. Reserve its fluid line for the Refinery.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000002D00"]
+      tasks: [
+        {id: "7AFC000000003101", type: "auram:engineer_milestone", milestone: "form/fermenter", icon: "immersiveengineering:ethanol_bucket"}
+        {id: "7AFC000000003102", type: "auram:engineer_milestone", milestone: "work/fermenter", icon: "immersiveengineering:ethanol_bucket"}
+      ]
+      rewards: [
+        {id: "7AFC000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 19}
+        {id: "7AFC000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000003112", auto: "disabled", type: "random", table_id: 8861958166758354946L}
+      ]
+    }
+    {
+      id: "7AFC000000003200"
+      title: "A Continuous Biodiesel Line"
+      icon: "immersiveengineering:biodiesel_bucket"
+      x: 11.054d
+      y: 21.586d
+      description: [
+        "{\"text\":\"Farms and Fluids\",\"color\":\"#B3DCA1\",\"bold\":true}"
+        "{\"text\":\"• Form the Refinery in its Manual orientation.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put Plant Oil and Ethanol into its two inputs, provide Saltpeter in the catalyst slot and keep the Biodiesel outlet clear.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Eight mB each of the two feeds make 16 mB per native operation. Set your upstream batches to keep both sides available.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7AFC000000003000", "7AFC000000003100"]
+      tasks: [
+        {id: "7AFC000000003201", type: "auram:engineer_milestone", milestone: "form/refinery", icon: "immersiveengineering:biodiesel_bucket"}
+        {id: "7AFC000000003202", type: "auram:engineer_milestone", milestone: "work/refinery", icon: "immersiveengineering:biodiesel_bucket"}
+      ]
+      rewards: [
+        {id: "7AFC000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 21}
+        {id: "7AFC000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000003300"
+      title: "Fuel a Working Grid"
+      icon: "immersiveengineering:generator"
+      x: 16.779d
+      y: 25.746d
+      description: [
+        "{\"text\":\"Farms and Fluids\",\"color\":\"#B3DCA1\",\"bold\":true}"
+        "{\"text\":\"• Form a Diesel Generator and route Biodiesel to the lower corners.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Connect a load at the top and check both delivered power and falling fuel level.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A circuit with no available receiving capacity cannot prove real generator use. A fuel payment under load unlocks Diesel Metering.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7AFC000000003200", "7AFC000000001300"]
+      tasks: [
+        {id: "7AFC000000003301", type: "auram:engineer_milestone", milestone: "form/diesel_generator", icon: "immersiveengineering:generator"}
+        {id: "7AFC000000003302", type: "auram:engineer_milestone", milestone: "work/diesel_generator", icon: "immersiveengineering:generator"}
+      ]
+      rewards: [
+        {id: "7AFC000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 23}
+        {id: "7AFC000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000003400"
+      title: "Chemicals to a Solid Sheet"
+      icon: "immersiveengineering:plate_duroplast"
+      x: 10.555d
+      y: 27.632d
+      description: [
+        "{\"text\":\"Farms and Fluids\",\"color\":\"#B3DCA1\",\"bold\":true}"
+        "{\"text\":\"• Follow the installed chemistry recipes from the Manual through Phenolic Resin and Duroplast.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use appropriate compatible tanks and keep their names visible.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Duroplast replaces simpler materials in advanced components. Redstone Acid, Herbicide and other liquids have their own useful recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000003200"]
+      tasks: [
+        {id: "7AFC000000003401", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:phenolic_resin_bucket", icon: "immersiveengineering:phenolic_resin_bucket"}
+        {id: "7AFC000000003402", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:plate_duroplast", icon: "immersiveengineering:plate_duroplast"}
+      ]
+      rewards: [
+        {id: "7AFC000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 20}
+        {id: "7AFC000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000003500"
+      title: "The Surveyor’s Kit"
+      icon: "immersiveengineering:sample_drill"
+      x: -5.207d
+      y: 11.312d
+      description: [
+        "{\"text\":\"Field Survey\",\"color\":\"#CFDAEC\",\"bold\":true}"
+        "{\"text\":\"• Build a Core Sample Drill, put it on solid rock and connect side power.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Make Mineral Survey Tools for a second way to check geology in the field.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Drill prints the site's contents or a dry result. Study the sample before reserving expensive Excavator parts.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFC000000003501", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:sample_drill", icon: "immersiveengineering:sample_drill"}
+        {id: "7AFC000000003502", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:survey_tools", icon: "immersiveengineering:survey_tools"}
+      ]
+      rewards: [
+        {id: "7AFC000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 14}
+        {id: "7AFC000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 2}
+        {id: "7AFC000000003512", auto: "disabled", type: "item", item: "immersiveengineering:wirecoil_copper", count: 3}
+        {id: "7AFC000000003513", auto: "disabled", type: "random", table_id: 8861958166758354945L}
+      ]
+    }
+    {
+      id: "7AFC000000003600"
+      title: "Read the Core"
+      icon: "immersiveengineering:coresample"
+      x: -4.071d
+      y: 17.319d
+      description: [
+        "{\"text\":\"Field Survey\",\"color\":\"#CFDAEC\",\"bold\":true}"
+        "{\"text\":\"• Start the powered Drill, then use it again to retrieve the actual Core Sample when drilling stops.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read the vein and remaining yield of that location.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A dry sample is still useful. Try a second location or buy a deposit map before deciding where to build.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000003500"]
+      tasks: [
+        {id: "7AFC000000003601", type: "auram:engineer_milestone", milestone: "survey/sample", icon: "immersiveengineering:coresample"}
+      ]
+      rewards: [
+        {id: "7AFC000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 19}
+        {id: "7AFC000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000003612", auto: "disabled", type: "random", table_id: 8861958166758354946L}
+      ]
+    }
+    {
+      id: "7AFC000000003700"
+      title: "The Geologist’s Map"
+      icon: "minecraft:filled_map"
+      x: -2.956d
+      y: 23.088d
+      description: [
+        "{\"text\":\"Field Survey\",\"color\":\"#CFDAEC\",\"bold\":true}"
+        "{\"text\":\"• Buy a Mineral Deposit Map from the relevant engineer profession and locate the marked area.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Verify a promising site with a new Core Sample.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A mineral map is a hint about the world beneath you. The core shows the result at the chosen location.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000003600"]
+      tasks: [
+        {id: "7AFC000000003701", type: "auram:engineer_milestone", milestone: "survey/map", icon: "minecraft:filled_map"}
+      ]
+      rewards: [
+        {id: "7AFC000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 21}
+        {id: "7AFC000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000003800"
+      title: "A Wheel That Brings Up Ore"
+      icon: "immersiveengineering:excavator"
+      x: -7.742d
+      y: 22.423d
+      description: [
+        "{\"text\":\"Field Survey\",\"color\":\"#CFDAEC\",\"bold\":true}"
+        "{\"text\":\"• Build the engine and Bucket Wheel in their combined Manual layout.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Form the engine, supply the side FE input and route the rear hopper output into storage.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Use the full Excavator preview in the Manual.\",\"color\":\"#CFDAEC\"}"
+        "{\"text\":\"Fit the separate Bucket Wheel inside the braces.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use a promising vein and clear obstructions. Watch the wheel and state of the deposit as the rig extracts results.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7AFC000000003600", "7AFC000000001300"]
+      tasks: [
+        {id: "7AFC000000003801", type: "auram:engineer_milestone", milestone: "form/excavator", icon: "immersiveengineering:excavator"}
+        {id: "7AFC000000003802", type: "auram:engineer_milestone", milestone: "work/excavator", icon: "immersiveengineering:excavator"}
+      ]
+      rewards: [
+        {id: "7AFC000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 21}
+        {id: "7AFC000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000003900"
+      title: "An Industrial Site in Service"
+      icon: "immersiveengineering:heavy_engineering"
+      x: -9.611d
+      y: 27.835d
+      description: [
+        "{\"text\":\"Field Survey\",\"color\":\"#CFDAEC\",\"bold\":true}"
+        "{\"text\":\"• Run the Excavator, Arc Furnace and Diesel circuit on this branch.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Route their products and power so workers can access each part of the site.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This capstone pays the second personal Adapt Power point. The outputs prove industrial operation even if your three rigs work in separate shops.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7AFC000000003800", "7AFC000000002300", "7AFC000000003300"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AFC000000003901", type: "auram:engineer_milestone", milestone: "work/excavator", icon: "immersiveengineering:heavy_engineering"}
+        {id: "7AFC000000003902", type: "auram:engineer_milestone", milestone: "work/arc_furnace", icon: "immersiveengineering:heavy_engineering"}
+        {id: "7AFC000000003903", type: "auram:engineer_milestone", milestone: "work/diesel_generator", icon: "immersiveengineering:heavy_engineering"}
+      ]
+      rewards: [
+        {id: "7AFC000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 44}
+        {id: "7AFC000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 8}
+        {id: "7AFC000000003912", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AFC000000003913", auto: "disabled", type: "item", item: "immersiveengineering:heavy_engineering", count: 4}
+        {id: "7AFC000000003914", auto: "disabled", type: "random", table_id: 8861958166758354947L}
+      ]
+    }
+    {
+      id: "7AFC000000003A00"
+      title: "A Drill You Carry"
+      icon: "immersiveengineering:drill"
+      x: -11.005d
+      y: 15.43d
+      description: [
+        "{\"text\":\"Field Survey\",\"color\":\"#CFDAEC\",\"bold\":true}"
+        "{\"text\":\"• Fit an Iron Drill Head to a Mining Drill, fill it with a supported fuel and test it on eligible terrain.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the Workbench to fit a suitable upgrade.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the fuel requirement separate from the stationary Core Sample Drill. Check the current head and dig pattern before use.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000003500"]
+      tasks: [
+        {id: "7AFC000000003A01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:drill", icon: "immersiveengineering:drill"}
+        {id: "7AFC000000003A02", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:drillhead_iron", icon: "immersiveengineering:drillhead_iron"}
+      ]
+      rewards: [
+        {id: "7AFC000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 16}
+        {id: "7AFC000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+      ]
+    }
+    {
+      id: "7AFC000000003B00"
+      title: "Heads, Seals and Portable Repairs"
+      icon: "immersiveengineering:drillhead_steel"
+      x: -12.327d
+      y: 21.174d
+      description: [
+        "{\"text\":\"Field Survey\",\"color\":\"#CFDAEC\",\"bold\":true}"
+        "{\"text\":\"• Try the Steel Drill Head and a Pressurized Air Tank where the upgrade makes sense.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bring a Maintenance Kit for modifying native equipment away from the bench.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Mine Drill uses fuel and head durability. Additional Augers and the other upgrades specialize the job.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000003A00"]
+      tasks: [
+        {id: "7AFC000000003B01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:drillhead_steel", icon: "immersiveengineering:drillhead_steel"}
+        {id: "7AFC000000003B02", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:toolupgrade_drill_waterproof", icon: "immersiveengineering:toolupgrade_drill_waterproof"}
+        {id: "7AFC000000003B03", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:maintenance_kit", icon: "immersiveengineering:maintenance_kit"}
+      ]
+      rewards: [
+        {id: "7AFC000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000003B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000003C00"
+      title: "The Forester’s Buzzsaw"
+      icon: "immersiveengineering:buzzsaw"
+      x: -16.592d
+      y: 19.374d
+      description: [
+        "{\"text\":\"Field Survey\",\"color\":\"#CFDAEC\",\"bold\":true}"
+        "{\"text\":\"• Fit a Sawblade and fuel the Buzzsaw.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use it where the native tree detection can finish the work and try a Blade Quiver for extra blades.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A stationary Sawmill and a hand-held Buzzsaw are two separate jobs. Swap to the blade suited to the material.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000003A00"]
+      tasks: [
+        {id: "7AFC000000003C01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:buzzsaw", icon: "immersiveengineering:buzzsaw"}
+        {id: "7AFC000000003C02", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:sawblade", icon: "immersiveengineering:sawblade"}
+        {id: "7AFC000000003C03", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:toolupgrade_buzzsaw_spareblades", icon: "immersiveengineering:toolupgrade_buzzsaw_spareblades"}
+      ]
+      rewards: [
+        {id: "7AFC000000003C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000003C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000003D00"
+      title: "Outfit the Engineer"
+      icon: "immersiveengineering:toolbox"
+      x: -14.705d
+      y: 4.006d
+      description: [
+        "{\"text\":\"Engineering Equipment\",\"color\":\"#C9B6E6\",\"bold\":true}"
+        "{\"text\":\"• Make the Engineer’s Toolbox for field gear and Ear Defenders for a loud workshop.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the Manual for the supported volume controls and armor attachment.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Tool Box can organize the things you keep reaching for. Keep the Hammer somewhere you can find it after toggling a dozen machines.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AFC000000003D01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:toolbox", icon: "immersiveengineering:toolbox"}
+        {id: "7AFC000000003D02", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:earmuffs", icon: "immersiveengineering:earmuffs"}
+      ]
+      rewards: [
+        {id: "7AFC000000003D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 14}
+        {id: "7AFC000000003D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 2}
+        {id: "7AFC000000003D12", auto: "disabled", type: "random", table_id: 8861958166758354945L}
+      ]
+    }
+    {
+      id: "7AFC000000003E00"
+      title: "Put Power Into a Device"
+      icon: "immersiveengineering:charging_station"
+      x: -15.996d
+      y: 12.584d
+      description: [
+        "{\"text\":\"Engineering Equipment\",\"color\":\"#C9B6E6\",\"bold\":true}"
+        "{\"text\":\"• Supply a Charging Station and insert an eligible device, such as the Railgun.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Watch the energy indicator rise before taking the item back.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The first successful transfer unlocks Charge Controller. A full device and an empty station both stop native work.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000003D00"]
+      tasks: [
+        {id: "7AFC000000003E01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:charging_station", icon: "immersiveengineering:charging_station"}
+        {id: "7AFC000000003E02", type: "auram:engineer_milestone", milestone: "work/charging_station", icon: "immersiveengineering:charging_station"}
+      ]
+      rewards: [
+        {id: "7AFC000000003E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 19}
+        {id: "7AFC000000003E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+        {id: "7AFC000000003E12", auto: "disabled", type: "random", table_id: 8861958166758354946L}
+      ]
+    }
+    {
+      id: "7AFC000000003F00"
+      title: "A Battery on Your Back"
+      icon: "immersiveengineering:powerpack"
+      x: -21.086d
+      y: 16.588d
+      description: [
+        "{\"text\":\"Engineering Equipment\",\"color\":\"#C9B6E6\",\"bold\":true}"
+        "{\"text\":\"• Fit an LV Accumulator to the Accumulator Backpack, charge it and wear it in an eligible equipment slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Explore the Induction Charger and other compatible upgrades for field use.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read the item’s output behavior and keep it topped up before a long trip. Active upgrades draw from stored FE.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFC000000003E00"]
+      tasks: [
+        {id: "7AFC000000003F01", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:powerpack", icon: "immersiveengineering:powerpack"}
+        {id: "7AFC000000003F02", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:capacitor_lv", icon: "immersiveengineering:capacitor_lv"}
+        {id: "7AFC000000003F03", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:toolupgrade_powerpack_induction", icon: "immersiveengineering:toolupgrade_powerpack_induction"}
+      ]
+      rewards: [
+        {id: "7AFC000000003F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000003F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000004000"
+      title: "A Way Across the Valley"
+      icon: "immersiveengineering:skyhook"
+      x: -18.29d
+      y: 10.574d
+      description: [
+        "{\"text\":\"Engineering Equipment\",\"color\":\"#C9B6E6\",\"bold\":true}"
+        "{\"text\":\"• Use a Skyhook on a suitable wire and set up a safe route across your work site.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the Collapsible Glider ready for a descent.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Dedicated structural wire can serve as the route without carrying a live load through your travel path.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000003D00"]
+      tasks: [
+        {id: "7AFC000000004001", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:skyhook", icon: "immersiveengineering:skyhook"}
+        {id: "7AFC000000004002", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:glider", icon: "immersiveengineering:glider"}
+        {id: "7AFC000000004003", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:wirecoil_structure_steel", icon: "immersiveengineering:wirecoil_structure_steel"}
+      ]
+      rewards: [
+        {id: "7AFC000000004010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 16}
+        {id: "7AFC000000004011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+      ]
+    }
+    {
+      id: "7AFC000000004100"
+      title: "The Engineer’s Equipment Rack"
+      icon: "immersiveengineering:revolver"
+      x: -21.568d
+      y: 5.875d
+      description: [
+        "{\"text\":\"Engineering Equipment\",\"color\":\"#C9B6E6\",\"bold\":true}"
+        "{\"text\":\"• Prepare a Revolver and Speedloader through the Workbench route.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the Manual for compatible cartridges and equip an in-game test load.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Blueprint categories differ. The revolver parts and the ammunition you take into the world can be made on separate prints.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000003D00"]
+      tasks: [
+        {id: "7AFC000000004101", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:revolver", icon: "immersiveengineering:revolver"}
+        {id: "7AFC000000004102", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:speedloader", icon: "immersiveengineering:speedloader"}
+      ]
+      rewards: [
+        {id: "7AFC000000004110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 16}
+        {id: "7AFC000000004111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+      ]
+    }
+    {
+      id: "7AFC000000004200"
+      title: "A Powered Projectile Tool"
+      icon: "immersiveengineering:railgun"
+      x: -26.577d
+      y: 10.968d
+      description: [
+        "{\"text\":\"Engineering Equipment\",\"color\":\"#C9B6E6\",\"bold\":true}"
+        "{\"text\":\"• Build and charge a Railgun and select a supported projectile from the Manual.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fit a Precision Scope if the job calls for that upgrade.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Railgun and Revolver draw different resources. Check the charge indicator before a test shot.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000004100"]
+      tasks: [
+        {id: "7AFC000000004201", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:railgun", icon: "immersiveengineering:railgun"}
+        {id: "7AFC000000004202", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:toolupgrade_railgun_scope", icon: "immersiveengineering:toolupgrade_railgun_scope"}
+      ]
+      rewards: [
+        {id: "7AFC000000004210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000004211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000004300"
+      title: "Carry the Right Fluid"
+      icon: "immersiveengineering:chemthrower"
+      x: -28.43d
+      y: 7.744d
+      description: [
+        "{\"text\":\"Engineering Equipment\",\"color\":\"#C9B6E6\",\"bold\":true}"
+        "{\"text\":\"• Equip a Chemical Thrower and pick a fluid with a documented native effect.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try the compatible tank upgrade and keep the spare fluids separated.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A change of liquid can change the in-game effect completely. Check compatibility in the Manual before filling the hand tool.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000004100"]
+      tasks: [
+        {id: "7AFC000000004301", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:chemthrower", icon: "immersiveengineering:chemthrower"}
+        {id: "7AFC000000004302", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:toolupgrade_chemthrower_multitank", icon: "immersiveengineering:toolupgrade_chemthrower_multitank"}
+      ]
+      rewards: [
+        {id: "7AFC000000004310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000004311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000004400"
+      title: "Workshop Protection"
+      icon: "immersiveengineering:shield"
+      x: -29.627d
+      y: 4.342d
+      description: [
+        "{\"text\":\"Engineering Equipment\",\"color\":\"#C9B6E6\",\"bold\":true}"
+        "{\"text\":\"• Make a Heavy Plated Shield with a Flashbulb upgrade and prepare Faraday equipment for electrical work.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Faraday armor and the shield protect against different hazards. Finish the appropriate set before testing defenses.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000004100"]
+      tasks: [
+        {id: "7AFC000000004401", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:shield", icon: "immersiveengineering:shield"}
+        {id: "7AFC000000004402", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:toolupgrade_shield_flash", icon: "immersiveengineering:toolupgrade_shield_flash"}
+        {id: "7AFC000000004403", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:armor_faraday_chestplate", icon: "immersiveengineering:armor_faraday_chestplate"}
+      ]
+      rewards: [
+        {id: "7AFC000000004410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 18}
+        {id: "7AFC000000004411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 4}
+      ]
+    }
+    {
+      id: "7AFC000000004500"
+      title: "Controlled Industrial Defenses"
+      icon: "immersiveengineering:tesla_coil"
+      x: -36.779d
+      y: 5.39d
+      description: [
+        "{\"text\":\"Engineering Equipment\",\"color\":\"#C9B6E6\",\"bold\":true}"
+        "{\"text\":\"• Install a Tesla Coil or Turret in a controlled area, verify targeting and wire its shutoff.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try both native turret types as separate equipment projects.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep tests away from players, livestock and valuable equipment. The control mode and supply line determine when it operates.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000004400"]
+      tasks: [
+        {id: "7AFC000000004501", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:tesla_coil", icon: "immersiveengineering:tesla_coil"}
+        {id: "7AFC000000004502", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:turret_gun", icon: "immersiveengineering:turret_gun"}
+        {id: "7AFC000000004503", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:turret_chem", icon: "immersiveengineering:turret_chem"}
+      ]
+      rewards: [
+        {id: "7AFC000000004510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 20}
+        {id: "7AFC000000004511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 5}
+      ]
+    }
+    {
+      id: "7AFC000000004600"
+      title: "An Engineer’s Signature"
+      icon: "immersiveengineering:shader_bag_common"
+      x: -22.865d
+      y: 0.636d
+      description: [
+        "{\"text\":\"Engineering Equipment\",\"color\":\"#C9B6E6\",\"bold\":true}"
+        "{\"text\":\"• Find a Shader Grabbag through engineer trades or exploration.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open it and apply a compatible pattern to supported gear using the Manual.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Patterns are cosmetic and have their own rarity. Choose a favorite without spending any functional upgrades.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000003D00"]
+      tasks: [
+        {id: "7AFC000000004601", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:shader_bag_common", icon: "immersiveengineering:shader_bag_common"}
+      ]
+      rewards: [
+        {id: "7AFC000000004610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 16}
+        {id: "7AFC000000004611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+      ]
+    }
+    {
+      id: "7AFC000000004700"
+      title: "Useful Bits for a Workshop"
+      icon: "immersiveengineering:electromagnet"
+      x: -22.726d
+      y: -2.036d
+      description: [
+        "{\"text\":\"Engineering Equipment\",\"color\":\"#C9B6E6\",\"bold\":true}"
+        "{\"text\":\"• Try an Electromagnet to move suitable dropped items and a Strip Curtain for an entrance.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put a Jump Cushion where vertical jobs need a soft landing.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"These fixtures solve small problems. The Manual shows each working face and its configuration.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFC000000003D00"]
+      tasks: [
+        {id: "7AFC000000004701", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:electromagnet", icon: "immersiveengineering:electromagnet"}
+        {id: "7AFC000000004702", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:strip_curtain", icon: "immersiveengineering:strip_curtain"}
+        {id: "7AFC000000004703", type: "auram:engineer_milestone", milestone: "gear/immersiveengineering:cushion", icon: "immersiveengineering:cushion"}
+      ]
+      rewards: [
+        {id: "7AFC000000004710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:engineer", amount: 16}
+        {id: "7AFC000000004711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:engineer", amount: 3}
+      ]
+    }
+  ]
+}
