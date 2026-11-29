@@ -51,7 +51,10 @@ Dreamtinker, Tinkers’ Weaponry, Tinkers’ Jewelry, Tinkers’ Unexplored, the
 Hoes and Shovels add-ons, and optional NuclearCraft material configurations
 expand the catalogue. The core chapter uses the installed TCon routes and
 identifies add-on material and tool viability from the current JEI instance.
-TConstruct's own jar contains no Tips resources.
+Auram’s generated rock recipes convert four matching Cobalt Rocks into
+Raw Cobalt. The Cobalt Shard remains a separate native resource. See
+`config/auram/rock_recipes.json` and `auram:gen_tconstruct_cobalt_rock`.
+TConstruct’s own jar contains no Tips resources.
 
 ### Native player and transaction evidence
 
@@ -137,7 +140,7 @@ the epic roll. All claims are manual.
 | Field-tested gear | Hostile attacks while wearing functional Tinker armor; actual fall in supported boots | 12 each | 3 per armor hit up to 36 |
 | Work a Slime Staff | Native paid cast, launch or warp with a Staff | 16 | 3 per launch up to 36 |
 | Fish with a hand-built rod | A nonempty, uncanceled catch from the native combat fishing hook | 14 | 3 per catch up to 36 |
-| Travel and gadgets | Native island, ancient acquisition and Piggybackpack receipts; exact starter and gadget recipes | 9–18 | Gadget crafts 2 each up to 24 |
+| Travel and gadgets | Native island and ancient acquisition receipts, a successful pig pickup, and exact starter and gadget recipes | 9–18 | Gadget crafts and pig carries each 2 per success up to 24 |
 
 Field credit goes to the real survival player who completed the action.
 The durability test runs after native mod hooks. Projectile attribution
@@ -149,9 +152,9 @@ A player who retrieves their unfilled pattern earns no casting credit.
 
 ## Ranked adaptations
 
-All six use their own 16×16 icon. Knowledge costs are 1, 3 and 5 per
-rank with the normal Adapt Power requirement. Native validation, material
-compatibility, armor integrity and wear hooks still apply.
+All six use their own 16×16 icon. Each starts at cost 1 with base cost 2
+and has three ranks. Native material compatibility, armor integrity and
+wear hooks still apply.
 
 | Adaptation path | Required play | Ranks I / II / III |
 | --- | --- | --- |
@@ -161,6 +164,7 @@ compatibility, armor integrity and wear hooks still apply.
 | `forging/true_draw` | A hostile hit with a native Tinker launcher | 10% / 20% / 30% less random spread on subsequent shots. Native range, speed and projectile costs apply. |
 | `forging/plate_temper` | Acquire, make or cast functional Plate armor | 2% / 4% / 6% per intact Plate piece against melee/projectile impacts after native damage handling, capped at four pieces. |
 | `forging/slime_tread` | Take a real fall hit in Traveler’s Boots or Slimeboots | 10% / 20% / 30% reduction on eligible subsequent fall hits. |
+
 ## Quest ledger
 
 | Order | Depends on | Evidence | XP / Knowledge / Power | Supplies | Reference |
@@ -232,6 +236,6 @@ compatibility, armor integrity and wear hooks still apply.
 | Mark a Display with a Fancy Frame (`7AB0000000004100`) | Carry a Passenger | `tconstruct:gold_item_frame`, `tconstruct:clear_item_frame` | 15 / 1 / 0 | — | Tinkers’ Gadgetry · Fancy Frames |
 | Mark the Return Route (`7AB0000000004200`) | Carry a Passenger | `tconstruct:glow_ball` | 14 / 1 / 0 | — | gadgets/glow_ball |
 | Bring One Slice of Slime (`7AB0000000004300`) | Carry a Passenger | `tconstruct:sky_cake` | 14 / 1 / 0 | — | Tinkers’ Gadgetry · Cakes and gadgets/cake |
-| Bind the Shelf of Manuals (`7AB0000000004400`) | A Place at the Tinker Bench | `tconstruct:materials_and_you`, `tconstruct:puny_smelting`, `tconstruct:mighty_smelting`, `tconstruct:fantastic_foundry`, `tconstruct:encyclopedia` | 20 / 2 / 0 | — | data/tconstruct/recipes/common and Encyclopedia · Focus |
+| Bind the Shelf of Manuals (`7AB0000000004400`) | A Place at the Tinker Bench | `tconstruct:materials_and_you`, `tconstruct:puny_smelting`, `tconstruct:mighty_smelting`, `tconstruct:fantastic_foundry`, `tconstruct:tinkers_gadgetry`, `tconstruct:encyclopedia` | 20 / 2 / 0 | — | data/tconstruct/recipes/common and Encyclopedia · Focus |
 
 The Journal awards 1332 Forging XP, 154 Knowledge, and 1 Power across every quest.
