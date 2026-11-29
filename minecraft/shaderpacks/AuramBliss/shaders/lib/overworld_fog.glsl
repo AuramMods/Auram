@@ -387,9 +387,10 @@ vec4 GetVolumetricFog(
                 if (haboobDepth > 0.0) {
                     float sandShare = haboobDepth / max(fogOpticalDepth, 1e-6);
                     lighting *= 1.0 - sandShare;
-                    vec3 sandLight = auramHaboobLight(sunElevation, haboobExposure, DirectLight, indirectLight);
                     #ifdef AURAM_FLUX_BACKEND
-                        sandLight = auramTintFluxLight(sandLight, 0.55 * fluxFog);
+                        vec3 sandLight = auramHaboobLight(sunElevation, haboobExposure, fluxFog);
+                    #else
+                        vec3 sandLight = auramHaboobLight(sunElevation, haboobExposure, 0.0);
                     #endif
                     sandScattering += sandLight * (scatteringWeight * sandShare);
                 }
