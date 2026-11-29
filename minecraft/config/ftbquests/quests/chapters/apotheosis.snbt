@@ -1,0 +1,1757 @@
+{
+  id: "7AB2000000000000"
+  filename: "apotheosis"
+  title: "Apotheosis"
+  icon: "apotheosis:sigil_of_rebirth"
+  order_index: -66
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AB2000000000100"
+      title: "Open the Chronicle"
+      icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "apotheosis:apoth_chronicle"}}
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"The Chronicle of Shadows\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Hold the Chronicle of Shadows or select it in your Akashic Tome.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• You can also find Apotheosis gear or begin native work.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Take your next step in any of the six arts. The Chronicle’s diagrams use the exact stats shown in the table.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000000101", type: "auram:apotheology_milestone", milestone: "discovery", icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "apotheosis:apoth_chronicle"}}}
+      ]
+      rewards: [
+        {id: "7AB2000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 12}
+        {id: "7AB2000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 1}
+      ]
+    }
+    {
+      id: "7AB2000000000200"
+      title: "Pay for the First Inscription"
+      icon: "minecraft:enchanting_table"
+      x: -1.074d
+      y: -4.473d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Take lapis, experience and an enchantable item to an Enchanting Table.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Pay for one inscription.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use the question mark beside a prepared item to inspect power, weights and possible results. A paid enchant opens Economical Inscription.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000100"]
+      tasks: [
+        {id: "7AB2000000000201", type: "auram:apotheology_milestone", milestone: "work/enchant", icon: "minecraft:enchanting_table"}
+      ]
+      rewards: [
+        {id: "7AB2000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 15}
+        {id: "7AB2000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000000300"
+      title: "Raise the Ordinary Library"
+      icon: "minecraft:bookshelf"
+      x: -3.065d
+      y: -6.182d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Build fifteen working bookshelves around the table and complete a level-30 enchant.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Leave the required air spaces open. If the top offer is too low, check Eterna with the item inserted.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000200"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000000301", type: "auram:apotheology_milestone", milestone: "table/30", icon: "minecraft:bookshelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 17}
+        {id: "7AB2000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000000400"
+      title: "Read the Three Meters"
+      icon: "apotheosis:sightshelf"
+      x: 2.454d
+      y: -6.449d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Complete an enchant with at least 10 Eterna, 10 Quanta and 10 Arcana.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try Candles and Skull blocks in valid shelf positions.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Eterna sets maximum level. Quanta widens power. Arcana changes rarity weights. Preview clues are a fourth concern.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000200"]
+      tasks: [
+        {id: "7AB2000000000401", type: "auram:apotheology_milestone", milestone: "table/stats", icon: "apotheosis:sightshelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000000500"
+      title: "Raise the Lower Bound"
+      icon: "apotheosis:rectifier"
+      x: 2.619d
+      y: -8.819d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft a Rectifier.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the lower end of the power slider with and without it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"An Amethyst Cluster contributes a little rectification. Sightshelves give clues when you want better previews.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000400"]
+      tasks: [
+        {id: "7AB2000000000501", type: "auram:apotheology_milestone", milestone: "hardware/rectifier", icon: "apotheosis:rectifier"}
+      ]
+      rewards: [
+        {id: "7AB2000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000000600"
+      title: "Narrow the Selection"
+      icon: "apotheosis:weapon_tome"
+      x: 3.829d
+      y: -5.74d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft a Weapon Tome and Pickaxe Tome.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare their available enchantments in the info panel.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"A typed tome becomes an enchanted book when paid for. Use the right type for the item you mean to improve.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000200"]
+      tasks: [
+        {id: "7AB2000000000601", type: "auram:apotheology_milestone", milestone: "hardware/weapon_tome", icon: "apotheosis:weapon_tome"}
+        {id: "7AB2000000000602", type: "auram:apotheology_milestone", milestone: "hardware/pickaxe_tome", icon: "apotheosis:pickaxe_tome"}
+      ]
+      rewards: [
+        {id: "7AB2000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 13}
+        {id: "7AB2000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000000700"
+      title: "Bring Back a Hellshelf"
+      icon: "apotheosis:hellshelf"
+      x: -7.664d
+      y: -5.089d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft a Hellshelf with Nether Bricks, a Blaze Rod, a bookshelf and a normal Potion of Regeneration.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Place the shelf in the working ring. Look for a higher Eterna cap than the ordinary shelf.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000300"]
+      tasks: [
+        {id: "7AB2000000000701", type: "auram:apotheology_milestone", milestone: "hardware/hellshelf", icon: "apotheosis:hellshelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000000800"
+      title: "Infuse the Hellshelf"
+      icon: "apotheosis:infused_hellshelf"
+      x: -9.58d
+      y: -6.361d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Put a Hellshelf into the enchant slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Reach at least 22.5 Eterna and 30 Quanta, then pay for the third offer.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The finished item is labeled Infused Hellshelf. Keep some normal shelves outside the item slot to provide the required power.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000700"]
+      tasks: [
+        {id: "7AB2000000000801", type: "auram:apotheology_milestone", milestone: "infusion/infused_hellshelf", icon: "apotheosis:infused_hellshelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 20}
+        {id: "7AB2000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000000900"
+      title: "Choose Fire or Glowstone"
+      icon: "apotheosis:glowing_hellshelf"
+      x: -12.036d
+      y: -6.752d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft the Glowing upgrade with Glowstone and the Blazing upgrade with Fire Charges and Blaze Powder.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Compare their stat lines in the shelf ring. Swap shelves to tune Quanta or Arcana for the upcoming recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000800"]
+      tasks: [
+        {id: "7AB2000000000901", type: "auram:apotheology_milestone", milestone: "hardware/glowing_hellshelf", icon: "apotheosis:glowing_hellshelf"}
+        {id: "7AB2000000000902", type: "auram:apotheology_milestone", milestone: "hardware/blazing_hellshelf", icon: "apotheosis:blazing_hellshelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 15}
+        {id: "7AB2000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000000A00"
+      title: "Bring Back a Seashelf"
+      icon: "apotheosis:seashelf"
+      x: -5.821d
+      y: -7.124d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft a Seashelf with Prismarine Bricks, a Water Bottle, a bookshelf and a Pufferfish.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The sea route reaches the same next Eterna stage. It starts with a different stat balance.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000300"]
+      tasks: [
+        {id: "7AB2000000000A01", type: "auram:apotheology_milestone", milestone: "hardware/seashelf", icon: "apotheosis:seashelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000000B00"
+      title: "Infuse the Seashelf"
+      icon: "apotheosis:infused_seashelf"
+      x: -7.276d
+      y: -8.906d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Put a Seashelf into the enchant slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Reach 22.5 Eterna, 15 Quanta and 10 Arcana. Pay the third offer.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Make spares for the Crystal, Heart, and Filtering upgrades you want to build.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000A00"]
+      tasks: [
+        {id: "7AB2000000000B01", type: "auram:apotheology_milestone", milestone: "infusion/infused_seashelf", icon: "apotheosis:infused_seashelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 20}
+        {id: "7AB2000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000000C00"
+      title: "Shape the Ocean Shelves"
+      icon: "apotheosis:crystal_seashelf"
+      x: -9.507d
+      y: -10.003d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft the Crystal Seashelf with Prismarine Crystals and the Heart Seashelf with a Heart of the Sea and Shards.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Choose the bill that suits your shelf plan. Higher Arcana changes rarity weights.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000B00"]
+      tasks: [
+        {id: "7AB2000000000C01", type: "auram:apotheology_milestone", milestone: "hardware/crystal_seashelf", icon: "apotheosis:crystal_seashelf"}
+        {id: "7AB2000000000C02", type: "auram:apotheology_milestone", milestone: "hardware/heart_seashelf", icon: "apotheosis:heart_seashelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 15}
+        {id: "7AB2000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000000D00"
+      title: "Blacklist an Enchantment"
+      icon: "apotheosis:filtering_shelf"
+      x: -7.907d
+      y: -11.31d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft a Seashelf of Aquatic Filtration.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put a single-enchantment book in a slot like a Chiseled Bookshelf.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Put the filter shelf in the active ring and check the info panel. It can blacklist up to six entries.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000B00"]
+      tasks: [
+        {id: "7AB2000000000D01", type: "auram:apotheology_milestone", milestone: "hardware/filtering_shelf", icon: "apotheosis:filtering_shelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 16}
+        {id: "7AB2000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000000E00"
+      title: "Put Sixty Levels to Work"
+      icon: "apotheosis:rectifier_t2"
+      x: -1.472d
+      y: -9.081d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Use upgraded Hell or Sea shelves to prepare a real level-60 offer.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect the result after paying.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"This opens the Deep Dark shelf route. Both shelf families remain useful for tuning.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000300"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000000E01", type: "auram:apotheology_milestone", milestone: "table/60", icon: "apotheosis:rectifier_t2"}
+      ]
+      rewards: [
+        {id: "7AB2000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 22}
+        {id: "7AB2000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000000F00"
+      title: "Wake a Dormant Deepshelf"
+      icon: "apotheosis:deepshelf"
+      x: -2.685d
+      y: -11.182d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft a Dormant Deepshelf from six tagged Deepslate and three books.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Infuse at 30 Eterna, 40 Quanta and 40 Arcana.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Take the finished Deepshelf and use it in the ring. Reserve an unmodified copy for the treasure-shelf recipe if you want it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000E00"]
+      tasks: [
+        {id: "7AB2000000000F01", type: "auram:apotheology_milestone", milestone: "infusion/deepshelf", icon: "apotheosis:deepshelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 20}
+        {id: "7AB2000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000001000"
+      title: "Collect the Echo in the Dark"
+      icon: "apotheosis:echoing_deepshelf"
+      x: -6.131d
+      y: -12.363d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Find an Echo Shard in an Ancient City.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add it and Candles to a Deepshelf to craft an Echoing Deepshelf.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"You can use the Soul-Touched upgrade with Sculk and a Soul Lantern as a separate route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000F00"]
+      tasks: [
+        {id: "7AB2000000001001", type: "auram:apotheology_milestone", milestone: "hardware/echoing_deepshelf", icon: "apotheosis:echoing_deepshelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000001100"
+      title: "Make a Soul-Touched Shelf"
+      icon: "apotheosis:soul_touched_deepshelf"
+      x: -4.217d
+      y: -13.14d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Bring Sculk back with the appropriate Silk Touch tool, then add Sculk and a Soul Lantern to a Deepshelf.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Build the shelf tier that fills your missing stat. Read the new capped Eterna on its tooltip.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000F00"]
+      tasks: [
+        {id: "7AB2000000001101", type: "auram:apotheology_milestone", milestone: "hardware/soul_touched_deepshelf", icon: "apotheosis:soul_touched_deepshelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000001200"
+      title: "Take the Warden Tendril"
+      icon: "apotheosis:warden_tendril"
+      x: -2.208d
+      y: -13.622d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Obtain a real Warden Tendril.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Study the installed Warden loot and choose a safe way to recover it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The Tendril is for Sculkshelves. A regular Sculk Catalyst alone cannot replace it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000F00"]
+      tasks: [
+        {id: "7AB2000000001201", type: "auram:apotheology_milestone", milestone: "hardware/warden_tendril", icon: "apotheosis:warden_tendril"}
+      ]
+      rewards: [
+        {id: "7AB2000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 22}
+        {id: "7AB2000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000001300"
+      title: "Build a Sculk Shelf"
+      icon: "apotheosis:soul_touched_sculkshelf"
+      x: -2.576d
+      y: -15.893d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Add Sculk, a Catalyst and a Warden Tendril to an Echoing or Soul-Touched Deepshelf, then finish a level-80 enchant.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The next major ingredient comes from a Dragon. Preserve a high-Arcana layout for its infusion.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000001200"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000001301", type: "auram:apotheology_milestone", milestone: "table/80", icon: "apotheosis:soul_touched_sculkshelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 22}
+        {id: "7AB2000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000001400"
+      title: "Leave Room for Treasure"
+      icon: "apotheosis:treasure_shelf"
+      x: -0.151d
+      y: -13.799d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft a Deepshelf of Arcane Treasures.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place it in the active ring and inspect the newly eligible enchantments.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"This opens the pool to curses as well. Pair it with a filter shelf when you want tighter control.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000F00"]
+      tasks: [
+        {id: "7AB2000000001401", type: "auram:apotheology_milestone", milestone: "hardware/treasure_shelf", icon: "apotheosis:treasure_shelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 17}
+        {id: "7AB2000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000001500"
+      title: "Stabilize Dragon’s Breath"
+      icon: "apotheosis:infused_breath"
+      x: -2.944d
+      y: -18.163d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Collect Dragon’s Breath in bottles.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Infuse one at 40+ Eterna, 15–25 Quanta, and 60+ Arcana.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"A successful infusion makes three units. Use a shelf that reduces Quanta if your current table is too variable.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000001300"]
+      tasks: [
+        {id: "7AB2000000001501", type: "auram:apotheology_milestone", milestone: "infusion/infused_breath", icon: "apotheosis:infused_breath"}
+      ]
+      rewards: [
+        {id: "7AB2000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 23}
+        {id: "7AB2000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000001600"
+      title: "Survey the Outer End"
+      icon: "apotheosis:draconic_endshelf"
+      x: -3.313d
+      y: -20.433d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Make an Endshelf with Infused Dragon’s Breath.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Find a Dragon Head and craft the Draconic upgrade with Ender Pearls.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The draconic shelf carries the table into its last tier. Keep other shelves to supply Quanta and Arcana.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000001500"]
+      tasks: [
+        {id: "7AB2000000001601", type: "auram:apotheology_milestone", milestone: "hardware/endshelf", icon: "apotheosis:endshelf"}
+        {id: "7AB2000000001602", type: "auram:apotheology_milestone", milestone: "hardware/draconic_endshelf", icon: "apotheosis:draconic_endshelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 24}
+        {id: "7AB2000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000001700"
+      title: "Shape a Hundred-Level Inscription"
+      icon: "apotheosis:draconic_endshelf"
+      x: -3.681d
+      y: -22.704d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Tune the table to 50 Eterna and complete an actual level-100 enchant.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Try a second layout for different outcomes. One promising recipe can demand low Quanta while another wants a higher range.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000001600"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000001701", type: "auram:apotheology_milestone", milestone: "table/100", icon: "apotheosis:draconic_endshelf"}
+      ]
+      rewards: [
+        {id: "7AB2000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 27}
+        {id: "7AB2000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 4}
+      ]
+    }
+    {
+      id: "7AB2000000001800"
+      title: "Bank the Spare Books"
+      icon: "apotheosis:library"
+      x: 1.592d
+      y: -11.389d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft an Enchantment Library with four Ender Chests, four Infused Shelves and an Enchanting Table.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Deposit a book, withdraw a level, and read the highest stored level. The library uses XVI as its capacity.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000E00"]
+      tasks: [
+        {id: "7AB2000000001801", type: "auram:apotheology_milestone", milestone: "hardware/library", icon: "apotheosis:library"}
+      ]
+      rewards: [
+        {id: "7AB2000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000001900"
+      title: "Found the Archive of Alexandria"
+      icon: "apotheosis:ender_library"
+      x: -4.049d
+      y: -24.974d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Infuse the Enchantment Library at exactly 50 Eterna, 45–50 Quanta and exactly 100 Arcana.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Your stored books survive the upgrade. The Library of Alexandria accepts up to level XXXI.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000001700", "7AB2000000001800"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.65d
+      tasks: [
+        {id: "7AB2000000001901", type: "auram:apotheology_milestone", milestone: "infusion/ender_library", icon: "apotheosis:ender_library"}
+      ]
+      rewards: [
+        {id: "7AB2000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 33}
+        {id: "7AB2000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 5}
+        {id: "7AB2000000001912", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AB2000000001913", auto: "disabled", type: "item", item: "apotheosis:infused_breath", count: 3}
+        {id: "7AB2000000001914", auto: "disabled", type: "item", item: "apotheosis:extraction_tome", count: 1}
+      ]
+    }
+    {
+      id: "7AB2000000001A00"
+      title: "Recover an Unwanted Enchant"
+      icon: "apotheosis:scrap_tome"
+      x: -10.893d
+      y: -8.472d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Make Tomes of Scrapping from eight books and an Anvil.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try one on an expendable enchanted item.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The ordinary tome destroys the donor and returns half its enchantments rounded up. Try an expendable item first.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000800"]
+      tasks: [
+        {id: "7AB2000000001A01", type: "auram:apotheology_milestone", milestone: "hardware/scrap_tome", icon: "apotheosis:scrap_tome"}
+      ]
+      rewards: [
+        {id: "7AB2000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000001B00"
+      title: "Preserve the Donor"
+      icon: "apotheosis:extraction_tome"
+      x: 1.911d
+      y: -13.667d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Infuse a Tome of Superior Scrapping at 30+ Eterna, 25–75 Quanta and 45+ Arcana.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use JEI to inspect the Extraction Tome’s anvil recipe. The donor survives with its enchantments removed.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000001800"]
+      tasks: [
+        {id: "7AB2000000001B01", type: "auram:apotheology_milestone", milestone: "infusion/extraction_tome", icon: "apotheosis:extraction_tome"}
+      ]
+      rewards: [
+        {id: "7AB2000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 18}
+        {id: "7AB2000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000001C00"
+      title: "Separate a Curse"
+      icon: "apotheosis:prismatic_web"
+      x: 4.414d
+      y: -9.413d
+      description: [
+        "{\"text\":\"The Enchanting Library\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Make a Prismatic Cobweb with four Prismarine Shards around a Cobweb.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try it in an anvil on a cursed item.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"A prismatic web removes curses. A normal web removes enchantments. Use the preview to choose.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000400"]
+      tasks: [
+        {id: "7AB2000000001C01", type: "auram:apotheology_milestone", milestone: "hardware/prismatic_web", icon: "apotheosis:prismatic_web"}
+      ]
+      rewards: [
+        {id: "7AB2000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000001D00"
+      title: "Read the Mark of an Affix"
+      icon: "apotheosis:sigil_of_rebirth"
+      x: 4.582d
+      y: -0.401d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Find native affixed gear or an Apotheosis gem.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Hold Shift and inspect the effect, sockets, and rarity.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Ordinary monsters, chests and the collector’s trades can start this route independently.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000001D01", type: "auram:apotheology_milestone", milestone: "field/adventure", icon: "apotheosis:sigil_of_rebirth"}
+      ]
+      rewards: [
+        {id: "7AB2000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000001E00"
+      title: "Find a Marked Cache"
+      icon: "minecraft:chest"
+      x: 5.139d
+      y: -4.604d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Search eligible dungeon or structure chests for an affixed item.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Loot pools vary with the dimension.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Look at the affix list as well as the color. The native cache receipt follows the item’s provenance.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000001D00"]
+      tasks: [
+        {id: "7AB2000000001E01", type: "auram:apotheology_milestone", milestone: "field/cache", icon: "minecraft:chest"}
+      ]
+      rewards: [
+        {id: "7AB2000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000001F00"
+      title: "Follow the Invasion Signal"
+      icon: "minecraft:shield"
+      x: 6.001d
+      y: -3.405d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Find an invading or dungeon boss identified by Apotheosis and defeat it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The pack’s boss notice and loot names help locate the encounter. Its signature affixed item belongs to a different receipt.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000001D00"]
+      tasks: [
+        {id: "7AB2000000001F01", type: "auram:apotheology_milestone", milestone: "field/boss", icon: "minecraft:shield"}
+      ]
+      rewards: [
+        {id: "7AB2000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 21}
+        {id: "7AB2000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000002000"
+      title: "Keep a Boss Trophy"
+      icon: "apotheosis:epic_material"
+      x: 8.002d
+      y: -4.54d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Collect the affixed trophy dropped by a native boss.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare its bonuses with the items you already carry.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Save a copy you want to keep before practicing on an expendable piece.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000001F00"]
+      tasks: [
+        {id: "7AB2000000002001", type: "auram:apotheology_milestone", milestone: "field/trophy", icon: "apotheosis:epic_material"}
+      ]
+      rewards: [
+        {id: "7AB2000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 19}
+        {id: "7AB2000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000002100"
+      title: "Compare the Gem Families"
+      icon: "apotheosis:gem_cutting_table"
+      x: 6.844d
+      y: 0.875d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Obtain a valid gem, then inspect its supported gear and rarity bonus.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Core gems can come from several dimensions.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"A Unique gem occupies only one socket per item of any permitted gear type.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000001D00"]
+      tasks: [
+        {id: "7AB2000000002101", type: "auram:apotheology_milestone", milestone: "field/gem", icon: "apotheosis:gem_cutting_table"}
+      ]
+      rewards: [
+        {id: "7AB2000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000002200"
+      title: "Crush a Spare Gem"
+      icon: "apotheosis:gem_dust"
+      x: 9.165d
+      y: -0.802d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Drop a spare gem where a falling Anvil can strike it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect the Gem Dust from the ground.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Set aside some dust for the first Salvaging Table and some for gem cutting.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002100"]
+      tasks: [
+        {id: "7AB2000000002201", type: "auram:apotheology_milestone", milestone: "hardware/gem_dust", icon: "apotheosis:gem_dust"}
+      ]
+      rewards: [
+        {id: "7AB2000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 15}
+        {id: "7AB2000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000002300"
+      title: "Sort the Salvage"
+      icon: "apotheosis:salvaging_table"
+      x: 11.456d
+      y: -1.002d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft a Salvaging Table from copper, iron tools, a Smithing Table, Gem Dust and a Lava Bucket.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Salvage a spare affixed item.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Check that a material of its rarity appears. Reclaimer’s Eye unlocks after material recovery.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002200"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000002301", type: "auram:apotheology_milestone", milestone: "work/salvage", icon: "apotheosis:salvaging_table"}
+        {id: "7AB2000000002302", type: "auram:apotheology_milestone", milestone: "work/reclaim", icon: "apotheosis:salvaging_table"}
+      ]
+      rewards: [
+        {id: "7AB2000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 18}
+        {id: "7AB2000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+        {id: "7AB2000000002312", auto: "disabled", type: "random", table_id: 8841129018481766401L}
+      ]
+    }
+    {
+      id: "7AB2000000002400"
+      title: "Compare the Reclaim Yield"
+      icon: "apotheosis:common_material"
+      x: 13.177d
+      y: -4.1d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Reclaim common and uncommon equipment.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare intact and damaged gear while looking at the output preview.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Keep the good equipment. Each tier has its own reusable material.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002300"]
+      tasks: [
+        {id: "7AB2000000002401", type: "auram:apotheology_milestone", milestone: "hardware/common_material", icon: "apotheosis:common_material"}
+        {id: "7AB2000000002402", type: "auram:apotheology_milestone", milestone: "hardware/uncommon_material", icon: "apotheosis:uncommon_material"}
+      ]
+      rewards: [
+        {id: "7AB2000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000002500"
+      title: "Cut the First Matched Pair"
+      icon: "apotheosis:gem_cutting_table"
+      x: 13.747d
+      y: -1.203d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Put two copies of the same gem at the same rarity in the cutting menu.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add Gem Dust and eligible rarity material.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Three same-tier, one higher-tier, or nine lower-tier materials fit an upgrade. A paid cut opens Gemcutter’s Hand.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002300"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000002501", type: "auram:apotheology_milestone", milestone: "work/cut", icon: "apotheosis:gem_cutting_table"}
+      ]
+      rewards: [
+        {id: "7AB2000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 20}
+        {id: "7AB2000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000002600"
+      title: "Fill a Real Socket"
+      icon: "apotheosis:gem_fused_slate"
+      x: 8.289d
+      y: 3.992d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Put gear with an empty socket into the Smithing Table and add a gem that matches its gear type.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take the result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Inspect the gem’s effect on the finished piece. A preview leaves the socket and the gem unchanged.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002100"]
+      tasks: [
+        {id: "7AB2000000002601", type: "auram:apotheology_milestone", milestone: "work/socket", icon: "apotheosis:gem_fused_slate"}
+      ]
+      rewards: [
+        {id: "7AB2000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 19}
+        {id: "7AB2000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000002700"
+      title: "Open Another Socket"
+      icon: "apotheosis:sigil_of_socketing"
+      x: 10.836d
+      y: 3.852d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft a Sigil of Socketing with Dragon’s Breath and use it at the native Smithing Table.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The stock recipe opens space up to a cap of three sockets. Save the Sigil if your piece is already full.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002600"]
+      tasks: [
+        {id: "7AB2000000002701", type: "auram:apotheology_milestone", milestone: "work/socket_space", icon: "apotheosis:sigil_of_socketing"}
+      ]
+      rewards: [
+        {id: "7AB2000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 17}
+        {id: "7AB2000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000002800"
+      title: "Withdraw the Gem Intact"
+      icon: "apotheosis:sigil_of_withdrawal"
+      x: 9.768d
+      y: 6.07d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Smith a socketed item with a Sigil of Withdrawal.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect the sockets and collect the detached gems.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The item returns with its sockets cleared. Keep some free inventory space for the gems.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002600"]
+      tasks: [
+        {id: "7AB2000000002801", type: "auram:apotheology_milestone", milestone: "work/withdraw", icon: "apotheosis:sigil_of_withdrawal"}
+      ]
+      rewards: [
+        {id: "7AB2000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 17}
+        {id: "7AB2000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000002900"
+      title: "Pay for the First Reforge"
+      icon: "apotheosis:simple_reforging_table"
+      x: 13.689d
+      y: 1.75d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft a Simple Reforging Table.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put in suitable gear and a rarity material, then take one paid result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Slots two and three cost two and three times the first slot. Common reforging uses no Rebirth Sigils.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002300"]
+      tasks: [
+        {id: "7AB2000000002901", type: "auram:apotheology_milestone", milestone: "work/reforge", icon: "apotheosis:simple_reforging_table"}
+      ]
+      rewards: [
+        {id: "7AB2000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 19}
+        {id: "7AB2000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000002A00"
+      title: "Carry a Rare Pattern"
+      icon: "apotheosis:rare_material"
+      x: 15.97d
+      y: 2.042d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Salvage Rare gear for a Luminous Crystal Shard, then use Rare material in the Simple Reforging Table and take the result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Your chosen equipment can start unaffixed. The result is a new Rare item built from that base.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002900", "7AB2000000002600"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AB2000000002A01", type: "auram:apotheology_milestone", milestone: "reforge/rare", icon: "apotheosis:rare_material"}
+      ]
+      rewards: [
+        {id: "7AB2000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 21}
+        {id: "7AB2000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+        {id: "7AB2000000002A12", auto: "disabled", type: "random", table_id: 8841129018481766402L}
+      ]
+    }
+    {
+      id: "7AB2000000002B00"
+      title: "Build the Full Reforging Table"
+      icon: "apotheosis:reforging_table"
+      x: 18.251d
+      y: 2.333d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Gather Epic rarity material and a Netherite Ingot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Upgrade the Simple Table using three Nether Bricks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Epic and Mythic recipes open here. Spend lower-tier supplies on experiments first.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002A00"]
+      tasks: [
+        {id: "7AB2000000002B01", type: "auram:apotheology_milestone", milestone: "hardware/reforging_table", icon: "apotheosis:reforging_table"}
+      ]
+      rewards: [
+        {id: "7AB2000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 23}
+        {id: "7AB2000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000002C00"
+      title: "Complete a Mythic Reforge"
+      icon: "apotheosis:mythic_material"
+      x: 20.533d
+      y: 2.625d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Use Godforged Pearls and enough Rebirth Sigils in the upgraded table.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take the Mythic result you can afford.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The first offer’s native bill is two Mythic materials, five sigils and a level-50 requirement.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002B00"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000002C01", type: "auram:apotheology_milestone", milestone: "reforge/mythic", icon: "apotheosis:mythic_material"}
+      ]
+      rewards: [
+        {id: "7AB2000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 26}
+        {id: "7AB2000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 4}
+      ]
+    }
+    {
+      id: "7AB2000000002D00"
+      title: "Tune a Single Affix"
+      icon: "apotheosis:augmenting_table"
+      x: 22.814d
+      y: 2.917d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Craft the Augmenting Table with a Nether Star and two Godforged Pearls.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use Enhancement Sigils to upgrade or reroll one affix.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"An upgrade costs two and a reroll costs one. The other affixes stay on the piece.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002C00"]
+      tasks: [
+        {id: "7AB2000000002D01", type: "auram:apotheology_milestone", milestone: "work/augment", icon: "apotheosis:augmenting_table"}
+      ]
+      rewards: [
+        {id: "7AB2000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 24}
+        {id: "7AB2000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 4}
+      ]
+    }
+    {
+      id: "7AB2000000002E00"
+      title: "Refine an Ancient Gem"
+      icon: "apotheosis:gem_cutting_table"
+      x: 16.039d
+      y: -1.403d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Cut two Mythic copies of a gem that supports Ancient.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the rarity cap before spending dust and materials.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Endersurge is found in the End and reaches Ancient. Auram’s quarry recipe uses this specific gem.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002500"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000002E01", type: "auram:apotheology_milestone", milestone: "cut/ancient", icon: "apotheosis:gem_cutting_table"}
+      ]
+      rewards: [
+        {id: "7AB2000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 26}
+        {id: "7AB2000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 4}
+      ]
+    }
+    {
+      id: "7AB2000000002F00"
+      title: "Record a Master Relic"
+      icon: "apotheosis:sigil_of_enhancement"
+      x: 25.096d
+      y: 3.208d
+      description: [
+        "{\"text\":\"Relics and Gemwork\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Complete a paid Mythic reforge, an accepted augmentation and an Ancient gem cut.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"These are three distinct bench techniques. The Chronicle recognizes work done while the Journal was closed.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000002D00", "7AB2000000002E00"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.65d
+      tasks: [
+        {id: "7AB2000000002F01", type: "auram:apotheology_milestone", milestone: "reforge/mythic", icon: "apotheosis:sigil_of_enhancement"}
+        {id: "7AB2000000002F02", type: "auram:apotheology_milestone", milestone: "work/augment", icon: "apotheosis:sigil_of_enhancement"}
+        {id: "7AB2000000002F03", type: "auram:apotheology_milestone", milestone: "cut/ancient", icon: "apotheosis:sigil_of_enhancement"}
+      ]
+      rewards: [
+        {id: "7AB2000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 35}
+        {id: "7AB2000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 5}
+        {id: "7AB2000000002F12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AB2000000002F13", auto: "disabled", type: "item", item: "apotheosis:sigil_of_enhancement", count: 4}
+        {id: "7AB2000000002F14", auto: "disabled", type: "item", item: "apotheosis:gem_dust", count: 12}
+        {id: "7AB2000000002F15", auto: "disabled", type: "random", table_id: 8841129018481766403L}
+      ]
+    }
+    {
+      id: "7AB2000000003000"
+      title: "Lift a Working Spawner"
+      icon: "minecraft:spawner"
+      x: 1.797d
+      y: 4.234d
+      description: [
+        "{\"text\":\"The Spawner Room\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Use a suitable Silk Touch tool to harvest a native Spawner and collect the block.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Take a spare tool with durability to burn. The packed retrieval charge is 100 and the block keeps its stored entity.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000003001", type: "auram:apotheology_milestone", milestone: "spawner/harvest", icon: "minecraft:spawner"}
+      ]
+      rewards: [
+        {id: "7AB2000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 18}
+        {id: "7AB2000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000003100"
+      title: "Move Two Different Timers"
+      icon: "minecraft:clock"
+      x: 3.239d
+      y: 6.092d
+      description: [
+        "{\"text\":\"The Spawner Room\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Place the recovered block.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use Sugar to shorten minimum delay or a Clock to shorten maximum delay.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Both stock recipes change delay by ten ticks, down to twenty. Watch the actual updated Spawner Stats.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003000"]
+      tasks: [
+        {id: "7AB2000000003101", type: "auram:apotheology_milestone", milestone: "spawner/modify", icon: "minecraft:clock"}
+      ]
+      rewards: [
+        {id: "7AB2000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 18}
+        {id: "7AB2000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000003200"
+      title: "Keep the Spawn Area Manageable"
+      icon: "minecraft:ghast_tear"
+      x: 6.274d
+      y: 6.728d
+      description: [
+        "{\"text\":\"The Spawner Room\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Use Fermented Spider Eye to raise Spawn Count and Ghast Tear to raise Max Nearby Entities if you need more throughput.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Prismarine Crystals extend activation. Blaze Rod increases spawn range. An unbuilt room can hold fewer mobs than its configured cap.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003100"]
+      tasks: [
+        {id: "7AB2000000003201", type: "auram:apotheology_milestone", milestone: "spawner/numeric", icon: "minecraft:ghast_tear"}
+      ]
+      rewards: [
+        {id: "7AB2000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000003300"
+      title: "Wire a Redstone Cutoff"
+      icon: "minecraft:comparator"
+      x: 3.595d
+      y: 8.469d
+      description: [
+        "{\"text\":\"The Spawner Room\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Apply a Comparator and test the lever in both positions.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• The spawner now needs a redstone signal.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Keep a cutoff accessible outside the enclosure. It is the quickest way to stop a full room.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003100"]
+      tasks: [
+        {id: "7AB2000000003301", type: "auram:apotheology_milestone", milestone: "spawner/redstone", icon: "minecraft:comparator"}
+      ]
+      rewards: [
+        {id: "7AB2000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 18}
+        {id: "7AB2000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000003400"
+      title: "Make the Mobs Easier to Move"
+      icon: "minecraft:chorus_fruit"
+      x: 6.263d
+      y: 9.645d
+      description: [
+        "{\"text\":\"The Spawner Room\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Use Chorus Fruit to remove AI.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try Wool for silence or Turtle Egg for babies if these are helpful.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Stock No AI mobs can still be moved. Tune the area for transport without waking their AI every tick.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003300"]
+      tasks: [
+        {id: "7AB2000000003401", type: "auram:apotheology_milestone", milestone: "spawner/noai", icon: "minecraft:chorus_fruit"}
+      ]
+      rewards: [
+        {id: "7AB2000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 18}
+        {id: "7AB2000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000003500"
+      title: "Let in the Light"
+      icon: "minecraft:soul_lantern"
+      x: 3.554d
+      y: 10.937d
+      description: [
+        "{\"text\":\"The Spawner Room\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Use a Soul Lantern to remove the light requirement.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test the spawn room with lighting on.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Spawners still check their remaining conditions. Hold Quartz in the other hand to use the inverse recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003300"]
+      tasks: [
+        {id: "7AB2000000003501", type: "auram:apotheology_milestone", milestone: "spawner/light", icon: "minecraft:soul_lantern"}
+      ]
+      rewards: [
+        {id: "7AB2000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 15}
+        {id: "7AB2000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000003600"
+      title: "Run Outside Player Range"
+      icon: "minecraft:nether_star"
+      x: 5.392d
+      y: 12.703d
+      description: [
+        "{\"text\":\"The Spawner Room\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Use Prismarine Crystals if you need range.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Apply a Nether Star when you are ready to remove the player requirement.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Keep the chunk loaded and the redstone cutoff available. This capability occupies a production branch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003500"]
+      tasks: [
+        {id: "7AB2000000003601", type: "auram:apotheology_milestone", milestone: "spawner/remote", icon: "minecraft:nether_star"}
+      ]
+      rewards: [
+        {id: "7AB2000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 21}
+        {id: "7AB2000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000003700"
+      title: "Change the Spawn Conditions"
+      icon: "minecraft:dragon_egg"
+      x: 3.104d
+      y: 13.446d
+      description: [
+        "{\"text\":\"The Spawner Room\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Apply a Dragon Egg only when you are ready to spend it and have a safe enclosure.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"This removes the remaining mob-specific spawn conditions. Ordinary space and nearby-entity checks still matter.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003500"]
+      tasks: [
+        {id: "7AB2000000003701", type: "auram:apotheology_milestone", milestone: "spawner/conditions", icon: "minecraft:dragon_egg"}
+      ]
+      rewards: [
+        {id: "7AB2000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 23}
+        {id: "7AB2000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 4}
+      ]
+    }
+    {
+      id: "7AB2000000003800"
+      title: "Capture a Mob’s Egg"
+      icon: "minecraft:zombie_spawn_egg"
+      x: 0.361d
+      y: 6.891d
+      description: [
+        "{\"text\":\"The Spawner Room\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Enchant a sword with Capturing and fight a supported mob.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect the egg when the native effect succeeds.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Each Capturing level adds 0.4% to the drop chance. Check JEI and the configured restrictions.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003000"]
+      tasks: [
+        {id: "7AB2000000003801", type: "auram:apotheology_milestone", milestone: "spawner/capturing", icon: "minecraft:zombie_spawn_egg"}
+      ]
+      rewards: [
+        {id: "7AB2000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 19}
+        {id: "7AB2000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000003900"
+      title: "Change the Spawner’s Species"
+      icon: "minecraft:skeleton_spawn_egg"
+      x: 0.481d
+      y: 9.187d
+      description: [
+        "{\"text\":\"The Spawner Room\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Use an eligible Spawn Egg directly on the placed Spawner.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the displayed creature changes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The tested creature must be permitted by the current server. Keep the cutoff usable before the change.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003800", "7AB2000000003100"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000003901", type: "auram:apotheology_milestone", milestone: "spawner/egg", icon: "minecraft:skeleton_spawn_egg"}
+      ]
+      rewards: [
+        {id: "7AB2000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 21}
+        {id: "7AB2000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000003A00"
+      title: "Bottle a New Effect"
+      icon: "minecraft:brewing_stand"
+      x: -2.505d
+      y: 3.858d
+      description: [
+        "{\"text\":\"The Apothecary\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Brew Awkward Potions with Mushroom Stew for Haste, a Golden Apple for Absorption, or a Shulker Shell for Resistance.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take a finished bottle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Awkward plus an Experience Bottle yields Ancient Knowledge. Use the effect labels to tell native potion brewing apart from an enchant.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000003A01", type: "auram:apotheology_milestone", milestone: "charm/brew", icon: "minecraft:brewing_stand"}
+      ]
+      rewards: [
+        {id: "7AB2000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 17}
+        {id: "7AB2000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000003B00"
+      title: "Turn the Effect Around"
+      icon: "minecraft:fermented_spider_eye"
+      x: -1.523d
+      y: 6.73d
+      description: [
+        "{\"text\":\"The Apothecary\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Brew Haste or Resistance first.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try Fermented Spider Eye to make Mining Fatigue or Sundering.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Redstone typically adds duration. Glowstone typically adds strength. Check JEI for the exact variant you need.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003A00"]
+      tasks: [
+        {id: "7AB2000000003B01", type: "auram:apotheology_milestone", milestone: "brew/inversion", icon: "minecraft:fermented_spider_eye"}
+      ]
+      rewards: [
+        {id: "7AB2000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 13}
+        {id: "7AB2000000003B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000003C00"
+      title: "Prepare for Long Work"
+      icon: "minecraft:experience_bottle"
+      x: -3.052d
+      y: 6.188d
+      description: [
+        "{\"text\":\"The Apothecary\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Compare a bottle of Haste with Ancient Knowledge.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a reserve before trying the inputs for a longer effect.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Ancient Knowledge increases earned XP. It is separate from Adapt Knowledge, which is spent on ranks.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003A00"]
+      tasks: [
+        {id: "7AB2000000003C01", type: "auram:apotheology_milestone", milestone: "brew/knowledge", icon: "minecraft:experience_bottle"}
+      ]
+      rewards: [
+        {id: "7AB2000000003C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 13}
+        {id: "7AB2000000003C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000003D00"
+      title: "Make the Three-Bottle Charm"
+      icon: "apotheosis:potion_charm"
+      x: -4.412d
+      y: 5.305d
+      description: [
+        "{\"text\":\"The Apothecary\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Put three drinkable potions of the same type across the center of the grid.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fill both other rows with Blaze Powder.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The resulting charm carries that potion. A different potency or duration counts as a different potion for this recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003A00"]
+      tasks: [
+        {id: "7AB2000000003D01", type: "auram:apotheology_milestone", milestone: "hardware/potion_charm", icon: "apotheosis:potion_charm"}
+      ]
+      rewards: [
+        {id: "7AB2000000003D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 17}
+        {id: "7AB2000000003D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000003E00"
+      title: "Use a Charm in the Field"
+      icon: "apotheosis:potion_charm"
+      x: -5.883d
+      y: 7.073d
+      description: [
+        "{\"text\":\"The Apothecary\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Right-click to activate a Potion Charm.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep it in your inventory or put it in the Curios charm slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"A real effect refresh spends durability. Your first refresh opens Measured Draught.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003D00"]
+      tasks: [
+        {id: "7AB2000000003E01", type: "auram:apotheology_milestone", milestone: "charm/use", icon: "apotheosis:potion_charm"}
+      ]
+      rewards: [
+        {id: "7AB2000000003E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 18}
+        {id: "7AB2000000003E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 3}
+      ]
+    }
+    {
+      id: "7AB2000000003F00"
+      title: "Follow the Flying Recipe"
+      icon: "minecraft:popped_chorus_fruit"
+      x: -5.529d
+      y: 4.128d
+      description: [
+        "{\"text\":\"The Apothecary\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Make Levitation by inverting Slow Falling.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add Popped Chorus Fruit to get the Flying potion and inspect its duration.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Try the short effect in a safe spot before using it above a drop. Later redstone steps extend the effect.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003A00"]
+      tasks: [
+        {id: "7AB2000000003F01", type: "auram:apotheology_milestone", milestone: "brew/flying", icon: "minecraft:popped_chorus_fruit"}
+      ]
+      rewards: [
+        {id: "7AB2000000003F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000003F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000004000"
+      title: "Infuse an Unbreakable Charm"
+      icon: "apotheosis:potion_charm"
+      x: -7.354d
+      y: 8.842d
+      description: [
+        "{\"text\":\"The Apothecary\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Tune the enchanting table to exactly 50 Eterna, 8.5–13.5 Quanta and 32.5–37.5 Arcana, then infuse your charm.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Check its Unbreakable line and activate it once to verify the same effect. Keep a separate shelf layout for the library recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000003E00"]
+      shape: "hexagon"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000004001", type: "auram:apotheology_milestone", milestone: "charm/unbreakable", icon: "apotheosis:potion_charm"}
+      ]
+      rewards: [
+        {id: "7AB2000000004010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 27}
+        {id: "7AB2000000004011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 4}
+        {id: "7AB2000000004012", auto: "disabled", type: "item", item: "minecraft:blaze_powder", count: 12}
+      ]
+    }
+    {
+      id: "7AB2000000004100"
+      title: "Make the First Fletching Batch"
+      icon: "minecraft:fletching_table"
+      x: -4.411d
+      y: 1.306d
+      description: [
+        "{\"text\":\"The Village Fletching Bench\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Open the Fletching Table.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put in Flint, a Stick and a Feather, then take the six-arrow result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The native crafting take unlocks Fletcher’s Batch. Use an archery lane when trying new ammunition.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000004101", type: "auram:apotheology_milestone", milestone: "village/fletch", icon: "minecraft:fletching_table"}
+      ]
+      rewards: [
+        {id: "7AB2000000004110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 16}
+        {id: "7AB2000000004111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000004200"
+      title: "Give the Arrow a Heavier Head"
+      icon: "apotheosis:obsidian_arrow"
+      x: -6.616d
+      y: 1.96d
+      description: [
+        "{\"text\":\"The Village Fletching Bench\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Use Obsidian or an Iron Ingot in the Flint slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take the two kinds of arrow and test a spare target.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Obsidian increases damage. Broadheads build Bleeding on successive hits.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000004100"]
+      tasks: [
+        {id: "7AB2000000004201", type: "auram:apotheology_milestone", milestone: "hardware/obsidian_arrow", icon: "apotheosis:obsidian_arrow"}
+        {id: "7AB2000000004202", type: "auram:apotheology_milestone", milestone: "hardware/broadhead_arrow", icon: "apotheosis:broadhead_arrow"}
+      ]
+      rewards: [
+        {id: "7AB2000000004210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 15}
+        {id: "7AB2000000004211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000004300"
+      title: "Set Up a Clearing Shot"
+      icon: "apotheosis:explosive_arrow"
+      x: -8.545d
+      y: 3.409d
+      description: [
+        "{\"text\":\"The Village Fletching Bench\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Combine a Fire Charge, Gunpowder and an Arrow in the Fletching Table.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test it away from builds.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The pack allows block damage from the Explosive Arrow. Do your first test in a quarry or unbuilt clearing.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000004200"]
+      tasks: [
+        {id: "7AB2000000004301", type: "auram:apotheology_milestone", milestone: "hardware/explosive_arrow", icon: "apotheosis:explosive_arrow"}
+      ]
+      rewards: [
+        {id: "7AB2000000004310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 15}
+        {id: "7AB2000000004311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000004400"
+      title: "Fletch a Mining Arrow"
+      icon: "apotheosis:iron_mining_arrow"
+      x: -9.023d
+      y: 1.795d
+      description: [
+        "{\"text\":\"The Village Fletching Bench\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Load an Iron or Diamond Pickaxe with a Stick and Feather.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the available harvest tiers.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The iron recipe gives twelve arrows and the diamond recipe twenty-four. A pickaxe goes into the recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000004200"]
+      tasks: [
+        {id: "7AB2000000004401", type: "auram:apotheology_milestone", milestone: "hardware/iron_mining_arrow", icon: "apotheosis:iron_mining_arrow"}
+        {id: "7AB2000000004402", type: "auram:apotheology_milestone", milestone: "hardware/diamond_mining_arrow", icon: "apotheosis:diamond_mining_arrow"}
+      ]
+      rewards: [
+        {id: "7AB2000000004410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 17}
+        {id: "7AB2000000004411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000004500"
+      title: "Pay for an Itinerant Relic"
+      icon: "minecraft:emerald"
+      x: -5.7d
+      y: 0.0d
+      description: [
+        "{\"text\":\"The Village Trader\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Check a Wandering Trader’s offers, including traders below the surface.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Buy a real piece of affixed gear.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The Journal uses the completed trade. The preview is useful for comparing cost and rarity.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000100"]
+      tasks: [
+        {id: "7AB2000000004501", type: "auram:apotheology_milestone", milestone: "field/trade", icon: "minecraft:emerald"}
+      ]
+      rewards: [
+        {id: "7AB2000000004510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 17}
+        {id: "7AB2000000004511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000004600"
+      title: "Craft an Ender Lead"
+      icon: "apotheosis:ender_lead"
+      x: -4.453d
+      y: -1.152d
+      description: [
+        "{\"text\":\"The Garden and Pens\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Combine an Ender Pearl, a Lead and a Gold Ingot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bring the result to a penned animal.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The Ender Lead has fifteen releases of durability. Free a spot for the animal before carrying it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB2000000004601", type: "auram:apotheology_milestone", milestone: "hardware/ender_lead", icon: "apotheosis:ender_lead"}
+      ]
+      rewards: [
+        {id: "7AB2000000004610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 14}
+        {id: "7AB2000000004611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000004700"
+      title: "Pick Up a Farm Animal"
+      icon: "apotheosis:ender_lead"
+      x: -7.15d
+      y: -1.18d
+      description: [
+        "{\"text\":\"The Garden and Pens\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Tap an animal with the Ender Lead.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read the stored animal’s name on the item.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use a breedable animal to start. Leave yourself room to return it safely.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000004600"]
+      tasks: [
+        {id: "7AB2000000004701", type: "auram:apotheology_milestone", milestone: "garden/capture", icon: "apotheosis:ender_lead"}
+      ]
+      rewards: [
+        {id: "7AB2000000004710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 15}
+        {id: "7AB2000000004711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000004800"
+      title: "Move It into the New Pen"
+      icon: "apotheosis:ender_lead"
+      x: -9.6d
+      y: -1.73d
+      description: [
+        "{\"text\":\"The Garden and Pens\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Use an occupied lead on a suitable block face in the new pen.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the animal appears and the lead empties.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"A successful release spends one charge. Put the recovered animal in a ready enclosure.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000004700"]
+      tasks: [
+        {id: "7AB2000000004801", type: "auram:apotheology_milestone", milestone: "garden/release", icon: "apotheosis:ender_lead"}
+      ]
+      rewards: [
+        {id: "7AB2000000004810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 17}
+        {id: "7AB2000000004811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 2}
+      ]
+    }
+    {
+      id: "7AB2000000004900"
+      title: "Plan for Taller Columns"
+      icon: "minecraft:cactus"
+      x: -8.35d
+      y: -3.3d
+      description: [
+        "{\"text\":\"The Garden and Pens\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Try the same amount of space with Cactus, Sugar Cane and Bamboo.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Leave room above each plant.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Auram’s native settings allow five cactus blocks, a Bamboo setting of 32, and cane growth past ordinary limits.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000004600"]
+      tasks: [
+        {id: "7AB2000000004901", type: "item", item: "minecraft:cactus"}
+        {id: "7AB2000000004902", type: "item", item: "minecraft:sugar_cane"}
+        {id: "7AB2000000004903", type: "item", item: "minecraft:bamboo"}
+      ]
+      rewards: [
+        {id: "7AB2000000004910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 12}
+        {id: "7AB2000000004911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 1}
+      ]
+    }
+    {
+      id: "7AB2000000004A00"
+      title: "Return the Surplus"
+      icon: "minecraft:composter"
+      x: -10.95d
+      y: -4.0d
+      description: [
+        "{\"text\":\"The Garden and Pens\",\"color\":\"#CEB2FF\",\"bold\":true}"
+        "{\"text\":\"• Compost spare Cactus or Sugar Cane while keeping the bottom of your crop columns for regrowth.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Chronicle note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The Garden module assigns a 50% compost chance to each. An outlet can handle the surplus when you automate.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB2000000004900"]
+      tasks: [
+        {id: "7AB2000000004A01", type: "item", item: "minecraft:composter"}
+      ]
+      rewards: [
+        {id: "7AB2000000004A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:apotheology", amount: 12}
+        {id: "7AB2000000004A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:apotheology", amount: 1}
+      ]
+    }
+  ]
+}

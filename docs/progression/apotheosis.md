@@ -231,3 +231,138 @@ first actual salvage. The Rare draw follows a paid reforge and a working
 socket. The Epic draw follows master relic work. Separate late successes
 in the library or in the field get fixed native materials appropriate to
 their routes.
+
+## Manual reward tables
+
+Each table is a single weighted draw. The Journal also pays modest
+one-time Adapt XP and Knowledge. The two advanced capstones each
+have one manual permanent Power reward.
+
+| Tier | First awarding quest | Contents and weights |
+| --- | --- | --- |
+| Common · Salvager’s Drawer (`7AB200000000F001`) | Sort the Salvage | Gem Dust ×4 (5), Common material ×3 (4), Gem-Fused Slate ×8 (4), Copper Ingots ×6 (3) |
+| Rare · Relic Workshop Stock (`7AB200000000F002`) | Carry a Rare Pattern | Sigils of Rebirth ×8 (5), Rare material ×3 (4), Gem Dust ×10 (6), Uncommon material ×6 (4) |
+| Epic · Master Relic Reserves (`7AB200000000F003`) | Record a Master Relic | Sigils of Enhancement ×6 (5), Mythic material ×3 (3), Epic material ×6 (4), XP Bottles ×32 (3) |
+
+The Common draw replenishes basic salvage materials after a paid return.
+The Rare draw follows native socketing and a paid Rare reforge. Its highest
+rarity material matches the player’s current bench. Master Relic asks for
+a paid Mythic reforge, a single-affix augmentation, and an Ancient gem
+upgrade. It guarantees four Enhancement Sigils and twelve Gem Dust.
+The Archive of Alexandria capstone guarantees three Infused Dragon’s
+Breath and one Extraction Tome. All table entries are reusable.
+
+## Gameplay XP and personal evidence
+
+| Activity | Paid result or observation | First XP | Repeat XP and five-minute limit |
+| --- | --- | --- | --- |
+| Open the Chronicle | Exact held tome variant, starter gear, native affix discovery, or verified work | 13 | — |
+| Native gear discovery | Persisted progression, affix provenance and rarity, or a valid gem | 12 per milestone | — |
+| Paid enchanting | Native extended result trigger after the table applies the chosen result and consumes lapis | 14 plus recorded native level or stat milestones | 3 up to 48 |
+| Infusion | Same paid table operation through the Infusion branch, with exact resulting identity | 18, plus 13 per recognized output, 27 for Unbreakable Charm | Part of enchanting |
+| Craft or install equipment | Recognized native craft or installation. Craft receipts record source XP and both paths can complete hardware proof | 8 per craft type | 1 up to 30 |
+| Salvage | Nonempty native result from a consumed accepted stack, with an extra receipt for actual rarity material | 12 and 15 for rarity reclaim | 2 up to 38 |
+| Cut a gem | Native button accepts its inputs and returns a higher gem. A separate receipt records Ancient | 18 and 26 for Ancient | 3 up to 38 |
+| Reforging and Augmenting | Real consumed base item for Reforging, or consumed Enhancement Sigils after a mutation. Rare and Mythic have their own reforge receipts | 19 for Reforging, 19 Rare, 27 Mythic, and 24 Augmenting | 4 up to 42 for Reforging and 4 up to 32 for Augmenting |
+| Smithing a socket | Native smithing take for adding a gem, creating another socket, or returning existing gems | 16 per operation | 2 up to 28 |
+| Bosses and trade | Defeat of an actual marked Apotheosis boss, Warden work after enrollment, or an affixed exchange with a Wandering Trader | 26, 22, and 18 | 5 up to 45 for bosses and 3 up to 18 for trade |
+| Spawner | Native Silk Touch harvest, applied modifier, accepted egg species change, native Capturing drop | 18, 15, 19, 20, with extra native stat receipts | 2 up to 24 for pickup, 2 up to 32 for modifiers, 3 up to 24 for Capturing |
+| Brewing and charms | Take a completed native potion from a brewing stand, or receive an actual effect refresh from an enabled charm | 13 for brewing with extra receipts for its families, 16 for a charm | 2 up to 26 for brewing, 2 up to 32 for charms |
+| Fletching | A paid result in the native Fletching Table | 15, plus crafted ammunition evidence | 2 up to 28 |
+| Animal transport | Native Ender Lead capture or successful animal spawn on release | 12 and 16 | 3 up to 24 for release |
+
+The native server records personal receipts in the player's persisted
+data and uses Adapt for earning and spending. Its `field/adventure`
+proof accepts either an acquired affix or a valid gem. Login can read
+exact native advancements and crafting statistics. Existing players
+can also show a native starter shelf, station, charm or lead, or expose
+a recognized item through gameplay. Earlier versions did not persist the
+player responsible for most paid bench operations, so those specific
+receipts come from work under this release.
+
+The six adaptations have their own 16×16 icons, purchase cost 1 with
+base cost 2, and require the personal work described above. All six
+respect native transaction guards. The small Fletching bonuses apply to
+standard, Broadhead, and Obsidian Arrow outputs. Other arrow recipes keep
+their native output. Per-rank effects are listed in the design table.
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Open the Chronicle (`7AB2000000000100`) | — | `discovery` | 12 / 1 / 0 | — | Apoth Chronicle and Auram’s tome recipe |
+| Pay for the First Inscription (`7AB2000000000200`) | Open the Chronicle | `work/enchant` | 15 / 2 / 0 | — | Enchanting Table · Power and Info |
+| Raise the Ordinary Library (`7AB2000000000300`) | Pay for the First Inscription | `table/30` | 17 / 2 / 0 | — | Levels 1–30 and enchanting/30ench |
+| Read the Three Meters (`7AB2000000000400`) | Pay for the First Inscription | `table/stats` | 14 / 2 / 0 | — | Enchanting Stats and enchanting/enchanting_stats |
+| Raise the Lower Bound (`7AB2000000000500`) | Read the Three Meters | `apotheosis:rectifier` | 14 / 2 / 0 | — | Enchanting Stats and rectifier.json |
+| Narrow the Selection (`7AB2000000000600`) | Pay for the First Inscription | `apotheosis:weapon_tome`, `apotheosis:pickaxe_tome` | 13 / 2 / 0 | — | Chronicle of Shadows · Tomes |
+| Bring Back a Hellshelf (`7AB2000000000700`) | Raise the Ordinary Library | `apotheosis:hellshelf` | 14 / 2 / 0 | — | EnchModule.init and Levels 30–60 |
+| Infuse the Hellshelf (`7AB2000000000800`) | Bring Back a Hellshelf | `infusion/infused_hellshelf` | 20 / 3 / 0 | — | enchanting/infused_hellshelf |
+| Choose Fire or Glowstone (`7AB2000000000900`) | Infuse the Hellshelf | `apotheosis:glowing_hellshelf`, `apotheosis:blazing_hellshelf` | 15 / 2 / 0 | — | Generated Hellshelf upgrade recipes |
+| Bring Back a Seashelf (`7AB2000000000A00`) | Raise the Ordinary Library | `apotheosis:seashelf` | 14 / 2 / 0 | — | EnchModule.init and Levels 30–60 |
+| Infuse the Seashelf (`7AB2000000000B00`) | Bring Back a Seashelf | `infusion/infused_seashelf` | 20 / 3 / 0 | — | enchanting/infused_seashelf |
+| Shape the Ocean Shelves (`7AB2000000000C00`) | Infuse the Seashelf | `apotheosis:crystal_seashelf`, `apotheosis:heart_seashelf` | 15 / 2 / 0 | — | Generated Seashelf upgrade recipes |
+| Blacklist an Enchantment (`7AB2000000000D00`) | Infuse the Seashelf | `apotheosis:filtering_shelf` | 16 / 2 / 0 | — | enchantment utility · Filtering |
+| Put Sixty Levels to Work (`7AB2000000000E00`) | Raise the Ordinary Library | `table/60` | 22 / 3 / 0 | — | Chronicle · Levels 30–60 and enchanting/60ench |
+| Wake a Dormant Deepshelf (`7AB2000000000F00`) | Put Sixty Levels to Work | `infusion/deepshelf` | 20 / 3 / 0 | — | enchanting/deepshelf |
+| Collect the Echo in the Dark (`7AB2000000001000`) | Wake a Dormant Deepshelf | `apotheosis:echoing_deepshelf` | 14 / 2 / 0 | — | echoing_deepshelf.json |
+| Make a Soul-Touched Shelf (`7AB2000000001100`) | Wake a Dormant Deepshelf | `apotheosis:soul_touched_deepshelf` | 14 / 2 / 0 | — | soul_touched_deepshelf.json |
+| Take the Warden Tendril (`7AB2000000001200`) | Wake a Dormant Deepshelf | `apotheosis:warden_tendril` | 22 / 3 / 0 | — | WardenLootModifier and Levels 60–80 |
+| Build a Sculk Shelf (`7AB2000000001300`) | Take the Warden Tendril | `table/80` | 22 / 3 / 0 | — | Two Sculkshelf recipes and enchanting/80ench |
+| Leave Room for Treasure (`7AB2000000001400`) | Wake a Dormant Deepshelf | `apotheosis:treasure_shelf` | 17 / 2 / 0 | — | treasure_shelf.json and Chronicle · Treasure |
+| Stabilize Dragon’s Breath (`7AB2000000001500`) | Build a Sculk Shelf | `infusion/infused_breath` | 23 / 3 / 0 | — | enchanting/infused_breath |
+| Survey the Outer End (`7AB2000000001600`) | Stabilize Dragon’s Breath | `apotheosis:endshelf`, `apotheosis:draconic_endshelf` | 24 / 3 / 0 | — | Endshelf recipe and EnchModule.init |
+| Shape a Hundred-Level Inscription (`7AB2000000001700`) | Survey the Outer End | `table/100` | 27 / 4 / 0 | — | enchanting/100ench |
+| Bank the Spare Books (`7AB2000000001800`) | Put Sixty Levels to Work | `apotheosis:library` | 14 / 2 / 0 | — | library.json and Enchantment Library |
+| Found the Archive of Alexandria (`7AB2000000001900`) | Shape a Hundred-Level Inscription, Bank the Spare Books | `infusion/ender_library` | 33 / 5 / 1 | Infused Dragon's Breath ×3, Tome of Extraction ×1 | enchanting/ender_library |
+| Recover an Unwanted Enchant (`7AB2000000001A00`) | Infuse the Hellshelf | `apotheosis:scrap_tome` | 14 / 2 / 0 | — | Chronicle · Scrapping and generated scrap_tome |
+| Preserve the Donor (`7AB2000000001B00`) | Bank the Spare Books | `infusion/extraction_tome` | 18 / 3 / 0 | — | enchanting/extraction_tome |
+| Separate a Curse (`7AB2000000001C00`) | Read the Three Meters | `apotheosis:prismatic_web` | 14 / 2 / 0 | — | Chronicle · Cobwebs |
+| Read the Mark of an Affix (`7AB2000000001D00`) | Open the Chronicle | `field/adventure` | 14 / 2 / 0 | — | Chronicle · Affixes and Gems |
+| Find a Marked Cache (`7AB2000000001E00`) | Read the Mark of an Affix | `field/cache` | 14 / 2 / 0 | — | AdventureConfig and affix/chests |
+| Follow the Invasion Signal (`7AB2000000001F00`) | Read the Mark of an Affix | `field/boss` | 21 / 3 / 0 | — | Chronicle · Boss Dungeons and Invading Bosses |
+| Keep a Boss Trophy (`7AB2000000002000`) | Follow the Invasion Signal | `field/trophy` | 19 / 3 / 0 | — | ApothBoss and affix/boss |
+| Compare the Gem Families (`7AB2000000002100`) | Read the Mark of an Affix | `field/gem` | 14 / 2 / 0 | — | Chronicle · Gems and affix/gem |
+| Crush a Spare Gem (`7AB2000000002200`) | Compare the Gem Families | `apotheosis:gem_dust` | 15 / 2 / 0 | — | Chronicle · Gem Dust |
+| Sort the Salvage (`7AB2000000002300`) | Crush a Spare Gem | `work/salvage`, `work/reclaim` | 18 / 3 / 0 | Common roll | salvaging table recipe and native salvage intake |
+| Compare the Reclaim Yield (`7AB2000000002400`) | Sort the Salvage | `apotheosis:common_material`, `apotheosis:uncommon_material` | 14 / 2 / 0 | — | salvaging common and uncommon recipes |
+| Cut the First Matched Pair (`7AB2000000002500`) | Sort the Salvage | `work/cut` | 20 / 3 / 0 | — | GemCuttingMenu.RarityUpgrade |
+| Fill a Real Socket (`7AB2000000002600`) | Compare the Gem Families | `work/socket` | 19 / 3 / 0 | — | SocketingRecipe and native Smithing result |
+| Open Another Socket (`7AB2000000002700`) | Fill a Real Socket | `work/socket_space` | 17 / 2 / 0 | — | add_sockets.json and sigil_of_socketing.json |
+| Withdraw the Gem Intact (`7AB2000000002800`) | Fill a Real Socket | `work/withdraw` | 17 / 2 / 0 | — | WithdrawalRecipe.onCraft |
+| Pay for the First Reforge (`7AB2000000002900`) | Sort the Salvage | `work/reforge` | 19 / 3 / 0 | — | Simple table, ReforgingMenu and common recipe |
+| Carry a Rare Pattern (`7AB2000000002A00`) | Pay for the First Reforge, Fill a Real Socket | `reforge/rare` | 21 / 3 / 0 | Rare roll | reforging/rare.json |
+| Build the Full Reforging Table (`7AB2000000002B00`) | Carry a Rare Pattern | `apotheosis:reforging_table` | 23 / 3 / 0 | — | reforging_table.json |
+| Complete a Mythic Reforge (`7AB2000000002C00`) | Build the Full Reforging Table | `reforge/mythic` | 26 / 4 / 0 | — | reforging/mythic.json |
+| Tune a Single Affix (`7AB2000000002D00`) | Complete a Mythic Reforge | `work/augment` | 24 / 4 / 0 | — | augmenting_table.json and AugmentingMenu |
+| Refine an Ancient Gem (`7AB2000000002E00`) | Cut the First Matched Pair | `cut/ancient` | 26 / 4 / 0 | — | Gem Cutting Table and Auram quarry recipe |
+| Record a Master Relic (`7AB2000000002F00`) | Tune a Single Affix, Refine an Ancient Gem | `reforge/mythic`, `work/augment`, `cut/ancient` | 35 / 5 / 1 | Sigil of Enhancement ×4, Gem Dust ×12, Epic roll | Paid Reforging, Augmenting and Gem Cutting paths |
+| Lift a Working Spawner (`7AB2000000003000`) | Open the Chronicle | `spawner/harvest` | 18 / 3 / 0 | — | Spawner silk harvest and spawner.cfg |
+| Move Two Different Timers (`7AB2000000003100`) | Lift a Working Spawner | `spawner/modify` | 18 / 2 / 0 | — | spawner/min_delay and max_delay |
+| Keep the Spawn Area Manageable (`7AB2000000003200`) | Move Two Different Timers | `spawner/numeric` | 14 / 2 / 0 | — | Four numeric modifier recipes |
+| Wire a Redstone Cutoff (`7AB2000000003300`) | Move Two Different Timers | `spawner/redstone` | 18 / 3 / 0 | — | spawner/redstone_control and native advancement |
+| Make the Mobs Easier to Move (`7AB2000000003400`) | Wire a Redstone Cutoff | `spawner/noai` | 18 / 3 / 0 | — | spawner/no_ai and Chronicle · Stats |
+| Let in the Light (`7AB2000000003500`) | Wire a Redstone Cutoff | `spawner/light` | 15 / 2 / 0 | — | spawner/ignore_light |
+| Run Outside Player Range (`7AB2000000003600`) | Let in the Light | `spawner/remote` | 21 / 3 / 0 | — | spawner/player_range and ignore_players |
+| Change the Spawn Conditions (`7AB2000000003700`) | Let in the Light | `spawner/conditions` | 23 / 4 / 0 | — | spawner/ignore_conditions |
+| Capture a Mob’s Egg (`7AB2000000003800`) | Lift a Working Spawner | `spawner/capturing` | 19 / 3 / 0 | — | CapturingEnchant and Chronicle · Capturing |
+| Change the Spawner’s Species (`7AB2000000003900`) | Capture a Mob’s Egg, Move Two Different Timers | `spawner/egg` | 21 / 3 / 0 | — | Native Spawn Egg interaction and banned mobs |
+| Bottle a New Effect (`7AB2000000003A00`) | Open the Chronicle | `charm/brew` | 17 / 2 / 0 | — | PotionModule and Chronicle · Potion Recipes |
+| Turn the Effect Around (`7AB2000000003B00`) | Bottle a New Effect | `brew/inversion` | 13 / 2 / 0 | — | PotionModule · inversion recipes |
+| Prepare for Long Work (`7AB2000000003C00`) | Bottle a New Effect | `brew/knowledge` | 13 / 2 / 0 | — | Chronicle · Ancient Knowledge and Haste |
+| Make the Three-Bottle Charm (`7AB2000000003D00`) | Bottle a New Effect | `apotheosis:potion_charm` | 17 / 2 / 0 | — | potion_charm.json and PotionCharmRecipe |
+| Use a Charm in the Field (`7AB2000000003E00`) | Make the Three-Bottle Charm | `charm/use` | 18 / 3 / 0 | — | PotionCharmItem.inventoryTick |
+| Follow the Flying Recipe (`7AB2000000003F00`) | Bottle a New Effect | `brew/flying` | 14 / 2 / 0 | — | PotionModule Flying mixes |
+| Infuse an Unbreakable Charm (`7AB2000000004000`) | Use a Charm in the Field | `charm/unbreakable` | 27 / 4 / 0 | minecraft:blaze_powder ×12 | potion_charm_enchanting.json |
+| Make the First Fletching Batch (`7AB2000000004100`) | Open the Chronicle | `village/fletch` | 16 / 2 / 0 | — | fletching/arrow.json |
+| Give the Arrow a Heavier Head (`7AB2000000004200`) | Make the First Fletching Batch | `apotheosis:obsidian_arrow`, `apotheosis:broadhead_arrow` | 15 / 2 / 0 | — | fletching/broadhead_arrow and obsidian_arrow |
+| Set Up a Clearing Shot (`7AB2000000004300`) | Give the Arrow a Heavier Head | `apotheosis:explosive_arrow` | 15 / 2 / 0 | — | fletching/explosive_arrow and village.cfg |
+| Fletch a Mining Arrow (`7AB2000000004400`) | Give the Arrow a Heavier Head | `apotheosis:iron_mining_arrow`, `apotheosis:diamond_mining_arrow` | 17 / 2 / 0 | — | Native Iron and Diamond Mining Arrow recipes |
+| Pay for an Itinerant Relic (`7AB2000000004500`) | Open the Chronicle | `field/trade` | 17 / 2 / 0 | — | Village module and affixed merchant offers |
+| Craft an Ender Lead (`7AB2000000004600`) | Open the Chronicle | `apotheosis:ender_lead` | 14 / 2 / 0 | — | GardenModule generated recipe |
+| Pick Up a Farm Animal (`7AB2000000004700`) | Craft an Ender Lead | `garden/capture` | 15 / 2 / 0 | — | EnderLeadItem.onLeftClickEntity |
+| Move It into the New Pen (`7AB2000000004800`) | Pick Up a Farm Animal | `garden/release` | 17 / 2 / 0 | — | EnderLeadItem.useOn |
+| Plan for Taller Columns (`7AB2000000004900`) | Craft an Ender Lead | `minecraft:cactus`, `minecraft:sugar_cane`, `minecraft:bamboo` | 12 / 1 / 0 | — | GardenModule and garden.cfg |
+| Return the Surplus (`7AB2000000004A00`) | Plan for Taller Columns | `minecraft:composter` | 12 / 1 / 0 | — | GardenModule.items |
+
+The Journal awards 1327 Apotheology XP, 187 Knowledge, and 2 Power across the chapter.
