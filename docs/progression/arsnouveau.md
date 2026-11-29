@@ -39,3 +39,140 @@ can independently admit students. Raw Source Berries, Archwood and generic
 ingredients are incidental. Native persisted glyph/familiar data and
 advancements can establish eligible history. Active casting, personal
 battle damage and completed Apparatus work require verifiable operations.
+
+## Notebook exercises
+
+Nouveoua uses the Novice Spell Book icon and bright Source teal
+`#68DBDC`. The 47-quest Journal uses teal exercises and lavender margin
+notes. Its clusters cover casting and automation on the left, Source and
+the Apparatus around the center, and rituals, Wilden, and workers on the
+right. Each exercise reveals the next eligible choices. The Mod's Worn
+Notebook remains the recipe and mechanics reference.
+
+Hold the Worn Notebook in either hand, directly or selected in the Book
+of Holding, or acquire a starter spellbook, Scribe's Table, Imbuement
+Chamber, Enchanting Apparatus, or Brazier. An actual early craft can
+admit the player before the item enters their inventory. A Worn Notebook
+in an ordinary inventory slot, unselected tome books, generic materials,
+and Sourceberries do not qualify. The Journal can stay closed during
+discovery. Enrollment and Adapt claims are personal. FTB shares the
+completed tasks with teammates, who each claim their own rewards after
+discovering the skill.
+
+The crafted volumes are possession milestones. Native saved book
+advancements, learned glyphs, learned familiars and the last summoned
+familiar recover history after an update. Active mana payments and
+battle hits, completed Apparatus jobs and rites, and a personally
+credited Chimera kill are new receipts. An old action without a reliable
+native record needs a repeat. Collecting another player's Tribute does not
+by itself record a kill. The Archmage volume, completed Magebloom batch,
+successful combat spell, completed Sunrise, and summoned Familiar form
+the final seal. Portal creation and many machine demonstrations are
+elective.
+
+## Gameplay XP and ranked adaptations
+
+Nouveoua's discovery awards 15 raw XP. The first craft of each qualifying
+starter item awards 8. The inventory-based advancement for each spellbook
+tier awards 10. Each nonstarting base Ars glyph awards 10, plus 6 for the
+first learned glyph. A Bound Script and the first summon earn 14 and
+18 respectively. Native portal creation earns 18 and the first
+personally credited Chimera death earns 30.
+
+A first paid personal cast awards 12. Subsequent grants use
+`2 + min(4, floor(mana spent / 25))` for each personal spellbook
+payment, up to 60 per five minutes. The first confirmed hit against a
+hostile awards 14, then successful hits award 3 up to 45 per five minutes.
+The first personally completed Apparatus recipe awards 14, the first
+Magebloom Seed awards another 14, and each distinct output awards 6 once.
+Apparatus completions also award 6 up to 60 per five minutes. A finished
+native rite awards 16 for each first ritual kind, plus 5 per successful
+completion up to 50 per five minutes.
+
+Ars must first accept the cast, hit, ritual or recipe. The Apparatus and
+Brazier associate their work with the accepting operator in block-entity
+NBT so a normal chunk unload and reload preserves attribution.
+Anonymous automation and rejected operations do not earn the player's
+crafting or casting XP. Players must be online in survival to receive
+live work credit. Adapt's normal permission, active-rank and skill
+assignment checks apply to the benefits.
+
+| Adaptation | Personal unlock | Rank I / II / III |
+| --- | --- | --- |
+| `auram:nouveoua/economy_of_form` | Pay mana on a real spellbook cast | Lower positive book cost by 5% / 10% / 15%. Rounds reductions down and keeps paid costs at one or more. |
+| `auram:nouveoua/living_margin` | Learn a nonstarting base Ars glyph | +15 / +30 / +45 maximum mana. |
+| `auram:nouveoua/first_light` | Complete your own Ritual of Sunrise | +1 / +2 / +3 mana per second. |
+| `auram:nouveoua/quickened_ring` | Personally finish an accepted Apparatus recipe | Subtract 16 / 33 / 50 ticks from the default 211 on new accepted operations. Source and reagents are unchanged. |
+| `auram:nouveoua/keen_stroke` | Land book spell damage on a hostile | +5% / +10% / +15% native spell damage against hostile mobs from a personal spellbook. |
+
+The five adaptations have separate book, gem, dawn, ring, and stroke
+sprites. Each has an initial cost of 1, a base cost of 2, and three ranks.
+The Journal is the main source of Adapt Knowledge.
+
+## Supply tables
+
+| Tier and earliest roll | Weighted entries |
+| --- | --- |
+| Scribe's Satchel, Common (`7AAE00000000F001`), Carry the First Gems | 4 Source Gems (6), 16 Sourcestone (5), 4 Blank Parchment (4), 2 Arcane Pedestals (4). The first gem precedes the roll. |
+| Copperleaf Cabinet, Rare (`7AAE00000000F002`), Coax the First Magebloom | 8 Magebloom Fiber (6), 12 Source Gems (6), 3 Blank Threads (4), 1 Source Jar (3). The Apparatus and initial seed are already proven. |
+| The Sealed Margin, Epic (`7AAE00000000F003`), Seal the Living Notebook | 1 Ring of Greater Discount (2), 1 Thread of Spell Power (3), 4 Magebloom Blocks (5), 32 Source Gems (6). The Archmage volume and completed trial are required first. |
+
+Each random reward selects one entry and must be claimed. The seal also
+gives one permanent Power, 24 Source Gems and 8 Fiber. The 16 supplemental
+loading-screen notes live under
+`minecraft/kubejs/assets/auram/tips/ars_nouveau/`.
+
+## Quest ledger
+
+| Notebook exercise | Prerequisites | Evidence | XP / Knowledge / Power | Parts and roll | Guide entry |
+| --- | --- | --- | --- | --- | --- |
+| An Open Notebook (`7AAE000000000100`) | — | `discovery` | 12 / 1 / 0 | — | `getting_started/spell_casting` |
+| Write Your First Form (`7AAE000000000200`) | An Open Notebook | `book/novice` | 14 / 1 / 0 | — | `getting_started/spell_casting` |
+| Pay in Mana (`7AAE000000000300`) | Write Your First Form | `cast` | 18 / 1 / 0 | — | `getting_started/spell_casting` |
+| Set Out the Inks (`7AAE000000000400`) | Write Your First Form | `ars_nouveau:scribes_table` | 12 / 1 / 0 | — | `machines/scribes_block` |
+| Learn a Glyph by Heart (`7AAE000000000500`) | Set Out the Inks | `glyph/glyph_light` | 18 / 2 / 0 | Blank Parchment ×2 | `glyphs_1/glyph_light` |
+| Hit with a Written Spell (`7AAE000000000600`) | Pay in Mana | `combat` | 19 / 2 / 0 | — | `glyphs_1/glyph_harm` |
+| Open the Second Volume (`7AAE000000000700`) | Pay in Mana | `book/apprentice` | 22 / 2 / 0 | — | `equipment/spell_books` |
+| Give the Spell an Address (`7AAE000000000800`) | Learn a Glyph by Heart | `ars_nouveau:spell_parchment` | 12 / 1 / 0 | — | `machines/scribes_block` |
+| Write on Steel (`7AAE000000000900`) | Give the Spell an Address | `ars_nouveau:enchanters_sword` | 15 / 1 / 0 | — | `equipment/reactive_enchantment` |
+| Let a Turret Take a Turn (`7AAE000000000A00`) | Give the Spell an Address | `ars_nouveau:basic_spell_turret` | 16 / 2 / 0 | — | `automation/spell_turret` |
+| Thread a Shot Through Glass (`7AAE000000000B00`) | Let a Turret Take a Turn | `ars_nouveau:spell_prism`, `ars_nouveau:spell_sensor` | 18 / 2 / 0 | — | `automation/spell_prism` |
+| Copy the Workbook (`7AAE000000000C00`) | Open the Second Volume | `ars_nouveau:annotated_codex` | 15 / 1 / 0 | — | `equipment/annotated_codex` |
+| Choose a Casting Instrument (`7AAE000000000D00`) | Write on Steel | `ars_nouveau:wand` | 14 / 1 / 0 | — | `equipment/wand` |
+| Let a Gem Wake (`7AAE000000000E00`) | An Open Notebook | `ars_nouveau:imbuement_chamber` | 14 / 1 / 0 | — | `machines/imbuement_chamber` |
+| Carry the First Gems (`7AAE000000000F00`) | Let a Gem Wake | `ars_nouveau:source_gem` | 15 / 1 / 0 | Common roll | `getting_started/obtaining_gems` |
+| Start a Jar Line (`7AAE000000001000`) | Carry the First Gems | `ars_nouveau:source_jar`, `ars_nouveau:agronomic_sourcelink` | 16 / 2 / 0 | — | `source/agronomic_sourcelink` |
+| Set a Direction for Source (`7AAE000000001100`) | Start a Jar Line | `ars_nouveau:relay`, `ars_nouveau:dominion_wand` | 16 / 2 / 0 | — | `source/relay` |
+| Compare Four Kinds of Fuel (`7AAE000000001200`) | Set a Direction for Source | `ars_nouveau:volcanic_sourcelink`, `ars_nouveau:mycelial_sourcelink` | 18 / 2 / 0 | — | `source/volcanic_sourcelink` |
+| Take the Long Way (`7AAE000000001300`) | Set a Direction for Source | `ars_nouveau:relay_warp` | 18 / 2 / 0 | — | `source/relay_warp` |
+| Arrange the Working Ring (`7AAE000000001400`) | Carry the First Gems | `ars_nouveau:enchanting_apparatus`, `ars_nouveau:arcane_core`, `ars_nouveau:arcane_pedestal` | 18 / 2 / 0 | — | `machines/enchanting_apparatus` |
+| Coax the First Magebloom (`7AAE000000001500`) | Arrange the Working Ring | `bloom` | 24 / 2 / 0 | Rare roll | `getting_started/apparatus_crafting` |
+| Set Out Reusable Catalysts (`7AAE000000001600`) | Carry the First Gems | `ars_nouveau:water_essence` | 16 / 2 / 0 | — | `machines/imbuement_chamber` |
+| Wear the Bloom (`7AAE000000001700`) | Coax the First Magebloom | `ars_nouveau:sorcerer_robes` | 18 / 2 / 0 | Magebloom Fiber ×4 | `armor/armor` |
+| Dress the Alteration Table (`7AAE000000001800`) | Wear the Bloom | `ars_nouveau:alteration_table`, `ars_nouveau:blank_thread` | 17 / 2 / 0 | — | `armor/alteration_table` |
+| Balance Recovery and Cost (`7AAE000000001900`) | Dress the Alteration Table | `ars_nouveau:lesser_discount_ring` | 17 / 2 / 0 | — | `getting_started/trinkets` |
+| Kindle the Brazier (`7AAE000000001A00`) | An Open Notebook | `ars_nouveau:ritual_brazier` | 14 / 1 / 0 | — | `rituals/performing_rituals` |
+| Turn the Sky to Dawn (`7AAE000000001B00`) | Kindle the Brazier | `ritual/ritual_sunrise` | 20 / 2 / 0 | — | `rituals/ritual_sunrise` |
+| Learn a Familiar’s Script (`7AAE000000001C00`) | Kindle the Brazier | `bound` | 20 / 2 / 0 | — | `familiars/summoning_familiars` |
+| Call Your First Familiar (`7AAE000000001D00`) | Learn a Familiar’s Script | `familiar` | 24 / 2 / 0 | — | `familiars/summoning_familiars` |
+| Fold a Route through Stone (`7AAE000000001E00`) | Turn the Sky to Dawn | `portal` | 24 / 2 / 0 | — | `machines/warp_portal` |
+| Call the Wilden (`7AAE000000001F00`) | Kindle the Brazier | `ars_nouveau:ritual_wilden_summon` | 16 / 2 / 0 | — | `rituals/ritual_wilden_summon` |
+| Prepare Three Offerings (`7AAE000000002000`) | Call the Wilden | `ars_nouveau:wilden_spike`, `ars_nouveau:wilden_wing`, `ars_nouveau:wilden_horn` | 22 / 2 / 0 | — | `rituals/ritual_wilden_summon` |
+| Claim a Chimera Victory (`7AAE000000002100`) | Prepare Three Offerings | `chimera` | 32 / 2 / 0 | — | `rituals/ritual_wilden_summon` |
+| Bind the Archmage Volume (`7AAE000000002200`) | Claim a Chimera Victory | `book/archmage` | 32 / 3 / 0 | — | `equipment/spell_books` |
+| Seal the Living Notebook (`7AAE000000002300`) | Bind the Archmage Volume, Coax the First Magebloom | `ars_nouveau:archmage_spell_book`, `combat`, `ritual/ritual_sunrise`, `familiar` | 48 / 3 / 1 | Source Gem ×24, Magebloom Fiber ×8, Epic roll | `getting_started/upgrades` |
+| Hire a Starbuncle (`7AAE000000002400`) | Kindle the Brazier | `ars_nouveau:starbuncle_charm` | 16 / 1 / 0 | — | `automation/starbuncle_charm` |
+| File a Shelf of Inventories (`7AAE000000002500`) | Hire a Starbuncle | `ars_nouveau:storage_lectern` | 16 / 2 / 0 | — | `machines/storage_lectern` |
+| Teach a Book to Walk (`7AAE000000002600`) | File a Shelf of Inventories | `ars_nouveau:bookwyrm_charm` | 17 / 2 / 0 | — | `machines/bookwyrm_charm` |
+| Grow a Whirlisprig Garden (`7AAE000000002700`) | Hire a Starbuncle | `ars_nouveau:whirlisprig_charm` | 15 / 1 / 0 | — | `automation/whirlisprig_charm` |
+| Show a Drygmy the Menagerie (`7AAE000000002800`) | Hire a Starbuncle | `ars_nouveau:drygmy_charm` | 15 / 1 / 0 | — | `automation/drygmy_charm` |
+| Leave a Job for a Wixie (`7AAE000000002900`) | Hire a Starbuncle | `ars_nouveau:wixie_charm` | 15 / 1 / 0 | — | `automation/wixie_charm` |
+| Brew into a Jar Line (`7AAE000000002A00`) | Leave a Job for a Wixie | `ars_nouveau:potion_jar`, `ars_nouveau:potion_melder` | 17 / 2 / 0 | — | `machines/potion_melder` |
+| Give a Golem a Crystal Bench (`7AAE000000002B00`) | Teach a Book to Walk | `ars_nouveau:amethyst_golem_charm` | 17 / 2 / 0 | — | `automation/amethyst_golem_charm` |
+| Draw the View from Elsewhere (`7AAE000000002C00`) | Fold a Route through Stone | `ars_nouveau:scryers_oculus`, `ars_nouveau:scryers_crystal` | 16 / 2 / 0 | — | `machines/scryers_oculus` |
+| Keep a Landing in Mind (`7AAE000000002D00`) | Turn the Sky to Dawn | `ars_nouveau:ritual_flight` | 17 / 2 / 0 | — | `rituals/ritual_flight` |
+| Set the Garden’s Hours (`7AAE000000002E00`) | Turn the Sky to Dawn | `ars_nouveau:ritual_harvest`, `ars_nouveau:ritual_overgrowth` | 18 / 2 / 0 | — | `rituals/ritual_harvest` |
+| Keep an Orchard Ledger (`7AAE000000002F00`) | An Open Notebook | `ars_nouveau:red_archwood_sapling`, `ars_nouveau:blue_archwood_sapling` | 14 / 1 / 0 | — | `resources/archwood` |
+
+- Seal and standard exercises awards 562 Nouveoua XP, 52 Knowledge and 1 permanent Power.
+- Electives awards 295 Nouveoua XP, 28 Knowledge and 0 permanent Power.

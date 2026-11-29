@@ -1,0 +1,1123 @@
+{
+  id: "7AAE000000000000"
+  filename: "ars_nouveau"
+  title: "Ars Nouveau"
+  icon: "ars_nouveau:worn_notebook"
+  order_index: -70
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AAE000000000100"
+      title: "An Open Notebook"
+      icon: "ars_nouveau:worn_notebook"
+      x: 0.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Hold the Worn Notebook, including the copy selected in a Book of Holding.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• You can also start by making a Novice Spell Book or an early Ars workstation.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The notebook explains glyphs. The spellbook stores and casts them.\",\"color\":\"#e9def8\"}"
+      ]
+      shape: "diamond"
+      size: 1.2d
+      invisible: 1b
+      invisible_until_tasks: 1
+      tasks: [
+        {id: "7AAE000000000101", type: "auram:nouveau_milestone", milestone: "discovery"}
+      ]
+      rewards: [
+        {id: "7AAE000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 12}
+        {id: "7AAE000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000000200"
+      title: "Write Your First Form"
+      icon: "ars_nouveau:novice_spell_book"
+      x: -4.0d
+      y: 2.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Craft the Novice Spell Book from a Book and four iron tools: sword, axe, shovel, and pickaxe.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Open it with the Ars book key shown in Controls.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"A Form goes first. Effects then run in order at the Form’s target.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000100"]
+      tasks: [
+        {id: "7AAE000000000201", type: "auram:nouveau_milestone", milestone: "book/novice"}
+      ]
+      rewards: [
+        {id: "7AAE000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 14}
+        {id: "7AAE000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000000300"
+      title: "Pay in Mana"
+      icon: "ars_nouveau:glyph_touch"
+      x: -5.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Make a Touch → Break spell in a slot and use it on ordinary stone or dirt.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Watch the mana bar drop and check the block where you cast.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The first few glyphs are already available. This exercise counts a real personal mana payment.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000200"]
+      tasks: [
+        {id: "7AAE000000000301", type: "auram:nouveau_milestone", milestone: "cast"}
+      ]
+      rewards: [
+        {id: "7AAE000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 18}
+        {id: "7AAE000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000000400"
+      title: "Set Out the Inks"
+      icon: "ars_nouveau:scribes_table"
+      x: -8.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Make a Scribe’s Table and use your spellbook on it to see the glyph catalog.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Select a specific glyph and feed the table the displayed items.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The table charges experience points at selection and can pull recipe items from nearby containers.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000200"]
+      tasks: [
+        {id: "7AAE000000000401", type: "item", item: "ars_nouveau:scribes_table"}
+      ]
+      rewards: [
+        {id: "7AAE000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 12}
+        {id: "7AAE000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000000500"
+      title: "Learn a Glyph by Heart"
+      icon: "ars_nouveau:glyph_light"
+      x: -8.0d
+      y: 6.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Scribe Light with a Lantern, a Torch, and 27 experience points.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Pick up the glyph and use it to learn it permanently.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Try Touch → Light on a wall for a permanent light, or Self → Light for Night Vision.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000400"]
+      tasks: [
+        {id: "7AAE000000000501", type: "auram:nouveau_milestone", milestone: "glyph/glyph_light"}
+      ]
+      rewards: [
+        {id: "7AAE000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 18}
+        {id: "7AAE000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+        {id: "7AAE000000000512", auto: "disabled", type: "item", item: "ars_nouveau:blank_parchment", count: 2}
+      ]
+    }
+    {
+      id: "7AAE000000000600"
+      title: "Hit with a Written Spell"
+      icon: "ars_nouveau:glyph_harm"
+      x: -5.0d
+      y: 6.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Use a spellbook to land a damaging spell on a hostile creature.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Try out the starter combination Touch → Harm before experimenting at range.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"A miss or a protected target does not satisfy the hit exercise.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000300"]
+      tasks: [
+        {id: "7AAE000000000601", type: "auram:nouveau_milestone", milestone: "combat"}
+      ]
+      rewards: [
+        {id: "7AAE000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 19}
+        {id: "7AAE000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000000700"
+      title: "Open the Second Volume"
+      icon: "ars_nouveau:apprentice_spell_book"
+      x: -4.0d
+      y: 8.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Combine the Novice book with three Diamonds, Obsidian, two Quartz Blocks, and two Blaze Rods.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Check the upgraded book for your earlier spells.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The Book is called Mage’s Spell Book in game. It supports Tier 2 glyphs.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000300"]
+      tasks: [
+        {id: "7AAE000000000701", type: "auram:nouveau_milestone", milestone: "book/apprentice"}
+      ]
+      rewards: [
+        {id: "7AAE000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 22}
+        {id: "7AAE000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000000800"
+      title: "Give the Spell an Address"
+      icon: "ars_nouveau:spell_parchment"
+      x: -10.0d
+      y: 8.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Put Blank Parchment on the Scribe’s Table and select a spell in your book.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Sneak-use the book on the table to write that spell on the parchment.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Spell Parchment carries one recipe. The selected slot decides which.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000500"]
+      tasks: [
+        {id: "7AAE000000000801", type: "item", item: "ars_nouveau:spell_parchment"}
+      ]
+      rewards: [
+        {id: "7AAE000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 12}
+        {id: "7AAE000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000000900"
+      title: "Write on Steel"
+      icon: "ars_nouveau:enchanters_sword"
+      x: -13.0d
+      y: 10.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Make an Enchanter’s Sword with the Apparatus, then read the Reactive recipes.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Try a small spell on parchment before adding Reactive I to an eligible spare tool.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Later ranks must be applied in order. A new inscribed parchment can replace the tool’s stored spell.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000800"]
+      tasks: [
+        {id: "7AAE000000000901", type: "item", item: "ars_nouveau:enchanters_sword"}
+      ]
+      rewards: [
+        {id: "7AAE000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 15}
+        {id: "7AAE000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000000A00"
+      title: "Let a Turret Take a Turn"
+      icon: "ars_nouveau:basic_spell_turret"
+      x: -9.0d
+      y: 10.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Place a Basic Spell Turret and use your inscribed Spell Parchment on it to set its spell.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Give it a safe target and a redstone pulse to check where it casts.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Turrets take Source from nearby jars. Touch and Projectile are useful starting Forms.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000800"]
+      tasks: [
+        {id: "7AAE000000000A01", type: "item", item: "ars_nouveau:basic_spell_turret"}
+      ]
+      rewards: [
+        {id: "7AAE000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 16}
+        {id: "7AAE000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000000B00"
+      title: "Thread a Shot Through Glass"
+      icon: "ars_nouveau:spell_prism"
+      x: -11.0d
+      y: 12.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Use a Spell Prism to redirect a projectile spell and place a Spell Sensor in its path.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Wire the sensor’s output to a lamp so you can see the trigger.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Redstone Relays and Void Prisms are follow-on tools. Spell automation uses its own actor.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000A00"]
+      tasks: [
+        {id: "7AAE000000000B01", type: "item", item: "ars_nouveau:spell_prism"}
+        {id: "7AAE000000000B02", type: "item", item: "ars_nouveau:spell_sensor"}
+      ]
+      rewards: [
+        {id: "7AAE000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 18}
+        {id: "7AAE000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000000C00"
+      title: "Copy the Workbook"
+      icon: "ars_nouveau:annotated_codex"
+      x: -4.0d
+      y: 11.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Use a blank Annotated Codex to record your glyphs. Set aside the XP it charges per glyph.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Give the written codex to another player to read.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"An inscribed codex is consumed by the reader. Your own learned glyphs stay learned.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000700"]
+      tasks: [
+        {id: "7AAE000000000C01", type: "item", item: "ars_nouveau:annotated_codex"}
+      ]
+      rewards: [
+        {id: "7AAE000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 15}
+        {id: "7AAE000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000000D00"
+      title: "Choose a Casting Instrument"
+      icon: "ars_nouveau:wand"
+      x: -15.0d
+      y: 12.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Craft a Casting Wand and inscribe it with the Scribe’s Table.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Compare its controls to a Spell Bow, Spell Crossbow, or one-slot Enchanter’s item.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Personal book benefits apply when you use your spellbook. Each tool has its own cost and configuration.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000900"]
+      tasks: [
+        {id: "7AAE000000000D01", type: "item", item: "ars_nouveau:wand"}
+      ]
+      rewards: [
+        {id: "7AAE000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 14}
+        {id: "7AAE000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000000E00"
+      title: "Let a Gem Wake"
+      icon: "ars_nouveau:imbuement_chamber"
+      x: 0.0d
+      y: 2.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Make an Imbuement Chamber and insert Lapis or Amethyst.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Collect one Source Gem when the Chamber finishes.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The gem recipe can build its own Source. Nearby jars make it faster.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000100"]
+      tasks: [
+        {id: "7AAE000000000E01", type: "item", item: "ars_nouveau:imbuement_chamber"}
+      ]
+      rewards: [
+        {id: "7AAE000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 14}
+        {id: "7AAE000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000000F00"
+      title: "Carry the First Gems"
+      icon: "ars_nouveau:source_gem"
+      x: 0.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Produce Source Gems in the Chamber. Save at least four for your first seed recipe.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Lapis requires 500 Source per gem. A jar within two blocks can feed the chamber.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000E00"]
+      tasks: [
+        {id: "7AAE000000000F01", type: "item", item: "ars_nouveau:source_gem"}
+      ]
+      rewards: [
+        {id: "7AAE000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 15}
+        {id: "7AAE000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+        {id: "7AAE000000000F12", auto: "disabled", type: "random", table_id: 8840003118574923777L}
+      ]
+    }
+    {
+      id: "7AAE000000001000"
+      title: "Start a Jar Line"
+      icon: "ars_nouveau:source_jar"
+      x: -1.7d
+      y: 6.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Put a Source Jar near an Agronomic Sourcelink and plant a patch of crops.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Watch the jar fill as the plants grow naturally.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Growth from bonemeal does not charge this link. Mana and Source use separate reservoirs.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000F00"]
+      tasks: [
+        {id: "7AAE000000001001", type: "item", item: "ars_nouveau:source_jar"}
+        {id: "7AAE000000001002", type: "item", item: "ars_nouveau:agronomic_sourcelink"}
+      ]
+      rewards: [
+        {id: "7AAE000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 16}
+        {id: "7AAE000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000001100"
+      title: "Set a Direction for Source"
+      icon: "ars_nouveau:relay"
+      x: -2.0d
+      y: 9.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Use a Dominion Wand on the sending Jar and then the Source Relay.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Link from the relay out to a second jar. Compare both fill levels.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Ordinary links reach 30 blocks. Sneak-use your wand on the relay to clear its connections.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001000"]
+      tasks: [
+        {id: "7AAE000000001101", type: "item", item: "ars_nouveau:relay"}
+        {id: "7AAE000000001102", type: "item", item: "ars_nouveau:dominion_wand"}
+      ]
+      rewards: [
+        {id: "7AAE000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 16}
+        {id: "7AAE000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000001200"
+      title: "Compare Four Kinds of Fuel"
+      icon: "ars_nouveau:volcanic_sourcelink"
+      x: -5.0d
+      y: 13.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Test a Volcanic Sourcelink with fuel and a Mycelial Sourcelink with food.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Try Vitalic near livestock or Alchemical beside a full Potion Jar as a second experiment.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Blazing Archwood is potent fuel. Keep sacrificial stone and resulting lava away from your workshop.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001100"]
+      tasks: [
+        {id: "7AAE000000001201", type: "item", item: "ars_nouveau:volcanic_sourcelink"}
+        {id: "7AAE000000001202", type: "item", item: "ars_nouveau:mycelial_sourcelink"}
+      ]
+      rewards: [
+        {id: "7AAE000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 18}
+        {id: "7AAE000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000001300"
+      title: "Take the Long Way"
+      icon: "ars_nouveau:relay_warp"
+      x: -2.0d
+      y: 13.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Try Collector, Depositor, or Splitter where you have multiple jars.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Then make a Warper and link it to another Warper for a longer route.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Warper links past 30 blocks can lose some Source. Redstone can shut an ordinary relay off.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001100"]
+      tasks: [
+        {id: "7AAE000000001301", type: "item", item: "ars_nouveau:relay_warp"}
+      ]
+      rewards: [
+        {id: "7AAE000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 18}
+        {id: "7AAE000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000001400"
+      title: "Arrange the Working Ring"
+      icon: "ars_nouveau:enchanting_apparatus"
+      x: 1.85d
+      y: 6.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Place the Arcane Core under the Enchanting Apparatus.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Put your pedestals within three blocks, with one distinct spot per ingredient.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"If the recipe asks for Source, put a filled jar within ten blocks.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000F00"]
+      tasks: [
+        {id: "7AAE000000001401", type: "item", item: "ars_nouveau:enchanting_apparatus"}
+        {id: "7AAE000000001402", type: "item", item: "ars_nouveau:arcane_core"}
+        {id: "7AAE000000001403", type: "item", item: "ars_nouveau:arcane_pedestal"}
+      ]
+      rewards: [
+        {id: "7AAE000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 18}
+        {id: "7AAE000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000001500"
+      title: "Coax the First Magebloom"
+      icon: "ars_nouveau:magebloom_crop"
+      x: 1.85d
+      y: 8.5d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Put four Source Gems on four separate pedestals.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Use an ordinary seed on the Enchanting Apparatus. Wait for the product, take it, and plant it.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The ring needs no external Source for this recipe. This exercise records the player who started the completed batch.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001400"]
+      tasks: [
+        {id: "7AAE000000001501", type: "auram:nouveau_milestone", milestone: "bloom"}
+      ]
+      rewards: [
+        {id: "7AAE000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 24}
+        {id: "7AAE000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+        {id: "7AAE000000001512", auto: "disabled", type: "random", table_id: 8840003118574923778L}
+      ]
+    }
+    {
+      id: "7AAE000000001600"
+      title: "Set Out Reusable Catalysts"
+      icon: "ars_nouveau:water_essence"
+      x: 4.3d
+      y: 6.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Look up an Essence in the Notebook and put its specific ingredients on nearby Imbuement Chamber pedestals.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Place the recipe input inside the Chamber.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The pedestal ingredients are reusable. Essence is used in later glyphs and equipment.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000F00"]
+      tasks: [
+        {id: "7AAE000000001601", type: "item", item: "ars_nouveau:water_essence"}
+      ]
+      rewards: [
+        {id: "7AAE000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 16}
+        {id: "7AAE000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000001700"
+      title: "Wear the Bloom"
+      icon: "ars_nouveau:sorcerer_robes"
+      x: 0.2d
+      y: 11.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Harvest Magebloom and use the Fiber in a matching mage armor piece.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Check what it does to your mana and repair behavior.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Light, medium and heavy builds choose different native perk and Thread budgets.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001500"]
+      tasks: [
+        {id: "7AAE000000001701", type: "item", item: "ars_nouveau:sorcerer_robes"}
+      ]
+      rewards: [
+        {id: "7AAE000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 18}
+        {id: "7AAE000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+        {id: "7AAE000000001712", auto: "disabled", type: "item", item: "ars_nouveau:magebloom_fiber", count: 4}
+      ]
+    }
+    {
+      id: "7AAE000000001800"
+      title: "Dress the Alteration Table"
+      icon: "ars_nouveau:alteration_table"
+      x: 0.0d
+      y: 13.5d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Place mage armor on the Alteration Table and inspect the slot sizes.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Use a Thread on a suitable slot and remove the armor to apply the change.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Repeated copies of one Thread across an outfit do not stack. Upgraded armor gains better slots.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001700"]
+      tasks: [
+        {id: "7AAE000000001801", type: "item", item: "ars_nouveau:alteration_table"}
+        {id: "7AAE000000001802", type: "item", item: "ars_nouveau:blank_thread"}
+      ]
+      rewards: [
+        {id: "7AAE000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 17}
+        {id: "7AAE000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000001900"
+      title: "Balance Recovery and Cost"
+      icon: "ars_nouveau:ring_of_lesser_discount"
+      x: 1.8d
+      y: 15.2d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Make a Ring of Lesser Discount and equip it in Curios.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Compare the native discount against a regeneration amulet or a Mana Boost enchantment.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Choose actual tools for the spell you cast. Some enchantments need the previous level first.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001800"]
+      tasks: [
+        {id: "7AAE000000001901", type: "item", item: "ars_nouveau:lesser_discount_ring"}
+      ]
+      rewards: [
+        {id: "7AAE000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 17}
+        {id: "7AAE000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000001A00"
+      title: "Kindle the Brazier"
+      icon: "ars_nouveau:ritual_brazier"
+      x: 5.0d
+      y: 2.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Make a Ritual Brazier and use a ritual tablet on it to prepare the rite.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Add any required augment items before activating it with another use.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Redstone pauses rituals. Source and a Relay are separate concerns for rites that ask for them.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000100"]
+      tasks: [
+        {id: "7AAE000000001A01", type: "item", item: "ars_nouveau:ritual_brazier"}
+      ]
+      rewards: [
+        {id: "7AAE000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 14}
+        {id: "7AAE000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000001B00"
+      title: "Turn the Sky to Dawn"
+      icon: "ars_nouveau:ritual_sunrise"
+      x: 6.5d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Place a Tablet of Sunrise in the Brazier, activate it yourself, and wait for daylight.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Stay nearby until the flame goes out after the rite completes.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Moonfall and Cloudshaping are separate choices for night and weather.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001A00"]
+      tasks: [
+        {id: "7AAE000000001B01", type: "auram:nouveau_milestone", milestone: "ritual/ritual_sunrise"}
+      ]
+      rewards: [
+        {id: "7AAE000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 20}
+        {id: "7AAE000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000001C00"
+      title: "Learn a Familiar’s Script"
+      icon: "ars_nouveau:ritual_binding"
+      x: 8.5d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Prepare a Ritual of Binding near an eligible creature such as a Starbuncle.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Activate it, collect the Bound Script, and use the script to learn it.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The script teaches you personally. A worker charm is a different item.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001A00"]
+      tasks: [
+        {id: "7AAE000000001C01", type: "auram:nouveau_milestone", milestone: "bound"}
+      ]
+      rewards: [
+        {id: "7AAE000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 20}
+        {id: "7AAE000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000001D00"
+      title: "Call Your First Familiar"
+      icon: "ars_nouveau:starbuncle_charm"
+      x: 8.5d
+      y: 6.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Open the spellbook’s Familiar tab and summon your learned Familiar.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Watch it arrive at your position and check its active perks.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"By default, familiar perks have a mana reserve cost. Dismiss it when you need the reserve.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001C00"]
+      tasks: [
+        {id: "7AAE000000001D01", type: "auram:nouveau_milestone", milestone: "familiar"}
+      ]
+      rewards: [
+        {id: "7AAE000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 24}
+        {id: "7AAE000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000001E00"
+      title: "Fold a Route through Stone"
+      icon: "ars_nouveau:warp_scroll"
+      x: 6.6d
+      y: 6.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Set a destination on a Warp Scroll in this dimension.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Build a Sourcestone frame, fill a nearby Source Jar, and throw the bound scroll through the frame.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"A formed portal stays one-way and takes no Source for individual trips. Pack servers can disable portal creation.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001B00"]
+      tasks: [
+        {id: "7AAE000000001E01", type: "auram:nouveau_milestone", milestone: "portal"}
+      ]
+      rewards: [
+        {id: "7AAE000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 24}
+        {id: "7AAE000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000001F00"
+      title: "Call the Wilden"
+      icon: "ars_nouveau:ritual_wilden_summon"
+      x: 10.8d
+      y: 3.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Make a Tablet of Summon Wilden and prepare a clearing for the rite.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Leave its tablet unaugmented to call ordinary Wilden or hunt them elsewhere.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"A Spike, Wing, and Horn together change the summon. Make extra tablets if you want both versions.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001A00"]
+      tasks: [
+        {id: "7AAE000000001F01", type: "item", item: "ars_nouveau:ritual_wilden_summon"}
+      ]
+      rewards: [
+        {id: "7AAE000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 16}
+        {id: "7AAE000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000002000"
+      title: "Prepare Three Offerings"
+      icon: "ars_nouveau:wilden_horn"
+      x: 11.5d
+      y: 5.3d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Gather one each of a Wilden Spike, Wing, and Horn.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Throw them by a waiting Brazier with Summon Wilden before activating the rite.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The Chimera clears blocks around the brazier. Use open ground away from storage.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001F00"]
+      tasks: [
+        {id: "7AAE000000002001", type: "item", item: "ars_nouveau:wilden_spike"}
+        {id: "7AAE000000002002", type: "item", item: "ars_nouveau:wilden_wing"}
+        {id: "7AAE000000002003", type: "item", item: "ars_nouveau:wilden_horn"}
+      ]
+      rewards: [
+        {id: "7AAE000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 22}
+        {id: "7AAE000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000002100"
+      title: "Claim a Chimera Victory"
+      icon: "ars_nouveau:wilden_tribute"
+      x: 11.5d
+      y: 8.4d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Summon the augmented Wilden Chimera and land the final hit yourself.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Collect the Tribute from the encounter and save it for the last book.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The fight and Tribute possession are separate milestones. Another player’s spare Tribute is useful for crafting.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000002000"]
+      tasks: [
+        {id: "7AAE000000002101", type: "auram:nouveau_milestone", milestone: "chimera"}
+      ]
+      rewards: [
+        {id: "7AAE000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 32}
+        {id: "7AAE000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000002200"
+      title: "Bind the Archmage Volume"
+      icon: "ars_nouveau:archmage_spell_book"
+      x: 11.5d
+      y: 12.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Upgrade your Mage’s Spell Book with a Nether Star, a Wilden Tribute, a Totem, two Emeralds, and three Ender Pearls.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Check its extra slots and use the Tier 3 glyph pages to plan your next spell.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The recipe keeps existing book work. Review a glyph’s tier and limits before adding it to a long chain.\",\"color\":\"#e9def8\"}"
+      ]
+      shape: "diamond"
+      size: 1.2d
+      dependencies: ["7AAE000000002100"]
+      tasks: [
+        {id: "7AAE000000002201", type: "auram:nouveau_milestone", milestone: "book/archmage"}
+      ]
+      rewards: [
+        {id: "7AAE000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 32}
+        {id: "7AAE000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 3}
+      ]
+    }
+    {
+      id: "7AAE000000002300"
+      title: "Seal the Living Notebook"
+      icon: "ars_nouveau:archmage_spell_book"
+      x: 5.1d
+      y: 16.7d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Finish the Apparatus bloom, one real battle hit, the completed Sunrise, and your Familiar’s first return.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Complete the Archmage volume and return for your own manual payout.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The seal records a working workshop and a practiced spellcaster. Its Power and sealed cabinet roll are one-time rewards.\",\"color\":\"#e9def8\"}"
+      ]
+      shape: "octagon"
+      size: 1.65d
+      dependencies: ["7AAE000000002200" "7AAE000000001500"]
+      tasks: [
+        {id: "7AAE000000002301", type: "item", item: "ars_nouveau:archmage_spell_book"}
+        {id: "7AAE000000002302", type: "auram:nouveau_milestone", milestone: "combat"}
+        {id: "7AAE000000002303", type: "auram:nouveau_milestone", milestone: "ritual/ritual_sunrise"}
+        {id: "7AAE000000002304", type: "auram:nouveau_milestone", milestone: "familiar"}
+      ]
+      rewards: [
+        {id: "7AAE000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 48}
+        {id: "7AAE000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 3}
+        {id: "7AAE000000002312", auto: "disabled", type: "auram:adapt_power", skill: "auram:nouveoua", amount: 1}
+        {id: "7AAE000000002313", auto: "disabled", type: "item", item: "ars_nouveau:source_gem", count: 24}
+        {id: "7AAE000000002314", auto: "disabled", type: "item", item: "ars_nouveau:magebloom_fiber", count: 8}
+        {id: "7AAE000000002315", auto: "disabled", type: "random", table_id: 8840003118574923779L}
+      ]
+    }
+    {
+      id: "7AAE000000002400"
+      title: "Hire a Starbuncle"
+      icon: "ars_nouveau:starbuncle_charm"
+      x: 15.0d
+      y: 0.5d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Trade a Gold Nugget to a wild Starbuncle for its charm and place it near storage.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Use the Dominion Wand to set an origin and destination.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Item Scrolls can filter routes. A placed logistics worker is different from the summoned Familiar.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001A00"]
+      tasks: [
+        {id: "7AAE000000002401", type: "item", item: "ars_nouveau:starbuncle_charm"}
+      ]
+      rewards: [
+        {id: "7AAE000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 16}
+        {id: "7AAE000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000002500"
+      title: "File a Shelf of Inventories"
+      icon: "ars_nouveau:storage_lectern"
+      x: 16.0d
+      y: 6.2d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Use the Dominion Wand from an inventory to the Storage Lectern.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Open the terminal and check for the connected inventory’s contents.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Add Bookwyrm Charms for capacity. Named repositories make clear tabs.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000002400"]
+      tasks: [
+        {id: "7AAE000000002501", type: "item", item: "ars_nouveau:storage_lectern"}
+      ]
+      rewards: [
+        {id: "7AAE000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 16}
+        {id: "7AAE000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000002600"
+      title: "Teach a Book to Walk"
+      icon: "ars_nouveau:bookwyrm_charm"
+      x: 18.6d
+      y: 8.5d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Before lighting a Ritual of Awakening, augment it with a Book and Quill.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Use a resulting Bookwyrm Charm on a Storage Lectern to expand its inventory limit.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"An unaugmented rite awakens nearby Archwood and can also awaken Budding Amethyst.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000002500"]
+      tasks: [
+        {id: "7AAE000000002601", type: "item", item: "ars_nouveau:bookwyrm_charm"}
+      ]
+      rewards: [
+        {id: "7AAE000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 17}
+        {id: "7AAE000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000002700"
+      title: "Grow a Whirlisprig Garden"
+      icon: "ars_nouveau:whirlisprig_charm"
+      x: 15.1d
+      y: 9.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Place a Whirlisprig Charm near varied plants and provide an output inventory.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Use a Dominion Wand to configure a jarred spirit and inspect its supported production.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Diversity matters to the spirit. More copies of one plant are still one kind.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000002400"]
+      tasks: [
+        {id: "7AAE000000002701", type: "item", item: "ars_nouveau:whirlisprig_charm"}
+      ]
+      rewards: [
+        {id: "7AAE000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 15}
+        {id: "7AAE000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000002800"
+      title: "Show a Drygmy the Menagerie"
+      icon: "ars_nouveau:drygmy_charm"
+      x: 18.2d
+      y: 2.6d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Turn a Wild Drygmy’s gift into a charm and set up its home near a container and a Source Jar.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Put varied mobs nearby. Use Containment on a suitable creature if space is tight.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The Drygmy counts jarred mobs. Keep dangerous creatures away from guests.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000002400"]
+      tasks: [
+        {id: "7AAE000000002801", type: "item", item: "ars_nouveau:drygmy_charm"}
+      ]
+      rewards: [
+        {id: "7AAE000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 15}
+        {id: "7AAE000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000002900"
+      title: "Leave a Job for a Wixie"
+      icon: "ars_nouveau:wixie_charm"
+      x: 21.2d
+      y: 5.8d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Give the Wixie Cauldron a recipe and nearby ingredients, storage, and Source.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Check the output inventory after it works.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Potion jobs can fill nearby suitable Potion Jars. Read the filter instructions in the Notebook.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000002400"]
+      tasks: [
+        {id: "7AAE000000002901", type: "item", item: "ars_nouveau:wixie_charm"}
+      ]
+      rewards: [
+        {id: "7AAE000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 15}
+        {id: "7AAE000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+    {
+      id: "7AAE000000002A00"
+      title: "Brew into a Jar Line"
+      icon: "ars_nouveau:potion_melder"
+      x: 21.2d
+      y: 8.0d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Link two Potion Jars to a Melder and link the Melder onward to an output jar.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Supply Source and watch a blended dose appear.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Potion Diffusers and flasks can use the output. A jar also exposes a comparator signal.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000002900"]
+      tasks: [
+        {id: "7AAE000000002A01", type: "item", item: "ars_nouveau:potion_jar"}
+        {id: "7AAE000000002A02", type: "item", item: "ars_nouveau:potion_melder"}
+      ]
+      rewards: [
+        {id: "7AAE000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 17}
+        {id: "7AAE000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000002B00"
+      title: "Give a Golem a Crystal Bench"
+      icon: "ars_nouveau:amethyst_golem_charm"
+      x: 16.9d
+      y: 11.5d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Use Awakening beside Budding Amethyst or make the Golem’s charm from the native guide.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Give it a deposit container and inspect the buds it tends.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"This helper is a workshop worker. The Familiar variant is registered through Binding.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000002600"]
+      tasks: [
+        {id: "7AAE000000002B01", type: "item", item: "ars_nouveau:amethyst_golem_charm"}
+      ]
+      rewards: [
+        {id: "7AAE000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 17}
+        {id: "7AAE000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000002C00"
+      title: "Draw the View from Elsewhere"
+      icon: "ars_nouveau:scryers_oculus"
+      x: 8.65d
+      y: 10.8d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Use Blank Parchment on a Scryer's Crystal and set the resulting scroll on a pedestal by an Oculus.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Open the Oculus and select your named view.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The crystal’s chunk must already be loaded. A remote view is not a chunk loader.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001E00"]
+      tasks: [
+        {id: "7AAE000000002C01", type: "item", item: "ars_nouveau:scryers_oculus"}
+        {id: "7AAE000000002C02", type: "item", item: "ars_nouveau:scryers_crystal"}
+      ]
+      rewards: [
+        {id: "7AAE000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 16}
+        {id: "7AAE000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000002D00"
+      title: "Keep a Landing in Mind"
+      icon: "ars_nouveau:ritual_flight"
+      x: 5.6d
+      y: 8.1d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Supply Source, start the Ritual of Flight, and jump near it to receive the effect.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Watch the timer before leaving the workshop.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"A running rite pays when it refreshes the effect. Keep a way to get down safely.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001B00"]
+      tasks: [
+        {id: "7AAE000000002D01", type: "item", item: "ars_nouveau:ritual_flight"}
+      ]
+      rewards: [
+        {id: "7AAE000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 17}
+        {id: "7AAE000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000002E00"
+      title: "Set the Garden’s Hours"
+      icon: "ars_nouveau:ritual_harvest"
+      x: 8.4d
+      y: 8.2d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Build a Source-fed Harvest Brazier and place its output inventory against it.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Use a second brazier for Overgrowth. Compare progress with natural growth near your Agronomic Sourcelink.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"Ritual Harvesting and Source generation use different conditions. A relay can move the rite’s working location.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000001B00"]
+      tasks: [
+        {id: "7AAE000000002E01", type: "item", item: "ars_nouveau:ritual_harvest"}
+        {id: "7AAE000000002E02", type: "item", item: "ars_nouveau:ritual_overgrowth"}
+      ]
+      rewards: [
+        {id: "7AAE000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 18}
+        {id: "7AAE000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 2}
+      ]
+    }
+    {
+      id: "7AAE000000002F00"
+      title: "Keep an Orchard Ledger"
+      icon: "ars_nouveau:red_archwood_log"
+      x: -3.0d
+      y: -2.4d
+      description: [
+        "{\"text\":\"Notebook exercise\",\"color\":\"#6de4dc\",\"bold\":true}"
+        "{\"text\":\"• Find two kinds of Archwood sapling and keep them for an orchard.\",\"color\":\"#e8f5fd\"}"
+        "{\"text\":\"• Try their fruit and consult the recipes for potions and ritual ingredients.\",\"color\":\"#e8f5fd\"}"
+        ""
+        "{\"text\":\"Margin note\",\"color\":\"#d3a4ff\",\"bold\":true}"
+        "{\"text\":\"The rare Archwood Forest needs TerraBlender. Familiar wildlife can also appear away from that biome.\",\"color\":\"#e9def8\"}"
+      ]
+      dependencies: ["7AAE000000000100"]
+      tasks: [
+        {id: "7AAE000000002F01", type: "item", item: "ars_nouveau:red_archwood_sapling"}
+        {id: "7AAE000000002F02", type: "item", item: "ars_nouveau:blue_archwood_sapling"}
+      ]
+      rewards: [
+        {id: "7AAE000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nouveoua", amount: 14}
+        {id: "7AAE000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nouveoua", amount: 1}
+      ]
+    }
+  ]
+}
