@@ -112,6 +112,25 @@ eight Radiant Lanterns, and two Shaped Radiant Quartz Blocks alongside the
 Epic roll. The stock 40 loading tips remain installed. The chapter adds
 twelve University notices in `minecraft/kubejs/assets/auram/tips/arcanearchives/`.
 
+## Rendered Journal
+
+A muted background client on Forge 47.4.10 loaded the actual Tome of
+Arcana from a transformed Book of Holding. The first work orders became
+visible and the charter remained hidden. The Journal resolved the native
+Manifest icon, the localized Archival reward name, and the description
+below the task row. The Tips pool contained all twelve notices, all forty
+native Archive tips, and 81 other tips. The fixture logged Forge's config
+exception after its integrated world had saved and shut down.
+
+The first map had 27 strict dependency-line crossings between different
+pairs of work orders. The revised stock map has none. The catalogue branches
+left, the storage audits branch right, and the charter is visible at the bottom.
+
+- [University admission](arcanearchives/welcome.jpg)
+- [Stock Archive at fit-to-view](arcanearchives/overview.jpg)
+- [Cutting room at playing zoom](arcanearchives/cutter.jpg)
+- [Styled work order and native icons](arcanearchives/detail.jpg)
+
 ## Quest ledger
 
 | Work order | Prerequisites | Evidence | XP / Knowledge / Power | Parts and roll | Tome entry |
