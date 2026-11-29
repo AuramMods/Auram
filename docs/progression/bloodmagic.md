@@ -235,3 +235,20 @@ Knowledge icon.
 - [Whole chapter](bloodmagic/overview.jpg)
 - [Alchemy and ritual workshop](bloodmagic/alchemy-wing.jpg)
 - [Alchemy lesson at playing zoom](bloodmagic/alchemy-detail.jpg)
+
+## Forge verification
+
+AuramCore 1.0.117 passed the production build and 106 unit tests. A dedicated
+Forge fixture exercised native altar use, knife offerings, transfigurations,
+Alchemy Table crafts, the Divination Array, Hellfire and Reaction Chamber
+outputs, ritual activation, Demon Realm arrival and Demonite mining.
+The fixture placed the native Tier V structure and produced the Archmage's
+Blood Orb by paying the full recipe. Each of the six adaptations was
+checked at ranks I through III and with its effect inactive.
+
+The fixture loaded all 59 quests and checked the hidden frontier, shared
+party completion and independently claimed Demonic XP and Knowledge.
+It claimed one roll from each of the three tables and checked that repeated
+claims did not pay twice. A server restart preserved skill assignment,
+the purchased rank and the reward receipt. The client layout was captured
+with the launcher instance muted and its accessibility prompt disabled.
