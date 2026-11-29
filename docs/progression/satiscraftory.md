@@ -45,3 +45,64 @@ Attribute native machine and router operations to the recorded player who placed
 Early Common material fits the first belt and ordinary routers. Rare supplies are for electrical and midline fabrication. Epic tables reward operators who already demonstrated a routed department, Mk.6 or Manufacturer work. Preserve the installed 36 Tips. If new behavior needs a hint, add short Optimization-only tips rather than duplicating the original manual.
 
 Test in a muted background Forge client with the exact book and its Tome form and then the read-only Journal. The dedicated fixture should create actual anchors and endpoint shapes, cancel an invalid preview, exercise accepted and blocked transport, change a real live tier, check filtered and overflow results, apply buffer and RF ranks in live blocks, and retain native cargo and machine outputs through save. Verify perk toggles, owner attribution, installed base Tips, manual rewards, optional absence and the matching production artifact.
+
+
+## Gameplay XP and payout rules
+
+| Work | Attributed native success | Raw Optimization XP |
+| --- | --- | --- |
+| Discovery and crafting | Held exact guide or deliberate native starter work, and a recipe result actually taken | 10 for first enrollment, 6 for the crafted Field Guide, 7 per native gear ID and 1 per repeat up to 12 |
+| Placement | The accepted live belt anchor has a real endpoint | 8 at first placement, 1 per repeat up to 12, 7 per route mode, and 8 for an eight-block or longer section |
+| Delivery | Native recipient capability consumes the actual item | 10 for the first destination delivery, 1 per repeat up to 15, and 7 per native delivered belt tier |
+| Handoffs and recovery | Native downstream belt accepts the handoff or a prior blocked receiver accepts a subsequent delivery | 9 for handoff, 1 per repeat up to 12, and 8 once for recovery |
+| Manual maintenance | The player performs a real pickup, tier swap, or completed belt dismantle | 8, 9, and 9 for the first operations respectively. Repeat payments share the maintenance budget of 10. |
+| Routing | A genuine output accepts an item from its owner's Splitter, Smart Splitter or Merger | 10, 11, and 10 for the three devices respectively. Repeats pay 1 up to 16. Filtered and Overflow paths pay 10 each once. |
+| Smelting | The placed Smelter consumes RF and reserves the result or accepts a distinct pass-through | 11 for the first smelt and 1 per repeat up to 16. A true pass-through pays 6 once. |
+| Fabrication | The native recipe consumes inputs, pays the work and records an output in the saved result queue | 9 for first work, 10 per crafter tier, 7 for an advanced crafter, and 12 for a Manufacturer Cake batch with at least three native returned Buckets. Repeats pay 1 up to 16. |
+
+The repeat limits are per activity over five minutes. Player placement ownership, route criteria, and paid-work receipts are saved. A native route changing tier retains the owner and cargo. The tier swap and dismantle award their own acting player. Replace a legacy machine to establish an attributed owner. Disabled or unavailable ranks use native operation rates. Actual skill enrollment remains personal, while quest completion follows FTB team rules. The two Power rewards are manually and individually claimed.
+
+The six adaptation IDs are `auram:optimization/thermal_tuning`, `auram:optimization/efficient_assembly`, `auram:optimization/production_staging`, `auram:optimization/cargo_salvager`, `auram:optimization/quick_release`, and `auram:optimization/routing_readout`. Each has three ranks, an initial cost of 1, and base cost 2. Fractional RF savings round down. Extra staging holds complete native recipe units and existing stored stock remains recoverable. The readout checks connected loaded receivers' item capabilities.
+
+| Tier | Earliest route | Entries as stack count × relative weight |
+| --- | --- | --- |
+| Common Line Supplies | First live conveyor, ordinary router or simple production | Mk.1 Belt 1 × 4, Copper Ingots 6 × 5, Oak Planks 12 × 5, Iron Ingots 3 × 4, Cobblestone 16 × 4, Chest 1 × 3 |
+| Rare Workshop Stock | Follow up with earned factory setup or maintenance | Mk.2 Belts 2 × 5, Iron Bars 8 × 4, Gold Ingots 4 × 4, Comparators 2 × 3, Redstone 12 × 4, Hopper 1 × 3 |
+| Epic Factory Stock | The Receiving Department or A Reliable Works | Mk.4 Belts 3 × 5, Mk.5 Belt 1 × 3, Smart Splitter 1 × 4, Assembler 1 × 4, Diamonds 4 × 3, Blocks of Redstone 3 × 4 |
+
+The Receiving Department also gives two guaranteed Mk.4 belts. A Reliable Works gives a guaranteed Assembler. Both give one personal Power and one Epic roll. The chapter retains 28 stable IDs under `7B02000000000000`. The 36 shipped Tips remain available. Six Optimization hints are in `minecraft/kubejs/assets/auram/tips/satiscraftory/`.
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Open the Satiscraftory Field Guide (`7B02000000000100`) | — | `discovery` | 10 / 1 / 0 | — | basics/first_belt |
+| Send a First Delivery (`7B02000000000200`) | Open the Satiscraftory Field Guide | `satiscraftory:conveyor_1`, `belt/placed`, `belt/delivery` | 17 / 2 / 0 | minecraft:copper_ingot ×4, Common roll | basics/first_belt |
+| Build a Straight Section (`7B02000000000300`) | Send a First Delivery | `belt/straight` | 19 / 3 / 0 | Common roll | basics/placement |
+| Follow a Spline (`7B02000000000400`) | Send a First Delivery | `belt/spline` | 19 / 3 / 0 | Common roll | basics/placement |
+| Cross the Workshop Floor (`7B02000000000500`) | Follow a Spline | `belt/long_section` | 21 / 4 / 0 | Rare roll | basics/placement |
+| Hand Off to the Next Section (`7B02000000000600`) | Cross the Workshop Floor | `belt/link` | 23 / 5 / 0 | Rare roll | basics/placement |
+| Clear a Backed-Up Line (`7B02000000000700`) | Send a First Delivery | `belt/recovered` | 19 / 3 / 0 | minecraft:chest ×1, Rare roll | basics/interactions |
+| Pick Up a Live Item (`7B02000000000800`) | Send a First Delivery | `belt/pickup` | 19 / 3 / 0 | Common roll | basics/interactions |
+| Dismantle a Section (`7B02000000000900`) | Pick Up a Live Item | `belt/dismantle` | 21 / 4 / 0 | Rare roll | basics/interactions |
+| Build the Mk.2 Belt (`7B02000000000A00`) | Open the Satiscraftory Field Guide | `satiscraftory:conveyor_2` | 14 / 2 / 0 | Common roll | belts/tier_2 |
+| Upgrade to Mk.3 (`7B02000000000B00`) | Build the Mk.2 Belt | `satiscraftory:conveyor_3` | 16 / 3 / 0 | Rare roll | belts/tier_3 |
+| Upgrade to Mk.4 (`7B02000000000C00`) | Upgrade to Mk.3 | `satiscraftory:conveyor_4` | 18 / 4 / 0 | Rare roll | belts/tier_4 |
+| Upgrade to Mk.5 (`7B02000000000D00`) | Upgrade to Mk.4 | `satiscraftory:conveyor_5` | 20 / 5 / 0 | Rare roll | belts/tier_5 |
+| Run a Mk.6 Delivery (`7B02000000000E00`) | Upgrade to Mk.5 | `satiscraftory:conveyor_6`, `belt/delivered/conveyor_6` | 25 / 5 / 0 | Rare roll | belts/tier_6 |
+| Swap a Live Belt Tier (`7B02000000000F00`) | Build the Mk.2 Belt | `belt/swap` | 19 / 3 / 0 | Rare roll | belts/upgrading |
+| Distribute a Single Feed (`7B02000000001000`) | Open the Satiscraftory Field Guide | `satiscraftory:splitter`, `route/splitter` | 17 / 2 / 0 | minecraft:iron_ingot ×4, Common roll | routing/splitter |
+| Bring Supplies Back Together (`7B02000000001100`) | Distribute a Single Feed | `satiscraftory:merger`, `route/merger` | 19 / 3 / 0 | Rare roll | routing/merger |
+| Route Through a Smart Splitter (`7B02000000001200`) | Distribute a Single Feed | `satiscraftory:smart_splitter`, `route/smart` | 19 / 3 / 0 | Rare roll | routing/smart_splitter |
+| Write a Real Filter Rule (`7B02000000001300`) | Route Through a Smart Splitter | `route/filtered` | 21 / 4 / 0 | Rare roll | routing/smart_splitter |
+| Give the Overflow a Way Out (`7B02000000001400`) | Write a Real Filter Rule | `route/overflow` | 23 / 5 / 0 | Rare roll | routing/smart_splitter |
+| The Receiving Department (`7B02000000001500`) | Give the Overflow a Way Out | `route/merger`, `belt/link`, `belt/delivered/conveyor_6` | 44 / 8 / 1 | Conveyor Belt Mk.4 ×2, Epic roll | Routing capstone |
+| Smelt on the Conveyor Line (`7B02000000001600`) | Open the Satiscraftory Field Guide | `satiscraftory:smelter`, `machine/smelter` | 17 / 2 / 0 | Common roll | machines/smelter |
+| Pass a Non-Smelting Item (`7B02000000001700`) | Smelt on the Conveyor Line | `machine/pass_through` | 19 / 3 / 0 | Rare roll | machines/smelter |
+| Configure a Constructor (`7B02000000001800`) | Open the Satiscraftory Field Guide | `satiscraftory:constructor`, `machine/constructor` | 17 / 2 / 0 | minecraft:stone ×8, Common roll | machines/constructor |
+| Feed Two Ingredient Types (`7B02000000001900`) | Configure a Constructor | `satiscraftory:assembler`, `machine/assembler` | 19 / 3 / 0 | minecraft:coal ×5, Rare roll | machines/assembler |
+| Four Types in One Manufacturer (`7B02000000001A00`) | Feed Two Ingredient Types | `satiscraftory:manufacturer`, `machine/manufacturer` | 21 / 4 / 0 | Rare roll | machines/manufacturer |
+| Recover the Cake Buckets (`7B02000000001B00`) | Four Types in One Manufacturer | `machine/bucket_remainder` | 23 / 5 / 0 | Rare roll | machines/manufacturer |
+| A Reliable Works (`7B02000000001C00`) | Recover the Cake Buckets | `machine/smelter`, `machine/assembler`, `route/merger`, `belt/delivery` | 44 / 8 / 1 | Assembler ×1, Epic roll | Production capstone |
+
+The Journal awards 583 Optimization XP, 102 Knowledge, and 2 Power across the chapter.
