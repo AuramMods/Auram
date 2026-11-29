@@ -17,6 +17,7 @@ gameplay. Start each chapter's research in [the progression template](progressio
 | Astral Sorcery | Astral Sorcery | Astrosorcerer (`auram:astrosorcerer`) |
 | [Botania](progression/botania.md) | Botania | Elven (`auram:elven`) |
 | [Blood Magic](progression/bloodmagic.md) | Blood Magic | Demonic (`auram:demonic`) |
+| [Embers Rekindled](progression/embers.md) | Embers Rekindled | Pyrosmith (`auram:pyrosmith`) |
 | Ars Magica Legacy | Ars Magica | Decide with the chapter |
 
 Reserve these IDs for the content mods. Extend AuramCore's existing `auram`
