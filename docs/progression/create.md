@@ -442,3 +442,48 @@ The [dispatch cluster](create/creationist-workshop.png) keeps the
 parcel routes and capstone legible at ordinary zoom. The
 [detail view](create/creationist-detail.png) shows the task and Wrench
 reward icons, colored headings, and wrapped step bullets.
+
+## Native verification
+
+The production build passed 133 AuramCore unit tests. A combined Forge
+47.4.10 server loaded ten chapters, 599 quests, and 30 reward tables
+with Create 6.0.8 and its bundled Ponder 1.0.91. The client ran muted in
+the background with the narrator and onboarding prompt disabled. It
+rendered the final Journal and the native Mixer Ponder scene and
+verified all 26 Create tips.
+
+Fresh, held-tool, starter crafting, and historical-craft discovery
+routes were exercised with separate players. Held Zinc and a Wrench
+left in inventory did not reveal the chapter. Existing machines could
+be commissioned through the native use event, and a second player
+could not take over an attributed machine.
+
+Native results included pressed sheets, all Millstone, Mixer and
+Spout ranks, a heated Brass batch, Basin compacting, fan washing,
+crushing Obsidian, a completed Mechanical Crafter output, a five-loop
+Precision Mechanism and rail made from two deploys and a Press.
+The fixture kept milling after reaching the XP cap. It checked all
+three Backtank and rail-fuel rates, the scheduled arrival transition,
+and all three Schematicannon delays against actual fuel and placed
+blocks. Railway arrival was exercised through the native station
+transition using an active fixture schedule.
+
+The server tested redstone packaging, addressed delivery, the
+Frogport's accepted inventory insert, an unavailable Stock Ticker
+request, a paid order, and a Factory Gauge bound through the real
+Stock Link interaction and dispatching actual ingredients. That
+confirmed the pre-placement binding step described in the Journal.
+
+The player followed all 90 Journal objectives in the actual FTB
+task engine using the work just performed, registered hardware, and
+installed advancement records for elective activities. All three
+manual table claims paid one of their configured stacks. Both
+Power capstones paid separately to eligible teammates once, and
+XP and Knowledge remained personal. An undiscovered teammate
+could claim personal XP after acquiring their own Wrench.
+Forge's NightConfig shutdown threw an exception after the disposable
+integrated client had saved and passed its rendering checks.
+
+A dedicated-server restart retained discovery, native mill and press
+receipts, the saved Millstone owner, Millstone Clock rank III, both
+capstone claims and a different player's deliberate unassignment.
