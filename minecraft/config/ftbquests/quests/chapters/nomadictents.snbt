@@ -1,0 +1,723 @@
+{
+  id: "7AFF000000000000"
+  filename: "nomadictents"
+  title: "Nomadic Tents"
+  icon: "nomadictents:mallet"
+  order_index: -45
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AFF000000000100"
+      title: "The Nomadic Workshop"
+      icon: "nomadictents:mallet"
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"Nomadic Tents\",\"color\":\"#F0D7A1\",\"bold\":true}"
+        "{\"text\":\"• Craft a Tent Mallet or any starter tent.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• It also counts if you begin working at a real campsite.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Journal grows with your workshop. Open the recipe viewer for the native style and tool recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000101", type: "auram:nomadic_milestone", milestone: "discovery", icon: "nomadictents:mallet"}
+      ]
+      rewards: [
+        {id: "7AFF000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 10}
+        {id: "7AFF000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 1}
+      ]
+    }
+    {
+      id: "7AFF000000000200"
+      title: "Choose a Campsite"
+      icon: "nomadictents:tent_canvas"
+      x: -6.345d
+      y: -9.428d
+      description: [
+        "{\"text\":\"Campsite and Travel\",\"color\":\"#C8E3A3\",\"bold\":true}"
+        "{\"text\":\"• Hold use on the ground with a packed tent and keep aim on its temporary door frame until the shell appears.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Temporary stake → unfinished shell → finished door\",\"color\":\"#C8E3A3\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Choose a clear campsite. An interrupted charge cancels before consuming the tent. Larger insides can share a compact outside shell.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000201", type: "auram:nomadic_milestone", milestone: "site/pitched", icon: "nomadictents:tent_canvas"}
+      ]
+      rewards: [
+        {id: "7AFF000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 17}
+        {id: "7AFF000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 2}
+        {id: "7AFF000000000212", auto: "disabled", type: "item", item: "nomadictents:tent_canvas", count: 2}
+        {id: "7AFF000000000213", auto: "disabled", type: "random", table_id: 8862802591688486913L}
+      ]
+    }
+    {
+      id: "7AFF000000000300"
+      title: "Set the First Panel"
+      icon: "nomadictents:mallet"
+      x: -8.936d
+      y: -13.277d
+      description: [
+        "{\"text\":\"Campsite and Travel\",\"color\":\"#C8E3A3\",\"bold\":true}"
+        "{\"text\":\"• Use the Tent Mallet on an actual unfinished wall or roof until it becomes a finished panel.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"An ordinary mallet advances a frame in stages and pays durability once when it finishes the panel.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000000200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000301", type: "auram:nomadic_milestone", milestone: "frame/finished", icon: "nomadictents:mallet"}
+      ]
+      rewards: [
+        {id: "7AFF000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 19}
+        {id: "7AFF000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 3}
+        {id: "7AFF000000000312", auto: "disabled", type: "random", table_id: 8862802591688486913L}
+      ]
+    }
+    {
+      id: "7AFF000000000400"
+      title: "A Complete Outside Shell"
+      icon: "nomadictents:tiny_yurt"
+      x: -21.55d
+      y: -12.176d
+      description: [
+        "{\"text\":\"Campsite and Travel\",\"color\":\"#C8E3A3\",\"bold\":true}"
+        "{\"text\":\"• Finish every frame on the outer shell.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the roof and the far side of the door.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native door keeps its dimension closed until the whole shell is complete.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000000300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000401", type: "auram:nomadic_milestone", milestone: "frame/assembled", icon: "nomadictents:tiny_yurt"}
+      ]
+      rewards: [
+        {id: "7AFF000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 21}
+        {id: "7AFF000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 4}
+        {id: "7AFF000000000412", auto: "disabled", type: "random", table_id: 8862802591688486914L}
+      ]
+    }
+    {
+      id: "7AFF000000000500"
+      title: "Raise a Shell in One Sweep"
+      icon: "nomadictents:golden_mallet"
+      x: 0.742d
+      y: -18.742d
+      description: [
+        "{\"text\":\"Campsite and Travel\",\"color\":\"#C8E3A3\",\"bold\":true}"
+        "{\"text\":\"• Make a Golden Tent Mallet and try it on a connected set of outside tent frames.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Its faster action still pays one native durability call per completed frame. A regular mallet remains useful and cheaper.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFF000000000300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000501", type: "auram:nomadic_milestone", milestone: "gear/nomadictents:golden_mallet", icon: "nomadictents:golden_mallet"}
+      ]
+      rewards: [
+        {id: "7AFF000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 18}
+        {id: "7AFF000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 4}
+        {id: "7AFF000000000512", auto: "disabled", type: "random", table_id: 8862802591688486914L}
+      ]
+    }
+    {
+      id: "7AFF000000000600"
+      title: "Step Into the Pocket"
+      icon: "nomadictents:tiny_tepee"
+      x: -26.394d
+      y: -14.913d
+      description: [
+        "{\"text\":\"Campsite and Travel\",\"color\":\"#C8E3A3\",\"bold\":true}"
+        "{\"text\":\"• Use the complete outer door or walk through it if collision travel is enabled.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the noticeably larger space inside an upgraded tier.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Guests depend on the server's tent permissions. The first real crossing establishes the persistent room.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000000400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000601", type: "auram:nomadic_milestone", milestone: "travel/enter", icon: "nomadictents:tiny_tepee"}
+      ]
+      rewards: [
+        {id: "7AFF000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 23}
+        {id: "7AFF000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 5}
+        {id: "7AFF000000000612", auto: "disabled", type: "item", item: "minecraft:torch", count: 16}
+        {id: "7AFF000000000613", auto: "disabled", type: "random", table_id: 8862802591688486914L}
+      ]
+    }
+    {
+      id: "7AFF000000000700"
+      title: "Find the Real Door Again"
+      icon: "nomadictents:tiny_bedouin"
+      x: -31.237d
+      y: -17.649d
+      description: [
+        "{\"text\":\"Campsite and Travel\",\"color\":\"#C8E3A3\",\"bold\":true}"
+        "{\"text\":\"• Walk clear of the doorway and allow its cooldown to expire.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the inner door to return to the campsite.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The stock cooldown lasts three seconds. Trail Legs improves later departures when learned and active.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000000600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000701", type: "auram:nomadic_milestone", milestone: "travel/exit", icon: "nomadictents:tiny_bedouin"}
+      ]
+      rewards: [
+        {id: "7AFF000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 25}
+        {id: "7AFF000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 5}
+        {id: "7AFF000000000712", auto: "disabled", type: "random", table_id: 8862802591688486914L}
+      ]
+    }
+    {
+      id: "7AFF000000000800"
+      title: "Fold the Campsite"
+      icon: "nomadictents:mallet"
+      x: -35.439d
+      y: -20.023d
+      description: [
+        "{\"text\":\"Campsite and Travel\",\"color\":\"#C8E3A3\",\"bold\":true}"
+        "{\"text\":\"• Use a mallet on the complete outside door to collapse its shell.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Pick up the packed tent from the ground.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Advanced item tooltips show the tent ID. The room is stored separately from the outside shell.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000000700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000801", type: "auram:nomadic_milestone", milestone: "site/packed", icon: "nomadictents:mallet"}
+      ]
+      rewards: [
+        {id: "7AFF000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 27}
+        {id: "7AFF000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 5}
+        {id: "7AFF000000000812", auto: "disabled", type: "item", item: "minecraft:chest", count: 1}
+        {id: "7AFF000000000813", auto: "disabled", type: "random", table_id: 8862802591688486914L}
+      ]
+    }
+    {
+      id: "7AFF000000000900"
+      title: "A Home That Travels"
+      icon: "nomadictents:tiny_yurt"
+      x: -39.64d
+      y: -22.397d
+      description: [
+        "{\"text\":\"Campsite and Travel\",\"color\":\"#C8E3A3\",\"bold\":true}"
+        "{\"text\":\"• Place a chest or furnishing inside your tent, then pack it and pitch the same item at another campsite.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Rebuild the exterior and re-enter.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check that your furniture stayed put. A fresh tent of the same color and style opens another room. This order awards personal Adapt Power.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000000800"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7AFF000000000901", type: "auram:nomadic_milestone", milestone: "move/pocket", icon: "nomadictents:tiny_yurt"}
+      ]
+      rewards: [
+        {id: "7AFF000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 44}
+        {id: "7AFF000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 8}
+        {id: "7AFF000000000912", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AFF000000000913", auto: "disabled", type: "item", item: "nomadictents:mallet", count: 1}
+        {id: "7AFF000000000914", auto: "disabled", type: "random", table_id: 8862802591688486915L}
+      ]
+    }
+    {
+      id: "7AFF000000000A00"
+      title: "Canvas and Wall Sections"
+      icon: "nomadictents:tent_canvas"
+      x: 15.448d
+      y: -1.436d
+      description: [
+        "{\"text\":\"Five Patterns\",\"color\":\"#EFC6A6\",\"bold\":true}"
+        "{\"text\":\"• Make Canvas from two wool pieces.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Pick the wall section recipe that matches the style you want to pitch.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"All five styles grow through the same six size tiers. Their templates have different roof shapes and heights.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000A01", type: "auram:nomadic_milestone", milestone: "gear/nomadictents:tent_canvas", icon: "nomadictents:tent_canvas"}
+      ]
+      rewards: [
+        {id: "7AFF000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 14}
+        {id: "7AFF000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 2}
+        {id: "7AFF000000000A12", auto: "disabled", type: "random", table_id: 8862802591688486913L}
+      ]
+    }
+    {
+      id: "7AFF000000000B00"
+      title: "Canvas Yurt"
+      icon: "nomadictents:tiny_yurt"
+      x: 14.927d
+      y: -10.664d
+      description: [
+        "{\"text\":\"Five Patterns\",\"color\":\"#EFC6A6\",\"bold\":true}"
+        "{\"text\":\"• Build the Tiny Yurt from Yurt Wall Sections.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Each section uses canvas and wooden rods.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Yurt's broad rounded roof makes the exterior easy to identify.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFF000000000A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000B01", type: "auram:nomadic_milestone", milestone: "gear/nomadictents:tiny_yurt", icon: "nomadictents:tiny_yurt"}
+      ]
+      rewards: [
+        {id: "7AFF000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 16}
+        {id: "7AFF000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 3}
+        {id: "7AFF000000000B12", auto: "disabled", type: "random", table_id: 8862802591688486913L}
+      ]
+    }
+    {
+      id: "7AFF000000000C00"
+      title: "Leather Tepee"
+      icon: "nomadictents:tiny_tepee"
+      x: 19.47d
+      y: -6.734d
+      description: [
+        "{\"text\":\"Five Patterns\",\"color\":\"#EFC6A6\",\"bold\":true}"
+        "{\"text\":\"• Build the Tiny Tepee from leather Tepee Wall Sections.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect the patterned wall blocks when the shell is complete.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Native Tepees can mix motif panels. Their finished tall roofs are often the tallest of the same tier.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFF000000000A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000C01", type: "auram:nomadic_milestone", milestone: "gear/nomadictents:tiny_tepee", icon: "nomadictents:tiny_tepee"}
+      ]
+      rewards: [
+        {id: "7AFF000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 16}
+        {id: "7AFF000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 3}
+        {id: "7AFF000000000C12", auto: "disabled", type: "random", table_id: 8862802591688486913L}
+      ]
+    }
+    {
+      id: "7AFF000000000D00"
+      title: "Wool Bedouin"
+      icon: "nomadictents:tiny_bedouin"
+      x: 21.756d
+      y: -2.023d
+      description: [
+        "{\"text\":\"Five Patterns\",\"color\":\"#EFC6A6\",\"bold\":true}"
+        "{\"text\":\"• Build the Tiny Bedouin using wool Bedouin Wall Sections.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try it as a compact workshop entrance.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The five styles accept the same travel rules and use independent native room shapes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFF000000000A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000D01", type: "auram:nomadic_milestone", milestone: "gear/nomadictents:tiny_bedouin", icon: "nomadictents:tiny_bedouin"}
+      ]
+      rewards: [
+        {id: "7AFF000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 16}
+        {id: "7AFF000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 3}
+        {id: "7AFF000000000D12", auto: "disabled", type: "random", table_id: 8862802591688486913L}
+      ]
+    }
+    {
+      id: "7AFF000000000E00"
+      title: "Leaf-Walled Indlu"
+      icon: "nomadictents:tiny_indlu"
+      x: 21.521d
+      y: 2.922d
+      description: [
+        "{\"text\":\"Five Patterns\",\"color\":\"#EFC6A6\",\"bold\":true}"
+        "{\"text\":\"• Gather leaves for Indlu Wall Sections and craft the Tiny Indlu.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the registered leaves tag for its panels. Choose leaves you can restock before expanding this style.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFF000000000A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000E01", type: "auram:nomadic_milestone", milestone: "gear/nomadictents:tiny_indlu", icon: "nomadictents:tiny_indlu"}
+      ]
+      rewards: [
+        {id: "7AFF000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 16}
+        {id: "7AFF000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 3}
+        {id: "7AFF000000000E12", auto: "disabled", type: "random", table_id: 8862802591688486913L}
+      ]
+    }
+    {
+      id: "7AFF000000000F00"
+      title: "The Shamiyana"
+      icon: "nomadictents:tiny_shamiyana"
+      x: 18.792d
+      y: 7.529d
+      description: [
+        "{\"text\":\"Five Patterns\",\"color\":\"#EFC6A6\",\"bold\":true}"
+        "{\"text\":\"• Make the Tiny Shamiyana from its wool and canvas Wall Sections.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Carry extra matching dye if you want a colored shell. Color and room size can be changed independently.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFF000000000A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000000F01", type: "auram:nomadic_milestone", milestone: "gear/nomadictents:tiny_shamiyana", icon: "nomadictents:tiny_shamiyana"}
+      ]
+      rewards: [
+        {id: "7AFF000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 16}
+        {id: "7AFF000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 3}
+        {id: "7AFF000000000F12", auto: "disabled", type: "random", table_id: 8862802591688486913L}
+      ]
+    }
+    {
+      id: "7AFF000000001000"
+      title: "Color for the Camp"
+      icon: "nomadictents:tiny_shamiyana"
+      x: 24.241d
+      y: 9.712d
+      description: [
+        "{\"text\":\"Five Patterns\",\"color\":\"#EFC6A6\",\"bold\":true}"
+        "{\"text\":\"• Place a white Shamiyana in the crafting grid with eight matching dyes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take the colored tent and check its tooltip.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A water cauldron washes it back to white. The native color recipe keeps its size, depth and room ID.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7AFF000000000F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000001001", type: "auram:nomadic_milestone", milestone: "color/dyed", icon: "nomadictents:tiny_shamiyana"}
+      ]
+      rewards: [
+        {id: "7AFF000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 21}
+        {id: "7AFF000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 4}
+        {id: "7AFF000000001012", auto: "disabled", type: "random", table_id: 8862802591688486914L}
+      ]
+    }
+    {
+      id: "7AFF000000001100"
+      title: "Larger Rooms from the Same Roll"
+      icon: "nomadictents:small_yurt"
+      x: 4.95d
+      y: 9.787d
+      description: [
+        "{\"text\":\"Room Upgrades\",\"color\":\"#B6DCE9\",\"bold\":true}"
+        "{\"text\":\"• Upgrade any packed Tiny tent to Small using its own panels.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the same item ID if it has already been pitched.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A size recipe copies the tent's native ID, layer and color to the larger result.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000001101", type: "auram:nomadic_milestone", milestone: "size/small", icon: "nomadictents:small_yurt"}
+      ]
+      rewards: [
+        {id: "7AFF000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 17}
+        {id: "7AFF000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 2}
+        {id: "7AFF000000001112", auto: "disabled", type: "random", table_id: 8862802591688486913L}
+      ]
+    }
+    {
+      id: "7AFF000000001200"
+      title: "A Medium Workshop"
+      icon: "nomadictents:medium_indlu"
+      x: 6.971d
+      y: 13.783d
+      description: [
+        "{\"text\":\"Room Upgrades\",\"color\":\"#B6DCE9\",\"bold\":true}"
+        "{\"text\":\"• Use a Small tent and its matching wall sections to take a Medium upgrade.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native 9-block template is measured inside. The default outer shell stays in the Tiny class up to Medium.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000001100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000001201", type: "auram:nomadic_milestone", milestone: "size/medium", icon: "nomadictents:medium_indlu"}
+      ]
+      rewards: [
+        {id: "7AFF000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 19}
+        {id: "7AFF000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 3}
+        {id: "7AFF000000001212", auto: "disabled", type: "item", item: "minecraft:stick", count: 12}
+        {id: "7AFF000000001213", auto: "disabled", type: "random", table_id: 8862802591688486914L}
+      ]
+    }
+    {
+      id: "7AFF000000001300"
+      title: "Brace the Large Room"
+      icon: "nomadictents:golden_crossbeams"
+      x: 8.992d
+      y: 17.779d
+      description: [
+        "{\"text\":\"Room Upgrades\",\"color\":\"#B6DCE9\",\"bold\":true}"
+        "{\"text\":\"• Use the right style of Medium tent, matching wall sections and Golden Crossbeams to take a Large upgrade.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The actual crossbeam stock is consumed. Braced Joinery recovers an occasional beam after it is learned.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000001200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000001301", type: "auram:nomadic_milestone", milestone: "size/large", icon: "nomadictents:golden_crossbeams"}
+        {id: "7AFF000000001302", type: "auram:nomadic_milestone", milestone: "size/crossbeams", icon: "nomadictents:golden_crossbeams"}
+      ]
+      rewards: [
+        {id: "7AFF000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 21}
+        {id: "7AFF000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 4}
+        {id: "7AFF000000001312", auto: "disabled", type: "random", table_id: 8862802591688486914L}
+      ]
+    }
+    {
+      id: "7AFF000000001400"
+      title: "Raise a Giant Room"
+      icon: "nomadictents:obsidian_crossbeams"
+      x: 11.014d
+      y: 21.775d
+      description: [
+        "{\"text\":\"Room Upgrades\",\"color\":\"#B6DCE9\",\"bold\":true}"
+        "{\"text\":\"• Use matching wall sections and Obsidian Crossbeams to upgrade the Large tent to Giant.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Re-enter an established tent to apply the upgrade to its existing room. Check current storage before adding near the shell.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000001300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000001401", type: "auram:nomadic_milestone", milestone: "size/giant", icon: "nomadictents:obsidian_crossbeams"}
+      ]
+      rewards: [
+        {id: "7AFF000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 23}
+        {id: "7AFF000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 5}
+        {id: "7AFF000000001412", auto: "disabled", type: "random", table_id: 8862802591688486914L}
+      ]
+    }
+    {
+      id: "7AFF000000001500"
+      title: "The Mega Workshop"
+      icon: "nomadictents:diamond_crossbeams"
+      x: 13.035d
+      y: 25.772d
+      description: [
+        "{\"text\":\"Room Upgrades\",\"color\":\"#B6DCE9\",\"bold\":true}"
+        "{\"text\":\"• Craft the Mega size from the matching Giant tent and required Diamond Crossbeams.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Pitch it and cross its actual door.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Mega templates are 15 blocks across, with height depending on style. A native upgrade can keep the same pocket.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000001400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000001501", type: "auram:nomadic_milestone", milestone: "size/mega", icon: "nomadictents:diamond_crossbeams"}
+        {id: "7AFF000000001502", type: "auram:nomadic_milestone", milestone: "pocket/mega", icon: "nomadictents:diamond_crossbeams"}
+      ]
+      rewards: [
+        {id: "7AFF000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 25}
+        {id: "7AFF000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 5}
+      ]
+    }
+    {
+      id: "7AFF000000001600"
+      title: "Make Room Below"
+      icon: "nomadictents:stone_tent_shovel"
+      x: -12.376d
+      y: 6.282d
+      description: [
+        "{\"text\":\"Groundwork\",\"color\":\"#D4C0F1\",\"bold\":true}"
+        "{\"text\":\"• Use a Small or larger packed tent in its first native layer recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Surround its center with the listed floor materials and the Stone Tent Shovel.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Packed tent → native layer recipe → pitch and enter\",\"color\":\"#D4C0F1\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Tiny tent accepts no purchased lower layer. A Small tent holds up to one.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000001601", type: "auram:nomadic_milestone", milestone: "floor/1", icon: "nomadictents:stone_tent_shovel"}
+      ]
+      rewards: [
+        {id: "7AFF000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 17}
+        {id: "7AFF000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 2}
+        {id: "7AFF000000001612", auto: "disabled", type: "random", table_id: 8862802591688486913L}
+      ]
+    }
+    {
+      id: "7AFF000000001700"
+      title: "A Valid Second Layer"
+      icon: "nomadictents:iron_tent_shovel"
+      x: -17.43d
+      y: 8.848d
+      description: [
+        "{\"text\":\"Groundwork\",\"color\":\"#D4C0F1\",\"bold\":true}"
+        "{\"text\":\"• Take the second layer recipe with an Iron Tent Shovel and a Medium or larger tent with layer one.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The recipe checks the old layer. The Rigid Dirt boundary moves lower when the upgraded pocket is entered.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000001600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000001701", type: "auram:nomadic_milestone", milestone: "floor/2", icon: "nomadictents:iron_tent_shovel"}
+      ]
+      rewards: [
+        {id: "7AFF000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 19}
+        {id: "7AFF000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 3}
+        {id: "7AFF000000001712", auto: "disabled", type: "item", item: "minecraft:dirt", count: 8}
+        {id: "7AFF000000001713", auto: "disabled", type: "random", table_id: 8862802591688486914L}
+      ]
+    }
+    {
+      id: "7AFF000000001800"
+      title: "Work a Third Level"
+      icon: "nomadictents:golden_tent_shovel"
+      x: -22.484d
+      y: 11.413d
+      description: [
+        "{\"text\":\"Groundwork\",\"color\":\"#D4C0F1\",\"bold\":true}"
+        "{\"text\":\"• Use a Golden Tent Shovel on the layer-three recipe for a Large or larger tent with two previous layers.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native tool is a crafting ingredient. Digging depth only changes after the crafted tent is deployed and entered.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000001700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000001801", type: "auram:nomadic_milestone", milestone: "floor/3", icon: "nomadictents:golden_tent_shovel"}
+      ]
+      rewards: [
+        {id: "7AFF000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 21}
+        {id: "7AFF000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 4}
+        {id: "7AFF000000001812", auto: "disabled", type: "random", table_id: 8862802591688486914L}
+      ]
+    }
+    {
+      id: "7AFF000000001900"
+      title: "The Obsidian Cut"
+      icon: "nomadictents:obsidian_tent_shovel"
+      x: -27.537d
+      y: 13.978d
+      description: [
+        "{\"text\":\"Groundwork\",\"color\":\"#D4C0F1\",\"bold\":true}"
+        "{\"text\":\"• Craft the next layer with an Obsidian Tent Shovel and a Giant or Mega tent at layer three.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the floor supports in place. Building another identical-looking tent creates a different pocket.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000001800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000001901", type: "auram:nomadic_milestone", milestone: "floor/4", icon: "nomadictents:obsidian_tent_shovel"}
+      ]
+      rewards: [
+        {id: "7AFF000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 23}
+        {id: "7AFF000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 5}
+        {id: "7AFF000000001912", auto: "disabled", type: "random", table_id: 8862802591688486914L}
+      ]
+    }
+    {
+      id: "7AFF000000001A00"
+      title: "Open the Fifth Layer"
+      icon: "nomadictents:diamond_tent_shovel"
+      x: -32.591d
+      y: 16.544d
+      description: [
+        "{\"text\":\"Groundwork\",\"color\":\"#D4C0F1\",\"bold\":true}"
+        "{\"text\":\"• Craft layer five into a Mega tent using the Diamond Tent Shovel.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Rebuild its shell and enter to apply the expansion.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The max-depth upgrade keeps the tent ID. The rigid floor remains below the new working layers.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000001900"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7AFF000000001A01", type: "auram:nomadic_milestone", milestone: "floor/5", icon: "nomadictents:diamond_tent_shovel"}
+        {id: "7AFF000000001A02", type: "auram:nomadic_milestone", milestone: "pocket/layer_5", icon: "nomadictents:diamond_tent_shovel"}
+      ]
+      rewards: [
+        {id: "7AFF000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 25}
+        {id: "7AFF000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 5}
+      ]
+    }
+    {
+      id: "7AFF000000001B00"
+      title: "A Workshop Beyond the Door"
+      icon: "nomadictents:mega_shamiyana"
+      x: -5.0d
+      y: 34.5d
+      description: [
+        "{\"text\":\"Room Upgrades\",\"color\":\"#B6DCE9\",\"bold\":true}"
+        "{\"text\":\"• Open a Mega tent with all five purchased floor layers.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Look at both the finished shell and the available room below.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"You can build the room and its layers in parallel as the recipes permit. This order awards personal Adapt Power.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AFF000000001500", "7AFF000000001A00"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7AFF000000001B01", type: "auram:nomadic_milestone", milestone: "pocket/mega", icon: "nomadictents:mega_shamiyana"}
+        {id: "7AFF000000001B02", type: "auram:nomadic_milestone", milestone: "pocket/layer_5", icon: "nomadictents:mega_shamiyana"}
+      ]
+      rewards: [
+        {id: "7AFF000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:nomadic", amount: 44}
+        {id: "7AFF000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:nomadic", amount: 8}
+        {id: "7AFF000000001B12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AFF000000001B13", auto: "disabled", type: "item", item: "nomadictents:diamond_crossbeams", count: 1}
+        {id: "7AFF000000001B14", auto: "disabled", type: "random", table_id: 8862802591688486915L}
+      ]
+    }
+  ]
+}

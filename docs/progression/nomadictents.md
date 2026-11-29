@@ -37,3 +37,62 @@ Use branches for campsite and door work, five tent styles, room upgrades, and la
 A native accepted pitch can pay small bounded repeat XP. Normal and Golden Mallet frame use should check an actual frame conversion and use the native door associated with the shell. Check completion only after a successful frame change. Entrance and departure require the server player to end up in a different actual dimension after the stock method returns. The native cooldown, failed assembly, installation options and permission checks remain authoritative. A native packed tent can be credited only when a complete outer shell was removed and the matching tent item was produced. Store the last packed location, the same tent ID, and the pocket's native dimension identifier to certify one relocation without accumulating a history of every campsite. A player returning to the same pocket at a different site proves relocation. Use paid crafting result events to detect the native size, dye and layer branches and make exact material refunds. Do not credit crafting previews, mere block placement, creative copies, arbitrary teleports or fake players.
 
 Verify real pitch charge, wrong and correct frame handling, all five styles and six sizes, retained interior inventory, native layer and color data, all adaptation ranks and disabled behavior, denied door actions and saved cooldown state. Check discovery before opening the Journal. Verify the production mod is optional and test the read-only Journal, Tips and actual tent exterior and pocket on a muted background client.
+
+## Personal work and skill rewards
+
+| Work | What verifies it | First XP | Repeat per five minutes |
+| --- | --- | ---: | --- |
+| Discover | Paid mallet or tent craft, actual fieldwork or exact saved crafting statistics | 10 | — |
+| Equipment and materials | Take a tent or the registered tools, panels, canvas, and crossbeam results from an actual craft | 7 per tool or supply, 8 per tent | 1 XP, 12 maximum |
+| Pitch | The native charge consumes the tent and leaves its owned outer door. A later qualified pitch can begin the relocation path. | 9 plus 10 for a changed site | 1 XP, 10 maximum |
+| Build | A real frame becomes a panel with a registered door. Finishing a full shell and doing a first style also award XP. | 8 / 13 / 6 | 1 or 2 XP, assembly window |
+| Enter and leave | Real native tent door travel, including verified size and layer metadata on the inside door | 12 / 8, plus 8 for each first room tier and 7 + layer for each new depth | 1 XP, 8 maximum |
+| Pack and relocate | Native removal gives a real packed tent. A completed relocation reopens the same persistent room from a different outside site. | 10 / 17 | Packing 1 XP, 10 maximum |
+| Advance size | Actual next-size result preserves the tent's variables. A separate receipt recognizes paid crossbeams. | 12 per new size, 9 for the first beam upgrade | 2 XP, 16 maximum |
+| Excavate | Take an actual next-layer result with the same tent identity and size. | 8 plus 9 per layer | 1 XP, 10 maximum |
+| Dye | Take a newly colored Shamiyana result retaining the rest of its tent data | 9 | 1 XP, 8 maximum |
+
+The installed one-argument packed-tent decoder misreads the order of the registry path. Auram reads the exact registered `<size>_<style>` path and supplies both values to the native data decoder, preserving the existing item and saved world format. Successful native door travel is handled at the native call. A different teleport into a tent dimension won't satisfy that milestone. For the relocation path, pack the last room you visited and re-enter it at the second site. Ordinary one-time work claims remain independent of the Journal's shared completion. Each adaptation costs one Power initially and two for each additional rank, subject to Adapt eligibility.
+
+## Caravan supply tables
+
+| Tier | Weighted stacks, quantity / weight | Earliest payout |
+| --- | --- | --- |
+| Common | Tent Canvas 3 / 5, Yurt Wall Section 1 / 5, each of Tepee, Bedouin, Indlu and Shamiyana Wall Sections 1 / 4, Sticks 8 / 4 | After the first small campsite, style-material or craft milestone. No finished tents. |
+| Rare | Tent Canvas 6 / 5, Tent Mallet 1 / 4, White Wool 6 / 4, Leather 8 / 4, Iron Ingot 6 / 4, Lantern 4 / 3 | First finished shelter and traveling, or the arranged workshop and color branches. |
+| Epic | Golden Tent Mallet 1 / 3, Golden Crossbeams 1 / 4, Tent Canvas 12 / 5, Lantern 8 / 4, Chest 8 / 4, Leather 12 / 4 | Only after a successful relocation or the fully deep native workshop. |
+
+Every roll pays one manually claimed stack. Both capstones have a separate personal Power claim. The chapter adds 18 new Tips under `minecraft/kubejs/assets/auram/tips/nomadictents`.
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| The Nomadic Workshop (`7AFF000000000100`) | — | `discovery` | 10 / 1 / 0 | — | mallet.json |
+| Choose a Campsite (`7AFF000000000200`) | The Nomadic Workshop | `site/pitched` | 17 / 2 / 0 | Tent Canvas ×2, Common roll | TentItem.useOn |
+| Set the First Panel (`7AFF000000000300`) | Choose a Campsite | `frame/finished` | 19 / 3 / 0 | Common roll | MalletItem.useOn |
+| A Complete Outside Shell (`7AFF000000000400`) | Set the First Panel | `frame/assembled` | 21 / 4 / 0 | Rare roll | TentPlacer.isTent |
+| Raise a Shell in One Sweep (`7AFF000000000500`) | Set the First Panel | `nomadictents:golden_mallet` | 18 / 4 / 0 | Rare roll | MalletItem.useInstant |
+| Step Into the Pocket (`7AFF000000000600`) | A Complete Outside Shell | `travel/enter` | 23 / 5 / 0 | minecraft:torch ×16, Rare roll | TentDoorBlockEntity.onEnter |
+| Find the Real Door Again (`7AFF000000000700`) | Step Into the Pocket | `travel/exit` | 25 / 5 / 0 | Rare roll | DynamicDimensionHelper.exitTent |
+| Fold the Campsite (`7AFF000000000800`) | Find the Real Door Again | `site/packed` | 27 / 5 / 0 | minecraft:chest ×1, Rare roll | TentDoorBlockEntity.use |
+| A Home That Travels (`7AFF000000000900`) | Fold the Campsite | `move/pocket` | 44 / 8 / 1 | Tent Mallet ×1, Epic roll | NTSavedData |
+| Canvas and Wall Sections (`7AFF000000000A00`) | The Nomadic Workshop | `nomadictents:tent_canvas` | 14 / 2 / 0 | Common roll | tent_canvas.json |
+| Canvas Yurt (`7AFF000000000B00`) | Canvas and Wall Sections | `nomadictents:tiny_yurt` | 16 / 3 / 0 | Common roll | tiny_yurt.json |
+| Leather Tepee (`7AFF000000000C00`) | Canvas and Wall Sections | `nomadictents:tiny_tepee` | 16 / 3 / 0 | Common roll | TepeeStructureProcessor |
+| Wool Bedouin (`7AFF000000000D00`) | Canvas and Wall Sections | `nomadictents:tiny_bedouin` | 16 / 3 / 0 | Common roll | tiny_bedouin.json |
+| Leaf-Walled Indlu (`7AFF000000000E00`) | Canvas and Wall Sections | `nomadictents:tiny_indlu` | 16 / 3 / 0 | Common roll | tiny_indlu.json |
+| The Shamiyana (`7AFF000000000F00`) | Canvas and Wall Sections | `nomadictents:tiny_shamiyana` | 16 / 3 / 0 | Common roll | tiny_shamiyana.json |
+| Color for the Camp (`7AFF000000001000`) | The Shamiyana | `color/dyed` | 21 / 4 / 0 | Rare roll | TentColorRecipe |
+| Larger Rooms from the Same Roll (`7AFF000000001100`) | The Nomadic Workshop | `size/small` | 17 / 2 / 0 | Common roll | TentSizeRecipe |
+| A Medium Workshop (`7AFF000000001200`) | Larger Rooms from the Same Roll | `size/medium` | 19 / 3 / 0 | minecraft:stick ×12, Rare roll | TentPlacer.getOverworldSize |
+| Brace the Large Room (`7AFF000000001300`) | A Medium Workshop | `size/large`, `size/crossbeams` | 21 / 4 / 0 | Rare roll | large_yurt.json |
+| Raise a Giant Room (`7AFF000000001400`) | Brace the Large Room | `size/giant` | 23 / 5 / 0 | Rare roll | giant_yurt.json |
+| The Mega Workshop (`7AFF000000001500`) | Raise a Giant Room | `size/mega`, `pocket/mega` | 25 / 5 / 0 | — | mega_yurt.json |
+| Make Room Below (`7AFF000000001600`) | The Nomadic Workshop | `floor/1` | 17 / 2 / 0 | Common roll | TentLayerRecipe |
+| A Valid Second Layer (`7AFF000000001700`) | Make Room Below | `floor/2` | 19 / 3 / 0 | minecraft:dirt ×8, Rare roll | TentLayers |
+| Work a Third Level (`7AFF000000001800`) | A Valid Second Layer | `floor/3` | 21 / 4 / 0 | Rare roll | TentPlacer.upgradePlatform |
+| The Obsidian Cut (`7AFF000000001900`) | Work a Third Level | `floor/4` | 23 / 5 / 0 | Rare roll | TentLayerRecipe |
+| Open the Fifth Layer (`7AFF000000001A00`) | The Obsidian Cut | `floor/5`, `pocket/layer_5` | 25 / 5 / 0 | — | mega_yurt_layer5.json |
+| A Workshop Beyond the Door (`7AFF000000001B00`) | The Mega Workshop, Open the Fifth Layer | `pocket/mega`, `pocket/layer_5` | 44 / 8 / 1 | Diamond Crossbeams ×1, Epic roll | TentPlacer.placeOrUpgradeTent |
+
+The Journal awards 573 Nomadic XP, 104 Knowledge, and 2 Power across the chapter.
