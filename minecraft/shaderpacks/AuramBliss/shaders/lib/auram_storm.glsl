@@ -51,7 +51,7 @@ vec3 auramStormFlash(vec3 position, float base, float top, float density, float 
 float auramRainCurtainDensity(vec3 position, vec4 weather, float cloudBase) {
     float rain = smoothstep(0.045, 0.88, weather.w);
     float density = 0.0055 * rain * rain;
-    float downpour = smoothstep(0.48, 0.94, weather.w);
+    float downpour = auramDownpourStrength(weather.w);
     if (downpour <= 0.0) return density;
 
     // Stretch the fog along the front, with slow lateral drift and a changing bend.
