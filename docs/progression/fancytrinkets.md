@@ -10,9 +10,9 @@ The jar defines 20 named trinkets on shared registered item models, 153 effect d
 
 The Experience Crafter uses six Iron Ingots, two Glowstone Dust, and a Crafting Table in an ordinary table. Its own crafting screen has a 5 × 5 grid, preview, output slot, and vanilla XP reservoir. JEI exposes the native recipes. In that grid, material counts, the arrangement, and named input variants all matter. Crafting consumes the matched materials and writes one actual output after the output slot becomes available. The preview exposes the intended item.
 
-The default reservoir maximum is 1,395 points, the vanilla XP total at level 30. Fill converts actual points from the player's current levels and progress. Rolling quality uses `100 × (stored XP + 150) / (1,395 + 150)` with the default offset. A 0-XP craft can still roll some bonuses. The success path resets the XP reservoir when the result has an applicable bonus table. The native tiered bonus chances are 100%, 55%, 30%, and 2%, each rolled after the preceding success. The quality table includes positive effects and drawbacks. Compare the core ability and the rolled effect list in the tooltip.
+One fill transfers up to 1,395 points at default settings, the vanilla XP total at level 30. The installed jar adds that amount to the reserve and draws the points from the player’s current levels and progress. Rolling quality uses `100 × (stored XP + 150) / (1,395 + 150)` with the default offset. A 0-XP craft can still roll some bonuses. The success path resets the XP reservoir when the result has an applicable bonus table. The native tiered bonus chances are 100%, 55%, 30%, and 2%, each rolled after the preceding success. The quality table includes positive effects and drawbacks. Compare the core ability and the rolled effect list in the tooltip.
 
-A native reforge recipe accepts a matching named trinket in its center and its specific surrounding material. This recreates the same named variant with a newly rolled effect list. Base Gold Rings, Base Golden Rings with Diamonds, Base Hearts and Base Stars serve as precursors. The Life Heart path changes the underlying item model to the Body slot form. Some registered variants share the same generic gold-ring item, so a Journal task or reward icon must retain the named `id` NBT. Bonuses use the `effects` list. Validate the ID against the installed trinket capabilities before treating an item as a real variant. [Experience Crafter implementation](https://github.com/McJtyMods/FancyTrinkets/blob/ec47033ad15360d5337390602d4930a462bd34ac/src/main/java/com/mcjty/fancytrinkets/modules/xpcrafter/blocks/ExperienceCrafterBE.java) · [Item and bonus implementation](https://github.com/McJtyMods/FancyTrinkets/blob/ec47033ad15360d5337390602d4930a462bd34ac/src/main/java/com/mcjty/fancytrinkets/modules/trinkets/items/TrinketItemData.java).
+A native reforge recipe accepts a matching named trinket in its center and its specific surrounding material. This recreates the same named variant with a newly rolled effect list. Base Gold Rings, Base Golden Rings with Diamonds, Base Hearts and Base Stars serve as precursors. The Heart of Health path changes the underlying item model to the Body slot form. Some registered variants share the same generic gold-ring item, so a Journal task or reward icon must retain the named `id` NBT. Bonuses use the `effects` list. Validate the ID against the installed trinket capabilities before treating an item as a real variant. [Experience Crafter implementation](https://github.com/McJtyMods/FancyTrinkets/blob/ec47033ad15360d5337390602d4930a462bd34ac/src/main/java/com/mcjty/fancytrinkets/modules/xpcrafter/blocks/ExperienceCrafterBE.java) · [Item and bonus implementation](https://github.com/McJtyMods/FancyTrinkets/blob/ec47033ad15360d5337390602d4930a462bd34ac/src/main/java/com/mcjty/fancytrinkets/modules/trinkets/items/TrinketItemData.java).
 
 ### Loot and equipped gameplay
 
@@ -22,18 +22,18 @@ A native reforge recipe accepts a matching named trinket in its center and its s
 | Explore structures | The stock chest entries can add Shiny with a rolled quality range. Common structure entries give a 2% chance and ancient cities, bastion treasure rooms, desert pyramids, and End City treasure use a 10% entry. The exact table decides the result. |
 | Ring work | Regeneration and Absorption provide distinct vanilla effects. Strength has its own costly recipe. Ring of Lightness applies the native 0.25 fall-damage multiplier. Ring of Coolness covers its configured heat damage messages. Night Vision is a toggle and Step Assist applies a native step attribute. |
 | Charms, feathers and hearts | The Growth Charm triggers native random ticks in a local box. The Golden Feather supplies Slow Falling. Heart of Curing clears nonbeneficial effects through its own effect handler. The Body-slot health trinket combines regeneration and a maximum-health modifier. |
-| Travel and stars | The Warp Pearl uses hotkey index 2 and traces up to 40 blocks. Sneaking halves that distance. The native destination path uses the hit face and available space. The Sky Star grants native flight. The Power and Swift Stars apply different combat, reach or movement attribute families. These are engineered from Base Stars. |
+| Travel and stars | The Warp Pearl uses hotkey index 2 and traces up to 40 blocks. Sneaking halves that distance. The native destination path uses the hit face and available space. The Sky Star grants native flight. Power Star and Star of Swiftness apply different combat, reach or movement attribute families. These are engineered from Base Stars. |
 | Curios | Active item stacks resolve through the Curios slot capability. The mod's tags choose which rings, charms, belts, hearts, stars or feathers fit which slot types. The pack's active slot providers decide usable slots and counts. Cosmetic copies are separate from active equipment. The standard trinket set is a data list, and the equipped effects come from each item. |
 
-Early source inspection found the Base Star depends on the exact `forge:dusts/prismarine` tag. No tracked Auram data file or installed jar directly declares that tag. Native recipe matching needs a usable material provider, so verify the live ingredient alongside the other tagged recipes before authoring the star branch. [Curios 1.20 slots and validators](https://docs.illusivesoulworks.com/1.20.x/curios/items/assign-slots).
+The running recipe manager resolved `forge:dusts/prismarine` to vanilla Prismarine Shard, using the loaded pack dependencies. Use shards in the stock Base Star pattern. The same server exposed the Ring, Charm, Body, Belt, Bracelet, Head, Klein Star and Necklace equipment slots. [Curios 1.20 slots and validators](https://docs.illusivesoulworks.com/1.20.x/curios/items/assign-slots).
 
 ## Journal and Adapt design
 
-Register **Trinkster** as `auram:trinkster`. Open the chapter after crafting and operating the Experience Crafter, directly earning a native Fancy Trinkets essence, or putting a valid named Fancy Trinket in an active Curios slot. Reconcile returning players from a native Experience Crafter recipe unlock or real equipped variant. An ordinary ring from another mod, an empty Fancy Trinkets model, or an unidentified cosmetic copy cannot establish the activity. Check live registry and capability data for quest proofs, and use the variant's localized text and tagged icon.
+Register **Trinkster** as `auram:trinkster`. Open the chapter after crafting and operating the Experience Crafter, directly earning a native Fancy Trinkets essence, or putting a valid named Fancy Trinket in an active Curios slot. Reconcile returning players from a recorded Experience Crafter craft or real equipped variant. The native recipe advancement can unlock from Redstone alone, so its criterion is too broad for discovery. An ordinary ring from another mod, an empty Fancy Trinkets model, or an unidentified cosmetic copy cannot establish the activity. Check live registry and capability data for quest proofs, and use the variant's localized text and tagged icon.
 
 Lay out the chapter around early workstation and essence gathering sections. Open elective branches for ring construction, exploration, mobility and stars, charms and treatment, and completion of a reforging cycle. Write one clear field note about crafting precursors and experience quality, another about comparing core abilities and bonus effects, and another about keeping proof tied to the correct active slot. See the first available jobs before the advanced gear appears. Cover all twenty named native variants and their actual equipment or crafting paths. The Adventure and Workshop capstones require independent completed activity and pay one personal Power each.
 
-The 42 stock global loot modifiers and 20 definitions remain the source of native behavior. Give common supplies from readily attainable essences and metals, rare supplies from the player's established exploration and Nether routes, and epic reforging material after real late work. Avoid awarding a finished flight, health, warp, or strength trinket through an early random roll. Add original Tips for the recipe grid, Curios, the vanilla XP reservoir, practical activity and real bonus differences.
+The 42 stock global loot modifiers and 20 definitions remain the source of native behavior. Give common supplies from readily attainable essences and metals, rare supplies from established exploration and workshop routes, and epic reforging material after real late work. Avoid awarding a finished flight, health, warp, or strength trinket through an early random roll. Add original Tips for the recipe grid, Curios, the vanilla XP reservoir, practical activity and real bonus differences.
 
 ### Adaptations
 
@@ -48,3 +48,77 @@ The 42 stock global loot modifiers and 20 definitions remain the source of nativ
 Use bounded native work XP for actual essence results, a paid vanilla XP deposit, a committed craft and reforge, first active use of each named variant, a successful Warp, a real partial ward, and growth credited after the block state advances. Require proof in survival and apply all active levels through Adapt's preference and ownership checks. A preview, an occupied output, an empty or wrong Curios slot, and an unchanged destination pay nothing. The ranked crafting recovery observes the real player sending the native Craft command and the same machine's committed output. The rank must never carry through a different player, a canceled job, or an ordinary zero-XP craft.
 
 Use the pack's existing Curios providers. Botania assigns the needed Ring, Charm, Body, Belt, Head and Necklace slots, with other installed mods contributing overlapping assignments. For minimal testing, use exact slot definitions from the installed stack. Cover real command crafting, effects and a saved variant, three reward tiers and party claims, and muted gameplay or Journal captures from the exact release jar.
+
+## Shipped chapter and gameplay XP
+
+The authored graph contains 38 quests across seven branches. Dependency-gated visibility reveals immediate choices. The cluster layout has 2.636 grid units between the nearest markers and no crossing dependency lines. The node IDs occupy the `7AF6000000000000` range and leave the other chapters’ IDs intact. Task icons for the 20 named variants keep the native NBT, and their tooltips resolve the installed names. All 16 Tips are in the Fancy Trinkets folder.
+
+| Gameplay receipt | Verified player action | First XP | Repeat policy per five-minute window |
+| --- | --- | --- | --- |
+| Discovery | The first accepted native activity assigns the line | 10 | Once |
+| Bench craft | A real Experience Crafter craft or the player’s recorded native craft | 10 | Once |
+| Named equipment | An actual Curios change or returning active equipped variant | 10 per variant | Once per variant |
+| Essence loot | The player credited by both the native killer and last-hit loot fields receives a matching added Essence | 10 | 1, up to 22 |
+| Vanilla experience | Real nearby Fill increases the machine’s reserve and spends the player’s vanilla XP | 8 | 1, up to 12 |
+| Named recipe | A native Craft command commits the matching trinket output in the nearby machine | 12 per variant plus 9 for the first committed bench craft | 1, up to 18 for named recipe work |
+| Reforging | The native matching reforge recipe writes the new trinket | 14 plus 16 for the first funded reforge | 1, up to 18 for reforging |
+| Ward | A matching equipped Fancy Trinkets ward partially reduces a positive damage event | 12 | 1, up to 10 |
+| Warp | The active Warp Pearl resolves an actual move of at least a block | 14 | 1, up to 12 |
+| Growth | An eligible crop advances after an equipped Charm of Growth samples it | 14 | 1, up to 16 |
+
+Adaptations have three ranks with initial cost 1 and base cost 2. Advancement, learning authorization and repeat limits are server-side. Curios interactions and exact native recipe results establish proof before quest rewards. Skill XP, Knowledge, and the two independent Power rewards are manual personal claims.
+
+### Random supplies
+
+Each manual roll gives one stack. Worktable Supplies first becomes available with the Experience Crafter. The first Accessory Materials roll can come from the named diamond ring setting or the Base Star. Trinkster Spares require a finished Workshop or Adventure capstone. The common pool supplies early ingredients, the rare pool supplies intermediate components, and the epic pool supplies materials for continuing to craft and reforge.
+
+| Tier | Eligibility | Configured stacks and weights |
+| --- | --- | --- |
+| Common · Worktable Supplies | Experience Crafter complete | `fancytrinkets:zombie_essence` ×2 (weight 5), `fancytrinkets:chicken_essence` ×2 (weight 4), `minecraft:iron_ingot` ×6 (weight 5), `minecraft:glowstone_dust` ×6 (weight 4), `minecraft:gold_ingot` ×4 (weight 4), `minecraft:bone` ×6 (weight 3) |
+| Rare · Accessory Materials | Diamond setting or Base Star complete | `fancytrinkets:spider_essence` ×3 (weight 5), `fancytrinkets:skeleton_essence` ×3 (weight 4), `minecraft:ender_pearl` ×3 (weight 5), `minecraft:prismarine_shard` ×8 (weight 4), `minecraft:gold_ingot` ×8 (weight 4), `minecraft:quartz` ×10 (weight 3) |
+| Epic · Trinkster Spares | Commission the Trinket Workshop or Commission an Adventuring Kit complete | `minecraft:diamond` ×4 (weight 4), `minecraft:gold_ingot` ×16 (weight 5), `minecraft:amethyst_shard` ×12 (weight 4), `minecraft:glowstone_dust` ×16 (weight 3), `minecraft:ender_pearl` ×8 (weight 5), `minecraft:lapis_lazuli` ×24 (weight 3) |
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Open the Trinkster Field Guide (`7AF6000000000100`) | — | `discovery` | 10 / 1 / 0 | — | Verified native discovery |
+| Build the Experience Crafter (`7AF6000000000200`) | Open the Trinkster Field Guide | `fancytrinkets:experience_crafter` | 14 / 2 / 0 | Common roll | Native vanilla starter recipe |
+| Deposit Vanilla Experience (`7AF6000000000300`) | Build the Experience Crafter | `bench/deposit` | 19 / 3 / 0 | minecraft:lapis_lazuli ×6, Common roll | Native paid transfer |
+| Complete a Real Trinket Pattern (`7AF6000000000400`) | Deposit Vanilla Experience | `bench/craft` | 21 / 4 / 0 | minecraft:gold_ingot ×4 | Native committed craft |
+| Read a Reforge Pattern (`7AF6000000000500`) | Complete a Real Trinket Pattern | `bench/reforge` | 23 / 5 / 0 | Rare roll | Stock named reforge patterns |
+| Complete a Funded Reforge (`7AF6000000000600`) | Read a Reforge Pattern | `bench/reforge_paid` | 25 / 5 / 0 | — | Actual funded native reforge |
+| Commission the Trinket Workshop (`7AF6000000000700`) | Complete a Funded Reforge | `bench/craft`, `bench/reforge_paid`, `equip/stepassist_ring` | 44 / 8 / 1 | Epic roll | Independent Workshop Power capstone |
+| Find Your First Native Essence (`7AF6000000000800`) | Open the Trinkster Field Guide | `loot/essence` | 17 / 2 / 0 | — | Player-attributed native loot effect |
+| Collect Surface Essence (`7AF6000000000900`) | Find Your First Native Essence | `fancytrinkets:zombie_essence`, `fancytrinkets:skeleton_essence`, `fancytrinkets:spider_essence`, `fancytrinkets:chicken_essence` | 16 / 3 / 0 | Common roll | Exact stock mob ingredients |
+| Bring Back Enderman Essence (`7AF6000000000A00`) | Find Your First Native Essence | `fancytrinkets:enderman_essence`, `minecraft:ender_pearl` | 16 / 3 / 0 | minecraft:ender_pearl ×2, Common roll | Native Enderman ingredient and Warp route |
+| Gather a Nether Workshop Supply (`7AF6000000000B00`) | Find Your First Native Essence | `fancytrinkets:blaze_essence`, `fancytrinkets:ghast_essence`, `fancytrinkets:wither_skeleton_essence` | 16 / 3 / 0 | Rare roll | Native Nether loot families |
+| Keep the Advanced Essence Samples (`7AF6000000000C00`) | Gather a Nether Workshop Supply | `fancytrinkets:wither_essence`, `fancytrinkets:dragon_essence`, `fancytrinkets:iron_golem_essence` | 18 / 4 / 0 | — | Native boss and Golem loot |
+| Cast a Base Golden Ring (`7AF6000000000D00`) | Open the Trinkster Field Guide | `variant/base_gold_ring` | 14 / 2 / 0 | Common roll | Exact base gold variant |
+| Make a Diamond Ring Setting (`7AF6000000000E00`) | Cast a Base Golden Ring | `variant/base_gold_ring_diamond` | 16 / 3 / 0 | Rare roll | Exact diamond precursor variant |
+| Equip the Step Assist Ring (`7AF6000000000F00`) | Cast a Base Golden Ring | `variant/stepassist_ring`, `equip/stepassist_ring` | 19 / 3 / 0 | — | Native step assistance |
+| Make a Ring of Lightness (`7AF6000000001000`) | Cast a Base Golden Ring | `variant/lightness_ring`, `equip/lightness_ring` | 19 / 3 / 0 | — | Native partial fall ward |
+| Test an Active Partial Ward (`7AF6000000001100`) | Make a Ring of Lightness | `effects/ward` | 21 / 4 / 0 | — | Actual native reduction receipt |
+| Toggle Night Vision (`7AF6000000001200`) | Cast a Base Golden Ring | `variant/nightvision_ring`, `equip/nightvision_ring` | 19 / 3 / 0 | — | Native toggled vision variant |
+| Wear a Ring of Coolness (`7AF6000000001300`) | Cast a Base Golden Ring | `variant/fireresist_ring`, `equip/fireresist_ring` | 19 / 3 / 0 | Rare roll | Native heat protection variant |
+| Fit the Ring of Regeneration (`7AF6000000001400`) | Make a Diamond Ring Setting | `variant/regeneration_ring`, `equip/regeneration_ring` | 21 / 4 / 0 | — | Native regeneration variant |
+| Wear the Ring of Absorption (`7AF6000000001500`) | Make a Diamond Ring Setting | `variant/absorption_ring`, `equip/absorption_ring` | 21 / 4 / 0 | — | Native absorption variant |
+| Equip Strength (`7AF6000000001600`) | Make a Diamond Ring Setting | `variant/strength_ring`, `equip/strength_ring` | 21 / 4 / 0 | — | Native strength variant |
+| Shape a Golden Feather (`7AF6000000001700`) | Open the Trinkster Field Guide | `variant/slowfalling_feather`, `equip/slowfalling_feather` | 17 / 2 / 0 | Common roll | Native Slow Falling accessory |
+| Fit the Warp Pearl (`7AF6000000001800`) | Shape a Golden Feather | `variant/warp_pearl`, `equip/warp_pearl` | 19 / 3 / 0 | Rare roll | Native Warp accessory |
+| Complete a Real Warp (`7AF6000000001900`) | Fit the Warp Pearl | `effects/warp` | 21 / 4 / 0 | — | Native destination movement receipt |
+| Assemble a Base Star (`7AF6000000001A00`) | Shape a Golden Feather | `variant/base_star` | 16 / 3 / 0 | Rare roll | Runtime-verified native prismarine tag |
+| Wear the Star of Swiftness (`7AF6000000001B00`) | Assemble a Base Star | `variant/swift_star`, `equip/swift_star` | 21 / 4 / 0 | — | Native Swift Star variant |
+| Equip the Power Star (`7AF6000000001C00`) | Assemble a Base Star | `variant/power_star`, `equip/power_star` | 21 / 4 / 0 | — | Native Power Star variant |
+| Commission the Sky Star (`7AF6000000001D00`) | Assemble a Base Star | `variant/flight_star`, `equip/flight_star` | 21 / 4 / 0 | — | Native flight variant |
+| Commission an Adventuring Kit (`7AF6000000001E00`) | Complete a Real Warp | `effects/warp`, `effects/ward`, `equip/slowfalling_feather` | 44 / 8 / 1 | Epic roll | Independent Adventure Power capstone |
+| Craft the Charm of Growth (`7AF6000000001F00`) | Open the Trinkster Field Guide | `variant/grow_charm`, `equip/grow_charm` | 17 / 2 / 0 | Common roll | Native growth variant |
+| Advance a Crop with the Charm (`7AF6000000002000`) | Craft the Charm of Growth | `effects/growth` | 19 / 3 / 0 | minecraft:bone_meal ×8 | Actual crop state growth receipt |
+| Make a Base Heart (`7AF6000000002100`) | Open the Trinkster Field Guide | `variant/base_heart` | 14 / 2 / 0 | — | Exact base heart variant |
+| Equip the Heart of Curing (`7AF6000000002200`) | Make a Base Heart | `variant/cure`, `equip/cure` | 19 / 3 / 0 | — | Native curing effect and variant |
+| Fit the Heart of Health (`7AF6000000002300`) | Make a Base Heart | `variant/super_health`, `equip/super_health` | 19 / 3 / 0 | — | Native health effect and Body slot |
+| Recover or Make a Shiny (`7AF6000000002400`) | Open the Trinkster Field Guide | `variant/shiny` | 14 / 2 / 0 | — | Native loot and craft variants |
+| Compare a Shiny Reforge (`7AF6000000002500`) | Recover or Make a Shiny | `variant/shiny`, `bench/reforge` | 19 / 3 / 0 | — | Native Shiny reforge family |
+| Equip the Recovered Trinket (`7AF6000000002600`) | Recover or Make a Shiny | `equip/shiny` | 19 / 3 / 0 | — | Native actual Curios equipment |
+
+The Journal awards 749 Trinkster XP, 129 Knowledge, and 2 Power across the chapter.

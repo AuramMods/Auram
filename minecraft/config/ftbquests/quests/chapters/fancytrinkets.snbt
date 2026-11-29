@@ -1,0 +1,948 @@
+{
+  id: "7AF6000000000000"
+  filename: "fancytrinkets"
+  title: "Fancy Trinkets"
+  icon: "fancytrinkets:experience_crafter"
+  order_index: -54
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AF6000000000100"
+      title: "Open the Trinkster Field Guide"
+      icon: "fancytrinkets:experience_crafter"
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"Fancy Trinkets\",\"color\":\"#E6BD67\",\"bold\":true}"
+        "{\"text\":\"• Craft an Experience Crafter, earn a native essence, or equip a named Fancy Trinket in an active Curios slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the nearest open branch to learn the workstation, hunt ingredients, or test the equipment you found.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF6000000000101", type: "auram:trinkster_milestone", milestone: "discovery", icon: "fancytrinkets:experience_crafter"}
+      ]
+      rewards: [
+        {id: "7AF6000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 10}
+        {id: "7AF6000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 1}
+      ]
+    }
+    {
+      id: "7AF6000000000200"
+      title: "Build the Experience Crafter"
+      icon: "fancytrinkets:experience_crafter"
+      x: -4.814d
+      y: -5.097d
+      description: [
+        "{\"text\":\"Experience Workshop\",\"color\":\"#EAD389\",\"bold\":true}"
+        "{\"text\":\"• Place the Crafting Table between two Glowstone Dust and put six Iron Ingots around the top and bottom rows.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The resulting station has a 5 × 5 input grid. The preview is separate from the slot that holds a finished trinket.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF6000000000201", type: "auram:trinkster_milestone", milestone: "gear/fancytrinkets:experience_crafter", icon: "fancytrinkets:experience_crafter"}
+      ]
+      rewards: [
+        {id: "7AF6000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 14}
+        {id: "7AF6000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 2}
+        {id: "7AF6000000000212", auto: "disabled", type: "random", table_id: 8860269316898091009L}
+      ]
+    }
+    {
+      id: "7AF6000000000300"
+      title: "Deposit Vanilla Experience"
+      icon: "fancytrinkets:experience_crafter"
+      x: -8.52d
+      y: -9.021d
+      description: [
+        "{\"text\":\"Experience Workshop\",\"color\":\"#EAD389\",\"bold\":true}"
+        "{\"text\":\"• Build up some vanilla XP and open your nearby Experience Crafter.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the Fill XP action and compare the stored value before and after.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"At default settings, one fill transfers up to 1,395 points. Check your reserve before choosing another fill.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000200"]
+      tasks: [
+        {id: "7AF6000000000301", type: "auram:trinkster_milestone", milestone: "bench/deposit", icon: "fancytrinkets:experience_crafter"}
+      ]
+      rewards: [
+        {id: "7AF6000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 19}
+        {id: "7AF6000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+        {id: "7AF6000000000312", auto: "disabled", type: "item", item: "minecraft:lapis_lazuli", count: 6}
+        {id: "7AF6000000000313", auto: "disabled", type: "random", table_id: 8860269316898091009L}
+      ]
+    }
+    {
+      id: "7AF6000000000400"
+      title: "Complete a Real Trinket Pattern"
+      icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:base_gold_ring"}}
+      x: -12.226d
+      y: -12.944d
+      description: [
+        "{\"text\":\"Experience Workshop\",\"color\":\"#EAD389\",\"bold\":true}"
+        "{\"text\":\"• Look up a Fancy Trinkets recipe in JEI.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Lay its pattern into the grid, check the preview, then press Craft with the output slot available.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the resulting stack as a first pattern reference. The item name and bonus list tell you what was actually made.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000300"]
+      tasks: [
+        {id: "7AF6000000000401", type: "auram:trinkster_milestone", milestone: "bench/craft", icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:base_gold_ring"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 21}
+        {id: "7AF6000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 4}
+        {id: "7AF6000000000412", auto: "disabled", type: "item", item: "minecraft:gold_ingot", count: 4}
+      ]
+    }
+    {
+      id: "7AF6000000000500"
+      title: "Read a Reforge Pattern"
+      icon: {id: "fancytrinkets:silver_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:shiny"}}
+      x: -15.932d
+      y: -16.868d
+      description: [
+        "{\"text\":\"Experience Workshop\",\"color\":\"#EAD389\",\"bold\":true}"
+        "{\"text\":\"• Use an existing compatible trinket at the center of its named reforge recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply the surrounding material and collect the new roll.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The original named variant remains. Compare the new tooltip with the old one to see how the bonuses changed.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000400"]
+      tasks: [
+        {id: "7AF6000000000501", type: "auram:trinkster_milestone", milestone: "bench/reforge", icon: {id: "fancytrinkets:silver_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:shiny"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 23}
+        {id: "7AF6000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 5}
+        {id: "7AF6000000000512", auto: "disabled", type: "random", table_id: 8860269316898091010L}
+      ]
+    }
+    {
+      id: "7AF6000000000600"
+      title: "Complete a Funded Reforge"
+      icon: "fancytrinkets:experience_crafter"
+      x: -18.492d
+      y: -19.578d
+      description: [
+        "{\"text\":\"Experience Workshop\",\"color\":\"#EAD389\",\"bold\":true}"
+        "{\"text\":\"• Fill the Experience Crafter with some vanilla XP.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Commit a same-variant reforge and observe the paid reserve change.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A funded reforge can complete Trinkster's Reforge Recovery fieldwork. A preview leaves the XP store untouched.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000500"]
+      tasks: [
+        {id: "7AF6000000000601", type: "auram:trinkster_milestone", milestone: "bench/reforge_paid", icon: "fancytrinkets:experience_crafter"}
+      ]
+      rewards: [
+        {id: "7AF6000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 25}
+        {id: "7AF6000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 5}
+      ]
+    }
+    {
+      id: "7AF6000000000700"
+      title: "Commission the Trinket Workshop"
+      icon: "fancytrinkets:experience_crafter"
+      x: -21.052d
+      y: -22.288d
+      description: [
+        "{\"text\":\"Experience Workshop\",\"color\":\"#EAD389\",\"bold\":true}"
+        "{\"text\":\"• Complete a named crafting and reforging cycle, then equip a Step Assist Ring.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try it on a stepped path near the workshop.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The station can produce several variants on the same underlying ring model. Keep a labeled spare for your next comparison.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000600"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AF6000000000701", type: "auram:trinkster_milestone", milestone: "bench/craft", icon: "fancytrinkets:experience_crafter"}
+        {id: "7AF6000000000702", type: "auram:trinkster_milestone", milestone: "bench/reforge_paid", icon: "fancytrinkets:experience_crafter"}
+        {id: "7AF6000000000703", type: "auram:trinkster_milestone", milestone: "equip/stepassist_ring", icon: "fancytrinkets:experience_crafter"}
+      ]
+      rewards: [
+        {id: "7AF6000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 44}
+        {id: "7AF6000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 8}
+        {id: "7AF6000000000712", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AF6000000000713", auto: "disabled", type: "random", table_id: 8860269316898091011L}
+      ]
+    }
+    {
+      id: "7AF6000000000800"
+      title: "Find Your First Native Essence"
+      icon: "fancytrinkets:zombie_essence"
+      x: -0.856d
+      y: -6.265d
+      description: [
+        "{\"text\":\"Essence Expeditions\",\"color\":\"#A9E8D1\",\"bold\":true}"
+        "{\"text\":\"• Defeat a mob with a Fancy Trinkets essence drop and see the real essence enter its loot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the recipe viewer for what it can make.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native mob pool rolls the drop. Looting can affect the chance and amount.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF6000000000801", type: "auram:trinkster_milestone", milestone: "loot/essence", icon: "fancytrinkets:zombie_essence"}
+      ]
+      rewards: [
+        {id: "7AF6000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 17}
+        {id: "7AF6000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 2}
+      ]
+    }
+    {
+      id: "7AF6000000000900"
+      title: "Collect Surface Essence"
+      icon: "fancytrinkets:skeleton_essence"
+      x: -4.157d
+      y: -10.682d
+      description: [
+        "{\"text\":\"Essence Expeditions\",\"color\":\"#A9E8D1\",\"bold\":true}"
+        "{\"text\":\"• Collect essences from the listed surface mobs.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the varieties separate so you can identify the right recipe material.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Skeleton Essence helps the Growth Charm. Chicken Essence is used in the Golden Feather route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000800"]
+      tasks: [
+        {id: "7AF6000000000901", type: "auram:trinkster_milestone", milestone: "gear/fancytrinkets:zombie_essence", icon: "fancytrinkets:zombie_essence"}
+        {id: "7AF6000000000902", type: "auram:trinkster_milestone", milestone: "gear/fancytrinkets:skeleton_essence", icon: "fancytrinkets:skeleton_essence"}
+        {id: "7AF6000000000903", type: "auram:trinkster_milestone", milestone: "gear/fancytrinkets:spider_essence", icon: "fancytrinkets:spider_essence"}
+        {id: "7AF6000000000904", type: "auram:trinkster_milestone", milestone: "gear/fancytrinkets:chicken_essence", icon: "fancytrinkets:chicken_essence"}
+      ]
+      rewards: [
+        {id: "7AF6000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 16}
+        {id: "7AF6000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+        {id: "7AF6000000000912", auto: "disabled", type: "random", table_id: 8860269316898091009L}
+      ]
+    }
+    {
+      id: "7AF6000000000A00"
+      title: "Bring Back Enderman Essence"
+      icon: "fancytrinkets:enderman_essence"
+      x: -1.515d
+      y: -11.089d
+      description: [
+        "{\"text\":\"Essence Expeditions\",\"color\":\"#A9E8D1\",\"bold\":true}"
+        "{\"text\":\"• Collect Enderman Essence and Pearls.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set aside enough of both if you want to make the Warp Pearl.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Regular Ender Pearls and the Fancy Trinkets Warp Pearl have different actions. The latter lives in a supported Curios slot.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000800"]
+      tasks: [
+        {id: "7AF6000000000A01", type: "auram:trinkster_milestone", milestone: "gear/fancytrinkets:enderman_essence", icon: "fancytrinkets:enderman_essence"}
+        {id: "7AF6000000000A02", type: "auram:trinkster_milestone", milestone: "gear/minecraft:ender_pearl", icon: "minecraft:ender_pearl"}
+      ]
+      rewards: [
+        {id: "7AF6000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 16}
+        {id: "7AF6000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+        {id: "7AF6000000000A12", auto: "disabled", type: "item", item: "minecraft:ender_pearl", count: 2}
+        {id: "7AF6000000000A13", auto: "disabled", type: "random", table_id: 8860269316898091009L}
+      ]
+    }
+    {
+      id: "7AF6000000000B00"
+      title: "Gather a Nether Workshop Supply"
+      icon: "fancytrinkets:blaze_essence"
+      x: 1.179d
+      y: -11.113d
+      description: [
+        "{\"text\":\"Essence Expeditions\",\"color\":\"#A9E8D1\",\"bold\":true}"
+        "{\"text\":\"• Collect Blaze, Ghast and Wither Skeleton Essence on a Nether trip.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep Ghast Tears and other native materials for the advanced recipes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Some expensive variants use more than one source from the same trip. Check the target pattern before spending a rare supply.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000800"]
+      tasks: [
+        {id: "7AF6000000000B01", type: "auram:trinkster_milestone", milestone: "gear/fancytrinkets:blaze_essence", icon: "fancytrinkets:blaze_essence"}
+        {id: "7AF6000000000B02", type: "auram:trinkster_milestone", milestone: "gear/fancytrinkets:ghast_essence", icon: "fancytrinkets:ghast_essence"}
+        {id: "7AF6000000000B03", type: "auram:trinkster_milestone", milestone: "gear/fancytrinkets:wither_skeleton_essence", icon: "fancytrinkets:wither_skeleton_essence"}
+      ]
+      rewards: [
+        {id: "7AF6000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 16}
+        {id: "7AF6000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+        {id: "7AF6000000000B12", auto: "disabled", type: "random", table_id: 8860269316898091010L}
+      ]
+    }
+    {
+      id: "7AF6000000000C00"
+      title: "Keep the Advanced Essence Samples"
+      icon: "fancytrinkets:wither_essence"
+      x: 1.692d
+      y: -15.947d
+      description: [
+        "{\"text\":\"Essence Expeditions\",\"color\":\"#A9E8D1\",\"bold\":true}"
+        "{\"text\":\"• Collect examples of the late essence families.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the installed recipes to plan which supplies your chosen late trinket needs.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Trade for spare construction materials if needed. Keep exact named essences available for recipes that require them.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000B00"]
+      tasks: [
+        {id: "7AF6000000000C01", type: "auram:trinkster_milestone", milestone: "gear/fancytrinkets:wither_essence", icon: "fancytrinkets:wither_essence"}
+        {id: "7AF6000000000C02", type: "auram:trinkster_milestone", milestone: "gear/fancytrinkets:dragon_essence", icon: "fancytrinkets:dragon_essence"}
+        {id: "7AF6000000000C03", type: "auram:trinkster_milestone", milestone: "gear/fancytrinkets:iron_golem_essence", icon: "fancytrinkets:iron_golem_essence"}
+      ]
+      rewards: [
+        {id: "7AF6000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 18}
+        {id: "7AF6000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 4}
+      ]
+    }
+    {
+      id: "7AF6000000000D00"
+      title: "Cast a Base Golden Ring"
+      icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:base_gold_ring"}}
+      x: 6.983d
+      y: -3.292d
+      description: [
+        "{\"text\":\"Golden Ring Patterns\",\"color\":\"#F8D48E\",\"bold\":true}"
+        "{\"text\":\"• In the Experience Crafter, form the ordered gold pattern for the Base Golden Ring.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read its name before using it as a recipe center.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A generic gold-ring tooltip can look similar at a glance. The named ingredient distinguishes the precursor from a completed ability ring.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF6000000000D01", type: "auram:trinkster_milestone", milestone: "variant/base_gold_ring", icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:base_gold_ring"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 14}
+        {id: "7AF6000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 2}
+        {id: "7AF6000000000D12", auto: "disabled", type: "random", table_id: 8860269316898091009L}
+      ]
+    }
+    {
+      id: "7AF6000000000E00"
+      title: "Make a Diamond Ring Setting"
+      icon: {id: "fancytrinkets:gold_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:base_gold_ring_diamond"}}
+      x: 7.543d
+      y: -9.521d
+      description: [
+        "{\"text\":\"Golden Ring Patterns\",\"color\":\"#F8D48E\",\"bold\":true}"
+        "{\"text\":\"• Build the Base Golden Ring with Diamond setting before starting its Absorption, Regeneration or Strength routes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the dedicated diamond setting as the exact center ingredient where the recipe calls for it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000D00"]
+      tasks: [
+        {id: "7AF6000000000E01", type: "auram:trinkster_milestone", milestone: "variant/base_gold_ring_diamond", icon: {id: "fancytrinkets:gold_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:base_gold_ring_diamond"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 16}
+        {id: "7AF6000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+        {id: "7AF6000000000E12", auto: "disabled", type: "random", table_id: 8860269316898091010L}
+      ]
+    }
+    {
+      id: "7AF6000000000F00"
+      title: "Equip the Step Assist Ring"
+      icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:stepassist_ring"}}
+      x: 12.359d
+      y: -5.826d
+      description: [
+        "{\"text\":\"Golden Ring Patterns\",\"color\":\"#F8D48E\",\"bold\":true}"
+        "{\"text\":\"• Use your Base Golden Ring, Spider Essence and the configured stair materials.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip the completed ring in an active Curios Ring slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Compare a stepped course with and without the ring. The registered slot actually drives the effect.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000D00"]
+      tasks: [
+        {id: "7AF6000000000F01", type: "auram:trinkster_milestone", milestone: "variant/stepassist_ring", icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:stepassist_ring"}}}
+        {id: "7AF6000000000F02", type: "auram:trinkster_milestone", milestone: "equip/stepassist_ring", icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:stepassist_ring"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 19}
+        {id: "7AF6000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+      ]
+    }
+    {
+      id: "7AF6000000001000"
+      title: "Make a Ring of Lightness"
+      icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:lightness_ring"}}
+      x: 13.791d
+      y: -3.432d
+      description: [
+        "{\"text\":\"Golden Ring Patterns\",\"color\":\"#F8D48E\",\"bold\":true}"
+        "{\"text\":\"• Make the Ring of Lightness and equip it while comparing a short drop in a safe test area.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The fixed ability reduces fall damage by 75%. Read any rolled drawbacks separately from the fixed protection.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000D00"]
+      tasks: [
+        {id: "7AF6000000001001", type: "auram:trinkster_milestone", milestone: "variant/lightness_ring", icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:lightness_ring"}}}
+        {id: "7AF6000000001002", type: "auram:trinkster_milestone", milestone: "equip/lightness_ring", icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:lightness_ring"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 19}
+        {id: "7AF6000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+      ]
+    }
+    {
+      id: "7AF6000000001100"
+      title: "Test an Active Partial Ward"
+      icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:lightness_ring"}}
+      x: 19.79d
+      y: -4.925d
+      description: [
+        "{\"text\":\"Golden Ring Patterns\",\"color\":\"#F8D48E\",\"bold\":true}"
+        "{\"text\":\"• Take a small amount of real fall damage while the Ring of Lightness is in an active slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A full immunity prevents all damage. A partially effective ward gives you a measurable remainder for this exercise.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000001000"]
+      tasks: [
+        {id: "7AF6000000001101", type: "auram:trinkster_milestone", milestone: "effects/ward", icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:lightness_ring"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 21}
+        {id: "7AF6000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 4}
+      ]
+    }
+    {
+      id: "7AF6000000001200"
+      title: "Toggle Night Vision"
+      icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:nightvision_ring"}}
+      x: 14.453d
+      y: -0.847d
+      description: [
+        "{\"text\":\"Golden Ring Patterns\",\"color\":\"#F8D48E\",\"bold\":true}"
+        "{\"text\":\"• Equip the Night Vision trinket and check your Fancy Trinkets controls for its toggle.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Switch it on and off in a dark area.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The actual key can differ from its default. Compare the Curios gear and control state if it stays dark.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000D00"]
+      tasks: [
+        {id: "7AF6000000001201", type: "auram:trinkster_milestone", milestone: "variant/nightvision_ring", icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:nightvision_ring"}}}
+        {id: "7AF6000000001202", type: "auram:trinkster_milestone", milestone: "equip/nightvision_ring", icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:nightvision_ring"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 19}
+        {id: "7AF6000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+      ]
+    }
+    {
+      id: "7AF6000000001300"
+      title: "Wear a Ring of Coolness"
+      icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:fireresist_ring"}}
+      x: 14.308d
+      y: 1.785d
+      description: [
+        "{\"text\":\"Golden Ring Patterns\",\"color\":\"#F8D48E\",\"bold\":true}"
+        "{\"text\":\"• Gather the native heat-resistance ring ingredients, including the exact Nether essences.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip the finished ring and inspect its listed protection.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The ring's native signatures cover several heat-related sources. Other damage still follows your current equipment.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000D00"]
+      tasks: [
+        {id: "7AF6000000001301", type: "auram:trinkster_milestone", milestone: "variant/fireresist_ring", icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:fireresist_ring"}}}
+        {id: "7AF6000000001302", type: "auram:trinkster_milestone", milestone: "equip/fireresist_ring", icon: {id: "fancytrinkets:gold_ring", Count: 1b, tag: {id: "fancytrinkets:fireresist_ring"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 19}
+        {id: "7AF6000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+        {id: "7AF6000000001312", auto: "disabled", type: "random", table_id: 8860269316898091010L}
+      ]
+    }
+    {
+      id: "7AF6000000001400"
+      title: "Fit the Ring of Regeneration"
+      icon: {id: "fancytrinkets:gold_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:regeneration_ring"}}
+      x: 6.354d
+      y: -15.235d
+      description: [
+        "{\"text\":\"Golden Ring Patterns\",\"color\":\"#F8D48E\",\"bold\":true}"
+        "{\"text\":\"• Use the matching diamond setting in its recipe and equip the finished Regeneration Ring in an active Ring slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the fixed healing effect separately from the rolled bonuses. Take it off when comparing other sources of regeneration.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000E00"]
+      tasks: [
+        {id: "7AF6000000001401", type: "auram:trinkster_milestone", milestone: "variant/regeneration_ring", icon: {id: "fancytrinkets:gold_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:regeneration_ring"}}}
+        {id: "7AF6000000001402", type: "auram:trinkster_milestone", milestone: "equip/regeneration_ring", icon: {id: "fancytrinkets:gold_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:regeneration_ring"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 21}
+        {id: "7AF6000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 4}
+      ]
+    }
+    {
+      id: "7AF6000000001500"
+      title: "Wear the Ring of Absorption"
+      icon: {id: "fancytrinkets:gold_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:absorption_ring"}}
+      x: 10.824d
+      y: -13.663d
+      description: [
+        "{\"text\":\"Golden Ring Patterns\",\"color\":\"#F8D48E\",\"bold\":true}"
+        "{\"text\":\"• Finish a Ring of Absorption and equip it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read the separate extra-health indicator when the effect is active.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Absorption and normal healing serve different jobs. Compare them independently when choosing your slots.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000E00"]
+      tasks: [
+        {id: "7AF6000000001501", type: "auram:trinkster_milestone", milestone: "variant/absorption_ring", icon: {id: "fancytrinkets:gold_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:absorption_ring"}}}
+        {id: "7AF6000000001502", type: "auram:trinkster_milestone", milestone: "equip/absorption_ring", icon: {id: "fancytrinkets:gold_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:absorption_ring"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 21}
+        {id: "7AF6000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 4}
+      ]
+    }
+    {
+      id: "7AF6000000001600"
+      title: "Equip Strength"
+      icon: {id: "fancytrinkets:gold_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:strength_ring"}}
+      x: 14.689d
+      y: -11.328d
+      description: [
+        "{\"text\":\"Golden Ring Patterns\",\"color\":\"#F8D48E\",\"bold\":true}"
+        "{\"text\":\"• Use the exact diamond setting and the late Essence and Nether Star recipe materials.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip the finished Strength Ring.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the precursor and the finished item distinct in labeled storage. Its reforge recipe asks for the named finished ring.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000E00"]
+      tasks: [
+        {id: "7AF6000000001601", type: "auram:trinkster_milestone", milestone: "variant/strength_ring", icon: {id: "fancytrinkets:gold_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:strength_ring"}}}
+        {id: "7AF6000000001602", type: "auram:trinkster_milestone", milestone: "equip/strength_ring", icon: {id: "fancytrinkets:gold_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:strength_ring"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 21}
+        {id: "7AF6000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 4}
+      ]
+    }
+    {
+      id: "7AF6000000001700"
+      title: "Shape a Golden Feather"
+      icon: {id: "fancytrinkets:feather", Count: 1b, tag: {id: "fancytrinkets:slowfalling_feather"}}
+      x: 4.033d
+      y: 5.483d
+      description: [
+        "{\"text\":\"Field Equipment\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Shape the Golden Feather in the Experience Crafter with Feathers, Chicken Essences and Pearls.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip it in one of its supported slots.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Slow Falling changes descent. Use a small practice route before counting on it in an unfamiliar area.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF6000000001701", type: "auram:trinkster_milestone", milestone: "variant/slowfalling_feather", icon: {id: "fancytrinkets:feather", Count: 1b, tag: {id: "fancytrinkets:slowfalling_feather"}}}
+        {id: "7AF6000000001702", type: "auram:trinkster_milestone", milestone: "equip/slowfalling_feather", icon: {id: "fancytrinkets:feather", Count: 1b, tag: {id: "fancytrinkets:slowfalling_feather"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 17}
+        {id: "7AF6000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 2}
+        {id: "7AF6000000001712", auto: "disabled", type: "random", table_id: 8860269316898091009L}
+      ]
+    }
+    {
+      id: "7AF6000000001800"
+      title: "Fit the Warp Pearl"
+      icon: {id: "fancytrinkets:blue_pearl", Count: 1b, tag: {id: "fancytrinkets:warp_pearl"}}
+      x: 12.813d
+      y: 5.213d
+      description: [
+        "{\"text\":\"Field Equipment\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Build the Warp Pearl with its Pearl and Enderman Essence pattern.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip it in an active Charm slot and check the Fancy Trinkets keybind.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Choose an unobstructed destination at ordinary test distance. Sneaking halves the standard ray distance.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000001700"]
+      tasks: [
+        {id: "7AF6000000001801", type: "auram:trinkster_milestone", milestone: "variant/warp_pearl", icon: {id: "fancytrinkets:blue_pearl", Count: 1b, tag: {id: "fancytrinkets:warp_pearl"}}}
+        {id: "7AF6000000001802", type: "auram:trinkster_milestone", milestone: "equip/warp_pearl", icon: {id: "fancytrinkets:blue_pearl", Count: 1b, tag: {id: "fancytrinkets:warp_pearl"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 19}
+        {id: "7AF6000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+        {id: "7AF6000000001812", auto: "disabled", type: "random", table_id: 8860269316898091010L}
+      ]
+    }
+    {
+      id: "7AF6000000001900"
+      title: "Complete a Real Warp"
+      icon: {id: "fancytrinkets:blue_pearl", Count: 1b, tag: {id: "fancytrinkets:warp_pearl"}}
+      x: 18.387d
+      y: 7.481d
+      description: [
+        "{\"text\":\"Field Equipment\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Aim the equipped Warp Pearl at a suitable nearby destination and use its ability key.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check that your position actually changes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Confirm the destination and the return path. Looking at a surface can produce a different result than aiming at empty space.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000001800"]
+      tasks: [
+        {id: "7AF6000000001901", type: "auram:trinkster_milestone", milestone: "effects/warp", icon: {id: "fancytrinkets:blue_pearl", Count: 1b, tag: {id: "fancytrinkets:warp_pearl"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 21}
+        {id: "7AF6000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 4}
+      ]
+    }
+    {
+      id: "7AF6000000001A00"
+      title: "Assemble a Base Star"
+      icon: {id: "fancytrinkets:star", Count: 1b, tag: {id: "fancytrinkets:base_star"}}
+      x: 4.629d
+      y: 10.566d
+      description: [
+        "{\"text\":\"Field Equipment\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Use Prismarine Shards in the native Base Star's 5 × 5 pattern.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the exact named Base Star for one of the three finished variants.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram resolves the stock prismarine ingredient to Shards. Compare the highlighted squares in the recipe viewer before crafting.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000001700"]
+      tasks: [
+        {id: "7AF6000000001A01", type: "auram:trinkster_milestone", milestone: "variant/base_star", icon: {id: "fancytrinkets:star", Count: 1b, tag: {id: "fancytrinkets:base_star"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 16}
+        {id: "7AF6000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+        {id: "7AF6000000001A12", auto: "disabled", type: "random", table_id: 8860269316898091010L}
+      ]
+    }
+    {
+      id: "7AF6000000001B00"
+      title: "Wear the Star of Swiftness"
+      icon: {id: "fancytrinkets:star", Count: 1b, tag: {id: "fancytrinkets:swift_star"}}
+      x: 13.474d
+      y: 12.189d
+      description: [
+        "{\"text\":\"Field Equipment\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Follow the native Star of Swiftness recipe with its precision components.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip it and compare travel across dry ground and water.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The fixed star combines movement, swim, step and knockback-related attributes. Read the modifiers before combining it with other gear.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000001A00"]
+      tasks: [
+        {id: "7AF6000000001B01", type: "auram:trinkster_milestone", milestone: "variant/swift_star", icon: {id: "fancytrinkets:star", Count: 1b, tag: {id: "fancytrinkets:swift_star"}}}
+        {id: "7AF6000000001B02", type: "auram:trinkster_milestone", milestone: "equip/swift_star", icon: {id: "fancytrinkets:star", Count: 1b, tag: {id: "fancytrinkets:swift_star"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 21}
+        {id: "7AF6000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 4}
+      ]
+    }
+    {
+      id: "7AF6000000001C00"
+      title: "Equip the Power Star"
+      icon: {id: "fancytrinkets:star", Count: 1b, tag: {id: "fancytrinkets:power_star"}}
+      x: 6.643d
+      y: 15.162d
+      description: [
+        "{\"text\":\"Field Equipment\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Craft the Power Star with a Base Star and its heavier workshop materials.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip it in one of the supported slots.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read your new attack damage, attack speed, reach and range. The fixed bonuses and rolled modifiers appear separately.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000001A00"]
+      tasks: [
+        {id: "7AF6000000001C01", type: "auram:trinkster_milestone", milestone: "variant/power_star", icon: {id: "fancytrinkets:star", Count: 1b, tag: {id: "fancytrinkets:power_star"}}}
+        {id: "7AF6000000001C02", type: "auram:trinkster_milestone", milestone: "equip/power_star", icon: {id: "fancytrinkets:star", Count: 1b, tag: {id: "fancytrinkets:power_star"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 21}
+        {id: "7AF6000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 4}
+      ]
+    }
+    {
+      id: "7AF6000000001D00"
+      title: "Commission the Sky Star"
+      icon: {id: "fancytrinkets:star", Count: 1b, tag: {id: "fancytrinkets:flight_star"}}
+      x: -1.134d
+      y: 15.976d
+      description: [
+        "{\"text\":\"Field Equipment\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Use a Base Star, Feathers, Ghast Essence and Tears in the native Sky Star pattern.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip it and test flight close to the ground first.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The active slot enables the flight effect. Keep a safe place to land before swapping the star out.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000001A00"]
+      tasks: [
+        {id: "7AF6000000001D01", type: "auram:trinkster_milestone", milestone: "variant/flight_star", icon: {id: "fancytrinkets:star", Count: 1b, tag: {id: "fancytrinkets:flight_star"}}}
+        {id: "7AF6000000001D02", type: "auram:trinkster_milestone", milestone: "equip/flight_star", icon: {id: "fancytrinkets:star", Count: 1b, tag: {id: "fancytrinkets:flight_star"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 21}
+        {id: "7AF6000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 4}
+      ]
+    }
+    {
+      id: "7AF6000000001E00"
+      title: "Commission an Adventuring Kit"
+      icon: {id: "fancytrinkets:blue_pearl", Count: 1b, tag: {id: "fancytrinkets:warp_pearl"}}
+      x: 23.96d
+      y: 9.748d
+      description: [
+        "{\"text\":\"Field Equipment\",\"color\":\"#99CCF4\",\"bold\":true}"
+        "{\"text\":\"• Finish a deliberate Warp and a protected short descent while learning the Golden Feather and Ring of Lightness routes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Turn each ability on through its normal action. Preserve a route back before using your final equipped kit on a long expedition.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000001900"]
+      shape: "diamond"
+      size: 1.7d
+      tasks: [
+        {id: "7AF6000000001E01", type: "auram:trinkster_milestone", milestone: "effects/warp", icon: {id: "fancytrinkets:blue_pearl", Count: 1b, tag: {id: "fancytrinkets:warp_pearl"}}}
+        {id: "7AF6000000001E02", type: "auram:trinkster_milestone", milestone: "effects/ward", icon: {id: "fancytrinkets:blue_pearl", Count: 1b, tag: {id: "fancytrinkets:warp_pearl"}}}
+        {id: "7AF6000000001E03", type: "auram:trinkster_milestone", milestone: "equip/slowfalling_feather", icon: {id: "fancytrinkets:blue_pearl", Count: 1b, tag: {id: "fancytrinkets:warp_pearl"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 44}
+        {id: "7AF6000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 8}
+        {id: "7AF6000000001E12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AF6000000001E13", auto: "disabled", type: "random", table_id: 8860269316898091011L}
+      ]
+    }
+    {
+      id: "7AF6000000001F00"
+      title: "Craft the Charm of Growth"
+      icon: {id: "fancytrinkets:charm1", Count: 1b, tag: {id: "fancytrinkets:grow_charm"}}
+      x: -4.157d
+      y: 5.428d
+      description: [
+        "{\"text\":\"Garden Charms\",\"color\":\"#BCE995\",\"bold\":true}"
+        "{\"text\":\"• Make the Charm of Growth using its bone, essence and diamond material pattern.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip it in an active Charm slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"It samples a local box for the game's normal block updates. Stay near a planted and lit crop bed.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF6000000001F01", type: "auram:trinkster_milestone", milestone: "variant/grow_charm", icon: {id: "fancytrinkets:charm1", Count: 1b, tag: {id: "fancytrinkets:grow_charm"}}}
+        {id: "7AF6000000001F02", type: "auram:trinkster_milestone", milestone: "equip/grow_charm", icon: {id: "fancytrinkets:charm1", Count: 1b, tag: {id: "fancytrinkets:grow_charm"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 17}
+        {id: "7AF6000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 2}
+        {id: "7AF6000000001F12", auto: "disabled", type: "random", table_id: 8860269316898091009L}
+      ]
+    }
+    {
+      id: "7AF6000000002000"
+      title: "Advance a Crop with the Charm"
+      icon: {id: "fancytrinkets:charm1", Count: 1b, tag: {id: "fancytrinkets:grow_charm"}}
+      x: -7.357d
+      y: 9.607d
+      description: [
+        "{\"text\":\"Garden Charms\",\"color\":\"#BCE995\",\"bold\":true}"
+        "{\"text\":\"• Plant a patch of young crops and stand among them with the Charm of Growth equipped.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait for the charm's actual block update to advance one.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Stock farm conditions still determine whether a sampled crop can grow. Keep a light and water source nearby.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000001F00"]
+      tasks: [
+        {id: "7AF6000000002001", type: "auram:trinkster_milestone", milestone: "effects/growth", icon: {id: "fancytrinkets:charm1", Count: 1b, tag: {id: "fancytrinkets:grow_charm"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 19}
+        {id: "7AF6000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+        {id: "7AF6000000002012", auto: "disabled", type: "item", item: "minecraft:bone_meal", count: 8}
+      ]
+    }
+    {
+      id: "7AF6000000002100"
+      title: "Make a Base Heart"
+      icon: {id: "fancytrinkets:heart", Count: 1b, tag: {id: "fancytrinkets:base_heart"}}
+      x: -7.361d
+      y: 2.762d
+      description: [
+        "{\"text\":\"Heart Recipes\",\"color\":\"#F6AFC0\",\"bold\":true}"
+        "{\"text\":\"• Create the exact Base Heart using the native pattern as a precursor.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set it aside for either curing or health work.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The two finished Heart recipes have their own rare materials. They can also lead to different Curios slot behavior.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF6000000002101", type: "auram:trinkster_milestone", milestone: "variant/base_heart", icon: {id: "fancytrinkets:heart", Count: 1b, tag: {id: "fancytrinkets:base_heart"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 14}
+        {id: "7AF6000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 2}
+      ]
+    }
+    {
+      id: "7AF6000000002200"
+      title: "Equip the Heart of Curing"
+      icon: {id: "fancytrinkets:heart", Count: 1b, tag: {id: "fancytrinkets:cure"}}
+      x: -11.946d
+      y: 6.315d
+      description: [
+        "{\"text\":\"Heart Recipes\",\"color\":\"#F6AFC0\",\"bold\":true}"
+        "{\"text\":\"• Create the Heart of Curing with its matching Base Heart and late components.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip it while testing a controllable negative effect.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Its core power removes nonbeneficial status effects. Check the actual tooltip and active slot before relying on it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000002100"]
+      tasks: [
+        {id: "7AF6000000002201", type: "auram:trinkster_milestone", milestone: "variant/cure", icon: {id: "fancytrinkets:heart", Count: 1b, tag: {id: "fancytrinkets:cure"}}}
+        {id: "7AF6000000002202", type: "auram:trinkster_milestone", milestone: "equip/cure", icon: {id: "fancytrinkets:heart", Count: 1b, tag: {id: "fancytrinkets:cure"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 19}
+        {id: "7AF6000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+      ]
+    }
+    {
+      id: "7AF6000000002300"
+      title: "Fit the Heart of Health"
+      icon: {id: "fancytrinkets:heart_body", Count: 1b, tag: {id: "fancytrinkets:super_health"}}
+      x: -13.824d
+      y: 3.353d
+      description: [
+        "{\"text\":\"Heart Recipes\",\"color\":\"#F6AFC0\",\"bold\":true}"
+        "{\"text\":\"• Use the native Base Heart, Essence, Tear and Nether Star pattern to finish the Heart of Health.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put the resulting item in the Body slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"It combines regeneration and additional maximum health. The finished item's body model differs from the starting heart.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000002100"]
+      tasks: [
+        {id: "7AF6000000002301", type: "auram:trinkster_milestone", milestone: "variant/super_health", icon: {id: "fancytrinkets:heart_body", Count: 1b, tag: {id: "fancytrinkets:super_health"}}}
+        {id: "7AF6000000002302", type: "auram:trinkster_milestone", milestone: "equip/super_health", icon: {id: "fancytrinkets:heart_body", Count: 1b, tag: {id: "fancytrinkets:super_health"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 19}
+        {id: "7AF6000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+      ]
+    }
+    {
+      id: "7AF6000000002400"
+      title: "Recover or Make a Shiny"
+      icon: {id: "fancytrinkets:silver_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:shiny"}}
+      x: -7.873d
+      y: -1.737d
+      description: [
+        "{\"text\":\"Shiny Curios\",\"color\":\"#D5B9F1\",\"bold\":true}"
+        "{\"text\":\"• Search a supported structure's chest for Shiny or follow its installed Experience Crafter pattern.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect the actual item after collecting it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Ancient City, bastion treasure, desert pyramid and End City treasure have their own higher chest chances. Every chest still rolls separately.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AF6000000002401", type: "auram:trinkster_milestone", milestone: "variant/shiny", icon: {id: "fancytrinkets:silver_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:shiny"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 14}
+        {id: "7AF6000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 2}
+      ]
+    }
+    {
+      id: "7AF6000000002500"
+      title: "Compare a Shiny Reforge"
+      icon: {id: "fancytrinkets:silver_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:shiny"}}
+      x: -14.46d
+      y: -0.778d
+      description: [
+        "{\"text\":\"Shiny Curios\",\"color\":\"#D5B9F1\",\"bold\":true}"
+        "{\"text\":\"• Use Shiny's native Diamond reforge pattern and compare the returned item to an earlier roll.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The existing shape and core variant remain. The upgraded or downgraded bonuses come from the new roll.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000002400"]
+      tasks: [
+        {id: "7AF6000000002501", type: "auram:trinkster_milestone", milestone: "variant/shiny", icon: {id: "fancytrinkets:silver_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:shiny"}}}
+        {id: "7AF6000000002502", type: "auram:trinkster_milestone", milestone: "bench/reforge", icon: {id: "fancytrinkets:silver_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:shiny"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 19}
+        {id: "7AF6000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+      ]
+    }
+    {
+      id: "7AF6000000002600"
+      title: "Equip the Recovered Trinket"
+      icon: {id: "fancytrinkets:silver_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:shiny"}}
+      x: -12.798d
+      y: -5.235d
+      description: [
+        "{\"text\":\"Shiny Curios\",\"color\":\"#D5B9F1\",\"bold\":true}"
+        "{\"text\":\"• Put your named Shiny item in its matching active Curios Ring slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect what its current rolled effects actually do.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Decoration and active execution use separate equipment choices. A stored or cosmetic ring belongs to a different part of the interface.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AF6000000002400"]
+      tasks: [
+        {id: "7AF6000000002601", type: "auram:trinkster_milestone", milestone: "equip/shiny", icon: {id: "fancytrinkets:silver_ring_diamond", Count: 1b, tag: {id: "fancytrinkets:shiny"}}}
+      ]
+      rewards: [
+        {id: "7AF6000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:trinkster", amount: 19}
+        {id: "7AF6000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:trinkster", amount: 3}
+      ]
+    }
+  ]
+}
