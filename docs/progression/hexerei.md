@@ -24,3 +24,31 @@ The installed release has no native advancements or Tips definitions. It registe
 | Building and refinement | A Woodcutter uses its selected native recipe on output collection. The three tool variants and recipes cover Willow, Mahogany and Witch Hazel, decorative supports, railings, shutters, connected panels and windows, polished/pillar/layered styles, and other tagged woods. Obtain or grind a Wax Blend and charge a Waxing Kit to switch eligible blocks to the waxed connection group. Wall and free-standing broom stands, displays, furniture, chests and colored cloth give practical showcase projects without a formal technology gate. See `items_waxing_kit_1–2`, `items_polished_witch_hazel_connected_1–2` and `WoodcutterContainer`. |
 
 The broad progression fans out from the book or a working station. Drying can start with local tools. The Mixing Cauldron leads to heated crafting, blood and tailoring. Grinding leads separately to Crow work, waxing and candle blends. Blood and drying converge into broom equipment. Tallow and brewing converge at the Dipper. Sage protection and Owl post can be completed independently. The most substantial endpoint projects are a functioning workshop with ward and effect candle, a flight-ready upgraded broom, and actual courier and crow fieldwork.
+
+## Wicken design
+
+Register Wicken as `auram:wicken` with the Hexerei Book of Shadows icon and color `0xB894E1`. Reveal the Journal while holding the exact native guide, when a native altar opens the guide, or on successful Hexerei work. Exact crafted starter stats and a native owned familiar interaction can reconcile older players. Keep unrelated books, inventory-only guide storage, and roadside herbs out of the welcome trigger. Assign the line personally before XP. FTB team progress can expose completion and reward cards, while reward eligibility and adaptation purchases still require individual discovery and fieldwork.
+
+| Map region | Sequence and endpoint |
+| --- | --- |
+| Central field notes | Introduction, guide placement, field supplies, wood species, swamp and forest landmarks. |
+| North workshop | Rack, Cauldron ring, heating, Blood Sigil and Bottle of Blood, Infused Fabric, armor, Crystal Ball and full-moon test. |
+| Northwest candlemaking | Pestle, Wax Blend and Mindful Trance, Tallow, a plain Dipper run, effect recipes, and candle customization. |
+| West building and protection | Woodcutters, Coffer and Herb Jar storage, waxing and three wood styles, Sage Bundle and lit ward. Finish the Witchwork Atelier for Power. |
+| Northeast broom flight | Wet to dry brush followed by Willow flight, Witch Hazel and Mahogany, satchels, tips, other brushes and ways to store or summon a broom. |
+| South familiars and mail | Seed Mixture and an owned Crow, care and three Help modes, independent Owl taming, letters, packages and a registered Depot. Earn the second Power through Familiar Post. |
+
+Common supplies cover raw workshop costs after starter evidence. Rare rolls give craft inputs and intermediate supplies after actual rack, mortar, cauldron, Dipper or familiar work. Epic rolls offer reusable workshop materials and supplies for proven capstones. The witchwork and post routes can each pay their Power without completing the other. None of the rolls hands out a late broom, a familiar or a proof of milestone completion.
+
+| Adaptation | Personal unlock | Ranks I, II and III |
+| --- | --- | --- |
+| Stirring Rhythm | Complete a personally loaded Cauldron batch | Advance the active stir by an additional cumulative 15%, 25% or 40% step rate. Keep native recipe tests and result cooldown. |
+| Airing Rack | Finish changing a real input on the Drying Rack | Reduce that player's slot drying time by 15%, 25% or 40%. |
+| Steady Pestle | Finish grinding an actual recipe | Reduce the native committed grind time by 15%, 25% or 40%. |
+| Candlecraft | Finish a plain or infused Dipper run | Reduce repeat drying and immersion timers by 15%, 25% or 40%. Keep the initial warmup, dip count, fluid payments and result data. |
+| Brushkeeper | Pay a real native in-flight brush wear step | Save a base brush wear attempt with 15%, 25% or 40% probability. Preserve enchantment processing when wear proceeds and native attachment callbacks. |
+| Slow-Burning Sage | Personally light a fueled Sage Burning Plate | Increase the interval between native Sage Bundle wear by 20%, 35% or 50%. Keep the spawn radius, smoke modes and maximum durability. |
+
+Each perk has three ranks, initial cost 1 and base cost 2. The station effects use the exact player attached to a successful input or ignition rather than the closest player. The timed operations verify the committed input or the paid output. Record single-slot work separately on shared drying racks and Dippers. Valid inputs on legacy stations can establish this attribution without rebuilding the block. Unattended automation can process at the native speed and leaves no personal receipt. Preserve active jobs and native item, fluid, fuel, cooldown and ownership rules.
+
+Award XP for evidenced guide use, native personal crafts, returned Woodcutter results, completed Cauldron item or fluid work, grinding, rack and Dipper output, Ward ignition, brush service in flight, confirmed Crow and Owl ownership, and actual paid parcel dispatch. Use exact first-output receipts and bounded repeat credit. Make late broom, familiar and lunar requirements reflect what players actually do. Verify failed heat, moon, tool prerequisites, denied ownership, inactive adaptations, old placement behavior, and native costs before releasing. Render the Journal and the installed book in the muted test client. Verify the release with Hexerei installed and Core's optional boot without Hexerei.
