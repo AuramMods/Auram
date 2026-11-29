@@ -24,6 +24,7 @@ gameplay. Start each chapter's research in [the progression template](progressio
 | [Arcane Archives](progression/arcanearchives.md) | Arcane Archives | Archival (`auram:archival`) |
 | [Imperium](progression/imperium.md) | Imperium | Alteration (`auram:alteration`) |
 | [Ars Nouveau](progression/arsnouveau.md) | Ars Nouveau | Nouveoua (`auram:nouveoua`) |
+| [Mekanism](progression/mekanism.md) | Mekanism | Mekanist (`auram:mekanist`) |
 
 Reserve these IDs for the content mods. Extend AuramCore's existing `auram`
 Adapt addon when registering the lines. Ship ranked adaptations with each
