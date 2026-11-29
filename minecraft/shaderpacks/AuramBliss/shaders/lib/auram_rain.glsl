@@ -114,7 +114,7 @@ float auramSnowCrystal(vec3 offset, float pixelRatio, float seed) {
     return mix(1.0, 0.90 + 0.10 * crystal, detail);
 }
 
-float auramSnowFlake(vec3 position, vec2 wind, float spacing, float pixelWidth,
+float auramSnowFlake(vec3 position, float spacing, float pixelWidth,
                      float nearBlur, vec2 layerOffset, out float onset) {
     onset = 0.0;
     vec2 grid = position.xz / spacing + layerOffset;
@@ -122,15 +122,14 @@ float auramSnowFlake(vec3 position, vec2 wind, float spacing, float pixelWidth,
     vec2 group = floor(column * 0.5);
     float groupSeed = auramRainHash(group + vec2(17.4, 43.1));
     const float period = 0.26;
-    // Adjacent columns share the falling interval so there is one flake per group.
-    float speed = mix(1.2, 2.6, groupSeed);
-    float falling = (position.y + auramWeatherTime * speed) / period + groupSeed;
-    float height = (fract(falling) - 0.5) * period;
+    // Adjacent columns share one flake per slot in the falling frame.
+    float slot = position.y / period + groupSeed;
+    float height = (fract(slot) - 0.5) * period;
     float feather = min(spacing * 0.052, pixelWidth * 0.58) + spacing * 0.031 * nearBlur;
     float blur = min(4.0 * feather, spacing * 0.15);
     if (abs(height) > length(vec2(spacing * 0.104, blur))) return 0.0;
 
-    vec2 cell = group + floor(falling) * vec2(0.421875, 0.796875);
+    vec2 cell = group + floor(slot) * vec2(0.421875, 0.796875);
     vec2 member = column - 2.0 * group;
     // Each falling slot picks a fresh column within the group.
     float picked = floor(4.0 * auramRainHash(cell + vec2(8.43, 26.19)));
@@ -138,11 +137,7 @@ float auramSnowFlake(vec3 position, vec2 wind, float spacing, float pixelWidth,
     float seed = auramRainHash(cell + vec2(23.0, 61.0));
     onset = seed * 0.76 + 0.025;
 
-    float clock = auramWeatherTime * mix(1.25, 3.10, seed);
-    vec2 flutter = sin(vec2(clock, clock * 0.73) + 6.283185 * vec2(seed, groupSeed));
-    vec2 center = 0.32 + 0.36 * vec2(auramRainHash(cell + 13.7), auramRainHash(cell - 28.3)) + 0.08 * flutter;
-    // The wind can move each flake within its cell without changing any particle IDs.
-    center += wind * (0.09 + 0.096 * clamp(-height / spacing, -1.0, 1.0));
+    vec2 center = 0.32 + 0.36 * vec2(auramRainHash(cell + 13.7), auramRainHash(cell - 28.3));
     float core = spacing * mix(0.052, 0.104, seed);
     // Spread the flake's brightness over the wider footprint.
     float radius = length(vec2(core, blur));
@@ -220,12 +215,14 @@ bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 
     vec3 columnOrigin;
     vec3 acrossRay;
     vec3 axisWeights;
+    const mat3 snowAxes = mat3(vec3(0.81649658, 0.57735027, 0.0),
+                              vec3(-0.40824829, 0.57735027, 0.70710678),
+                              vec3(-0.40824829, 0.57735027, -0.70710678));
+    vec3 fallOffset = vec3(0.0);
     if (snow) {
-        // Tilt a fixed orthonormal frame so rays looking straight up still cross snow planes.
-        const mat3 snowAxes = mat3(vec3(0.81649658, 0.57735027, 0.0),
-                                  vec3(-0.40824829, 0.57735027, 0.70710678),
-                                  vec3(-0.40824829, 0.57735027, -0.70710678));
-        columnOrigin = origin * snowAxes;
+        // Move the tilted planes with the flakes so they stay visible as they fall.
+        fallOffset.y = auramWeatherTime * 2.1;
+        columnOrigin = (origin + fallOffset) * snowAxes;
         acrossRay = ray * snowAxes;
         vec3 rate = abs(acrossRay);
         vec3 weight = rate * smoothstep(vec3(0.22), vec3(0.52), rate);
@@ -253,6 +250,12 @@ bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 
         float rate = acrossRay[axis];
         if (axisWeight <= 0.0 || abs(rate) < 0.001) continue;
         float direction = sign(rate);
+        vec3 windOnPlane = vec3(0.0);
+        if (snow) {
+            vec3 planeNormal = snowAxes[axis];
+            vec3 horizontalWind = vec3(windSlope.x, 0.0, windSlope.y);
+            windOnPlane = horizontalWind - planeNormal * dot(horizontalWind, planeNormal);
+        }
         for (int tier = 0; tier < 3; ++tier) {
             if (depthLimit <= nearStart[tier]) break;
             float stepSize = planeSpacing[tier] / float(subdivisions);
@@ -275,9 +278,17 @@ bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 
                 if (snow) {
                     float spacing = max(0.55, detailRadius[tier] * 0.015) * (auramPrecipitationColumnScale * 0.43);
                     float nearBlur = 1.0 - smoothstep(3.0, 11.0, along);
-                    snowAlpha = auramSnowFlake(position, windSlope, spacing, along * pixelWidth, nearBlur,
+                    // Stagger the fade so each plane can recycle its wind offset out of sight.
+                    float seed = auramRainHash(planeSeed);
+                    float age = fract(auramWeatherTime / 1.5 + seed);
+                    float fade = smoothstep(0.0, 0.12, age) * (1.0 - smoothstep(0.88, 1.0, age));
+                    float drift = (age - 0.5) * 1.5;
+                    vec3 flurry = cross(snowAxes[axis], vec3(0.0, 1.0, 0.0))
+                                * (0.055 * sin(auramWeatherTime * 2.4 + seed * 6.283185));
+                    vec3 snowPosition = position + fallOffset - windOnPlane * drift - flurry;
+                    snowAlpha = auramSnowFlake(snowPosition, spacing, along * pixelWidth, nearBlur,
                                                planeSeed + vec2(91.7, 15.3), snowOnset);
-                    snowAlpha *= smoothstep(2.75, 5.5, along);
+                    snowAlpha *= (fade / 0.88) * smoothstep(2.75, 5.5, along);
                     // Check for adjacent rain at the original cadence. Empty subdivisions need no atlas lookup.
                     if (snowAlpha < 0.0005 && i % subdivisions != 0) continue;
                 }
