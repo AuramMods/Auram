@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:stealth/assassinate
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# While Stealth reports you undetected, a strike instantly executes non-boss mobs below a max-health cap.
+# While Stealth reports you undetected, a strike on a mob below a max-health cap deals your weapon's damage times a multiplier, up to a cap.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -34,6 +34,15 @@ healthCapBase = 22.0
 # Extra executable health granted across levels.
 # Effect: Higher values raise the executable health cap more per level.
 healthCapFactor = 38.0
+# Weapon damage multiplier before level scaling.
+# Effect: Higher values make every strike hit harder.
+damageMultiplierBase = 1.7
+# Weapon damage multiplier added across levels.
+# Effect: Higher values make higher levels hit harder.
+damageMultiplierFactor = 1.2
+# Most damage one strike deals before the victim's armor.
+# Effect: Higher values let strong weapons hit harder.
+maxDamage = 30.0
 # Base cooldown between executions, in milliseconds.
 # Effect: Higher values mean longer waits between assassinations.
 cooldownBase = 40000.0

@@ -19,6 +19,9 @@ autoUpdateCheck = true
 splashScreen = true
 # Allows skill xp gain while players are in creative or spectator.
 xpInCreative = false
+# Pays skill XP for mobs from spawners, trial spawners, spawn eggs, buckets, breeding, portals, commands and golem, snowman or wither builds.
+# Effect: False pays nothing for them in every skill, mutation and upgrade. True pays them like naturally spawned mobs.
+rewardSpawnedMobKills = false
 # Allows using adaptations in creative mode.
 allowAdaptationsInCreative = false
 # Allows players to customize their skill and adaptation settings.
@@ -451,11 +454,41 @@ stack = false
 # Settings for Pack.
 [pack]
 # Offers players without the Adapt client mod a resource pack that turns Adapt menus into book pages.
-# Effect: The pack is never forced; players who decline or cannot load it keep the chest menus. Applies on restart.
+# Effect: Unless required is on, players who decline or cannot load it keep the chest menus. Applies on restart.
 enabled = true
 # When the pack is offered: join, first-open or off.
-# Effect: join offers it once the client mod handshake window after joining has passed, first-open when the player first opens an Adapt menu, off only through /adapt pack offer. Applies on restart.
+# Effect: join offers it on every join once the client mod handshake window has passed, first-open when the player first opens an Adapt menu on each join, off only through /adapt pack offer. A player the pack is required for is offered it at join under every value. Applies on restart.
 offer = "join"
+# Offers the pack again on later joins to a player who declined it before.
+# Effect: Off remembers the declined pack and offers it unasked only once its hash changes or the player runs /adapt pack offer. Applies on config reload.
+reofferAfterDecline = true
+# Tells a player without the pack about it in chat once after joining: how to load it, or how to let their client accept server packs after a decline.
+# Effect: Players with the Adapt client mod, Bedrock players and players who loaded the pack hear nothing. Applies on config reload.
+joinNudge = true
+# Repeats that chat line when a player without the pack opens an Adapt menu, at most every two minutes.
+# Effect: Applies on config reload.
+menuNudge = true
+# Puts a Get the book menus item into the chest menus of players without the pack; clicking it offers the pack again or prints how to accept server packs.
+# Effect: Applies on config reload.
+menuItem = true
+# Names the Adapt client mod next to the pack in the prompt, the chat lines, the menu item and the required-pack message.
+# Effect: Applies on config reload.
+mentionMod = true
+# Download page of the Adapt client mod linked from the chat lines.
+# Effect: Blank names the mod without a link. Applies on config reload.
+modUrl = "https://github.com/VolmitSoftware/Adapt/releases"
+# Shows the full pack prompt text that describes the book menus.
+# Effect: Off shows only the short promptKey text. Applies on config reload.
+strongPrompt = true
+# Sends the pack as required: the client prompts even with server packs disabled for this server, and declining disconnects the player.
+# Effect: Players with the Adapt client mod are never sent the pack; players with adapt.pack.optional get it as optional. With nothing to host the pack nobody is required to load it. Applies on config reload for later offers.
+required = false
+# Plays vanilla click and page sounds to the player using pack book menus.
+# Effect: effects.soundsEnabled and the player's effects preference also mute them. Applies on config reload.
+uiSounds = true
+# Where players using the pack see skill xp, ability cooldowns and statuses: corner, hotbar or off.
+# Effect: corner draws parchment rows in the top left of the screen through the pack's text shader, as the client mod does; hotbar draws one line of icons and bars above the hotbar, for players whose other packs replace the text shader; off shows them the plain text everyone else sees. Notices stay above the hotbar. Applies on config reload.
+hud = "corner"
 # Milliseconds after joining that Adapt waits for the Adapt client mod before offering the pack.
 # Effect: Players whose client mod answers in this window are never offered the pack. Clamped to 0-60000. Applies on restart.
 handshakeWindowMillis = 3000
@@ -484,7 +517,7 @@ promptKey = "adapt.pack.prompt"
 # Effect: Rewritten only when the pack's hash differs from the export already there. Applies on restart.
 export = true
 # Set when players get the Adapt pack inside another pack, such as one merged into Nexo, ItemsAdder or CraftEngine or set in server.properties.
-# Effect: Adapt then neither serves nor offers its own pack, but still bakes and exports it; a player gets book menus once their client reports any server pack loaded, until a pack is declined, fails or is discarded. A client that loaded an unrelated pack counts too. Bedrock players and players who chose chest menus keep chest menus. Applies on restart.
+# Effect: Adapt then neither serves nor offers its own pack, but still bakes and exports it; a player gets book menus once their client reports any server pack loaded, until a pack is declined, fails or is discarded. A client that loaded an unrelated pack counts too. Bedrock players keep chest menus. Applies on restart.
 merged = false
 # Threads that bake the pack at start and after asset changes; 0 uses half the cores, at most four.
 # Effect: More threads bake faster and need more memory. Clamped to 0-16. Applies on restart.
