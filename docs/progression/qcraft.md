@@ -89,21 +89,41 @@ The mod supplies its own 20 native Tips, including ore, programming, goggles, ex
 | Two Inventories in One Space (`7AFD000000000D00`) | Unseen Storage | `storage/isolated` | 25 / 5 / 0 | Rare roll | qblocks/machines |
 | Pick Up the Whole Experiment (`7AFD000000000E00`) | Unseen Storage | `observe/recovered` | 25 / 5 / 0 | Rare roll | qblocks/machines |
 | Essence of Entanglement (`7AFD000000000F00`) | The Quantum Field Guide | `qcraft:entanglement_essence` | 14 / 2 / 0 | Common roll | basics/essences |
-| Two Blocks, One Frequency (`7AFD000000001000`) | Essence of Entanglement, Six Faces, One Block | `pair/qblock_known` | 19 / 3 / 0 | Essence of Observation ×1 | entanglement/pairing |
+| Two Blocks, One Frequency (`7AFD000000001000`) | Essence of Entanglement | `pair/qblock_known` | 19 / 3 / 0 | Essence of Observation ×1 | entanglement/pairing |
 | A Shared Observation (`7AFD000000001100`) | Two Blocks, One Frequency | `observe/entangled` | 21 / 4 / 0 | Rare roll | entanglement/observing |
 | Let Both Ends Go (`7AFD000000001200`) | A Shared Observation | `observe/released` | 23 / 5 / 0 | — | entanglement/observing |
 | The Redstone Lab (`7AFD000000001300`) | The Quantum Field Guide | `qcraft:automated_observer` | 14 / 2 / 0 | Common roll | automation/observer |
-| A Machine Makes the Observation (`7AFD000000001400`) | The Redstone Lab, Six Faces, One Block | `observe/automation_known` | 19 / 3 / 0 | minecraft:redstone ×5 | automation/observer |
-| A Lamp With Two Answers (`7AFD000000001500`) | A Machine Makes the Observation, An Opposite Choice | `observe/redstone_known` | 21 / 4 / 0 | Rare roll | automation/randomness |
+| A Machine Makes the Observation (`7AFD000000001400`) | The Redstone Lab | `observe/automation_known` | 19 / 3 / 0 | minecraft:redstone ×5 | automation/observer |
+| A Lamp With Two Answers (`7AFD000000001500`) | A Machine Makes the Observation | `observe/redstone_known` | 21 / 4 / 0 | Rare roll | automation/randomness |
 | Commission the Observation Lab (`7AFD000000001600`) | A Lamp With Two Answers, A Shared Observation | `observe/redstone`, `observe/entangled` | 44 / 8 / 1 | Essence of Superposition ×2, Epic roll | Laboratory capstone |
 | Build the Station Computers (`7AFD000000001700`) | The Quantum Field Guide | `qcraft:quantum_computer` | 14 / 2 / 0 | Common roll | computers/computer |
-| Send to a Paired Station (`7AFD000000001800`) | Build the Station Computers, Essence of Entanglement | `pair/computer_known` | 19 / 3 / 0 | — | computers/first_swap |
+| Send to a Paired Station (`7AFD000000001800`) | Build the Station Computers | `pair/computer_known` | 19 / 3 / 0 | — | computers/first_swap |
 | A Cold Start (`7AFD000000001900`) | Build the Station Computers | `qcraft:coolant_cell` | 16 / 3 / 0 | — | computers/coolant |
 | Eight Gold Faces (`7AFD000000001A00`) | Send to a Paired Station | `imprint/pylon` | 21 / 4 / 0 | Rare roll | computers/pylons |
-| Trade Marked Cargo (`7AFD000000001B00`) | Eight Gold Faces, A Cold Start | `swap/basics` | 23 / 5 / 0 | Coolant Cell ×1, Rare roll | computers/first_swap |
+| Trade Marked Cargo (`7AFD000000001B00`) | Eight Gold Faces | `swap/basics` | 23 / 5 / 0 | Coolant Cell ×1, Rare roll | computers/first_swap |
 | Recharge the Cell (`7AFD000000001C00`) | Trade Marked Cargo | `coolant/refill` | 25 / 5 / 0 | Rare roll | computers/coolant |
 | Diagnose Before Energizing (`7AFD000000001D00`) | Trade Marked Cargo | `station/aligned` | 25 / 5 / 0 | — | computers/status |
 | Increase the Working Envelope (`7AFD000000001E00`) | Trade Marked Cargo | `swap/expanded` | 25 / 5 / 0 | — | computers/pylons |
 | Quantum Freight in Service (`7AFD000000001F00`) | Increase the Working Envelope, Recharge the Cell | `swap/expanded`, `coolant/refill` | 44 / 8 / 1 | Quantum Dust Block ×1, Epic roll | Freight capstone |
 
 The Journal awards 657 Quantum XP, 123 Knowledge, and 2 Power across the chapter.
+
+## Release verification
+
+AuramCore 1.0.179 passed 139 build tests. The dedicated Forge 47.4.10 fixture ran native ore drops, paid crafting results, Curios goggles, two independently populated Chest faces, retrieval of the programmed stack, a shared pair and release, both lamp outcomes, and the native station menu and Energize button. The observer's owner earned the real work while a closer player received no personal proof. A station with missing pylons or unsupported cargo spent no coolant. An accepted exchange with identical regions paid the stock charge and did not award cargo credit. Marked cargo moved in both the initial and taller frames. With a tagged book belonging to another mod and loose dust, the fresh collector remained unassigned.
+
+| Native measurement | Rank I | Rank II | Rank III | Disabled |
+| --- | ---: | ---: | ---: | ---: |
+| Additional ordinary XP from an eligible ore | 1 | 2 | 3 | 0 |
+| Essence recovered per twenty paid imprints | 3 | 6 | 9 | 0 |
+| Entanglement Essence recovered per twenty paid pairs | 2 | 4 | 6 | 0 |
+| Blue Ice recovered per twenty genuine refills | 2 | 4 | 6 | 0 |
+| Charges preserved per twenty real cargo moves | 2 | 4 | 6 | 0 |
+
+The server completed all 31 authored quests with 20 manually claimed one-stack rolls and both Power rewards. The test provided gear and blocks for experiments and earned each work receipt through the native path. A restart verified persisted observer ownership, the real coolant wear count, rank III, both capstone claims, and saved task proof. The release also reached world-ready in a fixture without qCraft.
+
+The muted background client transformed the exact Field Guide through the installed Akashic Tome and opened it with a native book interaction. It checked the initially hidden chapter, readable next steps, the chapter and its laboratory at two zoom levels, the task icon and “below” text, localized Quantum and its computer icon, and 20 qCraft Tips alongside 81 existing Tips. The isolated client emitted the existing Forge NightConfig unload exception after saving its world and screenshots.
+
+- Journal views and the native Field Guide are in `/private/tmp/auram-quantum-qa/client179-layout/screenshots`.
+- Dedicated evidence is in `/private/tmp/auram-quantum-qa/dedicated-native-release179-delivery.log` and `/private/tmp/auram-quantum-qa/dedicated-reload-release179-delivery.log`.
+- The production JAR SHA-256 is `5acf0b0d62dad44a431972b307257bc1ac09be4be39c2ab31f36932257cca0d6`. [AuramCore 1.0.179 release](https://github.com/AuramMods/AuramCore/releases/tag/1.0.179).
