@@ -418,6 +418,11 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod, vec2 rainWind) {
     AuramRainSample drops = auramTraceRain(origin, ray, viewRay.w, rainWind);
     if (drops.distance == 0.0) return color;
 
+    #ifdef AURAM_FLUX_BACKEND
+        float flux = auramSampleFlux((origin + ray * drops.distance).xz);
+        float fluxTint = step(0.75, flux) * mix(0.45, 0.88, smoothstep(0.75, 1.0, flux));
+    #endif
+
     float blindDistance = drops.distance * (blindness * 0.2);
     float visibility = mix(1.0, exp(-5.0 * blindDistance * blindDistance), blindness);
     float darkDistance = drops.distance * (darknessFactor * 0.07);
@@ -460,6 +465,9 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod, vec2 rainWind) {
         float backlit = smoothstep(0.85, 2.6, dot(color, lumaWeights) / skyLuma);
         float transmission = mix(0.72, 0.91, rim) - 0.19 * backlit;
         vec3 tintedScene = color * transmission + reflectedSky + 0.60 * blockLight;
+        #ifdef AURAM_FLUX_BACKEND
+            tintedScene = auramTintFluxLight(tintedScene, fluxTint);
+        #endif
         color = mix(color, tintedScene, rainOpacity * rainDaylight);
     }
     vec3 celestialLight = vec3(0.0);
@@ -476,11 +484,18 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod, vec2 rainWind) {
         if (sunElevation < 0.0) rainSky += celestialLight * (0.16 * (1.0 - rainDaylight));
         rainSky = mix(sky * (skyExposure * 0.25), rainSky * openSky, atmosphericBlend);
         float highlight = mix(0.90, 1.90, rim);
-        color += (blockLight + rainSky) * (0.80 * highlight * mix(1.0, 1.30, daylight)) * rainLightingOpacity;
+        vec3 rainLight = blockLight + rainSky;
+        #ifdef AURAM_FLUX_BACKEND
+            rainLight = auramTintFluxLight(rainLight, fluxTint);
+        #endif
+        color += rainLight * (0.80 * highlight * mix(1.0, 1.30, daylight)) * rainLightingOpacity;
     }
     if (drops.snow > 0.0) {
         vec3 skyScatter = sky * mix(0.30, 0.95, daylight) + celestialLight * mix(0.70, 0.055, daylight);
         vec3 snowLight = auramSnowScatter(skyScatter) * openSky + 1.8 * blockLight;
+        #ifdef AURAM_FLUX_BACKEND
+            snowLight = auramTintFluxLight(snowLight, fluxTint);
+        #endif
         float flakeScatter = mix(0.78, 0.38, daylight);
         color += snowLight * (drops.snow * visibility * flakeScatter);
     }

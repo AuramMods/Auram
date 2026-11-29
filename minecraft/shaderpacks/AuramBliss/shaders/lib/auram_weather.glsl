@@ -79,6 +79,39 @@ float auramWeatherEdge(vec2 chunk) {
     return smoothstep(0.0, 2.0, min(boundary.x, boundary.y));
 }
 
+#ifdef AURAM_FLUX_BACKEND
+uniform sampler2D auramFlux;
+uniform bool auramFluxActive;
+uniform float auramFluxSunAltitude;
+
+float auramSampleFlux(vec2 worldPosition) {
+    if (!auramFluxActive) return 0.0;
+    vec2 chunk = worldPosition / 16.0;
+    float edge = auramWeatherEdge(chunk);
+    if (edge <= 0.0) return 0.0;
+    vec2 uv = (chunk - auramWeatherGrid.xy) / auramWeatherGrid.z;
+    return texture2DLod(auramFlux, uv, 0.0).r * edge;
+}
+
+vec3 auramTintFluxLight(vec3 light, float amount) {
+    float luma = dot(light, vec3(0.2126, 0.7152, 0.0722));
+    return mix(light, luma * vec3(1.10, 0.39, 1.80), amount);
+}
+
+vec3 auramFluxCloudGlow(vec3 position) {
+    float night = 1.0 - smoothstep(-0.14, 0.015, auramFluxSunAltitude);
+    if (night <= 0.0) return vec3(0.0);
+
+    float flux = auramSampleFlux(position.xz);
+    if (flux <= 0.10) return vec3(0.0);
+    float time = auramWeatherTime;
+    float pulse = sin(dot(position, vec3(0.012, 0.022, -0.017)) + time * 0.17);
+    float wave = sin(dot(position, vec3(0.021, -0.016, 0.006)) - time * 0.11);
+    float glow = flux * smoothstep(0.10, 0.18, flux) * smoothstep(-0.90, 0.85, 0.65 * pulse + 0.35 * wave);
+    return vec3(0.042, 0.012, 0.075) * (night * glow);
+}
+#endif
+
 AuramWeatherSample auramSampleWeather(vec2 worldPosition, bool fullField) {
     if (!auramWeatherActive) return AuramWeatherSample(vec4(0.0), vec2(0.0));
     vec2 chunk = worldPosition / 16.0;

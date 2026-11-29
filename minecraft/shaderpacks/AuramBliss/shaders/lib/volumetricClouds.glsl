@@ -422,6 +422,9 @@ vec4 renderLayer(
 			}
 
 			vec3 lighting = DoCloudLighting(AltoWithDensity, skyLightCol, 0.5, directLight, sunScatter, sunMultiScatter, distantfog);
+            #if defined AURAM_LOCAL_WEATHER && defined AURAM_FLUX_BACKEND
+                lighting += auramFluxCloudGlow(rayProgress);
+            #endif
 
 			// Fade the distant cloud into the sky before the ray limit can produce a hard edge.
 			float fadeStart = mix(0.5, 0.0, cloudRainStrength) * maxCloudTraceDistance;
@@ -516,6 +519,9 @@ vec4 renderLayer(
 				}
 			#endif
 
+            #if defined AURAM_LOCAL_WEATHER && defined AURAM_FLUX_BACKEND
+                lighting += auramFluxCloudGlow(rayProgress);
+            #endif
 			float opticalDepth = stepLength * muE;
 			float transmittance = exp(-opticalDepth);
 			float stepOpacity = 1.0 - transmittance;

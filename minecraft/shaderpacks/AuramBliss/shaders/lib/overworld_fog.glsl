@@ -300,6 +300,12 @@ vec4 GetVolumetricFog(
 		//------ MAIN FOG EFFECT
 		//------------------------------------
 			float fogDensity = densityVol;
+            #if defined AURAM_LOCAL_WEATHER && defined AURAM_FLUX_BACKEND
+                float flux = fogStepLength > 0.0 ? auramSampleFlux(progressW.xz) : 0.0;
+                float fluxFog = smoothstep(0.35, 1.0, flux);
+                fogDensity = fogDensity * (1.0 + 0.18 * fluxFog)
+                           + 0.009 * fluxFog * exp2(-0.014 * max(progressW.y - SEA_LEVEL - 48.0, 0.0)) * inACave;
+            #endif
 			float fogOpticalDepth = fogDensity * fogStepLength / 8.0;
 			#ifdef DIMENSION_SMOKE
 				fogOpticalDepth += smokeDepth;
@@ -319,6 +325,9 @@ vec4 GetVolumetricFog(
 
 			vec3 Lightning = Iris_Lightningflash_VLfog(progressW-cameraPosition, lightningBoltPosition.xyz);
 			vec3 lighting = DirectLight + indirectLight * (lightLevelZero*0.99 + 0.01) + Lightning;
+            #if defined AURAM_LOCAL_WEATHER && defined AURAM_FLUX_BACKEND
+                lighting = auramTintFluxLight(lighting, 0.74 * fluxFog);
+            #endif
 			#if defined TWILIGHT_SHADER && defined TWILIGHT_SMOKE
 				// Diffuse canopy light catches the drafts, even away from the low sun.
 				vec3 smokeLight = vec3(TWILIGHT_SMOKE_R, TWILIGHT_SMOKE_G, TWILIGHT_SMOKE_B) * (0.25 + 0.75 * lightLevelZero);
@@ -463,6 +472,9 @@ vec4 GetVolumetricFog(
 					float distantfade = 1- exp( -10*pow(clamp(1.0 - length(progressW - cameraPosition)/(32*65),0.0,1.0),2));
 					vec3 cloudlighting = DoCloudLighting(DUAL_DENSITY * cumulus, SkyLightColor*skylightOcclusion, skyScatter, directLight, directScattering*sh_forClouds, directMultiScattering*sh_forClouds, 1);
 
+                    #if defined AURAM_LOCAL_WEATHER && defined AURAM_FLUX_BACKEND
+                        cloudlighting += auramFluxCloudGlow(progressW);
+                    #endif
 					color += max(cloudlighting - cloudlighting*exp(-muE*fogStepLength),0.0) * totalAbsorbance * lightLevelZero * mix(cloud.a, 1.0, beforeCloud);
 					totalAbsorbance *= max(exp(-muE*fogStepLength),1.0-lightLevelZero);
 				}
