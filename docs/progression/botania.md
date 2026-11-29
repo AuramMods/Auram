@@ -15,8 +15,9 @@ discover Botania.
 
 The server records discovery on the player and registers Elven once their
 Adapt profile is ready. Login and a short inventory reconciliation cover
-existing items, tome selection and players who already earned a native
-progression advancement. Recipe-book unlocks are excluded. Discovery and
+existing items, tome selection and selected native achievements such as
+Lexica use, a portal achievement or a Gaia victory. The starter Healing
+Flask and recipe-book unlocks leave Botania hidden. Discovery and
 craft flags persist through death and relogging. A deliberate administrative
 unassignment stays withdrawn.
 
@@ -182,7 +183,7 @@ Native completion evidence and Adapt rewards are personal.
 | The Garden Does the Work (`7A6A000000001700`) | `item/agricarnation`, `item/rannuncarpus` | Keep the Fuel Moving | 48 / 0 / 0 | — |
 | A Flower That Finds Ore (`7A6A000000001800`) | `item/orechid` | Keep the Fuel Moving, The Four Elements and Mana | 62 / 0 / 0 | `minecraft:stone` ×32 |
 | A Pool With a Catalyst (`7A6A000000001900`) | `item/alchemy_catalyst` | A Reservoir for Real Work | 45 / 0 / 0 | — |
-| Bottle a Garden Remedy (`7A6A000000001A00`) | `advancement/main/brew_pickup` | The Four Elements and Mana | 56 / 1 / 0 | `vial` ×3 |
+| Bottle a Garden Remedy (`7A6A000000001A00`) | `item/brewery`, `item/brew_vial` | The Four Elements and Mana | 56 / 1 / 0 | `vial` ×3 |
 | Keep the Enchanted Book (`7A6A000000001B00`) | `advancement/main/enchanter_make` | The Four Elements and Mana | 68 / 1 / 0 | — |
 | A Burst Carries a Signal (`7A6A000000001C00`) | `item/animated_torch`, `item/crafty_crate` | Keep the Fuel Moving | 44 / 0 / 0 | — |
 | Feed the Hungrier Flowers (`7A6A000000001D00`) | `item/gourmaryllis`, `item/munchdew` | Keep the Fuel Moving | 53 / 0 / 0 | — |

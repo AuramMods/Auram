@@ -640,7 +640,7 @@
       description: [
         "{\"text\":\"Finish a Botanical Brewery recipe\",\"color\":\"#92df9a\",\"bold\":true}"
         "{\"text\":\"• Set a Brewery to receive mana. Add an empty vial or flask and the exact herbs and materials for a brew.\",\"color\":\"#edf5e9\"}"
-        "{\"text\":\"• Collect the filled vessel. Try a Rejuvenation brew, Incense Stick or Blood Pendant once you have the ingredients.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Fill a vial with a finished brew and collect it. Try Incense Sticks or a Blood Pendant once you have the ingredients.\",\"color\":\"#edf5e9\"}"
         ""
         "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
         "{\"text\":\"Flasks give more uses than vials. The Lexica lists recipes and supported containers.\",\"color\":\"#d2e7cc\"}"
@@ -648,7 +648,8 @@
       dependencies: ["7A6A000000001100"]
       hide_dependency_lines: 1b
       tasks: [
-        {id: "7A6A000000001A01", type: "auram:botania_milestone", milestone: "advancement/main/brew_pickup"}
+        {id: "7A6A000000001A01", type: "item", item: "botania:brewery"}
+        {id: "7A6A000000001A02", type: "item", item: "botania:brew_vial"}
       ]
       rewards: [
         {id: "7A6A000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 56}
