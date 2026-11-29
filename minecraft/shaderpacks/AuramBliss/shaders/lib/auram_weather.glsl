@@ -14,10 +14,6 @@ uniform float auramWeatherTime;
 const float auramRainMistStart = 20.0;
 const float auramRainStreakEnd = 40.0;
 
-float auramDownpourStrength(float precipitation) {
-    return smoothstep(0.48, 0.94, precipitation);
-}
-
 struct AuramWeatherSample {
     vec4 field; // Wind x and z, humidity, total precipitation.
     vec2 detail; // Low pressure, snow.
@@ -49,13 +45,8 @@ AuramWeatherSample auramReadWeather(vec2 cell, float side, vec2 scale, bool full
     return AuramWeatherSample(field, detail);
 }
 
-AuramWeatherSample auramSampleWeather(vec2 worldPosition, bool fullField) {
-    if (!auramWeatherActive) return AuramWeatherSample(vec4(0.0), vec2(0.0));
-    vec2 chunk = worldPosition / 16.0;
-    vec2 boundary = min(chunk - auramWeatherBounds.xy, auramWeatherBounds.zw - chunk);
-    float edge = smoothstep(0.0, 2.0, min(boundary.x, boundary.y));
-    if (edge <= 0.0) return AuramWeatherSample(vec4(0.0), vec2(0.0));
-
+// Sample the chunk grid separately from the effect's visibility taper.
+AuramWeatherSample auramSampleWeatherCells(vec2 chunk, bool fullField) {
     float side = auramWeatherGrid.z;
     vec2 scale = auramWeatherAtlasSize(side);
     vec2 cell = clamp(chunk - auramWeatherGrid.xy, vec2(0.5), vec2(side - 0.5));
@@ -78,6 +69,16 @@ AuramWeatherSample auramSampleWeather(vec2 worldPosition, bool fullField) {
         }
         result = auramMixWeather(result, farSide, fraction.y);
     }
+    return result;
+}
+
+AuramWeatherSample auramSampleWeather(vec2 worldPosition, bool fullField) {
+    if (!auramWeatherActive) return AuramWeatherSample(vec4(0.0), vec2(0.0));
+    vec2 chunk = worldPosition / 16.0;
+    vec2 boundary = min(chunk - auramWeatherBounds.xy, auramWeatherBounds.zw - chunk);
+    float edge = smoothstep(0.0, 2.0, min(boundary.x, boundary.y));
+    if (edge <= 0.0) return AuramWeatherSample(vec4(0.0), vec2(0.0));
+    AuramWeatherSample result = auramSampleWeatherCells(chunk, fullField);
     return AuramWeatherSample(result.field * edge, result.detail * edge);
 }
 

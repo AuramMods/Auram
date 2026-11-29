@@ -2,8 +2,9 @@
 
 const float auramFlashCellSize = 208.0;
 const float auramFlashRadius = 111.0;
+const float auramFlashMinChance = 0.5;
 
-vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness) {
+vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness, float chance) {
     float seed = auramRainHash(cell + vec2(29.0, 71.0));
     float period = mix(20.0, 34.0, seed) / 2.10;
     float clock = auramWeatherTime / period + seed;
@@ -13,6 +14,10 @@ vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness) {
     vec2 event = cell + vec2(floor(clock) * 2.13, floor(clock) * 4.37);
     float eventSeed = auramRainHash(event + vec2(92.0, 19.0));
     if (eventSeed < 0.37) return vec3(0.0);
+    // Keep the event's position independent of the additional precipitation roll.
+    float onset = max(auramFlashMinChance, auramRainHash(event + vec2(61.0, 43.0)));
+    if (chance <= onset) return vec3(0.0);
+    float fade = smoothstep(onset, min(1.0, onset + 0.08), chance);
 
     vec2 center = vec2(eventSeed, auramRainHash(event + vec2(31.0, 67.0)));
     center = (cell + mix(vec2(0.36), vec2(0.64), center)) * auramFlashCellSize;
@@ -24,14 +29,16 @@ vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness) {
     float second = smoothstep(0.15, 0.18, age) * (1.0 - smoothstep(0.22, 0.49, age));
     float flash = (first + 0.46 * second) * reach * reach;
     vec3 tint = mix(vec3(0.30, 0.30, 1.0), vec3(0.64, 0.31, 1.0), seed);
-    return tint * (8.97 * flash);
+    return tint * (8.97 * flash * fade);
 }
 
-vec3 auramStormFlash(vec3 position, float base, float top, float density, float storm) {
+vec3 auramStormFlash(vec3 position, float base, float top, float density, float precipitation) {
+    float chance = precipitation * precipitation;
+    if (chance <= auramFlashMinChance) return vec3(0.0);
     float h = (position.y - base) / (top - base);
     float interior = smoothstep(0.20, 0.50, h) * (1.0 - smoothstep(0.76, 0.96, h))
                    * smoothstep(0.08, 0.39, density);
-    if (interior <= 0.0 || storm <= 0.42) return vec3(0.0);
+    if (interior <= 0.0) return vec3(0.0);
 
     vec2 grid = position.xz / auramFlashCellSize;
     vec2 cell = floor(grid);
@@ -41,17 +48,17 @@ vec3 auramStormFlash(vec3 position, float base, float top, float density, float 
     const float border = auramFlashRadius / auramFlashCellSize - 0.36;
 
     // A pulse can cross a scheduling-cell boundary without a cut in its glow.
-    vec3 light = auramStormPulse(position, cell, base, top - base);
-    if (edge.x < border) light += auramStormPulse(position, cell + vec2(neighbor.x, 0.0), base, top - base);
-    if (edge.y < border) light += auramStormPulse(position, cell + vec2(0.0, neighbor.y), base, top - base);
-    if (edge.x < border && edge.y < border) light += auramStormPulse(position, cell + neighbor, base, top - base);
-    return light * (interior * smoothstep(0.42, 0.90, storm));
+    vec3 light = auramStormPulse(position, cell, base, top - base, chance);
+    if (edge.x < border) light += auramStormPulse(position, cell + vec2(neighbor.x, 0.0), base, top - base, chance);
+    if (edge.y < border) light += auramStormPulse(position, cell + vec2(0.0, neighbor.y), base, top - base, chance);
+    if (edge.x < border && edge.y < border) light += auramStormPulse(position, cell + neighbor, base, top - base, chance);
+    return light * interior;
 }
 
 float auramRainCurtainDensity(vec3 position, vec4 weather, float cloudBase) {
-    float rain = smoothstep(0.045, 0.88, weather.w);
-    float density = 0.0055 * rain * rain;
-    float downpour = auramDownpourStrength(weather.w);
+    float haze = smoothstep(0.22, 0.74, weather.w);
+    float density = 0.00020 * haze * haze;
+    float downpour = smoothstep(0.68, 1.0, weather.w);
     if (downpour <= 0.0) return density;
 
     // Stretch the fog along the front, with slow lateral drift and a changing bend.
@@ -62,7 +69,7 @@ float auramRainCurtainDensity(vec3 position, vec4 weather, float cloudBase) {
     bands += vec2(11.0 * bend, drop * 0.23) + auramWeatherTime * vec2(1.05, 0.72);
     float noise = texture2DLod(noisetex, bands / vec2(11264.0, 38912.0), 0.0).b;
     float shaft = mix(0.16, 1.0, smoothstep(0.28, 0.72, noise));
-    return density + 0.036 * downpour * shaft;
+    return density + 0.036 * downpour * downpour * downpour * shaft;
 }
 
 // Trace falling rain in the existing low-resolution scene volume, independent of regular chunk fog range.
@@ -72,7 +79,7 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
 
     const float farRain = 2048.0;
     vec3 slabMin = vec3(auramWeatherBounds.x * 16.0, min(-96.0, cloudBase - 160.0), auramWeatherBounds.y * 16.0);
-    vec3 slabMax = vec3(auramWeatherBounds.z * 16.0, cloudBase + 17.0, auramWeatherBounds.w * 16.0);
+    vec3 slabMax = vec3(auramWeatherBounds.z * 16.0, cloudBase + 25.0, auramWeatherBounds.w * 16.0);
     vec3 inverseRay = mix(vec3(-1.0), vec3(1.0), step(vec3(0.0), ray)) / max(abs(ray), vec3(1e-5));
     vec3 first = (slabMin - origin) * inverseRay;
     vec3 last = (slabMax - origin) * inverseRay;
@@ -84,34 +91,47 @@ void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, floa
     if (end <= start) return;
 
     const int samples = 10;
-    const float spacingBias = 70.0;
-    float stepGrowth = pow((end + spacingBias) / (start + spacingBias), 1.0 / float(samples));
-    float from = start;
+    const float spacingBias = 128.0;
+    const float stepGrowth = 1.31;
+    vec2 featherWidth = min(vec2(224.0), (slabMax.xz - slabMin.xz) * 0.28);
+    float from = auramRainMistStart;
     float inFront = 0.0;
     float behind = 0.0;
     float frontMoment = 0.0;
     float rearMoment = 0.0;
     float split = cloud.a < 0.9999 ? cloudDistance : end;
     for (int i = 0; i < samples; ++i) {
-        float to = i == samples - 1 ? end : (from + spacingBias) * stepGrowth - spacingBias;
-        float phase = mix(0.20, 0.80, fract(dither + float(i) * 0.618034));
-        float distance = mix(from, to, phase);
-        vec3 position = origin + ray * distance;
-        vec4 weather = auramSampleWeather(position.xz, true).field;
-        float density = auramRainCurtainDensity(position, weather, cloudBase);
-        if (density > 0.0) {
-            float heightFade = 1.0 - smoothstep(cloudBase - 35.0, cloudBase + 17.0, position.y);
-            float visibility = smoothstep(auramRainMistStart, 94.0, distance)
-                             * (1.0 - smoothstep(farRain - 240.0, farRain, distance));
-            density *= heightFade * visibility;
-            float midpoint = clamp(split, from, to);
-            float frontDepth = density * (midpoint - from);
-            float rearDepth = density * (to - midpoint);
-            inFront += frontDepth;
-            behind += rearDepth;
-            frontMoment += frontDepth * (from + midpoint) * 0.5;
-            rearMoment += rearDepth * (midpoint + to) * 0.5;
+        // Fixed distance intervals keep terrain and the weather window from shifting every sample along the ray.
+        float to = i == samples - 1 ? farRain : (from + spacingBias) * stepGrowth - spacingBias;
+        if (to > start) {
+            float firstSample = max(from, start);
+            float lastSample = min(to, end);
+            float jitter = mix(0.24, 0.64, smoothstep(110.0, 430.0, firstSample));
+            float phase = 0.5 + jitter * (fract(dither + float(i) * 0.618034) - 0.5);
+            float distance = mix(firstSample, lastSample, phase);
+            vec3 position = origin + ray * distance;
+            vec2 margin = min(position.xz - slabMin.xz, slabMax.xz - position.xz);
+            vec2 edge = smoothstep(vec2(0.0), featherWidth, margin);
+            float coverage = edge.x * edge.y;
+            float nearFade = smoothstep(auramRainMistStart, 180.0, distance);
+            float farFade = 1.0 - smoothstep(farRain - 440.0, farRain, distance);
+            float heightFade = smoothstep(slabMin.y, slabMin.y + 64.0, position.y)
+                             * (1.0 - smoothstep(cloudBase - 62.0, slabMax.y, position.y));
+            // Attenuate optical depth after measuring precipitation so the dense-rain threshold doesn't sharpen the feather.
+            float visibility = coverage * coverage * nearFade * nearFade * farFade * heightFade;
+            if (visibility > 0.0) {
+                vec4 weather = auramSampleWeatherCells(position.xz / 16.0, true).field;
+                float density = auramRainCurtainDensity(position, weather, cloudBase) * visibility;
+                float midpoint = clamp(split, firstSample, lastSample);
+                float frontDepth = density * (midpoint - firstSample);
+                float rearDepth = density * (lastSample - midpoint);
+                inFront += frontDepth;
+                behind += rearDepth;
+                frontMoment += frontDepth * (firstSample + midpoint) * 0.5;
+                rearMoment += rearDepth * (midpoint + lastSample) * 0.5;
+            }
         }
+        if (to >= end) break;
         from = to;
     }
 

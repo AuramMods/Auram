@@ -82,21 +82,16 @@ float densityAtPos(in vec3 pos){
 }
 
 
-// Humidity, storm coverage, light multiplier, and downpour at this cloud column.
-vec4 cloudWeather(vec2 worldPosition) {
+// Humidity, precipitation, and low pressure at this cloud column.
+vec3 cloudWeather(vec2 worldPosition) {
     #ifdef AURAM_LOCAL_WEATHER
         if (auramWeatherActive) {
             AuramWeatherSample weather = auramSampleWeather(worldPosition, true);
-            float lowPressure = weather.detail.x;
             float humidity = smoothstep(0.22, 0.90, weather.field.z);
-            float rain = smoothstep(0.025, 0.80, weather.field.w);
-            float downpour = auramDownpourStrength(weather.field.w);
-            float lightMultiplier = (1.0 - 0.24 * lowPressure) * (1.0 - 0.80 * rain)
-                                  * (1.0 - 0.45 * downpour);
-            return vec4(humidity, rain, lightMultiplier, downpour);
+            return vec3(humidity, weather.field.w, weather.detail.x);
         }
     #endif
-    return vec4(0.0, 0.0, 1.0, 0.0);
+    return vec3(0.0);
 }
 
 // Raise coverage through the same erosion as clear-weather cumulus. Three-dimensional
@@ -283,20 +278,23 @@ float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, flo
 	vec3 samplePos = pos * vec3(1.0, 1.0 / 48.0, 1.0) / 4.0;
 	
 	bool lowDeck = layer == 0 || (layer == -1 && pos.y <= LAYER0_maxHEIGHT);
-	vec4 weather = lowDeck && pos.y >= LAYER0_minHEIGHT && pos.y <= LAYER0_maxHEIGHT
-			? cloudWeather(pos.xz) : vec4(0.0, 0.0, 1.0, 0.0);
-	float coverageSP = cloudCov(layer, pos, samplePos, maxHeight, weather.y);
+	vec3 weather = lowDeck && pos.y >= LAYER0_minHEIGHT && pos.y <= LAYER0_maxHEIGHT
+			? cloudWeather(pos.xz) : vec3(0.0);
+	float rain = smoothstep(0.025, 0.80, weather.y);
+	float coverageSP = cloudCov(layer, pos, samplePos, maxHeight, rain);
 
 	if (coverageSP <= 0.001) return 0.0;
-	float erosion = fbmAmount * mix(1.0, 0.86, weather.y);
+	float erosion = fbmAmount * mix(1.0, 0.86, rain);
 	float density = LoD < 0 ? max(coverageSP - 0.27 * erosion, 0.0)
 			: cloudVol(layer, pos, samplePos, coverageSP, LoD, minHeight, maxHeight, erosion);
     // Keep thin edges translucent. Storm color and density build up in the lower deck's billows.
     float body = smoothstep(0.045, 0.42, density);
-    float shade = smoothstep(0.012, mix(0.24, 0.14, weather.w), density);
-    cloudLight = vec2(mix(1.0, weather.z, shade), weather.y);
-    float denseStorm = 0.22 * smoothstep(0.55, 0.98, weather.y);
-    return density * (1.0 + 0.30 * weather.x + (0.70 * weather.y + denseStorm) * body);
+    float downpour = smoothstep(0.48, 0.94, weather.y);
+    float shade = smoothstep(0.012, mix(0.24, 0.14, downpour), density);
+    float lightMultiplier = (1.0 - 0.24 * weather.z) * (1.0 - 0.80 * rain) * (1.0 - 0.45 * downpour);
+    cloudLight = vec2(mix(1.0, lightMultiplier, shade), weather.y);
+    float denseStorm = 0.22 * smoothstep(0.55, 0.98, rain);
+    return density * (1.0 + 0.30 * weather.x + (0.70 * rain + denseStorm) * body);
 }
 
 float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, float maxHeight) {
@@ -513,7 +511,7 @@ vec4 renderLayer(
 			float skyScatter = clamp(1.0 - heightInLayer, 0.0, 1.0);
 			vec3 lighting = DoCloudLighting(CumulusWithDensity, skyLightCol * skylightOcclusion, skyScatter, directLight, sunScatter, sunMultiScatter, distantfog) * cloudLight.x;
 			#if defined AURAM_LOCAL_WEATHER && defined VOLUMETRIC_CLOUDS && defined CloudLayer0
-				if (layer == 0 && cloudLight.y > 0.42) {
+				if (layer == 0) {
 					lighting += auramStormFlash(rayProgress, minHeight, maxHeight, cumulus, cloudLight.y);
 				}
 			#endif
