@@ -131,6 +131,24 @@ left, the storage audits branch right, and the charter is visible at the bottom.
 - [Cutting room at playing zoom](arcanearchives/cutter.jpg)
 - [Styled work order and native icons](arcanearchives/detail.jpg)
 
+## Dedicated server verification
+
+The release passed 126 AuramCore tests. An isolated Forge 47.4.10 server
+checked fresh admission, a returning player's hardware advancement, and
+the hidden state for ordinary books and incidental quartz. Actual quartz
+growth, shattering, cutting, deposits and fluid transfers exercised all
+three ranks of each adaptation and their inactive behavior. The same server
+converted a stocked chest, loaded its contents into a Manifest, installed
+both sets of capacity upgrades, and tested a signed hive invitation. It
+also enabled the optional Arsenal and verified a paid Orderstone cast and
+a native gem recharge.
+
+With the preceding orders staged, the live Journal accepted all six
+native charter receipts. The fixture claimed each supply tier, checked
+its item and count, exercised personal skill rewards within a shared FTB
+party, and rejected a repeated Knowledge claim. A restart preserved the
+charter reward, purchased rank, and deliberate unassignment.
+
 ## Quest ledger
 
 | Work order | Prerequisites | Evidence | XP / Knowledge / Power | Parts and roll | Tome entry |
