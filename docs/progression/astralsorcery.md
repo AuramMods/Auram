@@ -247,7 +247,7 @@ Native completion evidence and Adapt rewards are personal.
 | Tier | Drop | Count | Relative weight | Balance |
 | --- | --- | ---: | ---: | --- |
 | Common | `astralsorcery:marble_raw` | 12 | 4 | Surface marble is needed in volume for the first structures. |
-| Common | `astralsorcery:sooty_marble_raw` | 8 | 3 | Sooty Marble is already craftable with the stockpiled marble. |
+| Common | `astralsorcery:marble_bricks` | 8 | 3 | Decorative brick can already be cut from the gathered marble. |
 | Common | `astralsorcery:aquamarine` | 3 | 2 | Aquamarine already opened the first fieldwork and refuels a Lightwell. |
 | Rare | `astralsorcery:stardust` | 6 | 3 | The Infuser route already includes making Stardust. |
 | Rare | `astralsorcery:aquamarine` | 8 | 3 | A common refill for the Lightwell and Infuser. |
