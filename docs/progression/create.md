@@ -48,7 +48,8 @@ operator can change in its own server configuration.
   512 SU. Additional water faces do not add capacity. Adjacent
   same-sized gears reverse rotation and the large-to-small ratio
   doubles RPM. Another ratio stage or a Rotation Speed Controller’s
-  large gear can drive a Mixer at the required minimum 32 RPM.
+  large gear can drive a Mixer at a practical 32 RPM. Its native
+  minimum is the configurable medium tier, 30 RPM at default.
   Create multiplies base impact by speed, so raising RPM increases
   stress. Use Goggles and a Stressometer to distinguish no rotation
   from a stalled network and a Speedometer to see shaft RPM.
