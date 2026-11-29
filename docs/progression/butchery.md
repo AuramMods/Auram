@@ -120,3 +120,10 @@ The Journal awards 963 Butcher XP, 146 Knowledge, and 2 Power across the chapter
 | Epic | Butchery · Workshop Reserve | Metal Butchers Tables, an Apron or an already obtainable trophy. |
 
 Seven manual random rolls use these tables. Sixteen additional tips cover the guide discrepancies and the kitchen, trophy and hunt routes.
+
+## Verification
+
+- AuramCore 1.0.161 passed the reobfuscated Forge build and 138 unit tests. The dedicated fixture verified the exact Patchouli book, a morphed book in the offhand, crafted entry, existing player catch-up and hidden fresh quests. It verified a real Cow carcass drop, hanging, timed draining, grate filling and bottling, cleaver work and the skinning knife.
+- Tested all three ranks and the unmet prerequisite for each of the five adaptations. The native fixture checked the effect on curing callbacks, Basin intervals and real salt collection, paid Grinder work, the separate roast and burning callbacks, and wetness costs when cleaning. It confirmed a burn callback for an earlier roast cannot burn the next batch. It also exercised paid Taxidermy and Mortar outcomes.
+- Submitted all 53 quests through their typed FTB tasks in dependency order. The fixture supplied some elective evidence, including the End Dragon hunt and float advancement. Seven table rolls and two separate capstone Power payouts passed for the team. XP and Knowledge claims required the player's own enrollment. The dedicated restart retained rank III, native proof, deliberate unassignment, and redeemed Power rewards.
+- The muted background client opened the actual Patchouli guide, reviewed the hidden and revealed Journal, verified localized reward names and icons, and loaded all 16 field tips. [Butchers Guide](butchery/book.png) · [Welcome](butchery/welcome.png) · [Full chapter](butchery/overview.png) · [Route detail](butchery/workshop.png) · [Styled quest](butchery/detail.png).
