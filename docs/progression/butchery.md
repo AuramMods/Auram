@@ -22,3 +22,31 @@
 | Trophies, clothing and oddments | Use the Taxidermy Table's three inputs to make a mount. The native output slot consumes the stored inputs when taken. Taxidermy has 79 installed recipes. Use wooden displays, field trophies, four fur pieces, the Butchers Apron and turtle shell equipment for workshop and travel. The Frog Balloon and unusual boat are separate native projects. | `TaxidermytableOnTickUpdateProcedure`, `TaxidermyTakenfromslotProcedure`, decorative and equipment recipes, and the native `breathless` / `itsafloater` advancements. |
 
 Native advancements are useful for recovering old progress. The awarded conditions differ by procedure. Some listen to pickups or check a click before the actual operation. For new gameplay XP, use an accepted loot spawn, an actual native state or tank change, or a paid product transfer. Keep the 4.5 tool gates and state transitions intact.
+
+## Journal and integration design
+
+Assign **Butcher** when an eligible player holds the exact Butchers Guide, including the transformed Tome, crafts a cleaver or starter workshop station, or completes a native processing action. Ordinary leather, food, and looted components alone do not reveal it. On login, use personal crafting statistics and trustworthy Butchery advancement history for existing saves. The chapter remains hidden until that player's unlock.
+
+- **From cleaver to cuts** covers the six materials, Hook placement, valid carcass handling, draining, skinning, head and meat cuts, tools by stage, and cleaning. Follow multiple sample species through the same procedure families.
+- **Grates and salt** covers native blood and infected blood, bottles and buckets, paper-selected formats, ordinary cleaning, salt deposits, the Basin and curing. Include the salt-then-wet order and the actual 90-second native cure.
+- **Kitchen and resource recovery** covers mince, scraps, both sausage recipes and attachments, cooked cuts, the timed pig spit, all major Pestle output classes, sulfur and acid, and Farmer's Delight recipe integration.
+- **Hunts and shells** covers terrestrial, aquatic, hostile and Nether samples, hard shells and their equipment, dragon handling and Netherite tools. Give players routes at different stages of normal Auram progression.
+- **Trophies and travel** covers taxidermy input and native product removal, displays and variants, fur, aprons, turtle equipment, and the two unusual travel/toy projects.
+
+Use real output or state changes for personal Journal tasks where they can be detected. For collection nodes, accept durable crafting history or the relevant native item. Use native advancements for catch-up only where they actually represent the stated step. Keep future tasks hidden behind direct dependencies. Place workshop, kitchen, hunt and decorative routes in separate regions. Write practical titles and colored steps, followed by field notes with tool and recipe details. The guide exists, so add tips for the gaps or contradictions in its pages.
+
+Use three reusable Common, Rare and Epic tables with one manual stack per roll. Basic rolls provide hooks, salt, rag supplies or ordinary scraps. Mid-tier rolls may give replaceable workshop supplies or processed meats after their path has been introduced. Reserve higher quantities, decorative mounts and already-unlocked workshop hardware for later rolls. Keep Netherite tools, boss parts and equipment progression outside random payouts. Award modest manual XP and Knowledge and use two Power capstones for complete workshop/kitchen and advanced hunt/trophy work.
+
+Recurring XP should come from finished native work, bounded by the normal five-minute windows. Accept real carcass transformations, filled bottles, cured leather and paid machine outputs. Bank first-time outcomes under stable proof IDs. Require the relevant outcome for each adaptation and keep all five adaptations based on native accepted work. Guard optional mixins on the exact Butchery classes, and limit shared vanilla hooks to the installed target and relevant item or block.
+
+### Adaptations
+
+| Adaptation | Personal prerequisite | Rank I / II / III | Native boundary |
+| --- | --- | --- | --- |
+| Careful Curing | Collect a cured hide from the Skin Rack | 10% / 18% / 25% shorter curing time | Change only the 1,800-tick callback for a valid, salted and wetted hide. Preserve blocked or replaced rack behavior. |
+| Steady Crank | Take a finished Grinder product | 10% / 18% / 25% shorter processing time | Apply to ordinary recipes when the player is working at the correct grinder menu. Keep native recipe validation, inputs, output limits and attachment requirements. |
+| Salt Keeper | Collect salt that evaporated in a Basin | 10% / 18% / 25% shorter interval between Basin evaporation steps | Require the player who actually filled the Basin and the match to their saved Basin operation. Continue to use the native day, sky, weather, and fluid checks. |
+| Even Heat | Retrieve cooked cuts from the rotisserie | 15% / 30% / 45% longer window to remove cooked meat | Adjust the native delay for the transition from cooked to burnt only. Raw input and time to first doneness stay native. |
+| Careful Cleanup | Clean a blood stain with a Rag or Sponge | 10% / 20% / 30% chance to retain the native wetness charge | Decide only when a genuine clean operation spends wetness. Continue to require a wet cleaning tool and retain all native item and block rules. |
+
+Verify the exact reobfuscated artifact on a dedicated fixture, a fresh restart, and a muted client that opens the native Patchouli guide and the Journal. Test representative meat, salt, rack and table transactions, any declared optional Farmer's Delight route, party claims, and each adaptation's denials and rank effects. Record fixture-supplied elective steps separately from actions completed in the native world.
