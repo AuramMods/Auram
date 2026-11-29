@@ -440,3 +440,38 @@ shows the bullets, two heading colors, task icon and Industrialist
 reward icon. The final layout keeps the main route visible through
 its actual paid milestones, with no visible line crossings.
 The client loaded all 25 new Tips entries alongside 81 existing tips.
+
+## Native verification
+
+AuramCore 1.0.149 passed 132 unit tests. An isolated Forge 47.4.10
+server loaded nine chapters, 509 quests, and 27 reward tables with
+Industrial Foregoing 3.5.21 and Titanium 3.8.32. The fixture used
+ordinary server player profiles, real machines and recipes, and
+registered stock for collection requirements.
+
+The server verified first-time and returning-player discovery, the
+held and Akashic versions of the exact manual, all 78 quest objectives,
+the three manual reward rolls, and both Adapt Power capstones. Shared
+party completion paid rewards independently and stopped repeated
+claims. A teammate could claim XP after discovering Industrialist
+personally. The server checked all three ranks of all seven adaptations
+against the native operation and capped recurring freight XP while
+ordinary transfers continued.
+
+Native outputs included all three machine frames, accepted rubber and
+Hydroponic charges, placed and broken blocks, crop and animal products,
+Essence enchanting, ore washing and sieving, Dye Mixer and Spores
+Recreator batches, and cooked Biofuel. The tests also ran a linked Ore
+Laser, extracted 10 mB of Ether Gas from a captive Wither, ran every
+Mycelial generator with its own fuel, measured the reactor output, and
+checked actual charged Infinity Drill and Saw work. Existing machines
+could be commissioned with the manual, and an already owned machine
+kept its owner.
+
+The muted background client rendered the Journal and loaded all 25
+tips with the production jar. The disposable integrated client hit a
+Forge NightConfig cast during shutdown after the visual checks.
+Dedicated server persistence was verified separately.
+A clean restart retained discovery, personal receipts, machine
+ownership, Rubber Recovery rank III, both Power claims, and a
+different player's deliberate skill unassignment.
