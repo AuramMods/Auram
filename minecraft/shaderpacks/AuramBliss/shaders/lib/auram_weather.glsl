@@ -85,9 +85,9 @@ AuramWeatherSample auramSampleWeatherCells(vec2 chunk, bool fullField) {
     return result;
 }
 
-float auramWeatherEdge(vec2 chunk) {
+float auramWeatherEdge(vec2 chunk, float featherWidth) {
     vec2 boundary = min(chunk - auramWeatherBounds.xy, auramWeatherBounds.zw - chunk);
-    return smoothstep(0.0, 2.0, min(boundary.x, boundary.y));
+    return smoothstep(0.0, featherWidth, min(boundary.x, boundary.y));
 }
 
 #if defined AURAM_FLUX_BACKEND && defined AURAM_LOCAL_WEATHER
@@ -99,7 +99,7 @@ uniform float auramFluxSunAltitude;
 float auramSampleFlux(vec2 worldPosition) {
     if (!auramFluxActive) return 0.0;
     vec2 chunk = worldPosition / 16.0;
-    float edge = auramWeatherEdge(chunk);
+    float edge = auramWeatherEdge(chunk, 6.0);
     if (edge <= 0.0) return 0.0;
     vec2 uv = (chunk - auramWeatherGrid.xy) / auramWeatherGrid.z;
     return texture2DLod(auramFlux, uv, 0.0).r * edge;
@@ -119,7 +119,7 @@ vec3 auramFluxCloudGlow(vec3 position) {
     float pulse = sin(dot(position, vec3(0.012, 0.022, -0.017)) + auramFluxTime * 0.17453293);
     float wave = sin(dot(position, vec3(0.021, -0.016, 0.006)) - auramFluxTime * 0.10471976);
     float shimmer = mix(0.46, 1.0, smoothstep(-0.90, 0.85, 0.65 * pulse + 0.35 * wave));
-    float glow = sqrt(flux) * smoothstep(0.003, 0.016, flux) * shimmer;
+    float glow = flux * inversesqrt(max(flux, 0.05)) * smoothstep(0.003, 0.035, flux) * shimmer;
     return vec3(0.072, 0.008, 0.106) * (night * glow);
 }
 #endif
@@ -127,7 +127,7 @@ vec3 auramFluxCloudGlow(vec3 position) {
 AuramWeatherSample auramSampleWeather(vec2 worldPosition, bool fullField) {
     if (!auramWeatherActive) return AuramWeatherSample(vec4(0.0), vec2(0.0));
     vec2 chunk = worldPosition / 16.0;
-    float edge = auramWeatherEdge(chunk);
+    float edge = auramWeatherEdge(chunk, 2.0);
     if (edge <= 0.0) return AuramWeatherSample(vec4(0.0), vec2(0.0));
     AuramWeatherSample result = auramSampleWeatherCells(chunk, fullField);
     return AuramWeatherSample(result.field * edge, result.detail * edge);
@@ -135,7 +135,7 @@ AuramWeatherSample auramSampleWeather(vec2 worldPosition, bool fullField) {
 
 vec3 auramRainWindGoal(vec2 worldPosition) {
     vec2 chunk = worldPosition / 16.0;
-    float edge = auramWeatherEdge(chunk);
+    float edge = auramWeatherEdge(chunk, 2.0);
     if (edge <= 0.0) return vec3(0.0, 0.0, 1.0);
     float side = auramWeatherGrid.z;
     vec2 cell = clamp(chunk - auramWeatherGrid.xy, vec2(0.5), vec2(side - 0.5));
