@@ -121,34 +121,34 @@ twelve University notices in `minecraft/kubejs/assets/auram/tips/arcanearchives/
 | Log the First Cluster (`7AAC000000000300`) | Strike the First Resonance | `resonance`, `arcanearchives:raw_quartz` | 12 / 4 / 0 | Common roll | `Blocks:RawQuartzCluster` |
 | Sweep the Shard Tray (`7AAC000000000400`) | Log the First Cluster | `bashing`, `arcanearchives:quartz_sliver` | 9 / 2 / 0 | — | `Items:SliverOfLight` |
 | Preserve the Specimen (`7AAC000000000500`) | Log the First Cluster | `arcanearchives:raw_quartz_cluster`, `arcanearchives:storage_raw_quartz` | 10 / 2 / 0 | — | `Blocks:RawQuartzCluster` |
-| An Instrument for Inspection (`7AAC000000000600`) | Sweep the Shard Tray | `arcanearchives:scepter_revelation` | 9 / 2 / 0 | — | `Items:ScepterRevelation` |
+| An Instrument for Inspection (`7AAC000000000600`) | Log the First Cluster | `arcanearchives:scepter_revelation` | 9 / 2 / 0 | — | `Items:ScepterRevelation` |
 | Open the Cutting Room (`7AAC000000000700`) | Log the First Cluster | `arcanearchives:gemcutters_table` | 10 / 3 / 0 | — | `Blocks:GemCuttersTable` |
 | Dust from a Single Cut (`7AAC000000000800`) | Open the Cutting Room | `cut/radiant_dust` | 12 / 4 / 0 | minecraft:paper ×4 | `Items:RadiantDust` |
 | Polish a Piece of the Otherwhere (`7AAC000000000900`) | Open the Cutting Room | `cut/shaped_quartz` | 12 / 4 / 0 | — | `Items:ShapedQuartz` |
-| Light the Reading Room (`7AAC000000000A00`) | Open the Cutting Room, Sweep the Shard Tray | `cut/radiant_lantern` | 8 / 2 / 0 | — | `Blocks:RadiantLantern` |
+| Light the Reading Room (`7AAC000000000A00`) | Open the Cutting Room | `cut/radiant_lantern` | 8 / 2 / 0 | — | `Blocks:RadiantLantern` |
 | Give an Old Chest a New Interior (`7AAC000000000B00`) | Log the First Cluster | `conversion`, `arcanearchives:radiant_chest` | 12 / 3 / 0 | — | `Blocks:RadiantChest` |
 | Leave a Recipe on the Table (`7AAC000000000C00`) | Give an Old Chest a New Interior | `arcanearchives:radiant_crafting_table` | 10 / 3 / 0 | — | `Blocks:RadiantCraftingTable` |
 | Catalogue a Loaded Shelf (`7AAC000000000D00`) | Dust from a Single Cut, Give an Old Chest a New Interior | `cut/manifest`, `manifest` | 15 / 4 / 0 | — | `Items:Manifest` |
 | Set the Catalogue on a Stand (`7AAC000000000E00`) | Catalogue a Loaded Shelf | `arcanearchives:lectern_manifest` | 10 / 3 / 0 | — | `Blocks:LecternManifest` |
-| Bring an Ordinary Barrel into the Index (`7AAC000000000F00`) | Catalogue a Loaded Shelf, Polish a Piece of the Otherwhere | `cut/monitoring_crystal` | 11 / 3 / 0 | — | `Blocks:MonitoringCrystal` |
+| Bring an Ordinary Barrel into the Index (`7AAC000000000F00`) | Catalogue a Loaded Shelf | `cut/monitoring_crystal` | 11 / 3 / 0 | — | `Blocks:MonitoringCrystal` |
 | Instruments with Editorial Authority (`7AAC000000001000`) | Polish a Piece of the Otherwhere, An Instrument for Inspection | `cut/scepter_manipulation` | 11 / 3 / 0 | — | `Items:ScepterManipulation` |
 | Wire a Signal into the Crystal (`7AAC000000001100`) | Dust from a Single Cut | `cut/scintillating_inlay` | 11 / 3 / 0 | — | `Items:ScintillatingInlay` |
 | Three Fixtures for the Vault (`7AAC000000001200`) | Wire a Signal into the Crystal, Instruments with Editorial Authority | `cut/matrix_brace`, `cut/material_interface`, `cut/containment_field` | 16 / 4 / 0 | — | `Items:MatrixBrace` |
-| Feed the Brazier (`7AAC000000001300`) | Catalogue a Loaded Shelf, Instruments with Editorial Authority | `cut/brazier_of_hoarding`, `routed` | 16 / 5 / 0 | — | `Blocks:BrazierHoarding` |
-| When the Shelves Disagree (`7AAC000000001400`) | Feed the Brazier, Bring an Ordinary Barrel into the Index | `arcanearchives:scepter_manipulation`, `routed` | 12 / 3 / 0 | — | `Blocks:BrazierHoarding` |
-| The Letter with a Real Signature (`7AAC000000001500`) | Catalogue a Loaded Shelf, Dust from a Single Cut | `cut/letter_invitation` | 10 / 3 / 0 | — | `Concepts:Networks` |
+| Feed the Brazier (`7AAC000000001300`) | Catalogue a Loaded Shelf | `cut/brazier_of_hoarding`, `routed` | 16 / 5 / 0 | — | `Blocks:BrazierHoarding` |
+| When the Shelves Disagree (`7AAC000000001400`) | Feed the Brazier, Bring an Ordinary Barrel into the Index, Set the Catalogue on a Stand | `arcanearchives:scepter_manipulation`, `routed` | 12 / 3 / 0 | — | `Blocks:BrazierHoarding` |
+| The Letter with a Real Signature (`7AAC000000001500`) | Catalogue a Loaded Shelf | `cut/letter_invitation` | 10 / 3 / 0 | — | `Concepts:Networks` |
 | The Terms of a Shared Archive (`7AAC000000001600`) | The Letter with a Real Signature | `hive` | 9 / 2 / 0 | — | `Concepts:Networks` |
 | Bulk Stock in One Place (`7AAC000000001700`) | Three Fixtures for the Vault | `cut/radiant_trove` | 13 / 4 / 0 | — | `Blocks:RadiantTrove` |
 | One Fluid, One Vessel (`7AAC000000001800`) | Three Fixtures for the Vault | `cut/radiant_tank` | 13 / 4 / 0 | — | `Blocks:RadiantTank` |
 | Reserve a Bin for Its Specimen (`7AAC000000001900`) | Bulk Stock in One Place | `cut/radiant_key` | 9 / 3 / 0 | — | `Blocks:RadiantTrove` |
-| Discard with Permission (`7AAC000000001A00`) | Bulk Stock in One Place, One Fluid, One Vessel | `cut/devouring_charm` | 11 / 3 / 0 | — | `Items:DevouringCharm` |
+| Discard with Permission (`7AAC000000001A00`) | Bulk Stock in One Place | `cut/devouring_charm` | 11 / 3 / 0 | — | `Items:DevouringCharm` |
 | A Remote Fluid Ledger (`7AAC000000001B00`) | One Fluid, One Vessel | `cut/radiant_amphora`, `amphora` | 16 / 5 / 0 | — | `Items:RadiantAmphora` |
-| Pack a Shelf without Emptying It (`7AAC000000001C00`) | Bulk Stock in One Place, One Fluid, One Vessel | `arcanearchives:radiant_trove`, `arcanearchives:radiant_tank` | 10 / 2 / 0 | — | `Blocks:RadiantTank` |
+| Pack a Shelf without Emptying It (`7AAC000000001C00`) | One Fluid, One Vessel | `arcanearchives:radiant_trove`, `arcanearchives:radiant_tank` | 10 / 2 / 0 | — | `Blocks:RadiantTank` |
 | A Block for the Final Tier (`7AAC000000001D00`) | Three Fixtures for the Vault | `arcanearchives:storage_shaped_quartz` | 11 / 3 / 0 | — | `Items:ShapedQuartz` |
 | Audit a Tenfold Trove (`7AAC000000001E00`) | A Block for the Final Tier, Bulk Stock in One Place | `full_trove` | 18 / 5 / 0 | — | `Blocks:RadiantTrove` |
 | Audit a Tenfold Tank (`7AAC000000001F00`) | A Block for the Final Tier, A Remote Fluid Ledger | `full_tank` | 18 / 5 / 0 | — | `Blocks:RadiantTank` |
 | Requisition More Fixtures (`7AAC000000002000`) | Audit a Tenfold Trove, Audit a Tenfold Tank | `arcanearchives:scepter_manipulation` | 13 / 4 / 0 | Rare roll | `Items:ScintillatingInlay` |
-| Seal the Otherwhere Charter (`7AAC000000002100`) | Requisition More Fixtures, When the Shelves Disagree, Set the Catalogue on a Stand | `resonance`, `manifest`, `routed`, `amphora`, `full_trove`, `full_tank` | 24 / 7 / 1 | Radiant Lantern ×8, Shaped Radiant Quartz Block ×2, Epic roll | `Concepts:Networks` |
+| Seal the Otherwhere Charter (`7AAC000000002100`) | Requisition More Fixtures, When the Shelves Disagree | `resonance`, `manifest`, `routed`, `amphora`, `full_trove`, `full_tank` | 24 / 7 / 1 | Radiant Lantern ×8, Shaped Radiant Quartz Block ×2, Epic roll | `Concepts:Networks` |
 | An Elective in Chromatic Light (`7AAC000000002200`) | Polish a Piece of the Otherwhere | `arsenal_enabled`, `arcanearchives:gemsocket` | 10 / 3 / 0 | — | `Items:GemSocket` |
 | The Asscher Practicum (`7AAC000000002300`) | An Elective in Chromatic Light | `arcanearchives:slaughtergleam`, `arcanearchives:murdergleam`, `arcanearchives:agegleam`, `arcanearchives:cleansegleam`, `arcanearchives:switchgleam`, `arcanearchives:salvegleam`, `gem/agegleam` | 18 / 4 / 0 | — | `Gems:Agegleam` |
 | An Orderly Oval (`7AAC000000002400`) | An Elective in Chromatic Light | `arcanearchives:munchstone`, `arcanearchives:orderstone`, `gem/orderstone` | 15 / 4 / 0 | — | `Gems:Orderstone` |

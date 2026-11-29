@@ -86,7 +86,7 @@
       title: "Sweep the Shard Tray"
       icon: "arcanearchives:quartz_sliver"
       x: -8.0d
-      y: -9.0d
+      y: -10.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Hit the face of a solid block with a piece of Raw Radiant Quartz and collect any Slivers of Light that land.\",\"color\":\"#f2eafe\"}"
@@ -110,7 +110,7 @@
       title: "Preserve the Specimen"
       icon: "arcanearchives:raw_quartz_cluster"
       x: -13.0d
-      y: -12.0d
+      y: -14.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Harvest a whole cluster using Silk Touch. Condense nine spare Raw Radiant Quartz into a storage block.\",\"color\":\"#f2eafe\"}"
@@ -133,8 +133,8 @@
       id: "7AAC000000000600"
       title: "An Instrument for Inspection"
       icon: "arcanearchives:scepter_revelation"
-      x: -12.0d
-      y: -5.0d
+      x: 8.0d
+      y: -8.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Craft the Scepter of Revelation with Raw Radiant Quartz, a Gold Nugget and a Stick.\",\"color\":\"#f2eafe\"}"
@@ -143,7 +143,7 @@
         "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
         "{\"text\":\"Use its readout before removing a device. For a tank it shows fluid, capacity, and any installed capacity upgrades.\",\"color\":\"#efdfc8\"}"
       ]
-      dependencies: ["7AAC000000000400"]
+      dependencies: ["7AAC000000000300"]
       tasks: [
         {id: "7AAC000000000601", type: "item", item: "arcanearchives:scepter_revelation"}
       ]
@@ -230,8 +230,8 @@
       id: "7AAC000000000A00"
       title: "Light the Reading Room"
       icon: "arcanearchives:radiant_lantern"
-      x: -7.0d
-      y: -3.0d
+      x: -6.0d
+      y: -5.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Cut four Radiant Lanterns from two Raw Radiant Quartz and a Gold Nugget.\",\"color\":\"#f2eafe\"}"
@@ -240,7 +240,7 @@
         "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
         "{\"text\":\"Lanterns can face any side and stay placed when their former support is removed.\",\"color\":\"#efdfc8\"}"
       ]
-      dependencies: ["7AAC000000000700" "7AAC000000000400"]
+      dependencies: ["7AAC000000000700"]
       tasks: [
         {id: "7AAC000000000A01", type: "auram:archive_milestone", milestone: "cut/radiant_lantern"}
       ]
@@ -253,8 +253,8 @@
       id: "7AAC000000000B00"
       title: "Give an Old Chest a New Interior"
       icon: "arcanearchives:radiant_chest"
-      x: -8.0d
-      y: 1.0d
+      x: -10.0d
+      y: -4.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Put a recognizable stack in a wooden chest, then crouch-use Raw Radiant Quartz on the chest.\",\"color\":\"#f2eafe\"}"
@@ -277,8 +277,8 @@
       id: "7AAC000000000C00"
       title: "Leave a Recipe on the Table"
       icon: "arcanearchives:radiant_crafting_table"
-      x: -12.0d
-      y: 1.0d
+      x: -15.0d
+      y: -2.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Craft a vanilla Crafting Table with Raw Radiant Quartz to make a Radiant Crafting Table.\",\"color\":\"#f2eafe\"}"
@@ -300,7 +300,7 @@
       id: "7AAC000000000D00"
       title: "Catalogue a Loaded Shelf"
       icon: "arcanearchives:manifest"
-      x: -3.0d
+      x: -8.0d
       y: 3.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
@@ -326,8 +326,8 @@
       id: "7AAC000000000E00"
       title: "Set the Catalogue on a Stand"
       icon: "arcanearchives:lectern_manifest"
-      x: -5.0d
-      y: 7.0d
+      x: -14.0d
+      y: 9.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Craft a Manifest Lectern using a Manifest, planks and sticks. Leave headroom for both blocks.\",\"color\":\"#f2eafe\"}"
@@ -349,8 +349,8 @@
       id: "7AAC000000000F00"
       title: "Bring an Ordinary Barrel into the Index"
       icon: "arcanearchives:monitoring_crystal"
-      x: -1.0d
-      y: 7.0d
+      x: -6.0d
+      y: 8.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Cut a Monitoring Crystal and attach it to an ordinary barrel or chest with a sample inside.\",\"color\":\"#f2eafe\"}"
@@ -359,7 +359,7 @@
         "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
         "{\"text\":\"Radiant Chests, Troves and Tanks already report to the Archive. Use the Crystal for other inventories.\",\"color\":\"#efdfc8\"}"
       ]
-      dependencies: ["7AAC000000000D00" "7AAC000000000900"]
+      dependencies: ["7AAC000000000D00"]
       tasks: [
         {id: "7AAC000000000F01", type: "auram:archive_milestone", milestone: "cut/monitoring_crystal"}
       ]
@@ -372,7 +372,7 @@
       id: "7AAC000000001000"
       title: "Instruments with Editorial Authority"
       icon: "arcanearchives:scepter_manipulation"
-      x: 1.0d
+      x: 7.0d
       y: 1.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
@@ -395,7 +395,7 @@
       id: "7AAC000000001100"
       title: "Wire a Signal into the Crystal"
       icon: "arcanearchives:scintillating_inlay"
-      x: 4.0d
+      x: 0.0d
       y: 3.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
@@ -418,7 +418,7 @@
       id: "7AAC000000001200"
       title: "Three Fixtures for the Vault"
       icon: "arcanearchives:matrix_brace"
-      x: 4.0d
+      x: 5.0d
       y: 7.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
@@ -445,8 +445,8 @@
       id: "7AAC000000001300"
       title: "Feed the Brazier"
       icon: "arcanearchives:brazier_of_hoarding"
-      x: -7.0d
-      y: 11.0d
+      x: -11.0d
+      y: 12.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Cut and place a Brazier of Hoarding near a Chest with a sample stack and available space.\",\"color\":\"#f2eafe\"}"
@@ -457,7 +457,7 @@
       ]
       shape: "hexagon"
       size: 1.2d
-      dependencies: ["7AAC000000000D00" "7AAC000000001000"]
+      dependencies: ["7AAC000000000D00"]
       tasks: [
         {id: "7AAC000000001301", type: "auram:archive_milestone", milestone: "cut/brazier_of_hoarding"}
         {id: "7AAC000000001302", type: "auram:archive_milestone", milestone: "routed"}
@@ -471,8 +471,8 @@
       id: "7AAC000000001400"
       title: "When the Shelves Disagree"
       icon: "arcanearchives:manifest"
-      x: -3.0d
-      y: 15.0d
+      x: -9.0d
+      y: 18.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Set one Chest to existing items only, then seed it. Add an ordinary Chest and compare where a repeated deposit lands.\",\"color\":\"#f2eafe\"}"
@@ -481,7 +481,7 @@
         "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
         "{\"text\":\"A matching strict Chest wins before a matching Trove. Nearby devices must be loaded in the same dimension.\",\"color\":\"#efdfc8\"}"
       ]
-      dependencies: ["7AAC000000001300" "7AAC000000000F00"]
+      dependencies: ["7AAC000000001300" "7AAC000000000F00" "7AAC000000000E00"]
       tasks: [
         {id: "7AAC000000001401", type: "item", item: "arcanearchives:scepter_manipulation"}
         {id: "7AAC000000001402", type: "auram:archive_milestone", milestone: "routed"}
@@ -495,8 +495,8 @@
       id: "7AAC000000001500"
       title: "The Letter with a Real Signature"
       icon: "arcanearchives:letter_invitation"
-      x: 0.0d
-      y: 11.0d
+      x: -3.0d
+      y: 8.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Use the Gem Cutter to issue a Letter of Invitation. Read its author before passing it to another player.\",\"color\":\"#f2eafe\"}"
@@ -505,7 +505,7 @@
         "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
         "{\"text\":\"The signature belongs to the person who cut the letter. This exercise works solo by issuing the letter and saving it for later.\",\"color\":\"#efdfc8\"}"
       ]
-      dependencies: ["7AAC000000000D00" "7AAC000000000800"]
+      dependencies: ["7AAC000000000D00"]
       tasks: [
         {id: "7AAC000000001501", type: "auram:archive_milestone", milestone: "cut/letter_invitation"}
       ]
@@ -518,8 +518,8 @@
       id: "7AAC000000001600"
       title: "The Terms of a Shared Archive"
       icon: "arcanearchives:writ_expulsion"
-      x: 1.0d
-      y: 15.0d
+      x: -3.0d
+      y: 12.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Compare the Invitation, Resignation and Writ recipes in the Tome. Use a signed Invitation to establish a real shared hive when a colleague is available.\",\"color\":\"#f2eafe\"}"
@@ -541,7 +541,7 @@
       id: "7AAC000000001700"
       title: "Bulk Stock in One Place"
       icon: "arcanearchives:radiant_trove"
-      x: 4.0d
+      x: 2.0d
       y: 11.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
@@ -564,8 +564,8 @@
       id: "7AAC000000001800"
       title: "One Fluid, One Vessel"
       icon: "arcanearchives:radiant_tank"
-      x: 9.0d
-      y: 10.0d
+      x: 10.0d
+      y: 11.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Cut Radiant Tanks with two Shaped Radiant Quartz, a Containment Field and a Gold Ingot.\",\"color\":\"#f2eafe\"}"
@@ -587,7 +587,7 @@
       id: "7AAC000000001900"
       title: "Reserve a Bin for Its Specimen"
       icon: "arcanearchives:radiant_key"
-      x: -9.0d
+      x: -2.0d
       y: 16.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
@@ -610,8 +610,8 @@
       id: "7AAC000000001A00"
       title: "Discard with Permission"
       icon: "arcanearchives:devouring_charm"
-      x: -8.0d
-      y: 20.0d
+      x: -5.0d
+      y: 18.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Cut Devouring Charms from Gold, Obsidian and Flint and Steel. Test with disposable material.\",\"color\":\"#f2eafe\"}"
@@ -620,7 +620,7 @@
         "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
         "{\"text\":\"The Archive will cheerfully void the wrong thing if you give it permission. Test with cobblestone before anything valuable.\",\"color\":\"#efdfc8\"}"
       ]
-      dependencies: ["7AAC000000001700" "7AAC000000001800"]
+      dependencies: ["7AAC000000001700"]
       tasks: [
         {id: "7AAC000000001A01", type: "auram:archive_milestone", milestone: "cut/devouring_charm"}
       ]
@@ -633,8 +633,8 @@
       id: "7AAC000000001B00"
       title: "A Remote Fluid Ledger"
       icon: "arcanearchives:radiant_amphora"
-      x: 13.0d
-      y: 14.0d
+      x: 14.0d
+      y: 15.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Cut an Amphora using four Radiant Dust, four Clay Balls and four Gold Nuggets. Crouch-use it on your loaded Radiant Tank to bind it.\",\"color\":\"#f2eafe\"}"
@@ -659,8 +659,8 @@
       id: "7AAC000000001C00"
       title: "Pack a Shelf without Emptying It"
       icon: "arcanearchives:radiant_trove"
-      x: 9.0d
-      y: 15.0d
+      x: 10.0d
+      y: 16.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Put expendable items and fluid in your devices and move each device to a new block. Check its inventory after replacing it.\",\"color\":\"#f2eafe\"}"
@@ -669,7 +669,7 @@
         "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
         "{\"text\":\"An Amphora links to a specific placed Tank. Rebind it after you move the Tank.\",\"color\":\"#efdfc8\"}"
       ]
-      dependencies: ["7AAC000000001700" "7AAC000000001800"]
+      dependencies: ["7AAC000000001800"]
       tasks: [
         {id: "7AAC000000001C01", type: "item", item: "arcanearchives:radiant_trove"}
         {id: "7AAC000000001C02", type: "item", item: "arcanearchives:radiant_tank"}
@@ -683,8 +683,8 @@
       id: "7AAC000000001D00"
       title: "A Block for the Final Tier"
       icon: "arcanearchives:storage_shaped_quartz"
-      x: 4.0d
-      y: 16.0d
+      x: 6.0d
+      y: 14.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
         "{\"text\":\"• Pack nine Shaped Radiant Quartz into a Shaped Radiant Quartz Block.\",\"color\":\"#f2eafe\"}"
@@ -731,7 +731,7 @@
       id: "7AAC000000001F00"
       title: "Audit a Tenfold Tank"
       icon: "arcanearchives:containment_field"
-      x: 9.0d
+      x: 11.0d
       y: 20.0d
       description: [
         "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
@@ -792,7 +792,7 @@
       ]
       shape: "octagon"
       size: 1.65d
-      dependencies: ["7AAC000000002000" "7AAC000000001400" "7AAC000000000E00"]
+      dependencies: ["7AAC000000002000" "7AAC000000001400"]
       tasks: [
         {id: "7AAC000000002101", type: "auram:archive_milestone", milestone: "resonance"}
         {id: "7AAC000000002102", type: "auram:archive_milestone", milestone: "manifest"}
