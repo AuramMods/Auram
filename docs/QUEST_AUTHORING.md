@@ -19,7 +19,7 @@ gameplay. Start each chapter's research in [the progression template](progressio
 | [Blood Magic](progression/bloodmagic.md) | Blood Magic | Demonic (`auram:demonic`) |
 | [Embers Rekindled](progression/embers.md) | Embers Rekindled | Pyrosmith (`auram:pyrosmith`) |
 | [Malum](progression/malum.md) | Malum | Malyk (`auram:malyk`) |
-| Ars Magica Legacy | Ars Magica | Decide with the chapter |
+| [Ars Magica: Legacy](progression/arsmagicalegacy.md) | Ars Magica | Archmage (`auram:archmage`) |
 
 Reserve these IDs for the content mods. Extend AuramCore's existing `auram`
 Adapt addon when registering the lines. Ship ranked adaptations with each
