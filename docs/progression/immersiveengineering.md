@@ -154,3 +154,22 @@ The 24 Engineer Tips live in `minecraft/kubejs/assets/auram/tips/immersiveengine
 | Useful Bits for a Workshop (`7AFC000000004700`) | Outfit the Engineer | `immersiveengineering:electromagnet`, `immersiveengineering:strip_curtain`, `immersiveengineering:cushion` | 16 / 3 / 0 | — | electromagnet · metalconstruction |
 
 The Journal awards 1383 Engineer XP, 276 Knowledge, and 2 Power across the chapter.
+
+## Release verification
+
+AuramCore 1.0.178 passed all 139 build tests. The Forge 47.4.10 dedicated fixture used the installed Immersive Engineering, Adapt and FTB jars, with Mystical Agriculture, Mystical Agradditions and Auram's Paxi cloche datapack. The player acquired the first wire, formations, crops, survey, charge, fuel, metal and advanced process records through native actions. The fixture paid the actual Engineer villager offer for a marked map. It also supplied materials, power and a test deposit to exercise the industrial machines. Zero work records were seeded. All 71 Journal quests reached completion through their dependency graph, with 24 one-stack random claims and duplicate-claim protection on both Power rewards. Joining the party did not give the teammate the other engineer's XP. A separate restart verified the persisted workshop owner, rank III, task records and capstone claims. The artifact also reached world-ready when Immersive Engineering was absent.
+
+| Native measurement | Stock | Rank I | Rank II | Rank III | Disabled |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Successful LV span, blocks | 16 | 17 | 19 | 20 | 16 |
+| Coke batch working ticks | 1,800 | 1,620 | 1,440 | 1,260 | 1,800 |
+| Wheat Cloche output, ticks | 641 | 558 | 494 | 443 | 641 |
+| Core Sample Drill FE per work tick | 40 | 34 | 30 | 24 | 40 |
+| Charging Station FE delivered per tick in fixture | 256 | 294 | 332 | 384 | 256 |
+| Biodiesel consumed per paid draw, mB | 40 | 36 | 32 | 28 | 40 |
+
+The muted background client used the real Akashic Tome morph function and opened the mod's Manual. It checked an initially hidden chapter, the immediate entry branches, the expanded chapter at fit-to-view and workshop zoom, the task icon and “below” tooltip, the localized Engineer reward text and Manual icon, and all 24 new Tips alongside 81 existing Tips. Forge emitted its existing NightConfig shutdown exception after the client fixture had saved the world and screenshots. This was also present before the Engineer change.
+
+- Journal review artifacts are in `/private/tmp/auram-engineer-qa/client178-layout/screenshots`.
+- Dedicated verification logs are in `/private/tmp/auram-engineer-qa/dedicated-native-release178.log` and `/private/tmp/auram-engineer-qa/dedicated-reload-release178.log`.
+- The production artifact has SHA-256 `37a440c13f68f947109b5994b92978db2be34a0fd1b4f142a70ec965e8ca5b70`. [AuramCore 1.0.178 release](https://github.com/AuramMods/AuramCore/releases/tag/1.0.178).
