@@ -61,7 +61,7 @@
       title: "Two Ores for the Workshop"
       icon: "arsmagicalegacy:topaz"
       x: 4.0d
-      y: 2.0d
+      y: 3.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Mine Vinteum and process it into Vinteum Dust. Find Topaz at deep or high elevations.\",\"color\":\"#e7f3f2\"}"
@@ -86,7 +86,7 @@
       title: "Press a Field Guide"
       icon: "arsmagicalegacy:cerublossom"
       x: 4.0d
-      y: 7.0d
+      y: 10.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Collect Aum in forests, Cerublossom in lush country, and Desert Nova in dry biomes.\",\"color\":\"#e7f3f2\"}"
@@ -113,7 +113,7 @@
       title: "The Witchwood Grain"
       icon: "arsmagicalegacy:witchwood_log"
       x: 8.0d
-      y: 8.0d
+      y: 12.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Find a Witchwood tree and make planks from a log. Replant a spare sapling near the workshop.\",\"color\":\"#e7f3f2\"}"
@@ -138,7 +138,7 @@
       title: "The Four Studies"
       icon: "arsmagicalegacy:occulus"
       x: 9.0d
-      y: -3.0d
+      y: -2.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Craft an Occulus from Stone Bricks, glass, coal and Topaz. Place and open it after awakening your native magic.\",\"color\":\"#e7f3f2\"}"
@@ -163,7 +163,7 @@
       title: "From Cobble to Color"
       icon: "arsmagicalegacy:blank_rune"
       x: 9.0d
-      y: 3.0d
+      y: 4.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Shape cobblestone into Blank Runes and craft Spell Parchment from paper and sticks.\",\"color\":\"#e7f3f2\"}"
@@ -188,7 +188,7 @@
       title: "A Bag, a Chalk Line"
       icon: "arsmagicalegacy:wizards_chalk"
       x: 13.0d
-      y: 6.0d
+      y: 8.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Craft a Rune Bag and keep several colored runes in it between spell designs.\",\"color\":\"#e7f3f2\"}"
@@ -212,8 +212,8 @@
       id: "7AAA000000000900"
       title: "A Table for Two Blocks"
       icon: "arsmagicalegacy:inscription_table"
-      x: 13.0d
-      y: -3.0d
+      x: 14.0d
+      y: -2.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Craft the Inscription Table and place it where both halves fit.\",\"color\":\"#e7f3f2\"}"
@@ -235,9 +235,9 @@
     {
       id: "7AAA000000000A00"
       title: "Pick a First Pattern"
-      icon: "arsmagicalegacy:spell_recipe"
-      x: 17.0d
-      y: -3.0d
+      icon: "minecraft:writable_book"
+      x: 19.0d
+      y: -2.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• For a two-point attack, learn Projectile and its child Physical Damage in Offense. Drag the shape to the first brown slot and the effect into the grammar below.\",\"color\":\"#e7f3f2\"}"
@@ -250,7 +250,7 @@
       shape: "hexagon"
       size: 1.30d
       tasks: [
-        {id: "7AAA000000000A01", type: "auram:ars_magica_milestone", milestone: "inscription", icon: "arsmagicalegacy:spell_recipe"}
+        {id: "7AAA000000000A01", type: "auram:ars_magica_milestone", milestone: "inscription", icon: "minecraft:writable_book"}
       ]
       rewards: [
         {id: "7AAA000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:archmage", amount: 12}
@@ -263,12 +263,12 @@
       id: "7AAA000000000B00"
       title: "A Room for the Altar"
       icon: "arsmagicalegacy:altar_core"
-      x: 13.0d
-      y: 1.0d
+      x: 18.0d
+      y: 4.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Craft Altar Core and Magic Wall with Vinteum Dust. Place the 5×5 structure using the Crafting Altar overlay in the Compendium.\",\"color\":\"#e7f3f2\"}"
-        "{\"text\":\"• Match blocks with the correct stairs, corner caps, side lever, and lectern. Leave the interior free and verify the core forms.\",\"color\":\"#e7f3f2\"}"
+        "{\"text\":\"• Use matching stairs and caps, including the cap block in the center of the floor. Position the side lever and lectern as pictured. Leave the interior free and verify the core forms.\",\"color\":\"#e7f3f2\"}"
         ""
         "{\"text\":\"At the workbench\",\"color\":\"#9fcfd4\",\"bold\":true}"
         "{\"text\":\"Cobblestone and its stairs contribute 2, lapis caps add 8, and both nine-step starter recipes fit at power 10.\",\"color\":\"#c9dddc\"}"
@@ -289,8 +289,8 @@
     {
       id: "7AAA000000000C00"
       title: "The First Spell Comes Out"
-      icon: "arsmagicalegacy:spell"
-      x: 20.0d
+      icon: "arsmagicalegacy:spell_parchment"
+      x: 24.0d
       y: 0.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
@@ -304,7 +304,7 @@
       shape: "hexagon"
       size: 1.30d
       tasks: [
-        {id: "7AAA000000000C01", type: "auram:ars_magica_milestone", milestone: "altar", icon: "arsmagicalegacy:spell"}
+        {id: "7AAA000000000C01", type: "auram:ars_magica_milestone", milestone: "altar", icon: "arsmagicalegacy:spell_parchment"}
       ]
       rewards: [
         {id: "7AAA000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:archmage", amount: 16}
@@ -316,8 +316,8 @@
       id: "7AAA000000000D00"
       title: "Cost of a First Cast"
       icon: "arsmagicalegacy:mana_cake"
-      x: 24.0d
-      y: -1.0d
+      x: 30.0d
+      y: 0.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Cast your finished spell with enough mana and spare Burnout capacity. Aim at a hostile for Physical Damage or at a suitable block for Dig.\",\"color\":\"#e7f3f2\"}"
@@ -342,8 +342,8 @@
       id: "7AAA000000000E00"
       title: "Lunch for the Mana Bar"
       icon: "arsmagicalegacy:mana_martini"
-      x: 22.0d
-      y: 6.0d
+      x: 17.0d
+      y: 12.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Craft Mana Cake from wheat, sugar, Aum, and Cerublossom.\",\"color\":\"#e7f3f2\"}"
@@ -353,6 +353,7 @@
         "{\"text\":\"These supplies help you assess hunger and mana independently of learning an Adapt rank.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000000400", "7AAA000000000C00"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000000E01", type: "item", item: "arsmagicalegacy:mana_cake"}
         {id: "7AAA000000000E02", type: "item", item: "arsmagicalegacy:mana_martini"}
@@ -367,8 +368,8 @@
       id: "7AAA000000000F00"
       title: "A Book That Casts"
       icon: "arsmagicalegacy:spell_book"
-      x: 27.0d
-      y: -4.0d
+      x: 28.0d
+      y: -6.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Make a Spell Book. Sneak-use it to open storage and put working spells into the active slots on the left.\",\"color\":\"#e7f3f2\"}"
@@ -391,8 +392,8 @@
       id: "7AAA000000001000"
       title: "A Spell Has to Land"
       icon: "arsmagicalegacy:yellow_rune"
-      x: 28.0d
-      y: -8.0d
+      x: 33.0d
+      y: -10.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Send a Legacy Projectile at a target that your spell’s effect can actually affect.\",\"color\":\"#e7f3f2\"}"
@@ -415,8 +416,8 @@
       id: "7AAA000000001100"
       title: "A Better Mining Tool"
       icon: "arsmagicalegacy:brown_rune"
-      x: 28.0d
-      y: -4.8d
+      x: 33.0d
+      y: -4.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Learn Touch before Dig in Utility. Craft the spell with Touch or Projectile and break a suitable block.\",\"color\":\"#e7f3f2\"}"
@@ -439,8 +440,8 @@
       id: "7AAA000000001200"
       title: "The Wounded Volunteer"
       icon: "arsmagicalegacy:pink_rune"
-      x: 28.0d
-      y: 1.8d
+      x: 34.0d
+      y: 2.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Learn Self, follow the Defense path through Regeneration to Heal, and make a healing spell.\",\"color\":\"#e7f3f2\"}"
@@ -463,8 +464,8 @@
       id: "7AAA000000001300"
       title: "A Talent of Your Own"
       icon: "arsmagicalegacy:mana_cake"
-      x: 33.0d
-      y: 2.0d
+      x: 36.0d
+      y: -0.5d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Spend a blue point in Talents on Mana Regeneration Boost I. Watch your bar while recovering after a cast.\",\"color\":\"#e7f3f2\"}"
@@ -486,8 +487,8 @@
       id: "7AAA000000001400"
       title: "Green Ink"
       icon: "arsmagicalegacy:magitech_goggles"
-      x: 33.0d
-      y: -2.0d
+      x: 37.0d
+      y: 4.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Keep casting successful spells until the Legacy magic level reaches 10. Try more than one affinity to see how native XP changes.\",\"color\":\"#e7f3f2\"}"
@@ -512,8 +513,8 @@
       id: "7AAA000000001500"
       title: "Make Room for Red"
       icon: "arsmagicalegacy:red_rune"
-      x: 38.0d
-      y: -1.0d
+      x: 42.0d
+      y: 4.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Reach native magic level 20 to earn red skill points. Look for the relevant parent chain before planning a red-tier spell.\",\"color\":\"#e7f3f2\"}"
@@ -536,8 +537,8 @@
       id: "7AAA000000001600"
       title: "Read Your Affinity"
       icon: "arsmagicalegacy:affinity_essence"
-      x: 33.0d
-      y: 6.0d
+      x: 35.0d
+      y: 14.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Cast spells with matching elemental components and check the Affinity tab in the Occulus.\",\"color\":\"#e7f3f2\"}"
@@ -559,8 +560,8 @@
       id: "7AAA000000001700"
       title: "Stone from Above and Below"
       icon: "arsmagicalegacy:moonstone"
-      x: 12.0d
-      y: 12.0d
+      x: 18.0d
+      y: 18.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Look for Moonstone in rare Overworld meteorites. In the Nether, search the obsidian patches near lava for Sunstone.\",\"color\":\"#e7f3f2\"}"
@@ -570,6 +571,7 @@
         "{\"text\":\"Moonstone and Sunstone also work as high-power altar caps. A ritual sample and a full set of caps are separate investments.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000000300"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000001701", type: "item", item: "arsmagicalegacy:moonstone"}
         {id: "7AAA000000001702", type: "item", item: "arsmagicalegacy:sunstone"}
@@ -584,8 +586,8 @@
       id: "7AAA000000001800"
       title: "An Ash That Copies"
       icon: "arsmagicalegacy:arcane_ash"
-      x: 17.0d
-      y: 8.0d
+      x: 19.0d
+      y: 9.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Combine two glowstone dust, two redstone, two netherrack, and two stone into Arcane Compound. Smelt it to get Arcane Ash.\",\"color\":\"#e7f3f2\"}"
@@ -608,8 +610,8 @@
       id: "7AAA000000001900"
       title: "Useful Impurities Removed"
       icon: "arsmagicalegacy:purified_vinteum_dust"
-      x: 17.0d
-      y: 12.0d
+      x: 23.0d
+      y: 11.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Combine Vinteum Dust with Arcane Ash, Cerublossom, and Desert Nova to produce Purified Vinteum Dust.\",\"color\":\"#e7f3f2\"}"
@@ -619,6 +621,7 @@
         "{\"text\":\"Cerublossom and Desert Nova are progression ingredients here, so collect them before refining a batch.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000000300", "7AAA000000001800"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000001901", type: "item", item: "arsmagicalegacy:purified_vinteum_dust"}
       ]
@@ -632,8 +635,8 @@
       id: "7AAA000000001A00"
       title: "The Mage’s Working Clothes"
       icon: "arsmagicalegacy:mage_chestplate"
-      x: 25.0d
-      y: 11.0d
+      x: 24.0d
+      y: 15.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Make the four Mage armor pieces with cloth, leather, and White Runes as shown in the Compendium.\",\"color\":\"#e7f3f2\"}"
@@ -643,6 +646,7 @@
         "{\"text\":\"Battlemage gear is a different recipe family. Its four pieces each require a different Guardian essence.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000000700"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000001A01", type: "item", item: "arsmagicalegacy:mage_helmet"}
         {id: "7AAA000000001A02", type: "item", item: "arsmagicalegacy:mage_chestplate"}
@@ -659,8 +663,8 @@
       id: "7AAA000000001B00"
       title: "Fuel for the Neutral Line"
       icon: "arsmagicalegacy:obelisk"
-      x: 20.0d
-      y: 3.0d
+      x: 23.0d
+      y: 5.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Craft an Obelisk and feed it Vinteum Dust or a bucket of Liquid Essence. A full bucket supplies 1,000 neutral Etherium.\",\"color\":\"#e7f3f2\"}"
@@ -684,8 +688,8 @@
       id: "7AAA000000001C00"
       title: "Two Lenses and a Fuel Gauge"
       icon: "arsmagicalegacy:magitech_goggles"
-      x: 24.0d
-      y: 6.0d
+      x: 26.0d
+      y: 10.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Craft Magitech Goggles with Chimerite, Topaz, leather, and a gold nugget. Equip them in the helmet or Curios head slot for Magic Vision.\",\"color\":\"#e7f3f2\"}"
@@ -708,8 +712,8 @@
       id: "7AAA000000001D00"
       title: "Follow the Crystal Wrench"
       icon: "arsmagicalegacy:crystal_wrench"
-      x: 25.0d
-      y: 3.0d
+      x: 28.0d
+      y: 6.5d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Sneak-use the Crystal Wrench on a working generator to record its position. Use it normally on the Altar Core within 32 blocks.\",\"color\":\"#e7f3f2\"}"
@@ -733,8 +737,8 @@
       id: "7AAA000000001E00"
       title: "Watch the Lever"
       icon: "arsmagicalegacy:wizards_chalk"
-      x: 30.0d
-      y: 4.0d
+      x: 34.0d
+      y: 7.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Open the written recipe and find an Etherium ingredient. Zone needs 2,500 of any one listed type. Some shapes, such as Beam, require light Etherium.\",\"color\":\"#e7f3f2\"}"
@@ -759,8 +763,8 @@
       id: "7AAA000000001F00"
       title: "A Lamp with No Torch"
       icon: "arsmagicalegacy:vinteum_torch"
-      x: 33.0d
-      y: -8.0d
+      x: 38.0d
+      y: -5.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Follow Touch and Dig to unlock Light in Utility. At the altar, use a Yellow Rune and a Vinteum Torch for the Light part.\",\"color\":\"#e7f3f2\"}"
@@ -783,8 +787,8 @@
       id: "7AAA000000002000"
       title: "A Precise Flame"
       icon: "arsmagicalegacy:red_rune"
-      x: 33.0d
-      y: -5.0d
+      x: 39.0d
+      y: -9.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Find Fire Damage in Offense and follow its parent chain. Build a single-target version you can aim at a ritual marker.\",\"color\":\"#e7f3f2\"}"
@@ -807,8 +811,8 @@
       id: "7AAA000000002100"
       title: "Invite the Sun"
       icon: "arsmagicalegacy:celestial_prism"
-      x: 38.0d
-      y: 4.0d
+      x: 40.0d
+      y: 9.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Build the Compendium’s purification array around the neutral Obelisk and drop Moonstone near the structure.\",\"color\":\"#e7f3f2\"}"
@@ -818,6 +822,7 @@
         "{\"text\":\"The Celestial Prism draws power from the sun. Use the Prism’s own support diagrams to improve light Etherium production.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000001D00", "7AAA000000001700", "7AAA000000001F00"]
+      hide_dependency_lines: 1b
       shape: "hexagon"
       size: 1.30d
       tasks: [
@@ -833,8 +838,8 @@
       id: "7AAA000000002200"
       title: "The Obelisk’s Shadow"
       icon: "arsmagicalegacy:black_aurem"
-      x: 38.0d
-      y: 9.0d
+      x: 40.0d
+      y: 14.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Build the corruption array from the Compendium around a second Obelisk. Throw a Sunstone into the ritual area and cast Fire Damage at the marked block.\",\"color\":\"#e7f3f2\"}"
@@ -844,6 +849,7 @@
         "{\"text\":\"The original Obelisk is needed to perform the ritual. Keep a separate neutral provider for recipes and retain Black Aurem for the End arena.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000001D00", "7AAA000000001700", "7AAA000000002000"]
+      hide_dependency_lines: 1b
       shape: "hexagon"
       size: 1.30d
       tasks: [
@@ -859,7 +865,7 @@
       id: "7AAA000000002300"
       title: "Keep a Working Reserve"
       icon: "arsmagicalegacy:purified_vinteum_dust"
-      x: 35.0d
+      x: 33.0d
       y: 11.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
@@ -870,6 +876,7 @@
         "{\"text\":\"Check the recipe’s color before taking a reserve of neutral Etherium for an advanced spell.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000001E00", "7AAA000000001800", "7AAA000000001900"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000002301", type: "auram:ars_magica_milestone", milestone: "etherium_spell", icon: "arsmagicalegacy:purified_vinteum_dust"}
       ]
@@ -883,7 +890,7 @@
       id: "7AAA000000002400"
       title: "The Fourth Line Can Wait"
       icon: "arsmagicalegacy:inscription_table_upgrade_tier_1"
-      x: 30.0d
+      x: 15.0d
       y: -12.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
@@ -906,7 +913,7 @@
       id: "7AAA000000002500"
       title: "Room for Every Angle"
       icon: "arsmagicalegacy:inscription_table_upgrade_tier_3"
-      x: 35.0d
+      x: 20.0d
       y: -12.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
@@ -929,9 +936,9 @@
     {
       id: "7AAA000000002600"
       title: "One Formula, Two Deliveries"
-      icon: "arsmagicalegacy:spell_recipe"
-      x: 38.0d
-      y: -8.0d
+      icon: "arsmagicalegacy:inscription_table_upgrade_tier_1"
+      x: 28.0d
+      y: -11.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Make a formula with Self in one shape group and Projectile in another. Put Heal in the shared grammar below.\",\"color\":\"#e7f3f2\"}"
@@ -941,8 +948,9 @@
         "{\"text\":\"Each assigned shape adds recipe materials. The group you choose changes delivery without making a second copy of the effect.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000000F00", "7AAA000000001200"]
+      hide_dependency_lines: 1b
       tasks: [
-        {id: "7AAA000000002601", type: "auram:ars_magica_milestone", milestone: "multi_shape", icon: "arsmagicalegacy:spell_recipe"}
+        {id: "7AAA000000002601", type: "auram:ars_magica_milestone", milestone: "multi_shape", icon: "arsmagicalegacy:inscription_table_upgrade_tier_1"}
       ]
       rewards: [
         {id: "7AAA000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:archmage", amount: 14}
@@ -954,17 +962,18 @@
       id: "7AAA000000002700"
       title: "Twelve Measures of Power"
       icon: "arsmagicalegacy:topaz_block"
-      x: 42.0d
-      y: 3.0d
+      x: 46.0d
+      y: 10.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
-        "{\"text\":\"• Improve the altar to at least power 12. Matching cobblestone stairs and blocks with four Topaz Block caps is one way.\",\"color\":\"#e7f3f2\"}"
+        "{\"text\":\"• Improve the altar to at least power 12. With matching cobblestone and stairs, use Topaz Blocks for the four caps and the center of the floor.\",\"color\":\"#e7f3f2\"}"
         "{\"text\":\"• Complete and collect any spell at that altar to demonstrate that the stronger structure works.\",\"color\":\"#e7f3f2\"}"
         ""
         "{\"text\":\"At the workbench\",\"color\":\"#9fcfd4\",\"bold\":true}"
         "{\"text\":\"The altar uses structure power plus cap power. Build the more expensive structure only when your spell designs need it.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000000B00", "7AAA000000001E00"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000002701", type: "auram:ars_magica_milestone", milestone: "advanced_altar", icon: "arsmagicalegacy:topaz_block"}
       ]
@@ -978,8 +987,8 @@
       id: "7AAA000000002800"
       title: "The River’s Double"
       icon: "arsmagicalegacy:blue_rune"
-      x: 36.0d
-      y: -17.0d
+      x: 52.0d
+      y: -34.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Use the Water Guardian ring diagram in a valid water biome. Drop a boat and a water bucket together at its center.\",\"color\":\"#e7f3f2\"}"
@@ -1004,8 +1013,8 @@
       id: "7AAA000000002900"
       title: "An Answer in Stone"
       icon: "arsmagicalegacy:brown_rune"
-      x: 40.0d
-      y: -21.0d
+      x: 52.0d
+      y: -26.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Build the Earth Guardian array from the Compendium and offer Emerald, Chimerite, and Topaz at its center.\",\"color\":\"#e7f3f2\"}"
@@ -1030,7 +1039,7 @@
       id: "7AAA000000002A00"
       title: "Wind over the Ridge"
       icon: "arsmagicalegacy:light_blue_rune"
-      x: 45.0d
+      x: 52.0d
       y: -22.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
@@ -1056,8 +1065,8 @@
       id: "7AAA000000002B00"
       title: "Face the Dawn"
       icon: "arsmagicalegacy:purple_rune"
-      x: 50.0d
-      y: -21.0d
+      x: 52.0d
+      y: -18.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Build the Arcane Guardian diagram and orient the lectern east. Drop a spare Arcane Compendium at the center.\",\"color\":\"#e7f3f2\"}"
@@ -1066,7 +1075,7 @@
         "{\"text\":\"At the workbench\",\"color\":\"#9fcfd4\",\"bold\":true}"
         "{\"text\":\"The guide suggests native magic level 40. This fight gives Arcane Essence, so keep the drop for future arcane work.\",\"color\":\"#c9dddc\"}"
       ]
-      dependencies: ["7AAA000000000F00"]
+      dependencies: ["7AAA000000001000"]
       shape: "hexagon"
       size: 1.30d
       tasks: [
@@ -1082,8 +1091,8 @@
       id: "7AAA000000002C00"
       title: "The Circle of Dependents"
       icon: "arsmagicalegacy:pink_rune"
-      x: 54.0d
-      y: -18.0d
+      x: 52.0d
+      y: -14.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Use the Arcane Compendium’s Life Guardian diagram and follow its full-moon offering. Bring a spell that can deal with several minions.\",\"color\":\"#e7f3f2\"}"
@@ -1092,7 +1101,7 @@
         "{\"text\":\"At the workbench\",\"color\":\"#9fcfd4\",\"bold\":true}"
         "{\"text\":\"The guide suggests native magic level 50. The Journal credits the player whose minion kill finishes the Guardian.\",\"color\":\"#c9dddc\"}"
       ]
-      dependencies: ["7AAA000000001200"]
+      dependencies: ["7AAA000000001000"]
       shape: "hexagon"
       size: 1.30d
       tasks: [
@@ -1108,8 +1117,8 @@
       id: "7AAA000000002D00"
       title: "Frost Answers the Golem"
       icon: "arsmagicalegacy:light_blue_rune"
-      x: 58.0d
-      y: -14.0d
+      x: 52.0d
+      y: -10.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Build the Ice Guardian ritual ring in a cold biome. Create a Snow Golem at its center.\",\"color\":\"#e7f3f2\"}"
@@ -1118,7 +1127,7 @@
         "{\"text\":\"At the workbench\",\"color\":\"#9fcfd4\",\"bold\":true}"
         "{\"text\":\"The guide suggests native magic level 60. It is immune to Frost Damage, so save that spell for a different guardian.\",\"color\":\"#c9dddc\"}"
       ]
-      dependencies: ["7AAA000000002000"]
+      dependencies: ["7AAA000000001000"]
       shape: "hexagon"
       size: 1.30d
       tasks: [
@@ -1134,8 +1143,8 @@
       id: "7AAA000000002E00"
       title: "The Wood’s Reply"
       icon: "arsmagicalegacy:green_rune"
-      x: 59.0d
-      y: -9.0d
+      x: 52.0d
+      y: -6.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Read the dryad and Nature Guardian entries. The stock server setting calls the Guardian after twenty dryads are slain in succession, with a reset window between kills.\",\"color\":\"#e7f3f2\"}"
@@ -1144,7 +1153,7 @@
         "{\"text\":\"At the workbench\",\"color\":\"#9fcfd4\",\"bold\":true}"
         "{\"text\":\"The guide suggests native magic level 70. The native encounter is separate from the chalk and inlay rituals.\",\"color\":\"#c9dddc\"}"
       ]
-      dependencies: ["7AAA000000000D00"]
+      dependencies: ["7AAA000000001000"]
       shape: "hexagon"
       size: 1.30d
       tasks: [
@@ -1160,8 +1169,8 @@
       id: "7AAA000000002F00"
       title: "The Rod Must Ring"
       icon: "arsmagicalegacy:yellow_rune"
-      x: 58.0d
-      y: -4.0d
+      x: 52.0d
+      y: -2.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Build the ring, inlay, and lightning rod exactly as pictured in the Compendium. A real lightning strike at the rod triggers the ritual when a player is close.\",\"color\":\"#e7f3f2\"}"
@@ -1170,7 +1179,7 @@
         "{\"text\":\"At the workbench\",\"color\":\"#9fcfd4\",\"bold\":true}"
         "{\"text\":\"The guide suggests native magic level 80. Stand close enough to the rod for the ritual to detect you while you wait for a storm.\",\"color\":\"#c9dddc\"}"
       ]
-      dependencies: ["7AAA000000000D00"]
+      dependencies: ["7AAA000000001000"]
       shape: "hexagon"
       size: 1.30d
       tasks: [
@@ -1186,8 +1195,8 @@
       id: "7AAA000000003000"
       title: "Give the Furnace Water"
       icon: "arsmagicalegacy:red_rune"
-      x: 47.0d
-      y: -15.0d
+      x: 52.0d
+      y: -30.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Bring one Water Essence to the ritual ring in the Nether. Drop it inside the diagrammed obsidian structure.\",\"color\":\"#e7f3f2\"}"
@@ -1212,8 +1221,8 @@
       id: "7AAA000000003100"
       title: "An Eye at the Last Altar"
       icon: "arsmagicalegacy:black_aurem"
-      x: 53.0d
-      y: 8.0d
+      x: 52.0d
+      y: 2.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Take a Black Aurem to the End and build the ritual array from the Compendium. Drop an Eye of Ender into the center.\",\"color\":\"#e7f3f2\"}"
@@ -1223,6 +1232,7 @@
         "{\"text\":\"The guide suggests native magic level 100. The installed ritual checks for the End dimension type and the complete structure.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000002200"]
+      hide_dependency_lines: 1b
       shape: "hexagon"
       size: 1.30d
       tasks: [
@@ -1238,8 +1248,8 @@
       id: "7AAA000000003200"
       title: "Keep One in the Jar"
       icon: "arsmagicalegacy:affinity_essence"
-      x: 41.0d
-      y: -14.0d
+      x: 44.0d
+      y: -26.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Start with an essence from a real Guardian. Check its affinity name and the matching recipe before using it.\",\"color\":\"#e7f3f2\"}"
@@ -1249,6 +1259,7 @@
         "{\"text\":\"One affinity’s essence cannot replace another. Save one for another duplication before spending the spare on a ritual.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000001800", "7AAA000000002800"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000003201", type: "auram:ars_magica_milestone", milestone: "duplicate_essence", icon: "arsmagicalegacy:affinity_essence"}
       ]
@@ -1262,8 +1273,8 @@
       id: "7AAA000000003300"
       title: "Four Essences to Wear"
       icon: "arsmagicalegacy:battlemage_chestplate"
-      x: 54.0d
-      y: -11.0d
+      x: 61.0d
+      y: 1.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Duplicate Air, Earth, Fire and Water Essences. Use the Compendium’s Battlemage patterns with obsidian, gold, and Red Runes.\",\"color\":\"#e7f3f2\"}"
@@ -1273,6 +1284,7 @@
         "{\"text\":\"The set needs the four distinct essences, even if you already have a full suit of Mage armor.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000001A00", "7AAA000000002900", "7AAA000000002A00", "7AAA000000003000", "7AAA000000002800"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000003301", type: "item", item: "arsmagicalegacy:battlemage_helmet"}
         {id: "7AAA000000003302", type: "item", item: "arsmagicalegacy:battlemage_chestplate"}
@@ -1290,8 +1302,8 @@
       id: "7AAA000000003400"
       title: "Forty Levels in the Field"
       icon: "arsmagicalegacy:mana_martini"
-      x: 42.0d
-      y: -7.0d
+      x: 48.0d
+      y: 4.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Reach native magic level 40 by using working spells. Carry more than one mana-cost profile for different situations.\",\"color\":\"#e7f3f2\"}"
@@ -1314,8 +1326,8 @@
       id: "7AAA000000003500"
       title: "A Spell for Deep Water"
       icon: "arsmagicalegacy:blue_rune"
-      x: 34.0d
-      y: 14.0d
+      x: 38.0d
+      y: 20.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Learn Water Breathing beyond Create Water in Utility. Use a Blue Rune, Wakebloom, and a Pufferfish in the Water Breathing recipe.\",\"color\":\"#e7f3f2\"}"
@@ -1325,6 +1337,7 @@
         "{\"text\":\"This spell supplies breathing time. Look at the Occulus for Water affinity separately.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000001100"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000003501", type: "auram:ars_magica_milestone", milestone: "effect/water_breathing", icon: "arsmagicalegacy:blue_rune"}
       ]
@@ -1339,7 +1352,7 @@
       title: "The Field Tests Back"
       icon: "arsmagicalegacy:green_rune"
       x: 30.0d
-      y: 15.0d
+      y: 19.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Learn Harvest and build a delivery you can control across the plot. Test it on a planted crop or leaves rather than on your seed supply.\",\"color\":\"#e7f3f2\"}"
@@ -1349,6 +1362,7 @@
         "{\"text\":\"The right target verifies the component. The two spells can later share a workday without sharing the same grammar.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000001100", "7AAA000000000400"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000003601", type: "auram:ars_magica_milestone", milestone: "effect/harvest", icon: "arsmagicalegacy:green_rune"}
       ]
@@ -1362,8 +1376,8 @@
       id: "7AAA000000003700"
       title: "Where You Started"
       icon: "arsmagicalegacy:lime_rune"
-      x: 38.0d
-      y: 16.0d
+      x: 43.0d
+      y: 20.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Learn Recall beyond Transplace. Make it with a Lime Rune and a map as indicated in the recipe.\",\"color\":\"#e7f3f2\"}"
@@ -1373,6 +1387,7 @@
         "{\"text\":\"Test a low-risk mark before committing to a rescue spell. Recall and Rift are different kinds of travel magic.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000001100", "7AAA000000001400"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000003701", type: "auram:ars_magica_milestone", milestone: "effect/recall", icon: "arsmagicalegacy:lime_rune"}
       ]
@@ -1386,8 +1401,8 @@
       id: "7AAA000000003800"
       title: "A Place for Later"
       icon: "arsmagicalegacy:purple_rune"
-      x: 44.0d
-      y: 15.0d
+      x: 48.0d
+      y: 20.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Learn Rift after Light and build the spell from the recipe’s Purple Rune and Ender Chest.\",\"color\":\"#e7f3f2\"}"
@@ -1397,6 +1412,7 @@
         "{\"text\":\"This is a personal spell-driven store. Read the Compendium before relying on it as your only way to carry important tools.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000001400", "7AAA000000001F00"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000003801", type: "auram:ars_magica_milestone", milestone: "effect/rift", icon: "arsmagicalegacy:purple_rune"}
       ]
@@ -1410,8 +1426,8 @@
       id: "7AAA000000003900"
       title: "Learning the Way Down"
       icon: "arsmagicalegacy:white_rune"
-      x: 48.0d
-      y: 17.0d
+      x: 53.0d
+      y: 21.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Follow the Defense chain through Levitation to Flight. Build the Flight component with a White Rune, Nether Star, and Ghast Tear.\",\"color\":\"#e7f3f2\"}"
@@ -1421,6 +1437,7 @@
         "{\"text\":\"Practice a slower descent spell as well. The next design can modify Flight’s duration without changing the way you aim it.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000001500", "7AAA000000001200"]
+      hide_dependency_lines: 1b
       tasks: [
         {id: "7AAA000000003901", type: "auram:ars_magica_milestone", milestone: "effect/flight", icon: "arsmagicalegacy:white_rune"}
       ]
@@ -1434,8 +1451,8 @@
       id: "7AAA000000003A00"
       title: "Geometry of a Shield"
       icon: "arsmagicalegacy:brown_rune"
-      x: 41.0d
-      y: 10.0d
+      x: 46.0d
+      y: 15.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Learn the Defense branch through Zone to Shield. Create a Self + Shield spell using a Brown Rune and a new shield as components.\",\"color\":\"#e7f3f2\"}"
@@ -1457,9 +1474,9 @@
     {
       id: "7AAA000000003B00"
       title: "Put Safety in the Grammar"
-      icon: "arsmagicalegacy:spell_recipe"
-      x: 47.0d
-      y: 11.0d
+      icon: "arsmagicalegacy:blue_rune"
+      x: 51.0d
+      y: 15.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Study Contingency: Damage and its parent path in the Occulus. Build a test with a safe response such as healing and confirm when the contingency is armed.\",\"color\":\"#e7f3f2\"}"
@@ -1469,8 +1486,9 @@
         "{\"text\":\"Contingencies attach a future response. The initial spell is not the same event as the later trigger.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000003A00", "7AAA000000001E00"]
+      hide_dependency_lines: 1b
       tasks: [
-        {id: "7AAA000000003B01", type: "auram:ars_magica_milestone", milestone: "learn/contingency_damage", icon: "arsmagicalegacy:spell_recipe"}
+        {id: "7AAA000000003B01", type: "auram:ars_magica_milestone", milestone: "learn/contingency_damage", icon: "arsmagicalegacy:blue_rune"}
       ]
       rewards: [
         {id: "7AAA000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:archmage", amount: 13}
@@ -1481,9 +1499,9 @@
     {
       id: "7AAA000000003C00"
       title: "A Result Outside the Tree"
-      icon: "arsmagicalegacy:spell_recipe"
+      icon: "arsmagicalegacy:pink_rune"
       x: 47.0d
-      y: -3.0d
+      y: -0.5d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Learn Shield and Life Tap, put both components into the same grammar, and cast it at a valid target.\",\"color\":\"#e7f3f2\"}"
@@ -1496,7 +1514,7 @@
       shape: "hexagon"
       size: 1.30d
       tasks: [
-        {id: "7AAA000000003C01", type: "auram:ars_magica_milestone", milestone: "learn/health_boost", icon: "arsmagicalegacy:spell_recipe"}
+        {id: "7AAA000000003C01", type: "auram:ars_magica_milestone", milestone: "learn/health_boost", icon: "arsmagicalegacy:pink_rune"}
       ]
       rewards: [
         {id: "7AAA000000003C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:archmage", amount: 17}
@@ -1508,7 +1526,7 @@
       id: "7AAA000000003D00"
       title: "A Forecast You Wrote"
       icon: "arsmagicalegacy:yellow_rune"
-      x: 52.0d
+      x: 56.0d
       y: 1.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
@@ -1533,8 +1551,8 @@
       id: "7AAA000000003E00"
       title: "Shields and Other Batteries"
       icon: "arsmagicalegacy:mage_chestplate"
-      x: 51.0d
-      y: 13.0d
+      x: 52.0d
+      y: 7.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Combine Shield and Mana Drain in one cast to discover Shield Overload. Try Explosion and Mana Drain in another to learn Mana Blast.\",\"color\":\"#e7f3f2\"}"
@@ -1559,7 +1577,7 @@
       title: "A More Complicated Pick"
       icon: "arsmagicalegacy:brown_rune"
       x: 55.0d
-      y: 14.0d
+      y: 10.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Combine Dig and Physical Damage with Mining Power and Silk Touch to discover Prosperity.\",\"color\":\"#e7f3f2\"}"
@@ -1583,8 +1601,8 @@
       id: "7AAA000000004000"
       title: "Light over Two Horizons"
       icon: "arsmagicalegacy:purple_rune"
-      x: 56.0d
-      y: 3.0d
+      x: 57.0d
+      y: 4.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Try Divine Intervention + True Sight with Solar for Daylight. Try Ender Intervention + Night Vision with Lunar for Moonrise.\",\"color\":\"#e7f3f2\"}"
@@ -1609,8 +1627,8 @@
       id: "7AAA000000004100"
       title: "An Effect Beyond the Formula"
       icon: "arsmagicalegacy:inscription_table_upgrade_tier_3"
-      x: 59.0d
-      y: 10.0d
+      x: 61.0d
+      y: 9.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• Prepare a grammar containing Agility, Flight, Reflect, Shrink, Swift Swim, and Temporal Anchor.\",\"color\":\"#e7f3f2\"}"
@@ -1620,6 +1638,7 @@
         "{\"text\":\"This is the final spell-design experiment in the Journal. Its components draw on several native trees and several earlier spell projects.\",\"color\":\"#c9dddc\"}"
       ]
       dependencies: ["7AAA000000003E00", "7AAA000000003F00", "7AAA000000003D00", "7AAA000000004000", "7AAA000000003900", "7AAA000000002700"]
+      hide_dependency_lines: 1b
       shape: "hexagon"
       size: 1.30d
       tasks: [
@@ -1637,7 +1656,7 @@
       title: "Master of the Ten Affinities"
       icon: "arsmagicalegacy:affinity_essence"
       x: 64.0d
-      y: -6.0d
+      y: -16.0d
       description: [
         "{\"text\":\"Fieldwork\",\"color\":\"#a7dce2\",\"bold\":true}"
         "{\"text\":\"• See every Guardian trial through and defeat each true encounter. The Journal can bank earlier victories as you move from one arena to the next.\",\"color\":\"#e7f3f2\"}"

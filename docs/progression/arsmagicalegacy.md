@@ -23,9 +23,9 @@ paid, when an effect actually landed, and when a ritual completed.
 | --- | --- |
 | Does reading the book teach magic? | The Journal can open from holding or using the exact Arcane Compendium, including a matching transformed Akashic Tome. Legacy's default world configuration awards the first native magic level on **crafting** the exact guidebook. A borrowed copy or early workstation can expose the guide and Archmage before the native Occulus allows learning. The first tutorial explains both. |
 | What makes a viable first spell? | The guide's Projectile + Dig example requires Touch before Dig in the installed skill tree. The recipe consumes new iron axe, pickaxe and shovel, plus a snowball and rune. Projectile + Physical Damage is a two-point alternative. It uses an iron ingot, two Vinteum Dust, red and yellow runes, an arrow, and a snowball between the Blank Rune and Spell Parchment. Neither first spell needs Etherium. |
-| What is altar power? | Structure and corner cap materials contribute separate values that add together. The HUD uses the required ingredient slots to report sufficient power. The guide teaches the supported multiblock and its capacity. For a nine-step starter spell, cobblestone with lapis caps gives 10. Replacing caps can increase capacity without rebuilding the entire platform. |
+| What is altar power? | Structure and corner cap materials contribute separate values that add together. The HUD uses the required ingredient slots to report sufficient power. The guide teaches the supported multiblock and its capacity. For a nine-step starter spell, cobblestone with lapis caps gives 10. Use the same cap block at the four corners and the center of the floor. Replacing those five blocks can increase capacity without rebuilding the platform. |
 | How does a first cast work? | A validated crafting altar consumes ingredients in recipe order. The written recipe stays on the lectern. The spell itself appears as an item after the final ingredient. Shape groups alter delivery. The Spell Book stores and selects actual spells. Mana, Burnout, reagent requirements and whether an effect hit are separate facts. |
-| How do the Etherium variants differ? | The Obelisk takes Vinteum Dust or a bucket of Liquid Essence for neutral Etherium. The Crystal Wrench records a provider with sneak-use, then links it on the Altar Core within 32 blocks. The lever permits Etherium draw. Purification and corruption turn diagrammed Obelisks into the light and dark generator respectively. Drop Moonstone or Sunstone near the structure and cast the installed Light or Fire Damage trigger at its marked center. The Compendium supplies diagrams and the installed ritual supplies the spell trigger. |
+| How do the Etherium variants differ? | The Obelisk takes Vinteum Dust or a bucket of Liquid Essence for neutral Etherium. The Crystal Wrench records a provider with sneak-use, then links it on the Altar Core within 32 blocks. The lever permits Etherium draw. Purification and corruption turn diagrammed Obelisks into the light and dark generator respectively. Drop Moonstone or Sunstone near the structure and cast the installed Light or Fire Damage trigger at the bottom of the Obelisk. The Compendium supplies diagrams and the installed ritual supplies the spell trigger. |
 | When can players duplicate an affinity essence? | The guardian drops a specific essence encoded in the item's NBT. Duplication yields two from the original essence plus the matching materials and Arcane Ash. Other colors are distinct. An affinity is a separate personal meter influenced by casting. An Affinity Tome can shift it or return the caster to neutrality with the matching tome. |
 | Are guardian levels gates? | The Compendium recommends levels 10 through 100 as preparation. The installed rituals check the structure, offering, event, biome, dimension, or height instead. Fire requires a Water Essence, Ender requires a Black Aurem and End dimension type, and Lightning requires a real strike on the ritual rod. The Journal uses those dependencies. |
 | Do secret skills come from an Occulus purchase? | Eleven installed rituals check for particular components and modifiers in the same spell grammar. Their effects teach the corresponding hidden skill. The native skill record proves completion. The chapter teaches examples and groups the optional advanced experiments by theme. |
@@ -101,8 +101,8 @@ requires the claimant's own assignment.
 Successful paid casts use the native result, and successful components
 use the native component result. Heal additionally checks actual health
 gain. The altar origin and power live on the finished item entity until
-pickup; the spell stack keeps its original data and can be stored or
-traded normally. The collector receives altar credit. The Crystal Wrench
+pickup. The spell stack keeps its original data and can be stored or traded
+normally. The collector receives altar credit. The Crystal Wrench
 requires an actual bound provider at the original position. Native
 rituals are recorded after the effect commits. The Water Guardian's
 illusions are excluded. The Life Guardian uses the credited minion
@@ -174,6 +174,13 @@ materials already used or obtainable in the workshop. Every Epic entry
 retains its affinity NBT and follows the player's opportunity to earn
 that exact essence through its guardian.
 
+## In-game tips
+
+The pack adds 22 [Ars Magica tips](../../minecraft/kubejs/assets/auram/tips/arsmagicalegacy)
+for the Tips mod. They cover the Compendium, early runes, altar work,
+Etherium, affinity, and the Guardian hunts. Some also appear in the loading
+rotation before a player discovers the chapter.
+
 ## Quest and reward ledger
 
 | Quest | Journal prerequisites | Evidence | XP / Knowledge / Power | Other rewards | Arcane Compendium entry |
@@ -220,11 +227,11 @@ that exact essence through its guardian.
 | The River’s Double (`7AAA000000002800`) | A Spell Has to Land | `guardian/water` | 18 / 3 / 0 | Blue Rune ×4 | `bosses/water_guardian` |
 | An Answer in Stone (`7AAA000000002900`) | A Spell Has to Land | `guardian/earth` | 18 / 3 / 0 | Chimerite ×3 | `bosses/earth_guardian` |
 | Wind over the Ridge (`7AAA000000002A00`) | A Spell Has to Land | `guardian/air` | 18 / 3 / 0 | Tarma Root ×3 | `bosses/air_guardian` |
-| Face the Dawn (`7AAA000000002B00`) | A Book That Casts | `guardian/arcane` | 19 / 4 / 0 | Purple Rune ×4 | `bosses/arcane_guardian` |
-| The Circle of Dependents (`7AAA000000002C00`) | The Wounded Volunteer | `guardian/life` | 19 / 4 / 0 | Pink Rune ×5 | `bosses/life_guardian` |
-| Frost Answers the Golem (`7AAA000000002D00`) | A Precise Flame | `guardian/ice` | 19 / 4 / 0 | minecraft:snowball ×8 | `bosses/ice_guardian` |
-| The Wood’s Reply (`7AAA000000002E00`) | Cost of a First Cast | `guardian/nature` | 19 / 4 / 0 | Green Rune ×4 | `bosses/nature_guardian` |
-| The Rod Must Ring (`7AAA000000002F00`) | Cost of a First Cast | `guardian/lightning` | 20 / 4 / 0 | Yellow Rune ×5 | `bosses/lightning_guardian` |
+| Face the Dawn (`7AAA000000002B00`) | A Spell Has to Land | `guardian/arcane` | 19 / 4 / 0 | Purple Rune ×4 | `bosses/arcane_guardian` |
+| The Circle of Dependents (`7AAA000000002C00`) | A Spell Has to Land | `guardian/life` | 19 / 4 / 0 | Pink Rune ×5 | `bosses/life_guardian` |
+| Frost Answers the Golem (`7AAA000000002D00`) | A Spell Has to Land | `guardian/ice` | 19 / 4 / 0 | minecraft:snowball ×8 | `bosses/ice_guardian` |
+| The Wood’s Reply (`7AAA000000002E00`) | A Spell Has to Land | `guardian/nature` | 19 / 4 / 0 | Green Rune ×4 | `bosses/nature_guardian` |
+| The Rod Must Ring (`7AAA000000002F00`) | A Spell Has to Land | `guardian/lightning` | 20 / 4 / 0 | Yellow Rune ×5 | `bosses/lightning_guardian` |
 | Give the Furnace Water (`7AAA000000003000`) | The River’s Double | `guardian/fire` | 22 / 4 / 0 | Arcane Ash ×4 | `bosses/fire_guardian` |
 | An Eye at the Last Altar (`7AAA000000003100`) | The Obelisk’s Shadow | `guardian/ender` | 24 / 5 / 0 | Sunstone ×2 | `bosses/ender_guardian` |
 | Keep One in the Jar (`7AAA000000003200`) | An Ash That Copies, The River’s Double | `duplicate_essence` | 13 / 3 / 0 | Arcane Ash ×4 | `affinities/affinities` |

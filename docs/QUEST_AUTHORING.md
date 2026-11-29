@@ -111,10 +111,9 @@ any conditions in the progression guide.
 
 ## Soft prerequisites between chapters
 
-If a cross-chapter gate is selected, put Adapt level checks on the **entry quest**. Apply them
-sparingly where a little experience with another system will help. For example,
-Ars Magica Legacy could reveal its guide after its own entry action and both
-Elven 5 and Thaumaturge 5. Keep the mod's actual crafting and gameplay available.
+If a cross-chapter gate is selected, put Adapt level checks on the **entry quest**.
+Apply them sparingly where experience with another system will help. Make sure
+the player can still craft and play the mod before the Journal entry opens.
 Avoid Adapt level requirements inside a chapter or on quests that supply the
 XP needed to reach that same requirement.
 
