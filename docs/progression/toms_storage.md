@@ -204,3 +204,40 @@ Accounting with the actual connector icon. The standard Forge/NightConfig
 cast exception occurred during integrated-server shutdown, after the
 fixture passed and saved the world. The isolated dedicated server
 started, registered the chapter, and shut down cleanly.
+
+## Native dedicated-server playtest
+
+The native fixture used Forge 47.4.10, Adapt 3.0.1, Tom’s Simple Storage
+1.20-1.7.1, and production-mapped AuramCore. The fixture supplied hardware
+and built the banks, machines, and beacon pyramids so it could exercise the
+real menus, inventory handlers, and game ticks repeatably. This was a
+transaction and progression playtest.
+
+- Exact held storage hardware, a native crafting signal, and saved starter
+  statistics each opened Accounting independently. Starter materials and
+  Inventory Trim alone left the Journal hidden.
+- Failed deposits, a completely full player inventory, partial shift
+  withdrawals, and native crafting previews were tested. Accepted transfers
+  conserved item counts. A paid result consumed real network materials.
+  Repeated deposits advanced Adapt XP until the per-activity bucket filled.
+- All five perks were denied before their personal work and tested at
+  ranks I through III. Posting Slip passed its batch sizes and feedback cap.
+  Network Survey added one new tier of information at each rank. Hopper
+  transfers retained one-item quantities at 10, 8, 6, 4, and then 10 ticks
+  after disabling the perk. The emitter passed all three release bands
+  across both comparison directions. Each wireless rank extended the
+  native reach, which still respected an obstructing block.
+- Paired, loaded, private beacon endpoints exposed seven provider-only
+  diamonds to the receiver. The Advanced Wireless Terminal opened the
+  home desk outside local range and from another dimension with a real
+  four-layer beacon.
+- Two team members shared the Journal. Each needed their own Accounting
+  assignment to claim skill rewards. The fixture submitted real work to
+  all seven master ledger tasks and successfully claimed each weighted
+  tier and the Power reward. Repeat claims gave no additional payout.
+- An isolated combined boot loaded the previous six chapters with
+  Accounting, totaling 357 quests and 21 reward tables.
+- Restarting the saved dedicated world with AuramCore 1.0.144 preserved
+  Accounting assignment, paid receipts, rank III Portable Desk, and
+  the Power claim. Explicit unassignment on another profile persisted.
+- The reobfuscated 1.0.144 build passed 129 unit tests.
