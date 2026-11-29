@@ -110,12 +110,13 @@ float auramSnowCrystal(vec3 offset, float pixelRatio, float seed) {
     shape = mat2(c, -s, s, c) * shape;
     float arm = min(abs(shape.y), min(abs(dot(shape, vec2(0.8660254, 0.5))),
                                      abs(dot(shape, vec2(0.8660254, -0.5)))));
-    float crystal = 1.0 - smoothstep(0.08, 0.15 + pixelRatio * 0.7, arm);
-    return mix(1.0, 0.18 + 0.82 * crystal, detail);
+    float crystal = 1.0 - smoothstep(0.04, 0.30 + pixelRatio * 0.6, arm);
+    return mix(1.0, 0.60 + 0.40 * crystal, detail);
 }
 
-float auramSnowFlake(vec3 position, vec2 slope, float spacing, float pixelWidth, float intensity, vec2 layerOffset) {
-    vec2 grid = auramRainColumn(position, slope) / spacing + layerOffset;
+float auramSnowFlake(vec3 position, vec2 wind, float spacing, float pixelWidth,
+                     float nearBlur, float intensity, vec2 layerOffset) {
+    vec2 grid = position.xz / spacing + layerOffset;
     vec2 column = floor(grid);
     float columnSeed = auramRainHash(column + vec2(17.4, 43.1));
     const float period = 0.26;
@@ -123,8 +124,8 @@ float auramSnowFlake(vec3 position, vec2 slope, float spacing, float pixelWidth,
     float speed = mix(1.2, 2.6, columnSeed);
     float falling = (position.y + auramWeatherTime * speed) / period + columnSeed;
     float height = (fract(falling) - 0.5) * period;
-    float feather = min(spacing * 0.065, pixelWidth * 0.65);
-    if (abs(height) > spacing * 0.15 + feather) return 0.0;
+    float feather = min(spacing * 0.052, pixelWidth * 0.58) + spacing * 0.031 * nearBlur;
+    if (abs(height) > spacing * 0.104 + feather) return 0.0;
 
     vec2 cell = column + floor(falling) * vec2(0.421875, 0.796875);
     float seed = auramRainHash(cell + vec2(23.0, 61.0));
@@ -135,40 +136,49 @@ float auramSnowFlake(vec3 position, vec2 slope, float spacing, float pixelWidth,
     float clock = auramWeatherTime * mix(1.25, 3.10, seed);
     vec2 flutter = sin(vec2(clock, clock * 0.73) + 6.283185 * vec2(seed, columnSeed));
     vec2 center = 0.32 + 0.36 * vec2(auramRainHash(cell + 13.7), auramRainHash(cell - 28.3)) + 0.08 * flutter;
-    float core = spacing * mix(0.075, 0.15, seed);
+    // The wind can move each flake within its cell without changing any particle IDs.
+    center += wind * (0.09 + 0.096 * clamp(-height / spacing, -1.0, 1.0));
+    float core = spacing * mix(0.052, 0.104, seed);
     float radius = core + feather;
-    // Undo the wind shear within the flake itself so gusts cannot stretch its silhouette.
-    vec2 offset = (fract(grid) - center) * spacing - slope * height;
+    vec2 offset = (fract(grid) - center) * spacing;
     vec3 local = vec3(offset.x, height, offset.y) / radius;
     float distanceSquared = dot(local, local);
     if (distanceSquared >= 1.0) return 0.0;
 
     float pixelRatio = pixelWidth / core;
-    float profile = 1.0 - smoothstep(0.38, 1.0, distanceSquared);
+    float falloff = 1.0 - distanceSquared;
+    float profile = falloff * falloff * mix(1.0, falloff, nearBlur);
     return profile * auramSnowCrystal(local, pixelRatio, seed) * coverage
          * min(1.0, 1.35 / max(pixelRatio, 0.001));
 }
 
-void auramTraceRainPlane(inout AuramRainSample sampleHit, vec3 position, vec2 windSlope,
-                         float along, float bandRadius, float pixelWidth, float visibility, vec2 planeSeed) {
+void auramTracePrecipitationPlane(inout AuramRainSample sampleHit, vec3 position, vec2 windSlope,
+                                  float along, float bandRadius, float pixelWidth, float visibility,
+                                  vec2 planeSeed, bool snow, inout bool otherPhase) {
     AuramWeatherSample weather = auramSampleWeather(position.xz, true);
     vec2 precipitation = vec2(max(0.0, weather.field.w - weather.detail.y), weather.detail.y);
     #if defined VOLUMETRIC_CLOUDS && defined CloudLayer0
         precipitation *= 1.0 - smoothstep(float(CloudLayer0_height) + 18.0,
                                           float(CloudLayer0_height) + 62.0, position.y);
     #endif
-    if (max(precipitation.x, precipitation.y) <= 0.035) return;
+    otherPhase = otherPhase || (snow ? precipitation.x : precipitation.y) > 0.035;
+    float intensity = snow ? precipitation.y : precipitation.x;
+    if (intensity <= 0.035) return;
 
-    float intensity = precipitation.x;
-    float alpha = 0.0;
+    float alpha;
     vec3 normal = vec3(0.0);
-    // Add independent grids as the storm strengthens. The last two grids
-    // together add half as many columns as the original three grids.
-    if (intensity > 0.035) {
+    if (snow) {
+        float spacing = max(0.55, bandRadius * 0.015) * (auramPrecipitationColumnScale * 0.43);
+        float nearBlur = 1.0 - smoothstep(3.0, 11.0, along);
+        alpha = auramSnowFlake(position, windSlope, spacing, along * pixelWidth, nearBlur,
+                               intensity, planeSeed + vec2(91.7, 15.3));
+        alpha *= smoothstep(2.75, 5.5, along);
+    } else {
         float spacing = max(0.36, bandRadius * 0.015) * auramPrecipitationColumnScale;
         float pixelRadius = along * pixelWidth / spacing;
         alpha = auramRainStreak(position, windSlope, spacing, bandRadius, pixelRadius,
                                 intensity, intensity, planeSeed, normal);
+        // Add independent grids as the storm strengthens.
         const vec4 onsets = vec4(0.26, 0.60, 0.76, 0.86);
         const vec4 scales = vec4(0.62, 0.49, 0.72, 0.72);
         for (int layer = 0; layer < 4; ++layer) {
@@ -186,33 +196,28 @@ void auramTraceRainPlane(inout AuramRainSample sampleHit, vec3 position, vec2 wi
             alpha += added;
         }
     }
-    float snowAlpha = 0.0;
-    if (precipitation.y > 0.035) {
-        // Pack more columns into each plane and give the nearest flakes a soft entrance.
-        float spacing = max(0.55, bandRadius * 0.015) * (auramPrecipitationColumnScale * 0.43);
-        snowAlpha = auramSnowFlake(position, windSlope, spacing, along * pixelWidth,
-                                  precipitation.y, planeSeed + vec2(91.7, 15.3));
-        snowAlpha *= smoothstep(2.75, 5.5, along);
-    }
-    if (max(alpha, snowAlpha) < 0.002 || auramRainRoof(position)) return;
+    if (alpha < 0.002 || auramRainRoof(position)) return;
 
     float farFade = smoothstep(10.0, 66.0, along);
-    alpha *= visibility * (0.72 * (1.0 - 0.55 * farFade));
-    snowAlpha *= visibility * 0.56 * (1.0 - 0.62 * farFade);
     sampleHit.distance = sampleHit.distance == 0.0 ? along : min(sampleHit.distance, along);
-    sampleHit.snow += (1.0 - sampleHit.snow) * snowAlpha;
-    float added = (1.0 - sampleHit.rain) * alpha;
-    sampleHit.rain += added;
-    sampleHit.normal += added * normal;
+    if (snow) {
+        alpha *= visibility * 0.56 * (1.0 - 0.62 * farFade);
+        sampleHit.snow += (1.0 - sampleHit.snow) * alpha;
+    } else {
+        alpha *= visibility * (0.72 * (1.0 - 0.55 * farFade));
+        float added = (1.0 - sampleHit.rain) * alpha;
+        sampleHit.rain += added;
+        sampleHit.normal += added * normal;
+    }
 }
 
-AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
-    AuramRainSample sampleHit = AuramRainSample(0.0, 0.0, 0.0, vec3(0.0));
-    if (auramWeatherDry) return sampleHit;
-    vec2 wind = auramSampleWeather(origin.xz, false).field.xy;
-    vec2 windSlope = wind * (0.70 / max(1.0, length(wind)));
-    vec2 columnOrigin = auramRainColumn(origin, windSlope);
-    vec2 acrossRay = ray.xz + windSlope * ray.y;
+bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 ray,
+                             float surfaceDistance, vec2 windSlope, bool snow) {
+    // Snow follows fixed planes. A change of wind must not move the entire bank of flakes.
+    vec2 planeSlope = snow ? vec2(0.0) : windSlope;
+    vec2 columnOrigin = auramRainColumn(origin, planeSlope);
+    vec2 acrossRay = ray.xz + planeSlope * ray.y;
+    bool otherPhase = false;
     vec2 across = abs(acrossRay);
     // Switch between crossed plane stacks gradually near a diagonal view.
     float xWeight = smoothstep(-0.23, 0.23, (across.x - across.y) / max(length(acrossRay), 0.001));
@@ -247,10 +252,28 @@ AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
                 if (visibility <= 0.0) continue;
                 vec2 planeSeed = vec2(17.31, 23.47) * vec2(float(axis) + plane * 0.37, float(tier) - plane * 0.61);
                 vec3 position = origin + ray * along;
-                auramTraceRainPlane(sampleHit, position, windSlope, along, detailRadius[tier],
-                                    pixelWidth, visibility, planeSeed);
+                auramTracePrecipitationPlane(sampleHit, position, windSlope, along, detailRadius[tier],
+                                              pixelWidth, visibility, planeSeed, snow, otherPhase);
             }
         }
+    }
+    return otherPhase;
+}
+
+AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
+    AuramRainSample sampleHit = AuramRainSample(0.0, 0.0, 0.0, vec3(0.0));
+    if (auramWeatherDry) return sampleHit;
+
+    // The atlas blends its previous and target wind over the full server update interval.
+    AuramWeatherSample local = auramSampleWeather(origin.xz, true);
+    vec2 wind = local.field.xy;
+    vec2 windSlope = wind * (0.70 / max(1.0, length(wind)));
+    float rain = max(0.0, local.field.w - local.detail.y);
+    bool snow = local.detail.y > rain;
+    bool mixed = min(local.detail.y, rain) > 0.035;
+    bool otherPhase = auramTracePrecipitation(sampleHit, origin, ray, surfaceDistance, windSlope, snow);
+    if (mixed || otherPhase) {
+        auramTracePrecipitation(sampleHit, origin, ray, surfaceDistance, windSlope, !snow);
     }
     return sampleHit;
 }
@@ -322,7 +345,8 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
         float openSky = max(skyExposure, cameraSky);
         vec3 skyScatter = sky * mix(1.20, 0.95, daylight) + celestialLight * mix(2.8, 0.055, daylight);
         vec3 snowLight = auramSnowScatter(skyScatter) * openSky + 1.8 * blockLight;
-        color += snowLight * (drops.snow * visibility);
+        float flakeScatter = mix(0.78, 0.38, daylight);
+        color += snowLight * (drops.snow * visibility * flakeScatter);
     }
     return color;
 }
