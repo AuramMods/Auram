@@ -1,0 +1,1156 @@
+{
+  id: "7A6A000000000000"
+  filename: "botania"
+  title: "Botania"
+  icon: "botania:lexicon"
+  order_index: -80
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7A6A000000000100"
+      title: "Field Notes in Green"
+      icon: "botania:green_mystical_flower"
+      x: 0.0d
+      y: -20.0d
+      description: [
+        "{\"text\":\"Find your first Botania plant\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Collect a Mystical Flower or Shimmering Mushroom from Botania.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• You can also carry the Lexica Botania, including by selecting it in the Book of Holding.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Discovery adds Elven to your Skills and opens this part of the Journal. The Lexica has deeper instructions for each project.\",\"color\":\"#d2e7cc\"}"
+      ]
+      shape: "hexagon"
+      size: 1.35d
+      invisible: 1b
+      invisible_until_tasks: 1
+      tasks: [
+        {id: "7A6A000000000101", type: "auram:botania_milestone", milestone: "discovery"}
+      ]
+      rewards: [
+        {id: "7A6A000000000110", auto: "disabled", type: "item", item: "botania:white_petal", count: 2}
+      ]
+    }
+    {
+      id: "7A6A000000000200"
+      title: "Open the Lexica"
+      icon: "botania:lexicon"
+      x: -5.0d
+      y: -16.0d
+      description: [
+        "{\"text\":\"Open the Lexica Botania\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Select the Lexica in the Book of Holding or craft your own with a sapling and a book.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Open it and look through Basics. Use JEI for Auram’s changed recipes.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The book’s diagrams explain native multiblocks. The Journal points you toward the materials used in Auram.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000100"]
+      tasks: [
+        {id: "7A6A000000000201", type: "auram:botania_milestone", milestone: "advancement/main/lexicon_use"}
+      ]
+      rewards: [
+        {id: "7A6A000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 12}
+      ]
+    }
+    {
+      id: "7A6A000000000300"
+      title: "A Field of Colors"
+      icon: "botania:flower_bag"
+      x: 5.0d
+      y: -16.0d
+      description: [
+        "{\"text\":\"Make a Flower Pouch\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Gather mystical flowers and turn some into petals.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Craft a Flower Pouch for field collection. Plant a petal and use bone meal to grow a tall flower when you need more.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Harvest tall flowers with shears. Keep a stock of white petals for your first Pure Daisy.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000100"]
+      tasks: [
+        {id: "7A6A000000000301", type: "item", item: "botania:flower_bag"}
+      ]
+      rewards: [
+        {id: "7A6A000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 18}
+        {id: "7A6A000000000311", auto: "disabled", type: "item", item: "minecraft:bone_meal", count: 6}
+      ]
+    }
+    {
+      id: "7A6A000000000400"
+      title: "Seed the Stone Basin"
+      icon: "botania:apothecary_default"
+      x: 0.0d
+      y: -16.0d
+      description: [
+        "{\"text\":\"Set up a Petal Apothecary\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Craft a Petal Apothecary and fill it with a water bucket.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Drop each ingredient into the bowl. Add the seed last once the recipe appears.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The bowl empties after a craft. Use the refilled apothecary with an empty hand to refill the last recipe from your inventory.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000100"]
+      tasks: [
+        {id: "7A6A000000000401", type: "item", item: "botania:apothecary_default"}
+      ]
+      rewards: [
+        {id: "7A6A000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 20}
+      ]
+    }
+    {
+      id: "7A6A000000000500"
+      title: "Four Pale Petals"
+      icon: "botania:pure_daisy"
+      x: 0.0d
+      y: -12.0d
+      description: [
+        "{\"text\":\"Finish your first flower recipe\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Drop four white petals into a water-filled apothecary.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Drop a wheat seed yourself and collect the Pure Daisy. Place it on grass with eight free spaces around it.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Your seed drop records the native craft for Petal Keeper. Keep the daisy nearby for the next lesson.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000400"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000000501", type: "auram:botania_milestone", milestone: "apothecary_craft"}
+        {id: "7A6A000000000502", type: "item", item: "botania:pure_daisy"}
+      ]
+      rewards: [
+        {id: "7A6A000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 40}
+        {id: "7A6A000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+        {id: "7A6A000000000512", auto: "disabled", type: "random", table_id: 8820862820158599169L}
+      ]
+    }
+    {
+      id: "7A6A000000000600"
+      title: "Wood and Stone That Grow"
+      icon: "botania:livingwood_log"
+      x: 0.0d
+      y: -8.0d
+      description: [
+        "{\"text\":\"Transform Aether materials\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Bring Golden Oak Logs and Mossy Holystone from the Aether.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Place them in the eight adjacent spaces around the Pure Daisy and harvest Livingwood Logs and Livingrock after the change.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Auram uses Golden Oak and Mossy Holystone for these conversions. Use the Pure Daisy category in JEI to check other inputs.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000500"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000000601", type: "item", item: "botania:livingwood_log"}
+        {id: "7A6A000000000602", type: "item", item: "botania:livingrock"}
+      ]
+      rewards: [
+        {id: "7A6A000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 49}
+        {id: "7A6A000000000611", auto: "disabled", type: "item", item: "minecraft:wheat_seeds", count: 12}
+      ]
+    }
+    {
+      id: "7A6A000000000700"
+      title: "Grow a Crystal Nursery"
+      icon: "minecraft:budding_amethyst"
+      x: -5.0d
+      y: -7.5d
+      description: [
+        "{\"text\":\"Use the Pure Daisy for crystal propagation\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Put an Amethyst Block beside a Pure Daisy to turn it into budding amethyst in Auram.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Run a second nursery with an Earthslime Crystal Block. Let clusters grow and collect their crystals without breaking the budding bases.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The same category shows Auram’s four budding Tinkers’ Construct slime conversions. This optional task checks the harvested materials.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000500"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7A6A000000000701", type: "item", item: "tconstruct:earth_slime_crystal"}
+        {id: "7A6A000000000702", type: "item", item: "minecraft:amethyst_shard"}
+      ]
+      rewards: [
+        {id: "7A6A000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 15}
+      ]
+    }
+    {
+      id: "7A6A000000000800"
+      title: "Teach the Forest a Direction"
+      icon: "botania:twig_wand"
+      x: 5.0d
+      y: -7.5d
+      description: [
+        "{\"text\":\"Make a Wand of the Forest\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Craft Livingwood Twigs from Livingwood and make a Wand of the Forest.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Switch to Bind Mode and sneak-use a flower or spreader, then its target.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The wand also reports buffers and link direction. Keep it handy whenever you move a machine.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000600"]
+      tasks: [
+        {id: "7A6A000000000801", type: "item", item: "botania:twig_wand"}
+      ]
+      rewards: [
+        {id: "7A6A000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 24}
+      ]
+    }
+    {
+      id: "7A6A000000000900"
+      title: "Catch the First Mana"
+      icon: "botania:diluted_pool"
+      x: 0.0d
+      y: -4.0d
+      description: [
+        "{\"text\":\"Build an Endoflame line\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Make an Endoflame and put a few pieces of coal or charcoal within reach.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Link the flower to a Mana Spreader, then aim the spreader at a Diluted Mana Pool made from Livingrock slabs.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Watch a mana burst reach the bowl. A diluted pool holds 10,000 mana, enough for early infusions but small enough to fill quickly.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000600"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000000901", type: "item", item: "botania:diluted_pool"}
+        {id: "7A6A000000000902", type: "item", item: "botania:mana_spreader"}
+        {id: "7A6A000000000903", type: "item", item: "botania:endoflame"}
+      ]
+      rewards: [
+        {id: "7A6A000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 54}
+        {id: "7A6A000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+      ]
+    }
+    {
+      id: "7A6A000000000A00"
+      title: "Metal and Gems in the Bowl"
+      icon: "botania:manasteel_ingot"
+      x: 0.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Infuse the three materials\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Drop Thermal Steel into a charged pool for Manasteel. Auram spends 10,000 mana per ingot.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Refill between throws. An Ender Pearl needs 6,000 mana and a Diamond needs 10,000.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Throw one ingredient at a time while learning. All three products go into your first Terrasteel.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000900"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000000A01", type: "item", item: "botania:manasteel_ingot"}
+        {id: "7A6A000000000A02", type: "item", item: "botania:mana_pearl"}
+        {id: "7A6A000000000A03", type: "item", item: "botania:mana_diamond"}
+      ]
+      rewards: [
+        {id: "7A6A000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 58}
+        {id: "7A6A000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+      ]
+    }
+    {
+      id: "7A6A000000000B00"
+      title: "Flowers With a Different Diet"
+      icon: "botania:gourmaryllis"
+      x: -5.0d
+      y: -3.5d
+      description: [
+        "{\"text\":\"Try renewable mana and burst detection\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Try Hydroangeas with nearby water and compare its small output to an Endoflame.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Pass bursts through a Mana Detector to send a pulse to a circuit or monitor.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Hydroangeas decay. Later flowers consume food, leaves, cake, explosions or patterned inputs. The Lexica explains the allowed feed.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000900"]
+      tasks: [
+        {id: "7A6A000000000B01", type: "item", item: "botania:hydroangeas"}
+        {id: "7A6A000000000B02", type: "item", item: "botania:mana_detector"}
+      ]
+      rewards: [
+        {id: "7A6A000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 25}
+        {id: "7A6A000000000B11", auto: "disabled", type: "item", item: "minecraft:redstone", count: 8}
+      ]
+    }
+    {
+      id: "7A6A000000000C00"
+      title: "Bring Mana With You"
+      icon: "botania:mana_tablet"
+      x: 5.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Charge a Mana Tablet\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Craft a Mana Tablet and use the wand on a pool to set it to fill items.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Drop the tablet into the pool until the gauge rises, then pick it up.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Worn Bands of Mana also store charge. The Mana Mirror draws from its linked pool later in the chapter.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000A00"]
+      tasks: [
+        {id: "7A6A000000000C01", type: "item", item: "botania:mana_tablet"}
+      ]
+      rewards: [
+        {id: "7A6A000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 33}
+        {id: "7A6A000000000C11", auto: "disabled", type: "item", item: "botania:mana_powder", count: 2}
+      ]
+    }
+    {
+      id: "7A6A000000000D00"
+      title: "A Reservoir for Real Work"
+      icon: "botania:mana_pool"
+      x: 0.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Build a full Mana Pool\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Make a Diluted Mana Pool and bring Livingrock, Ambrosium Shards and Cold Aercloud.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Use Auram’s Extended Crafting table recipe. Fill this pool before trying a larger apparatus.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"A full pool holds 1,000,000 mana. A Spark moves mana for machines without making a spreader burst.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000A00"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000000D01", type: "item", item: "botania:mana_pool"}
+      ]
+      rewards: [
+        {id: "7A6A000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 63}
+        {id: "7A6A000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+      ]
+    }
+    {
+      id: "7A6A000000000E00"
+      title: "A Spark Over the Water"
+      icon: "botania:spark"
+      x: 5.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Use Botania mana Sparks\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Craft Sparks and place them above a full pool and the device you want to feed.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Inspect them with the wand. Add a Dominant, Recessive, Dispersive or Isolated augment when available.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Ordinary mana Sparks and Corporea Sparks serve different systems. A spark without an augment does not balance pools by itself.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000D00"]
+      tasks: [
+        {id: "7A6A000000000E01", type: "auram:botania_milestone", milestone: "advancement/main/spark_craft"}
+      ]
+      rewards: [
+        {id: "7A6A000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 41}
+      ]
+    }
+    {
+      id: "7A6A000000000F00"
+      title: "Shape a Mana Burst"
+      icon: "botania:lens_speed"
+      x: -5.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Build a pulse-controlled burst tester\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Craft a Redstone Mana Spreader and fit a Mana Lens such as Velocity.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Pulse it toward a pool and test how far the altered burst travels.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Use the Lexica to compare Efficiency, Potency, Bore and other lenses. A Mana Prism can swap a lens on an incoming burst.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000900"]
+      tasks: [
+        {id: "7A6A000000000F01", type: "item", item: "botania:lens_speed"}
+        {id: "7A6A000000000F02", type: "item", item: "botania:redstone_spreader"}
+      ]
+      rewards: [
+        {id: "7A6A000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 36}
+      ]
+    }
+    {
+      id: "7A6A000000001000"
+      title: "The Table That Listens"
+      icon: "botania:runic_altar"
+      x: 0.0d
+      y: 8.0d
+      description: [
+        "{\"text\":\"Build a Runic Altar\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Use Livingrock and a Mana Diamond or Mana Pearl to make a Runic Altar.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Aim a normal spreader at the altar so it receives bursts while a valid recipe is laid out.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"This milestone unlocks Mana Steward. Stand within range, sneak and aim your Wand of the Forest at a pool for a reading.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000A00"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000001001", type: "auram:botania_milestone", milestone: "advancement/main/runic_altar_pickup"}
+      ]
+      rewards: [
+        {id: "7A6A000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 55}
+      ]
+    }
+    {
+      id: "7A6A000000001100"
+      title: "The Four Elements and Mana"
+      icon: "botania:rune_mana"
+      x: 0.0d
+      y: 12.0d
+      description: [
+        "{\"text\":\"Finish all five basic runes\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Use JEI to lay out the four element recipes and the Mana Rune.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• When the circle fills, drop Livingrock onto the altar and finish it with the Wand of the Forest yourself.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Completed crafts leave runes you can use as catalysts. Save these for seasonal runes, sparks and plants.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001000"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000001101", type: "auram:botania_milestone", milestone: "rune_craft"}
+        {id: "7A6A000000001102", type: "item", item: "botania:rune_water"}
+        {id: "7A6A000000001103", type: "item", item: "botania:rune_fire"}
+        {id: "7A6A000000001104", type: "item", item: "botania:rune_earth"}
+        {id: "7A6A000000001105", type: "item", item: "botania:rune_air"}
+        {id: "7A6A000000001106", type: "item", item: "botania:rune_mana"}
+      ]
+      rewards: [
+        {id: "7A6A000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 83}
+        {id: "7A6A000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 2}
+        {id: "7A6A000000001112", auto: "disabled", type: "random", table_id: 8820862820158599170L}
+      ]
+    }
+    {
+      id: "7A6A000000001200"
+      title: "A Rune for Every Season"
+      icon: "botania:rune_spring"
+      x: -5.0d
+      y: 13.5d
+      description: [
+        "{\"text\":\"Make the seasonal set\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Combine elementary runes with the plants and materials shown for each season.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Wait for a full charge, add Livingrock and use the wand.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The altar returns rune catalysts. Collect them along with your seasonal output.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001100"]
+      shape: "diamond"
+      size: 1.15d
+      tasks: [
+        {id: "7A6A000000001201", type: "item", item: "botania:rune_spring"}
+        {id: "7A6A000000001202", type: "item", item: "botania:rune_summer"}
+        {id: "7A6A000000001203", type: "item", item: "botania:rune_autumn"}
+        {id: "7A6A000000001204", type: "item", item: "botania:rune_winter"}
+      ]
+      rewards: [
+        {id: "7A6A000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 79}
+        {id: "7A6A000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+        {id: "7A6A000000001212", auto: "disabled", type: "item", item: "botania:livingrock", count: 10}
+      ]
+    }
+    {
+      id: "7A6A000000001300"
+      title: "Seven Difficult Runes"
+      icon: "botania:rune_pride"
+      x: -5.0d
+      y: 18.0d
+      description: [
+        "{\"text\":\"Work through the seven sin recipes\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Use the seasonal pairs and Pixie Dust shown in JEI.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Keep your rune catalysts after each finish.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"These runes are used by specialized flowers, upgrades and tools. Keep a set close to the altar.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001200", "7A6A000000001F00"]
+      shape: "diamond"
+      size: 1.15d
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7A6A000000001301", type: "item", item: "botania:rune_lust"}
+        {id: "7A6A000000001302", type: "item", item: "botania:rune_gluttony"}
+        {id: "7A6A000000001303", type: "item", item: "botania:rune_greed"}
+        {id: "7A6A000000001304", type: "item", item: "botania:rune_sloth"}
+        {id: "7A6A000000001305", type: "item", item: "botania:rune_wrath"}
+        {id: "7A6A000000001306", type: "item", item: "botania:rune_envy"}
+        {id: "7A6A000000001307", type: "item", item: "botania:rune_pride"}
+      ]
+      rewards: [
+        {id: "7A6A000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 114}
+        {id: "7A6A000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 2}
+        {id: "7A6A000000001312", auto: "disabled", type: "random", table_id: 8820862820158599170L}
+      ]
+    }
+    {
+      id: "7A6A000000001400"
+      title: "Half a Pool of Green Steel"
+      icon: "botania:terrasteel_ingot"
+      x: 0.0d
+      y: 16.0d
+      description: [
+        "{\"text\":\"Create your first Terrasteel\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Build the Terrestrial Agglomeration Plate over the Livingrock and Lapis pattern in the Lexica.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Put a Spark above the plate and a charged pool, then set Manasteel, a Mana Pearl and a Mana Diamond together on the plate.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Keep half a full pool ready for the 500,000-mana craft. Auram also has an Extended Crafting combination recipe for automation.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001100", "7A6A000000000D00"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000001401", type: "auram:botania_milestone", milestone: "advancement/main/terrasteel_pickup"}
+      ]
+      rewards: [
+        {id: "7A6A000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 100}
+        {id: "7A6A000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 2}
+        {id: "7A6A000000001412", auto: "disabled", type: "item", item: "botania:livingrock", count: 8}
+        {id: "7A6A000000001413", auto: "disabled", type: "random", table_id: 8820862820158599170L}
+      ]
+    }
+    {
+      id: "7A6A000000001500"
+      title: "Tools That Drink Mana"
+      icon: "botania:terra_pick"
+      x: -10.0d
+      y: 19.0d
+      description: [
+        "{\"text\":\"Give Terrasteel a job\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Make a Terrasteel weapon and carry a charged Tablet or Band of Mana.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Compare the Terra Blade’s ranged attack to Manasteel tools. Try charging a Terra Shatterer in a pool for a mining project.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Terrasteel qualifies you for Living Armorer. The perk reduces incoming wear on Botania’s mana-repairing armor.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001400"]
+      tasks: [
+        {id: "7A6A000000001501", type: "auram:botania_milestone", milestone: "advancement/main/terrasteel_weapon_craft"}
+      ]
+      rewards: [
+        {id: "7A6A000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 65}
+        {id: "7A6A000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+      ]
+    }
+    {
+      id: "7A6A000000001600"
+      title: "Keep the Fuel Moving"
+      icon: "botania:hourglass"
+      x: -10.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Make a timed dropper loop\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Feed an Open Crate from a hopper and pulse the line with a Hovering Hourglass timer.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Place a Hopperhock by an inventory to collect overflow. Use item frames as filters.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"An Endoflame fuel line is a useful first circuit. Control the input so the crate never floods the ground.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000F00"]
+      tasks: [
+        {id: "7A6A000000001601", type: "item", item: "botania:hourglass"}
+        {id: "7A6A000000001602", type: "item", item: "botania:open_crate"}
+        {id: "7A6A000000001603", type: "item", item: "botania:hopperhock"}
+      ]
+      rewards: [
+        {id: "7A6A000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 51}
+        {id: "7A6A000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+      ]
+    }
+    {
+      id: "7A6A000000001700"
+      title: "The Garden Does the Work"
+      icon: "botania:rannuncarpus"
+      x: -14.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Build a small planting cell\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Feed mana to an Agricarnation for crops and a Rannuncarpus for placeable blocks.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Test a small cell that drops only what you want placed. Use a drum and Hopperhock for harvesting and collection.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Jaded Amaranthus grows mystical flowers. Use the Lexica for complete farm challenge layouts.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001600"]
+      tasks: [
+        {id: "7A6A000000001701", type: "item", item: "botania:agricarnation"}
+        {id: "7A6A000000001702", type: "item", item: "botania:rannuncarpus"}
+      ]
+      rewards: [
+        {id: "7A6A000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 48}
+      ]
+    }
+    {
+      id: "7A6A000000001800"
+      title: "A Flower That Finds Ore"
+      icon: "botania:orechid"
+      x: -10.0d
+      y: 7.5d
+      description: [
+        "{\"text\":\"Make an Orechid test site\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Place normal stone in reach of an Orechid and link the flower to a large Mana Pool.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Let the flower convert a block, then harvest it. Give conversions time and budget for the mana.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Orechid Ignem uses Netherrack and Marimorphosis changes stone by biome. A Bore Lens is useful for harvesting.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001600", "7A6A000000001100"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7A6A000000001801", type: "item", item: "botania:orechid"}
+      ]
+      rewards: [
+        {id: "7A6A000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 62}
+        {id: "7A6A000000001811", auto: "disabled", type: "item", item: "minecraft:stone", count: 32}
+      ]
+    }
+    {
+      id: "7A6A000000001900"
+      title: "A Pool With a Catalyst"
+      icon: "botania:alchemy_catalyst"
+      x: -5.0d
+      y: 8.0d
+      description: [
+        "{\"text\":\"Place a catalyst under a pool\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Make an Alchemy Catalyst and place it directly below a charged pool.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Try one conversion shown in JEI. Keep a plain pool nearby for normal infusions.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The Conjuration Catalyst is a later upgrade for allowed duplication recipes. Each drop still costs mana.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000000D00"]
+      tasks: [
+        {id: "7A6A000000001901", type: "item", item: "botania:alchemy_catalyst"}
+      ]
+      rewards: [
+        {id: "7A6A000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 45}
+      ]
+    }
+    {
+      id: "7A6A000000001A00"
+      title: "Bottle a Garden Remedy"
+      icon: "botania:brewery"
+      x: -10.0d
+      y: 12.0d
+      description: [
+        "{\"text\":\"Finish a Botanical Brewery recipe\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Set a Brewery to receive mana. Add an empty vial or flask and the exact herbs and materials for a brew.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Collect the filled vessel. Try a Rejuvenation brew, Incense Stick or Blood Pendant once you have the ingredients.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Flasks give more uses than vials. The Lexica lists recipes and supported containers.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001100"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7A6A000000001A01", type: "auram:botania_milestone", milestone: "advancement/main/brew_pickup"}
+      ]
+      rewards: [
+        {id: "7A6A000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 56}
+        {id: "7A6A000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+        {id: "7A6A000000001A12", auto: "disabled", type: "item", item: "botania:vial", count: 3}
+      ]
+    }
+    {
+      id: "7A6A000000001B00"
+      title: "Keep the Enchanted Book"
+      icon: "botania:mana_pylon"
+      x: -14.0d
+      y: 12.0d
+      description: [
+        "{\"text\":\"Activate a Mana Enchanter\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Follow the Lexica’s multiblock pattern and assemble the Mana Enchanter.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Use the wand on the centerpiece, then use mana and enchanted books around a compatible item.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The native milestone records the structure activation. The setup can reuse the books after a valid enchantment.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001100"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7A6A000000001B01", type: "auram:botania_milestone", milestone: "advancement/main/enchanter_make"}
+      ]
+      rewards: [
+        {id: "7A6A000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 68}
+        {id: "7A6A000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+      ]
+    }
+    {
+      id: "7A6A000000001C00"
+      title: "A Burst Carries a Signal"
+      icon: "botania:mana_detector"
+      x: -14.0d
+      y: 8.0d
+      description: [
+        "{\"text\":\"Build a compact automation station\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Use an Animated Torch to direct power and a Crafty Crate to assemble recipe inputs in order.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Pair the setup with a Mana Detector, a timer or a level signal.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Red String devices and the Forest Eye can route later signals. Try the native cobble, quarry or flower farm challenges.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001600"]
+      tasks: [
+        {id: "7A6A000000001C01", type: "item", item: "botania:animated_torch"}
+        {id: "7A6A000000001C02", type: "item", item: "botania:crafty_crate"}
+      ]
+      rewards: [
+        {id: "7A6A000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 44}
+      ]
+    }
+    {
+      id: "7A6A000000001D00"
+      title: "Feed the Hungrier Flowers"
+      icon: "botania:kekimurus"
+      x: -10.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Set up two new mana generators\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Feed the Gourmaryllis alternating foods while keeping its cooldown in mind.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Give the Munchdew leaves, then compare its bursts to a steady Endoflame line.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Advanced flower projects include cake for Kekimurus, alternating wool for Spectrolus, and a cellular pattern for Dandelifeon.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001600"]
+      tasks: [
+        {id: "7A6A000000001D01", type: "item", item: "botania:gourmaryllis"}
+        {id: "7A6A000000001D02", type: "item", item: "botania:munchdew"}
+      ]
+      rewards: [
+        {id: "7A6A000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 53}
+      ]
+    }
+    {
+      id: "7A6A000000001E00"
+      title: "A Door to Trade"
+      icon: "botania:alfheim_portal"
+      x: 0.0d
+      y: 20.0d
+      description: [
+        "{\"text\":\"Open a working Portal to Alfheim\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Build the exact Livingwood and Glimmering Livingwood frame from the Lexica.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• In Auram, make the glimmering blocks with Veridium from Aether Redux. Place at least two Natura Pylons atop full Mana Pools.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Charge the pools evenly and use the Wand of the Forest on the portal. The standard two-pylon layout opens for 100,000 mana from each pool.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"A stable portal leads to trade. Supply mana for opening and additional exchanges.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001400"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000001E01", type: "auram:botania_milestone", milestone: "alfheim"}
+      ]
+      rewards: [
+        {id: "7A6A000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 112}
+        {id: "7A6A000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 2}
+      ]
+    }
+    {
+      id: "7A6A000000001F00"
+      title: "Answers From Alfheim"
+      icon: "botania:elementium_ingot"
+      x: 0.0d
+      y: 24.0d
+      description: [
+        "{\"text\":\"Throw the trade items through\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Trade two Manasteel for Elementium, a Mana Diamond for Dragonstone, a Mana Pearl for Pixie Dust and Livingwood Logs for Dreamwood.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Send the Lexica through as well and retrieve the returned book with Elven Knowledge.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Trade inputs are consumed except for the guidebook. A player who already upgraded their Lexica gets credit for opening the gate.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001E00"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000001F01", type: "auram:botania_milestone", milestone: "advancement/main/elf_lexicon_pickup"}
+        {id: "7A6A000000001F02", type: "item", item: "botania:elementium_ingot"}
+        {id: "7A6A000000001F03", type: "item", item: "botania:dragonstone"}
+        {id: "7A6A000000001F04", type: "item", item: "botania:pixie_dust"}
+        {id: "7A6A000000001F05", type: "item", item: "botania:dreamwood_log"}
+      ]
+      rewards: [
+        {id: "7A6A000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 115}
+        {id: "7A6A000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 2}
+        {id: "7A6A000000001F12", auto: "disabled", type: "random", table_id: 8820862820158599170L}
+      ]
+    }
+    {
+      id: "7A6A000000002000"
+      title: "Spreading Power After Alfheim"
+      icon: "botania:elven_spreader"
+      x: 5.0d
+      y: 24.0d
+      description: [
+        "{\"text\":\"Build Auram’s Elven Mana Spreader\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Make Glimmering Dreamwood with the combination recipe and stock Dreamwood Twigs.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• On an Advanced Table, use the Manasteel-era spreader, Terrasteel and Tinkers’ Amethyst Bronze Large Plates shown in JEI.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Dreamwood glimmering in Auram is a separate powered recipe. Thermal Signalum and ProjectRed Electrotine go into it.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001F00"]
+      tasks: [
+        {id: "7A6A000000002001", type: "item", item: "botania:elven_spreader"}
+      ]
+      rewards: [
+        {id: "7A6A000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 83}
+        {id: "7A6A000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+      ]
+    }
+    {
+      id: "7A6A000000002100"
+      title: "Route Mana Into Tools"
+      icon: "botania:mana_mirror"
+      x: 5.0d
+      y: 20.0d
+      description: [
+        "{\"text\":\"Make your second mana circuit\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Use a Mana Mirror on a pool to link your inventory’s mana requests to that supply.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Put a Dominant Spark augment on a receiving pool and compare transfer to nearby ordinary Sparks.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Keep the supplying pool accessible and stocked. Retain a tablet for circumstances where the link is unavailable.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001E00", "7A6A000000000C00"]
+      tasks: [
+        {id: "7A6A000000002101", type: "item", item: "botania:mana_mirror"}
+        {id: "7A6A000000002102", type: "item", item: "botania:spark_upgrade_dominant"}
+      ]
+      rewards: [
+        {id: "7A6A000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 62}
+      ]
+    }
+    {
+      id: "7A6A000000002200"
+      title: "Let Storage Answer"
+      icon: "botania:corporea_index"
+      x: 0.0d
+      y: 28.0d
+      description: [
+        "{\"text\":\"Make a small Corporea network\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Place a Master Corporea Spark on a dedicated anchor and normal Corporea Sparks on your storage and the Index.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Place a few named test items in storage. Stand near the Index and use its chat request syntax from the Lexica.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The master coordinates the network. Use regular Sparks on the inventories you want to withdraw from. The next node records a successful large request.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001F00", "7A6A000000002E00"]
+      shape: "diamond"
+      size: 1.15d
+      tasks: [
+        {id: "7A6A000000002201", type: "item", item: "botania:corporea_index"}
+        {id: "7A6A000000002202", type: "item", item: "botania:corporea_spark_master"}
+        {id: "7A6A000000002203", type: "item", item: "botania:corporea_spark"}
+      ]
+      rewards: [
+        {id: "7A6A000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 80}
+        {id: "7A6A000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+      ]
+    }
+    {
+      id: "7A6A000000002300"
+      title: "Make a Request Physical"
+      icon: "botania:corporea_funnel"
+      x: -5.0d
+      y: 28.0d
+      description: [
+        "{\"text\":\"Turn requests into automation\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Set a Corporea Funnel facing delivery storage and specify the request with an item frame.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Use an Interceptor and a Retainer to watch for and retry requests. Try a Red String Container for remote insertion.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The Crystal Cube monitors stock. Keep the Corporea side separate from mana-Spark wiring.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000002200"]
+      tasks: [
+        {id: "7A6A000000002301", type: "item", item: "botania:corporea_funnel"}
+        {id: "7A6A000000002302", type: "item", item: "botania:corporea_interceptor"}
+        {id: "7A6A000000002303", type: "item", item: "botania:red_string_container"}
+      ]
+      rewards: [
+        {id: "7A6A000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 76}
+        {id: "7A6A000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+      ]
+    }
+    {
+      id: "7A6A000000002400"
+      title: "A Thousand Stacks by Corporea"
+      icon: "botania:corporea_crystal_cube"
+      x: 0.0d
+      y: 32.0d
+      description: [
+        "{\"text\":\"Make the Lexica’s large Corporea request\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Stock a network with at least 65,536 items of one kind across ordinary Corporea Sparks.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Make one request at the Index and route the items to safe collection.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The native challenge checks 65,536 actually extracted items in a single request. Use bulk storage and plan where they will arrive.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000002200"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000002401", type: "auram:botania_milestone", milestone: "advancement/challenge/super_corporea_request"}
+      ]
+      rewards: [
+        {id: "7A6A000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 130}
+        {id: "7A6A000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 2}
+        {id: "7A6A000000002412", auto: "disabled", type: "random", table_id: 8820862820158599171L}
+      ]
+    }
+    {
+      id: "7A6A000000002500"
+      title: "A Flower With an Unusual Harvest"
+      icon: "botania:loonium"
+      x: -5.0d
+      y: 24.0d
+      description: [
+        "{\"text\":\"Experiment with rare flora\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Feed a Loonium a stocked mana line and enclose its spawn area. Defeat its spawned mobs to recover their cargo.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Make a Spectranthemum and test its mana-powered item relocation with a marked destination.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Look through the Lexica’s functional flowers for containment, transport, teleport and utility options.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001F00"]
+      tasks: [
+        {id: "7A6A000000002501", type: "item", item: "botania:loonium"}
+        {id: "7A6A000000002502", type: "item", item: "botania:spectranthemum"}
+      ]
+      rewards: [
+        {id: "7A6A000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 69}
+        {id: "7A6A000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+      ]
+    }
+    {
+      id: "7A6A000000002600"
+      title: "Travel by Living Light"
+      icon: "botania:light_launcher"
+      x: 8.0d
+      y: 28.0d
+      description: [
+        "{\"text\":\"Ride a Luminizer line\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Build two Luminizers, link them with the wand and ride the line.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Craft a Sojourner’s Sash for travel on foot and give it portable mana.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"An unlocked Canopy Step reduces the remaining fall damage while a Botania sash is worn. The later Tiara has its own flight controls.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001F00"]
+      tasks: [
+        {id: "7A6A000000002601", type: "auram:botania_milestone", milestone: "advancement/main/luminizer_ride"}
+        {id: "7A6A000000002602", type: "item", item: "botania:travel_belt"}
+      ]
+      rewards: [
+        {id: "7A6A000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 58}
+      ]
+    }
+    {
+      id: "7A6A000000002700"
+      title: "Export Mana to the Rest of Auram"
+      icon: "botania:mana_fluxfield"
+      x: 10.0d
+      y: 24.0d
+      description: [
+        "{\"text\":\"Build a mana interface\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Aim a spreader at a Mana Fluxfield for RF output.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Throw an AE2 Fluid Cell Housing into a pool with 100,000 mana to make an Applied Botanics Mana Cell Housing.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The housing starts storage through Applied Botanics. JEI shows the current pack recipes for the cell and the ME interface.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001F00"]
+      tasks: [
+        {id: "7A6A000000002701", type: "item", item: "botania:mana_fluxfield"}
+        {id: "7A6A000000002702", type: "item", item: "appbot:mana_cell_housing"}
+      ]
+      rewards: [
+        {id: "7A6A000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 67}
+      ]
+    }
+    {
+      id: "7A6A000000002800"
+      title: "A Garden Worth Defending"
+      icon: "botania:gaia_pylon"
+      x: 5.0d
+      y: 32.0d
+      description: [
+        "{\"text\":\"Win the Ritual of Gaia\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Build a beacon arena outdoors and place four Gaia Pylons in the Lexica’s pattern.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Sneak-use Terrasteel on the beacon to summon. Bring gear, room to move and ways to handle the waves of mobs.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The victory is credited by Botania to participating players. Pick up Spirits for the next ritual and qualify for Gaia Resolve.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001F00"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000002801", type: "auram:botania_milestone", milestone: "advancement/main/gaia_guardian_kill"}
+      ]
+      rewards: [
+        {id: "7A6A000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 140}
+        {id: "7A6A000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 2}
+      ]
+    }
+    {
+      id: "7A6A000000002900"
+      title: "Call the Guardian Back"
+      icon: "botania:gaia_ingot"
+      x: 5.0d
+      y: 36.0d
+      description: [
+        "{\"text\":\"Win the harder Ritual of Gaia\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Combine a Terrasteel Ingot with four Spirits to make a Gaia Spirit Ingot.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Summon again using the Gaia Spirit Ingot and defeat the harder Guardian.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"The hard-mode kill is a separate native achievement. A Dice of Fate is part of its reward pool.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000002800"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7A6A000000002901", type: "auram:botania_milestone", milestone: "advancement/challenge/gaia_guardian_hardmode"}
+      ]
+      rewards: [
+        {id: "7A6A000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 170}
+        {id: "7A6A000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 3}
+        {id: "7A6A000000002912", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7A6A000000002913", auto: "disabled", type: "random", table_id: 8820862820158599171L}
+      ]
+    }
+    {
+      id: "7A6A000000002A00"
+      title: "A Roll of Your Own"
+      icon: "botania:dice"
+      x: 0.0d
+      y: 37.0d
+      description: [
+        "{\"text\":\"Collect your personal Dice of Fate\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Pick up a Dice of Fate from the harder Guardian, then use it to receive a relic.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Try its abilities and inspect the relic’s owner binding.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Roll with the character who earned the dice. Repeat the harder ritual for further relics.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000002900"]
+      tasks: [
+        {id: "7A6A000000002A01", type: "item", item: "botania:dice"}
+      ]
+      rewards: [
+        {id: "7A6A000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 70}
+        {id: "7A6A000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+        {id: "7A6A000000002A12", auto: "disabled", type: "item", item: "botania:life_essence", count: 3}
+      ]
+    }
+    {
+      id: "7A6A000000002B00"
+      title: "Wings With a Time Limit"
+      icon: "botania:flight_tiara"
+      x: 10.0d
+      y: 35.0d
+      description: [
+        "{\"text\":\"Use a Flügel Tiara\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Make a Flügel Tiara with the materials from Alfheim and Gaia.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Make a colored wing variant, equip it and bring mana. Watch the flight bar and touch down to recharge.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Reserve a place to land. Start close to the ground until you know the range and controls.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000002800"]
+      tasks: [
+        {id: "7A6A000000002B01", type: "item", item: "botania:flight_tiara"}
+        {id: "7A6A000000002B02", type: "auram:botania_milestone", milestone: "advancement/main/tiara_wings"}
+      ]
+      rewards: [
+        {id: "7A6A000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 84}
+        {id: "7A6A000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+      ]
+    }
+    {
+      id: "7A6A000000002C00"
+      title: "Larger Bursts for a Larger Garden"
+      icon: "botania:gaia_spreader"
+      x: 10.0d
+      y: 31.0d
+      description: [
+        "{\"text\":\"Assemble Auram’s Gaia Mana Spreader\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Use the runic garden to stock Terrasteel and the ritual for a Gaia Spirit Ingot.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Follow the 7×7 Extended Crafting pattern with Glimmering Dreamwood, Thermal plates, Crystaltine Nuggets and a Reinforced Echo Shard.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Keep the advanced burst line short and aligned. Use a separate line to compare lens behavior.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000002800", "7A6A000000002000"]
+      shape: "diamond"
+      size: 1.15d
+      tasks: [
+        {id: "7A6A000000002C01", type: "item", item: "botania:gaia_spreader"}
+      ]
+      rewards: [
+        {id: "7A6A000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 100}
+        {id: "7A6A000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 1}
+      ]
+    }
+    {
+      id: "7A6A000000002D00"
+      title: "A Guardian Without Armor"
+      icon: "botania:life_essence"
+      x: 5.0d
+      y: 40.0d
+      description: [
+        "{\"text\":\"Try the Lexica’s unarmored ritual\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Remove your armor before taking on the Guardian and meet the native challenge’s conditions.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Practice dodging the floor hazards and handling the reinforcement waves on an ordinary ritual first.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"This voluntary capstone uses the native unarmored achievement.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000002900"]
+      shape: "diamond"
+      size: 1.15d
+      tasks: [
+        {id: "7A6A000000002D01", type: "auram:botania_milestone", milestone: "advancement/challenge/gaia_guardian_no_armor"}
+      ]
+      rewards: [
+        {id: "7A6A000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 140}
+        {id: "7A6A000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:elven", amount: 2}
+        {id: "7A6A000000002D12", auto: "disabled", type: "random", table_id: 8820862820158599171L}
+      ]
+    }
+    {
+      id: "7A6A000000002E00"
+      title: "Bottle the Air of the End"
+      icon: "botania:ender_air_bottle"
+      x: -5.0d
+      y: 25.5d
+      description: [
+        "{\"text\":\"Collect a supply of Ender Air\",\"color\":\"#92df9a\",\"bold\":true}"
+        "{\"text\":\"• Bring empty Glass Bottles to the End and use them on the air.\",\"color\":\"#edf5e9\"}"
+        "{\"text\":\"• Reserve some for Corporea Sparks and the Index. Try the Ender Hand or Red String projects with extra bottles.\",\"color\":\"#edf5e9\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#9adbd0\",\"bold\":true}"
+        "{\"text\":\"Ender Air opens the storage and utility branch after Alfheim. You can stock bottles during any trip to the End.\",\"color\":\"#d2e7cc\"}"
+      ]
+      dependencies: ["7A6A000000001E00"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7A6A000000002E01", type: "auram:botania_milestone", milestone: "advancement/main/ender_air_make"}
+      ]
+      rewards: [
+        {id: "7A6A000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:elven", amount: 44}
+        {id: "7A6A000000002E11", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 6}
+      ]
+    }
+  ]
+  quest_links: []
+}
