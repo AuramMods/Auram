@@ -15,7 +15,7 @@ gameplay. Start each chapter's research in [the progression template](progressio
 | --- | --- | --- |
 | Thaumcraft gameplay in Thaumaturge | Thaumcraft | Thaumaturge (`auram:thaumaturge`) |
 | Astral Sorcery | Astral Sorcery | Astrosorcerer (`auram:astrosorcerer`) |
-| Botania | Botania | Elven (`auram:elven`) |
+| [Botania](progression/botania.md) | Botania | Elven (`auram:elven`) |
 | Blood Magic | Blood Magic | Demonic (`auram:demonic`) |
 | Ars Magica Legacy | Ars Magica | Decide with the chapter |
 
