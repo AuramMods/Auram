@@ -60,3 +60,125 @@ Emitters also tick without a player. An actor can be associated with
 the real filter or threshold edit and credited when the native output
 changes. Preserve native control over redstone, filters, slot capacity,
 chunk loading, permissions, and the source and destination item counts.
+
+## The Inventory Office
+
+Accounting is `auram:accounting`, with the Inventory Connector icon and
+a teal `#5EC2AC` accent. The chapter starts when the player crafts, places,
+or carries a Storage Terminal, Crafting Terminal, or Inventory Connector.
+They can also start by taking part in successful Tom’s work. A chest,
+glowstone, or comparator on its own leaves the chapter hidden. There is
+no native Tom’s manual. The welcome directs the player to the same Shift
+tooltips used for the research.
+
+Existing players qualify from exact starter-item crafting statistics or
+possession. Hardware tasks also check their crafting stats, installation
+receipts, and possession, so a placed component or an upgraded handheld
+need not be made again. The 1.7.1 mod has no history for individual
+transfers, terminal crafting, private links or stock transitions. Do those
+with the installed Auram version for credit. Field receipts are personal
+and survive death and reconnect. The Journal’s completion is shared by
+FTB teams. Each player unlocks Accounting with their own work before they
+can claim their individual skill XP and Knowledge.
+
+The map has four starting clusters. The terminal desk proceeds from
+deposit to withdrawal and paid crafting. The local bank proceeds from
+audit to trim, frames, proxy access and crate collection. The routing
+desk splits into filter policy, hopper dispatch and stock monitoring.
+The handheld branch grows from aimed to bound access, with optional
+beacon and private channel work. The capstone combines seven actual
+work receipts and is separate from the optional relay branches.
+
+### Manual rewards
+
+| Tier and table ID | Earliest quest | One weighted draw |
+| --- | --- | --- |
+| Desk Drawer, Common (`7AB100000000F001`) | Post the First Deposit | Inventory Trim ×6 (5), Inventory Cable ×6 (4), Comparator ×2 (3), Redstone ×12 (5) |
+| Fitting Cabinet, Rare (`7AB100000000F002`) | File a Working Filter | Inventory Cable Connector ×2 (5), Filtered Inventory Cable Connector ×1 (4), Item Filter ×2 (4), Framed Inventory Cable ×12 (5) |
+| Expansion Crate, Epic (`7AB100000000F003`) | Sign the Master Ledger | Crafting Terminal ×1 (2), Basic Inventory Hopper ×3 (5), Level Emitter ×3 (5), Filtered Inventory Cable Connector ×4 (6) |
+
+Common provides basic building stock at the first terminal. Rare replenishes
+the hardware and control pieces for a player who already operates a
+filtered endpoint. Framing uses sticks and the established cable recipe.
+The capstone guarantees 24 cables, two filtered endpoints, and one
+permanent Power alongside the epic roll. All epic outcomes expand a
+system the player has already demonstrated. The crafting and portable
+hardware are available before the capstone. No random roll is required
+to finish a branch.
+
+## Gameplay XP
+
+| Activity | Native success and credit owner | First XP | Repeat XP per five-minute bucket |
+| --- | --- | ---: | --- |
+| Enter Accounting | Real starter item, held hardware, saved crafting stat, or personally accepted work | 12 | — |
+| Make equipment | Native crafted Tom’s output after discovery | 8 per part type | 1 per result, up to 20 |
+| Deposit and withdraw | Actual net change on the player’s cursor, inventory, or shift-deposited slot | 10 in each direction | 1 / 2 / 3 for batches of 1–7 / 8–31 / 32+ items, up to 30 per direction |
+| Craft at the terminal | After the paid crafting result processes and refreshes ingredients for the player | 16 | 3 per result, up to 42 |
+| Audit storage | Real right-click report with connected slots | 14 | — |
+| Configure filtering | Apply a real nonempty hopper filter, or change an endpoint’s native policy | 11 / 14 | — |
+| Dispatch an item | Successfully accepted non-simulated hopper insertion | 18 | 2 per success, up to 46 |
+| Configure and work a stock emitter | Accepted threshold submission with a real filter, followed by a native powered-state transition | 11 / 18 | 2 per output change, up to 22 |
+| Open a wireless terminal | Actual server storage menu opens through the handheld or native hotkey | 14 aimed, 19 bound, 20 beyond local range, 24 cross-dimension | 2 per opened menu, up to 16 |
+| Access a linked bank | Selected receiving channel resolves actual remote slots via native loaded endpoints | 24 | — |
+
+These XP buckets are per player and shared across their devices. Survival
+players earn the receipt and XP. Fake players, spectators, creative
+players, failed transfers, unidentified automation and unaccepted opens
+receive none. Automation uses the most recent real operator. The hopper
+accepts its placer or the player applying a nonempty filter. The emitter
+takes the player who submits a threshold with a configured filter. A
+remote receiver takes the player who selects a valid receiving channel.
+The owner must be online in the same dimension for the machine XP or
+ranked convenience to apply. Distance permissions still apply to the
+native interactions. No global inventory or chunk scan was added.
+
+## Ranked adaptations
+
+All five cost 1 at purchase with a base cost of 2, cap at three ranks,
+and have distinct 16×16 icons. Each gated perk needs personal native
+work, including for players on an FTB team.
+
+| ID | Personal unlock | Rank I / II / III |
+| --- | --- | --- |
+| `auram:accounting/posting_slip` | Accepted terminal deposit | Show item and signed quantity for transfers of 16+ / 8+ / any number of items. At most one message every five ticks. |
+| `auram:accounting/network_survey` | Audit an Inventory Connector with slots | Show occupied-slot percentage / also count live direct inventory endpoints / also show the largest endpoint’s slot count. Queries existing handlers on explicit audits. |
+| `auram:accounting/scheduled_dispatch` | Operate a native hopper that moves an item | 8 / 6 / 4 tick cooldown after a successful transfer instead of 10. Redstone state, one-item capacity and all availability checks still apply. |
+| `auram:accounting/steady_signal` | Operate a configured stock emitter through an output transition | Keep an already powered emitter on across 1 / 2 / 3 additional items at the cutoff. Stock turn-on thresholds are unchanged. For a Less Than target of 16, rank II releases at 18. For Greater Than 16 it releases at 14. |
+| `auram:accounting/portable_desk` | Open actual storage through the aimed handheld | +4 / +8 / +12 blocks of basic ray reach and +16 / +32 / +48 blocks of advanced menu radius. Native line of sight, bound position, beacon settings and chunk loading still apply. |
+
+## Quest ledger
+
+| Order | Depends on | Evidence | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| The Inventory Office (`7AB1000000000100`) | — | `discovery` | 10 / 1 / 0 | — | Shift help · Inventory Connector |
+| The First Terminal (`7AB1000000000200`) | The Inventory Office | `toms_storage:ts.storage_terminal` | 12 / 2 / 0 | — | storage_terminal.json |
+| Post the First Deposit (`7AB1000000000300`) | The First Terminal | `desk/deposit` | 15 / 2 / 0 | Common roll | StorageTerminalMenu.onInteract |
+| Balance the First Entry (`7AB1000000000400`) | Post the First Deposit | `desk/withdraw` | 12 / 2 / 0 | — | Terminal controls and accepted withdrawal |
+| A Desk with a Grid (`7AB1000000000500`) | Post the First Deposit | `toms_storage:ts.crafting_terminal` | 15 / 2 / 0 | — | crafting_terminal.json |
+| Pay the Crafting Bill (`7AB1000000000600`) | A Desk with a Grid | `desk/craft` | 18 / 3 / 0 | Inventory Cable ×6 | CraftingTerminalBlockEntity.craft |
+| Join the Chest Bank (`7AB1000000000700`) | The Inventory Office | `toms_storage:ts.inventory_connector` | 12 / 2 / 0 | — | inventory_connector.json |
+| Read the Slot Count (`7AB1000000000800`) | Join the Chest Bank | `network/audit` | 17 / 2 / 0 | — | InventoryConnectorBlockEntity.getUsage |
+| Bridge the Gap (`7AB1000000000900`) | Read the Slot Count | `toms_storage:ts.trim` | 11 / 2 / 0 | — | trim.json and local connector search |
+| Match the Joinery (`7AB1000000000A00`) | Bridge the Gap | `toms_storage:ts.paint_kit` | 11 / 1 / 0 | — | paint_kit.json and trim_clean.json |
+| Expose an Awkward Face (`7AB1000000000B00`) | Read the Slot Count | `toms_storage:ts.inventory_proxy` | 13 / 2 / 0 | — | inventory_proxy.json and face handler |
+| Make a Collection Chute (`7AB1000000000C00`) | Expose an Awkward Face | `toms_storage:ts.open_crate` | 11 / 1 / 0 | — | open_crate.json and OpenCrateBlockEntity |
+| Build the Frame Around It (`7AB1000000000D00`) | Read the Slot Count | `toms_storage:ts.inventory_cable_framed`, `toms_storage:ts.inventory_cable_connector_framed` | 11 / 2 / 0 | — | inventory_cable_framed.json and inventory_cable_connector_framed.json |
+| Run Cable to the Next Room (`7AB1000000000E00`) | The Inventory Office | `toms_storage:ts.inventory_cable`, `toms_storage:ts.inventory_cable_connector` | 14 / 2 / 0 | — | inventory_cable.json and inventory_cable_connector.json |
+| Give One Bank a Rule (`7AB1000000000F00`) | Run Cable to the Next Room | `toms_storage:ts.inventory_cable_connector_filtered` | 14 / 2 / 0 | — | inventory_cable_connector_filtered.json |
+| File a Working Filter (`7AB1000000001000`) | Give One Bank a Rule | `routing/endpoint`, `toms_storage:ts.item_filter` | 16 / 2 / 0 | Rare roll | InventoryConnectorFilterMenu.clickMenuButton |
+| File by Tag (`7AB1000000001100`) | File a Working Filter | `toms_storage:ts.tag_item_filter` | 12 / 2 / 0 | — | tag_item_filter.json and TagItemFilter |
+| File by Existing Stock (`7AB1000000001200`) | File a Working Filter | `toms_storage:ts.polymorphic_item_filter` | 12 / 2 / 0 | — | poly_item_filter.json and PolymorphicItemFilter |
+| Build a Dispatch Line (`7AB1000000001300`) | Run Cable to the Next Room | `toms_storage:ts.inventory_hopper_basic` | 14 / 2 / 0 | — | inventory_hopper_basic.json and native hopper block |
+| Send the First Item (`7AB1000000001400`) | Build a Dispatch Line | `routing/filter`, `routing/dispatch` | 18 / 3 / 0 | — | BasicInventoryHopperBlockEntity.update |
+| Set a Reorder Point (`7AB1000000001500`) | Run Cable to the Next Room | `toms_storage:ts.level_emitter`, `stock/configure` | 16 / 2 / 0 | — | level_emitter.json and LevelEmitterMenu.receive |
+| Count the Change (`7AB1000000001600`) | Set a Reorder Point | `stock/signal` | 18 / 3 / 0 | — | LevelEmitterBlockEntity.updateServer |
+| Bring the Desk Along (`7AB1000000001700`) | The Inventory Office | `toms_storage:ts.wireless_terminal` | 13 / 2 / 0 | — | wireless_terminal.json and Shift help |
+| Open it from the Door (`7AB1000000001800`) | Bring the Desk Along | `remote/aimed` | 16 / 2 / 0 | — | WirelessTerminalItem.use |
+| Bind the Advanced Desk (`7AB1000000001900`) | Open it from the Door | `remote/bound` | 19 / 3 / 0 | — | adv_wireless_terminal.json and AdvWirelessTerminalItem |
+| Keep Access Across Town (`7AB1000000001A00`) | Bind the Advanced Desk | `remote/beacon` | 21 / 3 / 0 | — | StorageTerminalBlockEntity.canInteractWith |
+| Take the Desk Through a Portal (`7AB1000000001B00`) | Keep Access Across Town | `remote/dimension` | 22 / 3 / 0 | — | wirelessTermBeaconLvlDim and accepted cross-dimension open |
+| Name a Private Stock Channel (`7AB1000000001C00`) | Bring the Desk Along | `toms_storage:ts.inventory_cable_connector` | 14 / 2 / 0 | — | InventoryLinkMenu and RemoteConnections |
+| Receive Stock at the Other Desk (`7AB1000000001D00`) | Name a Private Stock Channel | `remote/link` | 21 / 3 / 0 | — | InventoryCableConnectorBlockEntity.getPointedAt |
+| Sign the Master Ledger (`7AB1000000001E00`) | Balance the First Entry, Pay the Crafting Bill, Read the Slot Count, File a Working Filter, Send the First Item, Count the Change, Bind the Advanced Desk | `desk/withdraw`, `desk/craft`, `network/audit`, `routing/endpoint`, `routing/dispatch`, `stock/signal`, `remote/bound` | 33 / 5 / 1 | Inventory Cable ×24, Inventory Cable Connector (Filtered) ×2, Epic roll | Seven native work receipts |
+
+The Journal awards 461 Accounting XP, 67 Knowledge, and 1 Power across the chapter.
