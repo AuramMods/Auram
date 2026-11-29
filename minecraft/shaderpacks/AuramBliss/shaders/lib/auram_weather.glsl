@@ -13,6 +13,8 @@ uniform float auramWeatherTime;
 
 const float auramRainMistStart = 20.0;
 const float auramRainStreakEnd = 40.0;
+const ivec2 auramRainWindStartPixel = ivec2(3, 37);
+const ivec2 auramRainWindTargetPixel = ivec2(4, 37);
 
 struct AuramWeatherSample {
     vec4 field; // Wind x and z, humidity, total precipitation.
@@ -72,14 +74,35 @@ AuramWeatherSample auramSampleWeatherCells(vec2 chunk, bool fullField) {
     return result;
 }
 
+float auramWeatherEdge(vec2 chunk) {
+    vec2 boundary = min(chunk - auramWeatherBounds.xy, auramWeatherBounds.zw - chunk);
+    return smoothstep(0.0, 2.0, min(boundary.x, boundary.y));
+}
+
 AuramWeatherSample auramSampleWeather(vec2 worldPosition, bool fullField) {
     if (!auramWeatherActive) return AuramWeatherSample(vec4(0.0), vec2(0.0));
     vec2 chunk = worldPosition / 16.0;
-    vec2 boundary = min(chunk - auramWeatherBounds.xy, auramWeatherBounds.zw - chunk);
-    float edge = smoothstep(0.0, 2.0, min(boundary.x, boundary.y));
+    float edge = auramWeatherEdge(chunk);
     if (edge <= 0.0) return AuramWeatherSample(vec4(0.0), vec2(0.0));
     AuramWeatherSample result = auramSampleWeatherCells(chunk, fullField);
     return AuramWeatherSample(result.field * edge, result.detail * edge);
+}
+
+vec3 auramRainWindGoal(vec2 worldPosition) {
+    vec2 chunk = worldPosition / 16.0;
+    float edge = auramWeatherEdge(chunk);
+    if (edge <= 0.0) return vec3(0.0, 0.0, 1.0);
+    float side = auramWeatherGrid.z;
+    vec2 cell = clamp(chunk - auramWeatherGrid.xy, vec2(0.5), vec2(side - 0.5));
+    // Latest wind can filter across tiles because it does not use their individual blend phases.
+    vec2 wind = texture2DLod(auramWeather, (cell + vec2(0.0, side)) / auramWeatherAtlasSize(side), 0.0).xy;
+    ivec2 clock = ivec2(cell / 16.0) + ivec2(0, int(side * 3.0) + 128);
+    float rate = texelFetch2D(auramWeather, clock, 0).g;
+    return vec3(wind * edge, rate > 0.0 ? rate : 1.0);
+}
+
+vec2 auramBlendRainWind(vec3 start, vec2 target) {
+    return mix(start.xy, target, start.z);
 }
 
 float auramRainRoofClearance(vec3 position) {

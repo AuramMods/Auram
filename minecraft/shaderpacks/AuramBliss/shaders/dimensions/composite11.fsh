@@ -109,6 +109,7 @@ float bloomWeight(){
 }
 
 #ifdef AURAM_LOCAL_WEATHER
+    flat varying vec2 auramVisualRainWind;
     #include "/lib/auram_rain.glsl"
 #endif
 
@@ -153,9 +154,9 @@ void main() {
     #ifdef AURAM_LOCAL_WEATHER
         if (auramWeatherActive && isEyeInWater == 0) {
             #if DOF_QUALITY >= 0 && DOF_QUALITY < 5
-                col = auramResolveRain(col, texcoord, dofLodLevel);
+                col = auramResolveRain(col, texcoord, dofLodLevel, auramVisualRainWind);
             #else
-                col = auramResolveRain(col, texcoord, 0.0);
+                col = auramResolveRain(col, texcoord, 0.0, auramVisualRainWind);
             #endif
         }
     #endif

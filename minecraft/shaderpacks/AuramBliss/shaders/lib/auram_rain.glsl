@@ -79,7 +79,7 @@ float auramRainStreak(vec3 position, vec2 slope, float spacing,
 
     // Leave room for the tapered ends to fade before each column's next drop.
     float extent = mix(0.59 + depth * 0.022, 1.55 + depth * 0.035, intensity);
-    float halfLength = min(extent / period, 0.43);
+    float halfLength = 0.5 * min(extent / period, 0.43);
     if (phase < 0.45 - halfLength || phase > 0.55 + halfLength) return 0.0;
 
     vec2 cell = column + floor(falling) * vec2(0.703125, 0.4140625);
@@ -370,20 +370,22 @@ bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 
     return otherPhase;
 }
 
-AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
+AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance, vec2 rainWind) {
     AuramRainSample sampleHit = AuramRainSample(0.0, 0.0, 0.0, vec3(0.0));
     if (auramWeatherDry) return sampleHit;
 
-    // The atlas blends its previous and target wind over the full server update interval.
     AuramWeatherSample local = auramSampleWeather(origin.xz, true);
-    vec2 wind = local.field.xy;
-    vec2 windSlope = wind * (0.70 / max(1.0, length(wind)));
+    vec2 snowWind = local.field.xy;
+    vec2 snowSlope = snowWind * (0.70 / max(1.0, length(snowWind)));
+    vec2 rainSlope = rainWind * (0.70 / max(1.0, length(rainWind)));
     vec2 precipitation = auramPrecipitationAmounts(local);
     bool snow = precipitation.y > precipitation.x;
     bool mixed = min(precipitation.x, precipitation.y) > 0.035;
-    bool otherPhase = auramTracePrecipitation(sampleHit, origin, ray, surfaceDistance, windSlope, precipitation, snow);
+    bool otherPhase = auramTracePrecipitation(sampleHit, origin, ray, surfaceDistance,
+                                              snow ? snowSlope : rainSlope, precipitation, snow);
     if (mixed || otherPhase) {
-        auramTracePrecipitation(sampleHit, origin, ray, surfaceDistance, windSlope, precipitation, !snow);
+        auramTracePrecipitation(sampleHit, origin, ray, surfaceDistance,
+                                snow ? rainSlope : snowSlope, precipitation, !snow);
     }
     return sampleHit;
 }
@@ -408,12 +410,12 @@ void auramPrecipitationLight(vec3 worldPosition, float cameraSky, out vec3 sky, 
     blockLight *= 0.075;
 }
 
-vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
+vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod, vec2 rainWind) {
     vec4 viewRay = auramRainViewRay(uv);
     mat3 viewToWorld = mat3(gbufferModelViewInverse);
     vec3 ray = viewToWorld * viewRay.xyz;
     vec3 origin = cameraPosition + gbufferModelViewInverse[3].xyz;
-    AuramRainSample drops = auramTraceRain(origin, ray, viewRay.w);
+    AuramRainSample drops = auramTraceRain(origin, ray, viewRay.w, rainWind);
     if (drops.distance == 0.0) return color;
 
     float blindDistance = drops.distance * (blindness * 0.2);

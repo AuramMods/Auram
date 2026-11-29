@@ -168,8 +168,41 @@ vec2 R2_samples(float n){
 	return fract(alpha * n);
 }
 
+#ifdef AURAM_LOCAL_WEATHER
+uniform vec3 previousCameraPosition;
+
+vec3 auramUpdateRainWind(ivec2 pixel) {
+    if (!auramWeatherActive) return vec3(0.0);
+
+    vec3 goal = auramRainWindGoal((cameraPosition + gbufferModelViewInverse[3].xyz).xz);
+    vec3 start = texelFetch2D(colortex4, auramRainWindStartPixel, 0).rgb;
+    vec3 target = texelFetch2D(colortex4, auramRainWindTargetPixel, 0).rgb;
+    float stepSize = max(frameTime, 0.0) * (0.5 * goal.z);
+    if (target.z != 1.0 || frameCounter == 0 || distance(cameraPosition, previousCameraPosition) > 64.0) {
+        start = vec3(goal.xy, 1.0);
+        target = vec3(goal.xy, 1.0);
+    } else if (distance(goal.xy, target.xy) > 0.001) {
+        // Restart at the displayed wind when new snapshots arrive before the last turn has finished.
+        start = vec3(auramBlendRainWind(start, target.xy), min(stepSize, 1.0));
+        target.xy = goal.xy;
+    } else {
+        start.z = min(1.0, start.z + stepSize);
+    }
+    return pixel == auramRainWindStartPixel ? start : target;
+}
+#endif
+
 void main() {
 /* DRAWBUFFERS:4 */
+
+#ifdef AURAM_LOCAL_WEATHER
+    // Deferred1 preserves these RGB values while writing its depth into alpha.
+    ivec2 pixel = ivec2(gl_FragCoord.xy);
+    if (pixel == auramRainWindStartPixel || pixel == auramRainWindTargetPixel) {
+        gl_FragData[0] = vec4(auramUpdateRainWind(pixel), 1.0);
+        return;
+    }
+#endif
 
 gl_FragData[0] = vec4(0.0);
 float mixhistory = 0.06;
