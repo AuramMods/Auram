@@ -39,4 +39,100 @@ Start with the veil and Otherworld materials, then fork the Journal into pentacl
 
 Use the Golden Sacrificial Bowl's actual native completion and casting player. Accept actual owner-resolved job results rather than proximity. Record a placed Mineshaft's owner in its native world entity data and pay only a real insertion. Native Spirit Fire attribution uses the dropped item's vanilla owner. Chained or automatic drops without a valid owner still run normally. Preserve native Curios binding and the effect of disabled or absent adaptations. Keep receipt IDs and XP budgets bounded by explicit activity classes and installed game registries.
 
-Verify a real worked pentacle, a denied or interrupted ritual, native flame conversion and chalk, owner-bound worker outputs, real Mineshaft processing and its full-output behavior, a Native Familiar Ring or healing interaction, and the storage route. Exercise all ranks and check the exact Dictionary, returning progress, manual claims and absent-mod behavior. Review the native book and the authored Journal on a muted background client.
+Verify a real worked pentacle, a denied or interrupted ritual, native flame conversion and chalk, owner-bound worker outputs, real Mineshaft processing and its full-output behavior, a native Familiar Ring or healing interaction, and the storage route. Exercise all ranks and check the exact Dictionary, returning progress, manual claims and absent-mod behavior. Review the native book and the authored Journal on a muted background client.
+
+
+## Gameplay XP and rank costs
+
+| Activity | Native commit point and attribution | Raw Occult XP and repeat limit |
+| --- | --- | --- |
+| Discovery and Dictionary | Exact Dictionary held in either hand, craft result, or subsequent qualifying native work | 10 once for enrollment. A personally crafted Dictionary pays 7 once. |
+| Workshop hardware | Forge's accepted crafting output for the listed native bowls, tools, chalk, lamp and stock | 7 per qualifying result ID. Matching repeats pay 1, capped at 12 per activity window. |
+| Bound spirit names | Native bound Book of Binding actually taken from crafting | 9 once for each of the four tiers. Repeats pay 1 within the 12-point binding budget. |
+| Native gathering | Accepted physical break, correct harvest tool, and mature plant where appropriate | 5 per concealed material or crop block ID, then 1 from the 10-point gathering budget. |
+| Chalk | Successful new glyph write and original native wear call | 7 for the first mark, then 1 from the 10-point chalk budget. Same-color cycling does not pay. |
+| Spirit Fire | Source item entity discarded by a matched recipe and native output drop, credited to the player's drop | 8 for the first conversion and 5 per distinct Occultism output. Repeat conversions pay 1 within the 12-point fire budget. Ember Reader ordinary XP has a separate 20-server-tick cooldown. |
+| Rituals | Native validation, completed timed conditions and success callback with its actual caster | 8 for the first completed rite plus 12 per exact recipe. Matching repeats pay 2 within the 20-point rites budget. |
+| Crushers | Native paid recipe input and actual result spawn for the bound owner | 10 for the first result, then 1 within the 16-point crushing budget. |
+| Mineshaft | Accepted native output in the nine-slot grid for the survival player who placed the loaded machine | 12 for the first result and 8 for each exact lamp tier. Repeat results pay 1 within the 16-point mining budget. |
+| Healing | Successful native resource consumption and real health increase | 8 for the first heal and 1 within the 10-point healing budget. |
+| Storage | A real menu opens against a live native Actuator | 10 from direct access, 12 from the linked Remote and 12 from the linked Wormhole, once each. |
+
+Each repeatable Occult XP activity has its own five-minute budget per player. Ember Reader's ordinary XP uses a 20-server-tick cooldown. Player-owned receipts do not grant another player's Adapt line. The chapter's tasks and completion follow FTB team sharing. Adapt XP and Knowledge are separately claimed by players enrolled in Occult. The two Power rewards remain per player. Native ritual advancement reconciliation is limited to a matching loaded ritual recipe and its completed criterion. Native capture checks the existing completed familiar advancement. Older untracked chalk strokes, fire conversions, worker output, storage access and pre-integration Mineshaft ownership need a new qualifying action. A Mineshaft placed before tracking can be re-placed to establish its owner.
+
+The six adaptation IDs are `auram:occult/ember_reader`, `auram:occult/chalk_keeper`, `auram:occult/well_timed_rites`, `auram:occult/crusher_rapport`, `auram:occult/lamp_steward`, and `auram:occult/spirit_tender`. All have three ranks, Adapt's initial cost 1 and base cost 2. Saved chalk and lamp wear credit is remainder-based. Ritual cadence rounds to whole game ticks, keeps at least one tick, and still waits for required ritual conditions. The healer respects the healed spirit's maximum health. Disabling a perk restores its native behavior.
+
+## Reward pools
+
+| Tier | Earliest safe payout | Entries as stack count × relative weight |
+| --- | --- | --- |
+| Common | Complete a first practical route such as Lift the Veil, Lay Out a Pentacle or Make a Magic Lamp | Datura Seeds 5 × 5, Datura 3 × 4, Otherworld Ashes 4 × 4, Silver Ingots 3 × 4, Bone Meal 8 × 4, Candles 4 × 3 |
+| Rare | A branch-specific step after the first welcome spoke, such as Purified Materials or the first successful Aviar's Circle | Sacrificial Bowls 2 × 4, Purified Ink 2 × 4, Spirit Attuned Gem 1 × 3, Otherworld Essence 2 × 4, Silver Ingots 7 × 5, Demon's Dream Essence 1 × 3 |
+| Epic | A Working Spirit Workshop or A Master of the Circles | Second-tier Storage Stabilizer 1 × 4, Otherworld Essence 6 × 5, Spirit Attuned Gems 4 × 3, Demon's Dream Essence 3 × 4, Red Chalk 1 × 4, Purple Chalk 1 × 3 |
+
+The two late orders add personal Power and a one-stack Epic draw. The Workshop also pays a guaranteed second-tier Stabilizer. The Master pays two guaranteed concentrated essences. The 58 stable quest IDs live under chapter `7B00000000000000`. Tips assets live in `minecraft/kubejs/assets/auram/tips/occultism/`.
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Open the Dictionary of Spirits (`7B00000000000100`) | — | `discovery` | 10 / 1 / 0 | — | getting_started/intro |
+| Lift the Veil (`7B00000000000200`) | Open the Dictionary of Spirits | `occultism:datura`, `occultism:divination_rod` | 14 / 2 / 0 | minecraft:torch ×8, Common roll | getting_started/divination_rod |
+| The Hidden Grove (`7B00000000000300`) | Lift the Veil | `occultism:otherworld_log`, `occultism:otherworld_sapling` | 16 / 3 / 0 | Common roll | getting_started/demons_dream |
+| Silver for the Workshop (`7B00000000000400`) | Lift the Veil | `occultism:silver_ingot` | 16 / 3 / 0 | Common roll | getting_started/ritual_prep_bowl |
+| Tend the Spirit Fire (`7B00000000000500`) | Lift the Veil | `fire/convert` | 19 / 3 / 0 | Demon's Dream Fruit ×2, Common roll | getting_started/spirit_fire |
+| Purified Materials (`7B00000000000600`) | Tend the Spirit Fire | `fire/purified_ink`, `fire/spirit_attuned_gem` | 21 / 4 / 0 | Rare roll | spirit_fire/purified_ink.json |
+| See Through the Lenses (`7B00000000000700`) | Tend the Spirit Fire | `ritual/craft_infused_lenses`, `occultism:otherworld_goggles` | 21 / 4 / 0 | Rare roll | getting_started/otherworld_goggles |
+| Carry the Infused Pick (`7B00000000000800`) | See Through the Lenses | `ritual/craft_infused_pickaxe` | 23 / 5 / 0 | Rare roll | getting_started/infused_pickaxe |
+| Read the Nether Vein (`7B00000000000900`) | Carry the Infused Pick | `occultism:raw_iesnium`, `occultism:iesnium_pickaxe` | 22 / 5 / 0 | Rare roll | getting_started/iesnium |
+| Lay Out a Pentacle (`7B00000000000A00`) | Open the Dictionary of Spirits | `occultism:golden_sacrificial_bowl`, `occultism:sacrificial_bowl`, `chalk/mark` | 17 / 2 / 0 | Sacrificial Bowl ×2, Common roll | getting_started/ritual_prep_bowl |
+| Four Colors of Chalk (`7B00000000000B00`) | Lay Out a Pentacle | `occultism:chalk_white`, `occultism:chalk_gold`, `occultism:chalk_red`, `occultism:chalk_purple`, `occultism:brush` | 16 / 3 / 0 | Common roll | pentacles/chalk_uses |
+| Bind a Foliot Name (`7B00000000000C00`) | Lay Out a Pentacle | `binding/foliot` | 19 / 3 / 0 | Common roll | getting_started/books_of_binding |
+| Aviar's Circle (`7B00000000000D00`) | Bind a Foliot Name | `ritual/summon_foliot_crusher` | 21 / 4 / 0 | minecraft:raw_copper ×4, Rare roll | getting_started/first_ritual |
+| A Satchel for the Road (`7B00000000000E00`) | Aviar's Circle | `ritual/craft_satchel` | 23 / 5 / 0 | Rare roll | crafting_rituals/craft_satchel |
+| Trade Outside the Veil (`7B00000000000F00`) | Aviar's Circle | `ritual/summon_foliot_sapling_trader` | 23 / 5 / 0 | Rare roll | summoning_rituals/summon_otherworld_sapling_trader |
+| The Otherstone Trader (`7B00000000001000`) | Trade Outside the Veil | `ritual/summon_foliot_otherstone_trader` | 25 / 5 / 0 | Rare roll | summoning_rituals/summon_otherstone_trader |
+| Names with Greater Reach (`7B00000000001100`) | Bind a Foliot Name | `binding/djinni`, `binding/afrit`, `binding/marid` | 21 / 4 / 0 | Rare roll | getting_started/books_of_binding |
+| The First Working Crusher (`7B00000000001200`) | Open the Dictionary of Spirits | `ritual/summon_foliot_crusher`, `crusher/work` | 17 / 2 / 0 | Common roll | summoning_rituals/summon_crusher_t1 |
+| A Djinni Crusher (`7B00000000001300`) | The First Working Crusher | `ritual/summon_djinni_crusher` | 19 / 3 / 0 | Rare roll | summoning_rituals/summon_crusher_t2 |
+| An Afrit Crusher (`7B00000000001400`) | A Djinni Crusher | `ritual/summon_afrit_crusher` | 21 / 4 / 0 | Rare roll | summoning_rituals/summon_crusher_t3 |
+| A Marid Crusher (`7B00000000001500`) | An Afrit Crusher | `ritual/summon_marid_crusher` | 23 / 5 / 0 | Rare roll | summoning_rituals/summon_crusher_t4 |
+| Collect the Workshop Drops (`7B00000000001600`) | The First Working Crusher | `ritual/summon_foliot_cleaner`, `occultism:book_of_calling_foliot_cleaner` | 19 / 3 / 0 | Rare roll | summoning_rituals/summon_cleaner |
+| Set Both Ends of the Route (`7B00000000001700`) | Collect the Workshop Drops | `ritual/summon_foliot_transport_items` | 21 / 4 / 0 | Rare roll | summoning_rituals/summon_transport_items |
+| Assign a Lumberjack (`7B00000000001800`) | Collect the Workshop Drops | `ritual/summon_foliot_lumberjack` | 21 / 4 / 0 | Rare roll | summoning_rituals/summon_lumberjack |
+| Make a Magic Lamp (`7B00000000001900`) | Open the Dictionary of Spirits | `occultism:magic_lamp_empty` | 14 / 2 / 0 | Common roll | getting_started/magic_lamps |
+| Build a Dimensional Mineshaft (`7B00000000001A00`) | Make a Magic Lamp | `ritual/craft_dimensional_mineshaft` | 19 / 3 / 0 | Rare roll | getting_started/mineshaft |
+| A Lamp with a Foliot (`7B00000000001B00`) | Build a Dimensional Mineshaft | `ritual/craft_miner_foliot_unspecialized`, `miner/foliot_unspecialized` | 21 / 4 / 0 | minecraft:iron_ingot ×6, Rare roll | crafting_rituals/craft_foliot_miner |
+| A Djinni for Ores (`7B00000000001C00`) | A Lamp with a Foliot | `ritual/craft_miner_djinni_ores` | 23 / 5 / 0 | Rare roll | crafting_rituals/craft_djinni_miner |
+| An Afrit for the Depths (`7B00000000001D00`) | A Djinni for Ores | `ritual/craft_miner_afrit_deeps` | 25 / 5 / 0 | Rare roll | crafting_rituals/craft_afrit_miner |
+| The Master Mining Lamp (`7B00000000001E00`) | An Afrit for the Depths | `ritual/craft_miner_marid_master`, `miner/marid_master` | 27 / 5 / 0 | Rare roll | crafting_rituals/craft_marid_miner |
+| The Storage Actuator Base (`7B00000000001F00`) | Open the Dictionary of Spirits | `ritual/craft_storage_controller_base` | 17 / 2 / 0 | Common roll | crafting_rituals/craft_storage_controller_base |
+| Bind the Space Inside (`7B00000000002000`) | The Storage Actuator Base | `ritual/craft_dimensional_matrix` | 19 / 3 / 0 | Rare roll | crafting_rituals/craft_dimensional_matrix |
+| Open the Storage Actuator (`7B00000000002100`) | Bind the Space Inside | `occultism:storage_controller`, `storage/controller` | 21 / 4 / 0 | minecraft:chest ×1, Rare roll | storage/storage_controller |
+| Give the Matrix a Stabilizer (`7B00000000002200`) | Open the Storage Actuator | `ritual/craft_stabilizer_tier1` | 23 / 5 / 0 | Rare roll | storage/storage_stabilizer |
+| A Djinni Stabilizer (`7B00000000002300`) | Give the Matrix a Stabilizer | `ritual/craft_stabilizer_tier2` | 25 / 5 / 0 | Rare roll | crafting_rituals/craft_stabilizer_tier2 |
+| An Afrit Stabilizer (`7B00000000002400`) | A Djinni Stabilizer | `ritual/craft_stabilizer_tier3` | 27 / 5 / 0 | Rare roll | crafting_rituals/craft_stabilizer_tier3 |
+| A Marid Stabilizer (`7B00000000002500`) | An Afrit Stabilizer | `ritual/craft_stabilizer_tier4` | 29 / 5 / 0 | Rare roll | crafting_rituals/craft_stabilizer_tier4 |
+| A Portable Storage Accessor (`7B00000000002600`) | Open the Storage Actuator | `ritual/craft_storage_remote`, `storage/remote` | 23 / 5 / 0 | Rare roll | crafting_rituals/craft_storage_remote |
+| A Stable Wormhole (`7B00000000002700`) | Open the Storage Actuator | `ritual/craft_stable_wormhole`, `storage/wormhole` | 23 / 5 / 0 | Rare roll | crafting_rituals/craft_stable_wormhole |
+| Make the Machine Order Real (`7B00000000002800`) | Open the Storage Actuator | `ritual/summon_djinni_manage_machine` | 23 / 5 / 0 | Rare roll | storage/summoning_rituals/summon_manage_machine |
+| A Working Spirit Workshop (`7B00000000002900`) | A Portable Storage Accessor | `storage/wormhole`, `crusher/work`, `miner/output` | 44 / 8 / 1 | Tier 2 Dimensional Storage Stabilizer ×1, Epic roll | storage/overview |
+| Care for a Spirit (`7B00000000002A00`) | Open the Dictionary of Spirits | `spirit/heal` | 17 / 2 / 0 | Common roll | getting_started/healing_spirits |
+| Bind a Soul Gem (`7B00000000002B00`) | Care for a Spirit | `ritual/craft_soul_gem` | 19 / 3 / 0 | Rare roll | crafting_rituals/craft_soul_gem |
+| A Seat for a Familiar (`7B00000000002C00`) | Bind a Soul Gem | `ritual/craft_familiar_ring` | 21 / 4 / 0 | Rare roll | crafting_rituals/craft_familiar_ring |
+| A Familiar in the Dark (`7B00000000002D00`) | A Seat for a Familiar | `ritual/familiar_bat` | 23 / 5 / 0 | Rare roll | familiar_rituals/familiar_bat |
+| Carry and Release Your Familiar (`7B00000000002E00`) | A Familiar in the Dark | `native/familiar/capture` | 25 / 5 / 0 | Rare roll | crafting_rituals/craft_familiar_ring |
+| A Helper for the Woodpile (`7B00000000002F00`) | A Familiar in the Dark | `ritual/familiar_beaver` | 25 / 5 / 0 | Rare roll | familiar_rituals/familiar_beaver |
+| A Fairy at Your Side (`7B00000000003000`) | A Familiar in the Dark | `ritual/familiar_fairy` | 25 / 5 / 0 | Rare roll | familiar_rituals/familiar_fairy |
+| A Guardian Companion (`7B00000000003100`) | A Familiar in the Dark | `ritual/familiar_guardian` | 25 / 5 / 0 | Rare roll | familiar_rituals/familiar_guardian |
+| A Demonic Partner (`7B00000000003200`) | A Seat for a Familiar | `ritual/summon_demonic_wife` | 23 / 5 / 0 | — | familiar_rituals/demonic_partner |
+| Restore a Familiar (`7B00000000003300`) | Carry and Release Your Familiar | `ritual/resurrect_familiar` | 27 / 5 / 0 | — | familiar_rituals/resurrection |
+| Prepare a Possession Circle (`7B00000000003400`) | Open the Dictionary of Spirits | `occultism:chalk_red`, `occultism:golden_sacrificial_bowl` | 14 / 2 / 0 | Common roll | rituals/possession_rituals |
+| A Possessed Skeleton (`7B00000000003500`) | Prepare a Possession Circle | `ritual/possess_skeleton`, `minecraft:skeleton_skull` | 19 / 3 / 0 | Rare roll | possession_rituals/possess_skeleton |
+| Other Possession Targets (`7B00000000003600`) | A Possessed Skeleton | `ritual/possess_enderman` | 21 / 4 / 0 | Rare roll | possession_rituals/possess_enderman |
+| Face the Wild Afrit (`7B00000000003700`) | A Possessed Skeleton | `ritual/summon_wild_afrit` | 21 / 4 / 0 | Rare roll | summoning_rituals/afrit_essence |
+| The Wild Hunt (`7B00000000003800`) | Face the Wild Afrit | `ritual/summon_wild_hunt`, `minecraft:wither_skeleton_skull` | 23 / 5 / 0 | Rare roll | spirits/wild_hunt |
+| Work with Time and Weather (`7B00000000003900`) | Prepare a Possession Circle | `ritual/summon_djinni_day_time`, `ritual/summon_djinni_clear_weather` | 19 / 3 / 0 | Rare roll | summoning_rituals/time_magic |
+| A Master of the Circles (`7B00000000003A00`) | The Wild Hunt | `ritual/summon_marid_crusher`, `ritual/summon_wild_afrit`, `ritual/summon_wild_hunt` | 44 / 8 / 1 | Demon's Dream Essence ×2, Epic roll | spirits/wild_hunt |
+
+The Journal awards 1262 Occult XP, 235 Knowledge, and 2 Power across the chapter.

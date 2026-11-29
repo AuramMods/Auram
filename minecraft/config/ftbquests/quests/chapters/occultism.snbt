@@ -1,0 +1,1556 @@
+{
+  id: "7B00000000000000"
+  filename: "occultism"
+  title: "Occultism"
+  icon: "occultism:dictionary_of_spirits"
+  order_index: -44
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7B00000000000100"
+      title: "Open the Dictionary of Spirits"
+      icon: "occultism:dictionary_of_spirits"
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"Occultism\",\"color\":\"#DEBAF9\",\"bold\":true}"
+        "{\"text\":\"• Hold the native Dictionary of Spirits in either hand.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• You can also begin at a real pentacle or Spirit Fire.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native book uses a Datura Seed and a book. The exact Dictionary can be carried in the Akashic Tome.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000101", type: "auram:occult_milestone", milestone: "discovery", icon: "occultism:dictionary_of_spirits"}
+      ]
+      rewards: [
+        {id: "7B00000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 10}
+        {id: "7B00000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 1}
+      ]
+    }
+    {
+      id: "7B00000000000200"
+      title: "Lift the Veil"
+      icon: "occultism:datura"
+      x: -13.301d
+      y: -5.392d
+      description: [
+        "{\"text\":\"Opening the Otherworld\",\"color\":\"#C0E6AF\",\"bold\":true}"
+        "{\"text\":\"• Grow the game's Datura crop and make a Divination Rod.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read the Third Eye entry for how to find Otherworld resources.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Rod first binds to a representative block. Follow the scan and gray particles to the matching concealed materials.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000201", type: "auram:occult_milestone", milestone: "gear/occultism:datura", icon: "occultism:datura"}
+        {id: "7B00000000000202", type: "auram:occult_milestone", milestone: "gear/occultism:divination_rod", icon: "occultism:divination_rod"}
+      ]
+      rewards: [
+        {id: "7B00000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 14}
+        {id: "7B00000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 2}
+        {id: "7B00000000000212", auto: "disabled", type: "item", item: "minecraft:torch", count: 8}
+        {id: "7B00000000000213", auto: "disabled", type: "random", table_id: 8863084066665197569L}
+      ]
+    }
+    {
+      id: "7B00000000000300"
+      title: "The Hidden Grove"
+      icon: "occultism:otherworld_log"
+      x: -21.329d
+      y: -3.485d
+      description: [
+        "{\"text\":\"Opening the Otherworld\",\"color\":\"#C0E6AF\",\"bold\":true}"
+        "{\"text\":\"• Find the hidden wood and keep a registered Otherworld Sapling.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Follow the Dictionary's harvested-variant instructions.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Look for concealed logs while using Third Eye. The Foliot Sapling Trader provides a separate route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000301", type: "auram:occult_milestone", milestone: "gear/occultism:otherworld_log", icon: "occultism:otherworld_log"}
+        {id: "7B00000000000302", type: "auram:occult_milestone", milestone: "gear/occultism:otherworld_sapling", icon: "occultism:otherworld_sapling"}
+      ]
+      rewards: [
+        {id: "7B00000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 16}
+        {id: "7B00000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 3}
+        {id: "7B00000000000312", auto: "disabled", type: "random", table_id: 8863084066665197569L}
+      ]
+    }
+    {
+      id: "7B00000000000400"
+      title: "Silver for the Workshop"
+      icon: "occultism:silver_ingot"
+      x: -19.809d
+      y: -6.286d
+      description: [
+        "{\"text\":\"Opening the Otherworld\",\"color\":\"#C0E6AF\",\"bold\":true}"
+        "{\"text\":\"• Locate Silver Ore, process the raw material and hold a Silver Ingot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep stock for bowls and later rituals.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Look in stone and deepslate. A crusher can help process mining output after the first pact.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000401", type: "auram:occult_milestone", milestone: "gear/occultism:silver_ingot", icon: "occultism:silver_ingot"}
+      ]
+      rewards: [
+        {id: "7B00000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 16}
+        {id: "7B00000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 3}
+        {id: "7B00000000000412", auto: "disabled", type: "random", table_id: 8863084066665197569L}
+      ]
+    }
+    {
+      id: "7B00000000000500"
+      title: "Tend the Spirit Fire"
+      icon: "occultism:otherworld_ashes"
+      x: -16.002d
+      y: -9.958d
+      description: [
+        "{\"text\":\"Opening the Otherworld\",\"color\":\"#C0E6AF\",\"bold\":true}"
+        "{\"text\":\"• Create the game's Spirit Fire at a valid site.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Drop a supported ingredient directly into it and collect the changed output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the native Spirit Fire recipe viewer. The result and the extinguishing rules differ from vanilla fire.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000501", type: "auram:occult_milestone", milestone: "fire/convert", icon: "occultism:otherworld_ashes"}
+      ]
+      rewards: [
+        {id: "7B00000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 19}
+        {id: "7B00000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 3}
+        {id: "7B00000000000512", auto: "disabled", type: "item", item: "occultism:datura", count: 2}
+        {id: "7B00000000000513", auto: "disabled", type: "random", table_id: 8863084066665197569L}
+      ]
+    }
+    {
+      id: "7B00000000000600"
+      title: "Purified Materials"
+      icon: "occultism:purified_ink"
+      x: -22.521d
+      y: -11.381d
+      description: [
+        "{\"text\":\"Opening the Otherworld\",\"color\":\"#C0E6AF\",\"bold\":true}"
+        "{\"text\":\"• Run the Purified Ink and Spirit Attuned Gem recipes through Spirit Fire.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Look for the actual changed drops.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Both outputs are used in binding or in the more advanced tools. Throw each recipe as a separate batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000500"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000601", type: "auram:occult_milestone", milestone: "fire/purified_ink", icon: "occultism:purified_ink"}
+        {id: "7B00000000000602", type: "auram:occult_milestone", milestone: "fire/spirit_attuned_gem", icon: "occultism:purified_ink"}
+      ]
+      rewards: [
+        {id: "7B00000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 21}
+        {id: "7B00000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 4}
+        {id: "7B00000000000612", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000000700"
+      title: "See Through the Lenses"
+      icon: "occultism:otherworld_goggles"
+      x: -18.546d
+      y: -14.176d
+      description: [
+        "{\"text\":\"Opening the Otherworld\",\"color\":\"#C0E6AF\",\"bold\":true}"
+        "{\"text\":\"• Complete the Infused Lenses ritual and assemble the Otherworld Goggles.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip the finished pair.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The goggles reveal hidden blocks. The guide explains which Infused or Iesnium tools are needed to gather them.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000500"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000701", type: "auram:occult_milestone", milestone: "ritual/craft_infused_lenses", icon: "occultism:otherworld_goggles"}
+        {id: "7B00000000000702", type: "auram:occult_milestone", milestone: "gear/occultism:otherworld_goggles", icon: "occultism:otherworld_goggles"}
+      ]
+      rewards: [
+        {id: "7B00000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 21}
+        {id: "7B00000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 4}
+        {id: "7B00000000000712", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000000800"
+      title: "Carry the Infused Pick"
+      icon: "occultism:infused_pickaxe"
+      x: -22.715d
+      y: -17.362d
+      description: [
+        "{\"text\":\"Opening the Otherworld\",\"color\":\"#C0E6AF\",\"bold\":true}"
+        "{\"text\":\"• Bind an Infused Pickaxe using its native ritual.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the Book's gathering page to match the hidden resource to its tool.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Sight and harvesting are distinct. The Infused Pick works where ordinary equipment would yield the disguised material.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000801", type: "auram:occult_milestone", milestone: "ritual/craft_infused_pickaxe", icon: "occultism:infused_pickaxe"}
+      ]
+      rewards: [
+        {id: "7B00000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 23}
+        {id: "7B00000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000000812", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000000900"
+      title: "Read the Nether Vein"
+      icon: "occultism:iesnium_pickaxe"
+      x: -26.883d
+      y: -20.549d
+      description: [
+        "{\"text\":\"Opening the Otherworld\",\"color\":\"#C0E6AF\",\"bold\":true}"
+        "{\"text\":\"• Locate Iesnium in the Nether with the native Divination Rod.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Harvest it with the correct Otherworld tool and craft an Iesnium Pickaxe.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The pick's materials are the native Iesnium results. Tag equivalents on the recipe viewer follow the pack's installed data.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000901", type: "auram:occult_milestone", milestone: "gear/occultism:raw_iesnium", icon: "occultism:raw_iesnium"}
+        {id: "7B00000000000902", type: "auram:occult_milestone", milestone: "gear/occultism:iesnium_pickaxe", icon: "occultism:iesnium_pickaxe"}
+      ]
+      rewards: [
+        {id: "7B00000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 22}
+        {id: "7B00000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000000912", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000000A00"
+      title: "Lay Out a Pentacle"
+      icon: "occultism:golden_sacrificial_bowl"
+      x: -0.544d
+      y: -10.314d
+      description: [
+        "{\"text\":\"Drawing the Circles\",\"color\":\"#F7D8A2\",\"bold\":true}"
+        "{\"text\":\"• Craft the Golden Bowl and ordinary Sacrificial Bowls.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Project a pentacle from the Dictionary and apply its colored marks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Put the Golden Bowl in the center. Place enough ordinary bowls within eight blocks horizontally, where the projection permits.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000A01", type: "auram:occult_milestone", milestone: "gear/occultism:golden_sacrificial_bowl", icon: "occultism:golden_sacrificial_bowl"}
+        {id: "7B00000000000A02", type: "auram:occult_milestone", milestone: "gear/occultism:sacrificial_bowl", icon: "occultism:sacrificial_bowl"}
+        {id: "7B00000000000A03", type: "auram:occult_milestone", milestone: "chalk/mark", icon: "occultism:golden_sacrificial_bowl"}
+      ]
+      rewards: [
+        {id: "7B00000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 17}
+        {id: "7B00000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 2}
+        {id: "7B00000000000A12", auto: "disabled", type: "item", item: "occultism:sacrificial_bowl", count: 2}
+        {id: "7B00000000000A13", auto: "disabled", type: "random", table_id: 8863084066665197569L}
+      ]
+    }
+    {
+      id: "7B00000000000B00"
+      title: "Four Colors of Chalk"
+      icon: "occultism:chalk_white"
+      x: -8.584d
+      y: -13.379d
+      description: [
+        "{\"text\":\"Drawing the Circles\",\"color\":\"#F7D8A2\",\"bold\":true}"
+        "{\"text\":\"• Purify the four chalks in Spirit Fire.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Carry a Brush to clear misplaced glyphs.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The mark color and position must match the projection. Cycling a sign of the same color does not need another paid Chalk stroke.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000B01", type: "auram:occult_milestone", milestone: "gear/occultism:chalk_white", icon: "occultism:chalk_white"}
+        {id: "7B00000000000B02", type: "auram:occult_milestone", milestone: "gear/occultism:chalk_gold", icon: "occultism:chalk_gold"}
+        {id: "7B00000000000B03", type: "auram:occult_milestone", milestone: "gear/occultism:chalk_red", icon: "occultism:chalk_red"}
+        {id: "7B00000000000B04", type: "auram:occult_milestone", milestone: "gear/occultism:chalk_purple", icon: "occultism:chalk_purple"}
+        {id: "7B00000000000B05", type: "auram:occult_milestone", milestone: "gear/occultism:brush", icon: "occultism:brush"}
+      ]
+      rewards: [
+        {id: "7B00000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 16}
+        {id: "7B00000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 3}
+        {id: "7B00000000000B12", auto: "disabled", type: "random", table_id: 8863084066665197569L}
+      ]
+    }
+    {
+      id: "7B00000000000C00"
+      title: "Bind a Foliot Name"
+      icon: "occultism:book_of_binding_bound_foliot"
+      x: 1.915d
+      y: -14.479d
+      description: [
+        "{\"text\":\"Drawing the Circles\",\"color\":\"#F7D8A2\",\"bold\":true}"
+        "{\"text\":\"• Craft the correct Foliot Book of Binding and combine it with the Dictionary to bind a real name.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native Book returns its spirit tier. A Book of Calling uses different recipes and serves a different purpose.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000C01", type: "auram:occult_milestone", milestone: "binding/foliot", icon: "occultism:book_of_binding_bound_foliot"}
+      ]
+      rewards: [
+        {id: "7B00000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 19}
+        {id: "7B00000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 3}
+        {id: "7B00000000000C12", auto: "disabled", type: "random", table_id: 8863084066665197569L}
+      ]
+    }
+    {
+      id: "7B00000000000D00"
+      title: "Aviar's Circle"
+      icon: "occultism:book_of_binding_bound_foliot"
+      x: -0.989d
+      y: -18.737d
+      description: [
+        "{\"text\":\"Drawing the Circles\",\"color\":\"#F7D8A2\",\"bold\":true}"
+        "{\"text\":\"• Project Aviar's Circle.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put raw Iron, Gold, Copper and Silver onto four ordinary bowls and use the bound Foliot book on the gold bowl.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Golden Bowl at the center of the projected ring\",\"color\":\"#F7D8A2\"}"
+        "{\"text\":\"One separate ordinary bowl per paid ingredient\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Watch the paid materials disappear and the crusher arrive. A wrong mark or missing ingredient prevents that result.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000D01", type: "auram:occult_milestone", milestone: "ritual/summon_foliot_crusher", icon: "occultism:book_of_binding_bound_foliot"}
+      ]
+      rewards: [
+        {id: "7B00000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 21}
+        {id: "7B00000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 4}
+        {id: "7B00000000000D12", auto: "disabled", type: "item", item: "minecraft:raw_copper", count: 4}
+        {id: "7B00000000000D13", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000000E00"
+      title: "A Satchel for the Road"
+      icon: "occultism:satchel"
+      x: -5.43d
+      y: -22.679d
+      description: [
+        "{\"text\":\"Drawing the Circles\",\"color\":\"#F7D8A2\",\"bold\":true}"
+        "{\"text\":\"• Use the native Foliot crafting pentacle for a Satchel.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Provide the wooden chest, two Leather, String and Silver named by the recipe.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"It is useful for the workshop's small items. This quest checks the native completed crafting rite.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B00000000000D00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000E01", type: "auram:occult_milestone", milestone: "ritual/craft_satchel", icon: "occultism:satchel"}
+      ]
+      rewards: [
+        {id: "7B00000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 23}
+        {id: "7B00000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000000E12", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000000F00"
+      title: "Trade Outside the Veil"
+      icon: "occultism:otherworld_sapling"
+      x: 3.025d
+      y: -22.875d
+      description: [
+        "{\"text\":\"Drawing the Circles\",\"color\":\"#F7D8A2\",\"bold\":true}"
+        "{\"text\":\"• Put the four listed vanilla saplings into Aviar's Circle and summon the Sapling Trader.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open its trading interface.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Oak, Birch, Spruce and Jungle are different entries. The Otherstone Trader has its own separate rite.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000D00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000000F01", type: "auram:occult_milestone", milestone: "ritual/summon_foliot_sapling_trader", icon: "occultism:otherworld_sapling"}
+      ]
+      rewards: [
+        {id: "7B00000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 23}
+        {id: "7B00000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000000F12", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001000"
+      title: "The Otherstone Trader"
+      icon: "occultism:otherstone"
+      x: 3.58d
+      y: -27.073d
+      description: [
+        "{\"text\":\"Drawing the Circles\",\"color\":\"#F7D8A2\",\"bold\":true}"
+        "{\"text\":\"• Bring the listed materials to the Otherstone Trader ritual.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check its offered inventory for native stone and parts.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the recipe viewer for exact tagged blocks. The ordinary Spirit Fire recipe also makes the listed Otherstone result.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B00000000000F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001001", type: "auram:occult_milestone", milestone: "ritual/summon_foliot_otherstone_trader", icon: "occultism:otherstone"}
+      ]
+      rewards: [
+        {id: "7B00000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 25}
+        {id: "7B00000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000001012", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001100"
+      title: "Names with Greater Reach"
+      icon: "occultism:book_of_binding_bound_djinni"
+      x: 9.227d
+      y: -17.727d
+      description: [
+        "{\"text\":\"Drawing the Circles\",\"color\":\"#F7D8A2\",\"bold\":true}"
+        "{\"text\":\"• Make Djinni, Afrit and Marid bound books using the matching tiers.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Craft each matching book with the Dictionary to bind its name.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The tier matters for the pentacle. A named book of the wrong tier does not activate another ritual.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001101", type: "auram:occult_milestone", milestone: "binding/djinni", icon: "occultism:book_of_binding_bound_djinni"}
+        {id: "7B00000000001102", type: "auram:occult_milestone", milestone: "binding/afrit", icon: "occultism:book_of_binding_bound_djinni"}
+        {id: "7B00000000001103", type: "auram:occult_milestone", milestone: "binding/marid", icon: "occultism:book_of_binding_bound_djinni"}
+      ]
+      rewards: [
+        {id: "7B00000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 21}
+        {id: "7B00000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 4}
+        {id: "7B00000000001112", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001200"
+      title: "The First Working Crusher"
+      icon: "occultism:book_of_binding_foliot"
+      x: 12.293d
+      y: -6.354d
+      description: [
+        "{\"text\":\"Spirit Workshops\",\"color\":\"#F2B2D3\",\"bold\":true}"
+        "{\"text\":\"• Summon the Foliot Crusher at Aviar's Circle and drop a supported raw material near it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Watch for a processed drop.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Only successful work from your bound spirit pays here. Some native recipes deliberately hold their existing output multiplier.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001201", type: "auram:occult_milestone", milestone: "ritual/summon_foliot_crusher", icon: "occultism:book_of_binding_foliot"}
+        {id: "7B00000000001202", type: "auram:occult_milestone", milestone: "crusher/work", icon: "occultism:book_of_binding_foliot"}
+      ]
+      rewards: [
+        {id: "7B00000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 17}
+        {id: "7B00000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 2}
+        {id: "7B00000000001212", auto: "disabled", type: "random", table_id: 8863084066665197569L}
+      ]
+    }
+    {
+      id: "7B00000000001300"
+      title: "A Djinni Crusher"
+      icon: "occultism:book_of_binding_bound_djinni"
+      x: 13.324d
+      y: -11.556d
+      description: [
+        "{\"text\":\"Spirit Workshops\",\"color\":\"#F2B2D3\",\"bold\":true}"
+        "{\"text\":\"• Use the Djinni crusher recipe and its matching summoning pentacle.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare its work against the Foliot's with the same eligible input.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A native worker's tier decides recipe eligibility, base speed and output rules.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000001200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001301", type: "auram:occult_milestone", milestone: "ritual/summon_djinni_crusher", icon: "occultism:book_of_binding_bound_djinni"}
+      ]
+      rewards: [
+        {id: "7B00000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 19}
+        {id: "7B00000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 3}
+        {id: "7B00000000001312", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001400"
+      title: "An Afrit Crusher"
+      icon: "occultism:book_of_binding_bound_afrit"
+      x: 17.187d
+      y: -14.907d
+      description: [
+        "{\"text\":\"Spirit Workshops\",\"color\":\"#F2B2D3\",\"bold\":true}"
+        "{\"text\":\"• Build the Afrit crusher setup.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take the native paid result and route its drops somewhere easy to collect.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep input and output handling clear because the worker picks up nearby items on its own.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000001300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001401", type: "auram:occult_milestone", milestone: "ritual/summon_afrit_crusher", icon: "occultism:book_of_binding_bound_afrit"}
+      ]
+      rewards: [
+        {id: "7B00000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 21}
+        {id: "7B00000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 4}
+        {id: "7B00000000001412", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001500"
+      title: "A Marid Crusher"
+      icon: "occultism:book_of_binding_bound_marid"
+      x: 21.05d
+      y: -18.258d
+      description: [
+        "{\"text\":\"Spirit Workshops\",\"color\":\"#F2B2D3\",\"bold\":true}"
+        "{\"text\":\"• Complete the Marid crusher rite at its required pentacle.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Confirm the bound worker appears before leaving the circle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the recipe viewer to distinguish Marid-only work from recipes shared with the previous tiers.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000001400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001501", type: "auram:occult_milestone", milestone: "ritual/summon_marid_crusher", icon: "occultism:book_of_binding_bound_marid"}
+      ]
+      rewards: [
+        {id: "7B00000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 23}
+        {id: "7B00000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000001512", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001600"
+      title: "Collect the Workshop Drops"
+      icon: "occultism:book_of_calling_foliot_cleaner"
+      x: 18.897d
+      y: -7.413d
+      description: [
+        "{\"text\":\"Spirit Workshops\",\"color\":\"#F2B2D3\",\"bold\":true}"
+        "{\"text\":\"• Summon a Cleaner and use its Book of Calling to select an actual working area and a deposit location.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read the Book's area and filter controls. Keep one receiving container available for its output.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000001200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001601", type: "auram:occult_milestone", milestone: "ritual/summon_foliot_cleaner", icon: "occultism:book_of_calling_foliot_cleaner"}
+        {id: "7B00000000001602", type: "auram:occult_milestone", milestone: "gear/occultism:book_of_calling_foliot_cleaner", icon: "occultism:book_of_calling_foliot_cleaner"}
+      ]
+      rewards: [
+        {id: "7B00000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 19}
+        {id: "7B00000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 3}
+        {id: "7B00000000001612", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001700"
+      title: "Set Both Ends of the Route"
+      icon: "occultism:book_of_calling_foliot_transport_items"
+      x: 22.332d
+      y: -11.542d
+      description: [
+        "{\"text\":\"Spirit Workshops\",\"color\":\"#F2B2D3\",\"bold\":true}"
+        "{\"text\":\"• Summon a Transporter and link the source and destination with its own calling book.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Select the intended access side.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"It uses assigned locations and inventory filters. Give it a simple one-item transfer to verify the route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B00000000001600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001701", type: "auram:occult_milestone", milestone: "ritual/summon_foliot_transport_items", icon: "occultism:book_of_calling_foliot_transport_items"}
+      ]
+      rewards: [
+        {id: "7B00000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 21}
+        {id: "7B00000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 4}
+        {id: "7B00000000001712", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001800"
+      title: "Assign a Lumberjack"
+      icon: "occultism:book_of_calling_foliot_lumberjack"
+      x: 26.022d
+      y: -7.426d
+      description: [
+        "{\"text\":\"Spirit Workshops\",\"color\":\"#F2B2D3\",\"bold\":true}"
+        "{\"text\":\"• Summon the Foliot Lumberjack and choose a reachable work area with grown trees.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set its receiving inventory.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Its job belongs to the selected location. Check the native book for tool, path and work-area options.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B00000000001600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001801", type: "auram:occult_milestone", milestone: "ritual/summon_foliot_lumberjack", icon: "occultism:book_of_calling_foliot_lumberjack"}
+      ]
+      rewards: [
+        {id: "7B00000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 21}
+        {id: "7B00000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 4}
+        {id: "7B00000000001812", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001900"
+      title: "Make a Magic Lamp"
+      icon: "occultism:magic_lamp_empty"
+      x: 15.5d
+      y: 1.168d
+      description: [
+        "{\"text\":\"Dimensional Mining\",\"color\":\"#BAE1F3\",\"bold\":true}"
+        "{\"text\":\"• Craft an Empty Magic Lamp and collect materials for the Dimensional Mineshaft.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The lamp holds the future mining spirit. A hand-held empty lamp alone does no mining.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001901", type: "auram:occult_milestone", milestone: "gear/occultism:magic_lamp_empty", icon: "occultism:magic_lamp_empty"}
+      ]
+      rewards: [
+        {id: "7B00000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 14}
+        {id: "7B00000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 2}
+        {id: "7B00000000001912", auto: "disabled", type: "random", table_id: 8863084066665197569L}
+      ]
+    }
+    {
+      id: "7B00000000001A00"
+      title: "Build a Dimensional Mineshaft"
+      icon: "occultism:dimensional_mineshaft"
+      x: 21.829d
+      y: 1.645d
+      description: [
+        "{\"text\":\"Dimensional Mining\",\"color\":\"#BAE1F3\",\"bold\":true}"
+        "{\"text\":\"• Complete the native Mineshaft ritual and place the resulting block.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect its lamp slot and output grid.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"It is a portal for assigned spirits. Players work from the loaded block and its inventory.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000001900"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001A01", type: "auram:occult_milestone", milestone: "ritual/craft_dimensional_mineshaft", icon: "occultism:dimensional_mineshaft"}
+      ]
+      rewards: [
+        {id: "7B00000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 19}
+        {id: "7B00000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 3}
+        {id: "7B00000000001A12", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001B00"
+      title: "A Lamp with a Foliot"
+      icon: "occultism:miner_foliot_unspecialized"
+      x: 28.158d
+      y: 2.122d
+      description: [
+        "{\"text\":\"Dimensional Mining\",\"color\":\"#BAE1F3\",\"bold\":true}"
+        "{\"text\":\"• Bind a Foliot into a Magic Lamp.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put it into a loaded Mineshaft you placed and wait for the first accepted output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep room in the nine output slots. Lamp Steward learns from real output that reached the machine.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000001A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001B01", type: "auram:occult_milestone", milestone: "ritual/craft_miner_foliot_unspecialized", icon: "occultism:miner_foliot_unspecialized"}
+        {id: "7B00000000001B02", type: "auram:occult_milestone", milestone: "miner/foliot_unspecialized", icon: "occultism:miner_foliot_unspecialized"}
+      ]
+      rewards: [
+        {id: "7B00000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 21}
+        {id: "7B00000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 4}
+        {id: "7B00000000001B12", auto: "disabled", type: "item", item: "minecraft:iron_ingot", count: 6}
+        {id: "7B00000000001B13", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001C00"
+      title: "A Djinni for Ores"
+      icon: "occultism:miner_djinni_ores"
+      x: 34.487d
+      y: 2.599d
+      description: [
+        "{\"text\":\"Dimensional Mining\",\"color\":\"#BAE1F3\",\"bold\":true}"
+        "{\"text\":\"• Complete the Djinni Ore Miner pattern and put its bound lamp into the Mineshaft.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Its weighted result table favors the native ore path. Check the recipe viewer before relying on a particular drop.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000001B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001C01", type: "auram:occult_milestone", milestone: "ritual/craft_miner_djinni_ores", icon: "occultism:miner_djinni_ores"}
+      ]
+      rewards: [
+        {id: "7B00000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 23}
+        {id: "7B00000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000001C12", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001D00"
+      title: "An Afrit for the Depths"
+      icon: "occultism:miner_afrit_deeps"
+      x: 40.816d
+      y: 3.076d
+      description: [
+        "{\"text\":\"Dimensional Mining\",\"color\":\"#BAE1F3\",\"bold\":true}"
+        "{\"text\":\"• Bind the native Afrit Deep Miner and set it into a loaded Mineshaft.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"It uses the separate depths pool. Extract its output before the machine fills.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000001C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001D01", type: "auram:occult_milestone", milestone: "ritual/craft_miner_afrit_deeps", icon: "occultism:miner_afrit_deeps"}
+      ]
+      rewards: [
+        {id: "7B00000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 25}
+        {id: "7B00000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000001D12", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001E00"
+      title: "The Master Mining Lamp"
+      icon: "occultism:miner_marid_master"
+      x: 46.305d
+      y: 3.49d
+      description: [
+        "{\"text\":\"Dimensional Mining\",\"color\":\"#BAE1F3\",\"bold\":true}"
+        "{\"text\":\"• Bind the Marid Master lamp and verify that its own result advances the machine's stock.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the old lamps. Each tier's ingredient cost, output pool and lifespan follow its native definition.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000001D00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001E01", type: "auram:occult_milestone", milestone: "ritual/craft_miner_marid_master", icon: "occultism:miner_marid_master"}
+        {id: "7B00000000001E02", type: "auram:occult_milestone", milestone: "miner/marid_master", icon: "occultism:miner_marid_master"}
+      ]
+      rewards: [
+        {id: "7B00000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 27}
+        {id: "7B00000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000001E12", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000001F00"
+      title: "The Storage Actuator Base"
+      icon: "occultism:storage_controller_base"
+      x: 8.267d
+      y: 8.752d
+      description: [
+        "{\"text\":\"Dimensional Storage\",\"color\":\"#C7BFF4\",\"bold\":true}"
+        "{\"text\":\"• Prepare the Foliot Actuator Base in its native crafting circle.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take the real completed base before assembling its partner.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Base operates the inventory. The separate Matrix creates the space behind it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000001F01", type: "auram:occult_milestone", milestone: "ritual/craft_storage_controller_base", icon: "occultism:storage_controller_base"}
+      ]
+      rewards: [
+        {id: "7B00000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 17}
+        {id: "7B00000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 2}
+        {id: "7B00000000001F12", auto: "disabled", type: "random", table_id: 8863084066665197569L}
+      ]
+    }
+    {
+      id: "7B00000000002000"
+      title: "Bind the Space Inside"
+      icon: "occultism:dimensional_matrix"
+      x: 11.642d
+      y: 12.326d
+      description: [
+        "{\"text\":\"Dimensional Storage\",\"color\":\"#C7BFF4\",\"bold\":true}"
+        "{\"text\":\"• Use the Djinni Matrix crafting ritual with three Quartz Blocks and an Ender Pearl.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Build the Actuator from its paired components.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the native recipe viewer for the final Actuator. Check its empty slot count before adding capacity.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000001F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002001", type: "auram:occult_milestone", milestone: "ritual/craft_dimensional_matrix", icon: "occultism:dimensional_matrix"}
+      ]
+      rewards: [
+        {id: "7B00000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 19}
+        {id: "7B00000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 3}
+        {id: "7B00000000002012", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002100"
+      title: "Open the Storage Actuator"
+      icon: "occultism:storage_controller"
+      x: 15.018d
+      y: 15.899d
+      description: [
+        "{\"text\":\"Dimensional Storage\",\"color\":\"#C7BFF4\",\"bold\":true}"
+        "{\"text\":\"• Place your completed Actuator and open its live inventory.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try stowing a test stack.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The default matrix has 128 slots. Ordinary stacks can hold far more than their normal hand-held count.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002000"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002101", type: "auram:occult_milestone", milestone: "gear/occultism:storage_controller", icon: "occultism:storage_controller"}
+        {id: "7B00000000002102", type: "auram:occult_milestone", milestone: "storage/controller", icon: "occultism:storage_controller"}
+      ]
+      rewards: [
+        {id: "7B00000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 21}
+        {id: "7B00000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 4}
+        {id: "7B00000000002112", auto: "disabled", type: "item", item: "minecraft:chest", count: 1}
+        {id: "7B00000000002113", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002200"
+      title: "Give the Matrix a Stabilizer"
+      icon: "occultism:storage_stabilizer_tier1"
+      x: 27.992d
+      y: 13.578d
+      description: [
+        "{\"text\":\"Dimensional Storage\",\"color\":\"#C7BFF4\",\"bold\":true}"
+        "{\"text\":\"• Make a Foliot Stabilizer and point it at the Matrix one block above the Actuator.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a direct sightline within five blocks.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Actuator below the target Matrix\",\"color\":\"#C7BFF4\"}"
+        "{\"text\":\"Stabilizer faces the Matrix in a clear straight line\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the Actuator's capacity readout. A misplaced or obstructed Stabilizer cannot link.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002201", type: "auram:occult_milestone", milestone: "ritual/craft_stabilizer_tier1", icon: "occultism:storage_stabilizer_tier1"}
+      ]
+      rewards: [
+        {id: "7B00000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 23}
+        {id: "7B00000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000002212", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002300"
+      title: "A Djinni Stabilizer"
+      icon: "occultism:storage_stabilizer_tier2"
+      x: 33.129d
+      y: 16.069d
+      description: [
+        "{\"text\":\"Dimensional Storage\",\"color\":\"#C7BFF4\",\"bold\":true}"
+        "{\"text\":\"• Complete the second Stabilizer rite and update the Matrix connection.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep sight clear. The controller retains its contents while you replace an installed Stabilizer.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002301", type: "auram:occult_milestone", milestone: "ritual/craft_stabilizer_tier2", icon: "occultism:storage_stabilizer_tier2"}
+      ]
+      rewards: [
+        {id: "7B00000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 25}
+        {id: "7B00000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000002312", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002400"
+      title: "An Afrit Stabilizer"
+      icon: "occultism:storage_stabilizer_tier3"
+      x: 37.584d
+      y: 18.231d
+      description: [
+        "{\"text\":\"Dimensional Storage\",\"color\":\"#C7BFF4\",\"bold\":true}"
+        "{\"text\":\"• Make the tier-three Stabilizer using its own native ritual.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check it faces the correct block above the controller.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Extra capacity depends on the linked native tier. Existing item data stays in storage when capacity drops.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002401", type: "auram:occult_milestone", milestone: "ritual/craft_stabilizer_tier3", icon: "occultism:storage_stabilizer_tier3"}
+      ]
+      rewards: [
+        {id: "7B00000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 27}
+        {id: "7B00000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000002412", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002500"
+      title: "A Marid Stabilizer"
+      icon: "occultism:storage_stabilizer_tier4"
+      x: 42.04d
+      y: 20.392d
+      description: [
+        "{\"text\":\"Dimensional Storage\",\"color\":\"#C7BFF4\",\"bold\":true}"
+        "{\"text\":\"• Complete the fourth Stabilizer rite and connect it to the Matrix.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Verify the higher capacity in the live inventory.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read the exact stack and slot limits from the controller and the Dictionary.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002501", type: "auram:occult_milestone", milestone: "ritual/craft_stabilizer_tier4", icon: "occultism:storage_stabilizer_tier4"}
+      ]
+      rewards: [
+        {id: "7B00000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 29}
+        {id: "7B00000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000002512", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002600"
+      title: "A Portable Storage Accessor"
+      icon: "occultism:storage_remote"
+      x: 21.961d
+      y: 17.782d
+      description: [
+        "{\"text\":\"Dimensional Storage\",\"color\":\"#C7BFF4\",\"bold\":true}"
+        "{\"text\":\"• Bind the Remote, sneak-use it on the Actuator and open the linked menu from another position.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native accessory can reach the same Actuator across dimensions when its target is available.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002601", type: "auram:occult_milestone", milestone: "ritual/craft_storage_remote", icon: "occultism:storage_remote"}
+        {id: "7B00000000002602", type: "auram:occult_milestone", milestone: "storage/remote", icon: "occultism:storage_remote"}
+      ]
+      rewards: [
+        {id: "7B00000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 23}
+        {id: "7B00000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000002612", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002700"
+      title: "A Stable Wormhole"
+      icon: "occultism:stable_wormhole"
+      x: 14.532d
+      y: 20.853d
+      description: [
+        "{\"text\":\"Dimensional Storage\",\"color\":\"#C7BFF4\",\"bold\":true}"
+        "{\"text\":\"• Link the Wormhole to the Actuator by sneak-use, place it and open the linked inventory.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Both terminal types reach the same contents. Keep the link and destination loaded under the native rules.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002701", type: "auram:occult_milestone", milestone: "ritual/craft_stable_wormhole", icon: "occultism:stable_wormhole"}
+        {id: "7B00000000002702", type: "auram:occult_milestone", milestone: "storage/wormhole", icon: "occultism:stable_wormhole"}
+      ]
+      rewards: [
+        {id: "7B00000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 23}
+        {id: "7B00000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000002712", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002800"
+      title: "Make the Machine Order Real"
+      icon: "occultism:book_of_calling_djinni_manage_machine"
+      x: 6.176d
+      y: 22.596d
+      description: [
+        "{\"text\":\"Dimensional Storage\",\"color\":\"#C7BFF4\",\"bold\":true}"
+        "{\"text\":\"• Summon a Machine Operator and use its Book of Calling to set the Actuator and a target machine.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Pick the input and output faces.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Changing the linked machine resets extraction settings. Start with a single real recipe order before adding filters.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002801", type: "auram:occult_milestone", milestone: "ritual/summon_djinni_manage_machine", icon: "occultism:book_of_calling_djinni_manage_machine"}
+      ]
+      rewards: [
+        {id: "7B00000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 23}
+        {id: "7B00000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000002812", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002900"
+      title: "A Working Spirit Workshop"
+      icon: "occultism:storage_controller"
+      x: 25.992d
+      y: 21.045d
+      description: [
+        "{\"text\":\"Dimensional Storage\",\"color\":\"#C7BFF4\",\"bold\":true}"
+        "{\"text\":\"• Open the same storage system through working links.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Complete a real crusher cycle and a real Mineshaft insertion.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The workshop brings the branches together. It awards one personal Adapt Power.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002600"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B00000000002901", type: "auram:occult_milestone", milestone: "storage/wormhole", icon: "occultism:storage_controller"}
+        {id: "7B00000000002902", type: "auram:occult_milestone", milestone: "crusher/work", icon: "occultism:storage_controller"}
+        {id: "7B00000000002903", type: "auram:occult_milestone", milestone: "miner/output", icon: "occultism:storage_controller"}
+      ]
+      rewards: [
+        {id: "7B00000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 44}
+        {id: "7B00000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 8}
+        {id: "7B00000000002912", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7B00000000002913", auto: "disabled", type: "item", item: "occultism:storage_stabilizer_tier2", count: 1}
+        {id: "7B00000000002914", auto: "disabled", type: "random", table_id: 8863084066665197571L}
+      ]
+    }
+    {
+      id: "7B00000000002A00"
+      title: "Care for a Spirit"
+      icon: "occultism:datura"
+      x: -6.961d
+      y: 9.236d
+      description: [
+        "{\"text\":\"Care and Companions\",\"color\":\"#F5DAB8\",\"bold\":true}"
+        "{\"text\":\"• Use a native healing reagent on a damaged compatible spirit.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• See its health recover and the reagent consumed.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Dictionary lists fruit and concentrated essence values. A fully healed spirit does not need another offering.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002A01", type: "auram:occult_milestone", milestone: "spirit/heal", icon: "occultism:datura"}
+      ]
+      rewards: [
+        {id: "7B00000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 17}
+        {id: "7B00000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 2}
+        {id: "7B00000000002A12", auto: "disabled", type: "random", table_id: 8863084066665197569L}
+      ]
+    }
+    {
+      id: "7B00000000002B00"
+      title: "Bind a Soul Gem"
+      icon: "occultism:soul_gem"
+      x: -9.803d
+      y: 13.007d
+      description: [
+        "{\"text\":\"Care and Companions\",\"color\":\"#F5DAB8\",\"bold\":true}"
+        "{\"text\":\"• Complete a Soul Gem ritual.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read the native target restrictions before trying it on a compatible creature.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Soul Gem and Familiar Ring have different target categories and interactions.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002B01", type: "auram:occult_milestone", milestone: "ritual/craft_soul_gem", icon: "occultism:soul_gem"}
+      ]
+      rewards: [
+        {id: "7B00000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 19}
+        {id: "7B00000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 3}
+        {id: "7B00000000002B12", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002C00"
+      title: "A Seat for a Familiar"
+      icon: "occultism:familiar_ring"
+      x: -12.645d
+      y: 16.778d
+      description: [
+        "{\"text\":\"Care and Companions\",\"color\":\"#F5DAB8\",\"bold\":true}"
+        "{\"text\":\"• Use the bound Djinni book to complete the Ring rite with a Soul Gem plus two Gold and two Silver Ingots.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A real familiar can ride in the native ring or be released through its valid interaction.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002C01", type: "auram:occult_milestone", milestone: "ritual/craft_familiar_ring", icon: "occultism:familiar_ring"}
+      ]
+      rewards: [
+        {id: "7B00000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 21}
+        {id: "7B00000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 4}
+        {id: "7B00000000002C12", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002D00"
+      title: "A Familiar in the Dark"
+      icon: "occultism:familiar_ring"
+      x: -12.665d
+      y: 21.379d
+      description: [
+        "{\"text\":\"Care and Companions\",\"color\":\"#F5DAB8\",\"bold\":true}"
+        "{\"text\":\"• Follow the Bat Familiar entry and run its dedicated rite.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Observe the new familiar before trying to capture it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Its menu and Curios behavior are different from an ordinary work spirit.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002D01", type: "auram:occult_milestone", milestone: "ritual/familiar_bat", icon: "occultism:familiar_ring"}
+      ]
+      rewards: [
+        {id: "7B00000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 23}
+        {id: "7B00000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000002D12", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002E00"
+      title: "Carry and Release Your Familiar"
+      icon: "occultism:familiar_ring"
+      x: -4.365d
+      y: 27.022d
+      description: [
+        "{\"text\":\"Care and Companions\",\"color\":\"#F5DAB8\",\"bold\":true}"
+        "{\"text\":\"• Use an empty Familiar Ring to capture your own supported familiar.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the native release control in a clear place afterward.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The ring preserves the creature's data. If it is occupied, inspect its item tooltip and Curios slot.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000002D00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002E01", type: "auram:occult_milestone", milestone: "native/familiar/capture", icon: "occultism:familiar_ring"}
+      ]
+      rewards: [
+        {id: "7B00000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 25}
+        {id: "7B00000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000002E12", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000002F00"
+      title: "A Helper for the Woodpile"
+      icon: "occultism:familiar_ring"
+      x: -11.53d
+      y: 26.084d
+      description: [
+        "{\"text\":\"Care and Companions\",\"color\":\"#F5DAB8\",\"bold\":true}"
+        "{\"text\":\"• Complete the Beaver familiar rite.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try its native wood-related ability in a safe workshop area.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Familiars each have their own favored situations. Check the Dictionary for other companion roles.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B00000000002D00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000002F01", type: "auram:occult_milestone", milestone: "ritual/familiar_beaver", icon: "occultism:familiar_ring"}
+      ]
+      rewards: [
+        {id: "7B00000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 25}
+        {id: "7B00000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000002F12", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000003000"
+      title: "A Fairy at Your Side"
+      icon: "occultism:familiar_ring"
+      x: -18.33d
+      y: 24.321d
+      description: [
+        "{\"text\":\"Care and Companions\",\"color\":\"#F5DAB8\",\"bold\":true}"
+        "{\"text\":\"• Run the Fairy familiar rite.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read its rescue and ally behavior while it accompanies you.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The native support is conditional. Keep the familiar close and make room for it to act.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B00000000002D00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000003001", type: "auram:occult_milestone", milestone: "ritual/familiar_fairy", icon: "occultism:familiar_ring"}
+      ]
+      rewards: [
+        {id: "7B00000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 25}
+        {id: "7B00000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000003012", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000003100"
+      title: "A Guardian Companion"
+      icon: "occultism:familiar_ring"
+      x: -24.55d
+      y: 21.789d
+      description: [
+        "{\"text\":\"Care and Companions\",\"color\":\"#F5DAB8\",\"bold\":true}"
+        "{\"text\":\"• Follow the Guardian Familiar page and complete the real rite.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read its defensive effect and limits in the native book. Several other rare familiar variants have distinct pages.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B00000000002D00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000003101", type: "auram:occult_milestone", milestone: "ritual/familiar_guardian", icon: "occultism:familiar_ring"}
+      ]
+      rewards: [
+        {id: "7B00000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 25}
+        {id: "7B00000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000003112", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000003200"
+      title: "A Demonic Partner"
+      icon: "occultism:familiar_ring"
+      x: -25.344d
+      y: 15.689d
+      description: [
+        "{\"text\":\"Care and Companions\",\"color\":\"#F5DAB8\",\"bold\":true}"
+        "{\"text\":\"• Use the Demonic Partner guide and one variant's requirements to begin its native rite.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This Journal step uses the wife variant. Both native partner variants remain available through their own recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B00000000002C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000003201", type: "auram:occult_milestone", milestone: "ritual/summon_demonic_wife", icon: "occultism:familiar_ring"}
+      ]
+      rewards: [
+        {id: "7B00000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 23}
+        {id: "7B00000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+      ]
+    }
+    {
+      id: "7B00000000003300"
+      title: "Restore a Familiar"
+      icon: "occultism:familiar_ring"
+      x: -4.952d
+      y: 30.656d
+      description: [
+        "{\"text\":\"Care and Companions\",\"color\":\"#F5DAB8\",\"bold\":true}"
+        "{\"text\":\"• Use the Dictionary's Resurrection entry on a familiar that can actually be restored.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Complete the supported rite.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the native marked item and name data. A decorative or empty ring does not substitute for the actual lost companion.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B00000000002E00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000003301", type: "auram:occult_milestone", milestone: "ritual/resurrect_familiar", icon: "occultism:familiar_ring"}
+      ]
+      rewards: [
+        {id: "7B00000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 27}
+        {id: "7B00000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+      ]
+    }
+    {
+      id: "7B00000000003400"
+      title: "Prepare a Possession Circle"
+      icon: "occultism:chalk_red"
+      x: -15.068d
+      y: 2.671d
+      description: [
+        "{\"text\":\"Greater Spirits\",\"color\":\"#F4B3A6\",\"bold\":true}"
+        "{\"text\":\"• Read the possession branch and compare its drawing with an ordinary summoning circle.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Prepare the marked center and paraphernalia.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the precise requested gameplay creature or item condition. The native clock waits when the condition is pending.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000003401", type: "auram:occult_milestone", milestone: "gear/occultism:chalk_red", icon: "occultism:chalk_red"}
+        {id: "7B00000000003402", type: "auram:occult_milestone", milestone: "gear/occultism:golden_sacrificial_bowl", icon: "occultism:golden_sacrificial_bowl"}
+      ]
+      rewards: [
+        {id: "7B00000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 14}
+        {id: "7B00000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 2}
+        {id: "7B00000000003412", auto: "disabled", type: "random", table_id: 8863084066665197569L}
+      ]
+    }
+    {
+      id: "7B00000000003500"
+      title: "A Possessed Skeleton"
+      icon: "minecraft:skeleton_skull"
+      x: -20.465d
+      y: 5.287d
+      description: [
+        "{\"text\":\"Greater Spirits\",\"color\":\"#F4B3A6\",\"bold\":true}"
+        "{\"text\":\"• Complete the native Possessed Skeleton ritual and defeat its result to collect a skull.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Dictionary explains the exact catalyst. The possessed creature keeps its native protections and drops.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000003400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000003501", type: "auram:occult_milestone", milestone: "ritual/possess_skeleton", icon: "minecraft:skeleton_skull"}
+        {id: "7B00000000003502", type: "auram:occult_milestone", milestone: "gear/minecraft:skeleton_skull", icon: "minecraft:skeleton_skull"}
+      ]
+      rewards: [
+        {id: "7B00000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 19}
+        {id: "7B00000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 3}
+        {id: "7B00000000003512", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000003600"
+      title: "Other Possession Targets"
+      icon: "minecraft:ender_pearl"
+      x: -25.1d
+      y: 8.705d
+      description: [
+        "{\"text\":\"Greater Spirits\",\"color\":\"#F4B3A6\",\"bold\":true}"
+        "{\"text\":\"• Set up the Enderman possession rite and read its own trigger and output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The possession pages include Endermites, Ghasts and other encounters. Use the intended template for each.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B00000000003500"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000003601", type: "auram:occult_milestone", milestone: "ritual/possess_enderman", icon: "minecraft:ender_pearl"}
+      ]
+      rewards: [
+        {id: "7B00000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 21}
+        {id: "7B00000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 4}
+        {id: "7B00000000003612", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000003700"
+      title: "Face the Wild Afrit"
+      icon: "occultism:spirit_attuned_gem"
+      x: -27.374d
+      y: 4.852d
+      description: [
+        "{\"text\":\"Greater Spirits\",\"color\":\"#F4B3A6\",\"bold\":true}"
+        "{\"text\":\"• Use the native Afrit Essence rite in an open, clear combat area.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep other work spirits away from the center.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The spawned Wild Afrit is hostile. Read the native drop and encounter notes before activating the circle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000003500"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000003701", type: "auram:occult_milestone", milestone: "ritual/summon_wild_afrit", icon: "occultism:spirit_attuned_gem"}
+      ]
+      rewards: [
+        {id: "7B00000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 21}
+        {id: "7B00000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 4}
+        {id: "7B00000000003712", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000003800"
+      title: "The Wild Hunt"
+      icon: "minecraft:wither_skeleton_skull"
+      x: -33.527d
+      y: 5.943d
+      description: [
+        "{\"text\":\"Greater Spirits\",\"color\":\"#F4B3A6\",\"bold\":true}"
+        "{\"text\":\"• Complete the Wild Hunt's native summoning and collect its skull.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Deal with the linked minions before the greater spirits.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The summoning stock and skull are real gameplay items. Follow the named Dictionary ritual and plan clear space.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000003700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000003801", type: "auram:occult_milestone", milestone: "ritual/summon_wild_hunt", icon: "minecraft:wither_skeleton_skull"}
+        {id: "7B00000000003802", type: "auram:occult_milestone", milestone: "gear/minecraft:wither_skeleton_skull", icon: "minecraft:wither_skeleton_skull"}
+      ]
+      rewards: [
+        {id: "7B00000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 23}
+        {id: "7B00000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 5}
+        {id: "7B00000000003812", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000003900"
+      title: "Work with Time and Weather"
+      icon: "occultism:book_of_binding_bound_djinni"
+      x: -21.952d
+      y: 0.592d
+      description: [
+        "{\"text\":\"Greater Spirits\",\"color\":\"#F4B3A6\",\"bold\":true}"
+        "{\"text\":\"• Use the separate native Djinni rites for daytime and clear weather.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the world change after the bowl completes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"These are two distinct recipes. Night, rain and thunder have their own native rites and costs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B00000000003400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B00000000003901", type: "auram:occult_milestone", milestone: "ritual/summon_djinni_day_time", icon: "occultism:book_of_binding_bound_djinni"}
+        {id: "7B00000000003902", type: "auram:occult_milestone", milestone: "ritual/summon_djinni_clear_weather", icon: "occultism:book_of_binding_bound_djinni"}
+      ]
+      rewards: [
+        {id: "7B00000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 19}
+        {id: "7B00000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 3}
+        {id: "7B00000000003912", auto: "disabled", type: "random", table_id: 8863084066665197570L}
+      ]
+    }
+    {
+      id: "7B00000000003A00"
+      title: "A Master of the Circles"
+      icon: "occultism:book_of_binding_bound_marid"
+      x: -39.68d
+      y: 7.034d
+      description: [
+        "{\"text\":\"Greater Spirits\",\"color\":\"#F4B3A6\",\"bold\":true}"
+        "{\"text\":\"• Resolve a genuine Marid worker rite and the two native greater-spirit encounters.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Their circles, bindings, and conditions are distinct. This order awards one personal Adapt Power.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B00000000003800"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B00000000003A01", type: "auram:occult_milestone", milestone: "ritual/summon_marid_crusher", icon: "occultism:book_of_binding_bound_marid"}
+        {id: "7B00000000003A02", type: "auram:occult_milestone", milestone: "ritual/summon_wild_afrit", icon: "occultism:book_of_binding_bound_marid"}
+        {id: "7B00000000003A03", type: "auram:occult_milestone", milestone: "ritual/summon_wild_hunt", icon: "occultism:book_of_binding_bound_marid"}
+      ]
+      rewards: [
+        {id: "7B00000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 44}
+        {id: "7B00000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:occult", amount: 8}
+        {id: "7B00000000003A12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7B00000000003A13", auto: "disabled", type: "item", item: "occultism:demons_dream_essence", count: 2}
+        {id: "7B00000000003A14", auto: "disabled", type: "random", table_id: 8863084066665197571L}
+      ]
+    }
+  ]
+}
