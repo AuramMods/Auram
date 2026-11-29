@@ -1,0 +1,1021 @@
+{
+  id: "7B03000000000000"
+  filename: "aquaculture"
+  title: "Aquaculture"
+  icon: "aquaculture:iron_fishing_rod"
+  order_index: -41
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7B03000000000100"
+      title: "Meet Aquaculture"
+      icon: "aquaculture:iron_fishing_rod"
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"Aquaculture\",\"color\":\"#8EECEC\",\"bold\":true}"
+        "{\"text\":\"• Land a real Aquaculture catch or make one of its rods, a Tackle Box, or a Worm Farm.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A vanilla rod can reach the modded fishing pool. Bring an Aquaculture rod when you want to fit tackle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000101", type: "auram:fishing_milestone", milestone: "discovery", icon: "aquaculture:iron_fishing_rod"}
+      ]
+      rewards: [
+        {id: "7B03000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 10}
+        {id: "7B03000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 1}
+      ]
+    }
+    {
+      id: "7B03000000000200"
+      title: "Outfit a Fishing Rod"
+      icon: "aquaculture:tackle_box"
+      x: -10.816d
+      y: -7.673d
+      description: [
+        "{\"text\":\"Dock and Tackle\",\"color\":\"#BDEEFF\",\"bold\":true}"
+        "{\"text\":\"• Place and open a Tackle Box.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set a compatible rod in the upper slot and fit a Hook on the lower left.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Slot order: Hook and Bait on the top row, Fishing Line and Bobber below.\",\"color\":\"#BDEEFF\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Pull the rod back out and inspect its tooltip. The tackle belongs to that rod.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000201", type: "auram:fishing_milestone", milestone: "gear/aquaculture:tackle_box", icon: "aquaculture:tackle_box"}
+        {id: "7B03000000000202", type: "auram:fishing_milestone", milestone: "tackle/fitted", icon: "aquaculture:tackle_box"}
+      ]
+      rewards: [
+        {id: "7B03000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 17}
+        {id: "7B03000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 2}
+        {id: "7B03000000000212", auto: "disabled", type: "item", item: "aquaculture:iron_hook", count: 1}
+        {id: "7B03000000000213", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000000300"
+      title: "Color Your Cast"
+      icon: "aquaculture:bobber"
+      x: -22.549d
+      y: -4.137d
+      description: [
+        "{\"text\":\"Dock and Tackle\",\"color\":\"#BDEEFF\",\"bold\":true}"
+        "{\"text\":\"• Dye a Fishing Line or Bobber with a dye in the crafting grid.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fit the colored part in the Tackle Box.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The next cast uses that rod's line and float. Both parts can be removed in the box.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B03000000000200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000301", type: "auram:fishing_milestone", milestone: "tackle/colored", icon: "aquaculture:bobber"}
+      ]
+      rewards: [
+        {id: "7B03000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 19}
+        {id: "7B03000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000000312", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000000400"
+      title: "Take a Fitted Hook Fishing"
+      icon: "aquaculture:iron_hook"
+      x: -15.959d
+      y: -11.321d
+      description: [
+        "{\"text\":\"Dock and Tackle\",\"color\":\"#BDEEFF\",\"bold\":true}"
+        "{\"text\":\"• Cast with your fitted rod and reel in a real bite.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Aim for a pool that gives the float room.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"An Iron Hook avoids about one in five native wear charges. A Diamond Hook protects against half.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000000200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000401", type: "auram:fishing_milestone", milestone: "catch/hook", icon: "aquaculture:iron_hook"}
+      ]
+      rewards: [
+        {id: "7B03000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 19}
+        {id: "7B03000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000000412", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000000500"
+      title: "Gold or Diamond"
+      icon: "aquaculture:diamond_fishing_rod"
+      x: -24.871d
+      y: -12.175d
+      description: [
+        "{\"text\":\"Dock and Tackle\",\"color\":\"#BDEEFF\",\"bold\":true}"
+        "{\"text\":\"• Make a Gold or Diamond Fishing Rod and land a catch with it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Gold takes 55 damage points, Diamond 450. Use a Gold Hook for luck or Diamond for durability on either rod.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B03000000000400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000501", type: "auram:fishing_milestone", milestone: "catch/quality_rod", icon: "aquaculture:diamond_fishing_rod"}
+      ]
+      rewards: [
+        {id: "7B03000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 21}
+        {id: "7B03000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 4}
+        {id: "7B03000000000512", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000000600"
+      title: "Choose a Specialized Hook"
+      icon: "aquaculture:redstone_hook"
+      x: -16.624d
+      y: -17.263d
+      description: [
+        "{\"text\":\"Dock and Tackle\",\"color\":\"#BDEEFF\",\"bold\":true}"
+        "{\"text\":\"• Try a Light, Heavy, Double, Redstone or Note Hook and complete a catch.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Light casts far, Heavy casts short, Double can roll twice, Redstone gives more time, and Note signals the approach.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B03000000000400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000601", type: "auram:fishing_milestone", milestone: "catch/special_hook", icon: "aquaculture:redstone_hook"}
+      ]
+      rewards: [
+        {id: "7B03000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 21}
+        {id: "7B03000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 4}
+        {id: "7B03000000000612", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000000700"
+      title: "A Star on the Line"
+      icon: "aquaculture:nether_star_hook"
+      x: -20.675d
+      y: -21.469d
+      description: [
+        "{\"text\":\"Dock and Tackle\",\"color\":\"#BDEEFF\",\"bold\":true}"
+        "{\"text\":\"• Fit the Nether Star Hook and land a catch with it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This late hook combines one point of luck with Diamond's durability protection. Fish with it in water.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B03000000000600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000701", type: "auram:fishing_milestone", milestone: "catch/nether_star", icon: "aquaculture:nether_star_hook"}
+      ]
+      rewards: [
+        {id: "7B03000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 23}
+        {id: "7B03000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 5}
+        {id: "7B03000000000712", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000000800"
+      title: "Raise a Worm Bed"
+      icon: "aquaculture:worm_farm"
+      x: -4.665d
+      y: -15.169d
+      description: [
+        "{\"text\":\"Dock and Tackle\",\"color\":\"#BDEEFF\",\"bold\":true}"
+        "{\"text\":\"• Feed the Worm Farm some compostable plants and use empty hands to take a Worm once a layer fills.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"One visible layer pays one Worm. Extra feed can be consumed while the bed level stays the same.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000000200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000801", type: "auram:fishing_milestone", milestone: "gear/aquaculture:worm_farm", icon: "aquaculture:worm_farm"}
+        {id: "7B03000000000802", type: "auram:fishing_milestone", milestone: "bait/harvest", icon: "aquaculture:worm_farm"}
+      ]
+      rewards: [
+        {id: "7B03000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 19}
+        {id: "7B03000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000000812", auto: "disabled", type: "item", item: "minecraft:oak_sapling", count: 6}
+        {id: "7B03000000000813", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000000900"
+      title: "Land a Baited Catch"
+      icon: "aquaculture:worm"
+      x: -6.168d
+      y: -20.057d
+      description: [
+        "{\"text\":\"Dock and Tackle\",\"color\":\"#BDEEFF\",\"bold\":true}"
+        "{\"text\":\"• Fit the Worm in the Tackle Box bait slot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Cast with that rod and retrieve a genuine catch.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The bait adds one native lure level and wears on a catch. A replacement can be applied in the same slot.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000000800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000901", type: "auram:fishing_milestone", milestone: "catch/baited", icon: "aquaculture:worm"}
+      ]
+      rewards: [
+        {id: "7B03000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 21}
+        {id: "7B03000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 4}
+        {id: "7B03000000000912", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000000A00"
+      title: "Try a Leech or Minnow"
+      icon: "aquaculture:leech"
+      x: -7.672d
+      y: -24.945d
+      description: [
+        "{\"text\":\"Dock and Tackle\",\"color\":\"#BDEEFF\",\"bold\":true}"
+        "{\"text\":\"• A swamp can supply Leech and inland water can supply Minnow.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fit either as bait and land a catch.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Leech lasts 35 wear points, a Minnow 50, and a Worm 20.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B03000000000900"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000A01", type: "auram:fishing_milestone", milestone: "catch/other_bait", icon: "aquaculture:leech"}
+      ]
+      rewards: [
+        {id: "7B03000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 23}
+        {id: "7B03000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 5}
+        {id: "7B03000000000A12", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000000B00"
+      title: "Start a Catch Log"
+      icon: "aquaculture:bluegill"
+      x: 12.583d
+      y: -6.387d
+      description: [
+        "{\"text\":\"The Field Survey\",\"color\":\"#A6E4B1\",\"bold\":true}"
+        "{\"text\":\"• Cast into open water and bring back one of Aquaculture's fish.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait for the float to dip and reel before it rises.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The catch records where the float landed. A fish from a chest or another player's rod can't fill your own log.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000B01", type: "auram:fishing_milestone", milestone: "catch/fish", icon: "aquaculture:bluegill"}
+      ]
+      rewards: [
+        {id: "7B03000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 17}
+        {id: "7B03000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 2}
+        {id: "7B03000000000B12", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000000C00"
+      title: "Inland Water"
+      icon: "aquaculture:perch"
+      x: 11.434d
+      y: -13.506d
+      description: [
+        "{\"text\":\"The Field Survey\",\"color\":\"#A6E4B1\",\"bold\":true}"
+        "{\"text\":\"• Try a river or an inland pond.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Land a fish such as Bluegill, Perch, Carp or Brown Trout.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Freshwater species share much of their range. A temperate river can also yield Rainbow Trout.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000000B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000C01", type: "auram:fishing_milestone", milestone: "survey/inland", icon: "aquaculture:perch"}
+      ]
+      rewards: [
+        {id: "7B03000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 19}
+        {id: "7B03000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000000C12", auto: "disabled", type: "item", item: "minecraft:water_bucket", count: 1}
+        {id: "7B03000000000C13", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000000D00"
+      title: "Fish a Dry Country"
+      icon: "aquaculture:synodontis"
+      x: 7.354d
+      y: -19.881d
+      description: [
+        "{\"text\":\"The Field Survey\",\"color\":\"#A6E4B1\",\"bold\":true}"
+        "{\"text\":\"• Bring water or find a pool in a dry biome such as a desert.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Angle for Synodontis, Boulti, Bayad or Capitaine.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"For this group the bobber's biome must be dry and outside the cold group.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000000C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000D01", type: "auram:fishing_milestone", milestone: "survey/arid", icon: "aquaculture:synodontis"}
+      ]
+      rewards: [
+        {id: "7B03000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 21}
+        {id: "7B03000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 4}
+        {id: "7B03000000000D12", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000000E00"
+      title: "A Jungle Pool"
+      icon: "aquaculture:piranha"
+      x: 15.118d
+      y: -17.858d
+      description: [
+        "{\"text\":\"The Field Survey\",\"color\":\"#A6E4B1\",\"bold\":true}"
+        "{\"text\":\"• Land a Piranha, Tambaqui, Arapaima or Arrau Turtle in a jungle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Arapaima is a rare large fish. Piranha and Tambaqui are easier targets for a first trip.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000000C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000E01", type: "auram:fishing_milestone", milestone: "survey/jungle", icon: "aquaculture:piranha"}
+      ]
+      rewards: [
+        {id: "7B03000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 21}
+        {id: "7B03000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 4}
+        {id: "7B03000000000E12", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000000F00"
+      title: "Swamp Bait and Turtles"
+      icon: "aquaculture:box_turtle"
+      x: 21.782d
+      y: -14.536d
+      description: [
+        "{\"text\":\"The Field Survey\",\"color\":\"#A6E4B1\",\"bold\":true}"
+        "{\"text\":\"• Look for a Leech or Box Turtle in swamp water.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A fresh Leech makes long-lasting bait and can also brew Healing.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000000C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000000F01", type: "auram:fishing_milestone", milestone: "survey/swamp", icon: "aquaculture:box_turtle"}
+      ]
+      rewards: [
+        {id: "7B03000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 21}
+        {id: "7B03000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 4}
+        {id: "7B03000000000F12", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000001000"
+      title: "Cast from the Coast"
+      icon: "aquaculture:atlantic_herring"
+      x: 20.316d
+      y: -7.681d
+      description: [
+        "{\"text\":\"The Field Survey\",\"color\":\"#A6E4B1\",\"bold\":true}"
+        "{\"text\":\"• Fish an ocean or beach for Herring, Halibut, Jellyfish, Red Grouper, or Tuna.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Try temperate water for Herring and Atlantic Halibut. Jellyfish and Tuna also occur in ocean and beach biomes outside that range.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000000B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001001", type: "auram:fishing_milestone", milestone: "survey/coast", icon: "aquaculture:atlantic_herring"}
+      ]
+      rewards: [
+        {id: "7B03000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 19}
+        {id: "7B03000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000001012", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000001100"
+      title: "The Cold Coast"
+      icon: "aquaculture:blackfish"
+      x: 26.862d
+      y: -10.157d
+      description: [
+        "{\"text\":\"The Field Survey\",\"color\":\"#A6E4B1\",\"bold\":true}"
+        "{\"text\":\"• Find cold ocean or shoreline water and catch Blackfish, Atlantic Cod, Pacific Halibut, or Pollock.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Atlantic Cod is good fillet stock and comes from the colder coastal table.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000001000"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001101", type: "auram:fishing_milestone", milestone: "survey/cold", icon: "aquaculture:blackfish"}
+      ]
+      rewards: [
+        {id: "7B03000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 21}
+        {id: "7B03000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 4}
+        {id: "7B03000000001112", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000001200"
+      title: "A Mushroom Island Line"
+      icon: "aquaculture:red_shrooma"
+      x: 22.68d
+      y: -3.81d
+      description: [
+        "{\"text\":\"The Field Survey\",\"color\":\"#A6E4B1\",\"bold\":true}"
+        "{\"text\":\"• Look for a red or brown Shrooma in water with the Mushroom biome tag.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Both colors convert to the matching mushroom. The fish table places the bobber's biome at the center of the search.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B03000000000B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001201", type: "auram:fishing_milestone", milestone: "survey/mushroom", icon: "aquaculture:red_shrooma"}
+      ]
+      rewards: [
+        {id: "7B03000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 19}
+        {id: "7B03000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000001212", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000001300"
+      title: "Bring Home a Live Fish"
+      icon: "aquaculture:bluegill_bucket"
+      x: 23.394d
+      y: 0.338d
+      description: [
+        "{\"text\":\"The Field Survey\",\"color\":\"#A6E4B1\",\"bold\":true}"
+        "{\"text\":\"• Use a water bucket on a compatible live fish.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Release that fish into a prepared pool close to home.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Release a normal filled fish bucket through use. A live fish needs water and room to swim.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B03000000000B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001301", type: "auram:fishing_milestone", milestone: "aquarium/release", icon: "aquaculture:bluegill_bucket"}
+      ]
+      rewards: [
+        {id: "7B03000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 19}
+        {id: "7B03000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000001312", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000001400"
+      title: "Fill a Wall Mount"
+      icon: "aquaculture:oak_fish_mount"
+      x: 30.933d
+      y: 0.447d
+      description: [
+        "{\"text\":\"The Field Survey\",\"color\":\"#A6E4B1\",\"bold\":true}"
+        "{\"text\":\"• Place a Fish Mount against a wall and use an accepted fish item on it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Watch the mount display the fish.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Six wooden styles share the same purpose. Plan to keep the displayed fish there until you remove it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B03000000001300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001401", type: "auram:fishing_milestone", milestone: "aquarium/mount", icon: "aquaculture:oak_fish_mount"}
+      ]
+      rewards: [
+        {id: "7B03000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 21}
+        {id: "7B03000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 4}
+        {id: "7B03000000001412", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000001500"
+      title: "The Angler's Field Atlas"
+      icon: "aquaculture:diamond_fishing_rod"
+      x: 33.408d
+      y: -12.632d
+      description: [
+        "{\"text\":\"The Field Survey\",\"color\":\"#A6E4B1\",\"bold\":true}"
+        "{\"text\":\"• Log your own fish across the six main habitats.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Catch the listed local species at the actual water.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Mushroom Island and home aquarium are electives. This order covers inland, dry, jungle, swamp, coastal and cold water.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000001100"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B03000000001501", type: "auram:fishing_milestone", milestone: "survey/cold", icon: "aquaculture:diamond_fishing_rod"}
+        {id: "7B03000000001502", type: "auram:fishing_milestone", milestone: "survey/coast", icon: "aquaculture:diamond_fishing_rod"}
+        {id: "7B03000000001503", type: "auram:fishing_milestone", milestone: "survey/inland", icon: "aquaculture:diamond_fishing_rod"}
+        {id: "7B03000000001504", type: "auram:fishing_milestone", milestone: "survey/arid", icon: "aquaculture:diamond_fishing_rod"}
+        {id: "7B03000000001505", type: "auram:fishing_milestone", milestone: "survey/jungle", icon: "aquaculture:diamond_fishing_rod"}
+        {id: "7B03000000001506", type: "auram:fishing_milestone", milestone: "survey/swamp", icon: "aquaculture:diamond_fishing_rod"}
+      ]
+      rewards: [
+        {id: "7B03000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 44}
+        {id: "7B03000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 8}
+        {id: "7B03000000001512", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7B03000000001513", auto: "disabled", type: "item", item: "aquaculture:diamond_hook", count: 1}
+        {id: "7B03000000001514", auto: "disabled", type: "random", table_id: 8863928491595329539L}
+      ]
+    }
+    {
+      id: "7B03000000001600"
+      title: "Prepare a Fish Fillet"
+      icon: "aquaculture:wooden_fillet_knife"
+      x: 11.116d
+      y: 7.483d
+      description: [
+        "{\"text\":\"Galley and Reagents\",\"color\":\"#FFD493\",\"bold\":true}"
+        "{\"text\":\"• Craft a Fillet Knife and combine it with a suitable whole fish.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take the raw fillet result from the grid.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"An ordinary knife comes back with wear. Minnow and Jellyfish have other uses and yield zero fillets.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001601", type: "auram:fishing_milestone", milestone: "galley/fillet", icon: "aquaculture:wooden_fillet_knife"}
+      ]
+      rewards: [
+        {id: "7B03000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 17}
+        {id: "7B03000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 2}
+        {id: "7B03000000001612", auto: "disabled", type: "item", item: "minecraft:seagrass", count: 3}
+        {id: "7B03000000001613", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000001700"
+      title: "Cook the Fillets"
+      icon: "aquaculture:fish_fillet_cooked"
+      x: 21.062d
+      y: 6.745d
+      description: [
+        "{\"text\":\"Galley and Reagents\",\"color\":\"#FFD493\",\"bold\":true}"
+        "{\"text\":\"• Cook raw fillets in a Furnace, Smoker, or on a Campfire.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect a cooked fillet for the galley.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use a Smoker for a regular supply or a Campfire when you are already cooking outdoors.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000001600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001701", type: "auram:fishing_milestone", milestone: "gear/aquaculture:fish_fillet_cooked", icon: "aquaculture:fish_fillet_cooked"}
+      ]
+      rewards: [
+        {id: "7B03000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 16}
+        {id: "7B03000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000001712", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000001800"
+      title: "Wrap Sushi"
+      icon: "aquaculture:sushi"
+      x: 16.401d
+      y: 11.041d
+      description: [
+        "{\"text\":\"Galley and Reagents\",\"color\":\"#FFD493\",\"bold\":true}"
+        "{\"text\":\"• Combine a raw fish fillet and Seagrass in crafting.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take the actual Sushi from the output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Cutting a large fish supplies the whole crew. Give a raw fillet to Sushi before cooking the rest.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000001600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001801", type: "auram:fishing_milestone", milestone: "galley/sushi", icon: "aquaculture:sushi"}
+      ]
+      rewards: [
+        {id: "7B03000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 19}
+        {id: "7B03000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000001812", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000001900"
+      title: "Serve Turtle Soup"
+      icon: "aquaculture:turtle_soup"
+      x: 27.848d
+      y: 8.919d
+      description: [
+        "{\"text\":\"Galley and Reagents\",\"color\":\"#FFD493\",\"bold\":true}"
+        "{\"text\":\"• Combine an accepted Turtle with a Water Bucket and Bowl.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take the native soup output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Shallow swamp or jungle catches can supply the turtle. Save the returned empty bucket.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000001700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001901", type: "auram:fishing_milestone", milestone: "galley/soup", icon: "aquaculture:turtle_soup"}
+      ]
+      rewards: [
+        {id: "7B03000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 21}
+        {id: "7B03000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 4}
+        {id: "7B03000000001912", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000001A00"
+      title: "Make a Living Reagent"
+      icon: "aquaculture:jellyfish"
+      x: 9.828d
+      y: 14.049d
+      description: [
+        "{\"text\":\"Galley and Reagents\",\"color\":\"#FFD493\",\"bold\":true}"
+        "{\"text\":\"• Use an Awkward Potion and a Leech or Jellyfish in a Brewing Stand.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect the changed potion.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Leech gives Healing, Jellyfish gives Poison. Plain water instead brews Mundane.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B03000000001600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001A01", type: "auram:fishing_milestone", milestone: "galley/brew", icon: "aquaculture:jellyfish"}
+      ]
+      rewards: [
+        {id: "7B03000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 19}
+        {id: "7B03000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000001A12", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000001B00"
+      title: "Salvage from the Line"
+      icon: "aquaculture:tin_can"
+      x: -10.405d
+      y: 7.918d
+      description: [
+        "{\"text\":\"Salvage and Deepwater Gear\",\"color\":\"#A3DDD8\",\"bold\":true}"
+        "{\"text\":\"• Keep fishing until your own line yields Aquaculture junk.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Save Driftwood, Fish Bones or a Tin Can when you find them.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Driftwood crafts into Planks, bones into Bone Meal, and a Tin Can smelts into an Iron Nugget.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001B01", type: "auram:fishing_milestone", milestone: "catch/junk", icon: "aquaculture:tin_can"}
+      ]
+      rewards: [
+        {id: "7B03000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 17}
+        {id: "7B03000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 2}
+        {id: "7B03000000001B12", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000001C00"
+      title: "Read a Message in a Bottle"
+      icon: "aquaculture:message_in_a_bottle"
+      x: 0.408d
+      y: 15.478d
+      description: [
+        "{\"text\":\"Salvage and Deepwater Gear\",\"color\":\"#A3DDD8\",\"bold\":true}"
+        "{\"text\":\"• Use a Message in a Bottle and read the text it delivers.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The bottle disappears on reading. Save any other messages for another day.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B03000000001B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001C01", type: "auram:fishing_milestone", milestone: "salvage/bottle", icon: "aquaculture:message_in_a_bottle"}
+      ]
+      rewards: [
+        {id: "7B03000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 19}
+        {id: "7B03000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000001C12", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000001D00"
+      title: "Open a Fishing Cache"
+      icon: "aquaculture:box"
+      x: -5.264d
+      y: 15.083d
+      description: [
+        "{\"text\":\"Salvage and Deepwater Gear\",\"color\":\"#A3DDD8\",\"bold\":true}"
+        "{\"text\":\"• Use a Box, Lockbox or Treasure Chest.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect the native rolled item.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Box supplies essentials. A Lockbox can hold metal and components, and a Treasure Chest can hold gems.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000001B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001D01", type: "auram:fishing_milestone", milestone: "salvage/box", icon: "aquaculture:box"}
+      ]
+      rewards: [
+        {id: "7B03000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 19}
+        {id: "7B03000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000001D12", auto: "disabled", type: "random", table_id: 8863928491595329537L}
+      ]
+    }
+    {
+      id: "7B03000000001E00"
+      title: "Find a Filled Neptune's Bounty"
+      icon: "aquaculture:neptunes_bounty"
+      x: -19.168d
+      y: 8.879d
+      description: [
+        "{\"text\":\"Salvage and Deepwater Gear\",\"color\":\"#A3DDD8\",\"bold\":true}"
+        "{\"text\":\"• Fish in a broad volume of open water for a filled Neptune's Bounty.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set it down and sort the gear from the junk.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Leave two clear layers above the float. Plants and solid blocks near the surface can spoil the open-water check.\",\"color\":\"#BDEEFF\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Try a surface with five blocks of water across and at least two layers of sources. A crafted Bounty is an empty chest.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000001B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001E01", type: "auram:fishing_milestone", milestone: "treasure/bounty", icon: "aquaculture:neptunes_bounty"}
+      ]
+      rewards: [
+        {id: "7B03000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 19}
+        {id: "7B03000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 3}
+        {id: "7B03000000001E12", auto: "disabled", type: "item", item: "minecraft:glass", count: 8}
+        {id: "7B03000000001E13", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000001F00"
+      title: "Work Aquaculture Neptunium"
+      icon: "aquaculture:neptunium_ingot"
+      x: -25.345d
+      y: 11.74d
+      description: [
+        "{\"text\":\"Salvage and Deepwater Gear\",\"color\":\"#A3DDD8\",\"bold\":true}"
+        "{\"text\":\"• Keep an Aquaculture Neptunium Ingot or combine nine Aquaculture Nuggets to make one.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Some filled Bounties provide gear directly. An existing item can also be recycled if its JEI recipe supports it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000001E00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000001F01", type: "auram:fishing_milestone", milestone: "gear/aquaculture:neptunium_ingot", icon: "aquaculture:neptunium_ingot"}
+      ]
+      rewards: [
+        {id: "7B03000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 18}
+        {id: "7B03000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 4}
+        {id: "7B03000000001F12", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000002000"
+      title: "Assemble a Deepwater Kit"
+      icon: "aquaculture:neptunium_chestplate"
+      x: -17.47d
+      y: 22.681d
+      description: [
+        "{\"text\":\"Salvage and Deepwater Gear\",\"color\":\"#A3DDD8\",\"bold\":true}"
+        "{\"text\":\"• Bring a Neptunium Chestplate and Boots under water.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Stay submerged long enough for native Water Breathing to engage.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Chestplate plus Boots are the working pair for this expedition.\",\"color\":\"#BDEEFF\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The helmet gives Night Vision. The leggings can hold a still diver in place and the boots help you move.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000001F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000002001", type: "auram:fishing_milestone", milestone: "gear/aquaculture:neptunium_chestplate", icon: "aquaculture:neptunium_chestplate"}
+        {id: "7B03000000002002", type: "auram:fishing_milestone", milestone: "gear/aquaculture:neptunium_boots", icon: "aquaculture:neptunium_boots"}
+        {id: "7B03000000002003", type: "auram:fishing_milestone", milestone: "deepwater/dive", icon: "aquaculture:neptunium_chestplate"}
+      ]
+      rewards: [
+        {id: "7B03000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 23}
+        {id: "7B03000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 5}
+        {id: "7B03000000002012", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000002100"
+      title: "Try the Underwater Tools"
+      icon: "aquaculture:neptunium_pickaxe"
+      x: -20.893d
+      y: 27.126d
+      description: [
+        "{\"text\":\"Salvage and Deepwater Gear\",\"color\":\"#A3DDD8\",\"bold\":true}"
+        "{\"text\":\"• Mine with a Neptunium Pickaxe or Shovel while your eyes are under water.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The pick and shovel are tuned for submerged work. Retain normal tool tier requirements when choosing a block.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000002000"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000002101", type: "auram:fishing_milestone", milestone: "deepwater/mined", icon: "aquaculture:neptunium_pickaxe"}
+      ]
+      rewards: [
+        {id: "7B03000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 25}
+        {id: "7B03000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 5}
+        {id: "7B03000000002112", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000002200"
+      title: "Loose a Water Arrow"
+      icon: "aquaculture:neptunium_bow"
+      x: -25.245d
+      y: 19.212d
+      description: [
+        "{\"text\":\"Salvage and Deepwater Gear\",\"color\":\"#A3DDD8\",\"bold\":true}"
+        "{\"text\":\"• Shoot an ordinary arrow from a Neptunium Bow.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Watch it leave as a Water Arrow.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Spectral Arrow gets its own water version. The bow handles standard draw and ammunition costs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B03000000001F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000002201", type: "auram:fishing_milestone", milestone: "deepwater/arrow", icon: "aquaculture:neptunium_bow"}
+      ]
+      rewards: [
+        {id: "7B03000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 23}
+        {id: "7B03000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 5}
+        {id: "7B03000000002212", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000002300"
+      title: "Fish with Neptunium"
+      icon: "aquaculture:neptunium_fishing_rod"
+      x: -31.521d
+      y: 14.601d
+      description: [
+        "{\"text\":\"Salvage and Deepwater Gear\",\"color\":\"#A3DDD8\",\"bold\":true}"
+        "{\"text\":\"• Make or find a Neptunium Fishing Rod and bring in a real catch with it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"It adds one native lure level before any bait or enchantment. The Tackle Box still accepts it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000001F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000002301", type: "auram:fishing_milestone", milestone: "catch/neptunium_rod", icon: "aquaculture:neptunium_fishing_rod"}
+      ]
+      rewards: [
+        {id: "7B03000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 23}
+        {id: "7B03000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 5}
+        {id: "7B03000000002312", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000002400"
+      title: "Lay Out Neptunium Farmland"
+      icon: "aquaculture:neptunium_hoe"
+      x: -35.924d
+      y: 9.123d
+      description: [
+        "{\"text\":\"Salvage and Deepwater Gear\",\"color\":\"#A3DDD8\",\"bold\":true}"
+        "{\"text\":\"• Use a Neptunium Hoe on suitable dirt with clear space above it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Watch for Aquaculture Farmland.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Test a patch before preparing a larger garden. The native hoe only tills supported soil.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B03000000001F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000002401", type: "auram:fishing_milestone", milestone: "deepwater/till", icon: "aquaculture:neptunium_hoe"}
+      ]
+      rewards: [
+        {id: "7B03000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 23}
+        {id: "7B03000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 5}
+        {id: "7B03000000002412", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000002500"
+      title: "Cut with Neptunium"
+      icon: "aquaculture:neptunium_fillet_knife"
+      x: -38.193d
+      y: 3.102d
+      description: [
+        "{\"text\":\"Salvage and Deepwater Gear\",\"color\":\"#A3DDD8\",\"bold\":true}"
+        "{\"text\":\"• Cut a fish in the grid with a Neptunium Fillet Knife and take its output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The knife returns without wear and yields one quarter more fillets, rounded down. Try a large fish to see the increase.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000001F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B03000000002501", type: "auram:fishing_milestone", milestone: "galley/neptunium_fillet", icon: "aquaculture:neptunium_fillet_knife"}
+      ]
+      rewards: [
+        {id: "7B03000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 23}
+        {id: "7B03000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 5}
+        {id: "7B03000000002512", auto: "disabled", type: "random", table_id: 8863928491595329538L}
+      ]
+    }
+    {
+      id: "7B03000000002600"
+      title: "The Deepwater Works"
+      icon: "aquaculture:neptunium_boots"
+      x: -23.726d
+      y: 30.804d
+      description: [
+        "{\"text\":\"Salvage and Deepwater Gear\",\"color\":\"#A3DDD8\",\"bold\":true}"
+        "{\"text\":\"• Find the native filled Bounty, dive in its gear, and demonstrate underwater mining, the upgraded rod and fillet knife.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Finish the fieldwork before claiming the kit. A crafted empty Bounty never signs off a native treasure find.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B03000000002100"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B03000000002601", type: "auram:fishing_milestone", milestone: "treasure/bounty", icon: "aquaculture:neptunium_boots"}
+        {id: "7B03000000002602", type: "auram:fishing_milestone", milestone: "deepwater/dive", icon: "aquaculture:neptunium_boots"}
+        {id: "7B03000000002603", type: "auram:fishing_milestone", milestone: "deepwater/mined", icon: "aquaculture:neptunium_boots"}
+        {id: "7B03000000002604", type: "auram:fishing_milestone", milestone: "catch/neptunium_rod", icon: "aquaculture:neptunium_boots"}
+        {id: "7B03000000002605", type: "auram:fishing_milestone", milestone: "galley/neptunium_fillet", icon: "aquaculture:neptunium_boots"}
+      ]
+      rewards: [
+        {id: "7B03000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:fishing", amount: 44}
+        {id: "7B03000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:fishing", amount: 8}
+        {id: "7B03000000002612", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7B03000000002613", auto: "disabled", type: "item", item: "aquaculture:neptunium_ingot", count: 2}
+        {id: "7B03000000002614", auto: "disabled", type: "random", table_id: 8863928491595329539L}
+      ]
+    }
+  ]
+}

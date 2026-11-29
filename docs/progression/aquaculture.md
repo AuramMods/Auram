@@ -44,3 +44,58 @@ Enforce one genuine first receipt per event and small wall-clock repeat budgets.
 Use Common dock supplies after first work, Rare tackle and galley stock after proven branches, and Epic expedition gear after capstones. Keep Neptunium and unopened high-value treasure out of early rewards. A guaranteed useful supply should complement each capstone. The mod ships no Tips. Add original notes for reliable open-water conditions, the grayed bait slot, manual Worm Farm harvest, habitat clues, the empty decorative Bounty, and submerged gear effects.
 
 Verify in a silent minimal Forge client and dedicated server. Cast and retrieve authentic loot from actual biome-tagged open water. Use real menu clicks and paid crafting. Check branches, native recipe returns, realistic equipment and survival actions, all ranks with their effects off and on, no fake progression from empty casts, all chapter and loot claims, and reload. Compare deliberate craft discovery with first real vanilla rod catch and a returning profile. Use the nonempty Bounty wrapper and a crafted empty Bounty as separate controls.
+
+## Journal rewards and Tips
+
+| Tier | Earliest route | Contents as quantity × relative weight |
+| --- | --- | --- |
+| Common Dock Supplies | First completed rig, catch, fillet or salvage work | Worms 2 × 5, Iron Hook 1 × 4, Wooden Fillet Knife 1 × 3, String 6 × 5, Seagrass 5 × 4, Driftwood 4 × 4 |
+| Rare Expedition Stock | Specialty casting, advanced galley work and habitats beyond the first local water | Gold Hook 1 × 4, Redstone Hook 1 × 4, Double Hook 1 × 3, Minnows 2 × 3, Cooked Fillets 8 × 5, Iron Ingots 6 × 5 |
+| Epic Deepwater Stores | The Angler's Field Atlas or The Deepwater Works | Diamond Hook 1 × 5, Treasure Chest 1 × 4, Neptunium Nuggets 3 × 4, Diamond Rod 1 × 4, Heart of the Sea 1 × 2, Minnows 5 × 5 |
+
+The Field Atlas gives a guaranteed Diamond Hook. Deepwater Works gives two guaranteed Aquaculture Neptunium Ingots. Each also grants one individually claimed Power and one Epic roll. All rolls and fixed rewards require a manual claim. The chapter uses the stable prefix `7B03`. Twenty-six new Tips live under `minecraft/kubejs/assets/auram/tips/aquaculture/`.
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Meet Aquaculture (`7B03000000000100`) | — | `discovery` | 10 / 1 / 0 | — | AquaFishingRodItem and AquaLootTables |
+| Outfit a Fishing Rod (`7B03000000000200`) | Meet Aquaculture | `aquaculture:tackle_box`, `tackle/fitted` | 17 / 2 / 0 | Iron Hook ×1, Common roll | TackleBoxContainer |
+| Color Your Cast (`7B03000000000300`) | Outfit a Fishing Rod | `tackle/colored` | 19 / 3 / 0 | Common roll | TackleBoxContainer and DyeableItem |
+| Take a Fitted Hook Fishing (`7B03000000000400`) | Outfit a Fishing Rod | `catch/hook` | 19 / 3 / 0 | Common roll | Hooks |
+| Gold or Diamond (`7B03000000000500`) | Take a Fitted Hook Fishing | `catch/quality_rod` | 21 / 4 / 0 | Rare roll | AquaItems and Hooks |
+| Choose a Specialized Hook (`7B03000000000600`) | Take a Fitted Hook Fishing | `catch/special_hook` | 21 / 4 / 0 | Rare roll | Hooks |
+| A Star on the Line (`7B03000000000700`) | Choose a Specialized Hook | `catch/nether_star` | 23 / 5 / 0 | Rare roll | Hooks.NETHER_STAR |
+| Raise a Worm Bed (`7B03000000000800`) | Outfit a Fishing Rod | `aquaculture:worm_farm`, `bait/harvest` | 19 / 3 / 0 | minecraft:oak_sapling ×6, Common roll | WormFarmBlock |
+| Land a Baited Catch (`7B03000000000900`) | Raise a Worm Bed | `catch/baited` | 21 / 4 / 0 | Common roll | AquaFishingRodItem and AquaFishingBobberEntity |
+| Try a Leech or Minnow (`7B03000000000A00`) | Land a Baited Catch | `catch/other_bait` | 23 / 5 / 0 | Rare roll | AquaItems |
+| Start a Catch Log (`7B03000000000B00`) | Meet Aquaculture | `catch/fish` | 17 / 2 / 0 | Common roll | AquaFishingBobberEntity |
+| Inland Water (`7B03000000000C00`) | Start a Catch Log | `survey/inland` | 19 / 3 / 0 | minecraft:water_bucket ×1, Common roll | fish.json |
+| Fish a Dry Country (`7B03000000000D00`) | Inland Water | `survey/arid` | 21 / 4 / 0 | Rare roll | fish.json |
+| A Jungle Pool (`7B03000000000E00`) | Inland Water | `survey/jungle` | 21 / 4 / 0 | Rare roll | fish.json |
+| Swamp Bait and Turtles (`7B03000000000F00`) | Inland Water | `survey/swamp` | 21 / 4 / 0 | Rare roll | fish.json and AquaRecipes |
+| Cast from the Coast (`7B03000000001000`) | Start a Catch Log | `survey/coast` | 19 / 3 / 0 | Rare roll | fish.json |
+| The Cold Coast (`7B03000000001100`) | Cast from the Coast | `survey/cold` | 21 / 4 / 0 | Rare roll | fish.json |
+| A Mushroom Island Line (`7B03000000001200`) | Start a Catch Log | `survey/mushroom` | 19 / 3 / 0 | Rare roll | fish.json and shrooma recipes |
+| Bring Home a Live Fish (`7B03000000001300`) | Start a Catch Log | `aquarium/release` | 19 / 3 / 0 | Rare roll | AquaFishBucket |
+| Fill a Wall Mount (`7B03000000001400`) | Bring Home a Live Fish | `aquarium/mount` | 21 / 4 / 0 | Rare roll | FishMountEntity |
+| The Angler's Field Atlas (`7B03000000001500`) | The Cold Coast | `survey/cold`, `survey/coast`, `survey/inland`, `survey/arid`, `survey/jungle`, `survey/swamp` | 44 / 8 / 1 | Diamond Hook ×1, Epic roll | Survey capstone |
+| Prepare a Fish Fillet (`7B03000000001600`) | Meet Aquaculture | `galley/fillet` | 17 / 2 / 0 | minecraft:seagrass ×3, Common roll | FishFilletRecipe |
+| Cook the Fillets (`7B03000000001700`) | Prepare a Fish Fillet | `aquaculture:fish_fillet_cooked` | 16 / 3 / 0 | Common roll | fillet recipes |
+| Wrap Sushi (`7B03000000001800`) | Prepare a Fish Fillet | `galley/sushi` | 19 / 3 / 0 | Common roll | sushi recipe |
+| Serve Turtle Soup (`7B03000000001900`) | Cook the Fillets | `galley/soup` | 21 / 4 / 0 | Rare roll | turtle_soup recipe |
+| Make a Living Reagent (`7B03000000001A00`) | Prepare a Fish Fillet | `galley/brew` | 19 / 3 / 0 | Rare roll | AquaRecipes |
+| Salvage from the Line (`7B03000000001B00`) | Meet Aquaculture | `catch/junk` | 17 / 2 / 0 | Common roll | junk.json and salvage recipes |
+| Read a Message in a Bottle (`7B03000000001C00`) | Salvage from the Line | `salvage/bottle` | 19 / 3 / 0 | Common roll | ItemMessageInABottle |
+| Open a Fishing Cache (`7B03000000001D00`) | Salvage from the Line | `salvage/box` | 19 / 3 / 0 | Common roll | LootBoxItem and box loot |
+| Find a Filled Neptune's Bounty (`7B03000000001E00`) | Salvage from the Line | `treasure/bounty` | 19 / 3 / 0 | minecraft:glass ×8, Rare roll | open-water Neptunium loot |
+| Work Aquaculture Neptunium (`7B03000000001F00`) | Find a Filled Neptune's Bounty | `aquaculture:neptunium_ingot` | 18 / 4 / 0 | Rare roll | Neptunium recipes |
+| Assemble a Deepwater Kit (`7B03000000002000`) | Work Aquaculture Neptunium | `aquaculture:neptunium_chestplate`, `aquaculture:neptunium_boots`, `deepwater/dive` | 23 / 5 / 0 | Rare roll | NeptuniumArmor |
+| Try the Underwater Tools (`7B03000000002100`) | Assemble a Deepwater Kit | `deepwater/mined` | 25 / 5 / 0 | Rare roll | NeptuniumPickaxe and NeptuniumShovel |
+| Loose a Water Arrow (`7B03000000002200`) | Work Aquaculture Neptunium | `deepwater/arrow` | 23 / 5 / 0 | Rare roll | NeptuniumBow |
+| Fish with Neptunium (`7B03000000002300`) | Work Aquaculture Neptunium | `catch/neptunium_rod` | 23 / 5 / 0 | Rare roll | AquaFishingRodItem |
+| Lay Out Neptunium Farmland (`7B03000000002400`) | Work Aquaculture Neptunium | `deepwater/till` | 23 / 5 / 0 | Rare roll | NeptuniumHoe |
+| Cut with Neptunium (`7B03000000002500`) | Work Aquaculture Neptunium | `galley/neptunium_fillet` | 23 / 5 / 0 | Rare roll | FishFilletRecipe |
+| The Deepwater Works (`7B03000000002600`) | Try the Underwater Tools | `treasure/bounty`, `deepwater/dive`, `deepwater/mined`, `catch/neptunium_rod`, `galley/neptunium_fillet` | 44 / 8 / 1 | Neptunium Ingot ×2, Epic roll | Neptunium capstone |
+
+The Journal awards 803 Fishing XP, 144 Knowledge, and 2 Power across the chapter.
