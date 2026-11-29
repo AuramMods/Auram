@@ -76,3 +76,98 @@ flowchart LR
 The skill line is **Enderneering** (`auram:enderneering`). Its icon is a
 Conduit Probe and its color is signal green (`#69B867`). The Journal uses
 bench checklists, connector colors, and machine readouts as its vocabulary.
+
+
+## Tiered workshop stock
+
+The 70 quests grant 923 Enderneering XP, 207 Enderneering Knowledge, and
+one permanent Adapt Power as separate manual claims. The Commission the
+Ender Workshop capstone also awards eight Vibrant Alloy and eight End
+Steel. Each table gives one weighted draw.
+
+| Tier and first drawer | Stock, count and relative weight | Why it is available here |
+| --- | --- | --- |
+| Common · Two Metals, One Bench | Grains of Infinity ×6 (6), Conductive Alloy ×4 (5), Silicon ×4 (4), Infinity Bimetal Gear ×2 (3) | Consumables and parts from the first powered workshop. The draw requires the player to actually finish the conductive batch. |
+| Rare · Parts for an Antenna | Ender Resonator ×1 (2), Soularium ×5 (6), Vibrant Alloy ×4 (5), Z-Logic Controller ×2 (3) | Each input or product was used before the first successful Resonator job. The roll can help build more chargers. |
+| Epic · Commission the Ender Workshop | Vibrant Capacitor Bank ×1 (2), Ender Resonator ×2 (4), Octadic Capacitor ×2 (3), Vapor of Levity Bucket ×2 (5) | The capstone verifies advanced storage, precision slicing, powered automation, and paid levitation. These are replacement parts and fuel. |
+
+The tables live under `minecraft/config/ftbquests/quests/reward_tables/`.
+Their IDs are `7AAB00000000F001`, `7AAB00000000F002`, and `7AAB00000000F003`.
+Conduit items share `enderio:conduit` and store their actual tier and type
+in `enderio:data` under `enderio:conduit`. The Journal uses matching tags
+for the icons and inventory checks.
+
+## Quest and reward ledger
+
+| Quest | Journal prerequisites | Evidence | XP / Knowledge / Power | Other rewards | Ender IO Guide entry |
+| --- | --- | --- | --- | --- | --- |
+| Open the Workshop (`7AAB000000000100`) |  | `discovery` | 0 / 0 / 0 | — | `getting_started/guidebook` |
+| Wait for the Grains (`7AAB000000000200`) | Open the Workshop | `item:grains_of_infinity` | 7 / 1 / 0 | minecraft:flint ×2 | `getting_started/grains_of_infinity` |
+| Chassis and Capacitors (`7AAB000000000300`) | Wait for the Grains | `item:iron_gear`, `item:void_chassis`, `item:basic_capacitor` | 8 / 2 / 0 | Grains of Infinity ×4 | `getting_started/machine_parts` |
+| Bring the Generator Up (`7AAB000000000400`) | Chassis and Capacitors | `item:stirling_generator`, `generation` | 10 / 3 / 0 | minecraft:charcoal ×8 | `power/stirling` |
+| Two Metals, One Bench (`7AAB000000000500`) | Chassis and Capacitors, Bring the Generator Up | `item:alloy_smelter`, `recipe/alloy_smelting/conductive_alloy_ingot` | 13 / 3 / 0 | Common roll | `getting_started/first_machines` |
+| Binder by the Batch (`7AAB000000000600`) | Two Metals, One Bench | `item:conduit_binder` | 7 / 1 / 0 | Conduit Binder ×6 | `getting_started/conductive_alloy` |
+| Current Through the Wall (`7AAB000000000700`) | Binder by the Batch | `item:energy_conduit`, `routed_energy` | 14 / 4 / 0 | Conduit Binder ×8 | `getting_started/first_energy_line` |
+| A Brighter Alloy (`7AAB000000000800`) | Two Metals, One Bench | `item:energetic_alloy_ingot` | 9 / 2 / 0 | Conductive Alloy Ingot ×4 | `machines/alloying` |
+| Green on the Gauge (`7AAB000000000900`) | A Brighter Alloy | `item:vibrant_alloy_ingot`, `item:vibrant_crystal` | 12 / 2 / 0 | Vibrant Alloy Nugget ×6 | `machines/alloying` |
+| The Red and the Pulsating (`7AAB000000000A00`) | Two Metals, One Bench | `item:pulsating_alloy_ingot`, `item:redstone_alloy_ingot` | 10 / 2 / 0 | minecraft:redstone ×8 | `machines/alloying` |
+| Read All Four Trays (`7AAB000000000B00`) | Two Metals, One Bench | `item:sag_mill`, `operation/sag_mill`, `item:powdered_coal` | 12 / 3 / 0 | minecraft:coal ×5 | `machines/sag_mill` |
+| Tune the Grinding Media (`7AAB000000000C00`) | Read All Four Trays | `item:conductive_alloy_grinding_ball`, `item:dark_steel_grinding_ball` | 11 / 2 / 0 | minecraft:flint ×8 | `machines/sag_mill` |
+| The Dark Steel Bench (`7AAB000000000D00`) | Read All Four Trays | `item:dark_steel_ingot`, `item:dark_bimetal_gear` | 13 / 3 / 0 | Powdered Coal ×5 | `machines/alloying` |
+| Gold That Holds a Soul (`7AAB000000000E00`) | The Dark Steel Bench | `item:soularium_ingot` | 9 / 2 / 0 | minecraft:soul_sand ×5 | `machines/alloying` |
+| Plate from the End (`7AAB000000000F00`) | The Dark Steel Bench | `item:end_steel_ingot` | 12 / 3 / 0 | minecraft:end_stone ×6 | `machines/alloying` |
+| The Ender on the Job (`7AAB000000001000`) | The Dark Steel Bench | `item:dark_steel_sword` | 10 / 2 / 0 | — | `tools/arms` |
+| Workshop Architecture (`7AAB000000001100`) | The Dark Steel Bench | `item:dark_steel_ladder`, `item:dark_steel_trapdoor`, `item:reinforced_obsidian_block` | 10 / 2 / 0 | Dark Steel Nugget ×9 | `tools/construction` |
+| Stock the Slicer (`7AAB000000001200`) | Gold That Holds a Soul | `item:slice_and_splice` | 12 / 2 / 0 | minecraft:shears ×1 | `machines/slicer` |
+| The Controller Comes Off the Line (`7AAB000000001300`) | Stock the Slicer | `recipe/slicing/z_logic_controller` | 17 / 4 / 0 | Silicon ×4 | `machines/slicer` |
+| Parts for an Antenna (`7AAB000000001400`) | The Controller Comes Off the Line, Green on the Gauge | `recipe/slicing/ender_resonator` | 17 / 4 / 0 | Soularium Nugget ×9, Rare roll | `machines/slicer` |
+| Charge Beyond the Bench (`7AAB000000001500`) | Parts for an Antenna, A Full Test Charge | `item:wireless_charger`, `item:wireless_charger_antenna`, `item:wireless_charger_antenna_advanced` | 18 / 3 / 0 | — | `power/chargers` |
+| Capacitor Step Test (`7AAB000000001600`) | Green on the Gauge | `item:double_layer_capacitor`, `item:octadic_capacitor` | 14 / 3 / 0 | Vibrant Alloy Nugget ×6 | `power/capacitors` |
+| A Place for Surplus (`7AAB000000001700`) | A Brighter Alloy | `item:basic_capacitor_bank` | 11 / 2 / 0 | Conductive Alloy Ingot ×3 | `power/banks` |
+| Build a Real Buffer (`7AAB000000001800`) | A Place for Surplus, Capacitor Step Test | `item:advanced_capacitor_bank`, `item:vibrant_capacitor_bank` | 18 / 4 / 0 | minecraft:redstone ×12 | `power/banks` |
+| Clock the Daylight (`7AAB000000001900`) | A Place for Surplus | `item:energetic_photovoltaic_module`, `item:pulsating_photovoltaic_module` | 12 / 3 / 0 | Photovoltaic Composite ×3 | `power/photovoltaics` |
+| A Full Test Charge (`7AAB000000001A00`) | Capacitor Step Test | `item:wired_charger`, `item:electromagnet` | 12 / 3 / 0 | — | `power/chargers` |
+| Send a Boxful (`7AAB000000001B00`) | Current Through the Wall | `item:item_conduit` | 9 / 2 / 0 | Conduit Binder ×6 | `conduits/items` |
+| Prime the Wet Line (`7AAB000000001C00`) | Current Through the Wall | `item:fluid_tank`, `item:fluid_conduit` | 10 / 2 / 0 | Conduit Binder ×6 | `conduits/fluids` |
+| A Lever at the Far End (`7AAB000000001D00`) | Current Through the Wall, The Red and the Pulsating | `item:redstone_conduit` | 10 / 2 / 0 | minecraft:redstone ×6 | `conduits/redstone` |
+| Primary and Overflow (`7AAB000000001E00`) | Send a Boxful | `item:basic_item_filter`, `item:limited_item_filter` | 13 / 3 / 0 | — | `conduits/routing` |
+| Catch the Exact Item (`7AAB000000001F00`) | Primary and Overflow | `item:advanced_item_filter`, `item:big_advanced_item_filter` | 10 / 2 / 0 | Basic Item Filter ×1 | `conduits/item_filters` |
+| Mix Tiers on Purpose (`7AAB000000002000`) | Prime the Wet Line, Green on the Gauge | `item:pressurized_fluid_conduit`, `item:ender_fluid_conduit`, `item:basic_fluid_filter` | 12 / 3 / 0 | — | `conduits/fluids` |
+| Find the Bottleneck (`7AAB000000002100`) | Current Through the Wall, Green on the Gauge | `item:enhanced_energy_conduit`, `item:ender_energy_conduit` | 13 / 3 / 0 | Conduit Binder ×8 | `power/energy_transfer` |
+| Clear the Backlog (`7AAB000000002200`) | Catch the Exact Item, Green on the Gauge | `item:energetic_item_conduit`, `item:vibrant_item_conduit` | 12 / 3 / 0 | — | `conduits/items` |
+| Two Conditions, One Lamp (`7AAB000000002300`) | A Lever at the Far End | `item:redstone_not_filter`, `item:redstone_and_filter`, `item:redstone_sensor_filter` | 14 / 3 / 0 | Redstone Filter Base ×2 | `conduits/redstone_filters` |
+| Count the Pulses (`7AAB000000002400`) | Two Conditions, One Lamp | `item:redstone_counting_filter`, `item:redstone_timer_filter` | 11 / 2 / 0 | — | `conduits/redstone_filters` |
+| Copy the Endpoint (`7AAB000000002500`) | Send a Boxful | `item:yeta_wrench`, `item:conduit_probe` | 11 / 2 / 0 | Conduit Binder ×5 | `conduits/tools` |
+| Paint at the Bench (`7AAB000000002600`) | Copy the Endpoint, The Dark Steel Bench | `item:painting_machine`, `operation/painting_machine`, `item:conduit_facade` | 15 / 4 / 0 | Conduit Facade ×4 | `conduits/facades` |
+| Make Every Lane Count (`7AAB000000002700`) | Primary and Overflow, The Controller Comes Off the Line | `item:crafter`, `item:impulse_hopper` | 14 / 3 / 0 | — | `machines/crafting` |
+| Catch What Hits the Floor (`7AAB000000002800`) | Make Every Lane Count, Prime the Wet Line | `item:vacuum_chest`, `item:xp_vacuum`, `item:drain` | 13 / 3 / 0 | — | `machines/collection` |
+| Put the Field on the Schedule (`7AAB000000002900`) | Make Every Lane Count, The Dark Steel Bench | `item:farming_station` | 15 / 3 / 0 | minecraft:wheat_seeds ×8 | `machines/farming` |
+| One Bucket, Two Jobs (`7AAB000000002A00`) | Prime the Wet Line, A Bench That Runs Without FE | `item:pressurized_fluid_tank`, `item:nutritious_stick` | 11 / 2 / 0 | — | `machines/tanks` |
+| A Bench That Runs Without FE (`7AAB000000002B00`) | The Dark Steel Bench, The Red and the Pulsating | `item:vat`, `operation/vat` | 14 / 3 / 0 | minecraft:glowstone_dust ×6 | `machines/vat` |
+| Brew Fuel in Batches (`7AAB000000002C00`) | A Bench That Runs Without FE | `recipe/fermenting/fluid_hootch_still`, `recipe/fermenting/fluid_rocket_fuel_still`, `recipe/fermenting/fluid_fire_water_still` | 15 / 4 / 0 | minecraft:redstone ×8 | `machines/advanced_fluids` |
+| Save a Bucket of Sky (`7AAB000000002D00`) | A Bench That Runs Without FE | `recipe/fermenting/fluid_cloud_seed_still`, `recipe/fermenting/fluid_cloud_seed_concentrated_still` | 14 / 4 / 0 | minecraft:snowball ×8 | `machines/advanced_fluids` |
+| Set the Workshop Forecast (`7AAB000000002E00`) | Save a Bucket of Sky, An Enderman on the Meter | `item:weather_obelisk`, `operation/weather_obelisk` | 19 / 4 / 0 | minecraft:firework_rocket ×3 | `machines/world_controls` |
+| An Eye on the Workcell (`7AAB000000002F00`) | Set the Workshop Forecast, A Lever at the Far End | `item:block_detector` | 10 / 2 / 0 | — | `machines/world_controls` |
+| Bring a Living Sample (`7AAB000000003000`) | The Dark Steel Bench | `item:soul_vial`, `capture` | 12 / 3 / 0 | minecraft:glass ×6 | `souls/vials` |
+| Put Experience in a Tank (`7AAB000000003100`) | Bring a Living Sample | `item:xp_obelisk`, `item:void_vial`, `item:experience_rod` | 10 / 3 / 0 | — | `souls/xp` |
+| Make a Binding and Get Your Vial Back (`7AAB000000003200`) | Bring a Living Sample, Put Experience in a Tank, Gold That Holds a Soul | `item:soul_binder`, `operation/soul_binder` | 17 / 4 / 0 | Soularium Nugget ×9 | `souls/binder` |
+| An Enderman on the Meter (`7AAB000000003300`) | Make a Binding and Get Your Vial Back, Green on the Gauge | `recipe/soulbinding/ender_crystal`, `item:ender_crystal` | 17 / 4 / 0 | Pulsating Alloy Nugget ×8 | `souls/crystals` |
+| Write the Collision Rule (`7AAB000000003400`) | Make a Binding and Get Your Vial Back | `item:animal_token`, `item:monster_token`, `item:player_token` | 13 / 3 / 0 | — | `souls/soul_filters` |
+| A See-Through Rule (`7AAB000000003500`) | Write the Collision Rule | `item:fused_quartz`, `item:fused_quartz_e`, `item:fused_quartz_d` | 13 / 3 / 0 | Fused Quartz ×3 | `tools/glass` |
+| Your Own Spawner Cycle (`7AAB000000003600`) | Make a Binding and Get Your Vial Back, The Controller Comes Off the Line | `item:broken_spawner`, `item:powered_spawner`, `item:mind_killer` | 19 / 4 / 0 | minecraft:iron_bars ×8 | `souls/spawners` |
+| Direct the Local Traffic (`7AAB000000003700`) | Write the Collision Rule, Your Own Spawner Cycle | `item:attractor_obelisk`, `item:aversion_obelisk`, `item:basic_soul_filter` | 15 / 4 / 0 | — | `souls/mob_control` |
+| Leave a Safe Arrival (`7AAB000000003800`) | Direct the Local Traffic, An Enderman on the Meter | `item:relocator_obelisk`, `item:inhibitor_obelisk` | 15 / 4 / 0 | — | `souls/inhibitor` |
+| Build for One Fuel (`7AAB000000003900`) | Make a Binding and Get Your Vial Back, Brew Fuel in Batches | `recipe/soulbinding/soul_engine`, `item:soul_engine` | 18 / 4 / 0 | Soularium Ingot ×3 | `souls/engine` |
+| Put Night on the Grid (`7AAB000000003A00`) | Clock the Daylight, An Enderman on the Meter, A Bench That Runs Without FE | `recipe/soulbinding/vibrant_photovoltaic_module`, `recipe/fermenting/fluid_liquid_darkness_still` | 17 / 4 / 0 | — | `power/photovoltaics` |
+| Price a Mending Book (`7AAB000000003B00`) | Put Experience in a Tank, An Enderman on the Meter | `item:enchanter` | 11 / 3 / 0 | minecraft:lapis_lazuli ×6 | `machines/enchanter` |
+| Point One Anchor at Another (`7AAB000000003C00`) | A Full Test Charge | `item:travel_anchor`, `travel` | 16 / 4 / 0 | — | `tools/travel` |
+| Travel After a Full Charge (`7AAB000000003D00`) | Point One Anchor at Another | `item:staff_of_travelling` | 14 / 3 / 0 | — | `tools/travel` |
+| Print the Job Location (`7AAB000000003E00`) | A Full Test Charge | `item:coordinate_selector`, `item:location_printout` | 10 / 2 / 0 | minecraft:paper ×8 | `tools/utility` |
+| A Low First Flight (`7AAB000000003F00`) | Travel After a Full Charge | `item:glider`, `glide` | 13 / 3 / 0 | — | `tools/flight` |
+| A Shulker’s Signature (`7AAB000000004000`) | An Enderman on the Meter | `recipe/soulbinding/prescient_crystal`, `item:prescient_crystal` | 19 / 4 / 0 | Silicon ×5 | `souls/crystals` |
+| Distill the Flight Line (`7AAB000000004100`) | A Shulker’s Signature, A Bench That Runs Without FE | `recipe/fermenting/fluid_nutrient_distillation_still`, `recipe/fermenting/fluid_dew_of_the_void_still`, `recipe/fermenting/fluid_vapor_of_levity_still` | 23 / 5 / 0 | Grains of Piezallity ×4 | `tools/vapor` |
+| Burn No Fuel on the Ground (`7AAB000000004200`) | Distill the Flight Line, A Low First Flight | `item:staff_of_levity`, `levity` | 24 / 5 / 0 | Vapor of Levity Bucket ×1 | `tools/flight` |
+| Light a Cold Flame (`7AAB000000004300`) | Distill the Flight Line | `item:cold_fire_igniter` | 15 / 3 / 0 | — | `tools/utility` |
+| Keep the Workshop Quiet (`7AAB000000004400`) | Paint at the Bench, A Lever at the Far End | `item:silent_light_weighted_pressure_plate` | 10 / 2 / 0 | — | `tools/construction` |
+| Emergency Rations (`7AAB000000004500`) | Travel After a Full Charge, Read All Four Trays | `item:enderios` | 9 / 2 / 0 | — | `tools/goods` |
+| Commission the Ender Workshop (`7AAB000000004600`) | Make Every Lane Count, Current Through the Wall, Parts for an Antenna, Build a Real Buffer, Build for One Fuel, Your Own Spawner Cycle, Burn No Fuel on the Ground | `routed_energy`, `recipe/slicing/ender_resonator`, `recipe/soulbinding/soul_engine`, `levity` | 30 / 7 / 1 | Vibrant Alloy Ingot ×8, End Steel Ingot ×8, Epic roll | `help/jobs` |

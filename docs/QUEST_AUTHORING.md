@@ -20,6 +20,7 @@ gameplay. Start each chapter's research in [the progression template](progressio
 | [Embers Rekindled](progression/embers.md) | Embers Rekindled | Pyrosmith (`auram:pyrosmith`) |
 | [Malum](progression/malum.md) | Malum | Malyk (`auram:malyk`) |
 | [Ars Magica: Legacy](progression/arsmagicalegacy.md) | Ars Magica | Archmage (`auram:archmage`) |
+| [Ender IO](progression/enderio.md) | Ender IO | Enderneering (`auram:enderneering`) |
 
 Reserve these IDs for the content mods. Extend AuramCore's existing `auram`
 Adapt addon when registering the lines. Ship ranked adaptations with each

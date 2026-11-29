@@ -1,0 +1,1787 @@
+{
+  id: "7AAB000000000000"
+  filename: "enderio"
+  title: "Ender IO"
+  icon: "enderio:conduit_probe"
+  order_index: -70
+  default_quest_shape: "square"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AAB000000000100"
+      title: "Open the Workshop"
+      icon: "enderio:conduit_probe"
+      x: 0.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Hold the Ender IO Guide, including its entry in an Akashic Tome, or start making Ender IO hardware.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• The guide crafts from a Book and Redstone. If you prefer to work from parts, start with a Void Chassis or Basic Capacitor.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The Journal exposes your next jobs. Use the guide for the live recipes and the diagrams behind each subsystem.\",\"color\":\"#d2dcc5\"}"
+      ]
+      shape: "hexagon"
+      size: 1.30d
+      invisible: 1b
+      invisible_until_tasks: 1
+      tasks: [
+        {id: "7AAB000000000101", type: "auram:enderio_milestone", milestone: "discovery", icon: "enderio:conduit_probe"}
+      ]
+    }
+    {
+      id: "7AAB000000000200"
+      title: "Wait for the Grains"
+      icon: "enderio:grains_of_infinity"
+      x: 4.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Light fire on Bedrock or plain Deepslate in the Overworld. Keep the flame alive for about 13 seconds and collect the grains when it goes out.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Bedrock is the more productive test. Bring more than one source of ignition.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A successful Deepslate roll leaves Cobblestone. Set aside a few grains for later measurements.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000100"]
+      tasks: [
+        {id: "7AAB000000000201", type: "item", item: "enderio:grains_of_infinity"}
+      ]
+      rewards: [
+        {id: "7AAB000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 7}
+        {id: "7AAB000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 1}
+        {id: "7AAB000000000212", auto: "disabled", type: "item", item: "minecraft:flint", count: 2}
+      ]
+    }
+    {
+      id: "7AAB000000000300"
+      title: "Chassis and Capacitors"
+      icon: "enderio:void_chassis"
+      x: 8.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Make four Infinity Bimetal Gears, two Void Chassis and at least two Basic Capacitors for your first set of machines.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Leave a capacitor for each machine before you add fuel.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The capacitor goes in its own upgrade slot. A full fuel slot cannot start an uncapped machine.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000200"]
+      tasks: [
+        {id: "7AAB000000000301", type: "item", item: "enderio:iron_gear"}
+        {id: "7AAB000000000302", type: "item", item: "enderio:void_chassis"}
+        {id: "7AAB000000000303", type: "item", item: "enderio:basic_capacitor"}
+      ]
+      rewards: [
+        {id: "7AAB000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 8}
+        {id: "7AAB000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000000312", auto: "disabled", type: "item", item: "enderio:grains_of_infinity", count: 4}
+      ]
+    }
+    {
+      id: "7AAB000000000400"
+      title: "Bring the Generator Up"
+      icon: "enderio:stirling_generator"
+      x: 12.0d
+      y: -2.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Place a Stirling Generator, install a Basic Capacitor and add coal or charcoal.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Watch the fuel count drop and the FE gauge rise. Use a machine you placed so your Journal sees the first burn.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The generator keeps burning the current fuel when its buffer fills. Add capacity or connect a real load.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000300"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000000401", type: "item", item: "enderio:stirling_generator"}
+        {id: "7AAB000000000402", type: "auram:enderio_milestone", milestone: "generation", icon: "enderio:stirling_generator"}
+      ]
+      rewards: [
+        {id: "7AAB000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 10}
+        {id: "7AAB000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000000412", auto: "disabled", type: "item", item: "minecraft:charcoal", count: 8}
+      ]
+    }
+    {
+      id: "7AAB000000000500"
+      title: "Two Metals, One Bench"
+      icon: "enderio:alloy_smelter"
+      x: 16.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Set a generator face to Push and the Alloy Smelter’s touching face to Pull. Cap both machines.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Select Alloying. Run one Iron Ingot and one Copper Ingot for two Conductive Alloy Ingots at 3,200 FE.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Wait for both ingots in the actual output. The machine that you placed must finish the batch.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000300", "7AAB000000000400"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000000501", type: "item", item: "enderio:alloy_smelter"}
+        {id: "7AAB000000000502", type: "auram:enderio_milestone", milestone: "recipe/alloy_smelting/conductive_alloy_ingot", icon: "enderio:alloy_smelter"}
+      ]
+      rewards: [
+        {id: "7AAB000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 13}
+        {id: "7AAB000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000000512", auto: "disabled", type: "random", table_id: 8839158693644791809L}
+      ]
+    }
+    {
+      id: "7AAB000000000600"
+      title: "Binder by the Batch"
+      icon: "enderio:conduit_binder"
+      x: 20.0d
+      y: -2.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Make Binder Composite and fire it in an ordinary furnace or blast furnace.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Keep six binders and three Conductive Alloy Ingots for the first energy line.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The clay, sand and gravel recipe is easier to fill in several batches.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000500"]
+      tasks: [
+        {id: "7AAB000000000601", type: "item", item: "enderio:conduit_binder"}
+      ]
+      rewards: [
+        {id: "7AAB000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 7}
+        {id: "7AAB000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 1}
+        {id: "7AAB000000000612", auto: "disabled", type: "item", item: "enderio:conduit_binder", count: 6}
+      ]
+    }
+    {
+      id: "7AAB000000000700"
+      title: "Current Through the Wall"
+      icon: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:energy"}}}
+      x: 24.0d
+      y: -4.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Separate the generator and smelter so current must go through at least one Energy Conduit. Set source extraction and destination insertion.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Fuel your generator and watch FE arrive at your powered machine. Disable any touching direct route during the test.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The Journal records a transfer the receiver accepted. The panel can show a connected cable even when it sends no FE.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000600"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000000701", type: "item", item: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:energy"}}}, match_nbt: 1b, weak_nbt_match: 1b}
+        {id: "7AAB000000000702", type: "auram:enderio_milestone", milestone: "routed_energy", icon: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:energy"}}}}
+      ]
+      rewards: [
+        {id: "7AAB000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 14}
+        {id: "7AAB000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000000712", auto: "disabled", type: "item", item: "enderio:conduit_binder", count: 8}
+      ]
+    }
+    {
+      id: "7AAB000000000800"
+      title: "A Brighter Alloy"
+      icon: "enderio:energetic_alloy_ingot"
+      x: 22.0d
+      y: 2.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Run Conductive Alloy, Gold and Redstone in the Alloy Smelter for two Energetic Alloy at 4,800 FE.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Make an Energized Bimetal Gear for later machine recipes.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Reserve some alloy before you manufacture higher-tier components.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000500"]
+      tasks: [
+        {id: "7AAB000000000801", type: "item", item: "enderio:energetic_alloy_ingot"}
+      ]
+      rewards: [
+        {id: "7AAB000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 9}
+        {id: "7AAB000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000000812", auto: "disabled", type: "item", item: "enderio:conductive_alloy_ingot", count: 4}
+      ]
+    }
+    {
+      id: "7AAB000000000900"
+      title: "Green on the Gauge"
+      icon: "enderio:vibrant_alloy_ingot"
+      x: 27.0d
+      y: 2.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Alloy one Energetic Alloy Ingot, one Ender Pearl and one Glowstone Dust for two Vibrant Alloy Ingots at 5,600 FE.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Craft a Vibrant Crystal and save it for a Soul Binder project.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Vibrant alloy also supplies the third conduit tier and the top capacitors.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000800"]
+      tasks: [
+        {id: "7AAB000000000901", type: "item", item: "enderio:vibrant_alloy_ingot"}
+        {id: "7AAB000000000902", type: "item", item: "enderio:vibrant_crystal"}
+      ]
+      rewards: [
+        {id: "7AAB000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 12}
+        {id: "7AAB000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000000912", auto: "disabled", type: "item", item: "enderio:vibrant_alloy_nugget", count: 6}
+      ]
+    }
+    {
+      id: "7AAB000000000A00"
+      title: "The Red and the Pulsating"
+      icon: "enderio:redstone_alloy_ingot"
+      x: 22.0d
+      y: 6.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Run Iron plus an Ender Pearl for Pulsating Alloy. Copper plus Redstone makes Redstone Alloy.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Set aside one Pulsating Crystal and a few Redstone Alloy Ingots for the wet bench and signal bus.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The two inputs are similar to earlier alloy batches. Check the output preview before you fill more slots.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000500"]
+      tasks: [
+        {id: "7AAB000000000A01", type: "item", item: "enderio:pulsating_alloy_ingot"}
+        {id: "7AAB000000000A02", type: "item", item: "enderio:redstone_alloy_ingot"}
+      ]
+      rewards: [
+        {id: "7AAB000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 10}
+        {id: "7AAB000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000000A12", auto: "disabled", type: "item", item: "minecraft:redstone", count: 8}
+      ]
+    }
+    {
+      id: "7AAB000000000B00"
+      title: "Read All Four Trays"
+      icon: "enderio:sag_mill"
+      x: 20.0d
+      y: 10.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Cap and power your SAG Mill. Grind Coal or Charcoal into Powdered Coal. A stock batch costs 2,400 FE.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Keep all output slots open for bonus items. Bring the powder to the Dark Steel bench.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A single jammed output can block the whole milling cycle, even if the primary output has room.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000500"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000000B01", type: "item", item: "enderio:sag_mill"}
+        {id: "7AAB000000000B02", type: "auram:enderio_milestone", milestone: "operation/sag_mill", icon: "enderio:sag_mill"}
+        {id: "7AAB000000000B03", type: "item", item: "enderio:powdered_coal"}
+      ]
+      rewards: [
+        {id: "7AAB000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 12}
+        {id: "7AAB000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000000B12", auto: "disabled", type: "item", item: "minecraft:coal", count: 5}
+      ]
+    }
+    {
+      id: "7AAB000000000C00"
+      title: "Tune the Grinding Media"
+      icon: "enderio:conductive_alloy_grinding_ball"
+      x: 24.0d
+      y: 14.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Make a Conductive Grinding Ball and experiment with a Dark Steel Grinding Ball after your steel batch.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Read the main output, bonus output and power modifiers before choosing a ball for an expensive material.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A ball wears in service. Fill the reserve slot and leave room for the extra products.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000B00"]
+      tasks: [
+        {id: "7AAB000000000C01", type: "item", item: "enderio:conductive_alloy_grinding_ball"}
+        {id: "7AAB000000000C02", type: "item", item: "enderio:dark_steel_grinding_ball"}
+      ]
+      rewards: [
+        {id: "7AAB000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 11}
+        {id: "7AAB000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000000C12", auto: "disabled", type: "item", item: "minecraft:flint", count: 8}
+      ]
+    }
+    {
+      id: "7AAB000000000D00"
+      title: "The Dark Steel Bench"
+      icon: "enderio:dark_steel_ingot"
+      x: 26.0d
+      y: 10.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Combine Iron, Powdered Coal and Obsidian for two Dark Steel Ingots at 3,200 FE.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Keep enough metal to make the Dark Bimetal Gear and useful workshop tools.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"This unlocks sturdier parts, Soularium machinery and several construction options.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000B00"]
+      tasks: [
+        {id: "7AAB000000000D01", type: "item", item: "enderio:dark_steel_ingot"}
+        {id: "7AAB000000000D02", type: "item", item: "enderio:dark_bimetal_gear"}
+      ]
+      rewards: [
+        {id: "7AAB000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 13}
+        {id: "7AAB000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000000D12", auto: "disabled", type: "item", item: "enderio:powdered_coal", count: 5}
+      ]
+    }
+    {
+      id: "7AAB000000000E00"
+      title: "Gold That Holds a Soul"
+      icon: "enderio:soularium_ingot"
+      x: 31.0d
+      y: 10.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Alloy Gold with Soul Sand or Soul Soil to make Soularium. This batch takes 5,600 FE.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Reserve material for the slicer pattern and Soul Binder crafts.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Use JEI’s exact recipes when another pack machine can produce the same ingot.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000D00"]
+      tasks: [
+        {id: "7AAB000000000E01", type: "item", item: "enderio:soularium_ingot"}
+      ]
+      rewards: [
+        {id: "7AAB000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 9}
+        {id: "7AAB000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000000E12", auto: "disabled", type: "item", item: "minecraft:soul_sand", count: 5}
+      ]
+    }
+    {
+      id: "7AAB000000000F00"
+      title: "Plate from the End"
+      icon: "enderio:end_steel_ingot"
+      x: 29.0d
+      y: 15.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Alloy End Stone, Dark Steel and Obsidian for two End Steel Ingots at 6,400 FE.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Compare End Steel Grinding Balls with your earlier stock before setting them aside.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Take notes on both the bonus multiplier and the FE multiplier. Certain jobs ignore grinding media.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000D00"]
+      tasks: [
+        {id: "7AAB000000000F01", type: "item", item: "enderio:end_steel_ingot"}
+      ]
+      rewards: [
+        {id: "7AAB000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 12}
+        {id: "7AAB000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000000F12", auto: "disabled", type: "item", item: "minecraft:end_stone", count: 6}
+      ]
+    }
+    {
+      id: "7AAB000000001000"
+      title: "The Ender on the Job"
+      icon: "enderio:dark_steel_sword"
+      x: 25.0d
+      y: 19.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Forge The Ender. Hunt an eligible Zombie or Enderman and save heads for the slicer.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Check JEI for the pack’s sources of Soulbound, XP Boost, and Auto Smelt books. Add compatible enchantments at an anvil.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The same head can be a rare drop or a recipe input. Keep a spare before trying a new build.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000D00"]
+      tasks: [
+        {id: "7AAB000000001001", type: "item", item: "enderio:dark_steel_sword"}
+      ]
+      rewards: [
+        {id: "7AAB000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 10}
+        {id: "7AAB000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+      ]
+    }
+    {
+      id: "7AAB000000001100"
+      title: "Workshop Architecture"
+      icon: "enderio:dark_steel_ladder"
+      x: 20.0d
+      y: 20.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Set a fast ladder, a redstone-operated steel trapdoor and a Reinforced Obsidian panel in one build.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Crouch on the ladder to hold position. Put the trapdoor on an accessible local circuit.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The steel parts keep their native uses in decorative builds. Use a facade to hide the control wire.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000D00"]
+      tasks: [
+        {id: "7AAB000000001101", type: "item", item: "enderio:dark_steel_ladder"}
+        {id: "7AAB000000001102", type: "item", item: "enderio:dark_steel_trapdoor"}
+        {id: "7AAB000000001103", type: "item", item: "enderio:reinforced_obsidian_block"}
+      ]
+      rewards: [
+        {id: "7AAB000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 10}
+        {id: "7AAB000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000001112", auto: "disabled", type: "item", item: "enderio:dark_steel_nugget", count: 9}
+      ]
+    }
+    {
+      id: "7AAB000000001200"
+      title: "Stock the Slicer"
+      icon: "enderio:slice_and_splice"
+      x: 34.0d
+      y: 8.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Build Slice’N’Splice. Add a capacitor, an axe better than wood, shears and a stable FE input.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Arrange the six ingredients exactly as the recipe grid shows. Keep spare tool durability before the next job.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A paid recipe needs room in the output and both usable tools before it can finish.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000E00"]
+      tasks: [
+        {id: "7AAB000000001201", type: "item", item: "enderio:slice_and_splice"}
+      ]
+      rewards: [
+        {id: "7AAB000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 12}
+        {id: "7AAB000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000001212", auto: "disabled", type: "item", item: "minecraft:shears", count: 1}
+      ]
+    }
+    {
+      id: "7AAB000000001300"
+      title: "The Controller Comes Off the Line"
+      icon: "enderio:z_logic_controller"
+      x: 38.0d
+      y: 8.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Load Soularium, a Zombie Head and Soularium on top. Use Silicon, Redstone, and Silicon below.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Complete the 20,000 FE run in the machine you placed and collect the Z-Logic Controller.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Keep the controller for the spawner and automation bench. Replacing worn tools is part of the cycle.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001200"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000001301", type: "auram:enderio_milestone", milestone: "recipe/slicing/z_logic_controller", icon: "enderio:z_logic_controller"}
+      ]
+      rewards: [
+        {id: "7AAB000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 17}
+        {id: "7AAB000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000001312", auto: "disabled", type: "item", item: "enderio:silicon", count: 4}
+      ]
+    }
+    {
+      id: "7AAB000000001400"
+      title: "Parts for an Antenna"
+      icon: "enderio:ender_resonator"
+      x: 42.0d
+      y: 6.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Set the top row to Soularium, an Enderman Head, and Soularium. Put Silicon, Vibrant Alloy, and Silicon below.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Feed the 20,000 FE job until the Ender Resonator appears.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Try the other three slicing recipes when a device calls for a different controller.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001300", "7AAB000000000900"]
+      tasks: [
+        {id: "7AAB000000001401", type: "auram:enderio_milestone", milestone: "recipe/slicing/ender_resonator", icon: "enderio:ender_resonator"}
+      ]
+      rewards: [
+        {id: "7AAB000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 17}
+        {id: "7AAB000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000001412", auto: "disabled", type: "item", item: "enderio:soularium_nugget", count: 9}
+        {id: "7AAB000000001413", auto: "disabled", type: "random", table_id: 8839158693644791810L}
+      ]
+    }
+    {
+      id: "7AAB000000001500"
+      title: "Charge Beyond the Bench"
+      icon: "enderio:wireless_charger_antenna"
+      x: 46.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Set a Wireless Charger to cover a marked area and place one antenna directly above it.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Compare a Pulsating antenna with a Vibrant one. Walk to the edge with a partly discharged tool.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The base range is 16 blocks. The antennas add 16 or 32 at the checked settings.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001400", "7AAB000000001A00"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AAB000000001501", type: "item", item: "enderio:wireless_charger"}
+        {id: "7AAB000000001502", type: "item", item: "enderio:wireless_charger_antenna"}
+        {id: "7AAB000000001503", type: "item", item: "enderio:wireless_charger_antenna_advanced"}
+      ]
+      rewards: [
+        {id: "7AAB000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 18}
+        {id: "7AAB000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+      ]
+    }
+    {
+      id: "7AAB000000001600"
+      title: "Capacitor Step Test"
+      icon: "enderio:double_layer_capacitor"
+      x: 31.0d
+      y: 1.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Craft Double-Layer and Octadic Capacitors. Try them in a machine you know and read the changed stats.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Keep a locally found loot capacitor for comparison. Two machines can interpret the same capacitor differently.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Check speed, draw and buffer capacity on the machine before you choose an upgrade.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000900"]
+      tasks: [
+        {id: "7AAB000000001601", type: "item", item: "enderio:double_layer_capacitor"}
+        {id: "7AAB000000001602", type: "item", item: "enderio:octadic_capacitor"}
+      ]
+      rewards: [
+        {id: "7AAB000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 14}
+        {id: "7AAB000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000001612", auto: "disabled", type: "item", item: "enderio:vibrant_alloy_nugget", count: 6}
+      ]
+    }
+    {
+      id: "7AAB000000001700"
+      title: "A Place for Surplus"
+      icon: "enderio:basic_capacitor_bank"
+      x: 27.0d
+      y: 6.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Wire a Basic Capacitor Bank into the generator line and set a receiving face to Pull.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Set a side or bottom machine-facing face to Push. Read the bank’s stored FE before and after the consumer starts.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A Basic block holds 500,000 FE. Add a second face-touching block to combine capacity.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000800"]
+      tasks: [
+        {id: "7AAB000000001701", type: "item", item: "enderio:basic_capacitor_bank"}
+      ]
+      rewards: [
+        {id: "7AAB000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 11}
+        {id: "7AAB000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000001712", auto: "disabled", type: "item", item: "enderio:conductive_alloy_ingot", count: 3}
+      ]
+    }
+    {
+      id: "7AAB000000001800"
+      title: "Build a Real Buffer"
+      icon: "enderio:vibrant_capacitor_bank"
+      x: 35.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Make an Advanced Bank and upgrade the line to include one Vibrant Bank.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Join different tiers face to face and watch the controller’s total capacity. Make sure a pushing face still points at the load.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"At stock settings a Vibrant block stores 4,000,000 FE. The buffer is useful for the late Soul Binder jobs.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001700", "7AAB000000001600"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000001801", type: "item", item: "enderio:advanced_capacitor_bank"}
+        {id: "7AAB000000001802", type: "item", item: "enderio:vibrant_capacitor_bank"}
+      ]
+      rewards: [
+        {id: "7AAB000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 18}
+        {id: "7AAB000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000001812", auto: "disabled", type: "item", item: "minecraft:redstone", count: 12}
+      ]
+    }
+    {
+      id: "7AAB000000001900"
+      title: "Clock the Daylight"
+      icon: "enderio:energetic_photovoltaic_module"
+      x: 33.0d
+      y: 8.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Prepare Photovoltaic Plate from two composites in the Alloy Smelter. Place an Energetic and a Pulsating module next to each other under the sky.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Pull out of a side or the bottom and route the daytime excess to a bank.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"In clear midday sun the two tiers peak at 4 and 16 FE/t. The Vibrant module peaks at 64.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001700"]
+      tasks: [
+        {id: "7AAB000000001901", type: "item", item: "enderio:energetic_photovoltaic_module"}
+        {id: "7AAB000000001902", type: "item", item: "enderio:pulsating_photovoltaic_module"}
+      ]
+      rewards: [
+        {id: "7AAB000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 12}
+        {id: "7AAB000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000001912", auto: "disabled", type: "item", item: "enderio:photovoltaic_composite", count: 3}
+      ]
+    }
+    {
+      id: "7AAB000000001A00"
+      title: "A Full Test Charge"
+      icon: "enderio:wired_charger"
+      x: 39.0d
+      y: 1.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Cap and power a Wired Charger. Insert an Electromagnet and take it when it moves to the finished slot.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Toggle the magnet with the configured key and collect a few allowed drops.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A full output slot can stop the charger from delivering the next item. Keep an open slot for its result.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001600"]
+      tasks: [
+        {id: "7AAB000000001A01", type: "item", item: "enderio:wired_charger"}
+        {id: "7AAB000000001A02", type: "item", item: "enderio:electromagnet"}
+      ]
+      rewards: [
+        {id: "7AAB000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 12}
+        {id: "7AAB000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+      ]
+    }
+    {
+      id: "7AAB000000001B00"
+      title: "Send a Boxful"
+      icon: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:item"}}}
+      x: 28.0d
+      y: -8.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Connect a chest to a barrel. Enable Extract on Green and Always Active at the chest, then Insert on Green at the barrel.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Drop in a few test items and count how many arrive before you attach a machine.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A colored line only sends to destinations listening on that same color.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000700"]
+      tasks: [
+        {id: "7AAB000000001B01", type: "item", item: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:item"}}}, match_nbt: 1b, weak_nbt_match: 1b}
+      ]
+      rewards: [
+        {id: "7AAB000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 9}
+        {id: "7AAB000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000001B12", auto: "disabled", type: "item", item: "enderio:conduit_binder", count: 6}
+      ]
+    }
+    {
+      id: "7AAB000000001C00"
+      title: "Prime the Wet Line"
+      icon: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:fluid"}}}
+      x: 28.0d
+      y: -4.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Put a water bucket in one tank and leave the second tank empty. Connect the fluid line to compatible sides.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Set the same channel at both ends and watch the receiving tank rise.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Two liquids on one physical bundle need distinct channels and filters.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000700"]
+      tasks: [
+        {id: "7AAB000000001C01", type: "item", item: "enderio:fluid_tank"}
+        {id: "7AAB000000001C02", type: "item", item: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:fluid"}}}, match_nbt: 1b, weak_nbt_match: 1b}
+      ]
+      rewards: [
+        {id: "7AAB000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 10}
+        {id: "7AAB000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000001C12", auto: "disabled", type: "item", item: "enderio:conduit_binder", count: 6}
+      ]
+    }
+    {
+      id: "7AAB000000001D00"
+      title: "A Lever at the Far End"
+      icon: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:redstone"}}}
+      x: 28.0d
+      y: -13.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Connect a lever on Input Red and a Lamp on Output Red. Toggle the lever to test the route.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Add the signal to an item extraction setting using Active With Signal and the same signal color.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Colored item channels and colored signal channels are configured separately.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000700", "7AAB000000000A00"]
+      tasks: [
+        {id: "7AAB000000001D01", type: "item", item: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:redstone"}}}, match_nbt: 1b, weak_nbt_match: 1b}
+      ]
+      rewards: [
+        {id: "7AAB000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 10}
+        {id: "7AAB000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000001D12", auto: "disabled", type: "item", item: "minecraft:redstone", count: 6}
+      ]
+    }
+    {
+      id: "7AAB000000001E00"
+      title: "Primary and Overflow"
+      icon: "enderio:limited_item_filter"
+      x: 34.0d
+      y: -8.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Set the primary barrel to higher Insert priority and put a sample of sixteen items in a Limited Item Filter.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Leave a lower-priority matching overflow barrel. Test priority with Round Robin off, then separately test rotation with it on.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A limited filter in an Insert slot stops at the count. In an Extract slot it leaves that count behind.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001B00"]
+      tasks: [
+        {id: "7AAB000000001E01", type: "item", item: "enderio:basic_item_filter"}
+        {id: "7AAB000000001E02", type: "item", item: "enderio:limited_item_filter"}
+      ]
+      rewards: [
+        {id: "7AAB000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 13}
+        {id: "7AAB000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+      ]
+    }
+    {
+      id: "7AAB000000001F00"
+      title: "Catch the Exact Item"
+      icon: "enderio:advanced_item_filter"
+      x: 39.0d
+      y: -8.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Open an Advanced Filter and compare a named item with an unnamed stack of the same base item.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Toggle NBT matching to distinguish them. Edit the installed filter from the endpoint screen.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A filter can apply before extraction or before insertion. Keep one simple allow-list on hand when you debug.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001E00"]
+      tasks: [
+        {id: "7AAB000000001F01", type: "item", item: "enderio:advanced_item_filter"}
+        {id: "7AAB000000001F02", type: "item", item: "enderio:big_advanced_item_filter"}
+      ]
+      rewards: [
+        {id: "7AAB000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 10}
+        {id: "7AAB000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000001F12", auto: "disabled", type: "item", item: "enderio:basic_item_filter", count: 1}
+      ]
+    }
+    {
+      id: "7AAB000000002000"
+      title: "Mix Tiers on Purpose"
+      icon: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:pressurized_fluid"}}}
+      x: 35.0d
+      y: -4.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Fit a Basic Fluid Filter using a bucket as the sample. Try the same tank pair with Energetic and Vibrant fluid conduits.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Leave one slow segment in the run and time the transfer. Replace it to remove the constraint.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The three stock tier limits are 200, 1,000, and 8,000 mB per tick. A real path can run below its tier’s limit.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001C00", "7AAB000000000900"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AAB000000002001", type: "item", item: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:pressurized_fluid"}}}, match_nbt: 1b, weak_nbt_match: 1b}
+        {id: "7AAB000000002002", type: "item", item: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:ender_fluid"}}}, match_nbt: 1b, weak_nbt_match: 1b}
+        {id: "7AAB000000002003", type: "item", item: "enderio:basic_fluid_filter"}
+      ]
+      rewards: [
+        {id: "7AAB000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 12}
+        {id: "7AAB000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+      ]
+    }
+    {
+      id: "7AAB000000002100"
+      title: "Find the Bottleneck"
+      icon: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:ender_energy"}}}
+      x: 39.0d
+      y: -3.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Place a route with an original segment between higher-tier conduits. See which segment limits the route under an actual load.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Use an Energetic or Vibrant conduit on the old segment to upgrade it. Endpoint settings and the recovered conduit are retained.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Configured limits are 8,000, 48,000 and 192,000 FE per tick. Use enough load and storage to see a difference.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000700", "7AAB000000000900"]
+      tasks: [
+        {id: "7AAB000000002101", type: "item", item: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:enhanced_energy"}}}, match_nbt: 1b, weak_nbt_match: 1b}
+        {id: "7AAB000000002102", type: "item", item: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:ender_energy"}}}, match_nbt: 1b, weak_nbt_match: 1b}
+      ]
+      rewards: [
+        {id: "7AAB000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 13}
+        {id: "7AAB000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000002112", auto: "disabled", type: "item", item: "enderio:conduit_binder", count: 8}
+      ]
+    }
+    {
+      id: "7AAB000000002200"
+      title: "Clear the Backlog"
+      icon: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:ender_item"}}}
+      x: 44.0d
+      y: -8.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Compare Energetic and Vibrant Item Conduits with a seeded source and an empty barrel.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Leave the extract setting Always Active for the load test. Check the slowest path and destination space.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The stock tiers move up to 32 per 20 ticks, 64 per 20, and 64 per 10. The older speed upgrade slots mainly serve migrated worlds.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001F00", "7AAB000000000900"]
+      tasks: [
+        {id: "7AAB000000002201", type: "item", item: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:enhanced_item"}}}, match_nbt: 1b, weak_nbt_match: 1b}
+        {id: "7AAB000000002202", type: "item", item: {id: "enderio:conduit", Count: 1b, tag: {"enderio:data": {"enderio:conduit": "enderio:ender_item"}}}, match_nbt: 1b, weak_nbt_match: 1b}
+      ]
+      rewards: [
+        {id: "7AAB000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 12}
+        {id: "7AAB000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+      ]
+    }
+    {
+      id: "7AAB000000002300"
+      title: "Two Conditions, One Lamp"
+      icon: "enderio:redstone_and_filter"
+      x: 34.0d
+      y: -14.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Use NOT to invert a lever and test an AND filter with two input colors. Put an Inventory Sensor on a chest to produce a fill signal.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Use a lamp during commissioning before attaching a machine or creating a clock.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Enable Strong Signal when an output needs to power a neighboring solid block.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001D00"]
+      tasks: [
+        {id: "7AAB000000002301", type: "item", item: "enderio:redstone_not_filter"}
+        {id: "7AAB000000002302", type: "item", item: "enderio:redstone_and_filter"}
+        {id: "7AAB000000002303", type: "item", item: "enderio:redstone_sensor_filter"}
+      ]
+      rewards: [
+        {id: "7AAB000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 14}
+        {id: "7AAB000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000002312", auto: "disabled", type: "item", item: "enderio:redstone_filter_base", count: 2}
+      ]
+    }
+    {
+      id: "7AAB000000002400"
+      title: "Count the Pulses"
+      icon: "enderio:redstone_counting_filter"
+      x: 39.0d
+      y: -14.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Configure a Counting Filter for a short pulse count. Test it with a manually toggled lever.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Add a Timer or Toggle Filter and compare the output. Keep each test on a known signal color.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"If a machine stays on continuously, watch the exact output channel with a lamp before adjusting the timer.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000002300"]
+      tasks: [
+        {id: "7AAB000000002401", type: "item", item: "enderio:redstone_counting_filter"}
+        {id: "7AAB000000002402", type: "item", item: "enderio:redstone_timer_filter"}
+      ]
+      rewards: [
+        {id: "7AAB000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 11}
+        {id: "7AAB000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+      ]
+    }
+    {
+      id: "7AAB000000002500"
+      title: "Copy the Endpoint"
+      icon: "enderio:conduit_probe"
+      x: 34.0d
+      y: -19.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Sneak-scroll the Conduit Probe to Copy/Paste. Sneak-use a working endpoint, then use it on a matching endpoint.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Use a Yeta Wrench on a machine face to cycle its IO mode.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Match conduit types and tiers before copying. Installed filters are separate hardware.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001B00"]
+      tasks: [
+        {id: "7AAB000000002501", type: "item", item: "enderio:yeta_wrench"}
+        {id: "7AAB000000002502", type: "item", item: "enderio:conduit_probe"}
+      ]
+      rewards: [
+        {id: "7AAB000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 11}
+        {id: "7AAB000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000002512", auto: "disabled", type: "item", item: "enderio:conduit_binder", count: 5}
+      ]
+    }
+    {
+      id: "7AAB000000002600"
+      title: "Paint at the Bench"
+      icon: "enderio:painting_machine"
+      x: 45.0d
+      y: -15.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Put a Crafting Table or a facade template in your powered Painting Machine. Put a solid paint sample in the other input.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Collect the result. Apply the painted facade on an active bundle and check access with a Yeta Wrench.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Painted items keep their behavior. Use the transparent facade variant with transparent paint.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000002500", "7AAB000000000D00"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000002601", type: "item", item: "enderio:painting_machine"}
+        {id: "7AAB000000002602", type: "auram:enderio_milestone", milestone: "operation/painting_machine", icon: "enderio:painting_machine"}
+        {id: "7AAB000000002603", type: "item", item: "enderio:conduit_facade"}
+      ]
+      rewards: [
+        {id: "7AAB000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 15}
+        {id: "7AAB000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000002612", auto: "disabled", type: "item", item: "enderio:conduit_facade", count: 4}
+      ]
+    }
+    {
+      id: "7AAB000000002700"
+      title: "Make Every Lane Count"
+      icon: "enderio:impulse_hopper"
+      x: 49.0d
+      y: -9.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Power your Crafter and place a Sticks recipe in the ghost grid. Feed planks to the real input to prove the output path.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Build an Impulse Hopper template for four Iron and one Redstone. Feed four Iron alone, then supply the missing Redstone.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The Hopper waits for all lanes and room for every output. This stock five-item batch uses 50 FE.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001E00", "7AAB000000001300"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AAB000000002701", type: "item", item: "enderio:crafter"}
+        {id: "7AAB000000002702", type: "item", item: "enderio:impulse_hopper"}
+      ]
+      rewards: [
+        {id: "7AAB000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 14}
+        {id: "7AAB000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+      ]
+    }
+    {
+      id: "7AAB000000002800"
+      title: "Catch What Hits the Floor"
+      icon: "enderio:vacuum_chest"
+      x: 53.0d
+      y: -14.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Route a Vacuum Chest to a barrel, then install one filter and verify an allowed and a rejected stack.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Send an XP Vacuum’s XP Juice to a tank. Set a Drain over a real source block, with room for the fluid it collects.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Use the range display before deciding a source is broken. Keep liquid and item outlets separate.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000002700", "7AAB000000001C00"]
+      tasks: [
+        {id: "7AAB000000002801", type: "item", item: "enderio:vacuum_chest"}
+        {id: "7AAB000000002802", type: "item", item: "enderio:xp_vacuum"}
+        {id: "7AAB000000002803", type: "item", item: "enderio:drain"}
+      ]
+      rewards: [
+        {id: "7AAB000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 13}
+        {id: "7AAB000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+      ]
+    }
+    {
+      id: "7AAB000000002900"
+      title: "Put the Field on the Schedule"
+      icon: "enderio:farming_station"
+      x: 57.0d
+      y: -9.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Power a Farming Station and give it a capacitor, hoe, and Wheat Seeds. Put watered farmland inside its displayed coverage.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Watch it replant. Keep the harvested output clear and try a separate axe-based sapling project.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A Farming Station is available in an ordinary world. Its soul-bound variants use supported mobs listed by the Soul Binder.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000002700", "7AAB000000000D00"]
+      tasks: [
+        {id: "7AAB000000002901", type: "item", item: "enderio:farming_station"}
+      ]
+      rewards: [
+        {id: "7AAB000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 15}
+        {id: "7AAB000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000002912", auto: "disabled", type: "item", item: "minecraft:wheat_seeds", count: 8}
+      ]
+    }
+    {
+      id: "7AAB000000002A00"
+      title: "One Bucket, Two Jobs"
+      icon: "enderio:pressurized_fluid_tank"
+      x: 33.0d
+      y: 20.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Run a Wet Sponge through a tank with room for water. Use a Glass Bottle in a tank of XP Juice for a Bottle o’ Enchanting.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Fill a Stick with 1,000 mB of Nutrient Distillation to make a Nutritious Stick.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Tanks can transform items as well as hold fluids. Take the output out before running another fill.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001C00", "7AAB000000002B00"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AAB000000002A01", type: "item", item: "enderio:pressurized_fluid_tank"}
+        {id: "7AAB000000002A02", type: "item", item: "enderio:nutritious_stick"}
+      ]
+      rewards: [
+        {id: "7AAB000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 11}
+        {id: "7AAB000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+      ]
+    }
+    {
+      id: "7AAB000000002B00"
+      title: "A Bench That Runs Without FE"
+      icon: "enderio:vat"
+      x: 36.0d
+      y: 14.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Put 1,000 mB water, one Glowstone Dust and one Torchflower into your VAT. Start with empty output space.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• At stock settings the Liquid Sunshine batch yields 300 mB in 200 ticks. Take the output to a separate tank.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The VAT needs no FE. The liquid and two solid reagents set the recipe and its yield.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000D00", "7AAB000000000A00"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000002B01", type: "item", item: "enderio:vat"}
+        {id: "7AAB000000002B02", type: "auram:enderio_milestone", milestone: "operation/vat", icon: "enderio:vat"}
+      ]
+      rewards: [
+        {id: "7AAB000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 14}
+        {id: "7AAB000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000002B12", auto: "disabled", type: "item", item: "minecraft:glowstone_dust", count: 6}
+      ]
+    }
+    {
+      id: "7AAB000000002C00"
+      title: "Brew Fuel in Batches"
+      icon: "enderio:rocket_fuel_bucket"
+      x: 42.0d
+      y: 14.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Start with water, Wheat Seeds and Wheat for Hootch. At stock yield, four batches make one bucket.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Combine Hootch, a Fire Charge and Redstone for Rocket Fuel. Run a separate Hootch, Blaze Powder and Redstone batch for Fire Water.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Keep fuels in separate tanks to prevent backpressure. Rocket Fuel will feed a Creeper-bound Soul Engine.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000002B00"]
+      tasks: [
+        {id: "7AAB000000002C01", type: "auram:enderio_milestone", milestone: "recipe/fermenting/fluid_hootch_still", icon: "enderio:rocket_fuel_bucket"}
+        {id: "7AAB000000002C02", type: "auram:enderio_milestone", milestone: "recipe/fermenting/fluid_rocket_fuel_still", icon: "enderio:rocket_fuel_bucket"}
+        {id: "7AAB000000002C03", type: "auram:enderio_milestone", milestone: "recipe/fermenting/fluid_fire_water_still", icon: "enderio:rocket_fuel_bucket"}
+      ]
+      rewards: [
+        {id: "7AAB000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 15}
+        {id: "7AAB000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000002C12", auto: "disabled", type: "item", item: "minecraft:redstone", count: 8}
+      ]
+    }
+    {
+      id: "7AAB000000002D00"
+      title: "Save a Bucket of Sky"
+      icon: "enderio:cloud_seed_concentrated_bucket"
+      x: 42.0d
+      y: 20.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Ferment water, a Prismarine Shard and a Snowball for Cloud Seed. Compare Blue Ice for a larger batch.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Use one bucket of Cloud Seed, a Lightning Rod and a Firework Rocket for 500 mB Concentrated Cloud Seed.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Repeat that concentrate batch to make the full bucket that the thunder recipe needs.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000002B00"]
+      tasks: [
+        {id: "7AAB000000002D01", type: "auram:enderio_milestone", milestone: "recipe/fermenting/fluid_cloud_seed_still", icon: "enderio:cloud_seed_concentrated_bucket"}
+        {id: "7AAB000000002D02", type: "auram:enderio_milestone", milestone: "recipe/fermenting/fluid_cloud_seed_concentrated_still", icon: "enderio:cloud_seed_concentrated_bucket"}
+      ]
+      rewards: [
+        {id: "7AAB000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 14}
+        {id: "7AAB000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000002D12", auto: "disabled", type: "item", item: "minecraft:snowball", count: 8}
+      ]
+    }
+    {
+      id: "7AAB000000002E00"
+      title: "Set the Workshop Forecast"
+      icon: "enderio:weather_obelisk"
+      x: 48.0d
+      y: 20.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Place your Weather Obelisk under open sky. Supply a Firework Rocket and 1,000 mB of the matching fluid.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Choose Cloud Seed for rain, Concentrated for thunder, or Liquid Sunshine for a clear sky. Start when the requested weather is different.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The charge meter moves when the roof and weather allow a real change. Wait for the firework and the change in weather.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000002D00", "7AAB000000003300"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000002E01", type: "item", item: "enderio:weather_obelisk"}
+        {id: "7AAB000000002E02", type: "auram:enderio_milestone", milestone: "operation/weather_obelisk", icon: "enderio:weather_obelisk"}
+      ]
+      rewards: [
+        {id: "7AAB000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 19}
+        {id: "7AAB000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000002E12", auto: "disabled", type: "item", item: "minecraft:firework_rocket", count: 3}
+      ]
+    }
+    {
+      id: "7AAB000000002F00"
+      title: "An Eye on the Workcell"
+      icon: "enderio:block_detector"
+      x: 53.0d
+      y: 23.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Place a Block Detector aimed at an empty space, with a lamp or redstone line opposite the sensing face.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Insert a block, check the output, then remove that block and check the signal again.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The detector can combine with a timed line without being connected to the Weather Obelisk.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000002E00", "7AAB000000001D00"]
+      tasks: [
+        {id: "7AAB000000002F01", type: "item", item: "enderio:block_detector"}
+      ]
+      rewards: [
+        {id: "7AAB000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 10}
+        {id: "7AAB000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+      ]
+    }
+    {
+      id: "7AAB000000003000"
+      title: "Bring a Living Sample"
+      icon: "enderio:soul_vial"
+      x: 35.0d
+      y: 24.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Craft a Soul Vial. Use it on an ordinary living animal and read the captured species in the tooltip.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• You can use a filled vial on a clear face to release its mob. Catch another sample for the binder.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A rejected species, dead target or blocked release does not count as a capture.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000000D00"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000003001", type: "item", item: "enderio:soul_vial"}
+        {id: "7AAB000000003002", type: "auram:enderio_milestone", milestone: "capture", icon: "enderio:soul_vial"}
+      ]
+      rewards: [
+        {id: "7AAB000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 12}
+        {id: "7AAB000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000003012", auto: "disabled", type: "item", item: "minecraft:glass", count: 6}
+      ]
+    }
+    {
+      id: "7AAB000000003100"
+      title: "Put Experience in a Tank"
+      icon: "enderio:xp_obelisk"
+      x: 40.0d
+      y: 27.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Deposit and withdraw experience using the XP Obelisk. Move some XP Juice into a fluid tank or into a Vial of the Void.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Use the Experience Rod to withdraw a level’s worth, or sneak-use it to deposit your XP.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The Soul Binder needs stored XP Juice. Keep more on hand than you use for this test.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003000"]
+      tasks: [
+        {id: "7AAB000000003101", type: "item", item: "enderio:xp_obelisk"}
+        {id: "7AAB000000003102", type: "item", item: "enderio:void_vial"}
+        {id: "7AAB000000003103", type: "item", item: "enderio:experience_rod"}
+      ]
+      rewards: [
+        {id: "7AAB000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 10}
+        {id: "7AAB000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+      ]
+    }
+    {
+      id: "7AAB000000003200"
+      title: "Make a Binding and Get Your Vial Back"
+      icon: "enderio:soul_binder"
+      x: 45.0d
+      y: 28.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Install a capacitor. Put a filled Soul Vial and valid target item into your Soul Binder.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• For a low-cost trial, pair a Silverfish soul with Cobblestone to make Infested Cobblestone at 10,000 FE without XP Juice.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A successful job returns the empty vial. High-tier jobs need both XP Juice and sustained FE.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003000", "7AAB000000003100", "7AAB000000000E00"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000003201", type: "item", item: "enderio:soul_binder"}
+        {id: "7AAB000000003202", type: "auram:enderio_milestone", milestone: "operation/soul_binder", icon: "enderio:soul_binder"}
+      ]
+      rewards: [
+        {id: "7AAB000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 17}
+        {id: "7AAB000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000003212", auto: "disabled", type: "item", item: "enderio:soularium_nugget", count: 9}
+      ]
+    }
+    {
+      id: "7AAB000000003300"
+      title: "An Enderman on the Meter"
+      icon: "enderio:ender_crystal"
+      x: 50.0d
+      y: 25.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Bind a filled Enderman Soul Vial to a Vibrant Crystal. Supply 76,800 FE and 1,440 mB XP Juice at stock values.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Collect the Ender Crystal. Keep one for a Weather Crystal and one for the levity fuel chain.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A standard machine buffer can be smaller than a late job. Keep your bank feeding the binder until it finishes.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003200", "7AAB000000000900"]
+      tasks: [
+        {id: "7AAB000000003301", type: "auram:enderio_milestone", milestone: "recipe/soulbinding/ender_crystal", icon: "enderio:ender_crystal"}
+        {id: "7AAB000000003302", type: "item", item: "enderio:ender_crystal"}
+      ]
+      rewards: [
+        {id: "7AAB000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 17}
+        {id: "7AAB000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000003312", auto: "disabled", type: "item", item: "enderio:pulsating_alloy_nugget", count: 8}
+      ]
+    }
+    {
+      id: "7AAB000000003400"
+      title: "Write the Collision Rule"
+      icon: "enderio:animal_token"
+      x: 50.0d
+      y: 31.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Bind a creature soul or a monster soul to a Soularium Grinding Ball. Use a Villager soul and Dark Steel Grinding Ball for a Player Token.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Put an allowed sample in a Soul Filter and compare the filter’s allow and deny modes.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The stock token jobs each cost 12,800 FE and one level’s worth of XP Juice. Tokens also set who crosses fused glass.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003200"]
+      tasks: [
+        {id: "7AAB000000003401", type: "item", item: "enderio:animal_token"}
+        {id: "7AAB000000003402", type: "item", item: "enderio:monster_token"}
+        {id: "7AAB000000003403", type: "item", item: "enderio:player_token"}
+      ]
+      rewards: [
+        {id: "7AAB000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 13}
+        {id: "7AAB000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+      ]
+    }
+    {
+      id: "7AAB000000003500"
+      title: "A See-Through Rule"
+      icon: "enderio:fused_quartz"
+      x: 55.0d
+      y: 31.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Alloy four Nether Quartz for one Fused Quartz. Make the light-emitting variant with Glowstone and the light-blocking variant with Amethyst.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Try a matching Soul Token collision recipe. Test a sample with the entity type you want to allow or block.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Tint, transmitted light and entity collision are separate properties on these blocks.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003400"]
+      tasks: [
+        {id: "7AAB000000003501", type: "item", item: "enderio:fused_quartz"}
+        {id: "7AAB000000003502", type: "item", item: "enderio:fused_quartz_e"}
+        {id: "7AAB000000003503", type: "item", item: "enderio:fused_quartz_d"}
+      ]
+      rewards: [
+        {id: "7AAB000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 13}
+        {id: "7AAB000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000003512", auto: "disabled", type: "item", item: "enderio:fused_quartz", count: 3}
+      ]
+    }
+    {
+      id: "7AAB000000003600"
+      title: "Your Own Spawner Cycle"
+      icon: "enderio:powered_spawner"
+      x: 50.0d
+      y: 37.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Mine a vanilla spawner with a suitable pickaxe. Check the Broken Spawner’s mob, then use it in a Powered Spawner craft.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Supply FE and a capacitor. Try Capture with an empty Soul Vial, then switch to Spawn in a safe enclosure. Put a Mind Killer above it if you need inactive mobs.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A bound cow costs 10,000 FE per stock spawn job. The same machine can be rebound in the Soul Binder.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003200", "7AAB000000001300"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000003601", type: "item", item: "enderio:broken_spawner"}
+        {id: "7AAB000000003602", type: "item", item: "enderio:powered_spawner"}
+        {id: "7AAB000000003603", type: "item", item: "enderio:mind_killer"}
+      ]
+      rewards: [
+        {id: "7AAB000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 19}
+        {id: "7AAB000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000003612", auto: "disabled", type: "item", item: "minecraft:iron_bars", count: 8}
+      ]
+    }
+    {
+      id: "7AAB000000003700"
+      title: "Direct the Local Traffic"
+      icon: "enderio:attractor_obelisk"
+      x: 56.0d
+      y: 37.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Use a Villager Soul Vial and an Emerald for an Enticing Crystal. Build an Attractor and give it a matching Soul Filter.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Then test an Aversion Obelisk at a separate natural spawning site with clear boundaries.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The Attractor moves existing matching mobs. The Aversion prevents matching natural spawns in range.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003400", "7AAB000000003600"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AAB000000003701", type: "item", item: "enderio:attractor_obelisk"}
+        {id: "7AAB000000003702", type: "item", item: "enderio:aversion_obelisk"}
+        {id: "7AAB000000003703", type: "item", item: "enderio:basic_soul_filter"}
+      ]
+      rewards: [
+        {id: "7AAB000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 15}
+        {id: "7AAB000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+      ]
+    }
+    {
+      id: "7AAB000000003800"
+      title: "Leave a Safe Arrival"
+      icon: "enderio:relocator_obelisk"
+      x: 62.0d
+      y: 37.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Set a Relocator and leave suitable landing space. Test with a Soul Filter set to an ordinary mob.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• In a separate place, test an Inhibitor by trying to throw a Pearl into its powered field.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"A Relocator needs a valid landing. Keep the Inhibitor’s field from covering your intended arrival point.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003700", "7AAB000000003300"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AAB000000003801", type: "item", item: "enderio:relocator_obelisk"}
+        {id: "7AAB000000003802", type: "item", item: "enderio:inhibitor_obelisk"}
+      ]
+      rewards: [
+        {id: "7AAB000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 15}
+        {id: "7AAB000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+      ]
+    }
+    {
+      id: "7AAB000000003900"
+      title: "Build for One Fuel"
+      icon: "enderio:soul_engine"
+      x: 57.0d
+      y: 18.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Bind a Soul Engine to a supported soul. The stock job takes 188,000 FE and five levels’ worth of XP Juice.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Place the result, add a capacitor and pipe in its matching fuel. Try Lava for a Blaze or Rocket Fuel for a Creeper.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The engine menu shows the active binding and fuel. Send the output to a Capacitor Bank for a useful load test.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003200", "7AAB000000002C00"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000003901", type: "auram:enderio_milestone", milestone: "recipe/soulbinding/soul_engine", icon: "enderio:soul_engine"}
+        {id: "7AAB000000003902", type: "item", item: "enderio:soul_engine"}
+      ]
+      rewards: [
+        {id: "7AAB000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 18}
+        {id: "7AAB000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000003912", auto: "disabled", type: "item", item: "enderio:soularium_ingot", count: 3}
+      ]
+    }
+    {
+      id: "7AAB000000003A00"
+      title: "Put Night on the Grid"
+      icon: "enderio:vibrant_photovoltaic_module"
+      x: 56.0d
+      y: 12.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Bind a photovoltaic module with a Phantom soul to switch its cycle to night. Start with a Vibrant module.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Make Liquid Darkness from 500 mB of Liquid Sunshine, Amethyst and Powdered Obsidian. Place the Darkness beside the module and read the output.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Liquid Sunshine can give a daytime module full output under cover. Keep separate banks if you want to compare cycles.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001900", "7AAB000000003300", "7AAB000000002B00"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AAB000000003A01", type: "auram:enderio_milestone", milestone: "recipe/soulbinding/vibrant_photovoltaic_module", icon: "enderio:vibrant_photovoltaic_module"}
+        {id: "7AAB000000003A02", type: "auram:enderio_milestone", milestone: "recipe/fermenting/fluid_liquid_darkness_still", icon: "enderio:vibrant_photovoltaic_module"}
+      ]
+      rewards: [
+        {id: "7AAB000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 17}
+        {id: "7AAB000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+      ]
+    }
+    {
+      id: "7AAB000000003B00"
+      title: "Price a Mending Book"
+      icon: "enderio:enchanter"
+      x: 63.0d
+      y: 30.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Put a Book and Quill, one empty Void Vial and 15 Lapis Lazuli in an Enchanter.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Read the preview and XP price. Take the Mending book once you can afford it.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The Enchanter consumes the ingredients and your XP when you collect the book.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003100", "7AAB000000003300"]
+      tasks: [
+        {id: "7AAB000000003B01", type: "item", item: "enderio:enchanter"}
+      ]
+      rewards: [
+        {id: "7AAB000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 11}
+        {id: "7AAB000000003B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+        {id: "7AAB000000003B12", auto: "disabled", type: "item", item: "minecraft:lapis_lazuli", count: 6}
+      ]
+    }
+    {
+      id: "7AAB000000003C00"
+      title: "Point One Anchor at Another"
+      icon: "enderio:travel_anchor"
+      x: 46.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Set down two Travel Anchors with clear landing space in the same dimension. Stand on one with empty hands and aim at the other.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Use the far anchor. Move one directly above the other to test a vertical route with Jump or Crouch.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The Journal tracks successful travel. Naming an anchor only makes it easier to find.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001A00"]
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000003C01", type: "item", item: "enderio:travel_anchor"}
+        {id: "7AAB000000003C02", type: "auram:enderio_milestone", milestone: "travel", icon: "enderio:travel_anchor"}
+      ]
+      rewards: [
+        {id: "7AAB000000003C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 16}
+        {id: "7AAB000000003C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+      ]
+    }
+    {
+      id: "7AAB000000003D00"
+      title: "Travel After a Full Charge"
+      icon: "enderio:staff_of_travelling"
+      x: 51.0d
+      y: 0.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Charge a Staff of Travelling and use it on an anchor marker. Check your Travel key binding if the markers are hidden.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Sneak-use for a short blink and check the FE remaining. Keep your exit clear.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Use a Painting Machine to disguise an anchor while keeping the route accessible.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003C00"]
+      tasks: [
+        {id: "7AAB000000003D01", type: "item", item: "enderio:staff_of_travelling"}
+      ]
+      rewards: [
+        {id: "7AAB000000003D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 14}
+        {id: "7AAB000000003D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+      ]
+    }
+    {
+      id: "7AAB000000003E00"
+      title: "Print the Job Location"
+      icon: "enderio:coordinate_selector"
+      x: 46.0d
+      y: -4.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Carry paper and use a Coordinate Selector on the face you want to record.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Choose which details to include, then inspect the finished Location Printout before leaving.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Keep a printout at a job’s staging chest so you can rebuild the route later.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000001A00"]
+      tasks: [
+        {id: "7AAB000000003E01", type: "item", item: "enderio:coordinate_selector"}
+        {id: "7AAB000000003E02", type: "item", item: "enderio:location_printout"}
+      ]
+      rewards: [
+        {id: "7AAB000000003E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 10}
+        {id: "7AAB000000003E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+        {id: "7AAB000000003E12", auto: "disabled", type: "item", item: "minecraft:paper", count: 8}
+      ]
+    }
+    {
+      id: "7AAB000000003F00"
+      title: "A Low First Flight"
+      icon: "enderio:glider"
+      x: 55.0d
+      y: -3.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Equip an Ender IO Glider in the chest slot. Step off a short ledge with a clear landing path, then steer by looking.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Crouch when you want to interrupt the glide. Give the wings a brief fall before they deploy.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The native deployment after a real fall is what registers this task.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003D00"]
+      tasks: [
+        {id: "7AAB000000003F01", type: "item", item: "enderio:glider"}
+        {id: "7AAB000000003F02", type: "auram:enderio_milestone", milestone: "glide", icon: "enderio:glider"}
+      ]
+      rewards: [
+        {id: "7AAB000000003F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 13}
+        {id: "7AAB000000003F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+      ]
+    }
+    {
+      id: "7AAB000000004000"
+      title: "A Shulker’s Signature"
+      icon: "enderio:prescient_crystal"
+      x: 56.0d
+      y: 25.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Capture an eligible Shulker and bind it to a Vibrant Crystal. Supply 100,000 FE and eight levels’ worth of XP Juice.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Keep one Prescient Crystal for the staff. Mill a second one for its fuel material.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The Binder uses the captured soul and returns the vial when the crystal is complete.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003300"]
+      tasks: [
+        {id: "7AAB000000004001", type: "auram:enderio_milestone", milestone: "recipe/soulbinding/prescient_crystal", icon: "enderio:prescient_crystal"}
+        {id: "7AAB000000004002", type: "item", item: "enderio:prescient_crystal"}
+      ]
+      rewards: [
+        {id: "7AAB000000004010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 19}
+        {id: "7AAB000000004011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 4}
+        {id: "7AAB000000004012", auto: "disabled", type: "item", item: "enderio:silicon", count: 5}
+      ]
+    }
+    {
+      id: "7AAB000000004100"
+      title: "Distill the Flight Line"
+      icon: "enderio:vapor_of_levity_bucket"
+      x: 62.0d
+      y: 24.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Make Nutrient Distillation from water, Beef and Wheat. Save four buckets. Mill a Pulsating Crystal and an Ender Crystal, then ferment their grains with the Distillation to make one bucket of Dew of the Void.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Mill the spare Prescient Crystal. Ferment its grain and a Grain of Piezallity with the Dew for one bucket of Vapor of Levity.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Keep all three fluids in separate tanks and monitor the output of each 400-tick late batch.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000004000", "7AAB000000002B00"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000004101", type: "auram:enderio_milestone", milestone: "recipe/fermenting/fluid_nutrient_distillation_still", icon: "enderio:vapor_of_levity_bucket"}
+        {id: "7AAB000000004102", type: "auram:enderio_milestone", milestone: "recipe/fermenting/fluid_dew_of_the_void_still", icon: "enderio:vapor_of_levity_bucket"}
+        {id: "7AAB000000004103", type: "auram:enderio_milestone", milestone: "recipe/fermenting/fluid_vapor_of_levity_still", icon: "enderio:vapor_of_levity_bucket"}
+      ]
+      rewards: [
+        {id: "7AAB000000004110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 23}
+        {id: "7AAB000000004111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 5}
+        {id: "7AAB000000004112", auto: "disabled", type: "item", item: "enderio:pulsating_powder", count: 4}
+      ]
+    }
+    {
+      id: "7AAB000000004200"
+      title: "Burn No Fuel on the Ground"
+      icon: "enderio:staff_of_levity"
+      x: 67.0d
+      y: 20.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Build a Staff of Levity. Charge it with FE and fill it at a compatible tank of Vapor of Levity.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Crouch-use to toggle it and lift off in a clear bay. Toggle off, land safely and check both reserves.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The staff needs both FE and vapor for a true lift tick. It is independent of the pack’s visual Vapor field.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000004100", "7AAB000000003F00"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000004201", type: "item", item: "enderio:staff_of_levity"}
+        {id: "7AAB000000004202", type: "auram:enderio_milestone", milestone: "levity", icon: "enderio:staff_of_levity"}
+      ]
+      rewards: [
+        {id: "7AAB000000004210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 24}
+        {id: "7AAB000000004211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 5}
+        {id: "7AAB000000004212", auto: "disabled", type: "item", item: "enderio:vapor_of_levity_bucket", count: 1}
+      ]
+    }
+    {
+      id: "7AAB000000004300"
+      title: "Light a Cold Flame"
+      icon: "enderio:cold_fire_igniter"
+      x: 67.0d
+      y: 26.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Fill a Cold Fire Igniter with Vapor of Levity. Try it on a valid clear face in a small isolated test area.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Read the remaining vapor after a successful flame.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"At stock settings each ignition costs 10 mB. Keep it out of the fuel supply you reserved for the first flight.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000004100"]
+      tasks: [
+        {id: "7AAB000000004301", type: "item", item: "enderio:cold_fire_igniter"}
+      ]
+      rewards: [
+        {id: "7AAB000000004310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 15}
+        {id: "7AAB000000004311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 3}
+      ]
+    }
+    {
+      id: "7AAB000000004400"
+      title: "Keep the Workshop Quiet"
+      icon: "enderio:silent_light_weighted_pressure_plate"
+      x: 59.0d
+      y: -3.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Replace a clicking pressure plate with a matching silent one. Confirm that its output still drives a lamp.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Paint a Lever or Redstone Block to match the room while keeping its function.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Paint, steelwork and facades are independent ways to finish a workshop.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000002600", "7AAB000000001D00"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AAB000000004401", type: "item", item: "enderio:silent_light_weighted_pressure_plate"}
+      ]
+      rewards: [
+        {id: "7AAB000000004410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 10}
+        {id: "7AAB000000004411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+      ]
+    }
+    {
+      id: "7AAB000000004500"
+      title: "Emergency Rations"
+      icon: "enderio:enderios"
+      x: 59.0d
+      y: 4.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Mill an Ender Pearl for nine Powdered Ender Pearl at 2,400 FE. Make a batch of Enderios.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Keep a bowl slot open and test the food where a surprise teleport will be safe.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"Eating returns the bowl. Label any bench supply meant for recipes so it never becomes lunch.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000003D00", "7AAB000000000B00"]
+      tasks: [
+        {id: "7AAB000000004501", type: "item", item: "enderio:enderios"}
+      ]
+      rewards: [
+        {id: "7AAB000000004510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 9}
+        {id: "7AAB000000004511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 2}
+      ]
+    }
+    {
+      id: "7AAB000000004600"
+      title: "Commission the Ender Workshop"
+      icon: "enderio:vibrant_gear"
+      x: 71.0d
+      y: 5.0d
+      description: [
+        "{\"text\":\"Wiring checklist\",\"color\":\"#a8e390\",\"bold\":true}"
+        "{\"text\":\"• Walk a complete commissioning circuit. Deliver FE through a conduit, run advanced slicing, and bind a Soul Engine.\",\"color\":\"#eef6e8\"}"
+        "{\"text\":\"• Verify a live Spirit-powered workcell, a Powered Spawner build and a charged lift tool. Reserve your high-tier materials for maintenance.\",\"color\":\"#eef6e8\"}"
+        ""
+        "{\"text\":\"Meter reading\",\"color\":\"#d7cf85\",\"bold\":true}"
+        "{\"text\":\"The Journal records completed work as you go. The power and workshop restock are separate manual claims.\",\"color\":\"#d2dcc5\"}"
+      ]
+      dependencies: ["7AAB000000002700", "7AAB000000000700", "7AAB000000001400", "7AAB000000001800", "7AAB000000003900", "7AAB000000003600", "7AAB000000004200"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.30d
+      tasks: [
+        {id: "7AAB000000004601", type: "auram:enderio_milestone", milestone: "routed_energy", icon: "enderio:vibrant_gear"}
+        {id: "7AAB000000004602", type: "auram:enderio_milestone", milestone: "recipe/slicing/ender_resonator", icon: "enderio:vibrant_gear"}
+        {id: "7AAB000000004603", type: "auram:enderio_milestone", milestone: "recipe/soulbinding/soul_engine", icon: "enderio:vibrant_gear"}
+        {id: "7AAB000000004604", type: "auram:enderio_milestone", milestone: "levity", icon: "enderio:vibrant_gear"}
+      ]
+      rewards: [
+        {id: "7AAB000000004610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:enderneering", amount: 30}
+        {id: "7AAB000000004611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:enderneering", amount: 7}
+        {id: "7AAB000000004612", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AAB000000004613", auto: "disabled", type: "item", item: "enderio:vibrant_alloy_ingot", count: 8}
+        {id: "7AAB000000004614", auto: "disabled", type: "item", item: "enderio:end_steel_ingot", count: 8}
+        {id: "7AAB000000004615", auto: "disabled", type: "random", table_id: 8839158693644791811L}
+      ]
+    }
+  ]
+}
