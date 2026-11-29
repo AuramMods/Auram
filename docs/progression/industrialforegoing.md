@@ -322,3 +322,108 @@ Addon IX, a Processing Addon II, a Supreme Black Hole Tank and
 Netherite Ingots ×2 support the late factory. Preserve native
 augment tags there as well. Fixed Ether Gas and Mycelial rewards will
 be specified by the authored quest ledger.
+
+| Table | Entry and quantity | Weight | Earliest safe equipment or output |
+| --- | --- | ---: | --- |
+| Common | Plastic ×4 | 5 | Nine paid Tiny Dry Rubber per Dry Rubber, then smelt |
+| Common | Tiny Dry Rubber ×9 | 3 | Already produced by the Latex Processing Unit |
+| Common | Iron Gear ×2 | 4 | Ordinary crafting with iron |
+| Common | Conveyors ×8 | 3 | First plastic and ordinary metals |
+| Rare | Pink Slime Ingot ×2 | 5 | Slaughter Factory fluid and a productive Chamber |
+| Rare | Range Addon III ×1 | 4 | Latex and routine Chamber supplies |
+| Rare | Efficiency Addon I ×1 | 3 | Latex, Gold Gears and Blaze Rods in the Chamber |
+| Rare | Item Transporters ×4 | 4 | Pity Frame, Ender Pearl and Gold |
+| Epic | Range Addon IX ×1 | 3 | Diamonds and Latex in the Chamber |
+| Epic | Processing Addon II ×1 | 4 | Diamond Gears and ordinary machine components in the Chamber |
+| Epic | Supreme Black Hole Tank ×1 | 2 | Supreme Frame, Eyes, Ender Pearls, Buckets and Plastic |
+| Epic | Netherite Ingots ×2 | 3 | Required for the Supreme Frame and Reactor recipes |
+
+The 25 Industrial Foregoing Tips are under
+`minecraft/kubejs/assets/auram/tips/industrialforegoing`. They
+cover early setup, settings and troubleshooting, freight, late fuel,
+and Infinity controls.
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Open the Factory Manual (`7AB3000000000100`) | — | `discovery` | 12 / 1 / 0 | — | Native Manual recipe and Auram Tome morph |
+| Make a Pity Frame (`7AB3000000000200`) | Open the Factory Manual | `industrialforegoing:machine_frame_pity` | 13 / 2 / 0 | — | machine_frame_pity recipe |
+| Tap the First Log (`7AB3000000000300`) | Make a Pity Frame | `work/latex` | 15 / 2 / 0 | — | Fluid Extractor manual and native log recipes |
+| Keep a Water Reserve (`7AB3000000000400`) | Tap the First Log | `industrialforegoing:water_condensator` | 13 / 2 / 0 | — | Water Condensator manual |
+| Press Tiny Dry Rubber (`7AB3000000000500`) | Tap the First Log | `work/rubber` | 17 / 2 / 0 | Common roll | LatexProcessingUnitTile and pack machine-core config |
+| Make the First Plastic (`7AB3000000000600`) | Press Tiny Dry Rubber | `industrialforegoing:plastic` | 14 / 2 / 0 | — | dryrubber and plastic recipes |
+| Build a Batch Station (`7AB3000000000700`) | Make the First Plastic | `industrialforegoing:dissolution_chamber` | 15 / 2 / 0 | — | Dissolution Chamber manual and machine-core config |
+| Pay for a Simple Frame (`7AB3000000000800`) | Build a Batch Station | `frame/simple` | 20 / 3 / 0 | — | simple_machine_frame recipe |
+| Fit the Right Addon (`7AB3000000000900`) | Pay for a Simple Frame | `industrialforegoing:range_addon3`, `industrialforegoing:speed_addon_1`, `industrialforegoing:efficiency_addon_1` | 16 / 2 / 0 | — | Addons manual and Dissolution addon recipes |
+| Press an Advanced Frame (`7AB3000000000A00`) | Pay for a Simple Frame, Draw the Pink Slime | `frame/advanced` | 24 / 3 / 0 | Rare roll | advanced_machine_frame recipe |
+| Press a Supreme Frame (`7AB3000000000B00`) | Press an Advanced Frame, Draw Ether Gas from a Wither | `frame/supreme` | 28 / 4 / 0 | — | supreme_machine_frame recipe |
+| Commission the Deep Well (`7AB3000000000C00`) | Press a Supreme Frame, Run a Hydroponic Bed | `laser/ether`, `frame/supreme`, `farm/hydroponic` | 33 / 5 / 1 | Laser Drill ×1, industrialforegoing:plastic ×12 | Native Fluid Laser, Supreme Frame and Hydroponic operation |
+| Lay Out the Crop Grid (`7AB3000000000D00`) | Open the Factory Manual | `farm/sow` | 16 / 2 / 0 | — | Plant Sower manual and native successful plant |
+| Gather a Crop and Its Sludge (`7AB3000000000E00`) | Lay Out the Crop Grid | `farm/gather` | 17 / 2 / 0 | — | Plant Gatherer and Sludge manual |
+| Supply a Fertile Row (`7AB3000000000F00`) | Lay Out the Crop Grid | `farm/fertilize` | 14 / 2 / 0 | — | Plant Fertilizer manual |
+| Find a Use for Sludge (`7AB3000000001000`) | Gather a Crop and Its Sludge | `work/sludge` | 16 / 2 / 0 | — | Sludge Refiner manual and machine-resource-production config |
+| Run a Hydroponic Bed (`7AB3000000001100`) | Gather a Crop and Its Sludge | `farm/hydroponic` | 19 / 3 / 0 | — | Hydroponic Bed manual and work logic |
+| Start a Managed Pen (`7AB3000000001200`) | Lay Out the Crop Grid | `farm/breed` | 16 / 2 / 0 | — | Animal Feeder manual |
+| Sort the New Arrivals (`7AB3000000001300`) | Start a Managed Pen | `farm/separate` | 14 / 2 / 0 | — | Animal Baby Separator manual |
+| Keep the Animals Working (`7AB3000000001400`) | Start a Managed Pen | `farm/ranch` | 14 / 2 / 0 | — | Animal Rancher manual |
+| Collect the Pen’s Runoff (`7AB3000000001500`) | Start a Managed Pen | `farm/sewage` | 14 / 2 / 0 | — | SewerTile and Sewage manual |
+| Return Fertilizer to the Crops (`7AB3000000001600`) | Collect the Pen’s Runoff | `work/compost` | 16 / 2 / 0 | — | Sewage Composter and Fertilizer manual |
+| Make Meat and Pink Slime (`7AB3000000001700`) | Lay Out the Crop Grid | `farm/slaughter` | 18 / 3 / 0 | — | Slaughter Factory and Pink Slime manual |
+| Draw the Pink Slime (`7AB3000000001800`) | Make Meat and Pink Slime | `farm/pink` | 18 / 2 / 0 | — | ModuleCore Pink Slime fluid and Dissolution recipes |
+| Feed a Mechanical Mob Floor (`7AB3000000001900`) | Make Meat and Pink Slime | `industrialforegoing:mechanical_dirt` | 14 / 2 / 0 | — | Mechanical Dirt manual and Dissolution recipe |
+| Turn a Mob Fall into Essence (`7AB3000000001A00`) | Make Meat and Pink Slime | `farm/crush` | 18 / 3 / 0 | — | Mob Crusher manual and native kill paths |
+| Start a New Mob Population (`7AB3000000001B00`) | Turn a Mob Fall into Essence, Move a Creature in a Tool | `farm/duplicate` | 20 / 3 / 0 | — | Mob Duplicator manual and accepted spawn |
+| Let the Builder Place the Pattern (`7AB3000000001C00`) | Commission the Deep Well | `industrialforegoing:wither_builder` | 18 / 2 / 0 | — | Wither Builder recipe and manual |
+| Set up Material StoneWork (`7AB3000000001D00`) | Open the Factory Manual | `work/stonework` | 17 / 2 / 0 | — | Material StoneWork Factory manual and stonework_generate recipes |
+| Operate a Parallel Furnace (`7AB3000000001E00`) | Set up Material StoneWork | `work/smelt` | 14 / 2 / 0 | — | Resourceful Furnace manual |
+| Close a Block Handling Loop (`7AB3000000001F00`) | Set up Material StoneWork | `work/break`, `work/place` | 18 / 2 / 0 | — | Block Placer and Block Breaker manual |
+| Move Source Blocks (`7AB3000000002000`) | Set up Material StoneWork | `work/collect_fluid`, `work/place_fluid` | 17 / 2 / 0 | — | Fluid Collector and Placer native work |
+| Stock a Marine Fisher (`7AB3000000002100`) | Set up Material StoneWork | `work/fish` | 16 / 2 / 0 | — | Marine Fisher manual and native loot insertion |
+| Blend the Dye Inputs (`7AB3000000002200`) | Set up Material StoneWork | `work/dye` | 14 / 2 / 0 | — | Dye Mixer manual |
+| Copy a Fungal Crop (`7AB3000000002300`) | Set up Material StoneWork | `work/spores` | 14 / 2 / 0 | — | Spores Recreator manual |
+| Wash Raw Ore in Liquid Meat (`7AB3000000002400`) | Set up Material StoneWork, Make Meat and Pink Slime | `work/wash` | 17 / 2 / 0 | — | Washing Factory manual and native process |
+| Ferment the Ore Meat (`7AB3000000002500`) | Wash Raw Ore in Liquid Meat | `work/ferment` | 18 / 3 / 0 | — | FermentationStationTile and pack processing times |
+| Sieve Out the Ore Dust (`7AB3000000002600`) | Ferment the Ore Meat | `work/sieve` | 19 / 3 / 0 | — | Fluid Sieving Machine manual and native process |
+| Link a Laser Drill to a Base (`7AB3000000002700`) | Set up Material StoneWork | `laser/pulse` | 19 / 3 / 0 | — | LaserDrillTile.work and pack config |
+| Recover a Real Laser Ore (`7AB3000000002800`) | Link a Laser Drill to a Base | `laser/ore` | 21 / 3 / 0 | — | Ore Laser Base manual and native result |
+| Tune a Fluid Laser Base (`7AB3000000002900`) | Link a Laser Drill to a Base | `industrialforegoing:fluid_laser_base` | 16 / 2 / 0 | — | Fluid Laser Base manual and lava recipe |
+| Hold a Working Target (`7AB3000000002A00`) | Tune a Fluid Laser Base | `work/stasis` | 18 / 3 / 0 | — | Stasis Chamber manual and native entity work |
+| Draw Ether Gas from a Wither (`7AB3000000002B00`) | Hold a Working Target, Press an Advanced Frame | `laser/ether` | 25 / 4 / 0 | — | ether_gas recipe, FluidLaserBaseTile and Stasis Chamber |
+| Lay a Conveyor Line (`7AB3000000002C00`) | Open the Factory Manual | `industrialforegoing:conveyor` | 13 / 2 / 0 | — | Conveyors manual |
+| Give the Belt Sources and Sinks (`7AB3000000002D00`) | Lay a Conveyor Line | `industrialforegoing:conveyor_extraction_upgrade`, `industrialforegoing:conveyor_insertion_upgrade` | 15 / 2 / 0 | — | Conveyor Upgrades manual |
+| Sense and Split a Delivery (`7AB3000000002E00`) | Give the Belt Sources and Sinks | `industrialforegoing:conveyor_detection_upgrade`, `industrialforegoing:conveyor_splitting_upgrade` | 15 / 2 / 0 | — | Conveyor Detection and Splitting manual |
+| Route Up, Down, or Across (`7AB3000000002F00`) | Give the Belt Sources and Sinks | `industrialforegoing:conveyor_bouncing_upgrade`, `industrialforegoing:conveyor_dropping_upgrade`, `industrialforegoing:conveyor_blinking_upgrade` | 16 / 2 / 0 | — | Conveyor Bouncing, Dropping and Blinking manual |
+| Transfer a Stack Between Inventories (`7AB3000000003000`) | Lay a Conveyor Line | `transport/items` | 17 / 3 / 0 | — | Item Transporter manual and executed insertion |
+| Transfer a Fluid Between Tanks (`7AB3000000003100`) | Transfer a Stack Between Inventories | `transport/fluid` | 16 / 2 / 0 | — | Fluid Transporter manual and accepted tank fill |
+| Move an Item into or out of the World (`7AB3000000003200`) | Transfer a Stack Between Inventories | `industrialforegoing:world_transporter_type` | 14 / 2 / 0 | — | World Transporter manual |
+| Copy a Working Machine Layout (`7AB3000000003300`) | Transfer a Stack Between Inventories | `transport/settings` | 17 / 2 / 0 | — | MachineSettingCopier.useOn |
+| Bring Bulk Fluids Under Control (`7AB3000000003400`) | Lay a Conveyor Line | `industrialforegoing:pity_black_hole_tank`, `industrialforegoing:pity_black_hole_unit` | 15 / 2 / 0 | — | BlackHoleUnitTile, BlackHoleTankTile and native recipes |
+| Grow the Buffers with the Factory (`7AB3000000003500`) | Bring Bulk Fluids Under Control | `industrialforegoing:simple_black_hole_tank`, `industrialforegoing:advanced_black_hole_unit` | 17 / 2 / 0 | — | Black Hole tier recipes |
+| Consolidate Black Hole Storage (`7AB3000000003600`) | Grow the Buffers with the Factory, Press a Supreme Frame | `industrialforegoing:black_hole_controller` | 20 / 3 / 0 | — | Black Hole Controller and Supreme recipe |
+| Start the Factory Power (`7AB3000000003700`) | Open the Factory Manual | `power/pitiful` | 14 / 2 / 0 | — | Pitiful Generator manual and config |
+| Brew the First Biofuel (`7AB3000000003800`) | Start the Factory Power | `power/biofuel` | 16 / 2 / 0 | — | Bioreactor manual and actual formula |
+| Brew from Three Different Inputs (`7AB3000000003900`) | Brew the First Biofuel | `power/diverse` | 18 / 3 / 0 | — | BioReactorTile and actual output |
+| Use Biofuel for a Real Load (`7AB3000000003A00`) | Brew the First Biofuel | `power/burn_biofuel` | 17 / 2 / 0 | — | Biofuel Generator manual and native production |
+| Fuel the First Four Mycelial Generators (`7AB3000000003B00`) | Use Biofuel for a Real Load | `industrialforegoing:mycelial_furnace`, `industrialforegoing:mycelial_culinary`, `industrialforegoing:mycelial_frosty`, `industrialforegoing:mycelial_crimed` | 18 / 2 / 0 | — | Four native Mycelial fuel classes |
+| Fuel the Arcane Mycelial Group (`7AB3000000003C00`) | Use Biofuel for a Real Load | `industrialforegoing:mycelial_potion`, `industrialforegoing:mycelial_disenchantment`, `industrialforegoing:mycelial_ender`, `industrialforegoing:mycelial_halitosis` | 18 / 2 / 0 | — | Four native Mycelial fuel classes |
+| Fuel the Demanding Mycelial Group (`7AB3000000003D00`) | Use Biofuel for a Real Load | `industrialforegoing:mycelial_explosive`, `industrialforegoing:mycelial_rocket`, `industrialforegoing:mycelial_magma`, `industrialforegoing:mycelial_netherstar` | 18 / 2 / 0 | — | Four native Mycelial fuel classes |
+| Fuel the Livestock Mycelial Group (`7AB3000000003E00`) | Use Biofuel for a Real Load | `industrialforegoing:mycelial_slimey`, `industrialforegoing:mycelial_pink`, `industrialforegoing:mycelial_death`, `industrialforegoing:mycelial_meatallurgic` | 18 / 2 / 0 | — | Four native Mycelial fuel classes |
+| Bring the Mycelial Grid Online (`7AB3000000003F00`) | Fuel the First Four Mycelial Generators, Fuel the Arcane Mycelial Group, Fuel the Demanding Mycelial Group, Fuel the Livestock Mycelial Group, Press a Supreme Frame | `power/reactor` | 37 / 5 / 1 | Pink Mycelial Generator ×1, industrialforegoing:plastic ×24, Epic roll | MycelialDataManager and MycelialReactorTile |
+| Set up an Essence Bench (`7AB3000000004000`) | Open the Factory Manual | `work/enchant` | 18 / 2 / 0 | — | Enchantment Factory manual |
+| Use Essence to Apply a Book (`7AB3000000004100`) | Set up an Essence Bench | `work/apply` | 16 / 2 / 0 | — | Enchantment Applicator manual |
+| Extract an Enchantment into a Book (`7AB3000000004200`) | Set up an Essence Bench | `work/extract` | 15 / 2 / 0 | — | Enchantment Extractor manual |
+| Sort Gear by Enchantment (`7AB3000000004300`) | Extract an Enchantment into a Book | `work/sort` | 15 / 2 / 0 | — | Enchantment Sorter manual |
+| Steady a Potion Batch (`7AB3000000004400`) | Set up an Essence Bench | `work/potion` | 16 / 2 / 0 | — | Potion Brewer manual and native process |
+| Count What Is in the Pen (`7AB3000000004500`) | Set up an Essence Bench | `industrialforegoing:mob_detector` | 13 / 2 / 0 | — | Mob Detector manual |
+| Move a Creature in a Tool (`7AB3000000004600`) | Open the Factory Manual | `tools/capture` | 15 / 2 / 0 | — | Mob Imprisonment Tool manual and native capture |
+| Release the Captured Creature (`7AB3000000004700`) | Move a Creature in a Tool | `tools/release` | 15 / 2 / 0 | — | MobImprisonmentToolItem.release |
+| Build an Infinity Charger (`7AB3000000004800`) | Move a Creature in a Tool | `industrialforegoing:infinity_charger` | 17 / 2 / 0 | — | Infinity Charger manual and InfinityTier |
+| Pay for an Infinity Mining Job (`7AB3000000004900`) | Build an Infinity Charger | `tools/mining` | 22 / 3 / 0 | — | Infinity Drill and Saw native paid mining |
+| Clear a Tree with the Infinity Saw (`7AB3000000004A00`) | Pay for an Infinity Mining Job | `tools/saw` | 17 / 2 / 0 | — | Infinity Saw and TreeCache |
+| Tune the Infinity Combat Tools (`7AB3000000004B00`) | Pay for an Infinity Mining Job | `industrialforegoing:infinity_hammer`, `industrialforegoing:infinity_trident` | 19 / 2 / 0 | — | Infinity Hammer and Infinity Trident manual |
+| Operate the Infinity Launcher (`7AB3000000004C00`) | Move a Creature in a Tool | `industrialforegoing:infinity_launcher` | 17 / 2 / 0 | — | Infinity Launcher manual |
+| Make the Factory Portable (`7AB3000000004D00`) | Build an Infinity Charger | `industrialforegoing:infinity_backpack`, `industrialforegoing:meat_feeder` | 18 / 2 / 0 | — | Infinity Backpack and Meat Feeder manual |
+| Study the High-End Infinity Catalog (`7AB3000000004E00`) | Tune the Infinity Combat Tools, Press a Supreme Frame | `industrialforegoing:infinity_nuke` | 19 / 2 / 0 | — | Infinity Nuke guide and Dissolution recipe |
+
+The Journal awards 1346 Industrialist XP, 180 Knowledge, and 2 Power across the chapter.

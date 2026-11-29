@@ -1,0 +1,1872 @@
+{
+  id: "7AB3000000000000"
+  filename: "industrialforegoing"
+  title: "Industrial Foregoing"
+  icon: "industrialforegoing:dissolution_chamber"
+  order_index: -65
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AB3000000000100"
+      title: "Open the Factory Manual"
+      icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "industrialforegoing:industrial_foregoing"}}
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"Industrial Foregoing’s Manual\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Hold Industrial Foregoing’s Manual in either hand or select it in the Akashic Tome.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• You can also start making Industrial Foregoing hardware.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Already running a machine? Sneak-use an unassigned machine with the exact manual in your offhand to commission it for Industrialist work.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000000101", type: "auram:industrialist_milestone", milestone: "discovery", icon: {id: "patchouli:guide_book", Count: 1b, tag: {"patchouli:book": "industrialforegoing:industrial_foregoing"}}}
+      ]
+      rewards: [
+        {id: "7AB3000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 12}
+        {id: "7AB3000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 1}
+      ]
+    }
+    {
+      id: "7AB3000000000200"
+      title: "Make a Pity Frame"
+      icon: "industrialforegoing:machine_frame_pity"
+      x: -4.04d
+      y: -3.42d
+      description: [
+        "{\"text\":\"Factory Foundations\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Put a Block of Redstone in the middle of a grid.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Alternate Iron Ingots and logs around it with the logs in the corners.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Keep a few spare frames for the basic machines. The Fluid Extractor can begin work without power.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000000201", type: "auram:industrialist_milestone", milestone: "hardware/machine_frame_pity", icon: "industrialforegoing:machine_frame_pity"}
+      ]
+      rewards: [
+        {id: "7AB3000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 13}
+        {id: "7AB3000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000000300"
+      title: "Tap the First Log"
+      icon: "industrialforegoing:fluid_extractor"
+      x: -6.55d
+      y: -5.5d
+      description: [
+        "{\"text\":\"Factory Foundations\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Aim a Fluid Extractor at a log.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait for actual latex to fill its tank.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Acacia yields 4 mB and Dark Oak yields 3 mB per ordinary pull. Power triples regular yield. Replace exposed wood after the bark and stripped log are used.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000200"]
+      tasks: [
+        {id: "7AB3000000000301", type: "auram:industrialist_milestone", milestone: "work/latex", icon: "industrialforegoing:fluid_extractor"}
+      ]
+      rewards: [
+        {id: "7AB3000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 15}
+        {id: "7AB3000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000000400"
+      title: "Keep a Water Reserve"
+      icon: "industrialforegoing:water_condensator"
+      x: -11.05d
+      y: -4.1d
+      description: [
+        "{\"text\":\"Factory Foundations\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Place a Water Condensator beside at least two source blocks.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Queue water for early production.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Add more bordering sources and power to increase production. Check that your tank or pipe matches the output face.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000300"]
+      tasks: [
+        {id: "7AB3000000000401", type: "auram:industrialist_milestone", milestone: "hardware/water_condensator", icon: "industrialforegoing:water_condensator"}
+      ]
+      rewards: [
+        {id: "7AB3000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 13}
+        {id: "7AB3000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000000500"
+      title: "Press Tiny Dry Rubber"
+      icon: "industrialforegoing:tinydryrubber"
+      x: -9d
+      y: -7.65d
+      description: [
+        "{\"text\":\"Factory Foundations\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Power a Latex Processing Unit.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Give it 750 mB Latex and 500 mB Water to turn out one Tiny Dry Rubber.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Set an output face and leave a free slot. A completed batch opens Rubber Recovery.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000300"]
+      tasks: [
+        {id: "7AB3000000000501", type: "auram:industrialist_milestone", milestone: "work/rubber", icon: "industrialforegoing:tinydryrubber"}
+      ]
+      rewards: [
+        {id: "7AB3000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 17}
+        {id: "7AB3000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+        {id: "7AB3000000000512", auto: "disabled", type: "random", table_id: 8841410493458477057L}
+      ]
+    }
+    {
+      id: "7AB3000000000600"
+      title: "Make the First Plastic"
+      icon: "industrialforegoing:plastic"
+      x: -11.1d
+      y: -9.73d
+      description: [
+        "{\"text\":\"Factory Foundations\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Combine nine Tiny Dry Rubber into one Dry Rubber and smelt it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Plan a steady supply for the next frames.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Pipe liquid latex into the correct tank. The machine checks both fluids before it starts.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000500"]
+      tasks: [
+        {id: "7AB3000000000601", type: "auram:industrialist_milestone", milestone: "hardware/plastic", icon: "industrialforegoing:plastic"}
+      ]
+      rewards: [
+        {id: "7AB3000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 14}
+        {id: "7AB3000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000000700"
+      title: "Build a Batch Station"
+      icon: "industrialforegoing:dissolution_chamber"
+      x: -13.3d
+      y: -11.5d
+      description: [
+        "{\"text\":\"Factory Foundations\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Build a Dissolution Chamber.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Open its eight item inputs and separate fluid tanks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Recipes are shapeless. A valid batch locks its input and uses 90 FE per tick under Auram’s settings.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000600"]
+      tasks: [
+        {id: "7AB3000000000701", type: "auram:industrialist_milestone", milestone: "hardware/dissolution_chamber", icon: "industrialforegoing:dissolution_chamber"}
+      ]
+      rewards: [
+        {id: "7AB3000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 15}
+        {id: "7AB3000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000000800"
+      title: "Pay for a Simple Frame"
+      icon: "industrialforegoing:machine_frame_simple"
+      x: -15.2d
+      y: -13.5d
+      description: [
+        "{\"text\":\"Factory Foundations\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Load the Pity Frame, Plastic, Nether Bricks, Iron, Gold Gear and 250 mB Latex shown in the native recipe.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Let the Chamber finish the result. Check item routing before preparing the next batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000700"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000000801", type: "auram:industrialist_milestone", milestone: "frame/simple", icon: "industrialforegoing:machine_frame_simple"}
+      ]
+      rewards: [
+        {id: "7AB3000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 20}
+        {id: "7AB3000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000000900"
+      title: "Fit the Right Addon"
+      icon: "industrialforegoing:range_addon3"
+      x: -12.61d
+      y: -16.0d
+      description: [
+        "{\"text\":\"Factory Foundations\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Make a Range Addon III plus Speed and Efficiency I.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Insert them into compatible addon slots and inspect the affected area or progress.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Processing is a separate addon family. Check the exact augment tags when using tags or automated crafting.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000800"]
+      tasks: [
+        {id: "7AB3000000000901", type: "auram:industrialist_milestone", milestone: "hardware/range_addon3", icon: "industrialforegoing:range_addon3"}
+        {id: "7AB3000000000902", type: "auram:industrialist_milestone", milestone: "hardware/speed_addon_1", icon: "industrialforegoing:speed_addon_1"}
+        {id: "7AB3000000000903", type: "auram:industrialist_milestone", milestone: "hardware/efficiency_addon_1", icon: "industrialforegoing:efficiency_addon_1"}
+      ]
+      rewards: [
+        {id: "7AB3000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 16}
+        {id: "7AB3000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000000A00"
+      title: "Press an Advanced Frame"
+      icon: "industrialforegoing:machine_frame_advanced"
+      x: -17.85d
+      y: -15.15d
+      description: [
+        "{\"text\":\"Factory Foundations\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Use the Simple Frame recipe chain, two Netherite Scrap, Gold, Plastic, Diamond Gear and 500 mB Pink Slime.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The actual paid Chamber result opens the advanced and rare stock. The Slaughter Factory is your earliest local Pink Slime source.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000800", "7AB3000000001800"]
+      hide_dependency_lines: 1b
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000000A01", type: "auram:industrialist_milestone", milestone: "frame/advanced", icon: "industrialforegoing:machine_frame_advanced"}
+      ]
+      rewards: [
+        {id: "7AB3000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 24}
+        {id: "7AB3000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+        {id: "7AB3000000000A12", auto: "disabled", type: "random", table_id: 8841410493458477058L}
+      ]
+    }
+    {
+      id: "7AB3000000000B00"
+      title: "Press a Supreme Frame"
+      icon: "industrialforegoing:machine_frame_supreme"
+      x: -19.9d
+      y: -17.45d
+      description: [
+        "{\"text\":\"Factory Foundations\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Put the Advanced Frame, Plastic, Netherite Ingots, Diamonds and Diamond Gear in the Chamber with 135 mB Ether Gas.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use one bucket-sized reserve to support both this run and your later high-end machines. A finished frame is usable even while other branches remain open.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000A00", "7AB3000000002B00"]
+      hide_dependency_lines: 1b
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000000B01", type: "auram:industrialist_milestone", milestone: "frame/supreme", icon: "industrialforegoing:machine_frame_supreme"}
+      ]
+      rewards: [
+        {id: "7AB3000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 28}
+        {id: "7AB3000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 4}
+      ]
+    }
+    {
+      id: "7AB3000000000C00"
+      title: "Commission the Deep Well"
+      icon: "industrialforegoing:ether_gas_bucket"
+      x: -21.4d
+      y: -20.23d
+      description: [
+        "{\"text\":\"Factory Foundations\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Run an Ether Gas well, use it for the Supreme Frame, and run a Hydroponic Bed.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Keep the Stasis Chamber powered before leaving a Wither well unattended. Keep some output for new production recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000B00", "7AB3000000001100"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.7d
+      tasks: [
+        {id: "7AB3000000000C01", type: "auram:industrialist_milestone", milestone: "laser/ether", icon: "industrialforegoing:ether_gas_bucket"}
+        {id: "7AB3000000000C02", type: "auram:industrialist_milestone", milestone: "frame/supreme", icon: "industrialforegoing:ether_gas_bucket"}
+        {id: "7AB3000000000C03", type: "auram:industrialist_milestone", milestone: "farm/hydroponic", icon: "industrialforegoing:ether_gas_bucket"}
+      ]
+      rewards: [
+        {id: "7AB3000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 33}
+        {id: "7AB3000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 5}
+        {id: "7AB3000000000C12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AB3000000000C13", auto: "disabled", type: "item", item: "industrialforegoing:laser_drill", count: 1}
+        {id: "7AB3000000000C14", auto: "disabled", type: "item", item: "industrialforegoing:plastic", count: 12}
+      ]
+    }
+    {
+      id: "7AB3000000000D00"
+      title: "Lay Out the Crop Grid"
+      icon: "industrialforegoing:plant_sower"
+      x: 0.6d
+      y: -5.266d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Build a Plant Sower and feed a seed to the input slot matching its colored region.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put cultivated soil within the machine’s working area.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Check the first planted block. Range and slot choices decide where later seeds go.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000000D01", type: "auram:industrialist_milestone", milestone: "farm/sow", icon: "industrialforegoing:plant_sower"}
+      ]
+      rewards: [
+        {id: "7AB3000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 16}
+        {id: "7AB3000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000000E00"
+      title: "Gather a Crop and Its Sludge"
+      icon: "industrialforegoing:plant_gatherer"
+      x: -3.13d
+      y: -8.811d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Aim the Plant Gatherer at a mature crop or harvestable tree.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Route items and Sludge to different buffers.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The Gatherer normally breaks the harvested crop. Ether Gas can support a replanting cycle later.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000D00"]
+      tasks: [
+        {id: "7AB3000000000E01", type: "auram:industrialist_milestone", milestone: "farm/gather", icon: "industrialforegoing:plant_gatherer"}
+      ]
+      rewards: [
+        {id: "7AB3000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 17}
+        {id: "7AB3000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000000F00"
+      title: "Supply a Fertile Row"
+      icon: "industrialforegoing:plant_fertilizer"
+      x: -1.364d
+      y: -9.25d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Load Bone Meal or Fertilizer in the Plant Fertilizer and set a workable crop in its range.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Avoid plants that accept Bone Meal forever in a mixed growth area. They can keep the machine on the same position.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000D00"]
+      tasks: [
+        {id: "7AB3000000000F01", type: "auram:industrialist_milestone", milestone: "farm/fertilize", icon: "industrialforegoing:plant_fertilizer"}
+      ]
+      rewards: [
+        {id: "7AB3000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 14}
+        {id: "7AB3000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000001000"
+      title: "Find a Use for Sludge"
+      icon: "industrialforegoing:sludge_refiner"
+      x: -5.296d
+      y: -12.309d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Route Gatherer Sludge into a powered Refiner and collect its first output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Set the tank to input on its receiving face. The actual pack cost is 40 FE/t.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000E00"]
+      tasks: [
+        {id: "7AB3000000001001", type: "auram:industrialist_milestone", milestone: "work/sludge", icon: "industrialforegoing:sludge_refiner"}
+      ]
+      rewards: [
+        {id: "7AB3000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 16}
+        {id: "7AB3000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000001100"
+      title: "Run a Hydroponic Bed"
+      icon: "industrialforegoing:hydroponic_bed"
+      x: -3.656d
+      y: -12.892d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Plant a crop above a powered Hydroponic Bed and supply Water, or Lava for eligible Nether crops.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Ether Gas can accelerate production and replanting. The native growth operation opens Waterwise Beds.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000E00"]
+      tasks: [
+        {id: "7AB3000000001101", type: "auram:industrialist_milestone", milestone: "farm/hydroponic", icon: "industrialforegoing:hydroponic_bed"}
+      ]
+      rewards: [
+        {id: "7AB3000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 19}
+        {id: "7AB3000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000001200"
+      title: "Start a Managed Pen"
+      icon: "industrialforegoing:animal_feeder"
+      x: 1.058d
+      y: -9.29d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Aim an Animal Feeder at compatible adults and supply their proper feed.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Look for a breeding pair and a new baby.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Keep adults and babies inside the range when they are first produced. Move the babies before the pen fills.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000D00"]
+      tasks: [
+        {id: "7AB3000000001201", type: "auram:industrialist_milestone", milestone: "farm/breed", icon: "industrialforegoing:animal_feeder"}
+      ]
+      rewards: [
+        {id: "7AB3000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 16}
+        {id: "7AB3000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000001300"
+      title: "Sort the New Arrivals"
+      icon: "industrialforegoing:animal_baby_separator"
+      x: -0.221d
+      y: -13.398d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Use a Baby Separator to move the selected age group into a receiving pen.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Select age in the menu and leave a clear destination on its other side.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001200"]
+      tasks: [
+        {id: "7AB3000000001301", type: "auram:industrialist_milestone", milestone: "farm/separate", icon: "industrialforegoing:animal_baby_separator"}
+      ]
+      rewards: [
+        {id: "7AB3000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 14}
+        {id: "7AB3000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000001400"
+      title: "Keep the Animals Working"
+      icon: "industrialforegoing:animal_rancher"
+      x: 1.517d
+      y: -13.314d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Run an Animal Rancher on adult cattle or wool-bearing sheep and collect the result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Cows supply milk and sheep supply wool. Keep a place for each output before you automate.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001200"]
+      tasks: [
+        {id: "7AB3000000001401", type: "auram:industrialist_milestone", milestone: "farm/ranch", icon: "industrialforegoing:animal_rancher"}
+      ]
+      rewards: [
+        {id: "7AB3000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 14}
+        {id: "7AB3000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000001500"
+      title: "Collect the Pen’s Runoff"
+      icon: "industrialforegoing:sewer"
+      x: 3.229d
+      y: -13.005d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Place a powered Sewer where it can see animals.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Send the Sewage output to a separate tank.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The Sewer also handles XP. Step outside its working area when you want to keep your own experience.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001200"]
+      tasks: [
+        {id: "7AB3000000001501", type: "auram:industrialist_milestone", milestone: "farm/sewage", icon: "industrialforegoing:sewer"}
+      ]
+      rewards: [
+        {id: "7AB3000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 14}
+        {id: "7AB3000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000001600"
+      title: "Return Fertilizer to the Crops"
+      icon: "industrialforegoing:sewage_composter"
+      x: 4.205d
+      y: -16.936d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Feed Sewage into the powered Composter and collect Fertilizer.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Route the result to a Plant Fertilizer or keep it for manual crop work.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001500"]
+      tasks: [
+        {id: "7AB3000000001601", type: "auram:industrialist_milestone", milestone: "work/compost", icon: "industrialforegoing:sewage_composter"}
+      ]
+      rewards: [
+        {id: "7AB3000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 16}
+        {id: "7AB3000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000001700"
+      title: "Make Meat and Pink Slime"
+      icon: "industrialforegoing:mob_slaughter_factory"
+      x: 4.509d
+      y: -8.191d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Run a Mob Slaughter Factory in a suitable pen.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Give both output tanks room for Liquid Meat and Pink Slime.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Passive livestock give more Pink Slime. The factory consumes creatures without the ordinary drops.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000D00"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000001701", type: "auram:industrialist_milestone", milestone: "farm/slaughter", icon: "industrialforegoing:mob_slaughter_factory"}
+      ]
+      rewards: [
+        {id: "7AB3000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000001800"
+      title: "Draw the Pink Slime"
+      icon: "industrialforegoing:pink_slime_bucket"
+      x: 4.887d
+      y: -12.477d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Collect Pink Slime from a successful Slaughter cycle.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Route 500 mB to the Dissolution Chamber for an Advanced Frame.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The Chamber also makes Pink Slime items from 300 mB and Glass Pane. The ingot recipe needs 1,000 mB and separate metal inputs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001700"]
+      tasks: [
+        {id: "7AB3000000001801", type: "auram:industrialist_milestone", milestone: "farm/pink", icon: "industrialforegoing:pink_slime_bucket"}
+      ]
+      rewards: [
+        {id: "7AB3000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000001900"
+      title: "Feed a Mechanical Mob Floor"
+      icon: "industrialforegoing:mechanical_dirt"
+      x: 6.462d
+      y: -11.739d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Make Mechanical Dirt in the Chamber.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Feed power and Liquid Meat to an eligible dark setup.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Adjacent blocks share inputs. Use a sealed room and route mob outputs before scaling the floor.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001700"]
+      tasks: [
+        {id: "7AB3000000001901", type: "auram:industrialist_milestone", milestone: "hardware/mechanical_dirt", icon: "industrialforegoing:mechanical_dirt"}
+      ]
+      rewards: [
+        {id: "7AB3000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 14}
+        {id: "7AB3000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000001A00"
+      title: "Turn a Mob Fall into Essence"
+      icon: "industrialforegoing:mob_crusher"
+      x: 7.929d
+      y: -10.803d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Place a powered Mob Crusher where its working area reaches a suitable creature.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect drops and Essence.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use the menu’s default Essence mode for this route. The alternate mode spends that chance on extra loot instead.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001700"]
+      tasks: [
+        {id: "7AB3000000001A01", type: "auram:industrialist_milestone", milestone: "farm/crush", icon: "industrialforegoing:mob_crusher"}
+      ]
+      rewards: [
+        {id: "7AB3000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000001B00"
+      title: "Start a New Mob Population"
+      icon: "industrialforegoing:mob_duplicator"
+      x: 10.325d
+      y: -14.067d
+      description: [
+        "{\"text\":\"Crops and Livestock\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Insert an occupied Mob Imprisonment Tool, Essence and power into a Mob Duplicator.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Leave a free spawn area.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The Duplicator caps nearby populations and rejects unsuitable captures. Use an ordinary animal for the first trial.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001A00", "7AB3000000004600"]
+      hide_dependency_lines: 1b
+      tasks: [
+        {id: "7AB3000000001B01", type: "auram:industrialist_milestone", milestone: "farm/duplicate", icon: "industrialforegoing:mob_duplicator"}
+      ]
+      rewards: [
+        {id: "7AB3000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 20}
+        {id: "7AB3000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000001C00"
+      title: "Let the Builder Place the Pattern"
+      icon: "industrialforegoing:wither_builder"
+      x: -23.1d
+      y: -23.4d
+      description: [
+        "{\"text\":\"Factory Foundations\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Craft a Wither Builder after Supreme Frames.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Feed three skulls and four compatible soul blocks in a clear workspace.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use a containment setup before filling its station. The Builder is a follow-up to the manually assembled first Ether Gas source.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000C00"]
+      tasks: [
+        {id: "7AB3000000001C01", type: "auram:industrialist_milestone", milestone: "hardware/wither_builder", icon: "industrialforegoing:wither_builder"}
+      ]
+      rewards: [
+        {id: "7AB3000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000001D00"
+      title: "Set up Material StoneWork"
+      icon: "industrialforegoing:material_stonework_factory"
+      x: 5.242d
+      y: -0.783d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Supply a Material StoneWork Factory with Water, Lava and FE.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Select a generator recipe and produce the first block.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The four processing slots apply their settings in sequence. Leave unused stages neutral until the current product is correct.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000001D01", type: "auram:industrialist_milestone", milestone: "work/stonework", icon: "industrialforegoing:material_stonework_factory"}
+      ]
+      rewards: [
+        {id: "7AB3000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 17}
+        {id: "7AB3000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000001E00"
+      title: "Operate a Parallel Furnace"
+      icon: "industrialforegoing:resourceful_furnace"
+      x: 7.059d
+      y: -6.725d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Fill a Resourceful Furnace with smeltable materials.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect a real result with a free output slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The machine has multiple inputs and generates Essence as a byproduct. Route those slots separately.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001D00"]
+      tasks: [
+        {id: "7AB3000000001E01", type: "auram:industrialist_milestone", milestone: "work/smelt", icon: "industrialforegoing:resourceful_furnace"}
+      ]
+      rewards: [
+        {id: "7AB3000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 14}
+        {id: "7AB3000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000001F00"
+      title: "Close a Block Handling Loop"
+      icon: "industrialforegoing:block_breaker"
+      x: 8.003d
+      y: -5.569d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Face a Block Placer and a Block Breaker at a clear position.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Feed an ordinary test block and run each at least once.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Check the working-area view and side modes. Preserve a clear area for the first test run.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001D00"]
+      tasks: [
+        {id: "7AB3000000001F01", type: "auram:industrialist_milestone", milestone: "work/break", icon: "industrialforegoing:block_breaker"}
+        {id: "7AB3000000001F02", type: "auram:industrialist_milestone", milestone: "work/place", icon: "industrialforegoing:block_breaker"}
+      ]
+      rewards: [
+        {id: "7AB3000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000002000"
+      title: "Move Source Blocks"
+      icon: "industrialforegoing:fluid_collector"
+      x: 8.759d
+      y: -4.283d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Use a Fluid Placer and a Fluid Collector on an ordinary water source.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Leave redstone control on during the test.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"A Collector drains an actual source in range. An invalid target or a full output gives you nothing to route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001D00"]
+      tasks: [
+        {id: "7AB3000000002001", type: "auram:industrialist_milestone", milestone: "work/collect_fluid", icon: "industrialforegoing:fluid_collector"}
+        {id: "7AB3000000002002", type: "auram:industrialist_milestone", milestone: "work/place_fluid", icon: "industrialforegoing:fluid_collector"}
+      ]
+      rewards: [
+        {id: "7AB3000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 17}
+        {id: "7AB3000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000002100"
+      title: "Stock a Marine Fisher"
+      icon: "industrialforegoing:marine_fisher"
+      x: 9.31d
+      y: -2.896d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Place a Marine Fisher above a 3×3 pool of water sources and provide power and free output space.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Each operation uses 5,000 FE. The first useful pool can be shallow.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001D00"]
+      tasks: [
+        {id: "7AB3000000002101", type: "auram:industrialist_milestone", milestone: "work/fish", icon: "industrialforegoing:marine_fisher"}
+      ]
+      rewards: [
+        {id: "7AB3000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 16}
+        {id: "7AB3000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000002200"
+      title: "Blend the Dye Inputs"
+      icon: "industrialforegoing:dye_mixer"
+      x: 9.643d
+      y: -1.441d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Use a Dye Mixer with red, green and blue source pigments.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Choose an output recipe such as White.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The machine consumes source pigments according to the selected dye. Check its output before locking the inputs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001D00"]
+      tasks: [
+        {id: "7AB3000000002201", type: "auram:industrialist_milestone", milestone: "work/dye", icon: "industrialforegoing:dye_mixer"}
+      ]
+      rewards: [
+        {id: "7AB3000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 14}
+        {id: "7AB3000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000002300"
+      title: "Copy a Fungal Crop"
+      icon: "industrialforegoing:spores_recreator"
+      x: 9.75d
+      y: 0.047d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Supply a Spores Recreator with a supported fungus, fluid, and power.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect a generated fungus.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use water for ordinary mushrooms and lava for Nether fungi.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001D00"]
+      tasks: [
+        {id: "7AB3000000002301", type: "auram:industrialist_milestone", milestone: "work/spores", icon: "industrialforegoing:spores_recreator"}
+      ]
+      rewards: [
+        {id: "7AB3000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 14}
+        {id: "7AB3000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000002400"
+      title: "Wash Raw Ore in Liquid Meat"
+      icon: "industrialforegoing:washing_factory"
+      x: 9.628d
+      y: 1.535d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Feed the Washing Factory a supported raw ore and Liquid Meat.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put the Raw Ore Meat into a dedicated buffer.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use a new line for each ore so the next refinery tanks do not fill with the wrong material.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001D00", "7AB3000000001700"]
+      hide_dependency_lines: 1b
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000002401", type: "auram:industrialist_milestone", milestone: "work/wash", icon: "industrialforegoing:washing_factory"}
+      ]
+      rewards: [
+        {id: "7AB3000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 17}
+        {id: "7AB3000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000002500"
+      title: "Ferment the Ore Meat"
+      icon: "industrialforegoing:fermentation_station"
+      x: 13.628d
+      y: 2.172d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Select a batch size and run the Fermentation Station.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try the 2× mode before reserving fluid for a higher yield.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The 4× route uses Pink Slime and the 5× route uses Ether Gas. The 2× and 3× modes run without them.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000002400"]
+      tasks: [
+        {id: "7AB3000000002501", type: "auram:industrialist_milestone", milestone: "work/ferment", icon: "industrialforegoing:fermentation_station"}
+      ]
+      rewards: [
+        {id: "7AB3000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000002600"
+      title: "Sieve Out the Ore Dust"
+      icon: "industrialforegoing:fluid_sieving_machine"
+      x: 17.628d
+      y: 2.809d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Supply Fermented Ore Meat and sand to a powered Fluid Sieving Machine.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the matching outlet for the resulting dust.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Separate sand and fluid logistics. Route the produced dust into the smelting line when it suits the material.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000002500"]
+      tasks: [
+        {id: "7AB3000000002601", type: "auram:industrialist_milestone", milestone: "work/sieve", icon: "industrialforegoing:fluid_sieving_machine"}
+      ]
+      rewards: [
+        {id: "7AB3000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 19}
+        {id: "7AB3000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000002700"
+      title: "Link a Laser Drill to a Base"
+      icon: "industrialforegoing:laser_drill"
+      x: 9.026d
+      y: 3.687d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Place a powered Laser Drill with an Ore or Fluid Laser Base inside its working area.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check for visible progress on the linked base.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"One accepted pulse uses 1,000 FE. More drills can feed one base and each needs a clear link.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000001D00"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000002701", type: "auram:industrialist_milestone", milestone: "laser/pulse", icon: "industrialforegoing:laser_drill"}
+      ]
+      rewards: [
+        {id: "7AB3000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 19}
+        {id: "7AB3000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000002800"
+      title: "Recover a Real Laser Ore"
+      icon: "industrialforegoing:ore_laser_base"
+      x: 13.137d
+      y: 4.226d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Choose a depth and biome from JEI, attach an appropriate lens, and collect ore from a powered Ore Laser Base.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The lens changes relative weight. Keep the output free and compare which candidate ores are valid at your chosen depth.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000002700"]
+      tasks: [
+        {id: "7AB3000000002801", type: "auram:industrialist_milestone", milestone: "laser/ore", icon: "industrialforegoing:ore_laser_base"}
+      ]
+      rewards: [
+        {id: "7AB3000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 21}
+        {id: "7AB3000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000002900"
+      title: "Tune a Fluid Laser Base"
+      icon: "industrialforegoing:fluid_laser_base"
+      x: 12.338d
+      y: 6.181d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Make a Fluid Laser Base.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set an applicable lens, depth and surroundings before supplying it with drill pulses.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The orange lens can collect Lava at depths 5–20 in the five stock Nether biomes listed in JEI.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000002700"]
+      tasks: [
+        {id: "7AB3000000002901", type: "auram:industrialist_milestone", milestone: "hardware/fluid_laser_base", icon: "industrialforegoing:fluid_laser_base"}
+      ]
+      rewards: [
+        {id: "7AB3000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 16}
+        {id: "7AB3000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000002A00"
+      title: "Hold a Working Target"
+      icon: "industrialforegoing:stasis_chamber"
+      x: 15.959d
+      y: 7.996d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Put a powered Stasis Chamber under a suitable target to learn the working range before you build the Ether Gas well.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"A real contained mob gives the receipt. Leave enough room for the eventual Wither and reserve power for containment.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000002900"]
+      tasks: [
+        {id: "7AB3000000002A01", type: "auram:industrialist_milestone", milestone: "work/stasis", icon: "industrialforegoing:stasis_chamber"}
+      ]
+      rewards: [
+        {id: "7AB3000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000002B00"
+      title: "Draw Ether Gas from a Wither"
+      icon: "industrialforegoing:laser_lens10"
+      x: 17.837d
+      y: 8.936d
+      description: [
+        "{\"text\":\"Resource Production\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Put a purple lens in the Fluid Laser Base.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place it over a contained living Wither kept in range by the Stasis Chamber.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"A valid cycle draws 10 mB and damages the Wither. Keep its health above five and leave space in the fluid output tank.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000002A00", "7AB3000000000A00"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000002B01", type: "auram:industrialist_milestone", milestone: "laser/ether", icon: "industrialforegoing:laser_lens10"}
+      ]
+      rewards: [
+        {id: "7AB3000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 25}
+        {id: "7AB3000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 4}
+      ]
+    }
+    {
+      id: "7AB3000000002C00"
+      title: "Lay a Conveyor Line"
+      icon: "industrialforegoing:conveyor"
+      x: 2.69d
+      y: 4.567d
+      description: [
+        "{\"text\":\"Transport and Storage\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Craft the first conveyor set and make a short lane for items.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try an upward section where the item flow is easy to see.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Items and mobs travel on slopes. Fluids need a horizontal belt. Dye changes the lane’s visual color.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000002C01", type: "auram:industrialist_milestone", milestone: "hardware/conveyor", icon: "industrialforegoing:conveyor"}
+      ]
+      rewards: [
+        {id: "7AB3000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 13}
+        {id: "7AB3000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000002D00"
+      title: "Give the Belt Sources and Sinks"
+      icon: "industrialforegoing:conveyor_extraction_upgrade"
+      x: 6.967d
+      y: 6.236d
+      description: [
+        "{\"text\":\"Transport and Storage\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Fit an Extraction Upgrade by a source and an Insertion Upgrade beside a destination.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Configure the item filter and watch the first item cross.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use the insertion mode for the intended face and keep the destination open during setup.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000002C00"]
+      tasks: [
+        {id: "7AB3000000002D01", type: "auram:industrialist_milestone", milestone: "hardware/conveyor_extraction_upgrade", icon: "industrialforegoing:conveyor_extraction_upgrade"}
+        {id: "7AB3000000002D02", type: "auram:industrialist_milestone", milestone: "hardware/conveyor_insertion_upgrade", icon: "industrialforegoing:conveyor_insertion_upgrade"}
+      ]
+      rewards: [
+        {id: "7AB3000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 15}
+        {id: "7AB3000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000002E00"
+      title: "Sense and Split a Delivery"
+      icon: "industrialforegoing:conveyor_splitting_upgrade"
+      x: 10.643d
+      y: 8.142d
+      description: [
+        "{\"text\":\"Transport and Storage\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Add Detection and Splitting upgrades.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set a useful distribution ratio and send an easily counted stack down each route.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"A split needs an upgrade on each active direction. Use an occupied Imprisonment Tool to filter entities.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000002D00"]
+      tasks: [
+        {id: "7AB3000000002E01", type: "auram:industrialist_milestone", milestone: "hardware/conveyor_detection_upgrade", icon: "industrialforegoing:conveyor_detection_upgrade"}
+        {id: "7AB3000000002E02", type: "auram:industrialist_milestone", milestone: "hardware/conveyor_splitting_upgrade", icon: "industrialforegoing:conveyor_splitting_upgrade"}
+      ]
+      rewards: [
+        {id: "7AB3000000002E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 15}
+        {id: "7AB3000000002E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000002F00"
+      title: "Route Up, Down, or Across"
+      icon: "industrialforegoing:conveyor_bouncing_upgrade"
+      x: 9.266d
+      y: 9.68d
+      description: [
+        "{\"text\":\"Transport and Storage\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Test a Bouncing, Dropping and Blinking upgrade on spare lanes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set their distances or strengths in their screens.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Keep the landing position clear while tuning. Glowstone can speed the lane and Plastic controls manual pickup.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000002D00"]
+      tasks: [
+        {id: "7AB3000000002F01", type: "auram:industrialist_milestone", milestone: "hardware/conveyor_bouncing_upgrade", icon: "industrialforegoing:conveyor_bouncing_upgrade"}
+        {id: "7AB3000000002F02", type: "auram:industrialist_milestone", milestone: "hardware/conveyor_dropping_upgrade", icon: "industrialforegoing:conveyor_dropping_upgrade"}
+        {id: "7AB3000000002F03", type: "auram:industrialist_milestone", milestone: "hardware/conveyor_blinking_upgrade", icon: "industrialforegoing:conveyor_blinking_upgrade"}
+      ]
+      rewards: [
+        {id: "7AB3000000002F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 16}
+        {id: "7AB3000000002F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003000"
+      title: "Transfer a Stack Between Inventories"
+      icon: "industrialforegoing:item_transporter_type"
+      x: 4.111d
+      y: 8.398d
+      description: [
+        "{\"text\":\"Transport and Storage\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Put Item Transporter attachments on the sides of the same center block, with adjacent inventories facing them.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set one to Extract and the other to Insert.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Send a stack through a tested filter or regulator. A real delivery opens Freight Batching.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000002C00"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000003001", type: "auram:industrialist_milestone", milestone: "transport/items", icon: "industrialforegoing:item_transporter_type"}
+      ]
+      rewards: [
+        {id: "7AB3000000003010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 17}
+        {id: "7AB3000000003011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000003100"
+      title: "Transfer a Fluid Between Tanks"
+      icon: "industrialforegoing:fluid_transporter_type"
+      x: 7.67d
+      y: 10.988d
+      description: [
+        "{\"text\":\"Transport and Storage\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Apply Fluid Transporter modules to the adjacent tanks with matching extraction and insertion faces.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Route water first.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use filters and check destination headroom. Speed and Efficiency augments tune different aspects of the transfer.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003000"]
+      tasks: [
+        {id: "7AB3000000003101", type: "auram:industrialist_milestone", milestone: "transport/fluid", icon: "industrialforegoing:fluid_transporter_type"}
+      ]
+      rewards: [
+        {id: "7AB3000000003110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 16}
+        {id: "7AB3000000003111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003200"
+      title: "Move an Item into or out of the World"
+      icon: "industrialforegoing:world_transporter_type"
+      x: 5.892d
+      y: 12.035d
+      description: [
+        "{\"text\":\"Transport and Storage\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Craft World Transporter modules for item pickup or drops.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Configure the matching action along with a receiving inventory.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Keep the first ground test separate from other collection machinery.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003000"]
+      tasks: [
+        {id: "7AB3000000003201", type: "auram:industrialist_milestone", milestone: "hardware/world_transporter_type", icon: "industrialforegoing:world_transporter_type"}
+      ]
+      rewards: [
+        {id: "7AB3000000003210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 14}
+        {id: "7AB3000000003211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003300"
+      title: "Copy a Working Machine Layout"
+      icon: "industrialforegoing:machine_settings_copier"
+      x: 3.974d
+      y: 12.797d
+      description: [
+        "{\"text\":\"Transport and Storage\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Copy a machine’s settings with an empty Settings Copier.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Apply the stored layout to a second compatible machine.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Inspect its side and redstone modes. If the profile uses augments, keep compatible augment items in your inventory.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003000"]
+      tasks: [
+        {id: "7AB3000000003301", type: "auram:industrialist_milestone", milestone: "transport/settings", icon: "industrialforegoing:machine_settings_copier"}
+      ]
+      rewards: [
+        {id: "7AB3000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 17}
+        {id: "7AB3000000003311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003400"
+      title: "Bring Bulk Fluids Under Control"
+      icon: "industrialforegoing:pity_black_hole_tank"
+      x: 1.369d
+      y: 9.249d
+      description: [
+        "{\"text\":\"Transport and Storage\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Craft a Pity Black Hole Unit and Tank.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Store one bulk item and one fluid in their respective buffers.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Inspect the selected stored type and capacity before funneling overflow into a Unit. The Unit has an explicit void toggle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000002C00"]
+      tasks: [
+        {id: "7AB3000000003401", type: "auram:industrialist_milestone", milestone: "hardware/pity_black_hole_tank", icon: "industrialforegoing:pity_black_hole_tank"}
+        {id: "7AB3000000003402", type: "auram:industrialist_milestone", milestone: "hardware/pity_black_hole_unit", icon: "industrialforegoing:pity_black_hole_unit"}
+      ]
+      rewards: [
+        {id: "7AB3000000003410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 15}
+        {id: "7AB3000000003411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003500"
+      title: "Grow the Buffers with the Factory"
+      icon: "industrialforegoing:advanced_black_hole_unit"
+      x: 1.961d
+      y: 13.256d
+      description: [
+        "{\"text\":\"Transport and Storage\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Build a Simple Tank and Advanced Unit as your capacity needs grow.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep the input material consistent per unit.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use opposite faces for input and output where appropriate. Keep a spare unit to move between production areas.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003400"]
+      tasks: [
+        {id: "7AB3000000003501", type: "auram:industrialist_milestone", milestone: "hardware/simple_black_hole_tank", icon: "industrialforegoing:simple_black_hole_tank"}
+        {id: "7AB3000000003502", type: "auram:industrialist_milestone", milestone: "hardware/advanced_black_hole_unit", icon: "industrialforegoing:advanced_black_hole_unit"}
+      ]
+      rewards: [
+        {id: "7AB3000000003510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 17}
+        {id: "7AB3000000003511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003600"
+      title: "Consolidate Black Hole Storage"
+      icon: "industrialforegoing:black_hole_controller"
+      x: 2.554d
+      y: 17.262d
+      description: [
+        "{\"text\":\"Transport and Storage\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Build a Black Hole Controller after Supreme Frames.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put compatible Black Hole Units in its slots and check their stored contents.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Transfer items through its interface or neighbor inventory and keep separate units for separate item types.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003500", "7AB3000000000B00"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000003601", type: "auram:industrialist_milestone", milestone: "hardware/black_hole_controller", icon: "industrialforegoing:black_hole_controller"}
+      ]
+      rewards: [
+        {id: "7AB3000000003610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 20}
+        {id: "7AB3000000003611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000003700"
+      title: "Start the Factory Power"
+      icon: "industrialforegoing:pitiful_generator"
+      x: -1.813d
+      y: 4.98d
+      description: [
+        "{\"text\":\"Generators and the Mycelial Grid\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Supply a Pitiful Generator with furnace fuel and route its output to a small machine or battery.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The generator can keep consuming solid fuel while its buffer is full. Use redstone control when it is idle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000003701", type: "auram:industrialist_milestone", milestone: "power/pitiful", icon: "industrialforegoing:pitiful_generator"}
+      ]
+      rewards: [
+        {id: "7AB3000000003710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 14}
+        {id: "7AB3000000003711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003800"
+      title: "Brew the First Biofuel"
+      icon: "industrialforegoing:bioreactor"
+      x: -3.198d
+      y: 8.786d
+      description: [
+        "{\"text\":\"Generators and the Mycelial Grid\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Feed a powered Bioreactor a qualifying plant ingredient and Water.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Leave room in the Biofuel tank.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The stock yield is 95 mB for one input. Each used input must be a distinct type if you want it counted separately.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003700"]
+      tasks: [
+        {id: "7AB3000000003801", type: "auram:industrialist_milestone", milestone: "power/biofuel", icon: "industrialforegoing:bioreactor"}
+      ]
+      rewards: [
+        {id: "7AB3000000003810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 16}
+        {id: "7AB3000000003811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003900"
+      title: "Brew from Three Different Inputs"
+      icon: "industrialforegoing:biofuel_bucket"
+      x: -0.561d
+      y: 13.388d
+      description: [
+        "{\"text\":\"Generators and the Mycelial Grid\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Insert at least three distinct accepted inputs in separate slots before the next Biofuel batch runs.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Four distinct inputs produce 590 mB before upgrades. Good setups keep supplies varied and hold Water in reserve.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003800"]
+      tasks: [
+        {id: "7AB3000000003901", type: "auram:industrialist_milestone", milestone: "power/diverse", icon: "industrialforegoing:biofuel_bucket"}
+      ]
+      rewards: [
+        {id: "7AB3000000003910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000003911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000003A00"
+      title: "Use Biofuel for a Real Load"
+      icon: "industrialforegoing:biofuel_generator"
+      x: -5.536d
+      y: 12.203d
+      description: [
+        "{\"text\":\"Generators and the Mycelial Grid\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Pipe Biofuel into a Biofuel Generator and power a machine or battery.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check that the output buffer rises.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The generator pauses when its buffer fills. Reserve some Biofuel for Infinity tools too.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003800"]
+      tasks: [
+        {id: "7AB3000000003A01", type: "auram:industrialist_milestone", milestone: "power/burn_biofuel", icon: "industrialforegoing:biofuel_generator"}
+      ]
+      rewards: [
+        {id: "7AB3000000003A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 17}
+        {id: "7AB3000000003A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003B00"
+      title: "Fuel the First Four Mycelial Generators"
+      icon: "industrialforegoing:mycelial_culinary"
+      x: -3.389d
+      y: 17.118d
+      description: [
+        "{\"text\":\"Generators and the Mycelial Grid\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Prepare Furnace, Culinary, Frosty and Crimed.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try Coal, Cooked Beef, Ice and Warped Fungus respectively.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The whole Mycelial set needs one working generator of each kind. Place the units yourself so they share the correct owner UUID.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003A00"]
+      tasks: [
+        {id: "7AB3000000003B01", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_furnace", icon: "industrialforegoing:mycelial_furnace"}
+        {id: "7AB3000000003B02", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_culinary", icon: "industrialforegoing:mycelial_culinary"}
+        {id: "7AB3000000003B03", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_frosty", icon: "industrialforegoing:mycelial_frosty"}
+        {id: "7AB3000000003B04", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_crimed", icon: "industrialforegoing:mycelial_crimed"}
+      ]
+      rewards: [
+        {id: "7AB3000000003B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000003B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003C00"
+      title: "Fuel the Arcane Mycelial Group"
+      icon: "industrialforegoing:mycelial_disenchantment"
+      x: -5.968d
+      y: 16.398d
+      description: [
+        "{\"text\":\"Generators and the Mycelial Grid\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Prepare Potion, Disenchantment, Ender and Halitosis.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try an ordinary Potion, an enchanted item, an Ender Pearl and Dragon’s Breath.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Leave room for the stripped item in the Disenchantment Generator. Check each burn time before enabling your network.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003A00"]
+      tasks: [
+        {id: "7AB3000000003C01", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_potion", icon: "industrialforegoing:mycelial_potion"}
+        {id: "7AB3000000003C02", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_disenchantment", icon: "industrialforegoing:mycelial_disenchantment"}
+        {id: "7AB3000000003C03", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_ender", icon: "industrialforegoing:mycelial_ender"}
+        {id: "7AB3000000003C04", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_halitosis", icon: "industrialforegoing:mycelial_halitosis"}
+      ]
+      rewards: [
+        {id: "7AB3000000003C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000003C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003D00"
+      title: "Fuel the Demanding Mycelial Group"
+      icon: "industrialforegoing:mycelial_magma"
+      x: -8.407d
+      y: 15.292d
+      description: [
+        "{\"text\":\"Generators and the Mycelial Grid\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Prepare Explosive, Rocket, Magma and Netherstar.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use Gunpowder, a crafted Firework Rocket, Lava with Redstone, and a Nether Star.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Plan the Nether Star supply before running it for long. A short overlapping burn is enough for your first full reactor cycle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003A00"]
+      tasks: [
+        {id: "7AB3000000003D01", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_explosive", icon: "industrialforegoing:mycelial_explosive"}
+        {id: "7AB3000000003D02", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_rocket", icon: "industrialforegoing:mycelial_rocket"}
+        {id: "7AB3000000003D03", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_magma", icon: "industrialforegoing:mycelial_magma"}
+        {id: "7AB3000000003D04", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_netherstar", icon: "industrialforegoing:mycelial_netherstar"}
+      ]
+      rewards: [
+        {id: "7AB3000000003D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000003D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003E00"
+      title: "Fuel the Livestock Mycelial Group"
+      icon: "industrialforegoing:mycelial_meatallurgic"
+      x: -10.647d
+      y: 13.825d
+      description: [
+        "{\"text\":\"Generators and the Mycelial Grid\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Prepare Slimey, Pink, Death and Meatallurgic.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Feed Milk with a Slimeball, Pink Dye, a Bone or Rotten Flesh, and Liquid Meat with an ingot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The machines that take two inputs check both. Verify their input faces and keep their output storage from filling.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003A00"]
+      tasks: [
+        {id: "7AB3000000003E01", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_slimey", icon: "industrialforegoing:mycelial_slimey"}
+        {id: "7AB3000000003E02", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_pink", icon: "industrialforegoing:mycelial_pink"}
+        {id: "7AB3000000003E03", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_death", icon: "industrialforegoing:mycelial_death"}
+        {id: "7AB3000000003E04", type: "auram:industrialist_milestone", milestone: "hardware/mycelial_meatallurgic", icon: "industrialforegoing:mycelial_meatallurgic"}
+      ]
+      rewards: [
+        {id: "7AB3000000003E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000003E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000003F00"
+      title: "Bring the Mycelial Grid Online"
+      icon: "industrialforegoing:mycelial_reactor"
+      x: -3.797d
+      y: 19.178d
+      description: [
+        "{\"text\":\"Generators and the Mycelial Grid\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Build the Mycelial Reactor and run one of each of the sixteen Mycelial Generators together under your UUID.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Sneak-use the Reactor to list missing generators. Leave room for its output and route some of the 25 million FE/t to a real load.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000003B00", "7AB3000000003C00", "7AB3000000003D00", "7AB3000000003E00", "7AB3000000000B00"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.7d
+      tasks: [
+        {id: "7AB3000000003F01", type: "auram:industrialist_milestone", milestone: "power/reactor", icon: "industrialforegoing:mycelial_reactor"}
+      ]
+      rewards: [
+        {id: "7AB3000000003F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 37}
+        {id: "7AB3000000003F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 5}
+        {id: "7AB3000000003F12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7AB3000000003F13", auto: "disabled", type: "item", item: "industrialforegoing:mycelial_pink", count: 1}
+        {id: "7AB3000000003F14", auto: "disabled", type: "item", item: "industrialforegoing:plastic", count: 24}
+        {id: "7AB3000000003F15", auto: "disabled", type: "random", table_id: 8841410493458477059L}
+      ]
+    }
+    {
+      id: "7AB3000000004000"
+      title: "Set up an Essence Bench"
+      icon: "industrialforegoing:enchantment_factory"
+      x: -4.59d
+      y: 2.65d
+      description: [
+        "{\"text\":\"Essence Workshop\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Feed a powered Enchantment Factory an enchantable item and enough Essence for a full cycle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The factory applies a level-30 enchant. Get Essence from a Crusher or compatible plant and refinement machines that supply it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000004001", type: "auram:industrialist_milestone", milestone: "work/enchant", icon: "industrialforegoing:enchantment_factory"}
+      ]
+      rewards: [
+        {id: "7AB3000000004010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000004011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004100"
+      title: "Use Essence to Apply a Book"
+      icon: "industrialforegoing:enchantment_applicator"
+      x: -7.952d
+      y: 7.16d
+      description: [
+        "{\"text\":\"Essence Workshop\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Put an item and compatible enchanted book into the Applicator and supply Essence.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"If the local tank has too little, the machine can draw additional Essence from a compatible tank above.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004000"]
+      tasks: [
+        {id: "7AB3000000004101", type: "auram:industrialist_milestone", milestone: "work/apply", icon: "industrialforegoing:enchantment_applicator"}
+      ]
+      rewards: [
+        {id: "7AB3000000004110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 16}
+        {id: "7AB3000000004111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004200"
+      title: "Extract an Enchantment into a Book"
+      icon: "industrialforegoing:enchantment_extractor"
+      x: -8.871d
+      y: 5.983d
+      description: [
+        "{\"text\":\"Essence Workshop\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Put in enchanted gear and a book.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect the result and look at the gear to confirm which enchantment moved.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"The other mode returns an Essence equivalent. Weigh both outputs before routing a large batch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004000"]
+      tasks: [
+        {id: "7AB3000000004201", type: "auram:industrialist_milestone", milestone: "work/extract", icon: "industrialforegoing:enchantment_extractor"}
+      ]
+      rewards: [
+        {id: "7AB3000000004210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 15}
+        {id: "7AB3000000004211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004300"
+      title: "Sort Gear by Enchantment"
+      icon: "industrialforegoing:enchantment_sorter"
+      x: -12.228d
+      y: 8.248d
+      description: [
+        "{\"text\":\"Essence Workshop\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Mix enchanted and ordinary equipment in an Enchantment Sorter.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Route both outputs and verify which destination each item goes to.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use a small batch first so an incorrect side setting cannot bury the results.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004200"]
+      tasks: [
+        {id: "7AB3000000004301", type: "auram:industrialist_milestone", milestone: "work/sort", icon: "industrialforegoing:enchantment_sorter"}
+      ]
+      rewards: [
+        {id: "7AB3000000004310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 15}
+        {id: "7AB3000000004311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004400"
+      title: "Steady a Potion Batch"
+      icon: "industrialforegoing:potion_brewer"
+      x: -9.617d
+      y: 4.691d
+      description: [
+        "{\"text\":\"Essence Workshop\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Provide Potion Brewer bottles, water, applicable ingredients and power.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Complete a real recipe such as a batch of Awkward Potions.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use the machine’s ingredient order. Keep potions isolated from your enchanting Essence lines.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004000"]
+      tasks: [
+        {id: "7AB3000000004401", type: "auram:industrialist_milestone", milestone: "work/potion", icon: "industrialforegoing:potion_brewer"}
+      ]
+      rewards: [
+        {id: "7AB3000000004410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 16}
+        {id: "7AB3000000004411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004500"
+      title: "Count What Is in the Pen"
+      icon: "industrialforegoing:mob_detector"
+      x: -10.176d
+      y: 3.306d
+      description: [
+        "{\"text\":\"Essence Workshop\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Place a Mob Detector facing a pen and route a redstone signal out the back.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add or remove one creature to compare levels.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use native detection limits and keep the pen inside the configured working area.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004000"]
+      tasks: [
+        {id: "7AB3000000004501", type: "auram:industrialist_milestone", milestone: "hardware/mob_detector", icon: "industrialforegoing:mob_detector"}
+      ]
+      rewards: [
+        {id: "7AB3000000004510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 13}
+        {id: "7AB3000000004511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004600"
+      title: "Move a Creature in a Tool"
+      icon: "industrialforegoing:mob_imprisonment_tool"
+      x: -5.287d
+      y: -0.37d
+      description: [
+        "{\"text\":\"Infinity Equipment\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Craft a Mob Imprisonment Tool and right-click a compatible creature.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the held tool’s entity line.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"An ordinary farm animal is a good first target. Some entity types are excluded by native filters.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000000100"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000004601", type: "auram:industrialist_milestone", milestone: "tools/capture", icon: "industrialforegoing:mob_imprisonment_tool"}
+      ]
+      rewards: [
+        {id: "7AB3000000004610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 15}
+        {id: "7AB3000000004611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004700"
+      title: "Release the Captured Creature"
+      icon: "industrialforegoing:mob_imprisonment_tool"
+      x: -9.24d
+      y: 1.43d
+      description: [
+        "{\"text\":\"Infinity Equipment\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Use the occupied tool on a suitable clear block face.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check that the animal appeared and the tool is empty.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Close the pen first. The Duplicator route can use a separately captured animal as its template.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004600"]
+      tasks: [
+        {id: "7AB3000000004701", type: "auram:industrialist_milestone", milestone: "tools/release", icon: "industrialforegoing:mob_imprisonment_tool"}
+      ]
+      rewards: [
+        {id: "7AB3000000004710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 15}
+        {id: "7AB3000000004711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004800"
+      title: "Build an Infinity Charger"
+      icon: "industrialforegoing:infinity_charger"
+      x: -9.327d
+      y: -0.652d
+      description: [
+        "{\"text\":\"Infinity Equipment\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Provide an Infinity Charger with steady FE and prepare an Infinity tool from the Dissolution Chamber.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Inspect the item’s stored FE and selected tier. Common starts at 4 million FE and allows a larger area than Poor.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004600"]
+      tasks: [
+        {id: "7AB3000000004801", type: "auram:industrialist_milestone", milestone: "hardware/infinity_charger", icon: "industrialforegoing:infinity_charger"}
+      ]
+      rewards: [
+        {id: "7AB3000000004810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 17}
+        {id: "7AB3000000004811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004900"
+      title: "Pay for an Infinity Mining Job"
+      icon: "industrialforegoing:infinity_drill"
+      x: -13.399d
+      y: -0.187d
+      description: [
+        "{\"text\":\"Infinity Equipment\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Charge an Infinity Drill or Saw and complete a paid job on suitable blocks.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set its area in the tool menu first.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use an unclaimed mining or logging area. Real tool work opens Charge Recovery.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004800"]
+      shape: "diamond"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000004901", type: "auram:industrialist_milestone", milestone: "tools/mining", icon: "industrialforegoing:infinity_drill"}
+      ]
+      rewards: [
+        {id: "7AB3000000004910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 22}
+        {id: "7AB3000000004911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 3}
+      ]
+    }
+    {
+      id: "7AB3000000004A00"
+      title: "Clear a Tree with the Infinity Saw"
+      icon: "industrialforegoing:infinity_saw"
+      x: -17.435d
+      y: 0.731d
+      description: [
+        "{\"text\":\"Infinity Equipment\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Use the Infinity Saw on a supported tree and check that the wood and leaves were harvested as you expected.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Try a small tree and an affordable tier. Work through one tree before starting the next to see which blocks remain.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004900"]
+      tasks: [
+        {id: "7AB3000000004A01", type: "auram:industrialist_milestone", milestone: "tools/saw", icon: "industrialforegoing:infinity_saw"}
+      ]
+      rewards: [
+        {id: "7AB3000000004A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 17}
+        {id: "7AB3000000004A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004B00"
+      title: "Tune the Infinity Combat Tools"
+      icon: "industrialforegoing:infinity_hammer"
+      x: -17.407d
+      y: -1.217d
+      description: [
+        "{\"text\":\"Infinity Equipment\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Build a Hammer and Trident.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test the Hammer’s ground cone and inspect the Trident’s selected tier traits.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Charge them before testing. Higher tiers change their attack options and the cost of a full test.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004900"]
+      tasks: [
+        {id: "7AB3000000004B01", type: "auram:industrialist_milestone", milestone: "hardware/infinity_hammer", icon: "industrialforegoing:infinity_hammer"}
+        {id: "7AB3000000004B02", type: "auram:industrialist_milestone", milestone: "hardware/infinity_trident", icon: "industrialforegoing:infinity_trident"}
+      ]
+      rewards: [
+        {id: "7AB3000000004B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 19}
+        {id: "7AB3000000004B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004C00"
+      title: "Operate the Infinity Launcher"
+      icon: "industrialforegoing:infinity_launcher"
+      x: -8.951d
+      y: -2.702d
+      description: [
+        "{\"text\":\"Infinity Equipment\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Set the Launcher to Capture or Release and carry a matching empty or occupied Mob Imprisonment Tool.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"It uses the captured animal slot in your inventory. Test with a low-risk enclosure before using it at range.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004600"]
+      tasks: [
+        {id: "7AB3000000004C01", type: "auram:industrialist_milestone", milestone: "hardware/infinity_launcher", icon: "industrialforegoing:infinity_launcher"}
+      ]
+      rewards: [
+        {id: "7AB3000000004C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 17}
+        {id: "7AB3000000004C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004D00"
+      title: "Make the Factory Portable"
+      icon: "industrialforegoing:infinity_backpack"
+      x: -13.18d
+      y: -2.419d
+      description: [
+        "{\"text\":\"Infinity Equipment\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Charge an Infinity Backpack and make a Meat Feeder.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Route Biofuel for automatic backpack functions and Liquid Meat for feeding.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Enable only the slot refill, auto-pickup, and void policies you intend. Try it with replaceable stacks before relying on it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004800"]
+      tasks: [
+        {id: "7AB3000000004D01", type: "auram:industrialist_milestone", milestone: "hardware/infinity_backpack", icon: "industrialforegoing:infinity_backpack"}
+        {id: "7AB3000000004D02", type: "auram:industrialist_milestone", milestone: "hardware/meat_feeder", icon: "industrialforegoing:meat_feeder"}
+      ]
+      rewards: [
+        {id: "7AB3000000004D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 18}
+        {id: "7AB3000000004D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+    {
+      id: "7AB3000000004E00"
+      title: "Study the High-End Infinity Catalog"
+      icon: "industrialforegoing:infinity_nuke"
+      x: -19.502d
+      y: -1.364d
+      description: [
+        "{\"text\":\"Infinity Equipment\",\"color\":\"#F3B66E\",\"bold\":true}"
+        "{\"text\":\"• Read the Infinity Nuke page and complete its late native crafting recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Inspect the stored tier and charge.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
+        "{\"text\":\"Use only a suitable test world or a build-free area for in-game experiments. The pack’s native claim checks still apply.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7AB3000000004B00", "7AB3000000000B00"]
+      hide_dependency_lines: 1b
+      shape: "hexagon"
+      size: 1.2d
+      tasks: [
+        {id: "7AB3000000004E01", type: "auram:industrialist_milestone", milestone: "hardware/infinity_nuke", icon: "industrialforegoing:infinity_nuke"}
+      ]
+      rewards: [
+        {id: "7AB3000000004E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:industrialist", amount: 19}
+        {id: "7AB3000000004E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:industrialist", amount: 2}
+      ]
+    }
+  ]
+}
