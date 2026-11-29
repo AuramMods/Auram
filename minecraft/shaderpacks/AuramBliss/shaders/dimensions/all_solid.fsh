@@ -287,6 +287,30 @@ vec4 texture2D_POMSwitch(
 
 uniform vec3 eyePosition;
 
+#ifdef BLOCKENTITIES
+uniform int blockEntityId;
+
+vec3 dimensionalPortalColor(vec2 screenUV) {
+    // DimDoors binds its grayscale warp texture as the base texture when a shader pack is active.
+    vec2 ray = (screenUV - 0.5) * vec2(texelSize.y / texelSize.x, 1.0);
+    vec3 color = vec3(0.025, 0.048, 0.095);
+    for (int i = 0; i < 5; i++) {
+        float layer = float(i);
+        float angle = 0.45 + layer * 2.4;
+        float c = cos(angle);
+        float s = sin(angle);
+        vec2 warpUV = mat2(c, s, -s, c) * ray * (0.8 + 0.43 * layer);
+        // Integer repeat counts keep the layers continuous when frameTimeCounter wraps at one hour.
+        warpUV += vec2(0.37, 0.2) + layer * vec2(0.19, 0.13)
+                  + frameTimeCounter / 3600.0 * vec2(4.0 + 3.0 * layer, -7.0 - 4.0 * layer);
+        float warp = texture2D(texture, warpUV).r;
+        vec3 tint = mix(vec3(0.055, 0.23, 0.48), vec3(0.05, 0.36, 0.38), layer * 0.25);
+        color += tint * warp * (0.65 - 0.07 * layer);
+    }
+    return min(color, vec3(1.0));
+}
+#endif
+
 //////////////////////////////VOID MAIN//////////////////////////////
 //////////////////////////////VOID MAIN//////////////////////////////
 //////////////////////////////VOID MAIN//////////////////////////////
@@ -330,6 +354,28 @@ void main() {
 			if (dhMatchesSurface(lodDepth, dhProjectionInverse, fragpos)) discard;
 		}
 	#endif
+
+    #ifdef BLOCKENTITIES
+        if (blockEntityId == BLOCK_DIMENSIONAL_PORTAL) {
+            vec2 screenUV = gl_FragCoord.xy * (texelSize / RENDER_SCALE);
+            #ifdef TAA
+                screenUV -= vec2(tempOffset) * (texelSize / RENDER_SCALE) * 0.5;
+            #endif
+            vec3 portal = dimensionalPortalColor(screenUV);
+            vec4 data = clamp(encode(viewToWorld(normalMat.xyz), lmtexcoord.zw), 0.0, 1.0);
+            gl_FragData[0] = vec4(encodeVec2(portal.r, data.x), encodeVec2(portal.g, data.y),
+                                 encodeVec2(portal.b, data.z), encodeVec2(data.w, 0.0));
+            gl_FragData[1] = vec4(0.0, 0.02, 0.0, 0.99);
+            gl_FragData[2] = vec4(normalMat.xyz * 0.5 + 0.5, 0.0);
+            #ifdef PARTICLE_RENDERING_FIX
+                gl_FragData[3] = vec4(0.0);
+            #endif
+            #ifdef POM
+                gl_FragDepth = gl_FragCoord.z;
+            #endif
+            return;
+        }
+    #endif
 
 	float torchlightmap = lmtexcoord.z;
 
