@@ -5,6 +5,7 @@
 #define AURAM_LOCAL_WEATHER
 uniform sampler2D auramWeather;
 uniform bool auramWeatherActive;
+uniform bool auramWeatherDry;
 uniform vec3 auramWeatherGrid;
 uniform vec4 auramWeatherBounds;
 uniform vec3 auramWeatherRoof;

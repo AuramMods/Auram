@@ -5,7 +5,7 @@ const float auramFlashRadius = 111.0;
 
 vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness) {
     float seed = auramRainHash(cell + vec2(29.0, 71.0));
-    float period = mix(20.0, 34.0, seed) / 1.40;
+    float period = mix(20.0, 34.0, seed) / 2.10;
     float clock = auramWeatherTime / period + seed;
     float age = fract(clock) * period;
     if (age >= 0.49) return vec3(0.0);
@@ -24,7 +24,7 @@ vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness) {
     float second = smoothstep(0.15, 0.18, age) * (1.0 - smoothstep(0.22, 0.49, age));
     float flash = (first + 0.46 * second) * reach * reach;
     vec3 tint = mix(vec3(0.30, 0.30, 1.0), vec3(0.64, 0.31, 1.0), seed);
-    return tint * (6.9 * flash);
+    return tint * (8.97 * flash);
 }
 
 vec3 auramStormFlash(vec3 position, float base, float top, float density, float storm) {
@@ -51,7 +51,7 @@ vec3 auramStormFlash(vec3 position, float base, float top, float density, float 
 // Trace falling rain in the existing low-resolution scene volume, independent of regular chunk fog range.
 void auramComposeRainCurtains(vec3 origin, vec3 ray, float surfaceDistance, float cloudBase,
                             float dither, vec3 ambientLight, inout vec4 cloud, inout float cloudDistance) {
-    if (!auramWeatherActive) return;
+    if (!auramWeatherActive || auramWeatherDry) return;
 
     const float farRain = 2048.0;
     vec3 slabMin = vec3(auramWeatherBounds.x * 16.0, min(-96.0, cloudBase - 160.0), auramWeatherBounds.y * 16.0);

@@ -149,6 +149,7 @@ void auramTraceRainPlane(inout AuramRainSample sampleHit, vec3 position, vec2 wi
 
 AuramRainSample auramTraceRain(vec3 origin, vec3 ray, float surfaceDistance) {
     AuramRainSample sampleHit = AuramRainSample(0.0, 0.0, 0.0, vec3(0.0));
+    if (auramWeatherDry) return sampleHit;
     vec2 wind = auramSampleWeather(origin.xz, false).field.xy;
     vec2 windSlope = wind * (0.70 / max(1.0, length(wind)));
     vec2 columnOrigin = auramRainColumn(origin, windSlope);
