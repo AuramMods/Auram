@@ -26,3 +26,25 @@ A native reforge recipe accepts a matching named trinket in its center and its s
 | Curios | Active item stacks resolve through the Curios slot capability. The mod's tags choose which rings, charms, belts, hearts, stars or feathers fit which slot types. The pack's active slot providers decide usable slots and counts. Cosmetic copies are separate from active equipment. The standard trinket set is a data list, and the equipped effects come from each item. |
 
 Early source inspection found the Base Star depends on the exact `forge:dusts/prismarine` tag. No tracked Auram data file or installed jar directly declares that tag. Native recipe matching needs a usable material provider, so verify the live ingredient alongside the other tagged recipes before authoring the star branch. [Curios 1.20 slots and validators](https://docs.illusivesoulworks.com/1.20.x/curios/items/assign-slots).
+
+## Journal and Adapt design
+
+Register **Trinkster** as `auram:trinkster`. Open the chapter after crafting and operating the Experience Crafter, directly earning a native Fancy Trinkets essence, or putting a valid named Fancy Trinket in an active Curios slot. Reconcile returning players from a native Experience Crafter recipe unlock or real equipped variant. An ordinary ring from another mod, an empty Fancy Trinkets model, or an unidentified cosmetic copy cannot establish the activity. Check live registry and capability data for quest proofs, and use the variant's localized text and tagged icon.
+
+Lay out the chapter around early workstation and essence gathering sections. Open elective branches for ring construction, exploration, mobility and stars, charms and treatment, and completion of a reforging cycle. Write one clear field note about crafting precursors and experience quality, another about comparing core abilities and bonus effects, and another about keeping proof tied to the correct active slot. See the first available jobs before the advanced gear appears. Cover all twenty named native variants and their actual equipment or crafting paths. The Adventure and Workshop capstones require independent completed activity and pay one personal Power each.
+
+The 42 stock global loot modifiers and 20 definitions remain the source of native behavior. Give common supplies from readily attainable essences and metals, rare supplies from the player's established exploration and Nether routes, and epic reforging material after real late work. Avoid awarding a finished flight, health, warp, or strength trinket through an early random roll. Add original Tips for the recipe grid, Curios, the vanilla XP reservoir, practical activity and real bonus differences.
+
+### Adaptations
+
+| Adaptation | Unlock | Native effect at Ranks I, II and III |
+| --- | --- | --- |
+| Essence Eye | Directly earn Fancy Trinkets essence from a player-attributed native loot roll | Raise the original base roll chance to 108%, 115%, or 122% for the credited player. Leave existing Looting and the stack amount rule intact. Apply only to the native Fancy Trinkets essence roll. |
+| Reforge Recovery | Commit a genuine native reforge with stored vanilla XP that gets used | Retain 7%, 12%, or 18% of the actually consumed reserve immediately after a funded reforge. The completed output uses the full original quality calculation and supplied ingredients. |
+| Ward Polish | Receive actual damage through a partial active Fancy Trinkets ward | Multiply the ward's already reduced incoming damage by 92%, 85%, or 78%. Preserve full immunity, weaknesses, all unrelated equipment and the native damage source checks. |
+| Warp Attunement | Successfully move using a named Fancy Trinkets Warp Pearl | Multiply the native maximum range by 105%, 110%, or 115% before stock sneak reduction. Keep the same ray trace and destination rules. |
+| Growth Tending | Cause an actual eligible crop state to advance while using a Growth Charm | Add 1, 2, or 3 samples to the standard active charm's normal 15 random samples. Keep the same area and native crop update. |
+
+Use bounded native work XP for actual essence results, a paid vanilla XP deposit, a committed craft and reforge, first active use of each named variant, a successful Warp, a real partial ward, and growth credited after the block state advances. Require proof in survival and apply all active levels through Adapt's preference and ownership checks. A preview, an occupied output, an empty or wrong Curios slot, and an unchanged destination pay nothing. The ranked crafting recovery observes the real player sending the native Craft command and the same machine's committed output. The rank must never carry through a different player, a canceled job, or an ordinary zero-XP craft.
+
+Use the pack's existing Curios providers. Botania assigns the needed Ring, Charm, Body, Belt, Head and Necklace slots, with other installed mods contributing overlapping assignments. For minimal testing, use exact slot definitions from the installed stack. Cover real command crafting, effects and a saved variant, three reward tiers and party claims, and muted gameplay or Journal captures from the exact release jar.
