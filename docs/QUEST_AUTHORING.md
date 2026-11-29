@@ -21,6 +21,7 @@ gameplay. Start each chapter's research in [the progression template](progressio
 | [Malum](progression/malum.md) | Malum | Malyk (`auram:malyk`) |
 | [Ars Magica: Legacy](progression/arsmagicalegacy.md) | Ars Magica | Archmage (`auram:archmage`) |
 | [Ender IO](progression/enderio.md) | Ender IO | Enderneering (`auram:enderneering`) |
+| [Arcane Archives](progression/arcanearchives.md) | Arcane Archives | Archival (`auram:archival`) |
 
 Reserve these IDs for the content mods. Extend AuramCore's existing `auram`
 Adapt addon when registering the lines. Ship ranked adaptations with each
