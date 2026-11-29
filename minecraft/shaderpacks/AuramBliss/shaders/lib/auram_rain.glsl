@@ -89,17 +89,26 @@ float auramRainStreak(vec3 position, vec2 slope, float spacing,
     float aa = min(0.06, pixelRadius);
     float inner = max(core - max(aa, core * 0.44), core * 0.30);
     float outer = core + aa;
-    float blurRadius = max(core * 1.95, outer * 1.40);
+    float blurRadius = max(core * 2.0, outer * 1.48);
+    // The halo fades to zero inside the column, even at the widest antialiasing radius.
+    float haloRadius = min(blurRadius * 1.65, 0.23);
     float radiusSquared = dot(offset, offset);
-    float profile = 1.0 - radiusSquared / (blurRadius * blurRadius);
-    if (profile <= 0.0) return 0.0;
-    // Spread the old cross-section's integrated opacity into a wider, softer profile.
+    float haloRadiusSquared = haloRadius * haloRadius;
+    float haloProfile = 1.0 - radiusSquared / haloRadiusSquared;
+    if (haloProfile <= 0.0) return 0.0;
+    float blurRadiusSquared = blurRadius * blurRadius;
+    float profile = max(1.0 - radiusSquared / blurRadiusSquared, 0.0);
+    // Move some opacity into the halo while keeping the integrated cross-section constant.
+    float body = 0.72 * profile * profile / blurRadiusSquared;
+    float halo = 0.28 * haloProfile * haloProfile / haloRadiusSquared;
     float edgeWidth = outer - inner;
     float area = inner * outer + 0.30 * edgeWidth * edgeWidth;
-    float across = profile * profile * min(1.0, 3.0 * area / (blurRadius * blurRadius));
+    float across = 3.0 * area * (body + halo);
 
-    float streak = smoothstep(-1.0, -0.70, height) * (1.0 - smoothstep(0.18, 1.0, height));
-    normal = vec3(offset.x, dot(offset, slope), offset.y) / max(sqrt(radiusSquared), 0.025);
+    float streak = smoothstep(-1.0, -0.58, height) * (1.0 - smoothstep(0.30, 1.0, height));
+    // Only the body contributes a refracting rim.
+    float refractionWeight = body / (body + halo);
+    normal = vec3(offset.x, dot(offset, slope), offset.y) * (refractionWeight / max(sqrt(radiusSquared), 0.025));
     return across * streak * coverage * min(1.0, core / max(aa, 0.001));
 }
 
@@ -375,11 +384,13 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod) {
         vec3 normal = transpose(viewToWorld) * (drops.normal / drops.rain);
         // Vary the rim highlight across the refracting drop.
         highlight = mix(0.90, 1.90, smoothstep(-0.65, 0.65, dot(normal.xy, vec2(-0.6, 0.8))));
-        vec2 offset = normal.xy * texelSize * (1.7 + 1.0 * drops.rain);
-        vec2 warpedUV = clamp(uv + offset, 0.5 * texelSize, 1.0 - 0.5 * texelSize);
-        float warpedDepth = auramRainViewRay(warpedUV).w;
-        if (warpedDepth < 0.0 || warpedDepth > drops.distance) {
-            refracted = texture2DLod(colortex5, warpedUV, sceneLod).rgb;
+        if (dot(normal.xy, normal.xy) > 0.0) {
+            vec2 offset = normal.xy * texelSize * (1.7 + 1.0 * drops.rain);
+            vec2 warpedUV = clamp(uv + offset, 0.5 * texelSize, 1.0 - 0.5 * texelSize);
+            float warpedDepth = auramRainViewRay(warpedUV).w;
+            if (warpedDepth < 0.0 || warpedDepth > drops.distance) {
+                refracted = texture2DLod(colortex5, warpedUV, sceneLod).rgb;
+            }
         }
     }
 
