@@ -136,3 +136,11 @@ The two late orders add personal Power and a one-stack Epic draw. The Workshop a
 | A Master of the Circles (`7B00000000003A00`) | The Wild Hunt | `ritual/summon_marid_crusher`, `ritual/summon_wild_afrit`, `ritual/summon_wild_hunt` | 44 / 8 / 1 | Demon's Dream Essence ×2, Epic roll | spirits/wild_hunt |
 
 The Journal awards 1262 Occult XP, 235 Knowledge, and 2 Power across the chapter.
+
+## Verification and delivery
+
+The Forge 47.4.10 dedicated fixture ran forty native rituals with real pentacle patterns, paid ingredients, named bindings, and required sacrifices or item-use conditions. It also checked an interrupted rite, drawn versus cycled chalk, personally thrown Spirit Fire ingredients, bound crusher output and healing, native lamp output and a full output tray, three live storage access paths, and actual Familiar Ring capture, release, death, and Soul Shard resurrection. Each of the six adaptations passed all three ranks and its disabled control. All 58 authored quests completed in the fixture, with 55 manual tier draws and two once-per-player Power payouts. A teammate's separate XP claim became available after independent Occult enrollment. The save retained the proven milestones and rank after restart. The 139 build tests passed and Forge started when Occultism was absent.
+
+The muted background client opened the real Dictionary from an Akashic Tome morph and loaded 23 authored Occultism Tips alongside 81 existing Tips. The chapter stayed hidden until discovery. Read-only captures checked the welcome, fit-to-view layout, mining branch at playing zoom, and a quest detail with formatted copy, task text pointing below and the Dictionary reward icon. Visual captures are in `/private/tmp/auram-occult-qa/client182/screenshots/` and native proof logs in `/private/tmp/auram-occult-qa/`. The isolated client's Forge shutdown emitted the existing NightConfig unload cast error after world save and screenshot capture. The verification success markers and save preceded it.
+
+AuramCore 1.0.182 production SHA-256 is `5dc46a3d01511421d59961c0379d2c8ee5ce1bf800bf9c5b7170afd561adfd33`. [AuramCore 1.0.182](https://github.com/AuramMods/AuramCore/releases/tag/1.0.182)

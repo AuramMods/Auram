@@ -1340,23 +1340,23 @@
     {
       id: "7B00000000003300"
       title: "Restore a Familiar"
-      icon: "occultism:familiar_ring"
+      icon: "occultism:soul_shard"
       x: -4.952d
       y: 30.656d
       description: [
         "{\"text\":\"Care and Companions\",\"color\":\"#F5DAB8\",\"bold\":true}"
-        "{\"text\":\"• Use the Dictionary's Resurrection entry on a familiar that can actually be restored.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Complete the supported rite.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Place a lost familiar’s Soul Shard in the Golden Bowl.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Follow the Resurrection pattern and provide the listed Otherworld Essence.\",\"color\":\"#F9F3E6\"}"
         ""
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use the native marked item and name data. A decorative or empty ring does not substitute for the actual lost companion.\",\"color\":\"#EEE9DA\"}"
+        "{\"text\":\"The Soul Shard carries that familiar’s identity. The restored familiar returns to the caster.\",\"color\":\"#EEE9DA\"}"
       ]
       optional: 1b
       dependencies: ["7B00000000002E00"]
       shape: "circle"
       size: 1.35d
       tasks: [
-        {id: "7B00000000003301", type: "auram:occult_milestone", milestone: "ritual/resurrect_familiar", icon: "occultism:familiar_ring"}
+        {id: "7B00000000003301", type: "auram:occult_milestone", milestone: "ritual/resurrect_familiar", icon: "occultism:soul_shard"}
       ]
       rewards: [
         {id: "7B00000000003310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:occult", amount: 27}
