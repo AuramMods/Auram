@@ -141,6 +141,65 @@ uvec2 blissLpvMaterial(int blockId) {
         lightRange = 10.0;
     }
 
+    if (blockId >= BLOCK_MIDNIGHT_LIGHT_FIRST && blockId <= BLOCK_MIDNIGHT_LIGHT_LAST) {
+        // In block.properties order. RGB is from the lit texture areas, alpha is the LPV range.
+        const vec4 emitters[47] = vec4[47](
+            vec4(142.0, 108.0, 255.0, 6.0), // nightshroom cap
+            vec4(77.0, 252.0, 235.0, 6.0), // dewshroom cap
+            vec4(141.0, 248.0, 174.0, 6.0), // viridshroom cap
+            vec4(205.0, 236.0, 245.0, 6.0), // moonshroom cap
+            vec4(231.0, 192.0, 146.0, 6.0), // bogshroom cap
+            vec4(224.0, 160.0, 235.0, 10.0), // glob fungus cap
+            vec4(236.0, 248.0, 250.0, 11.0), // ghost plant stem
+            vec4(168.0, 87.0, 94.0, 9.0), // malignant plant
+            vec4(166.0, 134.0, 116.0, 7.0), // reed thatch
+            vec4(231.0, 119.0, 88.0, 9.0), // rouxe
+            vec4(217.0, 88.0, 66.0, 8.0), // rouxe worked
+            vec4(228.0, 137.0, 240.0, 10.0), // bloomcrystal
+            vec4(225.0, 145.0, 241.0, 12.0), // bloomcrystal worked
+            vec4(186.0, 195.0, 251.0, 12.0), // rendium block
+            vec4(142.0, 204.0, 127.0, 7.0), // virilux ore
+            vec4(234.0, 253.0, 185.0, 12.0), // virilux block
+            vec4(150.0, 151.0, 227.0, 12.0), // furnace
+            vec4(138.0, 235.0, 255.0, 3.0), // suavis 0
+            vec4(138.0, 235.0, 255.0, 6.0), // suavis 1
+            vec4(138.0, 235.0, 255.0, 9.0), // suavis 2
+            vec4(135.0, 236.0, 255.0, 11.0), // suavis 3
+            vec4(145.0, 108.0, 242.0, 8.0), // nightshroom
+            vec4(58.0, 219.0, 229.0, 8.0), // dewshroom
+            vec4(88.0, 205.0, 130.0, 8.0), // viridshroom
+            vec4(171.0, 204.0, 220.0, 8.0), // moonshroom
+            vec4(227.0, 168.0, 107.0, 8.0), // bogshroom
+            vec4(91.0, 200.0, 207.0, 8.0), // mistshroom
+            vec4(156.0, 120.0, 255.0, 5.0), // flowering nightshroom roots
+            vec4(41.0, 222.0, 224.0, 5.0), // flowering dewshroom roots
+            vec4(122.0, 238.0, 166.0, 5.0), // flowering viridshroom roots
+            vec4(203.0, 233.0, 241.0, 5.0), // flowering moonshroom roots
+            vec4(182.0, 110.0, 217.0, 8.0), // glob fungus
+            vec4(224.0, 237.0, 239.0, 9.0), // ghost plant
+            vec4(234.0, 243.0, 245.0, 11.0), // ghost plant leaf
+            vec4(73.0, 159.0, 149.0, 9.0), // lumen bud
+            vec4(62.0, 160.0, 190.0, 12.0), // runebush
+            vec4(228.0, 166.0, 95.0, 8.0), // bogweed
+            vec4(171.0, 82.0, 108.0, 5.0), // dragons nest
+            vec4(165.0, 231.0, 239.0, 11.0), // crystalotus
+            vec4(176.0, 92.0, 120.0, 3.0), // tendrilweed
+            vec4(227.0, 177.0, 62.0, 9.0), // night reed
+            vec4(227.0, 145.0, 255.0, 3.0), // crystal flower
+            vec4(244.0, 221.0, 243.0, 14.0), // umbraflame
+            vec4(154.0, 116.0, 219.0, 12.0), // nightshroom sporch
+            vec4(113.0, 206.0, 217.0, 12.0), // dewshroom sporch
+            vec4(135.0, 229.0, 144.0, 12.0), // viridshroom sporch
+            vec4(233.0, 149.0, 94.0, 12.0) // bogshroom sporch
+        );
+        vec4 source = emitters[blockId - BLOCK_MIDNIGHT_LIGHT_FIRST];
+        vec3 color = source.rgb / 255.0;
+        float neutral = dot(color, vec3(0.2126, 0.7152, 0.0722));
+        lightColor = mix(vec3(neutral), color, 0.85);
+        lightRange = source.a;
+        if (blockId >= BLOCK_MIDNIGHT_LIGHT_CUTOUT_FIRST) mixWeight = 1.0;
+    }
+
     #ifdef LPV_COLORED_CANDLES
         if (blockId >= BLOCK_CANDLES_PLAIN_LIT_1 && blockId <= BLOCK_CANDLES_YELLOW_LIT_4) {
             switch (blockId) {

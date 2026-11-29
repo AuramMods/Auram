@@ -23,7 +23,7 @@ xpInCreative = false
 # Effect: False pays nothing for them in every skill, mutation and upgrade. True pays them like naturally spawned mobs.
 rewardSpawnedMobKills = false
 # Allows using adaptations in creative mode.
-allowAdaptationsInCreative = false
+allowAdaptationsInCreative = true
 # Allows players to customize their skill and adaptation settings.
 # Effect: Disable to force server defaults for every skill and adaptation preference and hide their settings controls. Saved choices are retained, and learning and unlearning remain available. Personal effects and language settings remain available. Hot-reloadable.
 playerSettingsEnabled = true
@@ -48,10 +48,10 @@ preventHunterSkillsWhenHungerApplied = true
 xpCurve = "ADAPT_BALANCED"
 # Flat master xp granted for each skill level a player gains.
 # Effect: Clamped to a finite non-negative value. Master xp for skill level i is playerXpPerSkillLevelUpBase + i*playerXpPerSkillLevelUpLevelMultiplier.
-playerXpPerSkillLevelUpBase = 489.0
+playerXpPerSkillLevelUpBase = 100.0
 # Master xp added per skill level already reached when a skill levels up.
 # Effect: Clamped to a finite non-negative value. Increasing it back-loads master progression toward high skill levels.
-playerXpPerSkillLevelUpLevelMultiplier = 44.0
+playerXpPerSkillLevelUpLevelMultiplier = 20.0
 # Maximum power is floor(maxPowerScale * sqrt(master level)), plus any region bonus. Each held adaptation uses 1 power at any level.
 # Effect: Clamped to a finite non-negative value. Lowering it shrinks how many adaptations a player can hold at once.
 maxPowerScale = 1.6
