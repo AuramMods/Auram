@@ -160,7 +160,7 @@ Use the installed jar set and two isolated muted fixtures. The baseline tests th
 | Install the Awakened Upgrade (`7AF1000000004700`) | Bring Awakened Gear to Work | `mysticalagriculture:awakened_supremium_upgrade` | 20 / 4 / 0 | — | Native Awakened upgrade and power coefficients |
 | Harvest Dragon Egg Essence (`7AF1000000004800`) | Build the Dragon Egg Bed | `infusion/dragon_egg_seeds`, `harvest/dragon_egg` | 26 / 4 / 0 | Rare roll | Native Dragon Egg Crux crop and mature output |
 
-The Journal defines 1,465 base Mysticism XP, 241 Knowledge, and 2 Power across the chapter. AuramCore’s pack-wide ×40 multiplier pays 58,600 Mysticism XP when every one-time quest XP reward is claimed. Gameplay XP is independent of that multiplier.
+The Journal awards 1,465 Mysticism XP, 241 Knowledge, and 2 Power across its manual rewards. Successful native play also earns its separate gameplay XP.
 
 ## Reusable reward tables
 
@@ -172,7 +172,7 @@ Each roll grants one weighted stack. The quest ledger shows all 11 rolls.
 | Rare `7AF100000000F002` | Step Through the Soil Tiers | Inferium Essence ×32 (5), Prosperity Shard ×20 (5), Prudentium Essence ×8 (4), Infusion Pedestal ×2 (3), Soul Jar ×2 (3), Mystical Fertilizer ×4 (2) |
 | Epic `7AF100000000F003` | Master the Elemental Cycle or Establish a Tier-Six Farm | Inferium Essence ×64 (5), Prudentium Essence ×32 (5), Essence Vessel ×3 (3), Air Essence ×16 (3), Earth Essence ×16 (3), Water Essence ×16 (3), Fire Essence ×16 (3) |
 
-## Verification on AuramCore 1.0.166
+## Verification on AuramCore 1.0.167
 
 - Forge 47.4.10 dedicated server accepted five independent player profiles. Holding the exact Patchouli guide and using the actual Akashic Tome transformation both unlocked Mysticism. A fresh Inferium Seed craft and a returning player's recorded watering-can craft also unlocked it. Loose Essence, an unopened Tome and a guide stored outside either hand left the chapter hidden.
 - Native tests exercised successful crop watering and fertilizer, real mature crop breaks, stone and Nether Star infusion, dagger captures from actual player kills, and paid Reprocessor, Extractor, Harvester, Enchanter, Tinkering Table, Soulium Spawner and Awakening Altar operations. An inserted full jar paid no extractor XP. A genuine extracted jar retained its receipt through native tile serialization. The test exercised all six rank gates, all three benefits for each, and the oversized Awakening input group.
