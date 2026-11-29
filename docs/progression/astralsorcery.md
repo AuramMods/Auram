@@ -263,3 +263,38 @@ The final enhancement guarantees sixteen Stardust and three Stellar Filaments.
 The first filament craft supplies a useful extra filament and an Epic roll.
 The pools contain supplies from stages already reached.
 Native completion milestones still require evidence of the actual actions.
+
+## Playtest and delivery
+
+- [Full chapter fitted in the Journal](astralsorcery/overview.jpg)
+- [Attunement, lumen workshop, and the Radiance branches at playing zoom](astralsorcery/lumen-workshop.jpg)
+- [Luminous Altar instructions and native quest icons](astralsorcery/altar-detail.jpg)
+
+The first fit view exposed several floating branches. The final map
+connects the nearby workshop and capstone nodes and uses the native
+recipe or ceremony for alternate upgrade paths. The cross-map connectors
+for Celestial Crystal growth stay out of the overview. Its prerequisite
+quests are in the quest detail. The final view uses normal player mode
+and shows all 47 completed quests.
+
+An isolated Forge 47.4.10 client started muted with the narrator prompt
+disabled and its window hidden. It verified that the chapter appeared on
+Akashic Tome selection and that early Luminance evidence waited for its
+Journal prerequisites. The late-game fixture seeded native advancement
+and recipe evidence, completed every quest, and checked actual item
+payouts for all three manual reward tiers. It also verified the named
+Astrosorcerer XP reward, the Tome and Astrolabe icons, and the milestone
+tooltip and colored description.
+
+The fixture exercised all six adaptations. The native Infuser became
+eligible to finish at 200, 180, and 150 ticks with no rank, rank I, and
+rank III. The native tool wear and successful gateway checks exercised
+actual held tools and gateway structures. Night Reader and Sky
+Surveyor sent their normal action-bar reports. Astral Momentum changed
+the native perk award while the player was attuned under a clear night
+sky. A dedicated Forge server verified Aquamarine discovery, a
+teammate's separate skill assignment and claim, and a restart with
+saved ranks and one-time receipts.
+
+The final gallery and dedicated server ran with [AuramCore 1.0.104](https://github.com/AuramMods/AuramCore/releases/tag/1.0.104),
+Astral Sorcery 2.0.11, Adapt 3.0.1, and FTB Quests 2001.4.17.
