@@ -33,6 +33,7 @@ val tome = <item:akashictome:tome>.withTag({RepairCost: 0, "akashictome:data":
     imperium: {id: "patchouli:guide_book", Count: 1, tag: {"patchouli:book": "imperium:imperium"}},
     satiscraftory: {id: "patchouli:guide_book", Count: 1, tag: {"patchouli:book": "satiscraftory:satiscraftory"}},
     auram: {id: "patchouli:guide_book", Count: 1, tag: {"patchouli:book": "auram:auram"}},
+    create: {id: "auram:create_inspiration_book", Count: 1},
     open_blocks: {id: "open_blocks:info_book", Count: 1},
     extrautilitiesrebirth: {id: "patchouli:guide_book", Count: 1, tag: {"patchouli:book": "extrautilitiesrebirth:field_guide"}},
     arcanearchives: {id: "arcanearchives:tome_arcana", Count: 1},
@@ -48,6 +49,11 @@ val tome = <item:akashictome:tome>.withTag({RepairCost: 0, "akashictome:data":
     witchery: {id: "witchery:book_herbology", Count: 1},
     pneumaticcraft: {id: "patchouli:guide_book", Count: 1, tag: {"patchouli:book": "pneumaticcraft:book"}}
 }, "akashictome:is_morphing": 1, display: {Name: "{\"text\":\"Book of Holding\"}"}});
+
+craftingTable.addShapeless("create_inspiration_book", <item:auram:create_inspiration_book>, [
+    <item:minecraft:book>,
+    <item:create:cogwheel>
+]);
 
 craftingTable.remove(<item:akashictome:tome>);
 craftingTable.addShapeless("tome_of_holding", tome, [
