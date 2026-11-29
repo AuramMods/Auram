@@ -12,6 +12,7 @@ June 23 build commit. The installed manifest carries the 4.12.7 version.
 
 The installed Worn Notebook is the actual item `ars_nouveau:worn_notebook`.
 The Book of Holding script selects this item with Akashic Tome metadata.
+Auram sets native `general.spawnBook = false`.
 The jar carries 262 English Patchouli entries including illustrations and
 recipe pages, 641 recipes and 36 non-recipe native advancements. It carries
 no native Tips resources. The pack's staged Ars Nouveau line is commented
@@ -46,7 +47,7 @@ Nouveoua uses the Novice Spell Book icon and bright Source teal
 `#68DBDC`. The 47-quest Journal uses teal exercises and lavender margin
 notes. Its clusters cover casting and automation on the left, Source and
 the Apparatus around the center, and rituals, Wilden, and workers on the
-right. Each exercise reveals the next eligible choices. The Mod's Worn
+right. Each exercise reveals the next eligible choices. The Worn
 Notebook remains the recipe and mechanics reference.
 
 Hold the Worn Notebook in either hand, directly or selected in the Book
@@ -95,7 +96,10 @@ NBT so a normal chunk unload and reload preserves attribution.
 Anonymous automation and rejected operations do not earn the player's
 crafting or casting XP. Players must be online in survival to receive
 live work credit. Adapt's normal permission, active-rank and skill
-assignment checks apply to the benefits.
+assignment checks apply to the benefits. Ars block mining supplies Forge's claim hooks
+with a temporary player carrying the caster's UUID. AuramCore keeps the
+real player bound to Adapt so eligible casts still award XP and the
+personal proof can unlock adaptation ranks.
 
 | Adaptation | Personal unlock | Rank I / II / III |
 | --- | --- | --- |
@@ -174,5 +178,22 @@ loading-screen notes live under
 | Set the Garden’s Hours (`7AAE000000002E00`) | Turn the Sky to Dawn | `ars_nouveau:ritual_harvest`, `ars_nouveau:ritual_overgrowth` | 18 / 2 / 0 | — | `rituals/ritual_harvest` |
 | Keep an Orchard Ledger (`7AAE000000002F00`) | An Open Notebook | `ars_nouveau:red_archwood_sapling`, `ars_nouveau:blue_archwood_sapling` | 14 / 1 / 0 | — | `resources/archwood` |
 
-- Seal and standard exercises awards 562 Nouveoua XP, 52 Knowledge and 1 permanent Power.
-- Electives awards 295 Nouveoua XP, 28 Knowledge and 0 permanent Power.
+- Seal and standard exercises award 562 Nouveoua XP, 52 Knowledge and 1 permanent Power.
+- Electives award 295 Nouveoua XP, 28 Knowledge and 0 permanent Power.
+
+## Rendered Journal
+
+The muted background client used Forge 47.4.10 with the shipped Ars Nouveau
+and Adapt versions. A fresh Journal hid the chapter until the selected Book
+of Holding opened the Worn Notebook. The welcome then showed the available
+exercises while the seal stayed hidden. For the layout captures alone, the
+fixture staged completed exercises to expose the entire tree with editing
+off. It verified the Nouveoua reward name and spellbook item icon, the
+“below” task tooltip, and the teal and lavender styles. Tips registered
+16 Notebook notes and 81 existing entries. The integrated fixture reported
+a Forge configuration exception during shutdown, after the capture and save.
+
+- [Fresh welcome](arsnouveau/welcome.jpg)
+- [Chapter fit to view](arsnouveau/overview.jpg)
+- [Apparatus branch at playing zoom](arsnouveau/apparatus.jpg)
+- [Magebloom task, notes, and rewards](arsnouveau/detail.jpg)
