@@ -154,6 +154,26 @@ Conduit items share `enderio:conduit` and store their actual tier and type
 in `enderio:data` under `enderio:conduit`. The Journal uses matching tags
 for the icons and inventory checks.
 
+## Rendered Journal
+
+The background client ran the installed Ender IO JAR with Forge 47.4.10,
+muted audio, and the narrator prompt disabled. A fresh character used the
+actual Ender IO Guide in a transformed Akashic Tome. The Journal showed
+its welcome and left the late commissioning quest hidden. The renderer
+loaded all 42 built-in Ender IO tips, all 12 new field notes, and 81 tips
+from other sources. Forge logged a config exception during the isolated
+integrated-server shutdown after saving.
+
+The first full-map review found the solar node close to the slicing branch.
+Solar was moved, and the commissioning links were exposed so the capstone
+stands out. AuramCore retains the authored layout for this chapter so its
+workshop regions fit together in the full overview.
+
+- [Welcome and first work order](enderio/welcome.jpg)
+- [Full workshop and commissioning overview](enderio/overview.jpg)
+- [Starter workbench at playing zoom](enderio/workbench.jpg)
+- [Wiring checklist, machine task, and Enderneering rewards](enderio/detail.jpg)
+
 ## Quest and reward ledger
 
 | Quest | Journal prerequisites | Evidence | XP / Knowledge / Power | Other rewards | Ender IO Guide entry |
