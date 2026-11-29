@@ -178,3 +178,5 @@ AuramCore 1.0.153 passed 134 unit tests. The Forge dedicated fixture used the pr
 - Exercise the two greater relics with a supplied Scepter and paid magic. The native transformation component separately recorded the acquired Vampire and Werewolf conditions and the later Bat and Wolf forms. The optional Mortal Coil and multi-cauldron routes were source- and recipe-checked. Their Journal completion path is tested with saved elective progress.
 
 The dedicated fixture exercised all 71 Journal nodes with measured receipts and supplied elective save progress. Both capstones and all four rolls from the three tables paid their configured rewards. A teammate could claim shared Power once but needed personal discovery to claim Wicked XP. The shipped material and gear checks use the same non-consuming possession task and display the actual item name and icon.
+
+A separate native server restart confirmed the saved skill and rank III, early work receipts, both capstone Power claims, and a worker’s explicit unassignment. The published JAR matched the production JAR loaded by the client and the dedicated server.
