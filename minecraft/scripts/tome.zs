@@ -45,6 +45,7 @@ val tome = <item:akashictome:tome>.withTag({RepairCost: 0, "akashictome:data":
     psychedelicraft: {id: "patchouli:guide_book", Count: 1, tag: {"patchouli:book": "psychedelicraft:psychedelicraft"}},
     biginventory: {id: "patchouli:guide_book", Count: 1, tag: {"patchouli:book": "biginventory:big_inventory"}},
     bewitchment: {id: "bewitchment:book_of_shadows", Count: 1, tag: {"akashictome:is_morphing": 1, display: {Name: "{\"translate\":\"akashictome.sudo_name\",\"with\":[{\"color\":\"green\",\"translate\":\"item.bewitchment.book_of_shadows\"}]}"}, "akashictome:displayName": {text: "{\"translate\":\"item.bewitchment.book_of_shadows\"}"}}}, 
+    witchery: {id: "witchery:book_herbology", Count: 1},
     pneumaticcraft: {id: "patchouli:guide_book", Count: 1, tag: {"patchouli:book": "pneumaticcraft:book"}}
 }, "akashictome:is_morphing": 1, display: {Name: "{\"text\":\"Book of Holding\"}"}});
 
