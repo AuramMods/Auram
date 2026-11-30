@@ -255,34 +255,6 @@
       ]
     }
     {
-      id: "7B08000000000A00"
-      title: "Take Supplies Off the Grid"
-      icon: "thermal:florb"
-      x: -41.499d
-      y: -1.557d
-      description: [
-        "{\"text\":\"Foundation and Materials\",\"color\":\"#F3C592\",\"bold\":true}"
-        "{\"text\":\"• Craft a Florb and a Satchel.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use them for a source fluid and a distinct supply of items.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Check the stored type before refilling or dispensing. Keep valuable fluid away from a test drain.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B08000000000900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B08000000000A01", type: "auram:thermodynamics_milestone", milestone: "gear/thermal:florb", icon: "thermal:florb"}
-        {id: "7B08000000000A02", type: "auram:thermodynamics_milestone", milestone: "gear/thermal:satchel", icon: "thermal:satchel"}
-      ]
-      rewards: [
-        {id: "7B08000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:thermodynamics", amount: 66}
-        {id: "7B08000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:thermodynamics", amount: 4}
-        {id: "7B08000000000A12", auto: "disabled", type: "random", table_id: 8865335866478882818L}
-      ]
-    }
-    {
       id: "7B08000000000B00"
       title: "Refine the Advanced Alloys"
       icon: "thermal:signalum_ingot"

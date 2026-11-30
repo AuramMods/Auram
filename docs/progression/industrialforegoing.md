@@ -195,8 +195,7 @@ integer limit. The selected tier can be set lower. The stock Drill and
 Saw pay per successful block. Biofuel takes precedence over FE and
 Unbreaking affects native consumption. The Hammer and Trident have
 different area attacks. The Launcher can use hand-capture equipment at
-a distance through its mode. The Backpack stores and optionally routes
-items, plus Biofuel, Essence and Liquid Meat. The Meat Feeder serves
+a distance through its mode. The Meat Feeder serves
 stored meat to its bearer. The Infinity Nuke is an optional in-game
 world interaction with a distinct arming sequence and native claim checks.
 
@@ -423,7 +422,7 @@ and Infinity controls.
 | Clear a Tree with the Infinity Saw (`7AB3000000004A00`) | Pay for an Infinity Mining Job | `tools/saw` | 17 / 2 / 0 | — | Infinity Saw and TreeCache |
 | Tune the Infinity Combat Tools (`7AB3000000004B00`) | Pay for an Infinity Mining Job | `industrialforegoing:infinity_hammer`, `industrialforegoing:infinity_trident` | 19 / 2 / 0 | — | Infinity Hammer and Infinity Trident manual |
 | Operate the Infinity Launcher (`7AB3000000004C00`) | Move a Creature in a Tool | `industrialforegoing:infinity_launcher` | 17 / 2 / 0 | — | Infinity Launcher manual |
-| Make the Factory Portable (`7AB3000000004D00`) | Build an Infinity Charger | `industrialforegoing:infinity_backpack`, `industrialforegoing:meat_feeder` | 18 / 2 / 0 | — | Infinity Backpack and Meat Feeder manual |
+| Make the Factory Portable (`7AB3000000004D00`) | Build an Infinity Charger | `industrialforegoing:meat_feeder` | 18 / 2 / 0 | — | Infinity Backpack and Meat Feeder manual |
 | Study the High-End Infinity Catalog (`7AB3000000004E00`) | Tune the Infinity Combat Tools | `frame/supreme`, `industrialforegoing:infinity_nuke` | 19 / 2 / 0 | — | Infinity Nuke guide and Dissolution recipe |
 
 The Journal awards 1346 Industrialist XP, 180 Knowledge, and 2 Power across the chapter.
