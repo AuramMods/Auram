@@ -398,7 +398,7 @@
       title: "Salt from Stone"
       icon: "theurgy:alchemical_salt_strata"
       x: -8d
-      y: 6d
+      y: 5d
       description: [
         "{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
         "{\"text\":\"• Put Cobblestone in a heated Calcination Oven and collect Strata Salt from its output.\",\"color\":\"#F9F3E6\"}"
@@ -563,7 +563,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"One of each principle yields one ingot. Compare the total work and material cost with regular smelting.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000001400", "7B09000000001500", "7B09000000001300"]
+      dependencies: ["7B09000000001400", "7B09000000001500"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -589,9 +589,8 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"The sample's source tag becomes the target. Check that the target describes a block that generates in the world.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000000400", "7B09000000001400"]
+      dependencies: ["7B09000000000400"]
       optional: 1b
-      hide_dependency_lines: 1b
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -722,8 +721,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"The Result receives one Quartz Sulfur for every 100 flux spent. The Target sample remains in place.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000001A00", "7B09000000001B00"]
-      hide_dependency_lines: 1b
+      dependencies: ["7B09000000001A00"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -749,8 +747,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"The output is Nether Quartz. Leave your original Sulfur sample on the Target pedestal for later runs.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000001C00", "7B09000000001600"]
-      hide_dependency_lines: 1b
+      dependencies: ["7B09000000001C00"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -825,7 +822,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"The label should show Common Gems. The recipe spends 250 mB water.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000001E00", "7B09000000001B00"]
+      dependencies: ["7B09000000001E00"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -850,8 +847,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"This native route costs 100 flux and delivers two Common Metals Niter.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000001C00", "7B09000000001F00", "7B09000000002000"]
-      hide_dependency_lines: 1b
+      dependencies: ["7B09000000001F00", "7B09000000002000"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -877,8 +873,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"This route separates the identity sample from the material supplying the bulk of your output.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000002100", "7B09000000001600"]
-      hide_dependency_lines: 1b
+      dependencies: ["7B09000000002100"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -947,7 +942,7 @@
       title: "Recover the Bone Sample"
       icon: "theurgy:alchemical_sulfur_bone"
       x: 12d
-      y: 17d
+      y: 16d
       description: [
         "{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
         "{\"text\":\"• Feed Abundant Mobs Niter to the Array and use Bone Sulfur for the retained target.\",\"color\":\"#F9F3E6\"}"
@@ -955,9 +950,8 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"The Result receives Bone Sulfur for 50 flux. Try a valid alternative item from the same family later.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000002400", "7B09000000001C00"]
+      dependencies: ["7B09000000002400"]
       optional: 1b
-      hide_dependency_lines: 1b
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -1007,8 +1001,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"A batch takes 1,000 ticks and yields twenty pieces of Purified Gold for later tier changes.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000002600", "7B09000000001600"]
-      hide_dependency_lines: 1b
+      dependencies: ["7B09000000002600"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -1033,7 +1026,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"The native batch uses 15 mB in 1,000 ticks and yields one Rare Metals Niter. Preserve a sample for later branches.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000002700", "7B09000000001F00"]
+      dependencies: ["7B09000000002700"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -1085,8 +1078,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"Put the Niter on Source and keep the Gold Sulfur on Target. The conversion costs 150 flux.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000002800", "7B09000000001C00"]
-      hide_dependency_lines: 1b
+      dependencies: ["7B09000000002800"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -1111,8 +1103,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"Use the resulting ingot for another Purified Gold batch to keep feeding the digestion route.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000002A00", "7B09000000001600"]
-      hide_dependency_lines: 1b
+      dependencies: ["7B09000000002A00"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -1164,7 +1155,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"Produce four Abundant Other Minerals Niter before filling the Digestion Vat.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000002C00", "7B09000000001E00"]
+      dependencies: ["7B09000000002C00"]
       optional: 1b
       shape: "circle"
       size: 1.35d
@@ -1190,9 +1181,8 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"Bind two Source pedestals. Put one Common Other Minerals Niter on each and a Common Metals Niter on Target. Read the Result after it receives 100 flux.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000002D00", "7B09000000002700", "7B09000000002100"]
+      dependencies: ["7B09000000002D00", "7B09000000002700"]
       optional: 1b
-      hide_dependency_lines: 1b
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -1244,8 +1234,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"It costs 200 flux per Sulfur. Keep your original template for future batches.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000002F00", "7B09000000001C00"]
-      hide_dependency_lines: 1b
+      dependencies: ["7B09000000002F00"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -1270,8 +1259,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"A paid Netherite Ingot marks a working end-to-end metal route. Save some Mercury Flux for your next target.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000003000", "7B09000000001600"]
-      hide_dependency_lines: 1b
+      dependencies: ["7B09000000003000"]
       shape: "diamond"
       size: 2.0d
       tasks: [
@@ -1298,8 +1286,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"Bind two Source pedestals with Rare Metals Niter on both. The type conversion yields one Rare Gems Niter for 150 flux.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000002800", "7B09000000002100"]
-      hide_dependency_lines: 1b
+      dependencies: ["7B09000000002800"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -1349,8 +1336,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"The array spends 200 flux and produces another Diamond Sulfur for the Incubator.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000003300", "7B09000000001C00"]
-      hide_dependency_lines: 1b
+      dependencies: ["7B09000000003300"]
       shape: "circle"
       size: 1.35d
       tasks: [
@@ -1375,8 +1361,7 @@
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
         "{\"text\":\"A finished Diamond confirms the whole route. One initial Diamond sample can now help make later batches.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B09000000003400", "7B09000000001600"]
-      hide_dependency_lines: 1b
+      dependencies: ["7B09000000003400"]
       shape: "diamond"
       size: 2.0d
       tasks: [
