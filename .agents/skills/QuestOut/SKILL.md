@@ -50,8 +50,25 @@ shows how to turn a guide and source discrepancy into a concrete instruction.
 - Use the line reserved in the pack guide when one exists. Choose a durable `auram:<path>`, display name, description, recognizable registered item icon and 24-bit RGB color. Declare it once through `AuramSkills.register` at common setup before the first world starts.
 - Read AuramCore's `docs/SKILL_API.md` and its implementation. If the active checkout predates it, locate the implementation with `git log --all -- docs/SKILL_API.md` in AuramCore. The assignment API and FTB bridge originated in commits `3a7268b` and `67e7b2d`. Integrate the existing code into the current release line when needed. Validate against the jars that will actually run together.
 - Reveal the welcome on the mod's first meaningful discovery by default. Keep flexible task progress for early play and use the chapter's `hide_quest_until_deps_complete: 1b` so players see their next options. Assign the line to each eligible player via `AuramSkills.assign` on discovery so Knowledge can pay. Eligible XP can also assign the line when Adapt credits the award. Reconcile on login from durable evidence and document which progress is personal or shared by FTB teams.
-- Build the chapter under `minecraft/config/ftbquests/quests/chapters/`. Give each cluster a distinct part of the map. Use readable forks, side paths and convergence where the mod earns them. Preserve published object IDs as you iterate. Use short, colored section headings, bullets for the player’s steps, and a distinct note or success cue below. Use the [Journal formatting example](../../../docs/QUEST_AUTHORING.md#journal-copy-and-icons). When a task tooltip directs the reader to the description, say “below”. Write in the mod's own vocabulary. Give one concrete action, an observable sign of success and its significance. For example, an infusion quest can teach the player what an instability symptom looks like and how to counter it. For a machine chapter, name the input, the instrument to watch and the output that proves the rig is working. Use the in-game guide for deeper reading.
+- Build the chapter under `minecraft/config/ftbquests/quests/chapters/`. Use the chapter layout guidance below. Preserve published object IDs as you iterate. Use short, colored section headings, bullets for the player’s steps, and a distinct note or success cue below. Use the [Journal formatting example](../../../docs/QUEST_AUTHORING.md#journal-copy-and-icons). When a task tooltip directs the reader to the description, say “below”. Write in the mod's own vocabulary. Give one concrete action, an observable sign of success and its significance. For example, an infusion quest can teach the player what an instability symptom looks like and how to counter it. For a machine chapter, name the input, the instrument to watch and the output that proves the rig is working. Use the in-game guide for deeper reading.
 - Detect natural play with the Journal closed. Prefer a persisted advancement criterion, research flag, statistic, or mod-owned milestone. Use a non-consuming inventory task when possession is the achievement. A consumed ingredient, traded item or teammate's machine can be poor evidence of who did the work. Where needed, add a small server-side signal for the successful action, reconcile existing saves from evidence the mod already keeps, and explain any historical actions that cannot be recovered. A later milestone can establish an earlier one when every valid route required that earlier action. Put native events in a maintained mod when that gives other consumers a clean hook. Use AuramCore for pack policy and integration. Preserve optional dependencies.
+
+## Lay out compact progression trees
+
+Sketch the main progression in one reading direction with a visible welcome,
+clear junctions and distinct capstones. Set related machines, spells or
+milestones in short branches beside their system. Put a genuine convergence
+near the branches that feed it so cross-links stay short.
+
+At fit-to-view, players should be able to trace the main route in one glance.
+At playing zoom, they should be able to follow a branch and see its next fork
+with little panning. Leave enough room for icons, dependency arrows and
+tooltips. A few clear crossings are fine. Move local clusters when links
+pass through unrelated icons, form dense intersections, or stack over
+each other. Avoid spreading out the whole map to remove
+every crossing. Retain the progression graph and stable IDs for a layout-only
+revision. Compare the before and after at the same zoom and use the rendered
+Journal to judge the balance between clarity and spacing.
 
 ## Design alternative discovery routes
 
