@@ -1,12 +1,19 @@
 #if defined AURAM_LOCAL_WEATHER && defined VOLUMETRIC_CLOUDS && defined CloudLayer0
 
 const float auramFlashCellSize = 208.0;
-const float auramFlashRadius = 111.0;
+#ifdef TWILIGHT_SHADER
+    const float auramFlashFrequency = 2.0;
+    const float auramFlashSize = 0.70;
+#else
+    const float auramFlashFrequency = 1.0;
+    const float auramFlashSize = 1.0;
+#endif
+const float auramFlashRadius = 111.0 * auramFlashSize;
 const float auramFlashMinChance = 0.5;
 
 vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness, float chance) {
     float seed = auramRainHash(cell + vec2(29.0, 71.0));
-    float period = mix(20.0, 34.0, seed) / 2.10;
+    float period = mix(20.0, 34.0, seed) / (2.10 * auramFlashFrequency);
     float clock = auramWeatherTime / period + seed;
     float age = fract(clock) * period;
     if (age >= 0.49) return vec3(0.0);
@@ -23,7 +30,7 @@ vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness, floa
     center = (cell + mix(vec2(0.36), vec2(0.64), center)) * auramFlashCellSize;
     float coreY = base + thickness * mix(0.54, 0.71, seed);
     vec3 offset = vec3(position.xz - center, (position.y - coreY) * 1.32);
-    float reach = 1.0 - smoothstep(10.5, auramFlashRadius, length(offset));
+    float reach = 1.0 - smoothstep(10.5 * auramFlashSize, auramFlashRadius, length(offset));
 
     float first = smoothstep(0.0, 0.024, age) * (1.0 - smoothstep(0.055, 0.21, age));
     float second = smoothstep(0.15, 0.18, age) * (1.0 - smoothstep(0.22, 0.49, age));

@@ -386,8 +386,8 @@ uniform int moonPhase;
 
 #define VOLUMETRIC_CLOUDS
 #define CLOUDS_INTERSECT_TERRAIN
-#if defined TWILIGHT_SHADER || defined MIDNIGHT_SHADER
-    // These dimensions render their own smoke in the fog pass.
+#if defined MIDNIGHT_SHADER
+    // Midnight renders its own smoke in the fog pass.
     #undef VOLUMETRIC_CLOUDS
     #undef CLOUDS_INTERSECT_TERRAIN
 #endif
