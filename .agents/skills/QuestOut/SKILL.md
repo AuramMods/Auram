@@ -80,7 +80,9 @@ matcher and the existing discovery callback with AuramCore’s
 and keep ordinary book use and any established Tome-selection route working.
 Match the actual item and book ID on shared items such as Patchouli and
 Modonomicon. Add unusually named guide items to AuramCore’s `auram:guide_books`
-tag so a standalone copy appears in Books.
+tag so a standalone copy appears in Books. For a guide that normally opens only
+on a block, check whether Books can display its native pages in a portable
+reader. Keep the actual block interaction for quests that teach the workstation.
 
 Give players who skip the book an independent route, such as a successful starter
 recipe, an accepted workstation input, a first research completion, or carrying

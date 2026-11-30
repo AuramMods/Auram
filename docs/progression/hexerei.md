@@ -27,7 +27,7 @@ The broad progression fans out from the book or a working station. Drying can st
 
 ## Wicken design
 
-Register Wicken as `auram:wicken` with the Hexerei Book of Shadows icon and color `0xB894E1`. Reveal the Journal while holding the exact native guide, when a native altar opens the guide, or on successful Hexerei work. Exact crafted starter stats and a native owned familiar interaction can reconcile older players. Keep unrelated books, inventory-only guide storage, and roadside herbs out of the welcome trigger. Assign the line personally before XP. FTB team progress can expose completion and reward cards, while reward eligibility and adaptation purchases still require individual discovery and fieldwork.
+Register Wicken as `auram:wicken` with the Hexerei Book of Shadows icon and color `0xB894E1`. Reveal the Journal when the player opens the exact native guide from Auram Books, holds the guide, opens it on an altar, or completes Hexerei work. Books displays the native pages in a portable reader. The altar quest still requires the native altar interaction. Exact crafted starter stats and a native owned familiar interaction can reconcile older players. Keep unrelated books, inventory-only guide storage, and roadside herbs out of the welcome trigger. Assign the line personally before XP. FTB team progress can expose completion and reward cards, while reward eligibility and adaptation purchases still require individual discovery and fieldwork.
 
 | Map region | Sequence and endpoint |
 | --- | --- |
