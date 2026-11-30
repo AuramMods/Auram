@@ -29,10 +29,14 @@ and list all quests that award it. Fill in one row per possible item.
 | Tier | Item ID and count | Relative weight | Earliest awarding quest on each route | Why this is safe at that point |
 | --- | --- | --- | --- | --- |
 
-Give chapter totals for skill XP, knowledge and permanent Power. Call out each
-capstone's guaranteed reward and any additional roll.
+Give chapter totals for skill XP at the current threefold Journal scale,
+knowledge and permanent Power. Write the awarded XP in both the ledger and
+the SNBT. Call out each capstone's guaranteed reward and any additional roll.
 
 ## Implemented adaptations
+
+Record final percentage effects at the current Auram strength. Use the same
+value for runtime calculations, each rank’s tooltip, and this table.
 
 | Name and ID | Icon | Rank effects and costs | Unlock evidence | Limits and existing saves |
 | --- | --- | --- | --- | --- |
