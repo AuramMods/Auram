@@ -199,12 +199,6 @@ screen.Fog = Fog Settings
         option.CaveFogColor_B = Fog B
 
     screen.ATUM_ATMOSPHERE = Atum Atmosphere
-        option.ATUM_SMOKE = Smoke Columns
-        option.ATUM_SMOKE_HEIGHT = Maximum Smoke Height
-        option.ATUM_SMOKE_DENSITY = Smoke Density
-        option.ATUM_SMOKE_COVERAGE = Smoke Coverage
-        option.ATUM_SMOKE_SCALE = Column Scale
-        option.ATUM_SMOKE_WIND = Smoke Motion
         option.ATUM_ATMOSPHERE_STRENGTH = Atmosphere Tint Strength
         option.ATUM_ATMOSPHERE_R = Atmosphere Red
         option.ATUM_ATMOSPHERE_R.comment = Sets the red channel of the desert tint. Default is 1.0.
@@ -788,12 +782,6 @@ option.MIDNIGHT_SMOKE_SCALE.comment = Sets the width and spacing of the smoke co
 option.MIDNIGHT_SMOKE_SPEED.comment = Controls how quickly the smoke moves. Zero freezes the motion. Default is 1.0.
 
 screen.ATUM_ATMOSPHERE.comment = Smoke and sky color for the Atum dimension.
-option.ATUM_SMOKE.comment = Draws smoke columns in Atum. Default is On.
-option.ATUM_SMOKE_HEIGHT.comment = Sets the height where the tallest columns fade out. Default is Y 128.
-option.ATUM_SMOKE_DENSITY.comment = Controls how opaque the smoke becomes. Default is 0.065. Auram preset is 0.20.
-option.ATUM_SMOKE_COVERAGE.comment = Controls how much of the landscape has smoke columns. Default is 0.45. Auram preset is 0.20.
-option.ATUM_SMOKE_SCALE.comment = Higher values make the columns wider. Default is 144.0. Auram preset is 384.0.
-option.ATUM_SMOKE_WIND.comment = Sets how quickly turbulence moves through the columns. Default is 1.0. Auram preset is 0.25.
 option.ATUM_ATMOSPHERE_STRENGTH.comment = Blends Atum's sky, clouds, and fog toward the configured RGB tint. Default is 1.0.
 
 screen.AURAMCORE_FIELDS = AuramCore Fields
@@ -851,9 +839,7 @@ option.MIDNIGHT_SKY_B.comment = Sets the blue channel of the Midnight sky, ambie
 option.MIDNIGHT_EXPOSURE_LIMIT = Auto Exposure Limit
 option.MIDNIGHT_EXPOSURE_LIMIT.comment = Limits how far auto exposure can brighten a dark view in The Midnight. Default is 0.68.
 option.ATUM_FOG_DENSITY = Fog Density Multiplier
-option.ATUM_FOG_DENSITY.comment = Scales Atum fog and distance haze. The smoke columns have their own density control. Default is 1.0.
-option.ATUM_SMOKE_FLOOR = Smoke Floor
-option.ATUM_SMOKE_FLOOR.comment = Sets the world Y at which the smoke columns begin. Default is 64.
+option.ATUM_FOG_DENSITY.comment = Scales Atum fog and distance haze. Default is 1.0.
 option.LPV_BLOCK_BRIGHTNESS = Block Light Brightness
 option.LPV_BLOCK_BRIGHTNESS.comment = Scales the colored block light sampled by surfaces, fog, and Vapor. Default is 1.0.
 option.LPV_BLOCK_FALLOFF = Block Light Retention

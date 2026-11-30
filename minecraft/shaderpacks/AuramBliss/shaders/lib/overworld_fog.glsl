@@ -3,23 +3,12 @@ uniform float noPuddleAreas;
 #include "/lib/auram_tent.glsl"
 #include "/lib/fog_noise.glsl"
 #include "/lib/vapor.glsl"
-#ifdef ATUM_SHADER
-    #include "/lib/auram_haboob_lighting.glsl"
-#endif
 #ifdef AURAM_ATUM_WEATHER
     #include "/lib/auram_haboob_fog.glsl"
 #endif
 
-#ifdef TWILIGHT_SHADER
-    #ifdef TWILIGHT_SMOKE
-        #define DIMENSION_SMOKE
-    #endif
-#elif defined ATUM_SHADER
-    #ifdef ATUM_SMOKE
-        #define DIMENSION_SMOKE
-    #endif
-#endif
-#ifdef DIMENSION_SMOKE
+#if defined TWILIGHT_SHADER && defined TWILIGHT_SMOKE
+    #define DIMENSION_SMOKE
     #include "/lib/volumetric_smoke.glsl"
 #endif
 
@@ -138,10 +127,8 @@ vec4 GetVolumetricFog(
 	vec3 worldDirection = mat3(gbufferModelViewInverse) * viewDirection;
 	vec3 vaporOrigin = gbufferModelViewInverse[3].xyz;
 	vec3 worldOrigin = vaporOrigin + cameraPosition;
-    #ifdef ATUM_SHADER
-        float haboobDaylight = auramHaboobDaylight(worldTime);
-    #endif
     #ifdef AURAM_ATUM_WEATHER
+        float haboobDaylight = auramHaboobDaylight(worldTime);
         vec2 haboobInterval = auramHaboobInterval(worldOrigin, worldDirection, surfaceDistance);
         marchEnd = max(fogEnd, haboobInterval.y);
     #endif
@@ -383,13 +370,6 @@ vec4 GetVolumetricFog(
 			#endif
 
 			float scatteringWeight = ((1.0 - fogToCloud) + (fogToCloud - fogVolumeCoeff) * cloud.a) * fogAbsorbance;
-            float ordinaryFogShare = 1.0;
-            #if defined ATUM_SHADER && defined DIMENSION_SMOKE
-                // This procedural layer is airborne sand. Give its extinction a daylight source color.
-                float sunlitSmokeShare = haboobDaylight * smokeDepth / max(fogOpticalDepth, 1e-6);
-                localLight += (2.35 * auramHaboobSandColor) * (scatteringWeight * sunlitSmokeShare);
-                ordinaryFogShare -= sunlitSmokeShare;
-            #endif
             #ifdef AURAM_ATUM_WEATHER
                 if (haboobDepth > 0.0) {
                     float sandShare = haboobDepth / max(fogOpticalDepth, 1e-6);
@@ -399,11 +379,8 @@ vec4 GetVolumetricFog(
                         vec3 sandLight = auramHaboobLight(haboobDaylight, haboob.y, 0.0);
                     #endif
                     sandScattering += sandLight * (scatteringWeight * sandShare);
-                    ordinaryFogShare -= sandShare;
+                    lighting *= 1.0 - sandShare;
                 }
-            #endif
-            #ifdef ATUM_SHADER
-                lighting *= max(ordinaryFogShare, 0.0);
             #endif
             #ifdef AURAM_FLUX_BACKEND
                 float fluxTint = 0.74 * fluxFog;
@@ -419,17 +396,13 @@ vec4 GetVolumetricFog(
 			color += lighting * scatteringWeight;
 			fogAbsorbance *= fogVolumeCoeff;
 
-			// Physical dust and smoke still block the view when the ordinary haze fades in low skylight.
+			// Haboob dust still blocks the view when ordinary haze fades in low skylight.
 			float localTransmission = 1.0;
 			float localToCloud = 1.0;
 			#ifdef AURAM_ATUM_WEATHER
-				float localOpticalDepth = haboobDepth;
-				#ifdef DIMENSION_SMOKE
-					localOpticalDepth += smokeDepth;
-				#endif
-				if (localOpticalDepth > 0.0) {
-					localTransmission = exp(-localOpticalDepth);
-					localToCloud = beforeCloud == 1.0 ? localTransmission : exp(-localOpticalDepth * beforeCloud);
+				if (haboobDepth > 0.0) {
+					localTransmission = exp(-haboobDepth);
+					localToCloud = beforeCloud == 1.0 ? localTransmission : exp(-haboobDepth * beforeCloud);
 				}
 			#endif
 			float fogTransmittanceAtCloud = totalAbsorbance * mix(localToCloud, fogToCloud, lightLevelZero);
