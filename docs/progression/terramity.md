@@ -30,3 +30,38 @@ The pack config sets Gob to 450 health, Super Sniffer to 550, Ultra Sniffer to 9
 ## Evidence boundaries
 
 The default join tick and Patchouli possessions with the wrong book tag are weak discovery signals. The exact selected handbook and the first necklace advancement can be read for returning players. Gear inventories and actual crafting stats can prove named equipment. Encounter summons and drops have distinct meanings when shared between players. Music should use the finished cast and applied effect. Use the damaging player's attributable source for successful hits, and the entity's accepted death for boss credit. Dwarf and gnome barter, Fairy capture, staff conversion, and pipe travel have native success points with a player context. Exclude previews, failed input, creative fixture activity and progression inferred solely from a teammate's action.
+
+## Journal and skill design
+
+**Adventuring** registers as `auram:adventuring` with the Cardboard Necklace icon and a muted copper accent (`#D8A676`). Its first line reads “Explore Terramity, master its equipment, and bring down its great encounters.” Open the chapter by holding the exact guidebook, including the selected Akashic Tome form, or making the first necklace. Recognize the saved first-step advancement and prior necklace craft. A native Terramity accomplishment can also reveal the line. Preserve discovered state across death and reconnect and keep task gates tied to the player's own receipts. FTB team progress can share route completion and automatic rewards. Adaptation effects and prerequisites remain personal.
+
+The map starts with the handbook and an early expedition. Place a distinct cluster on each route and reveal only completed dependencies and their immediate next quests.
+
+| Region | Milestone sequence | Native signals and payoff |
+| --- | --- | --- |
+| Welcome and surface equipment | Handbook → Cardboard Necklace → practical gear, Dwarves, accessories and first dash | Match the guide tag, use durable crafts and `first_step_advancement`, and recognize a successful Curio dash. Show alternatives for accessory builds and field supplies. |
+| Prospecting | Gem belts and dimensions → Prismatic Jewel → advanced alloys and harvest tiers | A real survival mining action qualifies for the relevant ore task. Crafted upgrades, components, output and actual smithing equipment can use gear or crafting evidence. |
+| Court and Sniffers | Red Hat trade → Gob → first smithing → Lightning Staff and Sniffer egg → Super Sniffer | A successful Diamond barter and personal boss contribution prove encounters. Teach the native phase and threshold for Ultra as an optional continuation. |
+| Spire and Chthonic expedition | Trial Spire → Trial Guardian → Perish Staff and Black Matter → Iridium and advanced tier → Cathedral → Shadow Wizards | The Trial Guardian's accepted death, staff block conversion and earned materials are distinct checks. The Cathedral branch covers both opening wizards, then Gundalf. |
+| Ranged equipment | Flintlock → pistol/rifle → ammo supply → specialized weapons | Check representative weapon milestones and actual player-owned Terramity ammunition damage. The branches teach bomb flowers, native reload and ammo pairing. |
+| Ocarina, fairies and travel | Ocarina → ordinary sheets and accepted support cast → advanced arrangements, weather and curses. Parallel Fairy Fountain, rescue, Warp Whistle and connected pipes | Staged notes fit the five songs and the four-slot option. Catching and drinking a Fairy are separate. Confirm a pipe moved this player before proving transit. |
+| Endgame | Profanum and Antiprisms → independent Moondrill, Virtue and Microcosm branches → Nyxium, Reverium and Exodium → final expedition | Use actual named recovered materials and completed gear. Finish the exotic equipment paths separately before the combined capstone. Keep Ultra Sniffer and Excalibur as optional completed branches. |
+
+Reserve one Power for finishing the Shadow Wizard progression and one for the three completed end alloy routes. Award automatic Adapt XP and Knowledge for meaningful milestones and use manual draws and fixed thematic supplies. Common covers Cardboard, starter construction supplies and early ammunition ingredients. Rare supplies useful metal, advanced ammunition ingredients and travel components after players encounter the branches that use them. Epic draws use powerful final-tier supplies at the completed late branches and capstone. Exclude unique encounter keys, progression templates and branch-gating items from random rolls. List each final table's entry, weight, count and earliest awarding route at implementation.
+
+### Gameplay XP and adaptations
+
+Pay first-time XP when the actor's recorded milestone commits. Use first craft by item, first ore extraction by block, first attributable hit by ammunition and first qualifying personal participation in each named boss. Native dash, fairy capture and drinking, accepted Ocarina effects, gnome barter, Perish conversion and pipe travel earn XP independently of Journal progression. Use distinct activity keys and a shared five-minute repeat budget per activity family. Bulk outputs count per action. Exclude creative, spectator, fake players, previews, damage prevented by immunity, and item possession as a proxy for gameplay XP. Limit boss evidence to a player with recent direct damage to that boss or the credited native finishing hit.
+
+Implement six three-rank adaptations. Their effects require a loaded assigned skill, active rank, and the same personal evidence that qualifies the purchase. Each adaptation uses one slot of Adapt Power, with Knowledge costs from the chapter's standard three-rank configuration.
+
+| Adaptation | Personal prerequisite | Native effect at ranks I / II / III |
+| --- | --- | --- |
+| Prospector's Pace | Mine any eligible Terramity ore with a suitable tool | Increase break speed on eligible Terramity ores by 8 / 16 / 24 percent. Honor the installed tool requirements and keep all drops stock. |
+| Short Step | Complete a real Curio dash | Reduce its native cooldown by 5 / 10 / 15 percent after Terramity applies equipment adjustments. Ignore other sources of cooldown or movement. |
+| Steady Mark | Damage a hostile mob with player-owned native rounds | Boost eligible landed ammunition damage against hostile mobs by 4 / 8 / 12 percent. Keep PvP, vanilla arrows and the Trial Guardian's immunity out of scope. |
+| Lasting Encore | Complete an accepted Ocarina support buff | Extend selected personal timed support sheets by 10 / 20 / 30 percent after the chosen song and modifier math. Keep amplifiers, environmental effects and curses stock. |
+| Fairy Keeper | Consume a Pink Fairy while injured | Add 1 / 2 / 3 HP to the native six-heart heal, clamped to max health. The rescue-from-death effect follows Terramity's own rules. |
+| Patient Decay | Change eligible material with the Perish Staff | Save the single native durability charge on 10 / 20 / 30 percent of successful conversions. The native block change, loot and cooldown still apply. |
+
+Verify the exact installed jars using a small background Forge client and dedicated server. Run the named personal actions with active ranks I–III and with each adaptation disabled. Compare genuine successful and denied actions, prove fresh and existing discovery, and verify team member rewards, manual random rolls and restarts. Walk all quest routes and capture Journal overview, busy branch, and representative tooltip details with quest editing off.
