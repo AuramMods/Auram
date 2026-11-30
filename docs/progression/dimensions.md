@@ -4,11 +4,11 @@ The Journal’s Dimensions group follows eight exact world IDs. Each chapter sta
 
 Each minute of eligible survival play in a realm pays 5 silent Adapt XP. Twenty minutes at 20 TPS, or 24,000 player ticks, pays 100 base XP. Moving across dimensions, death or restart preserves the partial minute already spent in each realm. Sleep and clock commands cannot skip the residence timer.
 
-The Journal also credits 12 ordinary gameplay XP once for each personal fieldwork advancement. The proof records the exact realm and qualifying action before a player opens the Journal. Early work is held until its visible dependencies complete. A teammate can share FTB quest completion, but the personal arrival still gates the chapter and all its rewards. Adaptation purchases require the buyer’s own native proof. The fixed Adapt XP and Knowledge rewards are silent, and the player claims items and tier rolls separately.
+The Journal also credits 12 ordinary gameplay XP once for each personal fieldwork advancement. The proof records the exact realm and qualifying action before a player opens the Journal. Early work is held until its visible dependencies complete. A teammate can share FTB quest completion, but the personal arrival still gates the chapter and all its rewards. Adaptation purchases require the buyer’s own native proof. The fixed Adapt XP, Knowledge and Power rewards are silent, and the player claims items and tier rolls separately.
 
 All 24 adaptations use the standard Adapt rank curve with base Knowledge cost 2, initial Knowledge cost 1, three ranks and the normal Adapt power check. Every adaptation works in any dimension once learned and enabled. The original action listed below is the server-side eligibility proof for the first purchase. Dark conditions use combined local light level. Defensive percentage modifiers stack multiplicatively.
 
-The tables each roll one weighted entry. Fixed supplies and rolls are independent and use stable FTB object IDs. Earlier rolls avoid handing out a later quest’s target item. The ten new tips per chapter live under `minecraft/kubejs/assets/auram/tips/dimensions/<skill>/`. Five are available during general loading and five use the installed Tips dimension-type predicate.
+Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau via the forest boss route each pay 1 permanent Adapt Power. The tables each roll one weighted entry. Fixed supplies and rolls are independent and use stable FTB object IDs. Earlier rolls avoid handing out a later quest’s target item. The ten new tips per chapter live under `minecraft/kubejs/assets/auram/tips/dimensions/<skill>/`. Five are available during general loading and five use the installed Tips dimension-type predicate.
 
 ## The Overworld · Earthling
 
@@ -20,17 +20,17 @@ The tables each roll one weighted entry. Fixed supplies and rolls are independen
 | `auram:earthling/deep_delver` · Deep Delver | Recover a diamond in the Overworld. `diamonds` | Earn 30% more mining experience from Overworld ores | Earn 60% more mining experience from Overworld ores | Earn 100% more mining experience from Overworld ores |
 | `auram:earthling/blast_cover` · Blast Cover | Defeat a creeper in the Overworld. `creeper` | Take 20% less damage from creeper blasts | Take 35% less damage from creeper blasts | Take 50% less damage from creeper blasts |
 
-| Quest | Prerequisites | Adapt XP / Knowledge | Fixed items | Roll |
+| Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
-| Surface Country | Physical arrival | 35 / 0 | `minecraft:bread` ×6, `minecraft:torch` ×12 | — |
-| Roofs on the Horizon | arrival | 72 / 1 | `minecraft:bread` ×12 | — |
-| Trade in Town | village | 60 / 0 | `minecraft:emerald` ×3 | — |
-| Tools for the Descent | arrival | 60 / 0 | `minecraft:coal` ×8 | Common |
-| Below the Slate | iron | 100 / 1 | `minecraft:torch` ×24 | Rare |
-| A Quiet Visit | diamonds | 150 / 0 | `minecraft:white_wool` ×32 | — |
-| Green Fuse | arrival | 70 / 1 | `minecraft:arrow` ×12 | — |
-| Banner at the Gate | creeper | 110 / 0 | `minecraft:arrow` ×24, `minecraft:bread` ×8 | — |
-| A Storm Underground | raid | 210 / 0 | `minecraft:golden_apple` ×3, `minecraft:obsidian` ×8 | Epic |
+| Surface Country | Physical arrival | 35 / 0 / 0 | `minecraft:bread` ×6, `minecraft:torch` ×12 | — |
+| Roofs on the Horizon | arrival | 72 / 1 / 0 | `minecraft:bread` ×12 | — |
+| Trade in Town | village | 60 / 0 / 0 | `minecraft:emerald` ×3 | — |
+| Tools for the Descent | arrival | 60 / 0 / 0 | `minecraft:coal` ×8 | Common |
+| Below the Slate | iron | 100 / 1 / 0 | `minecraft:torch` ×24 | Rare |
+| A Quiet Visit | diamonds | 150 / 0 / 0 | `minecraft:white_wool` ×32 | — |
+| Green Fuse | arrival | 70 / 1 / 0 | `minecraft:arrow` ×12 | — |
+| Banner at the Gate | creeper | 110 / 0 / 0 | `minecraft:arrow` ×24, `minecraft:bread` ×8 | — |
+| A Storm Underground | raid | 210 / 0 / 0 | `minecraft:golden_apple` ×3, `minecraft:obsidian` ×8 | Epic |
 
 | Table | Earliest claim | Entries (count, relative weight) |
 | --- | --- | --- |
@@ -48,17 +48,17 @@ The tables each roll one weighted entry. Fixed supplies and rolls are independen
 | `auram:hellscape/ashen_edge` · Ashen Edge | Defeat a wither skeleton in the Nether. `wither_skeleton` | Deal 24% more direct melee damage to hostile undead | Deal 40% more direct melee damage to hostile undead | Deal 60% more direct melee damage to hostile undead |
 | `auram:hellscape/withering_resolve` · Withering Resolve | Recover ancient debris in the Nether. `ancient_debris` | Take 35% less damage from Wither and wither skulls | Take 60% less damage from Wither and wither skulls | Take 85% less damage from Wither and wither skulls |
 
-| Quest | Prerequisites | Adapt XP / Knowledge | Fixed items | Roll |
+| Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
-| Across the Flame | Physical arrival | 45 / 0 | `minecraft:cobblestone` ×24, `minecraft:flint_and_steel` ×1 | — |
-| Black Bridges | arrival | 90 / 0 | `minecraft:cobblestone` ×24, `minecraft:bread` ×8 | Common |
-| Bank the Flame | fortress | 115 / 1 | `minecraft:nether_wart` ×4, `minecraft:glass_bottle` ×6 | Rare |
-| Charcoal Guard | fortress | 110 / 1 | `minecraft:golden_carrot` ×6 | — |
-| Heat in a Bottle | blaze | 115 / 0 | `minecraft:magma_cream` ×3, `minecraft:redstone` ×3 | — |
-| Gilded Walls | arrival | 135 / 0 | `minecraft:gold_ingot` ×5, `minecraft:crying_obsidian` ×2 | — |
-| Gold on the Ground | bastion | 95 / 0 | `minecraft:gold_ingot` ×6 | — |
-| Under the Netherrack | arrival | 150 / 1 | `minecraft:gold_ingot` ×8, `minecraft:crying_obsidian` ×4 | Epic |
-| The Ball Comes Back | arrival | 115 / 0 | `minecraft:arrow` ×24, `minecraft:glass_bottle` ×4 | — |
+| Across the Flame | Physical arrival | 45 / 0 / 0 | `minecraft:cobblestone` ×24, `minecraft:flint_and_steel` ×1 | — |
+| Black Bridges | arrival | 90 / 0 / 0 | `minecraft:cobblestone` ×24, `minecraft:bread` ×8 | Common |
+| Bank the Flame | fortress | 115 / 1 / 0 | `minecraft:nether_wart` ×4, `minecraft:glass_bottle` ×6 | Rare |
+| Charcoal Guard | fortress | 110 / 1 / 0 | `minecraft:golden_carrot` ×6 | — |
+| Heat in a Bottle | blaze | 115 / 0 / 0 | `minecraft:magma_cream` ×3, `minecraft:redstone` ×3 | — |
+| Gilded Walls | arrival | 135 / 0 / 0 | `minecraft:gold_ingot` ×5, `minecraft:crying_obsidian` ×2 | — |
+| Gold on the Ground | bastion | 95 / 0 / 0 | `minecraft:gold_ingot` ×6 | — |
+| Under the Netherrack | arrival | 150 / 1 / 0 | `minecraft:gold_ingot` ×8, `minecraft:crying_obsidian` ×4 | Epic |
+| The Ball Comes Back | arrival | 115 / 0 / 0 | `minecraft:arrow` ×24, `minecraft:glass_bottle` ×4 | — |
 
 | Table | Earliest claim | Entries (count, relative weight) |
 | --- | --- | --- |
@@ -76,17 +76,17 @@ The tables each roll one weighted entry. Fixed supplies and rolls are independen
 | `auram:heavenly/crosswind` · Crosswind | Defeat a Slider in the Aether. `slider` | Take 30% less projectile damage while falling or using an elytra | Take 50% less projectile damage while falling or using an elytra | Take 70% less projectile damage while falling or using an elytra |
 | `auram:heavenly/sky_vanguard` · Sky Vanguard | Defeat a Valkyrie Queen in the Aether. `valkyrie_queen` | Deal 24% more direct melee damage to monsters while falling | Deal 40% more direct melee damage to monsters while falling | Deal 58% more direct melee damage to monsters while falling |
 
-| Quest | Prerequisites | Adapt XP / Knowledge | Fixed items | Roll |
+| Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
-| The Far Side of the Clouds | Physical arrival | 45 / 0 | `aether:skyroot_planks` ×24, `minecraft:bread` ×8 | — |
-| Skyroot at Hand | arrival | 64 / 1 | `aether:ambrosium_torch` ×12 | Common |
-| Purple Veins | skyroot | 90 / 0 | `aether:ambrosium_shard` ×8 | — |
-| An Altar for Ambrosium | zanite | 95 / 0 | `aether:ambrosium_shard` ×12 | Rare |
-| Gravity Goes Both Ways | altar | 166 / 0 | `aether:ambrosium_shard` ×20 | — |
-| A Mount of Your Own | skyroot | 110 / 0 | `aether:ambrosium_shard` ×12 | — |
-| The Bronze Trial | arrival | 168 / 1 | `minecraft:golden_apple` ×2 | — |
-| The Silver Trial | arrival | 210 / 1 | `minecraft:golden_apple` ×3, `aether:ambrosium_shard` ×16 | — |
-| The Gold Trial | arrival | 240 / 1 | `minecraft:golden_apple` ×4, `aether:ambrosium_shard` ×24 | Epic |
+| The Far Side of the Clouds | Physical arrival | 45 / 0 / 0 | `aether:skyroot_planks` ×24, `minecraft:bread` ×8 | — |
+| Skyroot at Hand | arrival | 64 / 1 / 0 | `aether:ambrosium_torch` ×12 | Common |
+| Purple Veins | skyroot | 90 / 0 / 0 | `aether:ambrosium_shard` ×8 | — |
+| An Altar for Ambrosium | zanite | 95 / 0 / 0 | `aether:ambrosium_shard` ×12 | Rare |
+| Gravity Goes Both Ways | altar | 166 / 0 / 0 | `aether:ambrosium_shard` ×20 | — |
+| A Mount of Your Own | skyroot | 110 / 0 / 0 | `aether:ambrosium_shard` ×12 | — |
+| The Bronze Trial | arrival | 168 / 1 / 0 | `minecraft:golden_apple` ×2 | — |
+| The Silver Trial | arrival | 210 / 1 / 0 | `minecraft:golden_apple` ×3, `aether:ambrosium_shard` ×16 | — |
+| The Gold Trial | arrival | 240 / 1 / 0 | `minecraft:golden_apple` ×4, `aether:ambrosium_shard` ×24 | Epic |
 
 | Table | Earliest claim | Entries (count, relative weight) |
 | --- | --- | --- |
@@ -104,17 +104,17 @@ The tables each roll one weighted entry. Fixed supplies and rolls are independen
 | `auram:umbral/night_skin` · Night Skin | Gather Rockshroom in the Midnight. `rockshroom` | Take 22% less monster damage at light level 5 or below | Take 37% less monster damage at light level 5 or below | Take 52% less monster damage at light level 5 or below |
 | `auram:umbral/shadow_feed` · Shadow Feed | Defeat a Hunter in the Midnight. `hunter` | Restore 2 health from a hostile kill at light level 5 or below, at most once every 3 seconds | Restore 3 health from a hostile kill at light level 5 or below, at most once every 3 seconds | Restore 4 health from a hostile kill at light level 5 or below, at most once every 3 seconds |
 
-| Quest | Prerequisites | Adapt XP / Knowledge | Fixed items | Roll |
+| Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
-| A World Without Dawn | Physical arrival | 50 / 0 | `minecraft:torch` ×16, `minecraft:cooked_beef` ×8 | — |
-| Beneath the Gloom | arrival | 95 / 1 | `minecraft:torch` ×24, `minecraft:bread` ×8 | — |
-| Ore Below the Dark | caverns | 120 / 0 | `minecraft:coal` ×10 | — |
-| A Deeper Alloy | nagrilite | 155 / 0 | `midnight:ebonite` ×10, `minecraft:golden_apple` ×3 | Epic |
-| A Shield from the Wild | arrival | 84 / 1 | `midnight:ebonite` ×5 | Common |
-| Rockshroom Buckler | rockshroom | 90 / 0 | `midnight:rockshroom` ×4, `minecraft:arrow` ×16 | Rare |
-| What Hunts Back | arrival | 115 / 1 | `minecraft:cooked_beef` ×8, `minecraft:arrow` ×16 | — |
-| Corrupted Country | hunter | 120 / 0 | `midnight:violeaf` ×3 | — |
-| The Forgotten Library | corruption | 165 / 0 | `minecraft:golden_apple` ×3, `minecraft:lantern` ×6 | — |
+| A World Without Dawn | Physical arrival | 50 / 0 / 0 | `minecraft:torch` ×16, `minecraft:cooked_beef` ×8 | — |
+| Beneath the Gloom | arrival | 95 / 1 / 0 | `minecraft:torch` ×24, `minecraft:bread` ×8 | — |
+| Ore Below the Dark | caverns | 120 / 0 / 0 | `minecraft:coal` ×10 | — |
+| A Deeper Alloy | nagrilite | 155 / 0 / 0 | `midnight:ebonite` ×10, `minecraft:golden_apple` ×3 | Epic |
+| A Shield from the Wild | arrival | 84 / 1 / 0 | `midnight:ebonite` ×5 | Common |
+| Rockshroom Buckler | rockshroom | 90 / 0 / 0 | `midnight:rockshroom` ×4, `minecraft:arrow` ×16 | Rare |
+| What Hunts Back | arrival | 115 / 1 / 0 | `minecraft:cooked_beef` ×8, `minecraft:arrow` ×16 | — |
+| Corrupted Country | hunter | 120 / 0 / 0 | `midnight:violeaf` ×3 | — |
+| The Forgotten Library | corruption | 165 / 0 / 0 | `minecraft:golden_apple` ×3, `minecraft:lantern` ×6 | — |
 
 | Table | Earliest claim | Entries (count, relative weight) |
 | --- | --- | --- |
@@ -132,16 +132,16 @@ The tables each roll one weighted entry. Fixed supplies and rolls are independen
 | `auram:alien/still_air` · Still Air | Defeat a Shulker in the End. `shulker` | 50% chance to resist a new Levitation effect | 75% chance to resist a new Levitation effect | 100% chance to resist a new Levitation effect |
 | `auram:alien/void_anchor` · Void Anchor | Defeat the Ender Dragon in the End. `dragon` | Escape the void to your last safe footing in this dimension once every 180 seconds | Escape the void to your last safe footing in this dimension once every 120 seconds | Escape the void to your last safe footing in this dimension once every 75 seconds |
 
-| Quest | Prerequisites | Adapt XP / Knowledge | Fixed items | Roll |
+| Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
-| Dry Land in the Void | Physical arrival | 48 / 0 | `minecraft:cobblestone` ×32, `minecraft:bread` ×8 | — |
-| Something Looks Back | arrival | 92 / 1 | `minecraft:ender_pearl` ×3, `minecraft:ladder` ×12 | Common |
-| Break the Healing Beams | arrival | 220 / 1 | `minecraft:golden_apple` ×3, `minecraft:ender_pearl` ×8 | — |
-| Through the Gateway | arrival | 105 / 0 | `minecraft:obsidian` ×8, `minecraft:cobblestone` ×32 | Rare |
-| Fruit That Moves You | gateway | 88 / 0 | `minecraft:end_stone` ×12 | — |
-| Towers Against the Black | gateway | 125 / 0 | `minecraft:arrow` ×24, `minecraft:water_bucket` ×1 | — |
-| Shells Under the Stairs | city | 145 / 1 | `minecraft:phantom_membrane` ×3 | — |
-| A Ship Without Water | shulker | 215 / 0 | `minecraft:firework_rocket` ×24, `minecraft:phantom_membrane` ×3 | Epic |
+| Dry Land in the Void | Physical arrival | 48 / 0 / 0 | `minecraft:cobblestone` ×32, `minecraft:bread` ×8 | — |
+| Something Looks Back | arrival | 92 / 1 / 0 | `minecraft:ender_pearl` ×3, `minecraft:ladder` ×12 | Common |
+| Break the Healing Beams | arrival | 220 / 1 / 1 | `minecraft:golden_apple` ×3, `minecraft:ender_pearl` ×8 | — |
+| Through the Gateway | arrival | 105 / 0 / 0 | `minecraft:obsidian` ×8, `minecraft:cobblestone` ×32 | Rare |
+| Fruit That Moves You | gateway | 88 / 0 / 0 | `minecraft:end_stone` ×12 | — |
+| Towers Against the Black | gateway | 125 / 0 / 0 | `minecraft:arrow` ×24, `minecraft:water_bucket` ×1 | — |
+| Shells Under the Stairs | city | 145 / 1 / 0 | `minecraft:phantom_membrane` ×3 | — |
+| A Ship Without Water | shulker | 215 / 0 / 0 | `minecraft:firework_rocket` ×24, `minecraft:phantom_membrane` ×3 | Epic |
 
 | Table | Earliest claim | Entries (count, relative weight) |
 | --- | --- | --- |
@@ -159,16 +159,16 @@ The tables each roll one weighted entry. Fixed supplies and rolls are independen
 | `auram:arid/sun_tempered` · Sun-Tempered | Defeat an Atum bandit in the sands. `bandits` | Take 18% less monster melee damage in hot biomes | Take 32% less monster melee damage in hot biomes | Take 46% less monster melee damage in hot biomes |
 | `auram:arid/pharaohs_guard` · Pharaoh's Guard | Defeat a Pharaoh in Atum. `pharaoh` | 40% chance to prevent shield wear when blocking a hit | 65% chance to prevent shield wear when blocking a hit | 90% chance to prevent shield wear when blocking a hit |
 
-| Quest | Prerequisites | Adapt XP / Knowledge | Fixed items | Roll |
+| Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
-| Into the Sands | Physical arrival | 50 / 0 | `atum:date` ×8, `atum:linen_bandage` ×3 | — |
-| Shade and Dates | arrival | 90 / 1 | `atum:date` ×12, `atum:linen_bandage` ×3 | Common |
-| The Limestone Village | oasis | 100 / 0 | `atum:linen_cloth` ×8, `atum:date` ×8 | — |
-| Eyes on the Dunes | arrival | 110 / 1 | `atum:linen_bandage` ×4, `minecraft:arrow` ×16 | — |
-| Beneath the Ruins | bandits | 120 / 0 | `atum:nebu_torch` ×12, `atum:linen_bandage` ×4 | Rare |
-| Wash Off the Sand | tomb | 135 / 0 | `atum:linen_cloth` ×8, `atum:date` ×12 | — |
-| Under the Pyramid | arrival | 120 / 0 | `atum:linen_bandage` ×6, `minecraft:golden_apple` ×1 | — |
-| The Pharaoh Stirs | pyramid | 230 / 1 | `atum:linen_bandage` ×8, `minecraft:golden_apple` ×3 | Epic |
+| Into the Sands | Physical arrival | 50 / 0 / 0 | `atum:date` ×8, `atum:linen_bandage` ×3 | — |
+| Shade and Dates | arrival | 90 / 1 / 0 | `atum:date` ×12, `atum:linen_bandage` ×3 | Common |
+| The Limestone Village | oasis | 100 / 0 / 0 | `atum:linen_cloth` ×8, `atum:date` ×8 | — |
+| Eyes on the Dunes | arrival | 110 / 1 / 0 | `atum:linen_bandage` ×4, `minecraft:arrow` ×16 | — |
+| Beneath the Ruins | bandits | 120 / 0 / 0 | `atum:nebu_torch` ×12, `atum:linen_bandage` ×4 | Rare |
+| Wash Off the Sand | tomb | 135 / 0 / 0 | `atum:linen_cloth` ×8, `atum:date` ×12 | — |
+| Under the Pyramid | arrival | 120 / 0 / 0 | `atum:linen_bandage` ×6, `minecraft:golden_apple` ×1 | — |
+| The Pharaoh Stirs | pyramid | 230 / 1 / 1 | `atum:linen_bandage` ×8, `minecraft:golden_apple` ×3 | Epic |
 
 | Table | Earliest claim | Entries (count, relative weight) |
 | --- | --- | --- |
@@ -186,16 +186,16 @@ The tables each roll one weighted entry. Fixed supplies and rolls are independen
 | `auram:soul/sonic_ward` · Sonic Ward | Reach an Ancient Temple in the Otherside. `temple` | Take 55% less damage from sonic booms | Take 75% less damage from sonic booms | Take 90% less damage from sonic booms |
 | `auram:soul/soul_insulation` · Soul Insulation | Recover a Reinforced Echo Shard in the Otherside. `reinforced_echo` | 45% chance to resist a new Darkness or Blindness effect | 70% chance to resist a new Darkness or Blindness effect | 95% chance to resist a new Darkness or Blindness effect |
 
-| Quest | Prerequisites | Adapt XP / Knowledge | Fixed items | Roll |
+| Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
-| More Than a Frame | Physical arrival | 55 / 0 | `minecraft:white_wool` ×20, `minecraft:bread` ×8 | — |
-| An Echo in the Trees | arrival | 95 / 1 | `minecraft:white_wool` ×20 | Common |
-| Where the Sculk Blooms | arrival | 120 / 0 | `minecraft:ladder` ×16, `minecraft:torch` ×20 | — |
-| Movement in the Dark | caverns | 125 / 0 | `minecraft:arrow` ×20, `minecraft:golden_carrot` ×8 | — |
-| An Ancient Temple | arrival | 165 / 1 | `minecraft:white_wool` ×24, `minecraft:golden_apple` ×2 | Rare |
-| Stronger Echoes | temple | 140 / 1 | `minecraft:echo_shard` ×3, `minecraft:golden_carrot` ×8 | — |
-| Find Your Way Back | reinforced_echo | 150 / 0 | `minecraft:obsidian` ×8, `minecraft:ender_pearl` ×4 | — |
-| A Voice Across the Dark | reinforced_echo | 200 / 0 | `minecraft:golden_apple` ×3, `minecraft:echo_shard` ×4 | Epic |
+| More Than a Frame | Physical arrival | 55 / 0 / 0 | `minecraft:white_wool` ×20, `minecraft:bread` ×8 | — |
+| An Echo in the Trees | arrival | 95 / 1 / 0 | `minecraft:white_wool` ×20 | Common |
+| Where the Sculk Blooms | arrival | 120 / 0 / 0 | `minecraft:ladder` ×16, `minecraft:torch` ×20 | — |
+| Movement in the Dark | caverns | 125 / 0 / 0 | `minecraft:arrow` ×20, `minecraft:golden_carrot` ×8 | — |
+| An Ancient Temple | arrival | 165 / 1 / 0 | `minecraft:white_wool` ×24, `minecraft:golden_apple` ×2 | Rare |
+| Stronger Echoes | temple | 140 / 1 / 0 | `minecraft:echo_shard` ×3, `minecraft:golden_carrot` ×8 | — |
+| Find Your Way Back | reinforced_echo | 150 / 0 / 0 | `minecraft:obsidian` ×8, `minecraft:ender_pearl` ×4 | — |
+| A Voice Across the Dark | reinforced_echo | 200 / 0 / 0 | `minecraft:golden_apple` ×3, `minecraft:echo_shard` ×4 | Epic |
 
 | Table | Earliest claim | Entries (count, relative weight) |
 | --- | --- | --- |
@@ -213,20 +213,20 @@ The tables each roll one weighted entry. Fixed supplies and rolls are independen
 | `auram:nightowl/winter_hide` · Winter Hide | Defeat an Alpha Yeti in the Twilight Forest. `alpha_yeti` | Take 45% less freezing damage | Take 75% less freezing damage | Take 100% less freezing damage |
 | `auram:nightowl/twilight_recovery` · Twilight Recovery | Defeat a Lich in the Twilight Forest. `lich` | Monster damage can restore 4 health when it leaves you below 40% health, once every 75 seconds | Monster damage can restore 4 health when it leaves you below 40% health, once every 55 seconds | Monster damage can restore 4 health when it leaves you below 40% health, once every 40 seconds |
 
-| Quest | Prerequisites | Adapt XP / Knowledge | Fixed items | Roll |
+| Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
-| Under Perpetual Dusk | Physical arrival | 45 / 0 | `minecraft:torch` ×16, `minecraft:bread` ×8 | — |
-| Cartography by Firefly | arrival | 85 / 0 | `minecraft:paper` ×12, `minecraft:torch` ×12 | Common |
-| Something Under the Hill | map | 110 / 0 | `minecraft:torch` ×16, `minecraft:arrow` ×16 | — |
-| The Courtyard Serpent | arrival | 130 / 1 | `minecraft:golden_carrot` ×6, `minecraft:arrow` ×16 | — |
-| The Shielded Tower | naga | 170 / 1 | `minecraft:golden_apple` ×2, `minecraft:arrow` ×24 | Rare |
-| Maze Beneath the Swamp | lich | 155 / 0 | `minecraft:torch` ×24, `minecraft:golden_carrot` ×8 | — |
-| Heads Above the Fire | minoshroom | 200 / 0 | `minecraft:golden_apple` ×3, `minecraft:arrow` ×24 | — |
-| The Trophy Pedestal | lich | 170 / 0 | `minecraft:iron_ingot` ×8, `minecraft:golden_carrot` ×8 | — |
-| A Storm Over Darkwood | knights | 215 / 0 | `minecraft:golden_apple` ×4, `minecraft:arrow` ×24 | — |
-| A Cold Welcome | lich | 160 / 1 | `minecraft:golden_carrot` ×12, `minecraft:torch` ×16 | — |
-| Above the Glacier | alpha_yeti | 210 / 0 | `minecraft:golden_apple` ×4, `minecraft:arrow` ×20 | — |
-| Through the Thorns | hydra, ur_ghast, snow_queen | 240 / 2 | `minecraft:golden_apple` ×5, `twilightforest:charm_of_life_1` ×1 | Epic |
+| Under Perpetual Dusk | Physical arrival | 45 / 0 / 0 | `minecraft:torch` ×16, `minecraft:bread` ×8 | — |
+| Cartography by Firefly | arrival | 85 / 0 / 0 | `minecraft:paper` ×12, `minecraft:torch` ×12 | Common |
+| Something Under the Hill | map | 110 / 0 / 0 | `minecraft:torch` ×16, `minecraft:arrow` ×16 | — |
+| The Courtyard Serpent | arrival | 130 / 1 / 0 | `minecraft:golden_carrot` ×6, `minecraft:arrow` ×16 | — |
+| The Shielded Tower | naga | 170 / 1 / 0 | `minecraft:golden_apple` ×2, `minecraft:arrow` ×24 | Rare |
+| Maze Beneath the Swamp | lich | 155 / 0 / 0 | `minecraft:torch` ×24, `minecraft:golden_carrot` ×8 | — |
+| Heads Above the Fire | minoshroom | 200 / 0 / 0 | `minecraft:golden_apple` ×3, `minecraft:arrow` ×24 | — |
+| The Trophy Pedestal | lich | 170 / 0 / 0 | `minecraft:iron_ingot` ×8, `minecraft:golden_carrot` ×8 | — |
+| A Storm Over Darkwood | knights | 215 / 0 / 0 | `minecraft:golden_apple` ×4, `minecraft:arrow` ×24 | — |
+| A Cold Welcome | lich | 160 / 1 / 0 | `minecraft:golden_carrot` ×12, `minecraft:torch` ×16 | — |
+| Above the Glacier | alpha_yeti | 210 / 0 / 0 | `minecraft:golden_apple` ×4, `minecraft:arrow` ×20 | — |
+| Through the Thorns | hydra, ur_ghast, snow_queen | 240 / 2 / 1 | `minecraft:golden_apple` ×5, `twilightforest:charm_of_life_1` ×1 | Epic |
 
 | Table | Earliest claim | Entries (count, relative weight) |
 | --- | --- | --- |
