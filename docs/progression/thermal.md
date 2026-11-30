@@ -34,3 +34,36 @@ The installed **Thermalpedia** is `patchouli:guide_book` with string tag `"patch
 ## Evidence boundaries
 
 The exact selected guide, a deliberate starter craft, or actual Thermal work are meaningful discovery. Incidental common ore, metals and crops can come from several mods. Named crafting statistics and a currently held guide can establish returning-player discovery. Machine recipes and Dynamo operation do not inherently record which player operated them. Placement and authenticated machine use can associate eligible players with their own equipment. Use committed outputs, accepted fluid movement, paid tool work and the rider's own received air as proofs. Preserve automated gameplay for anonymous machines and exclude them from personal XP. Separate native input validation, successful completion and optional augment effects. Sharing a team quest does not confer somebody else's personal adaptation prerequisite.
+
+## Journal and skill design
+
+Register **Thermodynamics** as `auram:thermodynamics` with a Crescent Hammer and copper-orange accent `#EBA15F`. Reveal the first quest when a player holds the exact Thermalpedia in either hand, including the selected Akashic Tome form. Crafting the hammer, starting machinery, legitimate powered tool work, or another named Thermal action can also qualify. A strictly named starter craft reconciles from saved statistics. Quest progress is team-shared while discovery, Adapt assignment, native XP and adaptation proofs are personal.
+
+The Journal opens into independent work areas. Its cross-module routes teach prerequisites without requiring optional partner content for the main capstone. Hide completed dependencies' later branches until they become actionable. Reward the player with automatic XP and Knowledge throughout and reserve permanent Power for mastery of the installed Thermal suite. Keep fixed equipment and rolls manual. Build 21 module-owned Common, Rare and Epic tables. Use affordable components or small raw supplies near entry and place finished specialist stock behind an equivalent native milestone.
+
+| Region | Main routes and gates |
+| --- | --- |
+| Foundation and materials | Hammer, ore processing, basic alloys, advanced alloy families, hardened glass and augments. Learn storage and service blocks. Visit the natural device and resin branch through a placed-and-producing device. |
+| Expansion workshops | First Dynamo and a powered machine, then solids, separating, casting, fluids, chemistry, crop recipes and automated crafting. Finish an actual batch in the named machine on each operational milestone. Optional branches demonstrate the seven Dynamo fuel families. |
+| Dynamics networks | Demonstrate energy delivery, place Fluiducts, configure and run a Servo, then use the Turbo Servo and a Logistical Item Buffer. Learn windowed duct variants, filtering and limiting. |
+| Cultivation plots | Assemble a watering kit, harvest a mature Thermal crop, try the grower tools and cook the native foods, then prepare the optional alchemical or specialty crop routes. |
+| Innovation tools | Charge and use the Fluxbore or Fluxsaw. Compare magnet and portable storage, then fill a Reservoir or assemble native potion equipment. Reward repeat practical tool use with its own fieldwork XP. |
+| Locomotion routes | Lay the crossover and prismarine services, demonstrate real underwater assisted travel, then try lumium signalling and both Energy and Fluid transport carts. Keep utility cart variants on a separate route. |
+| Integration workshop | Smelt Thermal Rose Gold and obtain configured Steel. Use named native integration outputs in separate optional routes for Auram's supported companion mods, including crops, fuel, alloys, crystallizing and fluids. Place completion of the representative Thermal-owned material work on the chapter capstone. |
+
+### Gameplay XP and ranked adaptations
+
+Award the first meaningful named craft and real tool use, qualifying ore and crop harvests, positive paid batches, generator production, received fluid and underwater breathing. Bulk output counts as one action. Cap repeatable XP by family within the established five-minute gameplay window. Exclude creative, fake players, mere inventory, stalled batches, previews and anonymous machinery. No double credit between discovery and the native event. For machine-bound effects, use the online eligible player who placed the device. Keep that association on the block entity. Existing players can replace a legacy machine to record their ownership, and named saved crafts and existing held gear remain valid evidence where the quest is about obtaining equipment. The recorded operator will earn work XP when their device runs, including legitimate automation.
+
+Each adaptation has three ranks and one Power cost. The qualification is a personal native receipt and remains required for the active effect.
+
+| Adaptation | First personal work | Ranked effect |
+| --- | --- | --- |
+| Calibrated Process | Finish one eligible machine batch | Spend 5 / 10 / 15 percent less RF on future positive-energy recipes. Round in whole units, preserving a one-unit minimum. |
+| Heat Recovery | Generate power in a Dynamo | Get 5 / 10 / 15 percent more recoverable energy from the next real fuel payment. Transfer and output capacity follow the original generator. |
+| Lean Drive | Spend RF mining with the Fluxbore or Fluxsaw | Reduce the RF charged for a real tool block action by 5 / 10 / 15 percent. Leave eligibility and native range intact. |
+| Water Steward | Spend water on Thermal crops or their farmland | Reduce eligible water use by 10 / 20 / 30 percent. Keep the impact area, growth chance and native fill requirements. |
+| Pump Tuning | Move real fluid through an owned Servo | Increase the Servo's native replenishment and burst cap by 8 / 16 / 24 percent. Preserve redstone, receiver limits, fluid simulation and transfer order. |
+| Submerged Reserve | Receive an air replenishment step while riding the Underwater Minecart | Save 10 / 20 / 30 percent of air consumption rolls after applying the cart's native Respiration calculation. Preserve air bounds, travel, and refill speed. |
+
+Test each rank against native outputs and disabled effects, including partial transfers and failed operations. Exercise fresh discovery, historical crafts, held and selected guides, team payout, all seven routes, each tier and saved state. Inspect a background Journal view at fit-to-view and playing zoom with the regular tooltip and icons. Test without Thermal and with only a subset of its add-ons.
