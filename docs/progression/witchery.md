@@ -21,7 +21,9 @@ The shipped Spinning Wheel recipe uses the wooden rods tag. One
 archived Auram replay used Bundled Sticks as an explicit replacement.
 The current checked-in KubeJS and Paxi files contain no matching
 replacement. Use the active recipe shown in JEI for that slot and
-check the loaded recipe in the current pack fixture.
+check the loaded recipe in the current pack fixture. The isolated Forge
+recipe manager accepted a regular Stick at that slot with the current
+Witchery config.
 
 ## Guide volumes and data
 

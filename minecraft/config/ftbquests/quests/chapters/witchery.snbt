@@ -91,8 +91,8 @@
       id: "7B0A000000000400"
       title: "The Apothecary’s Blade"
       icon: "witchery:arthana"
-      x: 5d
-      y: 0d
+      x: 3d
+      y: -2d
       description: [
         "{\"text\":\"Herbology\",\"color\":\"#ABD293\",\"bold\":true}"
         "{\"text\":\"• Craft an Arthana. Use it for a bat hunt, a wolf hunt or a skeleton hunt when you need the corresponding Witchery drop.\",\"color\":\"#F9F3E6\"}"
@@ -169,7 +169,7 @@
       title: "Anoint the Cauldron"
       icon: "witchery:anointing_paste"
       x: -5d
-      y: -8d
+      y: -6d
       description: [
         "{\"text\":\"Apothecary\",\"color\":\"#D5A6F2\",\"bold\":true}"
         "{\"text\":\"• Combine Artichoke, Mandrake, Belladonna and Snowbell seeds into Anointing Paste. Apply it to an ordinary Cauldron.\",\"color\":\"#F9F3E6\"}"
@@ -193,7 +193,7 @@
       id: "7B0A000000000800"
       title: "A Measure of Mutandis"
       icon: "witchery:mutandis"
-      x: -10d
+      x: -9d
       y: -8d
       description: [
         "{\"text\":\"Apothecary\",\"color\":\"#D5A6F2\",\"bold\":true}"
@@ -218,8 +218,8 @@
       id: "7B0A000000000900"
       title: "Wake the Witchwoods"
       icon: "witchery:witchsapling"
-      x: -15d
-      y: -8d
+      x: -12d
+      y: -9d
       description: [
         "{\"text\":\"Herbology\",\"color\":\"#ABD293\",\"bold\":true}"
         "{\"text\":\"• Apply Mutandis to a common plant such as a Poppy until it becomes Witchwood. Grow the Rowan, Alder or Hawthorn you find.\",\"color\":\"#F9F3E6\"}"
@@ -278,7 +278,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Open any member and inspect the charge and capacity. Plant different eligible trees and crops nearby to make the number rise.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000000600", "7B0A000000000900"]
+      dependencies: ["7B0A000000000900"]
       shape: "square"
       size: 1.4d
       tasks: [
@@ -320,8 +320,8 @@
       id: "7B0A000000000D00"
       title: "Four Outputs from Two Ingredients"
       icon: "witchery:distilleryidle"
-      x: 0d
-      y: -18d
+      x: -1d
+      y: -17d
       description: [
         "{\"text\":\"Workshop\",\"color\":\"#F1BD86\",\"bold\":true}"
         "{\"text\":\"• Use a Rowan fume, a Diamond and a Lava Bucket to make an Attuned Stone. Build the Distillery and place it within Altar range.\",\"color\":\"#F9F3E6\"}"
@@ -408,7 +408,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Provide at least the native 2,000 base power for the Golden Chalk. Place the resulting Heart Glyph at the center of your future rings.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000000E00", "7B0A000000000700"]
+      dependencies: ["7B0A000000000E00"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -527,7 +527,7 @@
       id: "7B0A000000001500"
       title: "The Kettle Has Its Own Rules"
       icon: "witchery:kettle"
-      x: 5d
+      x: 4d
       y: -18d
       description: [
         "{\"text\":\"Apothecary\",\"color\":\"#D5A6F2\",\"bold\":true}"
@@ -561,7 +561,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Bottle the finished batch. Raising has three standard servings and supports special bonusing.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000001500", "7B0A000000000E00", "7B0A000000000400"]
+      dependencies: ["7B0A000000001500", "7B0A000000000E00"]
       optional: 1b
       shape: "circle"
       size: 1.4d
@@ -578,8 +578,8 @@
       id: "7B0A000000001700"
       title: "Brew by Capacity and Order"
       icon: "witchery:cauldronbook"
-      x: 5d
-      y: -24d
+      x: 4d
+      y: -25d
       description: [
         "{\"text\":\"Apothecary\",\"color\":\"#D5A6F2\",\"bold\":true}"
         "{\"text\":\"• Read Cauldron Brewing and make a small ordered effect recipe with enough capacity to add the intended effect ingredient.\",\"color\":\"#F9F3E6\"}"
@@ -588,7 +588,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"The Kettle’s fixed recipes do not translate directly. Successful manual bottling unlocks Measured Cauldron.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000000700", "7B0A000000000B00"]
+      dependencies: ["7B0A000000000B00"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -605,7 +605,7 @@
       title: "A Drop of Luck"
       icon: "witchery:drop_of_luck"
       x: 5d
-      y: -30d
+      y: -29d
       description: [
         "{\"text\":\"Apothecary\",\"color\":\"#D5A6F2\",\"bold\":true}"
         "{\"text\":\"• Build the small white Cauldron ring from the guide. Add Mandrake Root, Nether Wart, Tear of the Goddess and Refined Evil to the hot Cauldron.\",\"color\":\"#F9F3E6\"}"
@@ -613,7 +613,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Use Mutandis Extremis as the trigger with at least 1,800 base power available. Save one Drop of Luck for the soup.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000000F00", "7B0A000000000800", "7B0A000000001000"]
+      dependencies: ["7B0A000000000F00", "7B0A000000001000"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -638,7 +638,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Bottle the single standard serving. Make another when you branch into spiritual alchemy.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000001800", "7B0A000000001500", "7B0A000000000400"]
+      dependencies: ["7B0A000000001800", "7B0A000000001500"]
       shape: "square"
       size: 1.4d
       tasks: [
@@ -654,8 +654,8 @@
       id: "7B0A000000001A00"
       title: "Take Your Own Taglock"
       icon: "witchery:taglockkit"
-      x: -5d
-      y: 4d
+      x: 10d
+      y: -2d
       description: [
         "{\"text\":\"Poppets\",\"color\":\"#DEA5BD\",\"bold\":true}"
         "{\"text\":\"• Craft a Taglock Kit. Crouch-use it on a valid bed to record yourself. Check the name in the newly bound kit.\",\"color\":\"#F9F3E6\"}"
@@ -679,8 +679,8 @@
       id: "7B0A000000001B00"
       title: "Bind the Death Protection Poppet"
       icon: "witchery:death_protection_poppet"
-      x: -10d
-      y: 4d
+      x: 17d
+      y: -23d
       description: [
         "{\"text\":\"Poppets\",\"color\":\"#DEA5BD\",\"bold\":true}"
         "{\"text\":\"• Craft Death Protection using the listed reagents. Combine the Poppet with your filled Taglock Kit and check the bound name.\",\"color\":\"#F9F3E6\"}"
@@ -704,8 +704,8 @@
       id: "7B0A000000001C00"
       title: "Put a Ward on the Shelf"
       icon: "witchery:poppetshelf"
-      x: -14d
-      y: 4d
+      x: 21d
+      y: -23d
       description: [
         "{\"text\":\"Poppets\",\"color\":\"#DEA5BD\",\"bold\":true}"
         "{\"text\":\"• Make a Poppet Shelf and store a bound protection Poppet there. Try a protection appropriate to a specific hazard.\",\"color\":\"#F9F3E6\"}"
@@ -730,8 +730,8 @@
       id: "7B0A000000001D00"
       title: "A Curse and Its Cure"
       icon: "witchery:voodoo_protection_poppet"
-      x: -18d
-      y: 4d
+      x: 21d
+      y: -17d
       description: [
         "{\"text\":\"Poppets\",\"color\":\"#DEA5BD\",\"bold\":true}"
         "{\"text\":\"• Use the paired Misfortune and cure entries in Circle Magic. Check their time and offerings and use your own Taglock or one from a consenting test partner.\",\"color\":\"#F9F3E6\"}"
@@ -739,7 +739,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Verify that the real curse appears, then use the cure. A warded target or the wrong preparation can keep the first spell from landing.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000001C00", "7B0A000000002700", "7B0A000000002800"]
+      dependencies: ["7B0A000000001C00"]
       optional: 1b
       shape: "circle"
       size: 1.4d
@@ -757,7 +757,7 @@
       id: "7B0A000000001E00"
       title: "Infuse the Soul of the World"
       icon: "witchery:soul_of_the_world"
-      x: 15d
+      x: 16d
       y: -30d
       description: [
         "{\"text\":\"Infusions\",\"color\":\"#E49B8B\",\"bold\":true}"
@@ -766,7 +766,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Offer one serving in the small and medium white rings. Bring your own Death Protection Poppet and 4,000 altar power. A successful recipient starts with 200 charge.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000001900", "7B0A000000001B00", "7B0A000000001100"]
+      dependencies: ["7B0A000000001900", "7B0A000000001B00"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -816,7 +816,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Complete the light rite in the two white rings with personal Death Protection ready and 2,000 power. Changing infusions replaces the active type.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000001900", "7B0A000000001B00", "7B0A000000001100"]
+      dependencies: ["7B0A000000001900", "7B0A000000001B00"]
       optional: 1b
       shape: "circle"
       size: 1.4d
@@ -833,7 +833,7 @@
       id: "7B0A000000002100"
       title: "Infuse the Spirit of Otherwhere"
       icon: "witchery:spirit_of_otherwhere"
-      x: 25d
+      x: 26d
       y: -34d
       description: [
         "{\"text\":\"Infusions\",\"color\":\"#E49B8B\",\"bold\":true}"
@@ -842,7 +842,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Use Death Protection and the small and medium Otherwhere rings for the 4,000-power rite. Give teleport powers a safe place to practice.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000001900", "7B0A000000001B00", "7B0A000000001100"]
+      dependencies: ["7B0A000000001900", "7B0A000000001B00"]
       optional: 1b
       shape: "circle"
       size: 1.4d
@@ -859,8 +859,8 @@
       id: "7B0A000000002200"
       title: "Infuse the Infernal Animus"
       icon: "witchery:infernal_animus"
-      x: 27d
-      y: -28d
+      x: 26d
+      y: -26d
       description: [
         "{\"text\":\"Infusions\",\"color\":\"#E49B8B\",\"bold\":true}"
         "{\"text\":\"• Brew Infernal Animus with Redstone Soup, strong Harming, a Voodoo Poppet, Demon Heart, Refined Evil and a Blaze Rod.\",\"color\":\"#F9F3E6\"}"
@@ -868,7 +868,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Offer it in the Infernal rings with 4,000 power and a bound Death Protection Poppet. A reserve of Infernal charge opens a separate contract route.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000001900", "7B0A000000001B00", "7B0A000000001100"]
+      dependencies: ["7B0A000000001900", "7B0A000000001B00"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -893,7 +893,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Read Witchcraft: Symbology to discover the gestures you can actually cast. The Branch can also enhance an Altar.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000001900", "7B0A000000000A00", "7B0A000000001100"]
+      dependencies: ["7B0A000000001900"]
       optional: 1b
       shape: "circle"
       size: 1.4d
@@ -919,7 +919,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Take the finished Sprig from the Cauldron. Grasspers on the ground hold individual ingredients where a mutation calls for them.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000000900", "7B0A000000001100"]
+      dependencies: ["7B0A000000001100"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -935,8 +935,8 @@
       id: "7B0A000000002500"
       title: "A Place for Owls and Toads"
       icon: "witchery:mutator"
-      x: -20d
-      y: -18d
+      x: -22d
+      y: -19d
       description: [
         "{\"text\":\"Allies\",\"color\":\"#C6DC9C\",\"bold\":true}"
         "{\"text\":\"• Use the Sprig with the living catalyst at a prepared mutation. The creature guide shows which Critter Snares hold bats or tiny slimes.\",\"color\":\"#F9F3E6\"}"
@@ -1035,7 +1035,7 @@
       id: "7B0A000000002900"
       title: "Gather All Six"
       icon: "witchery:seer_stone"
-      x: -30d
+      x: -35d
       y: -18d
       description: [
         "{\"text\":\"Allies\",\"color\":\"#C6DC9C\",\"bold\":true}"
@@ -1061,7 +1061,7 @@
       title: "Bind a Real Place"
       icon: "witchery:bound_waystone"
       x: -11d
-      y: -26d
+      y: -25d
       description: [
         "{\"text\":\"Journeys\",\"color\":\"#A1C9F1\",\"bold\":true}"
         "{\"text\":\"• Craft a blank Waystone. Offer it with Ender Dew and Glowstone Dust in the small white circle with 500 power.\",\"color\":\"#F9F3E6\"}"
@@ -1085,8 +1085,8 @@
       id: "7B0A000000002B00"
       title: "Go Somewhere You Bound"
       icon: "witchery:chalkotherwhere"
-      x: -16d
-      y: -26d
+      x: -14d
+      y: -24d
       description: [
         "{\"text\":\"Journeys\",\"color\":\"#A1C9F1\",\"bold\":true}"
         "{\"text\":\"• Build the small Otherwhere circle for travel, separate from your first location. Use the bound stone as shown in the Circle Magic book.\",\"color\":\"#F9F3E6\"}"
@@ -1162,7 +1162,7 @@
       title: "Infuse a Longer Flight"
       icon: "witchery:brew_of_soaring"
       x: 11d
-      y: -36d
+      y: -40d
       description: [
         "{\"text\":\"Journeys\",\"color\":\"#A1C9F1\",\"bold\":true}"
         "{\"text\":\"• Make the Infused Brew Base and use the Soaring rite with a Broom, Feather, Arthana and the required wild Owl.\",\"color\":\"#F9F3E6\"}"
@@ -1170,7 +1170,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Drink the result before a longer flight. Soaring and Owl mastery can stack. Look for the native duration icon.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000002D00", "7B0A000000003B00"]
+      dependencies: ["7B0A000000002D00"]
       optional: 1b
       shape: "circle"
       size: 1.4d
@@ -1196,7 +1196,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Test on an agreed site and check the biome indicator afterwards. This rite can affect surrounding terrain’s biome behavior.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000001100", "7B0A000000002500"]
+      dependencies: ["7B0A000000002500"]
       optional: 1b
       shape: "circle"
       size: 1.4d
@@ -1343,7 +1343,7 @@
       title: "Bottle a Journey into Dream"
       icon: "witchery:brew_of_sleeping"
       x: 9d
-      y: -7d
+      y: -8d
       description: [
         "{\"text\":\"Dreamwork\",\"color\":\"#AAC4EB\",\"bold\":true}"
         "{\"text\":\"• Make Brew of Love and Purified Milk. Brew Sleeping from those, a Cookie, Whiff of Magic, an Icy Needle and a Globe Artichoke.\",\"color\":\"#F9F3E6\"}"
@@ -1351,7 +1351,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Bottle the batch and keep a separate Icy Needle for waking. Sleep in a sheltered spot so your real body stays safe.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000001500", "7B0A000000000200"]
+      dependencies: ["7B0A000000001500"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -1452,7 +1452,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Let the wheel draw power for 300 ticks and collect the actual Fanciful Thread. The Alder-fume version is a different recipe.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000003700", "7B0A000000000D00"]
+      dependencies: ["7B0A000000003700"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -1477,7 +1477,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"The resulting twine is used for a Scarecrow and Dreamweave of Nightmares. A powered Wheel can run in either workshop.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000003800", "7B0A000000000D00"]
+      dependencies: ["7B0A000000003800"]
       optional: 1b
       shape: "circle"
       size: 1.4d
@@ -1503,7 +1503,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Bottle the Flowing Spirit before waking and check you brought it back. The recipe requires the Dream dimension.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000003900", "7B0A000000001500"]
+      dependencies: ["7B0A000000003900"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -1528,7 +1528,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Keep some Hollow Tears for the Mirror and reserve Fear and Will for distinct conjurations.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000003B00", "7B0A000000000E00"]
+      dependencies: ["7B0A000000003B00"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -1605,7 +1605,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Look for mature Wormwood and reserve its leaves for Brazier offerings.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000002400", "7B0A000000003700"]
+      dependencies: ["7B0A000000002400"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -1630,7 +1630,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Keep the finished Stone. It can be used in creation, in calling spirits and in the fetish branch.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000003C00", "7B0A000000000400", "7B0A000000001100"]
+      dependencies: ["7B0A000000003C00", "7B0A000000000400"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -1680,7 +1680,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"A real Banshee must arrive. Leave enough space close to the Brazier for the spirit to take form.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000004100", "7B0A000000003F00", "7B0A000000003C00"]
+      dependencies: ["7B0A000000004100"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -1808,7 +1808,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Mount the resulting Mirror with usable space behind it, and consult the native Mirror directions to enter the room.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000003C00", "7B0A000000001100"]
+      dependencies: ["7B0A000000003C00"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -1858,7 +1858,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Read the Imp’s trade and sign the relevant Contract of Ownership using the native Taglock recipe.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000002200", "7B0A000000001100"]
+      dependencies: ["7B0A000000002200"]
       shape: "circle"
       size: 1.4d
       tasks: [
@@ -2292,7 +2292,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Call the full coven and keep your active Cat familiar present and the subject close. Confirm the rank clears before treating the rite as complete.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000004E00", "7B0A000000002900"]
+      dependencies: ["7B0A000000004E00"]
       optional: 1b
       shape: "circle"
       size: 1.4d
@@ -2595,7 +2595,7 @@
         "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
         "{\"text\":\"Supply 500 altar power, then bottle it. Save one serving for the full-moon curse.\",\"color\":\"#EEE9DA\"}"
       ]
-      dependencies: ["7B0A000000001500", "7B0A000000000800"]
+      dependencies: ["7B0A000000001500"]
       shape: "circle"
       size: 1.4d
       tasks: [
