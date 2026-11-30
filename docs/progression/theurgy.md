@@ -202,3 +202,46 @@ from normal play, one-time Journal rewards, and returning-player discovery.
 Equipment and fluids stay in their stock inventories. Inspect an exact
 runtime receipt for each native apparatus and verify that invalid or
 simulated actions give no receipt or XP.
+
+## Build and playtest
+
+AuramCore 1.0.207 was built and tested with Forge 47.4.10, Theurgy 1.26.0,
+the installed Modonomicon, Akashic Tome, the Theurgy KubeJS extension and
+Auram's Almost Unified configuration. All 153 build tests passed.
+[Release artifacts](https://github.com/AuramMods/AuramCore/releases/tag/1.0.207)
+
+The dedicated fixture used survival placement and controlled recipe inputs.
+It exercised the authentic apparatus ticks and verified real withdrawals,
+item outputs, the two-source recipes, retained Array targets, and the
+working crystallized water and lava crafting recipes in both directions.
+A failed solvent match and invalid Brazier fuel produced no output. All six
+adaptations were learned after their native proof and exercised at ranks I–III
+and disabled. Rank III spent 4 mB on the 10 mB Cauldron recipe, 100 mB on the
+250 mB fermentation recipe, 6 mB on the 15 mB digestion recipe, 40 flux on
+the 100-flux Array recipe, and 40 ticks on the stock 100-tick Incubator batch.
+
+A fresh player stayed undiscovered until holding the exact Hermetica. The
+active Akashic form, a prior Iron Rod craft, and actual survival placement
+of a Cauldron enrolled eligible players independently. A different
+Modonomicon book, raw crystal possession, and the inactive Tome did not
+reveal it. The welcome paid 24 Journal XP once, alongside a separate
+gameplay XP award. All 53 nodes resolved from their real operation
+receipts or staged gear inventories. The fixture checked 108 automatic
+Adapt entries with separate receipts for two teammates and 13 real draws
+against all possible outcomes from the three manual tables. Both capstones,
+all six ranks, claim receipts, and the Cauldron's owner survived restart.
+
+The background client ran muted with its narrator and onboarding prompt
+disabled. The welcome showed the first available branches to a fresh
+player. The advanced view used a staged complete fixture. After removing
+unnecessary dependencies, the fit-to-view graph had continuous links
+and the playing view kept quest labels, native task icons, skill icons
+and colored descriptions readable. The exact transformed book opened
+in Modonomicon. The Tips API loaded all 25 authored entries alongside
+81 base entries.
+
+- [Fresh welcome](/private/tmp/auram-theurgy-qa/client-release207/screenshots/theurgy-welcome.png)
+- [Journal overview](/private/tmp/auram-theurgy-qa/client-release207/screenshots/theurgy-overview.png)
+- [Digestion cluster at playing zoom](/private/tmp/auram-theurgy-qa/client-release207/screenshots/theurgy-digestion-cluster.png)
+- [Digestion quest and skill icons](/private/tmp/auram-theurgy-qa/client-release207/screenshots/theurgy-detail.png)
+- [Native Hermetica](/private/tmp/auram-theurgy-qa/client-release207/screenshots/theurgy-native-field-guide.png)
