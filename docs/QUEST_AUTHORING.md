@@ -56,10 +56,8 @@ progression record. Use the following discovery design.
    specific guidebook, completing its first research, successfully feeding its
    first workstation, completing a verified recipe, or collecting a deliberate
    progression item are candidates. For any guide entry, register the exact
-   item and edition with AuramCore's `CarriedGuideOpened.listen`. Check Books
-   with the guide in inventory and as an Akashic Tome member, and check ordinary
-   use too. Add unusually named guide items to AuramCore's `auram:guide_books`
-   tag. Use exact items or actions
+   item and edition with AuramCore's `CarriedGuideOpened.listen`. Check opening
+   through Books and ordinary item use. Use exact items or actions
    so raw ore, random flowers, and common materials stay outside the gate.
    Give players who skip the book an independent entry route when the mod offers
    one. Opening the book from Books counts as reading, including books with
@@ -84,8 +82,9 @@ progression record. Use the following discovery design.
 4. Set the chapter field `hide_quest_until_deps_complete: 1b`. Reveal the
    next quests as their dependencies complete. Use flexible FTB progression
    so the server can record early work on quests the player has yet to see.
-   Use `\\&` in an SNBT string for a literal ampersand. Check the visible
-   chapter and reward-table titles through FTB Library's text parser.
+   For a literal ampersand, use a Minecraft text component as the SNBT title
+   string, for example `title: "{\"text\":\"Forbidden & Arcanus\"}"`.
+   Check the visible chapter and reward-table titles in FTB Quests.
 
 If a mod has no suitable event or persisted state, document the missing signal
 and add a small optional server-side hook later. Record the successful action
@@ -166,6 +165,28 @@ their levels. A completed entry remains complete if a player later loses levels.
   each system and any pack-specific additions against the JAR and in-game guide.
   Use separate visual regions for mechanics such as alchemy and infusion, with
   a clear early-game hub and side paths for optional work.
+
+## Register the chapter's guides in Books
+
+Register real, portable guide editions in AuramCore at
+`src/main/resources/auram/journal-guides.json`. Each entry uses the chapter's
+published FTB ID, the full Adapt skill ID, and the exact item. Shared carrier
+items also need the exact `patchouli` or `modonomicon` book ID. Set the optional
+`mod` field when the owning mod differs from the item or book namespace.
+
+```json
+{"chapter":"7B09000000000000","skill":"auram:theurgy","item":"modonomicon:modonomicon","modonomicon":"theurgy:the_hermetica"}
+```
+
+Test with no physical guide. Verify that either chapter progress or the
+assigned skill reaching 1 stored XP adds it and that assignment at zero XP
+leaves it locked. Independently verify a discovered physical copy, including
+an Akashic Tome member, stays readable after the copy is removed and the player
+reconnects. Match the installed guide edition and verify its native screen
+opens while the player's hand contains something else. Note any chapter
+without a readable guide in its progression record and direct players to the
+installed reference. Leave functional tomes that change gameplay out of the
+catalog.
 
 ## Journal copy and icons
 

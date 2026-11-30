@@ -72,17 +72,26 @@ Journal to judge the balance between clarity and spacing.
 
 ## Design alternative discovery routes
 
-Match entry to ordinary play in the installed build. If a guide is an entry
-route, opening the exact edition from Auram’s **Books** menu must count, whether
-it is in the inventory, a Curios slot, or an Akashic Tome. Register the book
-matcher and the existing discovery callback with AuramCore’s
-`CarriedGuideOpened.listen`. Test opening from Books with something else selected,
-and keep ordinary book use and any established Tome-selection route working.
-Match the actual item and book ID on shared items such as Patchouli and
-Modonomicon. Add unusually named guide items to AuramCore’s `auram:guide_books`
-tag so a standalone copy appears in Books. For a guide that normally opens only
-on a block, check whether Books can display its native pages in a portable
-reader. Keep the actual block interaction for quests that teach the workstation.
+Register every installed native guide edition for the chapter in AuramCore’s
+`src/main/resources/auram/journal-guides.json`. Use the chapter's published
+hexadecimal ID, its full Adapt skill ID, and the exact guide item ID. For
+Patchouli and Modonomicon use the exact book ID in the `patchouli` or
+`modonomicon` field. Set `mod` when availability depends on a different mod ID.
+Check that the entry opens the real guide without a carried copy. If the
+installed mod has no readable guide, record which in-game reference the chapter
+uses. Keep storage, XP tomes, and other functional items out of the library.
+
+Books saves a guide permanently when the player or their FTB team starts its
+chapter, when the player has the assigned skill with at least 1 stored XP, or
+when they carry the guide directly, in Curios, or in an Akashic Tome. Test those
+paths independently, including zero XP, losing the original, and reconnecting.
+When reading is a discovery route, connect the exact item and edition to the
+existing discovery callback through `CarriedGuideOpened.listen`. Check that
+cataloging alone leaves the reading objective open, and that opening the
+archived guide with another item selected completes it. Keep ordinary native use
+and any Tome-selection route working. For a guide that normally opens on a block,
+use a portable view of its actual pages if possible. Keep the real block
+interaction for quests that teach that workstation.
 
 Give players who skip the book an independent route, such as a successful starter
 recipe, an accepted workstation input, a first research completion, or carrying
