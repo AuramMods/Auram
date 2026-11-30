@@ -1,9 +1,11 @@
 package dev.auram.bliss.test;
 
-import dev.auram.bliss.qa.SceneChecks;
 import dev.auram.bliss.qa.BaseFixture;
+import dev.auram.bliss.qa.FieldFixture;
+import dev.auram.bliss.qa.SceneChecks;
 import dev.auram.bliss.qa.RfFixture;
 import dev.auram.bliss.qa.VisualClock;
+import dev.auram.bliss.qa.TerrainReplayFixture;
 import dev.auram.bliss.qa.WindowsShaders;
 import dev.auram.bliss.qa.WeatherProbe;
 import java.nio.file.Files;
@@ -100,6 +102,15 @@ abstract class LifecycleProbe {
                             .whenComplete((ignored, error) -> completeLifecycle(requested, start, error));
                     return;
                 }
+                case "field-fixture" -> {
+                    String requested = command;
+                    FieldFixture.configure(argument).whenComplete((ignored, error) -> completeLifecycle(requested, start, error));
+                    return;
+                }
+                case "field-readback" -> FieldFixture.readback(argument);
+                case "vapor-upload" -> FieldFixture.uploadMetrics(argument);
+                case "terrain-cull" -> TerrainReplayFixture.begin(argument);
+                case "terrain-readback" -> TerrainReplayFixture.readback(argument);
                 case "resize" -> {
                     String[] size = argument.split("x");
                     GLFW.glfwSetWindowSize(GLFW.glfwGetCurrentContext(),

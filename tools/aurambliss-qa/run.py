@@ -1,6 +1,7 @@
 """Launch a disposable, offline Prism Forge client and observe its renderer log."""
 
 import argparse
+from datetime import datetime, timezone
 import json
 import locale
 import os
@@ -45,6 +46,8 @@ def parse_args():
     parser.add_argument("--options", type=Path, help="Shader properties fixture")
     parser.add_argument("--mod", type=Path, action="append", default=[], help="Additional mod for the disposable client")
     parser.add_argument("--config", type=Path, action="append", default=[], help="Additional client configuration fixture")
+    parser.add_argument("--share-shader-options", action="store_true",
+                        help="Apply the same options to the primary shader and every additional shader")
     parser.add_argument("--resource-pack", type=Path, action="append", default=[], help="Resource pack for the disposable client")
     parser.add_argument("--dh-config", type=Path, help="Distant Horizons config fixture")
     parser.add_argument("--cold-dh", action="store_true", help="Copy the save without its existing DH databases")
@@ -65,6 +68,8 @@ def parse_args():
     parser.add_argument("--java-option", action="append", default=[])
     parser.add_argument("--timeout", type=int, default=180)
     parser.add_argument("--seconds", type=int, default=12)
+    parser.add_argument("--command-gap", type=float, default=2.0,
+                        help="Quiet period after a lifecycle command, in addition to explicit waits")
     args = parser.parse_args()
     if args.profile_passes:
         if args.readback not in (None, "perf"):
@@ -122,17 +127,29 @@ def prepare(args, work):
             shutil.copytree(source, target, dirs_exist_ok=True, copy_function=copy_file)
         else:
             copy_file(source, target)
-    shader_options = shader.with_name(shader.name + ".txt")
-    if args.options:
-        copy_file(args.options, shader_options)
-    if args.force_compat:
-        with shader_options.open("a") as options:
-            options.write("\nFORCE_BLISS_COMPAT=true\n")
+    configured_shaders = [shader]
+    if args.share_shader_options:
+        configured_shaders.extend(shader.parent / source.name for source in args.additional_shader)
+    for configured in configured_shaders:
+        shader_options = configured.with_name(configured.name + ".txt")
+        if args.options:
+            copy_file(args.options, shader_options)
+        if args.force_compat:
+            with shader_options.open("a") as options:
+                options.write("\nFORCE_BLISS_COMPAT=true\n")
     (game / "config/oculus.properties").write_text(
         f"shaderPack={shader.name}\nenableShaders=true\nenableDebugOptions=true\n"
         "disableUpdateMessage=true\nmaxShadowRenderDistance=12\ncolorSpace=SRGB\n"
     )
     (game / "config/fml.toml").write_text("earlyWindowControl=false\n")
+    forge_client = game / "config/forge-client.toml"
+    if forge_client.exists():
+        contents = forge_client.read_text()
+        contents, changes = re.subn(r"(?m)^(\s*showLoadWarnings\s*=\s*)true\b", r"\g<1>false", contents)
+        if changes:
+            forge_client.write_text(contents)
+    else:
+        forge_client.write_text("[client]\nshowLoadWarnings=false\n")
     profile = game / "options.txt"
     resource_settings = []
     if profile.exists():
@@ -222,6 +239,14 @@ def launch_command(args, work, game):
             "--width", width, "--height", height, "--quickPlaySingleplayer", "ShaderLab"]
 
 
+def request_readback(game, kind, passes=False, motion=None):
+    if motion:
+        (game / "bliss-perf-motion").write_text(motion)
+    if passes:
+        (game / "bliss-profile-passes").touch()
+    (game / f"bliss-read-{kind}").touch()
+
+
 def observe(args, command, work, game):
     (work / "launch-arguments.json").write_text(json.dumps(command, indent=2) + "\n")
     argfile = work / "java-arguments.txt"
@@ -240,6 +265,9 @@ def observe(args, command, work, game):
     command_count = 0
     event_count = 0
     benchmarks = {}
+    depth_offset = 0
+    profile_start = None
+    profiles = []
     deadline = time.monotonic() + args.timeout
     with log.open("w") as output:
         child = subprocess.Popen([command[0], f"@{argfile}"], cwd=game, stdout=output, stderr=subprocess.STDOUT)
@@ -267,8 +295,27 @@ def observe(args, command, work, game):
                     if step_index < len(steps):
                         step = steps[step_index]
                         action, _, label = step.partition(" ")
+                        if action == "depth":
+                            if not re.fullmatch(r"[A-Za-z0-9_.-]+", label):
+                                raise ValueError(f"Invalid depth label {label!r}")
+                            if not step_started and time.monotonic() >= next_step_at:
+                                depth_offset = len(trace)
+                                request_readback(game, "depth")
+                                step_started = True
+                            elif step_started:
+                                samples = [event["context"] for event in read_events(trace[depth_offset:])
+                                           if event["event"] == "depth_readback"]
+                                if len(samples) >= 2:
+                                    if any(row["dhOpaque"] <= 0 or row["gl"] != 0 for row in samples):
+                                        raise RuntimeError(f"No valid DH geometry for {label} in {log}")
+                                    (work / f"depth-{label}.json").write_text(json.dumps(samples, indent=2) + "\n")
+                                    step_index += 1
+                                    step_started = False
+                            time.sleep(0.5)
+                            continue
                         readback = READBACK_ACTIONS.get(action)
-                        if readback or action in ("measure", "profile"):
+                        timed = action in ("frames", "measure", "profile")
+                        if readback or timed:
                             label, _, motion = label.partition(" ")
                             events = read_events(trace)
                             if not step_started and time.monotonic() >= next_step_at:
@@ -279,11 +326,10 @@ def observe(args, command, work, game):
                                     request.write_text(label)
                                     request.replace(marker)
                                 else:
-                                    if motion:
-                                        (game / "bliss-perf-motion").write_text(motion)
-                                    if action == "profile":
-                                        (game / "bliss-profile-passes").touch()
-                                    (game / "bliss-read-perf").touch()
+                                    if not re.fullmatch(r"[A-Za-z0-9_.-]+", label):
+                                        raise ValueError(f"Invalid measurement label {label!r}")
+                                    profile_start = datetime.now(timezone.utc).isoformat()
+                                    request_readback(game, "perf", action == "profile", motion or args.camera_motion)
                                 step_started = True
                             elif step_started:
                                 expected = {readback[1]} if readback else {"frame_timing"}
@@ -293,6 +339,15 @@ def observe(args, command, work, game):
                                 if expected <= {event["event"] for event in results}:
                                     benchmarks[label] = results
                                     (work / "benchmarks.json").write_text(json.dumps(benchmarks, indent=2) + "\n")
+                                    if timed:
+                                        profiles.append({
+                                            "label": label,
+                                            "measurement": action,
+                                            "started": profile_start,
+                                            "finished": datetime.now(timezone.utc).isoformat(),
+                                            "events": results,
+                                        })
+                                        (work / "profiles.json").write_text(json.dumps(profiles, indent=2) + "\n")
                                     step_index += 1
                                     step_started = False
                                     next_step_at = time.monotonic() + 2
@@ -312,14 +367,22 @@ def observe(args, command, work, game):
                                             raise RuntimeError(f"Expected {key}={value}, got {state_line} in {log}")
                                 step_index += 1
                                 step_started = False
-                                next_step_at = time.monotonic() + 2
+                                next_step_at = time.monotonic() + args.command_gap
                         elif time.monotonic() >= next_step_at and steps[step_index].startswith("wait "):
                             next_step_at = time.monotonic() + float(steps[step_index].split()[1])
                             step_index += 1
                         elif time.monotonic() >= next_step_at:
                             command_count = trace.count("\nQA_COMMAND ")
                             update = game / "bliss-lifecycle-command.pending"
-                            update.write_text(steps[step_index] + "\n")
+                            if action == "shader-variant":
+                                variant = game / "shaderpacks/AuramBliss.zip"
+                                temporary = game / "shaderpacks/AuramBliss.zip.pending"
+                                shutil.copy2(Path(label), temporary)
+                                temporary.replace(variant)
+                                if args.options:
+                                    shutil.copy2(args.options, variant.with_suffix(".zip.txt"))
+                                step = "shader AuramBliss.zip"
+                            update.write_text(step + "\n")
                             update.replace(game / "bliss-lifecycle-command")
                             step_started = True
                         time.sleep(0.5)
@@ -330,13 +393,9 @@ def observe(args, command, work, game):
                             continue
                         (work / "lifecycle.log").write_text("\n".join(line for line in trace.splitlines()
                             if line.startswith(("QA_STATE ", "QA_COMMAND "))) + "\n")
-                    if args.readback:
+                    if args.readback and (args.readback != "perf" or not profiles):
                         if not readback_requested:
-                            if args.camera_motion:
-                                (game / "bliss-perf-motion").write_text(args.camera_motion)
-                            if args.profile_passes:
-                                (game / "bliss-profile-passes").touch()
-                            (game / f"bliss-read-{args.readback}").touch()
+                            request_readback(game, args.readback, args.profile_passes, args.camera_motion)
                             readback_requested = True
                         events = read_events(trace)
                         if len(events) < (2 if args.readback == "depth" else 1):

@@ -61,6 +61,101 @@ Append `dx,dz,yaw` to a measurement for a repeatable camera move. Reset the play
 
 After the routes have appeared, use `freeze-shader-time 37.25` to hold shader animation and the uploaded RF circuit phases across matched captures. Resume animation with `freeze-shader-time off` before timing or changing routes. Use `rf-volume label` to sample active RF cells and face rates, and `packed-depth label` to sample the packed depth format, LOD coverage, and depth checksum.
 
+## Dense base benchmark
+
+Use a disposable Overworld save with clear space around X 29–66, Y 73–89 and
+Z 23–52 and space for the landmark at Z 208–226. A flat creative save works.
+Use the same seed and DH configuration with distant generation disabled.
+The fixture runs locally and places its own platforms, chests, lights and
+entities. It visits and builds the distant landmark before returning to the
+outdoor camera, 161 blocks away.
+
+```sh
+qa=tools/aurambliss-qa
+instance="/path/to/PrismLauncher/instances/Auram"
+work="/path/to/scratch"
+python3 "$qa/build_probe.py" "$instance" "$work/probe.jar"
+python3 "$qa/base_fixture.py" "$work/scene" --runs 3
+python3 "$qa/run.py" "$instance" "/path/to/disposable-flat-save" \
+  --shader minecraft/shaderpacks/AuramBliss --java "/path/to/native/java17" \
+  --lifecycle "$work/scene/lifecycle.txt" --options "$qa/fixtures/dense-base.properties" \
+  --dh-config "/path/to/cached-DH-config.toml" \
+  --companion "$instance/minecraft/mods/auramphoton-compat-0.1.0-dh333.jar" \
+  --probe "$work/probe.jar" --probe "/path/to/AuramCore.jar" --probe "/path/to/IronChests.jar" \
+  --profile-passes --size 1280x720 --max-fps 260 --seconds 1 --timeout 600 \
+  --java-option=-XX:ReservedCodeCacheSize=384m \
+  "--java-option=-XX:StartFlightRecording=name=DenseBase,settings=profile,dumponexit=true,filename=$work/run.jfr" \
+  --work "$work/run"
+java "$qa/CpuSamples.java" "$work/run.jfr" > "$work/cpu.tsv"
+python3 "$qa/base_report.py" "$work/run/profiles.json" --cpu-samples "$work/cpu.tsv" > "$work/result.json"
+```
+
+The defaults test 64, 256 and 512 loaded crystal chests, then 512 empty crystal
+chests and 512 opaque obsidian chests. The mixed base adds banners, animated
+allays, tinted glass, colored candles and lit campfires. Its three camera
+positions show the chest wall, shadows from an oblique view, and the outdoor
+horizon. Use `--case loaded-256` or `--case mixed` for a faster run. Counts for
+each mixed-base feature are configurable through `base_fixture.py --help`.
+Use `--case entities --chests 256 --entity-counts 0 24 96` to vary animated
+entities while keeping the camera, chest contents, glass and lights fixed.
+
+The probe verifies that the actual Iron Chests display caches match the
+expected contents before timing. Each measured group contains 90 frame
+intervals with named GPU pass queries inactive and a second 90-frame pass
+capture. The first window still reports the LPV timer when LPV is active.
+`profiles.json` keeps the individual runs and UTC brackets for JFR. The
+report summarizes medians and their observed range across repeated runs.
+Matched screenshots are under `minecraft/bliss-frames`, with focus, window
+visibility, DH texture, LPV texture, and OpenGL checks in `lifecycle.log`.
+Use the same save and fixture configuration for baseline and candidate runs.
+For full-pack comparisons, add `--full` and use a disposable copy of the
+save with the landmark already present in Distant Horizons' database. The
+minimal mixed replay can build that cache before the full-pack runs.
+
+## Compare terrain occupancy replay
+
+Generate the dense scene with `base_fixture.py --terrain-replay --runs 3`.
+Supply the candidate compatibility JAR with `--companion` and rebuild the
+probe with `build_probe.py`. The fixture alternates the stock replay and the
+region check in the same process. `terrain_readback` events report batch
+attempts, submitted draws, and a checksum of the actual occupancy texture.
+The GPU report has a separate `stage/lpv-occupancy-terrain` entry.
+
+## Compare Vapor view passes
+
+Generate matched shader variants and a local smeltery scene.
+
+```sh
+python3 tools/aurambliss-qa/field_fixture.py "$work/field" \
+  --density dense sparse --view opaque glass open \
+  --diagnostics minecraft/shaderpacks/AuramBliss \
+  --shaders AuramBliss AuramBliss-VaporOff AuramBliss-AtlasVaporOff
+```
+
+Use the dense-base runner command with the generated lifecycle. Add
+the installed Tinkers' Construct and Mantle JARs via `--probe`. The
+runner copies each diagnostic archive into the disposable instance
+as `AuramBliss.zip` before reloading it. This keeps the same options
+and the compatibility renderer active. Allow enough time for the
+repeated shader reloads with `--timeout`.
+
+The diagnostic variants disable Vapor in the camera and lookup draws or
+in the lookup draw alone. The fixture samples the actual Vapor texture
+and reports density and occupied cells outside the timing windows. Use
+these readbacks to check that the shutters and shader changes leave
+comparable workloads. Inspect the captures through glass and from the
+open view before interpreting timing differences.
+
+For RF, use `--shaders AuramBliss-Baseline AuramBliss-RfBloomOff
+AuramBliss-RfSharpOff` with the same `--diagnostics` source. This reloads
+each variant under the same ZIP name. The field readback counts voxels
+with live traffic and hashes the route slice data separately from the
+clock slice. Inspect the individual `draw/composite6` and
+`draw/composite11` timings along with the next draw in each sequence.
+The profiler also reports sums of those pairs for each sampled frame.
+Use `--upload-timing` to record CPU packing time, upload time and bytes
+per Vapor update in the same replay.
+
 ## Windows shader source audit
 
 Prepare the NVIDIA, AMD and Intel matrix and generate transformed GLSL on any supported host with Oculus 1.8.0. The test builds actual shader-pack programs with a Windows OpenGL 4.6 environment, then passes the resulting stages to `glslangValidator` for linking. Use a disposable client with the test probe from above.
