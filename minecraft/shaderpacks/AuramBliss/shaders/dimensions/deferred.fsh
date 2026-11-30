@@ -317,14 +317,20 @@ if (gl_FragCoord.x > 18. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257){
 	
 	vec3 mC = vec3(fog_coefficientMieR*1e-6, fog_coefficientMieG*1e-6, fog_coefficientMieB*1e-6);
 	
-	sky = calculateAtmosphere((averageSkyCol*4000./2.0), viewVector, vec3(0.0,1.0,0.0), WsunVec, -WsunVec, planetSphere, skyAbsorb, 10, blueNoise());
+	vec3 skyDirection = viewVector;
+	#ifdef AETHER_SHADER
+		// Continue the upper sky under the islands with a rounded transition at the horizon.
+		skyDirection.y = sqrt(viewVector.y * viewVector.y + 0.0009);
+		skyDirection = normalize(skyDirection);
+	#endif
+	sky = calculateAtmosphere((averageSkyCol*4000./2.0), skyDirection, vec3(0.0,1.0,0.0), WsunVec, -WsunVec, planetSphere, skyAbsorb, 10, blueNoise());
 
 	// fade atmosphere conditions for rain away when you pass above the cloud plane.
 	float heightRelativeToClouds = clamp(1.0 - max(eyeAltitude - CloudLayer0_height,0.0) / 200.0 ,0.0,1.0);
 	if (cloudRainStrength > 0.0) sky = mix(sky, averageSkyCol*4000 * (skyAbsorb*0.7+0.3), clamp(1.0 - exp(pow(clamp(-viewVector.y+0.9,0.0,1.0),2) * -5.0),0.0,1.0) * heightRelativeToClouds * cloudRainStrength);
 	
 	#ifdef ATUM_SHADER
-		sky = tintAtumAtmosphere(sky);
+		sky = tintAtumSky(sky, viewVector.y, sunElevation);
 	#endif
 	#endif
 	#ifdef AEROCHROME_MODE
@@ -342,7 +348,9 @@ if (gl_FragCoord.x > 18.+257. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+
 	WsunVec = normalize(mat3(gbufferModelViewInverse) * sunPosition) ;// * ( float(sunElevation > 1e-5)*2.0-1.0 );
 
 	vec3 sky = texelFetch2D(colortex4,ivec2(gl_FragCoord.xy)-ivec2(257,0),0).rgb/150.0;	
-	sky = mix(dot(sky, vec3(0.333)) * vec3(0.5), sky,  pow(clamp(viewVector.y+1.0,0.0,1.0),5));
+	#ifndef AETHER_SHADER
+		sky = mix(dot(sky, vec3(0.333)) * vec3(0.5), sky,  pow(clamp(viewVector.y+1.0,0.0,1.0),5));
+	#endif
 	
 	vec3 suncol = lightSourceColor;
 	#ifdef ambientLight_only
@@ -381,6 +389,9 @@ if (gl_FragCoord.x > 18.+257. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+
 
 		vec4 VL_Fog = GetVolumetricFog(mat3(gbufferModelView)*viewVector*256., -1.0,  fract(frameCounter/1.6180339887), fract(frameCounter/2.6180339887));
 
+		#ifdef NETHER_SHADER
+			BackgroundColor = auramNetherSkyColor() * VL_Fog.a / 5.0;
+		#endif
 		BackgroundColor += VL_Fog.rgb/5.0;
 
 	  	gl_FragData[0] = vec4(BackgroundColor, 1.0);

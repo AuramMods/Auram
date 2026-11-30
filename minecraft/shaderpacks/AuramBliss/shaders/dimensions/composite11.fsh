@@ -183,14 +183,9 @@ void main() {
 		float purkinje = clamp(rodExposureDepth.x/(1.0+rodExposureDepth.x)*Purkinje_strength,0,1);
 	#endif	
 
-    #ifdef AURAM_ATUM_WEATHER
-        float denseFog = smoothstep(0.35, 0.95, 1.0 - fogGuide.g);
-    #endif
   	VL_abs = clamp((1.0-VL_abs)*BLOOMY_FOG*0.75*(1.0+rainStrength) * (1.0-purkinje*0.3),0.0,1.0)*clamp(1.0-pow(cdist(texcoord.xy),15.0),0.0,1.0);
     #ifdef AURAM_ATUM_WEATHER
         if (auramWeatherActive && !auramWeatherDry && isEyeInWater == 0) {
-            // A thick dust bank should keep its own scattering color through the bloom pass.
-            VL_abs *= 1.0 - 0.88 * denseFog * auramHaboobDaylight(worldTime);
             // Screen-space bloom taps can come from bright terrain outside this ray.
             float bloomVisibility = smoothstep(0.0, 0.22, fogGuide.g);
             VL_abs *= bloomVisibility;
@@ -231,8 +226,9 @@ void main() {
 		col = clamp(col * ACESOutputMat, 0.0, 1.0);
 	#endif
     #ifdef AURAM_ATUM_WEATHER
-        // Grains in front of the fog have a diffuse sand color in the final image.
         if (auramWeatherActive && !auramWeatherDry && isEyeInWater == 0) {
+            // The volume already attenuated the scene. Add its sand color after exposure and the rod tint.
+            col += auramResolveHaboobColor(fogGuide.ba);
             col = auramResolveSand(col, texcoord);
         }
     #endif

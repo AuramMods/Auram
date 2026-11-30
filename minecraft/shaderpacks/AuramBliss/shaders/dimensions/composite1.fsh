@@ -51,6 +51,7 @@ const bool colortex5MipmapEnabled = true;
 #endif
 
 #ifdef NETHER_SHADER
+	#include "/lib/nether_ambient.glsl"
 	uniform float nightVision;
 	const bool colortex4MipmapEnabled = true;
 	uniform vec3 lightningEffect;
@@ -1103,7 +1104,8 @@ void main() {
 
 			vec3 Sky = skyFromTex(feetPlayerPos_normalized, colortex4)/30.0 * Sky_Brightness;
 			Background += Sky;
-			
+		#elif defined NETHER_SHADER
+			Background = auramNetherSkyColor();
 		#endif
 
 		#if !defined TWILIGHT_SHADER && !defined MIDNIGHT_SHADER && (RESOURCEPACK_SKY == 1 || RESOURCEPACK_SKY == 2 || RESOURCEPACK_SKY == 3)

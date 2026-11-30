@@ -142,6 +142,9 @@ float invLinZ (float lindepth){
 	#include "/lib/lightning_stuff.glsl"
 	#define BLISS_STABLE_VIEW_CLOUDS
 	#include "/lib/volumetricClouds.glsl"
+    #ifdef AURAM_ATUM_WEATHER
+        #define AURAM_RESOLVE_HABOOB_COLOR
+    #endif
 	#include "/lib/overworld_fog.glsl"
 #endif
 #ifdef NETHER_SHADER
@@ -359,7 +362,7 @@ float encodeVec2(vec2 a){
 
 
 void main() {
-#if defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
+#if defined AURAM_RESOLVE_HABOOB_COLOR || (defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN)
 	/* RENDERTARGETS:0,14 */
 #else
 	/* RENDERTARGETS:0 */
@@ -453,7 +456,12 @@ void main() {
 
 	#ifdef OVERWORLD_SHADER
 		float atmosphereAlpha = 1.0;
-		vec4 VolumetricFog = GetVolumetricFog(volumeRay.xyz, volumeRay.w, VolumetricClouds, cloudDistance, vec2(noise_2,noise_1), directLightColor, indirectLightColor, averageSkyCol_Clouds/30.0, atmosphereAlpha);
+        vec2 sandColor = vec2(0.0);
+		vec4 VolumetricFog = GetVolumetricFog(volumeRay.xyz, volumeRay.w, VolumetricClouds, cloudDistance, vec2(noise_2,noise_1), directLightColor, indirectLightColor, averageSkyCol_Clouds/30.0, atmosphereAlpha
+            #ifdef AURAM_RESOLVE_HABOOB_COLOR
+                , sandColor
+            #endif
+        );
 		#ifdef CLOUDS_INTERSECT_TERRAIN
 			VolumetricClouds.a *= atmosphereAlpha;
 		#else
@@ -480,10 +488,13 @@ void main() {
 		waterVolumetrics(vl, vec3(0.0), viewPos0, estEyeDepth, estEyeDepth, length(viewPos0), noise_1, totEpsilon, scatterCoef, indirectLightColor_dynamic, directLightColor , dot(normalize(viewPos0), normalize(sunVec* lightCol.a ) 	));
 		
 		gl_FragData[0] = clamp(vec4(vl,1.0),0.000001,65000.);
+        #ifdef AURAM_RESOLVE_HABOOB_COLOR
+            sandColor = vec2(0.0);
+        #endif
 
 	}
 
-	#if defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
+	#if defined AURAM_RESOLVE_HABOOB_COLOR || (defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN)
         float cloudTransmittance = VolumetricClouds.a;
         #ifdef AURAM_VOXY_DEPTH
             // The underwater fog pass replaces the air volume for this ray.
@@ -495,9 +506,9 @@ void main() {
         #if defined AURAM_VOXY_DEPTH && defined BLISS_COMPAT
             // Publish the actual ray endpoint with the low-resolution fog sample.
             float guideDepth = volumeRay.w >= 0.0 ? -viewPos0.z : -1.0;
-            gl_FragData[1] = vec4(cloudTransmittance, guideDepth, 0.0, 0.0);
+            gl_FragData[1] = vec4(cloudTransmittance, guideDepth, sandColor);
         #else
-            gl_FragData[1] = vec4(cloudTransmittance, 0.0, 0.0, 0.0);
+            gl_FragData[1] = vec4(cloudTransmittance, 0.0, sandColor);
         #endif
 	#endif
 }

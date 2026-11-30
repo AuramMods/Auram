@@ -141,6 +141,14 @@ uvec2 blissLpvMaterial(int blockId) {
         lightRange = 10.0;
     }
 
+    if (blockId >= BLOCK_ROSE_QUARTZ_BLOCK && blockId <= BLOCK_ROSE_QUARTZ_BUD_SMALL) {
+        // Biomes O' Plenty light levels in block.properties order, from the solid block to the smallest bud.
+        const float levels[5] = float[5](10.0, 8.0, 7.0, 6.0, 5.0);
+        lightColor = vec3(0.98, 0.57, 0.70);
+        lightRange = levels[blockId - BLOCK_ROSE_QUARTZ_BLOCK];
+        if (blockId != BLOCK_ROSE_QUARTZ_BLOCK) mixWeight = 1.0;
+    }
+
     if (blockId >= BLOCK_MIDNIGHT_LIGHT_FIRST && blockId <= BLOCK_MIDNIGHT_LIGHT_LAST) {
         // In block.properties order. RGB is from the lit texture areas, alpha is the LPV range.
         const vec4 emitters[47] = vec4[47](

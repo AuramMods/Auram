@@ -84,6 +84,17 @@ defaultValue = "ON"
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
 
+[playerPreferences.jade]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+
 [playerPreferences.passive]
 # Allows players to choose an unlocked permitted value.
 # Effect: False forces the server default without deleting saved player choices.
@@ -96,6 +107,17 @@ defaultValue = "ON"
 allowedValues = ["ON", "OFF"]
 
 [playerPreferences.players]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+
+[playerPreferences.weather-radar]
 # Allows players to choose an unlocked permitted value.
 # Effect: False forces the server default without deleting saved player choices.
 playerEditable = true

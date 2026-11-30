@@ -360,7 +360,11 @@ vec3 DoCloudLighting(
 	return directLight + indirectLight;
 }
 
-const float maxCloudTraceDistance = 16384.0;
+#ifdef AETHER_SHADER
+	const float maxCloudTraceDistance = 3072.0;
+#else
+	const float maxCloudTraceDistance = 16384.0;
+#endif
 
 // Intersect the forward ray with the cloud layer before dividing it into steps.
 vec2 cloudRayInterval(float rayY, float minHeight, float maxHeight, float traceDistance) {
@@ -657,6 +661,10 @@ vec4 renderClouds(
 	float SdotV = clamp(dot(dV_Sun, viewPos), -1.0, 1.0);
 
 	float mieDay = phaseg(SdotV, 0.85) + phaseg(SdotV, 0.75);
+	#ifdef AETHER_SHADER
+		// Soften the forward-scattering peak when looking across the sunlit deck.
+		mieDay /= 1.0 + 0.6 * mieDay;
+	#endif
 	float mieDayMulti = (phaseg(SdotV, 0.35) + phaseg(-SdotV, 0.35) * 0.5) ;
 
 	vec3 directScattering = LightColor * mieDay * 3.14 ;
@@ -704,6 +712,11 @@ vec4 renderClouds(
 	#ifdef CloudLayer0
 		float distance0;
 		vec4 layer0 = renderLayer(0, dV_view, traceDistance, interval0, Dither, viewSteps, MinHeight, MaxHeight, dV_Sun, LAYER0_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, false, distance0);
+		#ifdef AETHER_SHADER
+			// Fade premultiplied cloud color and opacity together into the sky beyond the deck.
+			float deckVisibility = 1.0 - smoothstep(512.0, maxCloudTraceDistance, interval0.x);
+			layer0 = mix(vec4(0.0, 0.0, 0.0, 1.0), layer0, deckVisibility);
+		#endif
 		vec4 scattering0 = vec4(layer0.rgb, distance0 * (1.0 - layer0.a));
 		total_extinction *= layer0.a;
 

@@ -182,7 +182,8 @@ float frontViewDepth(ivec2 pixel) {
 }
 #endif
 
-vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord, float referenceDepth, inout float CLOUDALPHA){
+vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord, float referenceDepth, inout float CLOUDALPHA, out vec2 sandColor){
+    sandColor = vec2(0.0);
 	ivec2 scaling = ivec2(1.0/VL_RENDER_RESOLUTION);
 	ivec2 posDepth  = ivec2(coord*VL_RENDER_RESOLUTION) * scaling;
 	ivec2 posColor  = ivec2(coord*VL_RENDER_RESOLUTION);
@@ -222,12 +223,15 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
 		
 		ivec2 radius = getRadius[i];
 
+        ivec2 colorPixel = posColor + radius + pos;
         ivec2 depthPixel = posDepth + (radius + pos) * scaling;
+        #if defined AURAM_ATUM_WEATHER || (defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN)
+            vec4 fogGuide = texelFetch2D(tex2, colorPixel, 0);
+        #endif
         #if defined AURAM_VOXY_DEPTH && defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
             ivec2 lastPixel = ivec2(TAA_VIEWPORT_SIZE(1.0 / texelSize)) - 1;
             if (any(lessThan(depthPixel, ivec2(0))) || any(greaterThan(depthPixel, lastPixel))) continue;
             #ifdef BLISS_COMPAT
-                vec2 fogGuide = texelFetch2D(tex2, posColor + radius + pos, 0).rg;
                 float offsetDepth = fogGuide.g;
             #else
                 float offsetDepth = frontViewDepth(depthPixel);
@@ -238,7 +242,7 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
                 if (foregroundHasVolume && offsetDepth > foregroundDepth && offsetDepth >= 0.0
                         && (referenceDepth < 0.0 || offsetDepth <= referenceDepth)) {
                     foregroundDepth = offsetDepth;
-                    foregroundTap = posColor + radius + pos;
+                    foregroundTap = colorPixel;
                 }
                 continue;
             }
@@ -256,15 +260,13 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
             float EDGES = abs(offsetDepth - referenceDepth) < diffThreshold ? 1.0 : 1e-5;
         #endif
 		
-		RESULT += texelFetch2D(tex, posColor + radius + pos, 0) * EDGES;
-
-    #if defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
-        #if defined AURAM_VOXY_DEPTH && defined BLISS_COMPAT
+		RESULT += texelFetch2D(tex, colorPixel, 0) * EDGES;
+        #if defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
             CLOUDALPHA += fogGuide.r * EDGES;
-        #else
-            CLOUDALPHA += texelFetch2D(tex2, posColor + radius + pos, 0).x * EDGES;
         #endif
-    #endif
+        #ifdef AURAM_ATUM_WEATHER
+            sandColor += fogGuide.ba * EDGES;
+        #endif
 		
     SUM += EDGES;
 	}
@@ -280,22 +282,26 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
             vec4 fallback = vec4(0.0, 0.0, 0.0, 1.0);
             float fallbackCloud = 1.0;
             #ifdef AURAM_ATUM_WEATHER
+                vec2 fallbackSand = vec2(0.0);
                 if (isEyeInWater == 0 && auramWeatherActive && !auramWeatherDry) {
                     vec2 uv = gl_FragCoord.xy * texelSize;
                     vec2 depths = frontFogDepths(ivec2(gl_FragCoord.xy), uv);
                     vec4 ray = volumeViewRay(uv / RENDER_SCALE, depths.x, depths.y);
                     ray.xyz = mat3(gbufferModelViewInverse) * ray.xyz;
                     vec3 origin = cameraPosition + gbufferModelViewInverse[3].xyz;
-                    fallback = auramTraceHaboob(origin, ray, auramHaboobDaylight(worldTime));
+                    fallback.a = auramTraceHaboob(origin, ray, auramHaboobDaylight(worldTime), fallbackSand);
                 }
             #endif
             if (foregroundDepth >= 0.0) {
                 // A shorter ray can already contain a dense plume in front of the dust.
                 vec4 foreground = texelFetch2D(tex, foregroundTap, 0);
-                float foregroundCloud = texelFetch2D(tex2, foregroundTap, 0).r;
-                if (foreground.a * foregroundCloud <= fallback.a) {
+                vec4 foregroundGuide = texelFetch2D(tex2, foregroundTap, 0);
+                if (foreground.a * foregroundGuide.r <= fallback.a) {
                     fallback = foreground;
-                    fallbackCloud = foregroundCloud;
+                    fallbackCloud = foregroundGuide.r;
+                    #ifdef AURAM_ATUM_WEATHER
+                        fallbackSand = foregroundGuide.ba;
+                    #endif
                 }
             }
             #ifdef AURAM_ATUM_WEATHER
@@ -304,8 +310,11 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
                     filtered.a *= CLOUDALPHA / SUM;
                     fallback.a *= fallbackCloud;
                     CLOUDALPHA = 1.0;
-                    return mix(fallback, filtered, smoothstep(0.0, minimumFogSupport, SUM));
+                    float support = smoothstep(0.0, minimumFogSupport, SUM);
+                    sandColor = mix(fallbackSand, sandColor / SUM, support);
+                    return mix(fallback, filtered, support);
                 }
+                sandColor = fallbackSand;
             #endif
             CLOUDALPHA = fallbackCloud;
             return fallback;
@@ -315,6 +324,9 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
         CLOUDALPHA /= SUM;
     #endif
 
+    #ifdef AURAM_ATUM_WEATHER
+        sandColor /= SUM;
+    #endif
 	return RESULT / SUM;
 }
 
@@ -459,10 +471,11 @@ void main() {
     float cloudAlpha = 1.0;
   #endif
 
+  vec2 sandColor;
   #ifdef AURAM_LOD_DEPTH
-    vec4 vl = BilateralUpscale(colortex0, colortex14, colortex12, gl_FragCoord.xy - 1.5, sqrt(texture2D(colortex12,texcoord).a/65000.0), cloudAlpha);
+    vec4 vl = BilateralUpscale(colortex0, colortex14, colortex12, gl_FragCoord.xy - 1.5, sqrt(texture2D(colortex12,texcoord).a/65000.0), cloudAlpha, sandColor);
   #else
-    vec4 vl = BilateralUpscale(colortex0, colortex14, depthtex0, gl_FragCoord.xy - 1.5, frDepth,cloudAlpha);
+    vec4 vl = BilateralUpscale(colortex0, colortex14, depthtex0, gl_FragCoord.xy - 1.5, frDepth, cloudAlpha, sandColor);
   #endif
 
   float bloomyFogMult = 1.0;
@@ -677,10 +690,11 @@ void main() {
   }
 
 ////// --------------- blidnesss
-  color.rgb *= mix(1.0,clamp( exp(pow(linearDistance*(blindness*0.2),2) * -5),0.,1.)   ,    blindness);
+  float visibility = mix(1.0, clamp(exp(-5.0 * pow(linearDistance * (blindness * 0.2), 2.0)), 0.0, 1.0), blindness);
 
 //////// --------------- darkness effect
-  color.rgb *= mix(1.0, (1.0-darknessLightFactor*2.0) * clamp(1.0-pow(length(fragpos)*(darknessFactor*0.07),2.0),0.0,1.0), darknessFactor);
+  visibility *= mix(1.0, (1.0 - darknessLightFactor * 2.0) * clamp(1.0 - pow(length(fragpos) * (darknessFactor * 0.07), 2.0), 0.0, 1.0), darknessFactor);
+  color.rgb *= visibility;
   
 ////// --------------- FINALIZE
   #ifdef display_LUT
@@ -697,6 +711,7 @@ void main() {
   gl_FragData[0].r = bloomyFogMult; // pass fog alpha so bloom can do bloomy fog
   #ifdef AURAM_ATUM_WEATHER
     gl_FragData[0].g = volumeTransmission;
+    gl_FragData[0].ba = sandColor * clamp(visibility, 0.0, 1.0);
   #endif
   gl_FragData[1].rgb = clamp(color.rgb, 0.0,68000.0);
   // gl_FragData[1].rgb =  vec3(tangentNormals.xy,0.0)  ;

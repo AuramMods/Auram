@@ -80,12 +80,12 @@ vec3 auramHaboobLight(float daylight, float exposure, float fluxFog) {
 }
 
 // Used for pixels whose surface was missed by the low-resolution fog pass.
-vec4 auramTraceHaboob(vec3 origin, vec4 ray, float daylight) {
+float auramTraceHaboob(vec3 origin, vec4 ray, float daylight, out vec2 sandColor) {
+    sandColor = vec2(0.0);
     vec2 interval = auramHaboobInterval(origin, ray.xyz, ray.w);
-    if (interval.y <= interval.x) return vec4(0.0, 0.0, 0.0, 1.0);
+    if (interval.y <= interval.x) return 1.0;
 
     float transmission = 1.0;
-    vec3 scattering = vec3(0.0);
     for (float cellStart = floor(interval.x / auramHaboobStepSize) * auramHaboobStepSize;
             cellStart < interval.y && transmission > 1e-5; cellStart += auramHaboobStepSize) {
         float distanceAlongRay = auramHaboobSampleDistance(interval, cellStart);
@@ -98,8 +98,8 @@ vec4 auramTraceHaboob(vec3 origin, vec4 ray, float daylight) {
         #ifdef AURAM_FLUX_BACKEND
             fluxFog = auramFluxFogStrength(auramSampleFlux(position.xz));
         #endif
-        scattering += auramHaboobLight(daylight, dust.y, fluxFog) * ((1.0 - stepTransmission) * transmission);
+        sandColor += auramHaboobColorGuide(daylight, dust.y, fluxFog, (1.0 - stepTransmission) * transmission);
         transmission *= stepTransmission;
     }
-    return vec4(scattering, transmission);
+    return transmission;
 }
