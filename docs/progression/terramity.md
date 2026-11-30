@@ -104,10 +104,10 @@ The section detail uses colored headings, short instructions and separate
 field notes. The ranged quest shows checked-off Adapt rewards alongside
 its pending item roll.
 
-- [Revised Journal overview](file:///private/tmp/auram-adventuring-qa/client-layout2/screenshots/adventuring-overview.png)
-- [Ranged equipment section](file:///private/tmp/auram-adventuring-qa/client-layout2/screenshots/adventuring-ranged-cluster.png)
-- [Quest detail and reward icons](file:///private/tmp/auram-adventuring-qa/client-layout2/screenshots/adventuring-detail.png)
-- [Native Patchouli guide](file:///private/tmp/auram-adventuring-qa/client-layout2/screenshots/adventuring-native-field-guide.png)
+- [Revised Journal overview](/private/tmp/auram-adventuring-qa/client-release199/screenshots/adventuring-overview.png)
+- [Ranged equipment section](/private/tmp/auram-adventuring-qa/client-release199/screenshots/adventuring-ranged-cluster.png)
+- [Quest detail and reward icons](/private/tmp/auram-adventuring-qa/client-release199/screenshots/adventuring-detail.png)
+- [Native Patchouli guide](/private/tmp/auram-adventuring-qa/client-release199/screenshots/adventuring-native-field-guide.png)
 
 ## Quest ledger
 
@@ -180,3 +180,36 @@ its pending item roll.
 | Combine Two Luck Effects (`7B07000000004100`) | Trade Under the Hills | `terramity:lucky_dice` | 20 / 4 / 0 | Rare roll | overview/accessories and lucky_dice |
 
 The Journal awards 1577 Adventuring XP, 275 Knowledge, and 2 Power across the chapter.
+
+## Verification
+
+AuramCore 1.0.199 passed 144 tests. The isolated Forge 47.4.10 server
+used Terramity 0.9.8, the installed Terramity configuration, and Auram's
+Fairy advancement override. A fresh player with a different tagged
+Patchouli book stayed undiscovered. The exact held guide and a returning
+necklace crafter enrolled independently. The dedicated server also
+started with Terramity absent.
+
+The native tests covered correct and incorrect ore tools, real Curio
+dash cooldowns, a completed Ocarina arrangement, consuming and catching
+a Fairy, committed Perish block changes, the Diamond barter, paired
+pipe travel, and damage dealt to a hostile mob. The Trial Guardian
+refused the projectile. Both Sniffers had to complete their native
+phase-one transitions before defeat credit. The test used constructed
+encounter fixtures and real damage, including the special
+Merlin and Circe defeat paths. Another player received no proof for
+those actions. It exercised all six adaptations at ranks I–III and
+again disabled. A restart kept the personal receipts and rank III.
+
+The server completed all 65 quest nodes with the verified receipts and
+fixture-supplied gear for the equipment tasks. All 132 Adapt rewards
+collected automatically. The player could separately claim the fixed
+supplies and 62 one-stack draws, including Common, Rare and Epic.
+The client test opened the actual morphed Akashic Tome guide, kept
+unavailable branches hidden, reviewed the layout in read-only mode,
+and loaded all 24 tips alongside its stock pool. The client ran in the
+background with sound and narrator disabled.
+
+- [Dedicated server log](/private/tmp/auram-adventuring-qa/dedicated-release-native199d.log)
+- [Saved progression after restart](/private/tmp/auram-adventuring-qa/dedicated-reload199d.log)
+- [AuramCore 1.0.199](https://github.com/AuramMods/AuramCore/releases/tag/1.0.199)
