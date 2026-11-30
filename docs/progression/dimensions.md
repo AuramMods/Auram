@@ -205,7 +205,11 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 ## Twilight Forest · Nightowl
 
-`twilightforest:twilight_forest` · `auram:nightowl` · Twilight Forest 4.3.2508. Native `progress_naga` and `progress_lich` introduce the world. Auram disables `tfEnforcedProgression`. The Journal uses the boss tree for guidance and records personal kill proof in any order. After Lich, the forest branches toward Hydra, Ur-Ghast and Snow Queen. The Lamp and Final Plateau are the endpoint supported by this build. The Magic Map, native advancement tree and this Journal.
+`twilightforest:twilight_forest` · `auram:nightowl` · Twilight Forest 4.3.2508. Native `progress_naga` and `progress_lich` introduce the world. The Journal uses the boss tree for guidance and records personal kill proof in any order. After Lich, the forest branches toward Hydra, Ur-Ghast and Snow Queen. The Lamp and Final Plateau are the endpoint supported by this build. Use the Magic Map, the native advancement tree and this Journal.
+
+FTB party completion grants each teammate the matching native boss advancement once they have visited the forest. This happens alongside the automatic Journal rewards, including for teammates currently in another dimension. Login, first arrival and changes to FTB party membership reconcile completed quests. Players keep native advancements they already earned, and the Journal never needs to pay a reward again to restore an unlock.
+
+The Minoshroom quest grants `progress_labyrinth`; the Knight Phantom quest grants `progress_trophy_pedestal` and `progress_knights`; Through the Thorns grants `progress_merge`, `progress_troll` and `progression_end`. The other boss quests grant their corresponding native `progress_*` advancements. Magic Maps and Hollow Hills have their own native discovery criteria. Personal kill proofs still govern Nightowl adaptations and fieldwork XP. The pack's existing `tfEnforcedProgression` default is off; the sync also works when a server turns it on.
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
@@ -237,5 +241,7 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 ## Verification
 
 The isolated Forge 47.4.10 server loaded eight chapters, 72 quests, 64 fieldwork advancements and 24 reward tables. Two connected test players exercised personal arrival and party reward gating. The fixture physically traveled to all eight realms, fired the native Blaze kill criterion both outside and inside the Nether, and staged the remaining fieldwork proofs to check all 72 quests and claim every reward tier. It checked 100 silent residence XP per 24,000 survival ticks, progress after a server restart, and the paid ranks for all 24 adaptations.
+
+The Twilight Forest sync check used four test players on Forge with `tfEnforcedProgression` enabled. A player completed the boss quests through FTB using the native mob kill criteria and a staged Final Plateau discovery. The fixture verified immediate unlocks for a teammate in another realm, catch-up on reconnect, catch-up on the first visit, catch-up when joining a progressed party, and isolation from a separate FTB team. It also verified that an existing native unlock retained its criteria and that shared unlocks left personal kill proofs with the player who earned them.
 
 The muted background macOS client loaded 80 new tips in a pool of 207. It opened the archived Aether and Atum guides without carrying the books and rendered each chapter’s full tree and quest details with FTB editing off. The screen review used seeded quest progress to expose the full trees. The fresh-character check separately verified first-visit visibility.
