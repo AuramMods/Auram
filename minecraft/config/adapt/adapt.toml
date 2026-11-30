@@ -45,7 +45,7 @@ experienceMaxLevel = 1000
 preventHunterSkillsWhenHungerApplied = true
 # Level curve mapping skill xp to skill level. Default ADAPT_BALANCED is xp(L) = 100*L^2 + 1200*L, inverted as L(xp) = (sqrt(1440000 + 400*xp) - 1200) / 200.
 # Effect: Every family in the Curves enum is selectable and each one changes xp-per-level for skills, master xp and power; docs/05 - Configuration Math.md lists the formulas.
-xpCurve = "ADAPT_BALANCED"
+xpCurve = "AURAM"
 # Flat master xp granted for each skill level a player gains.
 # Effect: Clamped to a finite non-negative value. Master xp for skill level i is playerXpPerSkillLevelUpBase + i*playerXpPerSkillLevelUpLevelMultiplier.
 playerXpPerSkillLevelUpBase = 100.0
