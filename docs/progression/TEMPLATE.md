@@ -50,7 +50,7 @@ personal skill assignment. Add optional ideas for later progression.
 
 Cover the main ways players use the mod from discovery onward. Record
 attribution and denial cases, durable first-time credit and any repeatable
-per-player caps. Record how gameplay payouts and manual Journal claims
+per-player caps. Record how gameplay payouts and automatic Adapt rewards
 were tested independently. Summarize the Knowledge budget, including when
 players can afford their first adaptations.
 
@@ -58,5 +58,6 @@ players can afford their first adaptations.
 
 Link the rendered Journal overview and cluster detail. Record what changed
 after visual inspection. Summarize fresh, out-of-order and returning-player
-results, team behavior, and actual manual claims across all three tiers.
+results, automatic Adapt payouts for teammates and returning players, and
+manual item and roll claims across all three tiers.
 Reference the tested versions and any mod releases used by the chapter.
