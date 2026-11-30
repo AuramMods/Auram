@@ -93,6 +93,22 @@ Common supplies support repeated crafting and expedition setup. Rare gives compo
 
 The [chapter](../../minecraft/config/ftbquests/quests/chapters/terramity.snbt) includes help on equipment and reloads, the ring-and-dash interaction, accepted music effects, fairy healing and actual pipe transit. Twenty-four [Terramity tips](../../minecraft/kubejs/assets/auram/tips/terramity) cover these actions and the expedition routes.
 
+## Layout review
+
+The first rendered overview left some upgrade nodes isolated when their
+dependency lines were hidden. The revised layout removes redundant gates,
+keeps native material checks on the relevant quests, and connects every
+visible node to its prerequisites. All three alloy paths converge on the
+final capstone. The compact overview fits the whole map at 1,440 × 1,000.
+The section detail uses colored headings, short instructions and separate
+field notes. The ranged quest shows checked-off Adapt rewards alongside
+its pending item roll.
+
+- [Revised Journal overview](file:///private/tmp/auram-adventuring-qa/client-layout2/screenshots/adventuring-overview.png)
+- [Ranged equipment section](file:///private/tmp/auram-adventuring-qa/client-layout2/screenshots/adventuring-ranged-cluster.png)
+- [Quest detail and reward icons](file:///private/tmp/auram-adventuring-qa/client-layout2/screenshots/adventuring-detail.png)
+- [Native Patchouli guide](file:///private/tmp/auram-adventuring-qa/client-layout2/screenshots/adventuring-native-field-guide.png)
+
 ## Quest ledger
 
 | Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
@@ -109,16 +125,16 @@ The [chapter](../../minecraft/config/ftbquests/quests/chapters/terramity.snbt) i
 | Search the End for Onyx (`7B07000000000A00`) | Read the Gem Belts | `terramity:onyx` | 18 / 3 / 0 | Common roll | ores/onyx |
 | Assemble a Prismatic Jewel (`7B07000000000B00`) | Prospect Below Y6, Search the End for Onyx | `terramity:prismatic_jewel` | 24 / 4 / 0 | Rare roll | ores/prismatic and prismatic_jewel recipe |
 | Climb to Daemonium (`7B07000000000C00`) | Read the Gem Belts | `terramity:daemonium_shotshells` | 18 / 3 / 0 | Rare roll | ores/daemonium and shell recipe |
-| Smelt the Dark Metal (`7B07000000000D00`) | Read the Gem Belts, Challenge the King of Gnomes | `terramity:dimlite_ingot` | 23 / 4 / 0 | Rare roll | ores/dimlite and recipe |
-| Forge a Lush-Cave Alloy (`7B07000000000E00`) | Read the Gem Belts, Challenge the King of Gnomes | `terramity:virentium_alloy_ingot` | 23 / 4 / 0 | Rare roll | ores/virentium and recipe |
-| Recover a Stellar Remnant (`7B07000000000F00`) | Search the End for Onyx, Wake the Super Sniffer | `terramity:cosmilite_ingot` | 24 / 4 / 0 | Rare roll | ores/cosmilite and Super Sniffer loot |
+| Smelt the Dark Metal (`7B07000000000D00`) | Challenge the King of Gnomes | `terramity:dimlite_ingot` | 23 / 4 / 0 | Rare roll | ores/dimlite and recipe |
+| Forge a Lush-Cave Alloy (`7B07000000000E00`) | Challenge the King of Gnomes | `terramity:virentium_alloy_ingot` | 23 / 4 / 0 | Rare roll | ores/virentium and recipe |
+| Recover a Stellar Remnant (`7B07000000000F00`) | Wake the Super Sniffer | `terramity:cosmilite_ingot` | 24 / 4 / 0 | Rare roll | ores/cosmilite and Super Sniffer loot |
 | Field a Flintlock (`7B07000000001000`) | Open the Terramity Guidebook | `terramity:flintlock_pistol` | 14 / 2 / 0 | Common roll | guns/overview and flintlock recipe |
 | Upgrade the Starter Pistol (`7B07000000001100`) | Field a Flintlock | `terramity:basic_pistol` | 16 / 3 / 0 | Common roll | guns and basic_pistol recipe |
 | Prove the Loadout (`7B07000000001200`) | Upgrade the Starter Pistol | `round/landed` | 18 / 3 / 0 | Common roll | native projectile damage and guns guide |
 | Build the Basic Rifle (`7B07000000001300`) | Upgrade the Starter Pistol | `terramity:basic_rifle`, `terramity:gold_round` | 20 / 3 / 0 | Rare roll | guns/ammunition and basic rifle |
 | Grow an Ammunition Supply (`7B07000000001400`) | Build the Basic Rifle | `terramity:bomb_flower_item` | 16 / 2 / 0 | Common roll | misc/bomb_flower |
-| Compare Heavy Loadouts (`7B07000000001500`) | Build the Basic Rifle, Climb to Daemonium | `terramity:advanced_automatic_rifle`, `terramity:dimlite_round` | 24 / 4 / 0 | Rare roll | guns/gun_types |
-| Try a Conductite Rifle (`7B07000000001600`) | Build the Basic Rifle, Build a Conductite Stage | `terramity:conductite_laser_rifle` | 27 / 5 / 0 | Rare roll | guns and conductite_laser_rifle recipe |
+| Compare Heavy Loadouts (`7B07000000001500`) | Build the Basic Rifle | `terramity:advanced_automatic_rifle`, `terramity:dimlite_round` | 24 / 4 / 0 | Rare roll | guns/gun_types |
+| Try a Conductite Rifle (`7B07000000001600`) | Build the Basic Rifle | `terramity:conductite_laser_rifle`, `terramity:conductite` | 27 / 5 / 0 | Rare roll | guns and conductite_laser_rifle recipe |
 | Make a Cave Gnome Trade (`7B07000000001700`) | Open the Terramity Guidebook | `barter/red_hat` | 16 / 2 / 0 | Common roll | misc/gnome_bartering |
 | Challenge the King of Gnomes (`7B07000000001800`) | Make a Cave Gnome Trade | `boss/gob` | 28 / 5 / 0 | Rare roll | bosses/gob |
 | Keep a Smithing Template (`7B07000000001900`) | Challenge the King of Gnomes | `terramity:dimlite_upgrade_smithing_template` | 18 / 3 / 0 | Rare roll | Gob loot and Dimlite smithing recipes |
@@ -131,10 +147,10 @@ The [chapter](../../minecraft/config/ftbquests/quests/chapters/terramity.snbt) i
 | Refine Iridium (`7B07000000002000`) | Defeat the Trial Guardian | `terramity:iridium` | 24 / 4 / 0 | Rare roll | ores/iridium |
 | Recover Empty Essence (`7B07000000002100`) | Decay the Nether Ceiling | `terramity:empty_essence` | 22 / 4 / 0 | Rare roll | ores/black_matter and Stygian recipes |
 | Salvage Occult Fabric (`7B07000000002200`) | Decay the Nether Ceiling | `terramity:occult_fabric` | 25 / 5 / 0 | Rare roll | structures and shadow_wizards |
-| Build with Hellspec (`7B07000000002300`) | Refine Iridium, Salvage Occult Fabric | `terramity:hellspec_alloy`, `terramity:hellspec_sword` | 26 / 5 / 0 | Rare roll | ores/hellspec and smithing recipe |
-| Shape Void Alloy (`7B07000000002400`) | Refine Iridium, Recover Empty Essence | `terramity:void_alloy`, `terramity:void_sword` | 26 / 5 / 0 | Rare roll | ores/void and smithing recipe |
-| Build a Conductite Stage (`7B07000000002500`) | Refine Iridium, Decay the Nether Ceiling | `terramity:conductite`, `terramity:conductite_sword` | 26 / 5 / 0 | Rare roll | ores/conductite and smithing recipe |
-| Answer the Chthonic Pedestal (`7B07000000002600`) | Salvage Occult Fabric, Defeat the Trial Guardian | `boss/enchanter_merlin`, `boss/sorceress_circe` | 34 / 6 / 0 | Rare roll | bosses/shadow_wizards and OfferingPedestal |
+| Build with Hellspec (`7B07000000002300`) | Salvage Occult Fabric | `terramity:hellspec_alloy`, `terramity:hellspec_sword` | 26 / 5 / 0 | Rare roll | ores/hellspec and smithing recipe |
+| Shape Void Alloy (`7B07000000002400`) | Recover Empty Essence | `terramity:void_alloy`, `terramity:void_sword` | 26 / 5 / 0 | Rare roll | ores/void and smithing recipe |
+| Build a Conductite Stage (`7B07000000002500`) | Refine Iridium | `terramity:conductite`, `terramity:conductite_sword` | 26 / 5 / 0 | Rare roll | ores/conductite and smithing recipe |
+| Answer the Chthonic Pedestal (`7B07000000002600`) | Salvage Occult Fabric | `boss/enchanter_merlin`, `boss/sorceress_circe` | 34 / 6 / 0 | Rare roll | bosses/shadow_wizards and OfferingPedestal |
 | Outlast Archmage Gundalf (`7B07000000002700`) | Answer the Chthonic Pedestal | `boss/gundalf`, `terramity:antiprism` | 45 / 8 / 1 | Chthonic Nectar ×2 | Circe phase transition and Gundalf drops |
 | Open the Profaned Ore Tier (`7B07000000002800`) | Outlast Archmage Gundalf | `terramity:profanum` | 28 / 5 / 0 | Rare roll | ores/profanum |
 | Charge the Moondrill (`7B07000000002900`) | Open the Profaned Ore Tier | `terramity:moondrill_cannon`, `terramity:battery` | 29 / 5 / 0 | Rare roll | misc/moondrill_cannon |
@@ -142,14 +158,14 @@ The [chapter](../../minecraft/config/ftbquests/quests/chapters/terramity.snbt) i
 | Forge Nyxium (`7B07000000002B00`) | Recover Opaline Moonstone | `terramity:nyxium`, `terramity:nyxium_knight_helmet` | 33 / 6 / 0 | Rare roll | nyxium and armor recipes |
 | Summon Virtue in Open Sky (`7B07000000002C00`) | Open the Profaned Ore Tier | `boss/virtue`, `terramity:angel_feather` | 34 / 6 / 0 | Rare roll | bosses/virtue and UnholyLanceProcProcedure |
 | Forge Reverium (`7B07000000002D00`) | Summon Virtue in Open Sky | `terramity:reverium`, `terramity:reverium_paladin_helmet` | 33 / 6 / 0 | Rare roll | reverium and armor recipes |
-| Break the Microcosm (`7B07000000002E00`) | Open the Profaned Ore Tier, Recover Empty Essence | `terramity:cracked_microcosm` | 31 / 6 / 0 | Rare roll | BlackHoleOnEntityTick and disabled rule fallback |
+| Break the Microcosm (`7B07000000002E00`) | Open the Profaned Ore Tier | `terramity:cracked_microcosm` | 31 / 6 / 0 | Rare roll | BlackHoleOnEntityTick and disabled rule fallback |
 | Forge Exodium (`7B07000000002F00`) | Break the Microcosm | `terramity:exodium_superalloy`, `terramity:exodium_warlock_helmet` | 33 / 6 / 0 | Rare roll | exodium and armor recipes |
 | Complete the Three End Alloys (`7B07000000003000`) | Forge Nyxium, Forge Reverium, Forge Exodium | `terramity:nyxium`, `terramity:reverium`, `terramity:exodium_superalloy` | 54 / 9 / 1 | §6Profanum Ingot ×4, Antiprism ×2, Epic roll | end alloy recipes and branch milestones |
 | Craft the Ocarina of Power (`7B07000000003100`) | Open the Terramity Guidebook | `terramity:ocarina_of_power` | 19 / 3 / 0 | Common roll | ocarina and ocarina recipe |
 | Play Your First Support Score (`7B07000000003200`) | Craft the Ocarina of Power | `music/support` | 23 / 4 / 0 | Rare roll | ocarina/tempo and finish-use procedure |
 | Arrange a Longer Song (`7B07000000003300`) | Play Your First Support Score | `terramity:music_sheet_of_bolstering`, `terramity:music_sheet_of_everlasting` | 26 / 5 / 0 | Rare roll | ocarina modifiers and fourth slot |
-| Collect the Gnome King’s Music (`7B07000000003400`) | Play Your First Support Score, Challenge the King of Gnomes | `terramity:music_sheet_of_the_gnome_king` | 25 / 5 / 0 | Rare roll | ocarina/music_sheet_of_the_gnome_king |
-| Handle the Curse Sheets (`7B07000000003500`) | Arrange a Longer Song, Recover Empty Essence | `terramity:music_sheet_of_destruction` | 29 / 5 / 0 | Rare roll | ocarina/life and destruction |
+| Collect the Gnome King’s Music (`7B07000000003400`) | Play Your First Support Score | `terramity:music_sheet_of_the_gnome_king` | 25 / 5 / 0 | Rare roll | ocarina/music_sheet_of_the_gnome_king |
+| Handle the Curse Sheets (`7B07000000003500`) | Arrange a Longer Song | `terramity:music_sheet_of_destruction` | 29 / 5 / 0 | Rare roll | ocarina/life and destruction |
 | Catch a Fairy (`7B07000000003600`) | Open the Terramity Guidebook | `fairy/captured` | 17 / 3 / 0 | minecraft:glass_bottle ×4, Common roll | valuables/fairy_bottles and fairy advancement |
 | Recover with a Pink Fairy (`7B07000000003700`) | Catch a Fairy | `fairy/healed` | 20 / 3 / 0 | Common roll | PinkFairyBottleRightclickedProcedure |
 | Find Other Fairy Colors (`7B07000000003800`) | Catch a Fairy | `terramity:blue_fairy_bottle`, `terramity:green_fairy_bottle` | 19 / 3 / 0 | Common roll | valuables/fairy_bottles |
@@ -157,7 +173,7 @@ The [chapter](../../minecraft/config/ftbquests/quests/chapters/terramity.snbt) i
 | Try the Warp Whistle (`7B07000000003A00`) | Link a Pair of Warp Pipes | `terramity:warp_whistle` | 23 / 4 / 0 | Rare roll | valuables/warp_whistle |
 | Pull the Sword from Its Shrine (`7B07000000003B00`) | Recover with a Pink Fairy | `terramity:excalibur` | 31 / 6 / 0 | Rare roll | structures/sword shrine and native pull |
 | Follow the Nether Beasts (`7B07000000003C00`) | Recover with a Pink Fairy | `boss/duskrok`, `boss/hellrok` | 28 / 5 / 0 | Rare roll | bestiary and native entity loot |
-| Clean Up with Prism Solution (`7B07000000003D00`) | Recover with a Pink Fairy, Recover Empty Essence | `terramity:prism_solution_bucket` | 24 / 4 / 0 | Rare roll | misc and Prism Solution recipes |
+| Clean Up with Prism Solution (`7B07000000003D00`) | Recover with a Pink Fairy | `terramity:prism_solution_bucket` | 24 / 4 / 0 | Rare roll | misc and Prism Solution recipes |
 | Visit the Chthonic Casino (`7B07000000003E00`) | Salvage Occult Fabric | `terramity:slot_machine` | 22 / 3 / 0 | Rare roll | misc/slot_machine |
 | Collect a Spectral Soul (`7B07000000003F00`) | Follow the Nether Beasts | `terramity:spectral_soul` | 28 / 5 / 0 | Rare roll | valuables/souls and spectral_soul recipe |
 | Study the World Scores (`7B07000000004000`) | Arrange a Longer Song | `terramity:music_sheet_of_time` | 22 / 4 / 0 | Rare roll | ocarina/music_sheet_of_time |
