@@ -1,0 +1,1750 @@
+{
+  id: "7B07000000000000"
+  filename: "terramity"
+  title: "Terramity"
+  icon: "terramity:cardboard_necklace"
+  order_index: -37
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7B07000000000100"
+      title: "Open the Terramity Guidebook"
+      icon: { id: "patchouli:guide_book", Count: 1b, tag: { "patchouli:book": "terramity:terramity_guidebook" } }
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"Terramity\",\"color\":\"#D8A676\",\"bold\":true}"
+        "{\"text\":\"• Hold the tagged Terramity Guidebook in either hand, including its Akashic Tome form.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Begin with cardboard gear if the book is out of reach.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Craft the guide with Cardboard on both sides of a Book.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000101", type: "auram:adventuring_milestone", milestone: "discovery", icon: { id: "patchouli:guide_book", Count: 1b, tag: { "patchouli:book": "terramity:terramity_guidebook" } }}
+      ]
+      rewards: [
+        {id: "7B07000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 10}
+        {id: "7B07000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 1}
+      ]
+    }
+    {
+      id: "7B07000000000200"
+      title: "A Cardboard Beginning"
+      icon: "terramity:cardboard_necklace"
+      x: -9.313d
+      y: -3.107d
+      description: [
+        "{\"text\":\"Surface Expedition\",\"color\":\"#F2CD92\",\"bold\":true}"
+        "{\"text\":\"• Craft Cardboard from two logs.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Make the Cardboard Block and surround it with the remaining Cardboard for the necklace.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Equip it in the matching Curios slot and take your first walk outside.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000201", type: "auram:adventuring_milestone", milestone: "gear/terramity:cardboard_necklace", icon: "terramity:cardboard_necklace"}
+      ]
+      rewards: [
+        {id: "7B07000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 13}
+        {id: "7B07000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 2}
+        {id: "7B07000000000212", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000000300"
+      title: "Pack a Trail Kit"
+      icon: "terramity:cardboard_pop_up_fort"
+      x: -16.807d
+      y: -2.693d
+      description: [
+        "{\"text\":\"Surface Expedition\",\"color\":\"#F2CD92\",\"bold\":true}"
+        "{\"text\":\"• Bring a portable fort, spare blocks and food on your first excursion.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the local structures before committing to a large expedition.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A fort is useful cover while an accessory cooldown is running.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000301", type: "auram:adventuring_milestone", milestone: "gear/terramity:cardboard_pop_up_fort", icon: "terramity:cardboard_pop_up_fort"}
+      ]
+      rewards: [
+        {id: "7B07000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 13}
+        {id: "7B07000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 2}
+        {id: "7B07000000000312", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000000400"
+      title: "Trade Under the Hills"
+      icon: "terramity:ruby"
+      x: -23.727d
+      y: -3.802d
+      description: [
+        "{\"text\":\"Surface Expedition\",\"color\":\"#F2CD92\",\"bold\":true}"
+        "{\"text\":\"• Visit a Dwarf where you find one and check its trade list.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Ruby ore in the Nether and Igneo Ruby in the Overworld offer other ways to get a Ruby.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The trade branch is optional and a mined gem is equally accepted.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B07000000000300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000401", type: "auram:adventuring_milestone", milestone: "gear/terramity:ruby", icon: "terramity:ruby"}
+      ]
+      rewards: [
+        {id: "7B07000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 16}
+        {id: "7B07000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 2}
+        {id: "7B07000000000412", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000000500"
+      title: "Take a Short Step"
+      icon: "terramity:sarashi"
+      x: -14.248d
+      y: -7.669d
+      description: [
+        "{\"text\":\"Surface Expedition\",\"color\":\"#F2CD92\",\"bold\":true}"
+        "{\"text\":\"• Equip a Sarashi and use Terramity’s dash key once the cooldown is clear.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• A different supported dash Curio also supplies the action proof.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A normal sprint doesn’t equip, trigger or cool down a Curio.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000501", type: "auram:adventuring_milestone", milestone: "gear/terramity:sarashi", icon: "terramity:sarashi"}
+        {id: "7B07000000000502", type: "auram:adventuring_milestone", milestone: "dash/completed", icon: "terramity:sarashi"}
+      ]
+      rewards: [
+        {id: "7B07000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 18}
+        {id: "7B07000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000000512", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000000600"
+      title: "Tune Your Dash Kit"
+      icon: "terramity:agility_ring"
+      x: -20.115d
+      y: -10.827d
+      description: [
+        "{\"text\":\"Surface Expedition\",\"color\":\"#F2CD92\",\"bold\":true}"
+        "{\"text\":\"• Equip an Agility Ring alongside an eligible dash accessory.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare the native waiting period when changing rings.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Adventuring’s Short Step adjusts the remaining cooldown after Terramity does its equipment math.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000500"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000601", type: "auram:adventuring_milestone", milestone: "gear/terramity:agility_ring", icon: "terramity:agility_ring"}
+      ]
+      rewards: [
+        {id: "7B07000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 18}
+        {id: "7B07000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000000612", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000000700"
+      title: "Specialize Your Curios"
+      icon: "terramity:swordsmans_sarashi"
+      x: -25.982d
+      y: -13.985d
+      description: [
+        "{\"text\":\"Surface Expedition\",\"color\":\"#F2CD92\",\"bold\":true}"
+        "{\"text\":\"• Make the Swordsman’s Sarashi to explore another dash style.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Test it in an open area before an encounter.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The same movement key reads equipped accessories, and the cooldown holds between dashes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B07000000000600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000701", type: "auram:adventuring_milestone", milestone: "gear/terramity:swordsmans_sarashi", icon: "terramity:swordsmans_sarashi"}
+      ]
+      rewards: [
+        {id: "7B07000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 19}
+        {id: "7B07000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000000712", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000000800"
+      title: "Read the Gem Belts"
+      icon: "terramity:ruby"
+      x: -2.609d
+      y: -7.843d
+      description: [
+        "{\"text\":\"Prospecting and Smithing\",\"color\":\"#C8E2EC\",\"bold\":true}"
+        "{\"text\":\"• Mine Terramity ore with a correct tool.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Look for Ruby in the Nether, Sapphire in cold regions, and Topaz in warm terrain.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram’s ore-processing rules still apply. Read the dropped item and use its processing route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000801", type: "auram:adventuring_milestone", milestone: "ore/any", icon: "terramity:ruby"}
+      ]
+      rewards: [
+        {id: "7B07000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 14}
+        {id: "7B07000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 2}
+        {id: "7B07000000000812", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000000900"
+      title: "Prospect Below Y6"
+      icon: "terramity:iridescent_shard"
+      x: -9.829d
+      y: -11.308d
+      description: [
+        "{\"text\":\"Prospecting and Smithing\",\"color\":\"#C8E2EC\",\"bold\":true}"
+        "{\"text\":\"• Head into deep Overworld caves and collect an Iridescent Shard.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bring a suitable tool and use the recommended distribution as a starting point.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Spread out your search and use the actual placed ore rather than relying on exposed cave faces.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000901", type: "auram:adventuring_milestone", milestone: "gear/terramity:iridescent_shard", icon: "terramity:iridescent_shard"}
+      ]
+      rewards: [
+        {id: "7B07000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 16}
+        {id: "7B07000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000000912", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000000A00"
+      title: "Search the End for Onyx"
+      icon: "terramity:onyx"
+      x: -7.242d
+      y: -12.511d
+      description: [
+        "{\"text\":\"Prospecting and Smithing\",\"color\":\"#C8E2EC\",\"bold\":true}"
+        "{\"text\":\"• Bring back Onyx from the outer End.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a route back to the portal before following the ore.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"You can forge a Prismatic Jewel once you have combined the dimension-specific gems.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000A01", type: "auram:adventuring_milestone", milestone: "gear/terramity:onyx", icon: "terramity:onyx"}
+      ]
+      rewards: [
+        {id: "7B07000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 18}
+        {id: "7B07000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000000A12", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000000B00"
+      title: "Assemble a Prismatic Jewel"
+      icon: "terramity:prismatic_jewel"
+      x: -13.876d
+      y: -15.964d
+      description: [
+        "{\"text\":\"Prospecting and Smithing\",\"color\":\"#C8E2EC\",\"bold\":true}"
+        "{\"text\":\"• Collect Ruby, Sapphire, Topaz, Onyx and an Iridescent Shard.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add Amethyst, Diamond, Emerald and Quartz at the crafting grid.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Prismatic gear and the Ocarina consume this jewel. Make a spare before starting both branches.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000000900", "7B07000000000A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000B01", type: "auram:adventuring_milestone", milestone: "gear/terramity:prismatic_jewel", icon: "terramity:prismatic_jewel"}
+      ]
+      rewards: [
+        {id: "7B07000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 24}
+        {id: "7B07000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000000B12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000000C00"
+      title: "Climb to Daemonium"
+      icon: "terramity:daemonium_shotshells"
+      x: -4.435d
+      y: -13.334d
+      description: [
+        "{\"text\":\"Prospecting and Smithing\",\"color\":\"#C8E2EC\",\"bold\":true}"
+        "{\"text\":\"• Search the high Nether for Daemonium and use its metal in the shell recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep a fire-resistant return route while mining.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The handbook’s prospecting range is Y100–120. The shell tooltip and JEI show compatible equipment.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000C01", type: "auram:adventuring_milestone", milestone: "gear/terramity:daemonium_shotshells", icon: "terramity:daemonium_shotshells"}
+      ]
+      rewards: [
+        {id: "7B07000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 18}
+        {id: "7B07000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000000C12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000000D00"
+      title: "Smelt the Dark Metal"
+      icon: "terramity:dimlite_ingot"
+      x: -1.494d
+      y: -13.751d
+      description: [
+        "{\"text\":\"Prospecting and Smithing\",\"color\":\"#C8E2EC\",\"bold\":true}"
+        "{\"text\":\"• Mine Dimlite deep in the Overworld and combine its material with Echo Shards.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bring back Dimlite before spending the matching smithing template.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Prospect around Y−64 to −44. An Echo Shard can be the more time-consuming ingredient.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000000800", "7B07000000001800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000D01", type: "auram:adventuring_milestone", milestone: "gear/terramity:dimlite_ingot", icon: "terramity:dimlite_ingot"}
+      ]
+      rewards: [
+        {id: "7B07000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 23}
+        {id: "7B07000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000000D12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000000E00"
+      title: "Forge a Lush-Cave Alloy"
+      icon: "terramity:virentium_alloy_ingot"
+      x: 1.494d
+      y: -13.751d
+      description: [
+        "{\"text\":\"Prospecting and Smithing\",\"color\":\"#C8E2EC\",\"bold\":true}"
+        "{\"text\":\"• Find Gaianite in lush caves or use the Gaia Lily route.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Combine the resulting material with Netherite Scrap.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Virentium and Dimlite offer different choices for a first smithing upgrade.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000000800", "7B07000000001800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000E01", type: "auram:adventuring_milestone", milestone: "gear/terramity:virentium_alloy_ingot", icon: "terramity:virentium_alloy_ingot"}
+      ]
+      rewards: [
+        {id: "7B07000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 23}
+        {id: "7B07000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000000E12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000000F00"
+      title: "Recover a Stellar Remnant"
+      icon: "terramity:cosmilite_ingot"
+      x: -10.224d
+      y: -17.662d
+      description: [
+        "{\"text\":\"Prospecting and Smithing\",\"color\":\"#C8E2EC\",\"bold\":true}"
+        "{\"text\":\"• Search the End for a Stellar Remnant and refine the Cosmilite material with Gold.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the earned template to upgrade Netherite.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The guide points to lower End heights, roughly Y0–50.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000000A00", "7B07000000001B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000000F01", type: "auram:adventuring_milestone", milestone: "gear/terramity:cosmilite_ingot", icon: "terramity:cosmilite_ingot"}
+      ]
+      rewards: [
+        {id: "7B07000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 24}
+        {id: "7B07000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000000F12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000001000"
+      title: "Field a Flintlock"
+      icon: "terramity:flintlock_pistol"
+      x: 6.613d
+      y: -6.128d
+      description: [
+        "{\"text\":\"Ranged Equipment\",\"color\":\"#EFBABC\",\"bold\":true}"
+        "{\"text\":\"• Put together Terramity’s Flintlock using Flint, Iron and a log.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the native item tooltip for what it loads.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram supports crouch-use to reload with an offhand shield.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001001", type: "auram:adventuring_milestone", milestone: "gear/terramity:flintlock_pistol", icon: "terramity:flintlock_pistol"}
+      ]
+      rewards: [
+        {id: "7B07000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 14}
+        {id: "7B07000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 2}
+        {id: "7B07000000001012", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000001100"
+      title: "Upgrade the Starter Pistol"
+      icon: "terramity:basic_pistol"
+      x: 11.242d
+      y: -10.418d
+      description: [
+        "{\"text\":\"Ranged Equipment\",\"color\":\"#EFBABC\",\"bold\":true}"
+        "{\"text\":\"• Use the Flintlock in the Basic Pistol recipe with Iron and Diamond.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Re-check ammunition when changing weapons.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep a known-good loadout while testing different ranges in game.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001000"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001101", type: "auram:adventuring_milestone", milestone: "gear/terramity:basic_pistol", icon: "terramity:basic_pistol"}
+      ]
+      rewards: [
+        {id: "7B07000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 16}
+        {id: "7B07000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000001112", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000001200"
+      title: "Prove the Loadout"
+      icon: "terramity:copper_round"
+      x: 8.866d
+      y: -18.132d
+      description: [
+        "{\"text\":\"Ranged Equipment\",\"color\":\"#EFBABC\",\"bold\":true}"
+        "{\"text\":\"• Land a shot with a supported Terramity round against a hostile mob.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Reload and wait for the native weapon animation where applicable.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Trials with empty weapons and targets immune to the hit leave the milestone pending.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001201", type: "auram:adventuring_milestone", milestone: "round/landed", icon: "terramity:copper_round"}
+      ]
+      rewards: [
+        {id: "7B07000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 18}
+        {id: "7B07000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000001212", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000001300"
+      title: "Build the Basic Rifle"
+      icon: "terramity:basic_rifle"
+      x: 17.836d
+      y: -13.166d
+      description: [
+        "{\"text\":\"Ranged Equipment\",\"color\":\"#EFBABC\",\"bold\":true}"
+        "{\"text\":\"• Build a Basic Rifle with the Basic Pistol, Netherite Scrap and Iron.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Make Gold Rounds for its ordinary ammunition.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Stock rounds before longer trips and keep a melee option for projectile-immune fights.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001301", type: "auram:adventuring_milestone", milestone: "gear/terramity:basic_rifle", icon: "terramity:basic_rifle"}
+        {id: "7B07000000001302", type: "auram:adventuring_milestone", milestone: "gear/terramity:gold_round", icon: "terramity:gold_round"}
+      ]
+      rewards: [
+        {id: "7B07000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 20}
+        {id: "7B07000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000001312", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000001400"
+      title: "Grow an Ammunition Supply"
+      icon: "terramity:bomb_flower_item"
+      x: 17.699d
+      y: -20.745d
+      description: [
+        "{\"text\":\"Ranged Equipment\",\"color\":\"#EFBABC\",\"bold\":true}"
+        "{\"text\":\"• Find a Bomb Flower, bring one home and harvest its renewable Gunpowder.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put the supplies near your crafting area so a trip starts with spare rounds.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The flower’s planted and ready forms are different blocks. It has a regrowth period.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001401", type: "auram:adventuring_milestone", milestone: "gear/terramity:bomb_flower_item", icon: "terramity:bomb_flower_item"}
+      ]
+      rewards: [
+        {id: "7B07000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 16}
+        {id: "7B07000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 2}
+        {id: "7B07000000001412", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000001500"
+      title: "Compare Heavy Loadouts"
+      icon: "terramity:advanced_automatic_rifle"
+      x: 23.038d
+      y: -17.006d
+      description: [
+        "{\"text\":\"Ranged Equipment\",\"color\":\"#EFBABC\",\"bold\":true}"
+        "{\"text\":\"• Build an automatic weapon and check the ammunition each model accepts.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bring the right rounds to a regular hostile encounter.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Shorter reloads and cheaper rounds can matter more than the damage preview.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000001300", "7B07000000000C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001501", type: "auram:adventuring_milestone", milestone: "gear/terramity:advanced_automatic_rifle", icon: "terramity:advanced_automatic_rifle"}
+        {id: "7B07000000001502", type: "auram:adventuring_milestone", milestone: "gear/terramity:dimlite_round", icon: "terramity:dimlite_round"}
+      ]
+      rewards: [
+        {id: "7B07000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 24}
+        {id: "7B07000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000001512", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000001600"
+      title: "Try a Conductite Rifle"
+      icon: "terramity:conductite_laser_rifle"
+      x: 27.197d
+      y: -12.395d
+      description: [
+        "{\"text\":\"Ranged Equipment\",\"color\":\"#EFBABC\",\"bold\":true}"
+        "{\"text\":\"• Use refined Conductite in its laser rifle.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the cooldown and handling before taking it into a real encounter.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Trial Guardian still requires a different source of damage.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000001300", "7B07000000002500"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001601", type: "auram:adventuring_milestone", milestone: "gear/terramity:conductite_laser_rifle", icon: "terramity:conductite_laser_rifle"}
+      ]
+      rewards: [
+        {id: "7B07000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 27}
+        {id: "7B07000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000001612", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000001700"
+      title: "Make a Cave Gnome Trade"
+      icon: "terramity:red_gnome_hat_helmet"
+      x: 9.442d
+      y: 2.844d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Offer a Diamond to a Cave Gnome and obtain its Red Gnome Hat.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Keep that hat for the Golden Gnome Statue.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Forest Gnome’s blue hat has a different route and doesn’t pay this barter.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001701", type: "auram:adventuring_milestone", milestone: "barter/red_hat", icon: "terramity:red_gnome_hat_helmet"}
+      ]
+      rewards: [
+        {id: "7B07000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 16}
+        {id: "7B07000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 2}
+        {id: "7B07000000001712", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000001800"
+      title: "Challenge the King of Gnomes"
+      icon: "terramity:gobs_gilded_hat_helmet"
+      x: 16.051d
+      y: 4.834d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Find the Court of Gnomes in a Dark Forest or swamp.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Offer the red hat at the Golden Gnome Statue and contribute real damage in the fight.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Gob is often the first source of the Dimlite or Virentium template. Keep the loot and examine which one you received.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001700"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001801", type: "auram:adventuring_milestone", milestone: "boss/gob", icon: "terramity:gobs_gilded_hat_helmet"}
+      ]
+      rewards: [
+        {id: "7B07000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 28}
+        {id: "7B07000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000001812", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000001900"
+      title: "Keep a Smithing Template"
+      icon: "terramity:dimlite_upgrade_smithing_template"
+      x: 23.362d
+      y: -5.06d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Find the Dimlite upgrade pattern if following that metal branch.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Duplicate the original using its native recipe before using it at a smithing table.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Virentium and Cosmilite use their own upgrade patterns and weapons.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B07000000001800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001901", type: "auram:adventuring_milestone", milestone: "gear/terramity:dimlite_upgrade_smithing_template", icon: "terramity:dimlite_upgrade_smithing_template"}
+      ]
+      rewards: [
+        {id: "7B07000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 18}
+        {id: "7B07000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000001912", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000001A00"
+      title: "Recover a Sniffer Egg"
+      icon: "minecraft:sniffer_egg"
+      x: 24.004d
+      y: -2.426d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Search Ancient Outcrops and other eligible Terramity loot for a Sniffer Egg.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Hatch the egg and craft the Lightning Staff.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read the Super Sniffer entry before using the staff near the adult.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001A01", type: "auram:adventuring_milestone", milestone: "gear/minecraft:sniffer_egg", icon: "minecraft:sniffer_egg"}
+        {id: "7B07000000001A02", type: "auram:adventuring_milestone", milestone: "gear/terramity:lightning_staff", icon: "terramity:lightning_staff"}
+      ]
+      rewards: [
+        {id: "7B07000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 23}
+        {id: "7B07000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000001A12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000001B00"
+      title: "Wake the Super Sniffer"
+      icon: "terramity:super_sniffers_pelt"
+      x: 31.005d
+      y: -3.133d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Prepare an arena and strike next to an ordinary Sniffer with the Lightning Staff.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fight the new boss and recover its native loot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"An obsidian shield-wall helps you avoid the beam. You still need room to move when the arena changes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001A00"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001B01", type: "auram:adventuring_milestone", milestone: "boss/super_sniffer", icon: "terramity:super_sniffers_pelt"}
+      ]
+      rewards: [
+        {id: "7B07000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 31}
+        {id: "7B07000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 6}
+        {id: "7B07000000001B12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000001C00"
+      title: "Face the Ultra Sniffer"
+      icon: "terramity:ultra_sniffers_pelt"
+      x: 38.006d
+      y: -3.841d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Return to a Super Sniffer with endgame gear.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Apply a second lightning strike in phase two once the boss falls to ten percent health or lower.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This optional challenge grants its own rare loot and a music sheet. The main progression follows the Spire.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B07000000001B00"]
+      shape: "hexagon"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001C01", type: "auram:adventuring_milestone", milestone: "boss/ultra_sniffer", icon: "terramity:ultra_sniffers_pelt"}
+      ]
+      rewards: [
+        {id: "7B07000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 46}
+        {id: "7B07000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 8}
+        {id: "7B07000000001C12", auto: "disabled", type: "item", item: "terramity:gold_round", count: 24}
+      ]
+    }
+    {
+      id: "7B07000000001D00"
+      title: "Find the Trial Spire"
+      icon: "terramity:spire_key"
+      x: 21.28d
+      y: 9.269d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Search an ocean Trial Spire for a Spire Key.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Prepare melee weapons and use the key in the Spire’s lock when ready.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check how to get out of the room before starting the fight.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001D01", type: "auram:adventuring_milestone", milestone: "gear/terramity:spire_key", icon: "terramity:spire_key"}
+      ]
+      rewards: [
+        {id: "7B07000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 21}
+        {id: "7B07000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000001D12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000001E00"
+      title: "Defeat the Trial Guardian"
+      icon: "terramity:perish_staff"
+      x: 27.487d
+      y: 11.972d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Fight the Trial Guardian using melee or another accepted non-projectile source.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Retrieve the Perish Staff and examine the dropped upgrade template.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Guardian blocks projectile damage. Leave the rifle in reserve for the trip home.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001D00"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001E01", type: "auram:adventuring_milestone", milestone: "boss/trial_guardian", icon: "terramity:perish_staff"}
+      ]
+      rewards: [
+        {id: "7B07000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 33}
+        {id: "7B07000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 6}
+        {id: "7B07000000001E12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000001F00"
+      title: "Decay the Nether Ceiling"
+      icon: "terramity:black_matter"
+      x: 36.717d
+      y: 8.789d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Take the Perish Staff to Bedrock Black Matter Ore near the top of the Nether.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use it to decay the ore and mine the resulting block.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Practice on the correct block. A failed use can still spend native durability.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001E00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000001F01", type: "auram:adventuring_milestone", milestone: "perish/converted", icon: "terramity:black_matter"}
+        {id: "7B07000000001F02", type: "auram:adventuring_milestone", milestone: "gear/terramity:black_matter", icon: "terramity:black_matter"}
+      ]
+      rewards: [
+        {id: "7B07000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 27}
+        {id: "7B07000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000001F12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002000"
+      title: "Refine Iridium"
+      icon: "terramity:iridium"
+      x: 25.556d
+      y: 22.984d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Mine deep Iridium in the Overworld, Nether or End using an appropriate advanced tool.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Smelt the material and make the Iridium base for your next upgrade.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the installed recipe viewer to check harvest tier and the base gear before heading out.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001E00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002001", type: "auram:adventuring_milestone", milestone: "gear/terramity:iridium", icon: "terramity:iridium"}
+      ]
+      rewards: [
+        {id: "7B07000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 24}
+        {id: "7B07000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000002012", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002100"
+      title: "Recover Empty Essence"
+      icon: "terramity:empty_essence"
+      x: 45.356d
+      y: 0.478d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Drop Black Matter into Stygian Blood and recover the Empty Essence.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Protect the equipment you carry through the fluid.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Stygian Safety Talisman protects the wearer. Prism Solution removes eligible curses from gear.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002101", type: "auram:adventuring_milestone", milestone: "gear/terramity:empty_essence", icon: "terramity:empty_essence"}
+      ]
+      rewards: [
+        {id: "7B07000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 22}
+        {id: "7B07000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000002112", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002200"
+      title: "Salvage Occult Fabric"
+      icon: "terramity:occult_fabric"
+      x: 42.487d
+      y: 12.797d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Descend to a Chthonic Dungeon under the Nether lava and recover Occult Fabric from its native enemies.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Take one fabric to the Cathedral route.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Plan a way back through the lava before collecting supplies in the dungeon.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000001F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002201", type: "auram:adventuring_milestone", milestone: "gear/terramity:occult_fabric", icon: "terramity:occult_fabric"}
+      ]
+      rewards: [
+        {id: "7B07000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 25}
+        {id: "7B07000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000002212", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002300"
+      title: "Build with Hellspec"
+      icon: "terramity:hellspec_alloy"
+      x: 34.62d
+      y: 23.609d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Make Hellspec with Iridium, Black Matter and Chthonic Crystal.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the matching template to make a real piece of Hellspec equipment.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The alternatives use their own materials and templates. A Hellspec sword works where the Trial Guardian rejects rounds.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000002000", "7B07000000002200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002301", type: "auram:adventuring_milestone", milestone: "gear/terramity:hellspec_alloy", icon: "terramity:hellspec_alloy"}
+        {id: "7B07000000002302", type: "auram:adventuring_milestone", milestone: "gear/terramity:hellspec_sword", icon: "terramity:hellspec_sword"}
+      ]
+      rewards: [
+        {id: "7B07000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 26}
+        {id: "7B07000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000002312", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002400"
+      title: "Shape Void Alloy"
+      icon: "terramity:void_alloy"
+      x: 30.263d
+      y: 27.218d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Combine the correct base resources with Empty Essence for Void Alloy.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bring the Void template and Iridium gear to the smithing table.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Protect the finished equipment before testing the Stygian fluid again.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000002000", "7B07000000002100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002401", type: "auram:adventuring_milestone", milestone: "gear/terramity:void_alloy", icon: "terramity:void_alloy"}
+        {id: "7B07000000002402", type: "auram:adventuring_milestone", milestone: "gear/terramity:void_sword", icon: "terramity:void_sword"}
+      ]
+      rewards: [
+        {id: "7B07000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 26}
+        {id: "7B07000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000002412", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002500"
+      title: "Build a Conductite Stage"
+      icon: "terramity:conductite"
+      x: 25.332d
+      y: 30.311d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Combine Iridium and Black Matter with the Circuit Board recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Smith Conductite onto Iridium using the matching template.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep an extra ingot for optional machinery and the laser rifle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000002000", "7B07000000001F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002501", type: "auram:adventuring_milestone", milestone: "gear/terramity:conductite", icon: "terramity:conductite"}
+        {id: "7B07000000002502", type: "auram:adventuring_milestone", milestone: "gear/terramity:conductite_sword", icon: "terramity:conductite_sword"}
+      ]
+      rewards: [
+        {id: "7B07000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 26}
+        {id: "7B07000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000002512", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002600"
+      title: "Answer the Chthonic Pedestal"
+      icon: "terramity:occult_fabric"
+      x: 47.139d
+      y: 11.284d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Offer Occult Fabric at the Chthonic Cathedral above the Nether ceiling.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Engage Merlin and Circe in the marked arena.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The encounter changes phases on its own timer. Stay nearby and follow Circe’s last transition.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000002200", "7B07000000001E00"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002601", type: "auram:adventuring_milestone", milestone: "boss/enchanter_merlin", icon: "terramity:occult_fabric"}
+        {id: "7B07000000002602", type: "auram:adventuring_milestone", milestone: "boss/sorceress_circe", icon: "terramity:occult_fabric"}
+      ]
+      rewards: [
+        {id: "7B07000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 34}
+        {id: "7B07000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 6}
+        {id: "7B07000000002612", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002700"
+      title: "Outlast Archmage Gundalf"
+      icon: "terramity:antiprism"
+      x: 50.797d
+      y: 12.16d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Follow the fight through Circe’s transformation to Gundalf.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Contribute to the final fight and recover its Antiprisms.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Save the Antiprisms for the three different end alloy recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000002600"]
+      shape: "hexagon"
+      size: 2.0d
+      tasks: [
+        {id: "7B07000000002701", type: "auram:adventuring_milestone", milestone: "boss/gundalf", icon: "terramity:antiprism"}
+        {id: "7B07000000002702", type: "auram:adventuring_milestone", milestone: "gear/terramity:antiprism", icon: "terramity:antiprism"}
+      ]
+      rewards: [
+        {id: "7B07000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 45}
+        {id: "7B07000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 8}
+        {id: "7B07000000002712", auto: "no_toast", type: "auram:adapt_power", amount: 1}
+        {id: "7B07000000002713", auto: "disabled", type: "item", item: "terramity:chthonic_nectar", count: 2}
+      ]
+    }
+    {
+      id: "7B07000000002800"
+      title: "Open the Profaned Ore Tier"
+      icon: "terramity:profanum"
+      x: 54.455d
+      y: 13.035d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Mine deep Profaned Ore with a suitable endgame-tier pick.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Refine the raw material into Profanum before setting up the alloy branches.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The ore can hurt on contact. Check your pick and approach the exposed face carefully.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000002700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002801", type: "auram:adventuring_milestone", milestone: "gear/terramity:profanum", icon: "terramity:profanum"}
+      ]
+      rewards: [
+        {id: "7B07000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 28}
+        {id: "7B07000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000002812", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002900"
+      title: "Charge the Moondrill"
+      icon: "terramity:moondrill_cannon"
+      x: 59.934d
+      y: 7.345d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Place the Battery below the Moondrill Cannon and keep its beam path clear.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Trigger it during the native nighttime window.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The code accepts times after 17,500 and before 18,500 ticks. You can wait for the right time rather than cycling the input rapidly.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000002800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002901", type: "auram:adventuring_milestone", milestone: "gear/terramity:moondrill_cannon", icon: "terramity:moondrill_cannon"}
+        {id: "7B07000000002902", type: "auram:adventuring_milestone", milestone: "gear/terramity:battery", icon: "terramity:battery"}
+      ]
+      rewards: [
+        {id: "7B07000000002910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 29}
+        {id: "7B07000000002911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000002912", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002A00"
+      title: "Recover Opaline Moonstone"
+      icon: "terramity:opaline_moonstone"
+      x: 63.707d
+      y: 7.807d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Use the Cannon to bring down Moonstone material and recover an Opaline Moonstone from it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read the guide’s Cannon diagram to orient the assembly before spending the Battery.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000002900"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002A01", type: "auram:adventuring_milestone", milestone: "gear/terramity:opaline_moonstone", icon: "terramity:opaline_moonstone"}
+      ]
+      rewards: [
+        {id: "7B07000000002A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 30}
+        {id: "7B07000000002A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000002A12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002B00"
+      title: "Forge Nyxium"
+      icon: "terramity:nyxium"
+      x: 67.48d
+      y: 8.269d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Combine Profanum, Antiprism and Opaline Moonstone into Nyxium.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put the alloy to use in a Nyxium Knight helmet.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The other two final branches use different final ingredients.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000002A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002B01", type: "auram:adventuring_milestone", milestone: "gear/terramity:nyxium", icon: "terramity:nyxium"}
+        {id: "7B07000000002B02", type: "auram:adventuring_milestone", milestone: "gear/terramity:nyxium_knight_helmet", icon: "terramity:nyxium_knight_helmet"}
+      ]
+      rewards: [
+        {id: "7B07000000002B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 33}
+        {id: "7B07000000002B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 6}
+        {id: "7B07000000002B12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002C00"
+      title: "Summon Virtue in Open Sky"
+      icon: "terramity:unholy_lance"
+      x: 58.112d
+      y: 13.911d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Charge and throw the Unholy Lance into open Overworld sky and wait for the scripted arrival.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Defeat Virtue and recover an Angel Feather.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check sky access before attempting the throw and keep the arena clear.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000002800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002C01", type: "auram:adventuring_milestone", milestone: "boss/virtue", icon: "terramity:unholy_lance"}
+        {id: "7B07000000002C02", type: "auram:adventuring_milestone", milestone: "gear/terramity:angel_feather", icon: "terramity:angel_feather"}
+      ]
+      rewards: [
+        {id: "7B07000000002C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 34}
+        {id: "7B07000000002C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 6}
+        {id: "7B07000000002C12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002D00"
+      title: "Forge Reverium"
+      icon: "terramity:reverium"
+      x: 61.77d
+      y: 14.787d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Combine Profanum, Antiprism and Angel Feathers into Reverium.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Craft the Paladin’s helmet from the alloy.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Read the real armor recipe before spending all your materials on a weapon.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000002C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002D01", type: "auram:adventuring_milestone", milestone: "gear/terramity:reverium", icon: "terramity:reverium"}
+        {id: "7B07000000002D02", type: "auram:adventuring_milestone", milestone: "gear/terramity:reverium_paladin_helmet", icon: "terramity:reverium_paladin_helmet"}
+      ]
+      rewards: [
+        {id: "7B07000000002D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 33}
+        {id: "7B07000000002D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 6}
+        {id: "7B07000000002D12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002E00"
+      title: "Break the Microcosm"
+      icon: "terramity:cracked_microcosm"
+      x: 55.187d
+      y: 20.213d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Use the native Black Hole interaction with Empty Essence and recover a Cracked Microcosm at a prepared location.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"On servers with Terramity explosives disabled, the Black Hole Bomb follows its alternate native output route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000002800", "7B07000000002100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002E01", type: "auram:adventuring_milestone", milestone: "gear/terramity:cracked_microcosm", icon: "terramity:cracked_microcosm"}
+      ]
+      rewards: [
+        {id: "7B07000000002E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 31}
+        {id: "7B07000000002E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 6}
+        {id: "7B07000000002E12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000002F00"
+      title: "Forge Exodium"
+      icon: "terramity:exodium_superalloy"
+      x: 58.661d
+      y: 21.485d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Combine Profanum, Antiprism and a Cracked Microcosm into Exodium.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Make a Warlock helmet from the superalloy.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This branch completes the material series even if you explored the other routes in a different order.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000002E00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000002F01", type: "auram:adventuring_milestone", milestone: "gear/terramity:exodium_superalloy", icon: "terramity:exodium_superalloy"}
+        {id: "7B07000000002F02", type: "auram:adventuring_milestone", milestone: "gear/terramity:exodium_warlock_helmet", icon: "terramity:exodium_warlock_helmet"}
+      ]
+      rewards: [
+        {id: "7B07000000002F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 33}
+        {id: "7B07000000002F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 6}
+        {id: "7B07000000002F12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000003000"
+      title: "Complete the Three End Alloys"
+      icon: "terramity:prismatic_gauntlet"
+      x: 71.252d
+      y: 8.732d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Complete the Nyxium, Reverium and Exodium branches and show all three final materials.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Equip the tools and armor you prefer for future Terramity expeditions.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Virtue, the Moondrill and the Microcosm are parallel ways of extending the campaign.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000002B00", "7B07000000002D00", "7B07000000002F00"]
+      shape: "hexagon"
+      size: 2.0d
+      tasks: [
+        {id: "7B07000000003001", type: "auram:adventuring_milestone", milestone: "gear/terramity:nyxium", icon: "terramity:nyxium"}
+        {id: "7B07000000003002", type: "auram:adventuring_milestone", milestone: "gear/terramity:reverium", icon: "terramity:reverium"}
+        {id: "7B07000000003003", type: "auram:adventuring_milestone", milestone: "gear/terramity:exodium_superalloy", icon: "terramity:exodium_superalloy"}
+      ]
+      rewards: [
+        {id: "7B07000000003010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 54}
+        {id: "7B07000000003011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 9}
+        {id: "7B07000000003012", auto: "no_toast", type: "auram:adapt_power", amount: 1}
+        {id: "7B07000000003013", auto: "disabled", type: "item", item: "terramity:profanum", count: 4}
+        {id: "7B07000000003014", auto: "disabled", type: "item", item: "terramity:antiprism", count: 2}
+        {id: "7B07000000003015", auto: "disabled", type: "random", table_id: 8865054391502172163L}
+      ]
+    }
+    {
+      id: "7B07000000003100"
+      title: "Craft the Ocarina of Power"
+      icon: "terramity:ocarina_of_power"
+      x: 0.0d
+      y: 8.12d
+      description: [
+        "{\"text\":\"Ocarina Arrangements\",\"color\":\"#D6B8EB\",\"bold\":true}"
+        "{\"text\":\"• Combine the Sapphire, Oak Wood and Prismatic Jewel in the Ocarina recipe.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Sneak-use the Ocarina to open its arrangement screen.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Choose the song and add a sheet before testing the native effect.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003101", type: "auram:adventuring_milestone", milestone: "gear/terramity:ocarina_of_power", icon: "terramity:ocarina_of_power"}
+      ]
+      rewards: [
+        {id: "7B07000000003110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 19}
+        {id: "7B07000000003111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000003112", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000003200"
+      title: "Play Your First Support Score"
+      icon: "terramity:music_sheet_of_tempo"
+      x: 0.0d
+      y: 13.804d
+      description: [
+        "{\"text\":\"Ocarina Arrangements\",\"color\":\"#D6B8EB\",\"bold\":true}"
+        "{\"text\":\"• Find a support sheet like Tempo and equip it through the Ocarina menu.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Hold use until it finishes playing and the support effect takes hold.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Tempo sheet appears in eligible exploration loot. A completed cast with another supported sheet also counts.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000003100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003201", type: "auram:adventuring_milestone", milestone: "music/support", icon: "terramity:music_sheet_of_tempo"}
+      ]
+      rewards: [
+        {id: "7B07000000003210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 23}
+        {id: "7B07000000003211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000003212", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000003300"
+      title: "Arrange a Longer Song"
+      icon: "terramity:music_sheet_of_bolstering"
+      x: 3.506d
+      y: 19.282d
+      description: [
+        "{\"text\":\"Ocarina Arrangements\",\"color\":\"#D6B8EB\",\"bold\":true}"
+        "{\"text\":\"• Find Bolstering and Everlasting for more powerful arrangements.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare cooldown, strength and duration with different song choices.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Elegy of the Night enables a fourth slot. The amplifier and time bonuses belong to the native arrangement.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000003200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003301", type: "auram:adventuring_milestone", milestone: "gear/terramity:music_sheet_of_bolstering", icon: "terramity:music_sheet_of_bolstering"}
+        {id: "7B07000000003302", type: "auram:adventuring_milestone", milestone: "gear/terramity:music_sheet_of_everlasting", icon: "terramity:music_sheet_of_everlasting"}
+      ]
+      rewards: [
+        {id: "7B07000000003310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 26}
+        {id: "7B07000000003311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000003312", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000003400"
+      title: "Collect the Gnome King’s Music"
+      icon: "terramity:music_sheet_of_the_gnome_king"
+      x: -6.938d
+      y: 18.669d
+      description: [
+        "{\"text\":\"Ocarina Arrangements\",\"color\":\"#D6B8EB\",\"bold\":true}"
+        "{\"text\":\"• Recover the Gnome King’s sheet from Gob or revisit its boss loot.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Add it to an arrangement and compare it with ordinary support sheets.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Later encounters have distinct sheets for other builds.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000003200", "7B07000000001800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003401", type: "auram:adventuring_milestone", milestone: "gear/terramity:music_sheet_of_the_gnome_king", icon: "terramity:music_sheet_of_the_gnome_king"}
+      ]
+      rewards: [
+        {id: "7B07000000003410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 25}
+        {id: "7B07000000003411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000003412", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000003500"
+      title: "Handle the Curse Sheets"
+      icon: "terramity:music_sheet_of_destruction"
+      x: 8.962d
+      y: 24.115d
+      description: [
+        "{\"text\":\"Ocarina Arrangements\",\"color\":\"#D6B8EB\",\"bold\":true}"
+        "{\"text\":\"• Expose a Life sheet to Stygian Blood to find the Destruction variant.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use both the handbook and the arrangement preview before playing unfamiliar music.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep curses away from the gear you intend to bring back intact.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000003300", "7B07000000002100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003501", type: "auram:adventuring_milestone", milestone: "gear/terramity:music_sheet_of_destruction", icon: "terramity:music_sheet_of_destruction"}
+      ]
+      rewards: [
+        {id: "7B07000000003510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 29}
+        {id: "7B07000000003511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000003512", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000003600"
+      title: "Catch a Fairy"
+      icon: "terramity:pink_fairy_bottle"
+      x: -8.501d
+      y: 4.363d
+      description: [
+        "{\"text\":\"Fairies and Travel\",\"color\":\"#B7E2BF\",\"bold\":true}"
+        "{\"text\":\"• Find a Fairy Fountain and use an empty Glass Bottle on a Pink Fairy.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Search around the stone boundary where the fountains can generate.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A caught Fairy is a useful reserve for long trips.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003601", type: "auram:adventuring_milestone", milestone: "fairy/captured", icon: "terramity:pink_fairy_bottle"}
+      ]
+      rewards: [
+        {id: "7B07000000003610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 17}
+        {id: "7B07000000003611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000003612", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 4}
+        {id: "7B07000000003613", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000003700"
+      title: "Recover with a Pink Fairy"
+      icon: "terramity:pink_fairy_bottle"
+      x: -12.43d
+      y: 9.502d
+      description: [
+        "{\"text\":\"Fairies and Travel\",\"color\":\"#B7E2BF\",\"bold\":true}"
+        "{\"text\":\"• Open the Pink Fairy Bottle while injured to restore health.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Practice in a safe place where you can see how much it heals.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep a separate bottle if you want the native automatic rescue in reserve.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000003600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003701", type: "auram:adventuring_milestone", milestone: "fairy/healed", icon: "terramity:pink_fairy_bottle"}
+      ]
+      rewards: [
+        {id: "7B07000000003710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 20}
+        {id: "7B07000000003711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000003712", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000003800"
+      title: "Find Other Fairy Colors"
+      icon: "terramity:blue_fairy_bottle"
+      x: -15.944d
+      y: 5.059d
+      description: [
+        "{\"text\":\"Fairies and Travel\",\"color\":\"#B7E2BF\",\"bold\":true}"
+        "{\"text\":\"• Bottled Blue and Green Fairies have their own uses.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the guide and keep enough bottles to try each color.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This branch accepts the actual bottled items so you can compare them side by side.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B07000000003600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003801", type: "auram:adventuring_milestone", milestone: "gear/terramity:blue_fairy_bottle", icon: "terramity:blue_fairy_bottle"}
+        {id: "7B07000000003802", type: "auram:adventuring_milestone", milestone: "gear/terramity:green_fairy_bottle", icon: "terramity:green_fairy_bottle"}
+      ]
+      rewards: [
+        {id: "7B07000000003810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 19}
+        {id: "7B07000000003811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000003812", auto: "disabled", type: "random", table_id: 8865054391502172161L}
+      ]
+    }
+    {
+      id: "7B07000000003900"
+      title: "Link a Pair of Warp Pipes"
+      icon: "terramity:plumbers_wrench"
+      x: -16.849d
+      y: 2.516d
+      description: [
+        "{\"text\":\"Fairies and Travel\",\"color\":\"#B7E2BF\",\"bold\":true}"
+        "{\"text\":\"• Use the Plumber’s Wrench to connect a compatible pair of pipes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use the native entrance and travel far enough to test the link.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Black entrances route to a white exit. Test the direction for one-way varieties.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000003600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003901", type: "auram:adventuring_milestone", milestone: "gear/terramity:plumbers_wrench", icon: "terramity:plumbers_wrench"}
+        {id: "7B07000000003902", type: "auram:adventuring_milestone", milestone: "travel/warp_pipe", icon: "terramity:plumbers_wrench"}
+      ]
+      rewards: [
+        {id: "7B07000000003910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 23}
+        {id: "7B07000000003911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000003912", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000003A00"
+      title: "Try the Warp Whistle"
+      icon: "terramity:warp_whistle"
+      x: -23.787d
+      y: 3.551d
+      description: [
+        "{\"text\":\"Fairies and Travel\",\"color\":\"#B7E2BF\",\"bold\":true}"
+        "{\"text\":\"• Hold the Warp Whistle through a full play under open Overworld sky and try the brief Tornado route.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Clear the area before playing. A roof can prevent the native transport.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000003900"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003A01", type: "auram:adventuring_milestone", milestone: "gear/terramity:warp_whistle", icon: "terramity:warp_whistle"}
+      ]
+      rewards: [
+        {id: "7B07000000003A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 23}
+        {id: "7B07000000003A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000003A12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000003B00"
+      title: "Pull the Sword from Its Shrine"
+      icon: "terramity:excalibur"
+      x: -14.048d
+      y: 15.865d
+      description: [
+        "{\"text\":\"Fairies and Travel\",\"color\":\"#B7E2BF\",\"bold\":true}"
+        "{\"text\":\"• Find the Sword Shrine during exploration and return once you have the required thirteen maximum hearts.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Retrieve Excalibur through the shrine’s native interaction.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Healing refills existing hearts. Build permanent capacity before returning to the shrine.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B07000000003700"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003B01", type: "auram:adventuring_milestone", milestone: "gear/terramity:excalibur", icon: "terramity:excalibur"}
+      ]
+      rewards: [
+        {id: "7B07000000003B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 31}
+        {id: "7B07000000003B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 6}
+        {id: "7B07000000003B12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000003C00"
+      title: "Follow the Nether Beasts"
+      icon: "terramity:spiteful_soul"
+      x: -17.548d
+      y: 13.415d
+      description: [
+        "{\"text\":\"Fairies and Travel\",\"color\":\"#B7E2BF\",\"bold\":true}"
+        "{\"text\":\"• Find Duskrok and Hellrok in their relevant Terramity routes.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Contribute to both encounters and compare their native loot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Hellrok can provide a Spiteful Soul. The main campaign can proceed without this branch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B07000000003700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003C01", type: "auram:adventuring_milestone", milestone: "boss/duskrok", icon: "terramity:spiteful_soul"}
+        {id: "7B07000000003C02", type: "auram:adventuring_milestone", milestone: "boss/hellrok", icon: "terramity:spiteful_soul"}
+      ]
+      rewards: [
+        {id: "7B07000000003C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 28}
+        {id: "7B07000000003C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000003C12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000003D00"
+      title: "Clean Up with Prism Solution"
+      icon: "terramity:prism_solution_bucket"
+      x: -20.403d
+      y: 10.471d
+      description: [
+        "{\"text\":\"Fairies and Travel\",\"color\":\"#B7E2BF\",\"bold\":true}"
+        "{\"text\":\"• Get Prism Solution and use it on eligible cursed gear.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Explore its recovery benefits separately from Stygian Blood.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use a spare item for your first trial so you can read the before and after effects.\",\"color\":\"#EEE9DA\"}"
+      ]
+      hide_dependency_lines: 1b
+      dependencies: ["7B07000000003700", "7B07000000002100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003D01", type: "auram:adventuring_milestone", milestone: "gear/terramity:prism_solution_bucket", icon: "terramity:prism_solution_bucket"}
+      ]
+      rewards: [
+        {id: "7B07000000003D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 24}
+        {id: "7B07000000003D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000003D12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000003E00"
+      title: "Visit the Chthonic Casino"
+      icon: "terramity:slot_machine"
+      x: 41.544d
+      y: 21.197d
+      description: [
+        "{\"text\":\"From the Court to the Cathedral\",\"color\":\"#EDABA2\",\"bold\":true}"
+        "{\"text\":\"• Find a Slot Machine in the Chthonic Dungeon or Casino.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• It reads the wager from the offhand and can consume the entire stack.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep unique equipment and progression materials somewhere safe. This quest accepts finding the block without gambling.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B07000000002200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003E01", type: "auram:adventuring_milestone", milestone: "gear/terramity:slot_machine", icon: "terramity:slot_machine"}
+      ]
+      rewards: [
+        {id: "7B07000000003E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 22}
+        {id: "7B07000000003E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 3}
+        {id: "7B07000000003E12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000003F00"
+      title: "Collect a Spectral Soul"
+      icon: "terramity:spectral_soul"
+      x: -22.666d
+      y: 17.327d
+      description: [
+        "{\"text\":\"Fairies and Travel\",\"color\":\"#B7E2BF\",\"bold\":true}"
+        "{\"text\":\"• Collect a Lost Soul from a Mausoleum or Duskrok and an Accursed Soul from a spawner.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use a Spiteful Soul from Hellrok and check the full recipe in JEI.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Warden Souls have a separate source and their own danger. You can complete this quest without attacking villagers.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000003C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000003F01", type: "auram:adventuring_milestone", milestone: "gear/terramity:spectral_soul", icon: "terramity:spectral_soul"}
+      ]
+      rewards: [
+        {id: "7B07000000003F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 28}
+        {id: "7B07000000003F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 5}
+        {id: "7B07000000003F12", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000004000"
+      title: "Study the World Scores"
+      icon: "terramity:music_sheet_of_time"
+      x: 0.0d
+      y: 25.172d
+      description: [
+        "{\"text\":\"Ocarina Arrangements\",\"color\":\"#D6B8EB\",\"bold\":true}"
+        "{\"text\":\"• Look up the Music Sheet of Time and related world scores.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Read each effect before playing it on a shared server.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Lasting Encore applies to personal support effects. World effects use the song’s native timing.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000003300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000004001", type: "auram:adventuring_milestone", milestone: "gear/terramity:music_sheet_of_time", icon: "terramity:music_sheet_of_time"}
+      ]
+      rewards: [
+        {id: "7B07000000004010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 22}
+        {id: "7B07000000004011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000004012", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+    {
+      id: "7B07000000004100"
+      title: "Combine Two Luck Effects"
+      icon: "terramity:lucky_dice"
+      x: -30.648d
+      y: -4.911d
+      description: [
+        "{\"text\":\"Surface Expedition\",\"color\":\"#F2CD92\",\"bold\":true}"
+        "{\"text\":\"• Equip Lucky Dice and compare them with luck accessories.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• The handbook lists Lucky Dice with a Luck Ring Plus as one synergy.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"You can mix Curios bonuses. Keep a defensive backup for dangerous expeditions.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B07000000000400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B07000000004101", type: "auram:adventuring_milestone", milestone: "gear/terramity:lucky_dice", icon: "terramity:lucky_dice"}
+      ]
+      rewards: [
+        {id: "7B07000000004110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:adventuring", amount: 20}
+        {id: "7B07000000004111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:adventuring", amount: 4}
+        {id: "7B07000000004112", auto: "disabled", type: "random", table_id: 8865054391502172162L}
+      ]
+    }
+  ]
+}
