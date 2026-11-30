@@ -324,17 +324,17 @@
       y: -12d
       description: [
         "{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
-        "{\"text\":\"• Craft Crystallized Water from a Water Bucket. Put the crystal in the Accumulator while its water reservoir is wet.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Craft Crystallized Water from a Water Bucket and an Alchemical Salt. Check the crafting recipe to restore it when needed.\",\"color\":\"#F9F3E6\"}"
         ""
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The crystal transports a bucket of fluid as a stackable item. There is also a crafting recipe to restore a bucket.\",\"color\":\"#EEE9DA\"}"
+        "{\"text\":\"The crystal transports a bucket of fluid as a stackable item. Keep an empty bucket ready for the reverse recipe.\",\"color\":\"#EEE9DA\"}"
       ]
       dependencies: ["7B09000000000B00"]
       optional: 1b
       shape: "circle"
       size: 1.35d
       tasks: [
-        {id: "7B09000000000D01", type: "auram:theurgy_milestone", milestone: "batch/accumulation/water_from_crystallized_water", icon: "theurgy:crystallized_water"}
+        {id: "7B09000000000D01", type: "auram:theurgy_milestone", milestone: "gear/crystallized_water", icon: "theurgy:crystallized_water"}
       ]
       rewards: [
         {id: "7B09000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 42}
@@ -350,17 +350,17 @@
       y: -13d
       description: [
         "{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
-        "{\"text\":\"• Crystallize a Lava Bucket. Put the crystal in a clean Accumulator with a little water in its reservoir and an empty Tank below.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Craft a Lava Bucket with an Alchemical Salt and bring a crystal back when you need lava.\",\"color\":\"#F9F3E6\"}"
         ""
         "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Have a spare tank if your first tank is still full of Sal Ammoniac.\",\"color\":\"#EEE9DA\"}"
+        "{\"text\":\"Craft with an empty Bucket to restore it. The crystal is useful for carrying future Brazier fuel.\",\"color\":\"#EEE9DA\"}"
       ]
       dependencies: ["7B09000000000D00"]
       optional: 1b
       shape: "circle"
       size: 1.35d
       tasks: [
-        {id: "7B09000000000E01", type: "auram:theurgy_milestone", milestone: "batch/accumulation/lava_from_crystallized_lava", icon: "theurgy:crystallized_lava"}
+        {id: "7B09000000000E01", type: "auram:theurgy_milestone", milestone: "gear/crystallized_lava", icon: "theurgy:crystallized_lava"}
       ]
       rewards: [
         {id: "7B09000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 48}
