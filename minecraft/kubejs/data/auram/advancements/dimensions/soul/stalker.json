@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "deeperdarker:stalker"
+        },
+        "player": {
+          "location": {
+            "dimension": "deeperdarker:otherside"
+          }
+        }
+      }
+    },
+    "witness_2": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "deeperdarker:shattered"
+        },
+        "player": {
+          "location": {
+            "dimension": "deeperdarker:otherside"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1",
+      "witness_2"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "deeperdarker"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "midnight:malevolent_forest",
+            "dimension": "midnight:the_midnight"
+          }
+        }
+      }
+    },
+    "witness_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "midnight:malignant_grassland",
+            "dimension": "midnight:the_midnight"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1",
+      "witness_2"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "midnight"
+    }
+  ]
+}

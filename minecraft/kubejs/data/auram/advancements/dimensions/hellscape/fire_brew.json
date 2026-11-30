@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:potion"
+          ],
+          "nbt": "{Potion:\"minecraft:fire_resistance\"}"
+        },
+        "player": {
+          "location": {
+            "dimension": "minecraft:the_nether"
+          }
+        }
+      }
+    },
+    "witness_2": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:potion"
+          ],
+          "nbt": "{Potion:\"minecraft:long_fire_resistance\"}"
+        },
+        "player": {
+          "location": {
+            "dimension": "minecraft:the_nether"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1",
+      "witness_2"
+    ]
+  ]
+}

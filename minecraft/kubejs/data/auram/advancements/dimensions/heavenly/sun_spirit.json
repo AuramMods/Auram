@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "aether:sun_spirit"
+        },
+        "player": {
+          "location": {
+            "dimension": "aether:the_aether"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aether"
+    }
+  ]
+}

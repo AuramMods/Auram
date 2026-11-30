@@ -1,0 +1,222 @@
+{
+  id: "7AD1040000000000"
+  group: "7AD1000000000000"
+  title: "The Midnight"
+  filename: "dimension_umbral"
+  icon: "midnight:dark_pearl"
+  order_index: 3
+  default_quest_shape: "circle"
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AD1040000000100"
+      title: "A World Without Dawn"
+      icon: "midnight:dark_pearl"
+      x: 0.0d
+      y: 0.0d
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Arrival\",\"color\":\"dark_purple\",\"bold\":true}"
+        "{\"text\":\"• Leave a visible trail back to the rift. Carry blocks and a shield before you enter the caverns or follow moving lights.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Residence\",\"color\":\"aqua\",\"bold\":true}"
+        "{\"text\":\"You gain 5 silent skill XP for each minute of survival time spent in this realm.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1040000000101", type: "auram:dimension_milestone", icon: "midnight:dark_pearl"}
+      ]
+      rewards: [
+        {id: "7AD1040000000111", type: "auram:adapt_skill_xp", amount: 50, auto: "no_toast", skill: "auram:umbral"}
+        {id: "7AD1040000000114", type: "item", item: "minecraft:torch", count: 16, auto: "disabled"}
+        {id: "7AD1040000000115", type: "item", item: "minecraft:cooked_beef", count: 8, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1040000000200"
+      title: "Beneath the Gloom"
+      icon: "midnight:rouxe_shard"
+      x: -4.2d
+      y: 2.5d
+      dependencies: ["7AD1040000000100"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_purple\",\"bold\":true}"
+        "{\"text\":\"• Reach a Midnight cavern biome. Follow a marked route past rock ledges and light the way back as you go.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Adaptation\",\"color\":\"dark_purple\",\"bold\":true}"
+        "{\"text\":\"This unlocks Gloam Sight.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1040000000201", type: "auram:dimension_milestone", milestone: "auram:dimensions/umbral/caverns", icon: "midnight:rouxe_shard"}
+      ]
+      rewards: [
+        {id: "7AD1040000000211", type: "auram:adapt_skill_xp", amount: 95, auto: "no_toast", skill: "auram:umbral"}
+        {id: "7AD1040000000212", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:umbral"}
+        {id: "7AD1040000000214", type: "item", item: "minecraft:torch", count: 24, auto: "disabled"}
+        {id: "7AD1040000000215", type: "item", item: "minecraft:bread", count: 8, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1040000000300"
+      title: "Ore Below the Dark"
+      icon: "midnight:nagrilite_ingot"
+      x: -4.2d
+      y: 5.0d
+      dependencies: ["7AD1040000000200"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_purple\",\"bold\":true}"
+        "{\"text\":\"• Smelt or recover a Nagrilite Ingot in the Midnight. Look for the ore below the surface and make sure you can return with it.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1040000000301", type: "auram:dimension_milestone", milestone: "auram:dimensions/umbral/nagrilite", icon: "midnight:nagrilite_ingot"}
+      ]
+      rewards: [
+        {id: "7AD1040000000311", type: "auram:adapt_skill_xp", amount: 120, auto: "no_toast", skill: "auram:umbral"}
+        {id: "7AD1040000000314", type: "item", item: "minecraft:coal", count: 10, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1040000000400"
+      title: "A Deeper Alloy"
+      icon: "midnight:tenebrum_smithing_table"
+      x: -4.2d
+      y: 7.5d
+      dependencies: ["7AD1040000000300"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_purple\",\"bold\":true}"
+        "{\"text\":\"• Obtain a Tenebrum Smithing Table and a Tenebrum Ingot in the Midnight. Use the table’s recipe display to see what its upgrades require.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1040000000401", type: "auram:dimension_milestone", milestone: "auram:dimensions/umbral/tenebrum", icon: "midnight:tenebrum_smithing_table"}
+      ]
+      rewards: [
+        {id: "7AD1040000000411", type: "auram:adapt_skill_xp", amount: 155, auto: "no_toast", skill: "auram:umbral"}
+        {id: "7AD1040000000414", type: "item", item: "midnight:ebonite", count: 10, auto: "disabled"}
+        {id: "7AD1040000000415", type: "item", item: "minecraft:golden_apple", count: 3, auto: "disabled"}
+        {id: "7AD1040000000420", type: "random", table_id: 8849859140806307843L, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1040000000500"
+      title: "A Shield from the Wild"
+      icon: "midnight:rockshroom"
+      x: 0.0d
+      y: 2.5d
+      dependencies: ["7AD1040000000100"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_purple\",\"bold\":true}"
+        "{\"text\":\"• Harvest Rockshroom. Check its uses for local protective equipment and save a few pieces for repairs or crafting.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Adaptation\",\"color\":\"dark_purple\",\"bold\":true}"
+        "{\"text\":\"This unlocks Night Skin.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1040000000501", type: "auram:dimension_milestone", milestone: "auram:dimensions/umbral/rockshroom", icon: "midnight:rockshroom"}
+      ]
+      rewards: [
+        {id: "7AD1040000000511", type: "auram:adapt_skill_xp", amount: 84, auto: "no_toast", skill: "auram:umbral"}
+        {id: "7AD1040000000512", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:umbral"}
+        {id: "7AD1040000000514", type: "item", item: "midnight:ebonite", count: 5, auto: "disabled"}
+        {id: "7AD1040000000520", type: "random", table_id: 8849859140806307841L, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1040000000600"
+      title: "Rockshroom Buckler"
+      icon: "midnight:rockshroom_shield"
+      x: 0.0d
+      y: 5.0d
+      dependencies: ["7AD1040000000500"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_purple\",\"bold\":true}"
+        "{\"text\":\"• Craft or obtain a Rockshroom Shield while in the Midnight. Keep its use lane clear so you can retreat from an ambush.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1040000000601", type: "auram:dimension_milestone", milestone: "auram:dimensions/umbral/shield", icon: "midnight:rockshroom_shield"}
+      ]
+      rewards: [
+        {id: "7AD1040000000611", type: "auram:adapt_skill_xp", amount: 90, auto: "no_toast", skill: "auram:umbral"}
+        {id: "7AD1040000000614", type: "item", item: "midnight:rockshroom", count: 4, auto: "disabled"}
+        {id: "7AD1040000000615", type: "item", item: "minecraft:arrow", count: 16, auto: "disabled"}
+        {id: "7AD1040000000620", type: "random", table_id: 8849859140806307842L, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1040000000700"
+      title: "What Hunts Back"
+      icon: "midnight:ebonite_sword"
+      x: 4.2d
+      y: 2.5d
+      dependencies: ["7AD1040000000100"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_purple\",\"bold\":true}"
+        "{\"text\":\"• Defeat a Hunter in the Midnight. Pick a fight where a slope, wall, or doorway lets you break line of sight.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Adaptation\",\"color\":\"dark_purple\",\"bold\":true}"
+        "{\"text\":\"This unlocks Shadow Feed.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1040000000701", type: "auram:dimension_milestone", milestone: "auram:dimensions/umbral/hunter", icon: "midnight:ebonite_sword"}
+      ]
+      rewards: [
+        {id: "7AD1040000000711", type: "auram:adapt_skill_xp", amount: 115, auto: "no_toast", skill: "auram:umbral"}
+        {id: "7AD1040000000712", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:umbral"}
+        {id: "7AD1040000000714", type: "item", item: "minecraft:cooked_beef", count: 8, auto: "disabled"}
+        {id: "7AD1040000000715", type: "item", item: "minecraft:arrow", count: 16, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1040000000800"
+      title: "Corrupted Country"
+      icon: "midnight:violeaf"
+      x: 4.2d
+      y: 5.0d
+      dependencies: ["7AD1040000000700"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_purple\",\"bold\":true}"
+        "{\"text\":\"• Enter the Malevolent Forest or Malignant Grassland. Carry Violeaf when available so you can treat nausea before it slows your escape.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1040000000801", type: "auram:dimension_milestone", milestone: "auram:dimensions/umbral/corruption", icon: "midnight:violeaf"}
+      ]
+      rewards: [
+        {id: "7AD1040000000811", type: "auram:adapt_skill_xp", amount: 120, auto: "no_toast", skill: "auram:umbral"}
+        {id: "7AD1040000000814", type: "item", item: "midnight:violeaf", count: 3, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1040000000900"
+      title: "The Forgotten Library"
+      icon: "minecraft:bookshelf"
+      x: 4.2d
+      y: 7.5d
+      dependencies: ["7AD1040000000800"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_purple\",\"bold\":true}"
+        "{\"text\":\"• Reach a Forgotten Library. Check each route back upstairs before opening loot rooms. Leave room to fight without trapping yourself among shelves.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1040000000901", type: "auram:dimension_milestone", milestone: "auram:dimensions/umbral/library", icon: "minecraft:bookshelf"}
+      ]
+      rewards: [
+        {id: "7AD1040000000911", type: "auram:adapt_skill_xp", amount: 165, auto: "no_toast", skill: "auram:umbral"}
+        {id: "7AD1040000000914", type: "item", item: "minecraft:golden_apple", count: 3, auto: "disabled"}
+        {id: "7AD1040000000915", type: "item", item: "minecraft:lantern", count: 6, auto: "disabled"}
+      ]
+    }
+  ]
+}

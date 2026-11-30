@@ -1,0 +1,38 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "atum:tomb",
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    },
+    "witness_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "atum:girafi_tomb",
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1",
+      "witness_2"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "atum"
+    }
+  ]
+}

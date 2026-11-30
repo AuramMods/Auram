@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:ghast"
+        },
+        "player": {
+          "location": {
+            "dimension": "minecraft:the_nether"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1"
+    ]
+  ]
+}

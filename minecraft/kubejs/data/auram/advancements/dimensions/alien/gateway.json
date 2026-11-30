@@ -1,0 +1,56 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "minecraft:end_highlands",
+            "dimension": "minecraft:the_end"
+          }
+        }
+      }
+    },
+    "witness_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "minecraft:end_midlands",
+            "dimension": "minecraft:the_end"
+          }
+        }
+      }
+    },
+    "witness_3": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "minecraft:end_barrens",
+            "dimension": "minecraft:the_end"
+          }
+        }
+      }
+    },
+    "witness_4": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "minecraft:small_end_islands",
+            "dimension": "minecraft:the_end"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1",
+      "witness_2",
+      "witness_3",
+      "witness_4"
+    ]
+  ]
+}

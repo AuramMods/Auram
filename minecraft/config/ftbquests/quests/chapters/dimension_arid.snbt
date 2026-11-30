@@ -1,0 +1,202 @@
+{
+  id: "7AD1060000000000"
+  group: "7AD1000000000000"
+  title: "Atum"
+  filename: "dimension_arid"
+  icon: "atum:linen_bandage"
+  order_index: 5
+  default_quest_shape: "circle"
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AD1060000000100"
+      title: "Into the Sands"
+      icon: "atum:linen_bandage"
+      x: 0.0d
+      y: 0.0d
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Arrival\",\"color\":\"gold\",\"bold\":true}"
+        "{\"text\":\"• Leave a landmark by the portal. Carry light, food, and blocks before committing to a long walk through the shifting sand.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Residence\",\"color\":\"aqua\",\"bold\":true}"
+        "{\"text\":\"You gain 5 silent skill XP for each minute of survival time spent in this realm.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1060000000101", type: "auram:dimension_milestone", icon: "atum:linen_bandage"}
+      ]
+      rewards: [
+        {id: "7AD1060000000111", type: "auram:adapt_skill_xp", amount: 50, auto: "no_toast", skill: "auram:arid"}
+        {id: "7AD1060000000114", type: "item", item: "atum:date", count: 8, auto: "disabled"}
+        {id: "7AD1060000000115", type: "item", item: "atum:linen_bandage", count: 3, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1060000000200"
+      title: "Shade and Dates"
+      icon: "atum:date"
+      x: -4.0d
+      y: 2.5d
+      dependencies: ["7AD1060000000100"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"gold\",\"bold\":true}"
+        "{\"text\":\"• Find an Oasis. Establish a safe rest point near vegetation before crossing into open sand.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Adaptation\",\"color\":\"gold\",\"bold\":true}"
+        "{\"text\":\"This unlocks Caravan Rations.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1060000000201", type: "auram:dimension_milestone", milestone: "auram:dimensions/arid/oasis", icon: "atum:date"}
+      ]
+      rewards: [
+        {id: "7AD1060000000211", type: "auram:adapt_skill_xp", amount: 90, auto: "no_toast", skill: "auram:arid"}
+        {id: "7AD1060000000212", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:arid"}
+        {id: "7AD1060000000214", type: "item", item: "atum:date", count: 12, auto: "disabled"}
+        {id: "7AD1060000000215", type: "item", item: "atum:linen_bandage", count: 3, auto: "disabled"}
+        {id: "7AD1060000000220", type: "random", table_id: 8849861339829563393L, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1060000000300"
+      title: "The Limestone Village"
+      icon: "atum:linen_cloth"
+      x: -4.0d
+      y: 5.0d
+      dependencies: ["7AD1060000000200"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"gold\",\"bold\":true}"
+        "{\"text\":\"• Enter an Atum village. Take stock of its crops and trading opportunities before you head farther from shelter.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1060000000301", type: "auram:dimension_milestone", milestone: "auram:dimensions/arid/village", icon: "atum:linen_cloth"}
+      ]
+      rewards: [
+        {id: "7AD1060000000311", type: "auram:adapt_skill_xp", amount: 100, auto: "no_toast", skill: "auram:arid"}
+        {id: "7AD1060000000314", type: "item", item: "atum:linen_cloth", count: 8, auto: "disabled"}
+        {id: "7AD1060000000315", type: "item", item: "atum:date", count: 8, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1060000000400"
+      title: "Eyes on the Dunes"
+      icon: "minecraft:crossbow"
+      x: 0.0d
+      y: 2.5d
+      dependencies: ["7AD1060000000100"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"gold\",\"bold\":true}"
+        "{\"text\":\"• Defeat an Assassin, Barbarian, or Brigand in Atum. Keep ranged cover handy and avoid being surrounded.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Adaptation\",\"color\":\"gold\",\"bold\":true}"
+        "{\"text\":\"This unlocks Sun-Tempered.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1060000000401", type: "auram:dimension_milestone", milestone: "auram:dimensions/arid/bandits", icon: "minecraft:crossbow"}
+      ]
+      rewards: [
+        {id: "7AD1060000000411", type: "auram:adapt_skill_xp", amount: 110, auto: "no_toast", skill: "auram:arid"}
+        {id: "7AD1060000000412", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:arid"}
+        {id: "7AD1060000000414", type: "item", item: "atum:linen_bandage", count: 4, auto: "disabled"}
+        {id: "7AD1060000000415", type: "item", item: "minecraft:arrow", count: 16, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1060000000500"
+      title: "Beneath the Ruins"
+      icon: "atum:relic_dirty_idol"
+      x: 0.0d
+      y: 5.0d
+      dependencies: ["7AD1060000000400"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"gold\",\"bold\":true}"
+        "{\"text\":\"• Reach an Atum Tomb or Girafi Tomb. Light each fork before continuing deeper so you can leave by the same route.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1060000000501", type: "auram:dimension_milestone", milestone: "auram:dimensions/arid/tomb", icon: "atum:relic_dirty_idol"}
+      ]
+      rewards: [
+        {id: "7AD1060000000511", type: "auram:adapt_skill_xp", amount: 120, auto: "no_toast", skill: "auram:arid"}
+        {id: "7AD1060000000514", type: "item", item: "atum:nebu_torch", count: 12, auto: "disabled"}
+        {id: "7AD1060000000515", type: "item", item: "atum:linen_bandage", count: 4, auto: "disabled"}
+        {id: "7AD1060000000520", type: "random", table_id: 8849861339829563394L, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1060000000600"
+      title: "Wash Off the Sand"
+      icon: "atum:relic_gold_ring"
+      x: 0.0d
+      y: 7.5d
+      dependencies: ["7AD1060000000500"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"gold\",\"bold\":true}"
+        "{\"text\":\"• Clean a Dirty Relic in water and obtain a clean gold or silver ring, idol, brooch, bracelet, or necklace in Atum.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1060000000601", type: "auram:dimension_milestone", milestone: "auram:dimensions/arid/relics", icon: "atum:relic_gold_ring"}
+      ]
+      rewards: [
+        {id: "7AD1060000000611", type: "auram:adapt_skill_xp", amount: 135, auto: "no_toast", skill: "auram:arid"}
+        {id: "7AD1060000000614", type: "item", item: "atum:linen_cloth", count: 8, auto: "disabled"}
+        {id: "7AD1060000000615", type: "item", item: "atum:date", count: 12, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1060000000700"
+      title: "Under the Pyramid"
+      icon: "atum:sarcophagus"
+      x: 4.0d
+      y: 2.5d
+      dependencies: ["7AD1060000000100"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"gold\",\"bold\":true}"
+        "{\"text\":\"• Enter an Atum Pyramid. Look for the burial chamber and note the path back to the entrance before starting the encounter.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1060000000701", type: "auram:dimension_milestone", milestone: "auram:dimensions/arid/pyramid", icon: "atum:sarcophagus"}
+      ]
+      rewards: [
+        {id: "7AD1060000000711", type: "auram:adapt_skill_xp", amount: 120, auto: "no_toast", skill: "auram:arid"}
+        {id: "7AD1060000000714", type: "item", item: "atum:linen_bandage", count: 6, auto: "disabled"}
+        {id: "7AD1060000000715", type: "item", item: "minecraft:golden_apple", count: 1, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1060000000800"
+      title: "The Pharaoh Stirs"
+      icon: "atum:nebu_ingot"
+      x: 4.0d
+      y: 5.0d
+      dependencies: ["7AD1060000000700"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"gold\",\"bold\":true}"
+        "{\"text\":\"• Place lit Nebu Torches at the four corners of the burial chamber’s marker pattern. Use the sarcophagus to awaken and defeat the Pharaoh. Four torches of the same god call that god’s champion.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Adaptation\",\"color\":\"gold\",\"bold\":true}"
+        "{\"text\":\"This unlocks Pharaoh's Guard.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1060000000801", type: "auram:dimension_milestone", milestone: "auram:dimensions/arid/pharaoh", icon: "atum:nebu_ingot"}
+      ]
+      rewards: [
+        {id: "7AD1060000000811", type: "auram:adapt_skill_xp", amount: 230, auto: "no_toast", skill: "auram:arid"}
+        {id: "7AD1060000000812", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:arid"}
+        {id: "7AD1060000000814", type: "item", item: "atum:linen_bandage", count: 8, auto: "disabled"}
+        {id: "7AD1060000000815", type: "item", item: "minecraft:golden_apple", count: 3, auto: "disabled"}
+        {id: "7AD1060000000820", type: "random", table_id: 8849861339829563395L, auto: "disabled"}
+      ]
+    }
+  ]
+}

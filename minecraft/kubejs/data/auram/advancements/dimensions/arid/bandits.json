@@ -1,0 +1,56 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "atum:assassin"
+        },
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    },
+    "witness_2": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "atum:barbarian"
+        },
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    },
+    "witness_3": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "atum:brigand"
+        },
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1",
+      "witness_2",
+      "witness_3"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "atum"
+    }
+  ]
+}

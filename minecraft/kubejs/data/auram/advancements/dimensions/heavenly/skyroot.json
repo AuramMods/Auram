@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aether:skyroot_log"
+            ]
+          }
+        ],
+        "player": {
+          "location": {
+            "dimension": "aether:the_aether"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aether"
+    }
+  ]
+}

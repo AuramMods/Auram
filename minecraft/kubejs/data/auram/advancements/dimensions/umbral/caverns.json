@@ -1,0 +1,62 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "midnight:caverns",
+            "dimension": "midnight:the_midnight"
+          }
+        }
+      }
+    },
+    "witness_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "midnight:fungal_caverns",
+            "dimension": "midnight:the_midnight"
+          }
+        }
+      }
+    },
+    "witness_3": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "midnight:greater_caverns",
+            "dimension": "midnight:the_midnight"
+          }
+        }
+      }
+    },
+    "witness_4": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "midnight:rouxe_caverns",
+            "dimension": "midnight:the_midnight"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1",
+      "witness_2",
+      "witness_3",
+      "witness_4"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "midnight"
+    }
+  ]
+}

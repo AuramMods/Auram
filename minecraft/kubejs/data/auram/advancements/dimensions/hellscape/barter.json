@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:piglin"
+        },
+        "item": {
+          "items": [
+            "minecraft:gold_ingot"
+          ]
+        },
+        "player": {
+          "location": {
+            "dimension": "minecraft:the_nether"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1"
+    ]
+  ]
+}

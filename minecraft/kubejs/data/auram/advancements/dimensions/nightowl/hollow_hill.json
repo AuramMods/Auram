@@ -1,0 +1,50 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "twilightforest:small_hollow_hill",
+            "dimension": "twilightforest:twilight_forest"
+          }
+        }
+      }
+    },
+    "witness_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "twilightforest:medium_hollow_hill",
+            "dimension": "twilightforest:twilight_forest"
+          }
+        }
+      }
+    },
+    "witness_3": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "twilightforest:large_hollow_hill",
+            "dimension": "twilightforest:twilight_forest"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1",
+      "witness_2",
+      "witness_3"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ]
+}

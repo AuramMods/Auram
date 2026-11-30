@@ -1,0 +1,194 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atum:relic_gold_ring"
+            ]
+          }
+        ],
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    },
+    "witness_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atum:relic_gold_idol"
+            ]
+          }
+        ],
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    },
+    "witness_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atum:relic_gold_brooch"
+            ]
+          }
+        ],
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    },
+    "witness_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atum:relic_gold_bracelet"
+            ]
+          }
+        ],
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    },
+    "witness_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atum:relic_gold_necklace"
+            ]
+          }
+        ],
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    },
+    "witness_6": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atum:relic_silver_ring"
+            ]
+          }
+        ],
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    },
+    "witness_7": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atum:relic_silver_idol"
+            ]
+          }
+        ],
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    },
+    "witness_8": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atum:relic_silver_brooch"
+            ]
+          }
+        ],
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    },
+    "witness_9": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atum:relic_silver_bracelet"
+            ]
+          }
+        ],
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    },
+    "witness_10": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "atum:relic_silver_necklace"
+            ]
+          }
+        ],
+        "player": {
+          "location": {
+            "dimension": "atum:atum"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1",
+      "witness_2",
+      "witness_3",
+      "witness_4",
+      "witness_5",
+      "witness_6",
+      "witness_7",
+      "witness_8",
+      "witness_9",
+      "witness_10"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "atum"
+    }
+  ]
+}

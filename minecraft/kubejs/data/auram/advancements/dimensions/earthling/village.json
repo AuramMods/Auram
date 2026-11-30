@@ -1,0 +1,68 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "minecraft:village_plains",
+            "dimension": "minecraft:overworld"
+          }
+        }
+      }
+    },
+    "witness_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "minecraft:village_desert",
+            "dimension": "minecraft:overworld"
+          }
+        }
+      }
+    },
+    "witness_3": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "minecraft:village_savanna",
+            "dimension": "minecraft:overworld"
+          }
+        }
+      }
+    },
+    "witness_4": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "minecraft:village_snowy",
+            "dimension": "minecraft:overworld"
+          }
+        }
+      }
+    },
+    "witness_5": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "minecraft:village_taiga",
+            "dimension": "minecraft:overworld"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1",
+      "witness_2",
+      "witness_3",
+      "witness_4",
+      "witness_5"
+    ]
+  ]
+}

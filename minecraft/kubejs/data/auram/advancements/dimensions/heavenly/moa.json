@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "witness_1": {
+      "trigger": "aether:incubation_trigger",
+      "conditions": {
+        "item": {
+          "tag": "aether:moa_eggs"
+        },
+        "player": {
+          "location": {
+            "dimension": "aether:the_aether"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "witness_1"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aether"
+    }
+  ]
+}

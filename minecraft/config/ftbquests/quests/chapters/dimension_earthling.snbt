@@ -1,0 +1,219 @@
+{
+  id: "7AD1010000000000"
+  group: "7AD1000000000000"
+  title: "The Overworld"
+  filename: "dimension_earthling"
+  icon: "minecraft:grass_block"
+  order_index: 0
+  default_quest_shape: "circle"
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AD1010000000100"
+      title: "Surface Country"
+      icon: "minecraft:grass_block"
+      x: 0.0d
+      y: 0.0d
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Arrival\",\"color\":\"green\",\"bold\":true}"
+        "{\"text\":\"• Use your first shelter as a waypoint. The village, mining, and hunting routes can all be started independently.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Residence\",\"color\":\"aqua\",\"bold\":true}"
+        "{\"text\":\"You gain 5 silent skill XP for each minute of survival time spent in this realm.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1010000000101", type: "auram:dimension_milestone", icon: "minecraft:grass_block"}
+      ]
+      rewards: [
+        {id: "7AD1010000000111", type: "auram:adapt_skill_xp", amount: 35, auto: "no_toast", skill: "auram:earthling"}
+        {id: "7AD1010000000114", type: "item", item: "minecraft:bread", count: 6, auto: "disabled"}
+        {id: "7AD1010000000115", type: "item", item: "minecraft:torch", count: 12, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1010000000200"
+      title: "Roofs on the Horizon"
+      icon: "minecraft:bell"
+      x: -4.0d
+      y: 2.5d
+      dependencies: ["7AD1010000000100"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"green\",\"bold\":true}"
+        "{\"text\":\"• Enter a village. Look for farms, a bell, or lit paths connecting inhabited buildings.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Adaptation\",\"color\":\"green\",\"bold\":true}"
+        "{\"text\":\"This unlocks Trail Rations.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1010000000201", type: "auram:dimension_milestone", milestone: "auram:dimensions/earthling/village", icon: "minecraft:bell"}
+      ]
+      rewards: [
+        {id: "7AD1010000000211", type: "auram:adapt_skill_xp", amount: 72, auto: "no_toast", skill: "auram:earthling"}
+        {id: "7AD1010000000212", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:earthling"}
+        {id: "7AD1010000000214", type: "item", item: "minecraft:bread", count: 12, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1010000000300"
+      title: "Trade in Town"
+      icon: "minecraft:emerald"
+      x: -4.0d
+      y: 5.0d
+      dependencies: ["7AD1010000000200"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"green\",\"bold\":true}"
+        "{\"text\":\"• Trade with a villager in the Overworld. Unemployed villagers can take a nearby free job site during work hours.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1010000000301", type: "auram:dimension_milestone", milestone: "auram:dimensions/earthling/trade", icon: "minecraft:emerald"}
+      ]
+      rewards: [
+        {id: "7AD1010000000311", type: "auram:adapt_skill_xp", amount: 60, auto: "no_toast", skill: "auram:earthling"}
+        {id: "7AD1010000000314", type: "item", item: "minecraft:emerald", count: 3, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1010000000400"
+      title: "Tools for the Descent"
+      icon: "minecraft:iron_ingot"
+      x: 0.0d
+      y: 2.5d
+      dependencies: ["7AD1010000000100"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"green\",\"bold\":true}"
+        "{\"text\":\"• Smelt or recover an Iron Ingot. For longer cave trips, carry a shield, spare food and enough torches to mark the way out.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1010000000401", type: "auram:dimension_milestone", milestone: "auram:dimensions/earthling/iron", icon: "minecraft:iron_ingot"}
+      ]
+      rewards: [
+        {id: "7AD1010000000411", type: "auram:adapt_skill_xp", amount: 60, auto: "no_toast", skill: "auram:earthling"}
+        {id: "7AD1010000000414", type: "item", item: "minecraft:coal", count: 8, auto: "disabled"}
+        {id: "7AD1010000000420", type: "random", table_id: 8849855842271424513L, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1010000000500"
+      title: "Below the Slate"
+      icon: "minecraft:diamond"
+      x: 0.0d
+      y: 5.0d
+      dependencies: ["7AD1010000000400"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"green\",\"bold\":true}"
+        "{\"text\":\"• Recover a Diamond in the Overworld. An iron pickaxe can harvest diamond ore. Mark your exit before following the deeper caves.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Adaptation\",\"color\":\"green\",\"bold\":true}"
+        "{\"text\":\"This unlocks Deep Delver.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1010000000501", type: "auram:dimension_milestone", milestone: "auram:dimensions/earthling/diamonds", icon: "minecraft:diamond"}
+      ]
+      rewards: [
+        {id: "7AD1010000000511", type: "auram:adapt_skill_xp", amount: 100, auto: "no_toast", skill: "auram:earthling"}
+        {id: "7AD1010000000512", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:earthling"}
+        {id: "7AD1010000000514", type: "item", item: "minecraft:torch", count: 24, auto: "disabled"}
+        {id: "7AD1010000000520", type: "random", table_id: 8849855842271424514L, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1010000000600"
+      title: "A Quiet Visit"
+      icon: "minecraft:echo_shard"
+      x: 0.0d
+      y: 7.5d
+      dependencies: ["7AD1010000000500"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"green\",\"bold\":true}"
+        "{\"text\":\"• Reach an Ancient City. Sneak, use wool to isolate vibrations, and avoid repeatedly triggering natural sculk shriekers.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1010000000601", type: "auram:dimension_milestone", milestone: "auram:dimensions/earthling/ancient_city", icon: "minecraft:echo_shard"}
+      ]
+      rewards: [
+        {id: "7AD1010000000611", type: "auram:adapt_skill_xp", amount: 150, auto: "no_toast", skill: "auram:earthling"}
+        {id: "7AD1010000000614", type: "item", item: "minecraft:white_wool", count: 32, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1010000000700"
+      title: "Green Fuse"
+      icon: "minecraft:gunpowder"
+      x: 4.0d
+      y: 2.5d
+      dependencies: ["7AD1010000000100"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"green\",\"bold\":true}"
+        "{\"text\":\"• Defeat a Creeper before it explodes. Retreat as soon as it starts hissing, or fight it with a bow from a clear lane.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Adaptation\",\"color\":\"green\",\"bold\":true}"
+        "{\"text\":\"This unlocks Blast Cover.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1010000000701", type: "auram:dimension_milestone", milestone: "auram:dimensions/earthling/creeper", icon: "minecraft:gunpowder"}
+      ]
+      rewards: [
+        {id: "7AD1010000000711", type: "auram:adapt_skill_xp", amount: 70, auto: "no_toast", skill: "auram:earthling"}
+        {id: "7AD1010000000712", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:earthling"}
+        {id: "7AD1010000000714", type: "item", item: "minecraft:arrow", count: 12, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1010000000800"
+      title: "Banner at the Gate"
+      icon: "minecraft:white_banner"
+      x: 4.0d
+      y: 5.0d
+      dependencies: ["7AD1010000000700"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"green\",\"bold\":true}"
+        "{\"text\":\"• Find a Pillager Outpost. Approach from cover and plan a route out before fighting at the tower.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1010000000801", type: "auram:dimension_milestone", milestone: "auram:dimensions/earthling/raid", icon: "minecraft:white_banner"}
+      ]
+      rewards: [
+        {id: "7AD1010000000811", type: "auram:adapt_skill_xp", amount: 110, auto: "no_toast", skill: "auram:earthling"}
+        {id: "7AD1010000000814", type: "item", item: "minecraft:arrow", count: 24, auto: "disabled"}
+        {id: "7AD1010000000815", type: "item", item: "minecraft:bread", count: 8, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1010000000900"
+      title: "A Storm Underground"
+      icon: "minecraft:wither_skeleton_skull"
+      x: 4.0d
+      y: 7.5d
+      dependencies: ["7AD1010000000800"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"green\",\"bold\":true}"
+        "{\"text\":\"• Use four Soul Sand or Soul Soil and three Wither Skeleton Skulls to summon the Wither. Pick an isolated arena and retreat from the initial blast. Defeat it in the Overworld.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1010000000901", type: "auram:dimension_milestone", milestone: "auram:dimensions/earthling/wither", icon: "minecraft:wither_skeleton_skull"}
+      ]
+      rewards: [
+        {id: "7AD1010000000911", type: "auram:adapt_skill_xp", amount: 210, auto: "no_toast", skill: "auram:earthling"}
+        {id: "7AD1010000000914", type: "item", item: "minecraft:golden_apple", count: 3, auto: "disabled"}
+        {id: "7AD1010000000915", type: "item", item: "minecraft:obsidian", count: 8, auto: "disabled"}
+        {id: "7AD1010000000920", type: "random", table_id: 8849855842271424515L, auto: "disabled"}
+      ]
+    }
+  ]
+}

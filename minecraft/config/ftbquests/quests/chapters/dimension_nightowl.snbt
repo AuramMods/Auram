@@ -1,0 +1,303 @@
+{
+  id: "7AD1080000000000"
+  group: "7AD1000000000000"
+  title: "Twilight Forest"
+  filename: "dimension_nightowl"
+  icon: "twilightforest:magic_map_focus"
+  order_index: 7
+  default_quest_shape: "circle"
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AD1080000000100"
+      title: "Under Perpetual Dusk"
+      icon: "twilightforest:magic_map_focus"
+      x: 0.0d
+      y: 0.0d
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Arrival\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"• Mark your portal, then use a Magic Map or follow landmarks. The Naga and Lich open the main hunt, with separate paths through swamp, dark forest, and snow.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Residence\",\"color\":\"aqua\",\"bold\":true}"
+        "{\"text\":\"You gain 5 silent skill XP for each minute of survival time spent in this realm.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1080000000101", type: "auram:dimension_milestone", icon: "twilightforest:magic_map_focus"}
+      ]
+      rewards: [
+        {id: "7AD1080000000111", type: "auram:adapt_skill_xp", amount: 45, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000114", type: "item", item: "minecraft:torch", count: 16, auto: "disabled"}
+        {id: "7AD1080000000115", type: "item", item: "minecraft:bread", count: 8, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1080000000200"
+      title: "Cartography by Firefly"
+      icon: "twilightforest:magic_map"
+      x: -4.0d
+      y: 2.5d
+      dependencies: ["7AD1080000000100"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"• Prepare a Magic Map Focus and make a Magic Map. Open the map in the forest to identify courtyards, towers, and hollow hills.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1080000000201", type: "auram:dimension_milestone", milestone: "auram:dimensions/nightowl/map", icon: "twilightforest:magic_map"}
+      ]
+      rewards: [
+        {id: "7AD1080000000211", type: "auram:adapt_skill_xp", amount: 85, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000214", type: "item", item: "minecraft:paper", count: 12, auto: "disabled"}
+        {id: "7AD1080000000215", type: "item", item: "minecraft:torch", count: 12, auto: "disabled"}
+        {id: "7AD1080000000220", type: "random", table_id: 8849863538852818945L, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1080000000300"
+      title: "Something Under the Hill"
+      icon: "twilightforest:torchberries"
+      x: -4.0d
+      y: 5.0d
+      dependencies: ["7AD1080000000200"]
+      hide_until_deps_complete: 1b
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"• Reach any Hollow Hill. Favor a small one first and mark your route past the spawners before mining or opening chests.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1080000000301", type: "auram:dimension_milestone", milestone: "auram:dimensions/nightowl/hollow_hill", icon: "twilightforest:torchberries"}
+      ]
+      rewards: [
+        {id: "7AD1080000000311", type: "auram:adapt_skill_xp", amount: 110, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000314", type: "item", item: "minecraft:torch", count: 16, auto: "disabled"}
+        {id: "7AD1080000000315", type: "item", item: "minecraft:arrow", count: 16, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1080000000400"
+      title: "The Courtyard Serpent"
+      icon: "twilightforest:naga_scale"
+      x: 0.0d
+      y: 2.5d
+      dependencies: ["7AD1080000000100"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"• Defeat the Naga in a courtyard. Keep room to sidestep charges and look for openings between its turns.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Adaptation\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"This unlocks Dusk Hunter.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1080000000401", type: "auram:dimension_milestone", milestone: "auram:dimensions/nightowl/naga", icon: "twilightforest:naga_scale"}
+      ]
+      rewards: [
+        {id: "7AD1080000000411", type: "auram:adapt_skill_xp", amount: 130, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000412", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000414", type: "item", item: "minecraft:golden_carrot", count: 6, auto: "disabled"}
+        {id: "7AD1080000000415", type: "item", item: "minecraft:arrow", count: 16, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1080000000500"
+      title: "The Shielded Tower"
+      icon: "twilightforest:lifedrain_scepter"
+      x: 0.0d
+      y: 5.0d
+      dependencies: ["7AD1080000000400"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"• Defeat the Twilight Lich. Reflect its projectiles to break its shields, then deal with the summoned enemies and reach the real Lich.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Adaptation\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"This unlocks Twilight Recovery.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1080000000501", type: "auram:dimension_milestone", milestone: "auram:dimensions/nightowl/lich", icon: "twilightforest:lifedrain_scepter"}
+      ]
+      rewards: [
+        {id: "7AD1080000000511", type: "auram:adapt_skill_xp", amount: 170, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000512", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000514", type: "item", item: "minecraft:golden_apple", count: 2, auto: "disabled"}
+        {id: "7AD1080000000515", type: "item", item: "minecraft:arrow", count: 24, auto: "disabled"}
+        {id: "7AD1080000000520", type: "random", table_id: 8849863538852818946L, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1080000000600"
+      title: "Maze Beneath the Swamp"
+      icon: "twilightforest:meef_stroganoff"
+      x: -4.5d
+      y: 8.0d
+      dependencies: ["7AD1080000000500"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"• Enter a Labyrinth and defeat the Minoshroom. Keep the Meef Stroganoff and eat it before you attempt the Fire Swamp.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1080000000601", type: "auram:dimension_milestone", milestone: "auram:dimensions/nightowl/minoshroom", icon: "twilightforest:meef_stroganoff"}
+      ]
+      rewards: [
+        {id: "7AD1080000000611", type: "auram:adapt_skill_xp", amount: 155, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000614", type: "item", item: "minecraft:torch", count: 24, auto: "disabled"}
+        {id: "7AD1080000000615", type: "item", item: "minecraft:golden_carrot", count: 8, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1080000000700"
+      title: "Heads Above the Fire"
+      icon: "twilightforest:fiery_blood"
+      x: -4.5d
+      y: 10.7d
+      dependencies: ["7AD1080000000600"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"• Eat Meef Stroganoff from the Minoshroom while following the forest progression, then enter the Fire Swamp and defeat the Hydra. Hit a head when its mouth is open.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1080000000701", type: "auram:dimension_milestone", milestone: "auram:dimensions/nightowl/hydra", icon: "twilightforest:fiery_blood"}
+      ]
+      rewards: [
+        {id: "7AD1080000000711", type: "auram:adapt_skill_xp", amount: 200, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000714", type: "item", item: "minecraft:golden_apple", count: 3, auto: "disabled"}
+        {id: "7AD1080000000715", type: "item", item: "minecraft:arrow", count: 24, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1080000000800"
+      title: "The Trophy Pedestal"
+      icon: "minecraft:shield"
+      x: 0.0d
+      y: 8.0d
+      dependencies: ["7AD1080000000500"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"• Use a boss trophy at the pedestal outside the Knight Stronghold. Go below and defeat a Knight Phantom.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1080000000801", type: "auram:dimension_milestone", milestone: "auram:dimensions/nightowl/knights", icon: "minecraft:shield"}
+      ]
+      rewards: [
+        {id: "7AD1080000000811", type: "auram:adapt_skill_xp", amount: 170, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000814", type: "item", item: "minecraft:iron_ingot", count: 8, auto: "disabled"}
+        {id: "7AD1080000000815", type: "item", item: "minecraft:golden_carrot", count: 8, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1080000000900"
+      title: "A Storm Over Darkwood"
+      icon: "twilightforest:carminite"
+      x: 0.0d
+      y: 10.7d
+      dependencies: ["7AD1080000000800"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"• Climb a Dark Tower and defeat the Ur-Ghast. Ghast Traps can pull it into reach once charged by nearby Carminite Ghastlings.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1080000000901", type: "auram:dimension_milestone", milestone: "auram:dimensions/nightowl/ur_ghast", icon: "twilightforest:carminite"}
+      ]
+      rewards: [
+        {id: "7AD1080000000911", type: "auram:adapt_skill_xp", amount: 215, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000914", type: "item", item: "minecraft:golden_apple", count: 4, auto: "disabled"}
+        {id: "7AD1080000000915", type: "item", item: "minecraft:arrow", count: 24, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1080000000A00"
+      title: "A Cold Welcome"
+      icon: "twilightforest:alpha_yeti_fur"
+      x: 4.5d
+      y: 8.0d
+      dependencies: ["7AD1080000000500"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"• Find a Yeti Cave and defeat the Alpha Yeti. Keep moving during falling ice and use the arena edges when it starts to thrash.\",\"color\":\"white\"}"
+        ""
+        "{\"text\":\"Adaptation\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"This unlocks Winter Hide.\",\"color\":\"gray\"}"
+      ]
+      tasks: [
+        {id: "7AD1080000000A01", type: "auram:dimension_milestone", milestone: "auram:dimensions/nightowl/alpha_yeti", icon: "twilightforest:alpha_yeti_fur"}
+      ]
+      rewards: [
+        {id: "7AD1080000000A11", type: "auram:adapt_skill_xp", amount: 160, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000A12", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000A14", type: "item", item: "minecraft:golden_carrot", count: 12, auto: "disabled"}
+        {id: "7AD1080000000A15", type: "item", item: "minecraft:torch", count: 16, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1080000000B00"
+      title: "Above the Glacier"
+      icon: "twilightforest:arctic_fur"
+      x: 4.5d
+      y: 10.7d
+      dependencies: ["7AD1080000000A00"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"• Enter an Aurora Palace and defeat the Snow Queen. Watch the floating platforms so you can get close during gaps in her attack.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1080000000B01", type: "auram:dimension_milestone", milestone: "auram:dimensions/nightowl/snow_queen", icon: "twilightforest:arctic_fur"}
+      ]
+      rewards: [
+        {id: "7AD1080000000B11", type: "auram:adapt_skill_xp", amount: 210, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000B14", type: "item", item: "minecraft:golden_apple", count: 4, auto: "disabled"}
+        {id: "7AD1080000000B15", type: "item", item: "minecraft:arrow", count: 20, auto: "disabled"}
+      ]
+    },
+    {
+      id: "7AD1080000000C00"
+      title: "Through the Thorns"
+      icon: "twilightforest:lamp_of_cinders"
+      x: 0.0d
+      y: 13.6d
+      dependencies: ["7AD1080000000700", "7AD1080000000900", "7AD1080000000B00"]
+      hide_until_deps_complete: 1b
+      shape: "hexagon"
+      size: 1.28d
+      description: [
+        "{\"text\":\"Fieldwork\",\"color\":\"dark_green\",\"bold\":true}"
+        "{\"text\":\"• Follow the highlands route through the Troll Caves and giants to the Lamp of Cinders. Use it to clear a route to the Final Plateau. The plateau is the end of the shipped progression.\",\"color\":\"white\"}"
+      ]
+      tasks: [
+        {id: "7AD1080000000C01", type: "auram:dimension_milestone", milestone: "auram:dimensions/nightowl/highlands", icon: "twilightforest:lamp_of_cinders"}
+      ]
+      rewards: [
+        {id: "7AD1080000000C11", type: "auram:adapt_skill_xp", amount: 240, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000C12", type: "auram:adapt_knowledge", amount: 2, auto: "no_toast", skill: "auram:nightowl"}
+        {id: "7AD1080000000C14", type: "item", item: "minecraft:golden_apple", count: 5, auto: "disabled"}
+        {id: "7AD1080000000C15", type: "item", item: "twilightforest:charm_of_life_1", count: 1, auto: "disabled"}
+        {id: "7AD1080000000C20", type: "random", table_id: 8849863538852818947L, auto: "disabled"}
+      ]
+    }
+  ]
+}

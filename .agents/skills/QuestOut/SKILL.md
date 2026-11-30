@@ -110,6 +110,8 @@ or put away.
 
 Choose exact starter items and actions. Ambient plants, naturally generated raw materials, generic ingredients and an entire item namespace are poor signals. Check the first qualifying action gives the player their line and its XP where applicable, that each alternate can reveal the chapter with the Journal closed, and that an incidental pickup keeps it hidden as a normal player. See [welcome and discovery](../../../docs/QUEST_AUTHORING.md#welcome-and-discovery).
 
+For a dimension chapter, use the player's arrival in the exact world as its discovery gate. Keep that gate personal and persistent across returns, including in an FTB party. Books can archive the native guide on their usual paths. Carrying or reading a guide does not reveal a dimension chapter or assign its skill.
+
 ## Connect gameplay to skill XP
 
 Make regular play the main way to level the skill. Choose personally attributable actions across early, middle, and advanced play. Cover the mod's characteristic crafting, gathering, discovery, machines, combat or exploration as applicable. Check that a freshly eligible player can earn XP on their first meaningful action.
