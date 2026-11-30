@@ -336,3 +336,94 @@ not persist every potion, ritual, guide read or past boss victory with
 a retrievable player ID. New native receipts will cover such actions.
 Place any catch-up through specific durable witnesses and never infer
 all operations from a shared machine or broad item-namespace match.
+
+## Journal design
+
+Register `auram:witchery` as **Witchery**, with Witchcraft: Herbology and
+an ember-purple line color. The welcome recognizes reading a native guide,
+crafting or placing an exact starter apparatus, an accepted workshop
+operation, or a saved transformation or infusion. A player can skip
+the book entirely. Ambient pickups and an unread guide do not reveal
+the chapter. Existing crafted starter statistics are valid historical
+evidence. The Journal recognizes presented gear where possession itself
+is the lesson. A recipe payout, boss fight, trip or spoken rite requires
+its own work, result or durable native proof. Adapt assignment and XP
+belong to each player, including people on a team which has already
+finished its shared FTB tasks.
+
+| Cluster | Entry dependencies | Examples and terminal milestone |
+| --- | --- | --- |
+| Field notes | Welcome | Seed garden, Boline cutting, preserved plant variants, Witchwood from Mutandis. |
+| Fumes and altar craft | Welcome, garden for cauldron inputs | Real Oven extraction, distinct harvest jars, six Altar members, mounted upgrades, first Distillery batch and advanced reagents. |
+| Circle practice | Reagents for white and golden chalk | Charging, portable work, wards, landscape and weather. Preserve exact rituals and safe private demonstration sites. |
+| Apothecary | Working light and heat, later regular altar access | Kettle bottling, fixed Cauldron operations, Drop of Luck, Redstone Soup, custom bottled and splash effects. |
+| Taglocks and protections | Garden, then the appropriate reagent path | Learn binding at a bed, prove own Poppet, protect a real target, and use a directed curse or cure. |
+| Four infusions | Soup and protection, specific colored circles when required | First infusion and paid ability, repeatable recharging, then the specialty Light, Otherwhere and Infernal branches. Each has its own receipt. |
+| Mutations and allies | Garden and charged stone | Sprig, Wormwood, native tame/companion workflow, Familiar binding, Seer Stone and a coven. |
+| Journeys and signs | Circle practice, Happenstance Oil for divination | Bound Waystone then travel; take a Crystal Ball reading; native broom ride and the Soaring extension; optional climate project. |
+| Witchwood settlements | Garden and apprenticeship | Native apothecary trades and Garlic, Hobgoblin gear and worship, silver tools and a Witch Hunter route. |
+| Dreamwork | Actual Sleeping batch | Enter Dream, bring cotton back, spin multiple kinds of thread, and make Flowing Spirit inside Dream. |
+| Spectral work | Dream reagents and the Necromantic Stone | Brazier result, bind an actual Spectral Stone, bind a fetish, then a separate Death capstone. |
+| Mirror and Torment | Hollow Tears for Mirror and Infernal work for Torment | Visit the native rooms, beat Reflection and the Lord, and learn Tormentum. |
+| Leonard | Endgame Cauldron | Summon and defeat Leonard, then extend his Urn. |
+| Observations of an Immortal | Lilith rite and the book's own progress | Vampire ranks one through ten tracked in distinct milestones, complete with accepted endgame conversion and optional feeding equipment, ultimates and cure. |
+| Moon trials | Cat and six-member coven, werewolf offerings and full moon | Wolf curse, Altar, successive trials through rank ten, cleanse the curse as an optional destination. |
+
+Lay out outward branches around the workshop with room for forks and
+cross-branch milestones. Put the longer vampire and werewolf tracks in
+separate outer wings. Use visible dependency lines and hide future nodes
+until their dependencies are complete. Chapter interactions remain
+flexible for people who explore branches out of book order.
+
+### Gameplay receipt and XP rules
+
+First reads and personal signs of study pay 8 raw XP. Qualifying crafts
+and placed starter work pay 8–10 once each. Retain canonical recipe path
+and adequate specificity for the products in the Journal. Manual Oven,
+Distillery and Wheel collection pay for actual outputs. Kettle serving,
+bottled Cauldron effects, successful paid rituals and confirmed
+companion work use narrow native success hooks. Actual Witchery
+destination visits, crop harvests, native kills, and advancing native
+ranks add distinct receipts. Ordinary first operations pay 7–13 raw XP.
+A new transformation rank pays 10 and real victories pay 20–32.
+Repeatable work pays 1 raw XP after a per-activity 20-tick cooldown,
+bounded by 18–25 logged awards per day. Unique recipe receipts and
+native equipment crafts pay only once. These are gameplay amounts.
+Journal rewards follow the current tripled balance and remain automatic
+for XP, Knowledge and Power.
+
+Use the saved Heart Glyph initiator, the server player who handles a
+workstation or casts the spell, the actual killer, or the traveler or
+transformed player. A nearby player who did not do the work earns no
+personal receipt. A player who directly collects an Oven, Distillery
+or Wheel output earns credit for that action. Track a Cauldron or
+Brazier trigger only from the accepted manual interaction or the
+identifiable thrown item. Paid operations need their real outcome.
+A cancelled operation or anonymous automation produces no reward.
+Creative, spectator and fake players are ineligible. Save proofs in
+persistent player data so they survive a cure, a later infusion or
+reconnect. Keep first XP pending until the individual Adapt profile is
+available. Assign the line before an automatic Journal reward pays.
+
+### Ranked adaptations
+
+All six use 20%, 40% and 60% at ranks I–III, with a genuine receipt as
+the unlock and the mod's normal checks still applicable. Every upgrade
+costs its listed amount in Witchery Knowledge and equips using one Power.
+
+| ID | Proof | Knowledge I / II / III | Effect |
+| --- | --- | --- | --- |
+| `auram:witchery/hedge_harvester` | Successful Boline cutting | 2 / 4 / 6 | Chance to save the full durability cost on a successful plant or web operation that would normally wear the Boline. Stock wear-free operations cost nothing. |
+| `auram:witchery/kettle_craft` | Personally bottle a Kettle recipe | 3 / 5 / 8 | Chance to add one extra serving per successful manual draw of a recipe with a native bottling bonus. Preserve native bonus rolls and inventory failure behavior. |
+| `auram:witchery/measured_cauldron` | Personally bottle a custom brew | 3 / 6 / 9 | Save altar power on the real custom-brew bottling debit. Keep the native readiness threshold, paid positive minimum, and fixed rituals. |
+| `auram:witchery/reservoir_hand` | Complete a paid infusion or cast a qualified power | 4 / 7 / 10 | Save infusion charge on actual successful supported debits, rounded to a positive minimum. Preserve stock eligibility and upfront charge checks, failures and creature-defense spending. |
+| `auram:witchery/thrifty_night` | Vampire rank four | 4 / 7 / 10 | Save blood on Mesmerize and Speed where Witchery pays for those active abilities. Preserve trial thresholds, sunlight drain, the Blood Crucible and the 125-blood offering. |
+| `auram:witchery/moonkeeper` | Werewolf rank two and Moon Charm | 4 / 7 / 10 | Chance to save one durability on an accepted Moon Charm shift. Cancelled or rejected attempts retain Witchery's native item handling. |
+
+Common rewards can provide jars, ash, ordinary seeds and early
+workshop consumables. Rare draws need established power and alchemy
+and may include available fumes, chalk and utility reagents after
+their knowledge gates. Put Epic rolls on genuinely cleared capstones.
+Keep unique boss drops, rank items, bound equipment, blood and trigger
+items out of cross-branch tables. Record exact entries and the per-quest
+budget with the authored chapter and exercise all three tiers.
