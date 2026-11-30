@@ -14,11 +14,11 @@ integrationSnapshotMaxMetrics = 65536
 debug = false
 # Checks stable GitHub releases and includes Adapt in shared Volmit update notices.
 # Effect: Enabled by default and hot-reloadable. Disable to stop Adapt checks and notifications; /volmit plugins updates reports the disabled state.
-autoUpdateCheck = true
+autoUpdateCheck = false
 # Controls Splash screen.
-splashScreen = true
+splashScreen = false
 # Allows skill xp gain while players are in creative or spectator.
-xpInCreative = false
+xpInCreative = true
 # Pays skill XP for mobs from spawners, trial spawners, spawn eggs, buckets, breeding, portals, commands and golem, snowman or wither builds.
 # Effect: False pays nothing for them in every skill, mutation and upgrade. True pays them like naturally spawned mobs.
 rewardSpawnedMobKills = false
@@ -206,7 +206,7 @@ activityBasePressure = 0.01
 # XP gain tuning for the farmPrevention section.
 activityXpPressure = 0.0003
 # Controls Activity decay curve in the farmPrevention section.
-activityDecayCurve = 9.0
+activityDecayCurve = 1.0
 # Scaling applied to the farmPrevention section.
 activityFloorMultiplier = 0.12
 
@@ -224,19 +224,19 @@ usageBaselineCooldownMillis = 12000
 # Settings for Xp integrity.
 [xpIntegrity]
 # Controls Provenance enabled in the xpIntegrity section.
-provenanceEnabled = true
+provenanceEnabled = false
 # Duration or timing used by the xpIntegrity section.
 placedBlockTtlMillis = 86400000
 # Duration or timing used by the xpIntegrity section.
 replaceDenyTtlMillis = 900000
 # Controls Bonemeal tracking enabled in the xpIntegrity section.
-bonemealTrackingEnabled = true
+bonemealTrackingEnabled = false
 # Duration or timing used by the xpIntegrity section.
 bonemealTtlMillis = 600000
 # Scaling applied to the xpIntegrity section.
 bonemealHarvestMultiplier = 0.5
 # Controls Novelty enabled in the xpIntegrity section.
-noveltyEnabled = true
+noveltyEnabled = false
 # Controls Spatial cell shift in the xpIntegrity section.
 spatialCellShift = 2
 # Maximum cap applied to the xpIntegrity section.
@@ -252,13 +252,13 @@ entropyWindow = 48
 # Scaling applied to the xpIntegrity section.
 entropyFloorMultiplier = 0.7
 # Controls Adjacency bonus enabled in the xpIntegrity section.
-adjacencyBonusEnabled = true
+adjacencyBonusEnabled = false
 # Controls Adjacency bonus max in the xpIntegrity section.
 adjacencyBonusMax = 0.25
 # Controls Adjacency bonus per streak in the xpIntegrity section.
 adjacencyBonusPerStreak = 0.05
 # Controls Stillness enabled in the xpIntegrity section.
-stillnessEnabled = true
+stillnessEnabled = false
 # Duration or timing used by the xpIntegrity section.
 stillnessWindowMillis = 60000
 # Controls Stillness min events in the xpIntegrity section.
@@ -272,7 +272,7 @@ fieldCycleMillis = 240000
 # Scaling applied to the xpIntegrity section.
 fieldCycleFloorMultiplier = 0.15
 # Controls Pooled payout enabled in the xpIntegrity section.
-pooledPayoutEnabled = true
+pooledPayoutEnabled = false
 # Duration or timing used by the xpIntegrity section.
 pooledWindowMillis = 30000
 # Duration or timing used by the xpIntegrity section.
@@ -285,7 +285,7 @@ inspiredCooldownMillis = 300000
 # Settings for Xp earning limits.
 [xpEarningLimits]
 # Enables or disables this feature.
-enabled = true
+enabled = false
 # XP gain tuning for the xpEarningLimits section.
 skillBurstXp = 10000.0
 # XP gain tuning for the xpEarningLimits section.
@@ -455,7 +455,7 @@ stack = false
 [pack]
 # Offers players without the Adapt client mod a resource pack that turns Adapt menus into book pages.
 # Effect: Unless required is on, players who decline or cannot load it keep the chest menus. Applies on restart.
-enabled = true
+enabled = false
 # When the pack is offered: join, first-open or off.
 # Effect: join offers it on every join once the client mod handshake window has passed, first-open when the player first opens an Adapt menu on each join, off only through /adapt pack offer. A player the pack is required for is offered it at join under every value. Applies on restart.
 offer = "join"
@@ -464,22 +464,22 @@ offer = "join"
 reofferAfterDecline = true
 # Tells a player without the pack about it in chat once after joining: how to load it, or how to let their client accept server packs after a decline.
 # Effect: Players with the Adapt client mod, Bedrock players and players who loaded the pack hear nothing. Applies on config reload.
-joinNudge = true
+joinNudge = false
 # Repeats that chat line when a player without the pack opens an Adapt menu, at most every two minutes.
 # Effect: Applies on config reload.
-menuNudge = true
+menuNudge = false
 # Puts a Get the book menus item into the chest menus of players without the pack; clicking it offers the pack again or prints how to accept server packs.
 # Effect: Applies on config reload.
-menuItem = true
+menuItem = false
 # Names the Adapt client mod next to the pack in the prompt, the chat lines, the menu item and the required-pack message.
 # Effect: Applies on config reload.
-mentionMod = true
+mentionMod = false
 # Download page of the Adapt client mod linked from the chat lines.
 # Effect: Blank names the mod without a link. Applies on config reload.
 modUrl = "https://github.com/VolmitSoftware/Adapt/releases"
 # Shows the full pack prompt text that describes the book menus.
 # Effect: Off shows only the short promptKey text. Applies on config reload.
-strongPrompt = true
+strongPrompt = false
 # Sends the pack as required: the client prompts even with server packs disabled for this server, and declining disconnects the player.
 # Effect: Players with the Adapt client mod are never sent the pack; players with adapt.pack.optional get it as optional. With nothing to host the pack nobody is required to load it. Applies on config reload for later offers.
 required = false
@@ -494,7 +494,7 @@ hud = "corner"
 handshakeWindowMillis = 3000
 # Serves the pack from a built-in HTTP listener on its own port.
 # Effect: The port must be reachable by players. Ignored while externalUrl is set; opened only when releaseUrl is blank, the pack differs from the released one, or a player could not download it from there. Applies on restart.
-serve = true
+serve = false
 # Address the pack listener binds.
 # Effect: 0.0.0.0 listens on every interface. Applies on restart.
 bind = "0.0.0.0"
@@ -515,7 +515,7 @@ releaseUrl = "https://github.com/VolmitSoftware/Adapt/releases/download/Resource
 promptKey = "adapt.pack.prompt"
 # Writes the pack zip and its unzipped files to pack/export for merging into Nexo, ItemsAdder or CraftEngine.
 # Effect: Rewritten only when the pack's hash differs from the export already there. Applies on restart.
-export = true
+export = false
 # Set when players get the Adapt pack inside another pack, such as one merged into Nexo, ItemsAdder or CraftEngine or set in server.properties.
 # Effect: Adapt then neither serves nor offers its own pack, but still bakes and exports it; a player gets book menus once their client reports any server pack loaded, until a pack is declined, fails or is discarded. A client that loaded an unrelated pack counts too. Bedrock players keep chest menus. Applies on restart.
 merged = false
@@ -537,4 +537,3 @@ vetoProtectedNamespaces = []
 
 [protectionOverrides.adaptation-name]
 WorldGuard = true
-
