@@ -286,9 +286,12 @@ vec4 texture2D_POMSwitch(
 
 uniform vec3 eyePosition;
 
+#if defined ENTITIES || defined BLOCKENTITIES
+#include "/lib/thaumaturge_rift.glsl"
+#endif
+
 #ifdef ENTITIES
 uniform int entityId;
-#include "/lib/thaumaturge_rift.glsl"
 #endif
 
 #ifdef BLOCKENTITIES
@@ -359,18 +362,27 @@ void main() {
 		}
 	#endif
 
-    #ifdef ENTITIES
-        if (entityId == ENTITY_THAUMATURGE_FLUX_RIFT) {
-            vec3 riftNormal = normalize(cross(dFdx(fragpos), dFdy(fragpos)));
-            if (dot(riftNormal, fragpos) > 0.0) riftNormal = -riftNormal;
+    #if defined ENTITIES || defined BLOCKENTITIES
+        bool thaumaturgeVoidSurface = false;
+        #ifdef ENTITIES
+            thaumaturgeVoidSurface = entityId == ENTITY_THAUMATURGE_FLUX_RIFT;
+        #endif
+        #ifdef BLOCKENTITIES
+            // The black tint tags the procedural column. The textured caps stay on the normal path.
+            thaumaturgeVoidSurface = thaumaturgeVoidSurface
+                || (blockEntityId == BLOCK_THAUMATURGE_ELDRITCH_OBELISK && all(equal(color.rgb, vec3(0.0))));
+        #endif
+        if (thaumaturgeVoidSurface) {
+            vec3 surfaceNormal = normalize(cross(dFdx(fragpos), dFdy(fragpos)));
+            if (dot(surfaceNormal, fragpos) > 0.0) surfaceNormal = -surfaceNormal;
             vec3 viewDirection = -normalize(fragpos);
-            float rim = pow(1.0 - clamp(dot(riftNormal, viewDirection), 0.0, 1.0), 3.0);
-            vec3 color = thaumaturgeRiftColor(normalize(viewToWorld(viewDirection)), rim);
-            vec4 data = clamp(encode(viewToWorld(riftNormal), lmtexcoord.zw), 0.0, 1.0);
-            gl_FragData[0] = vec4(encodeVec2(color.r, data.x), encodeVec2(color.g, data.y),
-                                 encodeVec2(color.b, data.z), encodeVec2(data.w, 0.0));
+            float rim = pow(1.0 - clamp(dot(surfaceNormal, viewDirection), 0.0, 1.0), 3.0);
+            vec3 voidColor = thaumaturgeRiftColor(normalize(viewToWorld(viewDirection)), rim);
+            vec4 data = clamp(encode(viewToWorld(surfaceNormal), lmtexcoord.zw), 0.0, 1.0);
+            gl_FragData[0] = vec4(encodeVec2(voidColor.r, data.x), encodeVec2(voidColor.g, data.y),
+                                 encodeVec2(voidColor.b, data.z), encodeVec2(data.w, 0.0));
             gl_FragData[1] = vec4(0.0, 0.02, 0.0, 0.83);
-            gl_FragData[2] = vec4(riftNormal * 0.5 + 0.5, 0.0);
+            gl_FragData[2] = vec4(surfaceNormal * 0.5 + 0.5, 0.0);
             #ifdef PARTICLE_RENDERING_FIX
                 gl_FragData[3] = vec4(0.0);
             #endif

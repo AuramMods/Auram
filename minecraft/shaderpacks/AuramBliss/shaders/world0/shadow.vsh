@@ -1,5 +1,6 @@
 #version 120
 #include "/lib/settings.glsl"
+#include "/lib/thaumaturge_flux_light.glsl"
 #if defined IS_LPV_ENABLED && !defined BLISS_RASTER_LPV
 	#extension GL_ARB_explicit_attrib_location: enable
 	#extension GL_ARB_shader_image_load_store: enable
@@ -245,6 +246,12 @@ void main() {
 	// #endif
 
 	int blockId = int(mc_Entity.x + 0.5);
+	#ifdef AURAM_RENDER_FLUX_GAS_AS_VAPOR
+		if (blockId == BLOCK_THAUMATURGE_FLUX_GAS) {
+			gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
+			return;
+		}
+	#endif
 
 	#ifdef WAVY_PLANTS
 		// also use normal, so up/down facing geometry does not get detatched from its model parts.

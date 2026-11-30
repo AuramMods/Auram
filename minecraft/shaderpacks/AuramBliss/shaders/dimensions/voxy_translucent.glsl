@@ -3,6 +3,8 @@
 #define WATER_RELATED_SETTINGS
 #include "/lib/settings.glsl"
 #include "/lib/res_params.glsl"
+#include "/lib/blocks.glsl"
+#include "/lib/thaumaturge_flux_light.glsl"
 #include "/lib/waterBump.glsl"
 #include "/lib/water_cloud_reflection.glsl"
 #ifdef DH_OVERDRAW_PREVENTION
@@ -61,6 +63,9 @@ float voxySunReflection(vec3 normal, vec3 eye, vec3 light) {
 }
 
 void voxy_emitFragment(VoxyFragmentParameters parameters) {
+    #ifdef AURAM_RENDER_FLUX_GAS_AS_VAPOR
+        if (parameters.customId == uint(BLOCK_THAUMATURGE_FLUX_GAS)) discard;
+    #endif
     bool water = parameters.customId == 8;
     #ifdef AETHER_SHADER
         // Match the nearby pass's distinction between translucent clouds and glass.

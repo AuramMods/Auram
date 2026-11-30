@@ -482,6 +482,10 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 ////////////////////////////////////////////////////////////////////////////////
 	
 	float MATERIALS = normalMat.w;
+	#ifdef AURAM_RENDER_FLUX_GAS_AS_VAPOR
+		// The volumetric pass supplies this gas, with no translucent surface to write depth.
+		if (abs(MATERIALS - 0.5) < 0.01) discard;
+	#endif
 
 	// 1.0 = water mask
 	// 0.9 = entity mask
