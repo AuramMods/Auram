@@ -387,7 +387,7 @@ destination visits, crop harvests, native kills, and advancing native
 ranks add distinct receipts. Ordinary first operations pay 7–13 raw XP.
 A new transformation rank pays 10 and real victories pay 20–32.
 Repeatable work pays 1 raw XP after a per-activity 20-tick cooldown,
-bounded by 18–25 logged awards per day. Unique recipe receipts and
+bounded by 18–25 logged awards per five-minute window. Unique recipe receipts and
 native equipment crafts pay only once. These are gameplay amounts.
 Journal rewards follow the current tripled balance and remain automatic
 for XP, Knowledge and Power.
@@ -407,18 +407,19 @@ available. Assign the line before an automatic Journal reward pays.
 
 ### Ranked adaptations
 
-All six use 20%, 40% and 60% at ranks I–III, with a genuine receipt as
-the unlock and the mod's normal checks still applicable. Every upgrade
-costs its listed amount in Witchery Knowledge and equips using one Power.
+All six use 20%, 40% and 60% at ranks I–III. A genuine receipt
+unlocks each perk, and the mod’s ordinary checks still apply. All use the standard three-rank Adapt cost curve with initial cost 1,
+base cost 2 and cost factor 0.45. Adapt charges Witchery Knowledge and
+uses the normal Power equip rules.
 
-| ID | Proof | Knowledge I / II / III | Effect |
-| --- | --- | --- | --- |
-| `auram:witchery/hedge_harvester` | Successful Boline cutting | 2 / 4 / 6 | Chance to save the full durability cost on a successful plant or web operation that would normally wear the Boline. Stock wear-free operations cost nothing. |
-| `auram:witchery/kettle_craft` | Personally bottle a Kettle recipe | 3 / 5 / 8 | Chance to add one extra serving per successful manual draw of a recipe with a native bottling bonus. Preserve native bonus rolls and inventory failure behavior. |
-| `auram:witchery/measured_cauldron` | Personally bottle a custom brew | 3 / 6 / 9 | Save altar power on the real custom-brew bottling debit. Keep the native readiness threshold, paid positive minimum, and fixed rituals. |
-| `auram:witchery/reservoir_hand` | Complete a paid infusion or cast a qualified power | 4 / 7 / 10 | Save infusion charge on actual successful supported debits, rounded to a positive minimum. Preserve stock eligibility and upfront charge checks, failures and creature-defense spending. |
-| `auram:witchery/thrifty_night` | Vampire rank four | 4 / 7 / 10 | Save blood on Mesmerize and Speed where Witchery pays for those active abilities. Preserve trial thresholds, sunlight drain, the Blood Crucible and the 125-blood offering. |
-| `auram:witchery/moonkeeper` | Werewolf rank two and Moon Charm | 4 / 7 / 10 | Chance to save one durability on an accepted Moon Charm shift. Cancelled or rejected attempts retain Witchery's native item handling. |
+| ID | Proof | Effect |
+| --- | --- | --- |
+| `auram:witchery/hedge_harvester` | Successful Boline cutting | Chance to save the full durability cost on a successful plant or web operation that would normally wear the Boline. Stock wear-free operations cost nothing. |
+| `auram:witchery/kettle_craft` | Personally bottle a Kettle recipe | Chance to add one extra serving per successful manual draw of a recipe with a native bottling bonus. Preserve native bonus rolls and inventory failure behavior. |
+| `auram:witchery/measured_cauldron` | Personally bottle a custom brew | Save altar power on the real custom-brew bottling debit. Keep the native readiness threshold, paid positive minimum, and fixed rituals. |
+| `auram:witchery/reservoir_hand` | Spend charge on a native infusion power | Save infusion charge on actual successful supported debits, rounded to a positive minimum. Preserve stock eligibility and upfront charge checks, failures and creature-defense spending. |
+| `auram:witchery/thrifty_night` | Vampire rank four | Save blood on Mesmerize and Speed where Witchery pays for those active abilities. Preserve trial thresholds, sunlight drain, the Blood Crucible and the 125-blood offering. |
+| `auram:witchery/moonkeeper` | Make an accepted Moon Charm shift | Chance to save one durability on an accepted Moon Charm shift. Cancelled or rejected attempts retain Witchery's native item handling. |
 
 Common rewards can provide jars, ash, ordinary seeds and early
 workshop consumables. Rare draws need established power and alchemy
@@ -427,3 +428,169 @@ their knowledge gates. Put Epic rolls on genuinely cleared capstones.
 Keep unique boss drops, rank items, bound equipment, blood and trigger
 items out of cross-branch tables. Record exact entries and the per-quest
 budget with the authored chapter and exercise all three tiers.
+
+## Authored Journal and rewards
+
+Fixed items and random rolls remain manual. Every skill XP, Knowledge
+and Power award pays automatically to the eligible player without a toast.
+The current threefold Journal scale is written directly into each payout.
+
+| Region and quest | Native evidence | XP / Knowledge / Power | Fixed item | Draw |
+| --- | --- | --- | --- | --- |
+| First contact · Open the Witchcraft Books | `discovery` · GuideBookItem.read / starter crafting and placing | 24 / 1 / 0 | 4 `minecraft:glass_bottle` | — |
+| Herbology · Four Crops, Two Kinds of Water | `harvest/mandrake`, `harvest/artichoke` · WitchCropBlock and grass loot modifier | 42 / 1 / 0 | 4 `witchery:seedssnowbell` | — |
+| Herbology · A Curved Harvest Blade | `field/boline_cut` · BolineItem.cutBlock | 45 / 2 / 0 | 1 `minecraft:emerald` | — |
+| Herbology · The Apothecary’s Blade | `gear/arthana` · arthana recipe and port Continuous Auram Survival | 36 / 1 / 0 | 6 `minecraft:gold_nugget` | — |
+| Workshop · Light the Witch’s Oven | `oven/wood_ash` · WitchesOvenBlockEntity successful smoke and ash cook | 42 / 1 / 0 | 6 `witchery:clay_jar` | — |
+| Workshop · Oak Breath and Birch Breath | `oven/exhale_of_the_horned_one`, `oven/breath_of_the_goddess` · native Oven fume results | 51 / 2 / 0 | 8 `witchery:clay_jar` | Common |
+| Apothecary · Anoint the Cauldron | `place/cauldron` · anointing_paste | 36 / 1 / 0 | 6 `minecraft:glass_bottle` | — |
+| Apothecary · A Measure of Mutandis | `cauldron/mutandis` · witchery:mutandis fixed Cauldron | 51 / 2 / 0 | 4 `minecraft:egg` | — |
+| Herbology · Wake the Witchwoods | `field/witchwood` · MutandisItem.mutate → native Witchwood sapling | 57 / 2 / 0 | 12 `minecraft:bone_meal` | — |
+| Herbology · When a Grove Answers | `defeat/ent` · Ent and native Witchwood logging | 63 / 2 / 0 | 16 `minecraft:bone_meal` | — |
+| Workshop · Six Stones and a Living Grove | `field/formed_altar` · altar recipe, AltarBlock native inspection | 57 / 2 / 0 | 16 `minecraft:stone_bricks` | — |
+| Workshop · Bring the Altar Within Reach | `gear/chalice` · AltarBlockEntity capacity and range | 57 / 2 / 0 | 12 `minecraft:torch` | — |
+| Workshop · Four Outputs from Two Ingredients | `distillery/tear_of_the_goddess` · distilling/tear_of_the_goddess | 57 / 2 / 0 | 8 `witchery:clay_jar` | — |
+| Workshop · Gypsum and Oil | `distillery/gypsum`, `distillery/oil_of_vitriol` · distilling/gypsum | 54 / 2 / 0 | 10 `witchery:wood_ash` | — |
+| Workshop · From Diamond to Refined Evil | `distillery/diamond_vapour`, `distillery/refined_evil` · distilling/diamond_vapour and refined_evil | 69 / 3 / 0 | 8 `witchery:clay_jar` | Rare |
+| Circle Magic · Between Chalk and Gold | `cauldron/golden_chalk` · golden_chalk and chalkritual | 57 / 2 / 0 | 8 `minecraft:gold_nugget` | — |
+| Circle Magic · Charge the Attuned Stone | `rite/rite_of_charging` · rite_of_charging | 75 / 3 / 0 | 1 `witchery:chalkritual` | — |
+| Circle Magic · A Portable Barrier | `rite/rite_of_the_barrier_portable` · rite_of_the_barrier_portable | 66 / 2 / 0 | 6 `minecraft:glowstone_dust` | — |
+| Circle Magic · A Whole Stack for Supper | `rite/rite_of_cooking` · rite_of_cooking | 57 / 2 / 0 | 8 `minecraft:coal` | — |
+| Circle Magic · Plant the Circle | `rite/rite_of_natures_power` · rite_of_natures_power | 69 / 2 / 0 | 16 `minecraft:bone_meal` | — |
+| Apothecary · The Kettle Has Its Own Rules | `workshop/kettle` · KettleBlockEntity.bottleBrew | 51 / 2 / 0 | 8 `minecraft:glass_bottle` | — |
+| Apothecary · Stir Up the Grave | `kettle/brew_of_raising` · kettle/brew_of_raising | 57 / 2 / 0 | 8 `minecraft:bone` | — |
+| Apothecary · Brew by Capacity and Order | `workshop/custom_brew` · WitchesCauldronBlockEntity.bottle / BrewMixture | 57 / 2 / 0 | 12 `minecraft:glass_bottle` | — |
+| Apothecary · A Drop of Luck | `cauldron/drop_of_luck` · drop_of_luck | 69 / 3 / 0 | 5 `minecraft:nether_wart` | — |
+| Apothecary · Stir the Redstone Soup | `kettle/redstone_soup` · kettle/redstone_soup | 66 / 3 / 0 | 12 `minecraft:redstone` | — |
+| Poppets · Take Your Own Taglock | `field/self_taglock` · TaglockItem.bind at a bed | 42 / 2 / 0 | 5 `minecraft:bone` | — |
+| Poppets · Bind the Death Protection Poppet | `field/self_poppet` · bound death-protection recipe and TaglockItem.isBoundTo | 57 / 2 / 0 | 8 `minecraft:string` | — |
+| Poppets · Put a Ward on the Shelf | `gear/poppetshelf` · Poppet Shelf native block and protection lookup | 48 / 2 / 0 | 2 `minecraft:hay_block` | — |
+| Poppets · A Curse and Its Cure | `rite/curse_of_misfortune`, `rite/cure_of_misfortune` · curse_of_misfortune and cure_of_misfortune | 78 / 3 / 0 | 16 `minecraft:string` | — |
+| Infusions · Infuse the Soul of the World | `infusion/2` · kettle/soul_of_the_world and infusion_of_the_overworld | 81 / 4 / 0 | 10 `minecraft:glowstone_dust` | — |
+| Infusions · Pay for a Hand Gesture | `field/infusion_cast` · InfusionEnergy paid Hand or power | 60 / 3 / 0 | 8 `minecraft:bread` | — |
+| Infusions · Infuse the Ghost of the Light | `infusion/1` · kettle/ghost_of_the_light and infusion_of_the_light | 72 / 3 / 0 | 16 `minecraft:torch` | — |
+| Infusions · Infuse the Spirit of Otherwhere | `infusion/3` · kettle/spirit_of_otherwhere and infusion_of_otherwhere | 75 / 3 / 0 | 2 `minecraft:ender_pearl` | — |
+| Infusions · Infuse the Infernal Animus | `infusion/4` · kettle/infernal_animus and infusion_of_the_infernal | 81 / 4 / 0 | 6 `minecraft:blaze_powder` | — |
+| Infusions · Cut a Mystic Branch | `rite/rite_of_the_mystic_branch` · rite_of_the_mystic_branch | 75 / 3 / 0 | 8 `minecraft:glowstone_dust` | — |
+| Allies · Prepare the Mutating Sprig | `cauldron/mutating_sprig` · mutating_sprig fixed Cauldron | 60 / 2 / 0 | 10 `minecraft:bone_meal` | — |
+| Allies · A Place for Owls and Toads | `field/tamed_pet` · MutatingSprigItem controlled creature mutations | 54 / 2 / 0 | 10 `minecraft:string` | — |
+| Allies · Make the Seer Stone | `rite/rite_of_the_seer_stone` · rite_of_the_seer_stone | 63 / 3 / 0 | 4 `minecraft:obsidian` | — |
+| Allies · Bind a Real Familiar | `rite/rite_of_binding_a_familiar` · rite_of_binding_a_familiar | 72 / 3 / 0 | 6 `minecraft:cod` | — |
+| Allies · One Witch, One Request | `field/coven` · CovenWitch.members saved on the player | 66 / 3 / 0 | 4 `minecraft:book` | — |
+| Allies · Gather All Six | `field/full_coven` · CovenWitch.covenSize | 81 / 4 / 0 | 12 `minecraft:glowstone_dust` | — |
+| Journeys · Bind a Real Place | `rite/rite_of_binding_a_waystone` · rite_of_binding_a_waystone | 54 / 2 / 0 | 8 `minecraft:flint` | — |
+| Journeys · Go Somewhere You Bound | `rite/rite_of_traveling_to_a_waystone` · rite_of_traveling_to_a_waystone | 60 / 2 / 0 | 8 `minecraft:glowstone_dust` | — |
+| Journeys · Read the Crystal Ball | `field/prediction` · rite_of_the_crystal_ball / Predictions.read | 66 / 3 / 0 | 2 `minecraft:gold_ingot` | — |
+| Journeys · Take the Broom Out | `field/broom_ride` · rite_of_infusing_the_broom / WitchBroom riding | 69 / 3 / 0 | 12 `minecraft:feather` | — |
+| Journeys · Infuse a Longer Flight | `rite/rite_of_infusing_soaring` · rite_of_infusing_soaring | 75 / 3 / 0 | 16 `minecraft:feather` | — |
+| Journeys · Offer a Biome to the Ring | `rite/rite_of_climate_change` · rite_of_climate_change | 81 / 3 / 0 | 10 `minecraft:glass_bottle` | — |
+| Settlements · Find the Village Apothecary | `gear/garlic` · native Apothecary village trades | 45 / 1 / 0 | 2 `minecraft:emerald` | — |
+| Settlements · Deal in Koboldite | `gear/koboldite_nugget` · Hobgoblin workshop, trades and mining | 48 / 2 / 0 | 1 `minecraft:lead` | — |
+| Settlements · Make a Koboldite Implement | `gear/kobolditepickaxe` · kobolditepickaxe recipe | 63 / 2 / 0 | 6 `minecraft:iron_ingot` | — |
+| Settlements · Collect Silver from the Vat | `gear/silver_dust` · SilverVatBlockEntity observed furnace results | 54 / 2 / 0 | 3 `minecraft:gold_ingot` | — |
+| Settlements · A Hunter’s Silver | `gear/silversword` · silversword and native vampire mortality | 66 / 2 / 0 | 8 `minecraft:flint` | — |
+| Dreamwork · Bottle a Journey into Dream | `kettle/brew_of_sleeping` · kettle/brew_of_love and brew_of_sleeping | 57 / 2 / 0 | 3 `witchery:icy_needle` | — |
+| Dreamwork · Leave the Sleeping Body | `visit/dream` · DreamTravel and witchery:dream | 75 / 3 / 0 | 16 `minecraft:torch` | — |
+| Dreamwork · Return with Somnian Cotton | `gear/somniancotton` · Somnian Cotton in normal Dream | 60 / 2 / 0 | 8 `minecraft:string` | — |
+| Dreamwork · Bring Back the Rougher Cotton | `gear/disturbed_cotton` · Somnian Cotton in nightmares | 60 / 2 / 0 | 8 `minecraft:string` | — |
+| Dreamwork · Spin Fanciful Thread | `wheel/fanciful_thread` · spinning/fanciful_thread | 66 / 3 / 0 | 12 `minecraft:string` | — |
+| Dreamwork · Spin Tormented Twine | `wheel/tormented_twine` · spinning/tormented_twine | 66 / 3 / 0 | 12 `minecraft:string` | — |
+| Dreamwork · Brew Flowing Spirit inside Dream | `kettle/brew_of_flowing_spirit` · kettle/brew_of_flowing_spirit restricted to Dream | 81 / 4 / 0 | 8 `witchery:clay_jar` | — |
+| Dreamwork · Distil Fear and Will | `distillery/condensed_fear`, `distillery/focused_will` · distilling/spirit_brews | 72 / 3 / 0 | 10 `witchery:clay_jar` | — |
+| Dreamwork · Gather Five Subdued Spirits | `defeat/spirit`, `gear/subdued_spirit` · native Dream Spirit spawns and drop | 66 / 3 / 0 | 8 `minecraft:bread` | — |
+| Dreamwork · Congeal the Spirit | `kettle/congealed_spirit` · kettle/congealed_spirit | 75 / 3 / 0 | 8 `minecraft:glass_bottle` | — |
+| Spectral work · Turn Wheat into Wormwood | `field/wormwood_mutation` · MutatingSprigItem.canMutateWormwood | 63 / 3 / 0 | 12 `minecraft:bone_meal` | — |
+| Spectral work · Raise the Necromantic Stone | `rite/rite_of_necromantic_stone` · rite_of_necromantic_stone | 75 / 3 / 0 | 12 `minecraft:bone` | — |
+| Spectral work · Burn the Graveyard Mist | `brazier/mist` · BrazierRecipe.MIST | 69 / 3 / 0 | 5 `witchery:quicklime` | — |
+| Spectral work · Call a Banshee | `brazier/banshee` · BrazierRecipe.BANSHEE / SpectralUndead.summonNear | 75 / 3 / 0 | 12 `minecraft:bone` | — |
+| Spectral work · Shape a Blank Spectral Stone | `rite/rite_of_necromancy_spectral_stone` · rite_of_necromancy_spectral_stone | 78 / 3 / 0 | 8 `minecraft:bone` | — |
+| Spectral work · Bind What You Summoned | `rite/rite_of_necromancy_bind_spectral_stone` · rite_of_necromancy_bind_spectral_stone | 81 / 4 / 0 | 12 `minecraft:flint` | — |
+| Spectral work · Give a Fetish Its Work | `rite/rite_of_binding_scarecrow` · rite_of_binding_scarecrow / FetishBinding | 81 / 4 / 0 | 4 `minecraft:hay_block` | — |
+| Spectral work · Meet Death in the Circle | `defeat/death` · FetishBinding hidden result and DeathBoss | 135 / 5 / 1 | 12 `minecraft:gold_ingot` | Epic |
+| Other realms · Make the Mirror’s Door | `rite/rite_of_the_mirror` · rite_of_the_mirror | 78 / 3 / 0 | 12 `minecraft:glass_pane` | — |
+| Other realms · Visit the Reflection | `visit/mirror` · MirrorTravel / witchery:mirror | 81 / 4 / 0 | 12 `minecraft:gold_nugget` | — |
+| Other realms · Read the Small Print | `rite/rite_of_imp_summoning` · rite_of_imp_summoning | 75 / 3 / 0 | 12 `minecraft:paper` | — |
+| Other realms · Find the Lord’s Maze | `visit/torment` · Contract of Torment and witchery:torment | 84 / 4 / 0 | 24 `minecraft:torch` | — |
+| Other realms · Learn Tormentum | `defeat/lordoftorment`, `spell/tormentum` · LordOfTorment and SpellKnowledge.TORMENTUM | 123 / 5 / 1 | 8 `minecraft:book` | Epic |
+| Other realms · Face Leonard | `defeat/leonard` · summon_leonard and Leonard encounter | 108 / 5 / 1 | 12 `minecraft:blaze_powder` | Epic |
+| Other realms · Make Room for More Brews | `gear/leonardsurn` · Leonard’s Urn and four Mystic Branch gestures | 72 / 3 / 0 | 16 `minecraft:glass_bottle` | — |
+| Vampire trials · A Goblet from Lilith | `vampire/1` · native Lilith summon and blood transition | 84 / 4 / 0 | 6 `minecraft:glass_bottle` | — |
+| Vampire trials · First Reserve of Blood | `vampire/2` · Vampirism feed to rank two | 63 / 2 / 0 | 6 `minecraft:leather` | — |
+| Vampire trials · Six Careful Bites | `vampire/3` · Vampirism careful feed trial | 69 / 3 / 0 | 12 `minecraft:glass_bottle` | — |
+| Vampire trials · Read Observations of an Immortal | `field/vampire_book` · vampirebook and native Wither Torn Pages | 69 / 3 / 0 | 2 `minecraft:book` | — |
+| Vampire trials · Wait Out the Night | `vampire/4` · Vampirism rank-four night intervals | 72 / 3 / 0 | 8 `minecraft:glass` | — |
+| Vampire trials · Take Ten Sun Grenades | `vampire/5` · Vampirism.onSunBurst | 75 / 3 / 0 | 8 `minecraft:quartz` | — |
+| Vampire trials · Hunt Twenty Blazes | `vampire/6` · Vampirism.onKilled Blaze trial | 75 / 3 / 0 | 7 `minecraft:blaze_powder` | — |
+| Vampire trials · A Poppy for Lilith | `vampire/7` · Vampirism.acceptPoppy | 78 / 3 / 0 | 8 `minecraft:gold_ingot` | — |
+| Vampire trials · Four Separate Villages | `vampire/8` · VampireVillages distinct village tracking | 78 / 3 / 0 | 16 `minecraft:bread` | — |
+| Vampire trials · The Covered Cage Trial | `vampire/9` · Vampirism feed and VampireVillages.isCaged | 81 / 3 / 0 | 18 `minecraft:iron_bars` | — |
+| Vampire trials · Turn a Villager | `vampire/10` · Vampirism.madeVampireWithOwnBlood | 120 / 5 / 1 | 10 `minecraft:gold_ingot` | Epic |
+| Vampire trials · Give the Blood Crucible a Charge | `gear/bloodcrucible` · VampireAbilities.chargeUltimate and Blood Crucible | 78 / 3 / 0 | 6 `witchery:globe_artichoke` | — |
+| Vampire trials · Lay Vampirism Aside | `rite/remove_vampirism` · remove_vampirism | 81 / 3 / 0 | 16 `minecraft:bread` | — |
+| Moon trials · Call the Wolf at Full Moon | `wolf/1` · curse_of_the_wolf / Lycanthropy.infect | 87 / 4 / 0 | 3 `minecraft:gold_ingot` | — |
+| Moon trials · An Altar for the Wolf | `gear/wolfaltar` · wolfaltar recipe | 60 / 2 / 0 | 8 `minecraft:cooked_mutton` | — |
+| Moon trials · Earn the Moon Charm | `wolf/2` · Wolf Altar gold offering | 66 / 3 / 0 | 8 `minecraft:bread` | — |
+| Moon trials · Thirty Raw Mutton | `wolf/3` · Wolf Altar mutton offering | 57 / 2 / 0 | 6 `minecraft:leather` | — |
+| Moon trials · Ten Tongues of Dog | `wolf/4` · Wolf Altar tongue offering | 66 / 3 / 0 | 12 `minecraft:bone` | — |
+| Moon trials · Defeat the Horned Huntsman | `wolf/5` · Horned Huntsman trial and Lycanthropy rank five | 87 / 4 / 0 | 8 `minecraft:gold_ingot` | — |
+| Moon trials · Ten Airborne Hunts | `wolf/6` · Werewolf trial airborne unarmed kills | 75 / 3 / 0 | 12 `minecraft:cooked_mutton` | — |
+| Moon trials · Howl from Sixteen Places | `wolf/7` · Werewolf trial distinct nighttime howl chunks | 75 / 3 / 0 | 20 `minecraft:torch` | — |
+| Moon trials · Tame Six Wolves | `wolf/8` · Werewolf wolf-form taming trial | 78 / 3 / 0 | 12 `minecraft:bone` | — |
+| Moon trials · The Nether Hunt | `wolf/9` · Werewolf trial Zombified Piglin kills | 81 / 3 / 0 | 16 `minecraft:cooked_mutton` | — |
+| Moon trials · Finish the Moon Trials | `wolf/10` · Lycanthropy rank ten and final hunt | 120 / 5 / 1 | 10 `minecraft:gold_ingot` | Epic |
+| Moon trials · Brew the Wolf’s Offering | `kettle/brew_of_grotesque` · kettle/brew_of_grotesque | 60 / 3 / 0 | 8 `minecraft:glass_bottle` | — |
+| Moon trials · Lift the Curse of the Wolf | `rite/cure_lycanthropy` · cure_lycanthropy | 81 / 3 / 0 | 16 `minecraft:bread` | — |
+
+### Reusable FTB reward tables
+
+**Witchery Common Workshop Stock** (`7B0AF00000000100`)
+
+Earliest safe award. Oak Breath and Birch Breath. Oven fumes prove access to the supplies.
+Draws appear on Oak Breath and Birch Breath.
+
+| Entry | Count | Weight |
+| --- | --- | --- |
+| `witchery:clay_jar` | 8 | 23 |
+| `witchery:wood_ash` | 5 | 20 |
+| `witchery:seedsmandrake` | 3 | 15 |
+| `witchery:seedssnowbell` | 3 | 14 |
+| `witchery:seedsartichoke` | 3 | 12 |
+| `minecraft:glass_bottle` | 8 | 12 |
+| `witchery:quicklime` | 4 | 4 |
+
+**Witchery Rare Alchemical Stocks** (`7B0AF00000000200`)
+
+Earliest safe award. From Diamond to Refined Evil. The player has an operational powered Distillery and its first advanced reagent route.
+Draws appear on From Diamond to Refined Evil.
+
+| Entry | Count | Weight |
+| --- | --- | --- |
+| `witchery:gypsum` | 3 | 22 |
+| `witchery:oil_of_vitriol` | 2 | 18 |
+| `witchery:tear_of_the_goddess` | 2 | 16 |
+| `witchery:odour_of_purity` | 2 | 14 |
+| `witchery:whiff_of_magic` | 2 | 13 |
+| `witchery:chalkritual` | 1 | 10 |
+| `witchery:infernal_blood` | 1 | 7 |
+
+**Witchery Epic Reagent Cache** (`7B0AF00000000300`)
+
+Earliest safe award. Any marked Death, Tormentum, Leonard, vampire-ten or werewolf-ten capstone. All entries are reusable reagents or vanilla materials without unique boss gear.
+Draws appear on Meet Death in the Circle, Learn Tormentum, Face Leonard, Turn a Villager, Finish the Moon Trials.
+
+| Entry | Count | Weight |
+| --- | --- | --- |
+| `witchery:clay_jar` | 24 | 20 |
+| `witchery:chalkritual` | 2 | 20 |
+| `witchery:oil_of_vitriol` | 5 | 18 |
+| `witchery:gypsum` | 6 | 14 |
+| `witchery:odour_of_purity` | 5 | 13 |
+| `minecraft:gold_block` | 2 | 10 |
+| `minecraft:diamond` | 3 | 5 |
+
+### Tips
+
+Twenty-eight original tips live under
+`minecraft/kubejs/assets/auram/tips/witchery`. Their examples cover
+horticulture, Altar capacity, brewing, travel, companions, Dream, and
+the transformation trials.

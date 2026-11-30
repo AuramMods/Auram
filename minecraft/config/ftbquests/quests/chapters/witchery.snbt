@@ -1,0 +1,2637 @@
+{
+  id: "7B0A000000000000"
+  filename: "witchery"
+  title: "Witchery"
+  icon: "witchery:book_herbology"
+  order_index: -36
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7B0A000000000100"
+      title: "Open the Witchcraft Books"
+      icon: "witchery:book_herbology"
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"First contact\",\"color\":\"#E9B6F6\",\"bold\":true}"
+        "{\"text\":\"• Read one of the Witchcraft guides. Witchcraft: Herbology can be made with a Book, black dye or an Ink Sac, a Feather, a Poppy and a Dandelion.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Crafting an Oven or Anointing Paste, placing a starter workstation, or doing real Witchery work can open the Journal too.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The books each have a specialty. Start with Herbology, Collecting Fumes and Cauldron Brewing.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000101", type: "auram:witchery_milestone", milestone: "discovery", icon: "witchery:book_herbology"}
+      ]
+      rewards: [
+        {id: "7B0A000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 24}
+        {id: "7B0A000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 1}
+        {id: "7B0A000000000112", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 4}
+      ]
+    }
+    {
+      id: "7B0A000000000200"
+      title: "Four Crops, Two Kinds of Water"
+      icon: "witchery:mandrake_root"
+      x: -5d
+      y: 0d
+      description: [
+        "{\"text\":\"Herbology\",\"color\":\"#ABD293\",\"bold\":true}"
+        "{\"text\":\"• Break short grass for seeds. Grow Mandrake, Belladonna and Snowbells on farmland. Plant Globe Artichokes on source water.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Harvest a mature Mandrake and Globe Artichoke. Keep the roots and save Icy Needles from your Snowbells for a later journey.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"An unruly Mandrake can have legs. Plan to harvest it in a garden you can exit.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000201", type: "auram:witchery_milestone", milestone: "harvest/mandrake", icon: "witchery:mandrake_root"}
+        {id: "7B0A000000000202", type: "auram:witchery_milestone", milestone: "harvest/artichoke", icon: "witchery:mandrake_root"}
+      ]
+      rewards: [
+        {id: "7B0A000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 42}
+        {id: "7B0A000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 1}
+        {id: "7B0A000000000212", auto: "disabled", type: "item", item: "witchery:seedssnowbell", count: 4}
+      ]
+    }
+    {
+      id: "7B0A000000000300"
+      title: "A Curved Harvest Blade"
+      icon: "witchery:boline"
+      x: -10d
+      y: 0d
+      description: [
+        "{\"text\":\"Herbology\",\"color\":\"#ABD293\",\"bold\":true}"
+        "{\"text\":\"• Craft a Boline and use it to cut leaves, a cobweb or one of Witchery’s supported plants.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"A successful cut drops the native cutting. Plant mines retain their variant. Hedge Harvester unlocks with a real harvest.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000200"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000301", type: "auram:witchery_milestone", milestone: "field/boline_cut", icon: "witchery:boline"}
+      ]
+      rewards: [
+        {id: "7B0A000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 45}
+        {id: "7B0A000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000000312", auto: "disabled", type: "item", item: "minecraft:emerald", count: 1}
+      ]
+    }
+    {
+      id: "7B0A000000000400"
+      title: "The Apothecary’s Blade"
+      icon: "witchery:arthana"
+      x: 5d
+      y: 0d
+      description: [
+        "{\"text\":\"Herbology\",\"color\":\"#ABD293\",\"bold\":true}"
+        "{\"text\":\"• Craft an Arthana. Use it for a bat hunt, a wolf hunt or a skeleton hunt when you need the corresponding Witchery drop.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Hold onto Wool of Bat, Tongue of Dog and Spectral Dust. All three are reagents for different branches.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000401", type: "auram:witchery_milestone", milestone: "gear/arthana", icon: "witchery:arthana"}
+      ]
+      rewards: [
+        {id: "7B0A000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 36}
+        {id: "7B0A000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 1}
+        {id: "7B0A000000000412", auto: "disabled", type: "item", item: "minecraft:gold_nugget", count: 6}
+      ]
+    }
+    {
+      id: "7B0A000000000500"
+      title: "Light the Witch’s Oven"
+      icon: "witchery:witchesovenidle"
+      x: 0d
+      y: -4d
+      description: [
+        "{\"text\":\"Workshop\",\"color\":\"#F1BD86\",\"bold\":true}"
+        "{\"text\":\"• Build an Oven from five Iron Ingots and two Iron Bars. Fuel it and cook a sapling. Collect Wood Ash from the result slot.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The Furnace fires Soft Clay Jars. Put the fired ones in the Oven’s jar slot while the sapling cooks.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000501", type: "auram:witchery_milestone", milestone: "oven/wood_ash", icon: "witchery:witchesovenidle"}
+      ]
+      rewards: [
+        {id: "7B0A000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 42}
+        {id: "7B0A000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 1}
+        {id: "7B0A000000000512", auto: "disabled", type: "item", item: "witchery:clay_jar", count: 6}
+      ]
+    }
+    {
+      id: "7B0A000000000600"
+      title: "Oak Breath and Birch Breath"
+      icon: "witchery:exhale_of_the_horned_one"
+      x: 0d
+      y: -8d
+      description: [
+        "{\"text\":\"Workshop\",\"color\":\"#F1BD86\",\"bold\":true}"
+        "{\"text\":\"• Collect Exhale of the Horned One from Oak and Breath of the Goddess from Birch. Leave jars loaded until the fume roll succeeds.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"A Fume Funnel on the side makes the Oven faster and improves its fume chance.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000500"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000601", type: "auram:witchery_milestone", milestone: "oven/exhale_of_the_horned_one", icon: "witchery:exhale_of_the_horned_one"}
+        {id: "7B0A000000000602", type: "auram:witchery_milestone", milestone: "oven/breath_of_the_goddess", icon: "witchery:exhale_of_the_horned_one"}
+      ]
+      rewards: [
+        {id: "7B0A000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 51}
+        {id: "7B0A000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000000612", auto: "disabled", type: "item", item: "witchery:clay_jar", count: 8}
+        {id: "7B0A000000000613", auto: "disabled", type: "random", table_id: 8866162699222909184L}
+      ]
+    }
+    {
+      id: "7B0A000000000700"
+      title: "Anoint the Cauldron"
+      icon: "witchery:anointing_paste"
+      x: -5d
+      y: -8d
+      description: [
+        "{\"text\":\"Apothecary\",\"color\":\"#D5A6F2\",\"bold\":true}"
+        "{\"text\":\"• Combine Artichoke, Mandrake, Belladonna and Snowbell seeds into Anointing Paste. Apply it to an ordinary Cauldron.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Place a fire underneath and fill with three buckets of water. This vessel supports fixed recipes and ordered custom brews.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000200", "7B0A000000000500"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000701", type: "auram:witchery_milestone", milestone: "place/cauldron", icon: "witchery:anointing_paste"}
+      ]
+      rewards: [
+        {id: "7B0A000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 36}
+        {id: "7B0A000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 1}
+        {id: "7B0A000000000712", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 6}
+      ]
+    }
+    {
+      id: "7B0A000000000800"
+      title: "A Measure of Mutandis"
+      icon: "witchery:mutandis"
+      x: -10d
+      y: -8d
+      description: [
+        "{\"text\":\"Apothecary\",\"color\":\"#D5A6F2\",\"bold\":true}"
+        "{\"text\":\"• Drop in Mandrake Root and Exhale of the Horned One. Offer an Egg to trigger the fixed Mutandis recipe.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"An early successful batch gives six Mutandis without an Altar. Keep a fresh plant and a few uses for the next step.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000700", "7B0A000000000600"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000801", type: "auram:witchery_milestone", milestone: "cauldron/mutandis", icon: "witchery:mutandis"}
+      ]
+      rewards: [
+        {id: "7B0A000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 51}
+        {id: "7B0A000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000000812", auto: "disabled", type: "item", item: "minecraft:egg", count: 4}
+      ]
+    }
+    {
+      id: "7B0A000000000900"
+      title: "Wake the Witchwoods"
+      icon: "witchery:witchsapling"
+      x: -15d
+      y: -8d
+      description: [
+        "{\"text\":\"Herbology\",\"color\":\"#ABD293\",\"bold\":true}"
+        "{\"text\":\"• Apply Mutandis to a common plant such as a Poppy until it becomes Witchwood. Grow the Rowan, Alder or Hawthorn you find.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Each variety makes its own Oven fume. Save Rowan logs for an Altar and replant before cooking all the saplings.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000800"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000901", type: "auram:witchery_milestone", milestone: "field/witchwood", icon: "witchery:witchsapling"}
+      ]
+      rewards: [
+        {id: "7B0A000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 57}
+        {id: "7B0A000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000000912", auto: "disabled", type: "item", item: "minecraft:bone_meal", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000000A00"
+      title: "When a Grove Answers"
+      icon: "witchery:ent_branch"
+      x: -15d
+      y: -13d
+      description: [
+        "{\"text\":\"Herbology\",\"color\":\"#ABD293\",\"bold\":true}"
+        "{\"text\":\"• Grow and harvest Witchwood with room to retreat. An Ent can animate during a Witchwood felling operation.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Defeat a real Ent for its branch. Mystic Branch construction and several advanced plant mutations use its wood.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000900", "7B0A000000000300"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000A01", type: "auram:witchery_milestone", milestone: "defeat/ent", icon: "witchery:ent_branch"}
+      ]
+      rewards: [
+        {id: "7B0A000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 63}
+        {id: "7B0A000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000000A12", auto: "disabled", type: "item", item: "minecraft:bone_meal", count: 16}
+      ]
+    }
+    {
+      id: "7B0A000000000B00"
+      title: "Six Stones and a Living Grove"
+      icon: "witchery:altar"
+      x: 0d
+      y: -13d
+      description: [
+        "{\"text\":\"Workshop\",\"color\":\"#F1BD86\",\"bold\":true}"
+        "{\"text\":\"• Craft the Altar twice using Rowan Wood, Stone Bricks, a Water Bottle and both earlier fumes. Place the six blocks in a 2×3 rectangle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Open any member and inspect the charge and capacity. Plant different eligible trees and crops nearby to make the number rise.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000600", "7B0A000000000900"]
+      shape: "square"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000B01", type: "auram:witchery_milestone", milestone: "field/formed_altar", icon: "witchery:altar"}
+      ]
+      rewards: [
+        {id: "7B0A000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 57}
+        {id: "7B0A000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000000B12", auto: "disabled", type: "item", item: "minecraft:stone_bricks", count: 16}
+      ]
+    }
+    {
+      id: "7B0A000000000C00"
+      title: "Bring the Altar Within Reach"
+      icon: "witchery:chalice"
+      x: 5d
+      y: -13d
+      description: [
+        "{\"text\":\"Workshop\",\"color\":\"#F1BD86\",\"bold\":true}"
+        "{\"text\":\"• Make a Chalice from an Attuned Stone and gold. Mount it alongside a Torch and a Skeleton Skull if you have the latter.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The Torch improves recovery. A mounted Arthana doubles native range from 16 to 32 blocks. Inspect the core after changing the grove.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000B00", "7B0A000000000400"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000C01", type: "auram:witchery_milestone", milestone: "gear/chalice", icon: "witchery:chalice"}
+      ]
+      rewards: [
+        {id: "7B0A000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 57}
+        {id: "7B0A000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000000C12", auto: "disabled", type: "item", item: "minecraft:torch", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000000D00"
+      title: "Four Outputs from Two Ingredients"
+      icon: "witchery:distilleryidle"
+      x: 0d
+      y: -18d
+      description: [
+        "{\"text\":\"Workshop\",\"color\":\"#F1BD86\",\"bold\":true}"
+        "{\"text\":\"• Use a Rowan fume, a Diamond and a Lava Bucket to make an Attuned Stone. Build the Distillery and place it within Altar range.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Run Breath of the Goddess and Lapis Lazuli with fired jars. Collect Tear of the Goddess, Whiff of Magic, Foul Fume and the Slimeball.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"An uninterrupted batch takes 800 powered ticks. Leave space in its four output slots.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000B00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000D01", type: "auram:witchery_milestone", milestone: "distillery/tear_of_the_goddess", icon: "witchery:distilleryidle"}
+      ]
+      rewards: [
+        {id: "7B0A000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 57}
+        {id: "7B0A000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000000D12", auto: "disabled", type: "item", item: "witchery:clay_jar", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000000E00"
+      title: "Gypsum and Oil"
+      icon: "witchery:gypsum"
+      x: 0d
+      y: -23d
+      description: [
+        "{\"text\":\"Workshop\",\"color\":\"#F1BD86\",\"bold\":true}"
+        "{\"text\":\"• Make Quicklime from Wood Ash, then distil Quicklime with Foul Fume. Collect Gypsum and Oil of Vitriol.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Keep Gypsum for chalk and reserve some Oil for diamonds and Dream distillation.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000D00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000E01", type: "auram:witchery_milestone", milestone: "distillery/gypsum", icon: "witchery:gypsum"}
+        {id: "7B0A000000000E02", type: "auram:witchery_milestone", milestone: "distillery/oil_of_vitriol", icon: "witchery:gypsum"}
+      ]
+      rewards: [
+        {id: "7B0A000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 54}
+        {id: "7B0A000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000000E12", auto: "disabled", type: "item", item: "witchery:wood_ash", count: 10}
+      ]
+    }
+    {
+      id: "7B0A000000000F00"
+      title: "From Diamond to Refined Evil"
+      icon: "witchery:refined_evil"
+      x: 0d
+      y: -28d
+      description: [
+        "{\"text\":\"Workshop\",\"color\":\"#F1BD86\",\"bold\":true}"
+        "{\"text\":\"• Distil Oil of Vitriol with a Diamond. Use the resulting Diamond Vapour with a Ghast Tear in a second batch.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Take the Refined Evil from its own output slot. Refined Evil gives the Cauldron access to Drops of Luck and feeds later spectral work.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000E00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000000F01", type: "auram:witchery_milestone", milestone: "distillery/diamond_vapour", icon: "witchery:refined_evil"}
+        {id: "7B0A000000000F02", type: "auram:witchery_milestone", milestone: "distillery/refined_evil", icon: "witchery:refined_evil"}
+      ]
+      rewards: [
+        {id: "7B0A000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 69}
+        {id: "7B0A000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000000F12", auto: "disabled", type: "item", item: "witchery:clay_jar", count: 8}
+        {id: "7B0A000000000F13", auto: "disabled", type: "random", table_id: 8866162699222909440L}
+      ]
+    }
+    {
+      id: "7B0A000000001000"
+      title: "Between Chalk and Gold"
+      icon: "witchery:chalkheart"
+      x: -6d
+      y: -23d
+      description: [
+        "{\"text\":\"Circle Magic\",\"color\":\"#F0D394\",\"bold\":true}"
+        "{\"text\":\"• Craft white Ritual Chalk from Wood Ash, Gypsum and Tear of the Goddess. Offer Mandrake and a Gold Nugget to the boiling Cauldron, then drop Ritual Chalk as the trigger.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Provide at least the native 2,000 base power for the Golden Chalk. Place the resulting Heart Glyph at the center of your future rings.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000E00", "7B0A000000000700"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001001", type: "auram:witchery_milestone", milestone: "cauldron/golden_chalk", icon: "witchery:chalkheart"}
+      ]
+      rewards: [
+        {id: "7B0A000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 57}
+        {id: "7B0A000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000001012", auto: "disabled", type: "item", item: "minecraft:gold_nugget", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000001100"
+      title: "Charge the Attuned Stone"
+      icon: "witchery:charged_attuned_stone"
+      x: -6d
+      y: -29d
+      description: [
+        "{\"text\":\"Circle Magic\",\"color\":\"#F0D394\",\"bold\":true}"
+        "{\"text\":\"• Draw small and medium white rings around the Golden Heart as shown in Witchcraft: Circle Magic. Put one Attuned Stone, Wood Ash, Quicklime, Redstone, and Glowstone Dust inside.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Provide 2,000 power. Use the Heart and wait for the actual Charged Attuned Stone to drop.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001000"]
+      shape: "square"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001101", type: "auram:witchery_milestone", milestone: "rite/rite_of_charging", icon: "witchery:charged_attuned_stone"}
+      ]
+      rewards: [
+        {id: "7B0A000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000001112", auto: "disabled", type: "item", item: "witchery:chalkritual", count: 1}
+      ]
+    }
+    {
+      id: "7B0A000000001200"
+      title: "A Portable Barrier"
+      icon: "witchery:chalkheart"
+      x: -11d
+      y: -32d
+      description: [
+        "{\"text\":\"Circle Magic\",\"color\":\"#F0D394\",\"bold\":true}"
+        "{\"text\":\"• Use the portable Barrier page in Circle Magic to prepare the ring and the required offerings. Use a Charged Attuned Stone for work away from an Altar.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The active boundary only lasts about a minute. Put the trial somewhere a temporary barrier will leave room to move.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001100"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001201", type: "auram:witchery_milestone", milestone: "rite/rite_of_the_barrier_portable", icon: "witchery:chalkheart"}
+      ]
+      rewards: [
+        {id: "7B0A000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 66}
+        {id: "7B0A000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000001212", auto: "disabled", type: "item", item: "minecraft:glowstone_dust", count: 6}
+      ]
+    }
+    {
+      id: "7B0A000000001300"
+      title: "A Whole Stack for Supper"
+      icon: "witchery:quicklime"
+      x: -6d
+      y: -36d
+      description: [
+        "{\"text\":\"Circle Magic\",\"color\":\"#F0D394\",\"bold\":true}"
+        "{\"text\":\"• Make the small Infernal circle shown in Circle Magic and supply a Blaze Rod, Wood Ash and Coal for the powered rite. Put raw food nearby.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Provide 1,000 altar power. The rite cooks an actual batch, with some results ending up as Charcoal. Use a small test stack first.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001100"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001301", type: "auram:witchery_milestone", milestone: "rite/rite_of_cooking", icon: "witchery:quicklime"}
+      ]
+      rewards: [
+        {id: "7B0A000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 57}
+        {id: "7B0A000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000001312", auto: "disabled", type: "item", item: "minecraft:coal", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000001400"
+      title: "Plant the Circle"
+      icon: "witchery:brew_of_sprouting"
+      x: -16d
+      y: -32d
+      description: [
+        "{\"text\":\"Circle Magic\",\"color\":\"#F0D394\",\"bold\":true}"
+        "{\"text\":\"• Use the white medium circle, Brew of Sprouting, six distinct saplings and a Charged Attuned Stone. Run the rite on a patch you intend to naturalize.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Look for plants and changed ground around the circle. Use the native replacement rules to plan a wider garden.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001200"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001401", type: "auram:witchery_milestone", milestone: "rite/rite_of_natures_power", icon: "witchery:brew_of_sprouting"}
+      ]
+      rewards: [
+        {id: "7B0A000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 69}
+        {id: "7B0A000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000001412", auto: "disabled", type: "item", item: "minecraft:bone_meal", count: 16}
+      ]
+    }
+    {
+      id: "7B0A000000001500"
+      title: "The Kettle Has Its Own Rules"
+      icon: "witchery:kettle"
+      x: 5d
+      y: -18d
+      description: [
+        "{\"text\":\"Apothecary\",\"color\":\"#D5A6F2\",\"bold\":true}"
+        "{\"text\":\"• Heat and fill a Kettle, then add an entire recipe from Brews and Infusions. A simple Love or Vines batch has no Altar cost.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Take an actual serving with a Glass Bottle to learn Kettle Craft. Use the correct native recipe before spending rare inputs.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000B00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001501", type: "auram:witchery_milestone", milestone: "workshop/kettle", icon: "witchery:kettle"}
+      ]
+      rewards: [
+        {id: "7B0A000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 51}
+        {id: "7B0A000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000001512", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000001600"
+      title: "Stir Up the Grave"
+      icon: "witchery:brew_of_raising"
+      x: 10d
+      y: -18d
+      description: [
+        "{\"text\":\"Apothecary\",\"color\":\"#D5A6F2\",\"bold\":true}"
+        "{\"text\":\"• Use Bat Wool, Mutandis, Redstone, Oil of Vitriol, Bone and Rotten Flesh for Brew of Raising. Keep 500 Altar power available.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Bottle the finished batch. Raising has three standard servings and supports special bonusing.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001500", "7B0A000000000E00", "7B0A000000000400"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001601", type: "auram:witchery_milestone", milestone: "kettle/brew_of_raising", icon: "witchery:brew_of_raising"}
+      ]
+      rewards: [
+        {id: "7B0A000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 57}
+        {id: "7B0A000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000001612", auto: "disabled", type: "item", item: "minecraft:bone", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000001700"
+      title: "Brew by Capacity and Order"
+      icon: "witchery:cauldronbook"
+      x: 5d
+      y: -24d
+      description: [
+        "{\"text\":\"Apothecary\",\"color\":\"#D5A6F2\",\"bold\":true}"
+        "{\"text\":\"• Read Cauldron Brewing and make a small ordered effect recipe with enough capacity to add the intended effect ingredient.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Bottle a working serving with a Glass Bottle. Save a copy of the guide sequence so you can reproduce it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The Kettle’s fixed recipes do not translate directly. Successful manual bottling unlocks Measured Cauldron.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000700", "7B0A000000000B00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001701", type: "auram:witchery_milestone", milestone: "workshop/custom_brew", icon: "witchery:cauldronbook"}
+      ]
+      rewards: [
+        {id: "7B0A000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 57}
+        {id: "7B0A000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000001712", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000001800"
+      title: "A Drop of Luck"
+      icon: "witchery:drop_of_luck"
+      x: 5d
+      y: -30d
+      description: [
+        "{\"text\":\"Apothecary\",\"color\":\"#D5A6F2\",\"bold\":true}"
+        "{\"text\":\"• Build the small white Cauldron ring from the guide. Add Mandrake Root, Nether Wart, Tear of the Goddess and Refined Evil to the hot Cauldron.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Use Mutandis Extremis as the trigger with at least 1,800 base power available. Save one Drop of Luck for the soup.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000F00", "7B0A000000000800", "7B0A000000001000"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001801", type: "auram:witchery_milestone", milestone: "cauldron/drop_of_luck", icon: "witchery:drop_of_luck"}
+      ]
+      rewards: [
+        {id: "7B0A000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 69}
+        {id: "7B0A000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000001812", auto: "disabled", type: "item", item: "minecraft:nether_wart", count: 5}
+      ]
+    }
+    {
+      id: "7B0A000000001900"
+      title: "Stir the Redstone Soup"
+      icon: "witchery:redstone_soup"
+      x: 10d
+      y: -30d
+      description: [
+        "{\"text\":\"Apothecary\",\"color\":\"#D5A6F2\",\"bold\":true}"
+        "{\"text\":\"• Brew Redstone, Drop of Luck, Bat Wool, Tongue of Dog, Belladonna and Mandrake in the Kettle. Provide 1,000 power.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Bottle the single standard serving. Make another when you branch into spiritual alchemy.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001800", "7B0A000000001500", "7B0A000000000400"]
+      shape: "square"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001901", type: "auram:witchery_milestone", milestone: "kettle/redstone_soup", icon: "witchery:redstone_soup"}
+      ]
+      rewards: [
+        {id: "7B0A000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 66}
+        {id: "7B0A000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000001912", auto: "disabled", type: "item", item: "minecraft:redstone", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000001A00"
+      title: "Take Your Own Taglock"
+      icon: "witchery:taglockkit"
+      x: -5d
+      y: 4d
+      description: [
+        "{\"text\":\"Poppets\",\"color\":\"#DEA5BD\",\"bold\":true}"
+        "{\"text\":\"• Craft a Taglock Kit. Crouch-use it on a valid bed to record yourself. Check the name in the newly bound kit.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"A Bone Needle and Glass Bottle are sufficient for the kit. Native restrictions apply when sampling someone else.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001A01", type: "auram:witchery_milestone", milestone: "field/self_taglock", icon: "witchery:taglockkit"}
+      ]
+      rewards: [
+        {id: "7B0A000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 42}
+        {id: "7B0A000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000001A12", auto: "disabled", type: "item", item: "minecraft:bone", count: 5}
+      ]
+    }
+    {
+      id: "7B0A000000001B00"
+      title: "Bind the Death Protection Poppet"
+      icon: "witchery:death_protection_poppet"
+      x: -10d
+      y: 4d
+      description: [
+        "{\"text\":\"Poppets\",\"color\":\"#DEA5BD\",\"bold\":true}"
+        "{\"text\":\"• Craft Death Protection using the listed reagents. Combine the Poppet with your filled Taglock Kit and check the bound name.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Keep the bound Poppet in reach before attempting a personal infusion. The rite spends it as protection.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001A00", "7B0A000000001800"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001B01", type: "auram:witchery_milestone", milestone: "field/self_poppet", icon: "witchery:death_protection_poppet"}
+      ]
+      rewards: [
+        {id: "7B0A000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 57}
+        {id: "7B0A000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000001B12", auto: "disabled", type: "item", item: "minecraft:string", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000001C00"
+      title: "Put a Ward on the Shelf"
+      icon: "witchery:poppetshelf"
+      x: -14d
+      y: 4d
+      description: [
+        "{\"text\":\"Poppets\",\"color\":\"#DEA5BD\",\"bold\":true}"
+        "{\"text\":\"• Make a Poppet Shelf and store a bound protection Poppet there. Try a protection appropriate to a specific hazard.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"You can find a marked shelf with the native compass. Keep its ownership and the name on the Poppet straight.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001A00"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001C01", type: "auram:witchery_milestone", milestone: "gear/poppetshelf", icon: "witchery:poppetshelf"}
+      ]
+      rewards: [
+        {id: "7B0A000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 48}
+        {id: "7B0A000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000001C12", auto: "disabled", type: "item", item: "minecraft:hay_block", count: 2}
+      ]
+    }
+    {
+      id: "7B0A000000001D00"
+      title: "A Curse and Its Cure"
+      icon: "witchery:voodoo_protection_poppet"
+      x: -18d
+      y: 4d
+      description: [
+        "{\"text\":\"Poppets\",\"color\":\"#DEA5BD\",\"bold\":true}"
+        "{\"text\":\"• Use the paired Misfortune and cure entries in Circle Magic. Check their time and offerings and use your own Taglock or one from a consenting test partner.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Verify that the real curse appears, then use the cure. A warded target or the wrong preparation can keep the first spell from landing.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001C00", "7B0A000000002700", "7B0A000000002800"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001D01", type: "auram:witchery_milestone", milestone: "rite/curse_of_misfortune", icon: "witchery:voodoo_protection_poppet"}
+        {id: "7B0A000000001D02", type: "auram:witchery_milestone", milestone: "rite/cure_of_misfortune", icon: "witchery:voodoo_protection_poppet"}
+      ]
+      rewards: [
+        {id: "7B0A000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 78}
+        {id: "7B0A000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000001D12", auto: "disabled", type: "item", item: "minecraft:string", count: 16}
+      ]
+    }
+    {
+      id: "7B0A000000001E00"
+      title: "Infuse the Soul of the World"
+      icon: "witchery:soul_of_the_world"
+      x: 15d
+      y: -30d
+      description: [
+        "{\"text\":\"Infusions\",\"color\":\"#E49B8B\",\"bold\":true}"
+        "{\"text\":\"• Brew Soul of the World with Redstone Soup, long Regeneration, an Enchanted Golden Apple, Attuned Stone, Mandrake and a Rowan Sapling.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Offer one serving in the small and medium white rings. Bring your own Death Protection Poppet and 4,000 altar power. A successful recipient starts with 200 charge.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001900", "7B0A000000001B00", "7B0A000000001100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001E01", type: "auram:witchery_milestone", milestone: "infusion/2", icon: "witchery:soul_of_the_world"}
+      ]
+      rewards: [
+        {id: "7B0A000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 81}
+        {id: "7B0A000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 4}
+        {id: "7B0A000000001E12", auto: "disabled", type: "item", item: "minecraft:glowstone_dust", count: 10}
+      ]
+    }
+    {
+      id: "7B0A000000001F00"
+      title: "Pay for a Hand Gesture"
+      icon: "witchery:witchhand"
+      x: 20d
+      y: -29d
+      description: [
+        "{\"text\":\"Infusions\",\"color\":\"#E49B8B\",\"bold\":true}"
+        "{\"text\":\"• Collect a Witch’s Hand from a witch, then use the Overworld infusion’s push on a suitable target. Watch both the target movement and your charge.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"A basic push costs two. A real paid action unlocks Reservoir Hand. Use the Infusion Recharging rite when the reserve runs low.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001E00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000001F01", type: "auram:witchery_milestone", milestone: "field/infusion_cast", icon: "witchery:witchhand"}
+      ]
+      rewards: [
+        {id: "7B0A000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 60}
+        {id: "7B0A000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000001F12", auto: "disabled", type: "item", item: "minecraft:bread", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000002000"
+      title: "Infuse the Ghost of the Light"
+      icon: "witchery:ghost_of_the_light"
+      x: 20d
+      y: -34d
+      description: [
+        "{\"text\":\"Infusions\",\"color\":\"#E49B8B\",\"bold\":true}"
+        "{\"text\":\"• Brew Ghost of the Light with Redstone Soup, long Invisibility and Fire Resistance, Fire Protection Poppet, Torch and Tongue of Dog.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Complete the light rite in the two white rings with personal Death Protection ready and 2,000 power. Changing infusions replaces the active type.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001900", "7B0A000000001B00", "7B0A000000001100"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002001", type: "auram:witchery_milestone", milestone: "infusion/1", icon: "witchery:ghost_of_the_light"}
+      ]
+      rewards: [
+        {id: "7B0A000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 72}
+        {id: "7B0A000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000002012", auto: "disabled", type: "item", item: "minecraft:torch", count: 16}
+      ]
+    }
+    {
+      id: "7B0A000000002100"
+      title: "Infuse the Spirit of Otherwhere"
+      icon: "witchery:spirit_of_otherwhere"
+      x: 25d
+      y: -34d
+      description: [
+        "{\"text\":\"Infusions\",\"color\":\"#E49B8B\",\"bold\":true}"
+        "{\"text\":\"• Brew Spirit of Otherwhere with Redstone Soup, long Swiftness, two Eyes of Ender, a Drop of Luck and Bat Wool.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Use Death Protection and the small and medium Otherwhere rings for the 4,000-power rite. Give teleport powers a safe place to practice.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001900", "7B0A000000001B00", "7B0A000000001100"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002101", type: "auram:witchery_milestone", milestone: "infusion/3", icon: "witchery:spirit_of_otherwhere"}
+      ]
+      rewards: [
+        {id: "7B0A000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000002112", auto: "disabled", type: "item", item: "minecraft:ender_pearl", count: 2}
+      ]
+    }
+    {
+      id: "7B0A000000002200"
+      title: "Infuse the Infernal Animus"
+      icon: "witchery:infernal_animus"
+      x: 27d
+      y: -28d
+      description: [
+        "{\"text\":\"Infusions\",\"color\":\"#E49B8B\",\"bold\":true}"
+        "{\"text\":\"• Brew Infernal Animus with Redstone Soup, strong Harming, a Voodoo Poppet, Demon Heart, Refined Evil and a Blaze Rod.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Offer it in the Infernal rings with 4,000 power and a bound Death Protection Poppet. A reserve of Infernal charge opens a separate contract route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001900", "7B0A000000001B00", "7B0A000000001100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002201", type: "auram:witchery_milestone", milestone: "infusion/4", icon: "witchery:infernal_animus"}
+      ]
+      rewards: [
+        {id: "7B0A000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 81}
+        {id: "7B0A000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 4}
+        {id: "7B0A000000002212", auto: "disabled", type: "item", item: "minecraft:blaze_powder", count: 6}
+      ]
+    }
+    {
+      id: "7B0A000000002300"
+      title: "Cut a Mystic Branch"
+      icon: "witchery:mysticbranch"
+      x: 15d
+      y: -35d
+      description: [
+        "{\"text\":\"Infusions\",\"color\":\"#E49B8B\",\"bold\":true}"
+        "{\"text\":\"• Brew Mystic Unguent, then offer it with an Ent Branch in the two white rings at night with 3,000 power.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Read Witchcraft: Symbology to discover the gestures you can actually cast. The Branch can also enhance an Altar.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001900", "7B0A000000000A00", "7B0A000000001100"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002301", type: "auram:witchery_milestone", milestone: "rite/rite_of_the_mystic_branch", icon: "witchery:mysticbranch"}
+      ]
+      rewards: [
+        {id: "7B0A000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000002312", auto: "disabled", type: "item", item: "minecraft:glowstone_dust", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000002400"
+      title: "Prepare the Mutating Sprig"
+      icon: "witchery:mutator"
+      x: -15d
+      y: -18d
+      description: [
+        "{\"text\":\"Allies\",\"color\":\"#C6DC9C\",\"bold\":true}"
+        "{\"text\":\"• Look up the Mutating Sprig in Cauldron Brewing and prepare its Ent Branch and other offerings. Keep a Charged Attuned Stone and Altar power ready.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Take the finished Sprig from the Cauldron. Grasspers on the ground hold individual ingredients where a mutation calls for them.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000900", "7B0A000000001100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002401", type: "auram:witchery_milestone", milestone: "cauldron/mutating_sprig", icon: "witchery:mutator"}
+      ]
+      rewards: [
+        {id: "7B0A000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 60}
+        {id: "7B0A000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000002412", auto: "disabled", type: "item", item: "minecraft:bone_meal", count: 10}
+      ]
+    }
+    {
+      id: "7B0A000000002500"
+      title: "A Place for Owls and Toads"
+      icon: "witchery:mutator"
+      x: -20d
+      y: -18d
+      description: [
+        "{\"text\":\"Allies\",\"color\":\"#C6DC9C\",\"bold\":true}"
+        "{\"text\":\"• Use the Sprig with the living catalyst at a prepared mutation. The creature guide shows which Critter Snares hold bats or tiny slimes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Tame the Owl with pork or the Toad with Rotten Flesh and look for the hearts on success. A tame cat is also an eligible Familiar.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000002400"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002501", type: "auram:witchery_milestone", milestone: "field/tamed_pet", icon: "witchery:mutator"}
+      ]
+      rewards: [
+        {id: "7B0A000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 54}
+        {id: "7B0A000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000002512", auto: "disabled", type: "item", item: "minecraft:string", count: 10}
+      ]
+    }
+    {
+      id: "7B0A000000002600"
+      title: "Make the Seer Stone"
+      icon: "witchery:seer_stone"
+      x: -20d
+      y: -23d
+      description: [
+        "{\"text\":\"Allies\",\"color\":\"#C6DC9C\",\"bold\":true}"
+        "{\"text\":\"• Brew Happenstance Oil, then offer it with a Quartz Sphere and Obsidian in a small white night ring with 2,000 power.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Keep the resulting Seer Stone for calling a Familiar, reading and assembling coven members for the stronger rites.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001100", "7B0A000000001500"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002601", type: "auram:witchery_milestone", milestone: "rite/rite_of_the_seer_stone", icon: "witchery:seer_stone"}
+      ]
+      rewards: [
+        {id: "7B0A000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 63}
+        {id: "7B0A000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000002612", auto: "disabled", type: "item", item: "minecraft:obsidian", count: 4}
+      ]
+    }
+    {
+      id: "7B0A000000002700"
+      title: "Bind a Real Familiar"
+      icon: "witchery:book_conjuration_and_fetishes"
+      x: -25d
+      y: -23d
+      description: [
+        "{\"text\":\"Allies\",\"color\":\"#C6DC9C\",\"bold\":true}"
+        "{\"text\":\"• Tame an eligible cat, Owl or Toad and bring it into the medium white ring. Supply Tear, Odour, Whiff, Diamond, Infernal Blood and 8,000 power.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"A familiar’s loyalty and specialty persist. An active cat helps strong curses; Owl helps flight and Toad helps brewing.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000002600", "7B0A000000002500"]
+      shape: "square"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002701", type: "auram:witchery_milestone", milestone: "rite/rite_of_binding_a_familiar", icon: "witchery:book_conjuration_and_fetishes"}
+      ]
+      rewards: [
+        {id: "7B0A000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 72}
+        {id: "7B0A000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000002712", auto: "disabled", type: "item", item: "minecraft:cod", count: 6}
+      ]
+    }
+    {
+      id: "7B0A000000002800"
+      title: "One Witch, One Request"
+      icon: "witchery:seer_stone"
+      x: -25d
+      y: -18d
+      description: [
+        "{\"text\":\"Allies\",\"color\":\"#C6DC9C\",\"bold\":true}"
+        "{\"text\":\"• Seek a Coven Witch in Witchery’s world structures. Speak to her, accept the actual request and bring back what she asks for.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"An accepted member appears in your persistent coven list. Complete different requests to grow the circle.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000002700"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002801", type: "auram:witchery_milestone", milestone: "field/coven", icon: "witchery:seer_stone"}
+      ]
+      rewards: [
+        {id: "7B0A000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 66}
+        {id: "7B0A000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000002812", auto: "disabled", type: "item", item: "minecraft:book", count: 4}
+      ]
+    }
+    {
+      id: "7B0A000000002900"
+      title: "Gather All Six"
+      icon: "witchery:seer_stone"
+      x: -30d
+      y: -18d
+      description: [
+        "{\"text\":\"Allies\",\"color\":\"#C6DC9C\",\"bold\":true}"
+        "{\"text\":\"• Recruit six distinct Coven Witches. Use the Seer Stone with a prepared ritual circle when you need the members physically there.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"A full coven is a real prerequisite for the stronger transformation rites. An active Cat familiar supplies a separate requirement.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000002800"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002901", type: "auram:witchery_milestone", milestone: "field/full_coven", icon: "witchery:seer_stone"}
+      ]
+      rewards: [
+        {id: "7B0A000000002910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 81}
+        {id: "7B0A000000002911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 4}
+        {id: "7B0A000000002912", auto: "disabled", type: "item", item: "minecraft:glowstone_dust", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000002A00"
+      title: "Bind a Real Place"
+      icon: "witchery:bound_waystone"
+      x: -11d
+      y: -26d
+      description: [
+        "{\"text\":\"Journeys\",\"color\":\"#A1C9F1\",\"bold\":true}"
+        "{\"text\":\"• Craft a blank Waystone. Offer it with Ender Dew and Glowstone Dust in the small white circle with 500 power.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Name the resulting Bound Waystone. The recorded dimension and coordinates persist through a copy.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002A01", type: "auram:witchery_milestone", milestone: "rite/rite_of_binding_a_waystone", icon: "witchery:bound_waystone"}
+      ]
+      rewards: [
+        {id: "7B0A000000002A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 54}
+        {id: "7B0A000000002A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000002A12", auto: "disabled", type: "item", item: "minecraft:flint", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000002B00"
+      title: "Go Somewhere You Bound"
+      icon: "witchery:chalkotherwhere"
+      x: -16d
+      y: -26d
+      description: [
+        "{\"text\":\"Journeys\",\"color\":\"#A1C9F1\",\"bold\":true}"
+        "{\"text\":\"• Build the small Otherwhere circle for travel, separate from your first location. Use the bound stone as shown in the Circle Magic book.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Arrive at the recorded point. Check the landing area and remember which destination can accept a portable or creature-bound variant.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000002A00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002B01", type: "auram:witchery_milestone", milestone: "rite/rite_of_traveling_to_a_waystone", icon: "witchery:chalkotherwhere"}
+      ]
+      rewards: [
+        {id: "7B0A000000002B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 60}
+        {id: "7B0A000000002B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000002B12", auto: "disabled", type: "item", item: "minecraft:glowstone_dust", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000002C00"
+      title: "Read the Crystal Ball"
+      icon: "witchery:crystalball"
+      x: -26d
+      y: -28d
+      description: [
+        "{\"text\":\"Journeys\",\"color\":\"#A1C9F1\",\"bold\":true}"
+        "{\"text\":\"• Make the Crystal Ball with a Quartz Sphere, Gold Ingot and Happenstance Oil in a medium white midnight rite with 2,000 power.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Use the powered ball to receive a reading. It has a native recharging delay. An ordinary reading and remote scrying are separate actions.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000002600"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002C01", type: "auram:witchery_milestone", milestone: "field/prediction", icon: "witchery:crystalball"}
+      ]
+      rewards: [
+        {id: "7B0A000000002C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 66}
+        {id: "7B0A000000002C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000002C12", auto: "disabled", type: "item", item: "minecraft:gold_ingot", count: 2}
+      ]
+    }
+    {
+      id: "7B0A000000002D00"
+      title: "Take the Broom Out"
+      icon: "witchery:enchanted_broom"
+      x: 6d
+      y: -36d
+      description: [
+        "{\"text\":\"Journeys\",\"color\":\"#A1C9F1\",\"bold\":true}"
+        "{\"text\":\"• Craft a Broom from Hawthorn saplings and sticks. Brew Flying Ointment and offer both in the small and medium white midnight circles for 3,000 power.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Place your Enchanted Broom, mount it and steer with look and forward input. Try a clear field before riding among trees.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001900", "7B0A000000001100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002D01", type: "auram:witchery_milestone", milestone: "field/broom_ride", icon: "witchery:enchanted_broom"}
+      ]
+      rewards: [
+        {id: "7B0A000000002D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 69}
+        {id: "7B0A000000002D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000002D12", auto: "disabled", type: "item", item: "minecraft:feather", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000002E00"
+      title: "Infuse a Longer Flight"
+      icon: "witchery:brew_of_soaring"
+      x: 11d
+      y: -36d
+      description: [
+        "{\"text\":\"Journeys\",\"color\":\"#A1C9F1\",\"bold\":true}"
+        "{\"text\":\"• Make the Infused Brew Base and use the Soaring rite with a Broom, Feather, Arthana and the required wild Owl.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Drink the result before a longer flight. Soaring and Owl mastery can stack. Look for the native duration icon.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000002D00", "7B0A000000003B00"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002E01", type: "auram:witchery_milestone", milestone: "rite/rite_of_infusing_soaring", icon: "witchery:brew_of_soaring"}
+      ]
+      rewards: [
+        {id: "7B0A000000002E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000002E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000002E12", auto: "disabled", type: "item", item: "minecraft:feather", count: 16}
+      ]
+    }
+    {
+      id: "7B0A000000002F00"
+      title: "Offer a Biome to the Ring"
+      icon: "witchery:book_of_biomes"
+      x: -21d
+      y: -32d
+      description: [
+        "{\"text\":\"Journeys\",\"color\":\"#A1C9F1\",\"bold\":true}"
+        "{\"text\":\"• Read Witchcraft: Biomes and pick its focus. Make the large white circle and lay out the five listed creature reagents with both kinds of Attuned Stone.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Test on an agreed site and check the biome indicator afterwards. This rite can affect surrounding terrain’s biome behavior.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001100", "7B0A000000002500"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000002F01", type: "auram:witchery_milestone", milestone: "rite/rite_of_climate_change", icon: "witchery:book_of_biomes"}
+      ]
+      rewards: [
+        {id: "7B0A000000002F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 81}
+        {id: "7B0A000000002F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000002F12", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 10}
+      ]
+    }
+    {
+      id: "7B0A000000003000"
+      title: "Find the Village Apothecary"
+      icon: "witchery:garlic"
+      x: 7d
+      y: 5d
+      description: [
+        "{\"text\":\"Settlements\",\"color\":\"#E0CF9D\",\"bold\":true}"
+        "{\"text\":\"• Look for an Apothecary in a village and acquire Garlic. Set aside a bulb for planting when the mod supplies one as an ingredient.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Garlic is useful to a human hunter and part of making the vampire’s book. A native village shop can also supply Witchery reagents.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000100"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003001", type: "auram:witchery_milestone", milestone: "gear/garlic", icon: "witchery:garlic"}
+      ]
+      rewards: [
+        {id: "7B0A000000003010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 45}
+        {id: "7B0A000000003011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 1}
+        {id: "7B0A000000003012", auto: "disabled", type: "item", item: "minecraft:emerald", count: 2}
+      ]
+    }
+    {
+      id: "7B0A000000003100"
+      title: "Deal in Koboldite"
+      icon: "witchery:koboldite_nugget"
+      x: -5d
+      y: 9d
+      description: [
+        "{\"text\":\"Settlements\",\"color\":\"#E0CF9D\",\"bold\":true}"
+        "{\"text\":\"• Find a Hobgoblin and obtain a Koboldite Nugget through its trade or mining route. Check the Conjuration guide for worship and native equipment.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Work near a safe village. The Goddess Statue crafting recipe is disabled in Auram. Use only the playable sources your world supplies.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000100"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003101", type: "auram:witchery_milestone", milestone: "gear/koboldite_nugget", icon: "witchery:koboldite_nugget"}
+      ]
+      rewards: [
+        {id: "7B0A000000003110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 48}
+        {id: "7B0A000000003111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000003112", auto: "disabled", type: "item", item: "minecraft:lead", count: 1}
+      ]
+    }
+    {
+      id: "7B0A000000003200"
+      title: "Make a Koboldite Implement"
+      icon: "witchery:kobolditepickaxe"
+      x: -10d
+      y: 9d
+      description: [
+        "{\"text\":\"Settlements\",\"color\":\"#E0CF9D\",\"bold\":true}"
+        "{\"text\":\"• Refine the Koboldite you earned and make the Koboldite Pickaxe. Hobgoblin work and variants have separate inventories and trades.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Look up a Koboldite Pentacle if you prefer an Altar improvement. Save rare metal before experimenting with the worship rites.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003100"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003201", type: "auram:witchery_milestone", milestone: "gear/kobolditepickaxe", icon: "witchery:kobolditepickaxe"}
+      ]
+      rewards: [
+        {id: "7B0A000000003210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 63}
+        {id: "7B0A000000003211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000003212", auto: "disabled", type: "item", item: "minecraft:iron_ingot", count: 6}
+      ]
+    }
+    {
+      id: "7B0A000000003300"
+      title: "Collect Silver from the Vat"
+      icon: "witchery:silvervat"
+      x: 11d
+      y: 7d
+      description: [
+        "{\"text\":\"Settlements\",\"color\":\"#E0CF9D\",\"bold\":true}"
+        "{\"text\":\"• Place the Silver Vat near operating gold furnaces to let it observe their finished outputs. Leave the output present long enough for the vat to record it.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Look for silver in the water and collect Silver Dust. The Vat leaves the gold safe in the furnaces.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003000"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003301", type: "auram:witchery_milestone", milestone: "gear/silver_dust", icon: "witchery:silver_dust"}
+      ]
+      rewards: [
+        {id: "7B0A000000003310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 54}
+        {id: "7B0A000000003311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000003312", auto: "disabled", type: "item", item: "minecraft:gold_ingot", count: 3}
+      ]
+    }
+    {
+      id: "7B0A000000003400"
+      title: "A Hunter’s Silver"
+      icon: "witchery:silversword"
+      x: 16d
+      y: 7d
+      description: [
+        "{\"text\":\"Settlements\",\"color\":\"#E0CF9D\",\"bold\":true}"
+        "{\"text\":\"• Use silver from the Vat with a gold sword to make the Silver Sword. Read the real hunter equipment and crossbow recipes to add ranged options.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Silver can defeat foes that recover from ordinary lethal damage. Keep Garlic ready if hunting vampires.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003300"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003401", type: "auram:witchery_milestone", milestone: "gear/silversword", icon: "witchery:silversword"}
+      ]
+      rewards: [
+        {id: "7B0A000000003410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 66}
+        {id: "7B0A000000003411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000003412", auto: "disabled", type: "item", item: "minecraft:flint", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000003500"
+      title: "Bottle a Journey into Dream"
+      icon: "witchery:brew_of_sleeping"
+      x: 9d
+      y: -7d
+      description: [
+        "{\"text\":\"Dreamwork\",\"color\":\"#AAC4EB\",\"bold\":true}"
+        "{\"text\":\"• Make Brew of Love and Purified Milk. Brew Sleeping from those, a Cookie, Whiff of Magic, an Icy Needle and a Globe Artichoke.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Bottle the batch and keep a separate Icy Needle for waking. Sleep in a sheltered spot so your real body stays safe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001500", "7B0A000000000200"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003501", type: "auram:witchery_milestone", milestone: "kettle/brew_of_sleeping", icon: "witchery:brew_of_sleeping"}
+      ]
+      rewards: [
+        {id: "7B0A000000003510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 57}
+        {id: "7B0A000000003511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000003512", auto: "disabled", type: "item", item: "witchery:icy_needle", count: 3}
+      ]
+    }
+    {
+      id: "7B0A000000003600"
+      title: "Leave the Sleeping Body"
+      icon: "witchery:brew_of_sleeping"
+      x: 15d
+      y: -7d
+      description: [
+        "{\"text\":\"Dreamwork\",\"color\":\"#AAC4EB\",\"bold\":true}"
+        "{\"text\":\"• Drink Brew of Sleeping and enter the Dream. The world and its inhabitants change if you enter a nightmare.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Pick up cotton before waking. An Icy Needle brings you back to your body, which has its own inventory.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003500"]
+      shape: "square"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003601", type: "auram:witchery_milestone", milestone: "visit/dream", icon: "witchery:brew_of_sleeping"}
+      ]
+      rewards: [
+        {id: "7B0A000000003610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000003611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000003612", auto: "disabled", type: "item", item: "minecraft:torch", count: 16}
+      ]
+    }
+    {
+      id: "7B0A000000003700"
+      title: "Return with Somnian Cotton"
+      icon: "witchery:somniancotton"
+      x: 20d
+      y: -7d
+      description: [
+        "{\"text\":\"Dreamwork\",\"color\":\"#AAC4EB\",\"bold\":true}"
+        "{\"text\":\"• Harvest naturally growing Somnian Cotton from a normal Dream and return using an Icy Needle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Normal Dream yields Wispy Cotton. If you entered a nightmare, collect Disturbed Cotton and build its separate cloth route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003600"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003701", type: "auram:witchery_milestone", milestone: "gear/somniancotton", icon: "witchery:somniancotton"}
+      ]
+      rewards: [
+        {id: "7B0A000000003710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 60}
+        {id: "7B0A000000003711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000003712", auto: "disabled", type: "item", item: "minecraft:string", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000003800"
+      title: "Bring Back the Rougher Cotton"
+      icon: "witchery:disturbed_cotton"
+      x: 20d
+      y: -2d
+      description: [
+        "{\"text\":\"Dreamwork\",\"color\":\"#AAC4EB\",\"bold\":true}"
+        "{\"text\":\"• Find the Somnian plants in a nightmare and get Disturbed Cotton to your workshop. Use a Needle before your trip goes wrong.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The Dreamweave of Nightmares changes the chance of entering each kind of Dream and gives an alternative way to prepare.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003600"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003801", type: "auram:witchery_milestone", milestone: "gear/disturbed_cotton", icon: "witchery:disturbed_cotton"}
+      ]
+      rewards: [
+        {id: "7B0A000000003810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 60}
+        {id: "7B0A000000003811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000003812", auto: "disabled", type: "item", item: "minecraft:string", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000003900"
+      title: "Spin Fanciful Thread"
+      icon: "witchery:spinningwheel"
+      x: 25d
+      y: -7d
+      description: [
+        "{\"text\":\"Dreamwork\",\"color\":\"#AAC4EB\",\"bold\":true}"
+        "{\"text\":\"• Build a Spinning Wheel using its current JEI recipe. Add four Wispy Cotton, String and Odour of Purity in the native slots.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Let the wheel draw power for 300 ticks and collect the actual Fanciful Thread. The Alder-fume version is a different recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003700", "7B0A000000000D00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003901", type: "auram:witchery_milestone", milestone: "wheel/fanciful_thread", icon: "witchery:spinningwheel"}
+      ]
+      rewards: [
+        {id: "7B0A000000003910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 66}
+        {id: "7B0A000000003911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000003912", auto: "disabled", type: "item", item: "minecraft:string", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000003A00"
+      title: "Spin Tormented Twine"
+      icon: "witchery:tormented_twine"
+      x: 25d
+      y: -2d
+      description: [
+        "{\"text\":\"Dreamwork\",\"color\":\"#AAC4EB\",\"bold\":true}"
+        "{\"text\":\"• Add four Disturbed Cotton, String and Reek of Misfortune to the Spinning Wheel and let it finish.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The resulting twine is used for a Scarecrow and Dreamweave of Nightmares. A powered Wheel can run in either workshop.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003800", "7B0A000000000D00"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003A01", type: "auram:witchery_milestone", milestone: "wheel/tormented_twine", icon: "witchery:tormented_twine"}
+      ]
+      rewards: [
+        {id: "7B0A000000003A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 66}
+        {id: "7B0A000000003A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000003A12", auto: "disabled", type: "item", item: "minecraft:string", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000003B00"
+      title: "Brew Flowing Spirit inside Dream"
+      icon: "witchery:brew_of_flowing_spirit"
+      x: 30d
+      y: -7d
+      description: [
+        "{\"text\":\"Dreamwork\",\"color\":\"#AAC4EB\",\"bold\":true}"
+        "{\"text\":\"• Build or find a usable Kettle within Dream. Add Fanciful Thread, Globe Artichoke, Mandrake Root, Spanish Moss, Glintweed and Bat Wool.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Bottle the Flowing Spirit before waking and check you brought it back. The recipe requires the Dream dimension.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003900", "7B0A000000001500"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003B01", type: "auram:witchery_milestone", milestone: "kettle/brew_of_flowing_spirit", icon: "witchery:brew_of_flowing_spirit"}
+      ]
+      rewards: [
+        {id: "7B0A000000003B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 81}
+        {id: "7B0A000000003B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 4}
+        {id: "7B0A000000003B12", auto: "disabled", type: "item", item: "witchery:clay_jar", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000003C00"
+      title: "Distil Fear and Will"
+      icon: "witchery:condensed_fear"
+      x: 35d
+      y: -7d
+      description: [
+        "{\"text\":\"Dreamwork\",\"color\":\"#AAC4EB\",\"bold\":true}"
+        "{\"text\":\"• Distil Flowing Spirit with Oil of Vitriol. Collect Condensed Fear, Focused Will and Hollow Tears through the native output slots.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Keep some Hollow Tears for the Mirror and reserve Fear and Will for distinct conjurations.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003B00", "7B0A000000000E00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003C01", type: "auram:witchery_milestone", milestone: "distillery/condensed_fear", icon: "witchery:condensed_fear"}
+        {id: "7B0A000000003C02", type: "auram:witchery_milestone", milestone: "distillery/focused_will", icon: "witchery:condensed_fear"}
+      ]
+      rewards: [
+        {id: "7B0A000000003C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 72}
+        {id: "7B0A000000003C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000003C12", auto: "disabled", type: "item", item: "witchery:clay_jar", count: 10}
+      ]
+    }
+    {
+      id: "7B0A000000003D00"
+      title: "Gather Five Subdued Spirits"
+      icon: "witchery:subdued_spirit"
+      x: 22d
+      y: -12d
+      description: [
+        "{\"text\":\"Dreamwork\",\"color\":\"#AAC4EB\",\"bold\":true}"
+        "{\"text\":\"• Hunt living Dream Spirits in the actual Dream realm and collect five Subdued Spirits. Keep them together for a single brew.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Wait in a loaded quiet area if ambient spawns are scarce. Leave enough time to wake with the harvest.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003600"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003D01", type: "auram:witchery_milestone", milestone: "defeat/spirit", icon: "witchery:subdued_spirit"}
+        {id: "7B0A000000003D02", type: "auram:witchery_milestone", milestone: "gear/subdued_spirit", icon: "witchery:subdued_spirit"}
+      ]
+      rewards: [
+        {id: "7B0A000000003D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 66}
+        {id: "7B0A000000003D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000003D12", auto: "disabled", type: "item", item: "minecraft:bread", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000003E00"
+      title: "Congeal the Spirit"
+      icon: "witchery:congealed_spirit"
+      x: 35d
+      y: -13d
+      description: [
+        "{\"text\":\"Dreamwork\",\"color\":\"#AAC4EB\",\"bold\":true}"
+        "{\"text\":\"• Add five Subdued Spirits and Hollow Tears to the Kettle. Supply 2,000 altar power and bottle the single Congealed Spirit.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"This spirit is an offering for the small white spectral rite. Keep the unused Dream distillates for the other recipes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003C00", "7B0A000000003D00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003E01", type: "auram:witchery_milestone", milestone: "kettle/congealed_spirit", icon: "witchery:congealed_spirit"}
+      ]
+      rewards: [
+        {id: "7B0A000000003E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000003E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000003E12", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000003F00"
+      title: "Turn Wheat into Wormwood"
+      icon: "witchery:wormwood"
+      x: -18d
+      y: -11d
+      description: [
+        "{\"text\":\"Spectral work\",\"color\":\"#B1DABF\",\"bold\":true}"
+        "{\"text\":\"• Prepare the wheat and surrounding Wispy Cotton exactly as Herbology shows. Use the Mutating Sprig on the central wheat.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Look for mature Wormwood and reserve its leaves for Brazier offerings.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000002400", "7B0A000000003700"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000003F01", type: "auram:witchery_milestone", milestone: "field/wormwood_mutation", icon: "witchery:wormwood"}
+      ]
+      rewards: [
+        {id: "7B0A000000003F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 63}
+        {id: "7B0A000000003F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000003F12", auto: "disabled", type: "item", item: "minecraft:bone_meal", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000004000"
+      title: "Raise the Necromantic Stone"
+      icon: "witchery:necromantic_stone"
+      x: 29d
+      y: -18d
+      description: [
+        "{\"text\":\"Spectral work\",\"color\":\"#B1DABF\",\"bold\":true}"
+        "{\"text\":\"• Use an Arthana to obtain Spectral Dust. Check the guide for the six offerings to the Necromantic Stone and complete its small white night rite.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Keep the finished Stone. It can be used in creation, in calling spirits and in the fetish branch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003C00", "7B0A000000000400", "7B0A000000001100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004001", type: "auram:witchery_milestone", milestone: "rite/rite_of_necromantic_stone", icon: "witchery:necromantic_stone"}
+      ]
+      rewards: [
+        {id: "7B0A000000004010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000004011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000004012", auto: "disabled", type: "item", item: "minecraft:bone", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000004100"
+      title: "Burn the Graveyard Mist"
+      icon: "witchery:brazier"
+      x: 29d
+      y: -23d
+      description: [
+        "{\"text\":\"Spectral work\",\"color\":\"#B1DABF\",\"bold\":true}"
+        "{\"text\":\"• Craft a Brazier. Load Gunpowder, Quicklime and Glowstone Dust and ignite it with Flint and Steel in Altar range.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Watch for the expanding mist while it burns and wait for the completed batch. Conjuration lists the other offering mixtures.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000004000"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004101", type: "auram:witchery_milestone", milestone: "brazier/mist", icon: "witchery:brazier"}
+      ]
+      rewards: [
+        {id: "7B0A000000004110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 69}
+        {id: "7B0A000000004111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000004112", auto: "disabled", type: "item", item: "witchery:quicklime", count: 5}
+      ]
+    }
+    {
+      id: "7B0A000000004200"
+      title: "Call a Banshee"
+      icon: "witchery:graveyard_dust"
+      x: 34d
+      y: -23d
+      description: [
+        "{\"text\":\"Spectral work\",\"color\":\"#B1DABF\",\"bold\":true}"
+        "{\"text\":\"• Load Wormwood, Condensed Fear and Graveyard Dust into the Brazier. Ignite it while sufficient Altar power is available.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"A real Banshee must arrive. Leave enough space close to the Brazier for the spirit to take form.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000004100", "7B0A000000003F00", "7B0A000000003C00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004201", type: "auram:witchery_milestone", milestone: "brazier/banshee", icon: "witchery:graveyard_dust"}
+      ]
+      rewards: [
+        {id: "7B0A000000004210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000004211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000004212", auto: "disabled", type: "item", item: "minecraft:bone", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000004300"
+      title: "Shape a Blank Spectral Stone"
+      icon: "witchery:spectralstone"
+      x: 35d
+      y: -18d
+      description: [
+        "{\"text\":\"Spectral work\",\"color\":\"#B1DABF\",\"bold\":true}"
+        "{\"text\":\"• Offer the Necromantic Stone, Congealed Spirit, Condensed Fear, Spectral Dust and Boline inside a small white night circle with 6,000 power.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The result is a blank Spectral Stone. Use the result in the separate binding rite to keep your summons.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003E00", "7B0A000000004000"]
+      shape: "square"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004301", type: "auram:witchery_milestone", milestone: "rite/rite_of_necromancy_spectral_stone", icon: "witchery:spectralstone"}
+      ]
+      rewards: [
+        {id: "7B0A000000004310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 78}
+        {id: "7B0A000000004311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000004312", auto: "disabled", type: "item", item: "minecraft:bone", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000004400"
+      title: "Bind What You Summoned"
+      icon: "witchery:spectralstone"
+      x: 40d
+      y: -19d
+      description: [
+        "{\"text\":\"Spectral work\",\"color\":\"#B1DABF\",\"bold\":true}"
+        "{\"text\":\"• Use a medium white circle with the blank Stone, Spectral Dust and a Boline at 5,000 power. Keep spirits of one kind close by.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The Stone can hold up to three. Hold Use with the charged stone in a safe place to release them.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000004300", "7B0A000000004200"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004401", type: "auram:witchery_milestone", milestone: "rite/rite_of_necromancy_bind_spectral_stone", icon: "witchery:spectralstone"}
+      ]
+      rewards: [
+        {id: "7B0A000000004410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 81}
+        {id: "7B0A000000004411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 4}
+        {id: "7B0A000000004412", auto: "disabled", type: "item", item: "minecraft:flint", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000004500"
+      title: "Give a Fetish Its Work"
+      icon: "witchery:scarecrow"
+      x: 40d
+      y: -24d
+      description: [
+        "{\"text\":\"Spectral work\",\"color\":\"#B1DABF\",\"bold\":true}"
+        "{\"text\":\"• Use the Scarecrow rite from Conjuration. Bring the chosen spirit combination, an Attuned Stone, Necromantic Stone, Boline and 6,000 power.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Look for the actual bound effect. The guide distinguishes the alarm, ward, and other combinations.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000004400"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004501", type: "auram:witchery_milestone", milestone: "rite/rite_of_binding_scarecrow", icon: "witchery:scarecrow"}
+      ]
+      rewards: [
+        {id: "7B0A000000004510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 81}
+        {id: "7B0A000000004511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 4}
+        {id: "7B0A000000004512", auto: "disabled", type: "item", item: "minecraft:hay_block", count: 4}
+      ]
+    }
+    {
+      id: "7B0A000000004600"
+      title: "Meet Death in the Circle"
+      icon: "witchery:witchsladder"
+      x: 46d
+      y: -24d
+      description: [
+        "{\"text\":\"Spectral work\",\"color\":\"#B1DABF\",\"bold\":true}"
+        "{\"text\":\"• Prepare five Banshees, five Spectres and five Poltergeists together in the medium white fetish enclosure.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Offer a Witch’s Ladder, Attuned Stone, Necromantic Stone and Boline with 6,000 power. The hidden spirit combination summons Death.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Defeat Death in the actual encounter. His equipment and Binky belong to the native post-fight route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000004500"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B0A000000004601", type: "auram:witchery_milestone", milestone: "defeat/death", icon: "witchery:witchsladder"}
+      ]
+      rewards: [
+        {id: "7B0A000000004610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 135}
+        {id: "7B0A000000004611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 5}
+        {id: "7B0A000000004612", auto: "no_toast", type: "auram:adapt_power", amount: 1}
+        {id: "7B0A000000004613", auto: "disabled", type: "item", item: "minecraft:gold_ingot", count: 12}
+        {id: "7B0A000000004614", auto: "disabled", type: "random", table_id: 8866162699222909696L}
+      ]
+    }
+    {
+      id: "7B0A000000004700"
+      title: "Make the Mirror’s Door"
+      icon: "witchery:mirror"
+      x: 41d
+      y: -8d
+      description: [
+        "{\"text\":\"Other realms\",\"color\":\"#C7ACEB\",\"bold\":true}"
+        "{\"text\":\"• Prepare a medium white circle and Hollow Tears, Gold Ingot and Glass Pane, then supply the required Demon and 2,000 power.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Mount the resulting Mirror with usable space behind it, and consult the native Mirror directions to enter the room.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000003C00", "7B0A000000001100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004701", type: "auram:witchery_milestone", milestone: "rite/rite_of_the_mirror", icon: "witchery:mirror"}
+      ]
+      rewards: [
+        {id: "7B0A000000004710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 78}
+        {id: "7B0A000000004711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000004712", auto: "disabled", type: "item", item: "minecraft:glass_pane", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000004800"
+      title: "Visit the Reflection"
+      icon: "witchery:mirror"
+      x: 46d
+      y: -8d
+      description: [
+        "{\"text\":\"Other realms\",\"color\":\"#C7ACEB\",\"bold\":true}"
+        "{\"text\":\"• Enter your Witchery Mirror and inspect the generated property. The ordinary decoration outside and the room inside are distinct.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The Reflection rite depends on the room and its setup. Keep a route out before attempting anything hostile.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000004700"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004801", type: "auram:witchery_milestone", milestone: "visit/mirror", icon: "witchery:mirror"}
+      ]
+      rewards: [
+        {id: "7B0A000000004810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 81}
+        {id: "7B0A000000004811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 4}
+        {id: "7B0A000000004812", auto: "disabled", type: "item", item: "minecraft:gold_nugget", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000004900"
+      title: "Read the Small Print"
+      icon: "witchery:contract_of_ownership"
+      x: 32d
+      y: -27d
+      description: [
+        "{\"text\":\"Other realms\",\"color\":\"#C7ACEB\",\"bold\":true}"
+        "{\"text\":\"• Summon an Imp in its medium Infernal circle with Refined Evil, Infernal Blood, Ender Pearl and Attuned Stone at 5,000 power. Bring an eligible coven companion.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Read the Imp’s trade and sign the relevant Contract of Ownership using the native Taglock recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000002200", "7B0A000000001100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004901", type: "auram:witchery_milestone", milestone: "rite/rite_of_imp_summoning", icon: "witchery:contract_of_ownership"}
+      ]
+      rewards: [
+        {id: "7B0A000000004910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000004911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000004912", auto: "disabled", type: "item", item: "minecraft:paper", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000004A00"
+      title: "Find the Lord’s Maze"
+      icon: "witchery:contract_of_torment"
+      x: 32d
+      y: -32d
+      description: [
+        "{\"text\":\"Other realms\",\"color\":\"#C7ACEB\",\"bold\":true}"
+        "{\"text\":\"• With real infusion charge, use a Contract of Torment in its standing-stone circle. Prepare for the Lord’s appearance and its response to your first hit.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The resulting Torment maze is a visit in a distinct realm. Bring food and return through the native portal.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000004900"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004A01", type: "auram:witchery_milestone", milestone: "visit/torment", icon: "witchery:contract_of_torment"}
+      ]
+      rewards: [
+        {id: "7B0A000000004A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 84}
+        {id: "7B0A000000004A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 4}
+        {id: "7B0A000000004A12", auto: "disabled", type: "item", item: "minecraft:torch", count: 24}
+      ]
+    }
+    {
+      id: "7B0A000000004B00"
+      title: "Learn Tormentum"
+      icon: "witchery:brew_of_soul_torment"
+      x: 32d
+      y: -37d
+      description: [
+        "{\"text\":\"Other realms\",\"color\":\"#C7ACEB\",\"bold\":true}"
+        "{\"text\":\"• Clear the Lord of Torment’s encounter. Retrieve the Brew of Soul Torment and drink it to learn Tormentum.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Open Symbology to see the learned gesture. Repeat the boss only if you need its own drops.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000004A00"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B0A000000004B01", type: "auram:witchery_milestone", milestone: "defeat/lordoftorment", icon: "witchery:brew_of_soul_torment"}
+        {id: "7B0A000000004B02", type: "auram:witchery_milestone", milestone: "spell/tormentum", icon: "witchery:brew_of_soul_torment"}
+      ]
+      rewards: [
+        {id: "7B0A000000004B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 123}
+        {id: "7B0A000000004B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 5}
+        {id: "7B0A000000004B12", auto: "no_toast", type: "auram:adapt_power", amount: 1}
+        {id: "7B0A000000004B13", auto: "disabled", type: "item", item: "minecraft:book", count: 8}
+        {id: "7B0A000000004B14", auto: "disabled", type: "random", table_id: 8866162699222909696L}
+      ]
+    }
+    {
+      id: "7B0A000000004C00"
+      title: "Face Leonard"
+      icon: "witchery:witchhat"
+      x: 17d
+      y: -41d
+      description: [
+        "{\"text\":\"Other realms\",\"color\":\"#C7ACEB\",\"bold\":true}"
+        "{\"text\":\"• Supply Nether Wart, Tear of the Goddess, Diamond Vapour, Diamond and Nether Star. Use a Witch’s Hat as the trigger for the 10,000-power Cauldron rite.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Leave clearance above the Cauldron. Complete the encounter with Leonard for the actual Urn.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001700", "7B0A000000000F00"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B0A000000004C01", type: "auram:witchery_milestone", milestone: "defeat/leonard", icon: "witchery:witchhat"}
+      ]
+      rewards: [
+        {id: "7B0A000000004C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 108}
+        {id: "7B0A000000004C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 5}
+        {id: "7B0A000000004C12", auto: "no_toast", type: "auram:adapt_power", amount: 1}
+        {id: "7B0A000000004C13", auto: "disabled", type: "item", item: "minecraft:blaze_powder", count: 12}
+        {id: "7B0A000000004C14", auto: "disabled", type: "random", table_id: 8866162699222909696L}
+      ]
+    }
+    {
+      id: "7B0A000000004D00"
+      title: "Make Room for More Brews"
+      icon: "witchery:leonardsurn"
+      x: 23d
+      y: -41d
+      description: [
+        "{\"text\":\"Other realms\",\"color\":\"#C7ACEB\",\"bold\":true}"
+        "{\"text\":\"• Open Leonard’s Urn and load one of your finished brews. Use Symbology to pick the corresponding gesture.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Combine urns for the later slots. The finished four-slot vessel preserves stored recipes during its upgrades.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000004C00"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004D01", type: "auram:witchery_milestone", milestone: "gear/leonardsurn", icon: "witchery:leonardsurn"}
+      ]
+      rewards: [
+        {id: "7B0A000000004D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 72}
+        {id: "7B0A000000004D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000004D12", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 16}
+      ]
+    }
+    {
+      id: "7B0A000000004E00"
+      title: "A Goblet from Lilith"
+      icon: "witchery:glassgoblet"
+      x: 16d
+      y: 13d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Build the skull, redstone, torch and string layout from the native notes. Fill a Glass Goblet using a Boline and chicken, then use it at the prepared skull at night.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Let Elle reach lava to become Lilith. Defeat her, offer the Goblet and drink the blood she returns. Have a shaded space ready.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000000300"]
+      shape: "square"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004E01", type: "auram:witchery_milestone", milestone: "vampire/1", icon: "witchery:glassgoblet"}
+      ]
+      rewards: [
+        {id: "7B0A000000004E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 84}
+        {id: "7B0A000000004E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 4}
+        {id: "7B0A000000004E12", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 6}
+      ]
+    }
+    {
+      id: "7B0A000000004F00"
+      title: "First Reserve of Blood"
+      icon: "witchery:glassgoblet"
+      x: 21d
+      y: 13d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Select Fangs. Feed from suitable villagers until the reserve reaches the native 750 threshold. The rank display confirms the advance.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Feed carefully in shade. A dead villager cannot help with the next trial.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000004E00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000004F01", type: "auram:witchery_milestone", milestone: "vampire/2", icon: "witchery:glassgoblet"}
+      ]
+      rewards: [
+        {id: "7B0A000000004F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 63}
+        {id: "7B0A000000004F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000004F12", auto: "disabled", type: "item", item: "minecraft:leather", count: 6}
+      ]
+    }
+    {
+      id: "7B0A000000005000"
+      title: "Six Careful Bites"
+      icon: "witchery:glassgoblet"
+      x: 26d
+      y: 13d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Use Mesmerize and Fangs. Six eligible bites leaving a victim between 250 and 280 blood take you to rank three.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"A bite that drains too far can reset the tally. Spread the hunt between healthy subjects.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000004F00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005001", type: "auram:witchery_milestone", milestone: "vampire/3", icon: "witchery:glassgoblet"}
+      ]
+      rewards: [
+        {id: "7B0A000000005010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 69}
+        {id: "7B0A000000005011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000005012", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000005100"
+      title: "Read Observations of an Immortal"
+      icon: "witchery:vampirebook"
+      x: 26d
+      y: 18d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Craft Observations of an Immortal using a Nether Star, Garlic and the other listed materials. Defeat more Withers to obtain Torn Pages.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Attach them to the book in crafting and open it to learn the next rank cap. Read the current trial before you spend any supplies.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005000"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005101", type: "auram:witchery_milestone", milestone: "field/vampire_book", icon: "witchery:vampirebook"}
+      ]
+      rewards: [
+        {id: "7B0A000000005110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 69}
+        {id: "7B0A000000005111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000005112", auto: "disabled", type: "item", item: "minecraft:book", count: 2}
+      ]
+    }
+    {
+      id: "7B0A000000005200"
+      title: "Wait Out the Night"
+      icon: "witchery:vampirebook"
+      x: 31d
+      y: 13d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Reach the learned cap of at least four. Be present under safe conditions for the book’s 300 nighttime intervals.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Daylight pauses the count. Rank four unlocks the Speed ability and Thrifty Night when the native trial finishes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005201", type: "auram:witchery_milestone", milestone: "vampire/4", icon: "witchery:vampirebook"}
+      ]
+      rewards: [
+        {id: "7B0A000000005210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 72}
+        {id: "7B0A000000005211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000005212", auto: "disabled", type: "item", item: "minecraft:glass", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000005300"
+      title: "Take Ten Sun Grenades"
+      icon: "witchery:sungrenade"
+      x: 36d
+      y: 13d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Read enough pages for rank five. Set a Daylight Collector beside a daylight detector, load Quartz Spheres, and take charged Sun Grenades when the collector reaches 15.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Take ten qualifying Sun Grenade hits to finish the trial. Use protection and shade so you can survive the hits.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005200"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005301", type: "auram:witchery_milestone", milestone: "vampire/5", icon: "witchery:sungrenade"}
+      ]
+      rewards: [
+        {id: "7B0A000000005310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000005311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000005312", auto: "disabled", type: "item", item: "minecraft:quartz", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000005400"
+      title: "Hunt Twenty Blazes"
+      icon: "witchery:vampirebook"
+      x: 41d
+      y: 13d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Read to raise the cap again and kill twenty Blazes in the native trial. A loaded Nether fortress can provide them.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The twentieth eligible kill should advance your displayed rank. Keep the page and prepare your next audience.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005300"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005401", type: "auram:witchery_milestone", milestone: "vampire/6", icon: "witchery:vampirebook"}
+      ]
+      rewards: [
+        {id: "7B0A000000005410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000005411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000005412", auto: "disabled", type: "item", item: "minecraft:blaze_powder", count: 7}
+      ]
+    }
+    {
+      id: "7B0A000000005500"
+      title: "A Poppy for Lilith"
+      icon: "witchery:liliths_blood"
+      x: 46d
+      y: 13d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Read to unlock rank seven. Summon Lilith again, defeat her and offer a Poppy once she becomes friendly.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"A declined offering remains in your hand. Check the book and the boss’s state before retrying.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005400"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005501", type: "auram:witchery_milestone", milestone: "vampire/7", icon: "witchery:liliths_blood"}
+      ]
+      rewards: [
+        {id: "7B0A000000005510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 78}
+        {id: "7B0A000000005511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000005512", auto: "disabled", type: "item", item: "minecraft:gold_ingot", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000005600"
+      title: "Four Separate Villages"
+      icon: "witchery:vampirebook"
+      x: 46d
+      y: 19d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Read the next trial, then visit four distinct villages. Take shelter in each if the journey runs into daylight.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Different chunks of one village count together. Check your native rank once the fourth location registers.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005500"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005601", type: "auram:witchery_milestone", milestone: "vampire/8", icon: "witchery:vampirebook"}
+      ]
+      rewards: [
+        {id: "7B0A000000005610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 78}
+        {id: "7B0A000000005611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000005612", auto: "disabled", type: "item", item: "minecraft:bread", count: 16}
+      ]
+    }
+    {
+      id: "7B0A000000005700"
+      title: "The Covered Cage Trial"
+      icon: "witchery:vampirebook"
+      x: 41d
+      y: 19d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Read to rank-nine cap and feed carefully from two villagers in valid covered cages. Six bites leaving the victims in the required range finish the trial.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Keep the roof closed and the subjects alive. The native room test matters to the trial.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005600"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005701", type: "auram:witchery_milestone", milestone: "vampire/9", icon: "witchery:vampirebook"}
+      ]
+      rewards: [
+        {id: "7B0A000000005710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 81}
+        {id: "7B0A000000005711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000005712", auto: "disabled", type: "item", item: "minecraft:iron_bars", count: 18}
+      ]
+    }
+    {
+      id: "7B0A000000005800"
+      title: "Turn a Villager"
+      icon: "witchery:coffinblock"
+      x: 36d
+      y: 19d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Read enough Torn Pages to reach cap ten. Mesmerize a drained, living villager near an actual Coffin.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Fill the Goblet with 125 of your own blood and make the accepted offering. The villager changes and your rank reaches ten.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005700"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B0A000000005801", type: "auram:witchery_milestone", milestone: "vampire/10", icon: "witchery:coffinblock"}
+      ]
+      rewards: [
+        {id: "7B0A000000005810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 120}
+        {id: "7B0A000000005811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 5}
+        {id: "7B0A000000005812", auto: "no_toast", type: "auram:adapt_power", amount: 1}
+        {id: "7B0A000000005813", auto: "disabled", type: "item", item: "minecraft:gold_ingot", count: 10}
+        {id: "7B0A000000005814", auto: "disabled", type: "random", table_id: 8866162699222909696L}
+      ]
+    }
+    {
+      id: "7B0A000000005900"
+      title: "Give the Blood Crucible a Charge"
+      icon: "witchery:bloodcrucible"
+      x: 31d
+      y: 19d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Make the Blood Crucible and pick a rank-ten power. Globe Artichoke is the native Thunderstorm offering.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Look for the charged ability and its remaining uses. An attempted storm while one is already underway does not spend a charge.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005800"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005901", type: "auram:witchery_milestone", milestone: "gear/bloodcrucible", icon: "witchery:bloodcrucible"}
+      ]
+      rewards: [
+        {id: "7B0A000000005910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 78}
+        {id: "7B0A000000005911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000005912", auto: "disabled", type: "item", item: "witchery:globe_artichoke", count: 6}
+      ]
+    }
+    {
+      id: "7B0A000000005A00"
+      title: "Lay Vampirism Aside"
+      icon: "witchery:book_circle_magic"
+      x: 21d
+      y: 19d
+      description: [
+        "{\"text\":\"Vampire trials\",\"color\":\"#F3A2A0\",\"bold\":true}"
+        "{\"text\":\"• Use the small white cure ring with a bound Taglock, Breath of the Goddess, Silver Sword, Garlic, Diamond and Brew of Love.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Call the full coven and keep your active Cat familiar present and the subject close. Confirm the rank clears before treating the rite as complete.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000004E00", "7B0A000000002900"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005A01", type: "auram:witchery_milestone", milestone: "rite/remove_vampirism", icon: "witchery:book_circle_magic"}
+      ]
+      rewards: [
+        {id: "7B0A000000005A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 81}
+        {id: "7B0A000000005A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000005A12", auto: "disabled", type: "item", item: "minecraft:bread", count: 16}
+      ]
+    }
+    {
+      id: "7B0A000000005B00"
+      title: "Call the Wolf at Full Moon"
+      icon: "witchery:wolfsbane_flower"
+      x: -30d
+      y: 4d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• Keep an active Cat and call the full coven to a medium Infernal ring at the full moon. Gather a bound Taglock, Oak fume, Hellhound Head, Wolfsbane, Diamond and Brew of Grotesque.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Supply 10,000 altar power and use the Heart with the Seer Stone. Check that the target’s native wolf rank has actually begun.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000002900", "7B0A000000006600"]
+      shape: "square"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005B01", type: "auram:witchery_milestone", milestone: "wolf/1", icon: "witchery:wolfsbane_flower"}
+      ]
+      rewards: [
+        {id: "7B0A000000005B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 87}
+        {id: "7B0A000000005B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 4}
+        {id: "7B0A000000005B12", auto: "disabled", type: "item", item: "minecraft:gold_ingot", count: 3}
+      ]
+    }
+    {
+      id: "7B0A000000005C00"
+      title: "An Altar for the Wolf"
+      icon: "witchery:wolfaltar"
+      x: -35d
+      y: 4d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• Acquire three Hellhound Heads on an Overworld hunt. Craft the Wolf Altar with those, Wolfsbane and three Stone.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Place the altar at a safe training site. Follow its native prompts and bring the exact turn-in stacks.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005B00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005C01", type: "auram:witchery_milestone", milestone: "gear/wolfaltar", icon: "witchery:wolfaltar"}
+      ]
+      rewards: [
+        {id: "7B0A000000005C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 60}
+        {id: "7B0A000000005C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000005C12", auto: "disabled", type: "item", item: "minecraft:cooked_mutton", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000005D00"
+      title: "Earn the Moon Charm"
+      icon: "witchery:mooncharm"
+      x: -40d
+      y: 4d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• Hold a stack of three Gold Ingots and use the Wolf Altar for its first offering. A smaller stack will not complete the trial.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Claim the Moon Charm at rank two. Hold it through a real shift to unlock Moonkeeper.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005C00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005D01", type: "auram:witchery_milestone", milestone: "wolf/2", icon: "witchery:mooncharm"}
+      ]
+      rewards: [
+        {id: "7B0A000000005D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 66}
+        {id: "7B0A000000005D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000005D12", auto: "disabled", type: "item", item: "minecraft:bread", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000005E00"
+      title: "Thirty Raw Mutton"
+      icon: "witchery:wolfaltar"
+      x: -45d
+      y: 4d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• Bring a stack of thirty Raw Mutton to the Wolf Altar and make the accepted offering.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Save cooked food for yourself. The altar requires raw meat for this advance.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005D00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005E01", type: "auram:witchery_milestone", milestone: "wolf/3", icon: "witchery:wolfaltar"}
+      ]
+      rewards: [
+        {id: "7B0A000000005E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 57}
+        {id: "7B0A000000005E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 2}
+        {id: "7B0A000000005E12", auto: "disabled", type: "item", item: "minecraft:leather", count: 6}
+      ]
+    }
+    {
+      id: "7B0A000000005F00"
+      title: "Ten Tongues of Dog"
+      icon: "witchery:hornofthehunt"
+      x: -50d
+      y: 4d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• Collect ten Tongues of Dog from the native drops and bring them to the altar. An Arthana helps on an eligible hunt.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Rank four calls for the Horn of the Hunt next. Scout a fight space before blowing it.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005E00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000005F01", type: "auram:witchery_milestone", milestone: "wolf/4", icon: "witchery:hornofthehunt"}
+      ]
+      rewards: [
+        {id: "7B0A000000005F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 66}
+        {id: "7B0A000000005F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000005F12", auto: "disabled", type: "item", item: "minecraft:bone", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000006000"
+      title: "Defeat the Horned Huntsman"
+      icon: "witchery:hornofthehunt"
+      x: -50d
+      y: 9d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• Claim the Horn of the Hunt and use it through the full hold. Beat the Horned Huntsman and bring the trial credit back to the altar.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Weapon damage can change in wolf form. Use the native controls and the altar before relying on Wolfman form.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005F00"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000006001", type: "auram:witchery_milestone", milestone: "wolf/5", icon: "witchery:hornofthehunt"}
+      ]
+      rewards: [
+        {id: "7B0A000000006010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 87}
+        {id: "7B0A000000006011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 4}
+        {id: "7B0A000000006012", auto: "disabled", type: "item", item: "minecraft:gold_ingot", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000006100"
+      title: "Ten Airborne Hunts"
+      icon: "witchery:mooncharm"
+      x: -45d
+      y: 9d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• In Wolfman form, make ten unarmed kills while airborne. Take the completed count back to the Wolf Altar.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"A grounded hit will not finish this trial. Give yourself space for safe jumps.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000006000"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000006101", type: "auram:witchery_milestone", milestone: "wolf/6", icon: "witchery:mooncharm"}
+      ]
+      rewards: [
+        {id: "7B0A000000006110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000006111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000006112", auto: "disabled", type: "item", item: "minecraft:cooked_mutton", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000006200"
+      title: "Howl from Sixteen Places"
+      icon: "witchery:mooncharm"
+      x: -40d
+      y: 9d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• At night, crouch and look straight up, then use the howl input in sixteen different chunks.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Repeating one chunk or howling in daytime does not advance the native count. Return to the altar after your route.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000006100"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000006201", type: "auram:witchery_milestone", milestone: "wolf/7", icon: "witchery:mooncharm"}
+      ]
+      rewards: [
+        {id: "7B0A000000006210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 75}
+        {id: "7B0A000000006211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000006212", auto: "disabled", type: "item", item: "minecraft:torch", count: 20}
+      ]
+    }
+    {
+      id: "7B0A000000006300"
+      title: "Tame Six Wolves"
+      icon: "witchery:mooncharm"
+      x: -35d
+      y: 9d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• Enter wolf form and tame six wild Wolves through the native main-hand interaction. Keep them safe while gathering the rest.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Wolfman form does not score this trial. Verify ownership before heading back to the altar.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000006200"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000006301", type: "auram:witchery_milestone", milestone: "wolf/8", icon: "witchery:mooncharm"}
+      ]
+      rewards: [
+        {id: "7B0A000000006310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 78}
+        {id: "7B0A000000006311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000006312", auto: "disabled", type: "item", item: "minecraft:bone", count: 12}
+      ]
+    }
+    {
+      id: "7B0A000000006400"
+      title: "The Nether Hunt"
+      icon: "witchery:wolfaltar"
+      x: -30d
+      y: 9d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• Defeat thirty Zombified Piglins in Wolfman form. Keep a safe portal route and allow for nearby Piglin aggression.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The native count distinguishes Wolfman from ordinary wolf form. Complete the altar turn-in after the hunt.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000006300"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000006401", type: "auram:witchery_milestone", milestone: "wolf/9", icon: "witchery:wolfaltar"}
+      ]
+      rewards: [
+        {id: "7B0A000000006410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 81}
+        {id: "7B0A000000006411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000006412", auto: "disabled", type: "item", item: "minecraft:cooked_mutton", count: 16}
+      ]
+    }
+    {
+      id: "7B0A000000006500"
+      title: "Finish the Moon Trials"
+      icon: "witchery:mooncharm"
+      x: -25d
+      y: 9d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• Complete the final shifted villager hunt and bring its credit back to the Wolf Altar. Choose a place away from other players’ settlements.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"The last turn-in sets the actual rank ten. Check your saved form and Moon Charm after the trial.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000006400"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B0A000000006501", type: "auram:witchery_milestone", milestone: "wolf/10", icon: "witchery:mooncharm"}
+      ]
+      rewards: [
+        {id: "7B0A000000006510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 120}
+        {id: "7B0A000000006511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 5}
+        {id: "7B0A000000006512", auto: "no_toast", type: "auram:adapt_power", amount: 1}
+        {id: "7B0A000000006513", auto: "disabled", type: "item", item: "minecraft:gold_ingot", count: 10}
+        {id: "7B0A000000006514", auto: "disabled", type: "random", table_id: 8866162699222909696L}
+      ]
+    }
+    {
+      id: "7B0A000000006600"
+      title: "Brew the Wolf’s Offering"
+      icon: "witchery:brew_of_grotesque"
+      x: -30d
+      y: -2d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• Add Mutandis Extremis, Mandrake, Globe Artichoke, Tongue of Dog, a Golden Apple and a Poisonous Potato to the Kettle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Supply 500 altar power, then bottle it. Save one serving for the full-moon curse.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000001500", "7B0A000000000800"]
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000006601", type: "auram:witchery_milestone", milestone: "kettle/brew_of_grotesque", icon: "witchery:brew_of_grotesque"}
+      ]
+      rewards: [
+        {id: "7B0A000000006610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 60}
+        {id: "7B0A000000006611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000006612", auto: "disabled", type: "item", item: "minecraft:glass_bottle", count: 8}
+      ]
+    }
+    {
+      id: "7B0A000000006700"
+      title: "Lift the Curse of the Wolf"
+      icon: "witchery:book_circle_magic"
+      x: -35d
+      y: 14d
+      description: [
+        "{\"text\":\"Moon trials\",\"color\":\"#A6CDF4\",\"bold\":true}"
+        "{\"text\":\"• Look up the specific witch circle and its offerings for curing lycanthropy. Prepare the same active Cat and six-member coven for the cure.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#C2E2CF\",\"bold\":true}"
+        "{\"text\":\"Use the real bound target and check that the recipient returns to human form. This route is optional.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B0A000000005B00"]
+      optional: 1b
+      shape: "circle"
+      size: 1.4d
+      tasks: [
+        {id: "7B0A000000006701", type: "auram:witchery_milestone", milestone: "rite/cure_lycanthropy", icon: "witchery:book_circle_magic"}
+      ]
+      rewards: [
+        {id: "7B0A000000006710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:witchery", amount: 81}
+        {id: "7B0A000000006711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:witchery", amount: 3}
+        {id: "7B0A000000006712", auto: "disabled", type: "item", item: "minecraft:bread", count: 16}
+      ]
+    }
+  ]
+}
