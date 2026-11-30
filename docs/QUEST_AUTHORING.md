@@ -260,21 +260,26 @@ Illustrative fields for future quests, omitting FTB's required object IDs:
 
 ```snbt
 {type:"auram:adapt_skill_level", requirements:["auram:elven=5","auram:thaumaturge=5"]}
-{type:"auram:adapt_skill_xp", skill:"auram:thaumaturge", amount:50}
-{type:"auram:adapt_knowledge", skill:"auram:thaumaturge", amount:2}
-{type:"auram:adapt_power", amount:1}
+{type:"auram:adapt_skill_xp", auto:"no_toast", skill:"auram:thaumaturge", amount:50}
+{type:"auram:adapt_knowledge", auto:"no_toast", skill:"auram:thaumaturge", amount:2}
+{type:"auram:adapt_power", auto:"no_toast", amount:1}
 ```
 
 Progression rewards are personal and pay once per reward ID per Adapt profile.
-Each eligible teammate claims their own share. Use vanilla item or other
-repeatable rewards for repeating quests. Avoid changing a paid reward's ID
-unless the new ID represents a genuinely new milestone. Auram's
-`data.snbt` uses `progression_mode: "flexible"` and
-`default_autoclaim_rewards: "disabled"`. Keep chapter rewards on manual
-claim. Flexible progression can record early work while dependencies are
-pending. To credit an action that predates the chapter, select a task that
-can read durable evidence, such as an earned advancement. If the Adapt profile
-is loading, an unclaimed skill reward can be retried through the Journal.
+Set `auto: "no_toast"` on Adapt XP, Knowledge and permanent Power. List XP
+first when paired with Knowledge. Eligible teammates automatically receive their
+own share. Auram applies the same policy to already completed quests with
+unclaimed Adapt rewards on login and retries deferred payouts after the Adapt
+profile loads or the skill is assigned. Keep existing reward IDs to preserve
+the once-per-profile ledger.
+
+Auram's `data.snbt` uses `progression_mode: "flexible"` and
+`default_autoclaim_rewards: "disabled"`. Set `auto: "disabled"` for items and
+random rolls so players can claim them when ready. Use vanilla item or other
+repeatable rewards for repeating quests. Flexible progression can record early
+work while dependencies are pending. To credit an action that predates the
+chapter, select a task that can read durable evidence, such as an earned
+advancement.
 
 ## Gameplay XP
 
@@ -282,7 +287,7 @@ Use AuramCore's gameplay XP bridge for successful actions that a server can
 attribute to a real player. Example sources include a finished starlight
 craft, a Thaumometer scan that adds aspect points, and a Gaia defeat with
 confirmed participants. Award after the native result commits. Keep XP
-independent of the Journal and keep Adapt Knowledge in manually claimed
+independent of the Journal and put Adapt Knowledge in automatically collected
 quest rewards. Both can credit the same milestone.
 
 Use the mod's own discovery ledger when it already prevents duplicate credit.
@@ -302,8 +307,9 @@ payouts and limits, and what happens when the operation fails or repeats.
   chapter visibility, and the full progression path through the pack's
   versions of the mods.
 - Verify level thresholds below, exactly at, and above the requirement. Check
-  a party with levels split between members. Claim rewards for two players,
-  reconnect, and check balance persistence and duplicate prevention.
+  a party with levels split between members. Verify automatic Adapt payouts for
+  two eligible players, including catch-up on login, and manual item and roll
+  claims. Reconnect and check balance persistence and duplicate prevention.
 - Verify the flow in single-player and on a dedicated server. Edit and preview
   the chapter in the Journal and confirm that missing integrations or invalid
   skill IDs are visible in testing before distributing a chapter.
