@@ -59,8 +59,18 @@ vec3 auramVoxyViewPosition(vec2 texcoord, float lodDepth) {
 #ifdef DH_OVERDRAW_PREVENTION
 float auramVisibleNearOpaqueDepth(vec2 uv, float nearDepth, float lodDepth) {
     if (nearDepth >= 1.0 || !auramHasVoxyDepth(lodDepth)) return nearDepth;
-    vec3 lod = auramVoxyViewPosition(uv, lodDepth);
-    float gap = auramAxialDepth(nearDepth, gbufferProjectionInverse) + lod.z;
+    vec4 clip = vec4(vec3(uv, lodDepth) * 2.0 - 1.0, 1.0);
+    vec2 viewDepth = (dhProjectionInverse * clip).zw;
+    float lodZ = viewDepth.x / viewDepth.y;
+    float gap = auramAxialDepth(nearDepth, gbufferProjectionInverse) + lodZ;
+    // For a point in front of the camera the projected match tolerance is
+    // between zero and 0.6 blocks. Resolve the clear cases along the view axis.
+    if (lodZ <= 0.0) {
+        if (gap <= 0.0) return nearDepth;
+        if (gap > 0.601) return 1.0;
+    }
+    vec2 viewXY = (dhProjectionInverse * clip).xy / viewDepth.y;
+    vec3 lod = vec3(viewXY, lodZ);
     // A Voxy fragment beyond the match tolerance wrote its own material and depth.
     return gap > auramVoxyOpaqueTolerance(lod) ? 1.0 : nearDepth;
 }
