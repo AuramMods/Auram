@@ -188,3 +188,18 @@ These tables each draw one stack. The named milestones are the first quests that
 The Journal awards 1674 Thermodynamics XP, 295 Knowledge, and 1 Power across the chapter.
 
 Thirty original [Thermal Series tips](../../minecraft/kubejs/assets/auram/tips/thermal) cover the workshop, tools, transport, crops and rails. [Thermal Series Journal chapter](../../minecraft/config/ftbquests/quests/chapters/thermal.snbt)
+
+## Build and playtest
+
+AuramCore 1.0.200 passed all 144 build tests. An isolated Forge 47.4.10 dedicated test loaded the seven Thermal modules and Auram’s nine supported partner mods. It verified that a saved hammer craft and the native held Thermalpedia open the chapter and that an unrelated guide and incidental Tin leave it hidden. Actual survival placement assigned ownership to the tested equipment. The fixture ran Thermal’s native Furnace and Smelter processing, Stirling fuel consumption and Fluxduct delivery, Arboreal Extractor output, paid Fluxbore and Fluxsaw mining, Watering Can and mature crop work, Servo fills, and Underwater Minecart air logic. Empty or unpowered machines, blank plot watering, and a full incompatible fluid receiver stayed ineligible for the respective proofs. The partner checks included actual Thermal Rose Gold and Tinkers’ Slimesteel output, with nine named compatibility recipes loaded.
+
+For rank comparisons the Furnace used 2,000 RF at stock settings and 1,900, 1,800, and 1,700 across ranks I–III. One Stirling coal payment yielded a 24,000 RF native budget, increased to 25,200, 26,400, and 27,600. The Fluxbore and Fluxsaw used 200 RF stock, with ranked costs of 190, 180, and 170. Watering costs moved from 100 mB to 90, 80, and 70 mB on a Thermal plot. The Turbo Servo’s 1,000 mB request became 1,080, 1,160, and 1,240 and still respected a 39 mB receiver. Submerged Reserve consumed 886, 776, and 692 units across three sets of 1,000 fixture calls to the native breathing branch. Disabling each adaptation restored its stock behavior. Separate isolated boots also passed with only Foundation and with Thermal absent.
+
+The dedicated quest test supplied equipment and staged 29 further fieldwork signals to check the full quest graph. All 80 nodes completed. The player and teammate received their own automatic receipts for 161 Adapt rewards, including the capstone’s Power. Repeated claims left XP unchanged. All 21 weighted tables loaded with positive weights and valid items. The player manually claimed 61 loot rolls plus the chapter’s fixed items. A dedicated restart retained the capstone, rank III on all six adaptations, personal fieldwork proofs, and the persisted placer of the tested Furnace.
+
+The muted background client opened the Thermalpedia using the real Akashic Tome transformation, then opened the same guide in Patchouli. In the read-only Journal, the welcome and immediate options appeared while the capstone remained hidden. The full map fit the viewport, and the Dynamics cluster remained readable at play zoom. The Servo quest’s native task and Crescent Hammer reward icons, title and wrapped instructions rendered correctly. The same client loaded all 30 authored tips alongside its 81 stock tips.
+
+- [Journal overview](/private/tmp/auram-thermodynamics-qa/client-release200/screenshots/thermodynamics-overview.png)
+- [Dynamics cluster](/private/tmp/auram-thermodynamics-qa/client-release200/screenshots/thermodynamics-dynamics-cluster.png)
+- [Servo quest and reward icons](/private/tmp/auram-thermodynamics-qa/client-release200/screenshots/thermodynamics-detail.png)
+- [Native Thermalpedia](/private/tmp/auram-thermodynamics-qa/client-release200/screenshots/thermodynamics-native-field-guide.png)
