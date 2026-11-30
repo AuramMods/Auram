@@ -72,9 +72,32 @@ Journal to judge the balance between clarity and spacing.
 
 ## Design alternative discovery routes
 
-Match entry to ordinary play in the installed build. Test the mod’s guidebook opening or a transformed Akashic Tome when that shares the intended interaction. Add an independent route for players who skip the book, such as a successful starter recipe, an accepted workstation input, a first research completion, or possession of a deliberately chosen progression item. Honor an explicit holding trigger for a named book. A guidebook that drops incidentally can use an actual reading trigger. Look up the exact book, held stack, recipe, block and accepted interaction in source.
+Match entry to ordinary play in the installed build. If a guide is an entry
+route, opening the exact edition from Auram’s **Books** menu must count, whether
+it is in the inventory, a Curios slot, or an Akashic Tome. Register the book
+matcher and the existing discovery callback with AuramCore’s
+`CarriedGuideOpened.listen`. Test opening from Books with something else selected,
+and keep ordinary book use and any established Tome-selection route working.
+Match the actual item and book ID on shared items such as Patchouli and
+Modonomicon. Add unusually named guide items to AuramCore’s `auram:guide_books`
+tag so a standalone copy appears in Books.
 
-Use stable native evidence on returning saves. Choose exact starter items and actions. Ambient plants, naturally generated raw materials, generic ingredients and an entire item namespace are poor signals. Check the first qualifying action gives the player their line and its XP where applicable, that each alternate can reveal the chapter with the Journal closed, and that an incidental pickup keeps it hidden as a normal player. See [welcome and discovery](../../../docs/QUEST_AUTHORING.md#welcome-and-discovery).
+Give players who skip the book an independent route, such as a successful starter
+recipe, an accepted workstation input, a first research completion, or carrying
+a specific progression item. When possession is the milestone, accept ordinary
+inventory and the relevant equipment slots. An incidental guide drop can still
+require the player to open it. Reserve a hand or slot requirement for mechanics
+that use that hand or slot during the actual action.
+
+Record qualifying work as it happens, even before a quest appears or its
+guide is read. Reconcile existing saves from item-specific crafting or pickup
+stats, native advancement or research, and durable operation receipts. When a
+later accomplishment necessarily proves an earlier step, accept that evidence too.
+Keep true prerequisites, and verify a successful action out of the guide’s order
+completes once its quest is available, including when the item was already used
+or put away.
+
+Choose exact starter items and actions. Ambient plants, naturally generated raw materials, generic ingredients and an entire item namespace are poor signals. Check the first qualifying action gives the player their line and its XP where applicable, that each alternate can reveal the chapter with the Journal closed, and that an incidental pickup keeps it hidden as a normal player. See [welcome and discovery](../../../docs/QUEST_AUTHORING.md#welcome-and-discovery).
 
 ## Connect gameplay to skill XP
 

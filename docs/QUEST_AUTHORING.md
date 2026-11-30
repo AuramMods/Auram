@@ -55,19 +55,26 @@ progression record. Use the following discovery design.
 1. Pick a natural first action in the actual pack version. Opening a mod's
    specific guidebook, completing its first research, successfully feeding its
    first workstation, completing a verified recipe, or collecting a deliberate
-   progression item are candidates. Test a transformed Akashic Tome if the
-   installed tome delegates its book interaction. Use exact items or actions
+   progression item are candidates. For any guide entry, register the exact
+   item and edition with AuramCore's `CarriedGuideOpened.listen`. Check Books
+   with the guide in inventory and as an Akashic Tome member, and check ordinary
+   use too. Add unusually named guide items to AuramCore's `auram:guide_books`
+   tag. Use exact items or actions
    so raw ore, random flowers, and common materials stay outside the gate.
    Give players who skip the book an independent entry route when the mod offers
-   one. Match a named book’s requested holding or reading behavior to the way
-   it is obtained. For example, Malum’s first undead can drop an unread
+   one. Opening the book from Books counts as reading, including books with
+   native client-only screens. For example, Malum’s first undead can drop an unread
    Encyclopedia Arcana, so Malum's gate recognizes using that book, crafting
    it, or taking a separate step such as collecting a spirit.
 2. Make the chapter's entry quest complete from that action without requiring
    the Journal to be open. Use an existing advancement, a specific item task, or
    another built-in task when it can distinguish the action accurately. A
    vanilla advancement or another persisted milestone can catch up a player
-   who already did the work.
+   who already did the work. Record the action before checking quest visibility.
+   For possession, use the full inventory and applicable equipment, or exact
+   historical evidence when the item was spent or stored. Require the item in
+   hand only when the native action actually needs it. Verify that doing a
+   legitimate step early earns credit once the quest is available.
 3. Hide the entry quest until the discovery task completes. In FTB Quests
    2001.4.17, a single-task entry quest can use `invisible: 1b` with
    `invisible_until_tasks: 1`. Set `hide_until_deps_complete: 1b` on attached
@@ -77,6 +84,8 @@ progression record. Use the following discovery design.
 4. Set the chapter field `hide_quest_until_deps_complete: 1b`. Reveal the
    next quests as their dependencies complete. Use flexible FTB progression
    so the server can record early work on quests the player has yet to see.
+   Use `\\&` in an SNBT string for a literal ampersand. Check the visible
+   chapter and reward-table titles through FTB Library's text parser.
 
 If a mod has no suitable event or persisted state, document the missing signal
 and add a small optional server-side hook later. Record the successful action
