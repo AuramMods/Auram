@@ -17,9 +17,11 @@ furnace Wood Ash recipes. The Goddess Statue and Void Bramble recipes are
 disabled in the pack config. The shipped native integration resources
 supply Thaumaturge aspects and Industrial Foregoing protections. The
 current pack rules and recipe manager determine which entries are usable.
-Research the replacement seen in the port's archived Auram
-Spinning Wheel replay before writing the crafting directions for the
-current pack.
+The shipped Spinning Wheel recipe uses the wooden rods tag. One
+archived Auram replay used Bundled Sticks as an explicit replacement.
+The current checked-in KubeJS and Paxi files contain no matching
+replacement. Use the active recipe shown in JEI for that slot and
+check the loaded recipe in the current pack fixture.
 
 ## Guide volumes and data
 
@@ -82,12 +84,255 @@ effect code, and `WitcheryPlayerData`.
   the port work. These routes need their own prerequisites and combat
   evidence in the chapter research.
 
-## Research still in progress
+## Research through the native branches
 
-Trace the current beginner-to-endgame flows through the guides, recipes,
-state and native success branches before fixing the Journal routes.
-The source inventory includes the garden, settlements, power workshops,
-Circle Magic, both brew systems, four infusions, Poppets and Taglocks,
-symbology, companions, fetishes, travel dimensions, bosses and both
-transformation tracks. Use the installed data and each native result to
-identify their usable milestones.
+### Garden and workshop
+
+Short grass rolls seeds through the installed loot modifier. Belladonna and
+Mandrake grow on farmland, Snowbells give Icy Needles, and Globe Artichokes
+grow in source water. The four starter seeds make Anointing Paste. Use the
+paste on an ordinary cauldron, set a fire beneath it, and fill it with three
+buckets. Brew Mutandis from Mandrake Root and Exhale of the Horned One, with
+the Egg as the trigger. A successful unpowered batch yields six doses.
+Mutate common plants until a Rowan, Alder or Hawthorn sapling takes hold.
+Mutandis Extremis unlocks a different plant pool. A grown Witchwood can
+rouse an Ent for an Ent Branch. A Boline cuts selected plants and preserves
+their variants. An Arthana improves the special harvests from bats, wolves
+and undead. Grow Snowbells and save Icy Needles before visiting Dream.
+
+The Oven's Oak, Birch, Spruce, Rowan, Alder and Hawthorn sources yield
+Exhale of the Horned One, Breath of the Goddess, Hint of Rebirth, Whiff of
+Magic, Reek of Misfortune and Odour of Purity respectively. Use Clay Jars
+in the dedicated slot. Fumes are a roll after a successful cook. An attached
+Fume Funnel affects both the cook and the fume roll. Draw power from a
+six-block 2×3 Altar in a varied grove, with the sixth block becoming the
+core. Read the current and maximum power at any member. A mounted skull
+raises capacity, a torch improves recovery, and an Arthana increases the
+inclusive reach from 16 to 32 blocks. Existing altar members, mounted
+items and charge survive restart. The altar loses its links and power if
+the structure breaks.
+
+Distil the Birch fume with Lapis Lazuli and fired jars to get Tear of the
+Goddess, Whiff of Magic, Foul Fume and a Slimeball. Distil Foul Fume and
+Quicklime for Gypsum and Oil of Vitriol. Oil and a Diamond yield Diamond
+Vapour. A further batch with a Ghast Tear makes Refined Evil. The
+Distillery advances through 800 powered ticks. Attuned Stone uses Whiff of
+Magic, a Diamond and a Lava Bucket. Make white Ritual Chalk from Wood Ash,
+Gypsum and Tear of the Goddess. Brew Golden Chalk in the Cauldron at
+2,000 altar power using Mandrake Root, a Gold Nugget and a white Chalk
+trigger. Offer an Attuned Stone, Wood Ash, Quicklime, Redstone and
+Glowstone Dust inside small and medium white rings and activate the golden
+Heart Glyph at 2,000 power to obtain the Charged Attuned Stone.
+[Workshop replay and resource costs](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#continuous-auram-survival-2026-11-22) ·
+[Altar core and reach](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#altar-core-and-artifacts-2026-11-22)
+
+### Two brewing systems
+
+Heat the Kettle and fill it with water. Its fixed recipe match accepts the
+ingredients in any order and a paid batch can be drawn into actual Glass
+Bottles. Brew of Vines is an unpowered six-item example. Brew of Raising
+draws 500 power for three standard servings and Brew of Ice takes 1,000.
+Redstone Soup uses a Drop of Luck, Redstone, Bat Wool, Tongue of Dog,
+Belladonna and Mandrake at 1,000 power. Distillery reagents belong in the
+Drop of Luck Cauldron batch. The native recipe calls for a small white
+ring, 1,800 base power, Mandrake Root, Nether Wart, Tear of the Goddess,
+Refined Evil and a Mutandis Extremis trigger.
+
+The heated, three-bucket Cauldron has a separate ordered effect system.
+The native Cauldron guide shows the capacity ingredients, delivery modes
+and modifier order. An ordinary effect brew can be bottled. Gunpowder is
+used for splash delivery. Bat Wool, Wormwood and the trigger recipes
+provide gas, liquid and triggered routes, each with its own restrictions.
+Power is checked at the actual action and a rejected placement or
+unready mixture is not a successful serving. Fixed recipes share the
+vessel but use specific trigger, circle and power requirements. Native
+outcomes include the special Chalks, Mutating Sprig, the Player Compass,
+Brew of Endless Water, infused fuels and Leonard. Record fixed completion
+at a paid success, custom brew milestone on a real serving.
+[Continuous alchemy replay](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#auram-survival-from-charging-to-alchemy-2026-11-22) ·
+[Cauldron result and bottling code](https://github.com/AuramMods/Witchery/blob/v1.0.0/src/main/java/art/arcane/witchery/block/entity/WitchesCauldronBlockEntity.java)
+
+### Circles, Waystones and fieldwork
+
+Native item rite definitions encode small, medium and large circles,
+white Ritual, purple Otherwhere and red Infernal glyphs, charged portable
+variants, times, power, living offerings and selected optional Waystone
+destinations. The Heart Glyph takes offerings in steps, can continue
+through a save, and returns designated offerings on failure. The
+persisted initiator identifies a manual cast. A redstone cast has no
+confirmed personal operator. Completion is separate from starting,
+offering items or waiting for a storm. The guide provides each glyph
+pattern. Teach charging first, then bounded transport, protection,
+weather and terrain examples. Climate Change uses a large white circle
+and specific creature parts and stones. The Biomes volume identifies
+its focus. For a practical ward, teach a focused Barrier and offer the
+portable version for a location beyond altar reach. For a terrain rite,
+teach planting or cooking before the potentially disruptive options.
+Rite of Prior Incarnation obeys its own server setting.
+
+Bind a blank Waystone with Ender Dew and Glowstone Dust in a small white
+circle for 500 power. Travel to the result using a small Otherwhere
+circle. Creature Waystones track the named target. A copied location stone
+retains its coordinates and name. A named bound stone enables Owl parcel
+routes once the carrier is tamed. Craft Happenstance Oil in the Kettle,
+then use it with a Quartz Sphere in the midnight Seer Stone or Crystal
+Ball recipes. Seer Stone calls saved coven members. Actual Crystal Ball
+readings reveal a prediction, and subsequent player actions can fulfill it.
+[Circle selection and refusal](https://github.com/AuramMods/Witchery/blob/v1.0.0/src/main/java/art/arcane/witchery/ritual/RiteActivation.java) ·
+[Waystone and Owl routes](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#waystone-rites-2026-11-20) ·
+[Crystal Ball replays](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#crystal-ball-readings-2026-11-20)
+
+### Taglocks, infusions and allies
+
+Collect a personal Taglock from one's bed. Craft it into the actual
+protection Poppet to bind it. A Poppet Shelf can hold protections and
+support targeting. Death Protection is a prerequisite consumable for the
+four infusion rites. A tagged curse and its cure have different native
+state transitions, with coven and familiar requirements for stronger
+rites. Someone else's existing bound Poppet or Taglock does not establish
+who made or used it. Teach self-binding first, then ward defense and a
+dedicated curse/cure exercise. Keep the Death Protection quest visible
+before telling players to spend their ward.
+
+From Redstone Soup, brew Soul of the World and invoke the white rings for
+4,000 power. The saved Overworld infusion is type 2 and starts with 200
+charge. The Witch's Hand's basic push costs two. Ghost of the Light uses
+different Kettle reagents and 2,000 white-rite power. Spirit of Otherwhere
+uses the purple pair and 4,000 power. Infernal Animus uses a Demon Heart
+and Refined Evil and takes the red pair and 4,000 power. Each establishes
+its own infusion type and replaces the active infusion. Keep distinct
+receipts so a later replacement cannot erase Journal proof.
+Infusion Recharging is a separate rite. With Mystic Unguent and an Ent
+Branch, a night cast in both white rings for 3,000 yields a Mystic Branch.
+Read Symbology for learned gestures and use the branch's power on a valid
+target. Holding either implement is different from a successful cast.
+
+Mutating Sprig, Grasspers, and Critter Snares are the setup for controlled
+mutations. Owl uses two captured bats with a wolf. Toad uses two captured
+tiny slimes with an ocelot. The release compared the resulting creatures,
+their taming and transport. The white medium Familiar binding rite needs
+three listed fumes, a Diamond, Infernal Blood and 8,000 power. It binds
+the caster's eligible tamed pet, and that choice affects capabilities
+such as cat mastery, Owl riding and Toad brewing. Find coven witches at
+native structures and earn relationships through their actual requests.
+Use Seer Stone to assemble the coven. Six active members and the correct
+familiar matter to curses and cures. A Broom made with Hawthorn needs
+Flying Ointment and its midnight two-ring rite, with 3,000 power. Mount
+and steer the Enchanted Broom before following the Soaring branch.
+[Infusion debit and native checks](https://github.com/AuramMods/Witchery/blob/v1.0.0/src/main/java/art/arcane/witchery/infusion/InfusionEnergy.java) ·
+[Allies and covens](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#familiars-and-covens-2026-11-19) ·
+[Broom and Soaring](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#flying-broom-and-soaring-2026-11-20)
+
+### Dream, spectres, Mirror and Torment
+
+Use Brew of Sleeping after reserving an Icy Needle. Keep the Overworld
+body safe. Dream and nightmare variants produce Wispy and Disturbed
+Cotton, respectively. A deployed Dreamweave changes the odds. Use an Icy
+Needle to wake and check the cotton and restored inventory. Dream has
+its own crafting and terrain and stores carried Dream supplies separately.
+The Spinning Wheel takes 300 powered ticks to make Fanciful Thread from
+Wispy Cotton and a Hawthorn fume or Tormented Twine from Disturbed Cotton
+and an Alder fume. Flowing Spirit is a Kettle recipe restricted to Dream.
+Draw it there, then distil it with Oil of Vitriol for Focused Will,
+Condensed Fear and Hollow Tears. Gather five Subdued Spirits by hunting
+Dream Spirits and brew Congealed Spirit from them with Hollow Tears.
+
+Grow Wormwood from the native wheat mutation using Dream cotton and a
+Mutating Sprig. Acquire Spectral Dust from an Arthana hunt and make a
+Necromantic Stone using the night rite. That Stone, Congealed Spirit,
+Condensed Fear, Spectral Dust, and a Boline in the small night ring at
+6,000 power create the blank Spectral Stone. Build the Brazier from
+Necromantic Stone and vanilla supplies. Ignite it with Wood Ash, using
+Gunpowder, Quicklime, and Glowstone Dust for Graveyard Mist. Follow
+Conjuration for the three different spectral offerings. On a successful
+medium white 5,000-power binding rite, the blank Stone holds up to three
+of the same spectral creature. A medium white 6,000-power fetish rite
+uses a Scarecrow, Trent, or Witch's Ladder and consumes the combination
+of spirits for the chosen effect. The hidden combination of five each of
+Spectres, Banshees and Poltergeists can summon Death. Winning the native
+encounter opens the Death equipment and Binky route. Leonard is a separate
+10,000-power Cauldron summon with a Witch's Hat trigger, its own fight and
+a reusable Urn with four native gesture slots at its final upgrade.
+
+The Mirror uses Hollow Tears, Gold and Glass in the medium white rite
+with a Demon living offering and 2,000 power. Mount and enter the actual
+mirror property, then meet its Reflection. In the Infernal route, an Imp
+contract is signed with a Taglock. Contract of Torment is a separate
+summon requiring standing stones and paid infusion charge. The Lord of
+Torment's first hit starts its maze, then proceed through its stages,
+defeat it and drink the Brew of Soul Torment to unlock Tormentum. Its
+actual dimension visits, persisted spell and boss victory are separate
+evidence. Native companion, summon and boss receipts give late gameplay
+XP without rewarding a generic ingredient drop.
+[Dream and spectres](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#dream-spirits-and-the-spectral-stone-2026-11-20) ·
+[Endgame conjurations](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#death-and-binky-2026-11-20) ·
+[Mirror](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#mirror-milestone-2026-11-19) ·
+[Torment](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#torment-milestone-2026-11-19)
+
+### Settlements and transformations
+
+Locate village shops for garlic and native equipment. A Hobgoblin
+workshop has its own trades, Koboldite, mining followers and worship.
+The corresponding rites bind worship at an existing statue or summon Mog
+and Gulg through the ordinary route. The disabled Goddess Statue recipe
+should not be a mandatory starter. Witch Hunter equipment uses the
+Silver Vat chain. The vat observes neighboring gold furnace output to
+produce Silver Dust. Silver, garlic, crossbow and armor support a
+human hunter branch even when the player never transforms. Avoid silver,
+daylight and fire when playing a vampire. Protection and cures are valid
+endpoints.
+
+Fill a Glass Goblet with a Boline and chicken, offer it at a properly
+prepared skull at night, let Elle reach lava, and defeat the resulting
+Lilith. Take her blood in the Goblet and drink to become rank one.
+Feeding three suitable villagers can advance to rank two at 750 blood.
+Six careful bites advance to rank three. Observations of an Immortal
+takes the Nether Star and Garlic. Add actual Torn Pages from Wither
+kills and read the book to raise the rank cap. At rank three the nighttime
+trial needs 300 saved intervals. Rank four to five uses ten native Sun
+Grenade hits. Rank five to six needs twenty Blaze kills. Rank six to
+seven needs a poppy accepted by a defeated Lilith. Visit four distinct
+villages to reach eight. Make six accepted bites on correctly caged
+villagers to reach nine. Read enough pages for the tenth rank, then
+convert a drained, mesmerized villager near a coffin using a Goblet
+filled with 125 of the player's own blood. Check the native rank and
+actual converted villager. The Blood Crucible and its charged powers are
+a distinct rank-ten project. Silver, garlic, a bound target, the proper
+cat and six coven members figure into removing vampirism.
+
+The Wolf Curse is an independent route from the familiar and coven
+work. Use the full moon, a medium Infernal circle, 10,000 altar power,
+a bound Taglock, a Hellhound Head, Wolfsbane, Brew of Grotesque, a Diamond
+and the Oak fume. Use an Overworld Hellhound hunt for reliable native
+drops. The Wolf Altar requires three heads, a Wolfsbane Flower and three
+Stone. The first three rank advances need three Gold Ingots, 30 Raw
+Mutton and ten Tongues of Dog. Hold the Horn of the Hunt and earn the
+Horned Huntsman trial defeat to reach five and unlock Wolfman form.
+Then turn in ten credited airborne unarmed kills, sixteen distinct
+nighttime howl chunks, six wolves tamed in wolf form, thirty Zombified
+Piglins in Wolfman form, and a shifted villager hunt. The altar's
+accepted turn-ins set the persisted ranks six through ten. The vampire
+and werewolf states are stored separately and can coexist under the
+shipped hybrid setting. Their curses, cures and optional equipment
+have distinct native paths.
+[Complete vampire replay](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#auram-vampire-progression-2026-11-23) ·
+[Wolf Altar replay](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#auram-wolf-altar-2026-11-23) ·
+[Higher werewolf ranks](https://github.com/AuramMods/Witchery/blob/v1.0.0/PORTING.md#auram-werewolf-ranks-six-through-ten-2026-11-23)
+
+### Scope and historical evidence
+
+Keep the native Thaumaturge aspects and Industrial Foregoing capture
+protections optional. The Astral, Ars Magica, Botania and Blood Magic
+integration points do not have to be present for the core Witchery
+chapters to work. The Goddess Statue and Void Bramble recipes are
+disabled in Auram. A stock guide page describing one of them does not
+establish a currently obtainable crafting step. The archive's tests
+belong to the Witchery release. AuramCore's new receipts, XP, native
+shortcuts and FTB presentation will need their own fixture.
+
+Existing Witchery saves can establish current transformations, cap,
+infusion, spell and genuine crafted workshop items. The parent mod does
+not persist every potion, ritual, guide read or past boss victory with
+a retrievable player ID. New native receipts will cover such actions.
+Place any catch-up through specific durable witnesses and never infer
+all operations from a shared machine or broad item-namespace match.
