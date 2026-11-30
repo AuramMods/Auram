@@ -43,3 +43,79 @@ Attach workshop operation to the UUID of the actual survival placer on the contr
 Ensure the first XP source is native, independent of the Journal. Use limited repeating XP for personally fabricated assemblies, accepted solid or liquid fuel, conversion outputs, generated FE, steam and return flow. Record actual accepted item FE in the native charger instead of counting a full-item eject. Inspect and exercise the installed ZeroCore path's accepted transfer total, the final steam batch condensation when the chamber empties, and the Fluidizer's bulk-power eligibility. If reproduced, patch the affected transaction narrowly and keep deliberate vent and eject controls.
 
 Common reward rolls carry small amounts of starter casing, Graphite, Yellorium and component materials. Rare rolls supply ongoing reactor and steam-system construction. Epic rolls replenish scarce workshop supplies after cross-machine capstones. Put the advanced coil and fluid outputs behind their real recipes. Include a stock of original Tips for all five stations. Rate-limit repeated activity proof separately from personal firsts.
+
+## Gameplay XP and rewards
+
+The first discovery gives 10 raw Extremism XP before Adapt multipliers. The first accepted action of each type gives the amounts below. Continuous machine receipts can repeat at most once each second per activity, with a five-minute XP cap. Personal crafting and output collection check the actual item. Fake players, creative players, creative generators with no owned survival controller, client previews and simulated FE do not earn work credit.
+
+| Work | First raw XP | Repeat raw XP and five-minute cap |
+| --- | --- | --- |
+| Guide and fabrication | 6 for the exact guide, 7 per recognized craft, 6 per Extreme Reactors smelting output after discovery | Fabrication 1 / 16, refining 1 / 12 |
+| Reactor feed and irradiation | 10 solid feed, 16 liquid feed, 14 paid fuel burn, 9 per burned reactant | Refueling 1 / 18, irradiation 1 / 22 |
+| Reactor output | 18 basic passive power plus 12 per variant, 19 generated steam, 14 per accepted waste type, 14 for a liquid waste port | Passive power and steam 1 / 22 each, waste 1 / 18 |
+| Turbine | 14 accepted steam consumption, 16 retained condensate, 19 actual induction output plus 12 per variant | Rotor 1 / 20, condensate 1 / 18, induction 1 / 22 |
+| Reprocessor | 20 per actual produced item | 2 / 20 |
+| Fluidizer | 18 single solid mode, 20 two solids, 22 two liquids, 12 first mix, 12 per native resulting fluid, and 9 per distinct Verderium mode | 2 / 22 |
+| Energizer | 14 first committed FE deposit, 16 actual output, 22 energy accepted by a charging item | 1 / 16 per activity |
+
+Each adaptation costs 1 starting Power and has a 2 base cost and three ranks. The five IDs within `auram:extremism/` are `metered_fission`, `generator_winding`, `induction_trim`, `recovery_circuit`, and `mixer_calibration`. They use original machine-themed sprites, actual native item fallbacks, server-enforced prerequisites and active rank checks.
+
+| Tier | First award and intended use | Stock as count × weight |
+| --- | --- | --- |
+| Common Starter Stock | Gather Fuel and Graphite, then early block assembly and wiring | Graphite 4 × 5, Yellorium 3 × 5, Iron Ingot 6 × 5, Basic Reactor Casing 4 × 4, Glass 6 × 3, Redstone 6 × 4 |
+| Rare Workshop Parts | Reinforced work, steam, recycling, Fluidizer and Energizer routes | Basic Turbine Housing 4 × 4, Reinforced Reactor Casing 4 × 4, Cyanite 2 × 4, Graphite Block 1 × 3, Copper Ingot 8 × 5, Fluidizer Casing 4 × 4 |
+| Epic Plant Stores | Steam Power Loop or Closed Materials Workshop | Reinforced Turbine Housing 12 × 5, Energizer Cell 2 × 3, Reprocessor Casing 10 × 4, Magentite 4 × 3, Benitoite Crystal 4 × 3, Anglesite Crystal 3 × 4 |
+
+The steam capstone also pays twelve Reinforced Turbine Housings and two Reinforced Rotor Blades. The workshop capstone carries two Energizer Cells and eight Reprocessor Casing. Each has one manually claimable Power. The new Tips live under `minecraft/kubejs/assets/auram/tips/bigreactors/`.
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Open The Extreme Book (`7B06000000000100`) | — | `discovery` | 10 / 1 / 0 | — | erguide/intro/first and installed controller recipes |
+| Gather Fuel and Graphite (`7B06000000000200`) | Open The Extreme Book | `bigreactors:yellorium_ingot`, `bigreactors:graphite_ingot` | 14 / 2 / 0 | Graphite Bar ×4, Common roll | intro/ores and smelting |
+| Make the First Reactor Parts (`7B06000000000300`) | Gather Fuel and Graphite | `bigreactors:basic_reactorcasing`, `bigreactors:basic_reactorcontroller`, `bigreactors:basic_reactorfuelrod`, `bigreactors:basic_reactorcontrolrod` | 16 / 3 / 0 | Common roll | intro/first and reactor/basic recipes |
+| Feed an Assembled Reactor (`7B06000000000400`) | Make the First Reactor Parts | `reactor/solid_feed` | 21 / 4 / 0 | Yellorium Ingot ×4, Common roll | MultiblockReactor.refuelSolid |
+| Make Your First Forge Energy (`7B06000000000500`) | Feed an Assembled Reactor | `reactor/burn`, `reactor/basic_passive` | 23 / 5 / 0 | Reactor Casing (Basic) ×4, Common roll | ReactorLogic and FuelContainer |
+| Keep the Casing Sealed (`7B06000000000600`) | Make the First Reactor Parts | `bigreactors:basic_reactorglass`, `bigreactors:wrench` | 18 / 4 / 0 | Common roll | reactor/part-glass and misc/wrench |
+| Control Rods and Signal Lines (`7B06000000000700`) | Make Your First Forge Energy | `bigreactors:basic_reactorredstoneport`, `minecraft:lever`, `minecraft:comparator` | 22 / 5 / 0 | Common roll | reactor/part-controlrod and part-redstoneport |
+| Move Heat Toward the Casing (`7B06000000000800`) | Control Rods and Signal Lines | `bigreactors:graphite_block`, `minecraft:iron_block` | 24 / 5 / 0 | Common roll | reactor/innerworking and ReactorGameData |
+| Build a Reinforced Generator (`7B06000000000900`) | Make Your First Forge Energy | `reactor/reinforced_passive` | 25 / 5 / 0 | Rare roll | ReactorVariant and installed reinforced recipes |
+| Choose a Generator Charger (`7B06000000000A00`) | Build a Reinforced Generator | `bigreactors:reinforced_reactorchargingportfe` | 24 / 5 / 0 | Rare roll | reactor/part-forgechargingport |
+| Plan a Steam Plant (`7B06000000000B00`) | Open The Extreme Book | `bigreactors:reinforced_reactorfluidport_forge_passive`, `bigreactors:reinforced_reactorfluidport_forge_active` | 14 / 2 / 0 | Common roll | reactor/active and misc/passiveactiveparts |
+| Boil Water into Steam (`7B06000000000C00`) | Plan a Steam Plant | `reactor/steam` | 19 / 3 / 0 | Rare roll | FluidContainer.onAbsorbHeat and reactor/active |
+| Compare the Mekanism Port (`7B06000000000D00`) | Plan a Steam Plant | `bigreactors:reinforced_reactorfluidport_mekanism_passive` | 16 / 3 / 0 | Rare roll | reactor/part-mekanismfluidport |
+| Build a Basic Turbine Rotor (`7B06000000000E00`) | Boil Water into Steam | `bigreactors:basic_turbinecontroller`, `bigreactors:basic_turbinerotorbearing`, `bigreactors:basic_turbinerotorshaft`, `bigreactors:basic_turbinerotorblade`, `bigreactors:basic_turbinecasing` | 18 / 4 / 0 | Rare roll | turbine/rotor and turbine/basic-variant |
+| Spin the Rotor with Steam (`7B06000000000F00`) | Build a Basic Turbine Rotor | `turbine/steam` | 23 / 5 / 0 | Rare roll | TurbineLogic.update and TurbineVariant |
+| Put Induction Under Load (`7B06000000001000`) | Spin the Rotor with Steam | `turbine/basic`, `turbine/power` | 25 / 5 / 0 | Rare roll | TurbineLogic.generateEnergy and turbine/coils |
+| Recover the Condensate (`7B06000000001100`) | Spin the Rotor with Steam | `turbine/condensate` | 25 / 5 / 0 | minecraft:copper_ingot ×6, Rare roll | FluidContainer.onCondensation and turbine/part-forgefluidport |
+| Scale Up a Reinforced Turbine (`7B06000000001200`) | Put Induction Under Load | `turbine/reinforced` | 27 / 5 / 0 | Rare roll | TurbineVariant and turbine/reinforced-variant |
+| Measure Shaft Speed with Redstone (`7B06000000001300`) | Put Induction Under Load | `bigreactors:basic_turbineredstoneport` | 24 / 5 / 0 | Rare roll | turbine/part-redstoneport and TurbineLogic |
+| Commission a Steam Power Loop (`7B06000000001400`) | Recover the Condensate | `reactor/steam`, `turbine/basic`, `turbine/condensate`, `turbine/reinforced` | 44 / 8 / 1 | Turbine Housing (Reinforced) ×12, Turbine Rotor Blade (Reinforced) ×2, Epic roll | TurbineLogic, ReactorLogic and native fluid outputs |
+| Recover Cyanite from Spent Fuel (`7B06000000001500`) | Open The Extreme Book | `reactor/waste_cyanite` | 17 / 2 / 0 | Rare roll | ReactantHelper.ejectReactant and reactor/reactants |
+| Lay Out the Reprocessor (`7B06000000001600`) | Recover Cyanite from Spent Fuel | `bigreactors:reprocessorcontroller`, `bigreactors:reprocessorcollector`, `bigreactors:reprocessorfluidinjector`, `bigreactors:reprocessorwasteinjector`, `bigreactors:reprocessoroutputport`, `bigreactors:reprocessorpowerport` | 16 / 3 / 0 | Rare roll | reprocessor/howtobuild and MultiblockReprocessor |
+| Recycle Cyanite into Blutonium (`7B06000000001700`) | Lay Out the Reprocessor | `reprocessor/blutonium_ingot` | 21 / 4 / 0 | Reprocessor Casing ×6, Rare roll | reprocessor/cyanite_to_blutonium |
+| Burn the Recovered Fuel (`7B06000000001800`) | Recycle Cyanite into Blutonium | `reactor/fuel_blutonium`, `reactor/waste_magentite` | 23 / 5 / 0 | Rare roll | Reactants and ReactorGameData |
+| Produce Ludicrite (`7B06000000001900`) | Recycle Cyanite into Blutonium | `reprocessor/ludicrite_ingot` | 23 / 5 / 0 | Rare roll | reprocessor/blutonium_to_ludicrite and turbine/ludicrite_block |
+| Produce Ridiculite (`7B06000000001A00`) | Produce Ludicrite | `reprocessor/ridiculite_ingot` | 25 / 5 / 0 | Rare roll | reprocessor/ludicrite_to_ridiculite and turbine/ridiculite_block |
+| Produce Inanite (`7B06000000001B00`) | Produce Ridiculite | `reprocessor/inanite_ingot` | 27 / 5 / 0 | Rare roll | reprocessor/ridiculite_to_inanite and turbine/inanite_block |
+| Use the Nether Crystal Stock (`7B06000000001C00`) | Produce Ridiculite | `reprocessor/insanite_ingot` | 27 / 5 / 0 | Rare roll | reprocessor/rossinite_to_insanite and turbine/insanite_block |
+| Build an Advanced Inductor Coil (`7B06000000001D00`) | Produce Inanite | `bigreactors:inanite_block` | 26 / 5 / 0 | Rare roll | TurbineGameData and turbine/inanite_block |
+| Set Up a Fluidizer (`7B06000000001E00`) | Open The Extreme Book | `bigreactors:fluidizercontroller`, `bigreactors:fluidizersolidinjector`, `bigreactors:fluidizeroutputport`, `bigreactors:fluidizerpowerport` | 14 / 2 / 0 | Rare roll | fluidizer/howtobuild and operational_mode |
+| Liquefy Reactor Materials (`7B06000000001F00`) | Set Up a Fluidizer | `fluidizer/solid`, `fluidizer/yellorium` | 19 / 3 / 0 | Fluidizer Casing ×4, Rare roll | fluidizer/solid/yellorium and yellorium9 |
+| Build a Recycling Fluid Supply (`7B06000000002000`) | Liquefy Reactor Materials | `fluidizer/blutonium`, `fluidizer/cyanite`, `fluidizer/magentite` | 21 / 4 / 0 | Rare roll | fluidizer/solid recipes |
+| Make Verderium from Solid Feed (`7B06000000002100`) | Liquefy Reactor Materials | `fluidizer/solid_mix_verderium` | 21 / 4 / 0 | Rare roll | fluidizer/solidmixing/verderium recipes |
+| Make Cryomisi (`7B06000000002200`) | Make Verderium from Solid Feed | `fluidizer/cryomisi` | 23 / 5 / 0 | Rare roll | fluidizer/solidmixing/cryomisi |
+| Make Tangerium (`7B06000000002300`) | Make Verderium from Solid Feed | `fluidizer/tangerium` | 23 / 5 / 0 | Rare roll | fluidizer/solidmixing/tangerium |
+| Mix Two Liquid Moderators (`7B06000000002400`) | Make Cryomisi | `fluidizer/tangerium`, `fluidizer/fluid_mix`, `fluidizer/redfrigium` | 25 / 5 / 0 | Rare roll | fluidizer/fluidmixing/redfrigium |
+| Feed the Reactor with Verderium (`7B06000000002500`) | Make Verderium from Solid Feed | `reactor/liquid_feed`, `reactor/fuel_verderium` | 23 / 5 / 0 | Rare roll | reactor/part-fluidaccessport and MultiblockReactor.refuelFluid |
+| Recover Rossinite (`7B06000000002600`) | Feed the Reactor with Verderium | `reactor/waste_rossinite`, `reactor/liquid_waste` | 25 / 5 / 0 | Rare roll | ReactorGameData and reprocessor resources |
+| Use the Other Liquid Mix (`7B06000000002700`) | Mix Two Liquid Moderators | `fluidizer/fluid_mix_verderium` | 27 / 5 / 0 | Rare roll | fluidizer/fluidmixing/verderium |
+| Build a Powered Energizer (`7B06000000002800`) | Open The Extreme Book | `bigreactors:energizercontroller`, `bigreactors:energizercasing`, `bigreactors:energizercell`, `bigreactors:energizerpowerport_fe` | 14 / 2 / 0 | Rare roll | energizer/howtobuild and MultiBlockEnergizer |
+| Bank Forge Energy (`7B06000000002900`) | Build a Powered Energizer | `energizer/stored` | 19 / 3 / 0 | Rare roll | MultiBlockEnergizer.insertEnergy |
+| Supply a Real Energy Load (`7B06000000002A00`) | Bank Forge Energy | `energizer/delivered` | 21 / 4 / 0 | Rare roll | MultiBlockEnergizer.extractEnergy and distributeEnergyEqually |
+| Charge a Portable FE Item (`7B06000000002B00`) | Bank Forge Energy | `energizer/charged` | 21 / 4 / 0 | Rare roll | energizer/part-fechargingport and ZeroCore charger |
+| Expand the Energy Bank (`7B06000000002C00`) | Supply a Real Energy Load | `bigreactors:energizercell`, `bigreactors:energizerpowerport_fe_active` | 20 / 5 / 0 | Rare roll | energizer/part-cell and variant/EnergizerVariant |
+| Run a Closed Materials Workshop (`7B06000000002D00`) | Charge a Portable FE Item | `reprocessor/blutonium_ingot`, `reprocessor/insanite_ingot`, `fluidizer/redfrigium`, `reactor/waste_rossinite`, `energizer/charged` | 44 / 8 / 1 | Energy Cell ×2, Reprocessor Casing ×8, Epic roll | native reprocessing, fluid transfer and item charge results |
+
+The Journal awards 997 Extremism XP, 192 Knowledge, and 2 Power across the chapter.

@@ -1,0 +1,1249 @@
+{
+  id: "7B06000000000000"
+  filename: "bigreactors"
+  title: "Extreme Reactors"
+  icon: "bigreactors:basic_reactorcontroller"
+  order_index: -38
+  default_quest_shape: "circle"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7B06000000000100"
+      title: "Open The Extreme Book"
+      icon: { id: "patchouli:guide_book", Count: 1b, tag: { "patchouli:book": "bigreactors:erguide" } }
+      x: 0d
+      y: 0d
+      description: [
+        "{\"text\":\"Extreme Reactors\",\"color\":\"#D2D8DF\",\"bold\":true}"
+        "{\"text\":\"• Hold The Extreme Book in either hand, even through an Akashic Tome.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• You can also start by making a Basic Reactor part or a Controller.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Open Your First Reactor in the handbook for a complete block-by-block model. The Journal starts with a small generator and branches into four more workshop stations.\",\"color\":\"#EEE9DA\"}"
+      ]
+      invisible: 1b
+      invisible_until_tasks: 1
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000101", type: "auram:extremism_milestone", milestone: "discovery", icon: { id: "patchouli:guide_book", Count: 1b, tag: { "patchouli:book": "bigreactors:erguide" } }}
+      ]
+      rewards: [
+        {id: "7B06000000000110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 10}
+        {id: "7B06000000000111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 1}
+      ]
+    }
+    {
+      id: "7B06000000000200"
+      title: "Gather Fuel and Graphite"
+      icon: "bigreactors:yellorium_ingot"
+      x: -10.186d
+      y: -5.573d
+      description: [
+        "{\"text\":\"Starter Power and Controls\",\"color\":\"#F0D68E\",\"bold\":true}"
+        "{\"text\":\"• Smelt Yellorite or Raw Yellorium into Yellorium Ingots.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Smelt coal or charcoal for Graphite.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep some Yellorium separate for fuel. Graphite and Yellorium both disappear quickly into the first build.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000201", type: "auram:extremism_milestone", milestone: "gear/bigreactors:yellorium_ingot", icon: "bigreactors:yellorium_ingot"}
+        {id: "7B06000000000202", type: "auram:extremism_milestone", milestone: "gear/bigreactors:graphite_ingot", icon: "bigreactors:graphite_ingot"}
+      ]
+      rewards: [
+        {id: "7B06000000000210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 14}
+        {id: "7B06000000000211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 2}
+        {id: "7B06000000000212", auto: "disabled", type: "item", item: "bigreactors:graphite_ingot", count: 4}
+        {id: "7B06000000000213", auto: "disabled", type: "random", table_id: 8864772916525461505L}
+      ]
+    }
+    {
+      id: "7B06000000000300"
+      title: "Make the First Reactor Parts"
+      icon: "bigreactors:basic_reactorcasing"
+      x: -16.383d
+      y: -8.964d
+      description: [
+        "{\"text\":\"Starter Power and Controls\",\"color\":\"#F0D68E\",\"bold\":true}"
+        "{\"text\":\"• Use the Basic recipes to make Casing, a Controller, a Fuel Rod and a Control Rod.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put the Control Rod directly above the central Fuel Rod in a 3 × 3 × 3 shell.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Use Your First Reactor in The Extreme Book for the 3 × 3 × 3 schematic.\",\"color\":\"#E8D984\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Edges and corners need Casing. Put the Controller on a side face. The handbook diagram shows the one-rod layout.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000301", type: "auram:extremism_milestone", milestone: "gear/bigreactors:basic_reactorcasing", icon: "bigreactors:basic_reactorcasing"}
+        {id: "7B06000000000302", type: "auram:extremism_milestone", milestone: "gear/bigreactors:basic_reactorcontroller", icon: "bigreactors:basic_reactorcontroller"}
+        {id: "7B06000000000303", type: "auram:extremism_milestone", milestone: "gear/bigreactors:basic_reactorfuelrod", icon: "bigreactors:basic_reactorfuelrod"}
+        {id: "7B06000000000304", type: "auram:extremism_milestone", milestone: "gear/bigreactors:basic_reactorcontrolrod", icon: "bigreactors:basic_reactorcontrolrod"}
+      ]
+      rewards: [
+        {id: "7B06000000000310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 16}
+        {id: "7B06000000000311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 3}
+        {id: "7B06000000000312", auto: "disabled", type: "random", table_id: 8864772916525461505L}
+      ]
+    }
+    {
+      id: "7B06000000000400"
+      title: "Feed an Assembled Reactor"
+      icon: "bigreactors:basic_reactorsolidaccessport"
+      x: -25.094d
+      y: -8.756d
+      description: [
+        "{\"text\":\"Starter Power and Controls\",\"color\":\"#F0D68E\",\"bold\":true}"
+        "{\"text\":\"• Put a Solid Access Port in a free face.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set it to inlet and load Yellorium Ingots until the fuel column changes.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A wrench can toggle the port mode. If the inventory will not feed, check that the shell has formed and has room for fuel.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000401", type: "auram:extremism_milestone", milestone: "reactor/solid_feed", icon: "bigreactors:basic_reactorsolidaccessport"}
+      ]
+      rewards: [
+        {id: "7B06000000000410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 21}
+        {id: "7B06000000000411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 4}
+        {id: "7B06000000000412", auto: "disabled", type: "item", item: "bigreactors:yellorium_ingot", count: 4}
+        {id: "7B06000000000413", auto: "disabled", type: "random", table_id: 8864772916525461505L}
+      ]
+    }
+    {
+      id: "7B06000000000500"
+      title: "Make Your First Forge Energy"
+      icon: "bigreactors:basic_reactorpowertapfe_active"
+      x: -31.98d
+      y: -11.159d
+      description: [
+        "{\"text\":\"Starter Power and Controls\",\"color\":\"#F0D68E\",\"bold\":true}"
+        "{\"text\":\"• Fit the active FE tap into the shell with a cable or energy receiver beside it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Turn the Reactor on and watch fuel decrease as the internal FE meter rises.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Power takes time to build from heat. An active FE tap sends to a capable neighbor. A passive FE tap waits to be extracted.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000501", type: "auram:extremism_milestone", milestone: "reactor/burn", icon: "bigreactors:basic_reactorpowertapfe_active"}
+        {id: "7B06000000000502", type: "auram:extremism_milestone", milestone: "reactor/basic_passive", icon: "bigreactors:basic_reactorpowertapfe_active"}
+      ]
+      rewards: [
+        {id: "7B06000000000510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 23}
+        {id: "7B06000000000511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000000512", auto: "disabled", type: "item", item: "bigreactors:basic_reactorcasing", count: 4}
+        {id: "7B06000000000513", auto: "disabled", type: "random", table_id: 8864772916525461505L}
+      ]
+    }
+    {
+      id: "7B06000000000600"
+      title: "Keep the Casing Sealed"
+      icon: "bigreactors:basic_reactorglass"
+      x: -15.255d
+      y: -18.118d
+      description: [
+        "{\"text\":\"Starter Power and Controls\",\"color\":\"#F0D68E\",\"bold\":true}"
+        "{\"text\":\"• Make Reactor Glass and an Extreme Wrench.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put a window in a face and use the Wrench on an I/O port to change its direction.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the native validation message if a replacement leaves the machine unassembled. Glass cannot replace the frame.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B06000000000300"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000601", type: "auram:extremism_milestone", milestone: "gear/bigreactors:basic_reactorglass", icon: "bigreactors:basic_reactorglass"}
+        {id: "7B06000000000602", type: "auram:extremism_milestone", milestone: "gear/bigreactors:wrench", icon: "bigreactors:wrench"}
+      ]
+      rewards: [
+        {id: "7B06000000000610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 18}
+        {id: "7B06000000000611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 4}
+        {id: "7B06000000000612", auto: "disabled", type: "random", table_id: 8864772916525461505L}
+      ]
+    }
+    {
+      id: "7B06000000000700"
+      title: "Control Rods and Signal Lines"
+      icon: "bigreactors:basic_reactorredstoneport"
+      x: -41.376d
+      y: -7.504d
+      description: [
+        "{\"text\":\"Starter Power and Controls\",\"color\":\"#F0D68E\",\"bold\":true}"
+        "{\"text\":\"• Install the Basic Reactor Redstone Port on a face and choose an input mode.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare energy output before and after changing control-rod insertion.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Input can switch the reactor, change insertion or request waste ejection. A second port can signal stored energy, heat, or low fuel.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000500"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000701", type: "auram:extremism_milestone", milestone: "gear/bigreactors:basic_reactorredstoneport", icon: "bigreactors:basic_reactorredstoneport"}
+        {id: "7B06000000000702", type: "auram:extremism_milestone", milestone: "gear/minecraft:lever", icon: "minecraft:lever"}
+        {id: "7B06000000000703", type: "auram:extremism_milestone", milestone: "gear/minecraft:comparator", icon: "minecraft:comparator"}
+      ]
+      rewards: [
+        {id: "7B06000000000710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 22}
+        {id: "7B06000000000711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000000712", auto: "disabled", type: "random", table_id: 8864772916525461505L}
+      ]
+    }
+    {
+      id: "7B06000000000800"
+      title: "Move Heat Toward the Casing"
+      icon: "bigreactors:graphite_block"
+      x: -45.996d
+      y: -8.342d
+      description: [
+        "{\"text\":\"Starter Power and Controls\",\"color\":\"#F0D68E\",\"bold\":true}"
+        "{\"text\":\"• Use a larger Basic frame with a free channel beside the rod.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Try Graphite and Iron as internal moderators with the same load and rod setting.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Controller shows fuel and casing heat separately. Compare sustained FE and fuel use after each arrangement warms up.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B06000000000700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000801", type: "auram:extremism_milestone", milestone: "gear/bigreactors:graphite_block", icon: "bigreactors:graphite_block"}
+        {id: "7B06000000000802", type: "auram:extremism_milestone", milestone: "gear/minecraft:iron_block", icon: "minecraft:iron_block"}
+      ]
+      rewards: [
+        {id: "7B06000000000810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 24}
+        {id: "7B06000000000811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000000812", auto: "disabled", type: "random", table_id: 8864772916525461505L}
+      ]
+    }
+    {
+      id: "7B06000000000900"
+      title: "Build a Reinforced Generator"
+      icon: "bigreactors:reinforced_reactorcontroller"
+      x: -34.973d
+      y: -19.135d
+      description: [
+        "{\"text\":\"Starter Power and Controls\",\"color\":\"#F0D68E\",\"bold\":true}"
+        "{\"text\":\"• Use Steel from the pack recipe and matching Reinforced components.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Run the new reactor with an FE tap and watch it generate power.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram allows a Reinforced shell up to 32 × 48 × 32. The Basic frame is capped at 5 × 5 × 5.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000500"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000901", type: "auram:extremism_milestone", milestone: "reactor/reinforced_passive", icon: "bigreactors:reinforced_reactorcontroller"}
+      ]
+      rewards: [
+        {id: "7B06000000000910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 25}
+        {id: "7B06000000000911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000000912", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000000A00"
+      title: "Choose a Generator Charger"
+      icon: "bigreactors:reinforced_reactorchargingportfe"
+      x: -38.877d
+      y: -21.272d
+      description: [
+        "{\"text\":\"Starter Power and Controls\",\"color\":\"#F0D68E\",\"bold\":true}"
+        "{\"text\":\"• Craft a Forge Charging Port for the Reactor.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Install it in a compatible face and use it when you need to charge a portable FE item.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Turbines offer their own chargers. For a dedicated item station, build the Energizer branch.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B06000000000900"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000A01", type: "auram:extremism_milestone", milestone: "gear/bigreactors:reinforced_reactorchargingportfe", icon: "bigreactors:reinforced_reactorchargingportfe"}
+      ]
+      rewards: [
+        {id: "7B06000000000A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 24}
+        {id: "7B06000000000A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000000A12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000000B00"
+      title: "Plan a Steam Plant"
+      icon: "bigreactors:reinforced_reactorfluidport_forge_passive"
+      x: 4.126d
+      y: -9.276d
+      description: [
+        "{\"text\":\"Steam Plant and Induction\",\"color\":\"#A8E4F4\",\"bold\":true}"
+        "{\"text\":\"• Set aside an inlet for water and an outlet for steam on a Reinforced Reactor.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Choose passive ports for pipes that do their own transfer, or active ports that can initiate it.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Coolant: water → Reactor → steam → Turbine → recovered water.\",\"color\":\"#A8E4F4\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The handbook has separate coolant and fuel ports. Use the Forge fluid kind to keep the Reactor and Turbine on the same pipe network.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000B01", type: "auram:extremism_milestone", milestone: "gear/bigreactors:reinforced_reactorfluidport_forge_passive", icon: "bigreactors:reinforced_reactorfluidport_forge_passive"}
+        {id: "7B06000000000B02", type: "auram:extremism_milestone", milestone: "gear/bigreactors:reinforced_reactorfluidport_forge_active", icon: "bigreactors:reinforced_reactorfluidport_forge_active"}
+      ]
+      rewards: [
+        {id: "7B06000000000B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 14}
+        {id: "7B06000000000B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 2}
+        {id: "7B06000000000B12", auto: "disabled", type: "random", table_id: 8864772916525461505L}
+      ]
+    }
+    {
+      id: "7B06000000000C00"
+      title: "Boil Water into Steam"
+      icon: "minecraft:water_bucket"
+      x: 3.751d
+      y: -15.542d
+      description: [
+        "{\"text\":\"Steam Plant and Induction\",\"color\":\"#A8E4F4\",\"bold\":true}"
+        "{\"text\":\"• Fill the water inlet, enable the Reactor and supply a real fuel source.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Watch the vapor meter gain steam as the casing heat rises.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A full steam tank limits production. Give the outlet somewhere to send it before comparing output rates.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000C01", type: "auram:extremism_milestone", milestone: "reactor/steam", icon: "minecraft:water_bucket"}
+      ]
+      rewards: [
+        {id: "7B06000000000C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 19}
+        {id: "7B06000000000C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 3}
+        {id: "7B06000000000C12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000000D00"
+      title: "Compare the Mekanism Port"
+      icon: "bigreactors:reinforced_reactorfluidport_mekanism_passive"
+      x: 14.148d
+      y: -11.117d
+      description: [
+        "{\"text\":\"Steam Plant and Induction\",\"color\":\"#A8E4F4\",\"bold\":true}"
+        "{\"text\":\"• Make the Reactor Passive Mekanism Fluid Port and check the pipe and material capabilities before choosing a network.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Look at the Reinforced Reactor manual's port diagram.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the first steam-to-water loop on the Forge fluid path. Treat a gas-network interface as a deliberate integration.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B06000000000B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000D01", type: "auram:extremism_milestone", milestone: "gear/bigreactors:reinforced_reactorfluidport_mekanism_passive", icon: "bigreactors:reinforced_reactorfluidport_mekanism_passive"}
+      ]
+      rewards: [
+        {id: "7B06000000000D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 16}
+        {id: "7B06000000000D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 3}
+        {id: "7B06000000000D12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000000E00"
+      title: "Build a Basic Turbine Rotor"
+      icon: "bigreactors:basic_turbinerotorbearing"
+      x: 5.169d
+      y: -21.42d
+      description: [
+        "{\"text\":\"Steam Plant and Induction\",\"color\":\"#A8E4F4\",\"bold\":true}"
+        "{\"text\":\"• Use the Turbine Housing for a closed shell.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put one Bearing on a face center, run the shafts straight inward and attach blades symmetrically.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Leave a separate plane around the shaft for coils. The rotor can run along any of the three axes.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000C00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000E01", type: "auram:extremism_milestone", milestone: "gear/bigreactors:basic_turbinecontroller", icon: "bigreactors:basic_turbinecontroller"}
+        {id: "7B06000000000E02", type: "auram:extremism_milestone", milestone: "gear/bigreactors:basic_turbinerotorbearing", icon: "bigreactors:basic_turbinerotorbearing"}
+        {id: "7B06000000000E03", type: "auram:extremism_milestone", milestone: "gear/bigreactors:basic_turbinerotorshaft", icon: "bigreactors:basic_turbinerotorshaft"}
+        {id: "7B06000000000E04", type: "auram:extremism_milestone", milestone: "gear/bigreactors:basic_turbinerotorblade", icon: "bigreactors:basic_turbinerotorblade"}
+        {id: "7B06000000000E05", type: "auram:extremism_milestone", milestone: "gear/bigreactors:basic_turbinecasing", icon: "bigreactors:basic_turbinecasing"}
+      ]
+      rewards: [
+        {id: "7B06000000000E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 18}
+        {id: "7B06000000000E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 4}
+        {id: "7B06000000000E12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000000F00"
+      title: "Spin the Rotor with Steam"
+      icon: "bigreactors:basic_turbinefluidport_forge_passive"
+      x: 6.588d
+      y: -27.299d
+      description: [
+        "{\"text\":\"Steam Plant and Induction\",\"color\":\"#A8E4F4\",\"bold\":true}"
+        "{\"text\":\"• Feed actual steam into the Turbine's inlet.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set the intake below the total supported by your blades and watch rotor speed rise.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Each Basic blade supports 15 mB/t before pack modifiers. The Reinforced base is 25 mB/t per blade.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000E00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000000F01", type: "auram:extremism_milestone", milestone: "turbine/steam", icon: "bigreactors:basic_turbinefluidport_forge_passive"}
+      ]
+      rewards: [
+        {id: "7B06000000000F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 23}
+        {id: "7B06000000000F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000000F12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001000"
+      title: "Put Induction Under Load"
+      icon: "minecraft:gold_block"
+      x: 1.666d
+      y: -33.758d
+      description: [
+        "{\"text\":\"Steam Plant and Induction\",\"color\":\"#A8E4F4\",\"bold\":true}"
+        "{\"text\":\"• Put Iron or Gold Blocks around the shaft in the coil plane and engage the inductor.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Connect a compatible FE recipient and see the stored FE or delivered power increase.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"More coil drag changes the speed. Try to settle the Basic rotor near 900 RPM.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001001", type: "auram:extremism_milestone", milestone: "turbine/basic", icon: "minecraft:gold_block"}
+        {id: "7B06000000001002", type: "auram:extremism_milestone", milestone: "turbine/power", icon: "minecraft:gold_block"}
+      ]
+      rewards: [
+        {id: "7B06000000001010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 25}
+        {id: "7B06000000001011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000001012", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001100"
+      title: "Recover the Condensate"
+      icon: "bigreactors:basic_turbinefluidport_forge_active"
+      x: 20.004d
+      y: -29.795d
+      description: [
+        "{\"text\":\"Steam Plant and Induction\",\"color\":\"#A8E4F4\",\"bold\":true}"
+        "{\"text\":\"• Set the Turbine to keep condensate.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put a coolant outlet on a free face and pipe the water back toward the Reactor's input tank.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A full coolant tank can stop the inlet in no-vent mode. Check the port directions and the return pipe before raising the steam intake.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001101", type: "auram:extremism_milestone", milestone: "turbine/condensate", icon: "bigreactors:basic_turbinefluidport_forge_active"}
+      ]
+      rewards: [
+        {id: "7B06000000001110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 25}
+        {id: "7B06000000001111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000001112", auto: "disabled", type: "item", item: "minecraft:copper_ingot", count: 6}
+        {id: "7B06000000001113", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001200"
+      title: "Scale Up a Reinforced Turbine"
+      icon: "bigreactors:reinforced_turbinecontroller"
+      x: -5.238d
+      y: -37.324d
+      description: [
+        "{\"text\":\"Steam Plant and Induction\",\"color\":\"#A8E4F4\",\"bold\":true}"
+        "{\"text\":\"• Build the reinforced shaft, blades and housing to take higher steam flow.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Engage induction and generate FE with the larger variant.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Auram allows a 32-block exterior on each axis. The variant handles up to 2,000 mB/t and can operate near the second efficiency peak around 1,800 RPM.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000001000"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001201", type: "auram:extremism_milestone", milestone: "turbine/reinforced", icon: "bigreactors:reinforced_turbinecontroller"}
+      ]
+      rewards: [
+        {id: "7B06000000001210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 27}
+        {id: "7B06000000001211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000001212", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001300"
+      title: "Measure Shaft Speed with Redstone"
+      icon: "bigreactors:basic_turbineredstoneport"
+      x: 8.9d
+      y: -36.882d
+      description: [
+        "{\"text\":\"Steam Plant and Induction\",\"color\":\"#A8E4F4\",\"bold\":true}"
+        "{\"text\":\"• Set a Redstone Port to report rotor speed at a useful threshold.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use another port or the Controller to tune intake or switch the Turbine.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A panel that reports speed and power separately helps you tell a steam shortage from an induction problem.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B06000000001000"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001301", type: "auram:extremism_milestone", milestone: "gear/bigreactors:basic_turbineredstoneport", icon: "bigreactors:basic_turbineredstoneport"}
+      ]
+      rewards: [
+        {id: "7B06000000001310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 24}
+        {id: "7B06000000001311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000001312", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001400"
+      title: "Commission a Steam Power Loop"
+      icon: "bigreactors:reinforced_turbinerotorbearing"
+      x: 22.238d
+      y: -33.121d
+      description: [
+        "{\"text\":\"Steam Plant and Induction\",\"color\":\"#A8E4F4\",\"bold\":true}"
+        "{\"text\":\"• Generate steam, make FE with both Turbine variants and recover real condensate.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Run the steam and return pipes long enough to check the loop under load.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Two tanks tell the story. Watch the water level at the Reactor alongside the speed and FE output at the Turbine.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000001100"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B06000000001401", type: "auram:extremism_milestone", milestone: "reactor/steam", icon: "bigreactors:reinforced_turbinerotorbearing"}
+        {id: "7B06000000001402", type: "auram:extremism_milestone", milestone: "turbine/basic", icon: "bigreactors:reinforced_turbinerotorbearing"}
+        {id: "7B06000000001403", type: "auram:extremism_milestone", milestone: "turbine/condensate", icon: "bigreactors:reinforced_turbinerotorbearing"}
+        {id: "7B06000000001404", type: "auram:extremism_milestone", milestone: "turbine/reinforced", icon: "bigreactors:reinforced_turbinerotorbearing"}
+      ]
+      rewards: [
+        {id: "7B06000000001410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 44}
+        {id: "7B06000000001411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 8}
+        {id: "7B06000000001412", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7B06000000001413", auto: "disabled", type: "item", item: "bigreactors:reinforced_turbinecasing", count: 12}
+        {id: "7B06000000001414", auto: "disabled", type: "item", item: "bigreactors:reinforced_turbinerotorblade", count: 2}
+        {id: "7B06000000001415", auto: "disabled", type: "random", table_id: 8864772916525461507L}
+      ]
+    }
+    {
+      id: "7B06000000001500"
+      title: "Recover Cyanite from Spent Fuel"
+      icon: "bigreactors:cyanite_ingot"
+      x: 12.292d
+      y: 1.029d
+      description: [
+        "{\"text\":\"Waste Recovery and Coils\",\"color\":\"#D9A6ED\",\"bold\":true}"
+        "{\"text\":\"• Burn Yellorium until the Reactor has a usable batch of waste.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Set a Solid Access Port to outlet and eject Cyanite into its available output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Open the port and check its output space. Leave automatic ejection enabled only if your pipe can keep up.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001501", type: "auram:extremism_milestone", milestone: "reactor/waste_cyanite", icon: "bigreactors:cyanite_ingot"}
+      ]
+      rewards: [
+        {id: "7B06000000001510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 17}
+        {id: "7B06000000001511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 2}
+        {id: "7B06000000001512", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001600"
+      title: "Lay Out the Reprocessor"
+      icon: "bigreactors:reprocessorcontroller"
+      x: 19.77d
+      y: 1.654d
+      description: [
+        "{\"text\":\"Waste Recovery and Coils\",\"color\":\"#D9A6ED\",\"bold\":true}"
+        "{\"text\":\"• Build the 3 × 7 × 3 shell shown under Reprocessor.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put the Collector at the bottom center and the Waste Injector at the top center.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"The handbook marks both center ports on the 3 × 7 × 3 diagram.\",\"color\":\"#D9A6ED\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Put the Controller, Fluid Injector, Output and Power Port into allowed faces. The inside shaft stays clear.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000001500"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001601", type: "auram:extremism_milestone", milestone: "gear/bigreactors:reprocessorcontroller", icon: "bigreactors:reprocessorcontroller"}
+        {id: "7B06000000001602", type: "auram:extremism_milestone", milestone: "gear/bigreactors:reprocessorcollector", icon: "bigreactors:reprocessorcollector"}
+        {id: "7B06000000001603", type: "auram:extremism_milestone", milestone: "gear/bigreactors:reprocessorfluidinjector", icon: "bigreactors:reprocessorfluidinjector"}
+        {id: "7B06000000001604", type: "auram:extremism_milestone", milestone: "gear/bigreactors:reprocessorwasteinjector", icon: "bigreactors:reprocessorwasteinjector"}
+        {id: "7B06000000001605", type: "auram:extremism_milestone", milestone: "gear/bigreactors:reprocessoroutputport", icon: "bigreactors:reprocessoroutputport"}
+        {id: "7B06000000001606", type: "auram:extremism_milestone", milestone: "gear/bigreactors:reprocessorpowerport", icon: "bigreactors:reprocessorpowerport"}
+      ]
+      rewards: [
+        {id: "7B06000000001610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 16}
+        {id: "7B06000000001611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 3}
+        {id: "7B06000000001612", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001700"
+      title: "Recycle Cyanite into Blutonium"
+      icon: "bigreactors:blutonium_ingot"
+      x: 27.248d
+      y: 2.28d
+      description: [
+        "{\"text\":\"Waste Recovery and Coils\",\"color\":\"#D9A6ED\",\"bold\":true}"
+        "{\"text\":\"• Give the Reprocessor two Cyanite Ingots and 1,000 mB water.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply FE, enable the Controller and take Blutonium from the output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A native batch needs 40 ticks at 25 FE/t before Adapt ranks. Check that the output slot has room.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000001600"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001701", type: "auram:extremism_milestone", milestone: "reprocessor/blutonium_ingot", icon: "bigreactors:blutonium_ingot"}
+      ]
+      rewards: [
+        {id: "7B06000000001710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 21}
+        {id: "7B06000000001711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 4}
+        {id: "7B06000000001712", auto: "disabled", type: "item", item: "bigreactors:reprocessorcasing", count: 6}
+        {id: "7B06000000001713", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001800"
+      title: "Burn the Recovered Fuel"
+      icon: "bigreactors:magentite_ingot"
+      x: 33.45d
+      y: -7.973d
+      description: [
+        "{\"text\":\"Waste Recovery and Coils\",\"color\":\"#D9A6ED\",\"bold\":true}"
+        "{\"text\":\"• Empty or finish the previous reactor fuel and clear earlier waste.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Feed Blutonium and collect Magentite from the new cycle.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the register of fuel and waste in the Controller before switching a live supply.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000001700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001801", type: "auram:extremism_milestone", milestone: "reactor/fuel_blutonium", icon: "bigreactors:magentite_ingot"}
+        {id: "7B06000000001802", type: "auram:extremism_milestone", milestone: "reactor/waste_magentite", icon: "bigreactors:magentite_ingot"}
+      ]
+      rewards: [
+        {id: "7B06000000001810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 23}
+        {id: "7B06000000001811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000001812", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001900"
+      title: "Produce Ludicrite"
+      icon: "bigreactors:ludicrite_ingot"
+      x: 33.331d
+      y: 8.282d
+      description: [
+        "{\"text\":\"Waste Recovery and Coils\",\"color\":\"#D9A6ED\",\"bold\":true}"
+        "{\"text\":\"• Liquefy a Cyanite Ingot in the Fluidizer, then feed 1,000 mB liquid Cyanite and two Blutonium Ingots to the Reprocessor.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Wait for Ludicrite at the output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The coil recipe uses several ingots and an End Crystal. Reserve some ingots for the next reprocessing recipe.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000001700"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001901", type: "auram:extremism_milestone", milestone: "reprocessor/ludicrite_ingot", icon: "bigreactors:ludicrite_ingot"}
+      ]
+      rewards: [
+        {id: "7B06000000001910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 23}
+        {id: "7B06000000001911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000001912", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001A00"
+      title: "Produce Ridiculite"
+      icon: "bigreactors:ridiculite_ingot"
+      x: 40.509d
+      y: 10.065d
+      description: [
+        "{\"text\":\"Waste Recovery and Coils\",\"color\":\"#D9A6ED\",\"bold\":true}"
+        "{\"text\":\"• Turn Magentite into liquid in a Fluidizer.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply 1,000 mB of it and two Ludicrite Ingots to the Reprocessor.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the supply tanks separate so the next batch sees the intended input. The Ridiculite coil needs a Nether Star.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000001900"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001A01", type: "auram:extremism_milestone", milestone: "reprocessor/ridiculite_ingot", icon: "bigreactors:ridiculite_ingot"}
+      ]
+      rewards: [
+        {id: "7B06000000001A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 25}
+        {id: "7B06000000001A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000001A12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001B00"
+      title: "Produce Inanite"
+      icon: "bigreactors:inanite_ingot"
+      x: 46.916d
+      y: 3.926d
+      description: [
+        "{\"text\":\"Waste Recovery and Coils\",\"color\":\"#D9A6ED\",\"bold\":true}"
+        "{\"text\":\"• Run the Verderium fuel route to recover liquid Rossinite.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Use 1,000 mB Rossinite and two Ridiculite Ingots in the Reprocessor.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The Inanite coil uses a Netherite Block. Plan enough batches for the coil and any ingredient stock you want to keep.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000001A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001B01", type: "auram:extremism_milestone", milestone: "reprocessor/inanite_ingot", icon: "bigreactors:inanite_ingot"}
+      ]
+      rewards: [
+        {id: "7B06000000001B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 27}
+        {id: "7B06000000001B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000001B12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001C00"
+      title: "Use the Nether Crystal Stock"
+      icon: "bigreactors:insanite_ingot"
+      x: 41.392d
+      y: 18.016d
+      description: [
+        "{\"text\":\"Waste Recovery and Coils\",\"color\":\"#D9A6ED\",\"bold\":true}"
+        "{\"text\":\"• Mine Benitoite in the Nether and set aside 16 crystals.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Process them with 2,000 mB Rossinite to produce Insanite.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"This recipe branches around Inanite Ingots. The Insanite coil recipe does ask for an Inanite Block.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000001A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001C01", type: "auram:extremism_milestone", milestone: "reprocessor/insanite_ingot", icon: "bigreactors:insanite_ingot"}
+      ]
+      rewards: [
+        {id: "7B06000000001C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 27}
+        {id: "7B06000000001C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000001C12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001D00"
+      title: "Build an Advanced Inductor Coil"
+      icon: "bigreactors:inanite_block"
+      x: 51.628d
+      y: 4.32d
+      description: [
+        "{\"text\":\"Waste Recovery and Coils\",\"color\":\"#D9A6ED\",\"bold\":true}"
+        "{\"text\":\"• Craft an Inanite Block from the output of real reprocessing.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Compare its coil tooltip to your existing coil with Advanced Tooltips enabled.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Tune the steam intake again after fitting a coil with stronger drag. The best operating speed depends on the whole rotor.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B06000000001B00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001D01", type: "auram:extremism_milestone", milestone: "gear/bigreactors:inanite_block", icon: "bigreactors:inanite_block"}
+      ]
+      rewards: [
+        {id: "7B06000000001D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 26}
+        {id: "7B06000000001D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000001D12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001E00"
+      title: "Set Up a Fluidizer"
+      icon: "bigreactors:fluidizercontroller"
+      x: 1.827d
+      y: 9.732d
+      description: [
+        "{\"text\":\"Fluidizer Chemistry\",\"color\":\"#ACDEA2\",\"bold\":true}"
+        "{\"text\":\"• Build a 3 × 3 × 3 empty Fluidizer shell with one Controller, a Solid Injector, an Output Port and a Power Port.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Leave the injector count at one for the first recipe.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Glass can sit on eligible faces. The controller reports the mode chosen by your injector arrangement.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001E01", type: "auram:extremism_milestone", milestone: "gear/bigreactors:fluidizercontroller", icon: "bigreactors:fluidizercontroller"}
+        {id: "7B06000000001E02", type: "auram:extremism_milestone", milestone: "gear/bigreactors:fluidizersolidinjector", icon: "bigreactors:fluidizersolidinjector"}
+        {id: "7B06000000001E03", type: "auram:extremism_milestone", milestone: "gear/bigreactors:fluidizeroutputport", icon: "bigreactors:fluidizeroutputport"}
+        {id: "7B06000000001E04", type: "auram:extremism_milestone", milestone: "gear/bigreactors:fluidizerpowerport", icon: "bigreactors:fluidizerpowerport"}
+      ]
+      rewards: [
+        {id: "7B06000000001E10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 14}
+        {id: "7B06000000001E11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 2}
+        {id: "7B06000000001E12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000001F00"
+      title: "Liquefy Reactor Materials"
+      icon: "bigreactors:yellorium_bucket"
+      x: 2.938d
+      y: 15.652d
+      description: [
+        "{\"text\":\"Fluidizer Chemistry\",\"color\":\"#ACDEA2\",\"bold\":true}"
+        "{\"text\":\"• Insert one Yellorium Ingot into the single Solid Injector and power the machine.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Draw 1,000 mB liquid Yellorium from the output.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A material block gives nine buckets and draws the bulk FE cost. Separate tanks help when changing fuels.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000001E00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000001F01", type: "auram:extremism_milestone", milestone: "fluidizer/solid", icon: "bigreactors:yellorium_bucket"}
+        {id: "7B06000000001F02", type: "auram:extremism_milestone", milestone: "fluidizer/yellorium", icon: "bigreactors:yellorium_bucket"}
+      ]
+      rewards: [
+        {id: "7B06000000001F10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 19}
+        {id: "7B06000000001F11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 3}
+        {id: "7B06000000001F12", auto: "disabled", type: "item", item: "bigreactors:fluidizercasing", count: 4}
+        {id: "7B06000000001F13", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002000"
+      title: "Build a Recycling Fluid Supply"
+      icon: "bigreactors:cyanite_bucket"
+      x: 15.172d
+      y: 18.162d
+      description: [
+        "{\"text\":\"Fluidizer Chemistry\",\"color\":\"#ACDEA2\",\"bold\":true}"
+        "{\"text\":\"• Liquefy Blutonium, Cyanite and Magentite in separate batches.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Drain the previous fluid before changing ingredients.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Keep the Cyanite and Magentite for the Reprocessor. Feed liquid Blutonium into the Verderium recipe or into a suitable Reactor.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B06000000001F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002001", type: "auram:extremism_milestone", milestone: "fluidizer/blutonium", icon: "bigreactors:cyanite_bucket"}
+        {id: "7B06000000002002", type: "auram:extremism_milestone", milestone: "fluidizer/cyanite", icon: "bigreactors:cyanite_bucket"}
+        {id: "7B06000000002003", type: "auram:extremism_milestone", milestone: "fluidizer/magentite", icon: "bigreactors:cyanite_bucket"}
+      ]
+      rewards: [
+        {id: "7B06000000002010", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 21}
+        {id: "7B06000000002011", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 4}
+        {id: "7B06000000002012", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002100"
+      title: "Make Verderium from Solid Feed"
+      icon: "bigreactors:verderium_bucket"
+      x: 0.06d
+      y: 21.812d
+      description: [
+        "{\"text\":\"Fluidizer Chemistry\",\"color\":\"#ACDEA2\",\"bold\":true}"
+        "{\"text\":\"• Fit two Solid Injectors.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Supply two Yellorium Ingots and one Blutonium Ingot to produce 2,000 mB Verderium.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"The two injector orders both work. This fuel goes to the Reinforced Fuel Injection Port.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000001F00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002101", type: "auram:extremism_milestone", milestone: "fluidizer/solid_mix_verderium", icon: "bigreactors:verderium_bucket"}
+      ]
+      rewards: [
+        {id: "7B06000000002110", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 21}
+        {id: "7B06000000002111", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 4}
+        {id: "7B06000000002112", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002200"
+      title: "Make Cryomisi"
+      icon: "bigreactors:cryomisi_bucket"
+      x: 10.136d
+      y: 26.601d
+      description: [
+        "{\"text\":\"Fluidizer Chemistry\",\"color\":\"#ACDEA2\",\"bold\":true}"
+        "{\"text\":\"• Use Redstone and a Snow Block in the two Solid Injectors.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Collect the 500 mB Cryomisi result in a tank.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Two batches make a bucket. Cryomisi can moderate the Reactor interior and is one half of the Redfrigium mix.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000002100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002201", type: "auram:extremism_milestone", milestone: "fluidizer/cryomisi", icon: "bigreactors:cryomisi_bucket"}
+      ]
+      rewards: [
+        {id: "7B06000000002210", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 23}
+        {id: "7B06000000002211", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000002212", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002300"
+      title: "Make Tangerium"
+      icon: "bigreactors:tangerium_bucket"
+      x: 0.076d
+      y: 27.798d
+      description: [
+        "{\"text\":\"Fluidizer Chemistry\",\"color\":\"#ACDEA2\",\"bold\":true}"
+        "{\"text\":\"• Mine Anglesite in the End.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Mix one crystal with four Ender Pearls in the Solid Injectors for 500 mB Tangerium.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Make a second batch if it is going into the fluid mixer. Reserve both liquids in separate tanks.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000002100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002301", type: "auram:extremism_milestone", milestone: "fluidizer/tangerium", icon: "bigreactors:tangerium_bucket"}
+      ]
+      rewards: [
+        {id: "7B06000000002310", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 23}
+        {id: "7B06000000002311", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000002312", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002400"
+      title: "Mix Two Liquid Moderators"
+      icon: "bigreactors:redfrigium_bucket"
+      x: 12.319d
+      y: 32.329d
+      description: [
+        "{\"text\":\"Fluidizer Chemistry\",\"color\":\"#ACDEA2\",\"bold\":true}"
+        "{\"text\":\"• Fit two Fluid Injectors and feed 1,000 mB each of Cryomisi and Tangerium.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Draw out the 2,000 mB Redfrigium result.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Both feed orders work. Use Redfrigium near the core as an internal moderator.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000002200"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002401", type: "auram:extremism_milestone", milestone: "fluidizer/tangerium", icon: "bigreactors:redfrigium_bucket"}
+        {id: "7B06000000002402", type: "auram:extremism_milestone", milestone: "fluidizer/fluid_mix", icon: "bigreactors:redfrigium_bucket"}
+        {id: "7B06000000002403", type: "auram:extremism_milestone", milestone: "fluidizer/redfrigium", icon: "bigreactors:redfrigium_bucket"}
+      ]
+      rewards: [
+        {id: "7B06000000002410", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 25}
+        {id: "7B06000000002411", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000002412", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002500"
+      title: "Feed the Reactor with Verderium"
+      icon: "bigreactors:reinforced_reactorfluidaccessport"
+      x: -9.99d
+      y: 26.636d
+      description: [
+        "{\"text\":\"Fluidizer Chemistry\",\"color\":\"#ACDEA2\",\"bold\":true}"
+        "{\"text\":\"• Put a Fuel Injection Port in a Reinforced Reactor and feed Verderium to an empty fuel system.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Run the Reactor until it actually consumes the liquid fuel.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Coolant and fuel are separate circuits. Match the inlet and outlet states to their tanks.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000002100"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002501", type: "auram:extremism_milestone", milestone: "reactor/liquid_feed", icon: "bigreactors:reinforced_reactorfluidaccessport"}
+        {id: "7B06000000002502", type: "auram:extremism_milestone", milestone: "reactor/fuel_verderium", icon: "bigreactors:reinforced_reactorfluidaccessport"}
+      ]
+      rewards: [
+        {id: "7B06000000002510", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 23}
+        {id: "7B06000000002511", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000002512", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002600"
+      title: "Recover Rossinite"
+      icon: "bigreactors:rossinite_bucket"
+      x: -12.141d
+      y: 32.372d
+      description: [
+        "{\"text\":\"Fluidizer Chemistry\",\"color\":\"#ACDEA2\",\"bold\":true}"
+        "{\"text\":\"• Give a Fuel Injection Port an outlet to a ready fluid tank.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Let the Verderium process generate waste and then eject the liquid Rossinite.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Pump Rossinite into the last Reprocessor recipes. Check the output tank before selecting ejection.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000002500"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002601", type: "auram:extremism_milestone", milestone: "reactor/waste_rossinite", icon: "bigreactors:rossinite_bucket"}
+        {id: "7B06000000002602", type: "auram:extremism_milestone", milestone: "reactor/liquid_waste", icon: "bigreactors:rossinite_bucket"}
+      ]
+      rewards: [
+        {id: "7B06000000002610", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 25}
+        {id: "7B06000000002611", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000002612", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002700"
+      title: "Use the Other Liquid Mix"
+      icon: "bigreactors:blutonium_bucket"
+      x: 13.694d
+      y: 35.939d
+      description: [
+        "{\"text\":\"Fluidizer Chemistry\",\"color\":\"#ACDEA2\",\"bold\":true}"
+        "{\"text\":\"• With the two-fluid setup, feed two buckets of liquid Yellorium and one of Blutonium.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• The installed recipe yields two buckets of Verderium.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Use the earlier melting route for both inputs. Flush each tank before trying the moderator recipe again.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B06000000002400"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002701", type: "auram:extremism_milestone", milestone: "fluidizer/fluid_mix_verderium", icon: "bigreactors:blutonium_bucket"}
+      ]
+      rewards: [
+        {id: "7B06000000002710", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 27}
+        {id: "7B06000000002711", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000002712", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002800"
+      title: "Build a Powered Energizer"
+      icon: "bigreactors:energizercontroller"
+      x: -10.758d
+      y: 4.845d
+      description: [
+        "{\"text\":\"Energy Bank and Charging\",\"color\":\"#EABA92\",\"bold\":true}"
+        "{\"text\":\"• Build the 3 × 3 × 3 Energizer shell and fill the interior with an Energy Cell.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put its Controller on a face and add a Passive FE Power Port.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"Build the frame around the Cell, then complete the controller face.\",\"color\":\"#EABA92\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Every interior space in a larger Energizer must be filled by a Cell. The Controller switches the whole storage system on.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000000100"]
+      shape: "diamond"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002801", type: "auram:extremism_milestone", milestone: "gear/bigreactors:energizercontroller", icon: "bigreactors:energizercontroller"}
+        {id: "7B06000000002802", type: "auram:extremism_milestone", milestone: "gear/bigreactors:energizercasing", icon: "bigreactors:energizercasing"}
+        {id: "7B06000000002803", type: "auram:extremism_milestone", milestone: "gear/bigreactors:energizercell", icon: "bigreactors:energizercell"}
+        {id: "7B06000000002804", type: "auram:extremism_milestone", milestone: "gear/bigreactors:energizerpowerport_fe", icon: "bigreactors:energizerpowerport_fe"}
+      ]
+      rewards: [
+        {id: "7B06000000002810", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 14}
+        {id: "7B06000000002811", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 2}
+        {id: "7B06000000002812", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002900"
+      title: "Bank Forge Energy"
+      icon: "bigreactors:energizercell"
+      x: -17.302d
+      y: 7.793d
+      description: [
+        "{\"text\":\"Energy Bank and Charging\",\"color\":\"#EABA92\",\"bold\":true}"
+        "{\"text\":\"• Enable the Energizer and route actual FE into the receiving port from a Reactor or Turbine.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Check the stored FE meter for a rise.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A Passive FE Power Port waits for the neighbor to send power. Make sure the port faces the correct cable.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000002800"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002901", type: "auram:extremism_milestone", milestone: "energizer/stored", icon: "bigreactors:energizercell"}
+      ]
+      rewards: [
+        {id: "7B06000000002910", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 19}
+        {id: "7B06000000002911", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 3}
+        {id: "7B06000000002912", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002A00"
+      title: "Supply a Real Energy Load"
+      icon: "bigreactors:energizerpowerport_fe_active"
+      x: -19.956d
+      y: 14.945d
+      description: [
+        "{\"text\":\"Energy Bank and Charging\",\"color\":\"#EABA92\",\"bold\":true}"
+        "{\"text\":\"• Route stored FE into a receiver while the Energizer is on.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Choose the active port to push automatically or an external extractor on a passive port.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Test with a load that has empty capacity. The port alone cannot prove that the neighbor used any power.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000002900"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002A01", type: "auram:extremism_milestone", milestone: "energizer/delivered", icon: "bigreactors:energizerpowerport_fe_active"}
+      ]
+      rewards: [
+        {id: "7B06000000002A10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 21}
+        {id: "7B06000000002A11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 4}
+        {id: "7B06000000002A12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002B00"
+      title: "Charge a Portable FE Item"
+      icon: "bigreactors:energizerchargingportfe"
+      x: -26.369d
+      y: 5.921d
+      description: [
+        "{\"text\":\"Energy Bank and Charging\",\"color\":\"#EABA92\",\"bold\":true}"
+        "{\"text\":\"• Fit the Energizer FE Charging Port.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Put a compatible item with missing charge into its input slot and watch the stored FE on the item rise.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Collect it from the output when full. The eject control also lets you retrieve partially charged items.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000002900"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002B01", type: "auram:extremism_milestone", milestone: "energizer/charged", icon: "bigreactors:energizerchargingportfe"}
+      ]
+      rewards: [
+        {id: "7B06000000002B10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 21}
+        {id: "7B06000000002B11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 4}
+        {id: "7B06000000002B12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002C00"
+      title: "Expand the Energy Bank"
+      icon: "bigreactors:energizercell"
+      x: -25.433d
+      y: 19.047d
+      description: [
+        "{\"text\":\"Energy Bank and Charging\",\"color\":\"#EABA92\",\"bold\":true}"
+        "{\"text\":\"• Expand the casing shell to hold more interior cells and plan separate input and output ports.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Watch the stored and moving energy in the Controller.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"A disabled Energizer neither accepts nor supplies FE. Reach for extra Cells before filling the shell faces.\",\"color\":\"#EEE9DA\"}"
+      ]
+      optional: 1b
+      dependencies: ["7B06000000002A00"]
+      shape: "circle"
+      size: 1.35d
+      tasks: [
+        {id: "7B06000000002C01", type: "auram:extremism_milestone", milestone: "gear/bigreactors:energizercell", icon: "bigreactors:energizercell"}
+        {id: "7B06000000002C02", type: "auram:extremism_milestone", milestone: "gear/bigreactors:energizerpowerport_fe_active", icon: "bigreactors:energizerpowerport_fe_active"}
+      ]
+      rewards: [
+        {id: "7B06000000002C10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 20}
+        {id: "7B06000000002C11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 5}
+        {id: "7B06000000002C12", auto: "disabled", type: "random", table_id: 8864772916525461506L}
+      ]
+    }
+    {
+      id: "7B06000000002D00"
+      title: "Run a Closed Materials Workshop"
+      icon: "bigreactors:insanite_block"
+      x: -33.606d
+      y: 7.546d
+      description: [
+        "{\"text\":\"Energy Bank and Charging\",\"color\":\"#EABA92\",\"bold\":true}"
+        "{\"text\":\"• Make Blutonium and Insanite from real Reprocessor inputs, mix Redfrigium, recover Rossinite and finish charging an FE item.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Save a supply of materials for your next set of coils.\",\"color\":\"#F9F3E6\"}"
+        ""
+        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+        "{\"text\":\"Check the chemistry and recycle branches for their separate machine setups. The same Energizer can buffer power to run both.\",\"color\":\"#EEE9DA\"}"
+      ]
+      dependencies: ["7B06000000002B00"]
+      shape: "diamond"
+      size: 2.0d
+      tasks: [
+        {id: "7B06000000002D01", type: "auram:extremism_milestone", milestone: "reprocessor/blutonium_ingot", icon: "bigreactors:insanite_block"}
+        {id: "7B06000000002D02", type: "auram:extremism_milestone", milestone: "reprocessor/insanite_ingot", icon: "bigreactors:insanite_block"}
+        {id: "7B06000000002D03", type: "auram:extremism_milestone", milestone: "fluidizer/redfrigium", icon: "bigreactors:insanite_block"}
+        {id: "7B06000000002D04", type: "auram:extremism_milestone", milestone: "reactor/waste_rossinite", icon: "bigreactors:insanite_block"}
+        {id: "7B06000000002D05", type: "auram:extremism_milestone", milestone: "energizer/charged", icon: "bigreactors:insanite_block"}
+      ]
+      rewards: [
+        {id: "7B06000000002D10", auto: "disabled", type: "auram:adapt_skill_xp", skill: "auram:extremism", amount: 44}
+        {id: "7B06000000002D11", auto: "disabled", type: "auram:adapt_knowledge", skill: "auram:extremism", amount: 8}
+        {id: "7B06000000002D12", auto: "disabled", type: "auram:adapt_power", amount: 1}
+        {id: "7B06000000002D13", auto: "disabled", type: "item", item: "bigreactors:energizercell", count: 2}
+        {id: "7B06000000002D14", auto: "disabled", type: "item", item: "bigreactors:reprocessorcasing", count: 8}
+        {id: "7B06000000002D15", auto: "disabled", type: "random", table_id: 8864772916525461507L}
+      ]
+    }
+  ]
+}
