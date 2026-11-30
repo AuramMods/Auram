@@ -1815,20 +1815,19 @@
     {
       id: "7AB3000000004D00"
       title: "Make the Factory Portable"
-      icon: "industrialforegoing:infinity_backpack"
+      icon: "industrialforegoing:meat_feeder"
       x: -13.18d
       y: -2.419d
       description: [
         "{\"text\":\"Infinity Equipment\",\"color\":\"#F3B66E\",\"bold\":true}"
-        "{\"text\":\"• Charge an Infinity Backpack and make a Meat Feeder.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Route Biofuel for automatic backpack functions and Liquid Meat for feeding.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Make a Meat Feeder for portable feeding.\",\"color\":\"#F9F3E6\"}"
+        "{\"text\":\"• Fill it with Liquid Meat and keep it in your inventory.\",\"color\":\"#F9F3E6\"}"
         ""
         "{\"text\":\"Workshop note\",\"color\":\"#A2D6DE\",\"bold\":true}"
-        "{\"text\":\"Enable only the slot refill, auto-pickup, and void policies you intend. Try it with replaceable stacks before relying on it.\",\"color\":\"#EEE9DA\"}"
+        "{\"text\":\"Check the Liquid Meat reserve before taking the feeder on a long trip.\",\"color\":\"#EEE9DA\"}"
       ]
       dependencies: ["7AB3000000004800"]
       tasks: [
-        {id: "7AB3000000004D01", type: "auram:industrialist_milestone", milestone: "hardware/infinity_backpack", icon: "industrialforegoing:infinity_backpack"}
         {id: "7AB3000000004D02", type: "auram:industrialist_milestone", milestone: "hardware/meat_feeder", icon: "industrialforegoing:meat_feeder"}
       ]
       rewards: [

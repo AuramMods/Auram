@@ -100,20 +100,3 @@ events.register<PlayerLoggedInEvent>(event => {
         inventory.setItem(16, <item:minecraft:iron_nugget> * 22);
     }
 });
-
-craftingTable.remove(<item:projectred_exploration:white_backpack>);
-craftingTable.remove(<item:projectred_exploration:orange_backpack>);
-craftingTable.remove(<item:projectred_exploration:magenta_backpack>);
-craftingTable.remove(<item:projectred_exploration:light_blue_backpack>);
-craftingTable.remove(<item:projectred_exploration:yellow_backpack>);
-craftingTable.remove(<item:projectred_exploration:lime_backpack>);
-craftingTable.remove(<item:projectred_exploration:pink_backpack>);
-craftingTable.remove(<item:projectred_exploration:gray_backpack>);
-craftingTable.remove(<item:projectred_exploration:light_gray_backpack>);
-craftingTable.remove(<item:projectred_exploration:cyan_backpack>);
-craftingTable.remove(<item:projectred_exploration:purple_backpack>);
-craftingTable.remove(<item:projectred_exploration:blue_backpack>);
-craftingTable.remove(<item:projectred_exploration:brown_backpack>);
-craftingTable.remove(<item:projectred_exploration:green_backpack>);
-craftingTable.remove(<item:projectred_exploration:red_backpack>);
-craftingTable.remove(<item:projectred_exploration:black_backpack>);
