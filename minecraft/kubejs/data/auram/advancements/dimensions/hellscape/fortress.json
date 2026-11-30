@@ -10,11 +10,23 @@
           }
         }
       }
+    },
+    "witness_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "betterfortresses:fortress",
+            "dimension": "minecraft:the_nether"
+          }
+        }
+      }
     }
   },
   "requirements": [
     [
-      "witness_1"
+      "witness_1",
+      "witness_2"
     ]
   ]
 }

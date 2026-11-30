@@ -40,7 +40,7 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 ## The Nether · Hellscape
 
-`minecraft:the_nether` · `auram:hellscape` · Minecraft 1.20.1. Fortress, bastion and lower Nether are independent. Blazes and Wither Skeletons are the fortress route. Ancient Debris requires a diamond-tier pick. The recipe book, vanilla Nether advancements and this Journal.
+`minecraft:the_nether` · `auram:hellscape` · Minecraft 1.20.1. Fortress, bastion and lower Nether are independent. Auram disables vanilla fortresses in YUNG’s configuration, so the fortress proof accepts `betterfortresses:fortress` as well as `minecraft:fortress`. The pack disables Nether mob loot. The Blaze and Wither Skeleton quests credit the kills, and the rewards provide brewing supplies. Ancient Debris requires a diamond-tier pick. The recipe book, vanilla Nether advancements and this Journal.
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
@@ -124,7 +124,7 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 ## The End · Alien
 
-`minecraft:the_end` · `auram:alien` · Minecraft 1.20.1. The dragon and outer-island exploration are independent Journal branches. Bridges can reach the islands even if someone else finishes the dragon. End Cities and Shulkers develop into an End Ship search. The recipe book, End advancements and this Journal.
+`minecraft:the_end` · `auram:alien` · Minecraft 1.20.1. The dragon and outer-island exploration are independent Journal branches. Bridges can reach the islands even if someone else finishes the dragon. The outer-island proof also accepts the three Nullscape biomes from the installed End generator. End Cities and Shulkers develop into an End Ship search. The recipe book, End advancements and this Journal.
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
@@ -205,7 +205,7 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 ## Twilight Forest · Nightowl
 
-`twilightforest:twilight_forest` · `auram:nightowl` · Twilight Forest 4.3.2508. Native `progress_naga` and `progress_lich` introduce the world. After Lich, the forest branches toward Hydra, Ur-Ghast and Snow Queen. The Lamp and Final Plateau are the endpoint supported by this build. The Magic Map, native advancement tree and this Journal.
+`twilightforest:twilight_forest` · `auram:nightowl` · Twilight Forest 4.3.2508. Native `progress_naga` and `progress_lich` introduce the world. Auram disables `tfEnforcedProgression`. The Journal uses the boss tree for guidance and records personal kill proof in any order. After Lich, the forest branches toward Hydra, Ur-Ghast and Snow Queen. The Lamp and Final Plateau are the endpoint supported by this build. The Magic Map, native advancement tree and this Journal.
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |

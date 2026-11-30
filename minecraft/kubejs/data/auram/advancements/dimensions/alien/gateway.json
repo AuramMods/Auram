@@ -43,6 +43,39 @@
           }
         }
       }
+    },
+    "witness_5": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "nullscape:void_barrens",
+            "dimension": "minecraft:the_end"
+          }
+        }
+      }
+    },
+    "witness_6": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "nullscape:shadowlands",
+            "dimension": "minecraft:the_end"
+          }
+        }
+      }
+    },
+    "witness_7": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "biome": "nullscape:crystal_peaks",
+            "dimension": "minecraft:the_end"
+          }
+        }
+      }
     }
   },
   "requirements": [
@@ -50,7 +83,10 @@
       "witness_1",
       "witness_2",
       "witness_3",
-      "witness_4"
+      "witness_4",
+      "witness_5",
+      "witness_6",
+      "witness_7"
     ]
   ]
 }
