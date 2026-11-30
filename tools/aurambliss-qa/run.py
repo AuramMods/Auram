@@ -326,8 +326,8 @@ def observe(args, command, work, game):
                                     request.write_text(label)
                                     request.replace(marker)
                                 else:
-                                    if not re.fullmatch(r"[A-Za-z0-9_.-]+", label):
-                                        raise ValueError(f"Invalid measurement label {label!r}")
+                                    if not re.fullmatch(r"[A-Za-z0-9_.-]+", label) or any(row["label"] == label for row in profiles):
+                                        raise ValueError(f"Expected a unique measurement label, got {label!r}")
                                     profile_start = datetime.now(timezone.utc).isoformat()
                                     request_readback(game, "perf", action == "profile", motion or args.camera_motion)
                                 step_started = True
