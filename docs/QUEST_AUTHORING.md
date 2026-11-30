@@ -138,14 +138,14 @@ their levels. A completed entry remains complete if a player later loses levels.
   and why it matters. Link the relevant in-game guide entry where possible.
   Test that the task distinguishes crafting, owning, placing, and actively
   using a block when that distinction matters.
-- Make gameplay the repeatable skill XP source. Keep a modest XP bonus for
-  Journal milestones and make the Journal the main source of skill Knowledge.
+- Make gameplay the repeatable skill XP source. Use the Journal for one-time
+  XP at the current scale and as the main source of skill Knowledge.
   Award Knowledge throughout the major branches so players can afford
   adaptations as they advance. Reserve permanent Ability Power for rare
   capstones, with a chapter-wide budget. Improve a player's next attempt with supplies appropriate to that
   stage. Keep rewards within the progression they've reached.
 - For the first successful Thaumcraft infusion, an example reward is
-  a small Thaumaturge XP bonus, Thaumaturge Knowledge, and a few warded jars
+  Thaumaturge XP, Thaumaturge Knowledge, and a few warded jars
   and candles or skulls appropriate for the altar. The guide should explain stabilizer placement and essentia supply.
   Qualify altar construction and successful infusion as distinct milestones if
   the pack exposes both. Check the live item IDs and recipes before assigning
@@ -260,12 +260,15 @@ Illustrative fields for future quests, omitting FTB's required object IDs:
 
 ```snbt
 {type:"auram:adapt_skill_level", requirements:["auram:elven=5","auram:thaumaturge=5"]}
-{type:"auram:adapt_skill_xp", auto:"no_toast", skill:"auram:thaumaturge", amount:50}
+{type:"auram:adapt_skill_xp", auto:"no_toast", skill:"auram:thaumaturge", amount:150}
 {type:"auram:adapt_knowledge", auto:"no_toast", skill:"auram:thaumaturge", amount:2}
 {type:"auram:adapt_power", auto:"no_toast", amount:1}
 ```
 
 Progression rewards are personal and pay once per reward ID per Adapt profile.
+Existing Journal XP was tripled. Use the final scale directly in SNBT
+and record the same amount in the chapter ledger. Most milestones now award
+39–75 XP. Budget separately for discovery and capstones.
 Set `auto: "no_toast"` on Adapt XP, Knowledge and permanent Power. List XP
 first when paired with Knowledge. Eligible teammates automatically receive their
 own share. Auram applies the same policy to already completed quests with
