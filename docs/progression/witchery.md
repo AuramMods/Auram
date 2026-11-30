@@ -596,3 +596,25 @@ Twenty-eight original tips live under
 `minecraft/kubejs/assets/auram/tips/witchery`. Their examples cover
 horticulture, Altar capacity, brewing, travel, companions, Dream, and
 the transformation trials.
+
+## Forge verification
+
+AuramCore 1.0.213 passed 156 automated tests. A Forge 47.4.10 dedicated
+server on Java 17 verified native Witchery operations, including guide and
+Akashic Tome entry, paid rites and brewing, ownership on saved batches, and
+rank-dependent perk effects. The Journal reward sweep staged progression
+receipts for all 103 quests and verified 211 automatic rewards per eligible
+teammate, seven manual rolls across all three tiers, and no duplicate
+payments. A second server boot checked saved quest progress, perk ranks, and
+reward receipts. A separate server also booted with Witchery absent.
+
+The isolated Forge client ran with a hidden window, muted audio, and the
+narrator prompt disabled. It loaded all 28 authored tips and rendered the
+actual Journal and Witchery field guide. The overview shows the full layout
+with completed dependencies revealed for review.
+
+[Journal overview](witchery/overview.png) ·
+[Chapter entry](witchery/welcome.png) ·
+[Quest detail](witchery/detail.png) ·
+[Circle and infusion branches](witchery/circle-and-infusion-cluster.png) ·
+[Witchery field guide](witchery/native-field-guide.png)
