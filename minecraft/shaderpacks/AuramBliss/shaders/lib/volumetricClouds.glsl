@@ -1,5 +1,6 @@
 #include "/lib/auram_tent.glsl"
 #include "/lib/auram_weather.glsl"
+#include "/lib/auram_radiation.glsl"
 #include "/lib/auram_storm.glsl"
 #ifdef ATUM_SHADER
     #include "/lib/atum_atmosphere.glsl"
@@ -10,7 +11,7 @@ vec3 auramAtmosphericCloudLighting(vec3 light, vec3 position) {
         light = tintAtumAtmosphere(light);
     #endif
     #ifdef AURAM_FLUX_BACKEND
-        light += auramFluxCloudGlow(position);
+        light += auramFluxCloudGlow(position) + auramRadiationCloudGlow(position);
     #endif
     return light;
 }

@@ -60,8 +60,8 @@ vec4 GetVolumetricFog(
 			vec3 lighting = vec3(1.0, 0.4, 0.2) * netherSmokePlumeLight(densityVol) * (clearArea * clearArea * 0.9 + 0.1);
             #ifdef AURAM_FLUX_BACKEND
                 float flux = auramSampleFlux(progressW.xz);
-                vec3 glow = auramFluxCloudGlow(progressW, flux);
-                float tint = 0.74 * auramFluxFogStrength(flux);
+                vec3 glow = auramFluxCloudGlow(progressW, flux) * auramFluxFogTintScale;
+                float tint = 0.74 * auramFluxFogStrength(flux) * auramFluxFogTintScale;
                 lighting = auramTintFluxLight(lighting, tint) + glow;
                 ceilingLight = auramTintFluxLight(ceilingLight, tint) + glow;
             #endif
@@ -80,7 +80,7 @@ vec4 GetVolumetricFog(
             #ifdef AURAM_FLUX_BACKEND
                 vec3 fogPosition = origin + cameraPosition + (stepStart + fogLength * dither) * direction;
                 float fluxFog = auramFluxFogStrength(auramSampleFlux(fogPosition.xz));
-                lighting = auramTintFluxLight(lighting, 0.74 * fluxFog);
+                lighting = auramTintFluxLight(lighting, 0.74 * fluxFog * auramFluxFogTintScale);
                 auramCompositeFluxMist(fluxFog, fogLength, color, absorbance);
             #endif
 			color += lighting * (1.0 - exp(-hazeDensity * fogLength)) * absorbance;

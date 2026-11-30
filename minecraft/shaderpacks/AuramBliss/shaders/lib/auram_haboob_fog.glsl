@@ -74,7 +74,7 @@ vec3 auramHaboobLight(float daylight, float exposure, float fluxFog) {
     vec3 day = auramHaboobSandColor * mix(2.75, 4.20, exposure);
     vec3 light = mix(night, day, daylight);
     #ifdef AURAM_FLUX_BACKEND
-        light = auramTintFluxLight(light, 0.55 * fluxFog);
+        light = auramTintFluxLight(light, 0.55 * fluxFog * auramFluxFogTintScale);
     #endif
     return light;
 }

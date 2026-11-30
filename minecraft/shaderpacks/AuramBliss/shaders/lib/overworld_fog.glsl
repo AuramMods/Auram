@@ -352,7 +352,7 @@ vec4 GetVolumetricFog(
 					smokeLight *= 5.0; // The sky lookup stores fog lighting at one fifth of its input scale.
 				#endif
                 #ifdef AURAM_FLUX_BACKEND
-                    smokeLight += auramFluxCloudGlow(progressW, flux);
+                    smokeLight += auramFluxCloudGlow(progressW, flux) * auramFluxFogTintScale;
                 #endif
 				lighting += smokeLight * (smokeDepth / max(fogOpticalDepth, 1e-6));
 			#elif defined MIDNIGHT_SHADER
@@ -365,7 +365,7 @@ vec4 GetVolumetricFog(
 				#endif
 				lighting += midnightTint * (purpleScattering * lightLevelZero);
                 #if defined AURAM_FLUX_BACKEND && defined MIDNIGHT_SMOKE
-                    lighting += auramFluxCloudGlow(progressW, flux) * (smokeDepth.x / max(fogOpticalDepth, 1e-6));
+                    lighting += auramFluxCloudGlow(progressW, flux) * auramFluxFogTintScale * (smokeDepth.x / max(fogOpticalDepth, 1e-6));
                 #endif
 			#endif
 
@@ -383,7 +383,7 @@ vec4 GetVolumetricFog(
                 }
             #endif
             #ifdef AURAM_FLUX_BACKEND
-                float fluxTint = 0.74 * fluxFog;
+                float fluxTint = 0.74 * fluxFog * auramFluxFogTintScale;
                 #ifdef ATUM_SHADER
                     // The desert palette applies to the ordinary haze. Preserve the flux hue separately.
                     localLight += (auramTintFluxLight(lighting, 1.0) * fluxTint + auramFluxMistColor * fluxFog)

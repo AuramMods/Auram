@@ -284,7 +284,7 @@ vec4 GetVolumetricFog(
             #ifdef AURAM_FLUX_BACKEND
                 float flux = auramSampleFlux(progressW.xz);
                 float fluxFog = auramFluxFogStrength(flux);
-                stormLighting = auramTintFluxLight(stormLighting, 0.74 * fluxFog) + auramFluxCloudGlow(progressW, flux);
+                stormLighting = auramTintFluxLight(stormLighting, 0.74 * fluxFog * auramFluxFogTintScale) + auramFluxCloudGlow(progressW, flux) * auramFluxFogTintScale;
                 auramCompositeFluxMist(fluxFog, dd * dL, color, absorbance);
             #endif
 			
@@ -296,7 +296,7 @@ vec4 GetVolumetricFog(
 			float hazeDensity = 0.001* END_HAZE_DENSTIY;
 			vec3 hazeLighting = vec3(0.3,0.6,1.0) * skyPhase;
             #ifdef AURAM_FLUX_BACKEND
-                hazeLighting = auramTintFluxLight(hazeLighting, 0.74 * fluxFog);
+                hazeLighting = auramTintFluxLight(hazeLighting, 0.74 * fluxFog * auramFluxFogTintScale);
             #endif
 			color += (hazeLighting - hazeLighting*exp(-hazeDensity*dd*dL)) * absorbance;
 

@@ -14,17 +14,55 @@ float auramWeatherEdge(vec2 chunk, float featherWidth) {
 #ifdef AURAM_FLUX_BACKEND
 uniform sampler2D auramFlux;
 uniform bool auramFluxActive;
+uniform bool auramFluxLocalField;
 uniform bool auramFluxOverworld;
 uniform float auramFluxTime;
 uniform float auramFluxSunAltitude;
+
+const float auramFluxFogTintScale = 0.5;
+
+float auramFluxSource(vec3 source, vec2 fromCenter) {
+    if (source.r <= 0.0) return 0.0;
+    vec2 outside = sign(fromCenter) * max(abs(fromCenter) - 8.0, 0.0);
+    float distanceFromChunk = length(outside);
+    if (distanceFromChunk <= 0.0) return source.r;
+    if (distanceFromChunk >= 8.0) return 0.0;
+
+    vec2 wind = (source.gb * 255.0 - 128.0) / 127.0;
+    float windSpeed = min(1.0, length(wind));
+    float downwind = dot(outside, wind) / distanceFromChunk;
+    float shelter = clamp(0.5 * (windSpeed - downwind), 0.0, 1.0);
+    float reach = 8.0 * (1.0 - 0.45 * shelter);
+    float fringe = 1.0 - smoothstep(0.0, reach, distanceFromChunk);
+    // Advect the fringe's variation downwind without moving its interpreted source.
+    float phase = dot(outside, wind) * 0.65 - auramFluxTime * 0.3141592654;
+    float drift = 1.0 - (0.5 + 0.5 * sin(phase)) * (0.12 * windSpeed * (1.0 - fringe));
+    return source.r * fringe * drift;
+}
 
 float auramSampleFlux(vec2 worldPosition) {
     if (!auramFluxActive) return 0.0;
     vec2 chunk = worldPosition / 16.0;
     float edge = auramWeatherEdge(chunk, 6.0);
     if (edge <= 0.0) return 0.0;
-    vec2 uv = (chunk - auramWeatherGrid.xy) / auramWeatherGrid.z;
-    return texture2DLod(auramFlux, uv, 0.0).r * edge;
+    vec2 local = chunk - auramWeatherGrid.xy;
+    if (!auramFluxLocalField) {
+        return texture2DLod(auramFlux, local / auramWeatherGrid.z, 0.0).r * edge;
+    }
+
+    // An eight-block fringe can only reach the four nearest chunk centers.
+    ivec2 base = ivec2(floor(local - 0.5));
+    ivec2 size = ivec2(int(auramWeatherGrid.z));
+    float intensity = 0.0;
+    for (int z = 0; z < 2; z++) {
+        for (int x = 0; x < 2; x++) {
+            ivec2 cell = base + ivec2(x, z);
+            if (any(lessThan(cell, ivec2(0))) || any(greaterThanEqual(cell, size))) continue;
+            vec3 source = texelFetch2D(auramFlux, cell, 0).rgb;
+            intensity = max(intensity, auramFluxSource(source, (local - vec2(cell) - 0.5) * 16.0));
+        }
+    }
+    return intensity * edge;
 }
 
 vec3 auramTintFluxLight(vec3 light, float amount) {
@@ -58,7 +96,7 @@ vec3 auramFluxCloudGlow(vec3 position) {
 }
 
 // Thin independent scattering keeps purple haze visible below existing cloud and smoke layers.
-const vec3 auramFluxMistColor = vec3(0.086, 0.010, 0.132);
+const vec3 auramFluxMistColor = vec3(0.086, 0.010, 0.132) * auramFluxFogTintScale;
 
 void auramCompositeFluxMist(float strength, float stepLength, inout vec3 color, inout float transmission) {
     float opacity = 1.0 - exp(-0.007 * strength * stepLength);

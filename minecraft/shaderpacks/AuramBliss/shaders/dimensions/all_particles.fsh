@@ -68,6 +68,10 @@ flat varying float HELD_ITEM_BRIGHTNESS;
 
 #include "/lib/util.glsl"
 
+#ifdef WEATHER
+    #include "/lib/auram_radiation.glsl"
+#endif
+
 #ifdef OVERWORLD_SHADER
 	
 	#define CLOUDSHADOWSONLY
@@ -356,6 +360,10 @@ void main() {
 	vec3 feetPlayerPos_normalized = normalize(feetPlayerPos);
 
 	vec4 TEXTURE = texture2D(texture, lmtexcoord.xy)*color;
+    #if defined WEATHER && defined AURAM_FLUX_BACKEND
+        bool radioactiveRainPlate = color.r + 0.002 < color.g;
+        if (radioactiveRainPlate) TEXTURE.r *= color.g / color.r; // Restore the rain vertex marker.
+    #endif
 	
 	#ifdef WhiteWorld
 		TEXTURE.rgb = vec3(0.5);
@@ -469,6 +477,12 @@ void main() {
 		if(TEXTURE.a < 0.7 && TEXTURE.a > 0.2) gl_FragData[0] *= clamp(1.0 - length(feetPlayerPos) / 100.0 ,0.0,1.0);
 
 		gl_FragData[0].rgb *= 0.1;
+        #if defined WEATHER && defined AURAM_FLUX_BACKEND
+            if (radioactiveRainPlate) {
+                vec2 worldXZ = (feetPlayerPos + gbufferModelViewInverse[3].xyz + cameraPosition).xz;
+                gl_FragData[0].rgb = auramTintRadioactiveRain(gl_FragData[0].rgb, auramSampleRadiation(worldXZ));
+            }
+        #endif
 
 	#endif
 #endif

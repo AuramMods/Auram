@@ -383,6 +383,8 @@ void auramPrecipitationLight(vec3 worldPosition, float cameraSky, out vec3 sky, 
     blockLight *= 0.075;
 }
 
+#include "/lib/auram_radiation.glsl"
+
 vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod, vec2 rainWind) {
     vec4 viewRay = auramWeatherViewRay(uv);
     mat3 viewToWorld = mat3(gbufferModelViewInverse);
@@ -392,7 +394,9 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod, vec2 rainWind) {
     if (drops.distance == 0.0) return color;
 
     #ifdef AURAM_FLUX_BACKEND
-        float flux = auramSampleFlux((origin + ray * drops.distance).xz);
+        vec2 rainWorldXZ = (origin + ray * drops.distance).xz;
+        float flux = auramSampleFlux(rainWorldXZ);
+        float radiationTint = drops.rain > 0.0 ? auramSampleRadiation(rainWorldXZ) : 0.0;
         float fluxTint = smoothstep(0.020, 0.037, flux) * mix(0.44, 0.88, smoothstep(0.037, 0.25, flux));
     #endif
 
@@ -439,7 +443,7 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod, vec2 rainWind) {
         float transmission = mix(0.72, 0.91, rim) - 0.19 * backlit;
         vec3 tintedScene = color * transmission + reflectedSky + 0.60 * blockLight;
         #ifdef AURAM_FLUX_BACKEND
-            tintedScene = auramTintFluxLight(tintedScene, fluxTint);
+            tintedScene = auramTintRadioactiveRain(auramTintFluxLight(tintedScene, fluxTint), radiationTint);
         #endif
         color = mix(color, tintedScene, rainOpacity * rainDaylight);
     }
@@ -459,7 +463,7 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod, vec2 rainWind) {
         float highlight = mix(0.90, 1.90, rim);
         vec3 rainLight = blockLight + rainSky;
         #ifdef AURAM_FLUX_BACKEND
-            rainLight = auramTintFluxLight(rainLight, fluxTint);
+            rainLight = auramTintRadioactiveRain(auramTintFluxLight(rainLight, fluxTint), radiationTint);
         #endif
         color += rainLight * (0.80 * highlight * mix(1.0, 1.30, daylight)) * rainLightingOpacity;
     }
