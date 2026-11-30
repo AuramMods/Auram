@@ -47,3 +47,71 @@ Give Natural Arts a foraging and first-aid branch. Fork from the starter plot to
 Credit personal crafting, genuine bark drops, successful growth and mutation, paid meals and medicine, actual Mortar output, bound wood imbuement, true Terra casts and completed Altar effects. Preserve who inserted Spell Powder and who actually activated the altar. Earn distinct ritual proof from accepted item or creature creation. Timed effects are recorded after execution through the normal native dispatch. Use limited raw XP for repeat events. Registered Adapt perks require each player's own achievement, even for FTB parties. Store the Altar’s exact active recipe ID and initiating UUID to resume native unfinished progress on load. Recover existing paused rituals only when the saved central items and saved incenses resolve an unambiguous native recipe. Use the mod's three native mutations with exact listed reagents and the in-game noon interval on every Overworld day.
 
 Common stock should include foraging needs and small batches of starter mixins. Rare supports optional standing stones and the next class of spell modifiers. Epic gives components for reuse and ornaments after demonstrated mastery. Keep enchanted or attuned final outputs on their native route. Use guaranteed relevant supplies and one manual Power on each capstone. Draft original loading tips for the three Runic Tablet tabs, actual casting, alchemy and ritual mechanics.
+
+## Journal rewards and Tips
+
+| Tier | Earliest safe use | Stock as count × weight |
+| --- | --- | --- |
+| Common Forager Supplies | First bark, early spell preparation, or working Altar | Old Root 3 × 5, Oak Bark 3 × 5, Whitecurrant 3 × 4, Wheat Seeds 6 × 4, Dandelion 4 × 3, Stick 8 × 4 |
+| Rare Workshop Supplies | Practiced spell routes, prepared mutations, and specialized Altar work | Verdant Sprig 2 × 5, Mundane Standing Stone 2 × 4, Healing Poultice 2 × 4, Glowstone Dust 4 × 4, Redstone 6 × 5, Brazier 1 × 3 |
+| Epic Attuned Stores | Master of the Three Gardens or Attuned Keeper | Infernal Bulb 4 × 5, Dragon's Eye 3 × 4, Attuned Standing Stone 2 × 4, Aesthetic Standing Stone 2 × 5, Mutating Powder 2 × 3, Gold Ingot 6 × 4 |
+
+The Garden capstone guarantees two Mutating Powder and two Dragon's Eyes. The Attuned Keeper guarantees four Infernal Bulbs and four Mundane Standing Stones. Both give one individual Power and one Epic roll. Rewards are all claimed by hand, including the rolls. Use the stable `7B05` chapter prefix. The 26 Tips under `minecraft/kubejs/assets/auram/tips/rootsclassic/` cover the actual recipes, ingredient checks and all three Tablet sections.
+
+## Quest ledger
+
+| Order | Dependencies | Personal proof or hardware | XP / Knowledge / Power | Supplies | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Read the Runic Tablet (`7B05000000000100`) | — | `discovery` | 10 / 1 / 0 | — | research/nature and runic_tablet |
+| Peel Your First Bark (`7B05000000000200`) | Read the Runic Tablet | `bark/harvest` | 17 / 2 / 0 | minecraft:oak_sapling ×4, Common roll | DruidKnifeItem |
+| Learn the Four Rare Mixins (`7B05000000000300`) | Peel Your First Bark | `rootsclassic:old_root`, `rootsclassic:verdant_sprig` | 16 / 3 / 0 | Old Root ×2, Common roll | DropModifier.BlockDropModifier |
+| Stock the Foraging Pouch (`7B05000000000400`) | Learn the Four Rare Mixins | `rootsclassic:redcurrant`, `rootsclassic:blackcurrant`, `rootsclassic:whitecurrant`, `rootsclassic:elderberry` | 18 / 4 / 0 | Common roll | Natural Arts berries and RootsFoodItem |
+| Pack a Rooty Stew (`7B05000000000500`) | Learn the Four Rare Mixins | `food/rooty_stew` | 21 / 4 / 0 | Common roll | rooty_stew and RootsFoodItem |
+| Make a Forager's Salad (`7B05000000000600`) | Stock the Foraging Pouch | `rootsclassic:fruit_salad` | 20 / 5 / 0 | Common roll | fruit_salad and RootsFoodItem |
+| Dress a Wound (`7B05000000000700`) | Stock the Foraging Pouch | `food/poultice` | 23 / 5 / 0 | Common roll | healing_poultice and RootsFoodItem |
+| Reclaim a Patch of Dirt (`7B05000000000800`) | Learn the Four Rare Mixins | `growth/powder` | 21 / 4 / 0 | Common roll | growth_powder and GrowthPowderItem |
+| Set Up a Mortar and Pestle (`7B05000000000900`) | Read the Runic Tablet | `rootsclassic:mortar`, `rootsclassic:pestle` | 14 / 2 / 0 | Common roll | Spellcraft mortar and MortarBlockEntity |
+| Grind Your First Spell (`7B05000000000A00`) | Set Up a Mortar and Pestle | `powder/dandelion` | 19 / 3 / 0 | minecraft:stick ×2, Common roll | component/dandelion and MortarBlockEntity |
+| Imbue a Branch (`7B05000000000B00`) | Grind Your First Spell | `imbue/completed` | 21 / 4 / 0 | minecraft:redstone ×4, Common roll | ImbuerBlockEntity and StaffItem.createData |
+| Spend Terra on a Real Cast (`7B05000000000C00`) | Imbue a Branch | `cast/wood` | 23 / 5 / 0 | Common roll | StaffItem and ManaCapability |
+| Reserve a Modifier Slot (`7B05000000000D00`) | Grind Your First Spell | `powder/modified` | 21 / 4 / 0 | Common roll | ComponentRecipe and SpellPowderItem |
+| Fill All Three Slots (`7B05000000000E00`) | Reserve a Modifier Slot | `powder/three` | 23 / 5 / 0 | Rare roll | ComponentRecipe and SpellPowderItem |
+| Keep a Remedy on a Staff (`7B05000000000F00`) | Spend Terra on a Real Cast | `cast/apple`, `cast/peony` | 25 / 5 / 0 | Rare roll | component/apple and component/peony |
+| Put Spellcraft to Work (`7B05000000001000`) | Spend Terra on a Real Cast | `cast/azure_bluet`, `cast/lilac` | 25 / 5 / 0 | Rare roll | component/azure_bluet and component/lilac |
+| Practice a Second Kind of Defense (`7B05000000001100`) | Spend Terra on a Real Cast | `powder/orange_tulip`, `cast/lily_pad` | 25 / 5 / 0 | Rare roll | component/orange_tulip and component/lily_pad |
+| Prepare a Way Out (`7B05000000001200`) | Spend Terra on a Real Cast | `cast/chorus` | 25 / 5 / 0 | Rare roll | component/chorus and StaffItem |
+| Prepare Mutating Powder (`7B05000000001300`) | Read the Runic Tablet | `rootsclassic:mutating_powder` | 14 / 2 / 0 | Rare roll | mutating_powder and MutatingPowderItem |
+| Raise a Radiant Daisy (`7B05000000001400`) | Prepare Mutating Powder | `mutation/radiant_daisy` | 19 / 3 / 0 | Rare roll | MutagenRadiantDaisyRecipe |
+| Raise a Flare Orchid (`7B05000000001500`) | Prepare Mutating Powder | `mutation/flare_orchid` | 19 / 3 / 0 | Rare roll | MutagenFlareOrchidRecipe |
+| Raise a Midnight Bloom (`7B05000000001600`) | Prepare Mutating Powder | `mutation/midnight_bloom` | 19 / 3 / 0 | Rare roll | MutagenMidnightBloomRecipe |
+| Grind Three Elemental Components (`7B05000000001700`) | Raise a Radiant Daisy | `powder/radiant_daisy`, `powder/flare_orchid`, `powder/midnight_bloom` | 21 / 4 / 0 | Rare roll | component/radiant_daisy and companion component recipes |
+| Master of the Three Gardens (`7B05000000001800`) | Grind Three Elemental Components | `mutation/radiant_daisy`, `mutation/flare_orchid`, `mutation/midnight_bloom`, `crystal/multiple`, `cast/crystal` | 44 / 8 / 1 | Mutating Powder ×2, Dragon's Eye ×2, Epic roll | mutations, ritual/imbuer and CrystalStaffItem |
+| Lay the Altar and Braziers (`7B05000000001900`) | Read the Runic Tablet | `rootsclassic:altar`, `rootsclassic:brazier` | 14 / 2 / 0 | minecraft:flint_and_steel ×1, Common roll | RitualPillars and BrazierBlockEntity |
+| Wake a Living Pickaxe (`7B05000000001A00`) | Lay the Altar and Braziers | `ritual/crafting/living_pickaxe` | 19 / 3 / 0 | Common roll | ritual/crafting/living_pickaxe |
+| Make a Living Tool Kit (`7B05000000001B00`) | Wake a Living Pickaxe | `rootsclassic:living_axe`, `rootsclassic:living_shovel`, `rootsclassic:living_sword`, `rootsclassic:living_hoe` | 18 / 4 / 0 | Rare roll | ritual/crafting/living_* and living tool inventory ticks |
+| Wake the Crop Patch (`7B05000000001C00`) | Lay the Altar and Braziers | `ritual/grow` | 19 / 3 / 0 | Rare roll | ritual/grow and RitualGrow |
+| Build the First Circle (`7B05000000001D00`) | Lay the Altar and Braziers | `rootsclassic:mundane_standing_stone` | 16 / 3 / 0 | minecraft:stone ×10, Common roll | research/ritual/standing_stones and RitualPillars |
+| Call an Animal Back (`7B05000000001E00`) | Build the First Circle | `summon/passive` | 21 / 4 / 0 | Rare roll | ritual/summoning/cow and RitualSummoning |
+| Shape the Weather (`7B05000000001F00`) | Build the First Circle | `ritual/cause_rain`, `ritual/banish_rain` | 21 / 4 / 0 | Rare roll | ritual/cause_rain and ritual/banish_rain |
+| Turn the Clocks (`7B05000000002000`) | Build the First Circle | `ritual/time_shift` | 21 / 4 / 0 | Rare roll | ritual/time_shift and RitualTimeShift |
+| Ignite a Cleared Arena (`7B05000000002100`) | Build the First Circle | `ritual/flare` | 21 / 4 / 0 | Rare roll | ritual/flare and RitualFlare |
+| Draw Life from the Hostile (`7B05000000002200`) | Lay the Altar and Braziers | `ritual/life_drain` | 19 / 3 / 0 | Rare roll | ritual/life_drain and RitualLifeDrain |
+| Plan an Attuned Circle (`7B05000000002300`) | Read the Runic Tablet | `rootsclassic:attuned_standing_stone` | 14 / 2 / 0 | Rare roll | RitualPillars and attuned_standing_stone |
+| Complete an Attuned Rite (`7B05000000002400`) | Plan an Attuned Circle | `ritual/tier_2` | 19 / 3 / 0 | Rare roll | ritual/crafting/wildwood_mask and RitualPillars |
+| Dress for Sylvan Casting (`7B05000000002500`) | Complete an Attuned Rite | `rootsclassic:sylvan_hood`, `rootsclassic:sylvan_robe`, `rootsclassic:sylvan_tunic`, `rootsclassic:sylvan_boots` | 18 / 4 / 0 | Rare roll | ritual/crafting/sylvan_* and SylvanArmorItem |
+| Assemble a Wildwood Set (`7B05000000002600`) | Complete an Attuned Rite | `rootsclassic:wildwood_mask`, `rootsclassic:wildwood_plate`, `rootsclassic:wildwood_leggings`, `rootsclassic:wildwood_boots` | 18 / 4 / 0 | Rare roll | ritual/crafting/wildwood_* and ComponentSpellsEvent |
+| Forge the Crystal Staff (`7B05000000002700`) | Complete an Attuned Rite | `ritual/crafting/crystal_staff` | 21 / 4 / 0 | Rare roll | ritual/crafting/crystal_staff |
+| Bind More Than One Spell (`7B05000000002800`) | Forge the Crystal Staff | `crystal/multiple` | 23 / 5 / 0 | Rare roll | ritual/imbuer and RitualImbuer |
+| Cast through Crystal (`7B05000000002900`) | Bind More Than One Spell | `cast/crystal` | 25 / 5 / 0 | Rare roll | CrystalStaffItem.releaseUsing |
+| Reanimate a Controlled Monster (`7B05000000002A00`) | Complete an Attuned Rite | `summon/hostile` | 21 / 4 / 0 | Rare roll | ritual/summoning/zombie and RitualSummoning |
+| Start a Herd Cycle (`7B05000000002B00`) | Complete an Attuned Rite | `ritual/mass_breeding` | 21 / 4 / 0 | Rare roll | ritual/mass_breeding and RitualMassBreed |
+| Learn a Bargain for Plants (`7B05000000002C00`) | Complete an Attuned Rite | `ritual/sacrifice` | 21 / 4 / 0 | Rare roll | ritual/sacrifice and RitualSacrifice |
+| Carve a Runic Focus (`7B05000000002D00`) | Read the Runic Tablet | `ritual/crafting/runic_focus` | 17 / 2 / 0 | Rare roll | ritual/crafting/runic_focus |
+| Charge a Second Focus (`7B05000000002E00`) | Carve a Runic Focus | `ritual/crafting/charged_runic_focus` | 19 / 3 / 0 | Rare roll | ritual/crafting/charged_runic_focus |
+| Inscribe an Engraved Blade (`7B05000000002F00`) | Carve a Runic Focus | `ritual/engraved_blade`, `blade/inscribed` | 19 / 3 / 0 | Rare roll | ritual/engraved_blade and RitualEngravedSword |
+| Energize a Standing Stone (`7B05000000003000`) | Carve a Runic Focus | `stone/powered` | 19 / 3 / 0 | Rare roll | ritual/crafting/*_standing_stone |
+| Set Up Item Push and Pull (`7B05000000003100`) | Energize a Standing Stone | `rootsclassic:repulsor_standing_stone`, `rootsclassic:vacuum_standing_stone` | 18 / 4 / 0 | Rare roll | powered_stones and related block entities |
+| Tune a Stone for Your Workshop (`7B05000000003200`) | Energize a Standing Stone | `rootsclassic:accelerator_standing_stone`, `rootsclassic:entangler_standing_stone`, `rootsclassic:igniter_standing_stone` | 18 / 4 / 0 | Rare roll | powered_stones and related block entities |
+| Become the Attuned Keeper (`7B05000000003300`) | Inscribe an Engraved Blade | `blade/inscribed`, `stone/powered`, `ritual/tier_2`, `ritual/crafting/charged_runic_focus` | 44 / 8 / 1 | Infernal Bulb ×4, Mundane Standing Stone ×4, Epic roll | Roots Classic advanced rituals |
+
+The Journal awards 1047 Druid XP, 194 Knowledge, and 2 Power across the chapter.
