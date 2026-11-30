@@ -1,5 +1,6 @@
 #include "/lib/settings.glsl"
 #include "/lib/auram_lod_depth.glsl"
+#include "/lib/auram_weather.glsl"
 #ifdef MIDNIGHT_SHADER
   #include "/lib/midnight_atmosphere.glsl"
 #endif
@@ -146,8 +147,12 @@ vec2 decodeVec2(float a){
         #define AURAM_VAPOR_EDGE_TAPS
         uniform bool auramVaporActive;
     #endif
-float frontViewDepth(ivec2 pixel) {
-    vec2 uv = (vec2(pixel) + 0.5) * texelSize;
+#ifdef AURAM_ATUM_WEATHER
+    uniform float sunElevation;
+    #include "/lib/fog_noise.glsl"
+    #include "/lib/auram_haboob_fog.glsl"
+#endif
+vec2 frontFogDepths(ivec2 pixel, vec2 uv) {
     float nearDepth = texelFetch2D(depthtex0, pixel, 0).x;
     float lodDepth = sampleLodDepth(dhDepthTex, uv).x;
     #ifdef DH_OVERDRAW_PREVENTION
@@ -157,8 +162,14 @@ float frontViewDepth(ivec2 pixel) {
         nearDepth = frontDepths.x;
         lodDepth = frontDepths.y;
     #endif
-    if (nearDepth >= 1.0 && !auramHasVoxyDepth(lodDepth)) return -1.0;
-    return -auramFrontViewPosition(uv / RENDER_SCALE, nearDepth, lodDepth).z;
+    return vec2(nearDepth, lodDepth);
+}
+
+float frontViewDepth(ivec2 pixel) {
+    vec2 uv = (vec2(pixel) + 0.5) * texelSize;
+    vec2 depths = frontFogDepths(pixel, uv);
+    if (depths.x >= 1.0 && !auramHasVoxyDepth(depths.y)) return -1.0;
+    return -auramFrontViewPosition(uv / RENDER_SCALE, depths.x, depths.y).z;
 }
 #endif
 
@@ -245,6 +256,20 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
     #if defined AURAM_VOXY_DEPTH && defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
         // A thin foreground surface can have no matching low-resolution tap.
         if (SUM == 0.0) {
+            #ifdef AURAM_ATUM_WEATHER
+                if (isEyeInWater == 0 && auramWeatherActive && !auramWeatherDry) {
+                    vec2 uv = gl_FragCoord.xy * texelSize;
+                    vec2 depths = frontFogDepths(ivec2(gl_FragCoord.xy), uv);
+                    vec4 ray = volumeViewRay(uv / RENDER_SCALE, depths.x, depths.y);
+                    ray.xyz = mat3(gbufferModelViewInverse) * ray.xyz;
+                    vec3 origin = cameraPosition + gbufferModelViewInverse[3].xyz;
+                    vec4 haboob = auramTraceHaboob(origin, ray, sunElevation, blueNoise());
+                    if (haboob.a < 1.0) {
+                        CLOUDALPHA = 1.0;
+                        return haboob;
+                    }
+                }
+            #endif
             #ifdef AURAM_VAPOR_EDGE_TAPS
                 if (foregroundDepth >= 0.0) {
                     CLOUDALPHA = texelFetch2D(tex2, foregroundTap, 0).r;

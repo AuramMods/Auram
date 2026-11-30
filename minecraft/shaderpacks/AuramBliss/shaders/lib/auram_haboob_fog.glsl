@@ -30,11 +30,38 @@ vec2 auramHaboobSample(vec3 position) {
     return vec2(density, exposure);
 }
 
-vec3 auramHaboobLight(float sunHeight, float exposure, vec3 directLight, vec3 indirectLight) {
-    float daylight = smoothstep(-0.12, 0.23, sunHeight);
-    float illumination = dot(max(directLight * 0.38 + indirectLight, vec3(0.0)), vec3(0.2126, 0.7152, 0.0722));
-    float reflected = mix(0.022, 0.39, daylight) + min(0.36, illumination) * mix(0.40, 1.0, daylight);
-    reflected *= mix(0.47, 1.28, exposure);
-    vec3 sandColor = mix(vec3(0.91, 0.74, 0.51), vec3(1.0, 0.65, 0.35), daylight);
-    return reflected * sandColor;
+vec3 auramHaboobLight(float sunHeight, float exposure, float fluxFog) {
+    float daylight = smoothstep(-0.16, 0.18, sunHeight);
+    // Diffuse skylight reaches the body of the bank, with more light on its exposed crests.
+    float reflected = mix(0.052, 0.92, daylight) * mix(0.66, 1.23, exposure);
+    vec3 sandColor = mix(vec3(0.94, 0.80, 0.61), vec3(1.0, 0.79, 0.55), daylight);
+    vec3 light = reflected * sandColor;
+    #ifdef AURAM_FLUX_BACKEND
+        light = auramTintFluxLight(light, 0.55 * fluxFog);
+    #endif
+    return light;
+}
+
+// Used for pixels whose surface was missed by the low-resolution fog pass.
+vec4 auramTraceHaboob(vec3 origin, vec4 ray, float sunHeight, float dither) {
+    float rayEnd = auramHaboobRange(ray.w);
+    if (rayEnd <= 0.0) return vec4(0.0, 0.0, 0.0, 1.0);
+
+    const int steps = 32;
+    float stepLength = rayEnd / float(steps);
+    float transmission = 1.0;
+    vec3 scattering = vec3(0.0);
+    for (int i = 0; i < steps && transmission > 1e-5; i++) {
+        vec3 position = origin + ray.xyz * ((float(i) + dither) * stepLength);
+        vec2 dust = auramHaboobSample(position);
+        if (dust.x <= 0.0) continue;
+        float stepTransmission = exp(-dust.x * stepLength);
+        float fluxFog = 0.0;
+        #ifdef AURAM_FLUX_BACKEND
+            fluxFog = auramFluxFogStrength(auramSampleFlux(position.xz));
+        #endif
+        scattering += auramHaboobLight(sunHeight, dust.y, fluxFog) * ((1.0 - stepTransmission) * transmission);
+        transmission *= stepTransmission;
+    }
+    return vec4(scattering, transmission);
 }
