@@ -52,6 +52,24 @@ Make early Common supplies support more grafting and setup. Use Rare items for c
 
 Verify the exact held book and its Tome form in a quiet minimal client. The dedicated fixture should use accepted native fiber interactions, the real bottle event, actual sapling growth and the native multiblock validators, consumed ingredients, appropriate bottle types, honest offering queues and real RF capability delivery. Check World Eye and other late assets with the pack configuration, native material keys, all perk ranks and disabled controls, personal and team claims, saved proofs after a restart, and boot without the optional mod.
 
+## Gameplay XP and ownership
+
+Successful work gains Naturist XP even with the Journal closed. The first qualifying action grants 10 enrollment XP. The table gives raw XP before any general Adapt multipliers. Each repeat limit is the maximum raw XP from that activity per five-minute skill window. Each group can earn one repeat award in a server tick.
+
+| Gameplay or proof | Proven action and credit | First XP | Repeat XP and budget |
+| --- | --- | ---: | --- |
+| Guide and crafting | Hold or craft the correctly tagged Book of Natural Aura. Other native crafting requires the Forge crafting result. On login, existing starter crafting statistics and relevant native advancements can enroll the player. | 6 per guide route or 7 per crafted design | 1 / 14 for repeated native crafting |
+| Brilliant Trees | Use Brilliant Fiber successfully on ordinary leaves. Break mature Golden Leaves in Survival. | 9 for grafting and 10 for mature harvest | 1 / 12 per activity |
+| Bottling | Personally bottle one of the three actual Aura types or Vacuum. Completion requires delivery to inventory or a successful dropped bottle. | 10 per Aura type or 12 for Vacuum | 1 / 12 |
+| Forest ritual | The assigned Wooden Stand completes a valid recipe and spawns its result. | 13 for first completed ritual plus 10 per native result group | 2 / 20 |
+| Natural Altar | A placed Altar pays its recipe and produces the result. Paid catalyst effects give separate proof. | 13 for first infusion plus 10 per native result, 11 for Crumbling and 14 for Transmutation | 2 / 20 |
+| Cache and mending | A placed Altar transfers the Aura into a portable container. A player's own cache pays for a real repair. | 11 for charge and 11 for a repair | 1 / 10 charging, 1 / 12 mending |
+| Offering Table | The owned native table consumes the offering and queues the accepted result. Two Sky Ingots come from a single Tainted Gold input. | 13 for first offering, 15 for Sky Ingots, 14 for the double, 10 each for advanced Tokens and Clock Hand | 2 / 20 |
+| Renewable Aura | The owned Flower Generator gains Aura and the matched projectile impact advances the Shooting Mark. The shooter gets credit when individually attributable. The native positive imbalance advancement supplies a distinct durable personal receipt. | 12 for flowers, 11 for the projectile, 14 for surplus | 1 / 16 across generators |
+| Advanced devices | Accepted Constructor output, delivered Forge Energy, a filled Spring bucket, a paid Field break and a completed animal spawn. Credit the owner of the placed device or the player using the bucket. | 14 / 16 / 12 / 15 / 17 | 1 / 15 Constructor, 1 / 15 Forge, 1 / 10 Spring, 1 / 15 Field, 2 / 14 Birthing |
+
+An owned machine requires a real eligible player in its dimension for personal credit. For older machines, replace the controller normally to record ownership. Proofs and ownership persist with the player and block entity, respectively. FTB parties share quest completion. Each member needs to discover Naturist before claiming its personal skill rewards. An unlock checks the member's own gameplay proof and then uses the standard Adapt purchase costs. Every perk uses an initial cost of 1, a base cost of 2 and a three-rank cap.
+
 ## Journal rewards and Tips
 
 | Tier | Earliest route | Contents as quantity × relative weight |
@@ -128,3 +146,13 @@ The Grove capstone also gives two Ancient Saplings and a Creational Catalyst. Th
 | Engineer a Powered Sanctuary (`7B04000000003C00`) | Link Across Worlds | `devices/fe_output`, `devices/field`, `devices/birth`, `devices/spring`, `devices/constructor` | 44 / 8 / 1 | Aura Trove ×1, minecraft:redstone_block ×4, Epic roll | Powered worlds capstone |
 
 The Journal awards 1257 Naturist XP, 249 Knowledge, and 2 Power across the chapter.
+
+## Verification
+
+The dedicated Forge 47.4.10 fixture checked the exact held guide, independent successful graft, returning Brilliant Fiber evidence, and a visitor with only an incidental bloom and unrelated guide. It exercised three dimension-specific Aura bottles, Vacuum, mature leaves and a canceled harvest, full native Forest rituals, paid Altar recipes and both catalysts, actual cache fill and repair, real flower and projectile generation, positive imbalance, all four advanced Tokens, and the double Sky Ingot offering. The advanced branch verified actual Forge Energy transfer to a receiver, a living Cow, a shaped Constructor recipe, a powered Field break, and a filled Spring bucket.
+
+The fixture purchased every rank of all six adaptations with actual prerequisites, checked disabled controls, and claimed 60 quests, 59 single-stack rolls, and both personal Power rewards. It exercised separate team enrollment and manual XP and Knowledge claims. The pack-wide data check found 346 unique Nature’s Aura object IDs. The graph has five distinct branches, no dependency crossings, and a minimum center spacing of 2.977 quest-grid units.
+
+A muted background client used the transformed Akashic Tome to discover the Journal, verified the native Book of Natural Aura opened, and loaded all 27 new Tips alongside 81 base Tips. The read-only captures cover the welcome, fit-to-view overview, Altar cluster, Infuse the First Iron detail, and the native book. The task tooltip points to the directions below, and the Naturist reward uses the Environmental Eye icon. An existing Forge NightConfig shutdown error occurred after the captures and world save.
+
+AuramCore 1.0.186 passed 139 Gradle tests. On restart the native results, paid Altar reservoir, device owners, earned criteria and rank III remained. The same reobfuscated release jar also booted an isolated dedicated server with Nature’s Aura absent. The production release is [AuramCore 1.0.186](https://github.com/AuramMods/AuramCore/releases/tag/1.0.186).
