@@ -233,3 +233,9 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 | Common | map | `twilightforest:torchberries` (10, 5), `minecraft:paper` (16, 5), `minecraft:torch` (20, 4), `minecraft:arrow` (20, 4), `minecraft:bread` (12, 3) |
 | Rare | lich | `minecraft:golden_carrot` (10, 5), `minecraft:arrow` (32, 5), `twilightforest:torchberries` (16, 4), `minecraft:golden_apple` (2, 4), `minecraft:iron_ingot` (12, 3) |
 | Epic | highlands | `twilightforest:charm_of_life_1` (1, 5), `twilightforest:carminite` (8, 4), `twilightforest:arctic_fur` (16, 4), `minecraft:golden_apple` (5, 3), `minecraft:golden_carrot` (32, 3) |
+
+## Verification
+
+The isolated Forge 47.4.10 server loaded eight chapters, 72 quests, 64 fieldwork advancements and 24 reward tables. Two connected test players exercised personal arrival and party reward gating. The fixture physically traveled to all eight realms, fired the native Blaze kill criterion both outside and inside the Nether, and staged the remaining fieldwork proofs to check all 72 quests and claim every reward tier. It checked 100 silent residence XP per 24,000 survival ticks, progress after a server restart, and the paid ranks for all 24 adaptations.
+
+The muted background macOS client loaded 80 new tips in a pool of 207. It opened the archived Aether and Atum guides without carrying the books and rendered each chapter’s full tree and quest details with FTB editing off. The screen review used seeded quest progress to expose the full trees. The fresh-character check separately verified first-visit visibility.
