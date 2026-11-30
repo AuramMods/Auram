@@ -316,6 +316,17 @@ float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, flo
     return GetCumulusDensity(layer, pos, LoD, minHeight, maxHeight, cloudLight);
 }
 
+float cloudShadowElevationWeight(vec3 lightDirection) {
+	return smoothstep(0.08, 0.34, abs(lightDirection.y));
+}
+
+vec3 projectCloudShadow(vec3 position, vec3 lightDirection, float layerHeight) {
+	// Limit horizontal travel at grazing angles while sampling the same height in the deck.
+	float heightGap = max(layerHeight - position.y, 0.0);
+	vec2 horizontalOffset = lightDirection.xz * (heightGap / max(abs(lightDirection.y), 0.28));
+	return position + vec3(horizontalOffset.x, heightGap * sign(lightDirection.y), horizontalOffset.y);
+}
+
 #ifndef CLOUDSHADOWSONLY
 uniform sampler2D colortex4; //Skybox
 
@@ -399,6 +410,8 @@ vec4 renderLayer(
 	vec3 COLOR = vec3(0.0);
 	float TOTAL_EXTINCTION = 1.0;
 	if (notVisible || cloudDensity == 0.0) return vec4(COLOR, TOTAL_EXTINCTION);
+
+	float projectedShadowWeight = cloudShadowElevationWeight(dV_Sun);
 
 	float rayEnd = min(interval.y, traceDistance);
 	float rayLength = rayEnd - interval.x;
@@ -512,13 +525,17 @@ vec4 renderLayer(
 			/// shadows cast from one layer to another
 			/// large cumulus -> small cumulus
 			#if defined CloudLayer1 && defined CloudLayer0
-				if (layer == 0 && LAYER1_DENSITY > 0.0) directLight += LAYER1_DENSITY * 2.0 * GetCumulusDensity(1, rayProgress + dV_Sun/abs(dV_Sun.y) * max((LAYER1_minHEIGHT+70*dither.x) - rayProgress.y,0.0), 0, LAYER1_minHEIGHT, LAYER1_maxHEIGHT);
+				if (layer == 0 && LAYER1_DENSITY > 0.0 && projectedShadowWeight > 0.0) {
+					vec3 shadowPosition = projectCloudShadow(rayProgress, dV_Sun, LAYER1_minHEIGHT + 70.0 * dither.x);
+					directLight += projectedShadowWeight * LAYER1_DENSITY * 2.0 * GetCumulusDensity(1, shadowPosition, 0, LAYER1_minHEIGHT, LAYER1_maxHEIGHT);
+				}
 			#endif
 			// altostratus -> cumulus
 			#ifdef CloudLayer2
-				vec3 HighAlt_shadowPos = rayProgress + dV_Sun/abs(dV_Sun.y) * max(LAYER2_HEIGHT - rayProgress.y,0.0);
-				float HighAlt_shadow = GetAltostratusDensity(HighAlt_shadowPos) * CloudLayer2_density * (1.0-abs(dV_Sun.y));
-				directLight += HighAlt_shadow;
+				if (projectedShadowWeight > 0.0) {
+					vec3 shadowPosition = projectCloudShadow(rayProgress, dV_Sun, LAYER2_HEIGHT);
+					directLight += projectedShadowWeight * GetAltostratusDensity(shadowPosition) * CloudLayer2_density * (1.0 - abs(dV_Sun.y));
+				}
 			#endif
 
 			float skyScatter = clamp(1.0 - heightInLayer, 0.0, 1.0);
@@ -764,80 +781,57 @@ vec4 renderClouds(
 
 #endif
 
-#if defined CLOUDS_SHADOWS && defined CloudLayer0
+#ifdef CLOUDS_SHADOWS
+#ifdef CloudLayer0
 float getLowCloudShadowDensity(vec3 worldPos, vec3 lightDirection) {
 	#ifdef AETHER_SHADER
-		if (lightDirection.y <= 1e-5 || worldPos.y >= LAYER0_maxHEIGHT) return 0.0;
-		float shadowHeight = mix(LAYER0_minHEIGHT, LAYER0_maxHEIGHT, 0.3);
-		vec3 samplePos = worldPos + lightDirection * (max(shadowHeight - worldPos.y, 0.0) / lightDirection.y);
+		if (lightDirection.y <= 0.0 || worldPos.y >= LAYER0_maxHEIGHT) return 0.0;
+		float layerHeight = mix(LAYER0_minHEIGHT, LAYER0_maxHEIGHT, 0.3);
 	#else
-		vec3 samplePos = worldPos + (lightDirection / abs(lightDirection.y)) * max(LAYER0_minHEIGHT + 30.0 - worldPos.y, 0.0);
+		float layerHeight = LAYER0_minHEIGHT + 30.0;
 	#endif
+	vec3 samplePos = projectCloudShadow(worldPos, lightDirection, layerHeight);
 	return GetCumulusDensity(0, samplePos, 0, LAYER0_minHEIGHT, LAYER0_maxHEIGHT) * LAYER0_DENSITY;
 }
 #endif
 
-float GetCloudShadow(vec3 feetPlayerPos){
-	if (auramTentInterior) return 1.0;
-#ifdef CLOUDS_SHADOWS
-	vec3 playerPos = feetPlayerPos + cameraPosition;
-
+float projectedCloudShadowDensity(vec3 worldPos, vec3 lightDirection, float midLayerOffset, float highLayerDensity) {
 	float shadow = 0.0;
-
-	// assume a flat layer of cloud, and stretch the sampled density along the sunvector, starting from some vertical layer in the cloud.
 	#ifdef CloudLayer0
-		shadow += getLowCloudShadowDensity(playerPos, WsunVec);
+		shadow += getLowCloudShadowDensity(worldPos, lightDirection);
 	#endif
 	#ifdef CloudLayer1
 		if (LAYER1_DENSITY > 0.0) {
-			vec3 higherShadowStart = playerPos + (WsunVec / max(abs(WsunVec.y),0.0)) * max((CloudLayer1_height + 50) - playerPos.y,0.0) ;
-			shadow += GetCumulusDensity(1, higherShadowStart, 0, CloudLayer1_height, CloudLayer1_height+100)*LAYER1_DENSITY;
+			vec3 samplePos = projectCloudShadow(worldPos, lightDirection, CloudLayer1_height + midLayerOffset);
+			shadow += GetCumulusDensity(1, samplePos, 0, CloudLayer1_height, CloudLayer1_height + 100.0) * LAYER1_DENSITY;
 		}
 	#endif
-	#ifdef CloudLayer2 
-		vec3 highShadowStart = playerPos + (WsunVec / max(abs(WsunVec.y),0.0)) * max(CloudLayer2_height - playerPos.y,0.0);
-		shadow += GetAltostratusDensity(highShadowStart) * CloudLayer2_density * (1.0-abs(WsunVec.y));
+	#ifdef CloudLayer2
+		vec3 samplePos = projectCloudShadow(worldPos, lightDirection, CloudLayer2_height);
+		shadow += GetAltostratusDensity(samplePos) * highLayerDensity * (1.0 - abs(lightDirection.y));
 	#endif
-
-	shadow = clamp(shadow,0.0,1.0);
-
-	shadow = exp2((shadow*shadow) * -100.0);
-
-	return mix(1.0, shadow, CLOUD_SHADOW_STRENGTH);
-	
-#else
-	return 1.0;
+	return clamp(shadow, 0.0, 1.0);
+}
 #endif
+
+float GetCloudShadow(vec3 feetPlayerPos) {
+	#ifdef CLOUDS_SHADOWS
+		float weight = cloudShadowElevationWeight(WsunVec);
+		if (!auramTentInterior && weight > 0.0) {
+			float density = projectedCloudShadowDensity(feetPlayerPos + cameraPosition, WsunVec, 50.0, CloudLayer2_density);
+			return mix(1.0, exp2(-100.0 * density * density), CLOUD_SHADOW_STRENGTH * weight);
+		}
+	#endif
+	return 1.0;
 }
 
-
-float GetCloudShadow_VLFOG(vec3 WorldPos, vec3 WorldSpace_sunVec){
-	if (auramTentInterior) return 1.0;
-#ifdef CLOUDS_SHADOWS
-
-	float shadow = 0.0;
-
-	#ifdef CloudLayer0
-		shadow += getLowCloudShadowDensity(WorldPos, WorldSpace_sunVec);
-	#endif
-	#ifdef CloudLayer1
-		if (LAYER1_DENSITY > 0.0) {
-			vec3 higherShadowStart = WorldPos + (WorldSpace_sunVec / max(abs(WorldSpace_sunVec.y),0.0)) * max((CloudLayer1_height + 30) - WorldPos.y,0.0)  ;
-			shadow += max(GetCumulusDensity(1,higherShadowStart, 0, CloudLayer1_height,CloudLayer1_height+100) ,0.0)*LAYER1_DENSITY;
+float GetCloudShadow_VLFOG(vec3 worldPos, vec3 lightDirection) {
+	#ifdef CLOUDS_SHADOWS
+		float weight = cloudShadowElevationWeight(lightDirection);
+		if (!auramTentInterior && weight > 0.0) {
+			float density = projectedCloudShadowDensity(worldPos, lightDirection, 30.0, LAYER2_DENSITY);
+			return mix(1.0, exp(-100.0 * density * density), CLOUD_SHADOW_STRENGTH * weight);
 		}
 	#endif
-	#ifdef CloudLayer2 
-		vec3 highShadowStart = WorldPos + (WorldSpace_sunVec / max(abs(WorldSpace_sunVec.y),0.0)) * max(CloudLayer2_height - WorldPos.y,0.0);
-		shadow += GetAltostratusDensity(highShadowStart)*LAYER2_DENSITY * (1.0-abs(WorldSpace_sunVec.y));
-	#endif
-
-	shadow = clamp(shadow,0.0,1.0);
-
-	shadow = exp((shadow*shadow) * -100.0);
-
-	return mix(1.0, shadow, CLOUD_SHADOW_STRENGTH);
-
-#else
 	return 1.0;
-#endif
 }

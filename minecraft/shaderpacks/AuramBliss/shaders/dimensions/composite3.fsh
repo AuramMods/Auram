@@ -148,15 +148,24 @@ vec2 decodeVec2(float a){
         uniform bool auramVaporActive;
     #endif
 #ifdef AURAM_ATUM_WEATHER
-    uniform float sunElevation;
+    uniform int worldTime;
     #include "/lib/fog_noise.glsl"
     #include "/lib/auram_haboob_fog.glsl"
 #endif
 vec2 frontFogDepths(ivec2 pixel, vec2 uv) {
     float nearDepth = texelFetch2D(depthtex0, pixel, 0).x;
     float lodDepth = sampleLodDepth(dhDepthTex, uv).x;
-    #ifdef DH_OVERDRAW_PREVENTION
+    #if defined DH_OVERDRAW_PREVENTION || defined AURAM_ATUM_WEATHER
         float nearOpaque = texelFetch2D(depthtex1, pixel, 0).r;
+    #endif
+    #ifdef AURAM_ATUM_WEATHER
+        if (isEyeInWater == 0 && auramWeatherActive && !auramWeatherDry) {
+            float material = texelFetch2D(colortex7, pixel, 0).a;
+            float particleAlpha = texelFetch2D(colortex2, pixel, 0).a;
+            nearDepth = auramAtumFogNearDepth(nearDepth, nearOpaque, material, particleAlpha);
+        }
+    #endif
+    #ifdef DH_OVERDRAW_PREVENTION
         float lodOpaque = sampleLodOpaqueDepth(dhDepthTex1, uv);
         vec2 frontDepths = auramVoxyFogSurface(uv / RENDER_SCALE, nearDepth, nearOpaque, lodDepth, lodOpaque);
         nearDepth = frontDepths.x;
@@ -199,10 +208,15 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
 
 	vec4 RESULT = vec4(0.0);
 	float SUM = 0.0;
-    #ifdef AURAM_VAPOR_EDGE_TAPS
-        float foregroundDepth = -1.0;
-        ivec2 foregroundTap = ivec2(0);
+    #if defined AURAM_ATUM_WEATHER
+        bool foregroundHasVolume = isEyeInWater == 0;
+    #elif defined AURAM_VAPOR_EDGE_TAPS
+        bool foregroundHasVolume = auramVaporActive;
+    #else
+        const bool foregroundHasVolume = false;
     #endif
+    float foregroundDepth = -1.0;
+    ivec2 foregroundTap = ivec2(0);
 
 	for (int i = 0; i < 5; i++) {
 		
@@ -218,19 +232,21 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
             #else
                 float offsetDepth = frontViewDepth(depthPixel);
             #endif
-            if ((offsetDepth < 0.0) != (referenceDepth < 0.0)
-                || abs(offsetDepth - referenceDepth) >= diffThreshold) {
-                #ifdef AURAM_VAPOR_EDGE_TAPS
-                    // A ray that stops earlier can fill a silhouette gap without revealing fog behind the surface.
-                    if (auramVaporActive && offsetDepth > foregroundDepth && offsetDepth >= 0.0
-                            && (referenceDepth < 0.0 || offsetDepth <= referenceDepth)) {
-                        foregroundDepth = offsetDepth;
-                        foregroundTap = posColor + radius + pos;
-                    }
-                #endif
+            float depthDifference = abs(offsetDepth - referenceDepth);
+            if ((offsetDepth < 0.0) != (referenceDepth < 0.0) || depthDifference >= diffThreshold) {
+                // An earlier stopping point can fill a gap without borrowing fog behind the surface.
+                if (foregroundHasVolume && offsetDepth > foregroundDepth && offsetDepth >= 0.0
+                        && (referenceDepth < 0.0 || offsetDepth <= referenceDepth)) {
+                    foregroundDepth = offsetDepth;
+                    foregroundTap = posColor + radius + pos;
+                }
                 continue;
             }
-            float EDGES = 1.0;
+            #ifdef AURAM_ATUM_WEATHER
+                float EDGES = 1.0 - smoothstep(0.35, 1.0, depthDifference / diffThreshold);
+            #else
+                float EDGES = 1.0;
+            #endif
         #else
             #ifdef AURAM_LOD_DEPTH
                 float offsetDepth = sqrt(texelFetch2D(depth, depthPixel, 0).a / 65000.0);
@@ -254,8 +270,15 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
 	}
 
     #if defined AURAM_VOXY_DEPTH && defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
+        #ifdef AURAM_ATUM_WEATHER
+            const float minimumFogSupport = 0.25;
+        #else
+            const float minimumFogSupport = 0.0;
+        #endif
         // A thin foreground surface can have no matching low-resolution tap.
-        if (SUM == 0.0) {
+        if (SUM <= minimumFogSupport) {
+            vec4 fallback = vec4(0.0, 0.0, 0.0, 1.0);
+            float fallbackCloud = 1.0;
             #ifdef AURAM_ATUM_WEATHER
                 if (isEyeInWater == 0 && auramWeatherActive && !auramWeatherDry) {
                     vec2 uv = gl_FragCoord.xy * texelSize;
@@ -263,21 +286,29 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
                     vec4 ray = volumeViewRay(uv / RENDER_SCALE, depths.x, depths.y);
                     ray.xyz = mat3(gbufferModelViewInverse) * ray.xyz;
                     vec3 origin = cameraPosition + gbufferModelViewInverse[3].xyz;
-                    vec4 haboob = auramTraceHaboob(origin, ray, sunElevation, blueNoise());
-                    if (haboob.a < 1.0) {
-                        CLOUDALPHA = 1.0;
-                        return haboob;
-                    }
+                    fallback = auramTraceHaboob(origin, ray, auramHaboobDaylight(worldTime));
                 }
             #endif
-            #ifdef AURAM_VAPOR_EDGE_TAPS
-                if (foregroundDepth >= 0.0) {
-                    CLOUDALPHA = texelFetch2D(tex2, foregroundTap, 0).r;
-                    return texelFetch2D(tex, foregroundTap, 0);
+            if (foregroundDepth >= 0.0) {
+                // A shorter ray can already contain a dense plume in front of the dust.
+                vec4 foreground = texelFetch2D(tex, foregroundTap, 0);
+                float foregroundCloud = texelFetch2D(tex2, foregroundTap, 0).r;
+                if (foreground.a * foregroundCloud <= fallback.a) {
+                    fallback = foreground;
+                    fallbackCloud = foregroundCloud;
+                }
+            }
+            #ifdef AURAM_ATUM_WEATHER
+                if (SUM > 0.0) {
+                    vec4 filtered = RESULT / SUM;
+                    filtered.a *= CLOUDALPHA / SUM;
+                    fallback.a *= fallbackCloud;
+                    CLOUDALPHA = 1.0;
+                    return mix(fallback, filtered, smoothstep(0.0, minimumFogSupport, SUM));
                 }
             #endif
-            CLOUDALPHA = 1.0;
-            return vec4(0.0, 0.0, 0.0, 1.0);
+            CLOUDALPHA = fallbackCloud;
+            return fallback;
         }
     #endif
     #if defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
@@ -619,7 +650,8 @@ void main() {
 ////// --------------- BLEND FOG INTO SCENE
 //////////// apply VL fog over opaque and translucents
 
-  color *= vl.a*cloudAlpha ;
+  float volumeTransmission = vl.a * cloudAlpha;
+  color *= volumeTransmission;
   color += vl.rgb;
 
   bloomyFogMult *= mix(vl.a,vl.a*0.5 + 0.5, rainStrength);
@@ -663,6 +695,9 @@ void main() {
   // if(texcoord.x > 0.5 )color.rgb = skyCloudsFromTex(np3, colortex4).rgb/30.0;
 
   gl_FragData[0].r = bloomyFogMult; // pass fog alpha so bloom can do bloomy fog
+  #ifdef AURAM_ATUM_WEATHER
+    gl_FragData[0].g = volumeTransmission;
+  #endif
   gl_FragData[1].rgb = clamp(color.rgb, 0.0,68000.0);
   // gl_FragData[1].rgb =  vec3(tangentNormals.xy,0.0)  ;
   // gl_FragData[1].rgb =  vec3(1.0) * ld(    (data.a > 0.0 ? data.a : texture2D(depthtex0, texcoord).x   )              )   ;

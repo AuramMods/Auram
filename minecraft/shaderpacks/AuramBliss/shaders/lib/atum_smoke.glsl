@@ -1,6 +1,6 @@
 const float smokeTop = clamp(float(ATUM_SMOKE_HEIGHT), 80.0, 128.0);
-const int smokeMaxSamples = 3;
-const float smokeSampleSpacing = 18.0;
+const int smokeMaxSamples = 8;
+const float smokeSampleSpacing = 12.0;
 
 float smokeDensity(vec3 pos) {
     float height = pos.y - smokeFloor;

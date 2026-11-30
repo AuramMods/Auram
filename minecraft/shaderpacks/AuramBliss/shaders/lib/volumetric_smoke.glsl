@@ -26,7 +26,11 @@ float smokeOpticalDepth(vec3 origin, vec3 direction, vec3 cameraFromCenter, vec2
     float stride = lengthInSmoke / float(samples);
     float density = 0.0;
     for (int i = 0; i < samples; i++) {
-        float distance = start + (float(i) + dither) * stride;
+        #ifdef ATUM_SHADER
+            float distance = start + (float(i) + 0.5) * stride;
+        #else
+            float distance = start + (float(i) + dither) * stride;
+        #endif
         float rangeFade = vaporEdgeFade(cameraFromCenter + direction * distance);
         density += smokeDensity(origin + direction * distance) * rangeFade;
     }

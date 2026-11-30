@@ -382,6 +382,11 @@ void main() {
 	#endif
 	
 	vec2 uv = tc / RENDER_SCALE;
+    #ifdef AURAM_ATUM_WEATHER
+        if (isEyeInWater == 0 && auramWeatherActive && !auramWeatherDry) {
+            z0 = auramAtumFogNearDepth(z0, texture2D(depthtex1, tc).r, translucentMaterial, texture2D(colortex2, tc).a);
+        }
+    #endif
 	#if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
 		float lodOpaque = sampleLodOpaqueDepth(dhDepthTex1, tc);
 		float nearOpaque = texture2D(depthtex1, tc).r;

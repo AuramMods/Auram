@@ -191,14 +191,16 @@ vec3 auramUpdateRainWind(ivec2 pixel) {
     return pixel == auramRainWindStartPixel ? start : target;
 }
 #elif defined AURAM_ATUM_WEATHER
-vec3 auramUpdateSandDrift() {
+vec3 auramUpdateSandDrift(ivec2 pixel) {
     if (!auramWeatherActive) return vec3(0.0);
-    vec3 saved = texelFetch2D(colortex4, auramSandDriftPixel, 0).rgb;
-    vec2 phase = saved.z > 0.5 && frameCounter != 0 ? saved.xy : vec2(0.0);
+    // Keep fraction and whole cells separate so slowly moving grains survive the half-float LUT.
+    vec3 phase = texelFetch2D(colortex4, auramSandDriftPixel, 0).rgb
+               + texelFetch2D(colortex4, auramSandDriftFractionPixel, 0).rgb;
     vec2 camera = (cameraPosition + gbufferModelViewInverse[3].xyz).xz;
     vec2 wind = auramSampleWeather(camera, false).field.xy;
-    phase = mod(phase + wind * (5.5 * clamp(frameTime, 0.0, 0.15)), auramSandCell * auramSandRepeat);
-    return vec3(phase, 1.0);
+    vec3 drift = auramSandGridRotation * vec3(wind.x, 0.0, wind.y);
+    phase = mod(phase + drift * (5.5 * clamp(frameTime, 0.0, 0.15) / auramSandCell), auramSandRepeat);
+    return pixel == auramSandDriftPixel ? floor(phase) : fract(phase);
 }
 #endif
 
@@ -213,8 +215,9 @@ void main() {
         return;
     }
 #elif defined AURAM_ATUM_WEATHER
-    if (ivec2(gl_FragCoord.xy) == auramSandDriftPixel) {
-        gl_FragData[0] = vec4(auramUpdateSandDrift(), 1.0);
+    ivec2 pixel = ivec2(gl_FragCoord.xy);
+    if (pixel == auramSandDriftPixel || pixel == auramSandDriftFractionPixel) {
+        gl_FragData[0] = vec4(auramUpdateSandDrift(pixel), 1.0);
         return;
     }
 #endif

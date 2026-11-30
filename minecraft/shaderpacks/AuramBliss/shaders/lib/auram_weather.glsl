@@ -18,8 +18,19 @@ uniform float auramWeatherTime;
 
 #ifdef AURAM_ATUM_WEATHER
 const ivec2 auramSandDriftPixel = ivec2(5, 37);
+const ivec2 auramSandDriftFractionPixel = ivec2(2, 37);
 const float auramSandCell = 0.625;
 const float auramSandRepeat = 64.0;
+// Tilt the world grid off the terrain axes so empty cell margins don't line up with the horizon.
+const mat3 auramSandGridRotation = mat3(
+    0.8660254, -0.1710101, 0.4698463,
+    0.0,        0.9396926, 0.3420201,
+   -0.5,       -0.2961981, 0.8137977);
+
+float auramAtumFogNearDepth(float frontDepth, float opaqueDepth, float material, float particleAlpha) {
+    // A blended particle can write front depth without being a solid stopping surface.
+    return material <= 0.0 && particleAlpha > 0.0 ? opaqueDepth : frontDepth;
+}
 #endif
 
 const float auramRainMistStart = 20.0;

@@ -3,6 +3,9 @@ uniform float noPuddleAreas;
 #include "/lib/auram_tent.glsl"
 #include "/lib/fog_noise.glsl"
 #include "/lib/vapor.glsl"
+#ifdef ATUM_SHADER
+    #include "/lib/auram_haboob_lighting.glsl"
+#endif
 #ifdef AURAM_ATUM_WEATHER
     #include "/lib/auram_haboob_fog.glsl"
 #endif
@@ -132,14 +135,17 @@ vec4 GetVolumetricFog(
 	#endif
 	float fogEnd = surfaceDistance >= 0.0 ? min(surfaceDistance, fogRange) : fogRange;
 	float marchEnd = fogEnd;
-    #ifdef AURAM_ATUM_WEATHER
-        float haboobEnd = auramHaboobRange(surfaceDistance);
-        marchEnd = max(fogEnd, haboobEnd);
-    #endif
-	float rayEnd = marchEnd;
 	vec3 worldDirection = mat3(gbufferModelViewInverse) * viewDirection;
 	vec3 vaporOrigin = gbufferModelViewInverse[3].xyz;
 	vec3 worldOrigin = vaporOrigin + cameraPosition;
+    #ifdef ATUM_SHADER
+        float haboobDaylight = auramHaboobDaylight(worldTime);
+    #endif
+    #ifdef AURAM_ATUM_WEATHER
+        vec2 haboobInterval = auramHaboobInterval(worldOrigin, worldDirection, surfaceDistance);
+        marchEnd = max(fogEnd, haboobInterval.y);
+    #endif
+	float rayEnd = marchEnd;
 	#ifdef AURAM_RENDER_VAPOR
 		VaporRay vaporRay = vaporRayInterval(vaporOrigin, worldDirection, surfaceDistance);
 		float vaporTransmission = 1.0;
@@ -235,6 +241,7 @@ vec4 GetVolumetricFog(
 		#endif
 
 		vec3 dV_Sun = WsunVec;
+		float projectedShadowWeight = cloudShadowElevationWeight(dV_Sun);
 
 		float mieDay = phaseg(SdotV, 0.85) + phaseg(SdotV, 0.75);
 		float mieDayMulti = (phaseg(SdotV, 0.35) + phaseg(-SdotV, 0.35) * 0.5);
@@ -259,15 +266,8 @@ vec4 GetVolumetricFog(
 		float stepLength = stepEnd - stepStart;
 		float fogStepLength = i == SAMPLECOUNT ? 0.0 : clamp(fogEnd - stepStart, 0.0, stepLength);
         #ifdef AURAM_ATUM_WEATHER
-            float haboobStep = clamp(haboobEnd - stepStart, 0.0, stepLength);
-            float haboobDepth = 0.0;
-            float haboobExposure = 0.0;
-            if (haboobStep > 0.0) {
-                vec3 sandPosition = worldOrigin + (stepStart + haboobStep * dither.x) * worldDirection;
-                vec2 dust = auramHaboobSample(sandPosition);
-                haboobDepth = dust.x * haboobStep;
-                haboobExposure = dust.y;
-            }
+            vec2 haboob = auramHaboobOptics(worldOrigin, worldDirection, haboobInterval, stepStart, stepEnd);
+            float haboobDepth = haboob.x;
         #endif
 		float sampleDistance = stepStart + stepLength * dither.x;
 		float beforeCloud = cloud.a < 1.0 ? clamp((cloudDistance - stepStart) / stepLength, 0.0, 1.0) : 1.0;
@@ -383,17 +383,27 @@ vec4 GetVolumetricFog(
 			#endif
 
 			float scatteringWeight = ((1.0 - fogToCloud) + (fogToCloud - fogVolumeCoeff) * cloud.a) * fogAbsorbance;
+            float ordinaryFogShare = 1.0;
+            #if defined ATUM_SHADER && defined DIMENSION_SMOKE
+                // This procedural layer is airborne sand. Give its extinction a daylight source color.
+                float sunlitSmokeShare = haboobDaylight * smokeDepth / max(fogOpticalDepth, 1e-6);
+                localLight += (2.35 * auramHaboobSandColor) * (scatteringWeight * sunlitSmokeShare);
+                ordinaryFogShare -= sunlitSmokeShare;
+            #endif
             #ifdef AURAM_ATUM_WEATHER
                 if (haboobDepth > 0.0) {
                     float sandShare = haboobDepth / max(fogOpticalDepth, 1e-6);
-                    lighting *= 1.0 - sandShare;
                     #ifdef AURAM_FLUX_BACKEND
-                        vec3 sandLight = auramHaboobLight(sunElevation, haboobExposure, fluxFog);
+                        vec3 sandLight = auramHaboobLight(haboobDaylight, haboob.y, fluxFog);
                     #else
-                        vec3 sandLight = auramHaboobLight(sunElevation, haboobExposure, 0.0);
+                        vec3 sandLight = auramHaboobLight(haboobDaylight, haboob.y, 0.0);
                     #endif
                     sandScattering += sandLight * (scatteringWeight * sandShare);
+                    ordinaryFogShare -= sandShare;
                 }
+            #endif
+            #ifdef ATUM_SHADER
+                lighting *= max(ordinaryFogShare, 0.0);
             #endif
             #ifdef AURAM_FLUX_BACKEND
                 float fluxTint = 0.74 * fluxFog;
@@ -409,17 +419,21 @@ vec4 GetVolumetricFog(
 			color += lighting * scatteringWeight;
 			fogAbsorbance *= fogVolumeCoeff;
 
-			// Preserve the normal skylight fade for haze. Sand still blocks the view in low light.
-			float dustTransmission = 1.0;
-			float dustToCloud = 1.0;
+			// Physical dust and smoke still block the view when the ordinary haze fades in low skylight.
+			float localTransmission = 1.0;
+			float localToCloud = 1.0;
 			#ifdef AURAM_ATUM_WEATHER
-				if (haboobDepth > 0.0) {
-					dustTransmission = exp(-haboobDepth);
-					dustToCloud = beforeCloud == 1.0 ? dustTransmission : exp(-haboobDepth * beforeCloud);
+				float localOpticalDepth = haboobDepth;
+				#ifdef DIMENSION_SMOKE
+					localOpticalDepth += smokeDepth;
+				#endif
+				if (localOpticalDepth > 0.0) {
+					localTransmission = exp(-localOpticalDepth);
+					localToCloud = beforeCloud == 1.0 ? localTransmission : exp(-localOpticalDepth * beforeCloud);
 				}
 			#endif
-			float fogTransmittanceAtCloud = totalAbsorbance * mix(dustToCloud, fogToCloud, lightLevelZero);
-			totalAbsorbance *= mix(dustTransmission, fogVolumeCoeff, lightLevelZero);
+			float fogTransmittanceAtCloud = totalAbsorbance * mix(localToCloud, fogToCloud, lightLevelZero);
+			totalAbsorbance *= mix(localTransmission, fogVolumeCoeff, lightLevelZero);
 			#ifdef AURAM_RENDER_VAPOR
 				if (vaporRay.visible.y > vaporStart && vaporRay.visible.x < stepEnd) {
 					vec3 vaporLight = indirectLight * (0.08 + 0.92 * lightLevelZero) + DirectLight * 0.25;
@@ -532,13 +546,17 @@ vec4 GetVolumetricFog(
 					/// shadows cast from one layer to another
 					/// large cumulus -> small cumulus
 					#if defined CloudLayer1 && defined CloudLayer0
-						if(otherlayer > 0.0) directLight += LAYER1_DENSITY * 2.0 * GetCumulusDensity(1, progressW + dV_Sun/abs(dV_Sun.y) * max((LAYER1_minHEIGHT+35) - progressW.y,0.0), 0, LAYER1_minHEIGHT, LAYER1_maxHEIGHT);
+						if (otherlayer > 0.0 && projectedShadowWeight > 0.0) {
+							vec3 shadowPosition = projectCloudShadow(progressW, dV_Sun, LAYER1_minHEIGHT + 35.0);
+							directLight += projectedShadowWeight * LAYER1_DENSITY * 2.0 * GetCumulusDensity(1, shadowPosition, 0, LAYER1_minHEIGHT, LAYER1_maxHEIGHT);
+						}
 					#endif
 					// altostratus -> cumulus
 					#ifdef CloudLayer2
-						vec3 HighAlt_shadowPos = progressW + dV_Sun/abs(dV_Sun.y) * max(LAYER2_HEIGHT - progressW.y,0.0);
-						float HighAlt_shadow = GetAltostratusDensity(HighAlt_shadowPos) * CloudLayer2_density * (1.0-abs(WsunVec.y));
-						directLight += HighAlt_shadow;
+						if (projectedShadowWeight > 0.0) {
+							vec3 shadowPosition = projectCloudShadow(progressW, dV_Sun, LAYER2_HEIGHT);
+							directLight += projectedShadowWeight * GetAltostratusDensity(shadowPosition) * CloudLayer2_density * (1.0 - abs(dV_Sun.y));
+						}
 					#endif
 
 					float skyScatter = clamp(((DUAL_MAX_HEIGHT - progressW.y) / 100.0),0.0,1.0); // linear gradient from bottom to top of cloud layer

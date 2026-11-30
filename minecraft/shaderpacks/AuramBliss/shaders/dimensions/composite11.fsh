@@ -161,10 +161,6 @@ void main() {
                 col = auramResolveRain(col, texcoord, 0.0, auramVisualRainWind);
             #endif
         }
-    #elif defined AURAM_ATUM_WEATHER
-        if (auramWeatherActive && !auramWeatherDry && isEyeInWater == 0) {
-            col = auramResolveSand(col, texcoord);
-        }
     #endif
 
 	vec2 clampedRes = max(vec2(viewWidth,viewHeight),vec2(1920.0,1080.));
@@ -178,7 +174,8 @@ void main() {
 		float lightScat = clamp(BLOOM_STRENGTH * 0.5 * pow(exposure.a, 0.2)  ,0.0,1.0) * vignette;
 	#endif
 
- 	float VL_abs = texture2D(colortex7, texcoord*RENDER_SCALE).r;
+	vec4 fogGuide = texture2D(colortex7, texcoord*RENDER_SCALE);
+	float VL_abs = fogGuide.r;
 
 	#ifdef AUTO_EXPOSURE
 		float purkinje = clamp(exposure.a*exposure.a,0.0,1.0) * clamp(rodExposureDepth.x/(1.0+rodExposureDepth.x)*Purkinje_strength,0,1);
@@ -186,7 +183,20 @@ void main() {
 		float purkinje = clamp(rodExposureDepth.x/(1.0+rodExposureDepth.x)*Purkinje_strength,0,1);
 	#endif	
 
+    #ifdef AURAM_ATUM_WEATHER
+        float denseFog = smoothstep(0.35, 0.95, 1.0 - fogGuide.g);
+    #endif
   	VL_abs = clamp((1.0-VL_abs)*BLOOMY_FOG*0.75*(1.0+rainStrength) * (1.0-purkinje*0.3),0.0,1.0)*clamp(1.0-pow(cdist(texcoord.xy),15.0),0.0,1.0);
+    #ifdef AURAM_ATUM_WEATHER
+        if (auramWeatherActive && !auramWeatherDry && isEyeInWater == 0) {
+            // A thick dust bank should keep its own scattering color through the bloom pass.
+            VL_abs *= 1.0 - 0.88 * denseFog * auramHaboobDaylight(worldTime);
+            // Screen-space bloom taps can come from bright terrain outside this ray.
+            float bloomVisibility = smoothstep(0.0, 0.22, fogGuide.g);
+            VL_abs *= bloomVisibility;
+            lightScat *= bloomVisibility;
+        }
+    #endif
 	
 	col = (mix(col, bloom, VL_abs) + bloom * lightScat) * exposure.rgb;
 	#ifdef AETHER_SHADER
@@ -213,13 +223,20 @@ void main() {
 	#endif
 
 	#ifndef USE_ACES_COLORSPACE_APPROXIMATION
-		col = LinearTosRGB(TONEMAP(col));
+		col = TONEMAP(col);
 	#else
 		col = col * ACESInputMat;
 		col = TONEMAP(col);
 
-		col = LinearTosRGB(clamp(col * ACESOutputMat, 0.0, 1.0));
+		col = clamp(col * ACESOutputMat, 0.0, 1.0);
 	#endif
+    #ifdef AURAM_ATUM_WEATHER
+        // Grains in front of the fog have a diffuse sand color in the final image.
+        if (auramWeatherActive && !auramWeatherDry && isEyeInWater == 0) {
+            col = auramResolveSand(col, texcoord);
+        }
+    #endif
+	col = LinearTosRGB(col);
 
 	gl_FragData[0].rgb = clamp(int8Dither(col,texcoord),0.0,1.0);
 	
