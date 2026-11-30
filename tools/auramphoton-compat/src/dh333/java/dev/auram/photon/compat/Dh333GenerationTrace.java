@@ -40,6 +40,10 @@ public final class Dh333GenerationTrace {
         this.level = level;
     }
 
+    public static long batchCreatedAt() {
+        return ENABLED ? System.nanoTime() : 0L;
+    }
+
     public static Dh333GenerationTrace open(ServerLevel level) {
         return ENABLED ? LEVELS.computeIfAbsent(level, Dh333GenerationTrace::new) : null;
     }
