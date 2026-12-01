@@ -1,14 +1,25 @@
 {
-  id: "7B0AF00000000300"
-  title: "Witchery Epic Reagent Cache"
-  loot_size: 1
-  rewards: [
-    {item: "witchery:clay_jar", count: 24, weight: 20.0f}
-    {item: "witchery:chalkritual", count: 2, weight: 20.0f}
-    {item: "witchery:oil_of_vitriol", count: 5, weight: 18.0f}
-    {item: "witchery:gypsum", count: 6, weight: 14.0f}
-    {item: "witchery:odour_of_purity", count: 5, weight: 13.0f}
-    {item: "minecraft:gold_block", count: 2, weight: 10.0f}
-    {item: "minecraft:diamond", count: 3, weight: 5.0f}
-  ]
+	id: "7B0AF00000000300"
+	loot_size: 1
+	order_index: 178
+	rewards: [
+		{ count: 24, item: "witchery:clay_jar", weight: 20.0f }
+		{
+			count: 2
+			item: {
+				Count: 1
+				id: "witchery:chalkritual"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 20.0f
+		}
+		{ count: 5, item: "witchery:oil_of_vitriol", weight: 18.0f }
+		{ count: 6, item: "witchery:gypsum", weight: 14.0f }
+		{ count: 5, item: "witchery:odour_of_purity", weight: 13.0f }
+		{ count: 2, item: "minecraft:gold_block", weight: 10.0f }
+		{ count: 3, item: "minecraft:diamond", weight: 5.0f }
+	]
+	title: "Witchery Epic Reagent Cache"
 }

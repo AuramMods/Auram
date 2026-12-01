@@ -1,1552 +1,2943 @@
 {
-  id: "7AF3000000000000"
-  group: "7AD1000000000001"
-  filename: "integrateddynamics"
-  title: "Integrated Dynamics"
-  icon: "integrateddynamics:logic_programmer"
-  order_index: -57
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AF3000000000100"
-      title: "On the Dynamics of Integration"
-      icon: "integrateddynamics:on_the_dynamics_of_integration"
-      x: 0d
-      y: 0d
-      description: [
-        "{\"text\":\"Integrated Dynamics\",\"color\":\"#5BCED2\",\"bold\":true}"
-        "{\"text\":\"• Open On the Dynamics of Integration from Books, including your Book of Holding copy.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Making your first working Integrator device also opens the Journal.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Craft the guide from a Book and two Crystalized Menril Chunks. Its index includes tutorials and a reference for each component.\",\"color\":\"#EEE9DA\"}"
-      ]
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF3000000000101", type: "auram:integrator_milestone", milestone: "discovery", icon: "integrateddynamics:on_the_dynamics_of_integration"}
-      ]
-      rewards: [
-        {id: "7AF3000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 30}
-        {id: "7AF3000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 1}
-      ]
-    }
-    {
-      id: "7AF3000000000200"
-      title: "Find a Menril Stand"
-      icon: "integrateddynamics:menril_sapling"
-      x: -3.996d
-      y: -4.919d
-      description: [
-        "{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
-        "{\"text\":\"• Look for a Meneglin or a Menril tree in the Overworld.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Save a sapling and a log for the workshop.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Fruit, timber and resin each have their own uses. Replant a stand near your press to shorten the trip.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF3000000000201", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:menril_sapling", icon: "integrateddynamics:menril_sapling"}
-        {id: "7AF3000000000202", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:menril_log", icon: "integrateddynamics:menril_log"}
-      ]
-      rewards: [
-        {id: "7AF3000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 42}
-        {id: "7AF3000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 2}
-      ]
-    }
-    {
-      id: "7AF3000000000300"
-      title: "Build a Squeezer"
-      icon: "integrateddynamics:squeezer"
-      x: -8.793d
-      y: -7.966d
-      description: [
-        "{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
-        "{\"text\":\"• Craft the Squeezer and place it with room above it.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Insert one whole Menril Log into the raised press.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The side outlets follow the Squeezer's axis. Leave room beside both until you see where the resin flows.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000200"]
-      tasks: [
-        {id: "7AF3000000000301", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:squeezer", icon: "integrateddynamics:squeezer"}
-      ]
-      rewards: [
-        {id: "7AF3000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 48}
-        {id: "7AF3000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 3}
-      ]
-    }
-    {
-      id: "7AF3000000000400"
-      title: "Put Your Weight on It"
-      icon: "integrateddynamics:bucket_menril_resin"
-      x: -12.705d
-      y: -11.511d
-      description: [
-        "{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
-        "{\"text\":\"• Jump onto the loaded plate until it reaches the bottom.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check for 1,000 mB of Menril Resin in the press or its adjacent basin.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Planks work in a pinch at 250 mB each. A deeper drop can move the plate more than one step.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000300"]
-      tasks: [
-        {id: "7AF3000000000401", type: "auram:integrator_milestone", milestone: "batch/manual_press", icon: "integrateddynamics:bucket_menril_resin"}
-      ]
-      rewards: [
-        {id: "7AF3000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 63}
-        {id: "7AF3000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 4}
-      ]
-    }
-    {
-      id: "7AF3000000000500"
-      title: "Give the Plate a Reset Pulse"
-      icon: "integrateddynamics:wrench"
-      x: -19.279d
-      y: -13.044d
-      description: [
-        "{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
-        "{\"text\":\"• Pulse the side of the Squeezer with redstone after its tank has drained.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep the next log ready when the plate rises.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A lever works for a manual workshop. Pulse it and check the plate before loading another input.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000400"]
-      tasks: [
-        {id: "7AF3000000000501", type: "auram:integrator_milestone", milestone: "gear/minecraft:lever", icon: "minecraft:lever"}
-        {id: "7AF3000000000502", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:wrench", icon: "integrateddynamics:wrench"}
-      ]
-      rewards: [
-        {id: "7AF3000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 60}
-        {id: "7AF3000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000000600"
-      title: "Cast a Menril Block"
-      icon: "integrateddynamics:drying_basin"
-      x: -13.606d
-      y: -16.749d
-      description: [
-        "{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
-        "{\"text\":\"• Place a Drying Basin beside an outlet or pour in a bucket of Menril Resin.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Wait for the liquid to become a solid block and use an empty hand to collect it.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The manual cast consumes 1,000 mB over about 7.5 seconds at the standard rate. Full output can block your next job.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000400"]
-      tasks: [
-        {id: "7AF3000000000601", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:drying_basin", icon: "integrateddynamics:drying_basin"}
-        {id: "7AF3000000000602", type: "auram:integrator_milestone", milestone: "batch/manual_basin", icon: "integrateddynamics:drying_basin"}
-      ]
-      rewards: [
-        {id: "7AF3000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 69}
-        {id: "7AF3000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-        {id: "7AF3000000000612", auto: "disabled", type: "item", item: "integrateddynamics:menril_sapling", count: 2}
-      ]
-    }
-    {
-      id: "7AF3000000000700"
-      title: "Split a Crystal Block"
-      icon: "integrateddynamics:crystalized_menril_chunk"
-      x: -15.81d
-      y: -19.463d
-      description: [
-        "{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
-        "{\"text\":\"• Break a solid Crystalized Menril Block into nine chunks in the crafting grid.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Set a few chunks aside for cables and the Logic Programmer.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Crystal blocks can also go straight into a Battery recipe. Use the kind of stock the next build needs.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000600"]
-      tasks: [
-        {id: "7AF3000000000701", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:crystalized_menril_block", icon: "integrateddynamics:crystalized_menril_block"}
-        {id: "7AF3000000000702", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:crystalized_menril_chunk", icon: "integrateddynamics:crystalized_menril_chunk"}
-      ]
-      rewards: [
-        {id: "7AF3000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 66}
-        {id: "7AF3000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-        {id: "7AF3000000000712", auto: "disabled", type: "random", table_id: 8859424891967959041L}
-      ]
-    }
-    {
-      id: "7AF3000000000800"
-      title: "Keep a Menril Seed Stock"
-      icon: "integrateddynamics:menril_berries"
-      x: -3.592d
-      y: -10.078d
-      description: [
-        "{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
-        "{\"text\":\"• Collect fruit from Menril leaves and set aside some planks.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep a filled log for your tree sample.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The berries are useful for Proto Chorus. Keep a log handy if you need a whole bucket of resin quickly.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000200"]
-      tasks: [
-        {id: "7AF3000000000801", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:menril_berries", icon: "integrateddynamics:menril_berries"}
-        {id: "7AF3000000000802", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:menril_planks", icon: "integrateddynamics:menril_planks"}
-        {id: "7AF3000000000803", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:menril_log_filled", icon: "integrateddynamics:menril_log_filled"}
-      ]
-      rewards: [
-        {id: "7AF3000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 48}
-        {id: "7AF3000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 3}
-      ]
-    }
-    {
-      id: "7AF3000000000900"
-      title: "Light the Workshop"
-      icon: "integrateddynamics:menril_torch"
-      x: -18.015d
-      y: -22.176d
-      description: [
-        "{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
-        "{\"text\":\"• Build Menril lights and try the crystal masonry pieces.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Mark the workshop and leave enough light to read its device labels.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Menril torches and blocks can give connected builds a visual identity.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000700"]
-      tasks: [
-        {id: "7AF3000000000901", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:menril_torch", icon: "integrateddynamics:menril_torch"}
-        {id: "7AF3000000000902", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:menril_torch_stone", icon: "integrateddynamics:menril_torch_stone"}
-        {id: "7AF3000000000903", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:crystalized_menril_brick", icon: "integrateddynamics:crystalized_menril_brick"}
-      ]
-      rewards: [
-        {id: "7AF3000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 72}
-        {id: "7AF3000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000000A00"
-      title: "Build a Battery Bank"
-      icon: "integrateddynamics:energy_battery"
-      x: 3.246d
-      y: -5.235d
-      description: [
-        "{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
-        "{\"text\":\"• Use two crystal blocks, six Menril Chunks and a redstone block to craft the first Energy Battery.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check its tooltip and sit it beside a device that consumes FE.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The standard battery holds 1,000,000 FE. An ordinary Logic Network in Auram can run before you install a battery.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF3000000000A01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:energy_battery", icon: "integrateddynamics:energy_battery"}
-      ]
-      rewards: [
-        {id: "7AF3000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 42}
-        {id: "7AF3000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 2}
-      ]
-    }
-    {
-      id: "7AF3000000000B00"
-      title: "Feed the Coal Generator"
-      icon: "integrateddynamics:coal_generator"
-      x: 5.848d
-      y: -9.432d
-      description: [
-        "{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
-        "{\"text\":\"• Combine an Energy Battery and a furnace to make the Coal Generator.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Add burnable fuel and put storage or a mechanical machine nearby.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Check that the battery or machine's FE actually increases. Fuel in the slot only describes its available supply.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000A00"]
-      tasks: [
-        {id: "7AF3000000000B01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:coal_generator", icon: "integrateddynamics:coal_generator"}
-      ]
-      rewards: [
-        {id: "7AF3000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 48}
-        {id: "7AF3000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 3}
-        {id: "7AF3000000000B12", auto: "disabled", type: "random", table_id: 8859424891967959041L}
-      ]
-    }
-    {
-      id: "7AF3000000000C00"
-      title: "Switch on Battery Output"
-      icon: "integrateddynamics:energy_battery"
-      x: 0.103d
-      y: -15.1d
-      description: [
-        "{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
-        "{\"text\":\"• Apply a redstone signal to a placed battery to enable auto-export.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Watch the receiving device while its input has room.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Sneak-use an item-form battery to toggle its auto-supply mode for compatible items held in your hands.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000B00"]
-      tasks: [
-        {id: "7AF3000000000C01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:energy_battery", icon: "integrateddynamics:energy_battery"}
-        {id: "7AF3000000000C02", type: "auram:integrator_milestone", milestone: "gear/minecraft:redstone_torch", icon: "minecraft:redstone_torch"}
-      ]
-      rewards: [
-        {id: "7AF3000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 54}
-        {id: "7AF3000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 4}
-      ]
-    }
-    {
-      id: "7AF3000000000D00"
-      title: "Run the Mechanical Squeezer"
-      icon: "integrateddynamics:mechanical_squeezer"
-      x: 10.344d
-      y: -12.833d
-      description: [
-        "{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
-        "{\"text\":\"• Put a Menril Log in the input slot yourself with the machine powered.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Wait for the log to turn into Menril Resin and item output.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The basic log cycle uses 80 FE per working tick with the pack preset. A freshly idle press spends 1,280 FE on this batch. If it stalls, inspect the tank and output slots.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000B00"]
-      tasks: [
-        {id: "7AF3000000000D01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:mechanical_squeezer", icon: "integrateddynamics:mechanical_squeezer"}
-        {id: "7AF3000000000D02", type: "auram:integrator_milestone", milestone: "batch/powered_press", icon: "integrateddynamics:mechanical_squeezer"}
-      ]
-      rewards: [
-        {id: "7AF3000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 63}
-        {id: "7AF3000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 4}
-        {id: "7AF3000000000D12", auto: "disabled", type: "random", table_id: 8859424891967959042L}
-      ]
-    }
-    {
-      id: "7AF3000000000E00"
-      title: "Run the Mechanical Drying Basin"
-      icon: "integrateddynamics:mechanical_drying_basin"
-      x: 5.732d
-      y: -19.252d
-      description: [
-        "{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
-        "{\"text\":\"• Pour a bucket of Menril Resin into the Mechanical Drying Basin while its input tank is empty.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Supply FE and confirm it casts a finished block.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Check fluid direction with a bucket before attaching pipes. A manual pour identifies your batch for Integrator progression.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000D00"]
-      tasks: [
-        {id: "7AF3000000000E01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:mechanical_drying_basin", icon: "integrateddynamics:mechanical_drying_basin"}
-        {id: "7AF3000000000E02", type: "auram:integrator_milestone", milestone: "batch/powered_basin", icon: "integrateddynamics:mechanical_drying_basin"}
-      ]
-      rewards: [
-        {id: "7AF3000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 69}
-        {id: "7AF3000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000000F00"
-      title: "Route the Fluid Output"
-      icon: "integrateddynamics:bucket_menril_resin"
-      x: 11.053d
-      y: -17.826d
-      description: [
-        "{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
-        "{\"text\":\"• Try the Mechanical Squeezer's auto-eject control with a suitable tank.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check for transferred resin and keep room in the item's output slots.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The default eject limit is 500 mB per tick. Direction and full tanks matter when a batch appears to stall.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000D00"]
-      tasks: [
-        {id: "7AF3000000000F01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:bucket_menril_resin", icon: "integrateddynamics:bucket_menril_resin"}
-      ]
-      rewards: [
-        {id: "7AF3000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 60}
-        {id: "7AF3000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000001000"
-      title: "Squeeze a Chorus Sample"
-      icon: "integrateddynamics:bucket_liquid_chorus"
-      x: 17.964d
-      y: -14.111d
-      description: [
-        "{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
-        "{\"text\":\"• Press Popped Chorus Fruit for 125 mB of Liquid Chorus per piece.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Save a full bucket for the Basin.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Mechanical Squeezer also supplies Crystalized Chorus Chunks from this recipe.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000D00"]
-      tasks: [
-        {id: "7AF3000000001001", type: "auram:integrator_milestone", milestone: "gear/minecraft:popped_chorus_fruit", icon: "minecraft:popped_chorus_fruit"}
-        {id: "7AF3000000001002", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:bucket_liquid_chorus", icon: "integrateddynamics:bucket_liquid_chorus"}
-      ]
-      rewards: [
-        {id: "7AF3000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 60}
-        {id: "7AF3000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000001100"
-      title: "Make a Proto Chorus Substitute"
-      icon: "integrateddynamics:proto_chorus"
-      x: 18.409d
-      y: -18.06d
-      description: [
-        "{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
-        "{\"text\":\"• Combine two Menril Berries and two Ender Pearls to make Proto Chorus.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Run it through the Mechanical Squeezer to recover some Liquid Chorus.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Popped Chorus Fruit supplies guaranteed chunks in the mechanical recipe. Proto Chorus has its own chance outputs.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001000"]
-      tasks: [
-        {id: "7AF3000000001101", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:proto_chorus", icon: "integrateddynamics:proto_chorus"}
-      ]
-      rewards: [
-        {id: "7AF3000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 66}
-        {id: "7AF3000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000001200"
-      title: "Crystallize Liquid Chorus"
-      icon: "integrateddynamics:crystalized_chorus_block"
-      x: 23.088d
-      y: -14.536d
-      description: [
-        "{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
-        "{\"text\":\"• Cast 1,000 mB of Liquid Chorus in either Basin.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Open the finished block in a crafting grid to produce chunks.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The manual Chorus cast runs twice as long as Menril. The standard Mechanical Basin uses 30 paid ticks.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001000"]
-      tasks: [
-        {id: "7AF3000000001201", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:crystalized_chorus_block", icon: "integrateddynamics:crystalized_chorus_block"}
-        {id: "7AF3000000001202", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:crystalized_chorus_chunk", icon: "integrateddynamics:crystalized_chorus_chunk"}
-      ]
-      rewards: [
-        {id: "7AF3000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 66}
-        {id: "7AF3000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-        {id: "7AF3000000001212", auto: "disabled", type: "random", table_id: 8859424891967959042L}
-      ]
-    }
-    {
-      id: "7AF3000000001300"
-      title: "Commission the Menril Workshop"
-      icon: "integrateddynamics:crystalized_menril_block"
-      x: 6.661d
-      y: -22.371d
-      description: [
-        "{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
-        "{\"text\":\"• Show that your workshop has run a manual cast, a paid Mechanical Squeezer and a paid Mechanical Drying Basin.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Feed the powered inputs yourself so your work is recorded.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use one of the finished blocks to build more battery capacity. Keep the fluid and energy routes visibly separate for the next operator.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000E00"]
-      shape: "diamond"
-      size: 1.7d
-      tasks: [
-        {id: "7AF3000000001301", type: "auram:integrator_milestone", milestone: "batch/manual_basin", icon: "integrateddynamics:crystalized_menril_block"}
-        {id: "7AF3000000001302", type: "auram:integrator_milestone", milestone: "batch/powered_press", icon: "integrateddynamics:crystalized_menril_block"}
-        {id: "7AF3000000001303", type: "auram:integrator_milestone", milestone: "batch/powered_basin", icon: "integrateddynamics:crystalized_menril_block"}
-      ]
-      rewards: [
-        {id: "7AF3000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 132}
-        {id: "7AF3000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 8}
-        {id: "7AF3000000001312", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7AF3000000001313", auto: "disabled", type: "random", table_id: 8859424891967959043L}
-      ]
-    }
-    {
-      id: "7AF3000000001400"
-      title: "Lay a Logic Backbone"
-      icon: "integrateddynamics:cable"
-      x: 7.535d
-      y: 0.202d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Craft Logic Cables and connect a small run of them.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Leave one exposed face for a reader and another for a display.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use a wrench in the native mode you intend. A free cable face can hold a separate device for a different target.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF3000000001401", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:cable", icon: "integrateddynamics:cable"}
-      ]
-      rewards: [
-        {id: "7AF3000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 42}
-        {id: "7AF3000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 2}
-      ]
-    }
-    {
-      id: "7AF3000000001500"
-      title: "Build the Two Transformers"
-      icon: "integrateddynamics:variable_transformer_input"
-      x: 13.577d
-      y: 0.365d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Make Variable Cards from Menril Chunks and Paper.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Make input and output Transformers using their matching sticky and regular pistons.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Transformers are crafting components. Variable Cards carry the values and references used by the finished parts.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001400"]
-      tasks: [
-        {id: "7AF3000000001501", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:variable", icon: "integrateddynamics:variable"}
-        {id: "7AF3000000001502", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:variable_transformer_input", icon: "integrateddynamics:variable_transformer_input"}
-        {id: "7AF3000000001503", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:variable_transformer_output", icon: "integrateddynamics:variable_transformer_output"}
-      ]
-      rewards: [
-        {id: "7AF3000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 48}
-        {id: "7AF3000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 3}
-        {id: "7AF3000000001512", auto: "disabled", type: "random", table_id: 8859424891967959041L}
-      ]
-    }
-    {
-      id: "7AF3000000001600"
-      title: "Install a Redstone Reader"
-      icon: "integrateddynamics:part_redstone_reader"
-      x: 19.618d
-      y: 0.527d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Fit a Redstone Reader pointing at a torch or lever.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Open it and look for the Redstone Value aspect.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The integer aspect is useful if you need different signal strengths. Choose a boolean aspect for a simple on and off state.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001500"]
-      tasks: [
-        {id: "7AF3000000001601", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_redstone_reader", icon: "integrateddynamics:part_redstone_reader"}
-        {id: "7AF3000000001602", type: "auram:integrator_milestone", milestone: "part/reader", icon: "integrateddynamics:part_redstone_reader"}
-      ]
-      rewards: [
-        {id: "7AF3000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 63}
-        {id: "7AF3000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 4}
-        {id: "7AF3000000001612", auto: "disabled", type: "item", item: "integrateddynamics:variable", count: 6}
-      ]
-    }
-    {
-      id: "7AF3000000001700"
-      title: "Capture a Live Signal"
-      icon: "integrateddynamics:variable"
-      x: 24.023d
-      y: -6.97d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Insert a blank Variable Card at a read aspect and take the written card.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Flick the source and watch the aspect's value in the Reader.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The card remembers which part and aspect to look up. Keep that part available on the network where you use the card.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001600"]
-      tasks: [
-        {id: "7AF3000000001701", type: "auram:integrator_milestone", milestone: "card/reader", icon: "integrateddynamics:variable"}
-      ]
-      rewards: [
-        {id: "7AF3000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 69}
-        {id: "7AF3000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000001800"
-      title: "Watch the Signal Change"
-      icon: "integrateddynamics:part_display_panel"
-      x: 26.739d
-      y: -10.18d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Insert the integer Redstone Value card into a Display Panel on the same cable run.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Change the level at the Reader and watch the display.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A missing part ID usually means the card is referenced outside its network or the original reader was replaced.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001700"]
-      tasks: [
-        {id: "7AF3000000001801", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_display_panel", icon: "integrateddynamics:part_display_panel"}
-        {id: "7AF3000000001802", type: "auram:integrator_milestone", milestone: "part/display", icon: "integrateddynamics:part_display_panel"}
-      ]
-      rewards: [
-        {id: "7AF3000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 75}
-        {id: "7AF3000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000001900"
-      title: "Drive a Redstone Writer"
-      icon: "integrateddynamics:part_redstone_writer"
-      x: 28.818d
-      y: -5.94d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Put the Integer Redstone Value card in the Writer’s integer Redstone aspect.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Point it at a lamp and set the Reader source to level 15.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep the signal path separate from the output during the exercise. This makes an accidental feedback loop easy to spot.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001700"]
-      tasks: [
-        {id: "7AF3000000001901", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_redstone_writer", icon: "integrateddynamics:part_redstone_writer"}
-        {id: "7AF3000000001902", type: "auram:integrator_milestone", milestone: "part/transmission", icon: "integrateddynamics:part_redstone_writer"}
-      ]
-      rewards: [
-        {id: "7AF3000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 75}
-        {id: "7AF3000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000001A00"
-      title: "Measure the Block in Front"
-      icon: "integrateddynamics:part_block_reader"
-      x: 25.659d
-      y: 0.689d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Mount a Block Reader facing a solid block.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Open its aspects and try the Block aspect on a Variable Card.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"With a list or comparison in the Logic Programmer, the block value can become part of a filter.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001600"]
-      tasks: [
-        {id: "7AF3000000001A01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_block_reader", icon: "integrateddynamics:part_block_reader"}
-        {id: "7AF3000000001A02", type: "auram:integrator_milestone", milestone: "installed/part_block_reader", icon: "integrateddynamics:part_block_reader"}
-      ]
-      rewards: [
-        {id: "7AF3000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 69}
-        {id: "7AF3000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000001B00"
-      title: "Read a Chest Inventory"
-      icon: "integrateddynamics:part_inventory_reader"
-      x: 23.332d
-      y: 8.242d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Aim an Inventory Reader at a chest with test stacks.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Watch the reported list or counts change as you take out one item.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Try the Machine Reader on a device separately. Different capabilities expose different properties.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001600"]
-      tasks: [
-        {id: "7AF3000000001B01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_inventory_reader", icon: "integrateddynamics:part_inventory_reader"}
-        {id: "7AF3000000001B02", type: "auram:integrator_milestone", milestone: "installed/part_inventory_reader", icon: "integrateddynamics:part_inventory_reader"}
-      ]
-      rewards: [
-        {id: "7AF3000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 69}
-        {id: "7AF3000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000001C00"
-      title: "Act on an Inventory Target"
-      icon: "integrateddynamics:part_inventory_writer"
-      x: 28.21d
-      y: 7.472d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Mount an Inventory Writer and open it to inspect the available write aspects.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Start with an expendable test container while investigating its sided behavior.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The target capability and each selected aspect govern what can be changed. Keep valuable machine inputs out of the test chest.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001B00"]
-      tasks: [
-        {id: "7AF3000000001C01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_inventory_writer", icon: "integrateddynamics:part_inventory_writer"}
-        {id: "7AF3000000001C02", type: "auram:integrator_milestone", milestone: "installed/part_inventory_writer", icon: "integrateddynamics:part_inventory_writer"}
-      ]
-      rewards: [
-        {id: "7AF3000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 75}
-        {id: "7AF3000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000001D00"
-      title: "Read a Fluid Tank"
-      icon: "integrateddynamics:part_fluid_reader"
-      x: 25.751d
-      y: 11.59d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Mount the Fluid Reader facing a filled tank.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use its fluid or quantity aspect to check a known amount of resin.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A tank level readout is a handy way to show that the next crystallization has enough input.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001B00"]
-      tasks: [
-        {id: "7AF3000000001D01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_fluid_reader", icon: "integrateddynamics:part_fluid_reader"}
-        {id: "7AF3000000001D02", type: "auram:integrator_milestone", milestone: "installed/part_fluid_reader", icon: "integrateddynamics:part_fluid_reader"}
-      ]
-      rewards: [
-        {id: "7AF3000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 75}
-        {id: "7AF3000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000001E00"
-      title: "Read the World and Its Entities"
-      icon: "integrateddynamics:part_entity_reader"
-      x: 29.817d
-      y: 0.801d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Install an Entity Reader at a location where a mob or test item can pass.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare its output with a World Reader's time or weather aspect.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Treat a missing entity as an expected state before you wire a Writer to the result.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001A00"]
-      tasks: [
-        {id: "7AF3000000001E01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_entity_reader", icon: "integrateddynamics:part_entity_reader"}
-        {id: "7AF3000000001E02", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_world_reader", icon: "integrateddynamics:part_world_reader"}
-        {id: "7AF3000000001E03", type: "auram:integrator_milestone", milestone: "installed/part_entity_reader", icon: "integrateddynamics:part_entity_reader"}
-      ]
-      rewards: [
-        {id: "7AF3000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 75}
-        {id: "7AF3000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000001F00"
-      title: "Test an Effect or Entity Writer"
-      icon: "integrateddynamics:part_effect_writer"
-      x: 33.925d
-      y: -1.672d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Open the Effect Writer on a test cable and select a compatible aspect.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use a small known input and observe the affected target.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Entity Writer and Effect Writer have different type and target requirements. Inspect their available aspects before sharing a card.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001E00"]
-      tasks: [
-        {id: "7AF3000000001F01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_effect_writer", icon: "integrateddynamics:part_effect_writer"}
-        {id: "7AF3000000001F02", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_entity_writer", icon: "integrateddynamics:part_entity_writer"}
-        {id: "7AF3000000001F03", type: "auram:integrator_milestone", milestone: "installed/part_effect_writer", icon: "integrateddynamics:part_effect_writer"}
-      ]
-      rewards: [
-        {id: "7AF3000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 81}
-        {id: "7AF3000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000002000"
-      title: "Inspect the Audio Parts"
-      icon: "integrateddynamics:part_audio_reader"
-      x: 33.691d
-      y: 3.489d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Install Audio Reader and Audio Writer on a test run.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use a sound source so you can compare the exposed aspects.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep the test sound short and repeatable. Isolate the writer from its reader when exploring feedback behavior.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001E00"]
-      tasks: [
-        {id: "7AF3000000002001", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_audio_reader", icon: "integrateddynamics:part_audio_reader"}
-        {id: "7AF3000000002002", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_audio_writer", icon: "integrateddynamics:part_audio_writer"}
-      ]
-      rewards: [
-        {id: "7AF3000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 72}
-        {id: "7AF3000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000002100"
-      title: "Turn a Signal into Light"
-      icon: "integrateddynamics:part_dynamic_light_panel"
-      x: 30.467d
-      y: -11.6d
-      description: [
-        "{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
-        "{\"text\":\"• Compare a Static Light Panel and a Dynamic Light Panel.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Give the dynamic part a supported value and check the resulting light.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A Display Panel helps expose a type mismatch before you wire a light or output device to the same card.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000001800"]
-      tasks: [
-        {id: "7AF3000000002101", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_static_light_panel", icon: "integrateddynamics:part_static_light_panel"}
-        {id: "7AF3000000002102", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_dynamic_light_panel", icon: "integrateddynamics:part_dynamic_light_panel"}
-      ]
-      rewards: [
-        {id: "7AF3000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 72}
-        {id: "7AF3000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000002200"
-      title: "Open the Logic Programmer"
-      icon: "integrateddynamics:logic_programmer"
-      x: 3.067d
-      y: 5.299d
-      description: [
-        "{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
-        "{\"text\":\"• Build the Logic Programmer and open its interface.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use the name box to find Integer among the value types.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"You can craft the block and portable versions back and forth. Both produce native Variable Cards.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF3000000002201", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:logic_programmer", icon: "integrateddynamics:logic_programmer"}
-      ]
-      rewards: [
-        {id: "7AF3000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 42}
-        {id: "7AF3000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 2}
-      ]
-    }
-    {
-      id: "7AF3000000002300"
-      title: "Write Your First Integer"
-      icon: "integrateddynamics:variable"
-      x: 5.526d
-      y: 9.547d
-      description: [
-        "{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
-        "{\"text\":\"• Select Integer and choose a value such as 2.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Insert a blank Variable Card in the write slot and take the resulting constant.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Write another card with 3. Constants stay the same when their world surroundings change.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002200"]
-      tasks: [
-        {id: "7AF3000000002301", type: "auram:integrator_milestone", milestone: "card/constant", icon: "integrateddynamics:variable"}
-      ]
-      rewards: [
-        {id: "7AF3000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 57}
-        {id: "7AF3000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 3}
-        {id: "7AF3000000002312", auto: "disabled", type: "random", table_id: 8859424891967959041L}
-      ]
-    }
-    {
-      id: "7AF3000000002400"
-      title: "Make an Addition Expression"
-      icon: "integrateddynamics:logic_programmer"
-      x: 7.984d
-      y: 13.795d
-      description: [
-        "{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
-        "{\"text\":\"• Select Addition, put your two Integer cards into its operand slots, and place a blank card in the write slot.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Take the expression card.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"An expression stores references. The values are brought together when the network evaluates the expression.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002300"]
-      tasks: [
-        {id: "7AF3000000002401", type: "auram:integrator_milestone", milestone: "card/operator", icon: "integrateddynamics:logic_programmer"}
-      ]
-      rewards: [
-        {id: "7AF3000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 63}
-        {id: "7AF3000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 4}
-      ]
-    }
-    {
-      id: "7AF3000000002500"
-      title: "Bring the Operands into Scope"
-      icon: "integrateddynamics:variablestore"
-      x: 15.983d
-      y: 15.457d
-      description: [
-        "{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
-        "{\"text\":\"• Put the original Integer cards in a Variable Store on the same connected run as the Display Panel.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Insert the Addition card in the panel to see 5.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"When a card loses scope, check the operands printed on the Addition card and the IDs of the stored cards.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002400"]
-      tasks: [
-        {id: "7AF3000000002501", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:variablestore", icon: "integrateddynamics:variablestore"}
-      ]
-      rewards: [
-        {id: "7AF3000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 60}
-        {id: "7AF3000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-        {id: "7AF3000000002512", auto: "disabled", type: "random", table_id: 8859424891967959042L}
-      ]
-    }
-    {
-      id: "7AF3000000002600"
-      title: "Write a Typed List"
-      icon: "integrateddynamics:variable"
-      x: 7.399d
-      y: 18.912d
-      description: [
-        "{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
-        "{\"text\":\"• Select List in the Logic Programmer, set a type and enter a few values of that type.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Write the list into a card and inspect it in a Display Panel.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use a short list for your first tests. Check input and output types before applying a predicate.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002400"]
-      tasks: [
-        {id: "7AF3000000002601", type: "auram:integrator_milestone", milestone: "card/list", icon: "integrateddynamics:variable"}
-      ]
-      rewards: [
-        {id: "7AF3000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 69}
-        {id: "7AF3000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000002700"
-      title: "Turn an Operator into a Filter"
-      icon: "integrateddynamics:logic_programmer"
-      x: 8.598d
-      y: 21.976d
-      description: [
-        "{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
-        "{\"text\":\"• Build a predicate and apply it to a typed list.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare the input and filtered results in two displays.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use a predicate that takes one list element and returns Boolean. Apply and Filter work at different levels of the expression.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002600"]
-      tasks: [
-        {id: "7AF3000000002701", type: "auram:integrator_milestone", milestone: "card/list", icon: "integrateddynamics:logic_programmer"}
-        {id: "7AF3000000002702", type: "auram:integrator_milestone", milestone: "card/operator", icon: "integrateddynamics:logic_programmer"}
-      ]
-      rewards: [
-        {id: "7AF3000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 75}
-        {id: "7AF3000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000002800"
-      title: "Read a Lectern's Data"
-      icon: "integrateddynamics:part_block_reader"
-      x: 1.008d
-      y: 19.735d
-      description: [
-        "{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
-        "{\"text\":\"• Face a Block Reader toward a lectern containing a book.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Capture its block entity NBT in a Variable Card and put that card in a Display Panel.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Change a page and compare the result. Then try the guide’s NBT operators to isolate one field.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002400"]
-      tasks: [
-        {id: "7AF3000000002801", type: "auram:integrator_milestone", milestone: "logic/nbt", icon: "integrateddynamics:part_block_reader"}
-      ]
-      rewards: [
-        {id: "7AF3000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 69}
-        {id: "7AF3000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000002900"
-      title: "Look Up a Machine Recipe"
-      icon: "integrateddynamics:part_machine_reader"
-      x: 18.573d
-      y: 17.961d
-      description: [
-        "{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
-        "{\"text\":\"• Face a Machine Reader at a Crafting Table.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Inspect its recipe aspects and try the guide's Recipe By Output example with a chest.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Recipe availability follows the target capability. The Logic Programmer can also define one by hand.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002500"]
-      tasks: [
-        {id: "7AF3000000002901", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_machine_reader", icon: "integrateddynamics:part_machine_reader"}
-        {id: "7AF3000000002902", type: "auram:integrator_milestone", milestone: "installed/part_machine_reader", icon: "integrateddynamics:part_machine_reader"}
-      ]
-      rewards: [
-        {id: "7AF3000000002910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 75}
-        {id: "7AF3000000002911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000002A00"
-      title: "Write the Oak Planks Recipe"
-      icon: "integrateddynamics:logic_programmer"
-      x: 24.351d
-      y: 18.247d
-      description: [
-        "{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
-        "{\"text\":\"• In the Logic Programmer select Recipe.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Define one Oak Log input and four Oak Planks output, then write a fresh Variable Card.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Ingredients and results are typed. A small vanilla recipe makes the first Crafting Interface validation easy to recognize.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002900"]
-      tasks: [
-        {id: "7AF3000000002A01", type: "auram:integrator_milestone", milestone: "card/recipe", icon: "integrateddynamics:logic_programmer"}
-      ]
-      rewards: [
-        {id: "7AF3000000002A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 81}
-        {id: "7AF3000000002A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000002B00"
-      title: "Inspect Machine Controls"
-      icon: "integrateddynamics:part_machine_writer"
-      x: 17.636d
-      y: 22.356d
-      description: [
-        "{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
-        "{\"text\":\"• Mount a Machine Writer facing a supported machine.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Open its GUI to read the control aspects and their expected value types.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Start with a device that has a reliable redstone control setting so you can compare the results.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002900"]
-      tasks: [
-        {id: "7AF3000000002B01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_machine_writer", icon: "integrateddynamics:part_machine_writer"}
-        {id: "7AF3000000002B02", type: "auram:integrator_milestone", milestone: "installed/part_machine_writer", icon: "integrateddynamics:part_machine_writer"}
-      ]
-      rewards: [
-        {id: "7AF3000000002B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 81}
-        {id: "7AF3000000002B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000002C00"
-      title: "Make a Wrench and Labeller"
-      icon: "integrateddynamics:labeller"
-      x: -3.996d
-      y: 4.919d
-      description: [
-        "{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
-        "{\"text\":\"• Give your first line a Wrench and a Labeller.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Inspect which mode your Wrench is in and give an important card a recognizable label.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Label the card where its identity matters. Labelling a part is useful when many displays share one cable run.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF3000000002C01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:wrench", icon: "integrateddynamics:wrench"}
-        {id: "7AF3000000002C02", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:labeller", icon: "integrateddynamics:labeller"}
-      ]
-      rewards: [
-        {id: "7AF3000000002C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 42}
-        {id: "7AF3000000002C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 2}
-      ]
-    }
-    {
-      id: "7AF3000000002D00"
-      title: "Hide a Cable Run"
-      icon: "integrateddynamics:facade"
-      x: -3.44d
-      y: 10.109d
-      description: [
-        "{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
-        "{\"text\":\"• Apply a Facade to an isolated Logic Cable and check that the run still carries values.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Leave access to the parts you need to inspect.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep a service space for Wrench work when closing the wall.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002C00"]
-      tasks: [
-        {id: "7AF3000000002D01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:facade", icon: "integrateddynamics:facade"}
-      ]
-      rewards: [
-        {id: "7AF3000000002D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 48}
-        {id: "7AF3000000002D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 3}
-        {id: "7AF3000000002D12", auto: "disabled", type: "random", table_id: 8859424891967959041L}
-      ]
-    }
-    {
-      id: "7AF3000000002E00"
-      title: "Set a Part Offset"
-      icon: "integrateddynamics:enhancement_offset"
-      x: -7.199d
-      y: 8.862d
-      description: [
-        "{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
-        "{\"text\":\"• Use the Wrench's offset mode to pick a local target for a part.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check the offset controls while viewing the intended block or machine.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Auram caps normal part offsets at 32 blocks. Start with a small offset and a block with a distinctive readout.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002C00"]
-      tasks: [
-        {id: "7AF3000000002E01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:enhancement_offset", icon: "integrateddynamics:enhancement_offset"}
-      ]
-      rewards: [
-        {id: "7AF3000000002E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 48}
-        {id: "7AF3000000002E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 3}
-      ]
-    }
-    {
-      id: "7AF3000000002F00"
-      title: "Join Two Facing Endpoints"
-      icon: "integrateddynamics:part_connector_mono_directional"
-      x: -10.402d
-      y: 12.806d
-      description: [
-        "{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
-        "{\"text\":\"• Place Mono-Directional Connectors to face one another across a gap.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check that a card from one side resolves on the other.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The 512-block directional limit is a cap. Endpoint alignment and chunk availability still matter.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002E00"]
-      tasks: [
-        {id: "7AF3000000002F01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_connector_mono_directional", icon: "integrateddynamics:part_connector_mono_directional"}
-        {id: "7AF3000000002F02", type: "auram:integrator_milestone", milestone: "installed/part_connector_mono_directional", icon: "integrateddynamics:part_connector_mono_directional"}
-      ]
-      rewards: [
-        {id: "7AF3000000002F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 63}
-        {id: "7AF3000000002F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 4}
-      ]
-    }
-    {
-      id: "7AF3000000003000"
-      title: "Repeat an Omni Group ID"
-      icon: "integrateddynamics:part_connector_omni_directional"
-      x: -13.606d
-      y: 16.749d
-      description: [
-        "{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
-        "{\"text\":\"• Make one Omni-Directional Connector and craft another using the existing group.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Place both and compare their group ID tooltips or readouts.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A matched group can link endpoints between dimensions when the relevant ends are active.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002F00"]
-      tasks: [
-        {id: "7AF3000000003001", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_connector_omni_directional", icon: "integrateddynamics:part_connector_omni_directional"}
-        {id: "7AF3000000003002", type: "auram:integrator_milestone", milestone: "installed/part_connector_omni_directional", icon: "integrateddynamics:part_connector_omni_directional"}
-      ]
-      rewards: [
-        {id: "7AF3000000003010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 69}
-        {id: "7AF3000000003011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-        {id: "7AF3000000003012", auto: "disabled", type: "random", table_id: 8859424891967959042L}
-      ]
-    }
-    {
-      id: "7AF3000000003100"
-      title: "Read Across Dimensions"
-      icon: "integrateddynamics:part_extradimensional_reader"
-      x: -15.81d
-      y: 19.463d
-      description: [
-        "{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
-        "{\"text\":\"• Mount an Extradimensional Reader and open its aspects.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try the cross-world properties with your network and any remote endpoint loaded.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Check the native part's target and the correct dimension before debugging the logic expression.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003000"]
-      tasks: [
-        {id: "7AF3000000003101", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_extradimensional_reader", icon: "integrateddynamics:part_extradimensional_reader"}
-        {id: "7AF3000000003102", type: "auram:integrator_milestone", milestone: "installed/part_extradimensional_reader", icon: "integrateddynamics:part_extradimensional_reader"}
-      ]
-      rewards: [
-        {id: "7AF3000000003110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 75}
-        {id: "7AF3000000003111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000003200"
-      title: "Take a Static Snapshot"
-      icon: "integrateddynamics:materializer"
-      x: -10.304d
-      y: 6.81d
-      description: [
-        "{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
-        "{\"text\":\"• Insert a working dynamic card at the top of a connected Materializer and a blank card in its writing slot.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Take the snapshot and change the input.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The new card keeps its sampled value. The original dynamic card still reflects the current source.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000002C00"]
-      tasks: [
-        {id: "7AF3000000003201", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:materializer", icon: "integrateddynamics:materializer"}
-        {id: "7AF3000000003202", type: "auram:integrator_milestone", milestone: "logic/materializer", icon: "integrateddynamics:materializer"}
-      ]
-      rewards: [
-        {id: "7AF3000000003210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 57}
-        {id: "7AF3000000003211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 3}
-      ]
-    }
-    {
-      id: "7AF3000000003300"
-      title: "Give the Signal a Stable Reference"
-      icon: "integrateddynamics:proxy"
-      x: -14.89d
-      y: 9.84d
-      description: [
-        "{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
-        "{\"text\":\"• Put the source card in a Proxy and create a proxy card.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Display it, then replace the source card with one of the same type.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Other parts keep using the proxy's ID while the source is replaced. Keep its network scope intact.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003200"]
-      tasks: [
-        {id: "7AF3000000003301", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:proxy", icon: "integrateddynamics:proxy"}
-        {id: "7AF3000000003302", type: "auram:integrator_milestone", milestone: "logic/proxy", icon: "integrateddynamics:proxy"}
-      ]
-      rewards: [
-        {id: "7AF3000000003310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 63}
-        {id: "7AF3000000003311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 4}
-      ]
-    }
-    {
-      id: "7AF3000000003400"
-      title: "Compare Present and Past"
-      icon: "integrateddynamics:delay"
-      x: -19.475d
-      y: 12.87d
-      description: [
-        "{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
-        "{\"text\":\"• Feed the Delayer a changing value and create its output card.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Set a small interval and watch two displays for current and past samples.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"History is bounded. Default machine configuration allows up to 1,024 samples, and the interval controls their spacing.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003300"]
-      tasks: [
-        {id: "7AF3000000003401", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:delay", icon: "integrateddynamics:delay"}
-      ]
-      rewards: [
-        {id: "7AF3000000003410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 60}
-        {id: "7AF3000000003411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000003500"
-      title: "Build a Storage Terminal"
-      icon: "integratedterminals:part_terminal_storage"
-      x: -7.54d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
-        "{\"text\":\"• Make a Storage Terminal and mount it on Logic Cable facing you.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Put an Energy Battery on that network and open the terminal.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Energy is the storage type provided by Auram's installed Dynamics stack. The display totals the linked batteries.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF3000000003501", type: "auram:integrator_milestone", milestone: "gear/integratedterminals:part_terminal_storage", icon: "integratedterminals:part_terminal_storage"}
-      ]
-      rewards: [
-        {id: "7AF3000000003510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 42}
-        {id: "7AF3000000003511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 2}
-        {id: "7AF3000000003512", auto: "disabled", type: "random", table_id: 8859424891967959041L}
-      ]
-    }
-    {
-      id: "7AF3000000003600"
-      title: "Read the Energy Tab"
-      icon: "integratedterminals:part_terminal_storage"
-      x: -12.227d
-      y: 4.554d
-      description: [
-        "{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
-        "{\"text\":\"• Open the attached Storage Terminal with a battery connected.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare the Energy tab's total and capacity as a second battery is added.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"An empty battery contributes capacity. The Energy tab shows both stored FE and the available reservoir.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003500"]
-      tasks: [
-        {id: "7AF3000000003601", type: "auram:integrator_milestone", milestone: "terminal/storage", icon: "integratedterminals:part_terminal_storage"}
-        {id: "7AF3000000003602", type: "auram:integrator_milestone", milestone: "terminal/energy", icon: "integratedterminals:part_terminal_storage"}
-      ]
-      rewards: [
-        {id: "7AF3000000003610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 57}
-        {id: "7AF3000000003611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 3}
-      ]
-    }
-    {
-      id: "7AF3000000003700"
-      title: "Cut the Terminal Glass"
-      icon: "integratedterminals:menril_glass"
-      x: -13.091d
-      y: 2.793d
-      description: [
-        "{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
-        "{\"text\":\"• Craft Menril Glass and Chorus Glass.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Reserve a piece for your terminal work and arrange the rest near the relevant fluid vats.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The two kinds of glass come from different crystal routes.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003500"]
-      tasks: [
-        {id: "7AF3000000003701", type: "auram:integrator_milestone", milestone: "gear/integratedterminals:menril_glass", icon: "integratedterminals:menril_glass"}
-        {id: "7AF3000000003702", type: "auram:integrator_milestone", milestone: "gear/integratedterminals:chorus_glass", icon: "integratedterminals:chorus_glass"}
-      ]
-      rewards: [
-        {id: "7AF3000000003710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 48}
-        {id: "7AF3000000003711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 3}
-      ]
-    }
-    {
-      id: "7AF3000000003800"
-      title: "Link a Portable Storage Terminal"
-      icon: "integratedterminals:terminal_storage_portable"
-      x: -17.668d
-      y: 6.58d
-      description: [
-        "{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
-        "{\"text\":\"• Use the Portable Storage Terminal on an Omni-Directional Connector face to save the group ID.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Open it and compare its FE reading with the fixed terminal.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"An unloaded or unlinked group produces a native network error. Check the ID before moving the terminal to another base.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003600"]
-      tasks: [
-        {id: "7AF3000000003801", type: "auram:integrator_milestone", milestone: "gear/integratedterminals:terminal_storage_portable", icon: "integratedterminals:terminal_storage_portable"}
-        {id: "7AF3000000003802", type: "auram:integrator_milestone", milestone: "terminal/portable", icon: "integratedterminals:terminal_storage_portable"}
-      ]
-      rewards: [
-        {id: "7AF3000000003810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 63}
-        {id: "7AF3000000003811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 4}
-      ]
-    }
-    {
-      id: "7AF3000000003900"
-      title: "Mount a Crafting Interface"
-      icon: "integratedcrafting:part_interface_crafting"
-      x: -13.365d
-      y: -1.874d
-      description: [
-        "{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
-        "{\"text\":\"• On a test cable, point a Crafting Interface at the Crafting Table it should use.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Open its recipe slots.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The placement target and selected channel determine where the resulting recipe is exposed.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003500"]
-      tasks: [
-        {id: "7AF3000000003901", type: "auram:integrator_milestone", milestone: "gear/integratedcrafting:part_interface_crafting", icon: "integratedcrafting:part_interface_crafting"}
-        {id: "7AF3000000003902", type: "auram:integrator_milestone", milestone: "installed/part_interface_crafting", icon: "integratedcrafting:part_interface_crafting"}
-      ]
-      rewards: [
-        {id: "7AF3000000003910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 57}
-        {id: "7AF3000000003911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 3}
-      ]
-    }
-    {
-      id: "7AF3000000003A00"
-      title: "Register an Actual Recipe"
-      icon: "integratedcrafting:part_interface_crafting"
-      x: -19.312d
-      y: -2.709d
-      description: [
-        "{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
-        "{\"text\":\"• Write the one Oak Log to four Oak Planks Recipe card.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Insert it in the interface aimed at a Crafting Table and wait for the green check.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The index shows that the Recipe registered. A crafting job also needs an ingredient network that can supply the Oak Log.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003900"]
-      tasks: [
-        {id: "7AF3000000003A01", type: "auram:integrator_milestone", milestone: "card/recipe", icon: "integratedcrafting:part_interface_crafting"}
-        {id: "7AF3000000003A02", type: "auram:integrator_milestone", milestone: "craft/interface", icon: "integratedcrafting:part_interface_crafting"}
-      ]
-      rewards: [
-        {id: "7AF3000000003A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 63}
-        {id: "7AF3000000003A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 4}
-        {id: "7AF3000000003A12", auto: "disabled", type: "item", item: "integrateddynamics:variable", count: 12}
-        {id: "7AF3000000003A13", auto: "disabled", type: "random", table_id: 8859424891967959042L}
-      ]
-    }
-    {
-      id: "7AF3000000003B00"
-      title: "Check the Jobs Terminal"
-      icon: "integratedterminals:part_terminal_crafting_job"
-      x: -25.675d
-      y: -0.0d
-      description: [
-        "{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
-        "{\"text\":\"• Attach the Crafting Job Terminal to the same network and open it.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare the configured recipe with the current jobs list.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Auram ships the Crafting and Terminals add-ons. A full Oak Log job needs an item ingredient provider such as Integrated Tunnels.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003A00"]
-      tasks: [
-        {id: "7AF3000000003B01", type: "auram:integrator_milestone", milestone: "gear/integratedterminals:part_terminal_crafting_job", icon: "integratedterminals:part_terminal_crafting_job"}
-        {id: "7AF3000000003B02", type: "auram:integrator_milestone", milestone: "terminal/jobs", icon: "integratedterminals:part_terminal_crafting_job"}
-      ]
-      rewards: [
-        {id: "7AF3000000003B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 69}
-        {id: "7AF3000000003B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-        {id: "7AF3000000003B12", auto: "disabled", type: "item", item: "integratedterminals:menril_glass", count: 4}
-      ]
-    }
-    {
-      id: "7AF3000000003C00"
-      title: "Configure a Crafting Writer"
-      icon: "integratedcrafting:part_crafting_writer"
-      x: -24.741d
-      y: -5.278d
-      description: [
-        "{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
-        "{\"text\":\"• Place a Crafting Writer and open its aspects.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Locate the Recipe aspect and check the selected channel against the interface.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Study missing ingredient and job limits through the Network Reader. Complete physical item jobs when the relevant provider is available.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003A00"]
-      tasks: [
-        {id: "7AF3000000003C01", type: "auram:integrator_milestone", milestone: "gear/integratedcrafting:part_crafting_writer", icon: "integratedcrafting:part_crafting_writer"}
-        {id: "7AF3000000003C02", type: "auram:integrator_milestone", milestone: "installed/part_crafting_writer", icon: "integratedcrafting:part_crafting_writer"}
-      ]
-      rewards: [
-        {id: "7AF3000000003C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 69}
-        {id: "7AF3000000003C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000003D00"
-      title: "Compare the Attuned Interface"
-      icon: "integratedcrafting:part_interface_crafting_attuned"
-      x: -23.109d
-      y: -8.606d
-      description: [
-        "{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
-        "{\"text\":\"• Fit an Attuned Crafting Interface to a supported target and inspect its sided settings.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• See which recipes the target exposes natively.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use the item, fluid and energy destination settings when a supported machine's sides differ. Keep channels separate while debugging.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003A00"]
-      tasks: [
-        {id: "7AF3000000003D01", type: "auram:integrator_milestone", milestone: "gear/integratedcrafting:part_interface_crafting_attuned", icon: "integratedcrafting:part_interface_crafting_attuned"}
-        {id: "7AF3000000003D02", type: "auram:integrator_milestone", milestone: "installed/part_interface_crafting_attuned", icon: "integratedcrafting:part_interface_crafting_attuned"}
-      ]
-      rewards: [
-        {id: "7AF3000000003D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 69}
-        {id: "7AF3000000003D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000003E00"
-      title: "Expose the Recipe Index"
-      icon: "integrateddynamics:part_network_reader"
-      x: -29.714d
-      y: 2.067d
-      description: [
-        "{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
-        "{\"text\":\"• Add a Network Reader and look for the Crafting add-on's recipe and job aspects.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Send one of those results to a Display Panel.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The missing ingredient list can reveal a storage-provider gap before you rebuild a working interface.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003B00"]
-      tasks: [
-        {id: "7AF3000000003E01", type: "auram:integrator_milestone", milestone: "gear/integrateddynamics:part_network_reader", icon: "integrateddynamics:part_network_reader"}
-        {id: "7AF3000000003E02", type: "auram:integrator_milestone", milestone: "installed/part_network_reader", icon: "integrateddynamics:part_network_reader"}
-      ]
-      rewards: [
-        {id: "7AF3000000003E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 75}
-        {id: "7AF3000000003E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 5}
-      ]
-    }
-    {
-      id: "7AF3000000003F00"
-      title: "Commission the Controls Network"
-      icon: "integrateddynamics:logic_programmer"
-      x: -29.714d
-      y: -2.067d
-      description: [
-        "{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
-        "{\"text\":\"• Demonstrate a live redstone display, write an operator expression, and register a recipe at a Crafting Interface.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Open both a live battery terminal and the Jobs Terminal.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep the recipe index, battery channel and logic display on known network runs so a teammate can check them later.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF3000000003B00"]
-      shape: "diamond"
-      size: 1.7d
-      tasks: [
-        {id: "7AF3000000003F01", type: "auram:integrator_milestone", milestone: "card/operator", icon: "integrateddynamics:logic_programmer"}
-        {id: "7AF3000000003F02", type: "auram:integrator_milestone", milestone: "part/display", icon: "integrateddynamics:logic_programmer"}
-        {id: "7AF3000000003F03", type: "auram:integrator_milestone", milestone: "craft/interface", icon: "integrateddynamics:logic_programmer"}
-        {id: "7AF3000000003F04", type: "auram:integrator_milestone", milestone: "terminal/energy", icon: "integrateddynamics:logic_programmer"}
-        {id: "7AF3000000003F05", type: "auram:integrator_milestone", milestone: "terminal/jobs", icon: "integrateddynamics:logic_programmer"}
-      ]
-      rewards: [
-        {id: "7AF3000000003F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:integrator", amount: 132}
-        {id: "7AF3000000003F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:integrator", amount: 8}
-        {id: "7AF3000000003F12", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7AF3000000003F13", auto: "disabled", type: "random", table_id: 8859424891967959043L}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "integrateddynamics"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "integrateddynamics:logic_programmer"
+	id: "7AF3000000000000"
+	order_index: 23
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Integrated Dynamics\",\"color\":\"#5BCED2\",\"bold\":true}"
+				"{\"text\":\"• Open On the Dynamics of Integration from Books, including your Book of Holding copy.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Making your first working Integrator device also opens the Journal.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Craft the guide from a Book and two Crystalized Menril Chunks. Its index includes tutorials and a reference for each component.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:on_the_dynamics_of_integration"
+			id: "7AF3000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AF3000000000110"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AF3000000000111"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "integrateddynamics:on_the_dynamics_of_integration"
+				id: "7AF3000000000101"
+				milestone: "discovery"
+				type: "auram:integrator_milestone"
+			}]
+			title: "On the Dynamics of Integration"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AF3000000000100"]
+			description: [
+				"{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
+				"{\"text\":\"• Look for a Meneglin or a Menril tree in the Overworld.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Save a sapling and a log for the workshop.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Fruit, timber and resin each have their own uses. Replant a stand near your press to shorten the trip.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:menril_sapling"
+			id: "7AF3000000000200"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AF3000000000210"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF3000000000211"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "integrateddynamics:menril_sapling"
+					id: "7AF3000000000201"
+					milestone: "gear/integrateddynamics:menril_sapling"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:menril_log"
+					id: "7AF3000000000202"
+					milestone: "gear/integrateddynamics:menril_log"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Find a Menril Stand"
+			x: -3.996d
+			y: -4.919d
+		}
+		{
+			dependencies: ["7AF3000000000200"]
+			description: [
+				"{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
+				"{\"text\":\"• Craft the Squeezer and place it with room above it.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Insert one whole Menril Log into the raised press.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The side outlets follow the Squeezer's axis. Leave room beside both until you see where the resin flows.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:squeezer"
+			id: "7AF3000000000300"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF3000000000310"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF3000000000311"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:squeezer"
+				id: "7AF3000000000301"
+				milestone: "gear/integrateddynamics:squeezer"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Build a Squeezer"
+			x: -8.793d
+			y: -7.966d
+		}
+		{
+			dependencies: ["7AF3000000000300"]
+			description: [
+				"{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
+				"{\"text\":\"• Jump onto the loaded plate until it reaches the bottom.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check for 1,000 mB of Menril Resin in the press or its adjacent basin.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Planks work in a pinch at 250 mB each. A deeper drop can move the plate more than one step.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:bucket_menril_resin"
+			id: "7AF3000000000400"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF3000000000410"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF3000000000411"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:bucket_menril_resin"
+				id: "7AF3000000000401"
+				milestone: "batch/manual_press"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Put Your Weight on It"
+			x: -12.705d
+			y: -11.511d
+		}
+		{
+			dependencies: ["7AF3000000000400"]
+			description: [
+				"{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
+				"{\"text\":\"• Pulse the side of the Squeezer with redstone after its tank has drained.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep the next log ready when the plate rises.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A lever works for a manual workshop. Pulse it and check the plate before loading another input.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:wrench"
+			id: "7AF3000000000500"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AF3000000000510"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000000511"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "minecraft:lever"
+					id: "7AF3000000000501"
+					milestone: "gear/minecraft:lever"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:wrench"
+					id: "7AF3000000000502"
+					milestone: "gear/integrateddynamics:wrench"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Give the Plate a Reset Pulse"
+			x: -19.279d
+			y: -13.044d
+		}
+		{
+			dependencies: ["7AF3000000000400"]
+			description: [
+				"{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
+				"{\"text\":\"• Place a Drying Basin beside an outlet or pour in a bucket of Menril Resin.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Wait for the liquid to become a solid block and use an empty hand to collect it.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The manual cast consumes 1,000 mB over about 7.5 seconds at the standard rate. Full output can block your next job.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:drying_basin"
+			id: "7AF3000000000600"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF3000000000610"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000000611"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AF3000000000612"
+					item: "integrateddynamics:menril_sapling"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:drying_basin"
+					id: "7AF3000000000601"
+					milestone: "gear/integrateddynamics:drying_basin"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:drying_basin"
+					id: "7AF3000000000602"
+					milestone: "batch/manual_basin"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Cast a Menril Block"
+			x: -13.606d
+			y: -16.749d
+		}
+		{
+			dependencies: ["7AF3000000000600"]
+			description: [
+				"{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
+				"{\"text\":\"• Break a solid Crystalized Menril Block into nine chunks in the crafting grid.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Set a few chunks aside for cables and the Logic Programmer.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Crystal blocks can also go straight into a Battery recipe. Use the kind of stock the next build needs.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:crystalized_menril_chunk"
+			id: "7AF3000000000700"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AF3000000000710"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000000711"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000000712"
+					table_id: 8859424891967959041L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:crystalized_menril_block"
+					id: "7AF3000000000701"
+					milestone: "gear/integrateddynamics:crystalized_menril_block"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:crystalized_menril_chunk"
+					id: "7AF3000000000702"
+					milestone: "gear/integrateddynamics:crystalized_menril_chunk"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Split a Crystal Block"
+			x: -15.81d
+			y: -19.463d
+		}
+		{
+			dependencies: ["7AF3000000000200"]
+			description: [
+				"{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
+				"{\"text\":\"• Collect fruit from Menril leaves and set aside some planks.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep a filled log for your tree sample.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The berries are useful for Proto Chorus. Keep a log handy if you need a whole bucket of resin quickly.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:menril_berries"
+			id: "7AF3000000000800"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF3000000000810"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF3000000000811"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:menril_berries"
+					id: "7AF3000000000801"
+					milestone: "gear/integrateddynamics:menril_berries"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:menril_planks"
+					id: "7AF3000000000802"
+					milestone: "gear/integrateddynamics:menril_planks"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:menril_log_filled"
+					id: "7AF3000000000803"
+					milestone: "gear/integrateddynamics:menril_log_filled"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Keep a Menril Seed Stock"
+			x: -3.592d
+			y: -10.078d
+		}
+		{
+			dependencies: ["7AF3000000000700"]
+			description: [
+				"{\"text\":\"The Menril Workshop\",\"color\":\"#9CD8C1\",\"bold\":true}"
+				"{\"text\":\"• Build Menril lights and try the crystal masonry pieces.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Mark the workshop and leave enough light to read its device labels.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Menril torches and blocks can give connected builds a visual identity.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:menril_torch"
+			id: "7AF3000000000900"
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7AF3000000000910"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000000911"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:menril_torch"
+					id: "7AF3000000000901"
+					milestone: "gear/integrateddynamics:menril_torch"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:menril_torch_stone"
+					id: "7AF3000000000902"
+					milestone: "gear/integrateddynamics:menril_torch_stone"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:crystalized_menril_brick"
+					id: "7AF3000000000903"
+					milestone: "gear/integrateddynamics:crystalized_menril_brick"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Light the Workshop"
+			x: -18.015d
+			y: -22.176d
+		}
+		{
+			dependencies: ["7AF3000000000100"]
+			description: [
+				"{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
+				"{\"text\":\"• Use two crystal blocks, six Menril Chunks and a redstone block to craft the first Energy Battery.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check its tooltip and sit it beside a device that consumes FE.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The standard battery holds 1,000,000 FE. An ordinary Logic Network in Auram can run before you install a battery.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:energy_battery"
+			id: "7AF3000000000A00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AF3000000000A10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF3000000000A11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "integrateddynamics:energy_battery"
+				id: "7AF3000000000A01"
+				milestone: "gear/integrateddynamics:energy_battery"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Build a Battery Bank"
+			x: 3.246d
+			y: -5.235d
+		}
+		{
+			dependencies: ["7AF3000000000A00"]
+			description: [
+				"{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
+				"{\"text\":\"• Combine an Energy Battery and a furnace to make the Coal Generator.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Add burnable fuel and put storage or a mechanical machine nearby.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Check that the battery or machine's FE actually increases. Fuel in the slot only describes its available supply.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:coal_generator"
+			id: "7AF3000000000B00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF3000000000B10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF3000000000B11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000000B12"
+					table_id: 8859424891967959041L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:coal_generator"
+				id: "7AF3000000000B01"
+				milestone: "gear/integrateddynamics:coal_generator"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Feed the Coal Generator"
+			x: 5.848d
+			y: -9.432d
+		}
+		{
+			dependencies: ["7AF3000000000B00"]
+			description: [
+				"{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
+				"{\"text\":\"• Apply a redstone signal to a placed battery to enable auto-export.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Watch the receiving device while its input has room.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Sneak-use an item-form battery to toggle its auto-supply mode for compatible items held in your hands.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:energy_battery"
+			id: "7AF3000000000C00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AF3000000000C10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF3000000000C11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:energy_battery"
+					id: "7AF3000000000C01"
+					milestone: "gear/integrateddynamics:energy_battery"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "minecraft:redstone_torch"
+					id: "7AF3000000000C02"
+					milestone: "gear/minecraft:redstone_torch"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Switch on Battery Output"
+			x: 0.103d
+			y: -15.1d
+		}
+		{
+			dependencies: ["7AF3000000000B00"]
+			description: [
+				"{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
+				"{\"text\":\"• Put a Menril Log in the input slot yourself with the machine powered.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Wait for the log to turn into Menril Resin and item output.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The basic log cycle uses 80 FE per working tick with the pack preset. A freshly idle press spends 1,280 FE on this batch. If it stalls, inspect the tank and output slots.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:mechanical_squeezer"
+			id: "7AF3000000000D00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF3000000000D10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF3000000000D11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000000D12"
+					table_id: 8859424891967959042L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:mechanical_squeezer"
+					id: "7AF3000000000D01"
+					milestone: "gear/integrateddynamics:mechanical_squeezer"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:mechanical_squeezer"
+					id: "7AF3000000000D02"
+					milestone: "batch/powered_press"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Run the Mechanical Squeezer"
+			x: 10.344d
+			y: -12.833d
+		}
+		{
+			dependencies: ["7AF3000000000D00"]
+			description: [
+				"{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
+				"{\"text\":\"• Pour a bucket of Menril Resin into the Mechanical Drying Basin while its input tank is empty.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Supply FE and confirm it casts a finished block.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Check fluid direction with a bucket before attaching pipes. A manual pour identifies your batch for Integrator progression.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:mechanical_drying_basin"
+			id: "7AF3000000000E00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF3000000000E10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000000E11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:mechanical_drying_basin"
+					id: "7AF3000000000E01"
+					milestone: "gear/integrateddynamics:mechanical_drying_basin"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:mechanical_drying_basin"
+					id: "7AF3000000000E02"
+					milestone: "batch/powered_basin"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Run the Mechanical Drying Basin"
+			x: 5.732d
+			y: -19.252d
+		}
+		{
+			dependencies: ["7AF3000000000D00"]
+			description: [
+				"{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
+				"{\"text\":\"• Try the Mechanical Squeezer's auto-eject control with a suitable tank.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check for transferred resin and keep room in the item's output slots.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The default eject limit is 500 mB per tick. Direction and full tanks matter when a batch appears to stall.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:bucket_menril_resin"
+			id: "7AF3000000000F00"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AF3000000000F10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000000F11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:bucket_menril_resin"
+				id: "7AF3000000000F01"
+				milestone: "gear/integrateddynamics:bucket_menril_resin"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Route the Fluid Output"
+			x: 11.053d
+			y: -17.826d
+		}
+		{
+			dependencies: ["7AF3000000000D00"]
+			description: [
+				"{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
+				"{\"text\":\"• Press Popped Chorus Fruit for 125 mB of Liquid Chorus per piece.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Save a full bucket for the Basin.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Mechanical Squeezer also supplies Crystalized Chorus Chunks from this recipe.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:bucket_liquid_chorus"
+			id: "7AF3000000001000"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AF3000000001010"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000001011"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "minecraft:popped_chorus_fruit"
+					id: "7AF3000000001001"
+					milestone: "gear/minecraft:popped_chorus_fruit"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:bucket_liquid_chorus"
+					id: "7AF3000000001002"
+					milestone: "gear/integrateddynamics:bucket_liquid_chorus"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Squeeze a Chorus Sample"
+			x: 17.964d
+			y: -14.111d
+		}
+		{
+			dependencies: ["7AF3000000001000"]
+			description: [
+				"{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
+				"{\"text\":\"• Combine two Menril Berries and two Ender Pearls to make Proto Chorus.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Run it through the Mechanical Squeezer to recover some Liquid Chorus.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Popped Chorus Fruit supplies guaranteed chunks in the mechanical recipe. Proto Chorus has its own chance outputs.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:proto_chorus"
+			id: "7AF3000000001100"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AF3000000001110"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000001111"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:proto_chorus"
+				id: "7AF3000000001101"
+				milestone: "gear/integrateddynamics:proto_chorus"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Make a Proto Chorus Substitute"
+			x: 18.409d
+			y: -18.06d
+		}
+		{
+			dependencies: ["7AF3000000001000"]
+			description: [
+				"{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
+				"{\"text\":\"• Cast 1,000 mB of Liquid Chorus in either Basin.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Open the finished block in a crafting grid to produce chunks.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The manual Chorus cast runs twice as long as Menril. The standard Mechanical Basin uses 30 paid ticks.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:crystalized_chorus_block"
+			id: "7AF3000000001200"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AF3000000001210"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000001211"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000001212"
+					table_id: 8859424891967959042L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:crystalized_chorus_block"
+					id: "7AF3000000001201"
+					milestone: "gear/integrateddynamics:crystalized_chorus_block"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:crystalized_chorus_chunk"
+					id: "7AF3000000001202"
+					milestone: "gear/integrateddynamics:crystalized_chorus_chunk"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Crystallize Liquid Chorus"
+			x: 23.088d
+			y: -14.536d
+		}
+		{
+			dependencies: ["7AF3000000000E00"]
+			description: [
+				"{\"text\":\"Powered Processing\",\"color\":\"#F2C278\",\"bold\":true}"
+				"{\"text\":\"• Show that your workshop has run a manual cast, a paid Mechanical Squeezer and a paid Mechanical Drying Basin.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Feed the powered inputs yourself so your work is recorded.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use one of the finished blocks to build more battery capacity. Keep the fluid and energy routes visibly separate for the next operator.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:crystalized_menril_block"
+			id: "7AF3000000001300"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7AF3000000001310"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7AF3000000001311"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AF3000000001312"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000001313"
+					table_id: 8859424891967959043L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.7d
+			tasks: [
+				{
+					icon: "integrateddynamics:crystalized_menril_block"
+					id: "7AF3000000001301"
+					milestone: "batch/manual_basin"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:crystalized_menril_block"
+					id: "7AF3000000001302"
+					milestone: "batch/powered_press"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:crystalized_menril_block"
+					id: "7AF3000000001303"
+					milestone: "batch/powered_basin"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Commission the Menril Workshop"
+			x: 6.661d
+			y: -22.371d
+		}
+		{
+			dependencies: ["7AF3000000000100"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Craft Logic Cables and connect a small run of them.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Leave one exposed face for a reader and another for a display.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use a wrench in the native mode you intend. A free cable face can hold a separate device for a different target.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:cable"
+			id: "7AF3000000001400"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AF3000000001410"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF3000000001411"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "integrateddynamics:cable"
+				id: "7AF3000000001401"
+				milestone: "gear/integrateddynamics:cable"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Lay a Logic Backbone"
+			x: 7.535d
+			y: 0.202d
+		}
+		{
+			dependencies: ["7AF3000000001400"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Make Variable Cards from Menril Chunks and Paper.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Make input and output Transformers using their matching sticky and regular pistons.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Transformers are crafting components. Variable Cards carry the values and references used by the finished parts.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:variable_transformer_input"
+			id: "7AF3000000001500"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF3000000001510"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF3000000001511"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000001512"
+					table_id: 8859424891967959041L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:variable"
+					id: "7AF3000000001501"
+					milestone: "gear/integrateddynamics:variable"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:variable_transformer_input"
+					id: "7AF3000000001502"
+					milestone: "gear/integrateddynamics:variable_transformer_input"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:variable_transformer_output"
+					id: "7AF3000000001503"
+					milestone: "gear/integrateddynamics:variable_transformer_output"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Build the Two Transformers"
+			x: 13.577d
+			y: 0.365d
+		}
+		{
+			dependencies: ["7AF3000000001500"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Fit a Redstone Reader pointing at a torch or lever.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Open it and look for the Redstone Value aspect.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The integer aspect is useful if you need different signal strengths. Choose a boolean aspect for a simple on and off state.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_redstone_reader"
+			id: "7AF3000000001600"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF3000000001610"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF3000000001611"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7AF3000000001612"
+					item: "integrateddynamics:variable"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_redstone_reader"
+					id: "7AF3000000001601"
+					milestone: "gear/integrateddynamics:part_redstone_reader"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_redstone_reader"
+					id: "7AF3000000001602"
+					milestone: "part/reader"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Install a Redstone Reader"
+			x: 19.618d
+			y: 0.527d
+		}
+		{
+			dependencies: ["7AF3000000001600"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Insert a blank Variable Card at a read aspect and take the written card.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Flick the source and watch the aspect's value in the Reader.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The card remembers which part and aspect to look up. Keep that part available on the network where you use the card.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:variable"
+			id: "7AF3000000001700"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF3000000001710"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000001711"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:variable"
+				id: "7AF3000000001701"
+				milestone: "card/reader"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Capture a Live Signal"
+			x: 24.023d
+			y: -6.97d
+		}
+		{
+			dependencies: ["7AF3000000001700"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Insert the integer Redstone Value card into a Display Panel on the same cable run.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Change the level at the Reader and watch the display.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A missing part ID usually means the card is referenced outside its network or the original reader was replaced.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_display_panel"
+			id: "7AF3000000001800"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AF3000000001810"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000001811"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_display_panel"
+					id: "7AF3000000001801"
+					milestone: "gear/integrateddynamics:part_display_panel"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_display_panel"
+					id: "7AF3000000001802"
+					milestone: "part/display"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Watch the Signal Change"
+			x: 26.739d
+			y: -10.18d
+		}
+		{
+			dependencies: ["7AF3000000001700"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Put the Integer Redstone Value card in the Writer’s integer Redstone aspect.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Point it at a lamp and set the Reader source to level 15.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep the signal path separate from the output during the exercise. This makes an accidental feedback loop easy to spot.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_redstone_writer"
+			id: "7AF3000000001900"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AF3000000001910"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000001911"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_redstone_writer"
+					id: "7AF3000000001901"
+					milestone: "gear/integrateddynamics:part_redstone_writer"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_redstone_writer"
+					id: "7AF3000000001902"
+					milestone: "part/transmission"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Drive a Redstone Writer"
+			x: 28.818d
+			y: -5.94d
+		}
+		{
+			dependencies: ["7AF3000000001600"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Mount a Block Reader facing a solid block.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Open its aspects and try the Block aspect on a Variable Card.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"With a list or comparison in the Logic Programmer, the block value can become part of a filter.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_block_reader"
+			id: "7AF3000000001A00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF3000000001A10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000001A11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_block_reader"
+					id: "7AF3000000001A01"
+					milestone: "gear/integrateddynamics:part_block_reader"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_block_reader"
+					id: "7AF3000000001A02"
+					milestone: "installed/part_block_reader"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Measure the Block in Front"
+			x: 25.659d
+			y: 0.689d
+		}
+		{
+			dependencies: ["7AF3000000001600"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Aim an Inventory Reader at a chest with test stacks.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Watch the reported list or counts change as you take out one item.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Try the Machine Reader on a device separately. Different capabilities expose different properties.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_inventory_reader"
+			id: "7AF3000000001B00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF3000000001B10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000001B11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_inventory_reader"
+					id: "7AF3000000001B01"
+					milestone: "gear/integrateddynamics:part_inventory_reader"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_inventory_reader"
+					id: "7AF3000000001B02"
+					milestone: "installed/part_inventory_reader"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Read a Chest Inventory"
+			x: 23.332d
+			y: 8.242d
+		}
+		{
+			dependencies: ["7AF3000000001B00"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Mount an Inventory Writer and open it to inspect the available write aspects.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Start with an expendable test container while investigating its sided behavior.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The target capability and each selected aspect govern what can be changed. Keep valuable machine inputs out of the test chest.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_inventory_writer"
+			id: "7AF3000000001C00"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AF3000000001C10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000001C11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_inventory_writer"
+					id: "7AF3000000001C01"
+					milestone: "gear/integrateddynamics:part_inventory_writer"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_inventory_writer"
+					id: "7AF3000000001C02"
+					milestone: "installed/part_inventory_writer"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Act on an Inventory Target"
+			x: 28.21d
+			y: 7.472d
+		}
+		{
+			dependencies: ["7AF3000000001B00"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Mount the Fluid Reader facing a filled tank.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use its fluid or quantity aspect to check a known amount of resin.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A tank level readout is a handy way to show that the next crystallization has enough input.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_fluid_reader"
+			id: "7AF3000000001D00"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AF3000000001D10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000001D11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_fluid_reader"
+					id: "7AF3000000001D01"
+					milestone: "gear/integrateddynamics:part_fluid_reader"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_fluid_reader"
+					id: "7AF3000000001D02"
+					milestone: "installed/part_fluid_reader"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Read a Fluid Tank"
+			x: 25.751d
+			y: 11.59d
+		}
+		{
+			dependencies: ["7AF3000000001A00"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Install an Entity Reader at a location where a mob or test item can pass.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare its output with a World Reader's time or weather aspect.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Treat a missing entity as an expected state before you wire a Writer to the result.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_entity_reader"
+			id: "7AF3000000001E00"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AF3000000001E10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000001E11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_entity_reader"
+					id: "7AF3000000001E01"
+					milestone: "gear/integrateddynamics:part_entity_reader"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_world_reader"
+					id: "7AF3000000001E02"
+					milestone: "gear/integrateddynamics:part_world_reader"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_entity_reader"
+					id: "7AF3000000001E03"
+					milestone: "installed/part_entity_reader"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Read the World and Its Entities"
+			x: 29.817d
+			y: 0.801d
+		}
+		{
+			dependencies: ["7AF3000000001E00"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Open the Effect Writer on a test cable and select a compatible aspect.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use a small known input and observe the affected target.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Entity Writer and Effect Writer have different type and target requirements. Inspect their available aspects before sharing a card.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_effect_writer"
+			id: "7AF3000000001F00"
+			rewards: [
+				{
+					amount: 81
+					auto: "no_toast"
+					id: "7AF3000000001F10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000001F11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_effect_writer"
+					id: "7AF3000000001F01"
+					milestone: "gear/integrateddynamics:part_effect_writer"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_entity_writer"
+					id: "7AF3000000001F02"
+					milestone: "gear/integrateddynamics:part_entity_writer"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_effect_writer"
+					id: "7AF3000000001F03"
+					milestone: "installed/part_effect_writer"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Test an Effect or Entity Writer"
+			x: 33.925d
+			y: -1.672d
+		}
+		{
+			dependencies: ["7AF3000000001E00"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Install Audio Reader and Audio Writer on a test run.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use a sound source so you can compare the exposed aspects.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep the test sound short and repeatable. Isolate the writer from its reader when exploring feedback behavior.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_audio_reader"
+			id: "7AF3000000002000"
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7AF3000000002010"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000002011"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_audio_reader"
+					id: "7AF3000000002001"
+					milestone: "gear/integrateddynamics:part_audio_reader"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_audio_writer"
+					id: "7AF3000000002002"
+					milestone: "gear/integrateddynamics:part_audio_writer"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Inspect the Audio Parts"
+			x: 33.691d
+			y: 3.489d
+		}
+		{
+			dependencies: ["7AF3000000001800"]
+			description: [
+				"{\"text\":\"Read and Control\",\"color\":\"#B8D398\",\"bold\":true}"
+				"{\"text\":\"• Compare a Static Light Panel and a Dynamic Light Panel.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Give the dynamic part a supported value and check the resulting light.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A Display Panel helps expose a type mismatch before you wire a light or output device to the same card.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_dynamic_light_panel"
+			id: "7AF3000000002100"
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7AF3000000002110"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000002111"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_static_light_panel"
+					id: "7AF3000000002101"
+					milestone: "gear/integrateddynamics:part_static_light_panel"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_dynamic_light_panel"
+					id: "7AF3000000002102"
+					milestone: "gear/integrateddynamics:part_dynamic_light_panel"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Turn a Signal into Light"
+			x: 30.467d
+			y: -11.6d
+		}
+		{
+			dependencies: ["7AF3000000000100"]
+			description: [
+				"{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
+				"{\"text\":\"• Build the Logic Programmer and open its interface.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use the name box to find Integer among the value types.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"You can craft the block and portable versions back and forth. Both produce native Variable Cards.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:logic_programmer"
+			id: "7AF3000000002200"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AF3000000002210"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF3000000002211"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "integrateddynamics:logic_programmer"
+				id: "7AF3000000002201"
+				milestone: "gear/integrateddynamics:logic_programmer"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Open the Logic Programmer"
+			x: 3.067d
+			y: 5.299d
+		}
+		{
+			dependencies: ["7AF3000000002200"]
+			description: [
+				"{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
+				"{\"text\":\"• Select Integer and choose a value such as 2.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Insert a blank Variable Card in the write slot and take the resulting constant.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Write another card with 3. Constants stay the same when their world surroundings change.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:variable"
+			id: "7AF3000000002300"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AF3000000002310"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF3000000002311"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000002312"
+					table_id: 8859424891967959041L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:variable"
+				id: "7AF3000000002301"
+				milestone: "card/constant"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Write Your First Integer"
+			x: 5.526d
+			y: 9.547d
+		}
+		{
+			dependencies: ["7AF3000000002300"]
+			description: [
+				"{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
+				"{\"text\":\"• Select Addition, put your two Integer cards into its operand slots, and place a blank card in the write slot.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Take the expression card.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"An expression stores references. The values are brought together when the network evaluates the expression.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:logic_programmer"
+			id: "7AF3000000002400"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF3000000002410"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF3000000002411"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:logic_programmer"
+				id: "7AF3000000002401"
+				milestone: "card/operator"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Make an Addition Expression"
+			x: 7.984d
+			y: 13.795d
+		}
+		{
+			dependencies: ["7AF3000000002400"]
+			description: [
+				"{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
+				"{\"text\":\"• Put the original Integer cards in a Variable Store on the same connected run as the Display Panel.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Insert the Addition card in the panel to see 5.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"When a card loses scope, check the operands printed on the Addition card and the IDs of the stored cards.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:variablestore"
+			id: "7AF3000000002500"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AF3000000002510"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000002511"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000002512"
+					table_id: 8859424891967959042L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:variablestore"
+				id: "7AF3000000002501"
+				milestone: "gear/integrateddynamics:variablestore"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Bring the Operands into Scope"
+			x: 15.983d
+			y: 15.457d
+		}
+		{
+			dependencies: ["7AF3000000002400"]
+			description: [
+				"{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
+				"{\"text\":\"• Select List in the Logic Programmer, set a type and enter a few values of that type.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Write the list into a card and inspect it in a Display Panel.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use a short list for your first tests. Check input and output types before applying a predicate.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:variable"
+			id: "7AF3000000002600"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF3000000002610"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000002611"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:variable"
+				id: "7AF3000000002601"
+				milestone: "card/list"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Write a Typed List"
+			x: 7.399d
+			y: 18.912d
+		}
+		{
+			dependencies: ["7AF3000000002600"]
+			description: [
+				"{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
+				"{\"text\":\"• Build a predicate and apply it to a typed list.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare the input and filtered results in two displays.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use a predicate that takes one list element and returns Boolean. Apply and Filter work at different levels of the expression.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:logic_programmer"
+			id: "7AF3000000002700"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AF3000000002710"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000002711"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:logic_programmer"
+					id: "7AF3000000002701"
+					milestone: "card/list"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:logic_programmer"
+					id: "7AF3000000002702"
+					milestone: "card/operator"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Turn an Operator into a Filter"
+			x: 8.598d
+			y: 21.976d
+		}
+		{
+			dependencies: ["7AF3000000002400"]
+			description: [
+				"{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
+				"{\"text\":\"• Face a Block Reader toward a lectern containing a book.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Capture its block entity NBT in a Variable Card and put that card in a Display Panel.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Change a page and compare the result. Then try the guide’s NBT operators to isolate one field.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_block_reader"
+			id: "7AF3000000002800"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF3000000002810"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000002811"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:part_block_reader"
+				id: "7AF3000000002801"
+				milestone: "logic/nbt"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Read a Lectern's Data"
+			x: 1.008d
+			y: 19.735d
+		}
+		{
+			dependencies: ["7AF3000000002500"]
+			description: [
+				"{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
+				"{\"text\":\"• Face a Machine Reader at a Crafting Table.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Inspect its recipe aspects and try the guide's Recipe By Output example with a chest.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Recipe availability follows the target capability. The Logic Programmer can also define one by hand.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_machine_reader"
+			id: "7AF3000000002900"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AF3000000002910"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000002911"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_machine_reader"
+					id: "7AF3000000002901"
+					milestone: "gear/integrateddynamics:part_machine_reader"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_machine_reader"
+					id: "7AF3000000002902"
+					milestone: "installed/part_machine_reader"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Look Up a Machine Recipe"
+			x: 18.573d
+			y: 17.961d
+		}
+		{
+			dependencies: ["7AF3000000002900"]
+			description: [
+				"{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
+				"{\"text\":\"• In the Logic Programmer select Recipe.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Define one Oak Log input and four Oak Planks output, then write a fresh Variable Card.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Ingredients and results are typed. A small vanilla recipe makes the first Crafting Interface validation easy to recognize.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:logic_programmer"
+			id: "7AF3000000002A00"
+			rewards: [
+				{
+					amount: 81
+					auto: "no_toast"
+					id: "7AF3000000002A10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000002A11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:logic_programmer"
+				id: "7AF3000000002A01"
+				milestone: "card/recipe"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Write the Oak Planks Recipe"
+			x: 24.351d
+			y: 18.247d
+		}
+		{
+			dependencies: ["7AF3000000002900"]
+			description: [
+				"{\"text\":\"The Logic Desk\",\"color\":\"#94D7F7\",\"bold\":true}"
+				"{\"text\":\"• Mount a Machine Writer facing a supported machine.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Open its GUI to read the control aspects and their expected value types.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Start with a device that has a reliable redstone control setting so you can compare the results.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_machine_writer"
+			id: "7AF3000000002B00"
+			rewards: [
+				{
+					amount: 81
+					auto: "no_toast"
+					id: "7AF3000000002B10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000002B11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_machine_writer"
+					id: "7AF3000000002B01"
+					milestone: "gear/integrateddynamics:part_machine_writer"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_machine_writer"
+					id: "7AF3000000002B02"
+					milestone: "installed/part_machine_writer"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Inspect Machine Controls"
+			x: 17.636d
+			y: 22.356d
+		}
+		{
+			dependencies: ["7AF3000000000100"]
+			description: [
+				"{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
+				"{\"text\":\"• Give your first line a Wrench and a Labeller.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Inspect which mode your Wrench is in and give an important card a recognizable label.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Label the card where its identity matters. Labelling a part is useful when many displays share one cable run.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:labeller"
+			id: "7AF3000000002C00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AF3000000002C10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF3000000002C11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "integrateddynamics:wrench"
+					id: "7AF3000000002C01"
+					milestone: "gear/integrateddynamics:wrench"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:labeller"
+					id: "7AF3000000002C02"
+					milestone: "gear/integrateddynamics:labeller"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Make a Wrench and Labeller"
+			x: -3.996d
+			y: 4.919d
+		}
+		{
+			dependencies: ["7AF3000000002C00"]
+			description: [
+				"{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
+				"{\"text\":\"• Apply a Facade to an isolated Logic Cable and check that the run still carries values.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Leave access to the parts you need to inspect.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep a service space for Wrench work when closing the wall.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:facade"
+			id: "7AF3000000002D00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF3000000002D10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF3000000002D11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000002D12"
+					table_id: 8859424891967959041L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:facade"
+				id: "7AF3000000002D01"
+				milestone: "gear/integrateddynamics:facade"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Hide a Cable Run"
+			x: -3.44d
+			y: 10.109d
+		}
+		{
+			dependencies: ["7AF3000000002C00"]
+			description: [
+				"{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
+				"{\"text\":\"• Use the Wrench's offset mode to pick a local target for a part.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check the offset controls while viewing the intended block or machine.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Auram caps normal part offsets at 32 blocks. Start with a small offset and a block with a distinctive readout.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:enhancement_offset"
+			id: "7AF3000000002E00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF3000000002E10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF3000000002E11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:enhancement_offset"
+				id: "7AF3000000002E01"
+				milestone: "gear/integrateddynamics:enhancement_offset"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Set a Part Offset"
+			x: -7.199d
+			y: 8.862d
+		}
+		{
+			dependencies: ["7AF3000000002E00"]
+			description: [
+				"{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
+				"{\"text\":\"• Place Mono-Directional Connectors to face one another across a gap.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check that a card from one side resolves on the other.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The 512-block directional limit is a cap. Endpoint alignment and chunk availability still matter.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_connector_mono_directional"
+			id: "7AF3000000002F00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF3000000002F10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF3000000002F11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_connector_mono_directional"
+					id: "7AF3000000002F01"
+					milestone: "gear/integrateddynamics:part_connector_mono_directional"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_connector_mono_directional"
+					id: "7AF3000000002F02"
+					milestone: "installed/part_connector_mono_directional"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Join Two Facing Endpoints"
+			x: -10.402d
+			y: 12.806d
+		}
+		{
+			dependencies: ["7AF3000000002F00"]
+			description: [
+				"{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
+				"{\"text\":\"• Make one Omni-Directional Connector and craft another using the existing group.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Place both and compare their group ID tooltips or readouts.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A matched group can link endpoints between dimensions when the relevant ends are active.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_connector_omni_directional"
+			id: "7AF3000000003000"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF3000000003010"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000003011"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000003012"
+					table_id: 8859424891967959042L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_connector_omni_directional"
+					id: "7AF3000000003001"
+					milestone: "gear/integrateddynamics:part_connector_omni_directional"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_connector_omni_directional"
+					id: "7AF3000000003002"
+					milestone: "installed/part_connector_omni_directional"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Repeat an Omni Group ID"
+			x: -13.606d
+			y: 16.749d
+		}
+		{
+			dependencies: ["7AF3000000003000"]
+			description: [
+				"{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
+				"{\"text\":\"• Mount an Extradimensional Reader and open its aspects.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try the cross-world properties with your network and any remote endpoint loaded.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Check the native part's target and the correct dimension before debugging the logic expression.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_extradimensional_reader"
+			id: "7AF3000000003100"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AF3000000003110"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000003111"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_extradimensional_reader"
+					id: "7AF3000000003101"
+					milestone: "gear/integrateddynamics:part_extradimensional_reader"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_extradimensional_reader"
+					id: "7AF3000000003102"
+					milestone: "installed/part_extradimensional_reader"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Read Across Dimensions"
+			x: -15.81d
+			y: 19.463d
+		}
+		{
+			dependencies: ["7AF3000000002C00"]
+			description: [
+				"{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
+				"{\"text\":\"• Insert a working dynamic card at the top of a connected Materializer and a blank card in its writing slot.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Take the snapshot and change the input.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The new card keeps its sampled value. The original dynamic card still reflects the current source.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:materializer"
+			id: "7AF3000000003200"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AF3000000003210"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF3000000003211"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:materializer"
+					id: "7AF3000000003201"
+					milestone: "gear/integrateddynamics:materializer"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:materializer"
+					id: "7AF3000000003202"
+					milestone: "logic/materializer"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Take a Static Snapshot"
+			x: -10.304d
+			y: 6.81d
+		}
+		{
+			dependencies: ["7AF3000000003200"]
+			description: [
+				"{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
+				"{\"text\":\"• Put the source card in a Proxy and create a proxy card.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Display it, then replace the source card with one of the same type.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Other parts keep using the proxy's ID while the source is replaced. Keep its network scope intact.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:proxy"
+			id: "7AF3000000003300"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF3000000003310"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF3000000003311"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:proxy"
+					id: "7AF3000000003301"
+					milestone: "gear/integrateddynamics:proxy"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:proxy"
+					id: "7AF3000000003302"
+					milestone: "logic/proxy"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Give the Signal a Stable Reference"
+			x: -14.89d
+			y: 9.84d
+		}
+		{
+			dependencies: ["7AF3000000003300"]
+			description: [
+				"{\"text\":\"Connected Systems\",\"color\":\"#DFB9F3\",\"bold\":true}"
+				"{\"text\":\"• Feed the Delayer a changing value and create its output card.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Set a small interval and watch two displays for current and past samples.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"History is bounded. Default machine configuration allows up to 1,024 samples, and the interval controls their spacing.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:delay"
+			id: "7AF3000000003400"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AF3000000003410"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000003411"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "integrateddynamics:delay"
+				id: "7AF3000000003401"
+				milestone: "gear/integrateddynamics:delay"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Compare Present and Past"
+			x: -19.475d
+			y: 12.87d
+		}
+		{
+			dependencies: ["7AF3000000000100"]
+			description: [
+				"{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
+				"{\"text\":\"• Make a Storage Terminal and mount it on Logic Cable facing you.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Put an Energy Battery on that network and open the terminal.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Energy is the storage type provided by Auram's installed Dynamics stack. The display totals the linked batteries.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integratedterminals:part_terminal_storage"
+			id: "7AF3000000003500"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AF3000000003510"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF3000000003511"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000003512"
+					table_id: 8859424891967959041L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "integratedterminals:part_terminal_storage"
+				id: "7AF3000000003501"
+				milestone: "gear/integratedterminals:part_terminal_storage"
+				type: "auram:integrator_milestone"
+			}]
+			title: "Build a Storage Terminal"
+			x: -7.54d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AF3000000003500"]
+			description: [
+				"{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
+				"{\"text\":\"• Open the attached Storage Terminal with a battery connected.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare the Energy tab's total and capacity as a second battery is added.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"An empty battery contributes capacity. The Energy tab shows both stored FE and the available reservoir.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integratedterminals:part_terminal_storage"
+			id: "7AF3000000003600"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AF3000000003610"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF3000000003611"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integratedterminals:part_terminal_storage"
+					id: "7AF3000000003601"
+					milestone: "terminal/storage"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integratedterminals:part_terminal_storage"
+					id: "7AF3000000003602"
+					milestone: "terminal/energy"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Read the Energy Tab"
+			x: -12.227d
+			y: 4.554d
+		}
+		{
+			dependencies: ["7AF3000000003500"]
+			description: [
+				"{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
+				"{\"text\":\"• Craft Menril Glass and Chorus Glass.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Reserve a piece for your terminal work and arrange the rest near the relevant fluid vats.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The two kinds of glass come from different crystal routes.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integratedterminals:menril_glass"
+			id: "7AF3000000003700"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF3000000003710"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF3000000003711"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integratedterminals:menril_glass"
+					id: "7AF3000000003701"
+					milestone: "gear/integratedterminals:menril_glass"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integratedterminals:chorus_glass"
+					id: "7AF3000000003702"
+					milestone: "gear/integratedterminals:chorus_glass"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Cut the Terminal Glass"
+			x: -13.091d
+			y: 2.793d
+		}
+		{
+			dependencies: ["7AF3000000003600"]
+			description: [
+				"{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
+				"{\"text\":\"• Use the Portable Storage Terminal on an Omni-Directional Connector face to save the group ID.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Open it and compare its FE reading with the fixed terminal.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"An unloaded or unlinked group produces a native network error. Check the ID before moving the terminal to another base.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integratedterminals:terminal_storage_portable"
+			id: "7AF3000000003800"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF3000000003810"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF3000000003811"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integratedterminals:terminal_storage_portable"
+					id: "7AF3000000003801"
+					milestone: "gear/integratedterminals:terminal_storage_portable"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integratedterminals:terminal_storage_portable"
+					id: "7AF3000000003802"
+					milestone: "terminal/portable"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Link a Portable Storage Terminal"
+			x: -17.668d
+			y: 6.58d
+		}
+		{
+			dependencies: ["7AF3000000003500"]
+			description: [
+				"{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
+				"{\"text\":\"• On a test cable, point a Crafting Interface at the Crafting Table it should use.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Open its recipe slots.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The placement target and selected channel determine where the resulting recipe is exposed.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integratedcrafting:part_interface_crafting"
+			id: "7AF3000000003900"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AF3000000003910"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF3000000003911"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integratedcrafting:part_interface_crafting"
+					id: "7AF3000000003901"
+					milestone: "gear/integratedcrafting:part_interface_crafting"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integratedcrafting:part_interface_crafting"
+					id: "7AF3000000003902"
+					milestone: "installed/part_interface_crafting"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Mount a Crafting Interface"
+			x: -13.365d
+			y: -1.874d
+		}
+		{
+			dependencies: ["7AF3000000003900"]
+			description: [
+				"{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
+				"{\"text\":\"• Write the one Oak Log to four Oak Planks Recipe card.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Insert it in the interface aimed at a Crafting Table and wait for the green check.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The index shows that the Recipe registered. A crafting job also needs an ingredient network that can supply the Oak Log.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integratedcrafting:part_interface_crafting"
+			id: "7AF3000000003A00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF3000000003A10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF3000000003A11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7AF3000000003A12"
+					item: "integrateddynamics:variable"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000003A13"
+					table_id: 8859424891967959042L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "integratedcrafting:part_interface_crafting"
+					id: "7AF3000000003A01"
+					milestone: "card/recipe"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integratedcrafting:part_interface_crafting"
+					id: "7AF3000000003A02"
+					milestone: "craft/interface"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Register an Actual Recipe"
+			x: -19.312d
+			y: -2.709d
+		}
+		{
+			dependencies: ["7AF3000000003A00"]
+			description: [
+				"{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
+				"{\"text\":\"• Attach the Crafting Job Terminal to the same network and open it.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare the configured recipe with the current jobs list.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Auram ships the Crafting and Terminals add-ons. A full Oak Log job needs an item ingredient provider such as Integrated Tunnels.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integratedterminals:part_terminal_crafting_job"
+			id: "7AF3000000003B00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF3000000003B10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000003B11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7AF3000000003B12"
+					item: "integratedterminals:menril_glass"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					icon: "integratedterminals:part_terminal_crafting_job"
+					id: "7AF3000000003B01"
+					milestone: "gear/integratedterminals:part_terminal_crafting_job"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integratedterminals:part_terminal_crafting_job"
+					id: "7AF3000000003B02"
+					milestone: "terminal/jobs"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Check the Jobs Terminal"
+			x: -25.675d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AF3000000003A00"]
+			description: [
+				"{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
+				"{\"text\":\"• Place a Crafting Writer and open its aspects.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Locate the Recipe aspect and check the selected channel against the interface.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Study missing ingredient and job limits through the Network Reader. Complete physical item jobs when the relevant provider is available.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integratedcrafting:part_crafting_writer"
+			id: "7AF3000000003C00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF3000000003C10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000003C11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integratedcrafting:part_crafting_writer"
+					id: "7AF3000000003C01"
+					milestone: "gear/integratedcrafting:part_crafting_writer"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integratedcrafting:part_crafting_writer"
+					id: "7AF3000000003C02"
+					milestone: "installed/part_crafting_writer"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Configure a Crafting Writer"
+			x: -24.741d
+			y: -5.278d
+		}
+		{
+			dependencies: ["7AF3000000003A00"]
+			description: [
+				"{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
+				"{\"text\":\"• Fit an Attuned Crafting Interface to a supported target and inspect its sided settings.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• See which recipes the target exposes natively.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use the item, fluid and energy destination settings when a supported machine's sides differ. Keep channels separate while debugging.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integratedcrafting:part_interface_crafting_attuned"
+			id: "7AF3000000003D00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF3000000003D10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000003D11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integratedcrafting:part_interface_crafting_attuned"
+					id: "7AF3000000003D01"
+					milestone: "gear/integratedcrafting:part_interface_crafting_attuned"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integratedcrafting:part_interface_crafting_attuned"
+					id: "7AF3000000003D02"
+					milestone: "installed/part_interface_crafting_attuned"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Compare the Attuned Interface"
+			x: -23.109d
+			y: -8.606d
+		}
+		{
+			dependencies: ["7AF3000000003B00"]
+			description: [
+				"{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
+				"{\"text\":\"• Add a Network Reader and look for the Crafting add-on's recipe and job aspects.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Send one of those results to a Display Panel.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The missing ingredient list can reveal a storage-provider gap before you rebuild a working interface.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:part_network_reader"
+			id: "7AF3000000003E00"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AF3000000003E10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF3000000003E11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "integrateddynamics:part_network_reader"
+					id: "7AF3000000003E01"
+					milestone: "gear/integrateddynamics:part_network_reader"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:part_network_reader"
+					id: "7AF3000000003E02"
+					milestone: "installed/part_network_reader"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Expose the Recipe Index"
+			x: -29.714d
+			y: 2.067d
+		}
+		{
+			dependencies: ["7AF3000000003B00"]
+			description: [
+				"{\"text\":\"Crafting and Terminals\",\"color\":\"#E8B0CA\",\"bold\":true}"
+				"{\"text\":\"• Demonstrate a live redstone display, write an operator expression, and register a recipe at a Crafting Interface.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Open both a live battery terminal and the Jobs Terminal.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep the recipe index, battery channel and logic display on known network runs so a teammate can check them later.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "integrateddynamics:logic_programmer"
+			id: "7AF3000000003F00"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7AF3000000003F10"
+					skill: "auram:integrator"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7AF3000000003F11"
+					skill: "auram:integrator"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AF3000000003F12"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					id: "7AF3000000003F13"
+					table_id: 8859424891967959043L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.7d
+			tasks: [
+				{
+					icon: "integrateddynamics:logic_programmer"
+					id: "7AF3000000003F01"
+					milestone: "card/operator"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:logic_programmer"
+					id: "7AF3000000003F02"
+					milestone: "part/display"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:logic_programmer"
+					id: "7AF3000000003F03"
+					milestone: "craft/interface"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:logic_programmer"
+					id: "7AF3000000003F04"
+					milestone: "terminal/energy"
+					type: "auram:integrator_milestone"
+				}
+				{
+					icon: "integrateddynamics:logic_programmer"
+					id: "7AF3000000003F05"
+					milestone: "terminal/jobs"
+					type: "auram:integrator_milestone"
+				}
+			]
+			title: "Commission the Controls Network"
+			x: -29.714d
+			y: -2.067d
+		}
+	]
+	title: "Integrated Dynamics"
 }

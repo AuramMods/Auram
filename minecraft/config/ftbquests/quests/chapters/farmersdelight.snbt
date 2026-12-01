@@ -1,1557 +1,3155 @@
 {
-  id: "7AF7000000000000"
-  group: "7AD1000000000001"
-  filename: "farmersdelight"
-  title: "Farmer’s Delight"
-  icon: "farmersdelight:cooking_pot"
-  order_index: -53
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AF7000000000100"
-      title: "Open the Chef Field Guide"
-      icon: "farmersdelight:cooking_pot"
-      x: 0d
-      y: 0d
-      description: [
-        "{\"text\":\"Farmer’s Delight\",\"color\":\"#F0D17C\",\"bold\":true}"
-        "{\"text\":\"• Craft a piece of Farmer’s Delight equipment, harvest one of its mature crops, or use its kitchen tools.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Start from the supplies already in reach. The field, board, stove and dining room each open separate jobs.\",\"color\":\"#EEE9DA\"}"
-      ]
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF7000000000101", type: "auram:chef_milestone", milestone: "discovery", icon: "farmersdelight:cooking_pot"}
-      ]
-      rewards: [
-        {id: "7AF7000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 30}
-        {id: "7AF7000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 1}
-      ]
-    }
-    {
-      id: "7AF7000000000200"
-      title: "Find Starts for a Kitchen Garden"
-      icon: "farmersdelight:cabbage_seeds"
-      x: -4.157d
-      y: -5.428d
-      description: [
-        "{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
-        "{\"text\":\"• Look for Wild Cabbage along beaches, then survey wild patches for the other crops.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Village farms and Wandering Traders can supply starts too.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Onions and Rice plant from the crop item. Cabbages and tomatoes have their own seed items.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF7000000000201", type: "auram:chef_milestone", milestone: "gear/farmersdelight:cabbage_seeds", icon: "farmersdelight:cabbage_seeds"}
-        {id: "7AF7000000000202", type: "auram:chef_milestone", milestone: "gear/farmersdelight:onion", icon: "farmersdelight:onion"}
-        {id: "7AF7000000000203", type: "auram:chef_milestone", milestone: "gear/farmersdelight:tomato_seeds", icon: "farmersdelight:tomato_seeds"}
-        {id: "7AF7000000000204", type: "auram:chef_milestone", milestone: "gear/farmersdelight:rice", icon: "farmersdelight:rice"}
-      ]
-      rewards: [
-        {id: "7AF7000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 42}
-        {id: "7AF7000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 2}
-        {id: "7AF7000000000212", auto: "disabled", type: "random", table_id: 8860550791874801665L}
-      ]
-    }
-    {
-      id: "7AF7000000000300"
-      title: "Plant Cabbage and Onion Beds"
-      icon: "farmersdelight:cabbage"
-      x: -10.572d
-      y: -7.628d
-      description: [
-        "{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
-        "{\"text\":\"• Plant Cabbage Seeds and onions in hydrated farmland with light.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Pick cabbage and onion at full age.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A cabbage head can be divided into leaves for other recipes. Keep whole heads and seeds for different uses.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000200"]
-      tasks: [
-        {id: "7AF7000000000301", type: "auram:chef_milestone", milestone: "gear/farmersdelight:cabbage", icon: "farmersdelight:cabbage"}
-        {id: "7AF7000000000302", type: "auram:chef_milestone", milestone: "gear/farmersdelight:onion", icon: "farmersdelight:onion"}
-      ]
-      rewards: [
-        {id: "7AF7000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 48}
-        {id: "7AF7000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-      ]
-    }
-    {
-      id: "7AF7000000000400"
-      title: "Bring in the First Ripe Crop"
-      icon: "farmersdelight:onion"
-      x: -15.171d
-      y: -10.946d
-      description: [
-        "{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
-        "{\"text\":\"• Break a mature cabbage, onion or Rice Panicle, or pick a ripe tomato from a vine.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A ripe harvest with actual produce teaches Kitchen Garden and earns personal Chef XP.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000300"]
-      tasks: [
-        {id: "7AF7000000000401", type: "auram:chef_milestone", milestone: "farm/harvest", icon: "farmersdelight:onion"}
-      ]
-      rewards: [
-        {id: "7AF7000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 63}
-        {id: "7AF7000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-        {id: "7AF7000000000412", auto: "disabled", type: "random", table_id: 8860550791874801666L}
-      ]
-    }
-    {
-      id: "7AF7000000000500"
-      title: "Start a Tomato Trellis"
-      icon: "farmersdelight:tomato_seeds"
-      x: -7.357d
-      y: -9.607d
-      description: [
-        "{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
-        "{\"text\":\"• Plant Tomato Seeds and leave Rope above the budding tomato.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Space the ropes so the mature vines can grow up through them.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A vine can climb three blocks in all. Keep light and hydrated soil at its base.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000200"]
-      tasks: [
-        {id: "7AF7000000000501", type: "auram:chef_milestone", milestone: "gear/farmersdelight:tomato", icon: "farmersdelight:tomato"}
-        {id: "7AF7000000000502", type: "auram:chef_milestone", milestone: "gear/farmersdelight:rope", icon: "farmersdelight:rope"}
-      ]
-      rewards: [
-        {id: "7AF7000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 48}
-        {id: "7AF7000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-      ]
-    }
-    {
-      id: "7AF7000000000600"
-      title: "Pick from the Trellis"
-      icon: "farmersdelight:tomato"
-      x: -10.557d
-      y: -13.786d
-      description: [
-        "{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
-        "{\"text\":\"• Interact with a ripe vine growing in Rope.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Gather the fruit and watch the same block reset to age zero.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Each ripe pick drops tomatoes and carries a small independent chance of a Rotten Tomato.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000500"]
-      tasks: [
-        {id: "7AF7000000000601", type: "auram:chef_milestone", milestone: "farm/trellis", icon: "farmersdelight:tomato"}
-      ]
-      rewards: [
-        {id: "7AF7000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 63}
-        {id: "7AF7000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-        {id: "7AF7000000000612", auto: "disabled", type: "item", item: "farmersdelight:rope", count: 8}
-      ]
-    }
-    {
-      id: "7AF7000000000700"
-      title: "Plant a Shallow Rice Paddy"
-      icon: "farmersdelight:rice"
-      x: -3.548d
-      y: -10.811d
-      description: [
-        "{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
-        "{\"text\":\"• Set up a water layer above suitable dirt and plant Rice in it.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Leave clear space above the seedling.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The upper plant is the growing panicle. Keep the lower rice root in place while collecting the mature top.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000200"]
-      tasks: [
-        {id: "7AF7000000000701", type: "auram:chef_milestone", milestone: "native/plant_rice", icon: "farmersdelight:rice"}
-      ]
-      rewards: [
-        {id: "7AF7000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 57}
-        {id: "7AF7000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-        {id: "7AF7000000000712", auto: "disabled", type: "item", item: "farmersdelight:rice", count: 3}
-      ]
-    }
-    {
-      id: "7AF7000000000800"
-      title: "Harvest the Rice Panicle"
-      icon: "farmersdelight:rice_panicle"
-      x: -5.091d
-      y: -15.513d
-      description: [
-        "{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
-        "{\"text\":\"• Wait for the upper panicle to ripen, then harvest it by hand to keep the whole Rice Panicle.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• A knife harvest gives Rice directly.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The panicle can be processed for Rice when you need another seed or cooking ingredient.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000700"]
-      tasks: [
-        {id: "7AF7000000000801", type: "auram:chef_milestone", milestone: "harvest/rice_panicle", icon: "farmersdelight:rice_panicle"}
-        {id: "7AF7000000000802", type: "auram:chef_milestone", milestone: "gear/farmersdelight:rice_panicle", icon: "farmersdelight:rice_panicle"}
-      ]
-      rewards: [
-        {id: "7AF7000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 63}
-        {id: "7AF7000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000000900"
-      title: "Put a Rotten Tomato to Use"
-      icon: "farmersdelight:rotten_tomato"
-      x: -13.757d
-      y: -17.965d
-      description: [
-        "{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
-        "{\"text\":\"• Keep a Rotten Tomato from the vine.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Land a hit on a raider with the mod’s thrown tomato.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The installed advancement records the projectile hitting a raider. Aim well and keep a clear way back.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000600"]
-      tasks: [
-        {id: "7AF7000000000901", type: "auram:chef_milestone", milestone: "native/hit_raider_with_rotten_tomato", icon: "farmersdelight:rotten_tomato"}
-      ]
-      rewards: [
-        {id: "7AF7000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000000A00"
-      title: "Turn Kitchen Scraps into Compost"
-      icon: "farmersdelight:organic_compost"
-      x: 0.998d
-      y: -6.253d
-      description: [
-        "{\"text\":\"Soil and Compost\",\"color\":\"#DFB491\",\"bold\":true}"
-        "{\"text\":\"• Combine Dirt, Straw and Bone Meal with Tree Bark or Rotten Flesh using one of the native recipes.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Place Organic Compost where you can check it later.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep direct sky, water and compost activators nearby. Its comparator signal steps down as it advances.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF7000000000A01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:organic_compost", icon: "farmersdelight:organic_compost"}
-        {id: "7AF7000000000A02", type: "auram:chef_milestone", milestone: "native/place_organic_compost", icon: "farmersdelight:organic_compost"}
-      ]
-      rewards: [
-        {id: "7AF7000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 51}
-        {id: "7AF7000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 2}
-        {id: "7AF7000000000A12", auto: "disabled", type: "random", table_id: 8860550791874801665L}
-      ]
-    }
-    {
-      id: "7AF7000000000B00"
-      title: "Finish a Rich Soil Batch"
-      icon: "farmersdelight:rich_soil"
-      x: 1.766d
-      y: -11.067d
-      description: [
-        "{\"text\":\"Soil and Compost\",\"color\":\"#DFB491\",\"bold\":true}"
-        "{\"text\":\"• Wait for the compost to change into Rich Soil.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Harvest some when its look and comparator signal change.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Rich Soil advances certain plants through their normal growth behavior. The pack’s boost chance is 20 percent per applicable soil tick.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000A00"]
-      tasks: [
-        {id: "7AF7000000000B01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:rich_soil", icon: "farmersdelight:rich_soil"}
-      ]
-      rewards: [
-        {id: "7AF7000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 48}
-        {id: "7AF7000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-        {id: "7AF7000000000B12", auto: "disabled", type: "random", table_id: 8860550791874801666L}
-      ]
-    }
-    {
-      id: "7AF7000000000C00"
-      title: "Hoe a Rich Soil Bed"
-      icon: "farmersdelight:rich_soil"
-      x: 0.363d
-      y: -15.998d
-      description: [
-        "{\"text\":\"Soil and Compost\",\"color\":\"#DFB491\",\"bold\":true}"
-        "{\"text\":\"• Hoe a section of Rich Soil, bring water within reach, and run a crop through it to harvest.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The soil can be hydrated by eligible Forge fluids in this version. Ordinary water is a reliable first test.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000B00"]
-      tasks: [
-        {id: "7AF7000000000C01", type: "auram:chef_milestone", milestone: "farm/harvest", icon: "farmersdelight:rich_soil"}
-      ]
-      rewards: [
-        {id: "7AF7000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 63}
-        {id: "7AF7000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000000D00"
-      title: "Grow a Mushroom Colony"
-      icon: "farmersdelight:brown_mushroom_colony"
-      x: 4.679d
-      y: -15.59d
-      description: [
-        "{\"text\":\"Soil and Compost\",\"color\":\"#DFB491\",\"bold\":true}"
-        "{\"text\":\"• Plant a red and a brown mushroom on Rich Soil and wait for both colonies to mature.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Break each mature colony with Shears to collect it whole.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Using Shears on the colony instead collects a mushroom and leaves the colony one growth stage younger.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000B00"]
-      tasks: [
-        {id: "7AF7000000000D01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:brown_mushroom_colony", icon: "farmersdelight:brown_mushroom_colony"}
-        {id: "7AF7000000000D02", type: "auram:chef_milestone", milestone: "gear/farmersdelight:red_mushroom_colony", icon: "farmersdelight:red_mushroom_colony"}
-      ]
-      rewards: [
-        {id: "7AF7000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 54}
-        {id: "7AF7000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000000E00"
-      title: "Build the Cutting Board"
-      icon: "farmersdelight:cutting_board"
-      x: 6.038d
-      y: -4.256d
-      description: [
-        "{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
-        "{\"text\":\"• Make a Cutting Board and a Flint Knife.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Place the board where there is room for produced items to drop toward its side.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A knife is also useful for weed cutting and ingredient gathering. Put one ingredient on the board before trying it.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF7000000000E01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:cutting_board", icon: "farmersdelight:cutting_board"}
-        {id: "7AF7000000000E02", type: "auram:chef_milestone", milestone: "gear/farmersdelight:flint_knife", icon: "farmersdelight:flint_knife"}
-      ]
-      rewards: [
-        {id: "7AF7000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 42}
-        {id: "7AF7000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 2}
-        {id: "7AF7000000000E12", auto: "disabled", type: "random", table_id: 8860550791874801665L}
-      ]
-    }
-    {
-      id: "7AF7000000000F00"
-      title: "Make the First Knife Cut"
-      icon: "farmersdelight:iron_knife"
-      x: 9.87d
-      y: -8.166d
-      description: [
-        "{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
-        "{\"text\":\"• Place an eligible piece of food onto the board and use an active knife.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Collect the pieces that appear beside it.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A real recipe consumes the piece sitting on the board, rolls its drops, and normally wears one point of tool durability.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000E00"]
-      tasks: [
-        {id: "7AF7000000000F01", type: "auram:chef_milestone", milestone: "cutting/knife", icon: "farmersdelight:iron_knife"}
-      ]
-      rewards: [
-        {id: "7AF7000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 57}
-        {id: "7AF7000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-        {id: "7AF7000000000F12", auto: "disabled", type: "random", table_id: 8860550791874801665L}
-      ]
-    }
-    {
-      id: "7AF7000000001000"
-      title: "Collect and Bundle Straw"
-      icon: "farmersdelight:straw"
-      x: 13.657d
-      y: -3.737d
-      description: [
-        "{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
-        "{\"text\":\"• Use a knife on eligible vegetation or cut Wheat at the Cutting Board.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Pack Straw into a bale for tidy storage.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Save a few loose pieces for Organic Compost, rope, decorative materials, or a lead.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000E00"]
-      tasks: [
-        {id: "7AF7000000001001", type: "auram:chef_milestone", milestone: "gear/farmersdelight:straw", icon: "farmersdelight:straw"}
-        {id: "7AF7000000001002", type: "auram:chef_milestone", milestone: "gear/farmersdelight:straw_bale", icon: "farmersdelight:straw_bale"}
-      ]
-      rewards: [
-        {id: "7AF7000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 48}
-        {id: "7AF7000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-      ]
-    }
-    {
-      id: "7AF7000000001100"
-      title: "Portion the Meat"
-      icon: "farmersdelight:chicken_cuts"
-      x: 8.653d
-      y: -14.55d
-      description: [
-        "{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
-        "{\"text\":\"• Work through the native meat cuts with a knife.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep some full cuts and Ham aside to smoke or cook.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Knives also affect some native mob drops. A board recipe gives you a clear input and a predictable set of core cuts.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000F00"]
-      tasks: [
-        {id: "7AF7000000001101", type: "auram:chef_milestone", milestone: "gear/farmersdelight:bacon", icon: "farmersdelight:bacon"}
-        {id: "7AF7000000001102", type: "auram:chef_milestone", milestone: "gear/farmersdelight:chicken_cuts", icon: "farmersdelight:chicken_cuts"}
-        {id: "7AF7000000001103", type: "auram:chef_milestone", milestone: "gear/farmersdelight:minced_beef", icon: "farmersdelight:minced_beef"}
-        {id: "7AF7000000001104", type: "auram:chef_milestone", milestone: "gear/farmersdelight:mutton_chops", icon: "farmersdelight:mutton_chops"}
-        {id: "7AF7000000001105", type: "auram:chef_milestone", milestone: "gear/farmersdelight:ham", icon: "farmersdelight:ham"}
-      ]
-      rewards: [
-        {id: "7AF7000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 54}
-        {id: "7AF7000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-        {id: "7AF7000000001112", auto: "disabled", type: "random", table_id: 8860550791874801666L}
-      ]
-    }
-    {
-      id: "7AF7000000001200"
-      title: "Slice Cod and Salmon"
-      icon: "farmersdelight:cod_slice"
-      x: 11.556d
-      y: -13.304d
-      description: [
-        "{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
-        "{\"text\":\"• Slice whole Cod and Salmon on the board and cook each cut as a sample.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep a few raw slices for rice rolls.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The slice recipes can provide byproducts with a printed chance. Fortune influences eligible odds in the pack.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000F00"]
-      tasks: [
-        {id: "7AF7000000001201", type: "auram:chef_milestone", milestone: "gear/farmersdelight:cod_slice", icon: "farmersdelight:cod_slice"}
-        {id: "7AF7000000001202", type: "auram:chef_milestone", milestone: "gear/farmersdelight:salmon_slice", icon: "farmersdelight:salmon_slice"}
-        {id: "7AF7000000001203", type: "auram:chef_milestone", milestone: "gear/farmersdelight:cooked_cod_slice", icon: "farmersdelight:cooked_cod_slice"}
-        {id: "7AF7000000001204", type: "auram:chef_milestone", milestone: "gear/farmersdelight:cooked_salmon_slice", icon: "farmersdelight:cooked_salmon_slice"}
-      ]
-      rewards: [
-        {id: "7AF7000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 54}
-        {id: "7AF7000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000001300"
-      title: "Strip Stock for the Workshop"
-      icon: "farmersdelight:tree_bark"
-      x: 14.163d
-      y: -11.718d
-      description: [
-        "{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
-        "{\"text\":\"• Place an Oak Log on the Cutting Board and use an axe.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Collect stripped stock and Tree Bark.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The board accepts several tools. An axe strips wood, while other recipes take shears, pickaxes, or a knife.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000F00"]
-      tasks: [
-        {id: "7AF7000000001301", type: "auram:chef_milestone", milestone: "cut/minecraft:oak_log", icon: "farmersdelight:tree_bark"}
-        {id: "7AF7000000001302", type: "auram:chef_milestone", milestone: "gear/farmersdelight:tree_bark", icon: "farmersdelight:tree_bark"}
-      ]
-      rewards: [
-        {id: "7AF7000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 63}
-        {id: "7AF7000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000001400"
-      title: "Separate Materials on the Board"
-      icon: "farmersdelight:canvas"
-      x: 18.457d
-      y: -15.269d
-      description: [
-        "{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
-        "{\"text\":\"• Use Shears at the board on a Leather Cap.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Collect the salvaged Leather and make Canvas from Straw. \",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A Saddle has its own salvage recipe and possible metal byproduct. Try a single item to check the result before using a valued piece.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001300"]
-      tasks: [
-        {id: "7AF7000000001401", type: "auram:chef_milestone", milestone: "cut/minecraft:leather_helmet", icon: "farmersdelight:canvas"}
-        {id: "7AF7000000001402", type: "auram:chef_milestone", milestone: "gear/farmersdelight:canvas", icon: "farmersdelight:canvas"}
-      ]
-      rewards: [
-        {id: "7AF7000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000001500"
-      title: "Cut Desserts for the Table"
-      icon: "farmersdelight:apple_pie_slice"
-      x: 16.409d
-      y: -9.832d
-      description: [
-        "{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
-        "{\"text\":\"• Make and cut a pie or cheesecake into slices.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare eating portions with placing the finished dessert.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep the food crafting recipe and the cutting recipe separate in the recipe viewer. A whole dessert is the board input.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000F00"]
-      tasks: [
-        {id: "7AF7000000001501", type: "auram:chef_milestone", milestone: "gear/farmersdelight:apple_pie_slice", icon: "farmersdelight:apple_pie_slice"}
-        {id: "7AF7000000001502", type: "auram:chef_milestone", milestone: "gear/farmersdelight:chocolate_pie_slice", icon: "farmersdelight:chocolate_pie_slice"}
-        {id: "7AF7000000001503", type: "auram:chef_milestone", milestone: "gear/farmersdelight:sweet_berry_cheesecake_slice", icon: "farmersdelight:sweet_berry_cheesecake_slice"}
-        {id: "7AF7000000001504", type: "auram:chef_milestone", milestone: "gear/minecraft:cake", icon: "minecraft:cake"}
-      ]
-      rewards: [
-        {id: "7AF7000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 54}
-        {id: "7AF7000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000001600"
-      title: "Upgrade to a Netherite Knife"
-      icon: "farmersdelight:netherite_knife"
-      x: 18.236d
-      y: -7.696d
-      description: [
-        "{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
-        "{\"text\":\"• Make a Diamond Knife and use the native smithing upgrade with Netherite.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare the new tool’s durability.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Fortune changes eligible cutting results. Knife Care changes the chance of wear on a manual cut.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000F00"]
-      tasks: [
-        {id: "7AF7000000001601", type: "auram:chef_milestone", milestone: "native/obtain_netherite_knife", icon: "farmersdelight:netherite_knife"}
-        {id: "7AF7000000001602", type: "auram:chef_milestone", milestone: "gear/farmersdelight:netherite_knife", icon: "farmersdelight:netherite_knife"}
-      ]
-      rewards: [
-        {id: "7AF7000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 63}
-        {id: "7AF7000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000001700"
-      title: "Install the Cooking Pot"
-      icon: "farmersdelight:cooking_pot"
-      x: 7.163d
-      y: 3.054d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Place a Cooking Pot over a lit heat source and open its recipe book.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Load one tested recipe in the six ingredient slots.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The meal buffer and container slot serve different jobs. A finished meal can wait for a serving container.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF7000000001701", type: "auram:chef_milestone", milestone: "gear/farmersdelight:cooking_pot", icon: "farmersdelight:cooking_pot"}
-        {id: "7AF7000000001702", type: "auram:chef_milestone", milestone: "native/place_cooking_pot", icon: "farmersdelight:cooking_pot"}
-      ]
-      rewards: [
-        {id: "7AF7000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 51}
-        {id: "7AF7000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 2}
-        {id: "7AF7000000001712", auto: "disabled", type: "random", table_id: 8860550791874801665L}
-      ]
-    }
-    {
-      id: "7AF7000000001800"
-      title: "Cook and Serve the First Meal"
-      icon: "farmersdelight:cooked_rice"
-      x: 13.219d
-      y: 4.575d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Heat a valid recipe in the pot, then take it from its result slot or serve it directly with the right container.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A failed combination can lose cooking progress. Check the flame, ingredient slots, and the serving icon in that order.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001700"]
-      tasks: [
-        {id: "7AF7000000001801", type: "auram:chef_milestone", milestone: "kitchen/pot", icon: "farmersdelight:cooked_rice"}
-      ]
-      rewards: [
-        {id: "7AF7000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 57}
-        {id: "7AF7000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-        {id: "7AF7000000001812", auto: "disabled", type: "random", table_id: 8860550791874801666L}
-      ]
-    }
-    {
-      id: "7AF7000000001900"
-      title: "Set Up the Stove"
-      icon: "farmersdelight:stove"
-      x: 5.612d
-      y: 10.28d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Make a Stove and check that it is lit beneath a pot or skillet.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try cooking a compatible item on its top.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use the visible flame state to check heat. Leave the serving and ingredient supplies within reach.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001700"]
-      tasks: [
-        {id: "7AF7000000001901", type: "auram:chef_milestone", milestone: "gear/farmersdelight:stove", icon: "farmersdelight:stove"}
-      ]
-      rewards: [
-        {id: "7AF7000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 48}
-        {id: "7AF7000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-        {id: "7AF7000000001912", auto: "disabled", type: "item", item: "minecraft:charcoal", count: 6}
-      ]
-    }
-    {
-      id: "7AF7000000001A00"
-      title: "Prepare Rice and Tomato Sauce"
-      icon: "farmersdelight:tomato_sauce"
-      x: 20.717d
-      y: 1.425d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Cook a batch of Rice, then make Tomato Sauce and portion it into a suitable container.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Check available servings and keep base ingredients separate. Both recipes finish more quickly than a typical stew.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001800"]
-      tasks: [
-        {id: "7AF7000000001A01", type: "auram:chef_milestone", milestone: "meal/farmersdelight:cooked_rice", icon: "farmersdelight:cooked_rice"}
-        {id: "7AF7000000001A02", type: "auram:chef_milestone", milestone: "meal/farmersdelight:tomato_sauce", icon: "farmersdelight:tomato_sauce"}
-      ]
-      rewards: [
-        {id: "7AF7000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 63}
-        {id: "7AF7000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000001B00"
-      title: "Practice Rolls and Dumplings"
-      icon: "farmersdelight:dumplings"
-      x: 18.192d
-      y: 7.757d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Make Cabbage Rolls and a Dumpling batch in the heated pot.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check the result’s own serving requirement.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Dumplings make two pieces in the installed recipe. Cabbage Rolls take a different combination and shorter cook time.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001800"]
-      tasks: [
-        {id: "7AF7000000001B01", type: "auram:chef_milestone", milestone: "meal/farmersdelight:cabbage_rolls", icon: "farmersdelight:cabbage_rolls"}
-        {id: "7AF7000000001B02", type: "auram:chef_milestone", milestone: "meal/farmersdelight:dumplings", icon: "farmersdelight:dumplings"}
-      ]
-      rewards: [
-        {id: "7AF7000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 63}
-        {id: "7AF7000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000001C00"
-      title: "Make Broth and Chicken Soup"
-      icon: "farmersdelight:chicken_soup"
-      x: 13.888d
-      y: 11.911d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Prepare Bone Broth and Chicken Soup in succession.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Offer the required containers when the meal is ready.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Save the bowls after eating. Chicken Soup gives Comfort, which helps after a fight when saturation is low.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001800"]
-      tasks: [
-        {id: "7AF7000000001C01", type: "auram:chef_milestone", milestone: "meal/farmersdelight:bone_broth", icon: "farmersdelight:bone_broth"}
-        {id: "7AF7000000001C02", type: "auram:chef_milestone", milestone: "meal/farmersdelight:chicken_soup", icon: "farmersdelight:chicken_soup"}
-      ]
-      rewards: [
-        {id: "7AF7000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 63}
-        {id: "7AF7000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-        {id: "7AF7000000001C12", auto: "disabled", type: "item", item: "minecraft:bowl", count: 8}
-      ]
-    }
-    {
-      id: "7AF7000000001D00"
-      title: "Make the Stockroom Stews"
-      icon: "farmersdelight:beef_stew"
-      x: 21.196d
-      y: 12.995d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Cook Beef, Mushroom and Rabbit stews in the pot.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Take a serving of each from the installed recipes.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The pot supports a few vanilla stews as well. The Chef receipt records which dish actually came out of the pot.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001C00"]
-      tasks: [
-        {id: "7AF7000000001D01", type: "auram:chef_milestone", milestone: "meal/farmersdelight:beef_stew", icon: "farmersdelight:beef_stew"}
-        {id: "7AF7000000001D02", type: "auram:chef_milestone", milestone: "meal/minecraft:mushroom_stew", icon: "minecraft:mushroom_stew"}
-        {id: "7AF7000000001D03", type: "auram:chef_milestone", milestone: "meal/minecraft:rabbit_stew", icon: "minecraft:rabbit_stew"}
-      ]
-      rewards: [
-        {id: "7AF7000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000001E00"
-      title: "Cook a Coastal Supper"
-      icon: "farmersdelight:fish_stew"
-      x: 18.098d
-      y: 15.522d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Use Cod or Salmon and your vegetable supply for the two fish stews.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Inspect the recipe viewer for their distinct ingredients.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Simple fish cuts belong to the board and skillet branches. These two meals use the Cooking Pot.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001C00"]
-      tasks: [
-        {id: "7AF7000000001E01", type: "auram:chef_milestone", milestone: "meal/farmersdelight:fish_stew", icon: "farmersdelight:fish_stew"}
-        {id: "7AF7000000001E02", type: "auram:chef_milestone", milestone: "meal/farmersdelight:baked_cod_stew", icon: "farmersdelight:baked_cod_stew"}
-      ]
-      rewards: [
-        {id: "7AF7000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000001F00"
-      title: "Use the Vegetable Harvest"
-      icon: "farmersdelight:vegetable_soup"
-      x: 14.497d
-      y: 17.617d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Set aside vegetables and pumpkin cuts for the soup pot.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Make at least one serving each of Vegetable, Pumpkin and Beetroot Soup.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep recipe-specific containers in a nearby basket. The vanilla Beetroot Soup output still counts when served from this pot.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001C00"]
-      tasks: [
-        {id: "7AF7000000001F01", type: "auram:chef_milestone", milestone: "meal/farmersdelight:vegetable_soup", icon: "farmersdelight:vegetable_soup"}
-        {id: "7AF7000000001F02", type: "auram:chef_milestone", milestone: "meal/farmersdelight:pumpkin_soup", icon: "farmersdelight:pumpkin_soup"}
-        {id: "7AF7000000001F03", type: "auram:chef_milestone", milestone: "meal/minecraft:beetroot_soup", icon: "minecraft:beetroot_soup"}
-      ]
-      rewards: [
-        {id: "7AF7000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000002000"
-      title: "Cook Rice Two Ways"
-      icon: "farmersdelight:fried_rice"
-      x: 26.755d
-      y: -3.342d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Cook plain Rice, then use the required components to make Fried Rice and Mushroom Rice.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Serve both dishes.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The pantry has a use for common and cultivated mushrooms. Compare the effects on the finished meals.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001A00"]
-      tasks: [
-        {id: "7AF7000000002001", type: "auram:chef_milestone", milestone: "meal/farmersdelight:fried_rice", icon: "farmersdelight:fried_rice"}
-        {id: "7AF7000000002002", type: "auram:chef_milestone", milestone: "meal/farmersdelight:mushroom_rice", icon: "farmersdelight:mushroom_rice"}
-      ]
-      rewards: [
-        {id: "7AF7000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000002100"
-      title: "Work the Pasta Station"
-      icon: "farmersdelight:raw_pasta"
-      x: 26.997d
-      y: 1.857d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Make Wheat Dough through the water or egg recipe, then check the native board cut for Raw Pasta.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The enabled water recipe returns the bucket. Make dough ahead and cut what you actually need for the batch.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001A00"]
-      tasks: [
-        {id: "7AF7000000002101", type: "auram:chef_milestone", milestone: "gear/farmersdelight:wheat_dough", icon: "farmersdelight:wheat_dough"}
-        {id: "7AF7000000002102", type: "auram:chef_milestone", milestone: "gear/farmersdelight:raw_pasta", icon: "farmersdelight:raw_pasta"}
-      ]
-      rewards: [
-        {id: "7AF7000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 60}
-        {id: "7AF7000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-        {id: "7AF7000000002112", auto: "disabled", type: "item", item: "farmersdelight:tomato_sauce", count: 2}
-      ]
-    }
-    {
-      id: "7AF7000000002200"
-      title: "Serve Noodles and Soup"
-      icon: "farmersdelight:noodle_soup"
-      x: 31.459d
-      y: 0.141d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Serve Vegetable Noodles, Noodle Soup, and Ratatouille.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep enough produce and mushrooms for their distinct preparations.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Check the bowl requirement when the buffer fills. These recipes reward maintaining a varied pantry.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002100"]
-      tasks: [
-        {id: "7AF7000000002201", type: "auram:chef_milestone", milestone: "meal/farmersdelight:vegetable_noodles", icon: "farmersdelight:vegetable_noodles"}
-        {id: "7AF7000000002202", type: "auram:chef_milestone", milestone: "meal/farmersdelight:noodle_soup", icon: "farmersdelight:noodle_soup"}
-        {id: "7AF7000000002203", type: "auram:chef_milestone", milestone: "meal/farmersdelight:ratatouille", icon: "farmersdelight:ratatouille"}
-      ]
-      rewards: [
-        {id: "7AF7000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 75}
-        {id: "7AF7000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000002300"
-      title: "Finish the Three Pasta Plates"
-      icon: "farmersdelight:pasta_with_meatballs"
-      x: 30.993d
-      y: 4.156d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Prepare the native meatball, mutton and squid ink plates.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Load tomato sauce or the other required pieces in the correct quantity.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The raw and cooked cuts are different ingredients. Review the recipe before using the last of a rarer one.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002100"]
-      tasks: [
-        {id: "7AF7000000002301", type: "auram:chef_milestone", milestone: "meal/farmersdelight:pasta_with_meatballs", icon: "farmersdelight:pasta_with_meatballs"}
-        {id: "7AF7000000002302", type: "auram:chef_milestone", milestone: "meal/farmersdelight:pasta_with_mutton_chop", icon: "farmersdelight:pasta_with_mutton_chop"}
-        {id: "7AF7000000002303", type: "auram:chef_milestone", milestone: "meal/farmersdelight:squid_ink_pasta", icon: "farmersdelight:squid_ink_pasta"}
-      ]
-      rewards: [
-        {id: "7AF7000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 75}
-        {id: "7AF7000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000002400"
-      title: "Finish a Glow Berry Custard"
-      icon: "farmersdelight:glow_berry_custard"
-      x: 25.559d
-      y: 6.941d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Use Glow Berries and the dairy and sweetener ingredients in the pot.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Inspect and collect the completed custard.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Return the container to your pantry after tasting it.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001A00"]
-      tasks: [
-        {id: "7AF7000000002401", type: "auram:chef_milestone", milestone: "meal/farmersdelight:glow_berry_custard", icon: "farmersdelight:glow_berry_custard"}
-      ]
-      rewards: [
-        {id: "7AF7000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000002500"
-      title: "Prepare Working Animal Feed"
-      icon: "farmersdelight:dog_food"
-      x: 23.707d
-      y: 10.108d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Make Dog Food in the pot and prepare Horse Feed through the native crafting recipe.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use the appropriate result with a tamed companion.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Each food has a different target and effect set. Read the tooltip before taking it on a trip.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000001B00"]
-      tasks: [
-        {id: "7AF7000000002501", type: "auram:chef_milestone", milestone: "meal/farmersdelight:dog_food", icon: "farmersdelight:dog_food"}
-        {id: "7AF7000000002502", type: "auram:chef_milestone", milestone: "gear/farmersdelight:horse_feed", icon: "farmersdelight:horse_feed"}
-      ]
-      rewards: [
-        {id: "7AF7000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000002600"
-      title: "Commission the Working Kitchen"
-      icon: "farmersdelight:cooking_pot"
-      x: 35.283d
-      y: 4.731d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Complete real Cooking Pot service, a knife cut, a handheld Skillet batch and a nourishing or comforting meal.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The kitchen earns one personal Power. Keep its tools, containers and cooked ingredients ready for the next service.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002300"]
-      shape: "diamond"
-      size: 1.7d
-      tasks: [
-        {id: "7AF7000000002601", type: "auram:chef_milestone", milestone: "kitchen/pot", icon: "farmersdelight:cooking_pot"}
-        {id: "7AF7000000002602", type: "auram:chef_milestone", milestone: "cutting/knife", icon: "farmersdelight:cooking_pot"}
-        {id: "7AF7000000002603", type: "auram:chef_milestone", milestone: "kitchen/pan", icon: "farmersdelight:cooking_pot"}
-        {id: "7AF7000000002604", type: "auram:chef_milestone", milestone: "food/effect", icon: "farmersdelight:cooking_pot"}
-      ]
-      rewards: [
-        {id: "7AF7000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 132}
-        {id: "7AF7000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 8}
-        {id: "7AF7000000002612", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7AF7000000002613", auto: "disabled", type: "random", table_id: 8860550791874801667L}
-      ]
-    }
-    {
-      id: "7AF7000000002700"
-      title: "Set Up the Skillet"
-      icon: "farmersdelight:skillet"
-      x: 1.14d
-      y: 6.239d
-      description: [
-        "{\"text\":\"Skillet Service\",\"color\":\"#F3B384\",\"bold\":true}"
-        "{\"text\":\"• Craft a Skillet and test placing it over heat.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Find a campfire-compatible food to cook.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The placed Skillet cooks and releases prepared output toward the world. The portable method uses the other hand and a nearby heat source.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF7000000002701", type: "auram:chef_milestone", milestone: "gear/farmersdelight:skillet", icon: "farmersdelight:skillet"}
-        {id: "7AF7000000002702", type: "auram:chef_milestone", milestone: "native/place_skillet", icon: "farmersdelight:skillet"}
-      ]
-      rewards: [
-        {id: "7AF7000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 51}
-        {id: "7AF7000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 2}
-        {id: "7AF7000000002712", auto: "disabled", type: "random", table_id: 8860550791874801665L}
-      ]
-    }
-    {
-      id: "7AF7000000002800"
-      title: "Cook a Handheld Batch"
-      icon: "farmersdelight:fried_egg"
-      x: 2.017d
-      y: 11.041d
-      description: [
-        "{\"text\":\"Skillet Service\",\"color\":\"#F3B384\",\"bold\":true}"
-        "{\"text\":\"• Stand by a recognized heat source with the Skillet in one hand and a campsite recipe ingredient in the other.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Hold Use through completion.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Release early to get the ingredient back. Fire Aspect can affect the stock time, and Chef rewards the completed action.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002700"]
-      tasks: [
-        {id: "7AF7000000002801", type: "auram:chef_milestone", milestone: "kitchen/pan", icon: "farmersdelight:fried_egg"}
-      ]
-      rewards: [
-        {id: "7AF7000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 57}
-        {id: "7AF7000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-        {id: "7AF7000000002812", auto: "disabled", type: "random", table_id: 8860550791874801666L}
-      ]
-    }
-    {
-      id: "7AF7000000002900"
-      title: "Try Eggs and Bacon"
-      icon: "farmersdelight:bacon_and_eggs"
-      x: 2.895d
-      y: 15.844d
-      description: [
-        "{\"text\":\"Skillet Service\",\"color\":\"#F3B384\",\"bold\":true}"
-        "{\"text\":\"• Cook eggs and bacon, then turn them into a complete plate.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Reserve a few portions for sandwiches.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Try both the placed and portable Skillet’s workflow. Compare whether the ingredients can also go into the stove or smoker.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002800"]
-      tasks: [
-        {id: "7AF7000000002901", type: "auram:chef_milestone", milestone: "gear/farmersdelight:fried_egg", icon: "farmersdelight:fried_egg"}
-        {id: "7AF7000000002902", type: "auram:chef_milestone", milestone: "gear/farmersdelight:cooked_bacon", icon: "farmersdelight:cooked_bacon"}
-        {id: "7AF7000000002903", type: "auram:chef_milestone", milestone: "gear/farmersdelight:bacon_and_eggs", icon: "farmersdelight:bacon_and_eggs"}
-      ]
-      rewards: [
-        {id: "7AF7000000002910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 54}
-        {id: "7AF7000000002911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000002A00"
-      title: "Set a Local Table"
-      icon: "farmersdelight:mixed_salad"
-      x: -5.586d
-      y: 4.608d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Make Mixed Salad and Fruit Salad from your nearby supply.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Gather Crimson and Warped Fungus for a Nether Salad.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Share prepared food and stack containers in a cabinet so the cooking bench stays clear.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF7000000002A01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:mixed_salad", icon: "farmersdelight:mixed_salad"}
-        {id: "7AF7000000002A02", type: "auram:chef_milestone", milestone: "gear/farmersdelight:fruit_salad", icon: "farmersdelight:fruit_salad"}
-        {id: "7AF7000000002A03", type: "auram:chef_milestone", milestone: "gear/farmersdelight:nether_salad", icon: "farmersdelight:nether_salad"}
-      ]
-      rewards: [
-        {id: "7AF7000000002A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 42}
-        {id: "7AF7000000002A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 2}
-        {id: "7AF7000000002A12", auto: "disabled", type: "random", table_id: 8860550791874801665L}
-      ]
-    }
-    {
-      id: "7AF7000000002B00"
-      title: "Learn Comfort and Nourishment"
-      icon: "farmersdelight:chicken_soup"
-      x: -7.101d
-      y: 9.72d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Eat one dish that gives Comfort and one that gives Nourishment.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check their names in the effect list.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Comfort heals under its own conditions. Nourishment helps retain food and allows saturation-based recovery.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002A00"]
-      tasks: [
-        {id: "7AF7000000002B01", type: "auram:chef_milestone", milestone: "food/effect", icon: "farmersdelight:chicken_soup"}
-        {id: "7AF7000000002B02", type: "auram:chef_milestone", milestone: "native/eat_comfort_food", icon: "farmersdelight:chicken_soup"}
-        {id: "7AF7000000002B03", type: "auram:chef_milestone", milestone: "native/eat_nourishing_food", icon: "farmersdelight:chicken_soup"}
-      ]
-      rewards: [
-        {id: "7AF7000000002B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 57}
-        {id: "7AF7000000002B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-        {id: "7AF7000000002B12", auto: "disabled", type: "random", table_id: 8860550791874801666L}
-      ]
-    }
-    {
-      id: "7AF7000000002C00"
-      title: "Pack a Field Lunch"
-      icon: "farmersdelight:hamburger"
-      x: -12.972d
-      y: 4.975d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Prepare a selection of handheld meals with cooked cuts, Bread, vegetables, and eggs.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Make a Barbecue Stick with a compatible cooked cut.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Prepared sandwiches and wraps use different foods than plated meals. Keep them in a separate storage row.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002A00"]
-      tasks: [
-        {id: "7AF7000000002C01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:hamburger", icon: "farmersdelight:hamburger"}
-        {id: "7AF7000000002C02", type: "auram:chef_milestone", milestone: "gear/farmersdelight:chicken_sandwich", icon: "farmersdelight:chicken_sandwich"}
-        {id: "7AF7000000002C03", type: "auram:chef_milestone", milestone: "gear/farmersdelight:egg_sandwich", icon: "farmersdelight:egg_sandwich"}
-        {id: "7AF7000000002C04", type: "auram:chef_milestone", milestone: "gear/farmersdelight:mutton_wrap", icon: "farmersdelight:mutton_wrap"}
-        {id: "7AF7000000002C05", type: "auram:chef_milestone", milestone: "gear/farmersdelight:bacon_sandwich", icon: "farmersdelight:bacon_sandwich"}
-        {id: "7AF7000000002C06", type: "auram:chef_milestone", milestone: "gear/farmersdelight:barbecue_stick", icon: "farmersdelight:barbecue_stick"}
-      ]
-      rewards: [
-        {id: "7AF7000000002C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 48}
-        {id: "7AF7000000002C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-      ]
-    }
-    {
-      id: "7AF7000000002D00"
-      title: "Stock a Plated Supper"
-      icon: "farmersdelight:steak_and_potatoes"
-      x: -18.615d
-      y: 7.139d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Make the individual portions as a sampler.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare the ingredients and Food values with the portable sandwiches.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Named full plates help complete the base Master Chef tasting requirement.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002C00"]
-      tasks: [
-        {id: "7AF7000000002D01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:steak_and_potatoes", icon: "farmersdelight:steak_and_potatoes"}
-        {id: "7AF7000000002D02", type: "auram:chef_milestone", milestone: "gear/farmersdelight:grilled_salmon", icon: "farmersdelight:grilled_salmon"}
-        {id: "7AF7000000002D03", type: "auram:chef_milestone", milestone: "gear/farmersdelight:roasted_mutton_chops", icon: "farmersdelight:roasted_mutton_chops"}
-        {id: "7AF7000000002D04", type: "auram:chef_milestone", milestone: "gear/farmersdelight:stuffed_potato", icon: "farmersdelight:stuffed_potato"}
-      ]
-      rewards: [
-        {id: "7AF7000000002D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 54}
-        {id: "7AF7000000002D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000002E00"
-      title: "Prepare Fish and Kelp Rolls"
-      icon: "farmersdelight:kelp_roll"
-      x: -14.133d
-      y: 2.477d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Make the two fish rolls and a Kelp Roll.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Cut the latter into slices on the Cutting Board.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Set aside several pieces for a Rice Roll Medley. A whole roll and a slice can have separate recipe roles.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002A00"]
-      tasks: [
-        {id: "7AF7000000002E01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:cod_roll", icon: "farmersdelight:cod_roll"}
-        {id: "7AF7000000002E02", type: "auram:chef_milestone", milestone: "gear/farmersdelight:salmon_roll", icon: "farmersdelight:salmon_roll"}
-        {id: "7AF7000000002E03", type: "auram:chef_milestone", milestone: "gear/farmersdelight:kelp_roll_slice", icon: "farmersdelight:kelp_roll_slice"}
-      ]
-      rewards: [
-        {id: "7AF7000000002E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 48}
-        {id: "7AF7000000002E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-      ]
-    }
-    {
-      id: "7AF7000000002F00"
-      title: "Place a Shared Feast"
-      icon: "farmersdelight:roast_chicken_block"
-      x: -10.19d
-      y: 13.949d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Make and place a whole Feast.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Leave room on its table to serve it from the side.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A plate or bowl is required when the served dish returns one. Check the prompt before choosing how to take it.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002B00"]
-      tasks: [
-        {id: "7AF7000000002F01", type: "auram:chef_milestone", milestone: "native/place_feast", icon: "farmersdelight:roast_chicken_block"}
-      ]
-      rewards: [
-        {id: "7AF7000000002F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 63}
-        {id: "7AF7000000002F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-        {id: "7AF7000000002F12", auto: "disabled", type: "item", item: "minecraft:bowl", count: 8}
-      ]
-    }
-    {
-      id: "7AF7000000003000"
-      title: "Serve a Roast Chicken"
-      icon: "farmersdelight:roast_chicken"
-      x: -4.162d
-      y: 20.603d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Bring an empty Bowl to the Roast Chicken and serve a portion.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check the remaining servings on the feast.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Prepare a batch for more than one guest. Their own service and tasting receipts remain personal.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002F00"]
-      tasks: [
-        {id: "7AF7000000003001", type: "auram:chef_milestone", milestone: "service/roast_chicken_block", icon: "farmersdelight:roast_chicken"}
-        {id: "7AF7000000003002", type: "auram:chef_milestone", milestone: "gear/farmersdelight:roast_chicken", icon: "farmersdelight:roast_chicken"}
-      ]
-      rewards: [
-        {id: "7AF7000000003010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000003011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000003100"
-      title: "Serve a Honey Glazed Ham"
-      icon: "farmersdelight:honey_glazed_ham"
-      x: -10.373d
-      y: 19.263d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Smoke Ham before making the Honey Glazed Ham feast.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Place it and take a proper serving.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Reuse the required empty container. Compare the finished portion with the whole feast shown in the recipe viewer.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002F00"]
-      tasks: [
-        {id: "7AF7000000003101", type: "auram:chef_milestone", milestone: "service/honey_glazed_ham_block", icon: "farmersdelight:honey_glazed_ham"}
-        {id: "7AF7000000003102", type: "auram:chef_milestone", milestone: "gear/farmersdelight:honey_glazed_ham", icon: "farmersdelight:honey_glazed_ham"}
-      ]
-      rewards: [
-        {id: "7AF7000000003110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000003111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000003200"
-      title: "Serve Shepherd’s Pie"
-      icon: "farmersdelight:shepherds_pie"
-      x: -15.996d
-      y: 16.832d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Bake a whole Shepherd’s Pie and place it for serving.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Collect a portion with the displayed container.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Saving cooked cuts and farm produce makes the assembled feast easier to prepare the next time.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002F00"]
-      tasks: [
-        {id: "7AF7000000003201", type: "auram:chef_milestone", milestone: "service/shepherds_pie_block", icon: "farmersdelight:shepherds_pie"}
-        {id: "7AF7000000003202", type: "auram:chef_milestone", milestone: "gear/farmersdelight:shepherds_pie", icon: "farmersdelight:shepherds_pie"}
-      ]
-      rewards: [
-        {id: "7AF7000000003210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000003211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000003300"
-      title: "Serve Stuffed Pumpkin"
-      icon: "farmersdelight:stuffed_pumpkin"
-      x: -20.713d
-      y: 13.449d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Cook the filled pumpkin recipe using an intact Pumpkin as its container, place the finished result, and collect a serving.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"This longer pot recipe converts its container to the portable whole Feast. A slice is a different ingredient.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002F00"]
-      tasks: [
-        {id: "7AF7000000003301", type: "auram:chef_milestone", milestone: "meal/farmersdelight:stuffed_pumpkin_block", icon: "farmersdelight:stuffed_pumpkin_block"}
-        {id: "7AF7000000003302", type: "auram:chef_milestone", milestone: "service/stuffed_pumpkin_block", icon: "farmersdelight:stuffed_pumpkin"}
-      ]
-      rewards: [
-        {id: "7AF7000000003310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000003311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-    {
-      id: "7AF7000000003400"
-      title: "Serve the Rice Roll Medley"
-      icon: "farmersdelight:rice_roll_medley_block"
-      x: -20.28d
-      y: 3.554d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Assemble the medley with Cod, Salmon and Kelp rolls.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Place the full result and pick up a piece.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The medley has eight servings, with different roll types as it empties. Take a piece and look at the remaining arrangement.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000002E00"]
-      tasks: [
-        {id: "7AF7000000003401", type: "auram:chef_milestone", milestone: "service/rice_roll_medley_block", icon: "farmersdelight:rice_roll_medley_block"}
-      ]
-      rewards: [
-        {id: "7AF7000000003410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 63}
-        {id: "7AF7000000003411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000003500"
-      title: "Host a Garden Supper"
-      icon: "farmersdelight:roast_chicken"
-      x: -4.831d
-      y: 23.913d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Supply the supper with a real harvest and a trellis pick.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Serve the roast and taste a meal that grants its native effect.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The garden supper earns a separate personal Power award. Store planting stock before gathering the next week’s ingredients.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000003000"]
-      shape: "diamond"
-      size: 1.7d
-      tasks: [
-        {id: "7AF7000000003501", type: "auram:chef_milestone", milestone: "farm/harvest", icon: "farmersdelight:roast_chicken"}
-        {id: "7AF7000000003502", type: "auram:chef_milestone", milestone: "farm/trellis", icon: "farmersdelight:roast_chicken"}
-        {id: "7AF7000000003503", type: "auram:chef_milestone", milestone: "service/roast_chicken_block", icon: "farmersdelight:roast_chicken"}
-        {id: "7AF7000000003504", type: "auram:chef_milestone", milestone: "food/effect", icon: "farmersdelight:roast_chicken"}
-      ]
-      rewards: [
-        {id: "7AF7000000003510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 132}
-        {id: "7AF7000000003511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 8}
-        {id: "7AF7000000003512", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7AF7000000003513", auto: "disabled", type: "random", table_id: 8860550791874801667L}
-      ]
-    }
-    {
-      id: "7AF7000000003600"
-      title: "Complete the Master Chef Tasting"
-      icon: "farmersdelight:steak_and_potatoes"
-      x: -24.257d
-      y: 9.303d
-      description: [
-        "{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
-        "{\"text\":\"• Use the Farmer’s Delight advancement page to check the base dishes sampled, then taste the missing ones.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The installed Master Chef advancement counts 25 exact meals. Stock the long cooking recipes and feasts before the last tasting.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AF7000000002D00"]
-      tasks: [
-        {id: "7AF7000000003601", type: "auram:chef_milestone", milestone: "native/master_chef", icon: "farmersdelight:steak_and_potatoes"}
-      ]
-      rewards: [
-        {id: "7AF7000000003610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 69}
-        {id: "7AF7000000003611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-        {id: "7AF7000000003612", auto: "disabled", type: "random", table_id: 8860550791874801667L}
-      ]
-    }
-    {
-      id: "7AF7000000003700"
-      title: "Set Up the Drink Shelf"
-      icon: "farmersdelight:milk_bottle"
-      x: -8.159d
-      y: -0.549d
-      description: [
-        "{\"text\":\"Drinks and Desserts\",\"color\":\"#EEB6CD\",\"bold\":true}"
-        "{\"text\":\"• Bottle Milk and make Melon Juice.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep spare Glass Bottles nearby for later warm drinks and cooking supplies.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Milk Bottles remove one compatible effect. Melon Juice has its own native use and container behavior.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF7000000003701", type: "auram:chef_milestone", milestone: "gear/farmersdelight:milk_bottle", icon: "farmersdelight:milk_bottle"}
-        {id: "7AF7000000003702", type: "auram:chef_milestone", milestone: "gear/farmersdelight:melon_juice", icon: "farmersdelight:melon_juice"}
-      ]
-      rewards: [
-        {id: "7AF7000000003710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 42}
-        {id: "7AF7000000003711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 2}
-        {id: "7AF7000000003712", auto: "disabled", type: "random", table_id: 8860550791874801665L}
-      ]
-    }
-    {
-      id: "7AF7000000003800"
-      title: "Brew Warm Drinks"
-      icon: "farmersdelight:apple_cider"
-      x: -14.495d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Drinks and Desserts\",\"color\":\"#EEB6CD\",\"bold\":true}"
-        "{\"text\":\"• Heat a batch of drinks in the Cooking Pot and fill Glass Bottles to serve it.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare Apple Cider with Hot Cocoa.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Hot Cocoa clears one compatible harmful effect. Cider grants a different effect. Check their tooltips and reuse the glass.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000003700"]
-      tasks: [
-        {id: "7AF7000000003801", type: "auram:chef_milestone", milestone: "meal/farmersdelight:apple_cider", icon: "farmersdelight:apple_cider"}
-        {id: "7AF7000000003802", type: "auram:chef_milestone", milestone: "meal/farmersdelight:hot_cocoa", icon: "farmersdelight:hot_cocoa"}
-      ]
-      rewards: [
-        {id: "7AF7000000003810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 57}
-        {id: "7AF7000000003811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-        {id: "7AF7000000003812", auto: "disabled", type: "random", table_id: 8860550791874801666L}
-      ]
-    }
-    {
-      id: "7AF7000000003900"
-      title: "Make a Small Treat Tray"
-      icon: "farmersdelight:melon_popsicle"
-      x: -14.275d
-      y: -1.936d
-      description: [
-        "{\"text\":\"Drinks and Desserts\",\"color\":\"#EEB6CD\",\"bold\":true}"
-        "{\"text\":\"• Set aside Melon and Ice for popsicles, then make cookies with Honey and Sweet Berries.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Treats use native crafting recipes and make useful portable stock alongside the full meals.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000003700"]
-      tasks: [
-        {id: "7AF7000000003901", type: "auram:chef_milestone", milestone: "gear/farmersdelight:melon_popsicle", icon: "farmersdelight:melon_popsicle"}
-        {id: "7AF7000000003902", type: "auram:chef_milestone", milestone: "gear/farmersdelight:honey_cookie", icon: "farmersdelight:honey_cookie"}
-        {id: "7AF7000000003903", type: "auram:chef_milestone", milestone: "gear/farmersdelight:sweet_berry_cookie", icon: "farmersdelight:sweet_berry_cookie"}
-      ]
-      rewards: [
-        {id: "7AF7000000003910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 48}
-        {id: "7AF7000000003911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-      ]
-    }
-    {
-      id: "7AF7000000003A00"
-      title: "Organize the Pantry"
-      icon: "farmersdelight:oak_cabinet"
-      x: -7.423d
-      y: -2.662d
-      description: [
-        "{\"text\":\"Pantry and Workshop\",\"color\":\"#ADC3F3\",\"bold\":true}"
-        "{\"text\":\"• Build a Cabinet and Basket.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Pack Cabbage in a crate and leave clear access around the pot and board.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Crates compress whole crops. Cabinets and baskets store ordinary items with distinct placement and access.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AF7000000003A01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:oak_cabinet", icon: "farmersdelight:oak_cabinet"}
-        {id: "7AF7000000003A02", type: "auram:chef_milestone", milestone: "gear/farmersdelight:basket", icon: "farmersdelight:basket"}
-        {id: "7AF7000000003A03", type: "auram:chef_milestone", milestone: "gear/farmersdelight:cabbage_crate", icon: "farmersdelight:cabbage_crate"}
-      ]
-      rewards: [
-        {id: "7AF7000000003A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 42}
-        {id: "7AF7000000003A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 2}
-        {id: "7AF7000000003A12", auto: "disabled", type: "random", table_id: 8860550791874801665L}
-      ]
-    }
-    {
-      id: "7AF7000000003B00"
-      title: "Process Canvas and Tatami"
-      icon: "farmersdelight:canvas_rug"
-      x: -13.577d
-      y: -3.905d
-      description: [
-        "{\"text\":\"Pantry and Workshop\",\"color\":\"#ADC3F3\",\"bold\":true}"
-        "{\"text\":\"• Weave Straw into Canvas and use it in the rug or sign routes.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Fit Tatami in the workshop or pantry.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The dyeable sign family includes standing and hanging options. Different Tatami shapes align along the floor.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000003A00"]
-      tasks: [
-        {id: "7AF7000000003B01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:canvas_rug", icon: "farmersdelight:canvas_rug"}
-        {id: "7AF7000000003B02", type: "auram:chef_milestone", milestone: "gear/farmersdelight:canvas_sign", icon: "farmersdelight:canvas_sign"}
-        {id: "7AF7000000003B03", type: "auram:chef_milestone", milestone: "gear/farmersdelight:full_tatami_mat", icon: "farmersdelight:full_tatami_mat"}
-      ]
-      rewards: [
-        {id: "7AF7000000003B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 48}
-        {id: "7AF7000000003B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-      ]
-    }
-    {
-      id: "7AF7000000003C00"
-      title: "Hang Rope and a Safety Net"
-      icon: "farmersdelight:safety_net"
-      x: -12.616d
-      y: -5.491d
-      description: [
-        "{\"text\":\"Pantry and Workshop\",\"color\":\"#ADC3F3\",\"bold\":true}"
-        "{\"text\":\"• Hang Rope from a fixed point and weave the installed Safety Net.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Test each on a short, controlled course.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Ropes and nets suit trellises and building routes. Auram enables reeling the rope with an empty hand while sneaking.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000003A00"]
-      tasks: [
-        {id: "7AF7000000003C01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:rope", icon: "farmersdelight:rope"}
-        {id: "7AF7000000003C02", type: "auram:chef_milestone", milestone: "gear/farmersdelight:safety_net", icon: "farmersdelight:safety_net"}
-      ]
-      rewards: [
-        {id: "7AF7000000003C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 48}
-        {id: "7AF7000000003C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 3}
-      ]
-    }
-    {
-      id: "7AF7000000003D00"
-      title: "Finish the Kitchen Interior"
-      icon: "farmersdelight:canvas"
-      x: -19.483d
-      y: -5.603d
-      description: [
-        "{\"text\":\"Pantry and Workshop\",\"color\":\"#ADC3F3\",\"bold\":true}"
-        "{\"text\":\"• Use farm surplus for packed mud or dried material and decorate the kitchen with Canvas.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Browse the installed dye and cabinet variants.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Save some loose Straw for making new compost instead of packing the entire harvest into building stock.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AF7000000003B00"]
-      tasks: [
-        {id: "7AF7000000003D01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:canvas", icon: "farmersdelight:canvas"}
-        {id: "7AF7000000003D02", type: "auram:chef_milestone", milestone: "gear/minecraft:packed_mud", icon: "minecraft:packed_mud"}
-      ]
-      rewards: [
-        {id: "7AF7000000003D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 54}
-        {id: "7AF7000000003D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 4}
-      ]
-    }
-    {
-      id: "7AF7000000003E00"
-      title: "Browse the Pack’s Extra Plates"
-      icon: "farmersdelight:cod_slice"
-      x: 21.005d
-      y: 18.015d
-      description: [
-        "{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
-        "{\"text\":\"• Open the Cooking Pot or Cutting Board recipes and filter ingredients from an installed add-on.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Pick an optional recipe your pantry can already supply.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Ocean’s Delight, End’s Delight, Ars Delight and Delightful extend food and ingredients. They can be used as electives alongside the base Master Chef route.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AF7000000001E00"]
-      tasks: [
-        {id: "7AF7000000003E01", type: "auram:chef_milestone", milestone: "gear/farmersdelight:cod_slice", icon: "farmersdelight:cod_slice"}
-      ]
-      rewards: [
-        {id: "7AF7000000003E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:chef", amount: 66}
-        {id: "7AF7000000003E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:chef", amount: 5}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "farmersdelight"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "farmersdelight:cooking_pot"
+	id: "7AF7000000000000"
+	order_index: 27
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Farmer’s Delight\",\"color\":\"#F0D17C\",\"bold\":true}"
+				"{\"text\":\"• Craft a piece of Farmer’s Delight equipment, harvest one of its mature crops, or use its kitchen tools.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Start from the supplies already in reach. The field, board, stove and dining room each open separate jobs.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:cooking_pot"
+			id: "7AF7000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AF7000000000110"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AF7000000000111"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "farmersdelight:cooking_pot"
+				id: "7AF7000000000101"
+				milestone: "discovery"
+				type: "auram:chef_milestone"
+			}]
+			title: "Open the Chef Field Guide"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AF7000000000100"]
+			description: [
+				"{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
+				"{\"text\":\"• Look for Wild Cabbage along beaches, then survey wild patches for the other crops.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Village farms and Wandering Traders can supply starts too.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Onions and Rice plant from the crop item. Cabbages and tomatoes have their own seed items.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:cabbage_seeds"
+			id: "7AF7000000000200"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AF7000000000210"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF7000000000211"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000000212"
+					table_id: 8860550791874801665L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "farmersdelight:cabbage_seeds"
+					id: "7AF7000000000201"
+					milestone: "gear/farmersdelight:cabbage_seeds"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:onion"
+					id: "7AF7000000000202"
+					milestone: "gear/farmersdelight:onion"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:tomato_seeds"
+					id: "7AF7000000000203"
+					milestone: "gear/farmersdelight:tomato_seeds"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:rice"
+					id: "7AF7000000000204"
+					milestone: "gear/farmersdelight:rice"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Find Starts for a Kitchen Garden"
+			x: -4.157d
+			y: -5.428d
+		}
+		{
+			dependencies: ["7AF7000000000200"]
+			description: [
+				"{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
+				"{\"text\":\"• Plant Cabbage Seeds and onions in hydrated farmland with light.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Pick cabbage and onion at full age.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A cabbage head can be divided into leaves for other recipes. Keep whole heads and seeds for different uses.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:cabbage"
+			id: "7AF7000000000300"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF7000000000310"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000000311"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:cabbage"
+					id: "7AF7000000000301"
+					milestone: "gear/farmersdelight:cabbage"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:onion"
+					id: "7AF7000000000302"
+					milestone: "gear/farmersdelight:onion"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Plant Cabbage and Onion Beds"
+			x: -10.572d
+			y: -7.628d
+		}
+		{
+			dependencies: ["7AF7000000000300"]
+			description: [
+				"{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
+				"{\"text\":\"• Break a mature cabbage, onion or Rice Panicle, or pick a ripe tomato from a vine.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A ripe harvest with actual produce teaches Kitchen Garden and earns personal Chef XP.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:onion"
+			id: "7AF7000000000400"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF7000000000410"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000000411"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000000412"
+					table_id: 8860550791874801666L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:onion"
+				id: "7AF7000000000401"
+				milestone: "farm/harvest"
+				type: "auram:chef_milestone"
+			}]
+			title: "Bring in the First Ripe Crop"
+			x: -15.171d
+			y: -10.946d
+		}
+		{
+			dependencies: ["7AF7000000000200"]
+			description: [
+				"{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
+				"{\"text\":\"• Plant Tomato Seeds and leave Rope above the budding tomato.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Space the ropes so the mature vines can grow up through them.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A vine can climb three blocks in all. Keep light and hydrated soil at its base.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:tomato_seeds"
+			id: "7AF7000000000500"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF7000000000510"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000000511"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:tomato"
+					id: "7AF7000000000501"
+					milestone: "gear/farmersdelight:tomato"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:rope"
+					id: "7AF7000000000502"
+					milestone: "gear/farmersdelight:rope"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Start a Tomato Trellis"
+			x: -7.357d
+			y: -9.607d
+		}
+		{
+			dependencies: ["7AF7000000000500"]
+			description: [
+				"{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
+				"{\"text\":\"• Interact with a ripe vine growing in Rope.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Gather the fruit and watch the same block reset to age zero.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Each ripe pick drops tomatoes and carries a small independent chance of a Rotten Tomato.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:tomato"
+			id: "7AF7000000000600"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF7000000000610"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000000611"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AF7000000000612"
+					item: "farmersdelight:rope"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:tomato"
+				id: "7AF7000000000601"
+				milestone: "farm/trellis"
+				type: "auram:chef_milestone"
+			}]
+			title: "Pick from the Trellis"
+			x: -10.557d
+			y: -13.786d
+		}
+		{
+			dependencies: ["7AF7000000000200"]
+			description: [
+				"{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
+				"{\"text\":\"• Set up a water layer above suitable dirt and plant Rice in it.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Leave clear space above the seedling.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The upper plant is the growing panicle. Keep the lower rice root in place while collecting the mature top.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:rice"
+			id: "7AF7000000000700"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AF7000000000710"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000000711"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AF7000000000712"
+					item: "farmersdelight:rice"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:rice"
+				id: "7AF7000000000701"
+				milestone: "native/plant_rice"
+				type: "auram:chef_milestone"
+			}]
+			title: "Plant a Shallow Rice Paddy"
+			x: -3.548d
+			y: -10.811d
+		}
+		{
+			dependencies: ["7AF7000000000700"]
+			description: [
+				"{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
+				"{\"text\":\"• Wait for the upper panicle to ripen, then harvest it by hand to keep the whole Rice Panicle.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• A knife harvest gives Rice directly.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The panicle can be processed for Rice when you need another seed or cooking ingredient.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:rice_panicle"
+			id: "7AF7000000000800"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF7000000000810"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000000811"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:rice_panicle"
+					id: "7AF7000000000801"
+					milestone: "harvest/rice_panicle"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:rice_panicle"
+					id: "7AF7000000000802"
+					milestone: "gear/farmersdelight:rice_panicle"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Harvest the Rice Panicle"
+			x: -5.091d
+			y: -15.513d
+		}
+		{
+			dependencies: ["7AF7000000000600"]
+			description: [
+				"{\"text\":\"Kitchen Garden\",\"color\":\"#A9E8A0\",\"bold\":true}"
+				"{\"text\":\"• Keep a Rotten Tomato from the vine.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Land a hit on a raider with the mod’s thrown tomato.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The installed advancement records the projectile hitting a raider. Aim well and keep a clear way back.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:rotten_tomato"
+			id: "7AF7000000000900"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000000910"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000000911"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:rotten_tomato"
+				id: "7AF7000000000901"
+				milestone: "native/hit_raider_with_rotten_tomato"
+				type: "auram:chef_milestone"
+			}]
+			title: "Put a Rotten Tomato to Use"
+			x: -13.757d
+			y: -17.965d
+		}
+		{
+			dependencies: ["7AF7000000000100"]
+			description: [
+				"{\"text\":\"Soil and Compost\",\"color\":\"#DFB491\",\"bold\":true}"
+				"{\"text\":\"• Combine Dirt, Straw and Bone Meal with Tree Bark or Rotten Flesh using one of the native recipes.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Place Organic Compost where you can check it later.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep direct sky, water and compost activators nearby. Its comparator signal steps down as it advances.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:organic_compost"
+			id: "7AF7000000000A00"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AF7000000000A10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF7000000000A11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000000A12"
+					table_id: 8860550791874801665L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "farmersdelight:organic_compost"
+					id: "7AF7000000000A01"
+					milestone: "gear/farmersdelight:organic_compost"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:organic_compost"
+					id: "7AF7000000000A02"
+					milestone: "native/place_organic_compost"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Turn Kitchen Scraps into Compost"
+			x: 0.998d
+			y: -6.253d
+		}
+		{
+			dependencies: ["7AF7000000000A00"]
+			description: [
+				"{\"text\":\"Soil and Compost\",\"color\":\"#DFB491\",\"bold\":true}"
+				"{\"text\":\"• Wait for the compost to change into Rich Soil.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Harvest some when its look and comparator signal change.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Rich Soil advances certain plants through their normal growth behavior. The pack’s boost chance is 20 percent per applicable soil tick.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:rich_soil"
+			id: "7AF7000000000B00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF7000000000B10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000000B11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000000B12"
+					table_id: 8860550791874801666L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:rich_soil"
+				id: "7AF7000000000B01"
+				milestone: "gear/farmersdelight:rich_soil"
+				type: "auram:chef_milestone"
+			}]
+			title: "Finish a Rich Soil Batch"
+			x: 1.766d
+			y: -11.067d
+		}
+		{
+			dependencies: ["7AF7000000000B00"]
+			description: [
+				"{\"text\":\"Soil and Compost\",\"color\":\"#DFB491\",\"bold\":true}"
+				"{\"text\":\"• Hoe a section of Rich Soil, bring water within reach, and run a crop through it to harvest.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The soil can be hydrated by eligible Forge fluids in this version. Ordinary water is a reliable first test.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:rich_soil"
+			id: "7AF7000000000C00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF7000000000C10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000000C11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:rich_soil"
+				id: "7AF7000000000C01"
+				milestone: "farm/harvest"
+				type: "auram:chef_milestone"
+			}]
+			title: "Hoe a Rich Soil Bed"
+			x: 0.363d
+			y: -15.998d
+		}
+		{
+			dependencies: ["7AF7000000000B00"]
+			description: [
+				"{\"text\":\"Soil and Compost\",\"color\":\"#DFB491\",\"bold\":true}"
+				"{\"text\":\"• Plant a red and a brown mushroom on Rich Soil and wait for both colonies to mature.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Break each mature colony with Shears to collect it whole.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Using Shears on the colony instead collects a mushroom and leaves the colony one growth stage younger.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:brown_mushroom_colony"
+			id: "7AF7000000000D00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AF7000000000D10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000000D11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:brown_mushroom_colony"
+					id: "7AF7000000000D01"
+					milestone: "gear/farmersdelight:brown_mushroom_colony"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:red_mushroom_colony"
+					id: "7AF7000000000D02"
+					milestone: "gear/farmersdelight:red_mushroom_colony"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Grow a Mushroom Colony"
+			x: 4.679d
+			y: -15.59d
+		}
+		{
+			dependencies: ["7AF7000000000100"]
+			description: [
+				"{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
+				"{\"text\":\"• Make a Cutting Board and a Flint Knife.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Place the board where there is room for produced items to drop toward its side.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A knife is also useful for weed cutting and ingredient gathering. Put one ingredient on the board before trying it.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:cutting_board"
+			id: "7AF7000000000E00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AF7000000000E10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF7000000000E11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000000E12"
+					table_id: 8860550791874801665L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "farmersdelight:cutting_board"
+					id: "7AF7000000000E01"
+					milestone: "gear/farmersdelight:cutting_board"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "farmersdelight:flint_knife"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AF7000000000E02"
+					milestone: "gear/farmersdelight:flint_knife"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Build the Cutting Board"
+			x: 6.038d
+			y: -4.256d
+		}
+		{
+			dependencies: ["7AF7000000000E00"]
+			description: [
+				"{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
+				"{\"text\":\"• Place an eligible piece of food onto the board and use an active knife.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Collect the pieces that appear beside it.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A real recipe consumes the piece sitting on the board, rolls its drops, and normally wears one point of tool durability.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "farmersdelight:iron_knife"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AF7000000000F00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AF7000000000F10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000000F11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000000F12"
+					table_id: 8860550791874801665L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "farmersdelight:iron_knife"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AF7000000000F01"
+				milestone: "cutting/knife"
+				type: "auram:chef_milestone"
+			}]
+			title: "Make the First Knife Cut"
+			x: 9.87d
+			y: -8.166d
+		}
+		{
+			dependencies: ["7AF7000000000E00"]
+			description: [
+				"{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
+				"{\"text\":\"• Use a knife on eligible vegetation or cut Wheat at the Cutting Board.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Pack Straw into a bale for tidy storage.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Save a few loose pieces for Organic Compost, rope, decorative materials, or a lead.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:straw"
+			id: "7AF7000000001000"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF7000000001010"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000001011"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:straw"
+					id: "7AF7000000001001"
+					milestone: "gear/farmersdelight:straw"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:straw_bale"
+					id: "7AF7000000001002"
+					milestone: "gear/farmersdelight:straw_bale"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Collect and Bundle Straw"
+			x: 13.657d
+			y: -3.737d
+		}
+		{
+			dependencies: ["7AF7000000000F00"]
+			description: [
+				"{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
+				"{\"text\":\"• Work through the native meat cuts with a knife.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep some full cuts and Ham aside to smoke or cook.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Knives also affect some native mob drops. A board recipe gives you a clear input and a predictable set of core cuts.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:chicken_cuts"
+			id: "7AF7000000001100"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AF7000000001110"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000001111"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000001112"
+					table_id: 8860550791874801666L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:bacon"
+					id: "7AF7000000001101"
+					milestone: "gear/farmersdelight:bacon"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:chicken_cuts"
+					id: "7AF7000000001102"
+					milestone: "gear/farmersdelight:chicken_cuts"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:minced_beef"
+					id: "7AF7000000001103"
+					milestone: "gear/farmersdelight:minced_beef"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:mutton_chops"
+					id: "7AF7000000001104"
+					milestone: "gear/farmersdelight:mutton_chops"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:ham"
+					id: "7AF7000000001105"
+					milestone: "gear/farmersdelight:ham"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Portion the Meat"
+			x: 8.653d
+			y: -14.55d
+		}
+		{
+			dependencies: ["7AF7000000000F00"]
+			description: [
+				"{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
+				"{\"text\":\"• Slice whole Cod and Salmon on the board and cook each cut as a sample.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep a few raw slices for rice rolls.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The slice recipes can provide byproducts with a printed chance. Fortune influences eligible odds in the pack.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:cod_slice"
+			id: "7AF7000000001200"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AF7000000001210"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000001211"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:cod_slice"
+					id: "7AF7000000001201"
+					milestone: "gear/farmersdelight:cod_slice"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:salmon_slice"
+					id: "7AF7000000001202"
+					milestone: "gear/farmersdelight:salmon_slice"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:cooked_cod_slice"
+					id: "7AF7000000001203"
+					milestone: "gear/farmersdelight:cooked_cod_slice"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:cooked_salmon_slice"
+					id: "7AF7000000001204"
+					milestone: "gear/farmersdelight:cooked_salmon_slice"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Slice Cod and Salmon"
+			x: 11.556d
+			y: -13.304d
+		}
+		{
+			dependencies: ["7AF7000000000F00"]
+			description: [
+				"{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
+				"{\"text\":\"• Place an Oak Log on the Cutting Board and use an axe.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Collect stripped stock and Tree Bark.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The board accepts several tools. An axe strips wood, while other recipes take shears, pickaxes, or a knife.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:tree_bark"
+			id: "7AF7000000001300"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF7000000001310"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000001311"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:tree_bark"
+					id: "7AF7000000001301"
+					milestone: "cut/minecraft:oak_log"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:tree_bark"
+					id: "7AF7000000001302"
+					milestone: "gear/farmersdelight:tree_bark"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Strip Stock for the Workshop"
+			x: 14.163d
+			y: -11.718d
+		}
+		{
+			dependencies: ["7AF7000000001300"]
+			description: [
+				"{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
+				"{\"text\":\"• Use Shears at the board on a Leather Cap.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Collect the salvaged Leather and make Canvas from Straw. \",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A Saddle has its own salvage recipe and possible metal byproduct. Try a single item to check the result before using a valued piece.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:canvas"
+			id: "7AF7000000001400"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000001410"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000001411"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:canvas"
+					id: "7AF7000000001401"
+					milestone: "cut/minecraft:leather_helmet"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:canvas"
+					id: "7AF7000000001402"
+					milestone: "gear/farmersdelight:canvas"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Separate Materials on the Board"
+			x: 18.457d
+			y: -15.269d
+		}
+		{
+			dependencies: ["7AF7000000000F00"]
+			description: [
+				"{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
+				"{\"text\":\"• Make and cut a pie or cheesecake into slices.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare eating portions with placing the finished dessert.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep the food crafting recipe and the cutting recipe separate in the recipe viewer. A whole dessert is the board input.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:apple_pie_slice"
+			id: "7AF7000000001500"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AF7000000001510"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000001511"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:apple_pie_slice"
+					id: "7AF7000000001501"
+					milestone: "gear/farmersdelight:apple_pie_slice"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:chocolate_pie_slice"
+					id: "7AF7000000001502"
+					milestone: "gear/farmersdelight:chocolate_pie_slice"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:sweet_berry_cheesecake_slice"
+					id: "7AF7000000001503"
+					milestone: "gear/farmersdelight:sweet_berry_cheesecake_slice"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "minecraft:cake"
+					id: "7AF7000000001504"
+					milestone: "gear/minecraft:cake"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Cut Desserts for the Table"
+			x: 16.409d
+			y: -9.832d
+		}
+		{
+			dependencies: ["7AF7000000000F00"]
+			description: [
+				"{\"text\":\"Cutting and Prep\",\"color\":\"#F8D48E\",\"bold\":true}"
+				"{\"text\":\"• Make a Diamond Knife and use the native smithing upgrade with Netherite.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare the new tool’s durability.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Fortune changes eligible cutting results. Knife Care changes the chance of wear on a manual cut.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "farmersdelight:netherite_knife"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AF7000000001600"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF7000000001610"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000001611"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "farmersdelight:netherite_knife"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AF7000000001601"
+					milestone: "native/obtain_netherite_knife"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "farmersdelight:netherite_knife"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AF7000000001602"
+					milestone: "gear/farmersdelight:netherite_knife"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Upgrade to a Netherite Knife"
+			x: 18.236d
+			y: -7.696d
+		}
+		{
+			dependencies: ["7AF7000000000100"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Place a Cooking Pot over a lit heat source and open its recipe book.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Load one tested recipe in the six ingredient slots.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The meal buffer and container slot serve different jobs. A finished meal can wait for a serving container.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:cooking_pot"
+			id: "7AF7000000001700"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AF7000000001710"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF7000000001711"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000001712"
+					table_id: 8860550791874801665L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "farmersdelight:cooking_pot"
+					id: "7AF7000000001701"
+					milestone: "gear/farmersdelight:cooking_pot"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:cooking_pot"
+					id: "7AF7000000001702"
+					milestone: "native/place_cooking_pot"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Install the Cooking Pot"
+			x: 7.163d
+			y: 3.054d
+		}
+		{
+			dependencies: ["7AF7000000001700"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Heat a valid recipe in the pot, then take it from its result slot or serve it directly with the right container.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A failed combination can lose cooking progress. Check the flame, ingredient slots, and the serving icon in that order.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:cooked_rice"
+			id: "7AF7000000001800"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AF7000000001810"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000001811"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000001812"
+					table_id: 8860550791874801666L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:cooked_rice"
+				id: "7AF7000000001801"
+				milestone: "kitchen/pot"
+				type: "auram:chef_milestone"
+			}]
+			title: "Cook and Serve the First Meal"
+			x: 13.219d
+			y: 4.575d
+		}
+		{
+			dependencies: ["7AF7000000001700"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Make a Stove and check that it is lit beneath a pot or skillet.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try cooking a compatible item on its top.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use the visible flame state to check heat. Leave the serving and ingredient supplies within reach.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:stove"
+			id: "7AF7000000001900"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF7000000001910"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000001911"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7AF7000000001912"
+					item: "minecraft:charcoal"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:stove"
+				id: "7AF7000000001901"
+				milestone: "gear/farmersdelight:stove"
+				type: "auram:chef_milestone"
+			}]
+			title: "Set Up the Stove"
+			x: 5.612d
+			y: 10.28d
+		}
+		{
+			dependencies: ["7AF7000000001800"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Cook a batch of Rice, then make Tomato Sauce and portion it into a suitable container.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Check available servings and keep base ingredients separate. Both recipes finish more quickly than a typical stew.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:tomato_sauce"
+			id: "7AF7000000001A00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF7000000001A10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000001A11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:cooked_rice"
+					id: "7AF7000000001A01"
+					milestone: "meal/farmersdelight:cooked_rice"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:tomato_sauce"
+					id: "7AF7000000001A02"
+					milestone: "meal/farmersdelight:tomato_sauce"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Prepare Rice and Tomato Sauce"
+			x: 20.717d
+			y: 1.425d
+		}
+		{
+			dependencies: ["7AF7000000001800"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Make Cabbage Rolls and a Dumpling batch in the heated pot.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check the result’s own serving requirement.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Dumplings make two pieces in the installed recipe. Cabbage Rolls take a different combination and shorter cook time.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:dumplings"
+			id: "7AF7000000001B00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF7000000001B10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000001B11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:cabbage_rolls"
+					id: "7AF7000000001B01"
+					milestone: "meal/farmersdelight:cabbage_rolls"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:dumplings"
+					id: "7AF7000000001B02"
+					milestone: "meal/farmersdelight:dumplings"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Practice Rolls and Dumplings"
+			x: 18.192d
+			y: 7.757d
+		}
+		{
+			dependencies: ["7AF7000000001800"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Prepare Bone Broth and Chicken Soup in succession.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Offer the required containers when the meal is ready.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Save the bowls after eating. Chicken Soup gives Comfort, which helps after a fight when saturation is low.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:chicken_soup"
+			id: "7AF7000000001C00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF7000000001C10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000001C11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AF7000000001C12"
+					item: "minecraft:bowl"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:bone_broth"
+					id: "7AF7000000001C01"
+					milestone: "meal/farmersdelight:bone_broth"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:chicken_soup"
+					id: "7AF7000000001C02"
+					milestone: "meal/farmersdelight:chicken_soup"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Make Broth and Chicken Soup"
+			x: 13.888d
+			y: 11.911d
+		}
+		{
+			dependencies: ["7AF7000000001C00"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Cook Beef, Mushroom and Rabbit stews in the pot.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Take a serving of each from the installed recipes.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The pot supports a few vanilla stews as well. The Chef receipt records which dish actually came out of the pot.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:beef_stew"
+			id: "7AF7000000001D00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000001D10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000001D11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:beef_stew"
+					id: "7AF7000000001D01"
+					milestone: "meal/farmersdelight:beef_stew"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "minecraft:mushroom_stew"
+					id: "7AF7000000001D02"
+					milestone: "meal/minecraft:mushroom_stew"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "minecraft:rabbit_stew"
+					id: "7AF7000000001D03"
+					milestone: "meal/minecraft:rabbit_stew"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Make the Stockroom Stews"
+			x: 21.196d
+			y: 12.995d
+		}
+		{
+			dependencies: ["7AF7000000001C00"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Use Cod or Salmon and your vegetable supply for the two fish stews.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Inspect the recipe viewer for their distinct ingredients.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Simple fish cuts belong to the board and skillet branches. These two meals use the Cooking Pot.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:fish_stew"
+			id: "7AF7000000001E00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000001E10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000001E11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:fish_stew"
+					id: "7AF7000000001E01"
+					milestone: "meal/farmersdelight:fish_stew"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:baked_cod_stew"
+					id: "7AF7000000001E02"
+					milestone: "meal/farmersdelight:baked_cod_stew"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Cook a Coastal Supper"
+			x: 18.098d
+			y: 15.522d
+		}
+		{
+			dependencies: ["7AF7000000001C00"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Set aside vegetables and pumpkin cuts for the soup pot.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Make at least one serving each of Vegetable, Pumpkin and Beetroot Soup.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep recipe-specific containers in a nearby basket. The vanilla Beetroot Soup output still counts when served from this pot.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:vegetable_soup"
+			id: "7AF7000000001F00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000001F10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000001F11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:vegetable_soup"
+					id: "7AF7000000001F01"
+					milestone: "meal/farmersdelight:vegetable_soup"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:pumpkin_soup"
+					id: "7AF7000000001F02"
+					milestone: "meal/farmersdelight:pumpkin_soup"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "minecraft:beetroot_soup"
+					id: "7AF7000000001F03"
+					milestone: "meal/minecraft:beetroot_soup"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Use the Vegetable Harvest"
+			x: 14.497d
+			y: 17.617d
+		}
+		{
+			dependencies: ["7AF7000000001A00"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Cook plain Rice, then use the required components to make Fried Rice and Mushroom Rice.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Serve both dishes.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The pantry has a use for common and cultivated mushrooms. Compare the effects on the finished meals.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:fried_rice"
+			id: "7AF7000000002000"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000002010"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000002011"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:fried_rice"
+					id: "7AF7000000002001"
+					milestone: "meal/farmersdelight:fried_rice"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:mushroom_rice"
+					id: "7AF7000000002002"
+					milestone: "meal/farmersdelight:mushroom_rice"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Cook Rice Two Ways"
+			x: 26.755d
+			y: -3.342d
+		}
+		{
+			dependencies: ["7AF7000000001A00"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Make Wheat Dough through the water or egg recipe, then check the native board cut for Raw Pasta.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The enabled water recipe returns the bucket. Make dough ahead and cut what you actually need for the batch.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:raw_pasta"
+			id: "7AF7000000002100"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AF7000000002110"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000002111"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AF7000000002112"
+					item: "farmersdelight:tomato_sauce"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:wheat_dough"
+					id: "7AF7000000002101"
+					milestone: "gear/farmersdelight:wheat_dough"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:raw_pasta"
+					id: "7AF7000000002102"
+					milestone: "gear/farmersdelight:raw_pasta"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Work the Pasta Station"
+			x: 26.997d
+			y: 1.857d
+		}
+		{
+			dependencies: ["7AF7000000002100"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Serve Vegetable Noodles, Noodle Soup, and Ratatouille.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep enough produce and mushrooms for their distinct preparations.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Check the bowl requirement when the buffer fills. These recipes reward maintaining a varied pantry.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:noodle_soup"
+			id: "7AF7000000002200"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AF7000000002210"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000002211"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:vegetable_noodles"
+					id: "7AF7000000002201"
+					milestone: "meal/farmersdelight:vegetable_noodles"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:noodle_soup"
+					id: "7AF7000000002202"
+					milestone: "meal/farmersdelight:noodle_soup"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:ratatouille"
+					id: "7AF7000000002203"
+					milestone: "meal/farmersdelight:ratatouille"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Serve Noodles and Soup"
+			x: 31.459d
+			y: 0.141d
+		}
+		{
+			dependencies: ["7AF7000000002100"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Prepare the native meatball, mutton and squid ink plates.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Load tomato sauce or the other required pieces in the correct quantity.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The raw and cooked cuts are different ingredients. Review the recipe before using the last of a rarer one.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:pasta_with_meatballs"
+			id: "7AF7000000002300"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AF7000000002310"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000002311"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:pasta_with_meatballs"
+					id: "7AF7000000002301"
+					milestone: "meal/farmersdelight:pasta_with_meatballs"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:pasta_with_mutton_chop"
+					id: "7AF7000000002302"
+					milestone: "meal/farmersdelight:pasta_with_mutton_chop"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:squid_ink_pasta"
+					id: "7AF7000000002303"
+					milestone: "meal/farmersdelight:squid_ink_pasta"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Finish the Three Pasta Plates"
+			x: 30.993d
+			y: 4.156d
+		}
+		{
+			dependencies: ["7AF7000000001A00"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Use Glow Berries and the dairy and sweetener ingredients in the pot.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Inspect and collect the completed custard.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Return the container to your pantry after tasting it.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:glow_berry_custard"
+			id: "7AF7000000002400"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000002410"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000002411"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:glow_berry_custard"
+				id: "7AF7000000002401"
+				milestone: "meal/farmersdelight:glow_berry_custard"
+				type: "auram:chef_milestone"
+			}]
+			title: "Finish a Glow Berry Custard"
+			x: 25.559d
+			y: 6.941d
+		}
+		{
+			dependencies: ["7AF7000000001B00"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Make Dog Food in the pot and prepare Horse Feed through the native crafting recipe.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use the appropriate result with a tamed companion.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Each food has a different target and effect set. Read the tooltip before taking it on a trip.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:dog_food"
+			id: "7AF7000000002500"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000002510"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000002511"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:dog_food"
+					id: "7AF7000000002501"
+					milestone: "meal/farmersdelight:dog_food"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:horse_feed"
+					id: "7AF7000000002502"
+					milestone: "gear/farmersdelight:horse_feed"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Prepare Working Animal Feed"
+			x: 23.707d
+			y: 10.108d
+		}
+		{
+			dependencies: ["7AF7000000002300"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Complete real Cooking Pot service, a knife cut, a handheld Skillet batch and a nourishing or comforting meal.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The kitchen earns one personal Power. Keep its tools, containers and cooked ingredients ready for the next service.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:cooking_pot"
+			id: "7AF7000000002600"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7AF7000000002610"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7AF7000000002611"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AF7000000002612"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000002613"
+					table_id: 8860550791874801667L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.7d
+			tasks: [
+				{
+					icon: "farmersdelight:cooking_pot"
+					id: "7AF7000000002601"
+					milestone: "kitchen/pot"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:cooking_pot"
+					id: "7AF7000000002602"
+					milestone: "cutting/knife"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:cooking_pot"
+					id: "7AF7000000002603"
+					milestone: "kitchen/pan"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:cooking_pot"
+					id: "7AF7000000002604"
+					milestone: "food/effect"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Commission the Working Kitchen"
+			x: 35.283d
+			y: 4.731d
+		}
+		{
+			dependencies: ["7AF7000000000100"]
+			description: [
+				"{\"text\":\"Skillet Service\",\"color\":\"#F3B384\",\"bold\":true}"
+				"{\"text\":\"• Craft a Skillet and test placing it over heat.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Find a campfire-compatible food to cook.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The placed Skillet cooks and releases prepared output toward the world. The portable method uses the other hand and a nearby heat source.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "farmersdelight:skillet"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AF7000000002700"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AF7000000002710"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF7000000002711"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000002712"
+					table_id: 8860550791874801665L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "farmersdelight:skillet"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AF7000000002701"
+					milestone: "gear/farmersdelight:skillet"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "farmersdelight:skillet"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AF7000000002702"
+					milestone: "native/place_skillet"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Set Up the Skillet"
+			x: 1.14d
+			y: 6.239d
+		}
+		{
+			dependencies: ["7AF7000000002700"]
+			description: [
+				"{\"text\":\"Skillet Service\",\"color\":\"#F3B384\",\"bold\":true}"
+				"{\"text\":\"• Stand by a recognized heat source with the Skillet in one hand and a campsite recipe ingredient in the other.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Hold Use through completion.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Release early to get the ingredient back. Fire Aspect can affect the stock time, and Chef rewards the completed action.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:fried_egg"
+			id: "7AF7000000002800"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AF7000000002810"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000002811"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000002812"
+					table_id: 8860550791874801666L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:fried_egg"
+				id: "7AF7000000002801"
+				milestone: "kitchen/pan"
+				type: "auram:chef_milestone"
+			}]
+			title: "Cook a Handheld Batch"
+			x: 2.017d
+			y: 11.041d
+		}
+		{
+			dependencies: ["7AF7000000002800"]
+			description: [
+				"{\"text\":\"Skillet Service\",\"color\":\"#F3B384\",\"bold\":true}"
+				"{\"text\":\"• Cook eggs and bacon, then turn them into a complete plate.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Reserve a few portions for sandwiches.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Try both the placed and portable Skillet’s workflow. Compare whether the ingredients can also go into the stove or smoker.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:bacon_and_eggs"
+			id: "7AF7000000002900"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AF7000000002910"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000002911"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:fried_egg"
+					id: "7AF7000000002901"
+					milestone: "gear/farmersdelight:fried_egg"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:cooked_bacon"
+					id: "7AF7000000002902"
+					milestone: "gear/farmersdelight:cooked_bacon"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:bacon_and_eggs"
+					id: "7AF7000000002903"
+					milestone: "gear/farmersdelight:bacon_and_eggs"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Try Eggs and Bacon"
+			x: 2.895d
+			y: 15.844d
+		}
+		{
+			dependencies: ["7AF7000000000100"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Make Mixed Salad and Fruit Salad from your nearby supply.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Gather Crimson and Warped Fungus for a Nether Salad.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Share prepared food and stack containers in a cabinet so the cooking bench stays clear.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:mixed_salad"
+			id: "7AF7000000002A00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AF7000000002A10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF7000000002A11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000002A12"
+					table_id: 8860550791874801665L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "farmersdelight:mixed_salad"
+					id: "7AF7000000002A01"
+					milestone: "gear/farmersdelight:mixed_salad"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:fruit_salad"
+					id: "7AF7000000002A02"
+					milestone: "gear/farmersdelight:fruit_salad"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:nether_salad"
+					id: "7AF7000000002A03"
+					milestone: "gear/farmersdelight:nether_salad"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Set a Local Table"
+			x: -5.586d
+			y: 4.608d
+		}
+		{
+			dependencies: ["7AF7000000002A00"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Eat one dish that gives Comfort and one that gives Nourishment.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check their names in the effect list.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Comfort heals under its own conditions. Nourishment helps retain food and allows saturation-based recovery.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:chicken_soup"
+			id: "7AF7000000002B00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AF7000000002B10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000002B11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000002B12"
+					table_id: 8860550791874801666L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:chicken_soup"
+					id: "7AF7000000002B01"
+					milestone: "food/effect"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:chicken_soup"
+					id: "7AF7000000002B02"
+					milestone: "native/eat_comfort_food"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:chicken_soup"
+					id: "7AF7000000002B03"
+					milestone: "native/eat_nourishing_food"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Learn Comfort and Nourishment"
+			x: -7.101d
+			y: 9.72d
+		}
+		{
+			dependencies: ["7AF7000000002A00"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Prepare a selection of handheld meals with cooked cuts, Bread, vegetables, and eggs.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Make a Barbecue Stick with a compatible cooked cut.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Prepared sandwiches and wraps use different foods than plated meals. Keep them in a separate storage row.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:hamburger"
+			id: "7AF7000000002C00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF7000000002C10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000002C11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:hamburger"
+					id: "7AF7000000002C01"
+					milestone: "gear/farmersdelight:hamburger"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:chicken_sandwich"
+					id: "7AF7000000002C02"
+					milestone: "gear/farmersdelight:chicken_sandwich"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:egg_sandwich"
+					id: "7AF7000000002C03"
+					milestone: "gear/farmersdelight:egg_sandwich"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:mutton_wrap"
+					id: "7AF7000000002C04"
+					milestone: "gear/farmersdelight:mutton_wrap"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:bacon_sandwich"
+					id: "7AF7000000002C05"
+					milestone: "gear/farmersdelight:bacon_sandwich"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:barbecue_stick"
+					id: "7AF7000000002C06"
+					milestone: "gear/farmersdelight:barbecue_stick"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Pack a Field Lunch"
+			x: -12.972d
+			y: 4.975d
+		}
+		{
+			dependencies: ["7AF7000000002C00"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Make the individual portions as a sampler.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare the ingredients and Food values with the portable sandwiches.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Named full plates help complete the base Master Chef tasting requirement.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:steak_and_potatoes"
+			id: "7AF7000000002D00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AF7000000002D10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000002D11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:steak_and_potatoes"
+					id: "7AF7000000002D01"
+					milestone: "gear/farmersdelight:steak_and_potatoes"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:grilled_salmon"
+					id: "7AF7000000002D02"
+					milestone: "gear/farmersdelight:grilled_salmon"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:roasted_mutton_chops"
+					id: "7AF7000000002D03"
+					milestone: "gear/farmersdelight:roasted_mutton_chops"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:stuffed_potato"
+					id: "7AF7000000002D04"
+					milestone: "gear/farmersdelight:stuffed_potato"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Stock a Plated Supper"
+			x: -18.615d
+			y: 7.139d
+		}
+		{
+			dependencies: ["7AF7000000002A00"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Make the two fish rolls and a Kelp Roll.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Cut the latter into slices on the Cutting Board.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Set aside several pieces for a Rice Roll Medley. A whole roll and a slice can have separate recipe roles.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:kelp_roll"
+			id: "7AF7000000002E00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF7000000002E10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000002E11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:cod_roll"
+					id: "7AF7000000002E01"
+					milestone: "gear/farmersdelight:cod_roll"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:salmon_roll"
+					id: "7AF7000000002E02"
+					milestone: "gear/farmersdelight:salmon_roll"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:kelp_roll_slice"
+					id: "7AF7000000002E03"
+					milestone: "gear/farmersdelight:kelp_roll_slice"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Prepare Fish and Kelp Rolls"
+			x: -14.133d
+			y: 2.477d
+		}
+		{
+			dependencies: ["7AF7000000002B00"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Make and place a whole Feast.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Leave room on its table to serve it from the side.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A plate or bowl is required when the served dish returns one. Check the prompt before choosing how to take it.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:roast_chicken_block"
+			id: "7AF7000000002F00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF7000000002F10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000002F11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AF7000000002F12"
+					item: "minecraft:bowl"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:roast_chicken_block"
+				id: "7AF7000000002F01"
+				milestone: "native/place_feast"
+				type: "auram:chef_milestone"
+			}]
+			title: "Place a Shared Feast"
+			x: -10.19d
+			y: 13.949d
+		}
+		{
+			dependencies: ["7AF7000000002F00"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Bring an empty Bowl to the Roast Chicken and serve a portion.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check the remaining servings on the feast.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Prepare a batch for more than one guest. Their own service and tasting receipts remain personal.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:roast_chicken"
+			id: "7AF7000000003000"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000003010"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000003011"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:roast_chicken"
+					id: "7AF7000000003001"
+					milestone: "service/roast_chicken_block"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:roast_chicken"
+					id: "7AF7000000003002"
+					milestone: "gear/farmersdelight:roast_chicken"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Serve a Roast Chicken"
+			x: -4.162d
+			y: 20.603d
+		}
+		{
+			dependencies: ["7AF7000000002F00"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Smoke Ham before making the Honey Glazed Ham feast.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Place it and take a proper serving.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Reuse the required empty container. Compare the finished portion with the whole feast shown in the recipe viewer.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:honey_glazed_ham"
+			id: "7AF7000000003100"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000003110"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000003111"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:honey_glazed_ham"
+					id: "7AF7000000003101"
+					milestone: "service/honey_glazed_ham_block"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:honey_glazed_ham"
+					id: "7AF7000000003102"
+					milestone: "gear/farmersdelight:honey_glazed_ham"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Serve a Honey Glazed Ham"
+			x: -10.373d
+			y: 19.263d
+		}
+		{
+			dependencies: ["7AF7000000002F00"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Bake a whole Shepherd’s Pie and place it for serving.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Collect a portion with the displayed container.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Saving cooked cuts and farm produce makes the assembled feast easier to prepare the next time.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:shepherds_pie"
+			id: "7AF7000000003200"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000003210"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000003211"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:shepherds_pie"
+					id: "7AF7000000003201"
+					milestone: "service/shepherds_pie_block"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:shepherds_pie"
+					id: "7AF7000000003202"
+					milestone: "gear/farmersdelight:shepherds_pie"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Serve Shepherd’s Pie"
+			x: -15.996d
+			y: 16.832d
+		}
+		{
+			dependencies: ["7AF7000000002F00"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Cook the filled pumpkin recipe using an intact Pumpkin as its container, place the finished result, and collect a serving.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"This longer pot recipe converts its container to the portable whole Feast. A slice is a different ingredient.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:stuffed_pumpkin"
+			id: "7AF7000000003300"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000003310"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000003311"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:stuffed_pumpkin_block"
+					id: "7AF7000000003301"
+					milestone: "meal/farmersdelight:stuffed_pumpkin_block"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:stuffed_pumpkin"
+					id: "7AF7000000003302"
+					milestone: "service/stuffed_pumpkin_block"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Serve Stuffed Pumpkin"
+			x: -20.713d
+			y: 13.449d
+		}
+		{
+			dependencies: ["7AF7000000002E00"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Assemble the medley with Cod, Salmon and Kelp rolls.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Place the full result and pick up a piece.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The medley has eight servings, with different roll types as it empties. Take a piece and look at the remaining arrangement.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:rice_roll_medley_block"
+			id: "7AF7000000003400"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AF7000000003410"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000003411"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:rice_roll_medley_block"
+				id: "7AF7000000003401"
+				milestone: "service/rice_roll_medley_block"
+				type: "auram:chef_milestone"
+			}]
+			title: "Serve the Rice Roll Medley"
+			x: -20.28d
+			y: 3.554d
+		}
+		{
+			dependencies: ["7AF7000000003000"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Supply the supper with a real harvest and a trellis pick.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Serve the roast and taste a meal that grants its native effect.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The garden supper earns a separate personal Power award. Store planting stock before gathering the next week’s ingredients.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:roast_chicken"
+			id: "7AF7000000003500"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7AF7000000003510"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7AF7000000003511"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AF7000000003512"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000003513"
+					table_id: 8860550791874801667L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.7d
+			tasks: [
+				{
+					icon: "farmersdelight:roast_chicken"
+					id: "7AF7000000003501"
+					milestone: "farm/harvest"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:roast_chicken"
+					id: "7AF7000000003502"
+					milestone: "farm/trellis"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:roast_chicken"
+					id: "7AF7000000003503"
+					milestone: "service/roast_chicken_block"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:roast_chicken"
+					id: "7AF7000000003504"
+					milestone: "food/effect"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Host a Garden Supper"
+			x: -4.831d
+			y: 23.913d
+		}
+		{
+			dependencies: ["7AF7000000002D00"]
+			description: [
+				"{\"text\":\"Dining and Feasts\",\"color\":\"#8EE1F2\",\"bold\":true}"
+				"{\"text\":\"• Use the Farmer’s Delight advancement page to check the base dishes sampled, then taste the missing ones.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The installed Master Chef advancement counts 25 exact meals. Stock the long cooking recipes and feasts before the last tasting.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:steak_and_potatoes"
+			id: "7AF7000000003600"
+			optional: true
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AF7000000003610"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000003611"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000003612"
+					table_id: 8860550791874801667L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:steak_and_potatoes"
+				id: "7AF7000000003601"
+				milestone: "native/master_chef"
+				type: "auram:chef_milestone"
+			}]
+			title: "Complete the Master Chef Tasting"
+			x: -24.257d
+			y: 9.303d
+		}
+		{
+			dependencies: ["7AF7000000000100"]
+			description: [
+				"{\"text\":\"Drinks and Desserts\",\"color\":\"#EEB6CD\",\"bold\":true}"
+				"{\"text\":\"• Bottle Milk and make Melon Juice.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep spare Glass Bottles nearby for later warm drinks and cooking supplies.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Milk Bottles remove one compatible effect. Melon Juice has its own native use and container behavior.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:milk_bottle"
+			id: "7AF7000000003700"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AF7000000003710"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF7000000003711"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000003712"
+					table_id: 8860550791874801665L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "farmersdelight:milk_bottle"
+					id: "7AF7000000003701"
+					milestone: "gear/farmersdelight:milk_bottle"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:melon_juice"
+					id: "7AF7000000003702"
+					milestone: "gear/farmersdelight:melon_juice"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Set Up the Drink Shelf"
+			x: -8.159d
+			y: -0.549d
+		}
+		{
+			dependencies: ["7AF7000000003700"]
+			description: [
+				"{\"text\":\"Drinks and Desserts\",\"color\":\"#EEB6CD\",\"bold\":true}"
+				"{\"text\":\"• Heat a batch of drinks in the Cooking Pot and fill Glass Bottles to serve it.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare Apple Cider with Hot Cocoa.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Hot Cocoa clears one compatible harmful effect. Cider grants a different effect. Check their tooltips and reuse the glass.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:apple_cider"
+			id: "7AF7000000003800"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AF7000000003810"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000003811"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000003812"
+					table_id: 8860550791874801666L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:apple_cider"
+					id: "7AF7000000003801"
+					milestone: "meal/farmersdelight:apple_cider"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:hot_cocoa"
+					id: "7AF7000000003802"
+					milestone: "meal/farmersdelight:hot_cocoa"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Brew Warm Drinks"
+			x: -14.495d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AF7000000003700"]
+			description: [
+				"{\"text\":\"Drinks and Desserts\",\"color\":\"#EEB6CD\",\"bold\":true}"
+				"{\"text\":\"• Set aside Melon and Ice for popsicles, then make cookies with Honey and Sweet Berries.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Treats use native crafting recipes and make useful portable stock alongside the full meals.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:melon_popsicle"
+			id: "7AF7000000003900"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF7000000003910"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000003911"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:melon_popsicle"
+					id: "7AF7000000003901"
+					milestone: "gear/farmersdelight:melon_popsicle"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:honey_cookie"
+					id: "7AF7000000003902"
+					milestone: "gear/farmersdelight:honey_cookie"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:sweet_berry_cookie"
+					id: "7AF7000000003903"
+					milestone: "gear/farmersdelight:sweet_berry_cookie"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Make a Small Treat Tray"
+			x: -14.275d
+			y: -1.936d
+		}
+		{
+			dependencies: ["7AF7000000000100"]
+			description: [
+				"{\"text\":\"Pantry and Workshop\",\"color\":\"#ADC3F3\",\"bold\":true}"
+				"{\"text\":\"• Build a Cabinet and Basket.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Pack Cabbage in a crate and leave clear access around the pot and board.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Crates compress whole crops. Cabinets and baskets store ordinary items with distinct placement and access.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:oak_cabinet"
+			id: "7AF7000000003A00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AF7000000003A10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AF7000000003A11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AF7000000003A12"
+					table_id: 8860550791874801665L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "farmersdelight:oak_cabinet"
+					id: "7AF7000000003A01"
+					milestone: "gear/farmersdelight:oak_cabinet"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:basket"
+					id: "7AF7000000003A02"
+					milestone: "gear/farmersdelight:basket"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:cabbage_crate"
+					id: "7AF7000000003A03"
+					milestone: "gear/farmersdelight:cabbage_crate"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Organize the Pantry"
+			x: -7.423d
+			y: -2.662d
+		}
+		{
+			dependencies: ["7AF7000000003A00"]
+			description: [
+				"{\"text\":\"Pantry and Workshop\",\"color\":\"#ADC3F3\",\"bold\":true}"
+				"{\"text\":\"• Weave Straw into Canvas and use it in the rug or sign routes.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Fit Tatami in the workshop or pantry.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The dyeable sign family includes standing and hanging options. Different Tatami shapes align along the floor.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:canvas_rug"
+			id: "7AF7000000003B00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF7000000003B10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000003B11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:canvas_rug"
+					id: "7AF7000000003B01"
+					milestone: "gear/farmersdelight:canvas_rug"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:canvas_sign"
+					id: "7AF7000000003B02"
+					milestone: "gear/farmersdelight:canvas_sign"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:full_tatami_mat"
+					id: "7AF7000000003B03"
+					milestone: "gear/farmersdelight:full_tatami_mat"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Process Canvas and Tatami"
+			x: -13.577d
+			y: -3.905d
+		}
+		{
+			dependencies: ["7AF7000000003A00"]
+			description: [
+				"{\"text\":\"Pantry and Workshop\",\"color\":\"#ADC3F3\",\"bold\":true}"
+				"{\"text\":\"• Hang Rope from a fixed point and weave the installed Safety Net.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Test each on a short, controlled course.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Ropes and nets suit trellises and building routes. Auram enables reeling the rope with an empty hand while sneaking.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:safety_net"
+			id: "7AF7000000003C00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AF7000000003C10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AF7000000003C11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:rope"
+					id: "7AF7000000003C01"
+					milestone: "gear/farmersdelight:rope"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "farmersdelight:safety_net"
+					id: "7AF7000000003C02"
+					milestone: "gear/farmersdelight:safety_net"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Hang Rope and a Safety Net"
+			x: -12.616d
+			y: -5.491d
+		}
+		{
+			dependencies: ["7AF7000000003B00"]
+			description: [
+				"{\"text\":\"Pantry and Workshop\",\"color\":\"#ADC3F3\",\"bold\":true}"
+				"{\"text\":\"• Use farm surplus for packed mud or dried material and decorate the kitchen with Canvas.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Browse the installed dye and cabinet variants.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Save some loose Straw for making new compost instead of packing the entire harvest into building stock.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:canvas"
+			id: "7AF7000000003D00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AF7000000003D10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AF7000000003D11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "farmersdelight:canvas"
+					id: "7AF7000000003D01"
+					milestone: "gear/farmersdelight:canvas"
+					type: "auram:chef_milestone"
+				}
+				{
+					icon: "minecraft:packed_mud"
+					id: "7AF7000000003D02"
+					milestone: "gear/minecraft:packed_mud"
+					type: "auram:chef_milestone"
+				}
+			]
+			title: "Finish the Kitchen Interior"
+			x: -19.483d
+			y: -5.603d
+		}
+		{
+			dependencies: ["7AF7000000001E00"]
+			description: [
+				"{\"text\":\"The Cooking Pot\",\"color\":\"#E7B1F4\",\"bold\":true}"
+				"{\"text\":\"• Open the Cooking Pot or Cutting Board recipes and filter ingredients from an installed add-on.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Pick an optional recipe your pantry can already supply.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Ocean’s Delight, End’s Delight, Ars Delight and Delightful extend food and ingredients. They can be used as electives alongside the base Master Chef route.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "farmersdelight:cod_slice"
+			id: "7AF7000000003E00"
+			optional: true
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AF7000000003E10"
+					skill: "auram:chef"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AF7000000003E11"
+					skill: "auram:chef"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "farmersdelight:cod_slice"
+				id: "7AF7000000003E01"
+				milestone: "gear/farmersdelight:cod_slice"
+				type: "auram:chef_milestone"
+			}]
+			title: "Browse the Pack’s Extra Plates"
+			x: 21.005d
+			y: 18.015d
+		}
+	]
+	title: "Farmer’s Delight"
 }

@@ -1,1482 +1,2641 @@
 {
-  id: "7AAF000000000000"
-  group: "7AD1000000000001"
-  filename: "mekanism"
-  title: "Mekanism"
-  icon: "mekanism:configurator"
-  order_index: -69
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AAF000000000100"
-      title: "Open a Work Order"
-      icon: "mekanism:configurator"
-      x: 0.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Carry a Configurator or build a first Mekanism workstation.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Use JEI’s recipe and uses views for exact part counts.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Found ore is stock. Your Journal opens when you take on a workshop job.\",\"color\":\"#e9def8\"}"
-      ]
-      shape: "diamond"
-      size: 1.2d
-      invisible: 1b
-      invisible_until_tasks: 1
-      tasks: [
-        {id: "7AAF000000000101", type: "auram:mekanist_milestone", milestone: "discovery"}
-      ]
-      rewards: [
-        {id: "7AAF000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 36}
-        {id: "7AAF000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-    {
-      id: "7AAF000000000200"
-      title: "Set Up the Infuser"
-      icon: "mekanism:metallurgic_infuser"
-      x: 0.0d
-      y: 2.5d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Craft the Metallurgic Infuser from two Furnaces, four Iron Ingots, two Redstone and an Osmium Ingot.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Supply power, then identify the main input, supplement slot and output.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Craft four matching Osmium Rocks in a 2×2 before smelting their Raw Osmium. The Infuser stores one supplement type at a time.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000100"]
-      tasks: [
-        {id: "7AAF000000000201", type: "item", item: "mekanism:metallurgic_infuser"}
-      ]
-      rewards: [
-        {id: "7AAF000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 42}
-        {id: "7AAF000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-    {
-      id: "7AAF000000000300"
-      title: "Power the First Bench"
-      icon: "mekanismgenerators:heat_generator"
-      x: -5.0d
-      y: 2.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Make a Heat Generator. Give it fuel or use a controlled lava source beside it.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Connect its output side to your Infuser or check FE from an existing generator.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"The pack uses 2.5 Joules per FE. Check the chosen display unit before comparing meters.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000100"]
-      tasks: [
-        {id: "7AAF000000000301", type: "item", item: "mekanismgenerators:heat_generator"}
-      ]
-      rewards: [
-        {id: "7AAF000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 39}
-        {id: "7AAF000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-    {
-      id: "7AAF000000000400"
-      title: "Make a Paid Carbon Batch"
-      icon: "mekanism:enriched_iron"
-      x: 0.0d
-      y: 4.8d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Put coal or charcoal in the supplemental slot. Process an Iron Ingot with the Carbon buffer.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Take the Enriched Iron from the output.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"A successful batch debits power and reagent. The machine’s owner gets the activity receipt.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000200"]
-      tasks: [
-        {id: "7AAF000000000401", type: "auram:mekanist_milestone", milestone: "work/carbon"}
-      ]
-      rewards: [
-        {id: "7AAF000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 54}
-        {id: "7AAF000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000000500"
-      title: "Release the First Steel"
-      icon: "mekanism:ingot_steel"
-      x: 0.0d
-      y: 7.3d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Send Enriched Iron through the Infuser again with another 10 mB of Carbon.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Take the Steel Dust and smelt it for your first steel stock.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"This work order records the actual dust-producing batch.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000400"]
-      tasks: [
-        {id: "7AAF000000000501", type: "auram:mekanist_milestone", milestone: "work/steel"}
-      ]
-      rewards: [
-        {id: "7AAF000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 66}
-        {id: "7AAF000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-        {id: "7AAF000000000512", auto: "disabled", type: "item", item: "mekanism:basic_universal_cable", count: 6}
-        {id: "7AAF000000000513", auto: "disabled", type: "random", table_id: 8840284593551634433L}
-      ]
-    }
-    {
-      id: "7AAF000000000600"
-      title: "Switch the Supplement"
-      icon: "mekanism:basic_control_circuit"
-      x: 2.4d
-      y: 4.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Use Redstone as the new infusion. Feed Osmium for circuits and Iron for Infused Alloy.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Draw down the prior Carbon or stop and clear the remaining buffer first.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Dumping throws away the remaining contents. Enrich a reagent when the extra yield pays for itself.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000200"]
-      tasks: [
-        {id: "7AAF000000000601", type: "item", item: "mekanism:basic_control_circuit"}
-        {id: "7AAF000000000602", type: "item", item: "mekanism:alloy_infused"}
-      ]
-      rewards: [
-        {id: "7AAF000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 48}
-        {id: "7AAF000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-    {
-      id: "7AAF000000000700"
-      title: "Set the Material Scale"
-      icon: "mekanism:enrichment_chamber"
-      x: -12.0d
-      y: 10.2d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Make a Steel Casing and an Enrichment Chamber.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Power it and look up Raw Iron and a Silk-Touched ore block in JEI.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"These are two distinct recipes with different input counts.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000500"]
-      tasks: [
-        {id: "7AAF000000000701", type: "item", item: "mekanism:enrichment_chamber"}
-      ]
-      rewards: [
-        {id: "7AAF000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 45}
-        {id: "7AAF000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000000800"
-      title: "Clock a Yield Test"
-      icon: "mekanism:dust_iron"
-      x: -12.0d
-      y: 12.5d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Process three Raw Iron for four Iron Dust, or a Silk-Touched Iron Ore for two Dust.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Check the output before feeding it to a furnace.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Use matching Iron Rocks in a 2×2 to make Raw Iron. A completed cycle opens the Screened Feed adaptation.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000700"]
-      tasks: [
-        {id: "7AAF000000000801", type: "auram:mekanist_milestone", milestone: "work/enrich"}
-      ]
-      rewards: [
-        {id: "7AAF000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 63}
-        {id: "7AAF000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-        {id: "7AAF000000000812", auto: "disabled", type: "random", table_id: 8840284593551634434L}
-      ]
-    }
-    {
-      id: "7AAF000000000900"
-      title: "Close the Smelting Loop"
-      icon: "mekanism:energized_smelter"
-      x: -16.5d
-      y: 14.8d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Feed the dust into an Energized Smelter and connect FE.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Collect the ingots from its configured output side.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"An ordinary furnace is a cheap substitute. This test uses the Mekanism machine.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000800"]
-      tasks: [
-        {id: "7AAF000000000901", type: "auram:mekanist_milestone", milestone: "work/smelt"}
-      ]
-      rewards: [
-        {id: "7AAF000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 54}
-        {id: "7AAF000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000000A00"
-      title: "Repeat with More Lanes"
-      icon: "mekanism:basic_enriching_factory"
-      x: -19.0d
-      y: 17.2d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Use the proper Installer or craft a Factory and match all side settings after upgrading.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Enable auto-sort when you want the Factory to balance stacks across slots.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Parallel slots share machine power and reagent rules. Speed can raise demand faster than throughput.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000900"]
-      tasks: [
-        {id: "7AAF000000000A01", type: "item", item: "mekanism:basic_enriching_factory"}
-        {id: "7AAF000000000A02", type: "item", item: "mekanism:advanced_tier_installer"}
-      ]
-      rewards: [
-        {id: "7AAF000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 54}
-        {id: "7AAF000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000000B00"
-      title: "Produce Refined Stock"
-      icon: "mekanism:osmium_compressor"
-      x: -17.0d
-      y: 19.6d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Use the Osmium Compressor on the right refined dust recipe and supply osmium.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Check that you receive Refined Obsidian Ingots for later tools.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Refined Glowstone is a separate recipe. Check JEI before committing either dust.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000A00"]
-      tasks: [
-        {id: "7AAF000000000B01", type: "item", item: "mekanism:osmium_compressor"}
-        {id: "7AAF000000000B02", type: "item", item: "mekanism:ingot_refined_obsidian"}
-      ]
-      rewards: [
-        {id: "7AAF000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 54}
-        {id: "7AAF000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000000C00"
-      title: "Run the Oxygen Line"
-      icon: "mekanism:purification_chamber"
-      x: -12.5d
-      y: 15.1d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Pipe Oxygen to the Purification Chamber and feed an iron ore sample.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Crush the Clumps into Dirty Dust and clean it before smelting.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"One whole Iron Ore gives three Clumps. One Raw Iron gives two.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000800"]
-      tasks: [
-        {id: "7AAF000000000C01", type: "auram:mekanist_milestone", milestone: "work/purify"}
-      ]
-      rewards: [
-        {id: "7AAF000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 66}
-        {id: "7AAF000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000000D00"
-      title: "Crush and Clean"
-      icon: "mekanism:crusher"
-      x: -15.4d
-      y: 17.1d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Run the Crusher to turn a Clump into Dirty Dust.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Send the result to the Enrichment Chamber, then to smelting.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"The Crusher also produces Bio Fuel and pigment-related materials. Check each recipe family.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000C00"]
-      tasks: [
-        {id: "7AAF000000000D01", type: "item", item: "mekanism:crusher"}
-        {id: "7AAF000000000D02", type: "item", item: "mekanism:dirty_dust_iron"}
-      ]
-      rewards: [
-        {id: "7AAF000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 48}
-        {id: "7AAF000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000000E00"
-      title: "Process with Chloride"
-      icon: "mekanism:chemical_injection_chamber"
-      x: -12.6d
-      y: 17.9d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Pipe Hydrogen Chloride to the Injection Chamber and feed tagged ore.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Check the shard output and pass it onward to purification.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"One whole ore produces four shards. Three Raw Iron produce eight.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000C00"]
-      tasks: [
-        {id: "7AAF000000000E01", type: "auram:mekanist_milestone", milestone: "work/inject"}
-      ]
-      rewards: [
-        {id: "7AAF000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 72}
-        {id: "7AAF000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000000F00"
-      title: "Prepare Raw Slurry"
-      icon: "mekanism:chemical_dissolution_chamber"
-      x: -12.8d
-      y: 20.3d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Supply Sulfuric Acid to a Dissolution Chamber and insert a supported ore.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Connect an appropriate tube out so the dirty slurry has somewhere to go.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"A whole Iron Ore gives 1,000 mB of dirty slurry. The acid needs a running replenishment line.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000E00"]
-      tasks: [
-        {id: "7AAF000000000F01", type: "auram:mekanist_milestone", milestone: "work/dissolve"}
-      ]
-      rewards: [
-        {id: "7AAF000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 72}
-        {id: "7AAF000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000001000"
-      title: "Wash Through a Separate Line"
-      icon: "mekanism:chemical_washer"
-      x: -12.8d
-      y: 22.6d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Give the Chemical Washer dirty slurry and water separately.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Collect clean slurry through a chemical connection.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Keep clean and dirty slurry in separate networks. A crossed connection can stall both.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000F00"]
-      tasks: [
-        {id: "7AAF000000001001", type: "auram:mekanist_milestone", milestone: "work/wash"}
-      ]
-      rewards: [
-        {id: "7AAF000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 69}
-        {id: "7AAF000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000001100"
-      title: "Crystallize the Clean Slurry"
-      icon: "mekanism:chemical_crystallizer"
-      x: -12.8d
-      y: 25.2d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Send clean slurry to a Chemical Crystallizer and make a crystal.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Return it to the Injection Chamber to begin the downstream shard line.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"The Iron recipe spends 200 mB of clean slurry per crystal.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001000"]
-      tasks: [
-        {id: "7AAF000000001101", type: "auram:mekanist_milestone", milestone: "work/crystallize"}
-      ]
-      rewards: [
-        {id: "7AAF000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 81}
-        {id: "7AAF000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 3}
-      ]
-    }
-    {
-      id: "7AAF000000001200"
-      title: "Recover Offcuts"
-      icon: "mekanism:precision_sawmill"
-      x: -17.2d
-      y: 23.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Install a Precision Sawmill and try a log or a supported recycling recipe.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Check both slots for the main cut and offcut.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Keep the secondary slot available so both products can leave.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000B00"]
-      tasks: [
-        {id: "7AAF000000001201", type: "item", item: "mekanism:precision_sawmill"}
-      ]
-      rewards: [
-        {id: "7AAF000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 42}
-        {id: "7AAF000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-    {
-      id: "7AAF000000001300"
-      title: "Make Separate Fluid Routes"
-      icon: "mekanism:basic_mechanical_pipe"
-      x: -6.0d
-      y: 10.2d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Set up an Electric Pump over water. Fit Mechanical Pipe to its output path.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Configure withdrawal at a source when the source does not eject on its own.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"The item, fluid, gas, energy, and heat networks do different jobs.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000500"]
-      tasks: [
-        {id: "7AAF000000001301", type: "item", item: "mekanism:basic_mechanical_pipe"}
-        {id: "7AAF000000001302", type: "item", item: "mekanism:electric_pump"}
-      ]
-      rewards: [
-        {id: "7AAF000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 48}
-        {id: "7AAF000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000001400"
-      title: "Prove Water Separation"
-      icon: "mekanism:electrolytic_separator"
-      x: -6.3d
-      y: 12.6d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Supply water and enough FE to an Electrolytic Separator.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Watch Hydrogen and Oxygen appear in separate tanks.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Water gives twice as much Hydrogen as Oxygen. Full tanks can stall the machine.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001300"]
-      tasks: [
-        {id: "7AAF000000001401", type: "auram:mekanist_milestone", milestone: "work/separate"}
-      ]
-      rewards: [
-        {id: "7AAF000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 66}
-        {id: "7AAF000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000001500"
-      title: "Run a Chemical Manifold"
-      icon: "mekanism:basic_pressurized_tube"
-      x: -8.0d
-      y: 15.2d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Take the Separator’s two products out on separate sets of Pressurized Tubes.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Check each stored gas with the machine or suitable gauge.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Only enable a dump mode for a deliberately unused, safe Separator output.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001400"]
-      tasks: [
-        {id: "7AAF000000001501", type: "item", item: "mekanism:basic_pressurized_tube"}
-        {id: "7AAF000000001502", type: "item", item: "mekanism:basic_chemical_tank"}
-      ]
-      rewards: [
-        {id: "7AAF000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 51}
-        {id: "7AAF000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000001600"
-      title: "Burn a Kept Byproduct"
-      icon: "mekanismgenerators:gas_burning_generator"
-      x: -9.4d
-      y: 17.5d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Pipe Hydrogen or the recipe’s intended fuel into a Gas-Burning Generator.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Compare its output under load with fuel consumption.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"A water-splitting loop needs a real external energy supply. Ethylene is an independent PRC route.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001500"]
-      tasks: [
-        {id: "7AAF000000001601", type: "item", item: "mekanismgenerators:gas_burning_generator"}
-      ]
-      rewards: [
-        {id: "7AAF000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 51}
-        {id: "7AAF000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000001700"
-      title: "Raise an Evaporation Plant"
-      icon: "mekanism:thermal_evaporation_controller"
-      x: -4.0d
-      y: 15.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Build a 4×4 evaporation base and hollow walls. Check the corner and valve rules in JEI’s multiblock view.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Heat the plant and make Brine from water.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Another plant can turn Brine into Liquid Lithium. Pipe fluids and heat through their own connections.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001400"]
-      tasks: [
-        {id: "7AAF000000001701", type: "item", item: "mekanism:thermal_evaporation_controller"}
-        {id: "7AAF000000001702", type: "item", item: "mekanism:thermal_evaporation_valve"}
-        {id: "7AAF000000001703", type: "item", item: "mekanism:resistive_heater"}
-      ]
-      rewards: [
-        {id: "7AAF000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 63}
-        {id: "7AAF000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000001800"
-      title: "Combine Chlorine and Hydrogen"
-      icon: "mekanism:chemical_infuser"
-      x: -5.2d
-      y: 17.8d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Split Brine in one Separator for Chlorine and Sodium. Make Hydrogen in another.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Feed Hydrogen and Chlorine separately to the Chemical Infuser.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Hydrogen Chloride feeds the Injection Chamber. Preserve Sodium for a later coolant loop.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001700"]
-      tasks: [
-        {id: "7AAF000000001801", type: "item", item: "mekanism:chemical_infuser"}
-      ]
-      rewards: [
-        {id: "7AAF000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 57}
-        {id: "7AAF000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000001900"
-      title: "Close the Acid Line"
-      icon: "mekanism:chemical_oxidizer"
-      x: -5.2d
-      y: 20.3d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Make Sulfur Dioxide from Sulfur and combine it with Oxygen for Sulfur Trioxide.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Use water vapor and that gas in a Chemical Infuser to make Sulfuric Acid.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Check the installed JEI recipe for each step. A Rotary Condensentrator can switch a substance’s phase.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001800"]
-      tasks: [
-        {id: "7AAF000000001901", type: "item", item: "mekanism:chemical_oxidizer"}
-        {id: "7AAF000000001902", type: "item", item: "mekanism:rotary_condensentrator"}
-      ]
-      rewards: [
-        {id: "7AAF000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 60}
-        {id: "7AAF000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000001A00"
-      title: "Color without Rebuilding"
-      icon: "mekanism:painting_machine"
-      x: -2.6d
-      y: 17.9d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Extract pigment from a valid ingredient and route it separately from gas.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Mix two pigments and paint an eligible block.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Check the input and pigment before clicking the recipe. Paint is a separate chemical buffer.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001700"]
-      tasks: [
-        {id: "7AAF000000001A01", type: "item", item: "mekanism:painting_machine"}
-        {id: "7AAF000000001A02", type: "item", item: "mekanism:pigment_extractor"}
-        {id: "7AAF000000001A03", type: "item", item: "mekanism:pigment_mixer"}
-      ]
-      rewards: [
-        {id: "7AAF000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 48}
-        {id: "7AAF000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-    {
-      id: "7AAF000000001B00"
-      title: "Operate a Multi-Input Press"
-      icon: "mekanism:pressurized_reaction_chamber"
-      x: -6.6d
-      y: 23.1d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Connect the PRC’s item, fluid and gas inputs. Choose Ethylene or another in-pack JEI recipe.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Leave room in both output slots and verify the batch completes.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Bio Fuel, water, and Hydrogen make Ethylene and Substrate.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001900"]
-      tasks: [
-        {id: "7AAF000000001B01", type: "auram:mekanist_milestone", milestone: "work/reaction"}
-      ]
-      rewards: [
-        {id: "7AAF000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 60}
-        {id: "7AAF000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000001C00"
-      title: "Balance the Fluid Helpers"
-      icon: "mekanism:fluidic_plenisher"
-      x: -2.6d
-      y: 20.3d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Try the Plenisher to distribute fluid and the Nutritional Liquifier to refill a Canteen.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Inspect input and output gauges separately.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"A fluid unit is an inventory stock measurement. Each device still needs suitable inputs and powered sides.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001A00"]
-      tasks: [
-        {id: "7AAF000000001C01", type: "item", item: "mekanism:fluidic_plenisher"}
-        {id: "7AAF000000001C02", type: "item", item: "mekanism:nutritional_liquifier"}
-      ]
-      rewards: [
-        {id: "7AAF000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 48}
-        {id: "7AAF000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-    {
-      id: "7AAF000000001D00"
-      title: "Run a Cabled Bench"
-      icon: "mekanism:basic_universal_cable"
-      x: 1.7d
-      y: 10.2d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Add an Energy Cube between the generator and an operating machine.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Set a charge-input side and a separate output side.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"A working bench can accept Forge Energy from other mods. Check FE versus J on the meter.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000500"]
-      tasks: [
-        {id: "7AAF000000001D01", type: "item", item: "mekanism:basic_universal_cable"}
-        {id: "7AAF000000001D02", type: "item", item: "mekanism:basic_energy_cube"}
-      ]
-      rewards: [
-        {id: "7AAF000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 54}
-        {id: "7AAF000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000001E00"
-      title: "Read a Side in Service Mode"
-      icon: "mekanism:configurator"
-      x: 1.3d
-      y: 12.8d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Set the Configurator to a transmission that a machine you own supports and use it on one side without sneaking.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Read the displayed side type before changing an actual setting.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"A plain inspection reads. A permitted sneak-use can change configuration and spend item energy.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001D00"]
-      tasks: [
-        {id: "7AAF000000001E01", type: "auram:mekanist_milestone", milestone: "work/service"}
-      ]
-      rewards: [
-        {id: "7AAF000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 54}
-        {id: "7AAF000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000001F00"
-      title: "Set Up a Routed Output"
-      icon: "mekanism:logistical_sorter"
-      x: 0.0d
-      y: 15.3d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Configure a sorter and route one tested item to a marked container.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Use destination color and filters only after the basic route works.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Test clog behavior with a nearly full chest. Native auto-eject needs a valid output side.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001E00"]
-      tasks: [
-        {id: "7AAF000000001F01", type: "item", item: "mekanism:logistical_sorter"}
-        {id: "7AAF000000001F02", type: "item", item: "mekanism:basic_logistical_transporter"}
-      ]
-      rewards: [
-        {id: "7AAF000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 54}
-        {id: "7AAF000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000002000"
-      title: "Bridge a Service Gap"
-      icon: "mekanism:quantum_entangloporter"
-      x: -0.6d
-      y: 18.3d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Create a frequency for a pair of Entangloporters and assign input and output sides.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Test one resource before using it as a production backbone.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Items, fluid, chemicals, FE and heat retain their own configurations.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001F00"]
-      tasks: [
-        {id: "7AAF000000002001", type: "item", item: "mekanism:quantum_entangloporter"}
-      ]
-      rewards: [
-        {id: "7AAF000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 60}
-        {id: "7AAF000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000002100"
-      title: "Build the Shop Assistant"
-      icon: "mekanism:robit"
-      x: 2.0d
-      y: 15.3d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Charge a Robit on a Chargepad and use its inventory and follow controls.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Place its charging point where it can reach it again.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"The Robit is also an ingredient in the Digital Miner.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000001E00"]
-      tasks: [
-        {id: "7AAF000000002101", type: "item", item: "mekanism:robit"}
-        {id: "7AAF000000002102", type: "item", item: "mekanism:chargepad"}
-      ]
-      rewards: [
-        {id: "7AAF000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 48}
-        {id: "7AAF000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-    {
-      id: "7AAF000000002200"
-      title: "Specify the Survey Target"
-      icon: "mekanism:digital_miner"
-      x: 2.2d
-      y: 18.5d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Build the Digital Miner, set a narrow Y range, and add a known ore filter.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Run a scan on a small test area before enabling broader work.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Auram caps radius at 32 and uses a 12× Silk Touch energy multiplier.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002100"]
-      tasks: [
-        {id: "7AAF000000002201", type: "item", item: "mekanism:digital_miner"}
-      ]
-      rewards: [
-        {id: "7AAF000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 69}
-        {id: "7AAF000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000002300"
-      title: "Recover a Filtered Block"
-      icon: "mekanism:raw_osmium"
-      x: 2.0d
-      y: 21.1d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Power the configured Digital Miner and wait until it actually places an ore result in its inventory.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Verify your planned replacement behavior before increasing the radius.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Auram’s configured ore may arrive as rocks. Use four matching rocks in a 2×2 for the raw material. A scan alone pays nothing.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002200"]
-      tasks: [
-        {id: "7AAF000000002301", type: "auram:mekanist_milestone", milestone: "work/miner"}
-      ]
-      rewards: [
-        {id: "7AAF000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 87}
-        {id: "7AAF000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000002400"
-      title: "Keep a Worksite Active"
-      icon: "mekanism:dimensional_stabilizer"
-      x: 0.0d
-      y: 23.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Plan the smallest required area before installing a Dimensional Stabilizer or Anchor upgrade.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Confirm the pack’s chunk policy before leaving a running site.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Test stop and restart behavior. Leaving a whole region loaded has a server cost.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002300"]
-      tasks: [
-        {id: "7AAF000000002401", type: "item", item: "mekanism:dimensional_stabilizer"}
-      ]
-      rewards: [
-        {id: "7AAF000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 51}
-        {id: "7AAF000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-    {
-      id: "7AAF000000002500"
-      title: "Register a Service Destination"
-      icon: "mekanism:teleporter"
-      x: 3.8d
-      y: 23.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Build a Teleporter frame and link both destinations to the intended frequency.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Power each endpoint and use a safe landing point.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Remote destinations and a portable device still follow their own frequency permissions.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002300"]
-      tasks: [
-        {id: "7AAF000000002501", type: "item", item: "mekanism:teleporter"}
-        {id: "7AAF000000002502", type: "item", item: "mekanism:portable_teleporter"}
-      ]
-      rewards: [
-        {id: "7AAF000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 54}
-        {id: "7AAF000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000002600"
-      title: "Set a Generation Budget"
-      icon: "mekanismgenerators:wind_generator"
-      x: 19.0d
-      y: 10.1d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Compare Wind and Solar while the shop is pulling power.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Connect a charged buffer before switching a machine line over.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Wind depends on altitude and settings. Solar needs the right sky and time.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000500"]
-      tasks: [
-        {id: "7AAF000000002601", type: "item", item: "mekanismgenerators:wind_generator"}
-        {id: "7AAF000000002602", type: "item", item: "mekanismgenerators:solar_generator"}
-      ]
-      rewards: [
-        {id: "7AAF000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 54}
-        {id: "7AAF000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000002700"
-      title: "Commission a Storage Shell"
-      icon: "mekanism:induction_casing"
-      x: 20.0d
-      y: 12.7d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Use JEI’s multiblock diagram to enclose Providers and Cells inside a Matrix.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Set one Induction Port to input and another to output. Test both directions.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Cells raise capacity. Providers set transfer. Both must be present for useful storage.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002600"]
-      tasks: [
-        {id: "7AAF000000002701", type: "item", item: "mekanism:induction_casing"}
-        {id: "7AAF000000002702", type: "item", item: "mekanism:basic_induction_cell"}
-        {id: "7AAF000000002703", type: "item", item: "mekanism:basic_induction_provider"}
-        {id: "7AAF000000002704", type: "item", item: "mekanism:induction_port"}
-      ]
-      rewards: [
-        {id: "7AAF000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 72}
-        {id: "7AAF000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000002800"
-      title: "Light the Fusion Plant"
-      icon: "mekanismgenerators:fusion_reactor_controller"
-      x: 23.5d
-      y: 15.6d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Check the Generators layer diagrams, build a separate D-T fuel feed and fill a Hohlraum.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Aim an appropriately charged Laser Amplifier through a Focus Matrix to ignite.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"The native controller shows the temperature and required fuel. Verify cooling or steam paths for a water-cooled setup.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002700"]
-      tasks: [
-        {id: "7AAF000000002801", type: "item", item: "mekanismgenerators:fusion_reactor_controller"}
-        {id: "7AAF000000002802", type: "item", item: "mekanismgenerators:laser_focus_matrix"}
-        {id: "7AAF000000002803", type: "item", item: "mekanism:laser_amplifier"}
-      ]
-      rewards: [
-        {id: "7AAF000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 90}
-        {id: "7AAF000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 3}
-      ]
-    }
-    {
-      id: "7AAF000000002900"
-      title: "Stop and Redirect the Beam"
-      icon: "mekanism:laser_tractor_beam"
-      x: 20.5d
-      y: 16.1d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Test a laser on a safe clear line and use a compatible target for its beam.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Try a Tractor Beam if you need to gather drops at the receiving end.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Face the laser and amplifier deliberately. Use redstone before charging a line in a shared workshop.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002700"]
-      tasks: [
-        {id: "7AAF000000002901", type: "item", item: "mekanism:laser"}
-        {id: "7AAF000000002902", type: "item", item: "mekanism:laser_tractor_beam"}
-        {id: "7AAF000000002903", type: "item", item: "mekanism:laser_amplifier"}
-      ]
-      rewards: [
-        {id: "7AAF000000002910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 48}
-        {id: "7AAF000000002911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-    {
-      id: "7AAF000000002A00"
-      title: "Prepare the Fission Line"
-      icon: "mekanism:yellow_cake_uranium"
-      x: 8.0d
-      y: 10.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Start from Yellow Cake. Follow JEI through Uranium Oxide, Hydrofluoric Acid, and Uranium Hexafluoride.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Set the Centrifuge’s fuel output apart from the reactor’s waste line.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Use a dedicated job site and look up every gas before connecting it.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000500"]
-      tasks: [
-        {id: "7AAF000000002A01", type: "item", item: "mekanism:yellow_cake_uranium"}
-        {id: "7AAF000000002A02", type: "item", item: "mekanism:isotopic_centrifuge"}
-      ]
-      rewards: [
-        {id: "7AAF000000002A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 60}
-        {id: "7AAF000000002A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000002B00"
-      title: "Read Two Radiation Gauges"
-      icon: "mekanism:geiger_counter"
-      x: 5.5d
-      y: 12.8d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Make the Geiger Counter for the surroundings and a Dosimeter for your own exposure.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Check a Hazmat suit’s full piece set before going near a worksite.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Do a clean ambient check first. Waste and equipment retain native handling rules.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002A00"]
-      tasks: [
-        {id: "7AAF000000002B01", type: "item", item: "mekanism:geiger_counter"}
-        {id: "7AAF000000002B02", type: "item", item: "mekanism:dosimeter"}
-        {id: "7AAF000000002B03", type: "item", item: "mekanism:hazmat_mask"}
-      ]
-      rewards: [
-        {id: "7AAF000000002B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 54}
-        {id: "7AAF000000002B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000002C00"
-      title: "Leave Room for Waste"
-      icon: "mekanism:radioactive_waste_barrel"
-      x: 10.0d
-      y: 12.8d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Install separate waste storage and confirm the output route before starting the reactor.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Inspect how fast it fills relative to its decay or processing.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"The barrel holds 512,000 mB in Auram. The blacklist controls what it can decay.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002A00"]
-      tasks: [
-        {id: "7AAF000000002C01", type: "item", item: "mekanism:radioactive_waste_barrel"}
-        {id: "7AAF000000002C02", type: "item", item: "mekanism:basic_pressurized_tube"}
-      ]
-      rewards: [
-        {id: "7AAF000000002C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 60}
-        {id: "7AAF000000002C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000002D00"
-      title: "Build and Interlock Fission"
-      icon: "mekanismgenerators:fission_reactor_casing"
-      x: 10.0d
-      y: 15.6d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Assemble the shell, fuel stacks and rod tops using the in-game multiblock diagram.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Confirm coolant, steam or sodium return, and separate waste output before activating.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Plan shutdown before startup. Auram’s first burn rate is 0.1 mB/t and melts are enabled.\",\"color\":\"#e9def8\"}"
-      ]
-      shape: "diamond"
-      size: 1.2d
-      dependencies: ["7AAF000000002C00"]
-      tasks: [
-        {id: "7AAF000000002D01", type: "item", item: "mekanismgenerators:fission_reactor_casing"}
-        {id: "7AAF000000002D02", type: "item", item: "mekanismgenerators:fission_reactor_port"}
-        {id: "7AAF000000002D03", type: "item", item: "mekanismgenerators:fission_fuel_assembly"}
-        {id: "7AAF000000002D04", type: "item", item: "mekanismgenerators:control_rod_assembly"}
-      ]
-      rewards: [
-        {id: "7AAF000000002D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 81}
-        {id: "7AAF000000002D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 3}
-      ]
-    }
-    {
-      id: "7AAF000000002E00"
-      title: "Route Steam through a Rotor"
-      icon: "mekanismgenerators:turbine_valve"
-      x: 14.0d
-      y: 18.1d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Build the native square-base Turbine with rotor, dispersers, coils, vents and valves.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Feed it steam and look for generated energy at a configured output.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Add Saturating Condensers if the system needs water return. Full power storage can back up steam.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002D00"]
-      tasks: [
-        {id: "7AAF000000002E01", type: "item", item: "mekanismgenerators:turbine_valve"}
-        {id: "7AAF000000002E02", type: "item", item: "mekanismgenerators:turbine_rotor"}
-        {id: "7AAF000000002E03", type: "item", item: "mekanismgenerators:turbine_blade"}
-      ]
-      rewards: [
-        {id: "7AAF000000002E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 75}
-        {id: "7AAF000000002E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000002F00"
-      title: "Exchange Heat in a Closed Loop"
-      icon: "mekanism:boiler_valve"
-      x: 16.5d
-      y: 21.1d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Use a Thermoelectric Boiler if your reactor uses sodium and return its cooled sodium to the reactor.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Feed the boiler with water and send the steam to a Turbine.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"The evaporator is a different machine. Check the boiler’s steam layer, heat path and both returns.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002E00"]
-      tasks: [
-        {id: "7AAF000000002F01", type: "item", item: "mekanism:boiler_valve"}
-        {id: "7AAF000000002F02", type: "item", item: "mekanism:superheating_element"}
-        {id: "7AAF000000002F03", type: "item", item: "mekanism:pressure_disperser"}
-      ]
-      rewards: [
-        {id: "7AAF000000002F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 72}
-        {id: "7AAF000000002F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000003000"
-      title: "Process Two Waste Products"
-      icon: "mekanism:pellet_polonium"
-      x: 10.0d
-      y: 18.1d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Route waste to a daylight Solar Neutron Activator for Polonium and to a Centrifuge for Plutonium.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Use the PRC to make each pellet and route its Spent Nuclear Waste to storage.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Each pellet recipe uses 1,000 mB of its gas plus water and Fluorite Dust.\",\"color\":\"#e9def8\"}"
-      ]
-      shape: "diamond"
-      size: 1.2d
-      dependencies: ["7AAF000000002D00"]
-      tasks: [
-        {id: "7AAF000000003001", type: "item", item: "mekanism:pellet_polonium"}
-        {id: "7AAF000000003002", type: "item", item: "mekanism:pellet_plutonium"}
-      ]
-      rewards: [
-        {id: "7AAF000000003010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 87}
-        {id: "7AAF000000003011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 3}
-      ]
-    }
-    {
-      id: "7AAF000000003100"
-      title: "Shift the Phase"
-      icon: "mekanism:sps_casing"
-      x: 10.0d
-      y: 21.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• The SPS uses shaped faces with a power coil inside an input port. Follow the JEI diagram layer by layer.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Supply Polonium and FE, then route the Antimatter output to the Crystallizer.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"The pack uses 1,000 mB Polonium per one mB Antimatter. Check expected energy and keep the chamber clear.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000003000"]
-      tasks: [
-        {id: "7AAF000000003101", type: "item", item: "mekanism:sps_casing"}
-        {id: "7AAF000000003102", type: "item", item: "mekanism:sps_port"}
-        {id: "7AAF000000003103", type: "item", item: "mekanism:supercharged_coil"}
-      ]
-      rewards: [
-        {id: "7AAF000000003110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 90}
-        {id: "7AAF000000003111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 3}
-      ]
-    }
-    {
-      id: "7AAF000000003200"
-      title: "Collect a Paid Antimatter Pellet"
-      icon: "mekanism:pellet_antimatter"
-      x: 10.0d
-      y: 23.6d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Run your Chemical Crystallizer with 1,000 mB Antimatter and enough FE for a full batch.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Collect a real Antimatter Pellet and check that the recipe spent its input.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"This exercise checks the owner’s completion receipt. A pellet handed over by a teammate does not create that receipt.\",\"color\":\"#e9def8\"}"
-      ]
-      shape: "diamond"
-      size: 1.2d
-      dependencies: ["7AAF000000003100"]
-      tasks: [
-        {id: "7AAF000000003201", type: "auram:mekanist_milestone", milestone: "work/antimatter"}
-      ]
-      rewards: [
-        {id: "7AAF000000003210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 126}
-        {id: "7AAF000000003211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 3}
-      ]
-    }
-    {
-      id: "7AAF000000003300"
-      title: "Commission the Industrial Works"
-      icon: "mekanism:ultimate_control_circuit"
-      x: 10.0d
-      y: 26.5d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Complete the paid steel, enrichment, separation, and survey tests, then finish the Antimatter batch.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Return for the manual commissioning payout.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Save a charged buffer before moving the line to production. The Works pays one permanent Power.\",\"color\":\"#e9def8\"}"
-      ]
-      shape: "octagon"
-      size: 1.65d
-      dependencies: ["7AAF000000003200"]
-      tasks: [
-        {id: "7AAF000000003301", type: "auram:mekanist_milestone", milestone: "work/antimatter"}
-        {id: "7AAF000000003302", type: "auram:mekanist_milestone", milestone: "work/steel"}
-        {id: "7AAF000000003303", type: "auram:mekanist_milestone", milestone: "work/enrich"}
-        {id: "7AAF000000003304", type: "auram:mekanist_milestone", milestone: "work/separate"}
-        {id: "7AAF000000003305", type: "auram:mekanist_milestone", milestone: "work/miner"}
-      ]
-      rewards: [
-        {id: "7AAF000000003310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 150}
-        {id: "7AAF000000003311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 4}
-        {id: "7AAF000000003312", auto: "no_toast", type: "auram:adapt_power", skill: "auram:mekanist", amount: 1}
-        {id: "7AAF000000003313", auto: "disabled", type: "item", item: "mekanism:alloy_atomic", count: 8}
-        {id: "7AAF000000003314", auto: "disabled", type: "item", item: "mekanism:ultimate_control_circuit", count: 2}
-        {id: "7AAF000000003315", auto: "disabled", type: "random", table_id: 8840284593551634435L}
-      ]
-    }
-    {
-      id: "7AAF000000003400"
-      title: "Fit the Charged Suit"
-      icon: "mekanism:mekasuit_bodyarmor"
-      x: 7.4d
-      y: 21.4d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Make a MekaSuit piece and use the Modification Station to fit compatible modules.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Charge the armor and test its controls in a safe place.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Module slots, power and supported effects are dictated by the installed gear. Keep a spare charge source.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000003000"]
-      tasks: [
-        {id: "7AAF000000003401", type: "item", item: "mekanism:mekasuit_bodyarmor"}
-        {id: "7AAF000000003402", type: "item", item: "mekanism:modification_station"}
-      ]
-      rewards: [
-        {id: "7AAF000000003410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 69}
-        {id: "7AAF000000003411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 3}
-      ]
-    }
-    {
-      id: "7AAF000000003500"
-      title: "Module Test Bench"
-      icon: "mekanism:meka_tool"
-      x: 5.5d
-      y: 24.1d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Prepare a charged Meka-Tool and choose a supported mining module.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Test on a known block before working near your machines.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"The gear UI shows active modes. Some modules cost energy per use, and others require specific armor pieces.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000003400"]
-      tasks: [
-        {id: "7AAF000000003501", type: "item", item: "mekanism:meka_tool"}
-      ]
-      rewards: [
-        {id: "7AAF000000003510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 66}
-        {id: "7AAF000000003511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000003600"
-      title: "Test a Recipe with Antimatter"
-      icon: "mekanism:antiprotonic_nucleosynthesizer"
-      x: 13.8d
-      y: 25.6d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Look up an attainable synthesizing recipe and feed its exact input plus Antimatter.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Supply enough power to see the resulting item.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Try a single batch first. This is a different machine from the SPS and the Crystallizer.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000003200"]
-      tasks: [
-        {id: "7AAF000000003601", type: "auram:mekanist_milestone", milestone: "work/synthesize"}
-      ]
-      rewards: [
-        {id: "7AAF000000003610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 81}
-        {id: "7AAF000000003611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000003700"
-      title: "Start a Drive Frequency"
-      icon: "mekanism:qio_drive_array"
-      x: 12.4d
-      y: 20.75d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Install a QIO Drive in an Array and set the Array and Dashboard to the same accessible frequency.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Deposit a known stack and read back its count.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Check both total item capacity and distinct item types. Full type space can stop new item kinds.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000003000"]
-      tasks: [
-        {id: "7AAF000000003701", type: "item", item: "mekanism:qio_drive_array"}
-        {id: "7AAF000000003702", type: "item", item: "mekanism:qio_drive_base"}
-        {id: "7AAF000000003703", type: "item", item: "mekanism:qio_dashboard"}
-      ]
-      rewards: [
-        {id: "7AAF000000003710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 66}
-        {id: "7AAF000000003711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000003800"
-      title: "Control the QIO I/O"
-      icon: "mekanism:qio_importer"
-      x: 14.75d
-      y: 21.65d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Build an Importer, Exporter and Redstone Adapter on a shared QIO frequency.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Test filters against a single stack and watch the adapter above and below its threshold.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"QIO permissions affect both portable devices and automation. Keep independent stores on distinct frequencies.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000003700"]
-      tasks: [
-        {id: "7AAF000000003801", type: "item", item: "mekanism:qio_importer"}
-        {id: "7AAF000000003802", type: "item", item: "mekanism:qio_exporter"}
-        {id: "7AAF000000003803", type: "item", item: "mekanism:qio_redstone_adapter"}
-      ]
-      rewards: [
-        {id: "7AAF000000003810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 60}
-        {id: "7AAF000000003811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000003900"
-      title: "Take the Stores on the Road"
-      icon: "mekanism:portable_qio_dashboard"
-      x: 14.75d
-      y: 23.8d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Bind a Portable Dashboard to the commissioned QIO frequency and test it away from the Array.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Confirm it can see the inventory before removing spare access points.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Drive tiers raise storage. Existing typed stock still has to fit.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000003800"]
-      tasks: [
-        {id: "7AAF000000003901", type: "item", item: "mekanism:portable_qio_dashboard"}
-      ]
-      rewards: [
-        {id: "7AAF000000003910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 60}
-        {id: "7AAF000000003911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000003A00"
-      title: "Work with a Paxel"
-      icon: "mekanismtools:osmium_paxel"
-      x: 24.3d
-      y: 10.6d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Craft a Paxel and try its axe, shovel and pickaxe work on a small sample.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Compare the native material sets before adding enchantments.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Tools offers several material choices and its own advancement routes.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002600"]
-      tasks: [
-        {id: "7AAF000000003A01", type: "item", item: "mekanismtools:osmium_paxel"}
-      ]
-      rewards: [
-        {id: "7AAF000000003A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 42}
-        {id: "7AAF000000003A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-    {
-      id: "7AAF000000003B00"
-      title: "Fabricate a Durable Casing"
-      icon: "mekanismadditions:blue_plastic"
-      x: -3.9d
-      y: 4.3d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Find the installed JEI recipe for a Plastic Block and prepare a small batch.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Compare its variant pages for colors and structural options.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Additions supplies balloons and cosmetic or utility materials. Use the first material sample to check the recipes.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000100"]
-      tasks: [
-        {id: "7AAF000000003B01", type: "item", item: "mekanismadditions:blue_plastic"}
-      ]
-      rewards: [
-        {id: "7AAF000000003B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 45}
-        {id: "7AAF000000003B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-    {
-      id: "7AAF000000003C00"
-      title: "Select Your Tool Mode"
-      icon: "mekanism:atomic_disassembler"
-      x: 4.2d
-      y: 16.5d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Craft and charge the Atomic Disassembler and inspect its mode on the HUD.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Try a normal and a faster mode on a safe practice block.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Speed and energy draw change together. Save charge before using it away from the bench.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000002100"]
-      tasks: [
-        {id: "7AAF000000003C01", type: "item", item: "mekanism:atomic_disassembler"}
-      ]
-      rewards: [
-        {id: "7AAF000000003C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 60}
-        {id: "7AAF000000003C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 2}
-      ]
-    }
-    {
-      id: "7AAF000000003D00"
-      title: "Find the Correct Tag"
-      icon: "mekanism:dictionary"
-      x: 6.0d
-      y: 3.3d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
-        "{\"text\":\"• Use the Dictionary on a block to read its usable tag.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Use the Network Reader on a known transmitter and compare its network readout.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
-        "{\"text\":\"Save the actual tag before typing a filter. A tag can contain blocks from several mods.\",\"color\":\"#e9def8\"}"
-      ]
-      dependencies: ["7AAF000000000100"]
-      tasks: [
-        {id: "7AAF000000003D01", type: "item", item: "mekanism:dictionary"}
-        {id: "7AAF000000003D02", type: "item", item: "mekanism:network_reader"}
-      ]
-      rewards: [
-        {id: "7AAF000000003D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:mekanist", amount: 45}
-        {id: "7AAF000000003D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:mekanist", amount: 1}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "mekanism"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "mekanism:configurator"
+	id: "7AAF000000000000"
+	order_index: 11
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Carry a Configurator or build a first Mekanism workstation.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Use JEI’s recipe and uses views for exact part counts.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Found ore is stock. Your Journal opens when you take on a workshop job.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:configurator"
+			id: "7AAF000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAF000000000110"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000000111"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "7AAF000000000101"
+				milestone: "discovery"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Open a Work Order"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AAF000000000100"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Craft the Metallurgic Infuser from two Furnaces, four Iron Ingots, two Redstone and an Osmium Ingot.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Supply power, then identify the main input, supplement slot and output.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Craft four matching Osmium Rocks in a 2×2 before smelting their Raw Osmium. The Infuser stores one supplement type at a time.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:metallurgic_infuser"
+			id: "7AAF000000000200"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AAF000000000210"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000000211"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000000201"
+				item: "mekanism:metallurgic_infuser"
+				type: "item"
+			}]
+			title: "Set Up the Infuser"
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7AAF000000000100"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Make a Heat Generator. Give it fuel or use a controlled lava source beside it.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Connect its output side to your Infuser or check FE from an existing generator.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"The pack uses 2.5 Joules per FE. Check the chosen display unit before comparing meters.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanismgenerators:heat_generator"
+			id: "7AAF000000000300"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AAF000000000310"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000000311"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000000301"
+				item: "mekanismgenerators:heat_generator"
+				type: "item"
+			}]
+			title: "Power the First Bench"
+			x: -5.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7AAF000000000200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Put coal or charcoal in the supplemental slot. Process an Iron Ingot with the Carbon buffer.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Take the Enriched Iron from the output.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"A successful batch debits power and reagent. The machine’s owner gets the activity receipt.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:enriched_iron"
+			id: "7AAF000000000400"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAF000000000410"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000000411"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000000401"
+				milestone: "work/carbon"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Make a Paid Carbon Batch"
+			x: 0.0d
+			y: 4.8d
+		}
+		{
+			dependencies: ["7AAF000000000400"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Send Enriched Iron through the Infuser again with another 10 mB of Carbon.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Take the Steel Dust and smelt it for your first steel stock.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"This work order records the actual dust-producing batch.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:ingot_steel"
+			id: "7AAF000000000500"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AAF000000000510"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000000511"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7AAF000000000512"
+					item: "mekanism:basic_universal_cable"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AAF000000000513"
+					table_id: 8840284593551634433L
+					type: "random"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000000501"
+				milestone: "work/steel"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Release the First Steel"
+			x: 0.0d
+			y: 7.3d
+		}
+		{
+			dependencies: ["7AAF000000000200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Use Redstone as the new infusion. Feed Osmium for circuits and Iron for Infused Alloy.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Draw down the prior Carbon or stop and clear the remaining buffer first.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Dumping throws away the remaining contents. Enrich a reagent when the extra yield pays for itself.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:basic_control_circuit"
+			id: "7AAF000000000600"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAF000000000610"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000000611"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000000601"
+					item: "mekanism:basic_control_circuit"
+					type: "item"
+				}
+				{
+					id: "7AAF000000000602"
+					item: "mekanism:alloy_infused"
+					type: "item"
+				}
+			]
+			title: "Switch the Supplement"
+			x: 2.4d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7AAF000000000500"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Make a Steel Casing and an Enrichment Chamber.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Power it and look up Raw Iron and a Silk-Touched ore block in JEI.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"These are two distinct recipes with different input counts.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:enrichment_chamber"
+			id: "7AAF000000000700"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AAF000000000710"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000000711"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000000701"
+				item: "mekanism:enrichment_chamber"
+				type: "item"
+			}]
+			title: "Set the Material Scale"
+			x: -12.0d
+			y: 10.2d
+		}
+		{
+			dependencies: ["7AAF000000000700"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Process three Raw Iron for four Iron Dust, or a Silk-Touched Iron Ore for two Dust.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Check the output before feeding it to a furnace.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Use matching Iron Rocks in a 2×2 to make Raw Iron. A completed cycle opens the Screened Feed adaptation.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:dust_iron"
+			id: "7AAF000000000800"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AAF000000000810"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000000811"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AAF000000000812"
+					table_id: 8840284593551634434L
+					type: "random"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000000801"
+				milestone: "work/enrich"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Clock a Yield Test"
+			x: -12.0d
+			y: 12.5d
+		}
+		{
+			dependencies: ["7AAF000000000800"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Feed the dust into an Energized Smelter and connect FE.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Collect the ingots from its configured output side.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"An ordinary furnace is a cheap substitute. This test uses the Mekanism machine.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:energized_smelter"
+			id: "7AAF000000000900"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAF000000000910"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000000911"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000000901"
+				milestone: "work/smelt"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Close the Smelting Loop"
+			x: -16.5d
+			y: 14.8d
+		}
+		{
+			dependencies: ["7AAF000000000900"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Use the proper Installer or craft a Factory and match all side settings after upgrading.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Enable auto-sort when you want the Factory to balance stacks across slots.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Parallel slots share machine power and reagent rules. Speed can raise demand faster than throughput.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:basic_enriching_factory"
+			id: "7AAF000000000A00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAF000000000A10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000000A11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000000A01"
+					item: "mekanism:basic_enriching_factory"
+					type: "item"
+				}
+				{
+					id: "7AAF000000000A02"
+					item: "mekanism:advanced_tier_installer"
+					type: "item"
+				}
+			]
+			title: "Repeat with More Lanes"
+			x: -19.0d
+			y: 17.2d
+		}
+		{
+			dependencies: ["7AAF000000000A00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Use the Osmium Compressor on the right refined dust recipe and supply osmium.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Check that you receive Refined Obsidian Ingots for later tools.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Refined Glowstone is a separate recipe. Check JEI before committing either dust.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:osmium_compressor"
+			id: "7AAF000000000B00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAF000000000B10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000000B11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000000B01"
+					item: "mekanism:osmium_compressor"
+					type: "item"
+				}
+				{
+					id: "7AAF000000000B02"
+					item: "mekanism:ingot_refined_obsidian"
+					type: "item"
+				}
+			]
+			title: "Produce Refined Stock"
+			x: -17.0d
+			y: 19.6d
+		}
+		{
+			dependencies: ["7AAF000000000800"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Pipe Oxygen to the Purification Chamber and feed an iron ore sample.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Crush the Clumps into Dirty Dust and clean it before smelting.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"One whole Iron Ore gives three Clumps. One Raw Iron gives two.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:purification_chamber"
+			id: "7AAF000000000C00"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AAF000000000C10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000000C11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000000C01"
+				milestone: "work/purify"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Run the Oxygen Line"
+			x: -12.5d
+			y: 15.1d
+		}
+		{
+			dependencies: ["7AAF000000000C00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Run the Crusher to turn a Clump into Dirty Dust.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Send the result to the Enrichment Chamber, then to smelting.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"The Crusher also produces Bio Fuel and pigment-related materials. Check each recipe family.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:crusher"
+			id: "7AAF000000000D00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAF000000000D10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000000D11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000000D01"
+					item: "mekanism:crusher"
+					type: "item"
+				}
+				{
+					id: "7AAF000000000D02"
+					item: "mekanism:dirty_dust_iron"
+					type: "item"
+				}
+			]
+			title: "Crush and Clean"
+			x: -15.4d
+			y: 17.1d
+		}
+		{
+			dependencies: ["7AAF000000000C00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Pipe Hydrogen Chloride to the Injection Chamber and feed tagged ore.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Check the shard output and pass it onward to purification.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"One whole ore produces four shards. Three Raw Iron produce eight.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:chemical_injection_chamber"
+			id: "7AAF000000000E00"
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7AAF000000000E10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000000E11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000000E01"
+				milestone: "work/inject"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Process with Chloride"
+			x: -12.6d
+			y: 17.9d
+		}
+		{
+			dependencies: ["7AAF000000000E00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Supply Sulfuric Acid to a Dissolution Chamber and insert a supported ore.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Connect an appropriate tube out so the dirty slurry has somewhere to go.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"A whole Iron Ore gives 1,000 mB of dirty slurry. The acid needs a running replenishment line.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:chemical_dissolution_chamber"
+			id: "7AAF000000000F00"
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7AAF000000000F10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000000F11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000000F01"
+				milestone: "work/dissolve"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Prepare Raw Slurry"
+			x: -12.8d
+			y: 20.3d
+		}
+		{
+			dependencies: ["7AAF000000000F00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Give the Chemical Washer dirty slurry and water separately.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Collect clean slurry through a chemical connection.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Keep clean and dirty slurry in separate networks. A crossed connection can stall both.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:chemical_washer"
+			id: "7AAF000000001000"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AAF000000001010"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000001011"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000001001"
+				milestone: "work/wash"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Wash Through a Separate Line"
+			x: -12.8d
+			y: 22.6d
+		}
+		{
+			dependencies: ["7AAF000000001000"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Send clean slurry to a Chemical Crystallizer and make a crystal.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Return it to the Injection Chamber to begin the downstream shard line.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"The Iron recipe spends 200 mB of clean slurry per crystal.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:chemical_crystallizer"
+			id: "7AAF000000001100"
+			rewards: [
+				{
+					amount: 81
+					auto: "no_toast"
+					id: "7AAF000000001110"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAF000000001111"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000001101"
+				milestone: "work/crystallize"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Crystallize the Clean Slurry"
+			x: -12.8d
+			y: 25.2d
+		}
+		{
+			dependencies: ["7AAF000000000B00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Install a Precision Sawmill and try a log or a supported recycling recipe.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Check both slots for the main cut and offcut.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Keep the secondary slot available so both products can leave.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:precision_sawmill"
+			id: "7AAF000000001200"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AAF000000001210"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000001211"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000001201"
+				item: "mekanism:precision_sawmill"
+				type: "item"
+			}]
+			title: "Recover Offcuts"
+			x: -17.2d
+			y: 23.0d
+		}
+		{
+			dependencies: ["7AAF000000000500"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Set up an Electric Pump over water. Fit Mechanical Pipe to its output path.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Configure withdrawal at a source when the source does not eject on its own.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"The item, fluid, gas, energy, and heat networks do different jobs.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:basic_mechanical_pipe"
+			id: "7AAF000000001300"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAF000000001310"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000001311"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000001301"
+					item: "mekanism:basic_mechanical_pipe"
+					type: "item"
+				}
+				{
+					id: "7AAF000000001302"
+					item: "mekanism:electric_pump"
+					type: "item"
+				}
+			]
+			title: "Make Separate Fluid Routes"
+			x: -6.0d
+			y: 10.2d
+		}
+		{
+			dependencies: ["7AAF000000001300"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Supply water and enough FE to an Electrolytic Separator.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Watch Hydrogen and Oxygen appear in separate tanks.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Water gives twice as much Hydrogen as Oxygen. Full tanks can stall the machine.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:electrolytic_separator"
+			id: "7AAF000000001400"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AAF000000001410"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000001411"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000001401"
+				milestone: "work/separate"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Prove Water Separation"
+			x: -6.3d
+			y: 12.6d
+		}
+		{
+			dependencies: ["7AAF000000001400"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Take the Separator’s two products out on separate sets of Pressurized Tubes.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Check each stored gas with the machine or suitable gauge.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Only enable a dump mode for a deliberately unused, safe Separator output.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:basic_pressurized_tube"
+			id: "7AAF000000001500"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AAF000000001510"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000001511"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000001501"
+					item: "mekanism:basic_pressurized_tube"
+					type: "item"
+				}
+				{
+					id: "7AAF000000001502"
+					item: "mekanism:basic_chemical_tank"
+					type: "item"
+				}
+			]
+			title: "Run a Chemical Manifold"
+			x: -8.0d
+			y: 15.2d
+		}
+		{
+			dependencies: ["7AAF000000001500"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Pipe Hydrogen or the recipe’s intended fuel into a Gas-Burning Generator.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Compare its output under load with fuel consumption.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"A water-splitting loop needs a real external energy supply. Ethylene is an independent PRC route.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanismgenerators:gas_burning_generator"
+			id: "7AAF000000001600"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AAF000000001610"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000001611"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000001601"
+				item: "mekanismgenerators:gas_burning_generator"
+				type: "item"
+			}]
+			title: "Burn a Kept Byproduct"
+			x: -9.4d
+			y: 17.5d
+		}
+		{
+			dependencies: ["7AAF000000001400"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Build a 4×4 evaporation base and hollow walls. Check the corner and valve rules in JEI’s multiblock view.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Heat the plant and make Brine from water.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Another plant can turn Brine into Liquid Lithium. Pipe fluids and heat through their own connections.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:thermal_evaporation_controller"
+			id: "7AAF000000001700"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AAF000000001710"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000001711"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000001701"
+					item: "mekanism:thermal_evaporation_controller"
+					type: "item"
+				}
+				{
+					id: "7AAF000000001702"
+					item: "mekanism:thermal_evaporation_valve"
+					type: "item"
+				}
+				{
+					id: "7AAF000000001703"
+					item: "mekanism:resistive_heater"
+					type: "item"
+				}
+			]
+			title: "Raise an Evaporation Plant"
+			x: -4.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["7AAF000000001700"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Split Brine in one Separator for Chlorine and Sodium. Make Hydrogen in another.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Feed Hydrogen and Chlorine separately to the Chemical Infuser.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Hydrogen Chloride feeds the Injection Chamber. Preserve Sodium for a later coolant loop.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:chemical_infuser"
+			id: "7AAF000000001800"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AAF000000001810"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000001811"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000001801"
+				item: "mekanism:chemical_infuser"
+				type: "item"
+			}]
+			title: "Combine Chlorine and Hydrogen"
+			x: -5.2d
+			y: 17.8d
+		}
+		{
+			dependencies: ["7AAF000000001800"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Make Sulfur Dioxide from Sulfur and combine it with Oxygen for Sulfur Trioxide.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Use water vapor and that gas in a Chemical Infuser to make Sulfuric Acid.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Check the installed JEI recipe for each step. A Rotary Condensentrator can switch a substance’s phase.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:chemical_oxidizer"
+			id: "7AAF000000001900"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AAF000000001910"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000001911"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000001901"
+					item: "mekanism:chemical_oxidizer"
+					type: "item"
+				}
+				{
+					id: "7AAF000000001902"
+					item: "mekanism:rotary_condensentrator"
+					type: "item"
+				}
+			]
+			title: "Close the Acid Line"
+			x: -5.2d
+			y: 20.3d
+		}
+		{
+			dependencies: ["7AAF000000001700"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Extract pigment from a valid ingredient and route it separately from gas.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Mix two pigments and paint an eligible block.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Check the input and pigment before clicking the recipe. Paint is a separate chemical buffer.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:painting_machine"
+			id: "7AAF000000001A00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAF000000001A10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000001A11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000001A01"
+					item: "mekanism:painting_machine"
+					type: "item"
+				}
+				{
+					id: "7AAF000000001A02"
+					item: "mekanism:pigment_extractor"
+					type: "item"
+				}
+				{
+					id: "7AAF000000001A03"
+					item: "mekanism:pigment_mixer"
+					type: "item"
+				}
+			]
+			title: "Color without Rebuilding"
+			x: -2.6d
+			y: 17.9d
+		}
+		{
+			dependencies: ["7AAF000000001900"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Connect the PRC’s item, fluid and gas inputs. Choose Ethylene or another in-pack JEI recipe.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Leave room in both output slots and verify the batch completes.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Bio Fuel, water, and Hydrogen make Ethylene and Substrate.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:pressurized_reaction_chamber"
+			id: "7AAF000000001B00"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AAF000000001B10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000001B11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000001B01"
+				milestone: "work/reaction"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Operate a Multi-Input Press"
+			x: -6.6d
+			y: 23.1d
+		}
+		{
+			dependencies: ["7AAF000000001A00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Try the Plenisher to distribute fluid and the Nutritional Liquifier to refill a Canteen.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Inspect input and output gauges separately.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"A fluid unit is an inventory stock measurement. Each device still needs suitable inputs and powered sides.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:fluidic_plenisher"
+			id: "7AAF000000001C00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAF000000001C10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000001C11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000001C01"
+					item: "mekanism:fluidic_plenisher"
+					type: "item"
+				}
+				{
+					id: "7AAF000000001C02"
+					item: "mekanism:nutritional_liquifier"
+					type: "item"
+				}
+			]
+			title: "Balance the Fluid Helpers"
+			x: -2.6d
+			y: 20.3d
+		}
+		{
+			dependencies: ["7AAF000000000500"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Add an Energy Cube between the generator and an operating machine.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Set a charge-input side and a separate output side.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"A working bench can accept Forge Energy from other mods. Check FE versus J on the meter.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:basic_universal_cable"
+			id: "7AAF000000001D00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAF000000001D10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000001D11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000001D01"
+					item: "mekanism:basic_universal_cable"
+					type: "item"
+				}
+				{
+					id: "7AAF000000001D02"
+					item: "mekanism:basic_energy_cube"
+					type: "item"
+				}
+			]
+			title: "Run a Cabled Bench"
+			x: 1.7d
+			y: 10.2d
+		}
+		{
+			dependencies: ["7AAF000000001D00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Set the Configurator to a transmission that a machine you own supports and use it on one side without sneaking.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Read the displayed side type before changing an actual setting.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"A plain inspection reads. A permitted sneak-use can change configuration and spend item energy.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:configurator"
+			id: "7AAF000000001E00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAF000000001E10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000001E11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000001E01"
+				milestone: "work/service"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Read a Side in Service Mode"
+			x: 1.3d
+			y: 12.8d
+		}
+		{
+			dependencies: ["7AAF000000001E00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Configure a sorter and route one tested item to a marked container.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Use destination color and filters only after the basic route works.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Test clog behavior with a nearly full chest. Native auto-eject needs a valid output side.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:logistical_sorter"
+			id: "7AAF000000001F00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAF000000001F10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000001F11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000001F01"
+					item: "mekanism:logistical_sorter"
+					type: "item"
+				}
+				{
+					id: "7AAF000000001F02"
+					item: "mekanism:basic_logistical_transporter"
+					type: "item"
+				}
+			]
+			title: "Set Up a Routed Output"
+			x: 0.0d
+			y: 15.3d
+		}
+		{
+			dependencies: ["7AAF000000001F00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Create a frequency for a pair of Entangloporters and assign input and output sides.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Test one resource before using it as a production backbone.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Items, fluid, chemicals, FE and heat retain their own configurations.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:quantum_entangloporter"
+			id: "7AAF000000002000"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AAF000000002010"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000002011"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000002001"
+				item: "mekanism:quantum_entangloporter"
+				type: "item"
+			}]
+			title: "Bridge a Service Gap"
+			x: -0.6d
+			y: 18.3d
+		}
+		{
+			dependencies: ["7AAF000000001E00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Charge a Robit on a Chargepad and use its inventory and follow controls.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Place its charging point where it can reach it again.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"The Robit is also an ingredient in the Digital Miner.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:robit"
+			id: "7AAF000000002100"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAF000000002110"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000002111"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000002101"
+					item: "mekanism:robit"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002102"
+					item: "mekanism:chargepad"
+					type: "item"
+				}
+			]
+			title: "Build the Shop Assistant"
+			x: 2.0d
+			y: 15.3d
+		}
+		{
+			dependencies: ["7AAF000000002100"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Build the Digital Miner, set a narrow Y range, and add a known ore filter.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Run a scan on a small test area before enabling broader work.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Auram caps radius at 32 and uses a 12× Silk Touch energy multiplier.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:digital_miner"
+			id: "7AAF000000002200"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AAF000000002210"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000002211"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000002201"
+				item: "mekanism:digital_miner"
+				type: "item"
+			}]
+			title: "Specify the Survey Target"
+			x: 2.2d
+			y: 18.5d
+		}
+		{
+			dependencies: ["7AAF000000002200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Power the configured Digital Miner and wait until it actually places an ore result in its inventory.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Verify your planned replacement behavior before increasing the radius.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Auram’s configured ore may arrive as rocks. Use four matching rocks in a 2×2 for the raw material. A scan alone pays nothing.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:raw_osmium"
+			id: "7AAF000000002300"
+			rewards: [
+				{
+					amount: 87
+					auto: "no_toast"
+					id: "7AAF000000002310"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000002311"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000002301"
+				milestone: "work/miner"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Recover a Filtered Block"
+			x: 2.0d
+			y: 21.1d
+		}
+		{
+			dependencies: ["7AAF000000002300"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Plan the smallest required area before installing a Dimensional Stabilizer or Anchor upgrade.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Confirm the pack’s chunk policy before leaving a running site.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Test stop and restart behavior. Leaving a whole region loaded has a server cost.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:dimensional_stabilizer"
+			id: "7AAF000000002400"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AAF000000002410"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000002411"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000002401"
+				item: "mekanism:dimensional_stabilizer"
+				type: "item"
+			}]
+			title: "Keep a Worksite Active"
+			x: 0.0d
+			y: 23.0d
+		}
+		{
+			dependencies: ["7AAF000000002300"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Build a Teleporter frame and link both destinations to the intended frequency.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Power each endpoint and use a safe landing point.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Remote destinations and a portable device still follow their own frequency permissions.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:teleporter"
+			id: "7AAF000000002500"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAF000000002510"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000002511"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000002501"
+					item: "mekanism:teleporter"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002502"
+					item: "mekanism:portable_teleporter"
+					type: "item"
+				}
+			]
+			title: "Register a Service Destination"
+			x: 3.8d
+			y: 23.0d
+		}
+		{
+			dependencies: ["7AAF000000000500"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Compare Wind and Solar while the shop is pulling power.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Connect a charged buffer before switching a machine line over.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Wind depends on altitude and settings. Solar needs the right sky and time.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanismgenerators:wind_generator"
+			id: "7AAF000000002600"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAF000000002610"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000002611"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000002601"
+					item: "mekanismgenerators:wind_generator"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002602"
+					item: "mekanismgenerators:solar_generator"
+					type: "item"
+				}
+			]
+			title: "Set a Generation Budget"
+			x: 19.0d
+			y: 10.1d
+		}
+		{
+			dependencies: ["7AAF000000002600"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Use JEI’s multiblock diagram to enclose Providers and Cells inside a Matrix.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Set one Induction Port to input and another to output. Test both directions.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Cells raise capacity. Providers set transfer. Both must be present for useful storage.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:induction_casing"
+			id: "7AAF000000002700"
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7AAF000000002710"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000002711"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000002701"
+					item: "mekanism:induction_casing"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002702"
+					item: "mekanism:basic_induction_cell"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002703"
+					item: "mekanism:basic_induction_provider"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002704"
+					item: "mekanism:induction_port"
+					type: "item"
+				}
+			]
+			title: "Commission a Storage Shell"
+			x: 20.0d
+			y: 12.7d
+		}
+		{
+			dependencies: ["7AAF000000002700"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Check the Generators layer diagrams, build a separate D-T fuel feed and fill a Hohlraum.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Aim an appropriately charged Laser Amplifier through a Focus Matrix to ignite.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"The native controller shows the temperature and required fuel. Verify cooling or steam paths for a water-cooled setup.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanismgenerators:fusion_reactor_controller"
+			id: "7AAF000000002800"
+			rewards: [
+				{
+					amount: 90
+					auto: "no_toast"
+					id: "7AAF000000002810"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAF000000002811"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000002801"
+					item: "mekanismgenerators:fusion_reactor_controller"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002802"
+					item: "mekanismgenerators:laser_focus_matrix"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002803"
+					item: "mekanism:laser_amplifier"
+					type: "item"
+				}
+			]
+			title: "Light the Fusion Plant"
+			x: 23.5d
+			y: 15.6d
+		}
+		{
+			dependencies: ["7AAF000000002700"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Test a laser on a safe clear line and use a compatible target for its beam.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Try a Tractor Beam if you need to gather drops at the receiving end.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Face the laser and amplifier deliberately. Use redstone before charging a line in a shared workshop.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:laser_tractor_beam"
+			id: "7AAF000000002900"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAF000000002910"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000002911"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000002901"
+					item: "mekanism:laser"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002902"
+					item: "mekanism:laser_tractor_beam"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002903"
+					item: "mekanism:laser_amplifier"
+					type: "item"
+				}
+			]
+			title: "Stop and Redirect the Beam"
+			x: 20.5d
+			y: 16.1d
+		}
+		{
+			dependencies: ["7AAF000000000500"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Start from Yellow Cake. Follow JEI through Uranium Oxide, Hydrofluoric Acid, and Uranium Hexafluoride.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Set the Centrifuge’s fuel output apart from the reactor’s waste line.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Use a dedicated job site and look up every gas before connecting it.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:yellow_cake_uranium"
+			id: "7AAF000000002A00"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AAF000000002A10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000002A11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000002A01"
+					item: "mekanism:yellow_cake_uranium"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002A02"
+					item: "mekanism:isotopic_centrifuge"
+					type: "item"
+				}
+			]
+			title: "Prepare the Fission Line"
+			x: 8.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["7AAF000000002A00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Make the Geiger Counter for the surroundings and a Dosimeter for your own exposure.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Check a Hazmat suit’s full piece set before going near a worksite.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Do a clean ambient check first. Waste and equipment retain native handling rules.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:geiger_counter"
+			id: "7AAF000000002B00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAF000000002B10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000002B11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000002B01"
+					item: "mekanism:geiger_counter"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002B02"
+					item: "mekanism:dosimeter"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002B03"
+					item: "mekanism:hazmat_mask"
+					type: "item"
+				}
+			]
+			title: "Read Two Radiation Gauges"
+			x: 5.5d
+			y: 12.8d
+		}
+		{
+			dependencies: ["7AAF000000002A00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Install separate waste storage and confirm the output route before starting the reactor.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Inspect how fast it fills relative to its decay or processing.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"The barrel holds 512,000 mB in Auram. The blacklist controls what it can decay.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:radioactive_waste_barrel"
+			id: "7AAF000000002C00"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AAF000000002C10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000002C11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000002C01"
+					item: "mekanism:radioactive_waste_barrel"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002C02"
+					item: "mekanism:basic_pressurized_tube"
+					type: "item"
+				}
+			]
+			title: "Leave Room for Waste"
+			x: 10.0d
+			y: 12.8d
+		}
+		{
+			dependencies: ["7AAF000000002C00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Assemble the shell, fuel stacks and rod tops using the in-game multiblock diagram.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Confirm coolant, steam or sodium return, and separate waste output before activating.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Plan shutdown before startup. Auram’s first burn rate is 0.1 mB/t and melts are enabled.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanismgenerators:fission_reactor_casing"
+			id: "7AAF000000002D00"
+			rewards: [
+				{
+					amount: 81
+					auto: "no_toast"
+					id: "7AAF000000002D10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAF000000002D11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					id: "7AAF000000002D01"
+					item: "mekanismgenerators:fission_reactor_casing"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002D02"
+					item: "mekanismgenerators:fission_reactor_port"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002D03"
+					item: "mekanismgenerators:fission_fuel_assembly"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002D04"
+					item: "mekanismgenerators:control_rod_assembly"
+					type: "item"
+				}
+			]
+			title: "Build and Interlock Fission"
+			x: 10.0d
+			y: 15.6d
+		}
+		{
+			dependencies: ["7AAF000000002D00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Build the native square-base Turbine with rotor, dispersers, coils, vents and valves.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Feed it steam and look for generated energy at a configured output.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Add Saturating Condensers if the system needs water return. Full power storage can back up steam.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanismgenerators:turbine_valve"
+			id: "7AAF000000002E00"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AAF000000002E10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000002E11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000002E01"
+					item: "mekanismgenerators:turbine_valve"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002E02"
+					item: "mekanismgenerators:turbine_rotor"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002E03"
+					item: "mekanismgenerators:turbine_blade"
+					type: "item"
+				}
+			]
+			title: "Route Steam through a Rotor"
+			x: 14.0d
+			y: 18.1d
+		}
+		{
+			dependencies: ["7AAF000000002E00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Use a Thermoelectric Boiler if your reactor uses sodium and return its cooled sodium to the reactor.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Feed the boiler with water and send the steam to a Turbine.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"The evaporator is a different machine. Check the boiler’s steam layer, heat path and both returns.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:boiler_valve"
+			id: "7AAF000000002F00"
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7AAF000000002F10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000002F11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000002F01"
+					item: "mekanism:boiler_valve"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002F02"
+					item: "mekanism:superheating_element"
+					type: "item"
+				}
+				{
+					id: "7AAF000000002F03"
+					item: "mekanism:pressure_disperser"
+					type: "item"
+				}
+			]
+			title: "Exchange Heat in a Closed Loop"
+			x: 16.5d
+			y: 21.1d
+		}
+		{
+			dependencies: ["7AAF000000002D00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Route waste to a daylight Solar Neutron Activator for Polonium and to a Centrifuge for Plutonium.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Use the PRC to make each pellet and route its Spent Nuclear Waste to storage.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Each pellet recipe uses 1,000 mB of its gas plus water and Fluorite Dust.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:pellet_polonium"
+			id: "7AAF000000003000"
+			rewards: [
+				{
+					amount: 87
+					auto: "no_toast"
+					id: "7AAF000000003010"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAF000000003011"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					id: "7AAF000000003001"
+					item: "mekanism:pellet_polonium"
+					type: "item"
+				}
+				{
+					id: "7AAF000000003002"
+					item: "mekanism:pellet_plutonium"
+					type: "item"
+				}
+			]
+			title: "Process Two Waste Products"
+			x: 10.0d
+			y: 18.1d
+		}
+		{
+			dependencies: ["7AAF000000003000"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• The SPS uses shaped faces with a power coil inside an input port. Follow the JEI diagram layer by layer.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Supply Polonium and FE, then route the Antimatter output to the Crystallizer.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"The pack uses 1,000 mB Polonium per one mB Antimatter. Check expected energy and keep the chamber clear.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:sps_casing"
+			id: "7AAF000000003100"
+			rewards: [
+				{
+					amount: 90
+					auto: "no_toast"
+					id: "7AAF000000003110"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAF000000003111"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000003101"
+					item: "mekanism:sps_casing"
+					type: "item"
+				}
+				{
+					id: "7AAF000000003102"
+					item: "mekanism:sps_port"
+					type: "item"
+				}
+				{
+					id: "7AAF000000003103"
+					item: "mekanism:supercharged_coil"
+					type: "item"
+				}
+			]
+			title: "Shift the Phase"
+			x: 10.0d
+			y: 21.0d
+		}
+		{
+			dependencies: ["7AAF000000003100"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Run your Chemical Crystallizer with 1,000 mB Antimatter and enough FE for a full batch.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Collect a real Antimatter Pellet and check that the recipe spent its input.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"This exercise checks the owner’s completion receipt. A pellet handed over by a teammate does not create that receipt.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:pellet_antimatter"
+			id: "7AAF000000003200"
+			rewards: [
+				{
+					amount: 126
+					auto: "no_toast"
+					id: "7AAF000000003210"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAF000000003211"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				id: "7AAF000000003201"
+				milestone: "work/antimatter"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Collect a Paid Antimatter Pellet"
+			x: 10.0d
+			y: 23.6d
+		}
+		{
+			dependencies: ["7AAF000000003200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Complete the paid steel, enrichment, separation, and survey tests, then finish the Antimatter batch.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Return for the manual commissioning payout.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Save a charged buffer before moving the line to production. The Works pays one permanent Power.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:ultimate_control_circuit"
+			id: "7AAF000000003300"
+			rewards: [
+				{
+					amount: 150
+					auto: "no_toast"
+					id: "7AAF000000003310"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAF000000003311"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000003312"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AAF000000003313"
+					item: "mekanism:alloy_atomic"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AAF000000003314"
+					item: "mekanism:ultimate_control_circuit"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AAF000000003315"
+					table_id: 8840284593551634435L
+					type: "random"
+				}
+			]
+			shape: "octagon"
+			size: 1.65d
+			tasks: [
+				{
+					id: "7AAF000000003301"
+					milestone: "work/antimatter"
+					type: "auram:mekanist_milestone"
+				}
+				{
+					id: "7AAF000000003302"
+					milestone: "work/steel"
+					type: "auram:mekanist_milestone"
+				}
+				{
+					id: "7AAF000000003303"
+					milestone: "work/enrich"
+					type: "auram:mekanist_milestone"
+				}
+				{
+					id: "7AAF000000003304"
+					milestone: "work/separate"
+					type: "auram:mekanist_milestone"
+				}
+				{
+					id: "7AAF000000003305"
+					milestone: "work/miner"
+					type: "auram:mekanist_milestone"
+				}
+			]
+			title: "Commission the Industrial Works"
+			x: 10.0d
+			y: 26.5d
+		}
+		{
+			dependencies: ["7AAF000000003000"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Make a MekaSuit piece and use the Modification Station to fit compatible modules.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Charge the armor and test its controls in a safe place.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Module slots, power and supported effects are dictated by the installed gear. Keep a spare charge source.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:mekasuit_bodyarmor"
+			id: "7AAF000000003400"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AAF000000003410"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAF000000003411"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000003401"
+					item: "mekanism:mekasuit_bodyarmor"
+					type: "item"
+				}
+				{
+					id: "7AAF000000003402"
+					item: "mekanism:modification_station"
+					type: "item"
+				}
+			]
+			title: "Fit the Charged Suit"
+			x: 7.4d
+			y: 21.4d
+		}
+		{
+			dependencies: ["7AAF000000003400"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Prepare a charged Meka-Tool and choose a supported mining module.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Test on a known block before working near your machines.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"The gear UI shows active modes. Some modules cost energy per use, and others require specific armor pieces.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:meka_tool"
+			id: "7AAF000000003500"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AAF000000003510"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000003511"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000003501"
+				item: "mekanism:meka_tool"
+				type: "item"
+			}]
+			title: "Module Test Bench"
+			x: 5.5d
+			y: 24.1d
+		}
+		{
+			dependencies: ["7AAF000000003200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Look up an attainable synthesizing recipe and feed its exact input plus Antimatter.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Supply enough power to see the resulting item.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Try a single batch first. This is a different machine from the SPS and the Crystallizer.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:antiprotonic_nucleosynthesizer"
+			id: "7AAF000000003600"
+			rewards: [
+				{
+					amount: 81
+					auto: "no_toast"
+					id: "7AAF000000003610"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000003611"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000003601"
+				milestone: "work/synthesize"
+				type: "auram:mekanist_milestone"
+			}]
+			title: "Test a Recipe with Antimatter"
+			x: 13.8d
+			y: 25.6d
+		}
+		{
+			dependencies: ["7AAF000000003000"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Install a QIO Drive in an Array and set the Array and Dashboard to the same accessible frequency.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Deposit a known stack and read back its count.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Check both total item capacity and distinct item types. Full type space can stop new item kinds.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:qio_drive_array"
+			id: "7AAF000000003700"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AAF000000003710"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000003711"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000003701"
+					item: "mekanism:qio_drive_array"
+					type: "item"
+				}
+				{
+					id: "7AAF000000003702"
+					item: "mekanism:qio_drive_base"
+					type: "item"
+				}
+				{
+					id: "7AAF000000003703"
+					item: "mekanism:qio_dashboard"
+					type: "item"
+				}
+			]
+			title: "Start a Drive Frequency"
+			x: 12.4d
+			y: 20.75d
+		}
+		{
+			dependencies: ["7AAF000000003700"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Build an Importer, Exporter and Redstone Adapter on a shared QIO frequency.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Test filters against a single stack and watch the adapter above and below its threshold.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"QIO permissions affect both portable devices and automation. Keep independent stores on distinct frequencies.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:qio_importer"
+			id: "7AAF000000003800"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AAF000000003810"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000003811"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000003801"
+					item: "mekanism:qio_importer"
+					type: "item"
+				}
+				{
+					id: "7AAF000000003802"
+					item: "mekanism:qio_exporter"
+					type: "item"
+				}
+				{
+					id: "7AAF000000003803"
+					item: "mekanism:qio_redstone_adapter"
+					type: "item"
+				}
+			]
+			title: "Control the QIO I/O"
+			x: 14.75d
+			y: 21.65d
+		}
+		{
+			dependencies: ["7AAF000000003800"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Bind a Portable Dashboard to the commissioned QIO frequency and test it away from the Array.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Confirm it can see the inventory before removing spare access points.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Drive tiers raise storage. Existing typed stock still has to fit.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:portable_qio_dashboard"
+			id: "7AAF000000003900"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AAF000000003910"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000003911"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000003901"
+				item: "mekanism:portable_qio_dashboard"
+				type: "item"
+			}]
+			title: "Take the Stores on the Road"
+			x: 14.75d
+			y: 23.8d
+		}
+		{
+			dependencies: ["7AAF000000002600"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Craft a Paxel and try its axe, shovel and pickaxe work on a small sample.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Compare the native material sets before adding enchantments.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Tools offers several material choices and its own advancement routes.\",\"color\":\"#e9def8\"}"
+			]
+			icon: {
+				Count: 1
+				id: "mekanismtools:osmium_paxel"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AAF000000003A00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AAF000000003A10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000003A11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000003A01"
+				item: {
+					Count: 1
+					id: "mekanismtools:osmium_paxel"
+					tag: {
+						Damage: 0
+					}
+				}
+				type: "item"
+			}]
+			title: "Work with a Paxel"
+			x: 24.3d
+			y: 10.6d
+		}
+		{
+			dependencies: ["7AAF000000000100"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Find the installed JEI recipe for a Plastic Block and prepare a small batch.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Compare its variant pages for colors and structural options.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Additions supplies balloons and cosmetic or utility materials. Use the first material sample to check the recipes.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanismadditions:blue_plastic"
+			id: "7AAF000000003B00"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AAF000000003B10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000003B11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000003B01"
+				item: "mekanismadditions:blue_plastic"
+				type: "item"
+			}]
+			title: "Fabricate a Durable Casing"
+			x: -3.9d
+			y: 4.3d
+		}
+		{
+			dependencies: ["7AAF000000002100"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Craft and charge the Atomic Disassembler and inspect its mode on the HUD.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Try a normal and a faster mode on a safe practice block.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Speed and energy draw change together. Save charge before using it away from the bench.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:atomic_disassembler"
+			id: "7AAF000000003C00"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AAF000000003C10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAF000000003C11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAF000000003C01"
+				item: "mekanism:atomic_disassembler"
+				type: "item"
+			}]
+			title: "Select Your Tool Mode"
+			x: 4.2d
+			y: 16.5d
+		}
+		{
+			dependencies: ["7AAF000000000100"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d9f47a\",\"bold\":true}"
+				"{\"text\":\"• Use the Dictionary on a block to read its usable tag.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Use the Network Reader on a known transmitter and compare its network readout.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Inspection note\",\"color\":\"#ffb374\",\"bold\":true}"
+				"{\"text\":\"Save the actual tag before typing a filter. A tag can contain blocks from several mods.\",\"color\":\"#e9def8\"}"
+			]
+			icon: "mekanism:dictionary"
+			id: "7AAF000000003D00"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AAF000000003D10"
+					skill: "auram:mekanist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAF000000003D11"
+					skill: "auram:mekanist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAF000000003D01"
+					item: "mekanism:dictionary"
+					type: "item"
+				}
+				{
+					id: "7AAF000000003D02"
+					item: "mekanism:network_reader"
+					type: "item"
+				}
+			]
+			title: "Find the Correct Tag"
+			x: 6.0d
+			y: 3.3d
+		}
+	]
+	title: "Mekanism"
 }

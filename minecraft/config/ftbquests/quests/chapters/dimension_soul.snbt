@@ -1,201 +1,410 @@
 {
-  id: "7AD1070000000000"
-  group: "7AD1000000000000"
-  title: "The Otherside"
-  filename: "dimension_soul"
-  icon: "minecraft:echo_shard"
-  order_index: 6
-  default_quest_shape: "circle"
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AD1070000000100"
-      title: "More Than a Frame"
-      icon: "minecraft:echo_shard"
-      x: 0.0d
-      y: 0.0d
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "hexagon"
-      size: 1.28d
-      description: [
-        "{\"text\":\"Arrival\",\"color\":\"dark_aqua\",\"bold\":true}"
-        "{\"text\":\"• Mark the return portal and bring wool to deaden footsteps. Travel a little at a time. Visibility can drop quickly in the sculk.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Residence\",\"color\":\"aqua\",\"bold\":true}"
-        "{\"text\":\"You gain 5 silent skill XP for each minute of survival time spent in this realm.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1070000000101", type: "auram:dimension_milestone", icon: "minecraft:echo_shard"}
-      ]
-      rewards: [
-        {id: "7AD1070000000111", type: "auram:adapt_skill_xp", amount: 55, auto: "no_toast", skill: "auram:soul"}
-        {id: "7AD1070000000114", type: "item", item: "minecraft:white_wool", count: 20, auto: "disabled"}
-        {id: "7AD1070000000115", type: "item", item: "minecraft:bread", count: 8, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1070000000200"
-      title: "An Echo in the Trees"
-      icon: "deeperdarker:echo_log"
-      x: -4.0d
-      y: 2.5d
-      dependencies: ["7AD1070000000100"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
-        "{\"text\":\"• Enter the Echoing Forest. Watch where you land and leave a clearly marked path between the trunks.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Adaptation\",\"color\":\"dark_aqua\",\"bold\":true}"
-        "{\"text\":\"This unlocks Quiet Soles.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1070000000201", type: "auram:dimension_milestone", milestone: "auram:dimensions/soul/echoing_forest", icon: "deeperdarker:echo_log"}
-      ]
-      rewards: [
-        {id: "7AD1070000000211", type: "auram:adapt_skill_xp", amount: 95, auto: "no_toast", skill: "auram:soul"}
-        {id: "7AD1070000000212", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:soul"}
-        {id: "7AD1070000000214", type: "item", item: "minecraft:white_wool", count: 20, auto: "disabled"}
-        {id: "7AD1070000000220", type: "random", table_id: 8849862439341191169L, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1070000000300"
-      title: "Where the Sculk Blooms"
-      icon: "deeperdarker:blooming_sculk_stone"
-      x: -4.0d
-      y: 5.0d
-      dependencies: ["7AD1070000000100"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
-        "{\"text\":\"• Find the Blooming Caverns or Overcast Columns. Mark the edge of large drops and climb down along solid walls.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1070000000301", type: "auram:dimension_milestone", milestone: "auram:dimensions/soul/caverns", icon: "deeperdarker:blooming_sculk_stone"}
-      ]
-      rewards: [
-        {id: "7AD1070000000311", type: "auram:adapt_skill_xp", amount: 120, auto: "no_toast", skill: "auram:soul"}
-        {id: "7AD1070000000314", type: "item", item: "minecraft:ladder", count: 16, auto: "disabled"}
-        {id: "7AD1070000000315", type: "item", item: "minecraft:torch", count: 20, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1070000000400"
-      title: "Movement in the Dark"
-      icon: "minecraft:sculk_sensor"
-      x: -4.0d
-      y: 7.5d
-      dependencies: ["7AD1070000000300"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
-        "{\"text\":\"• Defeat a Stalker or Shattered in the Otherside. Fight from an isolated lane so nearby mobs cannot approach from behind.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1070000000401", type: "auram:dimension_milestone", milestone: "auram:dimensions/soul/stalker", icon: "minecraft:sculk_sensor"}
-      ]
-      rewards: [
-        {id: "7AD1070000000411", type: "auram:adapt_skill_xp", amount: 125, auto: "no_toast", skill: "auram:soul"}
-        {id: "7AD1070000000414", type: "item", item: "minecraft:arrow", count: 20, auto: "disabled"}
-        {id: "7AD1070000000415", type: "item", item: "minecraft:golden_carrot", count: 8, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1070000000500"
-      title: "An Ancient Temple"
-      icon: "minecraft:sculk_catalyst"
-      x: 2.1d
-      y: 2.5d
-      dependencies: ["7AD1070000000100"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
-        "{\"text\":\"• Reach an Ancient Temple. Check floors and side passages carefully, and record where the stairs lead before opening a chest.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Adaptation\",\"color\":\"dark_aqua\",\"bold\":true}"
-        "{\"text\":\"This unlocks Sonic Ward.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1070000000501", type: "auram:dimension_milestone", milestone: "auram:dimensions/soul/temple", icon: "minecraft:sculk_catalyst"}
-      ]
-      rewards: [
-        {id: "7AD1070000000511", type: "auram:adapt_skill_xp", amount: 165, auto: "no_toast", skill: "auram:soul"}
-        {id: "7AD1070000000512", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:soul"}
-        {id: "7AD1070000000514", type: "item", item: "minecraft:white_wool", count: 24, auto: "disabled"}
-        {id: "7AD1070000000515", type: "item", item: "minecraft:golden_apple", count: 2, auto: "disabled"}
-        {id: "7AD1070000000520", type: "random", table_id: 8849862439341191170L, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1070000000600"
-      title: "Stronger Echoes"
-      icon: "deeperdarker:reinforced_echo_shard"
-      x: 2.1d
-      y: 5.0d
-      dependencies: ["7AD1070000000500"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
-        "{\"text\":\"• Recover a Reinforced Echo Shard in the Otherside. Check Ancient Temple supplies or use the current recipe book to prepare one.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Adaptation\",\"color\":\"dark_aqua\",\"bold\":true}"
-        "{\"text\":\"This unlocks Soul Insulation.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1070000000601", type: "auram:dimension_milestone", milestone: "auram:dimensions/soul/reinforced_echo", icon: "deeperdarker:reinforced_echo_shard"}
-      ]
-      rewards: [
-        {id: "7AD1070000000611", type: "auram:adapt_skill_xp", amount: 140, auto: "no_toast", skill: "auram:soul"}
-        {id: "7AD1070000000612", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:soul"}
-        {id: "7AD1070000000614", type: "item", item: "minecraft:echo_shard", count: 3, auto: "disabled"}
-        {id: "7AD1070000000615", type: "item", item: "minecraft:golden_carrot", count: 8, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1070000000700"
-      title: "Find Your Way Back"
-      icon: "deeperdarker:sculk_transmitter"
-      x: 0.1d
-      y: 7.5d
-      dependencies: ["7AD1070000000600"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
-        "{\"text\":\"• Craft or recover a Sculk Transmitter and bring it into your inventory while in the Otherside.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1070000000701", type: "auram:dimension_milestone", milestone: "auram:dimensions/soul/transmitter", icon: "deeperdarker:sculk_transmitter"}
-      ]
-      rewards: [
-        {id: "7AD1070000000711", type: "auram:adapt_skill_xp", amount: 150, auto: "no_toast", skill: "auram:soul"}
-        {id: "7AD1070000000714", type: "item", item: "minecraft:obsidian", count: 8, auto: "disabled"}
-        {id: "7AD1070000000715", type: "item", item: "minecraft:ender_pearl", count: 4, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1070000000800"
-      title: "A Voice Across the Dark"
-      icon: "deeperdarker:sonorous_staff"
-      x: 4.1d
-      y: 7.5d
-      dependencies: ["7AD1070000000600"]
-      hide_until_deps_complete: 1b
-      shape: "hexagon"
-      size: 1.28d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
-        "{\"text\":\"• Obtain a Sonorous Staff while in the Otherside. Keep its firing lane clear and test it from outside melee range.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1070000000801", type: "auram:dimension_milestone", milestone: "auram:dimensions/soul/sonorous_staff", icon: "deeperdarker:sonorous_staff"}
-      ]
-      rewards: [
-        {id: "7AD1070000000811", type: "auram:adapt_skill_xp", amount: 200, auto: "no_toast", skill: "auram:soul"}
-        {id: "7AD1070000000814", type: "item", item: "minecraft:golden_apple", count: 3, auto: "disabled"}
-        {id: "7AD1070000000815", type: "item", item: "minecraft:echo_shard", count: 4, auto: "disabled"}
-        {id: "7AD1070000000820", type: "random", table_id: 8849862439341191171L, auto: "disabled"}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "dimension_soul"
+	group: "7AD1000000000000"
+	hide_quest_until_deps_complete: true
+	icon: "minecraft:echo_shard"
+	id: "7AD1070000000000"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Arrival\",\"color\":\"dark_aqua\",\"bold\":true}"
+				"{\"text\":\"• Mark the return portal and bring wool to deaden footsteps. Travel a little at a time. Visibility can drop quickly in the sculk.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Residence\",\"color\":\"aqua\",\"bold\":true}"
+				"{\"text\":\"You gain 5 silent skill XP for each minute of survival time spent in this realm.\",\"color\":\"gray\"}"
+			]
+			icon: "minecraft:echo_shard"
+			id: "7AD1070000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 55
+					auto: "no_toast"
+					id: "7AD1070000000111"
+					skill: "auram:soul"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 20
+					id: "7AD1070000000114"
+					item: "minecraft:white_wool"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD1070000000115"
+					item: "minecraft:bread"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.28d
+			tasks: [{
+				icon: "minecraft:echo_shard"
+				id: "7AD1070000000101"
+				milestone: ""
+				type: "auram:dimension_milestone"
+			}]
+			title: "More Than a Frame"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AD1070000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
+				"{\"text\":\"• Enter the Echoing Forest. Watch where you land and leave a clearly marked path between the trunks.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Adaptation\",\"color\":\"dark_aqua\",\"bold\":true}"
+				"{\"text\":\"This unlocks Quiet Soles.\",\"color\":\"gray\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "deeperdarker:echo_log"
+			id: "7AD1070000000200"
+			rewards: [
+				{
+					amount: 95
+					auto: "no_toast"
+					id: "7AD1070000000211"
+					skill: "auram:soul"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1070000000212"
+					skill: "auram:soul"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 20
+					id: "7AD1070000000214"
+					item: "minecraft:white_wool"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1070000000220"
+					table_id: 8849862439341191169L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "deeperdarker:echo_log"
+				id: "7AD1070000000201"
+				milestone: "auram:dimensions/soul/echoing_forest"
+				type: "auram:dimension_milestone"
+			}]
+			title: "An Echo in the Trees"
+			x: -4.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7AD1070000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
+				"{\"text\":\"• Find the Blooming Caverns or Overcast Columns. Mark the edge of large drops and climb down along solid walls.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "deeperdarker:blooming_sculk_stone"
+			id: "7AD1070000000300"
+			rewards: [
+				{
+					amount: 120
+					auto: "no_toast"
+					id: "7AD1070000000311"
+					skill: "auram:soul"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 16
+					id: "7AD1070000000314"
+					item: "minecraft:ladder"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 20
+					id: "7AD1070000000315"
+					item: "minecraft:torch"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "deeperdarker:blooming_sculk_stone"
+				id: "7AD1070000000301"
+				milestone: "auram:dimensions/soul/caverns"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Where the Sculk Blooms"
+			x: -4.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7AD1070000000300"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
+				"{\"text\":\"• Defeat a Stalker or Shattered in the Otherside. Fight from an isolated lane so nearby mobs cannot approach from behind.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:sculk_sensor"
+			id: "7AD1070000000400"
+			rewards: [
+				{
+					amount: 125
+					auto: "no_toast"
+					id: "7AD1070000000411"
+					skill: "auram:soul"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 20
+					id: "7AD1070000000414"
+					item: "minecraft:arrow"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD1070000000415"
+					item: "minecraft:golden_carrot"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:sculk_sensor"
+				id: "7AD1070000000401"
+				milestone: "auram:dimensions/soul/stalker"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Movement in the Dark"
+			x: -4.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["7AD1070000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
+				"{\"text\":\"• Reach an Ancient Temple. Check floors and side passages carefully, and record where the stairs lead before opening a chest.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Adaptation\",\"color\":\"dark_aqua\",\"bold\":true}"
+				"{\"text\":\"This unlocks Sonic Ward.\",\"color\":\"gray\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:sculk_catalyst"
+			id: "7AD1070000000500"
+			rewards: [
+				{
+					amount: 165
+					auto: "no_toast"
+					id: "7AD1070000000511"
+					skill: "auram:soul"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1070000000512"
+					skill: "auram:soul"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 24
+					id: "7AD1070000000514"
+					item: "minecraft:white_wool"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AD1070000000515"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1070000000520"
+					table_id: 8849862439341191170L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:sculk_catalyst"
+				id: "7AD1070000000501"
+				milestone: "auram:dimensions/soul/temple"
+				type: "auram:dimension_milestone"
+			}]
+			title: "An Ancient Temple"
+			x: 2.1d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7AD1070000000500"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
+				"{\"text\":\"• Recover a Reinforced Echo Shard in the Otherside. Check Ancient Temple supplies or use the current recipe book to prepare one.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Adaptation\",\"color\":\"dark_aqua\",\"bold\":true}"
+				"{\"text\":\"This unlocks Soul Insulation.\",\"color\":\"gray\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "deeperdarker:reinforced_echo_shard"
+			id: "7AD1070000000600"
+			rewards: [
+				{
+					amount: 140
+					auto: "no_toast"
+					id: "7AD1070000000611"
+					skill: "auram:soul"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1070000000612"
+					skill: "auram:soul"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD1070000000614"
+					item: "minecraft:echo_shard"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD1070000000615"
+					item: "minecraft:golden_carrot"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "deeperdarker:reinforced_echo_shard"
+				id: "7AD1070000000601"
+				milestone: "auram:dimensions/soul/reinforced_echo"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Stronger Echoes"
+			x: 2.1d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7AD1070000000600"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
+				"{\"text\":\"• Craft or recover a Sculk Transmitter and bring it into your inventory while in the Otherside.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "deeperdarker:sculk_transmitter"
+			id: "7AD1070000000700"
+			rewards: [
+				{
+					amount: 150
+					auto: "no_toast"
+					id: "7AD1070000000711"
+					skill: "auram:soul"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD1070000000714"
+					item: "minecraft:obsidian"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7AD1070000000715"
+					item: "minecraft:ender_pearl"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "deeperdarker:sculk_transmitter"
+				id: "7AD1070000000701"
+				milestone: "auram:dimensions/soul/transmitter"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Find Your Way Back"
+			x: 0.1d
+			y: 7.5d
+		}
+		{
+			dependencies: ["7AD1070000000600"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"dark_aqua\",\"bold\":true}"
+				"{\"text\":\"• Obtain a Sonorous Staff while in the Otherside. Keep its firing lane clear and test it from outside melee range.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				Count: 1
+				id: "deeperdarker:sonorous_staff"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AD1070000000800"
+			rewards: [
+				{
+					amount: 200
+					auto: "no_toast"
+					id: "7AD1070000000811"
+					skill: "auram:soul"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD1070000000814"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7AD1070000000815"
+					item: "minecraft:echo_shard"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1070000000820"
+					table_id: 8849862439341191171L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.28d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "deeperdarker:sonorous_staff"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AD1070000000801"
+				milestone: "auram:dimensions/soul/sonorous_staff"
+				type: "auram:dimension_milestone"
+			}]
+			title: "A Voice Across the Dark"
+			x: 4.1d
+			y: 7.5d
+		}
+	]
+	title: "The Otherside"
 }

@@ -1,203 +1,410 @@
 {
-  id: "7AD1050000000000"
-  group: "7AD1000000000000"
-  title: "The End"
-  filename: "dimension_alien"
-  icon: "minecraft:chorus_fruit"
-  order_index: 4
-  default_quest_shape: "circle"
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AD1050000000100"
-      title: "Dry Land in the Void"
-      icon: "minecraft:end_stone"
-      x: 0.0d
-      y: 0.0d
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "hexagon"
-      size: 1.28d
-      description: [
-        "{\"text\":\"Arrival\",\"color\":\"light_purple\",\"bold\":true}"
-        "{\"text\":\"• Check where the entrance platform placed you and build a safe approach to the island. Suppress your sprint near unguarded ledges.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Residence\",\"color\":\"aqua\",\"bold\":true}"
-        "{\"text\":\"You gain 5 silent skill XP for each minute of survival time spent in this realm.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1050000000101", type: "auram:dimension_milestone", icon: "minecraft:end_stone"}
-      ]
-      rewards: [
-        {id: "7AD1050000000111", type: "auram:adapt_skill_xp", amount: 48, auto: "no_toast", skill: "auram:alien"}
-        {id: "7AD1050000000114", type: "item", item: "minecraft:cobblestone", count: 32, auto: "disabled"}
-        {id: "7AD1050000000115", type: "item", item: "minecraft:bread", count: 8, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1050000000200"
-      title: "Something Looks Back"
-      icon: "minecraft:ender_pearl"
-      x: -4.0d
-      y: 2.5d
-      dependencies: ["7AD1050000000100"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
-        "{\"text\":\"• Defeat an Enderman in the End. Fight under a two-block roof if you need room to recover without its reach.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Adaptation\",\"color\":\"light_purple\",\"bold\":true}"
-        "{\"text\":\"This unlocks Pearl Skin.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1050000000201", type: "auram:dimension_milestone", milestone: "auram:dimensions/alien/enderman", icon: "minecraft:ender_pearl"}
-      ]
-      rewards: [
-        {id: "7AD1050000000211", type: "auram:adapt_skill_xp", amount: 92, auto: "no_toast", skill: "auram:alien"}
-        {id: "7AD1050000000212", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:alien"}
-        {id: "7AD1050000000214", type: "item", item: "minecraft:ender_pearl", count: 3, auto: "disabled"}
-        {id: "7AD1050000000215", type: "item", item: "minecraft:ladder", count: 12, auto: "disabled"}
-        {id: "7AD1050000000220", type: "random", table_id: 8849860240317935617L, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1050000000300"
-      title: "Break the Healing Beams"
-      icon: "minecraft:dragon_breath"
-      x: 0.0d
-      y: 2.5d
-      dependencies: ["7AD1050000000100"]
-      hide_until_deps_complete: 1b
-      shape: "hexagon"
-      size: 1.28d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
-        "{\"text\":\"• Defeat the Ender Dragon. Destroy the crystals first. Attack near the portal after it perches and leave space to get out of its breath.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Adaptation\",\"color\":\"light_purple\",\"bold\":true}"
-        "{\"text\":\"This unlocks Void Anchor.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1050000000301", type: "auram:dimension_milestone", milestone: "auram:dimensions/alien/dragon", icon: "minecraft:dragon_breath"}
-      ]
-      rewards: [
-        {id: "7AD1050000000311", type: "auram:adapt_skill_xp", amount: 220, auto: "no_toast", skill: "auram:alien"}
-        {id: "7AD1050000000312", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:alien"}
-        {id: "7AD1050000000313", type: "auram:adapt_power", amount: 1, auto: "no_toast"}
-        {id: "7AD1050000000314", type: "item", item: "minecraft:golden_apple", count: 3, auto: "disabled"}
-        {id: "7AD1050000000315", type: "item", item: "minecraft:ender_pearl", count: 8, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1050000000400"
-      title: "Through the Gateway"
-      icon: "minecraft:ender_eye"
-      x: 4.1d
-      y: 2.5d
-      dependencies: ["7AD1050000000100"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
-        "{\"text\":\"• Reach the outer islands. After the dragon falls, use an End Gateway with an ender pearl. A carefully built bridge can also reach the islands.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1050000000401", type: "auram:dimension_milestone", milestone: "auram:dimensions/alien/gateway", icon: "minecraft:ender_eye"}
-      ]
-      rewards: [
-        {id: "7AD1050000000411", type: "auram:adapt_skill_xp", amount: 105, auto: "no_toast", skill: "auram:alien"}
-        {id: "7AD1050000000414", type: "item", item: "minecraft:obsidian", count: 8, auto: "disabled"}
-        {id: "7AD1050000000415", type: "item", item: "minecraft:cobblestone", count: 32, auto: "disabled"}
-        {id: "7AD1050000000420", type: "random", table_id: 8849860240317935618L, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1050000000500"
-      title: "Fruit That Moves You"
-      icon: "minecraft:chorus_fruit"
-      x: 2.0d
-      y: 5.1d
-      dependencies: ["7AD1050000000400"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
-        "{\"text\":\"• Harvest Chorus Fruit on an outer island. Break the flower separately if you want to plant it back on End Stone.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1050000000501", type: "auram:dimension_milestone", milestone: "auram:dimensions/alien/chorus", icon: "minecraft:chorus_fruit"}
-      ]
-      rewards: [
-        {id: "7AD1050000000511", type: "auram:adapt_skill_xp", amount: 88, auto: "no_toast", skill: "auram:alien"}
-        {id: "7AD1050000000514", type: "item", item: "minecraft:end_stone", count: 12, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1050000000600"
-      title: "Towers Against the Black"
-      icon: "minecraft:purpur_pillar"
-      x: 6.2d
-      y: 5.1d
-      dependencies: ["7AD1050000000400"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
-        "{\"text\":\"• Enter an End City. Bring blocks and a ranged weapon, and designate a safe ledge before climbing a tower.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1050000000601", type: "auram:dimension_milestone", milestone: "auram:dimensions/alien/city", icon: "minecraft:purpur_pillar"}
-      ]
-      rewards: [
-        {id: "7AD1050000000611", type: "auram:adapt_skill_xp", amount: 125, auto: "no_toast", skill: "auram:alien"}
-        {id: "7AD1050000000614", type: "item", item: "minecraft:arrow", count: 24, auto: "disabled"}
-        {id: "7AD1050000000615", type: "item", item: "minecraft:water_bucket", count: 1, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1050000000700"
-      title: "Shells Under the Stairs"
-      icon: "minecraft:shulker_shell"
-      x: 6.2d
-      y: 7.6d
-      dependencies: ["7AD1050000000600"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
-        "{\"text\":\"• Defeat a Shulker in the End. Hide under a roof when hit by Levitation, or destroy incoming bullets before they reach you.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Adaptation\",\"color\":\"light_purple\",\"bold\":true}"
-        "{\"text\":\"This unlocks Still Air.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1050000000701", type: "auram:dimension_milestone", milestone: "auram:dimensions/alien/shulker", icon: "minecraft:shulker_shell"}
-      ]
-      rewards: [
-        {id: "7AD1050000000711", type: "auram:adapt_skill_xp", amount: 145, auto: "no_toast", skill: "auram:alien"}
-        {id: "7AD1050000000712", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:alien"}
-        {id: "7AD1050000000714", type: "item", item: "minecraft:phantom_membrane", count: 3, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1050000000800"
-      title: "A Ship Without Water"
-      icon: "minecraft:elytra"
-      x: 6.2d
-      y: 10.1d
-      dependencies: ["7AD1050000000700"]
-      hide_until_deps_complete: 1b
-      shape: "hexagon"
-      size: 1.28d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
-        "{\"text\":\"• Search an End Ship for an Elytra. Some cities have no ship. Check the horizon from the tower and bring a safe way back down.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1050000000801", type: "auram:dimension_milestone", milestone: "auram:dimensions/alien/elytra", icon: "minecraft:elytra"}
-      ]
-      rewards: [
-        {id: "7AD1050000000811", type: "auram:adapt_skill_xp", amount: 215, auto: "no_toast", skill: "auram:alien"}
-        {id: "7AD1050000000814", type: "item", item: "minecraft:firework_rocket", count: 24, auto: "disabled"}
-        {id: "7AD1050000000815", type: "item", item: "minecraft:phantom_membrane", count: 3, auto: "disabled"}
-        {id: "7AD1050000000820", type: "random", table_id: 8849860240317935619L, auto: "disabled"}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "dimension_alien"
+	group: "7AD1000000000000"
+	hide_quest_until_deps_complete: true
+	icon: "minecraft:chorus_fruit"
+	id: "7AD1050000000000"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Arrival\",\"color\":\"light_purple\",\"bold\":true}"
+				"{\"text\":\"• Check where the entrance platform placed you and build a safe approach to the island. Suppress your sprint near unguarded ledges.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Residence\",\"color\":\"aqua\",\"bold\":true}"
+				"{\"text\":\"You gain 5 silent skill XP for each minute of survival time spent in this realm.\",\"color\":\"gray\"}"
+			]
+			icon: "minecraft:end_stone"
+			id: "7AD1050000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AD1050000000111"
+					skill: "auram:alien"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 32
+					id: "7AD1050000000114"
+					item: "minecraft:cobblestone"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD1050000000115"
+					item: "minecraft:bread"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.28d
+			tasks: [{
+				icon: "minecraft:end_stone"
+				id: "7AD1050000000101"
+				milestone: ""
+				type: "auram:dimension_milestone"
+			}]
+			title: "Dry Land in the Void"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AD1050000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
+				"{\"text\":\"• Defeat an Enderman in the End. Fight under a two-block roof if you need room to recover without its reach.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Adaptation\",\"color\":\"light_purple\",\"bold\":true}"
+				"{\"text\":\"This unlocks Pearl Skin.\",\"color\":\"gray\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:ender_pearl"
+			id: "7AD1050000000200"
+			rewards: [
+				{
+					amount: 92
+					auto: "no_toast"
+					id: "7AD1050000000211"
+					skill: "auram:alien"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1050000000212"
+					skill: "auram:alien"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD1050000000214"
+					item: "minecraft:ender_pearl"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7AD1050000000215"
+					item: "minecraft:ladder"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1050000000220"
+					table_id: 8849860240317935617L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:ender_pearl"
+				id: "7AD1050000000201"
+				milestone: "auram:dimensions/alien/enderman"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Something Looks Back"
+			x: -4.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7AD1050000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
+				"{\"text\":\"• Defeat the Ender Dragon. Destroy the crystals first. Attack near the portal after it perches and leave space to get out of its breath.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Adaptation\",\"color\":\"light_purple\",\"bold\":true}"
+				"{\"text\":\"This unlocks Void Anchor.\",\"color\":\"gray\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:dragon_breath"
+			id: "7AD1050000000300"
+			rewards: [
+				{
+					amount: 220
+					auto: "no_toast"
+					id: "7AD1050000000311"
+					skill: "auram:alien"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1050000000312"
+					skill: "auram:alien"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1050000000313"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD1050000000314"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD1050000000315"
+					item: "minecraft:ender_pearl"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.28d
+			tasks: [{
+				icon: "minecraft:dragon_breath"
+				id: "7AD1050000000301"
+				milestone: "auram:dimensions/alien/dragon"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Break the Healing Beams"
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7AD1050000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
+				"{\"text\":\"• Reach the outer islands. After the dragon falls, use an End Gateway with an ender pearl. A carefully built bridge can also reach the islands.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:ender_eye"
+			id: "7AD1050000000400"
+			rewards: [
+				{
+					amount: 105
+					auto: "no_toast"
+					id: "7AD1050000000411"
+					skill: "auram:alien"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD1050000000414"
+					item: "minecraft:obsidian"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 32
+					id: "7AD1050000000415"
+					item: "minecraft:cobblestone"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1050000000420"
+					table_id: 8849860240317935618L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:ender_eye"
+				id: "7AD1050000000401"
+				milestone: "auram:dimensions/alien/gateway"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Through the Gateway"
+			x: 4.1d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7AD1050000000400"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
+				"{\"text\":\"• Harvest Chorus Fruit on an outer island. Break the flower separately if you want to plant it back on End Stone.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:chorus_fruit"
+			id: "7AD1050000000500"
+			rewards: [
+				{
+					amount: 88
+					auto: "no_toast"
+					id: "7AD1050000000511"
+					skill: "auram:alien"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7AD1050000000514"
+					item: "minecraft:end_stone"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:chorus_fruit"
+				id: "7AD1050000000501"
+				milestone: "auram:dimensions/alien/chorus"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Fruit That Moves You"
+			x: 2.0d
+			y: 5.1d
+		}
+		{
+			dependencies: ["7AD1050000000400"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
+				"{\"text\":\"• Enter an End City. Bring blocks and a ranged weapon, and designate a safe ledge before climbing a tower.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:purpur_pillar"
+			id: "7AD1050000000600"
+			rewards: [
+				{
+					amount: 125
+					auto: "no_toast"
+					id: "7AD1050000000611"
+					skill: "auram:alien"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 24
+					id: "7AD1050000000614"
+					item: "minecraft:arrow"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1050000000615"
+					item: "minecraft:water_bucket"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:purpur_pillar"
+				id: "7AD1050000000601"
+				milestone: "auram:dimensions/alien/city"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Towers Against the Black"
+			x: 6.2d
+			y: 5.1d
+		}
+		{
+			dependencies: ["7AD1050000000600"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
+				"{\"text\":\"• Defeat a Shulker in the End. Hide under a roof when hit by Levitation, or destroy incoming bullets before they reach you.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Adaptation\",\"color\":\"light_purple\",\"bold\":true}"
+				"{\"text\":\"This unlocks Still Air.\",\"color\":\"gray\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:shulker_shell"
+			id: "7AD1050000000700"
+			rewards: [
+				{
+					amount: 145
+					auto: "no_toast"
+					id: "7AD1050000000711"
+					skill: "auram:alien"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1050000000712"
+					skill: "auram:alien"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD1050000000714"
+					item: "minecraft:phantom_membrane"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:shulker_shell"
+				id: "7AD1050000000701"
+				milestone: "auram:dimensions/alien/shulker"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Shells Under the Stairs"
+			x: 6.2d
+			y: 7.6d
+		}
+		{
+			dependencies: ["7AD1050000000700"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"light_purple\",\"bold\":true}"
+				"{\"text\":\"• Search an End Ship for an Elytra. Some cities have no ship. Check the horizon from the tower and bring a safe way back down.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				Count: 1
+				id: "minecraft:elytra"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AD1050000000800"
+			rewards: [
+				{
+					amount: 215
+					auto: "no_toast"
+					id: "7AD1050000000811"
+					skill: "auram:alien"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 24
+					id: "7AD1050000000814"
+					item: "minecraft:firework_rocket"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD1050000000815"
+					item: "minecraft:phantom_membrane"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1050000000820"
+					table_id: 8849860240317935619L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.28d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "minecraft:elytra"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AD1050000000801"
+				milestone: "auram:dimensions/alien/elytra"
+				type: "auram:dimension_milestone"
+			}]
+			title: "A Ship Without Water"
+			x: 6.2d
+			y: 10.1d
+		}
+	]
+	title: "The End"
 }

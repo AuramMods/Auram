@@ -10,9 +10,6 @@ skillColor = ""
 # XP below which an award in this skill is not shown to the player.
 # Effect: Higher values hide more small awards from the XP ticker.
 minXp = 100.0
-# Scales every gameplay XP award of this skill, before anti-farming rules and boosts.
-# Effect: 2 doubles it, 0.5 halves it and 0 stops it. XP from orbs and admin grants is not scaled. Hot-reloadable.
-xpMultiplier = 1.0
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -28,41 +25,4 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-
-# Multipliers for single XP sources of this skill, keyed by source name: one of the skill's own sources, an adaptation's id path for XP its adaptations and upgrades pay, or general for unlabelled XP.
-# Effect: 0 stops that source and 0.5 halves it, on top of xpMultiplier. Sources left out pay as normal. Hot-reloadable.
-[xpSources]
-
-# Settings for the auram:elven skill Xp protections section.
-[xpProtections]
-# Default for every rule below that is left at inherit.
-# Effect: off turns every protection off for this skill, on turns every one on; a rule set to on or off wins over it.
-all = "inherit"
-# Skill freshness and repeat-reward staleness decay.
-# Effect: off stops repeated awards of this skill from paying less over time.
-freshness = "inherit"
-# Novelty, stillness and field-cycle decay.
-# Effect: off pays full XP when the player stays in one spot or harvests the same small field.
-novelty = "inherit"
-# The per-minute XP earning limits.
-# Effect: off lets this skill pay past the skill, player and absolute limits without using them up.
-earningLimits = "inherit"
-# No XP for placed, replaced or bone-mealed blocks.
-# Effect: off pays this skill and its upgrades for player-placed and bone-mealed blocks.
-placedBlocks = "inherit"
-# Less XP each time one block spot pays again, as with a stone generator.
-# Effect: off pays this skill full block XP however often one spot is mined.
-repeatBlocks = "inherit"
-# No XP for mobs from spawners, trial spawners, eggs, buckets, breeding and similar farms.
-# Effect: off pays this skill for those mobs like naturally spawned ones. Minions, grave mobs and the killer's pets still pay nothing.
-spawnedMobs = "inherit"
-# The per-victim combat XP budget.
-# Effect: off pays every point of damage, even on a mob already hit for its full health.
-combatBudget = "inherit"
-# The item transfer XP allowance of about one stack per material and window.
-# Effect: off pays every item moved.
-itemTransfer = "inherit"
-# The per-minute cap on XP from this skill's upgrades.
-# Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
-upgradeXpCap = "inherit"
 

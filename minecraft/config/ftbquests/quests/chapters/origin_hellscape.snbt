@@ -1,152 +1,238 @@
 {
-  id: "7AD2020000000000"
-  group: "7AD2000000000000"
-  filename: "origin_hellscape"
-  title: "Hellscape"
-  icon: "minecraft:magma_cream"
-  order_index: 1
-  default_quest_shape: "hexagon"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AD2020000000100"
-      title: "A Foothold in the Ash"
-      icon: "minecraft:blackstone"
-      x: 0d
-      y: 0d
-      size: 1.65d
-      invisible: 1b
-      invisible_until_tasks: 1
-      description: [
-        "{\"text\":\"A camp in the Holt\",\"color\":\"#ebba82\",\"bold\":true}"
-        "• Use your paxel to shelter a workshop in the Infernal Holt. Place your Blackstone Waystone and leave space below your Blood Altar for the runes."
-        "• Wear a piece of gold when trading with piglins. Keep spare food, blocks and fire resistance for longer trips. The linked Nether chapter covers fortresses and bartering."
-        ""
-        "{\"text\":\"Earn your way out\",\"color\":\"#f19a99\",\"bold\":true}"
-        "Build up Blood Magic on one branch and follow Terramity's Shadow Wizards on the other. You can work on both branches at once."
-      ]
-      tasks: [
-        {id: "7AD2020000000101", type: "auram:hell_origin_milestone", milestone: "arrive", icon: "minecraft:blackstone"}
-      ]
-    },
-    {
-      id: "7AD2020000000200"
-      title: "Eight Runes in Blackstone"
-      icon: "bloodmagic:blankrune"
-      x: -3.25d
-      y: 3d
-      size: 1.4d
-      dependencies: ["7AD2020000000100"]
-      description: [
-        "{\"text\":\"Feed the altar\",\"color\":\"#f19a99\",\"bold\":true}"
-        "• Open Sanguine Scientiem from Books. Use your Sacrificial Knife while aiming into the air beside the altar. Watch the basin fill with Life Essence and eat between offerings."
-        "• Place Polished Blackstone in the altar for Blank Slates. Craft each Blank Rune with a Blank Slate, seven Polished Blackstone and your Weak Blood Orb. The orb stays in the grid."
-        "• Put eight runes in a ring one block below the altar. Use the Tier II guide preview to check the pattern, then right-click the altar yourself."
-        ""
-        "{\"text\":\"Keep a fresh supply\",\"color\":\"#ebba82\",\"bold\":true}"
-        "An Iron Sword transmuted at Tier II makes a Dagger of Sacrifice. Eligible mobs close to the altar can supply Life Essence. Check the guide before using it."
-      ]
-      tasks: [
-        {id: "7AD2020000000201", type: "auram:hell_origin_milestone", milestone: "altar_2", icon: "bloodmagic:blankrune"}
-      ]
-      rewards: [
-        {id: "7AD2020000000211", type: "item", item: "minecraft:iron_sword", auto: "disabled", team_reward: 0b}
-      ]
-    },
-    {
-      id: "7AD2020000000300"
-      title: "A Working Blood Altar"
-      icon: "bloodmagic:infusedslate"
-      x: -3.25d
-      y: 6d
-      size: 1.4d
-      dependencies: ["7AD2020000000200"]
-      description: [
-        "{\"text\":\"Raise the altar to Tier III\",\"color\":\"#f19a99\",\"bold\":true}"
-        "• Add twenty runes in the next ring, five per side. Cap the four corner pillars with Glowstone. Follow the Tier III preview in Sanguine Scientiem."
-        "• At Tier II or higher, transmute a Blank Slate into a Reinforced Slate for 2,000 LP. At Tier III, place one Reinforced Slate yourself and supply 5,000 LP to make an Imbued Slate."
-        ""
-        "{\"text\":\"Leave it running until the result appears\",\"color\":\"#ebba82\",\"bold\":true}"
-        "Your personal credit is recorded when your slate finishes. Friends can share an altar. Each player should insert and finish their own slate."
-      ]
-      tasks: [
-        {id: "7AD2020000000301", type: "auram:hell_origin_milestone", milestone: "blood_magic", icon: "bloodmagic:infusedslate"}
-      ]
-    },
-    {
-      id: "7AD2020000000400"
-      title: "Cloth Beneath the Lava"
-      icon: "terramity:occult_fabric"
-      x: 3.25d
-      y: 3d
-      size: 1.4d
-      dependencies: ["7AD2020000000100"]
-      description: [
-        "{\"text\":\"Find a Chthonic Dungeon\",\"color\":\"#ebba82\",\"bold\":true}"
-        "• Search beneath the Nether lava for a Chthonic Dungeon. Dig from solid ground, with blocks and fire resistance ready. Mark your way back before fighting."
-        "• Hunt Conjurlings or Gatmancers for Occult Fabric. Keep at least one for the altar in the cathedral."
-        ""
-        "{\"text\":\"The roof route\",\"color\":\"#f19a99\",\"bold\":true}"
-        "Claim the Perish Staff here. Dig up to the ceiling from a sheltered place, use the staff on Bedrock and mine the decayed blocks. Mark the passage so you can get back down."
-      ]
-      tasks: [
-        {id: "7AD2020000000401", type: "auram:hell_origin_milestone", milestone: "fabric", icon: "terramity:occult_fabric"}
-      ]
-      rewards: [
-        {id: "7AD2020000000411", type: "item", item: "terramity:perish_staff", auto: "disabled", team_reward: 0b}
-      ]
-    },
-    {
-      id: "7AD2020000000500"
-      title: "The Last Shadow Wizard"
-      icon: "terramity:antiprism"
-      x: 3.25d
-      y: 6d
-      size: 1.4d
-      dependencies: ["7AD2020000000400"]
-      description: [
-        "{\"text\":\"Challenge the Shadow Wizards\",\"color\":\"#f19a99\",\"bold\":true}"
-        "• Find a Chthonic Cathedral above the bedrock roof. Bring your best gear, healing and a ranged option. The Terramity guide in Books has the encounter and equipment notes."
-        "• Use Occult Fabric on the Offering Pedestal to summon Merlin and Circe. Keep the fight in the cathedral and stay for Circe's transition into Archmage Gundalf."
-        "• Land damage on Gundalf and stay alive in the Nether through the finish. Fight alongside others if you like and keep contributing until he falls."
-        ""
-        "{\"text\":\"Keep the Antiprisms\",\"color\":\"#ebba82\",\"bold\":true}"
-        "They are a Terramity crafting material. Travel credit comes from the fight itself."
-      ]
-      tasks: [
-        {id: "7AD2020000000501", type: "auram:hell_origin_milestone", milestone: "gundalf", icon: "terramity:antiprism"}
-      ]
-    },
-    {
-      id: "7AD2020000000600"
-      title: "Beyond the Ash"
-      icon: "minecraft:flint_and_steel"
-      x: 0d
-      y: 9.15d
-      size: 1.75d
-      dependencies: ["7AD2020000000300", "7AD2020000000500"]
-      description: [
-        "{\"text\":\"Open the way\",\"color\":\"#ebba82\",\"bold\":true}"
-        "• Make an Imbued Slate yourself at a Tier III Blood Altar and help kill Archmage Gundalf. Once both count, your travel unlock applies automatically."
-        "• Build and light a Nether portal to reach the Overworld, or use an available cross-dimension teleport. Piglin bartering can supply obsidian."
-        ""
-        "{\"text\":\"Travel is personal\",\"color\":\"#f19a99\",\"bold\":true}"
-        "Each Hell player needs their own slate and boss credit, even when the Journal shows the party has finished."
-      ]
-      tasks: [
-        {id: "7AD2020000000601", type: "auram:hell_origin_milestone", milestone: "release", icon: "minecraft:flint_and_steel"}
-      ]
-      rewards: [
-        {id: "7AD2020000000611", type: "auram:origin_travel", auto: "no_toast", team_reward: 0b}
-      ]
-    }
-  ]
-  quest_links: [
-    {id: "7AD2020000001001", linked_quest: "7AD1020000000100", x: 2.2d, y: 0d, size: 0.95d}
-    {id: "7AD2020000001002", linked_quest: "7A7A000000000600", x: -5.6d, y: 3d, size: 0.95d}
-    {id: "7AD2020000001003", linked_quest: "7A7A000000000C00", x: -5.6d, y: 6d, size: 0.95d}
-    {id: "7AD2020000001004", linked_quest: "7B07000000002200", x: 5.6d, y: 3d, size: 0.95d}
-    {id: "7AD2020000001005", linked_quest: "7B07000000002700", x: 5.6d, y: 6d, size: 0.95d}
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "hexagon"
+	filename: "origin_hellscape"
+	group: "7AD2000000000000"
+	hide_quest_until_deps_complete: true
+	icon: "minecraft:magma_cream"
+	id: "7AD2020000000000"
+	order_index: 1
+	quest_links: [
+		{
+			id: "7AD2020000001001"
+			linked_quest: "7AD1020000000100"
+			size: 0.95d
+			x: 2.2d
+			y: 0.0d
+		}
+		{
+			id: "7AD2020000001002"
+			linked_quest: "7A7A000000000600"
+			size: 0.95d
+			x: -5.6d
+			y: 3.0d
+		}
+		{
+			id: "7AD2020000001003"
+			linked_quest: "7A7A000000000C00"
+			size: 0.95d
+			x: -5.6d
+			y: 6.0d
+		}
+		{
+			id: "7AD2020000001004"
+			linked_quest: "7B07000000002200"
+			size: 0.95d
+			x: 5.6d
+			y: 3.0d
+		}
+		{
+			id: "7AD2020000001005"
+			linked_quest: "7B07000000002700"
+			size: 0.95d
+			x: 5.6d
+			y: 6.0d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"A camp in the Holt\",\"color\":\"#ebba82\",\"bold\":true}"
+				"• Use your paxel to shelter a workshop in the Infernal Holt. Place your Blackstone Waystone and leave space below your Blood Altar for the runes."
+				"• Wear a piece of gold when trading with piglins. Keep spare food, blocks and fire resistance for longer trips. The linked Nether chapter covers fortresses and bartering."
+				""
+				"{\"text\":\"Earn your way out\",\"color\":\"#f19a99\",\"bold\":true}"
+				"Build up Blood Magic on one branch and follow Terramity's Shadow Wizards on the other. You can work on both branches at once."
+			]
+			icon: "minecraft:blackstone"
+			id: "7AD2020000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			size: 1.65d
+			tasks: [{
+				icon: "minecraft:blackstone"
+				id: "7AD2020000000101"
+				milestone: "arrive"
+				type: "auram:hell_origin_milestone"
+			}]
+			title: "A Foothold in the Ash"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AD2020000000100"]
+			description: [
+				"{\"text\":\"Feed the altar\",\"color\":\"#f19a99\",\"bold\":true}"
+				"• Open Sanguine Scientiem from Books. Use your Sacrificial Knife while aiming into the air beside the altar. Watch the basin fill with Life Essence and eat between offerings."
+				"• Place Polished Blackstone in the altar for Blank Slates. Craft each Blank Rune with a Blank Slate, seven Polished Blackstone and your Weak Blood Orb. The orb stays in the grid."
+				"• Put eight runes in a ring one block below the altar. Use the Tier II guide preview to check the pattern, then right-click the altar yourself."
+				""
+				"{\"text\":\"Keep a fresh supply\",\"color\":\"#ebba82\",\"bold\":true}"
+				"An Iron Sword transmuted at Tier II makes a Dagger of Sacrifice. Eligible mobs close to the altar can supply Life Essence. Check the guide before using it."
+			]
+			icon: "bloodmagic:blankrune"
+			id: "7AD2020000000200"
+			rewards: [{
+				auto: "disabled"
+				id: "7AD2020000000211"
+				item: {
+					Count: 1
+					id: "minecraft:iron_sword"
+					tag: {
+						Damage: 0
+					}
+				}
+				team_reward: false
+				type: "item"
+			}]
+			size: 1.4d
+			tasks: [{
+				icon: "bloodmagic:blankrune"
+				id: "7AD2020000000201"
+				milestone: "altar_2"
+				type: "auram:hell_origin_milestone"
+			}]
+			title: "Eight Runes in Blackstone"
+			x: -3.25d
+			y: 3.0d
+		}
+		{
+			dependencies: ["7AD2020000000200"]
+			description: [
+				"{\"text\":\"Raise the altar to Tier III\",\"color\":\"#f19a99\",\"bold\":true}"
+				"• Add twenty runes in the next ring, five per side. Cap the four corner pillars with Glowstone. Follow the Tier III preview in Sanguine Scientiem."
+				"• At Tier II or higher, transmute a Blank Slate into a Reinforced Slate for 2,000 LP. At Tier III, place one Reinforced Slate yourself and supply 5,000 LP to make an Imbued Slate."
+				""
+				"{\"text\":\"Leave it running until the result appears\",\"color\":\"#ebba82\",\"bold\":true}"
+				"Your personal credit is recorded when your slate finishes. Friends can share an altar. Each player should insert and finish their own slate."
+			]
+			icon: "bloodmagic:infusedslate"
+			id: "7AD2020000000300"
+			size: 1.4d
+			tasks: [{
+				icon: "bloodmagic:infusedslate"
+				id: "7AD2020000000301"
+				milestone: "blood_magic"
+				type: "auram:hell_origin_milestone"
+			}]
+			title: "A Working Blood Altar"
+			x: -3.25d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7AD2020000000100"]
+			description: [
+				"{\"text\":\"Find a Chthonic Dungeon\",\"color\":\"#ebba82\",\"bold\":true}"
+				"• Search beneath the Nether lava for a Chthonic Dungeon. Dig from solid ground, with blocks and fire resistance ready. Mark your way back before fighting."
+				"• Hunt Conjurlings or Gatmancers for Occult Fabric. Keep at least one for the altar in the cathedral."
+				""
+				"{\"text\":\"The roof route\",\"color\":\"#f19a99\",\"bold\":true}"
+				"Claim the Perish Staff here. Dig up to the ceiling from a sheltered place, use the staff on Bedrock and mine the decayed blocks. Mark the passage so you can get back down."
+			]
+			icon: "terramity:occult_fabric"
+			id: "7AD2020000000400"
+			rewards: [{
+				auto: "disabled"
+				id: "7AD2020000000411"
+				item: {
+					Count: 1
+					id: "terramity:perish_staff"
+					tag: {
+						Damage: 0
+					}
+				}
+				team_reward: false
+				type: "item"
+			}]
+			size: 1.4d
+			tasks: [{
+				icon: "terramity:occult_fabric"
+				id: "7AD2020000000401"
+				milestone: "fabric"
+				type: "auram:hell_origin_milestone"
+			}]
+			title: "Cloth Beneath the Lava"
+			x: 3.25d
+			y: 3.0d
+		}
+		{
+			dependencies: ["7AD2020000000400"]
+			description: [
+				"{\"text\":\"Challenge the Shadow Wizards\",\"color\":\"#f19a99\",\"bold\":true}"
+				"• Find a Chthonic Cathedral above the bedrock roof. Bring your best gear, healing and a ranged option. The Terramity guide in Books has the encounter and equipment notes."
+				"• Use Occult Fabric on the Offering Pedestal to summon Merlin and Circe. Keep the fight in the cathedral and stay for Circe's transition into Archmage Gundalf."
+				"• Land damage on Gundalf and stay alive in the Nether through the finish. Fight alongside others if you like and keep contributing until he falls."
+				""
+				"{\"text\":\"Keep the Antiprisms\",\"color\":\"#ebba82\",\"bold\":true}"
+				"They are a Terramity crafting material. Travel credit comes from the fight itself."
+			]
+			icon: "terramity:antiprism"
+			id: "7AD2020000000500"
+			size: 1.4d
+			tasks: [{
+				icon: "terramity:antiprism"
+				id: "7AD2020000000501"
+				milestone: "gundalf"
+				type: "auram:hell_origin_milestone"
+			}]
+			title: "The Last Shadow Wizard"
+			x: 3.25d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"7AD2020000000300"
+				"7AD2020000000500"
+			]
+			description: [
+				"{\"text\":\"Open the way\",\"color\":\"#ebba82\",\"bold\":true}"
+				"• Make an Imbued Slate yourself at a Tier III Blood Altar and help kill Archmage Gundalf. Once both count, your travel unlock applies automatically."
+				"• Build and light a Nether portal to reach the Overworld, or use an available cross-dimension teleport. Piglin bartering can supply obsidian."
+				""
+				"{\"text\":\"Travel is personal\",\"color\":\"#f19a99\",\"bold\":true}"
+				"Each Hell player needs their own slate and boss credit, even when the Journal shows the party has finished."
+			]
+			icon: {
+				Count: 1
+				id: "minecraft:flint_and_steel"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AD2020000000600"
+			rewards: [{
+				auto: "no_toast"
+				id: "7AD2020000000611"
+				team_reward: false
+				type: "auram:origin_travel"
+			}]
+			size: 1.75d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "minecraft:flint_and_steel"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AD2020000000601"
+				milestone: "release"
+				type: "auram:hell_origin_milestone"
+			}]
+			title: "Beyond the Ash"
+			x: 0.0d
+			y: 9.15d
+		}
+	]
+	title: "Hellscape"
 }

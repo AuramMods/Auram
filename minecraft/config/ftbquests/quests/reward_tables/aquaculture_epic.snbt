@@ -1,13 +1,33 @@
 {
-  id: "7B0300000000F003"
-  title: "Aquaculture · Epic Deepwater Stores"
-  loot_size: 1
-  rewards: [
-    {item: "aquaculture:diamond_hook", count: 1, weight: 5.0f}
-    {item: "aquaculture:treasure_chest", count: 1, weight: 4.0f}
-    {item: "aquaculture:neptunium_nugget", count: 3, weight: 4.0f}
-    {item: "aquaculture:diamond_fishing_rod", count: 1, weight: 4.0f}
-    {item: "minecraft:heart_of_the_sea", count: 1, weight: 2.0f}
-    {item: "aquaculture:minnow", count: 5, weight: 5.0f}
-  ]
+	id: "7B0300000000F003"
+	loot_size: 1
+	order_index: 81
+	rewards: [
+		{ item: "aquaculture:diamond_hook", weight: 5.0f }
+		{ item: "aquaculture:treasure_chest", weight: 4.0f }
+		{ count: 3, item: "aquaculture:neptunium_nugget", weight: 4.0f }
+		{
+			item: {
+				Count: 1
+				id: "aquaculture:diamond_fishing_rod"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 4.0f
+		}
+		{ item: "minecraft:heart_of_the_sea", weight: 2.0f }
+		{
+			count: 5
+			item: {
+				Count: 1
+				id: "aquaculture:minnow"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 5.0f
+		}
+	]
+	title: "Aquaculture · Epic Deepwater Stores"
 }

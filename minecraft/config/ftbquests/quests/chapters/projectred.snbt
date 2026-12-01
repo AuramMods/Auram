@@ -1,1552 +1,3330 @@
 {
-  id: "7AEA000000000000"
-  group: "7AD1000000000001"
-  filename: "projectred"
-  title: "Project Red"
-  icon: "projectred_core:screwdriver"
-  order_index: -60
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AEA000000000100"
-      title: "First Current"
-      icon: "projectred_core:screwdriver"
-      x: 0d
-      y: 0d
-      description: [
-        "{\"text\":\"Project Red\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make a Screwdriver, Draw Plate, or another piece of Project Red equipment.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Working with an installed part also opens this chapter.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The seven modules share an Electrician skill. Pick any branch and use JEI for its crafting grid.\",\"color\":\"#EEE9DA\"}"
-      ]
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AEA000000000101", type: "auram:electrician_milestone", milestone: "discovery", icon: "projectred_core:screwdriver"}
-      ]
-      rewards: [
-        {id: "7AEA000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 30}
-        {id: "7AEA000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 1}
-      ]
-    }
-    {
-      id: "7AEA000000000200"
-      title: "Survey a Vein"
-      icon: "projectred_exploration:electrotine_ore"
-      x: -4.248d
-      y: -5.032d
-      description: [
-        "{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Mine an Electrotine vein, then keep a supply of its dust for the Electrotine Generator.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Overworld has normal and deepslate veins. Botania uses Electrotine in a few alternate recipes, so keep some for the grid.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AEA000000000201", type: "auram:electrician_milestone", milestone: "gear/projectred_core:electrotine_dust", icon: "projectred_core:electrotine_dust"}
-        {id: "7AEA000000000202", type: "auram:electrician_milestone", milestone: "ore/electrotine_ore", icon: "projectred_exploration:electrotine_ore"}
-      ]
-      rewards: [
-        {id: "7AEA000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 39}
-        {id: "7AEA000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000000300"
-      title: "Three Gem Families"
-      icon: "projectred_core:ruby"
-      x: -10.02d
-      y: -7.707d
-      description: [
-        "{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Gather Ruby, Sapphire and Peridot.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare the tool and armor recipes for all three.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Leave a few uncut gems at the bench for matching saws and replacement tools.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000200"]
-      tasks: [
-        {id: "7AEA000000000301", type: "auram:electrician_milestone", milestone: "gear/projectred_core:ruby", icon: "projectred_core:ruby"}
-        {id: "7AEA000000000302", type: "auram:electrician_milestone", milestone: "gear/projectred_core:sapphire", icon: "projectred_core:sapphire"}
-        {id: "7AEA000000000303", type: "auram:electrician_milestone", milestone: "gear/projectred_core:peridot", icon: "projectred_core:peridot"}
-      ]
-      rewards: [
-        {id: "7AEA000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 39}
-        {id: "7AEA000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000000400"
-      title: "Equip a Gem Workshop"
-      icon: "projectred_exploration:ruby_pickaxe"
-      x: -15.963d
-      y: -9.943d
-      description: [
-        "{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make a Ruby Pickaxe, a Sapphire Sword and Peridot Leggings to try the three gem materials.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Each gem has a complete tool and armor family. Substitute your favorite after comparing the available recipes.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000300"]
-      tasks: [
-        {id: "7AEA000000000401", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:ruby_pickaxe", icon: "projectred_exploration:ruby_pickaxe"}
-        {id: "7AEA000000000402", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:sapphire_sword", icon: "projectred_exploration:sapphire_sword"}
-        {id: "7AEA000000000403", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:peridot_leggings", icon: "projectred_exploration:peridot_leggings"}
-      ]
-      rewards: [
-        {id: "7AEA000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 48}
-        {id: "7AEA000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-        {id: "7AEA000000000412", auto: "disabled", type: "random", table_id: 8856891617177563137L}
-      ]
-    }
-    {
-      id: "7AEA000000000500"
-      title: "Sickles and the Athame"
-      icon: "projectred_exploration:iron_sickle"
-      x: -20.913d
-      y: -13.027d
-      description: [
-        "{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Craft an Iron Sickle and an Athame.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try the Sickle on a replaceable plant and try the Athame as a small sword.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"This release gives the Sickle ordinary single-block digging behavior. It also ships wood, stone, gold, diamond and gem variants.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000400"]
-      tasks: [
-        {id: "7AEA000000000501", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:iron_sickle", icon: "projectred_exploration:iron_sickle"}
-        {id: "7AEA000000000502", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:athame", icon: "projectred_exploration:athame"}
-      ]
-      rewards: [
-        {id: "7AEA000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 39}
-        {id: "7AEA000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000000600"
-      title: "Refine Tin and Silver"
-      icon: "projectred_exploration:raw_silver"
-      x: -6.433d
-      y: -9.712d
-      description: [
-        "{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Gather both raw metals and smelt an ingot from each.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep the samples for storage or tagged recipes.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Common raw metal and ingot tags cover alternatives from other Auram mods. Use the Project Red variants to complete this survey.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000200"]
-      tasks: [
-        {id: "7AEA000000000601", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:raw_tin", icon: "projectred_exploration:raw_tin"}
-        {id: "7AEA000000000602", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:raw_silver", icon: "projectred_exploration:raw_silver"}
-        {id: "7AEA000000000603", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:tin_ingot", icon: "projectred_exploration:tin_ingot"}
-        {id: "7AEA000000000604", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:silver_ingot", icon: "projectred_exploration:silver_ingot"}
-      ]
-      rewards: [
-        {id: "7AEA000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 45}
-        {id: "7AEA000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000000700"
-      title: "From Marble to Walls"
-      icon: "projectred_exploration:marble_brick"
-      x: -3.667d
-      y: -10.529d
-      description: [
-        "{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Find a marble deposit and craft regular and brick Marble Walls.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare the plain and brick surfaces behind your wiring.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Project Red Basalt blocks are registered, but this release provides no source vein for its own basalt. The chapter uses the generated marble family.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000200"]
-      tasks: [
-        {id: "7AEA000000000701", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:marble", icon: "projectred_exploration:marble"}
-        {id: "7AEA000000000702", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:marble_brick", icon: "projectred_exploration:marble_brick"}
-        {id: "7AEA000000000703", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:marble_brick_wall", icon: "projectred_exploration:marble_brick_wall"}
-        {id: "7AEA000000000704", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:marble_wall", icon: "projectred_exploration:marble_wall"}
-      ]
-      rewards: [
-        {id: "7AEA000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 39}
-        {id: "7AEA000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000000800"
-      title: "Cut Multipart Covers"
-      icon: "projectred_exploration:peridot_saw"
-      x: -5.316d
-      y: -15.262d
-      description: [
-        "{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make a gem saw and inspect the CBMultipart recipes for covers.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use a compatible cover on a framed wire.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Full-size blocks and fitting covers occupy different spaces. Test access to the cable before enclosing a long run.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000700"]
-      tasks: [
-        {id: "7AEA000000000801", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:peridot_saw", icon: "projectred_exploration:peridot_saw"}
-      ]
-      rewards: [
-        {id: "7AEA000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 48}
-        {id: "7AEA000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000000900"
-      title: "Separate Wool Fibers"
-      icon: "projectred_exploration:wool_gin"
-      x: -12.926d
-      y: -12.279d
-      description: [
-        "{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Use the Wool Gin with wool to recover four String.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Make Woven Cloth with String and a Stick.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Gin takes crafting wear. Auram has retired the colored Project Red backpacks, so the Journal ends this path at workshop materials.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000300"]
-      tasks: [
-        {id: "7AEA000000000901", type: "auram:electrician_milestone", milestone: "gear/projectred_exploration:wool_gin", icon: "projectred_exploration:wool_gin"}
-        {id: "7AEA000000000902", type: "auram:electrician_milestone", milestone: "gear/projectred_core:woven_cloth", icon: "projectred_core:woven_cloth"}
-      ]
-      rewards: [
-        {id: "7AEA000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 39}
-        {id: "7AEA000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000000A00"
-      title: "A Drawer of Circuit Parts"
-      icon: "projectred_core:plate"
-      x: 2.019d
-      y: -5.796d
-      description: [
-        "{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Gather circuit Plates and make a Draw Plate and Screwdriver.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep the tools near the workbench for later recipes and installed parts.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Draw Plate wears as a crafting remainder. Right-click an installed gate to rotate it with the Screwdriver.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AEA000000000A01", type: "auram:electrician_milestone", milestone: "gear/projectred_core:plate", icon: "projectred_core:plate"}
-        {id: "7AEA000000000A02", type: "auram:electrician_milestone", milestone: "gear/projectred_core:draw_plate", icon: "projectred_core:draw_plate"}
-        {id: "7AEA000000000A03", type: "auram:electrician_milestone", milestone: "gear/projectred_core:screwdriver", icon: "projectred_core:screwdriver"}
-      ]
-      rewards: [
-        {id: "7AEA000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 39}
-        {id: "7AEA000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000000B00"
-      title: "Wind the Coils"
-      icon: "projectred_core:copper_coil"
-      x: -0.371d
-      y: -10.896d
-      description: [
-        "{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Wind all three coil metals.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Set aside copper for electric systems and consult JEI for the matching machine recipe.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Coils look similar. Match the displayed ingredient and keep a spare Draw Plate if you are crafting a large run.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000A00"]
-      tasks: [
-        {id: "7AEA000000000B01", type: "auram:electrician_milestone", milestone: "gear/projectred_core:copper_coil", icon: "projectred_core:copper_coil"}
-        {id: "7AEA000000000B02", type: "auram:electrician_milestone", milestone: "gear/projectred_core:iron_coil", icon: "projectred_core:iron_coil"}
-        {id: "7AEA000000000B03", type: "auram:electrician_milestone", milestone: "gear/projectred_core:gold_coil", icon: "projectred_core:gold_coil"}
-      ]
-      rewards: [
-        {id: "7AEA000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 48}
-        {id: "7AEA000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000000C00"
-      title: "Make a Motor and Sail"
-      icon: "projectred_core:motor"
-      x: -0.538d
-      y: -15.795d
-      description: [
-        "{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Build a Motor and a Sail using the component recipes.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep the motor for powered machinery.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Woven Cloth and coils show up in different crafting branches. Check recipes before spending the whole batch on one kind of component.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000B00"]
-      tasks: [
-        {id: "7AEA000000000C01", type: "auram:electrician_milestone", milestone: "gear/projectred_core:motor", icon: "projectred_core:motor"}
-        {id: "7AEA000000000C02", type: "auram:electrician_milestone", milestone: "gear/projectred_core:sail", icon: "projectred_core:sail"}
-      ]
-      rewards: [
-        {id: "7AEA000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 42}
-        {id: "7AEA000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000000D00"
-      title: "Build Three Plate Types"
-      icon: "projectred_core:conductive_plate"
-      x: 2.339d
-      y: -10.751d
-      description: [
-        "{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make Conductive, Wired and Bundled Plates.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep some bare plates after the first batch.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Fabrication uses the plain, conductive and bundled plates for different sides of a custom chip.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000A00"]
-      tasks: [
-        {id: "7AEA000000000D01", type: "auram:electrician_milestone", milestone: "gear/projectred_core:conductive_plate", icon: "projectred_core:conductive_plate"}
-        {id: "7AEA000000000D02", type: "auram:electrician_milestone", milestone: "gear/projectred_core:wired_plate", icon: "projectred_core:wired_plate"}
-        {id: "7AEA000000000D03", type: "auram:electrician_milestone", milestone: "gear/projectred_core:bundled_plate", icon: "projectred_core:bundled_plate"}
-      ]
-      rewards: [
-        {id: "7AEA000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 48}
-        {id: "7AEA000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-        {id: "7AEA000000000D12", auto: "disabled", type: "random", table_id: 8856891617177563137L}
-      ]
-    }
-    {
-      id: "7AEA000000000E00"
-      title: "Populate the Gate Board"
-      icon: "projectred_core:cathode"
-      x: 3.39d
-      y: -15.583d
-      description: [
-        "{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make the Anode, Cathode, Pointer and Platformed Plate.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare their uses on the Logic route.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep these parts separate from the coils and packages so you can tell recipes apart at a glance.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000D00"]
-      tasks: [
-        {id: "7AEA000000000E01", type: "auram:electrician_milestone", milestone: "gear/projectred_core:anode", icon: "projectred_core:anode"}
-        {id: "7AEA000000000E02", type: "auram:electrician_milestone", milestone: "gear/projectred_core:cathode", icon: "projectred_core:cathode"}
-        {id: "7AEA000000000E03", type: "auram:electrician_milestone", milestone: "gear/projectred_core:pointer", icon: "projectred_core:pointer"}
-        {id: "7AEA000000000E04", type: "auram:electrician_milestone", milestone: "gear/projectred_core:platformed_plate", icon: "projectred_core:platformed_plate"}
-      ]
-      rewards: [
-        {id: "7AEA000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 42}
-        {id: "7AEA000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000000F00"
-      title: "Slice a Silicon Boule"
-      icon: "projectred_core:silicon"
-      x: 6.212d
-      y: -9.797d
-      description: [
-        "{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Check the Sand-Coal Compound recipe, smelt a Boule and slice it into eight Silicon using the CBMultipart Diamond Saw.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Reserve some slices to smelt into Rough Silicon Wafers. Use the rest for the doped chips and other recipes.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000A00"]
-      tasks: [
-        {id: "7AEA000000000F01", type: "auram:electrician_milestone", milestone: "gear/projectred_core:sand_coal_comp", icon: "projectred_core:sand_coal_comp"}
-        {id: "7AEA000000000F02", type: "auram:electrician_milestone", milestone: "gear/projectred_core:boule", icon: "projectred_core:boule"}
-        {id: "7AEA000000000F03", type: "auram:electrician_milestone", milestone: "gear/projectred_core:silicon", icon: "projectred_core:silicon"}
-      ]
-      rewards: [
-        {id: "7AEA000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 48}
-        {id: "7AEA000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000001000"
-      title: "Bake Red Alloy and Electrotine"
-      icon: "projectred_core:red_ingot"
-      x: 7.193d
-      y: -14.799d
-      description: [
-        "{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make the red and Electrotine iron compounds and smelt each to its matching alloy ingot.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Measure the inputs with JEI. Red Alloy gets the wiring branch started and Electrotine Alloy feeds specialized parts.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000F00"]
-      tasks: [
-        {id: "7AEA000000001001", type: "auram:electrician_milestone", milestone: "gear/projectred_core:red_ingot", icon: "projectred_core:red_ingot"}
-        {id: "7AEA000000001002", type: "auram:electrician_milestone", milestone: "gear/projectred_core:electrotine_ingot", icon: "projectred_core:electrotine_ingot"}
-      ]
-      rewards: [
-        {id: "7AEA000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 48}
-        {id: "7AEA000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000001100"
-      title: "Dope the Silicon"
-      icon: "projectred_core:energized_silicon_chip"
-      x: 10.732d
-      y: -13.472d
-      description: [
-        "{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Smelt the Redstone, Glowstone and Electrotine silicon mixes.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Make both of the Core silicon chip components.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Ordinary and energized chips appear as ingredients. A data-bearing Fabricated Gate comes from the separate IC process.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000F00"]
-      tasks: [
-        {id: "7AEA000000001101", type: "auram:electrician_milestone", milestone: "gear/projectred_core:infused_silicon", icon: "projectred_core:infused_silicon"}
-        {id: "7AEA000000001102", type: "auram:electrician_milestone", milestone: "gear/projectred_core:energized_silicon", icon: "projectred_core:energized_silicon"}
-        {id: "7AEA000000001103", type: "auram:electrician_milestone", milestone: "gear/projectred_core:electrotine_silicon", icon: "projectred_core:electrotine_silicon"}
-        {id: "7AEA000000001104", type: "auram:electrician_milestone", milestone: "gear/projectred_core:silicon_chip", icon: "projectred_core:silicon_chip"}
-        {id: "7AEA000000001105", type: "auram:electrician_milestone", milestone: "gear/projectred_core:energized_silicon_chip", icon: "projectred_core:energized_silicon_chip"}
-      ]
-      rewards: [
-        {id: "7AEA000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 57}
-        {id: "7AEA000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000001200"
-      title: "Run a Face Wire"
-      icon: "projectred_transmission:red_alloy_wire"
-      x: 7.733d
-      y: -0.783d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Install Red Alloy Wire on a solid face.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Add a lever or redstone source at one end and test a receiver at the other.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use a supported corner to carry the wire onto another face. Match the gate inputs to the side that faces the wire.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AEA000000001201", type: "auram:electrician_milestone", milestone: "gear/projectred_transmission:red_alloy_wire", icon: "projectred_transmission:red_alloy_wire"}
-        {id: "7AEA000000001202", type: "auram:electrician_milestone", milestone: "installed/projectred_transmission:red_alloy_wire", icon: "projectred_transmission:red_alloy_wire"}
-      ]
-      rewards: [
-        {id: "7AEA000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 45}
-        {id: "7AEA000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000001300"
-      title: "Separate Two Circuits"
-      icon: "projectred_transmission:red_insulated_wire"
-      x: 9.656d
-      y: -7.978d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Install a red insulated line and keep a blue line beside it for a second signal.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Test with separate levers.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use the same color along a run. Bare Red Alloy Wire can connect to insulated channels when the circuit layout permits.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001200"]
-      tasks: [
-        {id: "7AEA000000001301", type: "auram:electrician_milestone", milestone: "gear/projectred_transmission:red_insulated_wire", icon: "projectred_transmission:red_insulated_wire"}
-        {id: "7AEA000000001302", type: "auram:electrician_milestone", milestone: "gear/projectred_transmission:blue_insulated_wire", icon: "projectred_transmission:blue_insulated_wire"}
-        {id: "7AEA000000001303", type: "auram:electrician_milestone", milestone: "installed/projectred_transmission:red_insulated_wire", icon: "projectred_transmission:red_insulated_wire"}
-      ]
-      rewards: [
-        {id: "7AEA000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 48}
-        {id: "7AEA000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000001400"
-      title: "Carry Signals in Ribbon"
-      icon: "projectred_transmission:neutral_bundled_wire"
-      x: 13.996d
-      y: -11.564d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Connect a Neutral Bundled Cable and try a jacketed variant.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Wire channels with corresponding insulated colors or a bus gate.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A ribbon carries sixteen independent signal strengths. The neutral jacket and a colored jacket make different connections.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001300"]
-      tasks: [
-        {id: "7AEA000000001401", type: "auram:electrician_milestone", milestone: "gear/projectred_transmission:neutral_bundled_wire", icon: "projectred_transmission:neutral_bundled_wire"}
-        {id: "7AEA000000001402", type: "auram:electrician_milestone", milestone: "gear/projectred_transmission:red_bundled_wire", icon: "projectred_transmission:red_bundled_wire"}
-        {id: "7AEA000000001403", type: "auram:electrician_milestone", milestone: "installed/projectred_transmission:neutral_bundled_wire", icon: "projectred_transmission:neutral_bundled_wire"}
-      ]
-      rewards: [
-        {id: "7AEA000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 54}
-        {id: "7AEA000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-        {id: "7AEA000000001412", auto: "disabled", type: "random", table_id: 8856891617177563138L}
-      ]
-    }
-    {
-      id: "7AEA000000001500"
-      title: "Route Through the Center"
-      icon: "projectred_transmission:framed_red_alloy_wire"
-      x: 10.991d
-      y: -6.88d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Install center-mounted Framed Red Alloy Wire.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Make framed insulated and bundled variants for their separate routes.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A center part connects in three dimensions. A face part follows the supporting face. Leave space for microblock covers.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001200"]
-      tasks: [
-        {id: "7AEA000000001501", type: "auram:electrician_milestone", milestone: "gear/projectred_transmission:framed_red_alloy_wire", icon: "projectred_transmission:framed_red_alloy_wire"}
-        {id: "7AEA000000001502", type: "auram:electrician_milestone", milestone: "gear/projectred_transmission:neutral_framed_bundled_wire", icon: "projectred_transmission:neutral_framed_bundled_wire"}
-        {id: "7AEA000000001503", type: "auram:electrician_milestone", milestone: "gear/projectred_transmission:red_framed_insulated_wire", icon: "projectred_transmission:red_framed_insulated_wire"}
-        {id: "7AEA000000001504", type: "auram:electrician_milestone", milestone: "installed/projectred_transmission:framed_red_alloy_wire", icon: "projectred_transmission:framed_red_alloy_wire"}
-      ]
-      rewards: [
-        {id: "7AEA000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 48}
-        {id: "7AEA000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000001600"
-      title: "Read an Installed Circuit"
-      icon: "projectred_core:multimeter"
-      x: 12.117d
-      y: -5.651d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Craft the Multimeter and right-click the actual Project Red wire or gate you want to measure.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The reading goes to just you. Grid Surveyor adds per-color strengths, then gate orientation and electrical measurements as you rank it up.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001200"]
-      tasks: [
-        {id: "7AEA000000001601", type: "auram:electrician_milestone", milestone: "gear/projectred_core:multimeter", icon: "projectred_core:multimeter"}
-        {id: "7AEA000000001602", type: "auram:electrician_milestone", milestone: "meter/circuit", icon: "projectred_core:multimeter"}
-      ]
-      rewards: [
-        {id: "7AEA000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 51}
-        {id: "7AEA000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000001700"
-      title: "Lay a Low Load Feeder"
-      icon: "projectred_transmission:low_load_power_wire"
-      x: 13.013d
-      y: -4.315d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Install a Low Load Power Wire and make its framed counterpart.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use it between the generator and a compatible machine.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Route power separately from signal wire. A conductor shares Project Red charge and still needs a redstone control where the machine calls for one.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001200"]
-      tasks: [
-        {id: "7AEA000000001701", type: "auram:electrician_milestone", milestone: "gear/projectred_transmission:low_load_power_wire", icon: "projectred_transmission:low_load_power_wire"}
-        {id: "7AEA000000001702", type: "auram:electrician_milestone", milestone: "gear/projectred_transmission:low_load_framed_power_wire", icon: "projectred_transmission:low_load_framed_power_wire"}
-        {id: "7AEA000000001703", type: "auram:electrician_milestone", milestone: "installed/projectred_transmission:low_load_power_wire", icon: "projectred_transmission:low_load_power_wire"}
-      ]
-      rewards: [
-        {id: "7AEA000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 51}
-        {id: "7AEA000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000001800"
-      title: "Put a Gate into Service"
-      icon: "projectred_integration:not_gate"
-      x: 14.021d
-      y: 1.577d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Fit a NOT Gate.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Rotate it with a Screwdriver and use a lever to check its input. Keep a Buffer for the circuit that preserves the input.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Sneak-use a Screwdriver when a gate supports a configurable shape. Leave space on both sides of the output for a tester.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001200"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AEA000000001801", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:not_gate", icon: "projectred_integration:not_gate"}
-        {id: "7AEA000000001802", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:buffer_gate", icon: "projectred_integration:buffer_gate"}
-        {id: "7AEA000000001803", type: "auram:electrician_milestone", milestone: "installed/projectred_integration:not_gate", icon: "projectred_integration:not_gate"}
-        {id: "7AEA000000001804", type: "auram:electrician_milestone", milestone: "tool/adjusted", icon: "projectred_integration:not_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 51}
-        {id: "7AEA000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000001900"
-      title: "Compare Boolean Truth Tables"
-      icon: "projectred_integration:and_gate"
-      x: 19.802d
-      y: -4.198d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Build AND, OR and XOR test pairs and compare their NAND, NOR and XNOR inverses.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Toggle each combination of input levers.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use one test lane at a time. Keep input and output runs separate so you can observe each of the four two-input states.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001800"]
-      tasks: [
-        {id: "7AEA000000001901", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:and_gate", icon: "projectred_integration:and_gate"}
-        {id: "7AEA000000001902", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:or_gate", icon: "projectred_integration:or_gate"}
-        {id: "7AEA000000001903", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:nand_gate", icon: "projectred_integration:nand_gate"}
-        {id: "7AEA000000001904", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:nor_gate", icon: "projectred_integration:nor_gate"}
-        {id: "7AEA000000001905", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:xor_gate", icon: "projectred_integration:xor_gate"}
-        {id: "7AEA000000001906", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:xnor_gate", icon: "projectred_integration:xnor_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 57}
-        {id: "7AEA000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000001A00"
-      title: "Build a Clock and a Pulse"
-      icon: "projectred_integration:timer_gate"
-      x: 20.501d
-      y: -0.977d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make the Timer, Pulse, Repeater and Sequencer gates.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Watch them with a separate indicator lamp for each output.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Timer allows a minimum of four ticks in Auram. Give a timed device a clean edge and leave space for maintenance.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001800"]
-      tasks: [
-        {id: "7AEA000000001A01", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:timer_gate", icon: "projectred_integration:timer_gate"}
-        {id: "7AEA000000001A02", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:pulse_gate", icon: "projectred_integration:pulse_gate"}
-        {id: "7AEA000000001A03", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:repeater_gate", icon: "projectred_integration:repeater_gate"}
-        {id: "7AEA000000001A04", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:sequencer_gate", icon: "projectred_integration:sequencer_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 54}
-        {id: "7AEA000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000001B00"
-      title: "Give a Circuit Memory"
-      icon: "projectred_integration:sr_latch_gate"
-      x: 20.324d
-      y: 2.286d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Compare set/reset, toggle, transparent and stacking latch behavior in an isolated row of test circuits.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A memory circuit keeps state across the appropriate edge or control level. Compare its behavior to a directly wired button.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001800"]
-      tasks: [
-        {id: "7AEA000000001B01", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:sr_latch_gate", icon: "projectred_integration:sr_latch_gate"}
-        {id: "7AEA000000001B02", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:toggle_latch_gate", icon: "projectred_integration:toggle_latch_gate"}
-        {id: "7AEA000000001B03", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:transparent_latch_gate", icon: "projectred_integration:transparent_latch_gate"}
-        {id: "7AEA000000001B04", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:stacking_latch_gate", icon: "projectred_integration:stacking_latch_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 54}
-        {id: "7AEA000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000001C00"
-      title: "Choose and Compare Signals"
-      icon: "projectred_integration:multiplexer_gate"
-      x: 19.722d
-      y: 4.415d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make a Multiplexer, Comparator and Counter.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Test the selector and compare weak input against a stronger input.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep adjustable sources on separate lines. Read the Comparator output at the side you actually wired.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001800"]
-      tasks: [
-        {id: "7AEA000000001C01", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:multiplexer_gate", icon: "projectred_integration:multiplexer_gate"}
-        {id: "7AEA000000001C02", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:comparator_gate", icon: "projectred_integration:comparator_gate"}
-        {id: "7AEA000000001C03", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:counter_gate", icon: "projectred_integration:counter_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 51}
-        {id: "7AEA000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000001D00"
-      title: "Build Environmental Control"
-      icon: "projectred_integration:light_sensor_gate"
-      x: 26.68d
-      y: -2.702d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Combine a Light Sensor or Rain Sensor with a State Cell or Synchronizer.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try the sensors in a location with an unobstructed sample.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Time and weather can vary between dimensions. Keep a manual indicator at the output when choosing your sensor placement.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001A00"]
-      tasks: [
-        {id: "7AEA000000001D01", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:light_sensor_gate", icon: "projectred_integration:light_sensor_gate"}
-        {id: "7AEA000000001D02", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:rain_sensor_gate", icon: "projectred_integration:rain_sensor_gate"}
-        {id: "7AEA000000001D03", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:state_cell_gate", icon: "projectred_integration:state_cell_gate"}
-        {id: "7AEA000000001D04", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:synchronizer_gate", icon: "projectred_integration:synchronizer_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 51}
-        {id: "7AEA000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000001E00"
-      title: "Generate Controlled Choices"
-      icon: "projectred_integration:randomizer_gate"
-      x: 26.909d
-      y: 0.148d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make the Randomizer and Decoding Randomizer gates.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare their output patterns after applying the same trigger.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use indicators first. Your machine can be connected after its output pattern is understood.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001A00"]
-      tasks: [
-        {id: "7AEA000000001E01", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:randomizer_gate", icon: "projectred_integration:randomizer_gate"}
-        {id: "7AEA000000001E02", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:dec_randomizer_gate", icon: "projectred_integration:dec_randomizer_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 45}
-        {id: "7AEA000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000001F00"
-      title: "Fit an Array Cell"
-      icon: "projectred_integration:and_cell_gate"
-      x: 18.744d
-      y: 6.461d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Build the Null, Invert, Buffer and AND array cells.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare their side and crossing connections when mounted.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"These are multipart cells. Check the gate setting and actual wire routes before treating crossings as independent.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001800"]
-      tasks: [
-        {id: "7AEA000000001F01", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:null_cell_gate", icon: "projectred_integration:null_cell_gate"}
-        {id: "7AEA000000001F02", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:invert_cell_gate", icon: "projectred_integration:invert_cell_gate"}
-        {id: "7AEA000000001F03", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:buffer_cell_gate", icon: "projectred_integration:buffer_cell_gate"}
-        {id: "7AEA000000001F04", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:and_cell_gate", icon: "projectred_integration:and_cell_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 51}
-        {id: "7AEA000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000002000"
-      title: "Drive a Bundled Bus Panel"
-      icon: "projectred_integration:bus_input_panel_gate"
-      x: 18.337d
-      y: -15.15d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Connect a Bundled Cable to the Bus Input Panel and turn on a channel.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check the panel output with the Multimeter.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Transceiver routes the bus under control. The Converter changes between bundled and redstone representations.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001400"]
-      tasks: [
-        {id: "7AEA000000002001", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:bus_input_panel_gate", icon: "projectred_integration:bus_input_panel_gate"}
-        {id: "7AEA000000002002", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:bus_transceiver_gate", icon: "projectred_integration:bus_transceiver_gate"}
-        {id: "7AEA000000002003", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:bus_converter_gate", icon: "projectred_integration:bus_converter_gate"}
-        {id: "7AEA000000002004", type: "auram:electrician_milestone", milestone: "signal/projectred_integration:bus_input_panel_gate", icon: "projectred_integration:bus_input_panel_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 60}
-        {id: "7AEA000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 4}
-      ]
-    }
-    {
-      id: "7AEA000000002100"
-      title: "Build a Bus Display"
-      icon: "projectred_integration:segment_display_gate"
-      x: 21.083d
-      y: -17.419d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Feed a Segment Display with a Bundled Cable.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use the Bus Input Panel to make a repeatable test, then compare the Bus Randomizer.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Check the display setting and active channels before taking the panel apart. The Journal uses the installed bus family.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002000"]
-      tasks: [
-        {id: "7AEA000000002101", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:segment_display_gate", icon: "projectred_integration:segment_display_gate"}
-        {id: "7AEA000000002102", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:bus_randomizer_gate", icon: "projectred_integration:bus_randomizer_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 54}
-        {id: "7AEA000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000002200"
-      title: "Read a Live Gate Output"
-      icon: "projectred_integration:not_gate"
-      x: 17.41d
-      y: 8.383d
-      description: [
-        "{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Use your Multimeter on the output edge of a running NOT Gate.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Change the input until its output is on.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A zero reading can be correct. Read the output edge directly, or probe the broad face to check every edge of the part.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000001800"]
-      tasks: [
-        {id: "7AEA000000002201", type: "auram:electrician_milestone", milestone: "signal/projectred_integration:not_gate", icon: "projectred_integration:not_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 60}
-        {id: "7AEA000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000002300"
-      title: "Light the Bench with Illumar"
-      icon: "projectred_illumination:white_illumar_lamp"
-      x: 4.191d
-      y: 5.06d
-      description: [
-        "{\"text\":\"Illumination\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make White Illumar and place a standard White Illumar Lamp.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Switch it on using a redstone source.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"There are sixteen colors. Use the plain lamp to confirm your control circuit before replacing it with a different light.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AEA000000002301", type: "auram:electrician_milestone", milestone: "gear/projectred_core:white_illumar", icon: "projectred_core:white_illumar"}
-        {id: "7AEA000000002302", type: "auram:electrician_milestone", milestone: "gear/projectred_illumination:white_illumar_lamp", icon: "projectred_illumination:white_illumar_lamp"}
-        {id: "7AEA000000002303", type: "auram:electrician_milestone", milestone: "installed/projectred_illumination:white_illumar_lamp", icon: "projectred_illumination:white_illumar_lamp"}
-      ]
-      rewards: [
-        {id: "7AEA000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 48}
-        {id: "7AEA000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000002400"
-      title: "Swap the Resting State"
-      icon: "projectred_illumination:red_inverted_illumar_lamp"
-      x: 9.527d
-      y: 8.068d
-      description: [
-        "{\"text\":\"Illumination\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Install an inverted lamp alongside a standard one.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use the Multimeter on a lit lamp to confirm its output.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The inverted form lights while its input is off. Power it to extinguish the light.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002300"]
-      tasks: [
-        {id: "7AEA000000002401", type: "auram:electrician_milestone", milestone: "gear/projectred_illumination:red_inverted_illumar_lamp", icon: "projectred_illumination:red_inverted_illumar_lamp"}
-        {id: "7AEA000000002402", type: "auram:electrician_milestone", milestone: "lamp/checked", icon: "projectred_illumination:red_inverted_illumar_lamp"}
-      ]
-      rewards: [
-        {id: "7AEA000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 51}
-        {id: "7AEA000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000002500"
-      title: "Fit Fixture and Fallout Lights"
-      icon: "projectred_illumination:yellow_fixture_light"
-      x: 6.57d
-      y: 9.657d
-      description: [
-        "{\"text\":\"Illumination\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make a Fixture and a Fallout Light.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Fit the Fixture to a supported surface and try the other profile in a separate position.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Both are multipart lights. Check their face and the available space around other parts.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002300"]
-      tasks: [
-        {id: "7AEA000000002501", type: "auram:electrician_milestone", milestone: "gear/projectred_illumination:yellow_fixture_light", icon: "projectred_illumination:yellow_fixture_light"}
-        {id: "7AEA000000002502", type: "auram:electrician_milestone", milestone: "gear/projectred_illumination:cyan_fallout_light", icon: "projectred_illumination:cyan_fallout_light"}
-        {id: "7AEA000000002503", type: "auram:electrician_milestone", milestone: "installed/projectred_illumination:yellow_fixture_light", icon: "projectred_illumination:yellow_fixture_light"}
-      ]
-      rewards: [
-        {id: "7AEA000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 51}
-        {id: "7AEA000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000002600"
-      title: "Fit Lantern and Cage Lights"
-      icon: "projectred_illumination:orange_cage_light"
-      x: 4.349d
-      y: 10.374d
-      description: [
-        "{\"text\":\"Illumination\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make a Cage Light and a Lantern.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Install the Cage where a compact accent suits your circuit.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Inverted versions also exist for these forms. Use the standard variants first to test the redstone route.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002300"]
-      tasks: [
-        {id: "7AEA000000002601", type: "auram:electrician_milestone", milestone: "gear/projectred_illumination:orange_cage_light", icon: "projectred_illumination:orange_cage_light"}
-        {id: "7AEA000000002602", type: "auram:electrician_milestone", milestone: "gear/projectred_illumination:purple_lantern", icon: "projectred_illumination:purple_lantern"}
-        {id: "7AEA000000002603", type: "auram:electrician_milestone", milestone: "installed/projectred_illumination:orange_cage_light", icon: "projectred_illumination:orange_cage_light"}
-      ]
-      rewards: [
-        {id: "7AEA000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 51}
-        {id: "7AEA000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000002700"
-      title: "Mix an Illumar Palette"
-      icon: "projectred_core:purple_illumar"
-      x: 15.053d
-      y: 10.75d
-      description: [
-        "{\"text\":\"Illumination\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Mix Lime, Purple and Orange Illumar.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare visible colors at the same measured light level.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Illumar components can be stocked separately from lamps. Make small batches while trying color combinations.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002400"]
-      tasks: [
-        {id: "7AEA000000002701", type: "auram:electrician_milestone", milestone: "gear/projectred_core:lime_illumar", icon: "projectred_core:lime_illumar"}
-        {id: "7AEA000000002702", type: "auram:electrician_milestone", milestone: "gear/projectred_core:purple_illumar", icon: "projectred_core:purple_illumar"}
-        {id: "7AEA000000002703", type: "auram:electrician_milestone", milestone: "gear/projectred_core:orange_illumar", icon: "projectred_core:orange_illumar"}
-      ]
-      rewards: [
-        {id: "7AEA000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 39}
-        {id: "7AEA000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-        {id: "7AEA000000002712", auto: "disabled", type: "random", table_id: 8856891617177563137L}
-      ]
-    }
-    {
-      id: "7AEA000000002800"
-      title: "Address a Smart Lamp"
-      icon: "projectred_illumination:illumar_smart_lamp"
-      x: 12.468d
-      y: 12.556d
-      description: [
-        "{\"text\":\"Illumination\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Route a Bundled Cable to a Smart Lamp.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Feed it a signal from a Bus Input Panel and use the Multimeter on the lit lamp.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The highest channel determines the light level. Route through a supported bottom or lower side edge and compare single and mixed colors.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002400"]
-      tasks: [
-        {id: "7AEA000000002801", type: "auram:electrician_milestone", milestone: "gear/projectred_illumination:illumar_smart_lamp", icon: "projectred_illumination:illumar_smart_lamp"}
-        {id: "7AEA000000002802", type: "auram:electrician_milestone", milestone: "lamp/smart", icon: "projectred_illumination:illumar_smart_lamp"}
-      ]
-      rewards: [
-        {id: "7AEA000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 66}
-        {id: "7AEA000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 4}
-        {id: "7AEA000000002812", auto: "disabled", type: "random", table_id: 8856891617177563138L}
-      ]
-    }
-    {
-      id: "7AEA000000002900"
-      title: "Bring a Generator Online"
-      icon: "projectred_core:electrotine_generator"
-      x: -3.541d
-      y: 5.346d
-      description: [
-        "{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make an Electrotine Generator, add Electrotine Dust and wait for it to produce charge.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Read the generator with the Multimeter.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Start with one generator and a short Low Load wire run. The native conductor is separate from the pack’s Forge Energy cables.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AEA000000002901", type: "auram:electrician_milestone", milestone: "gear/projectred_core:electrotine_generator", icon: "projectred_core:electrotine_generator"}
-        {id: "7AEA000000002902", type: "auram:electrician_milestone", milestone: "power/generator", icon: "projectred_core:electrotine_generator"}
-      ]
-      rewards: [
-        {id: "7AEA000000002910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 57}
-        {id: "7AEA000000002911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000002A00"
-      title: "Charge a Battery by Hand"
-      icon: "projectred_expansion:charging_bench"
-      x: 0.84d
-      y: 10.881d
-      description: [
-        "{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Wire a Charging Bench to the generator.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Insert an Empty Battery yourself and give the bench time to charge it.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The upper slots take chargeable items and full outputs move down. Charger Tuning speeds your input slots within available stored power.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002900"]
-      tasks: [
-        {id: "7AEA000000002A01", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:charging_bench", icon: "projectred_expansion:charging_bench"}
-        {id: "7AEA000000002A02", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:empty_battery", icon: "projectred_expansion:empty_battery"}
-        {id: "7AEA000000002A03", type: "auram:electrician_milestone", milestone: "charge/transferred", icon: "projectred_expansion:charging_bench"}
-      ]
-      rewards: [
-        {id: "7AEA000000002A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 60}
-        {id: "7AEA000000002A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-        {id: "7AEA000000002A12", auto: "disabled", type: "random", table_id: 8856891617177563138L}
-      ]
-    }
-    {
-      id: "7AEA000000002B00"
-      title: "Service an Electric Screwdriver"
-      icon: "projectred_expansion:electric_screwdriver"
-      x: 1.218d
-      y: 15.772d
-      description: [
-        "{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Make the Electric Screwdriver.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Recharge it in the Charging Bench and use it to rotate a gate or supported machine.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Recharge after frequent adjustment. Tool Service can preserve charge on either Project Red screwdriver.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002A00"]
-      tasks: [
-        {id: "7AEA000000002B01", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:electric_screwdriver", icon: "projectred_expansion:electric_screwdriver"}
-        {id: "7AEA000000002B02", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:battery", icon: "projectred_expansion:battery"}
-      ]
-      rewards: [
-        {id: "7AEA000000002B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 54}
-        {id: "7AEA000000002B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000002C00"
-      title: "Build a Power Buffer"
-      icon: "projectred_expansion:battery_box"
-      x: -2.898d
-      y: 10.67d
-      description: [
-        "{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Install a Battery Box and charge it from the generator.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use the Multimeter on the box once it has stored some power.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A stored buffer helps bridge a variable load. Check the light or meter before replacing the generator.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002900"]
-      tasks: [
-        {id: "7AEA000000002C01", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:battery_box", icon: "projectred_expansion:battery_box"}
-        {id: "7AEA000000002C02", type: "auram:electrician_milestone", milestone: "power/storage", icon: "projectred_expansion:battery_box"}
-      ]
-      rewards: [
-        {id: "7AEA000000002C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 57}
-        {id: "7AEA000000002C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000002D00"
-      title: "Write a Project Bench Plan"
-      icon: "projectred_expansion:recipe_plan"
-      x: -6.433d
-      y: 9.712d
-      description: [
-        "{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Set a valid pattern in the Project Bench grid, add a blank Recipe Plan and use the bench’s write control.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Try a small recipe with clear inputs and put supplies in the bench’s own storage. The plan keeps the recipe pattern.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002900"]
-      tasks: [
-        {id: "7AEA000000002D01", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:project_bench", icon: "projectred_expansion:project_bench"}
-        {id: "7AEA000000002D02", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:recipe_plan", icon: "projectred_expansion:recipe_plan"}
-        {id: "7AEA000000002D03", type: "auram:electrician_milestone", milestone: "workshop/plan", icon: "projectred_expansion:recipe_plan"}
-      ]
-      rewards: [
-        {id: "7AEA000000002D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 57}
-        {id: "7AEA000000002D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000002E00"
-      title: "Commission the Auto Crafter"
-      icon: "projectred_expansion:auto_crafter"
-      x: -9.325d
-      y: 14.078d
-      description: [
-        "{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Load your written plan and ingredients into a powered Auto Crafter.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Let it finish once, then use a Multimeter on the machine.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"It needs a valid plan, available inputs, space for results and charge. A different plan can run when the current one is blocked.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002D00"]
-      tasks: [
-        {id: "7AEA000000002E01", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:auto_crafter", icon: "projectred_expansion:auto_crafter"}
-        {id: "7AEA000000002E02", type: "auram:electrician_milestone", milestone: "workshop/auto_craft", icon: "projectred_expansion:auto_crafter"}
-      ]
-      rewards: [
-        {id: "7AEA000000002E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 69}
-        {id: "7AEA000000002E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 4}
-        {id: "7AEA000000002E12", auto: "disabled", type: "random", table_id: 8856891617177563138L}
-      ]
-    }
-    {
-      id: "7AEA000000002F00"
-      title: "Deliver a Payload by Tube"
-      icon: "projectred_expansion:pneumatic_tube"
-      x: -9.518d
-      y: 8.075d
-      description: [
-        "{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Pulse a Transposer so it extracts an item from a source inventory.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Connect Pneumatic Tube to a destination chest, then check the delivery-end tube with a Multimeter.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Start with an empty chest as a known-good destination. The current Transposer extracts from inventories, so loose dropped items are unsuitable for this test.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002900"]
-      tasks: [
-        {id: "7AEA000000002F01", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:pneumatic_tube", icon: "projectred_expansion:pneumatic_tube"}
-        {id: "7AEA000000002F02", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:transposer", icon: "projectred_expansion:transposer"}
-        {id: "7AEA000000002F03", type: "auram:electrician_milestone", milestone: "workshop/tube_delivery", icon: "projectred_expansion:pneumatic_tube"}
-      ]
-      rewards: [
-        {id: "7AEA000000002F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 66}
-        {id: "7AEA000000002F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 4}
-      ]
-    }
-    {
-      id: "7AEA000000003000"
-      title: "Test Three Utility Devices"
-      icon: "projectred_expansion:block_breaker"
-      x: -13.797d
-      y: 11.705d
-      description: [
-        "{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Try a Breaker on an eligible sacrificial block, a Deployer with a safe stack, and a Fire Starter in a contained test bay.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Auram disables Diamond Block Breaker operation. Test each with a separate redstone pulse and leave room for drops or tube routing.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002F00"]
-      tasks: [
-        {id: "7AEA000000003001", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:block_breaker", icon: "projectred_expansion:block_breaker"}
-        {id: "7AEA000000003002", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:deployer", icon: "projectred_expansion:deployer"}
-        {id: "7AEA000000003003", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:fire_starter", icon: "projectred_expansion:fire_starter"}
-      ]
-      rewards: [
-        {id: "7AEA000000003010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 63}
-        {id: "7AEA000000003011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000003100"
-      title: "Move a Real Frame Load"
-      icon: "projectred_expansion:frame_motor"
-      x: -11.938d
-      y: 5.873d
-      description: [
-        "{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Connect a charged Frame Motor to a small mounted Frame with a clear path.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Give it a rising redstone edge and check the mover with the Multimeter after it finishes.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Start with one block and an empty destination. The pack caps native moving structures at 1,024 blocks.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000002900"]
-      tasks: [
-        {id: "7AEA000000003101", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:frame", icon: "projectred_expansion:frame"}
-        {id: "7AEA000000003102", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:frame_motor", icon: "projectred_expansion:frame_motor"}
-        {id: "7AEA000000003103", type: "auram:electrician_milestone", milestone: "workshop/frame_move", icon: "projectred_expansion:frame_motor"}
-      ]
-      rewards: [
-        {id: "7AEA000000003110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 66}
-        {id: "7AEA000000003111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 4}
-      ]
-    }
-    {
-      id: "7AEA000000003200"
-      title: "Build an Actuator Stage"
-      icon: "projectred_expansion:frame_actuator"
-      x: -17.304d
-      y: 8.513d
-      description: [
-        "{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Fit a Frame Actuator to a clear test load.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare its movement orientation with the Motor before sizing up the structure.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Observe the movement direction with one cheap block first. Charge and a clean rising edge are still required.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000003100"]
-      tasks: [
-        {id: "7AEA000000003201", type: "auram:electrician_milestone", milestone: "gear/projectred_expansion:frame_actuator", icon: "projectred_expansion:frame_actuator"}
-        {id: "7AEA000000003202", type: "auram:electrician_milestone", milestone: "installed/projectred_expansion:frame_actuator", icon: "projectred_expansion:frame_actuator"}
-      ]
-      rewards: [
-        {id: "7AEA000000003210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 60}
-        {id: "7AEA000000003211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000003300"
-      title: "Sign Off the Field Workshop"
-      icon: "projectred_expansion:project_bench"
-      x: -18.076d
-      y: 15.335d
-      description: [
-        "{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Commission the power buffer, charger, plan, powered crafter, tube delivery and completed frame motion.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Include a working Smart Lamp to make the workshop status visible.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Entries can be recorded anywhere on the same player. Inspect each machine with the Multimeter after successful work, and claim the Power in the Journal.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000003000"]
-      shape: "diamond"
-      size: 1.7d
-      tasks: [
-        {id: "7AEA000000003301", type: "auram:electrician_milestone", milestone: "workshop/plan", icon: "projectred_expansion:project_bench"}
-        {id: "7AEA000000003302", type: "auram:electrician_milestone", milestone: "workshop/auto_craft", icon: "projectred_expansion:project_bench"}
-        {id: "7AEA000000003303", type: "auram:electrician_milestone", milestone: "workshop/tube_delivery", icon: "projectred_expansion:project_bench"}
-        {id: "7AEA000000003304", type: "auram:electrician_milestone", milestone: "workshop/frame_move", icon: "projectred_expansion:project_bench"}
-        {id: "7AEA000000003305", type: "auram:electrician_milestone", milestone: "power/storage", icon: "projectred_expansion:project_bench"}
-        {id: "7AEA000000003306", type: "auram:electrician_milestone", milestone: "charge/transferred", icon: "projectred_expansion:project_bench"}
-        {id: "7AEA000000003307", type: "auram:electrician_milestone", milestone: "lamp/smart", icon: "projectred_expansion:project_bench"}
-      ]
-      rewards: [
-        {id: "7AEA000000003310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 120}
-        {id: "7AEA000000003311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 7}
-        {id: "7AEA000000003312", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7AEA000000003313", auto: "disabled", type: "random", table_id: 8856891617177563139L}
-      ]
-    }
-    {
-      id: "7AEA000000003400"
-      title: "Open an IC Workbench"
-      icon: "projectred_fabrication:ic_workbench"
-      x: -7.781d
-      y: -0.419d
-      description: [
-        "{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Place an IC Workbench and insert an IC Blueprint.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Open the editor, choose a small board and name the design.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A useful first circuit is one redstone input feeding the back of a NOT Gate and one output from its front. Leave at least one empty border cell around the logic.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AEA000000003401", type: "auram:electrician_milestone", milestone: "gear/projectred_fabrication:ic_workbench", icon: "projectred_fabrication:ic_workbench"}
-        {id: "7AEA000000003402", type: "auram:electrician_milestone", milestone: "gear/projectred_fabrication:ic_blueprint", icon: "projectred_fabrication:ic_blueprint"}
-      ]
-      rewards: [
-        {id: "7AEA000000003410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 48}
-        {id: "7AEA000000003411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000003500"
-      title: "Compile a Testable Inverter"
-      icon: "projectred_fabrication:ic_blueprint"
-      x: -14.135d
-      y: -0.76d
-      description: [
-        "{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Place a redstone input on one edge and a redstone output on another.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Connect them through the oriented NOT Gate, then compile, test the input in simulation, and crouch-use the table to retrieve the blueprint.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Blue connector markers and input/output settings matter. Look at compile errors and trace disconnected redstone before trying the Plotting Table.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000003400"]
-      tasks: [
-        {id: "7AEA000000003501", type: "auram:electrician_milestone", milestone: "ic/compiled", icon: "projectred_fabrication:ic_blueprint"}
-      ]
-      rewards: [
-        {id: "7AEA000000003510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 75}
-        {id: "7AEA000000003511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 4}
-      ]
-    }
-    {
-      id: "7AEA000000003600"
-      title: "Plot the Photomask"
-      icon: "projectred_fabrication:plotting_table"
-      x: -20.49d
-      y: -1.102d
-      description: [
-        "{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Feed the compiled blueprint and a Blank Photomask to a powered Plotting Table.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Take the finished Photomask Set.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The blueprint stays in the table. Plotting takes 200 powered ticks and spends one blank mask.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000003500"]
-      tasks: [
-        {id: "7AEA000000003601", type: "auram:electrician_milestone", milestone: "gear/projectred_fabrication:plotting_table", icon: "projectred_fabrication:plotting_table"}
-        {id: "7AEA000000003602", type: "auram:electrician_milestone", milestone: "gear/projectred_fabrication:blank_photomask", icon: "projectred_fabrication:blank_photomask"}
-        {id: "7AEA000000003603", type: "auram:electrician_milestone", milestone: "ic/plotted", icon: "projectred_fabrication:plotting_table"}
-      ]
-      rewards: [
-        {id: "7AEA000000003610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 69}
-        {id: "7AEA000000003611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 4}
-      ]
-    }
-    {
-      id: "7AEA000000003700"
-      title: "Prepare the Rough Wafer"
-      icon: "projectred_fabrication:rough_silicon_wafer"
-      x: -26.844d
-      y: -1.444d
-      description: [
-        "{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Smelt ordinary Silicon to make a few Rough Silicon Wafers.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Set the Photomask Set aside for etching.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The installed Lithography Table uses the rough-wafer and 64 nm route. Other process buttons in the editor estimate yield.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000003600"]
-      tasks: [
-        {id: "7AEA000000003701", type: "auram:electrician_milestone", milestone: "gear/projectred_fabrication:rough_silicon_wafer", icon: "projectred_fabrication:rough_silicon_wafer"}
-      ]
-      rewards: [
-        {id: "7AEA000000003710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 51}
-        {id: "7AEA000000003711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 2}
-      ]
-    }
-    {
-      id: "7AEA000000003800"
-      title: "Etch a Valid Die"
-      icon: "projectred_fabrication:lithography_table"
-      x: -30.865d
-      y: -1.66d
-      description: [
-        "{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Insert the Photomask Set and a Rough Silicon Wafer into powered Lithography.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Take a Valid Die from its output.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The process uses 1,200 powered ticks and spends a wafer. It tries sixteen candidate dies. Save the mask to run the same design again.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000003700"]
-      tasks: [
-        {id: "7AEA000000003801", type: "auram:electrician_milestone", milestone: "gear/projectred_fabrication:lithography_table", icon: "projectred_fabrication:lithography_table"}
-        {id: "7AEA000000003802", type: "auram:electrician_milestone", milestone: "ic/die", icon: "projectred_fabrication:lithography_table"}
-      ]
-      rewards: [
-        {id: "7AEA000000003810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 72}
-        {id: "7AEA000000003811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 4}
-        {id: "7AEA000000003812", auto: "disabled", type: "random", table_id: 8856891617177563138L}
-      ]
-    }
-    {
-      id: "7AEA000000003900"
-      title: "Read the Native Yield"
-      icon: "projectred_fabrication:invalid_die"
-      x: -33.931d
-      y: 6.508d
-      description: [
-        "{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Compare valid and defective dies in your first batches.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep a rejected die as a sample and check later runs with Wafer Quality.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"At the native rate, each candidate has a 50% defect chance. Actual counts vary by wafer. Valid dies keep the design data.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000003800"]
-      tasks: [
-        {id: "7AEA000000003901", type: "auram:electrician_milestone", milestone: "gear/projectred_fabrication:invalid_die", icon: "projectred_fabrication:invalid_die"}
-      ]
-      rewards: [
-        {id: "7AEA000000003910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 51}
-        {id: "7AEA000000003911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-      ]
-    }
-    {
-      id: "7AEA000000003A00"
-      title: "Package Your Fabricated Gate"
-      icon: "projectred_fabrication:packaging_table"
-      x: -34.074d
-      y: -6.051d
-      description: [
-        "{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Put a Valid Die in the center.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Fill the four corners with Plates, match the edge slots to the design inputs and outputs, then take the Fabricated Gate.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use Conductive Plates for redstone or analog I/O, Bundled Plates for bundled I/O, and plain Plates for unused sides. Incorrect slots show in the table.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000003800"]
-      tasks: [
-        {id: "7AEA000000003A01", type: "auram:electrician_milestone", milestone: "gear/projectred_fabrication:packaging_table", icon: "projectred_fabrication:packaging_table"}
-        {id: "7AEA000000003A02", type: "auram:electrician_milestone", milestone: "ic/packaged", icon: "projectred_fabrication:packaging_table"}
-      ]
-      rewards: [
-        {id: "7AEA000000003A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 75}
-        {id: "7AEA000000003A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 5}
-      ]
-    }
-    {
-      id: "7AEA000000003B00"
-      title: "Wire the Actual Chip"
-      icon: "projectred_fabrication:fabricated_gate"
-      x: -38.0d
-      y: -6.749d
-      description: [
-        "{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Fit the packaged part to a valid face.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Drive its input, observe a live output and check the output edge with your Multimeter.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Compare the signal to the simulated output. The Fabricated Gate carries your specific compiled layout behind one multipart footprint.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000003A00"]
-      tasks: [
-        {id: "7AEA000000003B01", type: "auram:electrician_milestone", milestone: "installed/projectred_fabrication:fabricated_gate", icon: "projectred_fabrication:fabricated_gate"}
-        {id: "7AEA000000003B02", type: "auram:electrician_milestone", milestone: "signal/projectred_fabrication:fabricated_gate", icon: "projectred_fabrication:fabricated_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000003B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 78}
-        {id: "7AEA000000003B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 5}
-      ]
-    }
-    {
-      id: "7AEA000000003C00"
-      title: "Design a Mixed Interface"
-      icon: "projectred_integration:bus_converter_gate"
-      x: -42.925d
-      y: -2.309d
-      description: [
-        "{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Use the editor’s analog or bundled I/O to design a second board, or extend the first bench test with a bus converter.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Signal types and physical packaging inputs must agree. Check the I/O summary before plotting a mask for the second design.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000003B00"]
-      tasks: [
-        {id: "7AEA000000003C01", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:bus_converter_gate", icon: "projectred_integration:bus_converter_gate"}
-        {id: "7AEA000000003C02", type: "auram:electrician_milestone", milestone: "gear/projectred_integration:comparator_gate", icon: "projectred_integration:comparator_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000003C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 66}
-        {id: "7AEA000000003C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 3}
-        {id: "7AEA000000003C12", auto: "disabled", type: "random", table_id: 8856891617177563138L}
-      ]
-    }
-    {
-      id: "7AEA000000003D00"
-      title: "File the Complete IC Build"
-      icon: "projectred_fabrication:fabricated_gate"
-      x: -39.897d
-      y: -12.399d
-      description: [
-        "{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
-        "{\"text\":\"• Compile, plot, etch, package and power a custom gate.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Pick up the finished supplies and Power in the Journal.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep the reusable mask and a copy of your design. The next installation can use the same native supply chain.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AEA000000003B00"]
-      shape: "diamond"
-      size: 1.7d
-      tasks: [
-        {id: "7AEA000000003D01", type: "auram:electrician_milestone", milestone: "ic/compiled", icon: "projectred_fabrication:fabricated_gate"}
-        {id: "7AEA000000003D02", type: "auram:electrician_milestone", milestone: "ic/plotted", icon: "projectred_fabrication:fabricated_gate"}
-        {id: "7AEA000000003D03", type: "auram:electrician_milestone", milestone: "ic/die", icon: "projectred_fabrication:fabricated_gate"}
-        {id: "7AEA000000003D04", type: "auram:electrician_milestone", milestone: "ic/packaged", icon: "projectred_fabrication:fabricated_gate"}
-        {id: "7AEA000000003D05", type: "auram:electrician_milestone", milestone: "installed/projectred_fabrication:fabricated_gate", icon: "projectred_fabrication:fabricated_gate"}
-        {id: "7AEA000000003D06", type: "auram:electrician_milestone", milestone: "signal/projectred_fabrication:fabricated_gate", icon: "projectred_fabrication:fabricated_gate"}
-      ]
-      rewards: [
-        {id: "7AEA000000003D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:electrician", amount: 126}
-        {id: "7AEA000000003D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:electrician", amount: 8}
-        {id: "7AEA000000003D12", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7AEA000000003D13", auto: "disabled", type: "random", table_id: 8856891617177563139L}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "projectred"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: {
+		Count: 1
+		id: "projectred_core:screwdriver"
+		tag: {
+			Damage: 0
+		}
+	}
+	id: "7AEA000000000000"
+	order_index: 20
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Project Red\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make a Screwdriver, Draw Plate, or another piece of Project Red equipment.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Working with an installed part also opens this chapter.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The seven modules share an Electrician skill. Pick any branch and use JEI for its crafting grid.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "projectred_core:screwdriver"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AEA000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AEA000000000110"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AEA000000000111"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "projectred_core:screwdriver"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AEA000000000101"
+				milestone: "discovery"
+				type: "auram:electrician_milestone"
+			}]
+			title: "First Current"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AEA000000000100"]
+			description: [
+				"{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Mine an Electrotine vein, then keep a supply of its dust for the Electrotine Generator.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Overworld has normal and deepslate veins. Botania uses Electrotine in a few alternate recipes, so keep some for the grid.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_exploration:electrotine_ore"
+			id: "7AEA000000000200"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AEA000000000210"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000000211"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "projectred_core:electrotine_dust"
+					id: "7AEA000000000201"
+					milestone: "gear/projectred_core:electrotine_dust"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_exploration:electrotine_ore"
+					id: "7AEA000000000202"
+					milestone: "ore/electrotine_ore"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Survey a Vein"
+			x: -4.248d
+			y: -5.032d
+		}
+		{
+			dependencies: ["7AEA000000000200"]
+			description: [
+				"{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Gather Ruby, Sapphire and Peridot.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare the tool and armor recipes for all three.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Leave a few uncut gems at the bench for matching saws and replacement tools.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_core:ruby"
+			id: "7AEA000000000300"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AEA000000000310"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000000311"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_core:ruby"
+					id: "7AEA000000000301"
+					milestone: "gear/projectred_core:ruby"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:sapphire"
+					id: "7AEA000000000302"
+					milestone: "gear/projectred_core:sapphire"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:peridot"
+					id: "7AEA000000000303"
+					milestone: "gear/projectred_core:peridot"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Three Gem Families"
+			x: -10.02d
+			y: -7.707d
+		}
+		{
+			dependencies: ["7AEA000000000300"]
+			description: [
+				"{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make a Ruby Pickaxe, a Sapphire Sword and Peridot Leggings to try the three gem materials.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Each gem has a complete tool and armor family. Substitute your favorite after comparing the available recipes.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "projectred_exploration:ruby_pickaxe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AEA000000000400"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AEA000000000410"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000000411"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AEA000000000412"
+					table_id: 8856891617177563137L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "projectred_exploration:ruby_pickaxe"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AEA000000000401"
+					milestone: "gear/projectred_exploration:ruby_pickaxe"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "projectred_exploration:sapphire_sword"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AEA000000000402"
+					milestone: "gear/projectred_exploration:sapphire_sword"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "projectred_exploration:peridot_leggings"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AEA000000000403"
+					milestone: "gear/projectred_exploration:peridot_leggings"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Equip a Gem Workshop"
+			x: -15.963d
+			y: -9.943d
+		}
+		{
+			dependencies: ["7AEA000000000400"]
+			description: [
+				"{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Craft an Iron Sickle and an Athame.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try the Sickle on a replaceable plant and try the Athame as a small sword.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"This release gives the Sickle ordinary single-block digging behavior. It also ships wood, stone, gold, diamond and gem variants.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "projectred_exploration:iron_sickle"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AEA000000000500"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AEA000000000510"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000000511"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "projectred_exploration:iron_sickle"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AEA000000000501"
+					milestone: "gear/projectred_exploration:iron_sickle"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "projectred_exploration:athame"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AEA000000000502"
+					milestone: "gear/projectred_exploration:athame"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Sickles and the Athame"
+			x: -20.913d
+			y: -13.027d
+		}
+		{
+			dependencies: ["7AEA000000000200"]
+			description: [
+				"{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Gather both raw metals and smelt an ingot from each.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep the samples for storage or tagged recipes.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Common raw metal and ingot tags cover alternatives from other Auram mods. Use the Project Red variants to complete this survey.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_exploration:raw_silver"
+			id: "7AEA000000000600"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AEA000000000610"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000000611"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_exploration:raw_tin"
+					id: "7AEA000000000601"
+					milestone: "gear/projectred_exploration:raw_tin"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_exploration:raw_silver"
+					id: "7AEA000000000602"
+					milestone: "gear/projectred_exploration:raw_silver"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_exploration:tin_ingot"
+					id: "7AEA000000000603"
+					milestone: "gear/projectred_exploration:tin_ingot"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_exploration:silver_ingot"
+					id: "7AEA000000000604"
+					milestone: "gear/projectred_exploration:silver_ingot"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Refine Tin and Silver"
+			x: -6.433d
+			y: -9.712d
+		}
+		{
+			dependencies: ["7AEA000000000200"]
+			description: [
+				"{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Find a marble deposit and craft regular and brick Marble Walls.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare the plain and brick surfaces behind your wiring.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Project Red Basalt blocks are registered, but this release provides no source vein for its own basalt. The chapter uses the generated marble family.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_exploration:marble_brick"
+			id: "7AEA000000000700"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AEA000000000710"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000000711"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_exploration:marble"
+					id: "7AEA000000000701"
+					milestone: "gear/projectred_exploration:marble"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_exploration:marble_brick"
+					id: "7AEA000000000702"
+					milestone: "gear/projectred_exploration:marble_brick"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_exploration:marble_brick_wall"
+					id: "7AEA000000000703"
+					milestone: "gear/projectred_exploration:marble_brick_wall"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_exploration:marble_wall"
+					id: "7AEA000000000704"
+					milestone: "gear/projectred_exploration:marble_wall"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "From Marble to Walls"
+			x: -3.667d
+			y: -10.529d
+		}
+		{
+			dependencies: ["7AEA000000000700"]
+			description: [
+				"{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make a gem saw and inspect the CBMultipart recipes for covers.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use a compatible cover on a framed wire.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Full-size blocks and fitting covers occupy different spaces. Test access to the cable before enclosing a long run.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "projectred_exploration:peridot_saw"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AEA000000000800"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AEA000000000810"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000000811"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "projectred_exploration:peridot_saw"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AEA000000000801"
+				milestone: "gear/projectred_exploration:peridot_saw"
+				type: "auram:electrician_milestone"
+			}]
+			title: "Cut Multipart Covers"
+			x: -5.316d
+			y: -15.262d
+		}
+		{
+			dependencies: ["7AEA000000000300"]
+			description: [
+				"{\"text\":\"Field Materials\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Use the Wool Gin with wool to recover four String.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Make Woven Cloth with String and a Stick.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Gin takes crafting wear. Auram has retired the colored Project Red backpacks, so the Journal ends this path at workshop materials.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "projectred_exploration:wool_gin"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AEA000000000900"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AEA000000000910"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000000911"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "projectred_exploration:wool_gin"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AEA000000000901"
+					milestone: "gear/projectred_exploration:wool_gin"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:woven_cloth"
+					id: "7AEA000000000902"
+					milestone: "gear/projectred_core:woven_cloth"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Separate Wool Fibers"
+			x: -12.926d
+			y: -12.279d
+		}
+		{
+			dependencies: ["7AEA000000000100"]
+			description: [
+				"{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Gather circuit Plates and make a Draw Plate and Screwdriver.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep the tools near the workbench for later recipes and installed parts.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Draw Plate wears as a crafting remainder. Right-click an installed gate to rotate it with the Screwdriver.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_core:plate"
+			id: "7AEA000000000A00"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AEA000000000A10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000000A11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "projectred_core:plate"
+					id: "7AEA000000000A01"
+					milestone: "gear/projectred_core:plate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "projectred_core:draw_plate"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AEA000000000A02"
+					milestone: "gear/projectred_core:draw_plate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "projectred_core:screwdriver"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AEA000000000A03"
+					milestone: "gear/projectred_core:screwdriver"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "A Drawer of Circuit Parts"
+			x: 2.019d
+			y: -5.796d
+		}
+		{
+			dependencies: ["7AEA000000000A00"]
+			description: [
+				"{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Wind all three coil metals.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Set aside copper for electric systems and consult JEI for the matching machine recipe.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Coils look similar. Match the displayed ingredient and keep a spare Draw Plate if you are crafting a large run.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_core:copper_coil"
+			id: "7AEA000000000B00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AEA000000000B10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000000B11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_core:copper_coil"
+					id: "7AEA000000000B01"
+					milestone: "gear/projectred_core:copper_coil"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:iron_coil"
+					id: "7AEA000000000B02"
+					milestone: "gear/projectred_core:iron_coil"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:gold_coil"
+					id: "7AEA000000000B03"
+					milestone: "gear/projectred_core:gold_coil"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Wind the Coils"
+			x: -0.371d
+			y: -10.896d
+		}
+		{
+			dependencies: ["7AEA000000000B00"]
+			description: [
+				"{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Build a Motor and a Sail using the component recipes.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep the motor for powered machinery.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Woven Cloth and coils show up in different crafting branches. Check recipes before spending the whole batch on one kind of component.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_core:motor"
+			id: "7AEA000000000C00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AEA000000000C10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000000C11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_core:motor"
+					id: "7AEA000000000C01"
+					milestone: "gear/projectred_core:motor"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:sail"
+					id: "7AEA000000000C02"
+					milestone: "gear/projectred_core:sail"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Make a Motor and Sail"
+			x: -0.538d
+			y: -15.795d
+		}
+		{
+			dependencies: ["7AEA000000000A00"]
+			description: [
+				"{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make Conductive, Wired and Bundled Plates.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep some bare plates after the first batch.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Fabrication uses the plain, conductive and bundled plates for different sides of a custom chip.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_core:conductive_plate"
+			id: "7AEA000000000D00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AEA000000000D10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000000D11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AEA000000000D12"
+					table_id: 8856891617177563137L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_core:conductive_plate"
+					id: "7AEA000000000D01"
+					milestone: "gear/projectred_core:conductive_plate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:wired_plate"
+					id: "7AEA000000000D02"
+					milestone: "gear/projectred_core:wired_plate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:bundled_plate"
+					id: "7AEA000000000D03"
+					milestone: "gear/projectred_core:bundled_plate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Build Three Plate Types"
+			x: 2.339d
+			y: -10.751d
+		}
+		{
+			dependencies: ["7AEA000000000D00"]
+			description: [
+				"{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make the Anode, Cathode, Pointer and Platformed Plate.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare their uses on the Logic route.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep these parts separate from the coils and packages so you can tell recipes apart at a glance.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_core:cathode"
+			id: "7AEA000000000E00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AEA000000000E10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000000E11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_core:anode"
+					id: "7AEA000000000E01"
+					milestone: "gear/projectred_core:anode"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:cathode"
+					id: "7AEA000000000E02"
+					milestone: "gear/projectred_core:cathode"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:pointer"
+					id: "7AEA000000000E03"
+					milestone: "gear/projectred_core:pointer"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:platformed_plate"
+					id: "7AEA000000000E04"
+					milestone: "gear/projectred_core:platformed_plate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Populate the Gate Board"
+			x: 3.39d
+			y: -15.583d
+		}
+		{
+			dependencies: ["7AEA000000000A00"]
+			description: [
+				"{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Check the Sand-Coal Compound recipe, smelt a Boule and slice it into eight Silicon using the CBMultipart Diamond Saw.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Reserve some slices to smelt into Rough Silicon Wafers. Use the rest for the doped chips and other recipes.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_core:silicon"
+			id: "7AEA000000000F00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AEA000000000F10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000000F11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_core:sand_coal_comp"
+					id: "7AEA000000000F01"
+					milestone: "gear/projectred_core:sand_coal_comp"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:boule"
+					id: "7AEA000000000F02"
+					milestone: "gear/projectred_core:boule"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:silicon"
+					id: "7AEA000000000F03"
+					milestone: "gear/projectred_core:silicon"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Slice a Silicon Boule"
+			x: 6.212d
+			y: -9.797d
+		}
+		{
+			dependencies: ["7AEA000000000F00"]
+			description: [
+				"{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make the red and Electrotine iron compounds and smelt each to its matching alloy ingot.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Measure the inputs with JEI. Red Alloy gets the wiring branch started and Electrotine Alloy feeds specialized parts.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_core:red_ingot"
+			id: "7AEA000000001000"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AEA000000001010"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000001011"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_core:red_ingot"
+					id: "7AEA000000001001"
+					milestone: "gear/projectred_core:red_ingot"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:electrotine_ingot"
+					id: "7AEA000000001002"
+					milestone: "gear/projectred_core:electrotine_ingot"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Bake Red Alloy and Electrotine"
+			x: 7.193d
+			y: -14.799d
+		}
+		{
+			dependencies: ["7AEA000000000F00"]
+			description: [
+				"{\"text\":\"Circuit Components\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Smelt the Redstone, Glowstone and Electrotine silicon mixes.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Make both of the Core silicon chip components.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Ordinary and energized chips appear as ingredients. A data-bearing Fabricated Gate comes from the separate IC process.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_core:energized_silicon_chip"
+			id: "7AEA000000001100"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AEA000000001110"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000001111"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_core:infused_silicon"
+					id: "7AEA000000001101"
+					milestone: "gear/projectred_core:infused_silicon"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:energized_silicon"
+					id: "7AEA000000001102"
+					milestone: "gear/projectred_core:energized_silicon"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:electrotine_silicon"
+					id: "7AEA000000001103"
+					milestone: "gear/projectred_core:electrotine_silicon"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:silicon_chip"
+					id: "7AEA000000001104"
+					milestone: "gear/projectred_core:silicon_chip"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:energized_silicon_chip"
+					id: "7AEA000000001105"
+					milestone: "gear/projectred_core:energized_silicon_chip"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Dope the Silicon"
+			x: 10.732d
+			y: -13.472d
+		}
+		{
+			dependencies: ["7AEA000000000100"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Install Red Alloy Wire on a solid face.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Add a lever or redstone source at one end and test a receiver at the other.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use a supported corner to carry the wire onto another face. Match the gate inputs to the side that faces the wire.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_transmission:red_alloy_wire"
+			id: "7AEA000000001200"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AEA000000001210"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000001211"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "projectred_transmission:red_alloy_wire"
+					id: "7AEA000000001201"
+					milestone: "gear/projectred_transmission:red_alloy_wire"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_transmission:red_alloy_wire"
+					id: "7AEA000000001202"
+					milestone: "installed/projectred_transmission:red_alloy_wire"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Run a Face Wire"
+			x: 7.733d
+			y: -0.783d
+		}
+		{
+			dependencies: ["7AEA000000001200"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Install a red insulated line and keep a blue line beside it for a second signal.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Test with separate levers.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use the same color along a run. Bare Red Alloy Wire can connect to insulated channels when the circuit layout permits.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_transmission:red_insulated_wire"
+			id: "7AEA000000001300"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AEA000000001310"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000001311"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_transmission:red_insulated_wire"
+					id: "7AEA000000001301"
+					milestone: "gear/projectred_transmission:red_insulated_wire"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_transmission:blue_insulated_wire"
+					id: "7AEA000000001302"
+					milestone: "gear/projectred_transmission:blue_insulated_wire"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_transmission:red_insulated_wire"
+					id: "7AEA000000001303"
+					milestone: "installed/projectred_transmission:red_insulated_wire"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Separate Two Circuits"
+			x: 9.656d
+			y: -7.978d
+		}
+		{
+			dependencies: ["7AEA000000001300"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Connect a Neutral Bundled Cable and try a jacketed variant.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Wire channels with corresponding insulated colors or a bus gate.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A ribbon carries sixteen independent signal strengths. The neutral jacket and a colored jacket make different connections.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_transmission:neutral_bundled_wire"
+			id: "7AEA000000001400"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AEA000000001410"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000001411"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AEA000000001412"
+					table_id: 8856891617177563138L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_transmission:neutral_bundled_wire"
+					id: "7AEA000000001401"
+					milestone: "gear/projectred_transmission:neutral_bundled_wire"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_transmission:red_bundled_wire"
+					id: "7AEA000000001402"
+					milestone: "gear/projectred_transmission:red_bundled_wire"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_transmission:neutral_bundled_wire"
+					id: "7AEA000000001403"
+					milestone: "installed/projectred_transmission:neutral_bundled_wire"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Carry Signals in Ribbon"
+			x: 13.996d
+			y: -11.564d
+		}
+		{
+			dependencies: ["7AEA000000001200"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Install center-mounted Framed Red Alloy Wire.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Make framed insulated and bundled variants for their separate routes.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A center part connects in three dimensions. A face part follows the supporting face. Leave space for microblock covers.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_transmission:framed_red_alloy_wire"
+			id: "7AEA000000001500"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AEA000000001510"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000001511"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_transmission:framed_red_alloy_wire"
+					id: "7AEA000000001501"
+					milestone: "gear/projectred_transmission:framed_red_alloy_wire"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_transmission:neutral_framed_bundled_wire"
+					id: "7AEA000000001502"
+					milestone: "gear/projectred_transmission:neutral_framed_bundled_wire"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_transmission:red_framed_insulated_wire"
+					id: "7AEA000000001503"
+					milestone: "gear/projectred_transmission:red_framed_insulated_wire"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_transmission:framed_red_alloy_wire"
+					id: "7AEA000000001504"
+					milestone: "installed/projectred_transmission:framed_red_alloy_wire"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Route Through the Center"
+			x: 10.991d
+			y: -6.88d
+		}
+		{
+			dependencies: ["7AEA000000001200"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Craft the Multimeter and right-click the actual Project Red wire or gate you want to measure.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The reading goes to just you. Grid Surveyor adds per-color strengths, then gate orientation and electrical measurements as you rank it up.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "projectred_core:multimeter"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AEA000000001600"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AEA000000001610"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000001611"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "projectred_core:multimeter"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AEA000000001601"
+					milestone: "gear/projectred_core:multimeter"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "projectred_core:multimeter"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AEA000000001602"
+					milestone: "meter/circuit"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Read an Installed Circuit"
+			x: 12.117d
+			y: -5.651d
+		}
+		{
+			dependencies: ["7AEA000000001200"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Install a Low Load Power Wire and make its framed counterpart.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use it between the generator and a compatible machine.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Route power separately from signal wire. A conductor shares Project Red charge and still needs a redstone control where the machine calls for one.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_transmission:low_load_power_wire"
+			id: "7AEA000000001700"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AEA000000001710"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000001711"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_transmission:low_load_power_wire"
+					id: "7AEA000000001701"
+					milestone: "gear/projectred_transmission:low_load_power_wire"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_transmission:low_load_framed_power_wire"
+					id: "7AEA000000001702"
+					milestone: "gear/projectred_transmission:low_load_framed_power_wire"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_transmission:low_load_power_wire"
+					id: "7AEA000000001703"
+					milestone: "installed/projectred_transmission:low_load_power_wire"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Lay a Low Load Feeder"
+			x: 13.013d
+			y: -4.315d
+		}
+		{
+			dependencies: ["7AEA000000001200"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Fit a NOT Gate.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Rotate it with a Screwdriver and use a lever to check its input. Keep a Buffer for the circuit that preserves the input.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Sneak-use a Screwdriver when a gate supports a configurable shape. Leave space on both sides of the output for a tester.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_integration:not_gate"
+			id: "7AEA000000001800"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AEA000000001810"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000001811"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "projectred_integration:not_gate"
+					id: "7AEA000000001801"
+					milestone: "gear/projectred_integration:not_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:buffer_gate"
+					id: "7AEA000000001802"
+					milestone: "gear/projectred_integration:buffer_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:not_gate"
+					id: "7AEA000000001803"
+					milestone: "installed/projectred_integration:not_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:not_gate"
+					id: "7AEA000000001804"
+					milestone: "tool/adjusted"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Put a Gate into Service"
+			x: 14.021d
+			y: 1.577d
+		}
+		{
+			dependencies: ["7AEA000000001800"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Build AND, OR and XOR test pairs and compare their NAND, NOR and XNOR inverses.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Toggle each combination of input levers.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use one test lane at a time. Keep input and output runs separate so you can observe each of the four two-input states.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_integration:and_gate"
+			id: "7AEA000000001900"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AEA000000001910"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000001911"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_integration:and_gate"
+					id: "7AEA000000001901"
+					milestone: "gear/projectred_integration:and_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:or_gate"
+					id: "7AEA000000001902"
+					milestone: "gear/projectred_integration:or_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:nand_gate"
+					id: "7AEA000000001903"
+					milestone: "gear/projectred_integration:nand_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:nor_gate"
+					id: "7AEA000000001904"
+					milestone: "gear/projectred_integration:nor_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:xor_gate"
+					id: "7AEA000000001905"
+					milestone: "gear/projectred_integration:xor_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:xnor_gate"
+					id: "7AEA000000001906"
+					milestone: "gear/projectred_integration:xnor_gate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Compare Boolean Truth Tables"
+			x: 19.802d
+			y: -4.198d
+		}
+		{
+			dependencies: ["7AEA000000001800"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make the Timer, Pulse, Repeater and Sequencer gates.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Watch them with a separate indicator lamp for each output.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Timer allows a minimum of four ticks in Auram. Give a timed device a clean edge and leave space for maintenance.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_integration:timer_gate"
+			id: "7AEA000000001A00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AEA000000001A10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000001A11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_integration:timer_gate"
+					id: "7AEA000000001A01"
+					milestone: "gear/projectred_integration:timer_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:pulse_gate"
+					id: "7AEA000000001A02"
+					milestone: "gear/projectred_integration:pulse_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:repeater_gate"
+					id: "7AEA000000001A03"
+					milestone: "gear/projectred_integration:repeater_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:sequencer_gate"
+					id: "7AEA000000001A04"
+					milestone: "gear/projectred_integration:sequencer_gate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Build a Clock and a Pulse"
+			x: 20.501d
+			y: -0.977d
+		}
+		{
+			dependencies: ["7AEA000000001800"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Compare set/reset, toggle, transparent and stacking latch behavior in an isolated row of test circuits.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A memory circuit keeps state across the appropriate edge or control level. Compare its behavior to a directly wired button.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_integration:sr_latch_gate"
+			id: "7AEA000000001B00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AEA000000001B10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000001B11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_integration:sr_latch_gate"
+					id: "7AEA000000001B01"
+					milestone: "gear/projectred_integration:sr_latch_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:toggle_latch_gate"
+					id: "7AEA000000001B02"
+					milestone: "gear/projectred_integration:toggle_latch_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:transparent_latch_gate"
+					id: "7AEA000000001B03"
+					milestone: "gear/projectred_integration:transparent_latch_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:stacking_latch_gate"
+					id: "7AEA000000001B04"
+					milestone: "gear/projectred_integration:stacking_latch_gate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Give a Circuit Memory"
+			x: 20.324d
+			y: 2.286d
+		}
+		{
+			dependencies: ["7AEA000000001800"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make a Multiplexer, Comparator and Counter.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Test the selector and compare weak input against a stronger input.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep adjustable sources on separate lines. Read the Comparator output at the side you actually wired.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_integration:multiplexer_gate"
+			id: "7AEA000000001C00"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AEA000000001C10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000001C11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_integration:multiplexer_gate"
+					id: "7AEA000000001C01"
+					milestone: "gear/projectred_integration:multiplexer_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:comparator_gate"
+					id: "7AEA000000001C02"
+					milestone: "gear/projectred_integration:comparator_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:counter_gate"
+					id: "7AEA000000001C03"
+					milestone: "gear/projectred_integration:counter_gate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Choose and Compare Signals"
+			x: 19.722d
+			y: 4.415d
+		}
+		{
+			dependencies: ["7AEA000000001A00"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Combine a Light Sensor or Rain Sensor with a State Cell or Synchronizer.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try the sensors in a location with an unobstructed sample.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Time and weather can vary between dimensions. Keep a manual indicator at the output when choosing your sensor placement.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_integration:light_sensor_gate"
+			id: "7AEA000000001D00"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AEA000000001D10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000001D11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_integration:light_sensor_gate"
+					id: "7AEA000000001D01"
+					milestone: "gear/projectred_integration:light_sensor_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:rain_sensor_gate"
+					id: "7AEA000000001D02"
+					milestone: "gear/projectred_integration:rain_sensor_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:state_cell_gate"
+					id: "7AEA000000001D03"
+					milestone: "gear/projectred_integration:state_cell_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:synchronizer_gate"
+					id: "7AEA000000001D04"
+					milestone: "gear/projectred_integration:synchronizer_gate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Build Environmental Control"
+			x: 26.68d
+			y: -2.702d
+		}
+		{
+			dependencies: ["7AEA000000001A00"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make the Randomizer and Decoding Randomizer gates.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare their output patterns after applying the same trigger.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use indicators first. Your machine can be connected after its output pattern is understood.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_integration:randomizer_gate"
+			id: "7AEA000000001E00"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AEA000000001E10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000001E11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_integration:randomizer_gate"
+					id: "7AEA000000001E01"
+					milestone: "gear/projectred_integration:randomizer_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:dec_randomizer_gate"
+					id: "7AEA000000001E02"
+					milestone: "gear/projectred_integration:dec_randomizer_gate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Generate Controlled Choices"
+			x: 26.909d
+			y: 0.148d
+		}
+		{
+			dependencies: ["7AEA000000001800"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Build the Null, Invert, Buffer and AND array cells.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare their side and crossing connections when mounted.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"These are multipart cells. Check the gate setting and actual wire routes before treating crossings as independent.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_integration:and_cell_gate"
+			id: "7AEA000000001F00"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AEA000000001F10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000001F11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_integration:null_cell_gate"
+					id: "7AEA000000001F01"
+					milestone: "gear/projectred_integration:null_cell_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:invert_cell_gate"
+					id: "7AEA000000001F02"
+					milestone: "gear/projectred_integration:invert_cell_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:buffer_cell_gate"
+					id: "7AEA000000001F03"
+					milestone: "gear/projectred_integration:buffer_cell_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:and_cell_gate"
+					id: "7AEA000000001F04"
+					milestone: "gear/projectred_integration:and_cell_gate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Fit an Array Cell"
+			x: 18.744d
+			y: 6.461d
+		}
+		{
+			dependencies: ["7AEA000000001400"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Connect a Bundled Cable to the Bus Input Panel and turn on a channel.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check the panel output with the Multimeter.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Transceiver routes the bus under control. The Converter changes between bundled and redstone representations.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_integration:bus_input_panel_gate"
+			id: "7AEA000000002000"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AEA000000002010"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AEA000000002011"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_integration:bus_input_panel_gate"
+					id: "7AEA000000002001"
+					milestone: "gear/projectred_integration:bus_input_panel_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:bus_transceiver_gate"
+					id: "7AEA000000002002"
+					milestone: "gear/projectred_integration:bus_transceiver_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:bus_converter_gate"
+					id: "7AEA000000002003"
+					milestone: "gear/projectred_integration:bus_converter_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:bus_input_panel_gate"
+					id: "7AEA000000002004"
+					milestone: "signal/projectred_integration:bus_input_panel_gate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Drive a Bundled Bus Panel"
+			x: 18.337d
+			y: -15.15d
+		}
+		{
+			dependencies: ["7AEA000000002000"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Feed a Segment Display with a Bundled Cable.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use the Bus Input Panel to make a repeatable test, then compare the Bus Randomizer.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Check the display setting and active channels before taking the panel apart. The Journal uses the installed bus family.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_integration:segment_display_gate"
+			id: "7AEA000000002100"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AEA000000002110"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000002111"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_integration:segment_display_gate"
+					id: "7AEA000000002101"
+					milestone: "gear/projectred_integration:segment_display_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:bus_randomizer_gate"
+					id: "7AEA000000002102"
+					milestone: "gear/projectred_integration:bus_randomizer_gate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Build a Bus Display"
+			x: 21.083d
+			y: -17.419d
+		}
+		{
+			dependencies: ["7AEA000000001800"]
+			description: [
+				"{\"text\":\"Wiring and Logic\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Use your Multimeter on the output edge of a running NOT Gate.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Change the input until its output is on.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A zero reading can be correct. Read the output edge directly, or probe the broad face to check every edge of the part.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_integration:not_gate"
+			id: "7AEA000000002200"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AEA000000002210"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000002211"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "projectred_integration:not_gate"
+				id: "7AEA000000002201"
+				milestone: "signal/projectred_integration:not_gate"
+				type: "auram:electrician_milestone"
+			}]
+			title: "Read a Live Gate Output"
+			x: 17.41d
+			y: 8.383d
+		}
+		{
+			dependencies: ["7AEA000000000100"]
+			description: [
+				"{\"text\":\"Illumination\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make White Illumar and place a standard White Illumar Lamp.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Switch it on using a redstone source.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"There are sixteen colors. Use the plain lamp to confirm your control circuit before replacing it with a different light.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_illumination:white_illumar_lamp"
+			id: "7AEA000000002300"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AEA000000002310"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000002311"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "projectred_core:white_illumar"
+					id: "7AEA000000002301"
+					milestone: "gear/projectred_core:white_illumar"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_illumination:white_illumar_lamp"
+					id: "7AEA000000002302"
+					milestone: "gear/projectred_illumination:white_illumar_lamp"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_illumination:white_illumar_lamp"
+					id: "7AEA000000002303"
+					milestone: "installed/projectred_illumination:white_illumar_lamp"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Light the Bench with Illumar"
+			x: 4.191d
+			y: 5.06d
+		}
+		{
+			dependencies: ["7AEA000000002300"]
+			description: [
+				"{\"text\":\"Illumination\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Install an inverted lamp alongside a standard one.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use the Multimeter on a lit lamp to confirm its output.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The inverted form lights while its input is off. Power it to extinguish the light.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_illumination:red_inverted_illumar_lamp"
+			id: "7AEA000000002400"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AEA000000002410"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000002411"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_illumination:red_inverted_illumar_lamp"
+					id: "7AEA000000002401"
+					milestone: "gear/projectred_illumination:red_inverted_illumar_lamp"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_illumination:red_inverted_illumar_lamp"
+					id: "7AEA000000002402"
+					milestone: "lamp/checked"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Swap the Resting State"
+			x: 9.527d
+			y: 8.068d
+		}
+		{
+			dependencies: ["7AEA000000002300"]
+			description: [
+				"{\"text\":\"Illumination\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make a Fixture and a Fallout Light.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Fit the Fixture to a supported surface and try the other profile in a separate position.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Both are multipart lights. Check their face and the available space around other parts.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_illumination:yellow_fixture_light"
+			id: "7AEA000000002500"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AEA000000002510"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000002511"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_illumination:yellow_fixture_light"
+					id: "7AEA000000002501"
+					milestone: "gear/projectred_illumination:yellow_fixture_light"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_illumination:cyan_fallout_light"
+					id: "7AEA000000002502"
+					milestone: "gear/projectred_illumination:cyan_fallout_light"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_illumination:yellow_fixture_light"
+					id: "7AEA000000002503"
+					milestone: "installed/projectred_illumination:yellow_fixture_light"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Fit Fixture and Fallout Lights"
+			x: 6.57d
+			y: 9.657d
+		}
+		{
+			dependencies: ["7AEA000000002300"]
+			description: [
+				"{\"text\":\"Illumination\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make a Cage Light and a Lantern.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Install the Cage where a compact accent suits your circuit.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Inverted versions also exist for these forms. Use the standard variants first to test the redstone route.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_illumination:orange_cage_light"
+			id: "7AEA000000002600"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AEA000000002610"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000002611"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_illumination:orange_cage_light"
+					id: "7AEA000000002601"
+					milestone: "gear/projectred_illumination:orange_cage_light"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_illumination:purple_lantern"
+					id: "7AEA000000002602"
+					milestone: "gear/projectred_illumination:purple_lantern"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_illumination:orange_cage_light"
+					id: "7AEA000000002603"
+					milestone: "installed/projectred_illumination:orange_cage_light"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Fit Lantern and Cage Lights"
+			x: 4.349d
+			y: 10.374d
+		}
+		{
+			dependencies: ["7AEA000000002400"]
+			description: [
+				"{\"text\":\"Illumination\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Mix Lime, Purple and Orange Illumar.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare visible colors at the same measured light level.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Illumar components can be stocked separately from lamps. Make small batches while trying color combinations.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_core:purple_illumar"
+			id: "7AEA000000002700"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AEA000000002710"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000002711"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AEA000000002712"
+					table_id: 8856891617177563137L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_core:lime_illumar"
+					id: "7AEA000000002701"
+					milestone: "gear/projectred_core:lime_illumar"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:purple_illumar"
+					id: "7AEA000000002702"
+					milestone: "gear/projectred_core:purple_illumar"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:orange_illumar"
+					id: "7AEA000000002703"
+					milestone: "gear/projectred_core:orange_illumar"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Mix an Illumar Palette"
+			x: 15.053d
+			y: 10.75d
+		}
+		{
+			dependencies: ["7AEA000000002400"]
+			description: [
+				"{\"text\":\"Illumination\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Route a Bundled Cable to a Smart Lamp.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Feed it a signal from a Bus Input Panel and use the Multimeter on the lit lamp.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The highest channel determines the light level. Route through a supported bottom or lower side edge and compare single and mixed colors.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_illumination:illumar_smart_lamp"
+			id: "7AEA000000002800"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AEA000000002810"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AEA000000002811"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AEA000000002812"
+					table_id: 8856891617177563138L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_illumination:illumar_smart_lamp"
+					id: "7AEA000000002801"
+					milestone: "gear/projectred_illumination:illumar_smart_lamp"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_illumination:illumar_smart_lamp"
+					id: "7AEA000000002802"
+					milestone: "lamp/smart"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Address a Smart Lamp"
+			x: 12.468d
+			y: 12.556d
+		}
+		{
+			dependencies: ["7AEA000000000100"]
+			description: [
+				"{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make an Electrotine Generator, add Electrotine Dust and wait for it to produce charge.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Read the generator with the Multimeter.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Start with one generator and a short Low Load wire run. The native conductor is separate from the pack’s Forge Energy cables.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_core:electrotine_generator"
+			id: "7AEA000000002900"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AEA000000002910"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000002911"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "projectred_core:electrotine_generator"
+					id: "7AEA000000002901"
+					milestone: "gear/projectred_core:electrotine_generator"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_core:electrotine_generator"
+					id: "7AEA000000002902"
+					milestone: "power/generator"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Bring a Generator Online"
+			x: -3.541d
+			y: 5.346d
+		}
+		{
+			dependencies: ["7AEA000000002900"]
+			description: [
+				"{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Wire a Charging Bench to the generator.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Insert an Empty Battery yourself and give the bench time to charge it.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The upper slots take chargeable items and full outputs move down. Charger Tuning speeds your input slots within available stored power.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_expansion:charging_bench"
+			id: "7AEA000000002A00"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AEA000000002A10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000002A11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AEA000000002A12"
+					table_id: 8856891617177563138L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_expansion:charging_bench"
+					id: "7AEA000000002A01"
+					milestone: "gear/projectred_expansion:charging_bench"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:empty_battery"
+					id: "7AEA000000002A02"
+					milestone: "gear/projectred_expansion:empty_battery"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:charging_bench"
+					id: "7AEA000000002A03"
+					milestone: "charge/transferred"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Charge a Battery by Hand"
+			x: 0.84d
+			y: 10.881d
+		}
+		{
+			dependencies: ["7AEA000000002A00"]
+			description: [
+				"{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Make the Electric Screwdriver.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Recharge it in the Charging Bench and use it to rotate a gate or supported machine.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Recharge after frequent adjustment. Tool Service can preserve charge on either Project Red screwdriver.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "projectred_expansion:electric_screwdriver"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AEA000000002B00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AEA000000002B10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000002B11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "projectred_expansion:electric_screwdriver"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AEA000000002B01"
+					milestone: "gear/projectred_expansion:electric_screwdriver"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "projectred_expansion:battery"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AEA000000002B02"
+					milestone: "gear/projectred_expansion:battery"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Service an Electric Screwdriver"
+			x: 1.218d
+			y: 15.772d
+		}
+		{
+			dependencies: ["7AEA000000002900"]
+			description: [
+				"{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Install a Battery Box and charge it from the generator.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use the Multimeter on the box once it has stored some power.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A stored buffer helps bridge a variable load. Check the light or meter before replacing the generator.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_expansion:battery_box"
+			id: "7AEA000000002C00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AEA000000002C10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000002C11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_expansion:battery_box"
+					id: "7AEA000000002C01"
+					milestone: "gear/projectred_expansion:battery_box"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:battery_box"
+					id: "7AEA000000002C02"
+					milestone: "power/storage"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Build a Power Buffer"
+			x: -2.898d
+			y: 10.67d
+		}
+		{
+			dependencies: ["7AEA000000002900"]
+			description: [
+				"{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Set a valid pattern in the Project Bench grid, add a blank Recipe Plan and use the bench’s write control.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Try a small recipe with clear inputs and put supplies in the bench’s own storage. The plan keeps the recipe pattern.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_expansion:recipe_plan"
+			id: "7AEA000000002D00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AEA000000002D10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000002D11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_expansion:project_bench"
+					id: "7AEA000000002D01"
+					milestone: "gear/projectred_expansion:project_bench"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:recipe_plan"
+					id: "7AEA000000002D02"
+					milestone: "gear/projectred_expansion:recipe_plan"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:recipe_plan"
+					id: "7AEA000000002D03"
+					milestone: "workshop/plan"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Write a Project Bench Plan"
+			x: -6.433d
+			y: 9.712d
+		}
+		{
+			dependencies: ["7AEA000000002D00"]
+			description: [
+				"{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Load your written plan and ingredients into a powered Auto Crafter.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Let it finish once, then use a Multimeter on the machine.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"It needs a valid plan, available inputs, space for results and charge. A different plan can run when the current one is blocked.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_expansion:auto_crafter"
+			id: "7AEA000000002E00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AEA000000002E10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AEA000000002E11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AEA000000002E12"
+					table_id: 8856891617177563138L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_expansion:auto_crafter"
+					id: "7AEA000000002E01"
+					milestone: "gear/projectred_expansion:auto_crafter"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:auto_crafter"
+					id: "7AEA000000002E02"
+					milestone: "workshop/auto_craft"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Commission the Auto Crafter"
+			x: -9.325d
+			y: 14.078d
+		}
+		{
+			dependencies: ["7AEA000000002900"]
+			description: [
+				"{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Pulse a Transposer so it extracts an item from a source inventory.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Connect Pneumatic Tube to a destination chest, then check the delivery-end tube with a Multimeter.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Start with an empty chest as a known-good destination. The current Transposer extracts from inventories, so loose dropped items are unsuitable for this test.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_expansion:pneumatic_tube"
+			id: "7AEA000000002F00"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AEA000000002F10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AEA000000002F11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_expansion:pneumatic_tube"
+					id: "7AEA000000002F01"
+					milestone: "gear/projectred_expansion:pneumatic_tube"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:transposer"
+					id: "7AEA000000002F02"
+					milestone: "gear/projectred_expansion:transposer"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:pneumatic_tube"
+					id: "7AEA000000002F03"
+					milestone: "workshop/tube_delivery"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Deliver a Payload by Tube"
+			x: -9.518d
+			y: 8.075d
+		}
+		{
+			dependencies: ["7AEA000000002F00"]
+			description: [
+				"{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Try a Breaker on an eligible sacrificial block, a Deployer with a safe stack, and a Fire Starter in a contained test bay.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Auram disables Diamond Block Breaker operation. Test each with a separate redstone pulse and leave room for drops or tube routing.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_expansion:block_breaker"
+			id: "7AEA000000003000"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AEA000000003010"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000003011"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_expansion:block_breaker"
+					id: "7AEA000000003001"
+					milestone: "gear/projectred_expansion:block_breaker"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:deployer"
+					id: "7AEA000000003002"
+					milestone: "gear/projectred_expansion:deployer"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:fire_starter"
+					id: "7AEA000000003003"
+					milestone: "gear/projectred_expansion:fire_starter"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Test Three Utility Devices"
+			x: -13.797d
+			y: 11.705d
+		}
+		{
+			dependencies: ["7AEA000000002900"]
+			description: [
+				"{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Connect a charged Frame Motor to a small mounted Frame with a clear path.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Give it a rising redstone edge and check the mover with the Multimeter after it finishes.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Start with one block and an empty destination. The pack caps native moving structures at 1,024 blocks.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_expansion:frame_motor"
+			id: "7AEA000000003100"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AEA000000003110"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AEA000000003111"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_expansion:frame"
+					id: "7AEA000000003101"
+					milestone: "gear/projectred_expansion:frame"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:frame_motor"
+					id: "7AEA000000003102"
+					milestone: "gear/projectred_expansion:frame_motor"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:frame_motor"
+					id: "7AEA000000003103"
+					milestone: "workshop/frame_move"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Move a Real Frame Load"
+			x: -11.938d
+			y: 5.873d
+		}
+		{
+			dependencies: ["7AEA000000003100"]
+			description: [
+				"{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Fit a Frame Actuator to a clear test load.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare its movement orientation with the Motor before sizing up the structure.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Observe the movement direction with one cheap block first. Charge and a clean rising edge are still required.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_expansion:frame_actuator"
+			id: "7AEA000000003200"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AEA000000003210"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000003211"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_expansion:frame_actuator"
+					id: "7AEA000000003201"
+					milestone: "gear/projectred_expansion:frame_actuator"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:frame_actuator"
+					id: "7AEA000000003202"
+					milestone: "installed/projectred_expansion:frame_actuator"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Build an Actuator Stage"
+			x: -17.304d
+			y: 8.513d
+		}
+		{
+			dependencies: ["7AEA000000003000"]
+			description: [
+				"{\"text\":\"Power and Logistics\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Commission the power buffer, charger, plan, powered crafter, tube delivery and completed frame motion.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Include a working Smart Lamp to make the workshop status visible.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Entries can be recorded anywhere on the same player. Inspect each machine with the Multimeter after successful work, and claim the Power in the Journal.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_expansion:project_bench"
+			id: "7AEA000000003300"
+			rewards: [
+				{
+					amount: 120
+					auto: "no_toast"
+					id: "7AEA000000003310"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 7
+					auto: "no_toast"
+					id: "7AEA000000003311"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AEA000000003312"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					id: "7AEA000000003313"
+					table_id: 8856891617177563139L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.7d
+			tasks: [
+				{
+					icon: "projectred_expansion:project_bench"
+					id: "7AEA000000003301"
+					milestone: "workshop/plan"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:project_bench"
+					id: "7AEA000000003302"
+					milestone: "workshop/auto_craft"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:project_bench"
+					id: "7AEA000000003303"
+					milestone: "workshop/tube_delivery"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:project_bench"
+					id: "7AEA000000003304"
+					milestone: "workshop/frame_move"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:project_bench"
+					id: "7AEA000000003305"
+					milestone: "power/storage"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:project_bench"
+					id: "7AEA000000003306"
+					milestone: "charge/transferred"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_expansion:project_bench"
+					id: "7AEA000000003307"
+					milestone: "lamp/smart"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Sign Off the Field Workshop"
+			x: -18.076d
+			y: 15.335d
+		}
+		{
+			dependencies: ["7AEA000000000100"]
+			description: [
+				"{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Place an IC Workbench and insert an IC Blueprint.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Open the editor, choose a small board and name the design.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A useful first circuit is one redstone input feeding the back of a NOT Gate and one output from its front. Leave at least one empty border cell around the logic.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_fabrication:ic_workbench"
+			id: "7AEA000000003400"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AEA000000003410"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000003411"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "projectred_fabrication:ic_workbench"
+					id: "7AEA000000003401"
+					milestone: "gear/projectred_fabrication:ic_workbench"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_fabrication:ic_blueprint"
+					id: "7AEA000000003402"
+					milestone: "gear/projectred_fabrication:ic_blueprint"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Open an IC Workbench"
+			x: -7.781d
+			y: -0.419d
+		}
+		{
+			dependencies: ["7AEA000000003400"]
+			description: [
+				"{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Place a redstone input on one edge and a redstone output on another.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Connect them through the oriented NOT Gate, then compile, test the input in simulation, and crouch-use the table to retrieve the blueprint.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Blue connector markers and input/output settings matter. Look at compile errors and trace disconnected redstone before trying the Plotting Table.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_fabrication:ic_blueprint"
+			id: "7AEA000000003500"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AEA000000003510"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AEA000000003511"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "projectred_fabrication:ic_blueprint"
+				id: "7AEA000000003501"
+				milestone: "ic/compiled"
+				type: "auram:electrician_milestone"
+			}]
+			title: "Compile a Testable Inverter"
+			x: -14.135d
+			y: -0.76d
+		}
+		{
+			dependencies: ["7AEA000000003500"]
+			description: [
+				"{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Feed the compiled blueprint and a Blank Photomask to a powered Plotting Table.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Take the finished Photomask Set.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The blueprint stays in the table. Plotting takes 200 powered ticks and spends one blank mask.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_fabrication:plotting_table"
+			id: "7AEA000000003600"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AEA000000003610"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AEA000000003611"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_fabrication:plotting_table"
+					id: "7AEA000000003601"
+					milestone: "gear/projectred_fabrication:plotting_table"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_fabrication:blank_photomask"
+					id: "7AEA000000003602"
+					milestone: "gear/projectred_fabrication:blank_photomask"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_fabrication:plotting_table"
+					id: "7AEA000000003603"
+					milestone: "ic/plotted"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Plot the Photomask"
+			x: -20.49d
+			y: -1.102d
+		}
+		{
+			dependencies: ["7AEA000000003600"]
+			description: [
+				"{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Smelt ordinary Silicon to make a few Rough Silicon Wafers.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Set the Photomask Set aside for etching.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The installed Lithography Table uses the rough-wafer and 64 nm route. Other process buttons in the editor estimate yield.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_fabrication:rough_silicon_wafer"
+			id: "7AEA000000003700"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AEA000000003710"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AEA000000003711"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "projectred_fabrication:rough_silicon_wafer"
+				id: "7AEA000000003701"
+				milestone: "gear/projectred_fabrication:rough_silicon_wafer"
+				type: "auram:electrician_milestone"
+			}]
+			title: "Prepare the Rough Wafer"
+			x: -26.844d
+			y: -1.444d
+		}
+		{
+			dependencies: ["7AEA000000003700"]
+			description: [
+				"{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Insert the Photomask Set and a Rough Silicon Wafer into powered Lithography.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Take a Valid Die from its output.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The process uses 1,200 powered ticks and spends a wafer. It tries sixteen candidate dies. Save the mask to run the same design again.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_fabrication:lithography_table"
+			id: "7AEA000000003800"
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7AEA000000003810"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AEA000000003811"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AEA000000003812"
+					table_id: 8856891617177563138L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_fabrication:lithography_table"
+					id: "7AEA000000003801"
+					milestone: "gear/projectred_fabrication:lithography_table"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_fabrication:lithography_table"
+					id: "7AEA000000003802"
+					milestone: "ic/die"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Etch a Valid Die"
+			x: -30.865d
+			y: -1.66d
+		}
+		{
+			dependencies: ["7AEA000000003800"]
+			description: [
+				"{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Compare valid and defective dies in your first batches.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep a rejected die as a sample and check later runs with Wafer Quality.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"At the native rate, each candidate has a 50% defect chance. Actual counts vary by wafer. Valid dies keep the design data.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_fabrication:invalid_die"
+			id: "7AEA000000003900"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AEA000000003910"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000003911"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "projectred_fabrication:invalid_die"
+				id: "7AEA000000003901"
+				milestone: "gear/projectred_fabrication:invalid_die"
+				type: "auram:electrician_milestone"
+			}]
+			title: "Read the Native Yield"
+			x: -33.931d
+			y: 6.508d
+		}
+		{
+			dependencies: ["7AEA000000003800"]
+			description: [
+				"{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Put a Valid Die in the center.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Fill the four corners with Plates, match the edge slots to the design inputs and outputs, then take the Fabricated Gate.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use Conductive Plates for redstone or analog I/O, Bundled Plates for bundled I/O, and plain Plates for unused sides. Incorrect slots show in the table.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_fabrication:packaging_table"
+			id: "7AEA000000003A00"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AEA000000003A10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AEA000000003A11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_fabrication:packaging_table"
+					id: "7AEA000000003A01"
+					milestone: "gear/projectred_fabrication:packaging_table"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_fabrication:packaging_table"
+					id: "7AEA000000003A02"
+					milestone: "ic/packaged"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Package Your Fabricated Gate"
+			x: -34.074d
+			y: -6.051d
+		}
+		{
+			dependencies: ["7AEA000000003A00"]
+			description: [
+				"{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Fit the packaged part to a valid face.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Drive its input, observe a live output and check the output edge with your Multimeter.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Compare the signal to the simulated output. The Fabricated Gate carries your specific compiled layout behind one multipart footprint.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_fabrication:fabricated_gate"
+			id: "7AEA000000003B00"
+			rewards: [
+				{
+					amount: 78
+					auto: "no_toast"
+					id: "7AEA000000003B10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AEA000000003B11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_fabrication:fabricated_gate"
+					id: "7AEA000000003B01"
+					milestone: "installed/projectred_fabrication:fabricated_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_fabrication:fabricated_gate"
+					id: "7AEA000000003B02"
+					milestone: "signal/projectred_fabrication:fabricated_gate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Wire the Actual Chip"
+			x: -38.0d
+			y: -6.749d
+		}
+		{
+			dependencies: ["7AEA000000003B00"]
+			description: [
+				"{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Use the editor’s analog or bundled I/O to design a second board, or extend the first bench test with a bus converter.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Signal types and physical packaging inputs must agree. Check the I/O summary before plotting a mask for the second design.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_integration:bus_converter_gate"
+			id: "7AEA000000003C00"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AEA000000003C10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AEA000000003C11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AEA000000003C12"
+					table_id: 8856891617177563138L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "projectred_integration:bus_converter_gate"
+					id: "7AEA000000003C01"
+					milestone: "gear/projectred_integration:bus_converter_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_integration:comparator_gate"
+					id: "7AEA000000003C02"
+					milestone: "gear/projectred_integration:comparator_gate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "Design a Mixed Interface"
+			x: -42.925d
+			y: -2.309d
+		}
+		{
+			dependencies: ["7AEA000000003B00"]
+			description: [
+				"{\"text\":\"Integrated Circuits\",\"color\":\"#EDB18D\",\"bold\":true}"
+				"{\"text\":\"• Compile, plot, etch, package and power a custom gate.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Pick up the finished supplies and Power in the Journal.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep the reusable mask and a copy of your design. The next installation can use the same native supply chain.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "projectred_fabrication:fabricated_gate"
+			id: "7AEA000000003D00"
+			rewards: [
+				{
+					amount: 126
+					auto: "no_toast"
+					id: "7AEA000000003D10"
+					skill: "auram:electrician"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7AEA000000003D11"
+					skill: "auram:electrician"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AEA000000003D12"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					id: "7AEA000000003D13"
+					table_id: 8856891617177563139L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.7d
+			tasks: [
+				{
+					icon: "projectred_fabrication:fabricated_gate"
+					id: "7AEA000000003D01"
+					milestone: "ic/compiled"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_fabrication:fabricated_gate"
+					id: "7AEA000000003D02"
+					milestone: "ic/plotted"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_fabrication:fabricated_gate"
+					id: "7AEA000000003D03"
+					milestone: "ic/die"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_fabrication:fabricated_gate"
+					id: "7AEA000000003D04"
+					milestone: "ic/packaged"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_fabrication:fabricated_gate"
+					id: "7AEA000000003D05"
+					milestone: "installed/projectred_fabrication:fabricated_gate"
+					type: "auram:electrician_milestone"
+				}
+				{
+					icon: "projectred_fabrication:fabricated_gate"
+					id: "7AEA000000003D06"
+					milestone: "signal/projectred_fabrication:fabricated_gate"
+					type: "auram:electrician_milestone"
+				}
+			]
+			title: "File the Complete IC Build"
+			x: -39.897d
+			y: -12.399d
+		}
+	]
+	title: "Project Red"
 }

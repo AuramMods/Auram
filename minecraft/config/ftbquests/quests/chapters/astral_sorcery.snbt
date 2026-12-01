@@ -1,1154 +1,1924 @@
 {
-  id: "7A5A000000000000"
-  group: "7AD1000000000001"
-  filename: "astral_sorcery"
-  title: "Astral Sorcery"
-  icon: "astralsorcery:tome"
-  order_index: -90
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7A5A000000000100"
-      title: "A Stone That Remembers Light"
-      icon: "astralsorcery:aquamarine"
-      x: 0.0d
-      y: -17.0d
-      description: [
-        "{\"text\":\"Follow the river\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Look for pale Aquamarine Shale in sandy shallows and riverbeds.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Dig it with a stone shovel or better and collect the Aquamarine.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• You can also open the Astral Tome from Books or select it in your Book of Holding.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Either discovery opens the Journal chapter and the Astrosorcerer skill. Existing native research also counts.\",\"color\":\"#ced9f6\"}"
-      ]
-      shape: "hexagon"
-      size: 1.35d
-      invisible: 1b
-      invisible_until_tasks: 1
-      tasks: [
-        {id: "7A5A000000000101", type: "auram:astral_milestone", milestone: "discovery"}
-      ]
-      rewards: [
-        {id: "7A5A000000000110", auto: "disabled", type: "item", item: "astralsorcery:parchment", count: 2}
-      ]
-    }
-    {
-      id: "7A5A000000000200"
-      title: "The Astral Tome"
-      icon: "astralsorcery:tome"
-      x: -0.5d
-      y: -13.12d
-      description: [
-        "{\"text\":\"Open your field guide\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Open the Tome and inspect the Shimmer cluster.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• If you need another Tome, check its recipe in JEI.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"The Tome shows native layouts. Later, a Knowledge Sharing Scroll can pass native research to a colleague.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000100"]
-      shape: "hexagon"
-      size: 1.35d
-      tasks: [
-        {id: "7A5A000000000201", type: "auram:astral_milestone", milestone: "tome"}
-      ]
-      rewards: [
-        {id: "7A5A000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 15}
-      ]
-    }
-    {
-      id: "7A5A000000000300"
-      title: "Stone for the Observatory"
-      icon: "astralsorcery:marble_raw"
-      x: 3.14d
-      y: -10.23d
-      description: [
-        "{\"text\":\"Gather raw marble\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Find a pale marble vein and mine some with a stone pickaxe or better.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Keep four raw blocks for the Illuminated Crafting Table before cutting the rest.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Marble shapes are separate structural blocks. Follow the Tome pattern precisely.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000200"]
-      tasks: [
-        {id: "7A5A000000000301", type: "item", item: "astralsorcery:marble_raw"}
-      ]
-      rewards: [
-        {id: "7A5A000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 18}
-      ]
-    }
-    {
-      id: "7A5A000000000400"
-      title: "A Map of the Stars"
-      icon: "astralsorcery:constellation_paper"
-      x: -6.82d
-      y: -10.73d
-      description: [
-        "{\"text\":\"Recover a constellation drawing\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Search old chests in ruins, temples, shipwrecks or strongholds for Constellation Paper.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Pick it up and read the star pattern and moon phases.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"The Tome keeps a copy. Sneak and use the Tome to retrieve a known paper.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000200"]
-      tasks: [
-        {id: "7A5A000000000401", type: "auram:astral_milestone", milestone: "memorized"}
-      ]
-      rewards: [
-        {id: "7A5A000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 24}
-      ]
-    }
-    {
-      id: "7A5A000000000500"
-      title: "Raise the Astrolabe"
-      icon: "astralsorcery:astrolabe"
-      x: -1.5d
-      y: -9.73d
-      description: [
-        "{\"text\":\"Build an Astrolabe\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Follow the Astrolabe recipe in JEI or the Shimmer chapter.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Raise it outdoors after dark. Scroll to move the angle marker.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"The glass shows the stars and helps locate a focal point.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000200"]
-      tasks: [
-        {id: "7A5A000000000501", type: "item", item: "astralsorcery:astrolabe"}
-      ]
-      rewards: [
-        {id: "7A5A000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 24}
-      ]
-    }
-    {
-      id: "7A5A000000000600"
-      title: "Connect the Stars"
-      icon: "astralsorcery:astrolabe"
-      x: -6.82d
-      y: -7.85d
-      description: [
-        "{\"text\":\"Trace a constellation\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Wait for a clear night and the moon phase shown on your paper.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Sneak while looking through the Astrolabe and drag each connection.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Release Sneak to reset the drawing if you need another attempt.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"A good trace records the constellation in the Tome and unlocks Night Reader purchases.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000400", "7A5A000000000500"]
-      shape: "diamond"
-      size: 1.15d
-      tasks: [
-        {id: "7A5A000000000601", type: "auram:astral_milestone", milestone: "charted"}
-      ]
-      rewards: [
-        {id: "7A5A000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 42}
-        {id: "7A5A000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000000700"
-      title: "Where Starlight Falls"
-      icon: "astralsorcery:astrolabe"
-      x: 0.0d
-      y: -6.35d
-      description: [
-        "{\"text\":\"Find a focal point\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Watch for an open bare patch under the night sky.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Scan it through the Astrolabe and adjust the angle until the column appears.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Look at the column long enough for the Tome to remember it.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Remember the location and the constellation. You will return to it for your first recipes.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000500"]
-      shape: "diamond"
-      size: 1.15d
-      tasks: [
-        {id: "7A5A000000000701", type: "auram:astral_milestone", milestone: "focal_point"}
-      ]
-      rewards: [
-        {id: "7A5A000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 42}
-        {id: "7A5A000000000730", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000000800"
-      title: "A Tuning Fork for Starlight"
-      icon: "astralsorcery:wand"
-      x: -5.51d
-      y: -4.46d
-      description: [
-        "{\"text\":\"Leave a single pile\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• At a focal point, drop two raw marble, two Aquamarine and one Ender Pearl into one spot.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Wait for the sparks to settle and pick up the Resonating Wand.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"The wand reveals buried Rock Crystal and starts Astral crafting devices.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000700", "7A5A000000000300"]
-      tasks: [
-        {id: "7A5A000000000801", type: "item", item: "astralsorcery:wand"}
-      ]
-      rewards: [
-        {id: "7A5A000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 42}
-        {id: "7A5A000000000830", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000000900"
-      title: "The Illuminated Crafting Table"
-      icon: "astralsorcery:altar_illumination"
-      x: 2.64d
-      y: -3.96d
-      description: [
-        "{\"text\":\"Teach a crafting table to listen\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• At the open focal point, drop a Crafting Table and four raw marble into one pile.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Collect the Illuminated Crafting Table when the focal recipe completes.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Place it with a clear view of the sky and arrange its first recipe.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Taking the table in hand opens Illumination. Use the wand to start a valid recipe after dark.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000700", "7A5A000000000300"]
-      shape: "hexagon"
-      size: 1.35d
-      tasks: [
-        {id: "7A5A000000000901", type: "auram:astral_milestone", milestone: "tier/illumination"}
-      ]
-      rewards: [
-        {id: "7A5A000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 60}
-        {id: "7A5A000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 2}
-        {id: "7A5A000000000912", auto: "disabled", type: "random", table_id: 8816359220531228673L}
-      ]
-    }
-    {
-      id: "7A5A000000000A00"
-      title: "Cut the Sooty Floor"
-      icon: "astralsorcery:sooty_marble_raw"
-      x: 6.51d
-      y: -4.35d
-      description: [
-        "{\"text\":\"Prepare structural marble\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Use the coal and marble recipe in the Tome to make Sooty Marble.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Cut the shapes needed by the larger altar, including the runed blocks.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Stock spare raw and sooty marble before laying out a full multiblock.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000300"]
-      tasks: [
-        {id: "7A5A000000000A01", type: "item", item: "astralsorcery:sooty_marble_raw"}
-      ]
-      rewards: [
-        {id: "7A5A000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 24}
-        {id: "7A5A000000000A11", auto: "disabled", type: "item", item: "astralsorcery:marble_raw", count: 6}
-      ]
-    }
-    {
-      id: "7A5A000000000B00"
-      title: "Listen Below the Stone"
-      icon: "astralsorcery:rock_crystal"
-      x: -12.79d
-      y: -1.08d
-      description: [
-        "{\"text\":\"Find a Rock Crystal\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Carry the Resonating Wand deep underground and follow its buried sparkle.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Mine the ore yourself using an iron pickaxe or better.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Rock Crystals carry individual properties. Save a good specimen for your tools or optics.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000800"]
-      tasks: [
-        {id: "7A5A000000000B01", type: "auram:astral_milestone", milestone: "advancement/rock_crystal"}
-      ]
-      rewards: [
-        {id: "7A5A000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 39}
-        {id: "7A5A000000000B30", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000000C00"
-      title: "Starlight in a Bucket"
-      icon: "astralsorcery:lightwell"
-      x: 3.32d
-      y: -0.58d
-      description: [
-        "{\"text\":\"Run a Lightwell\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Craft a Lightwell in an Illuminated Crafting Table and leave the basin open to the sky.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Insert Aquamarine or a crystal and wait for a bucket of Liquid Starlight.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Draw it out with a bucket. Pipes can withdraw from the bottom.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"The catalyst stays in the well and wears out. A roof can shatter it early. The well can also make water or lava from different inputs.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000900", "7A5A000000000800"]
-      tasks: [
-        {id: "7A5A000000000C01", type: "item", item: "astralsorcery:liquid_starlight_bucket"}
-      ]
-      rewards: [
-        {id: "7A5A000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 54}
-        {id: "7A5A000000000C11", auto: "disabled", type: "item", item: "astralsorcery:aquamarine", count: 2}
-        {id: "7A5A000000000C30", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000000D00"
-      title: "A Ring of Relays"
-      icon: "astralsorcery:focus_relay"
-      x: 0.87d
-      y: 0.92d
-      description: [
-        "{\"text\":\"Craft Focus Relays\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Lay out the relay recipe in the Illuminated Crafting Table and start it with the wand.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Save relays for the Resonating Altar floor and the constellation pattern at an Attunement Altar.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Check the Tome before building. Different devices use different relay patterns.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000900", "7A5A000000000800"]
-      tasks: [
-        {id: "7A5A000000000D01", type: "item", item: "astralsorcery:focus_relay"}
-      ]
-      rewards: [
-        {id: "7A5A000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 33}
-        {id: "7A5A000000000D11", auto: "disabled", type: "item", item: "astralsorcery:marble_runed", count: 4}
-      ]
-    }
-    {
-      id: "7A5A000000000E00"
-      title: "Write Starlight into Iron"
-      icon: "astralsorcery:starmetal_ingot"
-      x: 7.14d
-      y: -0.58d
-      description: [
-        "{\"text\":\"Make Starmetal\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Leave exposed iron ore at a focal point or drop a pile of raw iron there.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Wait for the transformation into Starmetal Ore or Raw Starmetal, then smelt it.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"This is the regular supply for Starmetal ingots and Stardust.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000900"]
-      tasks: [
-        {id: "7A5A000000000E01", type: "item", item: "astralsorcery:starmetal_ingot"}
-      ]
-      rewards: [
-        {id: "7A5A000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 42}
-        {id: "7A5A000000000E30", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000000F00"
-      title: "Dust from an Ingot"
-      icon: "astralsorcery:stardust"
-      x: 11.01d
-      y: 4.31d
-      description: [
-        "{\"text\":\"Use the Starmetal Chisel\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Craft a Starmetal Chisel, drop an ingot and strike it with the chisel.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Collect the released Stardust. Take spare ingots for the next batch.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Fortune reduces the loss while grinding. Stardust feeds crystal growth, the Luminous upgrade, and lumen work.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000E00"]
-      tasks: [
-        {id: "7A5A000000000F01", type: "item", item: "astralsorcery:stardust"}
-      ]
-      rewards: [
-        {id: "7A5A000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 39}
-        {id: "7A5A000000000F30", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000001000"
-      title: "Grow a Celestial Crystal"
-      icon: "astralsorcery:celestial_crystal"
-      x: -13.06d
-      y: 7.19d
-      description: [
-        "{\"text\":\"Start a crystal cluster\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Drop Stardust and a Rock Crystal into Liquid Starlight over solid ground.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Give the cluster open sky and time. Break it with a pickaxe after it reaches full growth.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"The pool is used in the process. Early harvesting can give only dust or nothing.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000B00", "7A5A000000000C00", "7A5A000000000F00"]
-      hide_dependency_lines: 1b
-      tasks: [
-        {id: "7A5A000000001001", type: "auram:astral_milestone", milestone: "advancement/celestial_crystal"}
-      ]
-      rewards: [
-        {id: "7A5A000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 66}
-        {id: "7A5A000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 2}
-      ]
-    }
-    {
-      id: "7A5A000000001100"
-      title: "Tools Cut from Crystal"
-      icon: "astralsorcery:crystal_pickaxe"
-      x: -12.46d
-      y: 3.31d
-      description: [
-        "{\"text\":\"Shape a crystal tool\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Inspect the crystal properties of your candidates and craft a Crystal Pickaxe at the altar.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Try it on its intended blocks and compare how different crystals change a tool.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Facet Keeper affects normal wear on all native crystal and iridescent tools, including the other tools in this branch.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000B00", "7A5A000000000900"]
-      tasks: [
-        {id: "7A5A000000001101", type: "item", item: "astralsorcery:crystal_pickaxe"}
-      ]
-      rewards: [
-        {id: "7A5A000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 45}
-        {id: "7A5A000000001130", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000001200"
-      title: "Wood Steeped in Starlight"
-      icon: "astralsorcery:infused_wood_infused"
-      x: 6.32d
-      y: 4.81d
-      description: [
-        "{\"text\":\"Make Infused Wood\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Leave a compatible log in Liquid Starlight. Check the conversion in the Tome or JEI.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Collect the infused log and process some into planks for later recipes.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Infused Wood also comes in shaped building blocks and can be made in bulk at the Infuser.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000C00"]
-      tasks: [
-        {id: "7A5A000000001201", type: "item", item: "astralsorcery:infused_wood_infused"}
-      ]
-      rewards: [
-        {id: "7A5A000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 36}
-      ]
-    }
-    {
-      id: "7A5A000000001300"
-      title: "Build and Exchange"
-      icon: "astralsorcery:exchange_wand"
-      x: -10.19d
-      y: -0.08d
-      description: [
-        "{\"text\":\"Make a utility wand\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Craft an Exchange Wand and try it on a small block patch while carrying replacement blocks.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Look up the Formation Wand for repeating a building line.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Start on sample blocks. A wand operation is real block placement or replacement.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000900"]
-      tasks: [
-        {id: "7A5A000000001301", type: "item", item: "astralsorcery:exchange_wand"}
-      ]
-      rewards: [
-        {id: "7A5A000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 39}
-        {id: "7A5A000000001330", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000001400"
-      title: "A Pocketful of Starlight"
-      icon: "astralsorcery:illumination_powder"
-      x: 14.52d
-      y: 8.19d
-      description: [
-        "{\"text\":\"Try the thrown powders\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Make Illumination Powder and throw one to light a dark work site.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• See the Tome for Nocturnal and Vivid Powder and their different uses.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Carry fresh powder before working far from your base.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000F00"]
-      tasks: [
-        {id: "7A5A000000001401", type: "item", item: "astralsorcery:illumination_powder"}
-      ]
-      rewards: [
-        {id: "7A5A000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 36}
-      ]
-    }
-    {
-      id: "7A5A000000001500"
-      title: "Raise the Resonating Table"
-      icon: "astralsorcery:altar_resonance"
-      x: 2.32d
-      y: 4.81d
-      description: [
-        "{\"text\":\"Upgrade the table in place\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Set the Illuminated table recipe with Liquid Starlight, crystal, and shaped marble.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Build the new floor from the Tome diagram using sooty and runed marble and the inner relays.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Check the gap with your wand if the completed floor does not sparkle.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"The native upgrade opens Resonance and its structures. The outer ring can wait until your next major upgrade.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000C00", "7A5A000000000D00", "7A5A000000000A00"]
-      shape: "hexagon"
-      size: 1.35d
-      tasks: [
-        {id: "7A5A000000001501", type: "auram:astral_milestone", milestone: "tier/resonance"}
-      ]
-      rewards: [
-        {id: "7A5A000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 87}
-        {id: "7A5A000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 2}
-        {id: "7A5A000000001512", auto: "disabled", type: "item", item: "astralsorcery:sooty_marble_raw", count: 12}
-      ]
-    }
-    {
-      id: "7A5A000000001600"
-      title: "Lay Out an Attunement Plaza"
-      icon: "astralsorcery:attunement_altar"
-      x: -5.37d
-      y: 8.19d
-      description: [
-        "{\"text\":\"Build the plaza\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Craft the Attunement Altar. Build its wide Sooty Marble plaza under open sky.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• At night, hold the constellation paper and place Focus Relays on the indicated stars.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"A continuous glow on the pattern confirms that the constellation is overhead and the plaza is ready.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000001500"]
-      tasks: [
-        {id: "7A5A000000001601", type: "item", item: "astralsorcery:attunement_altar"}
-      ]
-      rewards: [
-        {id: "7A5A000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 57}
-        {id: "7A5A000000001630", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000001700"
-      title: "Enter a Constellation"
-      icon: "astralsorcery:constellation_paper"
-      x: -12.2d
-      y: 11.08d
-      description: [
-        "{\"text\":\"Stand on the working altar\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Choose a major constellation whose native perk path suits your play.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Stand on the central altar while its discovered constellation is overhead and relays are linked.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Your personal Perks page opens and a valid attunement unlocks Astral Momentum purchases.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000001600"]
-      shape: "hexagon"
-      size: 1.35d
-      tasks: [
-        {id: "7A5A000000001701", type: "auram:astral_milestone", milestone: "attuned"}
-      ]
-      rewards: [
-        {id: "7A5A000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 84}
-        {id: "7A5A000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 3}
-      ]
-    }
-    {
-      id: "7A5A000000001800"
-      title: "Bottle a Pattern in Crystal"
-      icon: "astralsorcery:attuned_rock_crystal"
-      x: -5.82d
-      y: 14.08d
-      description: [
-        "{\"text\":\"Attune a crystal\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Put a Rock Crystal or Celestial Crystal on the working altar for the visible constellation.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Pick up the visibly colored attuned crystal when the ceremony finishes.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"A player and a crystal can have different attunements. Preserve extra crystals for recipes that consume the focus.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000001600"]
-      tasks: [
-        {id: "7A5A000000001801", type: "auram:astral_milestone", milestone: "advancement/attune_crystal"}
-      ]
-      rewards: [
-        {id: "7A5A000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 69}
-        {id: "7A5A000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 2}
-      ]
-    }
-    {
-      id: "7A5A000000001900"
-      title: "Build a Perk Path"
-      icon: "astralsorcery:shifting_star"
-      x: -11.38d
-      y: 14.46d
-      description: [
-        "{\"text\":\"Follow your own constellation\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Open the Tome’s Perks page and spend points on connected nodes.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Use the activity your constellation favors to reach native perk level 10.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Consult Shifting Stars and perk tools before resetting or changing the path.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Native perk XP and Astrosorcerer Skill XP advance different systems.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000001700"]
-      tasks: [
-        {id: "7A5A000000001901", type: "auram:astral_milestone", milestone: "advancement/perk_level_10"}
-      ]
-      rewards: [
-        {id: "7A5A000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 66}
-        {id: "7A5A000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 2}
-      ]
-    }
-    {
-      id: "7A5A000000001A00"
-      title: "Cut and Socket a Dynamism Gem"
-      icon: "astralsorcery:dynamism_gem_sky"
-      x: -15.38d
-      y: 12.96d
-      description: [
-        "{\"text\":\"Grow and use a perk gem\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Put a crystal and Illumination Powder into Liquid Starlight to start a gem cluster.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Grow it under open sky, then collect the gem and socket it in the native Perks page.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Check the Tome for how day and night change native gem results.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Changing your constellation or perk path can affect available socket nodes.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000001700"]
-      tasks: [
-        {id: "7A5A000000001A01", type: "auram:astral_milestone", milestone: "advancement/socket_gem"}
-      ]
-      rewards: [
-        {id: "7A5A000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 66}
-        {id: "7A5A000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 2}
-      ]
-    }
-    {
-      id: "7A5A000000001B00"
-      title: "Keep a Starlight Reserve"
-      icon: "astralsorcery:chalice"
-      x: -0.23d
-      y: 7.69d
-      description: [
-        "{\"text\":\"Build a Containment Chalice\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Craft the Chalice and fill it with Liquid Starlight.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Place it in reach of the Infuser or upgrade recipe that calls for the liquid.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"A single recipe can call for multiple buckets. Verify the amount before you begin.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000001500"]
-      tasks: [
-        {id: "7A5A000000001B01", type: "item", item: "astralsorcery:chalice"}
-      ]
-      rewards: [
-        {id: "7A5A000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 42}
-        {id: "7A5A000000001B11", auto: "disabled", type: "item", item: "astralsorcery:aquamarine", count: 3}
-        {id: "7A5A000000001B30", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000001C00"
-      title: "Build the Starlight Infuser"
-      icon: "astralsorcery:infuser"
-      x: 8.14d
-      y: 8.19d
-      description: [
-        "{\"text\":\"Finish the basin ring\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Craft an Infuser at the Resonating table and follow its complete multiblock pattern.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Fill every required source basin with Liquid Starlight and keep a refill nearby.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"The Infuser runs under a roof or during the day. The basin pattern supplies the starlight.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000001500", "7A5A000000000F00"]
-      tasks: [
-        {id: "7A5A000000001C01", type: "item", item: "astralsorcery:infuser"}
-      ]
-      rewards: [
-        {id: "7A5A000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 51}
-        {id: "7A5A000000001C30", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000001D00"
-      title: "Pressure into a Gem"
-      icon: "astralsorcery:resonating_gem"
-      x: 1.46d
-      y: 11.58d
-      description: [
-        "{\"text\":\"Finish a real infusion\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Put Aquamarine into the Starlight Infuser and start it with the Resonating Wand.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Wait for the Resonating Gem to drop from the Infuser, then refill the spent basin.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"A successful infusion unlocks Precision Infusion purchases. A gifted gem is useful for building later.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000001C00", "7A5A000000001B00"]
-      shape: "diamond"
-      size: 1.15d
-      tasks: [
-        {id: "7A5A000000001D01", type: "auram:astral_milestone", milestone: "recipe/infusion/resonating_gem"}
-      ]
-      rewards: [
-        {id: "7A5A000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 78}
-        {id: "7A5A000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 2}
-        {id: "7A5A000000001D12", auto: "disabled", type: "random", table_id: 8816359220531228674L}
-      ]
-    }
-    {
-      id: "7A5A000000001E00"
-      title: "Two Gates, One Sky"
-      icon: "astralsorcery:celestial_gateway"
-      x: -9.97d
-      y: 6.69d
-      description: [
-        "{\"text\":\"Make a gateway trip\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Build two Celestial Gateways far enough apart to show separate destinations.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Complete the structure under open sky at each site.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Stand on one plate, look at the distant marked destination and select it.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Successful native travel unlocks Gateway Stride. You can name a gateway to recognize the destination.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000001500"]
-      shape: "diamond"
-      size: 1.15d
-      tasks: [
-        {id: "7A5A000000001E01", type: "auram:astral_milestone", milestone: "gateway"}
-      ]
-      rewards: [
-        {id: "7A5A000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 75}
-        {id: "7A5A000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 2}
-      ]
-    }
-    {
-      id: "7A5A000000001F00"
-      title: "Leave Light Behind"
-      icon: "astralsorcery:cave_illuminator"
-      x: 5.05d
-      y: 8.19d
-      description: [
-        "{\"text\":\"Use starlight in the field\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Craft a Tree Beacon and lay out its tree plot with room to grow.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Look up the Cave Illuminator for lighting caves and the Stardew flask for portable lumen effects.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Blink and Grappling Wands are separate Resonance recipes for reaching awkward sites.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000001500"]
-      tasks: [
-        {id: "7A5A000000001F01", type: "item", item: "astralsorcery:tree_beacon"}
-      ]
-      rewards: [
-        {id: "7A5A000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 48}
-        {id: "7A5A000000001F30", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000002000"
-      title: "Follow the Falling Star"
-      icon: "astralsorcery:artifact"
-      x: 12.65d
-      y: 0.42d
-      description: [
-        "{\"text\":\"Recover an Artifact\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Watch for a shooting star around midnight above an open-sky dimension.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Find the landing site before dawn and collect its Artifact.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• The Tome and recipe viewer also document the Akashic Singularity fallback.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"The native artifact discovery opens the Artifact pages. Keep it safely in inventory until you are ready to wake it.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000000900"]
-      tasks: [
-        {id: "7A5A000000002001", type: "auram:astral_milestone", milestone: "artifact"}
-      ]
-      rewards: [
-        {id: "7A5A000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 66}
-        {id: "7A5A000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 2}
-      ]
-    }
-    {
-      id: "7A5A000000002100"
-      title: "Flowers from a Focal Point"
-      icon: "astralsorcery:hyacinth"
-      x: 10.96d
-      y: 7.69d
-      description: [
-        "{\"text\":\"Grow a luminous flower\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Use an Aevitas focal point to turn a small flower into Hyacinth.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Use the other major constellations for Orchid, Thistle, Protea and Iris.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Each flower carries its own aspect for the Lumen Array.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000001500"]
-      tasks: [
-        {id: "7A5A000000002101", type: "item", item: "astralsorcery:hyacinth"}
-      ]
-      rewards: [
-        {id: "7A5A000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 42}
-        {id: "7A5A000000002130", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000002200"
-      title: "Charge a Lumen Array"
-      icon: "astralsorcery:lumen_array"
-      x: 9.33d
-      y: 11.58d
-      description: [
-        "{\"text\":\"Feed the first array\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Craft a Lumen Array, supply Liquid Starlight and insert a matching catalyst flower.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Watch the stored lumen appear in the array before setting up its consumer.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Keep redstone off while producing. An array commits to the first lumen type it produces.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002100", "7A5A000000001B00"]
-      tasks: [
-        {id: "7A5A000000002201", type: "item", item: "astralsorcery:lumen_array"}
-      ]
-      rewards: [
-        {id: "7A5A000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 48}
-        {id: "7A5A000000002211", auto: "disabled", type: "item", item: "astralsorcery:sooty_marble_raw", count: 8}
-        {id: "7A5A000000002230", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000002300"
-      title: "Harvest Solid Lumen"
-      icon: "astralsorcery:lumen_crystallizer"
-      x: 8.46d
-      y: 14.46d
-      description: [
-        "{\"text\":\"Grow a lumen cluster\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Supply a Crystallizer with Liquid Starlight and a catalyst, with a matching array nearby.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Wait for the cluster to form above the plate and harvest a Lumen Crystal by hand.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"A matching lumen crystal can keep this machine supplied with a catalyst. Save extra crystals for binding and later engraving.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002200"]
-      tasks: [
-        {id: "7A5A000000002301", type: "item", item: "astralsorcery:lumen_crystal"}
-      ]
-      rewards: [
-        {id: "7A5A000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 66}
-        {id: "7A5A000000002330", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000002400"
-      title: "Bind a Lumen Charge"
-      icon: "astralsorcery:stardew"
-      x: 13.52d
-      y: 16.85d
-      description: [
-        "{\"text\":\"Carry starlight with you\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Make and fill a Stardew flask, then drop the item, Stardust and a Lumen Crystal into a starlight pool.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Check the bound item’s tooltip and use its aspect. Recharge with a matching crystal.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Armor, mining tools and weapons can also take bindings. The flask is the Journal’s portable example.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002300"]
-      tasks: [
-        {id: "7A5A000000002401", type: "auram:astral_milestone", milestone: "bound_lumen"}
-      ]
-      rewards: [
-        {id: "7A5A000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 57}
-        {id: "7A5A000000002430", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000002500"
-      title: "Join the Lumen Workshops"
-      icon: "astralsorcery:lumen_filament"
-      x: 11.52d
-      y: 13.46d
-      description: [
-        "{\"text\":\"Lay Lumen Filament\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Place lumen filaments to extend a path between a producing array and a compatible consumer.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Check that the consumer accepts that lumen type and that you have enough in reserve.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"The Alchemy Array takes its input from nearby arrays directly. Use filaments for other supported connections.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002200"]
-      tasks: [
-        {id: "7A5A000000002501", type: "item", item: "astralsorcery:lumen_filament"}
-      ]
-      rewards: [
-        {id: "7A5A000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 48}
-        {id: "7A5A000000002530", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000002600"
-      title: "Raise the Luminous Altar"
-      icon: "astralsorcery:altar_luminance"
-      x: -0.96d
-      y: 13.96d
-      description: [
-        "{\"text\":\"Complete the higher relay ring\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Add the raised outer relay ring shown in the enhanced Resonance structure.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Set the Luminous upgrade grid, throw the required Stardust nearby and supply Liquid Starlight in Chalices.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Use the Resonating Wand and watch for the in-place upgrade.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Luminance gives your altar a slot for an attuned crystal. Some recipes consume that focus.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000001500", "7A5A000000001D00"]
-      shape: "hexagon"
-      size: 1.35d
-      tasks: [
-        {id: "7A5A000000002601", type: "auram:astral_milestone", milestone: "tier/luminance"}
-      ]
-      rewards: [
-        {id: "7A5A000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 120}
-        {id: "7A5A000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 3}
-        {id: "7A5A000000002612", auto: "disabled", type: "item", item: "astralsorcery:sooty_marble_runed", count: 8}
-      ]
-    }
-    {
-      id: "7A5A000000002700"
-      title: "Put a Star to Work"
-      icon: "astralsorcery:starlight_focus_rock_crystal"
-      x: -5.28d
-      y: 17.35d
-      description: [
-        "{\"text\":\"Build a Starlight Focus Crystal\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Craft a focus crystal from an attuned crystal with a good size and cut.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Place it inside the focal column for that constellation and look for its fan of light.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"An active focus offers local flight and produces its constellation’s light when that constellation is overhead.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002600", "7A5A000000001800"]
-      tasks: [
-        {id: "7A5A000000002701", type: "item", item: "astralsorcery:starlight_focus_rock_crystal"}
-      ]
-      rewards: [
-        {id: "7A5A000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 75}
-        {id: "7A5A000000002730", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 1}
-      ]
-    }
-    {
-      id: "7A5A000000002800"
-      title: "Bend the Starlight"
-      icon: "astralsorcery:linking_tool"
-      x: -3.32d
-      y: 20.73d
-      description: [
-        "{\"text\":\"Make a transmission line\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Use a Linking Tool to connect the focus and a receiver. Keep links short with a clear line.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Use a Lens to redirect light and a Prism to divide it between targets.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Crystal purity affects the loss at each relay. Fewer relays mean less loss.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002700"]
-      tasks: [
-        {id: "7A5A000000002801", type: "item", item: "astralsorcery:linking_tool"}
-        {id: "7A5A000000002802", type: "item", item: "astralsorcery:lens"}
-        {id: "7A5A000000002803", type: "item", item: "astralsorcery:prism"}
-      ]
-      rewards: [
-        {id: "7A5A000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 72}
-        {id: "7A5A000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 2}
-      ]
-    }
-    {
-      id: "7A5A000000002900"
-      title: "Reforge an Iridescent Tool"
-      icon: "astralsorcery:iridescent_crystal_pickaxe"
-      x: -9.2d
-      y: 16.85d
-      description: [
-        "{\"text\":\"Choose an iridescent upgrade\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Use the Luminous Altar to upgrade any native Crystal Pickaxe, Axe, Shovel or Sword.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Match the recipe’s constellation focus and expect that focus to be consumed.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Test the tool’s new action in the field.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Each tool has a different ability. Sneak can suppress the broad action on the axe or shovel.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002600", "7A5A000000001800"]
-      shape: "diamond"
-      size: 1.15d
-      tasks: [
-        {id: "7A5A000000002901", type: "auram:astral_milestone", milestone: "iridescent_tool"}
-      ]
-      rewards: [
-        {id: "7A5A000000002910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 108}
-        {id: "7A5A000000002911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 3}
-      ]
-    }
-    {
-      id: "7A5A000000002A00"
-      title: "Tune a Resplendent Prism"
-      icon: "astralsorcery:enchantment_amulet"
-      x: -2.09d
-      y: 17.35d
-      description: [
-        "{\"text\":\"Make a Resplendent Prism\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Use the altar recipe with the Shifting Star and the required focus.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Equip the prism in its supported Curios slot and review the enchantment changes.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• If you want a different bonus set, return it to the altar under the reroll recipe.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"An artifact can enhance a prism later, after you decide which bonuses to keep.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002600", "7A5A000000001800"]
-      tasks: [
-        {id: "7A5A000000002A01", type: "item", item: "astralsorcery:enchantment_amulet"}
-      ]
-      rewards: [
-        {id: "7A5A000000002A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 78}
-        {id: "7A5A000000002A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 2}
-      ]
-    }
-    {
-      id: "7A5A000000002B00"
-      title: "Blend New Aspects"
-      icon: "astralsorcery:lumen_alchemy_array"
-      x: 3.5d
-      y: 16.35d
-      description: [
-        "{\"text\":\"Run a Lumen Alchemy Array\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Place the required feeder arrays in direct reach with a clear path to the alchemy array.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Fill with Liquid Starlight, add the recipe’s catalyst and produce a non-elemental lumen.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Crystallize or bind the new aspect to record it if you have yet to discover it.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Run second-tier recipes before third-tier recipes. Follow JEI and the Tome for the exact mixtures.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002600", "7A5A000000002300"]
-      tasks: [
-        {id: "7A5A000000002B01", type: "item", item: "astralsorcery:lumen_alchemy_array"}
-        {id: "7A5A000000002B02", type: "auram:astral_milestone", milestone: "advancement/lumen"}
-      ]
-      rewards: [
-        {id: "7A5A000000002B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 90}
-        {id: "7A5A000000002B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 2}
-      ]
-    }
-    {
-      id: "7A5A000000002C00"
-      title: "Raise the Iridescent Altar"
-      icon: "astralsorcery:altar_radiance"
-      x: 0.04d
-      y: 22.62d
-      description: [
-        "{\"text\":\"Converge the two networks\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Bring all five basic lumen types through the lumen network and feed Armara starlight through the other network.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Fit an Armara focus and provide the shown powders, Stardust and Chalices of Liquid Starlight.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Complete the wider marble floor and corner pillars after the altar upgrades.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"The native Radiance tier opens Stellar Filaments and the final Artifact recipes.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002600", "7A5A000000002800", "7A5A000000002300"]
-      shape: "hexagon"
-      size: 1.35d
-      tasks: [
-        {id: "7A5A000000002C01", type: "auram:astral_milestone", milestone: "tier/radiance"}
-      ]
-      rewards: [
-        {id: "7A5A000000002C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 180}
-        {id: "7A5A000000002C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 3}
-        {id: "7A5A000000002C12", auto: "disabled", type: "random", table_id: 8816359220531228675L}
-      ]
-    }
-    {
-      id: "7A5A000000002D00"
-      title: "Make the Prismatic Spectrum"
-      icon: "astralsorcery:lumen_crystal"
-      x: 4.46d
-      y: 20.73d
-      description: [
-        "{\"text\":\"Bring every aspect together\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Follow the recipe chain from compound lumen through the third tier to Prismatic.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Record Prismatic lumen by producing a native discoverable held form such as its crystal.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"Keep a reserve for the Radiance artifact recipes. The Iridescent Altar upgrade still calls for the five elemental types.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002B00"]
-      shape: "diamond"
-      size: 1.15d
-      tasks: [
-        {id: "7A5A000000002D01", type: "auram:astral_milestone", milestone: "advancement/lumen_prismatic"}
-      ]
-      rewards: [
-        {id: "7A5A000000002D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 135}
-        {id: "7A5A000000002D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 3}
-      ]
-    }
-    {
-      id: "7A5A000000002E00"
-      title: "Raise a Crown of Filaments"
-      icon: "astralsorcery:stellar_filament"
-      x: -2.91d
-      y: 25.5d
-      description: [
-        "{\"text\":\"Build a first Stellar Filament layer\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Make Stellar Filaments with the Radiance recipe and its Aevitas focus.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Set four at the same height in different diagonal quarters around a working focus crystal.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Look for the illuminated layer. Leave space between successive layers.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"A successful layer strengthens the focal column. The Tome shows the allowed placement area.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002C00"]
-      shape: "diamond"
-      size: 1.15d
-      tasks: [
-        {id: "7A5A000000002E01", type: "auram:astral_milestone", milestone: "recipe/altar/stellar_filament"}
-      ]
-      rewards: [
-        {id: "7A5A000000002E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 144}
-        {id: "7A5A000000002E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 3}
-        {id: "7A5A000000002E12", auto: "disabled", type: "item", item: "astralsorcery:stellar_filament", count: 1}
-        {id: "7A5A000000002E13", auto: "disabled", type: "random", table_id: 8816359220531228675L}
-      ]
-    }
-    {
-      id: "7A5A000000002F00"
-      title: "A Work Beyond the Last Page"
-      icon: "astralsorcery:artifact"
-      x: 5.46d
-      y: 25.0d
-      description: [
-        "{\"text\":\"Complete an Artifact Enhancement\",\"color\":\"#9cc9ff\",\"bold\":true}"
-        "{\"text\":\"• Wake your Artifact and solve its requests until it settles. Read each hint before its timer expires.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Feed the Iridescent Altar Prismatic lumen and enough Liquid Starlight, then use the Artifact in a valid enhancement recipe.\",\"color\":\"#e7edff\"}"
-        "{\"text\":\"• Enhance a chosen enchanted item, Dynamism Gem, or Resplendent Prism.\",\"color\":\"#e7edff\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
-        "{\"text\":\"The finished item becomes unique and can be enhanced only once. This completes the main Astrosorcery chapter.\",\"color\":\"#ced9f6\"}"
-      ]
-      dependencies: ["7A5A000000002C00", "7A5A000000002D00"]
-      shape: "hexagon"
-      size: 1.35d
-      tasks: [
-        {id: "7A5A000000002F01", type: "auram:astral_milestone", milestone: "artifact_enhanced"}
-      ]
-      rewards: [
-        {id: "7A5A000000002F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:astrosorcerer", amount: 204}
-        {id: "7A5A000000002F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:astrosorcerer", amount: 3}
-        {id: "7A5A000000002F12", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7A5A000000002F13", auto: "disabled", type: "item", item: "astralsorcery:stardust", count: 16}
-        {id: "7A5A000000002F14", auto: "disabled", type: "item", item: "astralsorcery:stellar_filament", count: 3}
-        {id: "7A5A000000002F15", auto: "disabled", type: "random", table_id: 8816359220531228675L}
-      ]
-    }
-  ]
-  quest_links: []
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "astral_sorcery"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "astralsorcery:tome"
+	id: "7A5A000000000000"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Follow the river\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Look for pale Aquamarine Shale in sandy shallows and riverbeds.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Dig it with a stone shovel or better and collect the Aquamarine.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• You can also open the Astral Tome from Books or select it in your Book of Holding.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Either discovery opens the Journal chapter and the Astrosorcerer skill. Existing native research also counts.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:aquamarine"
+			id: "7A5A000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [{
+				auto: "disabled"
+				count: 2
+				id: "7A5A000000000110"
+				item: "astralsorcery:parchment"
+				type: "item"
+			}]
+			shape: "hexagon"
+			size: 1.35d
+			tasks: [{
+				id: "7A5A000000000101"
+				milestone: "discovery"
+				type: "auram:astral_milestone"
+			}]
+			title: "A Stone That Remembers Light"
+			x: 0.0d
+			y: -17.0d
+		}
+		{
+			dependencies: ["7A5A000000000100"]
+			description: [
+				"{\"text\":\"Open your field guide\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Open the Tome and inspect the Shimmer cluster.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• If you need another Tome, check its recipe in JEI.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"The Tome shows native layouts. Later, a Knowledge Sharing Scroll can pass native research to a colleague.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:tome"
+			id: "7A5A000000000200"
+			rewards: [{
+				amount: 15
+				auto: "no_toast"
+				id: "7A5A000000000210"
+				skill: "auram:astrosorcerer"
+				type: "auram:adapt_skill_xp"
+			}]
+			shape: "hexagon"
+			size: 1.35d
+			tasks: [{
+				id: "7A5A000000000201"
+				milestone: "tome"
+				type: "auram:astral_milestone"
+			}]
+			title: "The Astral Tome"
+			x: -0.5d
+			y: -13.12d
+		}
+		{
+			dependencies: ["7A5A000000000200"]
+			description: [
+				"{\"text\":\"Gather raw marble\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Find a pale marble vein and mine some with a stone pickaxe or better.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Keep four raw blocks for the Illuminated Crafting Table before cutting the rest.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Marble shapes are separate structural blocks. Follow the Tome pattern precisely.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:marble_raw"
+			id: "7A5A000000000300"
+			rewards: [{
+				amount: 18
+				auto: "no_toast"
+				id: "7A5A000000000310"
+				skill: "auram:astrosorcerer"
+				type: "auram:adapt_skill_xp"
+			}]
+			tasks: [{
+				id: "7A5A000000000301"
+				item: "astralsorcery:marble_raw"
+				type: "item"
+			}]
+			title: "Stone for the Observatory"
+			x: 3.14d
+			y: -10.23d
+		}
+		{
+			dependencies: ["7A5A000000000200"]
+			description: [
+				"{\"text\":\"Recover a constellation drawing\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Search old chests in ruins, temples, shipwrecks or strongholds for Constellation Paper.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Pick it up and read the star pattern and moon phases.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"The Tome keeps a copy. Sneak and use the Tome to retrieve a known paper.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:constellation_paper"
+			id: "7A5A000000000400"
+			rewards: [{
+				amount: 24
+				auto: "no_toast"
+				id: "7A5A000000000410"
+				skill: "auram:astrosorcerer"
+				type: "auram:adapt_skill_xp"
+			}]
+			tasks: [{
+				id: "7A5A000000000401"
+				milestone: "memorized"
+				type: "auram:astral_milestone"
+			}]
+			title: "A Map of the Stars"
+			x: -6.82d
+			y: -10.73d
+		}
+		{
+			dependencies: ["7A5A000000000200"]
+			description: [
+				"{\"text\":\"Build an Astrolabe\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Follow the Astrolabe recipe in JEI or the Shimmer chapter.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Raise it outdoors after dark. Scroll to move the angle marker.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"The glass shows the stars and helps locate a focal point.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:astrolabe"
+			id: "7A5A000000000500"
+			rewards: [{
+				amount: 24
+				auto: "no_toast"
+				id: "7A5A000000000510"
+				skill: "auram:astrosorcerer"
+				type: "auram:adapt_skill_xp"
+			}]
+			tasks: [{
+				id: "7A5A000000000501"
+				item: "astralsorcery:astrolabe"
+				type: "item"
+			}]
+			title: "Raise the Astrolabe"
+			x: -1.5d
+			y: -9.73d
+		}
+		{
+			dependencies: [
+				"7A5A000000000400"
+				"7A5A000000000500"
+			]
+			description: [
+				"{\"text\":\"Trace a constellation\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Wait for a clear night and the moon phase shown on your paper.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Sneak while looking through the Astrolabe and drag each connection.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Release Sneak to reset the drawing if you need another attempt.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"A good trace records the constellation in the Tome and unlocks Night Reader purchases.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:astrolabe"
+			id: "7A5A000000000600"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7A5A000000000610"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000000611"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.15d
+			tasks: [{
+				id: "7A5A000000000601"
+				milestone: "charted"
+				type: "auram:astral_milestone"
+			}]
+			title: "Connect the Stars"
+			x: -6.82d
+			y: -7.85d
+		}
+		{
+			dependencies: ["7A5A000000000500"]
+			description: [
+				"{\"text\":\"Find a focal point\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Watch for an open bare patch under the night sky.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Scan it through the Astrolabe and adjust the angle until the column appears.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Look at the column long enough for the Tome to remember it.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Remember the location and the constellation. You will return to it for your first recipes.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:astrolabe"
+			id: "7A5A000000000700"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7A5A000000000710"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000000730"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.15d
+			tasks: [{
+				id: "7A5A000000000701"
+				milestone: "focal_point"
+				type: "auram:astral_milestone"
+			}]
+			title: "Where Starlight Falls"
+			x: 0.0d
+			y: -6.35d
+		}
+		{
+			dependencies: [
+				"7A5A000000000700"
+				"7A5A000000000300"
+			]
+			description: [
+				"{\"text\":\"Leave a single pile\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• At a focal point, drop two raw marble, two Aquamarine and one Ender Pearl into one spot.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Wait for the sparks to settle and pick up the Resonating Wand.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"The wand reveals buried Rock Crystal and starts Astral crafting devices.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:wand"
+			id: "7A5A000000000800"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7A5A000000000810"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000000830"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000000801"
+				item: "astralsorcery:wand"
+				type: "item"
+			}]
+			title: "A Tuning Fork for Starlight"
+			x: -5.51d
+			y: -4.46d
+		}
+		{
+			dependencies: [
+				"7A5A000000000700"
+				"7A5A000000000300"
+			]
+			description: [
+				"{\"text\":\"Teach a crafting table to listen\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• At the open focal point, drop a Crafting Table and four raw marble into one pile.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Collect the Illuminated Crafting Table when the focal recipe completes.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Place it with a clear view of the sky and arrange its first recipe.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Taking the table in hand opens Illumination. Use the wand to start a valid recipe after dark.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:altar_illumination"
+			id: "7A5A000000000900"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7A5A000000000910"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A5A000000000911"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7A5A000000000912"
+					table_id: 8816359220531228673L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.35d
+			tasks: [{
+				id: "7A5A000000000901"
+				milestone: "tier/illumination"
+				type: "auram:astral_milestone"
+			}]
+			title: "The Illuminated Crafting Table"
+			x: 2.64d
+			y: -3.96d
+		}
+		{
+			dependencies: ["7A5A000000000300"]
+			description: [
+				"{\"text\":\"Prepare structural marble\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Use the coal and marble recipe in the Tome to make Sooty Marble.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Cut the shapes needed by the larger altar, including the runed blocks.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Stock spare raw and sooty marble before laying out a full multiblock.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:sooty_marble_raw"
+			id: "7A5A000000000A00"
+			rewards: [
+				{
+					amount: 24
+					auto: "no_toast"
+					id: "7A5A000000000A10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7A5A000000000A11"
+					item: "astralsorcery:marble_raw"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000000A01"
+				item: "astralsorcery:sooty_marble_raw"
+				type: "item"
+			}]
+			title: "Cut the Sooty Floor"
+			x: 6.51d
+			y: -4.35d
+		}
+		{
+			dependencies: ["7A5A000000000800"]
+			description: [
+				"{\"text\":\"Find a Rock Crystal\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Carry the Resonating Wand deep underground and follow its buried sparkle.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Mine the ore yourself using an iron pickaxe or better.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Rock Crystals carry individual properties. Save a good specimen for your tools or optics.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:rock_crystal"
+			id: "7A5A000000000B00"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7A5A000000000B10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000000B30"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000000B01"
+				milestone: "advancement/rock_crystal"
+				type: "auram:astral_milestone"
+			}]
+			title: "Listen Below the Stone"
+			x: -12.79d
+			y: -1.08d
+		}
+		{
+			dependencies: [
+				"7A5A000000000900"
+				"7A5A000000000800"
+			]
+			description: [
+				"{\"text\":\"Run a Lightwell\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Craft a Lightwell in an Illuminated Crafting Table and leave the basin open to the sky.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Insert Aquamarine or a crystal and wait for a bucket of Liquid Starlight.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Draw it out with a bucket. Pipes can withdraw from the bottom.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"The catalyst stays in the well and wears out. A roof can shatter it early. The well can also make water or lava from different inputs.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:lightwell"
+			id: "7A5A000000000C00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7A5A000000000C10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7A5A000000000C11"
+					item: "astralsorcery:aquamarine"
+					type: "item"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000000C30"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000000C01"
+				item: "astralsorcery:liquid_starlight_bucket"
+				type: "item"
+			}]
+			title: "Starlight in a Bucket"
+			x: 3.32d
+			y: -0.58d
+		}
+		{
+			dependencies: [
+				"7A5A000000000900"
+				"7A5A000000000800"
+			]
+			description: [
+				"{\"text\":\"Craft Focus Relays\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Lay out the relay recipe in the Illuminated Crafting Table and start it with the wand.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Save relays for the Resonating Altar floor and the constellation pattern at an Attunement Altar.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Check the Tome before building. Different devices use different relay patterns.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:focus_relay"
+			id: "7A5A000000000D00"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7A5A000000000D10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A5A000000000D11"
+					item: "astralsorcery:marble_runed"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000000D01"
+				item: "astralsorcery:focus_relay"
+				type: "item"
+			}]
+			title: "A Ring of Relays"
+			x: 0.87d
+			y: 0.92d
+		}
+		{
+			dependencies: ["7A5A000000000900"]
+			description: [
+				"{\"text\":\"Make Starmetal\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Leave exposed iron ore at a focal point or drop a pile of raw iron there.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Wait for the transformation into Starmetal Ore or Raw Starmetal, then smelt it.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"This is the regular supply for Starmetal ingots and Stardust.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:starmetal_ingot"
+			id: "7A5A000000000E00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7A5A000000000E10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000000E30"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000000E01"
+				item: "astralsorcery:starmetal_ingot"
+				type: "item"
+			}]
+			title: "Write Starlight into Iron"
+			x: 7.14d
+			y: -0.58d
+		}
+		{
+			dependencies: ["7A5A000000000E00"]
+			description: [
+				"{\"text\":\"Use the Starmetal Chisel\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Craft a Starmetal Chisel, drop an ingot and strike it with the chisel.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Collect the released Stardust. Take spare ingots for the next batch.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Fortune reduces the loss while grinding. Stardust feeds crystal growth, the Luminous upgrade, and lumen work.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:stardust"
+			id: "7A5A000000000F00"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7A5A000000000F10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000000F30"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000000F01"
+				item: "astralsorcery:stardust"
+				type: "item"
+			}]
+			title: "Dust from an Ingot"
+			x: 11.01d
+			y: 4.31d
+		}
+		{
+			dependencies: [
+				"7A5A000000000B00"
+				"7A5A000000000C00"
+				"7A5A000000000F00"
+			]
+			description: [
+				"{\"text\":\"Start a crystal cluster\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Drop Stardust and a Rock Crystal into Liquid Starlight over solid ground.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Give the cluster open sky and time. Break it with a pickaxe after it reaches full growth.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"The pool is used in the process. Early harvesting can give only dust or nothing.\",\"color\":\"#ced9f6\"}"
+			]
+			hide_dependency_lines: true
+			icon: "astralsorcery:celestial_crystal"
+			id: "7A5A000000001000"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7A5A000000001010"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A5A000000001011"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000001001"
+				milestone: "advancement/celestial_crystal"
+				type: "auram:astral_milestone"
+			}]
+			title: "Grow a Celestial Crystal"
+			x: -13.06d
+			y: 7.19d
+		}
+		{
+			dependencies: [
+				"7A5A000000000B00"
+				"7A5A000000000900"
+			]
+			description: [
+				"{\"text\":\"Shape a crystal tool\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Inspect the crystal properties of your candidates and craft a Crystal Pickaxe at the altar.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Try it on its intended blocks and compare how different crystals change a tool.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Facet Keeper affects normal wear on all native crystal and iridescent tools, including the other tools in this branch.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: {
+				Count: 1
+				id: "astralsorcery:crystal_pickaxe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7A5A000000001100"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7A5A000000001110"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000001130"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000001101"
+				item: {
+					Count: 1
+					id: "astralsorcery:crystal_pickaxe"
+					tag: {
+						Damage: 0
+					}
+				}
+				type: "item"
+			}]
+			title: "Tools Cut from Crystal"
+			x: -12.46d
+			y: 3.31d
+		}
+		{
+			dependencies: ["7A5A000000000C00"]
+			description: [
+				"{\"text\":\"Make Infused Wood\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Leave a compatible log in Liquid Starlight. Check the conversion in the Tome or JEI.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Collect the infused log and process some into planks for later recipes.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Infused Wood also comes in shaped building blocks and can be made in bulk at the Infuser.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:infused_wood_infused"
+			id: "7A5A000000001200"
+			rewards: [{
+				amount: 36
+				auto: "no_toast"
+				id: "7A5A000000001210"
+				skill: "auram:astrosorcerer"
+				type: "auram:adapt_skill_xp"
+			}]
+			tasks: [{
+				id: "7A5A000000001201"
+				item: "astralsorcery:infused_wood_infused"
+				type: "item"
+			}]
+			title: "Wood Steeped in Starlight"
+			x: 6.32d
+			y: 4.81d
+		}
+		{
+			dependencies: ["7A5A000000000900"]
+			description: [
+				"{\"text\":\"Make a utility wand\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Craft an Exchange Wand and try it on a small block patch while carrying replacement blocks.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Look up the Formation Wand for repeating a building line.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Start on sample blocks. A wand operation is real block placement or replacement.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:exchange_wand"
+			id: "7A5A000000001300"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7A5A000000001310"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000001330"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000001301"
+				item: "astralsorcery:exchange_wand"
+				type: "item"
+			}]
+			title: "Build and Exchange"
+			x: -10.19d
+			y: -0.08d
+		}
+		{
+			dependencies: ["7A5A000000000F00"]
+			description: [
+				"{\"text\":\"Try the thrown powders\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Make Illumination Powder and throw one to light a dark work site.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• See the Tome for Nocturnal and Vivid Powder and their different uses.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Carry fresh powder before working far from your base.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:illumination_powder"
+			id: "7A5A000000001400"
+			rewards: [{
+				amount: 36
+				auto: "no_toast"
+				id: "7A5A000000001410"
+				skill: "auram:astrosorcerer"
+				type: "auram:adapt_skill_xp"
+			}]
+			tasks: [{
+				id: "7A5A000000001401"
+				item: "astralsorcery:illumination_powder"
+				type: "item"
+			}]
+			title: "A Pocketful of Starlight"
+			x: 14.52d
+			y: 8.19d
+		}
+		{
+			dependencies: [
+				"7A5A000000000C00"
+				"7A5A000000000D00"
+				"7A5A000000000A00"
+			]
+			description: [
+				"{\"text\":\"Upgrade the table in place\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Set the Illuminated table recipe with Liquid Starlight, crystal, and shaped marble.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Build the new floor from the Tome diagram using sooty and runed marble and the inner relays.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Check the gap with your wand if the completed floor does not sparkle.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"The native upgrade opens Resonance and its structures. The outer ring can wait until your next major upgrade.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:altar_resonance"
+			id: "7A5A000000001500"
+			rewards: [
+				{
+					amount: 87
+					auto: "no_toast"
+					id: "7A5A000000001510"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A5A000000001511"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7A5A000000001512"
+					item: "astralsorcery:sooty_marble_raw"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.35d
+			tasks: [{
+				id: "7A5A000000001501"
+				milestone: "tier/resonance"
+				type: "auram:astral_milestone"
+			}]
+			title: "Raise the Resonating Table"
+			x: 2.32d
+			y: 4.81d
+		}
+		{
+			dependencies: ["7A5A000000001500"]
+			description: [
+				"{\"text\":\"Build the plaza\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Craft the Attunement Altar. Build its wide Sooty Marble plaza under open sky.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• At night, hold the constellation paper and place Focus Relays on the indicated stars.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"A continuous glow on the pattern confirms that the constellation is overhead and the plaza is ready.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:attunement_altar"
+			id: "7A5A000000001600"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7A5A000000001610"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000001630"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000001601"
+				item: "astralsorcery:attunement_altar"
+				type: "item"
+			}]
+			title: "Lay Out an Attunement Plaza"
+			x: -5.37d
+			y: 8.19d
+		}
+		{
+			dependencies: ["7A5A000000001600"]
+			description: [
+				"{\"text\":\"Stand on the working altar\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Choose a major constellation whose native perk path suits your play.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Stand on the central altar while its discovered constellation is overhead and relays are linked.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Your personal Perks page opens and a valid attunement unlocks Astral Momentum purchases.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:constellation_paper"
+			id: "7A5A000000001700"
+			rewards: [
+				{
+					amount: 84
+					auto: "no_toast"
+					id: "7A5A000000001710"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A5A000000001711"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.35d
+			tasks: [{
+				id: "7A5A000000001701"
+				milestone: "attuned"
+				type: "auram:astral_milestone"
+			}]
+			title: "Enter a Constellation"
+			x: -12.2d
+			y: 11.08d
+		}
+		{
+			dependencies: ["7A5A000000001600"]
+			description: [
+				"{\"text\":\"Attune a crystal\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Put a Rock Crystal or Celestial Crystal on the working altar for the visible constellation.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Pick up the visibly colored attuned crystal when the ceremony finishes.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"A player and a crystal can have different attunements. Preserve extra crystals for recipes that consume the focus.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:attuned_rock_crystal"
+			id: "7A5A000000001800"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7A5A000000001810"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A5A000000001811"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000001801"
+				milestone: "advancement/attune_crystal"
+				type: "auram:astral_milestone"
+			}]
+			title: "Bottle a Pattern in Crystal"
+			x: -5.82d
+			y: 14.08d
+		}
+		{
+			dependencies: ["7A5A000000001700"]
+			description: [
+				"{\"text\":\"Follow your own constellation\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Open the Tome’s Perks page and spend points on connected nodes.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Use the activity your constellation favors to reach native perk level 10.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Consult Shifting Stars and perk tools before resetting or changing the path.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Native perk XP and Astrosorcerer Skill XP advance different systems.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:shifting_star"
+			id: "7A5A000000001900"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7A5A000000001910"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A5A000000001911"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000001901"
+				milestone: "advancement/perk_level_10"
+				type: "auram:astral_milestone"
+			}]
+			title: "Build a Perk Path"
+			x: -11.38d
+			y: 14.46d
+		}
+		{
+			dependencies: ["7A5A000000001700"]
+			description: [
+				"{\"text\":\"Grow and use a perk gem\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Put a crystal and Illumination Powder into Liquid Starlight to start a gem cluster.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Grow it under open sky, then collect the gem and socket it in the native Perks page.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Check the Tome for how day and night change native gem results.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Changing your constellation or perk path can affect available socket nodes.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:dynamism_gem_sky"
+			id: "7A5A000000001A00"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7A5A000000001A10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A5A000000001A11"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000001A01"
+				milestone: "advancement/socket_gem"
+				type: "auram:astral_milestone"
+			}]
+			title: "Cut and Socket a Dynamism Gem"
+			x: -15.38d
+			y: 12.96d
+		}
+		{
+			dependencies: ["7A5A000000001500"]
+			description: [
+				"{\"text\":\"Build a Containment Chalice\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Craft the Chalice and fill it with Liquid Starlight.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Place it in reach of the Infuser or upgrade recipe that calls for the liquid.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"A single recipe can call for multiple buckets. Verify the amount before you begin.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:chalice"
+			id: "7A5A000000001B00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7A5A000000001B10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7A5A000000001B11"
+					item: "astralsorcery:aquamarine"
+					type: "item"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000001B30"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000001B01"
+				item: "astralsorcery:chalice"
+				type: "item"
+			}]
+			title: "Keep a Starlight Reserve"
+			x: -0.23d
+			y: 7.69d
+		}
+		{
+			dependencies: [
+				"7A5A000000001500"
+				"7A5A000000000F00"
+			]
+			description: [
+				"{\"text\":\"Finish the basin ring\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Craft an Infuser at the Resonating table and follow its complete multiblock pattern.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Fill every required source basin with Liquid Starlight and keep a refill nearby.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"The Infuser runs under a roof or during the day. The basin pattern supplies the starlight.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:infuser"
+			id: "7A5A000000001C00"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7A5A000000001C10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000001C30"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000001C01"
+				item: "astralsorcery:infuser"
+				type: "item"
+			}]
+			title: "Build the Starlight Infuser"
+			x: 8.14d
+			y: 8.19d
+		}
+		{
+			dependencies: [
+				"7A5A000000001C00"
+				"7A5A000000001B00"
+			]
+			description: [
+				"{\"text\":\"Finish a real infusion\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Put Aquamarine into the Starlight Infuser and start it with the Resonating Wand.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Wait for the Resonating Gem to drop from the Infuser, then refill the spent basin.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"A successful infusion unlocks Precision Infusion purchases. A gifted gem is useful for building later.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:resonating_gem"
+			id: "7A5A000000001D00"
+			rewards: [
+				{
+					amount: 78
+					auto: "no_toast"
+					id: "7A5A000000001D10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A5A000000001D11"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7A5A000000001D12"
+					table_id: 8816359220531228674L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.15d
+			tasks: [{
+				id: "7A5A000000001D01"
+				milestone: "recipe/infusion/resonating_gem"
+				type: "auram:astral_milestone"
+			}]
+			title: "Pressure into a Gem"
+			x: 1.46d
+			y: 11.58d
+		}
+		{
+			dependencies: ["7A5A000000001500"]
+			description: [
+				"{\"text\":\"Make a gateway trip\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Build two Celestial Gateways far enough apart to show separate destinations.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Complete the structure under open sky at each site.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Stand on one plate, look at the distant marked destination and select it.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Successful native travel unlocks Gateway Stride. You can name a gateway to recognize the destination.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:celestial_gateway"
+			id: "7A5A000000001E00"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7A5A000000001E10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A5A000000001E11"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.15d
+			tasks: [{
+				id: "7A5A000000001E01"
+				milestone: "gateway"
+				type: "auram:astral_milestone"
+			}]
+			title: "Two Gates, One Sky"
+			x: -9.97d
+			y: 6.69d
+		}
+		{
+			dependencies: ["7A5A000000001500"]
+			description: [
+				"{\"text\":\"Use starlight in the field\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Craft a Tree Beacon and lay out its tree plot with room to grow.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Look up the Cave Illuminator for lighting caves and the Stardew flask for portable lumen effects.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Blink and Grappling Wands are separate Resonance recipes for reaching awkward sites.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:cave_illuminator"
+			id: "7A5A000000001F00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7A5A000000001F10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000001F30"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000001F01"
+				item: "astralsorcery:tree_beacon"
+				type: "item"
+			}]
+			title: "Leave Light Behind"
+			x: 5.05d
+			y: 8.19d
+		}
+		{
+			dependencies: ["7A5A000000000900"]
+			description: [
+				"{\"text\":\"Recover an Artifact\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Watch for a shooting star around midnight above an open-sky dimension.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Find the landing site before dawn and collect its Artifact.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• The Tome and recipe viewer also document the Akashic Singularity fallback.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"The native artifact discovery opens the Artifact pages. Keep it safely in inventory until you are ready to wake it.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:artifact"
+			id: "7A5A000000002000"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7A5A000000002010"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A5A000000002011"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000002001"
+				milestone: "artifact"
+				type: "auram:astral_milestone"
+			}]
+			title: "Follow the Falling Star"
+			x: 12.65d
+			y: 0.42d
+		}
+		{
+			dependencies: ["7A5A000000001500"]
+			description: [
+				"{\"text\":\"Grow a luminous flower\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Use an Aevitas focal point to turn a small flower into Hyacinth.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Use the other major constellations for Orchid, Thistle, Protea and Iris.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Each flower carries its own aspect for the Lumen Array.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:hyacinth"
+			id: "7A5A000000002100"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7A5A000000002110"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000002130"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000002101"
+				item: "astralsorcery:hyacinth"
+				type: "item"
+			}]
+			title: "Flowers from a Focal Point"
+			x: 10.96d
+			y: 7.69d
+		}
+		{
+			dependencies: [
+				"7A5A000000002100"
+				"7A5A000000001B00"
+			]
+			description: [
+				"{\"text\":\"Feed the first array\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Craft a Lumen Array, supply Liquid Starlight and insert a matching catalyst flower.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Watch the stored lumen appear in the array before setting up its consumer.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Keep redstone off while producing. An array commits to the first lumen type it produces.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:lumen_array"
+			id: "7A5A000000002200"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7A5A000000002210"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7A5A000000002211"
+					item: "astralsorcery:sooty_marble_raw"
+					type: "item"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000002230"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000002201"
+				item: "astralsorcery:lumen_array"
+				type: "item"
+			}]
+			title: "Charge a Lumen Array"
+			x: 9.33d
+			y: 11.58d
+		}
+		{
+			dependencies: ["7A5A000000002200"]
+			description: [
+				"{\"text\":\"Grow a lumen cluster\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Supply a Crystallizer with Liquid Starlight and a catalyst, with a matching array nearby.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Wait for the cluster to form above the plate and harvest a Lumen Crystal by hand.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"A matching lumen crystal can keep this machine supplied with a catalyst. Save extra crystals for binding and later engraving.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:lumen_crystallizer"
+			id: "7A5A000000002300"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7A5A000000002310"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000002330"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000002301"
+				item: "astralsorcery:lumen_crystal"
+				type: "item"
+			}]
+			title: "Harvest Solid Lumen"
+			x: 8.46d
+			y: 14.46d
+		}
+		{
+			dependencies: ["7A5A000000002300"]
+			description: [
+				"{\"text\":\"Carry starlight with you\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Make and fill a Stardew flask, then drop the item, Stardust and a Lumen Crystal into a starlight pool.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Check the bound item’s tooltip and use its aspect. Recharge with a matching crystal.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Armor, mining tools and weapons can also take bindings. The flask is the Journal’s portable example.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:stardew"
+			id: "7A5A000000002400"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7A5A000000002410"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000002430"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000002401"
+				milestone: "bound_lumen"
+				type: "auram:astral_milestone"
+			}]
+			title: "Bind a Lumen Charge"
+			x: 13.52d
+			y: 16.85d
+		}
+		{
+			dependencies: ["7A5A000000002200"]
+			description: [
+				"{\"text\":\"Lay Lumen Filament\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Place lumen filaments to extend a path between a producing array and a compatible consumer.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Check that the consumer accepts that lumen type and that you have enough in reserve.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"The Alchemy Array takes its input from nearby arrays directly. Use filaments for other supported connections.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:lumen_filament"
+			id: "7A5A000000002500"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7A5A000000002510"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000002530"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000002501"
+				item: "astralsorcery:lumen_filament"
+				type: "item"
+			}]
+			title: "Join the Lumen Workshops"
+			x: 11.52d
+			y: 13.46d
+		}
+		{
+			dependencies: [
+				"7A5A000000001500"
+				"7A5A000000001D00"
+			]
+			description: [
+				"{\"text\":\"Complete the higher relay ring\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Add the raised outer relay ring shown in the enhanced Resonance structure.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Set the Luminous upgrade grid, throw the required Stardust nearby and supply Liquid Starlight in Chalices.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Use the Resonating Wand and watch for the in-place upgrade.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Luminance gives your altar a slot for an attuned crystal. Some recipes consume that focus.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:altar_luminance"
+			id: "7A5A000000002600"
+			rewards: [
+				{
+					amount: 120
+					auto: "no_toast"
+					id: "7A5A000000002610"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A5A000000002611"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7A5A000000002612"
+					item: "astralsorcery:sooty_marble_runed"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.35d
+			tasks: [{
+				id: "7A5A000000002601"
+				milestone: "tier/luminance"
+				type: "auram:astral_milestone"
+			}]
+			title: "Raise the Luminous Altar"
+			x: -0.96d
+			y: 13.96d
+		}
+		{
+			dependencies: [
+				"7A5A000000002600"
+				"7A5A000000001800"
+			]
+			description: [
+				"{\"text\":\"Build a Starlight Focus Crystal\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Craft a focus crystal from an attuned crystal with a good size and cut.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Place it inside the focal column for that constellation and look for its fan of light.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"An active focus offers local flight and produces its constellation’s light when that constellation is overhead.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:starlight_focus_rock_crystal"
+			id: "7A5A000000002700"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7A5A000000002710"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000002730"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000002701"
+				item: "astralsorcery:starlight_focus_rock_crystal"
+				type: "item"
+			}]
+			title: "Put a Star to Work"
+			x: -5.28d
+			y: 17.35d
+		}
+		{
+			dependencies: ["7A5A000000002700"]
+			description: [
+				"{\"text\":\"Make a transmission line\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Use a Linking Tool to connect the focus and a receiver. Keep links short with a clear line.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Use a Lens to redirect light and a Prism to divide it between targets.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Crystal purity affects the loss at each relay. Fewer relays mean less loss.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:linking_tool"
+			id: "7A5A000000002800"
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7A5A000000002810"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A5A000000002811"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7A5A000000002801"
+					item: "astralsorcery:linking_tool"
+					type: "item"
+				}
+				{
+					id: "7A5A000000002802"
+					item: "astralsorcery:lens"
+					type: "item"
+				}
+				{
+					id: "7A5A000000002803"
+					item: "astralsorcery:prism"
+					type: "item"
+				}
+			]
+			title: "Bend the Starlight"
+			x: -3.32d
+			y: 20.73d
+		}
+		{
+			dependencies: [
+				"7A5A000000002600"
+				"7A5A000000001800"
+			]
+			description: [
+				"{\"text\":\"Choose an iridescent upgrade\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Use the Luminous Altar to upgrade any native Crystal Pickaxe, Axe, Shovel or Sword.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Match the recipe’s constellation focus and expect that focus to be consumed.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Test the tool’s new action in the field.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Each tool has a different ability. Sneak can suppress the broad action on the axe or shovel.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: {
+				Count: 1
+				id: "astralsorcery:iridescent_crystal_pickaxe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7A5A000000002900"
+			rewards: [
+				{
+					amount: 108
+					auto: "no_toast"
+					id: "7A5A000000002910"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A5A000000002911"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.15d
+			tasks: [{
+				id: "7A5A000000002901"
+				milestone: "iridescent_tool"
+				type: "auram:astral_milestone"
+			}]
+			title: "Reforge an Iridescent Tool"
+			x: -9.2d
+			y: 16.85d
+		}
+		{
+			dependencies: [
+				"7A5A000000002600"
+				"7A5A000000001800"
+			]
+			description: [
+				"{\"text\":\"Make a Resplendent Prism\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Use the altar recipe with the Shifting Star and the required focus.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Equip the prism in its supported Curios slot and review the enchantment changes.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• If you want a different bonus set, return it to the altar under the reroll recipe.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"An artifact can enhance a prism later, after you decide which bonuses to keep.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:enchantment_amulet"
+			id: "7A5A000000002A00"
+			rewards: [
+				{
+					amount: 78
+					auto: "no_toast"
+					id: "7A5A000000002A10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A5A000000002A11"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A5A000000002A01"
+				item: "astralsorcery:enchantment_amulet"
+				type: "item"
+			}]
+			title: "Tune a Resplendent Prism"
+			x: -2.09d
+			y: 17.35d
+		}
+		{
+			dependencies: [
+				"7A5A000000002600"
+				"7A5A000000002300"
+			]
+			description: [
+				"{\"text\":\"Run a Lumen Alchemy Array\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Place the required feeder arrays in direct reach with a clear path to the alchemy array.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Fill with Liquid Starlight, add the recipe’s catalyst and produce a non-elemental lumen.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Crystallize or bind the new aspect to record it if you have yet to discover it.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Run second-tier recipes before third-tier recipes. Follow JEI and the Tome for the exact mixtures.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:lumen_alchemy_array"
+			id: "7A5A000000002B00"
+			rewards: [
+				{
+					amount: 90
+					auto: "no_toast"
+					id: "7A5A000000002B10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A5A000000002B11"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7A5A000000002B01"
+					item: "astralsorcery:lumen_alchemy_array"
+					type: "item"
+				}
+				{
+					id: "7A5A000000002B02"
+					milestone: "advancement/lumen"
+					type: "auram:astral_milestone"
+				}
+			]
+			title: "Blend New Aspects"
+			x: 3.5d
+			y: 16.35d
+		}
+		{
+			dependencies: [
+				"7A5A000000002600"
+				"7A5A000000002800"
+				"7A5A000000002300"
+			]
+			description: [
+				"{\"text\":\"Converge the two networks\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Bring all five basic lumen types through the lumen network and feed Armara starlight through the other network.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Fit an Armara focus and provide the shown powders, Stardust and Chalices of Liquid Starlight.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Complete the wider marble floor and corner pillars after the altar upgrades.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"The native Radiance tier opens Stellar Filaments and the final Artifact recipes.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:altar_radiance"
+			id: "7A5A000000002C00"
+			rewards: [
+				{
+					amount: 180
+					auto: "no_toast"
+					id: "7A5A000000002C10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A5A000000002C11"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7A5A000000002C12"
+					table_id: 8816359220531228675L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.35d
+			tasks: [{
+				id: "7A5A000000002C01"
+				milestone: "tier/radiance"
+				type: "auram:astral_milestone"
+			}]
+			title: "Raise the Iridescent Altar"
+			x: 0.04d
+			y: 22.62d
+		}
+		{
+			dependencies: ["7A5A000000002B00"]
+			description: [
+				"{\"text\":\"Bring every aspect together\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Follow the recipe chain from compound lumen through the third tier to Prismatic.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Record Prismatic lumen by producing a native discoverable held form such as its crystal.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"Keep a reserve for the Radiance artifact recipes. The Iridescent Altar upgrade still calls for the five elemental types.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:lumen_crystal"
+			id: "7A5A000000002D00"
+			rewards: [
+				{
+					amount: 135
+					auto: "no_toast"
+					id: "7A5A000000002D10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A5A000000002D11"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.15d
+			tasks: [{
+				id: "7A5A000000002D01"
+				milestone: "advancement/lumen_prismatic"
+				type: "auram:astral_milestone"
+			}]
+			title: "Make the Prismatic Spectrum"
+			x: 4.46d
+			y: 20.73d
+		}
+		{
+			dependencies: ["7A5A000000002C00"]
+			description: [
+				"{\"text\":\"Build a first Stellar Filament layer\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Make Stellar Filaments with the Radiance recipe and its Aevitas focus.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Set four at the same height in different diagonal quarters around a working focus crystal.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Look for the illuminated layer. Leave space between successive layers.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"A successful layer strengthens the focal column. The Tome shows the allowed placement area.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:stellar_filament"
+			id: "7A5A000000002E00"
+			rewards: [
+				{
+					amount: 144
+					auto: "no_toast"
+					id: "7A5A000000002E10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A5A000000002E11"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7A5A000000002E12"
+					item: "astralsorcery:stellar_filament"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7A5A000000002E13"
+					table_id: 8816359220531228675L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.15d
+			tasks: [{
+				id: "7A5A000000002E01"
+				milestone: "recipe/altar/stellar_filament"
+				type: "auram:astral_milestone"
+			}]
+			title: "Raise a Crown of Filaments"
+			x: -2.91d
+			y: 25.5d
+		}
+		{
+			dependencies: [
+				"7A5A000000002C00"
+				"7A5A000000002D00"
+			]
+			description: [
+				"{\"text\":\"Complete an Artifact Enhancement\",\"color\":\"#9cc9ff\",\"bold\":true}"
+				"{\"text\":\"• Wake your Artifact and solve its requests until it settles. Read each hint before its timer expires.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Feed the Iridescent Altar Prismatic lumen and enough Liquid Starlight, then use the Artifact in a valid enhancement recipe.\",\"color\":\"#e7edff\"}"
+				"{\"text\":\"• Enhance a chosen enchanted item, Dynamism Gem, or Resplendent Prism.\",\"color\":\"#e7edff\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#b1a0f2\",\"bold\":true}"
+				"{\"text\":\"The finished item becomes unique and can be enhanced only once. This completes the main Astrosorcery chapter.\",\"color\":\"#ced9f6\"}"
+			]
+			icon: "astralsorcery:artifact"
+			id: "7A5A000000002F00"
+			rewards: [
+				{
+					amount: 204
+					auto: "no_toast"
+					id: "7A5A000000002F10"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A5A000000002F11"
+					skill: "auram:astrosorcerer"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A5A000000002F12"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 16
+					id: "7A5A000000002F13"
+					item: "astralsorcery:stardust"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7A5A000000002F14"
+					item: "astralsorcery:stellar_filament"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7A5A000000002F15"
+					table_id: 8816359220531228675L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.35d
+			tasks: [{
+				id: "7A5A000000002F01"
+				milestone: "artifact_enhanced"
+				type: "auram:astral_milestone"
+			}]
+			title: "A Work Beyond the Last Page"
+			x: 5.46d
+			y: 25.0d
+		}
+	]
+	title: "Astral Sorcery"
 }

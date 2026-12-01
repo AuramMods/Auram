@@ -1,1055 +1,2033 @@
 {
-  id: "7AFE000000000000"
-  group: "7AD1000000000001"
-  filename: "psychedelicraft"
-  title: "Psychedelicraft"
-  icon: "psychedelicraft:distillery"
-  order_index: -46
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AFE000000000100"
-      title: "A Field Guide to Psychedelicraft"
-      icon: "psychedelicraft:distillery"
-      x: 0d
-      y: 0d
-      description: [
-        "{\"text\":\"Psychedelicraft\",\"color\":\"#E8ACBE\",\"bold\":true}"
-        "{\"text\":\"• Open the Psychedelicraft Field Guide from Books, or build a piece of workshop equipment.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A Book and Red Dye make the guide. A Tome can open the same book from its active form.\",\"color\":\"#EEE9DA\"}"
-      ]
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000101", type: "auram:drugs_milestone", milestone: "discovery", icon: "psychedelicraft:distillery"}
-      ]
-      rewards: [
-        {id: "7AFE000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 30}
-        {id: "7AFE000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 1}
-      ]
-    }
-    {
-      id: "7AFE000000000200"
-      title: "Greenhouse to Field"
-      icon: "psychedelicraft:lattice"
-      x: -9.817d
-      y: -8.02d
-      description: [
-        "{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
-        "{\"text\":\"• Make a Lattice and look for crops in plains, forest edges and village greenhouses.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A vineyard or a novice farmer is another way to find grapes when local generation has none.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000201", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:lattice", icon: "psychedelicraft:lattice"}
-      ]
-      rewards: [
-        {id: "7AFE000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 42}
-        {id: "7AFE000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 2}
-        {id: "7AFE000000000212", auto: "disabled", type: "random", table_id: 8862521116711776257L}
-      ]
-    }
-    {
-      id: "7AFE000000000300"
-      title: "Fruit on the Lattice"
-      icon: "psychedelicraft:wine_grapes"
-      x: -19.704d
-      y: -6.428d
-      description: [
-        "{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
-        "{\"text\":\"• Find Wine Grapes and use one on an empty Lattice without sneaking.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Clip a ripe lattice with shears for more fruit.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Lattice crops have their own growth stage. The original grape stays in your hand when you plant it.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000301", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:wine_grapes", icon: "psychedelicraft:wine_grapes"}
-      ]
-      rewards: [
-        {id: "7AFE000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 48}
-        {id: "7AFE000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 3}
-        {id: "7AFE000000000312", auto: "disabled", type: "random", table_id: 8862521116711776257L}
-      ]
-    }
-    {
-      id: "7AFE000000000400"
-      title: "A Living Trellis"
-      icon: "psychedelicraft:morning_glory"
-      x: -16.133d
-      y: -9.866d
-      description: [
-        "{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
-        "{\"text\":\"• Find a Morning Glory and use its seeds on a suitable planting site.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Follow the grown vine onto the lattice.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The lattice growth can be harvested without breaking the whole trellis.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000401", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:morning_glory", icon: "psychedelicraft:morning_glory"}
-      ]
-      rewards: [
-        {id: "7AFE000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 48}
-        {id: "7AFE000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 3}
-        {id: "7AFE000000000412", auto: "disabled", type: "random", table_id: 8862521116711776257L}
-      ]
-    }
-    {
-      id: "7AFE000000000500"
-      title: "Leave a Growing Tip"
-      icon: "psychedelicraft:agave_leaf"
-      x: -11.233d
-      y: -12.491d
-      description: [
-        "{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
-        "{\"text\":\"• Use shears on a grown Agave until it visibly loses a growth stage.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The planted crop survives and can regrow. The empty-hand interaction hurts.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000501", type: "auram:drugs_milestone", milestone: "harvest/agave", icon: "psychedelicraft:agave_leaf"}
-      ]
-      rewards: [
-        {id: "7AFE000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 57}
-        {id: "7AFE000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 3}
-        {id: "7AFE000000000512", auto: "disabled", type: "item", item: "minecraft:shears", count: 1}
-        {id: "7AFE000000000513", auto: "disabled", type: "random", table_id: 8862521116711776257L}
-      ]
-    }
-    {
-      id: "7AFE000000000600"
-      title: "Field Collection"
-      icon: "psychedelicraft:coffea_cherries"
-      x: -5.408d
-      y: -14.087d
-      description: [
-        "{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
-        "{\"text\":\"• Collect Coffea Cherries, Hop Cones and Juniper Berries.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try a greenhouse or a novice trade if the crop is missing.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Coffea Cherries are planted as well as processed. The juniper has native wood and sapling variants.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000601", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:coffea_cherries", icon: "psychedelicraft:coffea_cherries"}
-        {id: "7AFE000000000602", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:hop_cones", icon: "psychedelicraft:hop_cones"}
-        {id: "7AFE000000000603", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:juniper_berries", icon: "psychedelicraft:juniper_berries"}
-      ]
-      rewards: [
-        {id: "7AFE000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 48}
-        {id: "7AFE000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 3}
-        {id: "7AFE000000000612", auto: "disabled", type: "random", table_id: 8862521116711776257L}
-      ]
-    }
-    {
-      id: "7AFE000000000700"
-      title: "Buy from the Workshop"
-      icon: "psychedelicraft:drying_table"
-      x: -6.976d
-      y: -18.171d
-      description: [
-        "{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
-        "{\"text\":\"• Complete a trade for a Psychedelicraft item.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• A drying table can give an unemployed villager the dealer profession.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Stock varies by tier. A normal farmer can supply fruit and some crop starters.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFE000000000600"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000701", type: "auram:drugs_milestone", milestone: "trader/purchase", icon: "psychedelicraft:drying_table"}
-      ]
-      rewards: [
-        {id: "7AFE000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 63}
-        {id: "7AFE000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 4}
-        {id: "7AFE000000000712", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000000800"
-      title: "Hold a Patch in Reserve"
-      icon: "psychedelicraft:juniper_sapling"
-      x: -20.811d
-      y: -12.726d
-      description: [
-        "{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
-        "{\"text\":\"• Cultivate a Juniper Sapling and stock the named seeds and Peyote.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check the individual guide pages for soil and habitat.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Peyote grows on sand. Juniper logs can be crafted into the usual timber blocks and boats.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFE000000000400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000801", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:juniper_sapling", icon: "psychedelicraft:juniper_sapling"}
-        {id: "7AFE000000000802", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:peyote", icon: "psychedelicraft:peyote"}
-        {id: "7AFE000000000803", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:belladonna_seeds", icon: "psychedelicraft:belladonna_seeds"}
-      ]
-      rewards: [
-        {id: "7AFE000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 54}
-        {id: "7AFE000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 4}
-      ]
-    }
-    {
-      id: "7AFE000000000900"
-      title: "Nine Slots and a Warm Bench"
-      icon: "psychedelicraft:drying_table"
-      x: 9.279d
-      y: -8.296d
-      description: [
-        "{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
-        "{\"text\":\"• Craft a Drying Table and place it in a warm, bright and sheltered spot.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Open the menu and inspect the heat bar.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Each ordinary batch takes nine pieces of the same eligible ingredient, one per slot. Rain can reset the progress.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000901", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:drying_table", icon: "psychedelicraft:drying_table"}
-      ]
-      rewards: [
-        {id: "7AFE000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 42}
-        {id: "7AFE000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 2}
-        {id: "7AFE000000000912", auto: "disabled", type: "item", item: "minecraft:glass_pane", count: 6}
-        {id: "7AFE000000000913", auto: "disabled", type: "random", table_id: 8862521116711776257L}
-      ]
-    }
-    {
-      id: "7AFE000000000A00"
-      title: "The First Dried Batch"
-      icon: "psychedelicraft:dried_cannabis_buds"
-      x: 10.449d
-      y: -12.785d
-      description: [
-        "{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
-        "{\"text\":\"• Load one native drying recipe and take the finished output from the result slot by hand.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The iron table runs faster at the same heat. Native vanilla XP comes from the result slot.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000A01", type: "auram:drugs_milestone", milestone: "dry/finished", icon: "psychedelicraft:dried_cannabis_buds"}
-      ]
-      rewards: [
-        {id: "7AFE000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 57}
-        {id: "7AFE000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 3}
-        {id: "7AFE000000000A12", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000000B00"
-      title: "Shelter and Signals"
-      icon: "psychedelicraft:iron_drying_table"
-      x: 20.497d
-      y: -5.232d
-      description: [
-        "{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
-        "{\"text\":\"• Build the Iron Drying Table and compare its heat and progress gauges.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use horizontal access to feed inputs and vertical access for output.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A comparator reads heat. Weak redstone reads progress. Leave room in the output slot before starting another batch.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000B01", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:iron_drying_table", icon: "psychedelicraft:iron_drying_table"}
-      ]
-      rewards: [
-        {id: "7AFE000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 48}
-        {id: "7AFE000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 3}
-        {id: "7AFE000000000B12", auto: "disabled", type: "random", table_id: 8862521116711776257L}
-      ]
-    }
-    {
-      id: "7AFE000000000C00"
-      title: "The Two Mushroom Colors"
-      icon: "psychedelicraft:brown_magic_mushrooms"
-      x: 2.026d
-      y: -18.7d
-      description: [
-        "{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
-        "{\"text\":\"• Collect the two Magic Mushroom variants.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Dry the two vanilla mushroom colors in separate native batches, or find a dealer with the finished items.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Mycelium, podzol and nylium support vanilla mushrooms. Use the guide to read the in-game profiles.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000C01", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:red_magic_mushrooms", icon: "psychedelicraft:red_magic_mushrooms"}
-        {id: "7AFE000000000C02", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:brown_magic_mushrooms", icon: "psychedelicraft:brown_magic_mushrooms"}
-      ]
-      rewards: [
-        {id: "7AFE000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 54}
-        {id: "7AFE000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 4}
-        {id: "7AFE000000000C12", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000000D00"
-      title: "Buds and Leaves"
-      icon: "psychedelicraft:dried_cannabis_buds"
-      x: 9.832d
-      y: -17.584d
-      description: [
-        "{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
-        "{\"text\":\"• Use the table on separate bud and leaf batches.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Read their different item names in the output.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep the two inputs separated. The table checks the whole recipe grid.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000D01", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:dried_cannabis_buds", icon: "psychedelicraft:dried_cannabis_buds"}
-        {id: "7AFE000000000D02", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:dried_cannabis_leaf", icon: "psychedelicraft:dried_cannabis_leaf"}
-      ]
-      rewards: [
-        {id: "7AFE000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 54}
-        {id: "7AFE000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 4}
-        {id: "7AFE000000000D12", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000000E00"
-      title: "Leaf Stock"
-      icon: "psychedelicraft:dried_tobacco"
-      x: 16.857d
-      y: -15.071d
-      description: [
-        "{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
-        "{\"text\":\"• Keep sorted stacks of the registered Dried Tobacco and Dried Coca Leaves results.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Native jungle routes for Coca and village sources for Tobacco help fill these stock slots.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000E01", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:dried_tobacco", icon: "psychedelicraft:dried_tobacco"}
-        {id: "7AFE000000000E02", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:dried_coca_leaves", icon: "psychedelicraft:dried_coca_leaves"}
-      ]
-      rewards: [
-        {id: "7AFE000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 54}
-        {id: "7AFE000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 4}
-        {id: "7AFE000000000E12", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000000F00"
-      title: "The Greenhouse Specimens"
-      icon: "psychedelicraft:dried_belladonna_leaf"
-      x: 22.544d
-      y: -11.361d
-      description: [
-        "{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
-        "{\"text\":\"• Identify the three tagged workshop specimens through the guide and stock their dry results separately.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use the game's item tooltips and the visual settings pages to identify effects. Testing a profile is optional.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFE000000000A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000000F01", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:dried_belladonna_leaf", icon: "psychedelicraft:dried_belladonna_leaf"}
-        {id: "7AFE000000000F02", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:dried_jimsonweed_leaf", icon: "psychedelicraft:dried_jimsonweed_leaf"}
-        {id: "7AFE000000000F03", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:dried_peyote", icon: "psychedelicraft:dried_peyote"}
-      ]
-      rewards: [
-        {id: "7AFE000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 54}
-        {id: "7AFE000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 4}
-        {id: "7AFE000000000F12", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000001000"
-      title: "Workshop Tools and Wrappers"
-      icon: "psychedelicraft:smoking_pipe"
-      x: 20.646d
-      y: -18.458d
-      description: [
-        "{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
-        "{\"text\":\"• Collect the Pipe, Bong and Paper Bag.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Inspect their separate recipe and inventory interactions in the Field Guide.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A paper bag holds one eligible kind of tagged item at a time. This order checks gear and requires no consumption.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000E00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001001", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:smoking_pipe", icon: "psychedelicraft:smoking_pipe"}
-        {id: "7AFE000000001002", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:bong", icon: "psychedelicraft:bong"}
-        {id: "7AFE000000001003", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:paper_bag", icon: "psychedelicraft:paper_bag"}
-      ]
-      rewards: [
-        {id: "7AFE000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 60}
-        {id: "7AFE000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 5}
-        {id: "7AFE000000001012", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000001100"
-      title: "Labeled Finished Samples"
-      icon: "psychedelicraft:hash_muffin"
-      x: 12.042d
-      y: -21.536d
-      description: [
-        "{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
-        "{\"text\":\"• Compare registered finished products in the native catalog and collect the two named items.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The book has separate entries for delivery tools, buildup and visual controls. This order checks stock.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFE000000000D00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001101", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:hash_muffin", icon: "psychedelicraft:hash_muffin"}
-        {id: "7AFE000000001102", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:joint", icon: "psychedelicraft:joint"}
-      ]
-      rewards: [
-        {id: "7AFE000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 60}
-        {id: "7AFE000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 5}
-        {id: "7AFE000000001112", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000001200"
-      title: "The Obsidian Workshop"
-      icon: "psychedelicraft:obsidian_bottle"
-      x: 24.435d
-      y: -21.846d
-      description: [
-        "{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
-        "{\"text\":\"• Make the native Obsidian Bottle and check the Obsidian Dust recipe.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Take the registered result from the crafting grid.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Obsidian Dust can also be compacted back into vanilla Obsidian.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFE000000001000"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001201", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:obsidian_bottle", icon: "psychedelicraft:obsidian_bottle"}
-        {id: "7AFE000000001202", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:obsidian_dust", icon: "psychedelicraft:obsidian_dust"}
-      ]
-      rewards: [
-        {id: "7AFE000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 66}
-        {id: "7AFE000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 5}
-        {id: "7AFE000000001212", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000001300"
-      title: "Cups and Tagged Vessels"
-      icon: "psychedelicraft:stone_cup"
-      x: 14.75d
-      y: 3.36d
-      description: [
-        "{\"text\":\"Cups and Display\",\"color\":\"#F3DEA5\",\"bold\":true}"
-        "{\"text\":\"• Craft three native serving vessels and compare their capacity.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep an empty one for later workshop trials.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The stone cup holds 250 mB. The mug is larger and the chalice handles different native liquids.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001301", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:stone_cup", icon: "psychedelicraft:stone_cup"}
-        {id: "7AFE000000001302", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:wooden_mug", icon: "psychedelicraft:wooden_mug"}
-        {id: "7AFE000000001303", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:glass_chalice", icon: "psychedelicraft:glass_chalice"}
-      ]
-      rewards: [
-        {id: "7AFE000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 42}
-        {id: "7AFE000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 2}
-        {id: "7AFE000000001312", auto: "disabled", type: "item", item: "minecraft:clay_ball", count: 6}
-        {id: "7AFE000000001313", auto: "disabled", type: "random", table_id: 8862521116711776257L}
-      ]
-    }
-    {
-      id: "7AFE000000001400"
-      title: "A Furnace for the Cherries"
-      icon: "psychedelicraft:coffee_beans"
-      x: 21.967d
-      y: -0.254d
-      description: [
-        "{\"text\":\"Cups and Display\",\"color\":\"#F3DEA5\",\"bold\":true}"
-        "{\"text\":\"• Collect a finished stack of Coffee Beans from the furnace.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• The native input is Coffea Cherries.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The result is a workshop ingredient and an alternate way to reveal the chapter.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000001300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001401", type: "auram:drugs_milestone", milestone: "coffee/beans", icon: "psychedelicraft:coffee_beans"}
-      ]
-      rewards: [
-        {id: "7AFE000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 57}
-        {id: "7AFE000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 3}
-        {id: "7AFE000000001412", auto: "disabled", type: "random", table_id: 8862521116711776257L}
-      ]
-    }
-    {
-      id: "7AFE000000001500"
-      title: "Bring a Cup up to Temperature"
-      icon: "psychedelicraft:stone_cup"
-      x: 28.336d
-      y: -0.327d
-      description: [
-        "{\"text\":\"Cups and Display\",\"color\":\"#F3DEA5\",\"bold\":true}"
-        "{\"text\":\"• Take a Stone Cup containing Coffee from the native craft, then take a hot one from the furnace.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The cup keeps its 250 mB. Two furnace passes reach the final warmth from cold.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000001400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001501", type: "auram:drugs_milestone", milestone: "coffee/cup", icon: "psychedelicraft:stone_cup"}
-        {id: "7AFE000000001502", type: "auram:drugs_milestone", milestone: "coffee/hot", icon: "psychedelicraft:stone_cup"}
-      ]
-      rewards: [
-        {id: "7AFE000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 63}
-        {id: "7AFE000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 4}
-        {id: "7AFE000000001512", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000001600"
-      title: "Nine Bottles on the Rack"
-      icon: "psychedelicraft:bottle_rack"
-      x: 20.773d
-      y: 4.732d
-      description: [
-        "{\"text\":\"Cups and Display\",\"color\":\"#F3DEA5\",\"bold\":true}"
-        "{\"text\":\"• Make a Bottle Rack and a mod Bottle.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try putting a tagged bottle in one rack cell and taking it out again.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The rack keeps the item data. Horizontal hoppers can access it. Use a solid surface to display a filled vessel on the counter.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000001300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001601", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:bottle_rack", icon: "psychedelicraft:bottle_rack"}
-        {id: "7AFE000000001602", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:bottle", icon: "psychedelicraft:bottle"}
-      ]
-      rewards: [
-        {id: "7AFE000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 48}
-        {id: "7AFE000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 3}
-        {id: "7AFE000000001612", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000001700"
-      title: "Compare the Small Vessels"
-      icon: "psychedelicraft:shot_glass"
-      x: 17.074d
-      y: 9.147d
-      description: [
-        "{\"text\":\"Cups and Display\",\"color\":\"#F3DEA5\",\"bold\":true}"
-        "{\"text\":\"• Make the Shot Glass and the Syringe and compare their native tooltips in the game.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"They have different profile and capacity restrictions. Neither is required for the primary workshop routes.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFE000000001300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001701", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:shot_glass", icon: "psychedelicraft:shot_glass"}
-        {id: "7AFE000000001702", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:syringe", icon: "psychedelicraft:syringe"}
-      ]
-      rewards: [
-        {id: "7AFE000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 48}
-        {id: "7AFE000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 3}
-      ]
-    }
-    {
-      id: "7AFE000000001800"
-      title: "Build Around the Basin"
-      icon: "psychedelicraft:mash_tub"
-      x: -2.977d
-      y: 10.13d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Craft the Mash Tub and a Flask.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Clear a three-by-three area for the basin.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"Leave a free 3 × 3 footprint.\",\"color\":\"#B2DCFA\"}"
-        "{\"text\":\"All eight rim interactions reach the center tank.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The center and rim access the same inventory. The empty hand opens the menu.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001801", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:mash_tub", icon: "psychedelicraft:mash_tub"}
-        {id: "7AFE000000001802", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:flask", icon: "psychedelicraft:flask"}
-      ]
-      rewards: [
-        {id: "7AFE000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 42}
-        {id: "7AFE000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 2}
-        {id: "7AFE000000001812", auto: "disabled", type: "item", item: "minecraft:iron_ingot", count: 4}
-        {id: "7AFE000000001813", auto: "disabled", type: "random", table_id: 8862521116711776257L}
-      ]
-    }
-    {
-      id: "7AFE000000001900"
-      title: "A Matched Mash"
-      icon: "psychedelicraft:mash_tub"
-      x: -4.192d
-      y: 14.267d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Make any matching native batch in the tub.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Add inputs from the in-game catalogue one at a time and wait for the stew meter.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"When the recipe resolves, the whole batch changes to the registered output. The tank locks transfer while stewing.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000001800"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001901", type: "auram:drugs_milestone", milestone: "mash/finished", icon: "psychedelicraft:mash_tub"}
-      ]
-      rewards: [
-        {id: "7AFE000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 57}
-        {id: "7AFE000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 3}
-        {id: "7AFE000000001912", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000001A00"
-      title: "Two Stages in the Open Vat"
-      icon: "psychedelicraft:wooden_mug"
-      x: -5.408d
-      y: 18.404d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Finish a two-stage native fermentation in your own supplied Mash Tub.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Follow the process and resulting fluid tooltips.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A fresh matching brew keeps working after the stew. Transfer it promptly when the desired stages have finished.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000001900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001A01", type: "auram:drugs_milestone", milestone: "process/fermented", icon: "psychedelicraft:wooden_mug"}
-      ]
-      rewards: [
-        {id: "7AFE000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 63}
-        {id: "7AFE000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 4}
-        {id: "7AFE000000001A12", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000001B00"
-      title: "Build a Cellar"
-      icon: "psychedelicraft:oak_barrel"
-      x: 14.512d
-      y: 20.859d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Load a Barrel with a fermented batch.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Wait for a native maturation step and inspect the stage on the new contents.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use a filled vessel by hand or feed the menu input. Its transfer indicator shows when the vessel has paid into the tank.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000001A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001B01", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:oak_barrel", icon: "psychedelicraft:oak_barrel"}
-        {id: "7AFE000000001B02", type: "auram:drugs_milestone", milestone: "process/mature", icon: "psychedelicraft:oak_barrel"}
-      ]
-      rewards: [
-        {id: "7AFE000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 69}
-        {id: "7AFE000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 5}
-        {id: "7AFE000000001B12", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000001C00"
-      title: "Copper and a Clear Outlet"
-      icon: "psychedelicraft:distillery"
-      x: -6.623d
-      y: 22.54d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Put the Distillery against a compatible empty receiver and load a fresh fermented batch.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Confirm the outlet shows Ready until a stage completes.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"In-game workbench\",\"color\":\"#B2DCFA\"}"
-        "{\"text\":\"Distillery spout → receiving tank\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"Heat block goes below the Distillery.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The brew stays in the distillery and a small slurry output reaches the receiver. Distill before putting a candidate batch in the barrel.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000001A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001C01", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:distillery", icon: "psychedelicraft:distillery"}
-        {id: "7AFE000000001C02", type: "auram:drugs_milestone", milestone: "process/distill", icon: "psychedelicraft:distillery"}
-      ]
-      rewards: [
-        {id: "7AFE000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 69}
-        {id: "7AFE000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 5}
-        {id: "7AFE000000001C12", auto: "disabled", type: "item", item: "minecraft:magma_block", count: 2}
-        {id: "7AFE000000001C13", auto: "disabled", type: "random", table_id: 8862521116711776258L}
-      ]
-    }
-    {
-      id: "7AFE000000001D00"
-      title: "Recognize an Overrun"
-      icon: "psychedelicraft:glass_chalice"
-      x: -22.112d
-      y: 17.7d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Leave a separate finished fermented batch in the open Mash Tub through an acetification cycle.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Read the fluid name to identify the change. Keep your main brew in a portable vessel or the cellar.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFE000000001A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001D01", type: "auram:drugs_milestone", milestone: "process/vinegar", icon: "psychedelicraft:glass_chalice"}
-      ]
-      rewards: [
-        {id: "7AFE000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 69}
-        {id: "7AFE000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 5}
-      ]
-    }
-    {
-      id: "7AFE000000001E00"
-      title: "Decant the Native Washes"
-      icon: "psychedelicraft:flask"
-      x: -28.03d
-      y: 13.543d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Draw freshly mashed Grapes before fermentation and Cane after the second fermentation stage.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use compatible empty vessels.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The stock Minecraft criteria require stage zero for Grapes and stage two for Cane. Read the stage in the tooltip.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFE000000001A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001E01", type: "auram:drugs_milestone", milestone: "native/wash_grapes", icon: "psychedelicraft:flask"}
-        {id: "7AFE000000001E02", type: "auram:drugs_milestone", milestone: "native/wash_sugar_cane", icon: "psychedelicraft:flask"}
-      ]
-      rewards: [
-        {id: "7AFE000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 69}
-        {id: "7AFE000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 5}
-      ]
-    }
-    {
-      id: "7AFE000000001F00"
-      title: "Read a Spirit Batch"
-      icon: "psychedelicraft:bottle"
-      x: 2.355d
-      y: 27.131d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Increase the distillation stage of a brew with a clear outlet.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare its native fluid details before and after.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Check the remaining brew in the Distillery. The separate receiver gets the byproduct.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000001C00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000001F01", type: "auram:drugs_milestone", milestone: "process/spirit", icon: "psychedelicraft:bottle"}
-      ]
-      rewards: [
-        {id: "7AFE000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 75}
-        {id: "7AFE000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 5}
-      ]
-    }
-    {
-      id: "7AFE000000002000"
-      title: "The Receiver Holds the Concentrate"
-      icon: "psychedelicraft:glass_chalice"
-      x: -7.838d
-      y: 26.677d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Follow the game's flower-extract station page and run the receiver through both native extract stages.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep the receiver separate from the brew line. The second stage uses the first-pass in-game liquid.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFE000000001C00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000002001", type: "auram:drugs_milestone", milestone: "process/concentrate", icon: "psychedelicraft:glass_chalice"}
-        {id: "7AFE000000002002", type: "auram:drugs_milestone", milestone: "process/concentrate_twice", icon: "psychedelicraft:glass_chalice"}
-      ]
-      rewards: [
-        {id: "7AFE000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 75}
-        {id: "7AFE000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 5}
-      ]
-    }
-    {
-      id: "7AFE000000002100"
-      title: "Find a Home for Slurry"
-      icon: "minecraft:dirt"
-      x: -17.547d
-      y: 24.572d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Supply enough Slurry to a compatible tank with a free solid output.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Wait for the native hardening operation.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Native hardening requires 4,000 mB for one dirt. Reuse the main receiver only after emptying incompatible contents.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFE000000001C00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000002101", type: "auram:drugs_milestone", milestone: "process/slurry", icon: "minecraft:dirt"}
-      ]
-      rewards: [
-        {id: "7AFE000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 75}
-        {id: "7AFE000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 5}
-      ]
-    }
-    {
-      id: "7AFE000000002200"
-      title: "A Complete Aging Run"
-      icon: "psychedelicraft:oak_barrel"
-      x: 21.682d
-      y: 23.082d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Allow a native barrel batch to reach its final maturation stage.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Inspect the stored stage before dispensing. Wine changes at the final stage, so choose a separate batch if you want to keep some before that point.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000001B00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000002201", type: "auram:drugs_milestone", milestone: "process/matured", icon: "psychedelicraft:oak_barrel"}
-      ]
-      rewards: [
-        {id: "7AFE000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 75}
-        {id: "7AFE000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 5}
-      ]
-    }
-    {
-      id: "7AFE000000002300"
-      title: "Serve the Native Styles"
-      icon: "psychedelicraft:wooden_mug"
-      x: 12.402d
-      y: 25.908d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Read the Beer and Mature Beer advancement requirements and compare the matching game tooltips.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Serve both native stages from a compatible vessel.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Each successful use advances its stock criterion. The Field Guide describes the other brew styles and the game effect settings.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFE000000001B00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000002301", type: "auram:drugs_milestone", milestone: "native/drink_beer", icon: "psychedelicraft:wooden_mug"}
-        {id: "7AFE000000002302", type: "auram:drugs_milestone", milestone: "native/drink_mature_beer", icon: "psychedelicraft:wooden_mug"}
-      ]
-      rewards: [
-        {id: "7AFE000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 75}
-        {id: "7AFE000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 5}
-      ]
-    }
-    {
-      id: "7AFE000000002400"
-      title: "The Working Cellar"
-      icon: "psychedelicraft:distillery"
-      x: 14.75d
-      y: 30.75d
-      description: [
-        "{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
-        "{\"text\":\"• Run a complete fermentation, mature one batch to its native limit and use the Distillery on an eligible brew.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The three workshop receipts can come from separate batches. This order pays personal Adapt Power.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000002200", "7AFE000000001F00"]
-      shape: "diamond"
-      size: 2.0d
-      tasks: [
-        {id: "7AFE000000002401", type: "auram:drugs_milestone", milestone: "process/fermented", icon: "psychedelicraft:distillery"}
-        {id: "7AFE000000002402", type: "auram:drugs_milestone", milestone: "process/matured", icon: "psychedelicraft:distillery"}
-        {id: "7AFE000000002403", type: "auram:drugs_milestone", milestone: "process/spirit", icon: "psychedelicraft:distillery"}
-      ]
-      rewards: [
-        {id: "7AFE000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 132}
-        {id: "7AFE000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 8}
-        {id: "7AFE000000002412", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7AFE000000002413", auto: "disabled", type: "item", item: "psychedelicraft:distillery", count: 1}
-        {id: "7AFE000000002414", auto: "disabled", type: "random", table_id: 8862521116711776259L}
-      ]
-    }
-    {
-      id: "7AFE000000002500"
-      title: "Glass for a Strange Event"
-      icon: "psychedelicraft:rift_jar"
-      x: -15.528d
-      y: 0.989d
-      description: [
-        "{\"text\":\"Reality Rifts\",\"color\":\"#D3B7F3\",\"bold\":true}"
-        "{\"text\":\"• Craft a Rift Jar with the native recipe.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check the guide before taking it out to a living Reality Rift.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Rifts are uncommon. The installed settings hide the jar from the creative catalog, and its survival recipe remains available.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000002501", type: "auram:drugs_milestone", milestone: "gear/psychedelicraft:rift_jar", icon: "psychedelicraft:rift_jar"}
-      ]
-      rewards: [
-        {id: "7AFE000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 42}
-        {id: "7AFE000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 2}
-        {id: "7AFE000000002512", auto: "disabled", type: "random", table_id: 8862521116711776257L}
-      ]
-    }
-    {
-      id: "7AFE000000002600"
-      title: "Draw a Live Reserve"
-      icon: "psychedelicraft:rift_jar"
-      x: -21.869d
-      y: 1.393d
-      description: [
-        "{\"text\":\"Reality Rifts\",\"color\":\"#D3B7F3\",\"bold\":true}"
-        "{\"text\":\"• Set the jar near and below a live rift in collection mode.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Open its lid and watch the reserve rise.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"An unstable event can damage the world. Close the jar and step away if its stock behavior becomes unsafe.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000002500"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7AFE000000002601", type: "auram:drugs_milestone", milestone: "rift/capture", icon: "psychedelicraft:rift_jar"}
-      ]
-      rewards: [
-        {id: "7AFE000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 57}
-        {id: "7AFE000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 3}
-      ]
-    }
-    {
-      id: "7AFE000000002700"
-      title: "Take the Reserve Home"
-      icon: "psychedelicraft:rift_jar"
-      x: -28.21d
-      y: 1.797d
-      description: [
-        "{\"text\":\"Reality Rifts\",\"color\":\"#D3B7F3\",\"bold\":true}"
-        "{\"text\":\"• Collect live reserve equal to five percent of a Rift Jar’s capacity.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Close the jar before lifting it so collection pauses.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"You can reach the total over several visits. The jar preserves its contents when picked up for display.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFE000000002600"]
-      shape: "diamond"
-      size: 2.0d
-      tasks: [
-        {id: "7AFE000000002701", type: "auram:drugs_milestone", milestone: "rift/reserve", icon: "psychedelicraft:rift_jar"}
-      ]
-      rewards: [
-        {id: "7AFE000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:drugs", amount: 132}
-        {id: "7AFE000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:drugs", amount: 8}
-        {id: "7AFE000000002712", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7AFE000000002713", auto: "disabled", type: "item", item: "psychedelicraft:rift_jar", count: 1}
-        {id: "7AFE000000002714", auto: "disabled", type: "random", table_id: 8862521116711776259L}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "psychedelicraft"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "psychedelicraft:distillery"
+	id: "7AFE000000000000"
+	order_index: 34
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Psychedelicraft\",\"color\":\"#E8ACBE\",\"bold\":true}"
+				"{\"text\":\"• Open the Psychedelicraft Field Guide from Books, or build a piece of workshop equipment.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A Book and Red Dye make the guide. A Tome can open the same book from its active form.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:distillery"
+			id: "7AFE000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AFE000000000110"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AFE000000000111"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:distillery"
+				id: "7AFE000000000101"
+				milestone: "discovery"
+				type: "auram:drugs_milestone"
+			}]
+			title: "A Field Guide to Psychedelicraft"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AFE000000000100"]
+			description: [
+				"{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
+				"{\"text\":\"• Make a Lattice and look for crops in plains, forest edges and village greenhouses.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A vineyard or a novice farmer is another way to find grapes when local generation has none.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:lattice"
+			id: "7AFE000000000200"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AFE000000000210"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AFE000000000211"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000212"
+					table_id: 8862521116711776257L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:lattice"
+				id: "7AFE000000000201"
+				milestone: "gear/psychedelicraft:lattice"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Greenhouse to Field"
+			x: -9.817d
+			y: -8.02d
+		}
+		{
+			dependencies: ["7AFE000000000200"]
+			description: [
+				"{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
+				"{\"text\":\"• Find Wine Grapes and use one on an empty Lattice without sneaking.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Clip a ripe lattice with shears for more fruit.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Lattice crops have their own growth stage. The original grape stays in your hand when you plant it.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:wine_grapes"
+			id: "7AFE000000000300"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AFE000000000310"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFE000000000311"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000312"
+					table_id: 8862521116711776257L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:wine_grapes"
+				id: "7AFE000000000301"
+				milestone: "gear/psychedelicraft:wine_grapes"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Fruit on the Lattice"
+			x: -19.704d
+			y: -6.428d
+		}
+		{
+			dependencies: ["7AFE000000000200"]
+			description: [
+				"{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
+				"{\"text\":\"• Find a Morning Glory and use its seeds on a suitable planting site.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Follow the grown vine onto the lattice.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The lattice growth can be harvested without breaking the whole trellis.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:morning_glory"
+			id: "7AFE000000000400"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AFE000000000410"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFE000000000411"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000412"
+					table_id: 8862521116711776257L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:morning_glory"
+				id: "7AFE000000000401"
+				milestone: "gear/psychedelicraft:morning_glory"
+				type: "auram:drugs_milestone"
+			}]
+			title: "A Living Trellis"
+			x: -16.133d
+			y: -9.866d
+		}
+		{
+			dependencies: ["7AFE000000000200"]
+			description: [
+				"{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
+				"{\"text\":\"• Use shears on a grown Agave until it visibly loses a growth stage.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The planted crop survives and can regrow. The empty-hand interaction hurts.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:agave_leaf"
+			id: "7AFE000000000500"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AFE000000000510"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFE000000000511"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000512"
+					item: {
+						Count: 1
+						id: "minecraft:shears"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000513"
+					table_id: 8862521116711776257L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:agave_leaf"
+				id: "7AFE000000000501"
+				milestone: "harvest/agave"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Leave a Growing Tip"
+			x: -11.233d
+			y: -12.491d
+		}
+		{
+			dependencies: ["7AFE000000000200"]
+			description: [
+				"{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
+				"{\"text\":\"• Collect Coffea Cherries, Hop Cones and Juniper Berries.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try a greenhouse or a novice trade if the crop is missing.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Coffea Cherries are planted as well as processed. The juniper has native wood and sapling variants.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:coffea_cherries"
+			id: "7AFE000000000600"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AFE000000000610"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFE000000000611"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000612"
+					table_id: 8862521116711776257L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:coffea_cherries"
+					id: "7AFE000000000601"
+					milestone: "gear/psychedelicraft:coffea_cherries"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:hop_cones"
+					id: "7AFE000000000602"
+					milestone: "gear/psychedelicraft:hop_cones"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:juniper_berries"
+					id: "7AFE000000000603"
+					milestone: "gear/psychedelicraft:juniper_berries"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Field Collection"
+			x: -5.408d
+			y: -14.087d
+		}
+		{
+			dependencies: ["7AFE000000000600"]
+			description: [
+				"{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
+				"{\"text\":\"• Complete a trade for a Psychedelicraft item.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• A drying table can give an unemployed villager the dealer profession.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Stock varies by tier. A normal farmer can supply fruit and some crop starters.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:drying_table"
+			id: "7AFE000000000700"
+			optional: true
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AFE000000000710"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFE000000000711"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000712"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:drying_table"
+				id: "7AFE000000000701"
+				milestone: "trader/purchase"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Buy from the Workshop"
+			x: -6.976d
+			y: -18.171d
+		}
+		{
+			dependencies: ["7AFE000000000400"]
+			description: [
+				"{\"text\":\"Field Supplies\",\"color\":\"#BDE4A0\",\"bold\":true}"
+				"{\"text\":\"• Cultivate a Juniper Sapling and stock the named seeds and Peyote.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check the individual guide pages for soil and habitat.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Peyote grows on sand. Juniper logs can be crafted into the usual timber blocks and boats.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:juniper_sapling"
+			id: "7AFE000000000800"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AFE000000000810"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFE000000000811"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:juniper_sapling"
+					id: "7AFE000000000801"
+					milestone: "gear/psychedelicraft:juniper_sapling"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:peyote"
+					id: "7AFE000000000802"
+					milestone: "gear/psychedelicraft:peyote"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:belladonna_seeds"
+					id: "7AFE000000000803"
+					milestone: "gear/psychedelicraft:belladonna_seeds"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Hold a Patch in Reserve"
+			x: -20.811d
+			y: -12.726d
+		}
+		{
+			dependencies: ["7AFE000000000100"]
+			description: [
+				"{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
+				"{\"text\":\"• Craft a Drying Table and place it in a warm, bright and sheltered spot.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Open the menu and inspect the heat bar.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Each ordinary batch takes nine pieces of the same eligible ingredient, one per slot. Rain can reset the progress.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:drying_table"
+			id: "7AFE000000000900"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AFE000000000910"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AFE000000000911"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7AFE000000000912"
+					item: "minecraft:glass_pane"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000913"
+					table_id: 8862521116711776257L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:drying_table"
+				id: "7AFE000000000901"
+				milestone: "gear/psychedelicraft:drying_table"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Nine Slots and a Warm Bench"
+			x: 9.279d
+			y: -8.296d
+		}
+		{
+			dependencies: ["7AFE000000000900"]
+			description: [
+				"{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
+				"{\"text\":\"• Load one native drying recipe and take the finished output from the result slot by hand.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The iron table runs faster at the same heat. Native vanilla XP comes from the result slot.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:dried_cannabis_buds"
+			id: "7AFE000000000A00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AFE000000000A10"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFE000000000A11"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000A12"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:dried_cannabis_buds"
+				id: "7AFE000000000A01"
+				milestone: "dry/finished"
+				type: "auram:drugs_milestone"
+			}]
+			title: "The First Dried Batch"
+			x: 10.449d
+			y: -12.785d
+		}
+		{
+			dependencies: ["7AFE000000000900"]
+			description: [
+				"{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
+				"{\"text\":\"• Build the Iron Drying Table and compare its heat and progress gauges.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use horizontal access to feed inputs and vertical access for output.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A comparator reads heat. Weak redstone reads progress. Leave room in the output slot before starting another batch.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:iron_drying_table"
+			id: "7AFE000000000B00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AFE000000000B10"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFE000000000B11"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000B12"
+					table_id: 8862521116711776257L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:iron_drying_table"
+				id: "7AFE000000000B01"
+				milestone: "gear/psychedelicraft:iron_drying_table"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Shelter and Signals"
+			x: 20.497d
+			y: -5.232d
+		}
+		{
+			dependencies: ["7AFE000000000A00"]
+			description: [
+				"{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
+				"{\"text\":\"• Collect the two Magic Mushroom variants.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Dry the two vanilla mushroom colors in separate native batches, or find a dealer with the finished items.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Mycelium, podzol and nylium support vanilla mushrooms. Use the guide to read the in-game profiles.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:brown_magic_mushrooms"
+			id: "7AFE000000000C00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AFE000000000C10"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFE000000000C11"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000C12"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:red_magic_mushrooms"
+					id: "7AFE000000000C01"
+					milestone: "gear/psychedelicraft:red_magic_mushrooms"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:brown_magic_mushrooms"
+					id: "7AFE000000000C02"
+					milestone: "gear/psychedelicraft:brown_magic_mushrooms"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "The Two Mushroom Colors"
+			x: 2.026d
+			y: -18.7d
+		}
+		{
+			dependencies: ["7AFE000000000A00"]
+			description: [
+				"{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
+				"{\"text\":\"• Use the table on separate bud and leaf batches.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Read their different item names in the output.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep the two inputs separated. The table checks the whole recipe grid.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:dried_cannabis_buds"
+			id: "7AFE000000000D00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AFE000000000D10"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFE000000000D11"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000D12"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:dried_cannabis_buds"
+					id: "7AFE000000000D01"
+					milestone: "gear/psychedelicraft:dried_cannabis_buds"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:dried_cannabis_leaf"
+					id: "7AFE000000000D02"
+					milestone: "gear/psychedelicraft:dried_cannabis_leaf"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Buds and Leaves"
+			x: 9.832d
+			y: -17.584d
+		}
+		{
+			dependencies: ["7AFE000000000A00"]
+			description: [
+				"{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
+				"{\"text\":\"• Keep sorted stacks of the registered Dried Tobacco and Dried Coca Leaves results.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Native jungle routes for Coca and village sources for Tobacco help fill these stock slots.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:dried_tobacco"
+			id: "7AFE000000000E00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AFE000000000E10"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFE000000000E11"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000E12"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:dried_tobacco"
+					id: "7AFE000000000E01"
+					milestone: "gear/psychedelicraft:dried_tobacco"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:dried_coca_leaves"
+					id: "7AFE000000000E02"
+					milestone: "gear/psychedelicraft:dried_coca_leaves"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Leaf Stock"
+			x: 16.857d
+			y: -15.071d
+		}
+		{
+			dependencies: ["7AFE000000000A00"]
+			description: [
+				"{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
+				"{\"text\":\"• Identify the three tagged workshop specimens through the guide and stock their dry results separately.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use the game's item tooltips and the visual settings pages to identify effects. Testing a profile is optional.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:dried_belladonna_leaf"
+			id: "7AFE000000000F00"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AFE000000000F10"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFE000000000F11"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000000F12"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:dried_belladonna_leaf"
+					id: "7AFE000000000F01"
+					milestone: "gear/psychedelicraft:dried_belladonna_leaf"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:dried_jimsonweed_leaf"
+					id: "7AFE000000000F02"
+					milestone: "gear/psychedelicraft:dried_jimsonweed_leaf"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:dried_peyote"
+					id: "7AFE000000000F03"
+					milestone: "gear/psychedelicraft:dried_peyote"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "The Greenhouse Specimens"
+			x: 22.544d
+			y: -11.361d
+		}
+		{
+			dependencies: ["7AFE000000000E00"]
+			description: [
+				"{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
+				"{\"text\":\"• Collect the Pipe, Bong and Paper Bag.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Inspect their separate recipe and inventory interactions in the Field Guide.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A paper bag holds one eligible kind of tagged item at a time. This order checks gear and requires no consumption.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "psychedelicraft:smoking_pipe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AFE000000001000"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AFE000000001010"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFE000000001011"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000001012"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "psychedelicraft:smoking_pipe"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AFE000000001001"
+					milestone: "gear/psychedelicraft:smoking_pipe"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "psychedelicraft:bong"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AFE000000001002"
+					milestone: "gear/psychedelicraft:bong"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:paper_bag"
+					id: "7AFE000000001003"
+					milestone: "gear/psychedelicraft:paper_bag"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Workshop Tools and Wrappers"
+			x: 20.646d
+			y: -18.458d
+		}
+		{
+			dependencies: ["7AFE000000000D00"]
+			description: [
+				"{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
+				"{\"text\":\"• Compare registered finished products in the native catalog and collect the two named items.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The book has separate entries for delivery tools, buildup and visual controls. This order checks stock.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:hash_muffin"
+			id: "7AFE000000001100"
+			optional: true
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AFE000000001110"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFE000000001111"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000001112"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:hash_muffin"
+					id: "7AFE000000001101"
+					milestone: "gear/psychedelicraft:hash_muffin"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "psychedelicraft:joint"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7AFE000000001102"
+					milestone: "gear/psychedelicraft:joint"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Labeled Finished Samples"
+			x: 12.042d
+			y: -21.536d
+		}
+		{
+			dependencies: ["7AFE000000001000"]
+			description: [
+				"{\"text\":\"Drying and Craftwork\",\"color\":\"#F5BE93\",\"bold\":true}"
+				"{\"text\":\"• Make the native Obsidian Bottle and check the Obsidian Dust recipe.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Take the registered result from the crafting grid.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Obsidian Dust can also be compacted back into vanilla Obsidian.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:obsidian_bottle"
+			id: "7AFE000000001200"
+			optional: true
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AFE000000001210"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFE000000001211"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000001212"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:obsidian_bottle"
+					id: "7AFE000000001201"
+					milestone: "gear/psychedelicraft:obsidian_bottle"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:obsidian_dust"
+					id: "7AFE000000001202"
+					milestone: "gear/psychedelicraft:obsidian_dust"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "The Obsidian Workshop"
+			x: 24.435d
+			y: -21.846d
+		}
+		{
+			dependencies: ["7AFE000000000100"]
+			description: [
+				"{\"text\":\"Cups and Display\",\"color\":\"#F3DEA5\",\"bold\":true}"
+				"{\"text\":\"• Craft three native serving vessels and compare their capacity.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep an empty one for later workshop trials.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The stone cup holds 250 mB. The mug is larger and the chalice handles different native liquids.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:stone_cup"
+			id: "7AFE000000001300"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AFE000000001310"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AFE000000001311"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7AFE000000001312"
+					item: "minecraft:clay_ball"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000001313"
+					table_id: 8862521116711776257L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:stone_cup"
+					id: "7AFE000000001301"
+					milestone: "gear/psychedelicraft:stone_cup"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:wooden_mug"
+					id: "7AFE000000001302"
+					milestone: "gear/psychedelicraft:wooden_mug"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:glass_chalice"
+					id: "7AFE000000001303"
+					milestone: "gear/psychedelicraft:glass_chalice"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Cups and Tagged Vessels"
+			x: 14.75d
+			y: 3.36d
+		}
+		{
+			dependencies: ["7AFE000000001300"]
+			description: [
+				"{\"text\":\"Cups and Display\",\"color\":\"#F3DEA5\",\"bold\":true}"
+				"{\"text\":\"• Collect a finished stack of Coffee Beans from the furnace.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• The native input is Coffea Cherries.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The result is a workshop ingredient and an alternate way to reveal the chapter.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:coffee_beans"
+			id: "7AFE000000001400"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AFE000000001410"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFE000000001411"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000001412"
+					table_id: 8862521116711776257L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:coffee_beans"
+				id: "7AFE000000001401"
+				milestone: "coffee/beans"
+				type: "auram:drugs_milestone"
+			}]
+			title: "A Furnace for the Cherries"
+			x: 21.967d
+			y: -0.254d
+		}
+		{
+			dependencies: ["7AFE000000001400"]
+			description: [
+				"{\"text\":\"Cups and Display\",\"color\":\"#F3DEA5\",\"bold\":true}"
+				"{\"text\":\"• Take a Stone Cup containing Coffee from the native craft, then take a hot one from the furnace.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The cup keeps its 250 mB. Two furnace passes reach the final warmth from cold.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:stone_cup"
+			id: "7AFE000000001500"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AFE000000001510"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFE000000001511"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000001512"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:stone_cup"
+					id: "7AFE000000001501"
+					milestone: "coffee/cup"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:stone_cup"
+					id: "7AFE000000001502"
+					milestone: "coffee/hot"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Bring a Cup up to Temperature"
+			x: 28.336d
+			y: -0.327d
+		}
+		{
+			dependencies: ["7AFE000000001300"]
+			description: [
+				"{\"text\":\"Cups and Display\",\"color\":\"#F3DEA5\",\"bold\":true}"
+				"{\"text\":\"• Make a Bottle Rack and a mod Bottle.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try putting a tagged bottle in one rack cell and taking it out again.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The rack keeps the item data. Horizontal hoppers can access it. Use a solid surface to display a filled vessel on the counter.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:bottle_rack"
+			id: "7AFE000000001600"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AFE000000001610"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFE000000001611"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000001612"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:bottle_rack"
+					id: "7AFE000000001601"
+					milestone: "gear/psychedelicraft:bottle_rack"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:bottle"
+					id: "7AFE000000001602"
+					milestone: "gear/psychedelicraft:bottle"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Nine Bottles on the Rack"
+			x: 20.773d
+			y: 4.732d
+		}
+		{
+			dependencies: ["7AFE000000001300"]
+			description: [
+				"{\"text\":\"Cups and Display\",\"color\":\"#F3DEA5\",\"bold\":true}"
+				"{\"text\":\"• Make the Shot Glass and the Syringe and compare their native tooltips in the game.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"They have different profile and capacity restrictions. Neither is required for the primary workshop routes.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:shot_glass"
+			id: "7AFE000000001700"
+			optional: true
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AFE000000001710"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFE000000001711"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:shot_glass"
+					id: "7AFE000000001701"
+					milestone: "gear/psychedelicraft:shot_glass"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:syringe"
+					id: "7AFE000000001702"
+					milestone: "gear/psychedelicraft:syringe"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Compare the Small Vessels"
+			x: 17.074d
+			y: 9.147d
+		}
+		{
+			dependencies: ["7AFE000000000100"]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Craft the Mash Tub and a Flask.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Clear a three-by-three area for the basin.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"Leave a free 3 × 3 footprint.\",\"color\":\"#B2DCFA\"}"
+				"{\"text\":\"All eight rim interactions reach the center tank.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The center and rim access the same inventory. The empty hand opens the menu.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:mash_tub"
+			id: "7AFE000000001800"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AFE000000001810"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AFE000000001811"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7AFE000000001812"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000001813"
+					table_id: 8862521116711776257L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:mash_tub"
+					id: "7AFE000000001801"
+					milestone: "gear/psychedelicraft:mash_tub"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:flask"
+					id: "7AFE000000001802"
+					milestone: "gear/psychedelicraft:flask"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Build Around the Basin"
+			x: -2.977d
+			y: 10.13d
+		}
+		{
+			dependencies: ["7AFE000000001800"]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Make any matching native batch in the tub.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Add inputs from the in-game catalogue one at a time and wait for the stew meter.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"When the recipe resolves, the whole batch changes to the registered output. The tank locks transfer while stewing.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:mash_tub"
+			id: "7AFE000000001900"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AFE000000001910"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFE000000001911"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000001912"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:mash_tub"
+				id: "7AFE000000001901"
+				milestone: "mash/finished"
+				type: "auram:drugs_milestone"
+			}]
+			title: "A Matched Mash"
+			x: -4.192d
+			y: 14.267d
+		}
+		{
+			dependencies: ["7AFE000000001900"]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Finish a two-stage native fermentation in your own supplied Mash Tub.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Follow the process and resulting fluid tooltips.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A fresh matching brew keeps working after the stew. Transfer it promptly when the desired stages have finished.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:wooden_mug"
+			id: "7AFE000000001A00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AFE000000001A10"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFE000000001A11"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000001A12"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:wooden_mug"
+				id: "7AFE000000001A01"
+				milestone: "process/fermented"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Two Stages in the Open Vat"
+			x: -5.408d
+			y: 18.404d
+		}
+		{
+			dependencies: ["7AFE000000001A00"]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Load a Barrel with a fermented batch.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Wait for a native maturation step and inspect the stage on the new contents.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use a filled vessel by hand or feed the menu input. Its transfer indicator shows when the vessel has paid into the tank.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:oak_barrel"
+			id: "7AFE000000001B00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AFE000000001B10"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFE000000001B11"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000001B12"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:oak_barrel"
+					id: "7AFE000000001B01"
+					milestone: "gear/psychedelicraft:oak_barrel"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:oak_barrel"
+					id: "7AFE000000001B02"
+					milestone: "process/mature"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Build a Cellar"
+			x: 14.512d
+			y: 20.859d
+		}
+		{
+			dependencies: ["7AFE000000001A00"]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Put the Distillery against a compatible empty receiver and load a fresh fermented batch.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Confirm the outlet shows Ready until a stage completes.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"In-game workbench\",\"color\":\"#B2DCFA\"}"
+				"{\"text\":\"Distillery spout → receiving tank\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"Heat block goes below the Distillery.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The brew stays in the distillery and a small slurry output reaches the receiver. Distill before putting a candidate batch in the barrel.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:distillery"
+			id: "7AFE000000001C00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AFE000000001C10"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFE000000001C11"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AFE000000001C12"
+					item: "minecraft:magma_block"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000001C13"
+					table_id: 8862521116711776258L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:distillery"
+					id: "7AFE000000001C01"
+					milestone: "gear/psychedelicraft:distillery"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:distillery"
+					id: "7AFE000000001C02"
+					milestone: "process/distill"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Copper and a Clear Outlet"
+			x: -6.623d
+			y: 22.54d
+		}
+		{
+			dependencies: ["7AFE000000001A00"]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Leave a separate finished fermented batch in the open Mash Tub through an acetification cycle.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Read the fluid name to identify the change. Keep your main brew in a portable vessel or the cellar.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:glass_chalice"
+			id: "7AFE000000001D00"
+			optional: true
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AFE000000001D10"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFE000000001D11"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:glass_chalice"
+				id: "7AFE000000001D01"
+				milestone: "process/vinegar"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Recognize an Overrun"
+			x: -22.112d
+			y: 17.7d
+		}
+		{
+			dependencies: ["7AFE000000001A00"]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Draw freshly mashed Grapes before fermentation and Cane after the second fermentation stage.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use compatible empty vessels.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The stock Minecraft criteria require stage zero for Grapes and stage two for Cane. Read the stage in the tooltip.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:flask"
+			id: "7AFE000000001E00"
+			optional: true
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AFE000000001E10"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFE000000001E11"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:flask"
+					id: "7AFE000000001E01"
+					milestone: "native/wash_grapes"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:flask"
+					id: "7AFE000000001E02"
+					milestone: "native/wash_sugar_cane"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Decant the Native Washes"
+			x: -28.03d
+			y: 13.543d
+		}
+		{
+			dependencies: ["7AFE000000001C00"]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Increase the distillation stage of a brew with a clear outlet.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare its native fluid details before and after.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Check the remaining brew in the Distillery. The separate receiver gets the byproduct.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:bottle"
+			id: "7AFE000000001F00"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AFE000000001F10"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFE000000001F11"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:bottle"
+				id: "7AFE000000001F01"
+				milestone: "process/spirit"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Read a Spirit Batch"
+			x: 2.355d
+			y: 27.131d
+		}
+		{
+			dependencies: ["7AFE000000001C00"]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Follow the game's flower-extract station page and run the receiver through both native extract stages.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep the receiver separate from the brew line. The second stage uses the first-pass in-game liquid.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:glass_chalice"
+			id: "7AFE000000002000"
+			optional: true
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AFE000000002010"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFE000000002011"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:glass_chalice"
+					id: "7AFE000000002001"
+					milestone: "process/concentrate"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:glass_chalice"
+					id: "7AFE000000002002"
+					milestone: "process/concentrate_twice"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "The Receiver Holds the Concentrate"
+			x: -7.838d
+			y: 26.677d
+		}
+		{
+			dependencies: ["7AFE000000001C00"]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Supply enough Slurry to a compatible tank with a free solid output.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Wait for the native hardening operation.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Native hardening requires 4,000 mB for one dirt. Reuse the main receiver only after emptying incompatible contents.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:dirt"
+			id: "7AFE000000002100"
+			optional: true
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AFE000000002110"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFE000000002111"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "minecraft:dirt"
+				id: "7AFE000000002101"
+				milestone: "process/slurry"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Find a Home for Slurry"
+			x: -17.547d
+			y: 24.572d
+		}
+		{
+			dependencies: ["7AFE000000001B00"]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Allow a native barrel batch to reach its final maturation stage.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Inspect the stored stage before dispensing. Wine changes at the final stage, so choose a separate batch if you want to keep some before that point.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:oak_barrel"
+			id: "7AFE000000002200"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AFE000000002210"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFE000000002211"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:oak_barrel"
+				id: "7AFE000000002201"
+				milestone: "process/matured"
+				type: "auram:drugs_milestone"
+			}]
+			title: "A Complete Aging Run"
+			x: 21.682d
+			y: 23.082d
+		}
+		{
+			dependencies: ["7AFE000000001B00"]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Read the Beer and Mature Beer advancement requirements and compare the matching game tooltips.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Serve both native stages from a compatible vessel.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Each successful use advances its stock criterion. The Field Guide describes the other brew styles and the game effect settings.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:wooden_mug"
+			id: "7AFE000000002300"
+			optional: true
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AFE000000002310"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFE000000002311"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "psychedelicraft:wooden_mug"
+					id: "7AFE000000002301"
+					milestone: "native/drink_beer"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:wooden_mug"
+					id: "7AFE000000002302"
+					milestone: "native/drink_mature_beer"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "Serve the Native Styles"
+			x: 12.402d
+			y: 25.908d
+		}
+		{
+			dependencies: [
+				"7AFE000000002200"
+				"7AFE000000001F00"
+			]
+			description: [
+				"{\"text\":\"The Cellar\",\"color\":\"#B2DCFA\",\"bold\":true}"
+				"{\"text\":\"• Run a complete fermentation, mature one batch to its native limit and use the Distillery on an eligible brew.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The three workshop receipts can come from separate batches. This order pays personal Adapt Power.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:distillery"
+			id: "7AFE000000002400"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7AFE000000002410"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7AFE000000002411"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AFE000000002412"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000002413"
+					item: "psychedelicraft:distillery"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000002414"
+					table_id: 8862521116711776259L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 2.0d
+			tasks: [
+				{
+					icon: "psychedelicraft:distillery"
+					id: "7AFE000000002401"
+					milestone: "process/fermented"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:distillery"
+					id: "7AFE000000002402"
+					milestone: "process/matured"
+					type: "auram:drugs_milestone"
+				}
+				{
+					icon: "psychedelicraft:distillery"
+					id: "7AFE000000002403"
+					milestone: "process/spirit"
+					type: "auram:drugs_milestone"
+				}
+			]
+			title: "The Working Cellar"
+			x: 14.75d
+			y: 30.75d
+		}
+		{
+			dependencies: ["7AFE000000000100"]
+			description: [
+				"{\"text\":\"Reality Rifts\",\"color\":\"#D3B7F3\",\"bold\":true}"
+				"{\"text\":\"• Craft a Rift Jar with the native recipe.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check the guide before taking it out to a living Reality Rift.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Rifts are uncommon. The installed settings hide the jar from the creative catalog, and its survival recipe remains available.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:rift_jar"
+			id: "7AFE000000002500"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AFE000000002510"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AFE000000002511"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000002512"
+					table_id: 8862521116711776257L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:rift_jar"
+				id: "7AFE000000002501"
+				milestone: "gear/psychedelicraft:rift_jar"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Glass for a Strange Event"
+			x: -15.528d
+			y: 0.989d
+		}
+		{
+			dependencies: ["7AFE000000002500"]
+			description: [
+				"{\"text\":\"Reality Rifts\",\"color\":\"#D3B7F3\",\"bold\":true}"
+				"{\"text\":\"• Set the jar near and below a live rift in collection mode.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Open its lid and watch the reserve rise.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"An unstable event can damage the world. Close the jar and step away if its stock behavior becomes unsafe.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:rift_jar"
+			id: "7AFE000000002600"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AFE000000002610"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFE000000002611"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "psychedelicraft:rift_jar"
+				id: "7AFE000000002601"
+				milestone: "rift/capture"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Draw a Live Reserve"
+			x: -21.869d
+			y: 1.393d
+		}
+		{
+			dependencies: ["7AFE000000002600"]
+			description: [
+				"{\"text\":\"Reality Rifts\",\"color\":\"#D3B7F3\",\"bold\":true}"
+				"{\"text\":\"• Collect live reserve equal to five percent of a Rift Jar’s capacity.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Close the jar before lifting it so collection pauses.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"You can reach the total over several visits. The jar preserves its contents when picked up for display.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "psychedelicraft:rift_jar"
+			id: "7AFE000000002700"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7AFE000000002710"
+					skill: "auram:drugs"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7AFE000000002711"
+					skill: "auram:drugs"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AFE000000002712"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000002713"
+					item: "psychedelicraft:rift_jar"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AFE000000002714"
+					table_id: 8862521116711776259L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 2.0d
+			tasks: [{
+				icon: "psychedelicraft:rift_jar"
+				id: "7AFE000000002701"
+				milestone: "rift/reserve"
+				type: "auram:drugs_milestone"
+			}]
+			title: "Take the Reserve Home"
+			x: -28.21d
+			y: 1.797d
+		}
+	]
+	title: "Psychedelicraft"
 }

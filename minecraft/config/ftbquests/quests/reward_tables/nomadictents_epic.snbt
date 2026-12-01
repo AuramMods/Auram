@@ -1,13 +1,23 @@
 {
-  id: "7AFF00000000F003"
-  title: "Nomadic Tents · Epic Portable Workshop"
-  loot_size: 1
-  rewards: [
-    {item: "nomadictents:golden_mallet", count: 1, weight: 3.0f}
-    {item: "nomadictents:golden_crossbeams", count: 1, weight: 4.0f}
-    {item: "nomadictents:tent_canvas", count: 12, weight: 5.0f}
-    {item: "minecraft:lantern", count: 8, weight: 4.0f}
-    {item: "minecraft:chest", count: 8, weight: 4.0f}
-    {item: "minecraft:leather", count: 12, weight: 4.0f}
-  ]
+	id: "7AFF00000000F003"
+	loot_size: 1
+	order_index: 129
+	rewards: [
+		{
+			item: {
+				Count: 1
+				id: "nomadictents:golden_mallet"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 3.0f
+		}
+		{ item: "nomadictents:golden_crossbeams", weight: 4.0f }
+		{ count: 12, item: "nomadictents:tent_canvas", weight: 5.0f }
+		{ count: 8, item: "minecraft:lantern", weight: 4.0f }
+		{ count: 8, item: "minecraft:chest", weight: 4.0f }
+		{ count: 12, item: "minecraft:leather", weight: 4.0f }
+	]
+	title: "Nomadic Tents · Epic Portable Workshop"
 }

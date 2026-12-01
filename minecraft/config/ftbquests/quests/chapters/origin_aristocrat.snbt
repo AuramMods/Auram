@@ -1,242 +1,534 @@
 {
-  id: "7AD2060000000000"
-  group: "7AD2000000000000"
-  filename: "origin_aristocrat"
-  title: "Aristocrat"
-  icon: "minecraft:gold_ingot"
-  order_index: 5
-  default_quest_shape: "hexagon"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AD2060000000100"
-      title: "The Wooden Manor"
-      icon: "minecraft:gold_ingot"
-      x: 0d
-      y: 0d
-      size: 1.65d
-      invisible: 1b
-      invisible_until_tasks: 1
-      description: [
-        "{\"text\":\"The estate is yours to make a living from.\",\"color\":\"#d6b37f\",\"bold\":true}"
-        "• You start in Adventure. Use Imperium’s Portable Roh Core to build and mine. Later, you can work by hand with the right tools and earn full survival and portals."
-        "• Search the manor first. Its chests can contain Roh modules, lapis, obsidian and other supplies."
-      ]
-      tasks: [
-        {id: "7AD2060000000101", type: "auram:aristocrat_origin_milestone", milestone: "arrive", icon: "minecraft:gold_ingot"}
-      ]
-    },
-    {
-      id: "7AD2060000000200"
-      title: "Search the Estate"
-      icon: "minecraft:chest"
-      x: 0d
-      y: 2.7d
-      size: 1.45d
-      dependencies: ["7AD2060000000100"]
-      description: [
-        "{\"text\":\"Open a chest or another storage block inside the Wooden Manor.\",\"color\":\"#d6b37f\",\"bold\":true}"
-        "• Look for a Starlight Tap or Vis Tap and save any lapis you find. The claim here supplies lapis and an Aquamarine if you need to make a Starlight Tap."
-        "• Your starter Portable Roh Core must be in a functional Curios slot. In Controls → Imperium, bind Open Equipped Portable Roh Core to open the menu and install the tap. Lapis also makes the optional three-lapis selection wand."
-      ]
-      tasks: [
-        {id: "7AD2060000000201", type: "auram:aristocrat_origin_milestone", milestone: "manor", icon: "minecraft:chest"}
-      ]
-      rewards: [
-        {id: "7AD2060000000211", type: "item", item: "minecraft:lapis_lazuli", count: 12, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000212", type: "item", item: "astralsorcery:aquamarine", count: 1, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000213", type: "item", item: "minecraft:iron_pickaxe", count: 2, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000214", type: "item", item: "minecraft:iron_shovel", count: 1, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000215", type: "item", item: "minecraft:iron_axe", count: 1, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000216", type: "item", item: "minecraft:shears", count: 1, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000217", type: "item", item: "minecraft:cobblestone", count: 64, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000218", type: "item", item: "psychedelicraft:peyote", count: 3, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000219", type: "item", item: "minecraft:sand", count: 8, auto: "disabled", team_reward: 0b}
-        {id: "7AD206000000021A", type: "item", item: "minecraft:bone_meal", count: 24, auto: "disabled", team_reward: 0b}
-        {id: "7AD206000000021B", type: "item", item: "minecraft:paper", count: 6, auto: "disabled", team_reward: 0b}
-        {id: "7AD206000000021C", type: "item", item: "minecraft:redstone", count: 2, auto: "disabled", team_reward: 0b}
-        {id: "7AD206000000021D", type: "item", item: "minecraft:dark_oak_planks", count: 8, auto: "disabled", team_reward: 0b}
-      ]
-    },
-    {
-      id: "7AD2060000000300"
-      title: "Charge the Pocket Core"
-      icon: "imperium:roh_starlight_tap"
-      x: -3.8d
-      y: 5.4d
-      size: 1.4d
-      dependencies: ["7AD2060000000200"]
-      description: [
-        "{\"text\":\"Collect your first Roh from the sky or from the local aura.\",\"color\":\"#d6b37f\",\"bold\":true}"
-        "• Use the Portable Roh Core menu and turn on idle collection. With a Starlight Tap, stand outside under open sky after dark. A Vis Tap draws local Vis from nearby loaded chunks, leaving a reserve."
-        "• Watch the Roh counter rise. A pocket tap works from its socket and needs no placed core or beam."
-      ]
-      tasks: [
-        {id: "7AD2060000000301", type: "auram:aristocrat_origin_milestone", milestone: "ambient", icon: "imperium:roh_starlight_tap"}
-      ]
-      rewards: [
-        {id: "7AD2060000000311", type: "item", item: "minecraft:cobblestone", count: 128, auto: "disabled", team_reward: 0b}
-      ]
-    },
-    {
-      id: "7AD2060000000400"
-      title: "One Hundred and Fifty"
-      icon: "imperium:wand"
-      x: -3.8d
-      y: 8.1d
-      size: 1.45d
-      dependencies: ["7AD2060000000300"]
-      description: [
-        "{\"text\":\"Change 150 blocks with Imperium. Each changed position adds one to this milestone.\",\"color\":\"#d6b37f\",\"bold\":true}"
-        "• Use the wand or /roh p1 and /roh p2 to set your corners. Test a small /roh set minecraft:cobblestone pad with cobblestone in your inventory."
-        "• Mark a second worksite to clear and use /roh cut. Keep the right tools and free inventory space for the drops. A Matter Pylon can bind the core to a nearby chest for larger jobs."
-        "• Claim the solar generator, energy storage, cable, charging tablet and tap here."
-      ]
-      tasks: [
-        {id: "7AD2060000000401", type: "auram:aristocrat_origin_milestone", milestone: "first_edits", icon: "imperium:wand"}
-      ]
-      rewards: [
-        {id: "7AD2060000000411", type: "item", item: "mekanismgenerators:solar_generator", count: 1, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000412", type: "item", item: "mekanism:basic_energy_cube", count: 1, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000413", type: "item", item: "mekanism:basic_universal_cable", count: 8, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000414", type: "item", item: "mekanism:configurator", count: 1, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000415", type: "item", item: "mekanism:energy_tablet", count: 1, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000416", type: "item", item: "imperium:roh_energy_tap", count: 1, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000417", type: "item", item: "imperium:matter_pylon", count: 1, auto: "disabled", team_reward: 0b}
-      ]
-    },
-    {
-      id: "7AD2060000000500"
-      title: "Sunlight on the Wire"
-      icon: "mekanism:energy_tablet"
-      x: -3.8d
-      y: 10.8d
-      size: 1.45d
-      dependencies: ["7AD2060000000400"]
-      description: [
-        "{\"text\":\"Power an actual Portable Roh Core edit with the Energy Tablet.\",\"color\":\"#d6b37f\",\"bold\":true}"
-        "• Use Imperium to place the Solar Generator outdoors. Run Basic Universal Cable from its output face to the Energy Cube. Check the cube fills and the attached face can accept input."
-        "• Charge the Energy Tablet in the cube’s charging slot. Wear it in a functional Curio slot or keep it in your inventory while the core has a Roh Energy Tap installed."
-        "• Run another edit with a Roh bill. If the core already holds enough Roh, spend some or disable idle collection before your next job. The milestone records FE that actually pays a job."
-        "• Claim the Advanced Solar Generator once the small rig works. Its higher output can keep up with bigger operations."
-      ]
-      tasks: [
-        {id: "7AD2060000000501", type: "auram:aristocrat_origin_milestone", milestone: "rf", icon: "mekanism:energy_tablet"}
-      ]
-      rewards: [
-        {id: "7AD2060000000511", type: "item", item: "imperium:roh_amplifier", count: 1, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000512", type: "item", item: "imperium:roh_enhancer", count: 1, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000513", type: "item", item: "minecraft:iron_ingot", count: 32, auto: "disabled", team_reward: 0b}
-        {id: "7AD2060000000514", type: "item", item: "mekanismgenerators:advanced_solar_generator", count: 1, auto: "disabled", team_reward: 0b}
-      ]
-    },
-    {
-      id: "7AD2060000000600"
-      title: "A Garden on Sand"
-      icon: "psychedelicraft:peyote"
-      x: 3.8d
-      y: 5.4d
-      size: 1.45d
-      dependencies: ["7AD2060000000200"]
-      description: [
-        "{\"text\":\"Plant peyote on sand near water and harvest at least one plant at its largest size.\",\"color\":\"#b6cf9a\",\"bold\":true}"
-        "• Claim the planting kit at Search the Estate. Keep a patch of sand by the manor pond. Use the core in Adventure to place the sand and peyote. Set both corners to one position for a single block."
-        "• Bone meal advances the plant through four sizes. At the largest size, harvest four peyote with shears, which work on mature peyote in Adventure. Replant one and keep at least nine for the Drying Table."
-      ]
-      tasks: [
-        {id: "7AD2060000000601", type: "auram:aristocrat_origin_milestone", milestone: "garden", icon: "psychedelicraft:peyote"}
-      ]
-    },
-    {
-      id: "7AD2060000000700"
-      title: "Paper and a Drying Table"
-      icon: "psychedelicraft:drying_table"
-      x: 3.8d
-      y: 8.1d
-      size: 1.45d
-      dependencies: ["7AD2060000000600"]
-      description: [
-        "{\"text\":\"Craft the wooden Drying Table from five planks and one redstone dust.\",\"color\":\"#b6cf9a\",\"bold\":true}"
-        "• Use the core to place it in a warm, bright spot protected from rain. Fill the nine input slots with one peyote each. Take the dried output by hand after the batch finishes."
-        "• At full heat the wooden table takes about 16 minutes with the default settings. Work on the other branch while it runs."
-        "• Craft a joint with a dried piece between two sheets of paper."
-      ]
-      tasks: [
-        {id: "7AD2060000000701", type: "auram:aristocrat_origin_milestone", milestone: "dry", icon: "psychedelicraft:drying_table"}
-      ]
-      rewards: [
-        {id: "7AD2060000000711", type: "item", item: "minecraft:cooked_beef", count: 12, auto: "disabled", team_reward: 0b}
-      ]
-    },
-    {
-      id: "7AD2060000000800"
-      title: "Take Flight"
-      icon: "psychedelicraft:peyote_joint"
-      x: 3.8d
-      y: 10.8d
-      size: 1.45d
-      dependencies: ["7AD2060000000700"]
-      description: [
-        "{\"text\":\"Test the flight close to the ground.\",\"color\":\"#b6cf9a\",\"bold\":true}"
-        "• Eat to build saturation, use your joint, then double-tap jump once the effect starts. Lift off to earn credit. Flight drains saturation while airborne, so land early."
-        "• In Psychedelicraft, active cocaine passively restores saturation up to your food level. Food is enough for this trial."
-      ]
-      tasks: [
-        {id: "7AD2060000000801", type: "auram:aristocrat_origin_milestone", milestone: "flight", icon: "psychedelicraft:peyote_joint"}
-      ]
-      rewards: [
-        {id: "7AD2060000000811", type: "item", item: "imperium:roh_accelerator", count: 1, auto: "disabled", team_reward: 0b}
-      ]
-    },
-    {
-      id: "7AD2060000000900"
-      title: "Work by Hand"
-      icon: "minecraft:iron_shovel"
-      x: 0d
-      y: 13.9d
-      size: 1.65d
-      dependencies: ["7AD2060000000500", "7AD2060000000800"]
-      description: [
-        "{\"text\":\"Finish both trials and change 8,000 blocks with Imperium.\",\"color\":\"#d6b37f\",\"bold\":true}"
-        "• The reward enables survival controls. You can place blocks by hand. To break them, use the tool the block calls for."
-        "• Bring a shovel for dirt, an axe for wood, a pickaxe of the proper tier for stone and ore, and shears or a pruning tool for leaves and plants. Jade shows the required tool while this rule is in effect."
-        "• Work already done with Imperium stays on your ledger. Successful hand edits now count toward the final unlock."
-      ]
-      tasks: [
-        {id: "7AD2060000000901", type: "auram:aristocrat_origin_milestone", milestone: "hybrid", icon: "minecraft:iron_shovel"}
-      ]
-      rewards: [
-        {id: "7AD2060000000911", type: "auram:aristocrat_hybrid", auto: "no_toast", team_reward: 0b}
-      ]
-    },
-    {
-      id: "7AD2060000000A00"
-      title: "The Gates of the Estate"
-      icon: "minecraft:compass"
-      x: 0d
-      y: 17.1d
-      size: 1.75d
-      dependencies: ["7AD2060000000900"]
-      description: [
-        "{\"text\":\"Reach 10,000 placements or 10,000 removals.\",\"color\":\"#d6b37f\",\"bold\":true}"
-        "• Your highest count is shown above. Jobs that place and remove blocks keep credit in each corresponding tally. Either tally can finish this quest. Hand edits count from the moment you unlock survival controls."
-        "• Once you qualify, the tool requirement ends and normal survival and travel through portals or teleports open. Each member of an FTB party earns this on their own ledger."
-      ]
-      tasks: [
-        {id: "7AD2060000000A01", type: "auram:aristocrat_origin_milestone", milestone: "release", icon: "minecraft:compass"}
-      ]
-      rewards: [
-        {id: "7AD2060000000A11", type: "auram:origin_travel", auto: "no_toast", team_reward: 0b}
-      ]
-    }
-  ]
-  quest_links: [
-    {id: "7AD2060000001001", linked_quest: "7AAD000000000300", x: -6d, y: 4.6d, size: 0.95d}
-    {id: "7AD2060000001002", linked_quest: "7AAD000000000500", x: -6d, y: 6.5d, size: 0.95d}
-    {id: "7AD2060000001003", linked_quest: "7AAD000000000600", x: -6d, y: 8.3d, size: 0.95d}
-    {id: "7AD2060000001004", linked_quest: "7AFE000000000800", x: 6d, y: 5.4d, size: 0.95d}
-    {id: "7AD2060000001005", linked_quest: "7AFE000000000A00", x: 6d, y: 8.1d, size: 0.95d}
-    {id: "7AD2060000001006", linked_quest: "7AFE000000000F00", x: 6d, y: 10.8d, size: 0.95d}
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "hexagon"
+	filename: "origin_aristocrat"
+	group: "7AD2000000000000"
+	hide_quest_until_deps_complete: true
+	icon: "minecraft:gold_ingot"
+	id: "7AD2060000000000"
+	order_index: 5
+	quest_links: [
+		{
+			id: "7AD2060000001001"
+			linked_quest: "7AAD000000000300"
+			size: 0.95d
+			x: -6.0d
+			y: 4.6d
+		}
+		{
+			id: "7AD2060000001002"
+			linked_quest: "7AAD000000000500"
+			size: 0.95d
+			x: -6.0d
+			y: 6.5d
+		}
+		{
+			id: "7AD2060000001003"
+			linked_quest: "7AAD000000000600"
+			size: 0.95d
+			x: -6.0d
+			y: 8.3d
+		}
+		{
+			id: "7AD2060000001004"
+			linked_quest: "7AFE000000000800"
+			size: 0.95d
+			x: 6.0d
+			y: 5.4d
+		}
+		{
+			id: "7AD2060000001005"
+			linked_quest: "7AFE000000000A00"
+			size: 0.95d
+			x: 6.0d
+			y: 8.1d
+		}
+		{
+			id: "7AD2060000001006"
+			linked_quest: "7AFE000000000F00"
+			size: 0.95d
+			x: 6.0d
+			y: 10.8d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"The estate is yours to make a living from.\",\"color\":\"#d6b37f\",\"bold\":true}"
+				"• You start in Adventure. Use Imperium’s Portable Roh Core to build and mine. Later, you can work by hand with the right tools and earn full survival and portals."
+				"• Search the manor first. Its chests can contain Roh modules, lapis, obsidian and other supplies."
+			]
+			icon: "minecraft:gold_ingot"
+			id: "7AD2060000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			size: 1.65d
+			tasks: [{
+				icon: "minecraft:gold_ingot"
+				id: "7AD2060000000101"
+				milestone: "arrive"
+				type: "auram:aristocrat_origin_milestone"
+			}]
+			title: "The Wooden Manor"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AD2060000000100"]
+			description: [
+				"{\"text\":\"Open a chest or another storage block inside the Wooden Manor.\",\"color\":\"#d6b37f\",\"bold\":true}"
+				"• Look for a Starlight Tap or Vis Tap and save any lapis you find. The claim here supplies lapis and an Aquamarine if you need to make a Starlight Tap."
+				"• Your starter Portable Roh Core must be in a functional Curios slot. In Controls → Imperium, bind Open Equipped Portable Roh Core to open the menu and install the tap. Lapis also makes the optional three-lapis selection wand."
+			]
+			icon: "minecraft:chest"
+			id: "7AD2060000000200"
+			rewards: [
+				{
+					auto: "disabled"
+					count: 12
+					id: "7AD2060000000211"
+					item: "minecraft:lapis_lazuli"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD2060000000212"
+					item: "astralsorcery:aquamarine"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AD2060000000213"
+					item: {
+						Count: 1
+						id: "minecraft:iron_pickaxe"
+						tag: {
+							Damage: 0
+						}
+					}
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD2060000000214"
+					item: {
+						Count: 1
+						id: "minecraft:iron_shovel"
+						tag: {
+							Damage: 0
+						}
+					}
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD2060000000215"
+					item: {
+						Count: 1
+						id: "minecraft:iron_axe"
+						tag: {
+							Damage: 0
+						}
+					}
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD2060000000216"
+					item: {
+						Count: 1
+						id: "minecraft:shears"
+						tag: {
+							Damage: 0
+						}
+					}
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 64
+					id: "7AD2060000000217"
+					item: "minecraft:cobblestone"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD2060000000218"
+					item: "psychedelicraft:peyote"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD2060000000219"
+					item: "minecraft:sand"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 24
+					id: "7AD206000000021A"
+					item: "minecraft:bone_meal"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7AD206000000021B"
+					item: "minecraft:paper"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AD206000000021C"
+					item: "minecraft:redstone"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD206000000021D"
+					item: "minecraft:dark_oak_planks"
+					team_reward: false
+					type: "item"
+				}
+			]
+			size: 1.45d
+			tasks: [{
+				icon: "minecraft:chest"
+				id: "7AD2060000000201"
+				milestone: "manor"
+				type: "auram:aristocrat_origin_milestone"
+			}]
+			title: "Search the Estate"
+			x: 0.0d
+			y: 2.7d
+		}
+		{
+			dependencies: ["7AD2060000000200"]
+			description: [
+				"{\"text\":\"Collect your first Roh from the sky or from the local aura.\",\"color\":\"#d6b37f\",\"bold\":true}"
+				"• Use the Portable Roh Core menu and turn on idle collection. With a Starlight Tap, stand outside under open sky after dark. A Vis Tap draws local Vis from nearby loaded chunks, leaving a reserve."
+				"• Watch the Roh counter rise. A pocket tap works from its socket and needs no placed core or beam."
+			]
+			icon: "imperium:roh_starlight_tap"
+			id: "7AD2060000000300"
+			rewards: [{
+				auto: "disabled"
+				count: 128
+				id: "7AD2060000000311"
+				item: "minecraft:cobblestone"
+				team_reward: false
+				type: "item"
+			}]
+			size: 1.4d
+			tasks: [{
+				icon: "imperium:roh_starlight_tap"
+				id: "7AD2060000000301"
+				milestone: "ambient"
+				type: "auram:aristocrat_origin_milestone"
+			}]
+			title: "Charge the Pocket Core"
+			x: -3.8d
+			y: 5.4d
+		}
+		{
+			dependencies: ["7AD2060000000300"]
+			description: [
+				"{\"text\":\"Change 150 blocks with Imperium. Each changed position adds one to this milestone.\",\"color\":\"#d6b37f\",\"bold\":true}"
+				"• Use the wand or /roh p1 and /roh p2 to set your corners. Test a small /roh set minecraft:cobblestone pad with cobblestone in your inventory."
+				"• Mark a second worksite to clear and use /roh cut. Keep the right tools and free inventory space for the drops. A Matter Pylon can bind the core to a nearby chest for larger jobs."
+				"• Claim the solar generator, energy storage, cable, charging tablet and tap here."
+			]
+			icon: "imperium:wand"
+			id: "7AD2060000000400"
+			rewards: [
+				{
+					auto: "disabled"
+					id: "7AD2060000000411"
+					item: "mekanismgenerators:solar_generator"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD2060000000412"
+					item: "mekanism:basic_energy_cube"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD2060000000413"
+					item: "mekanism:basic_universal_cable"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD2060000000414"
+					item: "mekanism:configurator"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD2060000000415"
+					item: "mekanism:energy_tablet"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD2060000000416"
+					item: "imperium:roh_energy_tap"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD2060000000417"
+					item: "imperium:matter_pylon"
+					team_reward: false
+					type: "item"
+				}
+			]
+			size: 1.45d
+			tasks: [{
+				icon: "imperium:wand"
+				id: "7AD2060000000401"
+				milestone: "first_edits"
+				type: "auram:aristocrat_origin_milestone"
+			}]
+			title: "One Hundred and Fifty"
+			x: -3.8d
+			y: 8.1d
+		}
+		{
+			dependencies: ["7AD2060000000400"]
+			description: [
+				"{\"text\":\"Power an actual Portable Roh Core edit with the Energy Tablet.\",\"color\":\"#d6b37f\",\"bold\":true}"
+				"• Use Imperium to place the Solar Generator outdoors. Run Basic Universal Cable from its output face to the Energy Cube. Check the cube fills and the attached face can accept input."
+				"• Charge the Energy Tablet in the cube’s charging slot. Wear it in a functional Curio slot or keep it in your inventory while the core has a Roh Energy Tap installed."
+				"• Run another edit with a Roh bill. If the core already holds enough Roh, spend some or disable idle collection before your next job. The milestone records FE that actually pays a job."
+				"• Claim the Advanced Solar Generator once the small rig works. Its higher output can keep up with bigger operations."
+			]
+			icon: "mekanism:energy_tablet"
+			id: "7AD2060000000500"
+			rewards: [
+				{
+					auto: "disabled"
+					id: "7AD2060000000511"
+					item: "imperium:roh_amplifier"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD2060000000512"
+					item: "imperium:roh_enhancer"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 32
+					id: "7AD2060000000513"
+					item: "minecraft:iron_ingot"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD2060000000514"
+					item: "mekanismgenerators:advanced_solar_generator"
+					team_reward: false
+					type: "item"
+				}
+			]
+			size: 1.45d
+			tasks: [{
+				icon: "mekanism:energy_tablet"
+				id: "7AD2060000000501"
+				milestone: "rf"
+				type: "auram:aristocrat_origin_milestone"
+			}]
+			title: "Sunlight on the Wire"
+			x: -3.8d
+			y: 10.8d
+		}
+		{
+			dependencies: ["7AD2060000000200"]
+			description: [
+				"{\"text\":\"Plant peyote on sand near water and harvest at least one plant at its largest size.\",\"color\":\"#b6cf9a\",\"bold\":true}"
+				"• Claim the planting kit at Search the Estate. Keep a patch of sand by the manor pond. Use the core in Adventure to place the sand and peyote. Set both corners to one position for a single block."
+				"• Bone meal advances the plant through four sizes. At the largest size, harvest four peyote with shears, which work on mature peyote in Adventure. Replant one and keep at least nine for the Drying Table."
+			]
+			icon: "psychedelicraft:peyote"
+			id: "7AD2060000000600"
+			size: 1.45d
+			tasks: [{
+				icon: "psychedelicraft:peyote"
+				id: "7AD2060000000601"
+				milestone: "garden"
+				type: "auram:aristocrat_origin_milestone"
+			}]
+			title: "A Garden on Sand"
+			x: 3.8d
+			y: 5.4d
+		}
+		{
+			dependencies: ["7AD2060000000600"]
+			description: [
+				"{\"text\":\"Craft the wooden Drying Table from five planks and one redstone dust.\",\"color\":\"#b6cf9a\",\"bold\":true}"
+				"• Use the core to place it in a warm, bright spot protected from rain. Fill the nine input slots with one peyote each. Take the dried output by hand after the batch finishes."
+				"• At full heat the wooden table takes about 16 minutes with the default settings. Work on the other branch while it runs."
+				"• Craft a joint with a dried piece between two sheets of paper."
+			]
+			icon: "psychedelicraft:drying_table"
+			id: "7AD2060000000700"
+			rewards: [{
+				auto: "disabled"
+				count: 12
+				id: "7AD2060000000711"
+				item: "minecraft:cooked_beef"
+				team_reward: false
+				type: "item"
+			}]
+			size: 1.45d
+			tasks: [{
+				icon: "psychedelicraft:drying_table"
+				id: "7AD2060000000701"
+				milestone: "dry"
+				type: "auram:aristocrat_origin_milestone"
+			}]
+			title: "Paper and a Drying Table"
+			x: 3.8d
+			y: 8.1d
+		}
+		{
+			dependencies: ["7AD2060000000700"]
+			description: [
+				"{\"text\":\"Test the flight close to the ground.\",\"color\":\"#b6cf9a\",\"bold\":true}"
+				"• Eat to build saturation, use your joint, then double-tap jump once the effect starts. Lift off to earn credit. Flight drains saturation while airborne, so land early."
+				"• In Psychedelicraft, active cocaine passively restores saturation up to your food level. Food is enough for this trial."
+			]
+			icon: {
+				Count: 1
+				id: "psychedelicraft:peyote_joint"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AD2060000000800"
+			rewards: [{
+				auto: "disabled"
+				id: "7AD2060000000811"
+				item: "imperium:roh_accelerator"
+				team_reward: false
+				type: "item"
+			}]
+			size: 1.45d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "psychedelicraft:peyote_joint"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AD2060000000801"
+				milestone: "flight"
+				type: "auram:aristocrat_origin_milestone"
+			}]
+			title: "Take Flight"
+			x: 3.8d
+			y: 10.8d
+		}
+		{
+			dependencies: [
+				"7AD2060000000500"
+				"7AD2060000000800"
+			]
+			description: [
+				"{\"text\":\"Finish both trials and change 8,000 blocks with Imperium.\",\"color\":\"#d6b37f\",\"bold\":true}"
+				"• The reward enables survival controls. You can place blocks by hand. To break them, use the tool the block calls for."
+				"• Bring a shovel for dirt, an axe for wood, a pickaxe of the proper tier for stone and ore, and shears or a pruning tool for leaves and plants. Jade shows the required tool while this rule is in effect."
+				"• Work already done with Imperium stays on your ledger. Successful hand edits now count toward the final unlock."
+			]
+			icon: {
+				Count: 1
+				id: "minecraft:iron_shovel"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AD2060000000900"
+			rewards: [{
+				auto: "no_toast"
+				id: "7AD2060000000911"
+				team_reward: false
+				type: "auram:aristocrat_hybrid"
+			}]
+			size: 1.65d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "minecraft:iron_shovel"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AD2060000000901"
+				milestone: "hybrid"
+				type: "auram:aristocrat_origin_milestone"
+			}]
+			title: "Work by Hand"
+			x: 0.0d
+			y: 13.9d
+		}
+		{
+			dependencies: ["7AD2060000000900"]
+			description: [
+				"{\"text\":\"Reach 10,000 placements or 10,000 removals.\",\"color\":\"#d6b37f\",\"bold\":true}"
+				"• Your highest count is shown above. Jobs that place and remove blocks keep credit in each corresponding tally. Either tally can finish this quest. Hand edits count from the moment you unlock survival controls."
+				"• Once you qualify, the tool requirement ends and normal survival and travel through portals or teleports open. Each member of an FTB party earns this on their own ledger."
+			]
+			icon: "minecraft:compass"
+			id: "7AD2060000000A00"
+			rewards: [{
+				auto: "no_toast"
+				id: "7AD2060000000A11"
+				team_reward: false
+				type: "auram:origin_travel"
+			}]
+			size: 1.75d
+			tasks: [{
+				icon: "minecraft:compass"
+				id: "7AD2060000000A01"
+				milestone: "release"
+				type: "auram:aristocrat_origin_milestone"
+			}]
+			title: "The Gates of the Estate"
+			x: 0.0d
+			y: 17.1d
+		}
+	]
+	title: "Aristocrat"
 }

@@ -1,185 +1,309 @@
 {
-  id: "7AD2040000000000"
-  group: "7AD2000000000000"
-  filename: "origin_umbral"
-  title: "Umbral"
-  icon: "minecraft:crying_obsidian"
-  order_index: 3
-  default_quest_shape: "hexagon"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AD2040000000100"
-      title: "A Light in the Vigilant Forest"
-      icon: "minecraft:glowstone_dust"
-      x: 0d
-      y: 0d
-      size: 1.65d
-      invisible: 1b
-      invisible_until_tasks: 1
-      description: [
-        "{\"text\":\"Shelter before machinery\",\"color\":\"#bf9be7\",\"bold\":true}"
-        "• Mark your camp and light the route home. Use your starting pick to prospect below the forest for iron, copper, gold, redstone, diamonds and quartz in newly generated Midnight terrain."
-        "• Smelt Strange Sand for glass. Smelt logs into charcoal for fuel and convert Nightstone into Cobblestone for ordinary furnace and piston recipes."
-        ""
-        "{\"text\":\"Both workshops and a field expedition\",\"color\":\"#8fcbce\",\"bold\":true}"
-        "Build working ME storage, commission the Ender IO workshop, and prove you can survive the Midnight. You can work on all three branches together."
-      ]
-      tasks: [
-        {id: "7AD2040000000101", type: "auram:umbral_origin_milestone", milestone: "arrive", icon: "minecraft:glowstone_dust"}
-      ]
-    },
-    {
-      id: "7AD2040000000200"
-      title: "Circuitry from the Sky"
-      icon: "ae2:inscriber"
-      x: -5d
-      y: 3.2d
-      size: 1.4d
-      dependencies: ["7AD2040000000100"]
-      description: [
-        "{\"text\":\"Recover an Inscriber set\",\"color\":\"#8fcbce\",\"bold\":true}"
-        "• Put a Compass in a Charger to find a sky-stone meteorite. Mine the Mysterious Cube without Silk Touch for the presses and look for Budding Certus Quartz. Harvest mature clusters and leave the budding blocks to regrow."
-        "• Build and power an Inscriber. Press gold, a diamond, and Certus Quartz with the matching presses. Grind Certus in the Inscriber, smelt the dust into Silicon, then press it with the Silicon Press."
-        "• Combine a printed circuit, printed silicon, and redstone in the Inscriber for a finished processor. Any finished Inscriber operation counts here."
-        ""
-        "{\"text\":\"Charge a crystal\",\"color\":\"#bf9be7\",\"bold\":true}"
-        "Use a Charger for Charged Certus Quartz. Drop it into water with Nether Quartz and Redstone to make Fluix. The AE2 Guide has the exact recipes."
-      ]
-      tasks: [
-        {id: "7AD2040000000201", type: "auram:umbral_origin_milestone", milestone: "inscriber", icon: "ae2:inscriber"}
-      ]
-    },
-    {
-      id: "7AD2040000000300"
-      title: "A Working ME Archive"
-      icon: "ae2:item_storage_cell_4k"
-      x: -5d
-      y: 6.65d
-      size: 1.45d
-      dependencies: ["7AD2040000000200"]
-      description: [
-        "{\"text\":\"Bring the grid online\",\"color\":\"#8fcbce\",\"bold\":true}"
-        "• Connect an ME Drive and a wired ME Crafting Terminal with ME cable. A Midnight crafting table works in the terminal recipe. Power the network through an Energy Acceptor or a Vibration Chamber."
-        "• Combine three 1k components with a Calculation Processor, Quartz Glass, and Redstone to make the 4k component. Build the Item Storage Cell and install it in the ME Drive."
-        ""
-        "{\"text\":\"Use it in both directions\",\"color\":\"#bf9be7\",\"bold\":true}"
-        "At the powered Crafting Terminal in the Midnight, store an item and take an item back out. The connected ME Drive needs a working 4k or larger item cell for both transfers."
-      ]
-      tasks: [
-        {id: "7AD2040000000301", type: "auram:umbral_origin_milestone", milestone: "storage", icon: "ae2:item_storage_cell_4k"}
-      ]
-    },
-    {
-      id: "7AD2040000000400"
-      title: "A Furnace in the Dark"
-      icon: "enderio:alloy_smelter"
-      x: 0d
-      y: 3.2d
-      size: 1.4d
-      dependencies: ["7AD2040000000100"]
-      description: [
-        "{\"text\":\"Make your own Infinity parts\",\"color\":\"#8fcbce\",\"bold\":true}"
-        "• Light Nightstone in the Midnight with Flint and Steel. Let the fire finish and gather the Grains of Infinity. It leaves Cobbled Deepslate that you can smelt into Deepslate for the Stirling Generator."
-        "• Make Void Chassis and Basic Capacitors, then build a Stirling Generator and an Alloy Smelter. Fit a capacitor in each. Fuel the generator and configure its output face to Push."
-        "• Alloy Iron and Copper Ingots to make Conductive Alloy. Finish the batch in a machine you placed."
-      ]
-      tasks: [
-        {id: "7AD2040000000401", type: "auram:umbral_origin_milestone", milestone: "conductive", icon: "enderio:alloy_smelter"}
-      ]
-    },
-    {
-      id: "7AD2040000000500"
-      title: "A Workshop Under Power"
-      icon: "enderio:double_layer_capacitor"
-      x: 0d
-      y: 6.65d
-      size: 1.45d
-      dependencies: ["7AD2040000000400"]
-      description: [
-        "{\"text\":\"Run a conduit-fed workshop\",\"color\":\"#8fcbce\",\"bold\":true}"
-        "• Use gravel, Strange Sand, and Night Dirt for Binder Composite. Fire it and craft Energy Conduits with Conductive Alloy."
-        "• Route power from your generator through an Energy Conduit and into your machines. Let the line deliver power and finish a batch in your SAG Mill. Charcoal works for Powdered Coal."
-        "• In your Alloy Smelter, combine Conductive Alloy, Gold, and Redstone to make Energetic Alloy. Use it with Powdered Coal and Basic Capacitors when you upgrade to a Double-Layer Capacitor."
-        ""
-        "{\"text\":\"Watch the outputs\",\"color\":\"#bf9be7\",\"bold\":true}"
-        "Travel credit needs the actual conduit delivery, SAG Mill run, and Energetic Alloy batch."
-      ]
-      tasks: [
-        {id: "7AD2040000000501", type: "auram:umbral_origin_milestone", milestone: "workshop", icon: "enderio:double_layer_capacitor"}
-      ]
-    },
-    {
-      id: "7AD2040000000600"
-      title: "Below the Forest"
-      icon: "midnight:rouxe_shard"
-      x: 5d
-      y: 3.2d
-      size: 1.4d
-      dependencies: ["7AD2040000000100"]
-      description: [
-        "{\"text\":\"Reach the caverns\",\"color\":\"#bf9be7\",\"bold\":true}"
-        "• Follow a route down into a Midnight cavern biome. Bring a stack of lights and mark the turns you make."
-        "• Claim the workshop supplies here. The Slime Balls make Sticky Pistons for an Inscriber, and the Obsidian is enough for the Stirling Generator, Alloy Smelter, and SAG Mill."
-      ]
-      tasks: [
-        {id: "7AD2040000000601", type: "auram:umbral_origin_milestone", milestone: "caverns", icon: "midnight:rouxe_shard"}
-      ]
-      rewards: [
-        {id: "7AD2040000000611", type: "item", item: "minecraft:obsidian", count: 5, auto: "disabled", team_reward: 0b}
-        {id: "7AD2040000000612", type: "item", item: "minecraft:slime_ball", count: 2, auto: "disabled", team_reward: 0b}
-        {id: "7AD2040000000613", type: "item", item: "minecraft:flint", count: 2, auto: "disabled", team_reward: 0b}
-      ]
-    },
-    {
-      id: "7AD2040000000700"
-      title: "Stand Against the Hunter"
-      icon: "midnight:ebonite_sword"
-      x: 5d
-      y: 6.65d
-      size: 1.45d
-      dependencies: ["7AD2040000000600"]
-      description: [
-        "{\"text\":\"Fight close to cover\",\"color\":\"#bf9be7\",\"bold\":true}"
-        "• Find a Hunter in the Midnight. Bring a shield and choose a ledge, wall, or doorway where you can break line of sight."
-        "• Earn your own kill credit. Continue into corrupted country and the Forgotten Library with the linked Realm chapter if you want to explore further."
-      ]
-      tasks: [
-        {id: "7AD2040000000701", type: "auram:umbral_origin_milestone", milestone: "hunter", icon: "midnight:ebonite_sword"}
-      ]
-    },
-    {
-      id: "7AD2040000000800"
-      title: "Beyond the Gloom"
-      icon: "minecraft:compass"
-      x: 0d
-      y: 10.1d
-      size: 1.75d
-      dependencies: ["7AD2040000000300", "7AD2040000000500", "7AD2040000000700"]
-      description: [
-        "{\"text\":\"Open the way\",\"color\":\"#8fcbce\",\"bold\":true}"
-        "• Complete both workshops, visit a cavern, and defeat a Hunter. Once the game records your own work, the travel reward applies automatically."
-        "• Use a working Midnight Rift or a cross-dimension teleport to leave. FTB party members can work together, and each player earns the travel unlock through their own milestones."
-      ]
-      tasks: [
-        {id: "7AD2040000000801", type: "auram:umbral_origin_milestone", milestone: "release", icon: "minecraft:compass"}
-      ]
-      rewards: [
-        {id: "7AD2040000000811", type: "auram:origin_travel", auto: "no_toast", team_reward: 0b}
-      ]
-    }
-  ]
-  quest_links: [
-    {id: "7AD2040000001001", linked_quest: "7AFA000000000400", x: -7.25d, y: 3.2d, size: 0.95d}
-    {id: "7AD2040000001002", linked_quest: "7AFA000000000F00", x: -7.25d, y: 5.7d, size: 0.95d}
-    {id: "7AD2040000001003", linked_quest: "7AFA000000001100", x: -7.25d, y: 7.3d, size: 0.95d}
-    {id: "7AD2040000001004", linked_quest: "7AAB000000000500", x: 2.15d, y: 3.2d, size: 0.95d}
-    {id: "7AD2040000001005", linked_quest: "7AAB000000000700", x: 2.15d, y: 5.15d, size: 0.95d}
-    {id: "7AD2040000001006", linked_quest: "7AAB000000000800", x: 2.15d, y: 6.65d, size: 0.95d}
-    {id: "7AD2040000001007", linked_quest: "7AAB000000000B00", x: 2.15d, y: 8.15d, size: 0.95d}
-    {id: "7AD2040000001008", linked_quest: "7AD1040000000200", x: 7.3d, y: 3.2d, size: 0.95d}
-    {id: "7AD2040000001009", linked_quest: "7AD1040000000700", x: 7.3d, y: 5.9d, size: 0.95d}
-    {id: "7AD204000000100A", linked_quest: "7AD1040000000900", x: 7.3d, y: 7.5d, size: 0.95d}
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "hexagon"
+	filename: "origin_umbral"
+	group: "7AD2000000000000"
+	hide_quest_until_deps_complete: true
+	icon: "minecraft:crying_obsidian"
+	id: "7AD2040000000000"
+	order_index: 3
+	quest_links: [
+		{
+			id: "7AD2040000001001"
+			linked_quest: "7AFA000000000400"
+			size: 0.95d
+			x: -7.25d
+			y: 3.2d
+		}
+		{
+			id: "7AD2040000001002"
+			linked_quest: "7AFA000000000F00"
+			size: 0.95d
+			x: -7.25d
+			y: 5.7d
+		}
+		{
+			id: "7AD2040000001003"
+			linked_quest: "7AFA000000001100"
+			size: 0.95d
+			x: -7.25d
+			y: 7.3d
+		}
+		{
+			id: "7AD2040000001004"
+			linked_quest: "7AAB000000000500"
+			size: 0.95d
+			x: 2.15d
+			y: 3.2d
+		}
+		{
+			id: "7AD2040000001005"
+			linked_quest: "7AAB000000000700"
+			size: 0.95d
+			x: 2.15d
+			y: 5.15d
+		}
+		{
+			id: "7AD2040000001006"
+			linked_quest: "7AAB000000000800"
+			size: 0.95d
+			x: 2.15d
+			y: 6.65d
+		}
+		{
+			id: "7AD2040000001007"
+			linked_quest: "7AAB000000000B00"
+			size: 0.95d
+			x: 2.15d
+			y: 8.15d
+		}
+		{
+			id: "7AD2040000001008"
+			linked_quest: "7AD1040000000200"
+			size: 0.95d
+			x: 7.3d
+			y: 3.2d
+		}
+		{
+			id: "7AD2040000001009"
+			linked_quest: "7AD1040000000700"
+			size: 0.95d
+			x: 7.3d
+			y: 5.9d
+		}
+		{
+			id: "7AD204000000100A"
+			linked_quest: "7AD1040000000900"
+			size: 0.95d
+			x: 7.3d
+			y: 7.5d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Shelter before machinery\",\"color\":\"#bf9be7\",\"bold\":true}"
+				"• Mark your camp and light the route home. Use your starting pick to prospect below the forest for iron, copper, gold, redstone, diamonds and quartz in newly generated Midnight terrain."
+				"• Smelt Strange Sand for glass. Smelt logs into charcoal for fuel and convert Nightstone into Cobblestone for ordinary furnace and piston recipes."
+				""
+				"{\"text\":\"Both workshops and a field expedition\",\"color\":\"#8fcbce\",\"bold\":true}"
+				"Build working ME storage, commission the Ender IO workshop, and prove you can survive the Midnight. You can work on all three branches together."
+			]
+			icon: "minecraft:glowstone_dust"
+			id: "7AD2040000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			size: 1.65d
+			tasks: [{
+				icon: "minecraft:glowstone_dust"
+				id: "7AD2040000000101"
+				milestone: "arrive"
+				type: "auram:umbral_origin_milestone"
+			}]
+			title: "A Light in the Vigilant Forest"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AD2040000000100"]
+			description: [
+				"{\"text\":\"Recover an Inscriber set\",\"color\":\"#8fcbce\",\"bold\":true}"
+				"• Put a Compass in a Charger to find a sky-stone meteorite. Mine the Mysterious Cube without Silk Touch for the presses and look for Budding Certus Quartz. Harvest mature clusters and leave the budding blocks to regrow."
+				"• Build and power an Inscriber. Press gold, a diamond, and Certus Quartz with the matching presses. Grind Certus in the Inscriber, smelt the dust into Silicon, then press it with the Silicon Press."
+				"• Combine a printed circuit, printed silicon, and redstone in the Inscriber for a finished processor. Any finished Inscriber operation counts here."
+				""
+				"{\"text\":\"Charge a crystal\",\"color\":\"#bf9be7\",\"bold\":true}"
+				"Use a Charger for Charged Certus Quartz. Drop it into water with Nether Quartz and Redstone to make Fluix. The AE2 Guide has the exact recipes."
+			]
+			icon: "ae2:inscriber"
+			id: "7AD2040000000200"
+			size: 1.4d
+			tasks: [{
+				icon: "ae2:inscriber"
+				id: "7AD2040000000201"
+				milestone: "inscriber"
+				type: "auram:umbral_origin_milestone"
+			}]
+			title: "Circuitry from the Sky"
+			x: -5.0d
+			y: 3.2d
+		}
+		{
+			dependencies: ["7AD2040000000200"]
+			description: [
+				"{\"text\":\"Bring the grid online\",\"color\":\"#8fcbce\",\"bold\":true}"
+				"• Connect an ME Drive and a wired ME Crafting Terminal with ME cable. A Midnight crafting table works in the terminal recipe. Power the network through an Energy Acceptor or a Vibration Chamber."
+				"• Combine three 1k components with a Calculation Processor, Quartz Glass, and Redstone to make the 4k component. Build the Item Storage Cell and install it in the ME Drive."
+				""
+				"{\"text\":\"Use it in both directions\",\"color\":\"#bf9be7\",\"bold\":true}"
+				"At the powered Crafting Terminal in the Midnight, store an item and take an item back out. The connected ME Drive needs a working 4k or larger item cell for both transfers."
+			]
+			icon: "ae2:item_storage_cell_4k"
+			id: "7AD2040000000300"
+			size: 1.45d
+			tasks: [{
+				icon: "ae2:item_storage_cell_4k"
+				id: "7AD2040000000301"
+				milestone: "storage"
+				type: "auram:umbral_origin_milestone"
+			}]
+			title: "A Working ME Archive"
+			x: -5.0d
+			y: 6.65d
+		}
+		{
+			dependencies: ["7AD2040000000100"]
+			description: [
+				"{\"text\":\"Make your own Infinity parts\",\"color\":\"#8fcbce\",\"bold\":true}"
+				"• Light Nightstone in the Midnight with Flint and Steel. Let the fire finish and gather the Grains of Infinity. It leaves Cobbled Deepslate that you can smelt into Deepslate for the Stirling Generator."
+				"• Make Void Chassis and Basic Capacitors, then build a Stirling Generator and an Alloy Smelter. Fit a capacitor in each. Fuel the generator and configure its output face to Push."
+				"• Alloy Iron and Copper Ingots to make Conductive Alloy. Finish the batch in a machine you placed."
+			]
+			icon: "enderio:alloy_smelter"
+			id: "7AD2040000000400"
+			size: 1.4d
+			tasks: [{
+				icon: "enderio:alloy_smelter"
+				id: "7AD2040000000401"
+				milestone: "conductive"
+				type: "auram:umbral_origin_milestone"
+			}]
+			title: "A Furnace in the Dark"
+			x: 0.0d
+			y: 3.2d
+		}
+		{
+			dependencies: ["7AD2040000000400"]
+			description: [
+				"{\"text\":\"Run a conduit-fed workshop\",\"color\":\"#8fcbce\",\"bold\":true}"
+				"• Use gravel, Strange Sand, and Night Dirt for Binder Composite. Fire it and craft Energy Conduits with Conductive Alloy."
+				"• Route power from your generator through an Energy Conduit and into your machines. Let the line deliver power and finish a batch in your SAG Mill. Charcoal works for Powdered Coal."
+				"• In your Alloy Smelter, combine Conductive Alloy, Gold, and Redstone to make Energetic Alloy. Use it with Powdered Coal and Basic Capacitors when you upgrade to a Double-Layer Capacitor."
+				""
+				"{\"text\":\"Watch the outputs\",\"color\":\"#bf9be7\",\"bold\":true}"
+				"Travel credit needs the actual conduit delivery, SAG Mill run, and Energetic Alloy batch."
+			]
+			icon: "enderio:double_layer_capacitor"
+			id: "7AD2040000000500"
+			size: 1.45d
+			tasks: [{
+				icon: "enderio:double_layer_capacitor"
+				id: "7AD2040000000501"
+				milestone: "workshop"
+				type: "auram:umbral_origin_milestone"
+			}]
+			title: "A Workshop Under Power"
+			x: 0.0d
+			y: 6.65d
+		}
+		{
+			dependencies: ["7AD2040000000100"]
+			description: [
+				"{\"text\":\"Reach the caverns\",\"color\":\"#bf9be7\",\"bold\":true}"
+				"• Follow a route down into a Midnight cavern biome. Bring a stack of lights and mark the turns you make."
+				"• Claim the workshop supplies here. The Slime Balls make Sticky Pistons for an Inscriber, and the Obsidian is enough for the Stirling Generator, Alloy Smelter, and SAG Mill."
+			]
+			icon: "midnight:rouxe_shard"
+			id: "7AD2040000000600"
+			rewards: [
+				{
+					auto: "disabled"
+					count: 5
+					id: "7AD2040000000611"
+					item: "minecraft:obsidian"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AD2040000000612"
+					item: "minecraft:slime_ball"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AD2040000000613"
+					item: "minecraft:flint"
+					team_reward: false
+					type: "item"
+				}
+			]
+			size: 1.4d
+			tasks: [{
+				icon: "midnight:rouxe_shard"
+				id: "7AD2040000000601"
+				milestone: "caverns"
+				type: "auram:umbral_origin_milestone"
+			}]
+			title: "Below the Forest"
+			x: 5.0d
+			y: 3.2d
+		}
+		{
+			dependencies: ["7AD2040000000600"]
+			description: [
+				"{\"text\":\"Fight close to cover\",\"color\":\"#bf9be7\",\"bold\":true}"
+				"• Find a Hunter in the Midnight. Bring a shield and choose a ledge, wall, or doorway where you can break line of sight."
+				"• Earn your own kill credit. Continue into corrupted country and the Forgotten Library with the linked Realm chapter if you want to explore further."
+			]
+			icon: {
+				Count: 1
+				id: "midnight:ebonite_sword"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AD2040000000700"
+			size: 1.45d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "midnight:ebonite_sword"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AD2040000000701"
+				milestone: "hunter"
+				type: "auram:umbral_origin_milestone"
+			}]
+			title: "Stand Against the Hunter"
+			x: 5.0d
+			y: 6.65d
+		}
+		{
+			dependencies: [
+				"7AD2040000000300"
+				"7AD2040000000500"
+				"7AD2040000000700"
+			]
+			description: [
+				"{\"text\":\"Open the way\",\"color\":\"#8fcbce\",\"bold\":true}"
+				"• Complete both workshops, visit a cavern, and defeat a Hunter. Once the game records your own work, the travel reward applies automatically."
+				"• Use a working Midnight Rift or a cross-dimension teleport to leave. FTB party members can work together, and each player earns the travel unlock through their own milestones."
+			]
+			icon: "minecraft:compass"
+			id: "7AD2040000000800"
+			rewards: [{
+				auto: "no_toast"
+				id: "7AD2040000000811"
+				team_reward: false
+				type: "auram:origin_travel"
+			}]
+			size: 1.75d
+			tasks: [{
+				icon: "minecraft:compass"
+				id: "7AD2040000000801"
+				milestone: "release"
+				type: "auram:umbral_origin_milestone"
+			}]
+			title: "Beyond the Gloom"
+			x: 0.0d
+			y: 10.1d
+		}
+	]
+	title: "Umbral"
 }

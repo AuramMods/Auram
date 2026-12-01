@@ -1,11 +1,34 @@
 {
-  id: "7AB300000000F003"
-  title: "Industrial Foregoing · Mycelial Reserve"
-  loot_size: 1
-  rewards: [
-    {item: {id: "industrialforegoing:range_addon9", Count: 1b, tag: {TitaniumAugment:{Range:9.0f}}}, count: 1, weight: 3.0f}
-    {item: {id: "industrialforegoing:processing_addon_2", Count: 1b, tag: {TitaniumAugment:{Processing:3.0f}}}, count: 1, weight: 4.0f}
-    {item: "industrialforegoing:supreme_black_hole_tank", count: 1, weight: 2.0f}
-    {item: "minecraft:netherite_ingot", count: 2, weight: 3.0f}
-  ]
+	id: "7AB300000000F003"
+	loot_size: 1
+	order_index: 82
+	rewards: [
+		{
+			item: {
+				Count: 1
+				id: "industrialforegoing:range_addon9"
+				tag: {
+					TitaniumAugment: {
+						Range: 9.0f
+					}
+				}
+			}
+			weight: 3.0f
+		}
+		{
+			item: {
+				Count: 1
+				id: "industrialforegoing:processing_addon_2"
+				tag: {
+					TitaniumAugment: {
+						Processing: 3.0f
+					}
+				}
+			}
+			weight: 4.0f
+		}
+		{ item: "industrialforegoing:supreme_black_hole_tank", weight: 2.0f }
+		{ count: 2, item: "minecraft:netherite_ingot", weight: 3.0f }
+	]
+	title: "Industrial Foregoing · Mycelial Reserve"
 }

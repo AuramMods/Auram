@@ -1,224 +1,430 @@
 {
-  id: "7AD1030000000000"
-  group: "7AD1000000000000"
-  title: "The Aether"
-  filename: "dimension_heavenly"
-  icon: "aether:ambrosium_shard"
-  order_index: 2
-  default_quest_shape: "circle"
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AD1030000000100"
-      title: "The Far Side of the Clouds"
-      icon: "aether:ambrosium_shard"
-      x: 0.0d
-      y: 0.0d
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "hexagon"
-      size: 1.28d
-      description: [
-        "{\"text\":\"Arrival\",\"color\":\"yellow\",\"bold\":true}"
-        "{\"text\":\"• Set up a safe return and carry cheap bridging blocks. Explore nearby islands before crossing a gap you cannot easily get back across.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Residence\",\"color\":\"aqua\",\"bold\":true}"
-        "{\"text\":\"You gain 5 silent skill XP for each minute of survival time spent in this realm.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1030000000101", type: "auram:dimension_milestone", icon: "aether:ambrosium_shard"}
-      ]
-      rewards: [
-        {id: "7AD1030000000111", type: "auram:adapt_skill_xp", amount: 45, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000114", type: "item", item: "aether:skyroot_planks", count: 24, auto: "disabled"}
-        {id: "7AD1030000000115", type: "item", item: "minecraft:bread", count: 8, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1030000000200"
-      title: "Skyroot at Hand"
-      icon: "aether:skyroot_log"
-      x: -6.4d
-      y: 2.6d
-      dependencies: ["7AD1030000000100"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
-        "{\"text\":\"• Gather a Skyroot Log and make a basic tool. Use the starter wood to bridge small gaps, fence an edge, or build a sheltered return point.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Adaptation\",\"color\":\"yellow\",\"bold\":true}"
-        "{\"text\":\"This unlocks Cloudstep.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1030000000201", type: "auram:dimension_milestone", milestone: "auram:dimensions/heavenly/skyroot", icon: "aether:skyroot_log"}
-      ]
-      rewards: [
-        {id: "7AD1030000000211", type: "auram:adapt_skill_xp", amount: 64, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000212", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000214", type: "item", item: "aether:ambrosium_torch", count: 12, auto: "disabled"}
-        {id: "7AD1030000000220", type: "random", table_id: 8849858041294680065L, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1030000000300"
-      title: "Purple Veins"
-      icon: "aether:zanite_gemstone"
-      x: -9.0d
-      y: 5.0d
-      dependencies: ["7AD1030000000200"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
-        "{\"text\":\"• Mine or recover a Zanite Gemstone. Zanite equipment becomes stronger as its durability falls.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1030000000301", type: "auram:dimension_milestone", milestone: "auram:dimensions/heavenly/zanite", icon: "aether:zanite_gemstone"}
-      ]
-      rewards: [
-        {id: "7AD1030000000311", type: "auram:adapt_skill_xp", amount: 90, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000314", type: "item", item: "aether:ambrosium_shard", count: 8, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1030000000400"
-      title: "An Altar for Ambrosium"
-      icon: "aether:altar"
-      x: -9.0d
-      y: 7.5d
-      dependencies: ["7AD1030000000300"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
-        "{\"text\":\"• Build or obtain an Altar and fuel it with Ambrosium Shards. Check its recipes before spending your first supply.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1030000000401", type: "auram:dimension_milestone", milestone: "auram:dimensions/heavenly/altar", icon: "aether:altar"}
-      ]
-      rewards: [
-        {id: "7AD1030000000411", type: "auram:adapt_skill_xp", amount: 95, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000414", type: "item", item: "aether:ambrosium_shard", count: 12, auto: "disabled"}
-        {id: "7AD1030000000420", type: "random", table_id: 8849858041294680066L, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1030000000500"
-      title: "Gravity Goes Both Ways"
-      icon: "aether:enchanted_gravitite"
-      x: -9.0d
-      y: 10.0d
-      dependencies: ["7AD1030000000400"]
-      hide_until_deps_complete: 1b
-      shape: "hexagon"
-      size: 1.28d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
-        "{\"text\":\"• Mine Gravitite carefully. Exposed ore can rise away from you. Process it at the Altar and collect Enchanted Gravitite in the Aether.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1030000000501", type: "auram:dimension_milestone", milestone: "auram:dimensions/heavenly/gravitite", icon: "aether:enchanted_gravitite"}
-      ]
-      rewards: [
-        {id: "7AD1030000000511", type: "auram:adapt_skill_xp", amount: 166, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000514", type: "item", item: "aether:ambrosium_shard", count: 20, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1030000000600"
-      title: "A Mount of Your Own"
-      icon: "aether:blue_moa_egg"
-      x: -3.8d
-      y: 5.0d
-      dependencies: ["7AD1030000000200"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
-        "{\"text\":\"• Use a Moa Egg in an Incubator fueled with Ambrosium. Feed the chick Aechor Petals as it grows before trying to ride it.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1030000000601", type: "auram:dimension_milestone", milestone: "auram:dimensions/heavenly/moa", icon: "aether:blue_moa_egg"}
-      ]
-      rewards: [
-        {id: "7AD1030000000611", type: "auram:adapt_skill_xp", amount: 110, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000614", type: "item", item: "aether:ambrosium_shard", count: 12, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1030000000700"
-      title: "The Bronze Trial"
-      icon: "aether:carved_stone"
-      x: -1.4d
-      y: 2.6d
-      dependencies: ["7AD1030000000100"]
-      hide_until_deps_complete: 1b
-      shape: "hexagon"
-      size: 1.28d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
-        "{\"text\":\"• In a Bronze Dungeon, fight the Slider with a pickaxe. Keep circling the room so its charges have space to pass.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Adaptation\",\"color\":\"yellow\",\"bold\":true}"
-        "{\"text\":\"This unlocks Crosswind.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1030000000701", type: "auram:dimension_milestone", milestone: "auram:dimensions/heavenly/slider", icon: "aether:carved_stone"}
-      ]
-      rewards: [
-        {id: "7AD1030000000711", type: "auram:adapt_skill_xp", amount: 168, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000712", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000714", type: "item", item: "minecraft:golden_apple", count: 2, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1030000000800"
-      title: "The Silver Trial"
-      icon: "minecraft:golden_sword"
-      x: 3.2d
-      y: 2.6d
-      dependencies: ["7AD1030000000100"]
-      hide_until_deps_complete: 1b
-      shape: "hexagon"
-      size: 1.28d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
-        "{\"text\":\"• Collect ten Victory Medals by defeating ordinary Valkyries in a Silver Dungeon. Challenge the Valkyrie Queen and defeat her.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Adaptation\",\"color\":\"yellow\",\"bold\":true}"
-        "{\"text\":\"This unlocks Sky Vanguard.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1030000000801", type: "auram:dimension_milestone", milestone: "auram:dimensions/heavenly/valkyrie_queen", icon: "minecraft:golden_sword"}
-      ]
-      rewards: [
-        {id: "7AD1030000000811", type: "auram:adapt_skill_xp", amount: 210, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000812", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000814", type: "item", item: "minecraft:golden_apple", count: 3, auto: "disabled"}
-        {id: "7AD1030000000815", type: "item", item: "aether:ambrosium_shard", count: 16, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1030000000900"
-      title: "The Gold Trial"
-      icon: "minecraft:blaze_powder"
-      x: 7.8d
-      y: 2.6d
-      dependencies: ["7AD1030000000100"]
-      hide_until_deps_complete: 1b
-      shape: "hexagon"
-      size: 1.28d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
-        "{\"text\":\"• Find a Gold Dungeon and speak to the Sun Spirit. Return its ice projectiles to it and keep room to evade the fire around them.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1030000000901", type: "auram:dimension_milestone", milestone: "auram:dimensions/heavenly/sun_spirit", icon: "minecraft:blaze_powder"}
-      ]
-      rewards: [
-        {id: "7AD1030000000911", type: "auram:adapt_skill_xp", amount: 240, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000912", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:heavenly"}
-        {id: "7AD1030000000914", type: "item", item: "minecraft:golden_apple", count: 4, auto: "disabled"}
-        {id: "7AD1030000000915", type: "item", item: "aether:ambrosium_shard", count: 24, auto: "disabled"}
-        {id: "7AD1030000000920", type: "random", table_id: 8849858041294680067L, auto: "disabled"}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "dimension_heavenly"
+	group: "7AD1000000000000"
+	hide_quest_until_deps_complete: true
+	icon: "aether:ambrosium_shard"
+	id: "7AD1030000000000"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Arrival\",\"color\":\"yellow\",\"bold\":true}"
+				"{\"text\":\"• Set up a safe return and carry cheap bridging blocks. Explore nearby islands before crossing a gap you cannot easily get back across.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Residence\",\"color\":\"aqua\",\"bold\":true}"
+				"{\"text\":\"You gain 5 silent skill XP for each minute of survival time spent in this realm.\",\"color\":\"gray\"}"
+			]
+			icon: "aether:ambrosium_shard"
+			id: "7AD1030000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AD1030000000111"
+					skill: "auram:heavenly"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 24
+					id: "7AD1030000000114"
+					item: "aether:skyroot_planks"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD1030000000115"
+					item: "minecraft:bread"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.28d
+			tasks: [{
+				icon: "aether:ambrosium_shard"
+				id: "7AD1030000000101"
+				milestone: ""
+				type: "auram:dimension_milestone"
+			}]
+			title: "The Far Side of the Clouds"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AD1030000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
+				"{\"text\":\"• Gather a Skyroot Log and make a basic tool. Use the starter wood to bridge small gaps, fence an edge, or build a sheltered return point.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Adaptation\",\"color\":\"yellow\",\"bold\":true}"
+				"{\"text\":\"This unlocks Cloudstep.\",\"color\":\"gray\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "aether:skyroot_log"
+			id: "7AD1030000000200"
+			rewards: [
+				{
+					amount: 64
+					auto: "no_toast"
+					id: "7AD1030000000211"
+					skill: "auram:heavenly"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1030000000212"
+					skill: "auram:heavenly"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7AD1030000000214"
+					item: "aether:ambrosium_torch"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1030000000220"
+					table_id: 8849858041294680065L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "aether:skyroot_log"
+				id: "7AD1030000000201"
+				milestone: "auram:dimensions/heavenly/skyroot"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Skyroot at Hand"
+			x: -6.4d
+			y: 2.6d
+		}
+		{
+			dependencies: ["7AD1030000000200"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
+				"{\"text\":\"• Mine or recover a Zanite Gemstone. Zanite equipment becomes stronger as its durability falls.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "aether:zanite_gemstone"
+			id: "7AD1030000000300"
+			rewards: [
+				{
+					amount: 90
+					auto: "no_toast"
+					id: "7AD1030000000311"
+					skill: "auram:heavenly"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD1030000000314"
+					item: "aether:ambrosium_shard"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "aether:zanite_gemstone"
+				id: "7AD1030000000301"
+				milestone: "auram:dimensions/heavenly/zanite"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Purple Veins"
+			x: -9.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7AD1030000000300"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
+				"{\"text\":\"• Build or obtain an Altar and fuel it with Ambrosium Shards. Check its recipes before spending your first supply.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "aether:altar"
+			id: "7AD1030000000400"
+			rewards: [
+				{
+					amount: 95
+					auto: "no_toast"
+					id: "7AD1030000000411"
+					skill: "auram:heavenly"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7AD1030000000414"
+					item: "aether:ambrosium_shard"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1030000000420"
+					table_id: 8849858041294680066L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "aether:altar"
+				id: "7AD1030000000401"
+				milestone: "auram:dimensions/heavenly/altar"
+				type: "auram:dimension_milestone"
+			}]
+			title: "An Altar for Ambrosium"
+			x: -9.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["7AD1030000000400"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
+				"{\"text\":\"• Mine Gravitite carefully. Exposed ore can rise away from you. Process it at the Altar and collect Enchanted Gravitite in the Aether.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "aether:enchanted_gravitite"
+			id: "7AD1030000000500"
+			rewards: [
+				{
+					amount: 166
+					auto: "no_toast"
+					id: "7AD1030000000511"
+					skill: "auram:heavenly"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 20
+					id: "7AD1030000000514"
+					item: "aether:ambrosium_shard"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.28d
+			tasks: [{
+				icon: "aether:enchanted_gravitite"
+				id: "7AD1030000000501"
+				milestone: "auram:dimensions/heavenly/gravitite"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Gravity Goes Both Ways"
+			x: -9.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["7AD1030000000200"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
+				"{\"text\":\"• Use a Moa Egg in an Incubator fueled with Ambrosium. Feed the chick Aechor Petals as it grows before trying to ride it.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "aether:blue_moa_egg"
+			id: "7AD1030000000600"
+			rewards: [
+				{
+					amount: 110
+					auto: "no_toast"
+					id: "7AD1030000000611"
+					skill: "auram:heavenly"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7AD1030000000614"
+					item: "aether:ambrosium_shard"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "aether:blue_moa_egg"
+				id: "7AD1030000000601"
+				milestone: "auram:dimensions/heavenly/moa"
+				type: "auram:dimension_milestone"
+			}]
+			title: "A Mount of Your Own"
+			x: -3.8d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7AD1030000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
+				"{\"text\":\"• In a Bronze Dungeon, fight the Slider with a pickaxe. Keep circling the room so its charges have space to pass.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Adaptation\",\"color\":\"yellow\",\"bold\":true}"
+				"{\"text\":\"This unlocks Crosswind.\",\"color\":\"gray\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "aether:carved_stone"
+			id: "7AD1030000000700"
+			rewards: [
+				{
+					amount: 168
+					auto: "no_toast"
+					id: "7AD1030000000711"
+					skill: "auram:heavenly"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1030000000712"
+					skill: "auram:heavenly"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AD1030000000714"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.28d
+			tasks: [{
+				icon: "aether:carved_stone"
+				id: "7AD1030000000701"
+				milestone: "auram:dimensions/heavenly/slider"
+				type: "auram:dimension_milestone"
+			}]
+			title: "The Bronze Trial"
+			x: -1.4d
+			y: 2.6d
+		}
+		{
+			dependencies: ["7AD1030000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
+				"{\"text\":\"• Collect ten Victory Medals by defeating ordinary Valkyries in a Silver Dungeon. Challenge the Valkyrie Queen and defeat her.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Adaptation\",\"color\":\"yellow\",\"bold\":true}"
+				"{\"text\":\"This unlocks Sky Vanguard.\",\"color\":\"gray\"}"
+			]
+			hide_until_deps_complete: true
+			icon: {
+				Count: 1
+				id: "minecraft:golden_sword"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AD1030000000800"
+			rewards: [
+				{
+					amount: 210
+					auto: "no_toast"
+					id: "7AD1030000000811"
+					skill: "auram:heavenly"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1030000000812"
+					skill: "auram:heavenly"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD1030000000814"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 16
+					id: "7AD1030000000815"
+					item: "aether:ambrosium_shard"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.28d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "minecraft:golden_sword"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AD1030000000801"
+				milestone: "auram:dimensions/heavenly/valkyrie_queen"
+				type: "auram:dimension_milestone"
+			}]
+			title: "The Silver Trial"
+			x: 3.2d
+			y: 2.6d
+		}
+		{
+			dependencies: ["7AD1030000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"yellow\",\"bold\":true}"
+				"{\"text\":\"• Find a Gold Dungeon and speak to the Sun Spirit. Return its ice projectiles to it and keep room to evade the fire around them.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:blaze_powder"
+			id: "7AD1030000000900"
+			rewards: [
+				{
+					amount: 240
+					auto: "no_toast"
+					id: "7AD1030000000911"
+					skill: "auram:heavenly"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1030000000912"
+					skill: "auram:heavenly"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7AD1030000000914"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 24
+					id: "7AD1030000000915"
+					item: "aether:ambrosium_shard"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1030000000920"
+					table_id: 8849858041294680067L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.28d
+			tasks: [{
+				icon: "minecraft:blaze_powder"
+				id: "7AD1030000000901"
+				milestone: "auram:dimensions/heavenly/sun_spirit"
+				type: "auram:dimension_milestone"
+			}]
+			title: "The Gold Trial"
+			x: 7.8d
+			y: 2.6d
+		}
+	]
+	title: "The Aether"
 }

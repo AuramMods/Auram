@@ -1,1617 +1,3143 @@
 {
-  id: "7B04000000000000"
-  group: "7AD1000000000001"
-  filename: "naturesaura"
-  title: "Nature’s Aura"
-  icon: "naturesaura:eye"
-  order_index: -40
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7B04000000000100"
-      title: "Read the Book of Natural Aura"
-      icon: "naturesaura:eye"
-      x: 0d
-      y: 0d
-      description: [
-        "{\"text\":\"Nature’s Aura\",\"color\":\"#B9E88B\",\"bold\":true}"
-        "{\"text\":\"• Open the Book of Natural Aura from Books, or use Nature's Aura gear to begin with a real project.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Make the book from Paper, Leather and any Sapling. Keep the Book handy for the multiblock previews.\",\"color\":\"#EEE9DA\"}"
-      ]
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000101", type: "auram:naturist_milestone", milestone: "discovery", icon: "naturesaura:eye"}
-      ]
-      rewards: [
-        {id: "7B04000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 30}
-        {id: "7B04000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 1}
-      ]
-    }
-    {
-      id: "7B04000000000200"
-      title: "Start a Brilliant Tree"
-      icon: "naturesaura:gold_fiber"
-      x: -14.802d
-      y: -5.15d
-      description: [
-        "{\"text\":\"Brilliant Trees and Bottles\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Craft Brilliant Fiber and use it on a normal leaf in an intact crown.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• The converted leaf begins in its first stage.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Leave nearby leaves for the brilliance to spread. Near term you will need several Gold Leaves.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000201", type: "auram:naturist_milestone", milestone: "gold/graft", icon: "naturesaura:gold_fiber"}
-      ]
-      rewards: [
-        {id: "7B04000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 51}
-        {id: "7B04000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 2}
-        {id: "7B04000000000212", auto: "disabled", type: "item", item: "minecraft:oak_sapling", count: 4}
-        {id: "7B04000000000213", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000000300"
-      title: "Harvest Mature Gold Leaf"
-      icon: "naturesaura:gold_leaf"
-      x: -22.367d
-      y: -7.782d
-      description: [
-        "{\"text\":\"Brilliant Trees and Bottles\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Let the Brilliant Tree develop flecks of gold and harvest a mature leaf.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Bring the Gold Leaf to your bench.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Gold Leaf becomes Gold Powder for the Forest ritual's ground pattern.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000000200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000301", type: "auram:naturist_milestone", milestone: "gold/harvest", icon: "naturesaura:gold_leaf"}
-      ]
-      rewards: [
-        {id: "7B04000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 57}
-        {id: "7B04000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 3}
-        {id: "7B04000000000312", auto: "disabled", type: "item", item: "naturesaura:gold_fiber", count: 2}
-        {id: "7B04000000000313", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000000400"
-      title: "Bottle Sunlight"
-      icon: "naturesaura:aura_bottle"
-      x: -33.894d
-      y: -5.748d
-      description: [
-        "{\"text\":\"Brilliant Trees and Bottles\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Craft a Bottle and Cork, go somewhere with enough Aura, and use it while facing air.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The resulting Bottle of Sunlight is a reagent. Early Aura Bloom patches can help you find suitable air.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000000300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000401", type: "auram:naturist_milestone", milestone: "bottle/overworld", icon: "naturesaura:aura_bottle"}
-      ]
-      rewards: [
-        {id: "7B04000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000000412", auto: "disabled", type: "item", item: "naturesaura:bottle_two_the_rebottling", count: 3}
-        {id: "7B04000000000413", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000000500"
-      title: "Bottle Ghosts in the Nether"
-      icon: "naturesaura:aura_bottle"
-      x: -42.46d
-      y: -7.201d
-      description: [
-        "{\"text\":\"Brilliant Trees and Bottles\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Find a healthy area in the Nether, take a Bottle and Cork, and use it facing air.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Crimson and Warped Aura Fungi occur in their corresponding forests. The Nether bottle drives the Fear and Anger rituals.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000000400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000501", type: "auram:naturist_milestone", milestone: "bottle/nether", icon: "naturesaura:aura_bottle"}
-      ]
-      rewards: [
-        {id: "7B04000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 69}
-        {id: "7B04000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000000512", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000000600"
-      title: "Bottle the End's Darkness"
-      icon: "naturesaura:aura_bottle"
-      x: -51.027d
-      y: -8.653d
-      description: [
-        "{\"text\":\"Brilliant Trees and Bottles\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Take spare Bottles and Corks to the End and collect the native darkness from open air.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The End variant is used in late transport and storage devices. Keep it separate from the other two contents.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000000500"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000601", type: "auram:naturist_milestone", milestone: "bottle/end", icon: "naturesaura:aura_bottle"}
-      ]
-      rewards: [
-        {id: "7B04000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 75}
-        {id: "7B04000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000000612", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000000700"
-      title: "Observe a Real Vacuum"
-      icon: "naturesaura:vacuum_bottle"
-      x: -23.862d
-      y: -14.348d
-      description: [
-        "{\"text\":\"Brilliant Trees and Bottles\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Use a Bottle and Cork facing air in an area already low enough to produce a Bottled Vacuum.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Make this observation when you find depleted Aura during fieldwork. Its purpose is to make the protective Ward.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000000300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000701", type: "auram:naturist_milestone", milestone: "bottle/vacuum", icon: "naturesaura:vacuum_bottle"}
-      ]
-      rewards: [
-        {id: "7B04000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000000712", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000000800"
-      title: "Build a Forest Circle"
-      icon: "naturesaura:wood_stand"
-      x: 5.423d
-      y: -9.116d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Craft Wooden Stands and follow the Book's nine-by-nine Forest diagram.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Lay the Gold Powder traces and position the needed stands.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"Follow the nine-by-nine overlay in the Book of Natural Aura.\",\"color\":\"#BEE8A0\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The exact recipe controls the sapling species and required ingredients. Only the stands you use need to be built.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000801", type: "auram:naturist_milestone", milestone: "gear/naturesaura:wood_stand", icon: "naturesaura:wood_stand"}
-      ]
-      rewards: [
-        {id: "7B04000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 42}
-        {id: "7B04000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 2}
-        {id: "7B04000000000812", auto: "disabled", type: "item", item: "naturesaura:gold_powder", count: 4}
-        {id: "7B04000000000813", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000000900"
-      title: "Grow a Token of Joy"
-      icon: "naturesaura:token_joy"
-      x: 5.966d
-      y: -14.113d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Load Sunlight, Gold Leaf, a small flower, an Apple, a Torch and Iron on the stands.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Grow the central Oak Sapling.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The ritual consumes its tree and trace, then drops two Tokens of Joy above the circle.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000000800"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000901", type: "auram:naturist_milestone", milestone: "ritual/token_joy", icon: "naturesaura:token_joy"}
-      ]
-      rewards: [
-        {id: "7B04000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 57}
-        {id: "7B04000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 3}
-        {id: "7B04000000000912", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000000A00"
-      title: "Grow a Token of Fear"
-      icon: "naturesaura:token_fear"
-      x: -10.376d
-      y: -18.536d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Follow the Fear page with a Bottle of Ghosts, Gold Leaf, Rotten Flesh, a Feather, a Bone, and Soul Sand.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Place the items separately on stands. The bowl of an Offering Table can later refine this Token into Terror.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000000900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000A01", type: "auram:naturist_milestone", milestone: "ritual/token_fear", icon: "naturesaura:token_fear"}
-      ]
-      rewards: [
-        {id: "7B04000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000000A12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000000B00"
-      title: "Grow a Token of Anger"
-      icon: "naturesaura:token_anger"
-      x: -12.999d
-      y: -23.221d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Offer Ghosts, Gold Leaf, Magma, Blaze Powder, Gunpowder and an Ender Pearl to an Oak ritual.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"This Token is used in the Crumbling Catalyst and several tools.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000000A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000B01", type: "auram:naturist_milestone", milestone: "ritual/token_anger", icon: "naturesaura:token_anger"}
-      ]
-      rewards: [
-        {id: "7B04000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 69}
-        {id: "7B04000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000000B12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000000C00"
-      title: "Grow a Token of Sorrow"
-      icon: "naturesaura:token_sorrow"
-      x: -4.325d
-      y: -19.239d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Set out Sunlight, Gold Leaf, a Ghast Tear, raw meat, Glass and fish.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Grow an Oak at the center.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The native recipe accepts the listed meat alternatives. The book shows each matching stack.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000000900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000C01", type: "auram:naturist_milestone", milestone: "ritual/token_sorrow", icon: "naturesaura:token_sorrow"}
-      ]
-      rewards: [
-        {id: "7B04000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000000C12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000000D00"
-      title: "Raise an Ancient Grove"
-      icon: "naturesaura:ancient_sapling"
-      x: 21.18d
-      y: -8.717d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Use Oak, Dandelion, Poppy, Wheat Seeds, Sugar Cane and Gold Leaf in the Ancient Sapling recipe.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Plant the result in the Overworld.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Ancient tree restores Aura as its leaves fade. Its logs also supply later device structures.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000000800"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000D01", type: "auram:naturist_milestone", milestone: "ritual/ancient_sapling", icon: "naturesaura:ancient_sapling"}
-      ]
-      rewards: [
-        {id: "7B04000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 57}
-        {id: "7B04000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 3}
-        {id: "7B04000000000D12", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000000E00"
-      title: "Make the Environmental Eye"
-      icon: "naturesaura:eye"
-      x: 1.857d
-      y: -19.356d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Offer a Spider Eye, Gold Ingot and two Gold Leaves in the native eye ritual.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep the result in your hotbar.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The gauge is half full at the ordinary Aura level. It also shows what a nearby device has stored.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000000900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000E01", type: "auram:naturist_milestone", milestone: "ritual/eye", icon: "naturesaura:eye"}
-      ]
-      rewards: [
-        {id: "7B04000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000000E12", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000000F00"
-      title: "Construct a Natural Altar"
-      icon: "naturesaura:nature_altar"
-      x: 16.662d
-      y: -17.114d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Grow the Forest recipe with Stone, Gold Leaf, Gold Ingot and a Token of Joy.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Assemble the Altar's four-layer setup from the Book.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"The guide shows the lower catalyst supports and the four higher outer pillars.\",\"color\":\"#BEE8A0\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use ordinary brick and plank supports with Golden Stone Bricks as shown. Leave room over the lower gold supports for catalysts.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000000900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000000F01", type: "auram:naturist_milestone", milestone: "ritual/nature_altar", icon: "naturesaura:nature_altar"}
-      ]
-      rewards: [
-        {id: "7B04000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000000F12", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000001000"
-      title: "Infuse the First Iron"
-      icon: "naturesaura:infused_iron"
-      x: 20.873d
-      y: -21.44d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Place an Iron Ingot on your valid Altar and let it complete a real infusion.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Collect the Infused Iron.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The local reservoir fills only while the structure and Aura type are suitable. A complete recipe spends Aura at each step.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000000F00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001001", type: "auram:naturist_milestone", milestone: "infusion/infused_iron", icon: "naturesaura:infused_iron"}
-      ]
-      rewards: [
-        {id: "7B04000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 69}
-        {id: "7B04000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000001012", auto: "disabled", type: "item", item: "minecraft:stone", count: 8}
-        {id: "7B04000000001013", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000001100"
-      title: "Prepare Infused Rock"
-      icon: "naturesaura:infused_stone"
-      x: 12.019d
-      y: -28.433d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Put a Stone block into the same Altar and allow it to finish infusing.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Infused Rock can be crafted into brick for the Altar of Birthing and other structures.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001000"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001101", type: "auram:naturist_milestone", milestone: "infusion/infused_stone", icon: "naturesaura:infused_stone"}
-      ]
-      rewards: [
-        {id: "7B04000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 75}
-        {id: "7B04000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000001112", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000001200"
-      title: "Slow Gold Infusion"
-      icon: "naturesaura:tainted_gold"
-      x: 20.877d
-      y: -26.861d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Place Gold in the Altar and watch the slower Infusion finish.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Tainted Gold is efficient per result and gives a double yield when offered for Sky Ingots.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001000"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001201", type: "auram:naturist_milestone", milestone: "infusion/tainted_gold", icon: "naturesaura:tainted_gold"}
-      ]
-      rewards: [
-        {id: "7B04000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 75}
-        {id: "7B04000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000001212", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000001300"
-      title: "Fit the Crumbling Catalyst"
-      icon: "naturesaura:crushing_catalyst"
-      x: 13.481d
-      y: -31.892d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Ritual-craft the Crumbling Catalyst and put it above a lower corner Golden Brick.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Crush Bones or Cobblestone in the valid Altar.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"When the native Altar has read the catalyst, its extended recipes become available.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001100"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001301", type: "auram:naturist_milestone", milestone: "infusion/crushing", icon: "naturesaura:crushing_catalyst"}
-      ]
-      rewards: [
-        {id: "7B04000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 81}
-        {id: "7B04000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000001312", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000001400"
-      title: "Try a Transmutation"
-      icon: "naturesaura:conversion_catalyst"
-      x: 14.943d
-      y: -35.351d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Use the Jungle Sapling ritual for a Transmutation Catalyst.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Put it above another lower Golden Brick and turn Rotten Flesh into Leather.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A Sky Ingot is needed for the Catalyst. The same attachment also exposes recipes for more unusual transformations.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001401", type: "auram:naturist_milestone", milestone: "infusion/conversion", icon: "naturesaura:conversion_catalyst"}
-      ]
-      rewards: [
-        {id: "7B04000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 87}
-        {id: "7B04000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000001412", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000001500"
-      title: "Fill a Portable Aura Cache"
-      icon: "naturesaura:aura_cache"
-      x: 32.895d
-      y: -22.995d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Craft an Aura Cache and place it on the running Altar.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Gather actual Aura into its storage.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Each Cache holds 400,000 units. The Aura Trove later stores three times as much.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001000"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001501", type: "auram:naturist_milestone", milestone: "storage/charged", icon: "naturesaura:aura_cache"}
-      ]
-      rewards: [
-        {id: "7B04000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 75}
-        {id: "7B04000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000001512", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000001600"
-      title: "Mend a Botanist's Tool"
-      icon: "naturesaura:infused_iron_pickaxe"
-      x: 32.64d
-      y: -27.451d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Carry the charged Cache, hold a damaged Botanist tool, and sneak while the tool restores durability.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Nature's Mend can also draw from the same portable storage. Test in a safe place and watch the charges.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001500"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001601", type: "auram:naturist_milestone", milestone: "storage/mended", icon: "naturesaura:infused_iron_pickaxe"}
-      ]
-      rewards: [
-        {id: "7B04000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 81}
-        {id: "7B04000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000001612", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000001700"
-      title: "Take Your Botanist Kit Outside"
-      icon: "naturesaura:infused_iron_hoe"
-      x: 40.872d
-      y: -23.938d
-      description: [
-        "{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Make a Botanist's Hoe and Headwear.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try the matching native tools on moss, uncultivated soil or leaves.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Their built-in repair behavior applies to the broader set. Collect the full armor set to try its Withering response.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000001500"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001701", type: "auram:naturist_milestone", milestone: "gear/naturesaura:infused_iron_hoe", icon: "naturesaura:infused_iron_hoe"}
-        {id: "7B04000000001702", type: "auram:naturist_milestone", milestone: "gear/naturesaura:infused_iron_helmet", icon: "naturesaura:infused_iron_helmet"}
-      ]
-      rewards: [
-        {id: "7B04000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 72}
-        {id: "7B04000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000001712", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000001800"
-      title: "Set a Flower Ring"
-      icon: "naturesaura:offering_table"
-      x: 17.454d
-      y: 1.002d
-      description: [
-        "{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Craft an Offering Table after building the Altar.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Assemble the Book's ring of small flowers around its bowl.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Place one matching Spirit of Calling on the ground to activate a loaded offering.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001801", type: "auram:naturist_milestone", milestone: "gear/naturesaura:offering_table", icon: "naturesaura:offering_table"}
-      ]
-      rewards: [
-        {id: "7B04000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 42}
-        {id: "7B04000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 2}
-        {id: "7B04000000001812", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000001900"
-      title: "Receive an Ingot of the Skies"
-      icon: "naturesaura:sky_ingot"
-      x: 26.375d
-      y: 1.514d
-      description: [
-        "{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Set Infused Iron in your Table and drop one Spirit of Calling nearby.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Wait for the native result to descend.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Leave the sky above the table accessible so you can see the item fall.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001800"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001901", type: "auram:naturist_milestone", milestone: "offering/sky", icon: "naturesaura:sky_ingot"}
-      ]
-      rewards: [
-        {id: "7B04000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 57}
-        {id: "7B04000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 3}
-        {id: "7B04000000001912", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000001A00"
-      title: "Offer Tainted Gold for Two"
-      icon: "naturesaura:tainted_gold"
-      x: 33.021d
-      y: -7.104d
-      description: [
-        "{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Use Tainted Gold and a Spirit of Calling and collect the doubled Sky Ingot output.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Work through the Altar's Gold recipe to make additional offerings cheaper in ingredients.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001A01", type: "auram:naturist_milestone", milestone: "offering/double", icon: "naturesaura:tainted_gold"}
-      ]
-      rewards: [
-        {id: "7B04000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000001A12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000001B00"
-      title: "Refine the Four Emotions"
-      icon: "naturesaura:token_euphoria"
-      x: 34.896d
-      y: -3.532d
-      description: [
-        "{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Offer each of the four basic emotion Tokens and witness its advanced form.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use Terror to reserve access to a named Ender Crate. The other refined Tokens support more late devices.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001B01", type: "auram:naturist_milestone", milestone: "offering/token_euphoria", icon: "naturesaura:token_euphoria"}
-        {id: "7B04000000001B02", type: "auram:naturist_milestone", milestone: "offering/token_terror", icon: "naturesaura:token_euphoria"}
-        {id: "7B04000000001B03", type: "auram:naturist_milestone", milestone: "offering/token_rage", icon: "naturesaura:token_euphoria"}
-        {id: "7B04000000001B04", type: "auram:naturist_milestone", milestone: "offering/token_grief", icon: "naturesaura:token_euphoria"}
-      ]
-      rewards: [
-        {id: "7B04000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000001B12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000001C00"
-      title: "Forge Ingots of the Depths"
-      icon: "naturesaura:depth_ingot"
-      x: 35.489d
-      y: 0.169d
-      description: [
-        "{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Craft an Ingot of the Depths from Netherite Scrap, two Sky Ingots, and two Tainted Gold.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"This is the native route from the sky and altar materials into Soulstrider equipment.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001C01", type: "auram:naturist_milestone", milestone: "gear/naturesaura:depth_ingot", icon: "naturesaura:depth_ingot"}
-      ]
-      rewards: [
-        {id: "7B04000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 54}
-        {id: "7B04000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000001C12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000001D00"
-      title: "Use the Soulstrider Kit"
-      icon: "naturesaura:depth_pickaxe"
-      x: 44.458d
-      y: 0.212d
-      description: [
-        "{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Equip one piece of Soulstrider protection and craft its pickaxe.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Sneak-use the pickaxe to toggle its native vein function.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The full armor set roots nearby attackers. Try tree, foliage, and grass uses with the corresponding tools.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001C00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001D01", type: "auram:naturist_milestone", milestone: "gear/naturesaura:depth_pickaxe", icon: "naturesaura:depth_pickaxe"}
-        {id: "7B04000000001D02", type: "auram:naturist_milestone", milestone: "gear/naturesaura:depth_helmet", icon: "naturesaura:depth_helmet"}
-      ]
-      rewards: [
-        {id: "7B04000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 60}
-        {id: "7B04000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000001D12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000001E00"
-      title: "Make a Skyseeker Kit"
-      icon: "naturesaura:sky_pickaxe"
-      x: 34.778d
-      y: 3.864d
-      description: [
-        "{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Craft a Skyseeker's Pickaxe and Headwear.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try mining with the Pickaxe and look for the result in inventory.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The complete armor set helps with movement and stepping. The other tools offer native area work.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001E01", type: "auram:naturist_milestone", milestone: "gear/naturesaura:sky_pickaxe", icon: "naturesaura:sky_pickaxe"}
-        {id: "7B04000000001E02", type: "auram:naturist_milestone", milestone: "gear/naturesaura:sky_helmet", icon: "naturesaura:sky_helmet"}
-      ]
-      rewards: [
-        {id: "7B04000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 54}
-        {id: "7B04000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000001E12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000001F00"
-      title: "Carry an Aura Trove"
-      icon: "naturesaura:aura_trove"
-      x: 31.336d
-      y: 9.1d
-      description: [
-        "{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Craft an Aura Trove for field tools that need long trips away from the Altar.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Fill it as you would the Cache. Take a staff or lantern project once you can supply its charge.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000001900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000001F01", type: "auram:naturist_milestone", milestone: "gear/naturesaura:aura_trove", icon: "naturesaura:aura_trove"}
-      ]
-      rewards: [
-        {id: "7B04000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 54}
-        {id: "7B04000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000001F12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002000"
-      title: "Survey by Staff"
-      icon: "naturesaura:range_visualizer"
-      x: 41.076d
-      y: 9.292d
-      description: [
-        "{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Craft the Mystical Magnifier and the Staff of Baldur.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use the Magnifier on a machine to see its range, then charge the staff from a container.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Explore the other staves for shadows, riches and Ancient Debris. The three locating Eyes are dimension-specific.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000001F00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002001", type: "auram:naturist_milestone", milestone: "gear/naturesaura:range_visualizer", icon: "naturesaura:range_visualizer"}
-        {id: "7B04000000002002", type: "auram:naturist_milestone", milestone: "gear/naturesaura:light_staff", icon: "naturesaura:light_staff"}
-      ]
-      rewards: [
-        {id: "7B04000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 60}
-        {id: "7B04000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000002012", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002100"
-      title: "Carry Natural Protection"
-      icon: "naturesaura:pet_reviver"
-      x: 37.075d
-      y: 13.402d
-      description: [
-        "{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Make Eir's Token for equipment and a Token of Undying Friendship for a tamed pet.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Treat the pet token as a rescue plan. Its intervention draws on the Aura around the owner's home.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000001F00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002101", type: "auram:naturist_milestone", milestone: "gear/naturesaura:break_prevention", icon: "naturesaura:break_prevention"}
-        {id: "7B04000000002102", type: "auram:naturist_milestone", milestone: "gear/naturesaura:pet_reviver", icon: "naturesaura:pet_reviver"}
-      ]
-      rewards: [
-        {id: "7B04000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 60}
-        {id: "7B04000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000002112", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002200"
-      title: "Set Up an Aura Detector"
-      icon: "naturesaura:aura_detector"
-      x: 3.948d
-      y: 9.339d
-      description: [
-        "{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Craft a Detector after infusing materials and attach a Comparator to its output.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use the signal as a readout and to switch generators as the balance changes.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002201", type: "auram:naturist_milestone", milestone: "gear/naturesaura:aura_detector", icon: "naturesaura:aura_detector"}
-      ]
-      rewards: [
-        {id: "7B04000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 42}
-        {id: "7B04000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 2}
-        {id: "7B04000000002212", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000002300"
-      title: "Protect a Working Area"
-      icon: "naturesaura:lower_limiter"
-      x: 17.498d
-      y: 10.884d
-      description: [
-        "{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Use Bottled Vacuum to craft an Aura Imbalance Ward.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Place it near a supported consumer and observe the stop during depletion.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep depleted areas small during testing. The ward can prevent downstream decay, breathlessness and worse instability.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000002200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002301", type: "auram:naturist_milestone", milestone: "gear/naturesaura:lower_limiter", icon: "naturesaura:lower_limiter"}
-      ]
-      rewards: [
-        {id: "7B04000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 48}
-        {id: "7B04000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 3}
-        {id: "7B04000000002312", auto: "disabled", type: "item", item: "minecraft:comparator", count: 1}
-        {id: "7B04000000002313", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002400"
-      title: "Feed a Varied Flower Line"
-      icon: "naturesaura:flower_generator"
-      x: 3.822d
-      y: 14.333d
-      description: [
-        "{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Place a Herbivorous Absorber in the Overworld.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Supply several different small flowers in succession and watch it add Aura.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"One repeated flower loses efficiency. Put some space between repeated batches if you lack variety.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000002200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002401", type: "auram:naturist_milestone", milestone: "generation/flowers", icon: "naturesaura:flower_generator"}
-      ]
-      rewards: [
-        {id: "7B04000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 57}
-        {id: "7B04000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 3}
-        {id: "7B04000000002412", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002500"
-      title: "Reclaim Aura from Moss"
-      icon: "naturesaura:moss_generator"
-      x: 18.732d
-      y: 16.463d
-      description: [
-        "{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Make a Swamp Homi and feed a supply of mossy blocks into its range.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The machine leaves the corresponding clean block behind. Try the Canopy Diminisher if your base already has an oak farm.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000002400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002501", type: "auram:naturist_milestone", milestone: "gear/naturesaura:moss_generator", icon: "naturesaura:moss_generator"}
-      ]
-      rewards: [
-        {id: "7B04000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 54}
-        {id: "7B04000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000002512", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002600"
-      title: "Cycle the Shooting Mark"
-      icon: "naturesaura:projectile_generator"
-      x: 7.984d
-      y: 18.886d
-      description: [
-        "{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Craft a Shooting Mark and hit its active horizontal face.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• The first face is north.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Step around the block in order. Different projectile items release different amounts of Aura.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000002400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002601", type: "auram:naturist_milestone", milestone: "generation/projectile", icon: "naturesaura:projectile_generator"}
-      ]
-      rewards: [
-        {id: "7B04000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000002612", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002700"
-      title: "Use a New Generator Feed"
-      icon: "naturesaura:potion_generator"
-      x: 16.963d
-      y: 22.445d
-      description: [
-        "{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Build Firecracker Gaze and the Lingering Absorber.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare fireworks with lingering positive potion effects in their proper devices.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Feed one at a time. The ritual and launch cycle can swallow extra material while busy.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000002600"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002701", type: "auram:naturist_milestone", milestone: "gear/naturesaura:firework_generator", icon: "naturesaura:firework_generator"}
-        {id: "7B04000000002702", type: "auram:naturist_milestone", milestone: "gear/naturesaura:potion_generator", icon: "naturesaura:potion_generator"}
-      ]
-      rewards: [
-        {id: "7B04000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 60}
-        {id: "7B04000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000002712", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002800"
-      title: "Compare Organism Generators"
-      icon: "naturesaura:slime_split_generator"
-      x: 10.001d
-      y: 23.66d
-      description: [
-        "{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Build the Offshoot Observer and Disentangler of Mortals for distinct mob-powered Aura feeds.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Observer uses real slime splits. Mortals takes old passive animals and consumes their ordinary drops.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000002600"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002801", type: "auram:naturist_milestone", milestone: "gear/naturesaura:slime_split_generator", icon: "naturesaura:slime_split_generator"}
-        {id: "7B04000000002802", type: "auram:naturist_milestone", milestone: "gear/naturesaura:animal_generator", icon: "naturesaura:animal_generator"}
-      ]
-      rewards: [
-        {id: "7B04000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 60}
-        {id: "7B04000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000002812", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002900"
-      title: "Renew Ender Aura"
-      icon: "naturesaura:chorus_generator"
-      x: 2.77d
-      y: 24.235d
-      description: [
-        "{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Grow Chorus by a Reaper and trigger its harvest with redstone.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Obtain the Rose of Oblivion from the post-dragon island.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Rose consumes a nearby Eye of Ender. Let its full cycle finish before trying to move it.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000002600"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002901", type: "auram:naturist_milestone", milestone: "gear/naturesaura:chorus_generator", icon: "naturesaura:chorus_generator"}
-        {id: "7B04000000002902", type: "auram:naturist_milestone", milestone: "gear/naturesaura:end_flower", icon: "naturesaura:end_flower"}
-      ]
-      rewards: [
-        {id: "7B04000000002910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 60}
-        {id: "7B04000000002911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000002912", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002A00"
-      title: "Raise the Generation Limit"
-      icon: "naturesaura:generator_limit_remover"
-      x: -6.511d
-      y: 19.054d
-      description: [
-        "{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Place a Creational Catalyst under a generator and observe a real local surplus with a working Eye.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use the Detector to avoid generating far beyond the useful region.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000002400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002A01", type: "auram:naturist_milestone", milestone: "gear/naturesaura:generator_limit_remover", icon: "naturesaura:generator_limit_remover"}
-        {id: "7B04000000002A02", type: "auram:naturist_milestone", milestone: "environment/surplus", icon: "naturesaura:generator_limit_remover"}
-      ]
-      rewards: [
-        {id: "7B04000000002A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000002A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000002A12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002B00"
-      title: "Choose an Imbalance Powder"
-      icon: "naturesaura:gold_powder"
-      x: -4.537d
-      y: 24.155d
-      description: [
-        "{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Craft an Effect Powder through its specific Forest recipe.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Place the powder where its effect is needed.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The stack size becomes the radius. Fertility and Bountiful Core require their actual powder to activate, while others inhibit an effect.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000002A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002B01", type: "auram:naturist_milestone", milestone: "ritual/powder", icon: "naturesaura:gold_powder"}
-      ]
-      rewards: [
-        {id: "7B04000000002B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 69}
-        {id: "7B04000000002B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000002B12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002C00"
-      title: "Read the Full Environment"
-      icon: "naturesaura:eye_improved"
-      x: -11.721d
-      y: 23.423d
-      description: [
-        "{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Ritual-craft the Environmental Ocular with Sky Ingots and a Rose of Oblivion.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Watch its extended readout in an unbalanced area.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Ocular displays which effects are active, which are inhibited, and which still require a powder.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000002A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002C01", type: "auram:naturist_milestone", milestone: "ritual/eye_improved", icon: "naturesaura:eye_improved"}
-      ]
-      rewards: [
-        {id: "7B04000000002C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 69}
-        {id: "7B04000000002C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000002C12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000002D00"
-      title: "Steward of a Living Grove"
-      icon: "naturesaura:eye_improved"
-      x: -5.452d
-      y: 29.029d
-      description: [
-        "{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Publish the results of a real restoration cycle.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Show an Ancient Sapling, two working renewable sources, a measured surplus, and an owned infusion.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"This order crosses the grove and Altar branches so the reader can confirm both supply and consumption.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000002B00"]
-      shape: "diamond"
-      size: 2.0d
-      tasks: [
-        {id: "7B04000000002D01", type: "auram:naturist_milestone", milestone: "ritual/ancient_sapling", icon: "naturesaura:eye_improved"}
-        {id: "7B04000000002D02", type: "auram:naturist_milestone", milestone: "generation/flowers", icon: "naturesaura:eye_improved"}
-        {id: "7B04000000002D03", type: "auram:naturist_milestone", milestone: "generation/projectile", icon: "naturesaura:eye_improved"}
-        {id: "7B04000000002D04", type: "auram:naturist_milestone", milestone: "environment/surplus", icon: "naturesaura:eye_improved"}
-        {id: "7B04000000002D05", type: "auram:naturist_milestone", milestone: "infusion/infused_iron", icon: "naturesaura:eye_improved"}
-      ]
-      rewards: [
-        {id: "7B04000000002D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 132}
-        {id: "7B04000000002D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 8}
-        {id: "7B04000000002D12", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7B04000000002D13", auto: "disabled", type: "item", item: "naturesaura:ancient_sapling", count: 2}
-        {id: "7B04000000002D14", auto: "disabled", type: "item", item: "naturesaura:generator_limit_remover", count: 1}
-        {id: "7B04000000002D15", auto: "disabled", type: "random", table_id: 8864209966572040195L}
-      ]
-    }
-    {
-      id: "7B04000000002E00"
-      title: "Build the First Aura Device"
-      icon: "naturesaura:grated_chute"
-      x: -14.883d
-      y: 5.079d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Craft an Adept Hopper.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use Item Frames with examples to set its accepted inventory filters.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Invert its filter with use. Place a Hopper Enhancement above it to collect items from a broader area.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002E01", type: "auram:naturist_milestone", milestone: "gear/naturesaura:grated_chute", icon: "naturesaura:grated_chute"}
-      ]
-      rewards: [
-        {id: "7B04000000002E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 42}
-        {id: "7B04000000002E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 2}
-        {id: "7B04000000002E12", auto: "disabled", type: "random", table_id: 8864209966572040193L}
-      ]
-    }
-    {
-      id: "7B04000000002F00"
-      title: "Apply Living Heat"
-      icon: "naturesaura:furnace_heater"
-      x: -13.081d
-      y: 12.599d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Ritual-craft an Extraneous Firestarter and try it next to a Furnace.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Make Armorer's Aid for work on a Blast Furnace.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Give the heater a nearby Ward when you begin drawing Aura continuously.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000002E00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000002F01", type: "auram:naturist_milestone", milestone: "gear/naturesaura:furnace_heater", icon: "naturesaura:furnace_heater"}
-        {id: "7B04000000002F02", type: "auram:naturist_milestone", milestone: "gear/naturesaura:blast_furnace_booster", icon: "naturesaura:blast_furnace_booster"}
-      ]
-      rewards: [
-        {id: "7B04000000002F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 48}
-        {id: "7B04000000002F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 3}
-        {id: "7B04000000002F12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003000"
-      title: "Route and Hold Item Flow"
-      icon: "naturesaura:item_distributor"
-      x: -17.125d
-      y: 11.059d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Build an Item Distributor with a source above and receivers beside it.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try the Item Grounder where stacks need to remain in place.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Environmental Eye enables changing from ordered to random distribution. A grounder use case is loose inputs for a machine.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000002E00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000003001", type: "auram:naturist_milestone", milestone: "gear/naturesaura:item_distributor", icon: "naturesaura:item_distributor"}
-        {id: "7B04000000003002", type: "auram:naturist_milestone", milestone: "gear/naturesaura:pickup_stopper", icon: "naturesaura:pickup_stopper"}
-      ]
-      rewards: [
-        {id: "7B04000000003010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 48}
-        {id: "7B04000000003011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 3}
-        {id: "7B04000000003012", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003100"
-      title: "Make a Frame-Guided Builder"
-      icon: "naturesaura:placer"
-      x: -21.193d
-      y: 15.548d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Place an Imperceptible Builder under a stock container.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Frame the surface or Farming Stencil you want it to target.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Builder pauses on a redstone signal. A plain example uses a block in the frame and another block supplying the target inventory.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000003000"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000003101", type: "auram:naturist_milestone", milestone: "gear/naturesaura:placer", icon: "naturesaura:placer"}
-        {id: "7B04000000003102", type: "auram:naturist_milestone", milestone: "gear/naturesaura:farming_stencil", icon: "naturesaura:farming_stencil"}
-      ]
-      rewards: [
-        {id: "7B04000000003110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 54}
-        {id: "7B04000000003111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000003112", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003200"
-      title: "Set Up an Automatic Constructor"
-      icon: "naturesaura:auto_crafter"
-      x: -26.55d
-      y: 19.477d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Build the Book's Ancient Log and plank pattern.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Drop items in the log positions that match the recipe and the device orientation.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Look for the actual crafted output underneath the center.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000003100"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000003201", type: "auram:naturist_milestone", milestone: "gear/naturesaura:auto_crafter", icon: "naturesaura:auto_crafter"}
-        {id: "7B04000000003202", type: "auram:naturist_milestone", milestone: "devices/constructor", icon: "naturesaura:auto_crafter"}
-      ]
-      rewards: [
-        {id: "7B04000000003210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 69}
-        {id: "7B04000000003211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000003212", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003300"
-      title: "Convert Surplus Aura to FE"
-      icon: "naturesaura:rf_converter"
-      x: -24.703d
-      y: 5.269d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Place the Energetic Aura Forge in the supported Redstone Block structure.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Feed it with surplus Aura and connect a receiver.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"Build the native Redstone Block arrangement and put an FE receiver on a free side.\",\"color\":\"#B4DBF6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Forge can store FE. This order checks a successful transfer into an adjacent receiver.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000002E00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000003301", type: "auram:naturist_milestone", milestone: "devices/fe_output", icon: "naturesaura:rf_converter"}
-      ]
-      rewards: [
-        {id: "7B04000000003310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 57}
-        {id: "7B04000000003311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 3}
-        {id: "7B04000000003312", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003400"
-      title: "Draw from an Everlasting Spring"
-      icon: "naturesaura:spring"
-      x: -27.538d
-      y: 12.227d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Build the Everlasting Spring and fill a water bucket from it.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try appropriate irrigation and lava interactions after verifying water.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The fixture is useful in the Nether and can supply pipe networks. Its Aura remains an operational cost.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000003300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000003401", type: "auram:naturist_milestone", milestone: "devices/spring", icon: "naturesaura:spring"}
-      ]
-      rewards: [
-        {id: "7B04000000003410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000003411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000003412", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003500"
-      title: "Bind a Pair of Field Creators"
-      icon: "naturesaura:field_creator"
-      x: -30.097d
-      y: 10.271d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Place two Aura Field Creators within 24 blocks.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Sneak-use the first, use the second normally, turn on redstone and break an intervening block using the field.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A framed tool controls drop behavior. The field carries a continuing Aura cost.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000003300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000003501", type: "auram:naturist_milestone", milestone: "devices/field", icon: "naturesaura:field_creator"}
-      ]
-      rewards: [
-        {id: "7B04000000003510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000003511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000003512", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003600"
-      title: "Complete an Altar of Birthing Recipe"
-      icon: "naturesaura:animal_spawner"
-      x: -32.194d
-      y: 8.158d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Build the Birthing formation, gather a Spirit of Birthing from breeding in surplus, and drop the exact installed recipe stacks by the Altar.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Start with a Cow project from the Book. Use the actual spawned animal as the success cue.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000003300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000003601", type: "auram:naturist_milestone", milestone: "devices/birth", icon: "naturesaura:animal_spawner"}
-      ]
-      rewards: [
-        {id: "7B04000000003610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 63}
-        {id: "7B04000000003611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000003612", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003700"
-      title: "Shape a Safe Animal Area"
-      icon: "naturesaura:animal_container"
-      x: -40.331d
-      y: 10.219d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Place a Corporeal Eye and a Lamp of Sanctuary in suitable places.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use redstone to set their ranges.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Eye creates a boundary for animals. The Lamp acts on new monster spawns so existing monsters remain to deal with.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000003600"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000003701", type: "auram:naturist_milestone", milestone: "gear/naturesaura:animal_container", icon: "naturesaura:animal_container"}
-        {id: "7B04000000003702", type: "auram:naturist_milestone", milestone: "gear/naturesaura:spawn_lamp", icon: "naturesaura:spawn_lamp"}
-      ]
-      rewards: [
-        {id: "7B04000000003710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 60}
-        {id: "7B04000000003711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000003712", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003800"
-      title: "Time the Aura Vaporizer"
-      icon: "naturesaura:aura_timer"
-      x: -24.554d
-      y: 13.995d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Fit a Redstone Aura Vaporizer with Sunlight and observe its pulse.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use the Powder Manipulator for repeatable handling of ground powder.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Bottle types give a second, minute or hour of delay each. A redstone signal resets the vaporizer.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000003000"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000003801", type: "auram:naturist_milestone", milestone: "gear/naturesaura:aura_timer", icon: "naturesaura:aura_timer"}
-        {id: "7B04000000003802", type: "auram:naturist_milestone", milestone: "gear/naturesaura:powder_placer", icon: "naturesaura:powder_placer"}
-      ]
-      rewards: [
-        {id: "7B04000000003810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 54}
-        {id: "7B04000000003811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000003812", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003900"
-      title: "Link Across Worlds"
-      icon: "naturesaura:ender_crate"
-      x: -34.877d
-      y: 3.588d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Craft an Ender Crate, an Ender Ocular, and a Rail of the Nether.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use an Ender Eye and Anvil to give the storage devices the same name.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Try cross-dimensional storage with matching names, and route cargo carts with the different rails.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000003300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000003901", type: "auram:naturist_milestone", milestone: "gear/naturesaura:ender_crate", icon: "naturesaura:ender_crate"}
-        {id: "7B04000000003902", type: "auram:naturist_milestone", milestone: "gear/naturesaura:ender_access", icon: "naturesaura:ender_access"}
-        {id: "7B04000000003903", type: "auram:naturist_milestone", milestone: "gear/naturesaura:dimension_rail_nether", icon: "naturesaura:dimension_rail_nether"}
-      ]
-      rewards: [
-        {id: "7B04000000003910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 54}
-        {id: "7B04000000003911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 4}
-        {id: "7B04000000003912", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003A00"
-      title: "Keep the Route Running"
-      icon: "naturesaura:chunk_loader"
-      x: -42.337d
-      y: 7.414d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Use a small signal on the World Eye and verify the range before expanding it.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Move surplus with an Aura Attraction Cart.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The configured World Eye uses Aura to maintain loaded chunks. Connect transport and generation inside the intended range.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000003900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000003A01", type: "auram:naturist_milestone", milestone: "gear/naturesaura:chunk_loader", icon: "naturesaura:chunk_loader"}
-        {id: "7B04000000003A02", type: "auram:naturist_milestone", milestone: "gear/naturesaura:mover_cart", icon: "naturesaura:mover_cart"}
-      ]
-      rewards: [
-        {id: "7B04000000003A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 60}
-        {id: "7B04000000003A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000003A12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003B00"
-      title: "Shift Weather and Time"
-      icon: "naturesaura:weather_changer"
-      x: -43.692d
-      y: 4.494d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Use Sunflower, Dark Prismarine, or Fire Charge to select the weather.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use a framed Hand of Time and an ordinary Clock for the Sundial.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Winter's Calling changes local snow and ice with a signal. Test around a small intended work area.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B04000000003900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B04000000003B01", type: "auram:naturist_milestone", milestone: "gear/naturesaura:weather_changer", icon: "naturesaura:weather_changer"}
-        {id: "7B04000000003B02", type: "auram:naturist_milestone", milestone: "gear/naturesaura:time_changer", icon: "naturesaura:time_changer"}
-        {id: "7B04000000003B03", type: "auram:naturist_milestone", milestone: "gear/naturesaura:snow_creator", icon: "naturesaura:snow_creator"}
-      ]
-      rewards: [
-        {id: "7B04000000003B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 60}
-        {id: "7B04000000003B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 5}
-        {id: "7B04000000003B12", auto: "disabled", type: "random", table_id: 8864209966572040194L}
-      ]
-    }
-    {
-      id: "7B04000000003C00"
-      title: "Engineer a Powered Sanctuary"
-      icon: "naturesaura:rf_converter"
-      x: -44.374d
-      y: 1.506d
-      description: [
-        "{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Document a powered facility with real delivered FE, a working field, an Aura-fed Spring, an Automatic Constructor, and a Birthing result.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep a path for Aura recovery. This order verifies the actual devices across their production and stewardship branches.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B04000000003900"]
-      shape: "diamond"
-      size: 2.0d
-      tasks: [
-        {id: "7B04000000003C01", type: "auram:naturist_milestone", milestone: "devices/fe_output", icon: "naturesaura:rf_converter"}
-        {id: "7B04000000003C02", type: "auram:naturist_milestone", milestone: "devices/field", icon: "naturesaura:rf_converter"}
-        {id: "7B04000000003C03", type: "auram:naturist_milestone", milestone: "devices/birth", icon: "naturesaura:rf_converter"}
-        {id: "7B04000000003C04", type: "auram:naturist_milestone", milestone: "devices/spring", icon: "naturesaura:rf_converter"}
-        {id: "7B04000000003C05", type: "auram:naturist_milestone", milestone: "devices/constructor", icon: "naturesaura:rf_converter"}
-      ]
-      rewards: [
-        {id: "7B04000000003C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:naturist", amount: 132}
-        {id: "7B04000000003C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:naturist", amount: 8}
-        {id: "7B04000000003C12", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7B04000000003C13", auto: "disabled", type: "item", item: "naturesaura:aura_trove", count: 1}
-        {id: "7B04000000003C14", auto: "disabled", type: "item", item: "minecraft:redstone_block", count: 4}
-        {id: "7B04000000003C15", auto: "disabled", type: "random", table_id: 8864209966572040195L}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "naturesaura"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "naturesaura:eye"
+	id: "7B04000000000000"
+	order_index: 40
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Nature’s Aura\",\"color\":\"#B9E88B\",\"bold\":true}"
+				"{\"text\":\"• Open the Book of Natural Aura from Books, or use Nature's Aura gear to begin with a real project.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Make the book from Paper, Leather and any Sapling. Keep the Book handy for the multiblock previews.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:eye"
+			id: "7B04000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7B04000000000110"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B04000000000111"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:eye"
+				id: "7B04000000000101"
+				milestone: "discovery"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Read the Book of Natural Aura"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B04000000000100"]
+			description: [
+				"{\"text\":\"Brilliant Trees and Bottles\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Craft Brilliant Fiber and use it on a normal leaf in an intact crown.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• The converted leaf begins in its first stage.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Leave nearby leaves for the brilliance to spread. Near term you will need several Gold Leaves.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:gold_fiber"
+			id: "7B04000000000200"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7B04000000000210"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B04000000000211"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B04000000000212"
+					item: "minecraft:oak_sapling"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000213"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:gold_fiber"
+				id: "7B04000000000201"
+				milestone: "gold/graft"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Start a Brilliant Tree"
+			x: -14.802d
+			y: -5.15d
+		}
+		{
+			dependencies: ["7B04000000000200"]
+			description: [
+				"{\"text\":\"Brilliant Trees and Bottles\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Let the Brilliant Tree develop flecks of gold and harvest a mature leaf.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Bring the Gold Leaf to your bench.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Gold Leaf becomes Gold Powder for the Forest ritual's ground pattern.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:gold_leaf"
+			id: "7B04000000000300"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B04000000000310"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B04000000000311"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B04000000000312"
+					item: "naturesaura:gold_fiber"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000313"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:gold_leaf"
+				id: "7B04000000000301"
+				milestone: "gold/harvest"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Harvest Mature Gold Leaf"
+			x: -22.367d
+			y: -7.782d
+		}
+		{
+			dependencies: ["7B04000000000300"]
+			description: [
+				"{\"text\":\"Brilliant Trees and Bottles\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Craft a Bottle and Cork, go somewhere with enough Aura, and use it while facing air.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The resulting Bottle of Sunlight is a reagent. Early Aura Bloom patches can help you find suitable air.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:aura_bottle"
+			id: "7B04000000000400"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000000410"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000000411"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7B04000000000412"
+					item: "naturesaura:bottle_two_the_rebottling"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000413"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:aura_bottle"
+				id: "7B04000000000401"
+				milestone: "bottle/overworld"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Bottle Sunlight"
+			x: -33.894d
+			y: -5.748d
+		}
+		{
+			dependencies: ["7B04000000000400"]
+			description: [
+				"{\"text\":\"Brilliant Trees and Bottles\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Find a healthy area in the Nether, take a Bottle and Cork, and use it facing air.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Crimson and Warped Aura Fungi occur in their corresponding forests. The Nether bottle drives the Fear and Anger rituals.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:aura_bottle"
+			id: "7B04000000000500"
+			optional: true
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B04000000000510"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000000511"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000512"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:aura_bottle"
+				id: "7B04000000000501"
+				milestone: "bottle/nether"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Bottle Ghosts in the Nether"
+			x: -42.46d
+			y: -7.201d
+		}
+		{
+			dependencies: ["7B04000000000500"]
+			description: [
+				"{\"text\":\"Brilliant Trees and Bottles\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Take spare Bottles and Corks to the End and collect the native darkness from open air.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The End variant is used in late transport and storage devices. Keep it separate from the other two contents.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:aura_bottle"
+			id: "7B04000000000600"
+			optional: true
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7B04000000000610"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000000611"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000612"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:aura_bottle"
+				id: "7B04000000000601"
+				milestone: "bottle/end"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Bottle the End's Darkness"
+			x: -51.027d
+			y: -8.653d
+		}
+		{
+			dependencies: ["7B04000000000300"]
+			description: [
+				"{\"text\":\"Brilliant Trees and Bottles\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Use a Bottle and Cork facing air in an area already low enough to produce a Bottled Vacuum.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Make this observation when you find depleted Aura during fieldwork. Its purpose is to make the protective Ward.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:vacuum_bottle"
+			id: "7B04000000000700"
+			optional: true
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000000710"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000000711"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000712"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:vacuum_bottle"
+				id: "7B04000000000701"
+				milestone: "bottle/vacuum"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Observe a Real Vacuum"
+			x: -23.862d
+			y: -14.348d
+		}
+		{
+			dependencies: ["7B04000000000100"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Craft Wooden Stands and follow the Book's nine-by-nine Forest diagram.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Lay the Gold Powder traces and position the needed stands.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"Follow the nine-by-nine overlay in the Book of Natural Aura.\",\"color\":\"#BEE8A0\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The exact recipe controls the sapling species and required ingredients. Only the stands you use need to be built.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:wood_stand"
+			id: "7B04000000000800"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7B04000000000810"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B04000000000811"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B04000000000812"
+					item: "naturesaura:gold_powder"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000813"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:wood_stand"
+				id: "7B04000000000801"
+				milestone: "gear/naturesaura:wood_stand"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Build a Forest Circle"
+			x: 5.423d
+			y: -9.116d
+		}
+		{
+			dependencies: ["7B04000000000800"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Load Sunlight, Gold Leaf, a small flower, an Apple, a Torch and Iron on the stands.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Grow the central Oak Sapling.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The ritual consumes its tree and trace, then drops two Tokens of Joy above the circle.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:token_joy"
+			id: "7B04000000000900"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B04000000000910"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B04000000000911"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000912"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:token_joy"
+				id: "7B04000000000901"
+				milestone: "ritual/token_joy"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Grow a Token of Joy"
+			x: 5.966d
+			y: -14.113d
+		}
+		{
+			dependencies: ["7B04000000000900"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Follow the Fear page with a Bottle of Ghosts, Gold Leaf, Rotten Flesh, a Feather, a Bone, and Soul Sand.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Place the items separately on stands. The bowl of an Offering Table can later refine this Token into Terror.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:token_fear"
+			id: "7B04000000000A00"
+			optional: true
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000000A10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000000A11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000A12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:token_fear"
+				id: "7B04000000000A01"
+				milestone: "ritual/token_fear"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Grow a Token of Fear"
+			x: -10.376d
+			y: -18.536d
+		}
+		{
+			dependencies: ["7B04000000000A00"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Offer Ghosts, Gold Leaf, Magma, Blaze Powder, Gunpowder and an Ender Pearl to an Oak ritual.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"This Token is used in the Crumbling Catalyst and several tools.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:token_anger"
+			id: "7B04000000000B00"
+			optional: true
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B04000000000B10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000000B11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000B12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:token_anger"
+				id: "7B04000000000B01"
+				milestone: "ritual/token_anger"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Grow a Token of Anger"
+			x: -12.999d
+			y: -23.221d
+		}
+		{
+			dependencies: ["7B04000000000900"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Set out Sunlight, Gold Leaf, a Ghast Tear, raw meat, Glass and fish.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Grow an Oak at the center.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The native recipe accepts the listed meat alternatives. The book shows each matching stack.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:token_sorrow"
+			id: "7B04000000000C00"
+			optional: true
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000000C10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000000C11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000C12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:token_sorrow"
+				id: "7B04000000000C01"
+				milestone: "ritual/token_sorrow"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Grow a Token of Sorrow"
+			x: -4.325d
+			y: -19.239d
+		}
+		{
+			dependencies: ["7B04000000000800"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Use Oak, Dandelion, Poppy, Wheat Seeds, Sugar Cane and Gold Leaf in the Ancient Sapling recipe.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Plant the result in the Overworld.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Ancient tree restores Aura as its leaves fade. Its logs also supply later device structures.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:ancient_sapling"
+			id: "7B04000000000D00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B04000000000D10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B04000000000D11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000D12"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:ancient_sapling"
+				id: "7B04000000000D01"
+				milestone: "ritual/ancient_sapling"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Raise an Ancient Grove"
+			x: 21.18d
+			y: -8.717d
+		}
+		{
+			dependencies: ["7B04000000000900"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Offer a Spider Eye, Gold Ingot and two Gold Leaves in the native eye ritual.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep the result in your hotbar.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The gauge is half full at the ordinary Aura level. It also shows what a nearby device has stored.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:eye"
+			id: "7B04000000000E00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000000E10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000000E11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000E12"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:eye"
+				id: "7B04000000000E01"
+				milestone: "ritual/eye"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Make the Environmental Eye"
+			x: 1.857d
+			y: -19.356d
+		}
+		{
+			dependencies: ["7B04000000000900"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Grow the Forest recipe with Stone, Gold Leaf, Gold Ingot and a Token of Joy.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Assemble the Altar's four-layer setup from the Book.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"The guide shows the lower catalyst supports and the four higher outer pillars.\",\"color\":\"#BEE8A0\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use ordinary brick and plank supports with Golden Stone Bricks as shown. Leave room over the lower gold supports for catalysts.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:nature_altar"
+			id: "7B04000000000F00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000000F10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000000F11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000000F12"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:nature_altar"
+				id: "7B04000000000F01"
+				milestone: "ritual/nature_altar"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Construct a Natural Altar"
+			x: 16.662d
+			y: -17.114d
+		}
+		{
+			dependencies: ["7B04000000000F00"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Place an Iron Ingot on your valid Altar and let it complete a real infusion.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Collect the Infused Iron.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The local reservoir fills only while the structure and Aura type are suitable. A complete recipe spends Aura at each step.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:infused_iron"
+			id: "7B04000000001000"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B04000000001010"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000001011"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B04000000001012"
+					item: "minecraft:stone"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001013"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:infused_iron"
+				id: "7B04000000001001"
+				milestone: "infusion/infused_iron"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Infuse the First Iron"
+			x: 20.873d
+			y: -21.44d
+		}
+		{
+			dependencies: ["7B04000000001000"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Put a Stone block into the same Altar and allow it to finish infusing.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Infused Rock can be crafted into brick for the Altar of Birthing and other structures.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:infused_stone"
+			id: "7B04000000001100"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7B04000000001110"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000001111"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001112"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:infused_stone"
+				id: "7B04000000001101"
+				milestone: "infusion/infused_stone"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Prepare Infused Rock"
+			x: 12.019d
+			y: -28.433d
+		}
+		{
+			dependencies: ["7B04000000001000"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Place Gold in the Altar and watch the slower Infusion finish.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Tainted Gold is efficient per result and gives a double yield when offered for Sky Ingots.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:tainted_gold"
+			id: "7B04000000001200"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7B04000000001210"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000001211"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001212"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:tainted_gold"
+				id: "7B04000000001201"
+				milestone: "infusion/tainted_gold"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Slow Gold Infusion"
+			x: 20.877d
+			y: -26.861d
+		}
+		{
+			dependencies: ["7B04000000001100"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Ritual-craft the Crumbling Catalyst and put it above a lower corner Golden Brick.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Crush Bones or Cobblestone in the valid Altar.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"When the native Altar has read the catalyst, its extended recipes become available.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:crushing_catalyst"
+			id: "7B04000000001300"
+			rewards: [
+				{
+					amount: 81
+					auto: "no_toast"
+					id: "7B04000000001310"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000001311"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001312"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:crushing_catalyst"
+				id: "7B04000000001301"
+				milestone: "infusion/crushing"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Fit the Crumbling Catalyst"
+			x: 13.481d
+			y: -31.892d
+		}
+		{
+			dependencies: ["7B04000000001300"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Use the Jungle Sapling ritual for a Transmutation Catalyst.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Put it above another lower Golden Brick and turn Rotten Flesh into Leather.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A Sky Ingot is needed for the Catalyst. The same attachment also exposes recipes for more unusual transformations.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:conversion_catalyst"
+			id: "7B04000000001400"
+			rewards: [
+				{
+					amount: 87
+					auto: "no_toast"
+					id: "7B04000000001410"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000001411"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001412"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:conversion_catalyst"
+				id: "7B04000000001401"
+				milestone: "infusion/conversion"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Try a Transmutation"
+			x: 14.943d
+			y: -35.351d
+		}
+		{
+			dependencies: ["7B04000000001000"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Craft an Aura Cache and place it on the running Altar.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Gather actual Aura into its storage.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Each Cache holds 400,000 units. The Aura Trove later stores three times as much.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:aura_cache"
+			id: "7B04000000001500"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7B04000000001510"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000001511"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001512"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:aura_cache"
+				id: "7B04000000001501"
+				milestone: "storage/charged"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Fill a Portable Aura Cache"
+			x: 32.895d
+			y: -22.995d
+		}
+		{
+			dependencies: ["7B04000000001500"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Carry the charged Cache, hold a damaged Botanist tool, and sneak while the tool restores durability.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Nature's Mend can also draw from the same portable storage. Test in a safe place and watch the charges.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "naturesaura:infused_iron_pickaxe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7B04000000001600"
+			rewards: [
+				{
+					amount: 81
+					auto: "no_toast"
+					id: "7B04000000001610"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000001611"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001612"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "naturesaura:infused_iron_pickaxe"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7B04000000001601"
+				milestone: "storage/mended"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Mend a Botanist's Tool"
+			x: 32.64d
+			y: -27.451d
+		}
+		{
+			dependencies: ["7B04000000001500"]
+			description: [
+				"{\"text\":\"Forest Ritual and Altar\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Make a Botanist's Hoe and Headwear.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try the matching native tools on moss, uncultivated soil or leaves.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Their built-in repair behavior applies to the broader set. Collect the full armor set to try its Withering response.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "naturesaura:infused_iron_hoe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7B04000000001700"
+			optional: true
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7B04000000001710"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000001711"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001712"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "naturesaura:infused_iron_hoe"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B04000000001701"
+					milestone: "gear/naturesaura:infused_iron_hoe"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "naturesaura:infused_iron_helmet"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B04000000001702"
+					milestone: "gear/naturesaura:infused_iron_helmet"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Take Your Botanist Kit Outside"
+			x: 40.872d
+			y: -23.938d
+		}
+		{
+			dependencies: ["7B04000000000100"]
+			description: [
+				"{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Craft an Offering Table after building the Altar.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Assemble the Book's ring of small flowers around its bowl.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Place one matching Spirit of Calling on the ground to activate a loaded offering.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:offering_table"
+			id: "7B04000000001800"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7B04000000001810"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B04000000001811"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001812"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:offering_table"
+				id: "7B04000000001801"
+				milestone: "gear/naturesaura:offering_table"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Set a Flower Ring"
+			x: 17.454d
+			y: 1.002d
+		}
+		{
+			dependencies: ["7B04000000001800"]
+			description: [
+				"{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Set Infused Iron in your Table and drop one Spirit of Calling nearby.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Wait for the native result to descend.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Leave the sky above the table accessible so you can see the item fall.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:sky_ingot"
+			id: "7B04000000001900"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B04000000001910"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B04000000001911"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001912"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:sky_ingot"
+				id: "7B04000000001901"
+				milestone: "offering/sky"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Receive an Ingot of the Skies"
+			x: 26.375d
+			y: 1.514d
+		}
+		{
+			dependencies: ["7B04000000001900"]
+			description: [
+				"{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Use Tainted Gold and a Spirit of Calling and collect the doubled Sky Ingot output.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Work through the Altar's Gold recipe to make additional offerings cheaper in ingredients.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:tainted_gold"
+			id: "7B04000000001A00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000001A10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000001A11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001A12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:tainted_gold"
+				id: "7B04000000001A01"
+				milestone: "offering/double"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Offer Tainted Gold for Two"
+			x: 33.021d
+			y: -7.104d
+		}
+		{
+			dependencies: ["7B04000000001900"]
+			description: [
+				"{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Offer each of the four basic emotion Tokens and witness its advanced form.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use Terror to reserve access to a named Ender Crate. The other refined Tokens support more late devices.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:token_euphoria"
+			id: "7B04000000001B00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000001B10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000001B11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001B12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:token_euphoria"
+					id: "7B04000000001B01"
+					milestone: "offering/token_euphoria"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:token_euphoria"
+					id: "7B04000000001B02"
+					milestone: "offering/token_terror"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:token_euphoria"
+					id: "7B04000000001B03"
+					milestone: "offering/token_rage"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:token_euphoria"
+					id: "7B04000000001B04"
+					milestone: "offering/token_grief"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Refine the Four Emotions"
+			x: 34.896d
+			y: -3.532d
+		}
+		{
+			dependencies: ["7B04000000001900"]
+			description: [
+				"{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Craft an Ingot of the Depths from Netherite Scrap, two Sky Ingots, and two Tainted Gold.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"This is the native route from the sky and altar materials into Soulstrider equipment.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:depth_ingot"
+			id: "7B04000000001C00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B04000000001C10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000001C11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001C12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:depth_ingot"
+				id: "7B04000000001C01"
+				milestone: "gear/naturesaura:depth_ingot"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Forge Ingots of the Depths"
+			x: 35.489d
+			y: 0.169d
+		}
+		{
+			dependencies: ["7B04000000001C00"]
+			description: [
+				"{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Equip one piece of Soulstrider protection and craft its pickaxe.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Sneak-use the pickaxe to toggle its native vein function.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The full armor set roots nearby attackers. Try tree, foliage, and grass uses with the corresponding tools.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "naturesaura:depth_pickaxe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7B04000000001D00"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B04000000001D10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000001D11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001D12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "naturesaura:depth_pickaxe"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B04000000001D01"
+					milestone: "gear/naturesaura:depth_pickaxe"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "naturesaura:depth_helmet"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B04000000001D02"
+					milestone: "gear/naturesaura:depth_helmet"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Use the Soulstrider Kit"
+			x: 44.458d
+			y: 0.212d
+		}
+		{
+			dependencies: ["7B04000000001900"]
+			description: [
+				"{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Craft a Skyseeker's Pickaxe and Headwear.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try mining with the Pickaxe and look for the result in inventory.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The complete armor set helps with movement and stepping. The other tools offer native area work.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "naturesaura:sky_pickaxe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7B04000000001E00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B04000000001E10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000001E11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001E12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "naturesaura:sky_pickaxe"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B04000000001E01"
+					milestone: "gear/naturesaura:sky_pickaxe"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "naturesaura:sky_helmet"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B04000000001E02"
+					milestone: "gear/naturesaura:sky_helmet"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Make a Skyseeker Kit"
+			x: 34.778d
+			y: 3.864d
+		}
+		{
+			dependencies: ["7B04000000001900"]
+			description: [
+				"{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Craft an Aura Trove for field tools that need long trips away from the Altar.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Fill it as you would the Cache. Take a staff or lantern project once you can supply its charge.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:aura_trove"
+			id: "7B04000000001F00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B04000000001F10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000001F11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000001F12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:aura_trove"
+				id: "7B04000000001F01"
+				milestone: "gear/naturesaura:aura_trove"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Carry an Aura Trove"
+			x: 31.336d
+			y: 9.1d
+		}
+		{
+			dependencies: ["7B04000000001F00"]
+			description: [
+				"{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Craft the Mystical Magnifier and the Staff of Baldur.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use the Magnifier on a machine to see its range, then charge the staff from a container.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Explore the other staves for shadows, riches and Ancient Debris. The three locating Eyes are dimension-specific.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:range_visualizer"
+			id: "7B04000000002000"
+			optional: true
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B04000000002010"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000002011"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002012"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:range_visualizer"
+					id: "7B04000000002001"
+					milestone: "gear/naturesaura:range_visualizer"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:light_staff"
+					id: "7B04000000002002"
+					milestone: "gear/naturesaura:light_staff"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Survey by Staff"
+			x: 41.076d
+			y: 9.292d
+		}
+		{
+			dependencies: ["7B04000000001F00"]
+			description: [
+				"{\"text\":\"Offerings and Equipment\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Make Eir's Token for equipment and a Token of Undying Friendship for a tamed pet.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Treat the pet token as a rescue plan. Its intervention draws on the Aura around the owner's home.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:pet_reviver"
+			id: "7B04000000002100"
+			optional: true
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B04000000002110"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000002111"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002112"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:break_prevention"
+					id: "7B04000000002101"
+					milestone: "gear/naturesaura:break_prevention"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:pet_reviver"
+					id: "7B04000000002102"
+					milestone: "gear/naturesaura:pet_reviver"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Carry Natural Protection"
+			x: 37.075d
+			y: 13.402d
+		}
+		{
+			dependencies: ["7B04000000000100"]
+			description: [
+				"{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Craft a Detector after infusing materials and attach a Comparator to its output.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use the signal as a readout and to switch generators as the balance changes.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:aura_detector"
+			id: "7B04000000002200"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7B04000000002210"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B04000000002211"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002212"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:aura_detector"
+				id: "7B04000000002201"
+				milestone: "gear/naturesaura:aura_detector"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Set Up an Aura Detector"
+			x: 3.948d
+			y: 9.339d
+		}
+		{
+			dependencies: ["7B04000000002200"]
+			description: [
+				"{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Use Bottled Vacuum to craft an Aura Imbalance Ward.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Place it near a supported consumer and observe the stop during depletion.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep depleted areas small during testing. The ward can prevent downstream decay, breathlessness and worse instability.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:lower_limiter"
+			id: "7B04000000002300"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B04000000002310"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B04000000002311"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002312"
+					item: "minecraft:comparator"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002313"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:lower_limiter"
+				id: "7B04000000002301"
+				milestone: "gear/naturesaura:lower_limiter"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Protect a Working Area"
+			x: 17.498d
+			y: 10.884d
+		}
+		{
+			dependencies: ["7B04000000002200"]
+			description: [
+				"{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Place a Herbivorous Absorber in the Overworld.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Supply several different small flowers in succession and watch it add Aura.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"One repeated flower loses efficiency. Put some space between repeated batches if you lack variety.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:flower_generator"
+			id: "7B04000000002400"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B04000000002410"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B04000000002411"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002412"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:flower_generator"
+				id: "7B04000000002401"
+				milestone: "generation/flowers"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Feed a Varied Flower Line"
+			x: 3.822d
+			y: 14.333d
+		}
+		{
+			dependencies: ["7B04000000002400"]
+			description: [
+				"{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Make a Swamp Homi and feed a supply of mossy blocks into its range.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The machine leaves the corresponding clean block behind. Try the Canopy Diminisher if your base already has an oak farm.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:moss_generator"
+			id: "7B04000000002500"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B04000000002510"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000002511"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002512"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:moss_generator"
+				id: "7B04000000002501"
+				milestone: "gear/naturesaura:moss_generator"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Reclaim Aura from Moss"
+			x: 18.732d
+			y: 16.463d
+		}
+		{
+			dependencies: ["7B04000000002400"]
+			description: [
+				"{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Craft a Shooting Mark and hit its active horizontal face.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• The first face is north.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Step around the block in order. Different projectile items release different amounts of Aura.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:projectile_generator"
+			id: "7B04000000002600"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000002610"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000002611"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002612"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:projectile_generator"
+				id: "7B04000000002601"
+				milestone: "generation/projectile"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Cycle the Shooting Mark"
+			x: 7.984d
+			y: 18.886d
+		}
+		{
+			dependencies: ["7B04000000002600"]
+			description: [
+				"{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Build Firecracker Gaze and the Lingering Absorber.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare fireworks with lingering positive potion effects in their proper devices.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Feed one at a time. The ritual and launch cycle can swallow extra material while busy.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:potion_generator"
+			id: "7B04000000002700"
+			optional: true
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B04000000002710"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000002711"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002712"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:firework_generator"
+					id: "7B04000000002701"
+					milestone: "gear/naturesaura:firework_generator"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:potion_generator"
+					id: "7B04000000002702"
+					milestone: "gear/naturesaura:potion_generator"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Use a New Generator Feed"
+			x: 16.963d
+			y: 22.445d
+		}
+		{
+			dependencies: ["7B04000000002600"]
+			description: [
+				"{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Build the Offshoot Observer and Disentangler of Mortals for distinct mob-powered Aura feeds.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Observer uses real slime splits. Mortals takes old passive animals and consumes their ordinary drops.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:slime_split_generator"
+			id: "7B04000000002800"
+			optional: true
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B04000000002810"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000002811"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002812"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:slime_split_generator"
+					id: "7B04000000002801"
+					milestone: "gear/naturesaura:slime_split_generator"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:animal_generator"
+					id: "7B04000000002802"
+					milestone: "gear/naturesaura:animal_generator"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Compare Organism Generators"
+			x: 10.001d
+			y: 23.66d
+		}
+		{
+			dependencies: ["7B04000000002600"]
+			description: [
+				"{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Grow Chorus by a Reaper and trigger its harvest with redstone.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Obtain the Rose of Oblivion from the post-dragon island.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Rose consumes a nearby Eye of Ender. Let its full cycle finish before trying to move it.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:chorus_generator"
+			id: "7B04000000002900"
+			optional: true
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B04000000002910"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000002911"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002912"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:chorus_generator"
+					id: "7B04000000002901"
+					milestone: "gear/naturesaura:chorus_generator"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:end_flower"
+					id: "7B04000000002902"
+					milestone: "gear/naturesaura:end_flower"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Renew Ender Aura"
+			x: 2.77d
+			y: 24.235d
+		}
+		{
+			dependencies: ["7B04000000002400"]
+			description: [
+				"{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Place a Creational Catalyst under a generator and observe a real local surplus with a working Eye.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use the Detector to avoid generating far beyond the useful region.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:generator_limit_remover"
+			id: "7B04000000002A00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000002A10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000002A11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002A12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:generator_limit_remover"
+					id: "7B04000000002A01"
+					milestone: "gear/naturesaura:generator_limit_remover"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:generator_limit_remover"
+					id: "7B04000000002A02"
+					milestone: "environment/surplus"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Raise the Generation Limit"
+			x: -6.511d
+			y: 19.054d
+		}
+		{
+			dependencies: ["7B04000000002A00"]
+			description: [
+				"{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Craft an Effect Powder through its specific Forest recipe.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Place the powder where its effect is needed.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The stack size becomes the radius. Fertility and Bountiful Core require their actual powder to activate, while others inhibit an effect.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:gold_powder"
+			id: "7B04000000002B00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B04000000002B10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000002B11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002B12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:gold_powder"
+				id: "7B04000000002B01"
+				milestone: "ritual/powder"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Choose an Imbalance Powder"
+			x: -4.537d
+			y: 24.155d
+		}
+		{
+			dependencies: ["7B04000000002A00"]
+			description: [
+				"{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Ritual-craft the Environmental Ocular with Sky Ingots and a Rose of Oblivion.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Watch its extended readout in an unbalanced area.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Ocular displays which effects are active, which are inhibited, and which still require a powder.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:eye_improved"
+			id: "7B04000000002C00"
+			optional: true
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B04000000002C10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000002C11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002C12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:eye_improved"
+				id: "7B04000000002C01"
+				milestone: "ritual/eye_improved"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Read the Full Environment"
+			x: -11.721d
+			y: 23.423d
+		}
+		{
+			dependencies: ["7B04000000002B00"]
+			description: [
+				"{\"text\":\"Aura Stewardship\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Publish the results of a real restoration cycle.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Show an Ancient Sapling, two working renewable sources, a measured surplus, and an owned infusion.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"This order crosses the grove and Altar branches so the reader can confirm both supply and consumption.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:eye_improved"
+			id: "7B04000000002D00"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7B04000000002D10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7B04000000002D11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B04000000002D12"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B04000000002D13"
+					item: "naturesaura:ancient_sapling"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002D14"
+					item: "naturesaura:generator_limit_remover"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002D15"
+					table_id: 8864209966572040195L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 2.0d
+			tasks: [
+				{
+					icon: "naturesaura:eye_improved"
+					id: "7B04000000002D01"
+					milestone: "ritual/ancient_sapling"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:eye_improved"
+					id: "7B04000000002D02"
+					milestone: "generation/flowers"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:eye_improved"
+					id: "7B04000000002D03"
+					milestone: "generation/projectile"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:eye_improved"
+					id: "7B04000000002D04"
+					milestone: "environment/surplus"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:eye_improved"
+					id: "7B04000000002D05"
+					milestone: "infusion/infused_iron"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Steward of a Living Grove"
+			x: -5.452d
+			y: 29.029d
+		}
+		{
+			dependencies: ["7B04000000000100"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Craft an Adept Hopper.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use Item Frames with examples to set its accepted inventory filters.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Invert its filter with use. Place a Hopper Enhancement above it to collect items from a broader area.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:grated_chute"
+			id: "7B04000000002E00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7B04000000002E10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B04000000002E11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002E12"
+					table_id: 8864209966572040193L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:grated_chute"
+				id: "7B04000000002E01"
+				milestone: "gear/naturesaura:grated_chute"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Build the First Aura Device"
+			x: -14.883d
+			y: 5.079d
+		}
+		{
+			dependencies: ["7B04000000002E00"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Ritual-craft an Extraneous Firestarter and try it next to a Furnace.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Make Armorer's Aid for work on a Blast Furnace.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Give the heater a nearby Ward when you begin drawing Aura continuously.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:furnace_heater"
+			id: "7B04000000002F00"
+			optional: true
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B04000000002F10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B04000000002F11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000002F12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:furnace_heater"
+					id: "7B04000000002F01"
+					milestone: "gear/naturesaura:furnace_heater"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:blast_furnace_booster"
+					id: "7B04000000002F02"
+					milestone: "gear/naturesaura:blast_furnace_booster"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Apply Living Heat"
+			x: -13.081d
+			y: 12.599d
+		}
+		{
+			dependencies: ["7B04000000002E00"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Build an Item Distributor with a source above and receivers beside it.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try the Item Grounder where stacks need to remain in place.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Environmental Eye enables changing from ordered to random distribution. A grounder use case is loose inputs for a machine.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:item_distributor"
+			id: "7B04000000003000"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B04000000003010"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B04000000003011"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003012"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:item_distributor"
+					id: "7B04000000003001"
+					milestone: "gear/naturesaura:item_distributor"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:pickup_stopper"
+					id: "7B04000000003002"
+					milestone: "gear/naturesaura:pickup_stopper"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Route and Hold Item Flow"
+			x: -17.125d
+			y: 11.059d
+		}
+		{
+			dependencies: ["7B04000000003000"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Place an Imperceptible Builder under a stock container.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Frame the surface or Farming Stencil you want it to target.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Builder pauses on a redstone signal. A plain example uses a block in the frame and another block supplying the target inventory.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:placer"
+			id: "7B04000000003100"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B04000000003110"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000003111"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003112"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:placer"
+					id: "7B04000000003101"
+					milestone: "gear/naturesaura:placer"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:farming_stencil"
+					id: "7B04000000003102"
+					milestone: "gear/naturesaura:farming_stencil"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Make a Frame-Guided Builder"
+			x: -21.193d
+			y: 15.548d
+		}
+		{
+			dependencies: ["7B04000000003100"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Build the Book's Ancient Log and plank pattern.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Drop items in the log positions that match the recipe and the device orientation.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Look for the actual crafted output underneath the center.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:auto_crafter"
+			id: "7B04000000003200"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B04000000003210"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000003211"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003212"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:auto_crafter"
+					id: "7B04000000003201"
+					milestone: "gear/naturesaura:auto_crafter"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:auto_crafter"
+					id: "7B04000000003202"
+					milestone: "devices/constructor"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Set Up an Automatic Constructor"
+			x: -26.55d
+			y: 19.477d
+		}
+		{
+			dependencies: ["7B04000000002E00"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Place the Energetic Aura Forge in the supported Redstone Block structure.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Feed it with surplus Aura and connect a receiver.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"Build the native Redstone Block arrangement and put an FE receiver on a free side.\",\"color\":\"#B4DBF6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Forge can store FE. This order checks a successful transfer into an adjacent receiver.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:rf_converter"
+			id: "7B04000000003300"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B04000000003310"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B04000000003311"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003312"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:rf_converter"
+				id: "7B04000000003301"
+				milestone: "devices/fe_output"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Convert Surplus Aura to FE"
+			x: -24.703d
+			y: 5.269d
+		}
+		{
+			dependencies: ["7B04000000003300"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Build the Everlasting Spring and fill a water bucket from it.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try appropriate irrigation and lava interactions after verifying water.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The fixture is useful in the Nether and can supply pipe networks. Its Aura remains an operational cost.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:spring"
+			id: "7B04000000003400"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000003410"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000003411"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003412"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:spring"
+				id: "7B04000000003401"
+				milestone: "devices/spring"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Draw from an Everlasting Spring"
+			x: -27.538d
+			y: 12.227d
+		}
+		{
+			dependencies: ["7B04000000003300"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Place two Aura Field Creators within 24 blocks.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Sneak-use the first, use the second normally, turn on redstone and break an intervening block using the field.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A framed tool controls drop behavior. The field carries a continuing Aura cost.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:field_creator"
+			id: "7B04000000003500"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000003510"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000003511"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003512"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:field_creator"
+				id: "7B04000000003501"
+				milestone: "devices/field"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Bind a Pair of Field Creators"
+			x: -30.097d
+			y: 10.271d
+		}
+		{
+			dependencies: ["7B04000000003300"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Build the Birthing formation, gather a Spirit of Birthing from breeding in surplus, and drop the exact installed recipe stacks by the Altar.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Start with a Cow project from the Book. Use the actual spawned animal as the success cue.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:animal_spawner"
+			id: "7B04000000003600"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B04000000003610"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000003611"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003612"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "naturesaura:animal_spawner"
+				id: "7B04000000003601"
+				milestone: "devices/birth"
+				type: "auram:naturist_milestone"
+			}]
+			title: "Complete an Altar of Birthing Recipe"
+			x: -32.194d
+			y: 8.158d
+		}
+		{
+			dependencies: ["7B04000000003600"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Place a Corporeal Eye and a Lamp of Sanctuary in suitable places.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use redstone to set their ranges.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Eye creates a boundary for animals. The Lamp acts on new monster spawns so existing monsters remain to deal with.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:animal_container"
+			id: "7B04000000003700"
+			optional: true
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B04000000003710"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000003711"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003712"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:animal_container"
+					id: "7B04000000003701"
+					milestone: "gear/naturesaura:animal_container"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:spawn_lamp"
+					id: "7B04000000003702"
+					milestone: "gear/naturesaura:spawn_lamp"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Shape a Safe Animal Area"
+			x: -40.331d
+			y: 10.219d
+		}
+		{
+			dependencies: ["7B04000000003000"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Fit a Redstone Aura Vaporizer with Sunlight and observe its pulse.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use the Powder Manipulator for repeatable handling of ground powder.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Bottle types give a second, minute or hour of delay each. A redstone signal resets the vaporizer.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:aura_timer"
+			id: "7B04000000003800"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B04000000003810"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000003811"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003812"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:aura_timer"
+					id: "7B04000000003801"
+					milestone: "gear/naturesaura:aura_timer"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:powder_placer"
+					id: "7B04000000003802"
+					milestone: "gear/naturesaura:powder_placer"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Time the Aura Vaporizer"
+			x: -24.554d
+			y: 13.995d
+		}
+		{
+			dependencies: ["7B04000000003300"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Craft an Ender Crate, an Ender Ocular, and a Rail of the Nether.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use an Ender Eye and Anvil to give the storage devices the same name.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Try cross-dimensional storage with matching names, and route cargo carts with the different rails.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:ender_crate"
+			id: "7B04000000003900"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B04000000003910"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B04000000003911"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003912"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:ender_crate"
+					id: "7B04000000003901"
+					milestone: "gear/naturesaura:ender_crate"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:ender_access"
+					id: "7B04000000003902"
+					milestone: "gear/naturesaura:ender_access"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:dimension_rail_nether"
+					id: "7B04000000003903"
+					milestone: "gear/naturesaura:dimension_rail_nether"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Link Across Worlds"
+			x: -34.877d
+			y: 3.588d
+		}
+		{
+			dependencies: ["7B04000000003900"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Use a small signal on the World Eye and verify the range before expanding it.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Move surplus with an Aura Attraction Cart.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The configured World Eye uses Aura to maintain loaded chunks. Connect transport and generation inside the intended range.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:chunk_loader"
+			id: "7B04000000003A00"
+			optional: true
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B04000000003A10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000003A11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003A12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:chunk_loader"
+					id: "7B04000000003A01"
+					milestone: "gear/naturesaura:chunk_loader"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:mover_cart"
+					id: "7B04000000003A02"
+					milestone: "gear/naturesaura:mover_cart"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Keep the Route Running"
+			x: -42.337d
+			y: 7.414d
+		}
+		{
+			dependencies: ["7B04000000003900"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Use Sunflower, Dark Prismarine, or Fire Charge to select the weather.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use a framed Hand of Time and an ordinary Clock for the Sundial.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Winter's Calling changes local snow and ice with a signal. Test around a small intended work area.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:weather_changer"
+			id: "7B04000000003B00"
+			optional: true
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B04000000003B10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B04000000003B11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003B12"
+					table_id: 8864209966572040194L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "naturesaura:weather_changer"
+					id: "7B04000000003B01"
+					milestone: "gear/naturesaura:weather_changer"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:time_changer"
+					id: "7B04000000003B02"
+					milestone: "gear/naturesaura:time_changer"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:snow_creator"
+					id: "7B04000000003B03"
+					milestone: "gear/naturesaura:snow_creator"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Shift Weather and Time"
+			x: -43.692d
+			y: 4.494d
+		}
+		{
+			dependencies: ["7B04000000003900"]
+			description: [
+				"{\"text\":\"Powered Worlds\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Document a powered facility with real delivered FE, a working field, an Aura-fed Spring, an Automatic Constructor, and a Birthing result.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep a path for Aura recovery. This order verifies the actual devices across their production and stewardship branches.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "naturesaura:rf_converter"
+			id: "7B04000000003C00"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7B04000000003C10"
+					skill: "auram:naturist"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7B04000000003C11"
+					skill: "auram:naturist"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B04000000003C12"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003C13"
+					item: "naturesaura:aura_trove"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B04000000003C14"
+					item: "minecraft:redstone_block"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B04000000003C15"
+					table_id: 8864209966572040195L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 2.0d
+			tasks: [
+				{
+					icon: "naturesaura:rf_converter"
+					id: "7B04000000003C01"
+					milestone: "devices/fe_output"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:rf_converter"
+					id: "7B04000000003C02"
+					milestone: "devices/field"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:rf_converter"
+					id: "7B04000000003C03"
+					milestone: "devices/birth"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:rf_converter"
+					id: "7B04000000003C04"
+					milestone: "devices/spring"
+					type: "auram:naturist_milestone"
+				}
+				{
+					icon: "naturesaura:rf_converter"
+					id: "7B04000000003C05"
+					milestone: "devices/constructor"
+					type: "auram:naturist_milestone"
+				}
+			]
+			title: "Engineer a Powered Sanctuary"
+			x: -44.374d
+			y: 1.506d
+		}
+	]
+	title: "Nature’s Aura"
 }

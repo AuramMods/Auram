@@ -1,769 +1,1472 @@
 {
-  id: "7B02000000000000"
-  group: "7AD1000000000001"
-  filename: "satiscraftory"
-  title: "Satiscraftory"
-  icon: "satiscraftory:conveyor_1"
-  order_index: -42
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7B02000000000100"
-      title: "Open the Satiscraftory Field Guide"
-      icon: "satiscraftory:conveyor_1"
-      x: 0d
-      y: 0d
-      description: [
-        "{\"text\":\"Satiscraftory\",\"color\":\"#F6C874\",\"bold\":true}"
-        "{\"text\":\"• Open the Field Guide from Books, craft a Mk.1 Conveyor, or complete real Satiscraftory work to begin.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The guide uses a Book, Copper Ingot and Yellow Dye in any order. Its belt and machine pages include the native diagrams.\",\"color\":\"#EEE9DA\"}"
-      ]
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000101", type: "auram:optimization_milestone", milestone: "discovery", icon: "satiscraftory:conveyor_1"}
-      ]
-      rewards: [
-        {id: "7B02000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 30}
-        {id: "7B02000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 1}
-      ]
-    }
-    {
-      id: "7B02000000000200"
-      title: "Send a First Delivery"
-      icon: "satiscraftory:conveyor_1"
-      x: -12.25d
-      y: -5.364d
-      description: [
-        "{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
-        "{\"text\":\"• Put a stack in one chest and leave a second chest open for the result.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Sneak-use the horizontal source face first and the receiving face second.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"First click fixes the input. Second click finishes the output.\",\"color\":\"#FFE2A8\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"One belt item pays for one section. The delivery counts when a real item reaches the receiving inventory.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000201", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:conveyor_1", icon: "satiscraftory:conveyor_1"}
-        {id: "7B02000000000202", type: "auram:optimization_milestone", milestone: "belt/placed", icon: "satiscraftory:conveyor_1"}
-        {id: "7B02000000000203", type: "auram:optimization_milestone", milestone: "belt/delivery", icon: "satiscraftory:conveyor_1"}
-      ]
-      rewards: [
-        {id: "7B02000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 51}
-        {id: "7B02000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 2}
-        {id: "7B02000000000212", auto: "disabled", type: "item", item: "minecraft:copper_ingot", count: 4}
-        {id: "7B02000000000213", auto: "disabled", type: "random", table_id: 8863647016618618881L}
-      ]
-    }
-    {
-      id: "7B02000000000300"
-      title: "Build a Straight Section"
-      icon: "satiscraftory:conveyor_1"
-      x: -20.336d
-      y: -2.89d
-      description: [
-        "{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
-        "{\"text\":\"• Select Straight in the native preview with Tab and complete a section with a corner or a climb.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Watch the cargo take the supported route.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Preview and cancel before spending materials if the outlined endpoints are wrong.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000301", type: "auram:optimization_milestone", milestone: "belt/straight", icon: "satiscraftory:conveyor_1"}
-      ]
-      rewards: [
-        {id: "7B02000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 57}
-        {id: "7B02000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 3}
-        {id: "7B02000000000312", auto: "disabled", type: "random", table_id: 8863647016618618881L}
-      ]
-    }
-    {
-      id: "7B02000000000400"
-      title: "Follow a Spline"
-      icon: "satiscraftory:conveyor_1"
-      x: -18.635d
-      y: -6.113d
-      description: [
-        "{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
-        "{\"text\":\"• Use the native preview to select Spline and complete a curved section.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Build from the selected input toward the output.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Both modes use the exact horizontal attachment face when sneaking on a chest or router.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000401", type: "auram:optimization_milestone", milestone: "belt/spline", icon: "satiscraftory:conveyor_1"}
-      ]
-      rewards: [
-        {id: "7B02000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 57}
-        {id: "7B02000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 3}
-        {id: "7B02000000000412", auto: "disabled", type: "random", table_id: 8863647016618618881L}
-      ]
-    }
-    {
-      id: "7B02000000000500"
-      title: "Cross the Workshop Floor"
-      icon: "satiscraftory:conveyor_1"
-      x: -24.109d
-      y: -7.908d
-      description: [
-        "{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
-        "{\"text\":\"• Place a section of at least eight blocks of route.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Review the preview length and clear the surrounding space before finishing.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The native section cap is 16 blocks of route. Use linked sections for longer corridors.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B02000000000400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000501", type: "auram:optimization_milestone", milestone: "belt/long_section", icon: "satiscraftory:conveyor_1"}
-      ]
-      rewards: [
-        {id: "7B02000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 63}
-        {id: "7B02000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 4}
-        {id: "7B02000000000512", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000000600"
-      title: "Hand Off to the Next Section"
-      icon: "satiscraftory:conveyor_2"
-      x: -29.583d
-      y: -9.704d
-      description: [
-        "{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
-        "{\"text\":\"• Attach one belt to an open end of another.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Send a real item through the handoff and check the final destination.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A section side is not a valid cargo port. Match output and input at the joined end.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000500"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000601", type: "auram:optimization_milestone", milestone: "belt/link", icon: "satiscraftory:conveyor_2"}
-      ]
-      rewards: [
-        {id: "7B02000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 69}
-        {id: "7B02000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 5}
-        {id: "7B02000000000612", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000000700"
-      title: "Clear a Backed-Up Line"
-      icon: "satiscraftory:conveyor_1"
-      x: -15.787d
-      y: -8.959d
-      description: [
-        "{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
-        "{\"text\":\"• Fill the receiving chest and let an item wait at the end of your running belt.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Free a slot and watch that waiting item finish its delivery.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Journal pays when the delivery resumes. Check the receiving slots if the upstream stack keeps growing.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B02000000000200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000701", type: "auram:optimization_milestone", milestone: "belt/recovered", icon: "satiscraftory:conveyor_1"}
-      ]
-      rewards: [
-        {id: "7B02000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 57}
-        {id: "7B02000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 3}
-        {id: "7B02000000000712", auto: "disabled", type: "item", item: "minecraft:chest", count: 1}
-        {id: "7B02000000000713", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000000800"
-      title: "Pick Up a Live Item"
-      icon: "satiscraftory:conveyor_1"
-      x: -11.968d
-      y: -11.254d
-      description: [
-        "{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
-        "{\"text\":\"• Right-click a moving item on the belt deck with room in your inventory.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Watch the item disappear from its cargo position.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Check the selected item rather than the belt anchor. If the inventory is full, the item should stay on the route.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000801", type: "auram:optimization_milestone", milestone: "belt/pickup", icon: "satiscraftory:conveyor_1"}
-      ]
-      rewards: [
-        {id: "7B02000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 57}
-        {id: "7B02000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 3}
-        {id: "7B02000000000812", auto: "disabled", type: "random", table_id: 8863647016618618881L}
-      ]
-    }
-    {
-      id: "7B02000000000900"
-      title: "Dismantle a Section"
-      icon: "satiscraftory:conveyor_2"
-      x: -15.483d
-      y: -14.56d
-      description: [
-        "{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
-        "{\"text\":\"• Use a pickaxe on the rendered deck and hold until the full section breaks.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Recover cargo along the original route.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Quick Release improves the native belt break. Cargo Salvager puts eligible cargo directly into available inventory room.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000800"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000901", type: "auram:optimization_milestone", milestone: "belt/dismantle", icon: "satiscraftory:conveyor_2"}
-      ]
-      rewards: [
-        {id: "7B02000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 63}
-        {id: "7B02000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 4}
-        {id: "7B02000000000912", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000000A00"
-      title: "Build the Mk.2 Belt"
-      icon: "satiscraftory:conveyor_2"
-      x: 2.044d
-      y: -9.623d
-      description: [
-        "{\"text\":\"Conveyor Speed and Upgrades\",\"color\":\"#F4B494\",\"bold\":true}"
-        "{\"text\":\"• Craft a Mk.2 with Stone, Iron Ingots and the Mk.1 in the middle.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare one equal length with the earlier belt.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Native travel times are about three seconds and one and a half seconds per block at Mk.1 and Mk.2.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000A01", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:conveyor_2", icon: "satiscraftory:conveyor_2"}
-      ]
-      rewards: [
-        {id: "7B02000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 42}
-        {id: "7B02000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 2}
-        {id: "7B02000000000A12", auto: "disabled", type: "random", table_id: 8863647016618618881L}
-      ]
-    }
-    {
-      id: "7B02000000000B00"
-      title: "Upgrade to Mk.3"
-      icon: "satiscraftory:conveyor_3"
-      x: -2.535d
-      y: -13.657d
-      description: [
-        "{\"text\":\"Conveyor Speed and Upgrades\",\"color\":\"#F4B494\",\"bold\":true}"
-        "{\"text\":\"• Use Nether Bricks, Gold Ingots and a Mk.2 to make Mk.3.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Run it with a handoff where there is room for the output.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Native travel time is 15 ticks per block. A slower section downstream can still back up the faster route.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000B01", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:conveyor_3", icon: "satiscraftory:conveyor_3"}
-      ]
-      rewards: [
-        {id: "7B02000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 48}
-        {id: "7B02000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 3}
-        {id: "7B02000000000B12", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000000C00"
-      title: "Upgrade to Mk.4"
-      icon: "satiscraftory:conveyor_4"
-      x: -3.28d
-      y: -17.669d
-      description: [
-        "{\"text\":\"Conveyor Speed and Upgrades\",\"color\":\"#F4B494\",\"bold\":true}"
-        "{\"text\":\"• Make Mk.4 with Polished Blackstone Bricks, Redstone and Mk.3.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use it where several incoming machines share one corridor.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Native travel time is eight ticks per block. Its item is also part of the Manufacturer recipe.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000B00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000C01", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:conveyor_4", icon: "satiscraftory:conveyor_4"}
-      ]
-      rewards: [
-        {id: "7B02000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 54}
-        {id: "7B02000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 4}
-        {id: "7B02000000000C12", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000000D00"
-      title: "Upgrade to Mk.5"
-      icon: "satiscraftory:conveyor_5"
-      x: -4.024d
-      y: -21.681d
-      description: [
-        "{\"text\":\"Conveyor Speed and Upgrades\",\"color\":\"#F4B494\",\"bold\":true}"
-        "{\"text\":\"• Combine End Stone Bricks, Diamonds and Mk.4 for Mk.5.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check actual receiving speed before replacing a whole network.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Native travel time is four ticks per block. Judge steady arrivals instead of a single item's flight.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000C00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000D01", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:conveyor_5", icon: "satiscraftory:conveyor_5"}
-      ]
-      rewards: [
-        {id: "7B02000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 60}
-        {id: "7B02000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 5}
-        {id: "7B02000000000D12", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000000E00"
-      title: "Run a Mk.6 Delivery"
-      icon: "satiscraftory:conveyor_6"
-      x: -4.769d
-      y: -25.693d
-      description: [
-        "{\"text\":\"Conveyor Speed and Upgrades\",\"color\":\"#F4B494\",\"bold\":true}"
-        "{\"text\":\"• Use Purpur, Netherite and Mk.5 to craft Mk.6.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Complete a route and let a real delivery close the loop.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Native travel time is two ticks per block. Its receiving inventory still has to accept each item.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000D00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000E01", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:conveyor_6", icon: "satiscraftory:conveyor_6"}
-        {id: "7B02000000000E02", type: "auram:optimization_milestone", milestone: "belt/delivered/conveyor_6", icon: "satiscraftory:conveyor_6"}
-      ]
-      rewards: [
-        {id: "7B02000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 75}
-        {id: "7B02000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 5}
-        {id: "7B02000000000E12", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000000F00"
-      title: "Swap a Live Belt Tier"
-      icon: "satiscraftory:conveyor_2"
-      x: 8.127d
-      y: -12.666d
-      description: [
-        "{\"text\":\"Conveyor Speed and Upgrades\",\"color\":\"#F4B494\",\"bold\":true}"
-        "{\"text\":\"• Aim at a placed conveyor and use a different belt tier.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• See the new tier on the same route and take back the old item.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The route and in-flight cargo stay with the section. The old belt drops at the click if your inventory has no room.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000000F01", type: "auram:optimization_milestone", milestone: "belt/swap", icon: "satiscraftory:conveyor_2"}
-      ]
-      rewards: [
-        {id: "7B02000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 57}
-        {id: "7B02000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 3}
-        {id: "7B02000000000F12", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000001000"
-      title: "Distribute a Single Feed"
-      icon: "satiscraftory:splitter"
-      x: 14.254d
-      y: -2.351d
-      description: [
-        "{\"text\":\"Routing Departments\",\"color\":\"#BBE0AC\",\"bold\":true}"
-        "{\"text\":\"• Build a Splitter.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Feed its input and run deliveries through at least one of its actual horizontal outputs.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The face toward the placer is input. Other open and connected sides share the incoming stream.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000001001", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:splitter", icon: "satiscraftory:splitter"}
-        {id: "7B02000000001002", type: "auram:optimization_milestone", milestone: "route/splitter", icon: "satiscraftory:splitter"}
-      ]
-      rewards: [
-        {id: "7B02000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 51}
-        {id: "7B02000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 2}
-        {id: "7B02000000001012", auto: "disabled", type: "item", item: "minecraft:iron_ingot", count: 4}
-        {id: "7B02000000001013", auto: "disabled", type: "random", table_id: 8863647016618618881L}
-      ]
-    }
-    {
-      id: "7B02000000001100"
-      title: "Bring Supplies Back Together"
-      icon: "satiscraftory:merger"
-      x: 18.013d
-      y: -6.88d
-      description: [
-        "{\"text\":\"Routing Departments\",\"color\":\"#BBE0AC\",\"bold\":true}"
-        "{\"text\":\"• Build a Merger with a Hopper or convert a Splitter in the crafting grid.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Feed the input faces and collect the real output.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The output points away from the placer. Give the merged line room before increasing upstream speed.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000001000"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000001101", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:merger", icon: "satiscraftory:merger"}
-        {id: "7B02000000001102", type: "auram:optimization_milestone", milestone: "route/merger", icon: "satiscraftory:merger"}
-      ]
-      rewards: [
-        {id: "7B02000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 57}
-        {id: "7B02000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 3}
-        {id: "7B02000000001112", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000001200"
-      title: "Route Through a Smart Splitter"
-      icon: "satiscraftory:smart_splitter"
-      x: 20.787d
-      y: 0.48d
-      description: [
-        "{\"text\":\"Routing Departments\",\"color\":\"#BBE0AC\",\"bold\":true}"
-        "{\"text\":\"• Upgrade a Splitter with Gold and Comparators.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Open the Smart Splitter and run one supported destination through it.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Its left and right are viewed along the direction cargo travels away from the input.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000001000"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000001201", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:smart_splitter", icon: "satiscraftory:smart_splitter"}
-        {id: "7B02000000001202", type: "auram:optimization_milestone", milestone: "route/smart", icon: "satiscraftory:smart_splitter"}
-      ]
-      rewards: [
-        {id: "7B02000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 57}
-        {id: "7B02000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 3}
-        {id: "7B02000000001212", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000001300"
-      title: "Write a Real Filter Rule"
-      icon: "satiscraftory:smart_splitter"
-      x: 26.894d
-      y: 0.621d
-      description: [
-        "{\"text\":\"Routing Departments\",\"color\":\"#BBE0AC\",\"bold\":true}"
-        "{\"text\":\"• Set one lane to Whitelist and place a template there.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Send a matching test item to a connected receiver.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Ghost filters keep your held item. An empty whitelist rejects everything. Count and tags do not affect this matching.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000001200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000001301", type: "auram:optimization_milestone", milestone: "route/filtered", icon: "satiscraftory:smart_splitter"}
-      ]
-      rewards: [
-        {id: "7B02000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 63}
-        {id: "7B02000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 4}
-        {id: "7B02000000001312", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000001400"
-      title: "Give the Overflow a Way Out"
-      icon: "satiscraftory:smart_splitter"
-      x: 33.0d
-      y: 0.762d
-      description: [
-        "{\"text\":\"Routing Departments\",\"color\":\"#BBE0AC\",\"bold\":true}"
-        "{\"text\":\"• Set a separate output to Overflow.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Block or reject ordinary outputs and watch a real item reach the overflow chest.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Eligible regular outputs take priority. When all eligible lanes are full, cargo should wait in the Splitter.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000001300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000001401", type: "auram:optimization_milestone", milestone: "route/overflow", icon: "satiscraftory:smart_splitter"}
-      ]
-      rewards: [
-        {id: "7B02000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 69}
-        {id: "7B02000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 5}
-        {id: "7B02000000001412", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000001500"
-      title: "The Receiving Department"
-      icon: "satiscraftory:smart_splitter"
-      x: 39.106d
-      y: 0.903d
-      description: [
-        "{\"text\":\"Routing Departments\",\"color\":\"#BBE0AC\",\"bold\":true}"
-        "{\"text\":\"• Combine a proven Merger and linked sections with a final Mk.6 delivery.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep a genuine filtered and overflow route working.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Claim one personal Adapt Power for a complete receiving network and a late Logistics draw.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000001400"]
-      shape: "diamond"
-      size: 2.0d
-      tasks: [
-        {id: "7B02000000001501", type: "auram:optimization_milestone", milestone: "route/merger", icon: "satiscraftory:smart_splitter"}
-        {id: "7B02000000001502", type: "auram:optimization_milestone", milestone: "belt/link", icon: "satiscraftory:smart_splitter"}
-        {id: "7B02000000001503", type: "auram:optimization_milestone", milestone: "belt/delivered/conveyor_6", icon: "satiscraftory:smart_splitter"}
-      ]
-      rewards: [
-        {id: "7B02000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 132}
-        {id: "7B02000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 8}
-        {id: "7B02000000001512", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7B02000000001513", auto: "disabled", type: "item", item: "satiscraftory:conveyor_4", count: 2}
-        {id: "7B02000000001514", auto: "disabled", type: "random", table_id: 8863647016618618883L}
-      ]
-    }
-    {
-      id: "7B02000000001600"
-      title: "Smelt on the Conveyor Line"
-      icon: "satiscraftory:smelter"
-      x: 10.296d
-      y: 6.931d
-      description: [
-        "{\"text\":\"Powered Smelting\",\"color\":\"#BCCEFD\",\"bold\":true}"
-        "{\"text\":\"• Connect a receiving inventory to the Smelter's blast-furnace output face.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Supply Forge Energy on a copper face and send raw input into its furnace face.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"Furnace face in. Blast-furnace face out. Feed RF to copper.\",\"color\":\"#C7D9F8\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The stock buffer holds 10,000 RF and a real smelt spends 1,000 RF per input item. Blocked output holds the input upstream.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000001601", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:smelter", icon: "satiscraftory:smelter"}
-        {id: "7B02000000001602", type: "auram:optimization_milestone", milestone: "machine/smelter", icon: "satiscraftory:smelter"}
-      ]
-      rewards: [
-        {id: "7B02000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 51}
-        {id: "7B02000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 2}
-        {id: "7B02000000001612", auto: "disabled", type: "random", table_id: 8863647016618618881L}
-      ]
-    }
-    {
-      id: "7B02000000001700"
-      title: "Pass a Non-Smelting Item"
-      icon: "satiscraftory:smelter"
-      x: 14.579d
-      y: 9.814d
-      description: [
-        "{\"text\":\"Powered Smelting\",\"color\":\"#BCCEFD\",\"bold\":true}"
-        "{\"text\":\"• Feed an item with no furnace recipe.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Confirm the same item arrives out of the output with no RF cost.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Compare it against an actual smelting recipe. The Smelter won't spend power on unchanged cargo.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B02000000001600"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000001701", type: "auram:optimization_milestone", milestone: "machine/pass_through", icon: "satiscraftory:smelter"}
-      ]
-      rewards: [
-        {id: "7B02000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 57}
-        {id: "7B02000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 3}
-        {id: "7B02000000001712", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000001800"
-      title: "Configure a Constructor"
-      icon: "satiscraftory:constructor"
-      x: -8.738d
-      y: 7.812d
-      description: [
-        "{\"text\":\"Recipe Production\",\"color\":\"#F2D4A0\",\"bold\":true}"
-        "{\"text\":\"• Click the template with a desired recipe output or drag it from JEI.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Select a one-type recipe and supply the exact ingredient count and energy.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Try the four-stone recipe. Four stone bricks cost 2,000 RF at the native 500 RF per produced item.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000001801", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:constructor", icon: "satiscraftory:constructor"}
-        {id: "7B02000000001802", type: "auram:optimization_milestone", milestone: "machine/constructor", icon: "satiscraftory:constructor"}
-      ]
-      rewards: [
-        {id: "7B02000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 51}
-        {id: "7B02000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 2}
-        {id: "7B02000000001812", auto: "disabled", type: "item", item: "minecraft:stone", count: 8}
-        {id: "7B02000000001813", auto: "disabled", type: "random", table_id: 8863647016618618881L}
-      ]
-    }
-    {
-      id: "7B02000000001900"
-      title: "Feed Two Ingredient Types"
-      icon: "satiscraftory:assembler"
-      x: -12.372d
-      y: 11.061d
-      description: [
-        "{\"text\":\"Recipe Production\",\"color\":\"#F2D4A0\",\"bold\":true}"
-        "{\"text\":\"• Configure an Assembler for Torches and feed Coal and Sticks through its inputs.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Connect a receiver and check four Torches leave.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Assembler charges 1,000 RF per completed batch. Its two inventories stage distinct recipe types.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000001800"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000001901", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:assembler", icon: "satiscraftory:assembler"}
-        {id: "7B02000000001902", type: "auram:optimization_milestone", milestone: "machine/assembler", icon: "satiscraftory:assembler"}
-      ]
-      rewards: [
-        {id: "7B02000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 57}
-        {id: "7B02000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 3}
-        {id: "7B02000000001912", auto: "disabled", type: "item", item: "minecraft:coal", count: 5}
-        {id: "7B02000000001913", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000001A00"
-      title: "Four Types in One Manufacturer"
-      icon: "satiscraftory:manufacturer"
-      x: -16.007d
-      y: 14.31d
-      description: [
-        "{\"text\":\"Recipe Production\",\"color\":\"#F2D4A0\",\"bold\":true}"
-        "{\"text\":\"• Build the Manufacturer with two Assemblers and a Mk.4 belt.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Select a real four-type recipe and feed all of its inputs with enough RF.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A recipe takes 4,000 RF per batch. Combine a fourth supply into the available horizontal ports with a Merger.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000001900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000001A01", type: "auram:optimization_milestone", milestone: "gear/satiscraftory:manufacturer", icon: "satiscraftory:manufacturer"}
-        {id: "7B02000000001A02", type: "auram:optimization_milestone", milestone: "machine/manufacturer", icon: "satiscraftory:manufacturer"}
-      ]
-      rewards: [
-        {id: "7B02000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 63}
-        {id: "7B02000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 4}
-        {id: "7B02000000001A12", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000001B00"
-      title: "Recover the Cake Buckets"
-      icon: "satiscraftory:manufacturer"
-      x: -19.641d
-      y: 17.559d
-      description: [
-        "{\"text\":\"Recipe Production\",\"color\":\"#F2D4A0\",\"bold\":true}"
-        "{\"text\":\"• Choose the Cake recipe and supply three Milk Buckets, Sugar, an Egg and Wheat.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Inspect the Cake and three empty Buckets at the output.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"Three Milk Buckets, two Sugar, one Egg, and three Wheat.\",\"color\":\"#FFE2A8\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Unstackable ingredients can share their ingredient buffer for a single batch. Give finished recipes and remainders room to clear.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000001A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B02000000001B01", type: "auram:optimization_milestone", milestone: "machine/bucket_remainder", icon: "satiscraftory:manufacturer"}
-      ]
-      rewards: [
-        {id: "7B02000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 69}
-        {id: "7B02000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 5}
-        {id: "7B02000000001B12", auto: "disabled", type: "random", table_id: 8863647016618618882L}
-      ]
-    }
-    {
-      id: "7B02000000001C00"
-      title: "A Reliable Works"
-      icon: "satiscraftory:manufacturer"
-      x: -23.275d
-      y: 20.809d
-      description: [
-        "{\"text\":\"Recipe Production\",\"color\":\"#F2D4A0\",\"bold\":true}"
-        "{\"text\":\"• Use native production from the Smelter and Assembler, a working merger and a real conveyor delivery alongside the Manufacturer's Cake batch.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Claim one personal Adapt Power and an Epic fabrication draw once the whole workshop has demonstrated live work.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B02000000001B00"]
-      shape: "diamond"
-      size: 2.0d
-      tasks: [
-        {id: "7B02000000001C01", type: "auram:optimization_milestone", milestone: "machine/smelter", icon: "satiscraftory:manufacturer"}
-        {id: "7B02000000001C02", type: "auram:optimization_milestone", milestone: "machine/assembler", icon: "satiscraftory:manufacturer"}
-        {id: "7B02000000001C03", type: "auram:optimization_milestone", milestone: "route/merger", icon: "satiscraftory:manufacturer"}
-        {id: "7B02000000001C04", type: "auram:optimization_milestone", milestone: "belt/delivery", icon: "satiscraftory:manufacturer"}
-      ]
-      rewards: [
-        {id: "7B02000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:optimization", amount: 132}
-        {id: "7B02000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:optimization", amount: 8}
-        {id: "7B02000000001C12", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7B02000000001C13", auto: "disabled", type: "item", item: "satiscraftory:assembler", count: 1}
-        {id: "7B02000000001C14", auto: "disabled", type: "random", table_id: 8863647016618618883L}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "satiscraftory"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "satiscraftory:conveyor_1"
+	id: "7B02000000000000"
+	order_index: 38
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Satiscraftory\",\"color\":\"#F6C874\",\"bold\":true}"
+				"{\"text\":\"• Open the Field Guide from Books, craft a Mk.1 Conveyor, or complete real Satiscraftory work to begin.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The guide uses a Book, Copper Ingot and Yellow Dye in any order. Its belt and machine pages include the native diagrams.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_1"
+			id: "7B02000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7B02000000000110"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B02000000000111"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_1"
+				id: "7B02000000000101"
+				milestone: "discovery"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Open the Satiscraftory Field Guide"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B02000000000100"]
+			description: [
+				"{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
+				"{\"text\":\"• Put a stack in one chest and leave a second chest open for the result.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Sneak-use the horizontal source face first and the receiving face second.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"First click fixes the input. Second click finishes the output.\",\"color\":\"#FFE2A8\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"One belt item pays for one section. The delivery counts when a real item reaches the receiving inventory.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_1"
+			id: "7B02000000000200"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7B02000000000210"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B02000000000211"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B02000000000212"
+					item: "minecraft:copper_ingot"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000213"
+					table_id: 8863647016618618881L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "satiscraftory:conveyor_1"
+					id: "7B02000000000201"
+					milestone: "gear/satiscraftory:conveyor_1"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:conveyor_1"
+					id: "7B02000000000202"
+					milestone: "belt/placed"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:conveyor_1"
+					id: "7B02000000000203"
+					milestone: "belt/delivery"
+					type: "auram:optimization_milestone"
+				}
+			]
+			title: "Send a First Delivery"
+			x: -12.25d
+			y: -5.364d
+		}
+		{
+			dependencies: ["7B02000000000200"]
+			description: [
+				"{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
+				"{\"text\":\"• Select Straight in the native preview with Tab and complete a section with a corner or a climb.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Watch the cargo take the supported route.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Preview and cancel before spending materials if the outlined endpoints are wrong.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_1"
+			id: "7B02000000000300"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B02000000000310"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B02000000000311"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000312"
+					table_id: 8863647016618618881L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_1"
+				id: "7B02000000000301"
+				milestone: "belt/straight"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Build a Straight Section"
+			x: -20.336d
+			y: -2.89d
+		}
+		{
+			dependencies: ["7B02000000000200"]
+			description: [
+				"{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
+				"{\"text\":\"• Use the native preview to select Spline and complete a curved section.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Build from the selected input toward the output.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Both modes use the exact horizontal attachment face when sneaking on a chest or router.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_1"
+			id: "7B02000000000400"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B02000000000410"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B02000000000411"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000412"
+					table_id: 8863647016618618881L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_1"
+				id: "7B02000000000401"
+				milestone: "belt/spline"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Follow a Spline"
+			x: -18.635d
+			y: -6.113d
+		}
+		{
+			dependencies: ["7B02000000000400"]
+			description: [
+				"{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
+				"{\"text\":\"• Place a section of at least eight blocks of route.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Review the preview length and clear the surrounding space before finishing.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The native section cap is 16 blocks of route. Use linked sections for longer corridors.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_1"
+			id: "7B02000000000500"
+			optional: true
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B02000000000510"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B02000000000511"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000512"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_1"
+				id: "7B02000000000501"
+				milestone: "belt/long_section"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Cross the Workshop Floor"
+			x: -24.109d
+			y: -7.908d
+		}
+		{
+			dependencies: ["7B02000000000500"]
+			description: [
+				"{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
+				"{\"text\":\"• Attach one belt to an open end of another.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Send a real item through the handoff and check the final destination.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A section side is not a valid cargo port. Match output and input at the joined end.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_2"
+			id: "7B02000000000600"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B02000000000610"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B02000000000611"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000612"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_2"
+				id: "7B02000000000601"
+				milestone: "belt/link"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Hand Off to the Next Section"
+			x: -29.583d
+			y: -9.704d
+		}
+		{
+			dependencies: ["7B02000000000200"]
+			description: [
+				"{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
+				"{\"text\":\"• Fill the receiving chest and let an item wait at the end of your running belt.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Free a slot and watch that waiting item finish its delivery.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Journal pays when the delivery resumes. Check the receiving slots if the upstream stack keeps growing.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_1"
+			id: "7B02000000000700"
+			optional: true
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B02000000000710"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B02000000000711"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000712"
+					item: "minecraft:chest"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000713"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_1"
+				id: "7B02000000000701"
+				milestone: "belt/recovered"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Clear a Backed-Up Line"
+			x: -15.787d
+			y: -8.959d
+		}
+		{
+			dependencies: ["7B02000000000200"]
+			description: [
+				"{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
+				"{\"text\":\"• Right-click a moving item on the belt deck with room in your inventory.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Watch the item disappear from its cargo position.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Check the selected item rather than the belt anchor. If the inventory is full, the item should stay on the route.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_1"
+			id: "7B02000000000800"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B02000000000810"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B02000000000811"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000812"
+					table_id: 8863647016618618881L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_1"
+				id: "7B02000000000801"
+				milestone: "belt/pickup"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Pick Up a Live Item"
+			x: -11.968d
+			y: -11.254d
+		}
+		{
+			dependencies: ["7B02000000000800"]
+			description: [
+				"{\"text\":\"Belt Placement and Maintenance\",\"color\":\"#FFD59B\",\"bold\":true}"
+				"{\"text\":\"• Use a pickaxe on the rendered deck and hold until the full section breaks.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Recover cargo along the original route.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Quick Release improves the native belt break. Cargo Salvager puts eligible cargo directly into available inventory room.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_2"
+			id: "7B02000000000900"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B02000000000910"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B02000000000911"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000912"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_2"
+				id: "7B02000000000901"
+				milestone: "belt/dismantle"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Dismantle a Section"
+			x: -15.483d
+			y: -14.56d
+		}
+		{
+			dependencies: ["7B02000000000100"]
+			description: [
+				"{\"text\":\"Conveyor Speed and Upgrades\",\"color\":\"#F4B494\",\"bold\":true}"
+				"{\"text\":\"• Craft a Mk.2 with Stone, Iron Ingots and the Mk.1 in the middle.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare one equal length with the earlier belt.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Native travel times are about three seconds and one and a half seconds per block at Mk.1 and Mk.2.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_2"
+			id: "7B02000000000A00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7B02000000000A10"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B02000000000A11"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000A12"
+					table_id: 8863647016618618881L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_2"
+				id: "7B02000000000A01"
+				milestone: "gear/satiscraftory:conveyor_2"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Build the Mk.2 Belt"
+			x: 2.044d
+			y: -9.623d
+		}
+		{
+			dependencies: ["7B02000000000A00"]
+			description: [
+				"{\"text\":\"Conveyor Speed and Upgrades\",\"color\":\"#F4B494\",\"bold\":true}"
+				"{\"text\":\"• Use Nether Bricks, Gold Ingots and a Mk.2 to make Mk.3.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Run it with a handoff where there is room for the output.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Native travel time is 15 ticks per block. A slower section downstream can still back up the faster route.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_3"
+			id: "7B02000000000B00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B02000000000B10"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B02000000000B11"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000B12"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_3"
+				id: "7B02000000000B01"
+				milestone: "gear/satiscraftory:conveyor_3"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Upgrade to Mk.3"
+			x: -2.535d
+			y: -13.657d
+		}
+		{
+			dependencies: ["7B02000000000B00"]
+			description: [
+				"{\"text\":\"Conveyor Speed and Upgrades\",\"color\":\"#F4B494\",\"bold\":true}"
+				"{\"text\":\"• Make Mk.4 with Polished Blackstone Bricks, Redstone and Mk.3.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use it where several incoming machines share one corridor.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Native travel time is eight ticks per block. Its item is also part of the Manufacturer recipe.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_4"
+			id: "7B02000000000C00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B02000000000C10"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B02000000000C11"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000C12"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_4"
+				id: "7B02000000000C01"
+				milestone: "gear/satiscraftory:conveyor_4"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Upgrade to Mk.4"
+			x: -3.28d
+			y: -17.669d
+		}
+		{
+			dependencies: ["7B02000000000C00"]
+			description: [
+				"{\"text\":\"Conveyor Speed and Upgrades\",\"color\":\"#F4B494\",\"bold\":true}"
+				"{\"text\":\"• Combine End Stone Bricks, Diamonds and Mk.4 for Mk.5.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check actual receiving speed before replacing a whole network.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Native travel time is four ticks per block. Judge steady arrivals instead of a single item's flight.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_5"
+			id: "7B02000000000D00"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B02000000000D10"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B02000000000D11"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000D12"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_5"
+				id: "7B02000000000D01"
+				milestone: "gear/satiscraftory:conveyor_5"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Upgrade to Mk.5"
+			x: -4.024d
+			y: -21.681d
+		}
+		{
+			dependencies: ["7B02000000000D00"]
+			description: [
+				"{\"text\":\"Conveyor Speed and Upgrades\",\"color\":\"#F4B494\",\"bold\":true}"
+				"{\"text\":\"• Use Purpur, Netherite and Mk.5 to craft Mk.6.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Complete a route and let a real delivery close the loop.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Native travel time is two ticks per block. Its receiving inventory still has to accept each item.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_6"
+			id: "7B02000000000E00"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7B02000000000E10"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B02000000000E11"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000E12"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "satiscraftory:conveyor_6"
+					id: "7B02000000000E01"
+					milestone: "gear/satiscraftory:conveyor_6"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:conveyor_6"
+					id: "7B02000000000E02"
+					milestone: "belt/delivered/conveyor_6"
+					type: "auram:optimization_milestone"
+				}
+			]
+			title: "Run a Mk.6 Delivery"
+			x: -4.769d
+			y: -25.693d
+		}
+		{
+			dependencies: ["7B02000000000A00"]
+			description: [
+				"{\"text\":\"Conveyor Speed and Upgrades\",\"color\":\"#F4B494\",\"bold\":true}"
+				"{\"text\":\"• Aim at a placed conveyor and use a different belt tier.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• See the new tier on the same route and take back the old item.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The route and in-flight cargo stay with the section. The old belt drops at the click if your inventory has no room.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:conveyor_2"
+			id: "7B02000000000F00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B02000000000F10"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B02000000000F11"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000000F12"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:conveyor_2"
+				id: "7B02000000000F01"
+				milestone: "belt/swap"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Swap a Live Belt Tier"
+			x: 8.127d
+			y: -12.666d
+		}
+		{
+			dependencies: ["7B02000000000100"]
+			description: [
+				"{\"text\":\"Routing Departments\",\"color\":\"#BBE0AC\",\"bold\":true}"
+				"{\"text\":\"• Build a Splitter.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Feed its input and run deliveries through at least one of its actual horizontal outputs.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The face toward the placer is input. Other open and connected sides share the incoming stream.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:splitter"
+			id: "7B02000000001000"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7B02000000001010"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B02000000001011"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B02000000001012"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001013"
+					table_id: 8863647016618618881L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "satiscraftory:splitter"
+					id: "7B02000000001001"
+					milestone: "gear/satiscraftory:splitter"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:splitter"
+					id: "7B02000000001002"
+					milestone: "route/splitter"
+					type: "auram:optimization_milestone"
+				}
+			]
+			title: "Distribute a Single Feed"
+			x: 14.254d
+			y: -2.351d
+		}
+		{
+			dependencies: ["7B02000000001000"]
+			description: [
+				"{\"text\":\"Routing Departments\",\"color\":\"#BBE0AC\",\"bold\":true}"
+				"{\"text\":\"• Build a Merger with a Hopper or convert a Splitter in the crafting grid.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Feed the input faces and collect the real output.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The output points away from the placer. Give the merged line room before increasing upstream speed.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:merger"
+			id: "7B02000000001100"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B02000000001110"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B02000000001111"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001112"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "satiscraftory:merger"
+					id: "7B02000000001101"
+					milestone: "gear/satiscraftory:merger"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:merger"
+					id: "7B02000000001102"
+					milestone: "route/merger"
+					type: "auram:optimization_milestone"
+				}
+			]
+			title: "Bring Supplies Back Together"
+			x: 18.013d
+			y: -6.88d
+		}
+		{
+			dependencies: ["7B02000000001000"]
+			description: [
+				"{\"text\":\"Routing Departments\",\"color\":\"#BBE0AC\",\"bold\":true}"
+				"{\"text\":\"• Upgrade a Splitter with Gold and Comparators.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Open the Smart Splitter and run one supported destination through it.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Its left and right are viewed along the direction cargo travels away from the input.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:smart_splitter"
+			id: "7B02000000001200"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B02000000001210"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B02000000001211"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001212"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "satiscraftory:smart_splitter"
+					id: "7B02000000001201"
+					milestone: "gear/satiscraftory:smart_splitter"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:smart_splitter"
+					id: "7B02000000001202"
+					milestone: "route/smart"
+					type: "auram:optimization_milestone"
+				}
+			]
+			title: "Route Through a Smart Splitter"
+			x: 20.787d
+			y: 0.48d
+		}
+		{
+			dependencies: ["7B02000000001200"]
+			description: [
+				"{\"text\":\"Routing Departments\",\"color\":\"#BBE0AC\",\"bold\":true}"
+				"{\"text\":\"• Set one lane to Whitelist and place a template there.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Send a matching test item to a connected receiver.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Ghost filters keep your held item. An empty whitelist rejects everything. Count and tags do not affect this matching.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:smart_splitter"
+			id: "7B02000000001300"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B02000000001310"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B02000000001311"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001312"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:smart_splitter"
+				id: "7B02000000001301"
+				milestone: "route/filtered"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Write a Real Filter Rule"
+			x: 26.894d
+			y: 0.621d
+		}
+		{
+			dependencies: ["7B02000000001300"]
+			description: [
+				"{\"text\":\"Routing Departments\",\"color\":\"#BBE0AC\",\"bold\":true}"
+				"{\"text\":\"• Set a separate output to Overflow.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Block or reject ordinary outputs and watch a real item reach the overflow chest.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Eligible regular outputs take priority. When all eligible lanes are full, cargo should wait in the Splitter.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:smart_splitter"
+			id: "7B02000000001400"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B02000000001410"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B02000000001411"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001412"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:smart_splitter"
+				id: "7B02000000001401"
+				milestone: "route/overflow"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Give the Overflow a Way Out"
+			x: 33.0d
+			y: 0.762d
+		}
+		{
+			dependencies: ["7B02000000001400"]
+			description: [
+				"{\"text\":\"Routing Departments\",\"color\":\"#BBE0AC\",\"bold\":true}"
+				"{\"text\":\"• Combine a proven Merger and linked sections with a final Mk.6 delivery.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep a genuine filtered and overflow route working.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Claim one personal Adapt Power for a complete receiving network and a late Logistics draw.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:smart_splitter"
+			id: "7B02000000001500"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7B02000000001510"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7B02000000001511"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B02000000001512"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B02000000001513"
+					item: "satiscraftory:conveyor_4"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001514"
+					table_id: 8863647016618618883L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 2.0d
+			tasks: [
+				{
+					icon: "satiscraftory:smart_splitter"
+					id: "7B02000000001501"
+					milestone: "route/merger"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:smart_splitter"
+					id: "7B02000000001502"
+					milestone: "belt/link"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:smart_splitter"
+					id: "7B02000000001503"
+					milestone: "belt/delivered/conveyor_6"
+					type: "auram:optimization_milestone"
+				}
+			]
+			title: "The Receiving Department"
+			x: 39.106d
+			y: 0.903d
+		}
+		{
+			dependencies: ["7B02000000000100"]
+			description: [
+				"{\"text\":\"Powered Smelting\",\"color\":\"#BCCEFD\",\"bold\":true}"
+				"{\"text\":\"• Connect a receiving inventory to the Smelter's blast-furnace output face.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Supply Forge Energy on a copper face and send raw input into its furnace face.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"Furnace face in. Blast-furnace face out. Feed RF to copper.\",\"color\":\"#C7D9F8\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The stock buffer holds 10,000 RF and a real smelt spends 1,000 RF per input item. Blocked output holds the input upstream.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:smelter"
+			id: "7B02000000001600"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7B02000000001610"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B02000000001611"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001612"
+					table_id: 8863647016618618881L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "satiscraftory:smelter"
+					id: "7B02000000001601"
+					milestone: "gear/satiscraftory:smelter"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:smelter"
+					id: "7B02000000001602"
+					milestone: "machine/smelter"
+					type: "auram:optimization_milestone"
+				}
+			]
+			title: "Smelt on the Conveyor Line"
+			x: 10.296d
+			y: 6.931d
+		}
+		{
+			dependencies: ["7B02000000001600"]
+			description: [
+				"{\"text\":\"Powered Smelting\",\"color\":\"#BCCEFD\",\"bold\":true}"
+				"{\"text\":\"• Feed an item with no furnace recipe.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Confirm the same item arrives out of the output with no RF cost.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Compare it against an actual smelting recipe. The Smelter won't spend power on unchanged cargo.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:smelter"
+			id: "7B02000000001700"
+			optional: true
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B02000000001710"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B02000000001711"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001712"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:smelter"
+				id: "7B02000000001701"
+				milestone: "machine/pass_through"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Pass a Non-Smelting Item"
+			x: 14.579d
+			y: 9.814d
+		}
+		{
+			dependencies: ["7B02000000000100"]
+			description: [
+				"{\"text\":\"Recipe Production\",\"color\":\"#F2D4A0\",\"bold\":true}"
+				"{\"text\":\"• Click the template with a desired recipe output or drag it from JEI.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Select a one-type recipe and supply the exact ingredient count and energy.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Try the four-stone recipe. Four stone bricks cost 2,000 RF at the native 500 RF per produced item.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:constructor"
+			id: "7B02000000001800"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7B02000000001810"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B02000000001811"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B02000000001812"
+					item: "minecraft:stone"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001813"
+					table_id: 8863647016618618881L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "satiscraftory:constructor"
+					id: "7B02000000001801"
+					milestone: "gear/satiscraftory:constructor"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:constructor"
+					id: "7B02000000001802"
+					milestone: "machine/constructor"
+					type: "auram:optimization_milestone"
+				}
+			]
+			title: "Configure a Constructor"
+			x: -8.738d
+			y: 7.812d
+		}
+		{
+			dependencies: ["7B02000000001800"]
+			description: [
+				"{\"text\":\"Recipe Production\",\"color\":\"#F2D4A0\",\"bold\":true}"
+				"{\"text\":\"• Configure an Assembler for Torches and feed Coal and Sticks through its inputs.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Connect a receiver and check four Torches leave.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Assembler charges 1,000 RF per completed batch. Its two inventories stage distinct recipe types.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:assembler"
+			id: "7B02000000001900"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B02000000001910"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B02000000001911"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 5
+					id: "7B02000000001912"
+					item: "minecraft:coal"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001913"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "satiscraftory:assembler"
+					id: "7B02000000001901"
+					milestone: "gear/satiscraftory:assembler"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:assembler"
+					id: "7B02000000001902"
+					milestone: "machine/assembler"
+					type: "auram:optimization_milestone"
+				}
+			]
+			title: "Feed Two Ingredient Types"
+			x: -12.372d
+			y: 11.061d
+		}
+		{
+			dependencies: ["7B02000000001900"]
+			description: [
+				"{\"text\":\"Recipe Production\",\"color\":\"#F2D4A0\",\"bold\":true}"
+				"{\"text\":\"• Build the Manufacturer with two Assemblers and a Mk.4 belt.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Select a real four-type recipe and feed all of its inputs with enough RF.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A recipe takes 4,000 RF per batch. Combine a fourth supply into the available horizontal ports with a Merger.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:manufacturer"
+			id: "7B02000000001A00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B02000000001A10"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B02000000001A11"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001A12"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "satiscraftory:manufacturer"
+					id: "7B02000000001A01"
+					milestone: "gear/satiscraftory:manufacturer"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:manufacturer"
+					id: "7B02000000001A02"
+					milestone: "machine/manufacturer"
+					type: "auram:optimization_milestone"
+				}
+			]
+			title: "Four Types in One Manufacturer"
+			x: -16.007d
+			y: 14.31d
+		}
+		{
+			dependencies: ["7B02000000001A00"]
+			description: [
+				"{\"text\":\"Recipe Production\",\"color\":\"#F2D4A0\",\"bold\":true}"
+				"{\"text\":\"• Choose the Cake recipe and supply three Milk Buckets, Sugar, an Egg and Wheat.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Inspect the Cake and three empty Buckets at the output.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"Three Milk Buckets, two Sugar, one Egg, and three Wheat.\",\"color\":\"#FFE2A8\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Unstackable ingredients can share their ingredient buffer for a single batch. Give finished recipes and remainders room to clear.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:manufacturer"
+			id: "7B02000000001B00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B02000000001B10"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B02000000001B11"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001B12"
+					table_id: 8863647016618618882L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "satiscraftory:manufacturer"
+				id: "7B02000000001B01"
+				milestone: "machine/bucket_remainder"
+				type: "auram:optimization_milestone"
+			}]
+			title: "Recover the Cake Buckets"
+			x: -19.641d
+			y: 17.559d
+		}
+		{
+			dependencies: ["7B02000000001B00"]
+			description: [
+				"{\"text\":\"Recipe Production\",\"color\":\"#F2D4A0\",\"bold\":true}"
+				"{\"text\":\"• Use native production from the Smelter and Assembler, a working merger and a real conveyor delivery alongside the Manufacturer's Cake batch.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Claim one personal Adapt Power and an Epic fabrication draw once the whole workshop has demonstrated live work.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "satiscraftory:manufacturer"
+			id: "7B02000000001C00"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7B02000000001C10"
+					skill: "auram:optimization"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7B02000000001C11"
+					skill: "auram:optimization"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B02000000001C12"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001C13"
+					item: "satiscraftory:assembler"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B02000000001C14"
+					table_id: 8863647016618618883L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 2.0d
+			tasks: [
+				{
+					icon: "satiscraftory:manufacturer"
+					id: "7B02000000001C01"
+					milestone: "machine/smelter"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:manufacturer"
+					id: "7B02000000001C02"
+					milestone: "machine/assembler"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:manufacturer"
+					id: "7B02000000001C03"
+					milestone: "route/merger"
+					type: "auram:optimization_milestone"
+				}
+				{
+					icon: "satiscraftory:manufacturer"
+					id: "7B02000000001C04"
+					milestone: "belt/delivery"
+					type: "auram:optimization_milestone"
+				}
+			]
+			title: "A Reliable Works"
+			x: -23.275d
+			y: 20.809d
+		}
+	]
+	title: "Satiscraftory"
 }

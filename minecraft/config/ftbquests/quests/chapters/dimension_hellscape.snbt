@@ -1,219 +1,436 @@
 {
-  id: "7AD1020000000000"
-  group: "7AD1000000000000"
-  title: "The Nether"
-  filename: "dimension_hellscape"
-  icon: "minecraft:magma_cream"
-  order_index: 1
-  default_quest_shape: "circle"
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AD1020000000100"
-      title: "Across the Flame"
-      icon: "minecraft:obsidian"
-      x: 0.0d
-      y: 0.0d
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "hexagon"
-      size: 1.28d
-      description: [
-        "{\"text\":\"Arrival\",\"color\":\"red\",\"bold\":true}"
-        "{\"text\":\"• Mark your portal and keep a flint and steel handy. Pick a route toward either a fortress, a bastion, or an underground survey.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Residence\",\"color\":\"aqua\",\"bold\":true}"
-        "{\"text\":\"You gain 5 silent skill XP for each minute of survival time spent in this realm.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1020000000101", type: "auram:dimension_milestone", icon: "minecraft:obsidian"}
-      ]
-      rewards: [
-        {id: "7AD1020000000111", type: "auram:adapt_skill_xp", amount: 45, auto: "no_toast", skill: "auram:hellscape"}
-        {id: "7AD1020000000114", type: "item", item: "minecraft:cobblestone", count: 24, auto: "disabled"}
-        {id: "7AD1020000000115", type: "item", item: "minecraft:flint_and_steel", count: 1, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1020000000200"
-      title: "Black Bridges"
-      icon: "minecraft:nether_bricks"
-      x: -4.0d
-      y: 2.5d
-      dependencies: ["7AD1020000000100"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
-        "{\"text\":\"• Enter a Nether Fortress. Build sheltered turns where the open bridges expose you to ranged fire.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1020000000201", type: "auram:dimension_milestone", milestone: "auram:dimensions/hellscape/fortress", icon: "minecraft:nether_bricks"}
-      ]
-      rewards: [
-        {id: "7AD1020000000211", type: "auram:adapt_skill_xp", amount: 90, auto: "no_toast", skill: "auram:hellscape"}
-        {id: "7AD1020000000214", type: "item", item: "minecraft:cobblestone", count: 24, auto: "disabled"}
-        {id: "7AD1020000000215", type: "item", item: "minecraft:bread", count: 8, auto: "disabled"}
-        {id: "7AD1020000000220", type: "random", table_id: 8849856941783052289L, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1020000000300"
-      title: "Bank the Flame"
-      icon: "minecraft:blaze_rod"
-      x: -6.0d
-      y: 5.2d
-      dependencies: ["7AD1020000000200"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
-        "{\"text\":\"• Defeat a Blaze in the Nether. Take cover while it charges and move between its volleys.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Adaptation\",\"color\":\"red\",\"bold\":true}"
-        "{\"text\":\"This unlocks Cinder Stomach.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1020000000301", type: "auram:dimension_milestone", milestone: "auram:dimensions/hellscape/blaze", icon: "minecraft:blaze_rod"}
-      ]
-      rewards: [
-        {id: "7AD1020000000311", type: "auram:adapt_skill_xp", amount: 115, auto: "no_toast", skill: "auram:hellscape"}
-        {id: "7AD1020000000312", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:hellscape"}
-        {id: "7AD1020000000314", type: "item", item: "minecraft:nether_wart", count: 4, auto: "disabled"}
-        {id: "7AD1020000000315", type: "item", item: "minecraft:glass_bottle", count: 6, auto: "disabled"}
-        {id: "7AD1020000000320", type: "random", table_id: 8849856941783052290L, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1020000000400"
-      title: "Charcoal Guard"
-      icon: "minecraft:wither_skeleton_skull"
-      x: -2.6d
-      y: 5.2d
-      dependencies: ["7AD1020000000200"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
-        "{\"text\":\"• Defeat a Wither Skeleton in the Nether. A two-block-high retreat lane keeps it outside your striking space.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Adaptation\",\"color\":\"red\",\"bold\":true}"
-        "{\"text\":\"This unlocks Ashen Edge.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1020000000401", type: "auram:dimension_milestone", milestone: "auram:dimensions/hellscape/wither_skeleton", icon: "minecraft:wither_skeleton_skull"}
-      ]
-      rewards: [
-        {id: "7AD1020000000411", type: "auram:adapt_skill_xp", amount: 110, auto: "no_toast", skill: "auram:hellscape"}
-        {id: "7AD1020000000412", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:hellscape"}
-        {id: "7AD1020000000414", type: "item", item: "minecraft:golden_carrot", count: 6, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1020000000500"
-      title: "Heat in a Bottle"
-      icon: "minecraft:magma_cream"
-      x: -6.0d
-      y: 7.8d
-      dependencies: ["7AD1020000000300"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
-        "{\"text\":\"• Make an Awkward Potion with Nether Wart. Add Magma Cream to brew Fire Resistance, then drink the potion in the Nether.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1020000000501", type: "auram:dimension_milestone", milestone: "auram:dimensions/hellscape/fire_brew", icon: "minecraft:magma_cream"}
-      ]
-      rewards: [
-        {id: "7AD1020000000511", type: "auram:adapt_skill_xp", amount: 115, auto: "no_toast", skill: "auram:hellscape"}
-        {id: "7AD1020000000514", type: "item", item: "minecraft:magma_cream", count: 3, auto: "disabled"}
-        {id: "7AD1020000000515", type: "item", item: "minecraft:redstone", count: 3, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1020000000600"
-      title: "Gilded Walls"
-      icon: "minecraft:gilded_blackstone"
-      x: 0.8d
-      y: 2.5d
-      dependencies: ["7AD1020000000100"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
-        "{\"text\":\"• Locate and enter a Bastion Remnant. Wear a gold armor piece near ordinary Piglins. Bring cover for Piglin Brutes, which remain hostile.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1020000000601", type: "auram:dimension_milestone", milestone: "auram:dimensions/hellscape/bastion", icon: "minecraft:gilded_blackstone"}
-      ]
-      rewards: [
-        {id: "7AD1020000000611", type: "auram:adapt_skill_xp", amount: 135, auto: "no_toast", skill: "auram:hellscape"}
-        {id: "7AD1020000000614", type: "item", item: "minecraft:gold_ingot", count: 5, auto: "disabled"}
-        {id: "7AD1020000000615", type: "item", item: "minecraft:crying_obsidian", count: 2, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1020000000700"
-      title: "Gold on the Ground"
-      icon: "minecraft:gold_ingot"
-      x: 0.8d
-      y: 5.2d
-      dependencies: ["7AD1020000000600"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
-        "{\"text\":\"• Barter with a grown Piglin. Give it one Gold Ingot and let it inspect the payment without attacking it.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1020000000701", type: "auram:dimension_milestone", milestone: "auram:dimensions/hellscape/barter", icon: "minecraft:gold_ingot"}
-      ]
-      rewards: [
-        {id: "7AD1020000000711", type: "auram:adapt_skill_xp", amount: 95, auto: "no_toast", skill: "auram:hellscape"}
-        {id: "7AD1020000000714", type: "item", item: "minecraft:gold_ingot", count: 6, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1020000000800"
-      title: "Under the Netherrack"
-      icon: "minecraft:ancient_debris"
-      x: 4.5d
-      y: 2.5d
-      dependencies: ["7AD1020000000100"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
-        "{\"text\":\"• Recover Ancient Debris from the lower Nether. Bring a diamond pickaxe and plug lava before widening your tunnel.\",\"color\":\"white\"}"
-        ""
-        "{\"text\":\"Adaptation\",\"color\":\"red\",\"bold\":true}"
-        "{\"text\":\"This unlocks Withering Resolve.\",\"color\":\"gray\"}"
-      ]
-      tasks: [
-        {id: "7AD1020000000801", type: "auram:dimension_milestone", milestone: "auram:dimensions/hellscape/ancient_debris", icon: "minecraft:ancient_debris"}
-      ]
-      rewards: [
-        {id: "7AD1020000000811", type: "auram:adapt_skill_xp", amount: 150, auto: "no_toast", skill: "auram:hellscape"}
-        {id: "7AD1020000000812", type: "auram:adapt_knowledge", amount: 1, auto: "no_toast", skill: "auram:hellscape"}
-        {id: "7AD1020000000814", type: "item", item: "minecraft:gold_ingot", count: 8, auto: "disabled"}
-        {id: "7AD1020000000815", type: "item", item: "minecraft:crying_obsidian", count: 4, auto: "disabled"}
-        {id: "7AD1020000000820", type: "random", table_id: 8849856941783052291L, auto: "disabled"}
-      ]
-    },
-    {
-      id: "7AD1020000000900"
-      title: "The Ball Comes Back"
-      icon: "minecraft:ghast_tear"
-      x: 4.5d
-      y: 5.2d
-      dependencies: ["7AD1020000000100"]
-      hide_until_deps_complete: 1b
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
-        "{\"text\":\"• Defeat a Ghast in the Nether. An arrow works from solid footing, or time a strike to send its fireball back.\",\"color\":\"white\"}"
-      ]
-      tasks: [
-        {id: "7AD1020000000901", type: "auram:dimension_milestone", milestone: "auram:dimensions/hellscape/ghast", icon: "minecraft:ghast_tear"}
-      ]
-      rewards: [
-        {id: "7AD1020000000911", type: "auram:adapt_skill_xp", amount: 115, auto: "no_toast", skill: "auram:hellscape"}
-        {id: "7AD1020000000914", type: "item", item: "minecraft:arrow", count: 24, auto: "disabled"}
-        {id: "7AD1020000000915", type: "item", item: "minecraft:glass_bottle", count: 4, auto: "disabled"}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "dimension_hellscape"
+	group: "7AD1000000000000"
+	hide_quest_until_deps_complete: true
+	icon: "minecraft:magma_cream"
+	id: "7AD1020000000000"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Arrival\",\"color\":\"red\",\"bold\":true}"
+				"{\"text\":\"• Mark your portal and keep a flint and steel handy. Pick a route toward either a fortress, a bastion, or an underground survey.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Residence\",\"color\":\"aqua\",\"bold\":true}"
+				"{\"text\":\"You gain 5 silent skill XP for each minute of survival time spent in this realm.\",\"color\":\"gray\"}"
+			]
+			icon: "minecraft:obsidian"
+			id: "7AD1020000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AD1020000000111"
+					skill: "auram:hellscape"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 24
+					id: "7AD1020000000114"
+					item: "minecraft:cobblestone"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1020000000115"
+					item: {
+						Count: 1
+						id: "minecraft:flint_and_steel"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.28d
+			tasks: [{
+				icon: "minecraft:obsidian"
+				id: "7AD1020000000101"
+				milestone: ""
+				type: "auram:dimension_milestone"
+			}]
+			title: "Across the Flame"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AD1020000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
+				"{\"text\":\"• Enter a Nether Fortress. Build sheltered turns where the open bridges expose you to ranged fire.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:nether_bricks"
+			id: "7AD1020000000200"
+			rewards: [
+				{
+					amount: 90
+					auto: "no_toast"
+					id: "7AD1020000000211"
+					skill: "auram:hellscape"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 24
+					id: "7AD1020000000214"
+					item: "minecraft:cobblestone"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD1020000000215"
+					item: "minecraft:bread"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1020000000220"
+					table_id: 8849856941783052289L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:nether_bricks"
+				id: "7AD1020000000201"
+				milestone: "auram:dimensions/hellscape/fortress"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Black Bridges"
+			x: -4.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7AD1020000000200"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
+				"{\"text\":\"• Defeat a Blaze in the Nether. Take cover while it charges and move between its volleys.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Adaptation\",\"color\":\"red\",\"bold\":true}"
+				"{\"text\":\"This unlocks Cinder Stomach.\",\"color\":\"gray\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:blaze_rod"
+			id: "7AD1020000000300"
+			rewards: [
+				{
+					amount: 115
+					auto: "no_toast"
+					id: "7AD1020000000311"
+					skill: "auram:hellscape"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1020000000312"
+					skill: "auram:hellscape"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7AD1020000000314"
+					item: "minecraft:nether_wart"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7AD1020000000315"
+					item: "minecraft:glass_bottle"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1020000000320"
+					table_id: 8849856941783052290L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:blaze_rod"
+				id: "7AD1020000000301"
+				milestone: "auram:dimensions/hellscape/blaze"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Bank the Flame"
+			x: -6.0d
+			y: 5.2d
+		}
+		{
+			dependencies: ["7AD1020000000200"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
+				"{\"text\":\"• Defeat a Wither Skeleton in the Nether. A two-block-high retreat lane keeps it outside your striking space.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Adaptation\",\"color\":\"red\",\"bold\":true}"
+				"{\"text\":\"This unlocks Ashen Edge.\",\"color\":\"gray\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:wither_skeleton_skull"
+			id: "7AD1020000000400"
+			rewards: [
+				{
+					amount: 110
+					auto: "no_toast"
+					id: "7AD1020000000411"
+					skill: "auram:hellscape"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1020000000412"
+					skill: "auram:hellscape"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7AD1020000000414"
+					item: "minecraft:golden_carrot"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:wither_skeleton_skull"
+				id: "7AD1020000000401"
+				milestone: "auram:dimensions/hellscape/wither_skeleton"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Charcoal Guard"
+			x: -2.6d
+			y: 5.2d
+		}
+		{
+			dependencies: ["7AD1020000000300"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
+				"{\"text\":\"• Make an Awkward Potion with Nether Wart. Add Magma Cream to brew Fire Resistance, then drink the potion in the Nether.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:magma_cream"
+			id: "7AD1020000000500"
+			rewards: [
+				{
+					amount: 115
+					auto: "no_toast"
+					id: "7AD1020000000511"
+					skill: "auram:hellscape"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD1020000000514"
+					item: "minecraft:magma_cream"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD1020000000515"
+					item: "minecraft:redstone"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:magma_cream"
+				id: "7AD1020000000501"
+				milestone: "auram:dimensions/hellscape/fire_brew"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Heat in a Bottle"
+			x: -6.0d
+			y: 7.8d
+		}
+		{
+			dependencies: ["7AD1020000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
+				"{\"text\":\"• Locate and enter a Bastion Remnant. Wear a gold armor piece near ordinary Piglins. Bring cover for Piglin Brutes, which remain hostile.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:gilded_blackstone"
+			id: "7AD1020000000600"
+			rewards: [
+				{
+					amount: 135
+					auto: "no_toast"
+					id: "7AD1020000000611"
+					skill: "auram:hellscape"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 5
+					id: "7AD1020000000614"
+					item: "minecraft:gold_ingot"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AD1020000000615"
+					item: "minecraft:crying_obsidian"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:gilded_blackstone"
+				id: "7AD1020000000601"
+				milestone: "auram:dimensions/hellscape/bastion"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Gilded Walls"
+			x: 0.8d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7AD1020000000600"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
+				"{\"text\":\"• Barter with a grown Piglin. Give it one Gold Ingot and let it inspect the payment without attacking it.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:gold_ingot"
+			id: "7AD1020000000700"
+			rewards: [
+				{
+					amount: 95
+					auto: "no_toast"
+					id: "7AD1020000000711"
+					skill: "auram:hellscape"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7AD1020000000714"
+					item: "minecraft:gold_ingot"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:gold_ingot"
+				id: "7AD1020000000701"
+				milestone: "auram:dimensions/hellscape/barter"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Gold on the Ground"
+			x: 0.8d
+			y: 5.2d
+		}
+		{
+			dependencies: ["7AD1020000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
+				"{\"text\":\"• Recover Ancient Debris from the lower Nether. Bring a diamond pickaxe and plug lava before widening your tunnel.\",\"color\":\"white\"}"
+				""
+				"{\"text\":\"Adaptation\",\"color\":\"red\",\"bold\":true}"
+				"{\"text\":\"This unlocks Withering Resolve.\",\"color\":\"gray\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:ancient_debris"
+			id: "7AD1020000000800"
+			rewards: [
+				{
+					amount: 150
+					auto: "no_toast"
+					id: "7AD1020000000811"
+					skill: "auram:hellscape"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AD1020000000812"
+					skill: "auram:hellscape"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AD1020000000814"
+					item: "minecraft:gold_ingot"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7AD1020000000815"
+					item: "minecraft:crying_obsidian"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD1020000000820"
+					table_id: 8849856941783052291L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:ancient_debris"
+				id: "7AD1020000000801"
+				milestone: "auram:dimensions/hellscape/ancient_debris"
+				type: "auram:dimension_milestone"
+			}]
+			title: "Under the Netherrack"
+			x: 4.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7AD1020000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"red\",\"bold\":true}"
+				"{\"text\":\"• Defeat a Ghast in the Nether. An arrow works from solid footing, or time a strike to send its fireball back.\",\"color\":\"white\"}"
+			]
+			hide_until_deps_complete: true
+			icon: "minecraft:ghast_tear"
+			id: "7AD1020000000900"
+			rewards: [
+				{
+					amount: 115
+					auto: "no_toast"
+					id: "7AD1020000000911"
+					skill: "auram:hellscape"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					auto: "disabled"
+					count: 24
+					id: "7AD1020000000914"
+					item: "minecraft:arrow"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7AD1020000000915"
+					item: "minecraft:glass_bottle"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:ghast_tear"
+				id: "7AD1020000000901"
+				milestone: "auram:dimensions/hellscape/ghast"
+				type: "auram:dimension_milestone"
+			}]
+			title: "The Ball Comes Back"
+			x: 4.5d
+			y: 5.2d
+		}
+	]
+	title: "The Nether"
 }

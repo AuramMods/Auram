@@ -1,1246 +1,2424 @@
 {
-  id: "7A8A000000000000"
-  group: "7AD1000000000001"
-  filename: "embers_rekindled"
-  title: "Embers Rekindled"
-  icon: "embers:ancient_codex"
-  order_index: -77
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7A8A000000000100"
-      title: "Under the Ash"
-      icon: "embers:ancient_codex"
-      x: -24.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Open the Ancient Codex from Books, land a melee hit on an Ancient Golem, or take damage from one.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Ancient Golems close in to punch and also throw fireballs. Break line of sight to make space.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Discovery opens this Journal chapter and enrolls you as a Pyrosmith. A Codex read from the Book of Holding works too.\",\"color\":\"#decab0\"}"
-      ]
-      shape: "hexagon"
-      size: 1.30d
-      invisible: 1b
-      invisible_until_tasks: 1
-      tasks: [
-        {id: "7A8A000000000101", type: "auram:embers_milestone", milestone: "discovery", icon: "embers:ancient_codex"}
-      ]
-    }
-    {
-      id: "7A8A000000000200"
-      title: "A Spark in the Ruins"
-      icon: "embers:ancient_motive_core"
-      x: -21.0d
-      y: 6.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Defeat an Ancient Golem yourself. Sidestep the projectile and strike while it closes the gap.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Keep the fragments and any Ancient Motive Core it drops for later.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"This victory qualifies you for Golem Ward in Adapt. A Motive Core can eventually make equipment absorb Heat.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000100"]
-      tasks: [
-        {id: "7A8A000000000201", type: "auram:embers_milestone", milestone: "golem", icon: "embers:ancient_motive_core"}
-      ]
-      rewards: [
-        {id: "7A8A000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 30}
-        {id: "7A8A000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000000212", auto: "disabled", type: "item", item: "minecraft:bread", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000000300"
-      title: "The Dwarven Field Manual"
-      icon: "embers:ancient_codex"
-      x: -21.0d
-      y: -6.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Craft the Ancient Codex from an Ancient Motive Core and four Archaic Bricks. Read the first World entries.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Look up a recognized block by Ctrl-using the Codex on it. Its pages include machine diagrams and connections.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"The installed Codex has staged checkmarks. Use the Journal to plan builds and the Codex to inspect diagrams.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000100"]
-      tasks: [
-        {id: "7A8A000000000301", type: "item", item: "embers:ancient_codex"}
-      ]
-      rewards: [
-        {id: "7A8A000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 18}
-        {id: "7A8A000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 1}
-        {id: "7A8A000000000312", auto: "disabled", type: "item", item: "minecraft:paper", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000000400"
-      title: "Clay with a Backbone"
-      icon: "embers:caminite_plate"
-      x: -20.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Mix clay and sand into Caminite Blend. Fire the blend and a Raw Caminite Plate to make the two ceramic forms.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Gather copper, lead and silver alongside the ceramic so your next recipes have stock.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Caminite is the shell of the early workshop. Use JEI to check which recipes need brick, plate or full masonry.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000100"]
-      tasks: [
-        {id: "7A8A000000000401", type: "item", item: "embers:caminite_brick"}
-        {id: "7A8A000000000402", type: "item", item: "embers:caminite_plate"}
-      ]
-      rewards: [
-        {id: "7A8A000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 21}
-        {id: "7A8A000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 1}
-        {id: "7A8A000000000412", auto: "disabled", type: "item", item: "embers:caminite_blend", count: 6}
-      ]
-    }
-    {
-      id: "7A8A000000000500"
-      title: "Measure the Deep"
-      icon: "embers:atmospheric_gauge"
-      x: -17.0d
-      y: 4.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Craft an Atmospheric Gauge and compare readings in several places near bedrock.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Mark a promising site and leave room for a Bore, an access port and two material routes.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Ember concentration changes by location. The Field Chart later helps survey a larger area.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000400"]
-      tasks: [
-        {id: "7A8A000000000501", type: "item", item: "embers:atmospheric_gauge"}
-      ]
-      rewards: [
-        {id: "7A8A000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 27}
-        {id: "7A8A000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 1}
-      ]
-    }
-    {
-      id: "7A8A000000000600"
-      title: "One Port, Many Jobs"
-      icon: "embers:mechanical_core"
-      x: -17.0d
-      y: -4.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Make a Mechanical Core, Tinker Hammer and Tinker’s Lens.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Face the Mechanical Core into a machine port to expose its capabilities. Hold the lens to identify sides and pipe contents.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Auram allows up to three chained Mechanical Cores. Face each one toward the machine.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000400"]
-      tasks: [
-        {id: "7A8A000000000601", type: "item", item: "embers:mechanical_core"}
-        {id: "7A8A000000000602", type: "item", item: "embers:tinker_hammer"}
-        {id: "7A8A000000000603", type: "item", item: "embers:tinker_lens"}
-      ]
-      rewards: [
-        {id: "7A8A000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 33}
-        {id: "7A8A000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000000612", auto: "disabled", type: "item", item: "embers:caminite_plate", count: 3}
-      ]
-    }
-    {
-      id: "7A8A000000000700"
-      title: "The Workshop Has Veins"
-      icon: "embers:item_extractor"
-      x: -15.0d
-      y: -11.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Attach an Extractor to the supply side and give it a redstone signal. Run the matching pipe to the destination.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Use the hammer to remove an unwanted connection, and a stick to clear a smoking jam.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Lead Item Pipes carry stacks. Iron Fluid Pipes carry liquid. An unpowered Extractor acts like pipe.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000600"]
-      tasks: [
-        {id: "7A8A000000000701", type: "item", item: "embers:item_extractor"}
-        {id: "7A8A000000000702", type: "item", item: "embers:fluid_extractor"}
-        {id: "7A8A000000000703", type: "item", item: "embers:item_pipe"}
-        {id: "7A8A000000000704", type: "item", item: "embers:fluid_pipe"}
-      ]
-      rewards: [
-        {id: "7A8A000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 30}
-        {id: "7A8A000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 1}
-        {id: "7A8A000000000712", auto: "disabled", type: "item", item: "embers:item_pipe", count: 6}
-        {id: "7A8A000000000713", auto: "disabled", type: "item", item: "embers:fluid_pipe", count: 6}
-      ]
-    }
-    {
-      id: "7A8A000000000800"
-      title: "A Bore into Bedrock"
-      icon: "embers:ember_bore"
-      x: -14.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Place an Ember Bore where its blades touch bedrock. Feed ordinary furnace fuel through the access port.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Extract the Bore’s stock into storage with a hopper or a powered Extractor.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"A working Bore eventually collects Ember Shards and Crystals. Auram’s base attempt interval is 200 ticks.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000500", "7A8A000000000600"]
-      tasks: [
-        {id: "7A8A000000000801", type: "item", item: "embers:ember_bore"}
-      ]
-      rewards: [
-        {id: "7A8A000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 36}
-        {id: "7A8A000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000000812", auto: "disabled", type: "item", item: "minecraft:coal", count: 8}
-      ]
-    }
-    {
-      id: "7A8A000000000900"
-      title: "Extra Teeth"
-      icon: "embers:excavation_buckets"
-      x: -11.0d
-      y: 6.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Install Excavation Buckets on the Bore as shown in the Codex.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Place gravel or snow where it touches the blades and collect the extra output.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"This is a separate use for the Bore. Keep your Ember extraction running at a site with a good reading.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000800"]
-      tasks: [
-        {id: "7A8A000000000901", type: "item", item: "embers:excavation_buckets"}
-      ]
-      rewards: [
-        {id: "7A8A000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 24}
-        {id: "7A8A000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 1}
-        {id: "7A8A000000000912", auto: "disabled", type: "item", item: "minecraft:gravel", count: 8}
-      ]
-    }
-    {
-      id: "7A8A000000000A00"
-      title: "First Draw"
-      icon: "embers:ember_crystal"
-      x: -11.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Collect an Ember Crystal from your fueled Bore. Save Shards and any Grit separately for other recipes.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Check fuel, access and the blade’s contact with bedrock if the collection stays empty.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Crystals are physical fuel. Your next machine converts them to Ember that other machines can use.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000800"]
-      tasks: [
-        {id: "7A8A000000000A01", type: "item", item: "embers:ember_crystal"}
-      ]
-      rewards: [
-        {id: "7A8A000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 33}
-        {id: "7A8A000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000000A12", auto: "disabled", type: "random", table_id: 8829870019413340161L}
-      ]
-    }
-    {
-      id: "7A8A000000000B00"
-      title: "Sorted Stock and Spare Tanks"
-      icon: "embers:reservoir"
-      x: -11.0d
-      y: -11.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Set a filter on an Item Transfer and route one material to a Bin. Try a powered Item Vacuum or Dropper on loose materials.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Use a Fluid Vessel for a small reserve, or add Caminite Rings to a Reservoir for bulk storage.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Each ring adds 40 buckets in Auram. Use the reservoir’s bottom connection or a valve on the appropriate layer.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000700"]
-      tasks: [
-        {id: "7A8A000000000B01", type: "item", item: "embers:item_transfer"}
-        {id: "7A8A000000000B02", type: "item", item: "embers:fluid_vessel"}
-        {id: "7A8A000000000B03", type: "item", item: "embers:reservoir"}
-      ]
-      rewards: [
-        {id: "7A8A000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 33}
-        {id: "7A8A000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000000B12", auto: "disabled", type: "item", item: "embers:caminite_plate", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000000C00"
-      title: "Wake the Ember"
-      icon: "embers:ember_activator"
-      x: -8.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Feed Ember Crystals or Shards into the bottom of an Ember Activator.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Wait for orange Ember inside the cage at the top. Add a Heat Exchanger to the bottom if you want to process Ember Grit.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Grit needs the Heat Exchanger’s flat output bonus. For a handy readout, attach an Ember Dial.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000A00"]
-      tasks: [
-        {id: "7A8A000000000C01", type: "item", item: "embers:ember_activator"}
-      ]
-      rewards: [
-        {id: "7A8A000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 36}
-        {id: "7A8A000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000000C12", auto: "disabled", type: "item", item: "minecraft:redstone", count: 6}
-      ]
-    }
-    {
-      id: "7A8A000000000D00"
-      title: "Catch the Burst"
-      icon: "embers:ember_receiver"
-      x: -5.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Attach an Emitter to the source and a Receptor to a receiving machine. Right-click the Emitter then the Receptor with your Tinker Hammer.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Power the Emitter with redstone, then use the lens to check the link and watch for the orange packet.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"A full or overloaded destination can waste Ember. Watch its Ember Dial before scaling the source.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000C00"]
-      tasks: [
-        {id: "7A8A000000000D01", type: "item", item: "embers:ember_emitter"}
-        {id: "7A8A000000000D02", type: "item", item: "embers:ember_receiver"}
-      ]
-      rewards: [
-        {id: "7A8A000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 39}
-        {id: "7A8A000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000000D12", auto: "disabled", type: "item", item: "embers:copper_plate", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000000E00"
-      title: "Bounce the Line"
-      icon: "embers:ember_relay"
-      x: -5.0d
-      y: 7.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Link an Emitter to an Ember Relay and the Relay to a Receptor.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Try a Mirror Relay when a beam needs to reflect instead of being re-emitted from a second link.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"An Ember burst has a limited lifetime. Add relays along a long route and verify the last receiver fills.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000D00"]
-      tasks: [
-        {id: "7A8A000000000E01", type: "item", item: "embers:ember_relay"}
-        {id: "7A8A000000000E02", type: "item", item: "embers:mirror_relay"}
-      ]
-      rewards: [
-        {id: "7A8A000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 30}
-        {id: "7A8A000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 1}
-      ]
-    }
-    {
-      id: "7A8A000000000F00"
-      title: "A Copper Reserve"
-      icon: "embers:copper_cell"
-      x: -5.0d
-      y: -7.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Feed a Copper Cell through a Receptor and put an Emitter on its output side.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Read the stored Ember with an Ember Dial or the Tinker’s Lens. Pulse a downstream machine from the buffer.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"A broken Copper Cell retains its Ember. Save some capacity for intermittent devices.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000D00"]
-      tasks: [
-        {id: "7A8A000000000F01", type: "item", item: "embers:copper_cell"}
-        {id: "7A8A000000000F02", type: "item", item: "embers:ember_dial"}
-      ]
-      rewards: [
-        {id: "7A8A000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 30}
-        {id: "7A8A000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000000F12", auto: "disabled", type: "item", item: "embers:caminite_plate", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000001000"
-      title: "A Hearth That Stays Hot"
-      icon: "embers:hearth_coil"
-      x: -2.0d
-      y: -11.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Supply a Hearth Coil with Ember and feed it a smeltable item. Check output after it heats up.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Install Heat Insulation to build a hotter coil that cools more slowly. Try a Clockwork Attenuator to tune a machine’s speed under redstone control.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Use Atmospheric Bellows for blasting or a Char Instiller for smoking. Install only one of those two upgrades.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000F00"]
-      tasks: [
-        {id: "7A8A000000001001", type: "item", item: "embers:hearth_coil"}
-        {id: "7A8A000000001002", type: "item", item: "embers:heat_insulation"}
-      ]
-      rewards: [
-        {id: "7A8A000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 30}
-        {id: "7A8A000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000001012", auto: "disabled", type: "item", item: "minecraft:raw_iron", count: 6}
-      ]
-    }
-    {
-      id: "7A8A000000001100"
-      title: "Metal That Pours"
-      icon: "embers:melter"
-      x: -2.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Put metal into the top of a Melter and supply Ember to the lower section.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Read the liquid with a Fluid Dial. Attach a powered Fluid Extractor to move it to a vessel or to the next machine.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"A Geologic Separator faces the Melter’s lower block and recovers occasional extra output from eligible ores.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000000D00"]
-      tasks: [
-        {id: "7A8A000000001101", type: "item", item: "embers:melter"}
-      ]
-      rewards: [
-        {id: "7A8A000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 42}
-        {id: "7A8A000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000001112", auto: "disabled", type: "item", item: "minecraft:raw_copper", count: 8}
-      ]
-    }
-    {
-      id: "7A8A000000001200"
-      title: "Read the Tailings"
-      icon: "embers:geologic_separator"
-      x: 0.0d
-      y: 6.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Point the tap of a Geologic Separator into the bottom section of a Melter.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Melt an ore with a separation recipe and provide an outlet for the bonus fluid or material.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Use JEI’s separator recipes to check which outputs an ore can produce. An ordinary ingot is not the same feedstock.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001100"]
-      tasks: [
-        {id: "7A8A000000001201", type: "item", item: "embers:geologic_separator"}
-      ]
-      rewards: [
-        {id: "7A8A000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 27}
-        {id: "7A8A000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 1}
-      ]
-    }
-    {
-      id: "7A8A000000001300"
-      title: "Two Blocks and a Die"
-      icon: "embers:stamper"
-      x: 1.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Place the Stamper two blocks above the Stamp Base. Fit a Plate Stamp and power the top with Ember.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Pipe a compatible molten metal into the base and check for a plate. Put a Bin below to catch later runs.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Swap dies for nuggets, gears or flat castings. Consult the installed recipes before changing the melt.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001100"]
-      tasks: [
-        {id: "7A8A000000001301", type: "item", item: "embers:stamper"}
-        {id: "7A8A000000001302", type: "item", item: "embers:stamp_base"}
-        {id: "7A8A000000001303", type: "item", item: "embers:plate_stamp"}
-      ]
-      rewards: [
-        {id: "7A8A000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 48}
-        {id: "7A8A000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000001312", auto: "disabled", type: "item", item: "embers:plate_stamp", count: 1}
-      ]
-    }
-    {
-      id: "7A8A000000001400"
-      title: "Gold Meets Copper"
-      icon: "embers:mixer_centrifuge"
-      x: 4.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Put equal parts molten gold and copper into different input faces at the bottom of a Mixer Centrifuge.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Power the top with Ember and extract molten Dawnstone from the top section.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Bottom faces are independent tanks. Avoid routing both fluids into the same face.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001300"]
-      tasks: [
-        {id: "7A8A000000001401", type: "item", item: "embers:mixer_centrifuge"}
-      ]
-      rewards: [
-        {id: "7A8A000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 36}
-        {id: "7A8A000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000001412", auto: "disabled", type: "item", item: "minecraft:gold_ingot", count: 4}
-        {id: "7A8A000000001413", auto: "disabled", type: "item", item: "minecraft:copper_ingot", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000001500"
-      title: "First Dawnstone"
-      icon: "embers:dawnstone_ingot"
-      x: 7.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Run your molten Dawnstone through the Stamp Base with a Flat Stamp to cast an ingot.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Keep some alloy available for plate stamping, a Copper Charger and larger machine builds.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Dawnstone marks the move from a starter Ember network to metallurgy and personal equipment.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001400"]
-      shape: "hexagon"
-      size: 1.30d
-      tasks: [
-        {id: "7A8A000000001501", type: "item", item: "embers:dawnstone_ingot"}
-      ]
-      rewards: [
-        {id: "7A8A000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 42}
-        {id: "7A8A000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 3}
-        {id: "7A8A000000001512", auto: "disabled", type: "random", table_id: 8829870019413340162L}
-      ]
-    }
-    {
-      id: "7A8A000000001600"
-      title: "Pressure Pays"
-      icon: "embers:pressure_refinery"
-      x: 9.0d
-      y: 8.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Supply a Pressure Refinery with Ember, water, and a crystal feed. Provide an outlet for its larger Ember yield.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Check its recipe and heat sources in the Codex. Use a Mechanical Pump to sustain the water supply.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Placed on metal with surrounding lava or fire, the Refinery can reach up to triple the Activator’s yield.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001500"]
-      tasks: [
-        {id: "7A8A000000001601", type: "item", item: "embers:pressure_refinery"}
-      ]
-      rewards: [
-        {id: "7A8A000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 36}
-        {id: "7A8A000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000001612", auto: "disabled", type: "item", item: "minecraft:copper_ingot", count: 6}
-      ]
-    }
-    {
-      id: "7A8A000000001700"
-      title: "Capture the Waste Heat"
-      icon: "embers:mini_boiler"
-      x: 12.0d
-      y: 11.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Pipe water into a Mini Boiler attached to an Ember-consuming or -producing machine.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Pipe steam to a tank or consumer before sustained operation. Shut it down if pressure builds with no outlet.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Auram leaves boiler ruptures enabled. Dwarven Oil is a later option for less expansion.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001600"]
-      tasks: [
-        {id: "7A8A000000001701", type: "item", item: "embers:mini_boiler"}
-        {id: "7A8A000000001702", type: "item", item: "embers:mechanical_pump"}
-      ]
-      rewards: [
-        {id: "7A8A000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 33}
-        {id: "7A8A000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000001712", auto: "disabled", type: "item", item: "embers:fluid_pipe", count: 8}
-      ]
-    }
-    {
-      id: "7A8A000000001800"
-      title: "Split and Store"
-      icon: "embers:crystal_cell"
-      x: 12.0d
-      y: 4.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Feed a Crystal Cell crystals to expand its capacity. Route a burst to a Beam Splitter and link each output.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Use an Ejector for high throughput and watch incoming limits at each Receptor.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"A Splitter’s large ports emit. Its small ports take input. Payload lost to a full receiver will not return.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001500"]
-      tasks: [
-        {id: "7A8A000000001801", type: "item", item: "embers:crystal_cell"}
-        {id: "7A8A000000001802", type: "item", item: "embers:ember_ejector"}
-        {id: "7A8A000000001803", type: "item", item: "embers:beam_splitter"}
-      ]
-      rewards: [
-        {id: "7A8A000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 36}
-        {id: "7A8A000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-      ]
-    }
-    {
-      id: "7A8A000000001900"
-      title: "Ember in Your Pocket"
-      icon: "embers:ember_jar"
-      x: 16.0d
-      y: 6.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Pipe Ember into a Copper Charger and right-click in a Mantle Jar. Take it out after charging.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Keep the Jar in inventory when using equipment. A Mantle Cartridge has to be held to supply Ember.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"An Ember Siphon beneath the charger reverses the operation. Curios also offers a lower-capacity Mantle Bulb.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001500"]
-      tasks: [
-        {id: "7A8A000000001901", type: "item", item: "embers:copper_charger"}
-        {id: "7A8A000000001902", type: "item", item: "embers:ember_jar"}
-      ]
-      rewards: [
-        {id: "7A8A000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 36}
-        {id: "7A8A000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000001912", auto: "disabled", type: "item", item: "embers:ember_crystal", count: 3}
-      ]
-    }
-    {
-      id: "7A8A000000001A00"
-      title: "A Tool with a Pulse"
-      icon: "embers:clockwork_pickaxe"
-      x: 19.0d
-      y: 9.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Craft a Clockwork Pickaxe, Axe, or Grandhammer and keep a charged Jar with you.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• With the tool powered, break an appropriate block or land a hit. Look for the tool’s active effect and a drop in stored Ember.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Grandhammer mining destroys the block drops. A funded use qualifies you for Clockwork Economy.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001900"]
-      tasks: [
-        {id: "7A8A000000001A01", type: "auram:embers_milestone", milestone: "clockwork", icon: "embers:clockwork_pickaxe"}
-      ]
-      rewards: [
-        {id: "7A8A000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 42}
-        {id: "7A8A000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000001A12", auto: "disabled", type: "item", item: "embers:ember_shard", count: 5}
-      ]
-    }
-    {
-      id: "7A8A000000001B00"
-      title: "Cinder and Ray"
-      icon: "embers:cinder_staff"
-      x: 19.0d
-      y: 4.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Craft a Cinder Staff or Blazing Ray. With Ember in your Jar, hold use to charge, then release into a safe backstop.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Try the Staff’s charged fireball or use the Ray for a straight shot.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"A funded charge qualifies you for Cinder Economy. Point both weapons clear of allies.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001900"]
-      tasks: [
-        {id: "7A8A000000001B01", type: "auram:embers_milestone", milestone: "weapon", icon: "embers:cinder_staff"}
-      ]
-      rewards: [
-        {id: "7A8A000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 39}
-        {id: "7A8A000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000001B12", auto: "disabled", type: "item", item: "embers:ember_shard", count: 5}
-      ]
-    }
-    {
-      id: "7A8A000000001C00"
-      title: "Keep the Ash"
-      icon: "embers:cinder_plinth"
-      x: 10.0d
-      y: -4.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Power a Cinder Plinth with Ember and feed it a spare combustible item. Save the product for alchemy.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Put a Bin below the Plinth to collect the output during larger runs.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Keep a stock of Ash for recipes that call for it. Follow JEI for each recipe’s actual Tablet reagent.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001500"]
-      tasks: [
-        {id: "7A8A000000001C01", type: "item", item: "embers:cinder_plinth"}
-        {id: "7A8A000000001C02", type: "item", item: "embers:ash"}
-      ]
-      rewards: [
-        {id: "7A8A000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 30}
-        {id: "7A8A000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 1}
-        {id: "7A8A000000001C12", auto: "disabled", type: "item", item: "minecraft:charcoal", count: 6}
-      ]
-    }
-    {
-      id: "7A8A000000001D00"
-      title: "Metal with an Alignment"
-      icon: "embers:copper_aspectus"
-      x: 10.0d
-      y: -8.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Use JEI to make Copper and Iron Aspecti, then craft the other metal Aspecti a recipe lists.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Fit Aspecti below pedestal tops. Put each actual ingredient on top of its pedestal.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Some codes omit a listed Aspectus and may use another more than once. Make spares before solving larger recipes.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001500"]
-      tasks: [
-        {id: "7A8A000000001D01", type: "item", item: "embers:copper_aspectus"}
-        {id: "7A8A000000001D02", type: "item", item: "embers:iron_aspectus"}
-      ]
-      rewards: [
-        {id: "7A8A000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 33}
-        {id: "7A8A000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000001D12", auto: "disabled", type: "item", item: "embers:ember_shard", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000001E00"
-      title: "The Exchange Table"
-      icon: "embers:alchemy_tablet"
-      x: 13.0d
-      y: -6.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Place an Exchange Tablet and the pedestals shown by the Codex. Load a Tablet reagent and one ingredient per pedestal top.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Align a powered Beam Cannon with the Tablet. Stand outside the beam, then pulse it with redstone.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"For your first result leave the output below the Tablet clear so you can take the product by hand.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001C00", "7A8A000000001D00"]
-      tasks: [
-        {id: "7A8A000000001E01", type: "item", item: "embers:alchemy_tablet"}
-        {id: "7A8A000000001E02", type: "item", item: "embers:alchemy_pedestal"}
-        {id: "7A8A000000001E03", type: "item", item: "embers:beam_cannon"}
-      ]
-      rewards: [
-        {id: "7A8A000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 48}
-        {id: "7A8A000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 3}
-        {id: "7A8A000000001E12", auto: "disabled", type: "item", item: "embers:caminite_plate", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000001F00"
-      title: "Read the Scars in the Ash"
-      icon: "embers:codebreaking_slate"
-      x: 16.0d
-      y: -10.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Load failed Alchemical Waste into a Codebreaking Slate to compare attempts. Keep the ingredients fixed while changing Aspecti.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Count lit spots as exact matches and pale spots as a correct Aspectus on the wrong ingredient. Change one assignment at a time.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"The marks are counts, with no fixed order. Take a break between guesses to restock the consumed ingredients.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001E00"]
-      tasks: [
-        {id: "7A8A000000001F01", type: "item", item: "embers:codebreaking_slate"}
-      ]
-      rewards: [
-        {id: "7A8A000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 36}
-        {id: "7A8A000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000001F12", auto: "disabled", type: "item", item: "embers:ash", count: 6}
-      ]
-    }
-    {
-      id: "7A8A000000002000"
-      title: "The First True Exchange"
-      icon: "embers:alchemy_tablet"
-      x: 17.0d
-      y: -3.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Select an available exchange recipe in JEI. Match its reagent and ingredients and solve the Aspectus assignments if the recipe calls for them.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Pulse the Tablet. When you hear success, right-click it empty-handed to collect the finished product.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"A successful hand collection qualifies you for Ashen Insulation. Leave a Bin off this Tablet for the hand-in.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001E00"]
-      shape: "hexagon"
-      size: 1.30d
-      tasks: [
-        {id: "7A8A000000002001", type: "auram:embers_milestone", milestone: "alchemy", icon: "embers:alchemy_tablet"}
-      ]
-      rewards: [
-        {id: "7A8A000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 54}
-        {id: "7A8A000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 3}
-        {id: "7A8A000000002012", auto: "disabled", type: "item", item: "embers:ash", count: 8}
-      ]
-    }
-    {
-      id: "7A8A000000002100"
-      title: "Write Down the Answer"
-      icon: "embers:mnemonic_inscriber"
-      x: 19.0d
-      y: -12.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Attach a Mnemonic Inscriber to the Tablet and supply paper before a successful exchange.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Keep the resulting Alchemical Note with the recipe. Try the Entropic Enumerator separately if you want to experiment with looser matches.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"The Enumerator can still fail randomly. The recorded combination is useful for a repeatable workshop.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000001F00"]
-      tasks: [
-        {id: "7A8A000000002101", type: "item", item: "embers:mnemonic_inscriber"}
-        {id: "7A8A000000002102", type: "item", item: "embers:alchemical_note"}
-      ]
-      rewards: [
-        {id: "7A8A000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 30}
-        {id: "7A8A000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000002112", auto: "disabled", type: "item", item: "minecraft:paper", count: 8}
-      ]
-    }
-    {
-      id: "7A8A000000002200"
-      title: "An Alchemist’s Supply Shelf"
-      icon: "embers:adhesive"
-      x: 22.0d
-      y: -13.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Find the simple exchanges for Adhesive and Isolated Materia in JEI. Keep the outputs for crafting and repairs.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Check the branches for Archaic Brick and reproducing a Motive Core if your first golem only dropped fragments.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Adhesive is a slime substitute. Isolated Materia can serve as a Dawnstone Anvil repair material.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002000"]
-      tasks: [
-        {id: "7A8A000000002201", type: "item", item: "embers:adhesive"}
-        {id: "7A8A000000002202", type: "item", item: "embers:isolated_materia"}
-      ]
-      rewards: [
-        {id: "7A8A000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 33}
-        {id: "7A8A000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000002212", auto: "disabled", type: "item", item: "embers:ash", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000002300"
-      title: "Light for the Deep"
-      icon: "embers:glimmer_crystal"
-      x: 25.0d
-      y: -13.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Combine the listed quartz and Ember ingredients by alchemy to get a Glimmer Crystal.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Use it to place temporary lights, then carry it back into sunlight to regain charge.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"The Glimmer Lamp is a permanent build option. Keep the portable crystal for surveying new bore sites.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002200"]
-      tasks: [
-        {id: "7A8A000000002301", type: "item", item: "embers:glimmer_crystal"}
-      ]
-      rewards: [
-        {id: "7A8A000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 27}
-        {id: "7A8A000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 1}
-        {id: "7A8A000000002312", auto: "disabled", type: "item", item: "minecraft:quartz", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000002400"
-      title: "Thread through Ash"
-      icon: "embers:ashen_cloak"
-      x: 21.0d
-      y: -8.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Use alchemy to make Ashen Fabric, then craft the Ashen Cloak. Check JEI for Goggles, Leggings and Boots.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Study Inflictor Gems and how their captured damage type can be stitched into an armor piece.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"An Ashen Cloak activates the benefit of Ashen Insulation once purchased. Inflictor slots vary by armor piece.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002000"]
-      tasks: [
-        {id: "7A8A000000002401", type: "item", item: "embers:ashen_cloak"}
-      ]
-      rewards: [
-        {id: "7A8A000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 39}
-        {id: "7A8A000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000002412", auto: "disabled", type: "item", item: "minecraft:string", count: 6}
-      ]
-    }
-    {
-      id: "7A8A000000002500"
-      title: "A Blade for Armoured Foes"
-      icon: "embers:tyrfing"
-      x: 21.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Use the Tyrfing alchemy recipe shown in JEI to reshape a Lead Sword.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Defeat a hostile creature with a direct hit. Try it against armour to see the blade’s specialty.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Your own kill unlocks Tyrfing Edge. The native armor-dependent bonus still applies.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002000"]
-      tasks: [
-        {id: "7A8A000000002501", type: "auram:embers_milestone", milestone: "tyrfing", icon: "embers:tyrfing"}
-      ]
-      rewards: [
-        {id: "7A8A000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 39}
-        {id: "7A8A000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000002512", auto: "disabled", type: "item", item: "embers:lead_ingot", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000002600"
-      title: "A Smaller Ember Reserve"
-      icon: "embers:ember_bulb"
-      x: 25.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Make a Mantle Bulb and charge it. Equip it in a Curios slot and try using powered gear.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Look up the Ember Ring, Amulet and Belt for other ways to stretch each full charge.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"The Bulb carries less Ember than a Jar but leaves ordinary slots free. Curios is installed in Auram.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002700"]
-      tasks: [
-        {id: "7A8A000000002601", type: "item", item: "embers:ember_bulb"}
-      ]
-      rewards: [
-        {id: "7A8A000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 30}
-        {id: "7A8A000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 1}
-      ]
-    }
-    {
-      id: "7A8A000000002700"
-      title: "From Shards to Clusters"
-      icon: "embers:ember_crystal_cluster"
-      x: 21.0d
-      y: -4.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Run the Ember Crystal Cluster exchange using the reagent and crystal pieces shown in JEI.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Save one cluster intact for the Wildfire Core exchange and reserve others for high-output projects.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"A cluster is a concentrated reagent. Your starter network still runs well on ordinary crystal fuel.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002000"]
-      tasks: [
-        {id: "7A8A000000002701", type: "item", item: "embers:ember_crystal_cluster"}
-      ]
-      rewards: [
-        {id: "7A8A000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 45}
-        {id: "7A8A000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000002712", auto: "disabled", type: "item", item: "embers:ember_shard", count: 8}
-      ]
-    }
-    {
-      id: "7A8A000000002800"
-      title: "Read the Ember Field"
-      icon: "embers:field_chart"
-      x: 25.0d
-      y: -8.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Build a Field Chart and take it back to your deep workshop. Right-click to compare the region’s base Ember readings.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Choose another bore site with a strong reading and enough space to route fuel and crystals.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Keep the Atmospheric Gauge for a quick local check when the larger chart points you to a promising area.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002700"]
-      tasks: [
-        {id: "7A8A000000002801", type: "item", item: "embers:field_chart"}
-      ]
-      rewards: [
-        {id: "7A8A000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 30}
-        {id: "7A8A000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 1}
-      ]
-    }
-    {
-      id: "7A8A000000002900"
-      title: "Tame the Cluster"
-      icon: "embers:wildfire_core"
-      x: 25.0d
-      y: -4.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Use the Wildfire Core alchemy recipe to refine a Cluster. Leave its finished result in the Exchange Tablet, then take it by hand.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Keep the Core as a component for a high-temperature machine.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Wildfire opens the Smithing part of the Codex. The Journal’s power upgrades and forge branch now diverge.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002700"]
-      shape: "hexagon"
-      size: 1.30d
-      tasks: [
-        {id: "7A8A000000002901", type: "auram:embers_milestone", milestone: "wildfire", icon: "embers:wildfire_core"}
-      ]
-      rewards: [
-        {id: "7A8A000000002910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 60}
-        {id: "7A8A000000002911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 3}
-        {id: "7A8A000000002912", auto: "disabled", type: "item", item: "embers:ash", count: 8}
-      ]
-    }
-    {
-      id: "7A8A000000002A00"
-      title: "Twin Chambers"
-      icon: "embers:combustion_chamber"
-      x: 27.0d
-      y: 6.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Put a fuel such as coal into the Combustion Chamber. Feed a compatible catalyst such as Ember Grit into the Catalysis Chamber.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Match the levels closely before coupling them to a Reactor. Check the Codex tables when changing either feed.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Coal and Ember Grit both have level two. Begin with that pair before spending stronger materials.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002900"]
-      tasks: [
-        {id: "7A8A000000002A01", type: "item", item: "embers:combustion_chamber"}
-        {id: "7A8A000000002A02", type: "item", item: "embers:catalysis_chamber"}
-      ]
-      rewards: [
-        {id: "7A8A000000002A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 39}
-        {id: "7A8A000000002A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000002A12", auto: "disabled", type: "item", item: "embers:ember_grit", count: 8}
-      ]
-    }
-    {
-      id: "7A8A000000002B00"
-      title: "Fire on an Industrial Scale"
-      icon: "embers:ignem_reactor"
-      x: 31.0d
-      y: 6.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Place the Ignem Reactor next to the top sections of both active chambers. Feed it crystalline Ember.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Monitor the output with an Ember Dial. Compare yield with your Activator or Pressure Refinery.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Its multiplier adds the fuel and catalyst levels plus one. Keep those levels close and leave output capacity.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002A00"]
-      tasks: [
-        {id: "7A8A000000002B01", type: "item", item: "embers:ignem_reactor"}
-      ]
-      rewards: [
-        {id: "7A8A000000002B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 54}
-        {id: "7A8A000000002B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 3}
-        {id: "7A8A000000002B12", auto: "disabled", type: "item", item: "embers:ember_crystal_cluster", count: 2}
-      ]
-    }
-    {
-      id: "7A8A000000002C00"
-      title: "Water a Seed with Ember"
-      icon: "embers:ember_injector"
-      x: 29.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Find a metal Crystal Seed in small ruins. Place an Ember Injector facing it and power the Injector.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Watch the seed grow and release nuggets. Check its purity with a Tinker’s Lens.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Auram’s injector reach is one block. Breaking the seed removes its accumulated purity.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002900"]
-      tasks: [
-        {id: "7A8A000000002C01", type: "item", item: "embers:ember_injector"}
-      ]
-      rewards: [
-        {id: "7A8A000000002C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 39}
-        {id: "7A8A000000002C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000002C12", auto: "disabled", type: "item", item: "embers:dawnstone_plate", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000002D00"
-      title: "Steam Does the Work"
-      icon: "embers:wildfire_stirling"
-      x: 27.0d
-      y: 11.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Attach a Catalytic Plug or Wildfire Stirling to a compatible machine, with steam piped into the back.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Compare work speed with the Plug and Ember consumption with the Stirling. Try Dwarven Oil when a boiler’s expansion becomes difficult to manage.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Two Plugs can reach quadruple speed. Two Stirlings can cut cost to a quarter. Extra copies and long core chains have diminishing returns.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002900", "7A8A000000001700"]
-      tasks: [
-        {id: "7A8A000000002D01", type: "item", item: "embers:catalytic_plug"}
-        {id: "7A8A000000002D02", type: "item", item: "embers:wildfire_stirling"}
-      ]
-      rewards: [
-        {id: "7A8A000000002D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 42}
-        {id: "7A8A000000002D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000002D12", auto: "disabled", type: "item", item: "embers:fluid_pipe", count: 8}
-      ]
-    }
-    {
-      id: "7A8A000000002E00"
-      title: "A Hammer Blow in Dawnstone"
-      icon: "embers:dawnstone_anvil"
-      x: 29.0d
-      y: -9.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Place a Dawnstone Anvil. Load a documented repair material over a damaged tool, or try a breakdown recipe.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Finish the operation by hand with a Tinker Hammer. Check the output above the Anvil or in a Bin underneath.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"The Automatic Hammer works with Ember and redstone. This milestone records the player who lands the final manual blow.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002900"]
-      tasks: [
-        {id: "7A8A000000002E01", type: "auram:embers_milestone", milestone: "anvil", icon: "embers:dawnstone_anvil"}
-      ]
-      rewards: [
-        {id: "7A8A000000002E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 42}
-        {id: "7A8A000000002E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000002E12", auto: "disabled", type: "item", item: "embers:dawnstone_ingot", count: 4}
-      ]
-    }
-    {
-      id: "7A8A000000002F00"
-      title: "Teach the Metal Heat"
-      icon: "embers:inferno_forge"
-      x: 33.0d
-      y: -11.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Use the Dawnstone Anvil to attach an Ancient Motive Core to equipment. Use the piece until its Heat bar fills.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Power an Inferno Forge, open its hatch, add the hot item and crystalline Ember, then close the hatch. Recover your equipment and check that its level rose.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"More crystalline fuel improves the odds. A successfully tempered piece has an open augment slot.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002E00"]
-      shape: "hexagon"
-      size: 1.30d
-      tasks: [
-        {id: "7A8A000000002F01", type: "auram:embers_milestone", milestone: "tempered", icon: "embers:inferno_forge"}
-      ]
-      rewards: [
-        {id: "7A8A000000002F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 60}
-        {id: "7A8A000000002F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 3}
-        {id: "7A8A000000002F12", auto: "disabled", type: "item", item: "embers:ember_crystal_cluster", count: 2}
-      ]
-    }
-    {
-      id: "7A8A000000003000"
-      title: "A Work Worth Keeping"
-      icon: "embers:resonating_bell"
-      x: 37.0d
-      y: -11.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Select a slot-consuming augment that fits your tempered equipment. Use JEI’s Dawnstone Anvil view to confirm the pairing.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Put the gear below the augment and finish the hammering by hand. Inspect the result to see the augment and its occupied slot.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Try a weapon, armor or projectile effect whose purpose you understand. The Epic roll stocks future tempering and augments.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002F00"]
-      shape: "hexagon"
-      size: 1.30d
-      tasks: [
-        {id: "7A8A000000003001", type: "auram:embers_milestone", milestone: "augment", icon: "embers:resonating_bell"}
-      ]
-      rewards: [
-        {id: "7A8A000000003010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 81}
-        {id: "7A8A000000003011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 4}
-        {id: "7A8A000000003012", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7A8A000000003013", auto: "disabled", type: "item", item: "embers:dawnstone_plate", count: 12}
-        {id: "7A8A000000003014", auto: "disabled", type: "random", table_id: 8829870019413340163L}
-      ]
-    }
-    {
-      id: "7A8A000000003100"
-      title: "Break Down and Build Again"
-      icon: "embers:automatic_hammer"
-      x: 33.0d
-      y: -7.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Set an Automatic Hammer over the Dawnstone Anvil, then supply Ember and a redstone signal.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Try a repair on spare equipment. Consult the dismantling recipe before hammering a finished augmented tool on its own.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Dismantling removes augments while preserving the embedded Motive Core and its heat record.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002E00"]
-      tasks: [
-        {id: "7A8A000000003101", type: "item", item: "embers:automatic_hammer"}
-      ]
-      rewards: [
-        {id: "7A8A000000003110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 33}
-        {id: "7A8A000000003111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 1}
-        {id: "7A8A000000003112", auto: "disabled", type: "item", item: "embers:dawnstone_ingot", count: 3}
-      ]
-    }
-    {
-      id: "7A8A000000003200"
-      title: "Two Ways to Wear the Forge"
-      icon: "embers:inflictor_gem"
-      x: 37.0d
-      y: -16.0d
-      description: [
-        "{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
-        "{\"text\":\"• Use an Inflictor Gem to record a specific incoming damage type and stitch it into Ashen armor with string.\",\"color\":\"#f4e5d2\"}"
-        "{\"text\":\"• Compare that specialty with a compatible Inferno Forge augment, such as protection or mobility. Inspect the available slots before combining them.\",\"color\":\"#f4e5d2\"}"
-        ""
-        "{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-        "{\"text\":\"Gem sockets and tempering levels are separate systems. Check your armor’s tooltip to see what each contributes.\",\"color\":\"#decab0\"}"
-      ]
-      dependencies: ["7A8A000000002400", "7A8A000000003000"]
-      tasks: [
-        {id: "7A8A000000003201", type: "item", item: "embers:inflictor_gem"}
-        {id: "7A8A000000003202", type: "item", item: "embers:ashen_goggles"}
-      ]
-      rewards: [
-        {id: "7A8A000000003210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:pyrosmith", amount: 36}
-        {id: "7A8A000000003211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:pyrosmith", amount: 2}
-        {id: "7A8A000000003212", auto: "disabled", type: "item", item: "embers:ashen_fabric", count: 3}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "embers_rekindled"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "embers:ancient_codex"
+	id: "7A8A000000000000"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Open the Ancient Codex from Books, land a melee hit on an Ancient Golem, or take damage from one.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Ancient Golems close in to punch and also throw fireballs. Break line of sight to make space.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Discovery opens this Journal chapter and enrolls you as a Pyrosmith. A Codex read from the Book of Holding works too.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ancient_codex"
+			id: "7A8A000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			shape: "hexagon"
+			size: 1.3d
+			tasks: [{
+				icon: "embers:ancient_codex"
+				id: "7A8A000000000101"
+				milestone: "discovery"
+				type: "auram:embers_milestone"
+			}]
+			title: "Under the Ash"
+			x: -24.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A8A000000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Defeat an Ancient Golem yourself. Sidestep the projectile and strike while it closes the gap.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Keep the fragments and any Ancient Motive Core it drops for later.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"This victory qualifies you for Golem Ward in Adapt. A Motive Core can eventually make equipment absorb Heat.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ancient_motive_core"
+			id: "7A8A000000000200"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7A8A000000000210"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000000211"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000000212"
+					item: "minecraft:bread"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "embers:ancient_motive_core"
+				id: "7A8A000000000201"
+				milestone: "golem"
+				type: "auram:embers_milestone"
+			}]
+			title: "A Spark in the Ruins"
+			x: -21.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7A8A000000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Craft the Ancient Codex from an Ancient Motive Core and four Archaic Bricks. Read the first World entries.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Look up a recognized block by Ctrl-using the Codex on it. Its pages include machine diagrams and connections.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"The installed Codex has staged checkmarks. Use the Journal to plan builds and the Codex to inspect diagrams.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ancient_codex"
+			id: "7A8A000000000300"
+			rewards: [
+				{
+					amount: 18
+					auto: "no_toast"
+					id: "7A8A000000000310"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000000311"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000000312"
+					item: "minecraft:paper"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000000301"
+				item: "embers:ancient_codex"
+				type: "item"
+			}]
+			title: "The Dwarven Field Manual"
+			x: -21.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["7A8A000000000100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Mix clay and sand into Caminite Blend. Fire the blend and a Raw Caminite Plate to make the two ceramic forms.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Gather copper, lead and silver alongside the ceramic so your next recipes have stock.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Caminite is the shell of the early workshop. Use JEI to check which recipes need brick, plate or full masonry.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:caminite_plate"
+			id: "7A8A000000000400"
+			rewards: [
+				{
+					amount: 21
+					auto: "no_toast"
+					id: "7A8A000000000410"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000000411"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7A8A000000000412"
+					item: "embers:caminite_blend"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000000401"
+					item: "embers:caminite_brick"
+					type: "item"
+				}
+				{
+					id: "7A8A000000000402"
+					item: "embers:caminite_plate"
+					type: "item"
+				}
+			]
+			title: "Clay with a Backbone"
+			x: -20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A8A000000000400"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Craft an Atmospheric Gauge and compare readings in several places near bedrock.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Mark a promising site and leave room for a Bore, an access port and two material routes.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Ember concentration changes by location. The Field Chart later helps survey a larger area.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:atmospheric_gauge"
+			id: "7A8A000000000500"
+			rewards: [
+				{
+					amount: 27
+					auto: "no_toast"
+					id: "7A8A000000000510"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000000511"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000000501"
+				item: "embers:atmospheric_gauge"
+				type: "item"
+			}]
+			title: "Measure the Deep"
+			x: -17.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7A8A000000000400"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Make a Mechanical Core, Tinker Hammer and Tinker’s Lens.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Face the Mechanical Core into a machine port to expose its capabilities. Hold the lens to identify sides and pipe contents.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Auram allows up to three chained Mechanical Cores. Face each one toward the machine.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:mechanical_core"
+			id: "7A8A000000000600"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7A8A000000000610"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000000611"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7A8A000000000612"
+					item: "embers:caminite_plate"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000000601"
+					item: "embers:mechanical_core"
+					type: "item"
+				}
+				{
+					id: "7A8A000000000602"
+					item: "embers:tinker_hammer"
+					type: "item"
+				}
+				{
+					id: "7A8A000000000603"
+					item: "embers:tinker_lens"
+					type: "item"
+				}
+			]
+			title: "One Port, Many Jobs"
+			x: -17.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7A8A000000000600"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Attach an Extractor to the supply side and give it a redstone signal. Run the matching pipe to the destination.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Use the hammer to remove an unwanted connection, and a stick to clear a smoking jam.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Lead Item Pipes carry stacks. Iron Fluid Pipes carry liquid. An unpowered Extractor acts like pipe.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:item_extractor"
+			id: "7A8A000000000700"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7A8A000000000710"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000000711"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7A8A000000000712"
+					item: "embers:item_pipe"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7A8A000000000713"
+					item: "embers:fluid_pipe"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000000701"
+					item: "embers:item_extractor"
+					type: "item"
+				}
+				{
+					id: "7A8A000000000702"
+					item: "embers:fluid_extractor"
+					type: "item"
+				}
+				{
+					id: "7A8A000000000703"
+					item: "embers:item_pipe"
+					type: "item"
+				}
+				{
+					id: "7A8A000000000704"
+					item: "embers:fluid_pipe"
+					type: "item"
+				}
+			]
+			title: "The Workshop Has Veins"
+			x: -15.0d
+			y: -11.0d
+		}
+		{
+			dependencies: [
+				"7A8A000000000500"
+				"7A8A000000000600"
+			]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Place an Ember Bore where its blades touch bedrock. Feed ordinary furnace fuel through the access port.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Extract the Bore’s stock into storage with a hopper or a powered Extractor.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"A working Bore eventually collects Ember Shards and Crystals. Auram’s base attempt interval is 200 ticks.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ember_bore"
+			id: "7A8A000000000800"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7A8A000000000810"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000000811"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7A8A000000000812"
+					item: "minecraft:coal"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000000801"
+				item: "embers:ember_bore"
+				type: "item"
+			}]
+			title: "A Bore into Bedrock"
+			x: -14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A8A000000000800"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Install Excavation Buckets on the Bore as shown in the Codex.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Place gravel or snow where it touches the blades and collect the extra output.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"This is a separate use for the Bore. Keep your Ember extraction running at a site with a good reading.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:excavation_buckets"
+			id: "7A8A000000000900"
+			rewards: [
+				{
+					amount: 24
+					auto: "no_toast"
+					id: "7A8A000000000910"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000000911"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7A8A000000000912"
+					item: "minecraft:gravel"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000000901"
+				item: "embers:excavation_buckets"
+				type: "item"
+			}]
+			title: "Extra Teeth"
+			x: -11.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7A8A000000000800"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Collect an Ember Crystal from your fueled Bore. Save Shards and any Grit separately for other recipes.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Check fuel, access and the blade’s contact with bedrock if the collection stays empty.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Crystals are physical fuel. Your next machine converts them to Ember that other machines can use.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ember_crystal"
+			id: "7A8A000000000A00"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7A8A000000000A10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000000A11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7A8A000000000A12"
+					table_id: 8829870019413340161L
+					type: "random"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000000A01"
+				item: "embers:ember_crystal"
+				type: "item"
+			}]
+			title: "First Draw"
+			x: -11.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A8A000000000700"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Set a filter on an Item Transfer and route one material to a Bin. Try a powered Item Vacuum or Dropper on loose materials.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Use a Fluid Vessel for a small reserve, or add Caminite Rings to a Reservoir for bulk storage.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Each ring adds 40 buckets in Auram. Use the reservoir’s bottom connection or a valve on the appropriate layer.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:reservoir"
+			id: "7A8A000000000B00"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7A8A000000000B10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000000B11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000000B12"
+					item: "embers:caminite_plate"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000000B01"
+					item: "embers:item_transfer"
+					type: "item"
+				}
+				{
+					id: "7A8A000000000B02"
+					item: "embers:fluid_vessel"
+					type: "item"
+				}
+				{
+					id: "7A8A000000000B03"
+					item: "embers:reservoir"
+					type: "item"
+				}
+			]
+			title: "Sorted Stock and Spare Tanks"
+			x: -11.0d
+			y: -11.0d
+		}
+		{
+			dependencies: ["7A8A000000000A00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Feed Ember Crystals or Shards into the bottom of an Ember Activator.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Wait for orange Ember inside the cage at the top. Add a Heat Exchanger to the bottom if you want to process Ember Grit.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Grit needs the Heat Exchanger’s flat output bonus. For a handy readout, attach an Ember Dial.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ember_activator"
+			id: "7A8A000000000C00"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7A8A000000000C10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000000C11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7A8A000000000C12"
+					item: "minecraft:redstone"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000000C01"
+				item: "embers:ember_activator"
+				type: "item"
+			}]
+			title: "Wake the Ember"
+			x: -8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A8A000000000C00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Attach an Emitter to the source and a Receptor to a receiving machine. Right-click the Emitter then the Receptor with your Tinker Hammer.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Power the Emitter with redstone, then use the lens to check the link and watch for the orange packet.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"A full or overloaded destination can waste Ember. Watch its Ember Dial before scaling the source.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ember_receiver"
+			id: "7A8A000000000D00"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7A8A000000000D10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000000D11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000000D12"
+					item: "embers:copper_plate"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000000D01"
+					item: "embers:ember_emitter"
+					type: "item"
+				}
+				{
+					id: "7A8A000000000D02"
+					item: "embers:ember_receiver"
+					type: "item"
+				}
+			]
+			title: "Catch the Burst"
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A8A000000000D00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Link an Emitter to an Ember Relay and the Relay to a Receptor.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Try a Mirror Relay when a beam needs to reflect instead of being re-emitted from a second link.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"An Ember burst has a limited lifetime. Add relays along a long route and verify the last receiver fills.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ember_relay"
+			id: "7A8A000000000E00"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7A8A000000000E10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000000E11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000000E01"
+					item: "embers:ember_relay"
+					type: "item"
+				}
+				{
+					id: "7A8A000000000E02"
+					item: "embers:mirror_relay"
+					type: "item"
+				}
+			]
+			title: "Bounce the Line"
+			x: -5.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["7A8A000000000D00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Feed a Copper Cell through a Receptor and put an Emitter on its output side.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Read the stored Ember with an Ember Dial or the Tinker’s Lens. Pulse a downstream machine from the buffer.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"A broken Copper Cell retains its Ember. Save some capacity for intermittent devices.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:copper_cell"
+			id: "7A8A000000000F00"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7A8A000000000F10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000000F11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000000F12"
+					item: "embers:caminite_plate"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000000F01"
+					item: "embers:copper_cell"
+					type: "item"
+				}
+				{
+					id: "7A8A000000000F02"
+					item: "embers:ember_dial"
+					type: "item"
+				}
+			]
+			title: "A Copper Reserve"
+			x: -5.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["7A8A000000000F00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Supply a Hearth Coil with Ember and feed it a smeltable item. Check output after it heats up.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Install Heat Insulation to build a hotter coil that cools more slowly. Try a Clockwork Attenuator to tune a machine’s speed under redstone control.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Use Atmospheric Bellows for blasting or a Char Instiller for smoking. Install only one of those two upgrades.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:hearth_coil"
+			id: "7A8A000000001000"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7A8A000000001010"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000001011"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7A8A000000001012"
+					item: "minecraft:raw_iron"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000001001"
+					item: "embers:hearth_coil"
+					type: "item"
+				}
+				{
+					id: "7A8A000000001002"
+					item: "embers:heat_insulation"
+					type: "item"
+				}
+			]
+			title: "A Hearth That Stays Hot"
+			x: -2.0d
+			y: -11.0d
+		}
+		{
+			dependencies: ["7A8A000000000D00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Put metal into the top of a Melter and supply Ember to the lower section.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Read the liquid with a Fluid Dial. Attach a powered Fluid Extractor to move it to a vessel or to the next machine.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"A Geologic Separator faces the Melter’s lower block and recovers occasional extra output from eligible ores.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:melter"
+			id: "7A8A000000001100"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7A8A000000001110"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000001111"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7A8A000000001112"
+					item: "minecraft:raw_copper"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000001101"
+				item: "embers:melter"
+				type: "item"
+			}]
+			title: "Metal That Pours"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A8A000000001100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Point the tap of a Geologic Separator into the bottom section of a Melter.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Melt an ore with a separation recipe and provide an outlet for the bonus fluid or material.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Use JEI’s separator recipes to check which outputs an ore can produce. An ordinary ingot is not the same feedstock.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:geologic_separator"
+			id: "7A8A000000001200"
+			rewards: [
+				{
+					amount: 27
+					auto: "no_toast"
+					id: "7A8A000000001210"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000001211"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000001201"
+				item: "embers:geologic_separator"
+				type: "item"
+			}]
+			title: "Read the Tailings"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7A8A000000001100"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Place the Stamper two blocks above the Stamp Base. Fit a Plate Stamp and power the top with Ember.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Pipe a compatible molten metal into the base and check for a plate. Put a Bin below to catch later runs.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Swap dies for nuggets, gears or flat castings. Consult the installed recipes before changing the melt.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:stamper"
+			id: "7A8A000000001300"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7A8A000000001310"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000001311"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7A8A000000001312"
+					item: "embers:plate_stamp"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000001301"
+					item: "embers:stamper"
+					type: "item"
+				}
+				{
+					id: "7A8A000000001302"
+					item: "embers:stamp_base"
+					type: "item"
+				}
+				{
+					id: "7A8A000000001303"
+					item: "embers:plate_stamp"
+					type: "item"
+				}
+			]
+			title: "Two Blocks and a Die"
+			x: 1.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A8A000000001300"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Put equal parts molten gold and copper into different input faces at the bottom of a Mixer Centrifuge.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Power the top with Ember and extract molten Dawnstone from the top section.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Bottom faces are independent tanks. Avoid routing both fluids into the same face.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:mixer_centrifuge"
+			id: "7A8A000000001400"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7A8A000000001410"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000001411"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000001412"
+					item: "minecraft:gold_ingot"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000001413"
+					item: "minecraft:copper_ingot"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000001401"
+				item: "embers:mixer_centrifuge"
+				type: "item"
+			}]
+			title: "Gold Meets Copper"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A8A000000001400"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Run your molten Dawnstone through the Stamp Base with a Flat Stamp to cast an ingot.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Keep some alloy available for plate stamping, a Copper Charger and larger machine builds.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Dawnstone marks the move from a starter Ember network to metallurgy and personal equipment.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:dawnstone_ingot"
+			id: "7A8A000000001500"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7A8A000000001510"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A8A000000001511"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7A8A000000001512"
+					table_id: 8829870019413340162L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.3d
+			tasks: [{
+				id: "7A8A000000001501"
+				item: "embers:dawnstone_ingot"
+				type: "item"
+			}]
+			title: "First Dawnstone"
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A8A000000001500"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Supply a Pressure Refinery with Ember, water, and a crystal feed. Provide an outlet for its larger Ember yield.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Check its recipe and heat sources in the Codex. Use a Mechanical Pump to sustain the water supply.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Placed on metal with surrounding lava or fire, the Refinery can reach up to triple the Activator’s yield.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:pressure_refinery"
+			id: "7A8A000000001600"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7A8A000000001610"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000001611"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7A8A000000001612"
+					item: "minecraft:copper_ingot"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000001601"
+				item: "embers:pressure_refinery"
+				type: "item"
+			}]
+			title: "Pressure Pays"
+			x: 9.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["7A8A000000001600"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Pipe water into a Mini Boiler attached to an Ember-consuming or -producing machine.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Pipe steam to a tank or consumer before sustained operation. Shut it down if pressure builds with no outlet.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Auram leaves boiler ruptures enabled. Dwarven Oil is a later option for less expansion.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:mini_boiler"
+			id: "7A8A000000001700"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7A8A000000001710"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000001711"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7A8A000000001712"
+					item: "embers:fluid_pipe"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000001701"
+					item: "embers:mini_boiler"
+					type: "item"
+				}
+				{
+					id: "7A8A000000001702"
+					item: "embers:mechanical_pump"
+					type: "item"
+				}
+			]
+			title: "Capture the Waste Heat"
+			x: 12.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["7A8A000000001500"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Feed a Crystal Cell crystals to expand its capacity. Route a burst to a Beam Splitter and link each output.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Use an Ejector for high throughput and watch incoming limits at each Receptor.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"A Splitter’s large ports emit. Its small ports take input. Payload lost to a full receiver will not return.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:crystal_cell"
+			id: "7A8A000000001800"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7A8A000000001810"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000001811"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000001801"
+					item: "embers:crystal_cell"
+					type: "item"
+				}
+				{
+					id: "7A8A000000001802"
+					item: "embers:ember_ejector"
+					type: "item"
+				}
+				{
+					id: "7A8A000000001803"
+					item: "embers:beam_splitter"
+					type: "item"
+				}
+			]
+			title: "Split and Store"
+			x: 12.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7A8A000000001500"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Pipe Ember into a Copper Charger and right-click in a Mantle Jar. Take it out after charging.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Keep the Jar in inventory when using equipment. A Mantle Cartridge has to be held to supply Ember.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"An Ember Siphon beneath the charger reverses the operation. Curios also offers a lower-capacity Mantle Bulb.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ember_jar"
+			id: "7A8A000000001900"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7A8A000000001910"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000001911"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7A8A000000001912"
+					item: "embers:ember_crystal"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000001901"
+					item: "embers:copper_charger"
+					type: "item"
+				}
+				{
+					id: "7A8A000000001902"
+					item: "embers:ember_jar"
+					type: "item"
+				}
+			]
+			title: "Ember in Your Pocket"
+			x: 16.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7A8A000000001900"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Craft a Clockwork Pickaxe, Axe, or Grandhammer and keep a charged Jar with you.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• With the tool powered, break an appropriate block or land a hit. Look for the tool’s active effect and a drop in stored Ember.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Grandhammer mining destroys the block drops. A funded use qualifies you for Clockwork Economy.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:clockwork_pickaxe"
+			id: "7A8A000000001A00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7A8A000000001A10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000001A11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 5
+					id: "7A8A000000001A12"
+					item: "embers:ember_shard"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "embers:clockwork_pickaxe"
+				id: "7A8A000000001A01"
+				milestone: "clockwork"
+				type: "auram:embers_milestone"
+			}]
+			title: "A Tool with a Pulse"
+			x: 19.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["7A8A000000001900"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Craft a Cinder Staff or Blazing Ray. With Ember in your Jar, hold use to charge, then release into a safe backstop.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Try the Staff’s charged fireball or use the Ray for a straight shot.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"A funded charge qualifies you for Cinder Economy. Point both weapons clear of allies.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:cinder_staff"
+			id: "7A8A000000001B00"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7A8A000000001B10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000001B11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 5
+					id: "7A8A000000001B12"
+					item: "embers:ember_shard"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "embers:cinder_staff"
+				id: "7A8A000000001B01"
+				milestone: "weapon"
+				type: "auram:embers_milestone"
+			}]
+			title: "Cinder and Ray"
+			x: 19.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7A8A000000001500"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Power a Cinder Plinth with Ember and feed it a spare combustible item. Save the product for alchemy.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Put a Bin below the Plinth to collect the output during larger runs.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Keep a stock of Ash for recipes that call for it. Follow JEI for each recipe’s actual Tablet reagent.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:cinder_plinth"
+			id: "7A8A000000001C00"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7A8A000000001C10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000001C11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7A8A000000001C12"
+					item: "minecraft:charcoal"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000001C01"
+					item: "embers:cinder_plinth"
+					type: "item"
+				}
+				{
+					id: "7A8A000000001C02"
+					item: "embers:ash"
+					type: "item"
+				}
+			]
+			title: "Keep the Ash"
+			x: 10.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7A8A000000001500"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Use JEI to make Copper and Iron Aspecti, then craft the other metal Aspecti a recipe lists.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Fit Aspecti below pedestal tops. Put each actual ingredient on top of its pedestal.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Some codes omit a listed Aspectus and may use another more than once. Make spares before solving larger recipes.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:copper_aspectus"
+			id: "7A8A000000001D00"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7A8A000000001D10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000001D11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000001D12"
+					item: "embers:ember_shard"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000001D01"
+					item: "embers:copper_aspectus"
+					type: "item"
+				}
+				{
+					id: "7A8A000000001D02"
+					item: "embers:iron_aspectus"
+					type: "item"
+				}
+			]
+			title: "Metal with an Alignment"
+			x: 10.0d
+			y: -8.0d
+		}
+		{
+			dependencies: [
+				"7A8A000000001C00"
+				"7A8A000000001D00"
+			]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Place an Exchange Tablet and the pedestals shown by the Codex. Load a Tablet reagent and one ingredient per pedestal top.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Align a powered Beam Cannon with the Tablet. Stand outside the beam, then pulse it with redstone.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"For your first result leave the output below the Tablet clear so you can take the product by hand.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:alchemy_tablet"
+			id: "7A8A000000001E00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7A8A000000001E10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A8A000000001E11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000001E12"
+					item: "embers:caminite_plate"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000001E01"
+					item: "embers:alchemy_tablet"
+					type: "item"
+				}
+				{
+					id: "7A8A000000001E02"
+					item: "embers:alchemy_pedestal"
+					type: "item"
+				}
+				{
+					id: "7A8A000000001E03"
+					item: "embers:beam_cannon"
+					type: "item"
+				}
+			]
+			title: "The Exchange Table"
+			x: 13.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["7A8A000000001E00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Load failed Alchemical Waste into a Codebreaking Slate to compare attempts. Keep the ingredients fixed while changing Aspecti.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Count lit spots as exact matches and pale spots as a correct Aspectus on the wrong ingredient. Change one assignment at a time.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"The marks are counts, with no fixed order. Take a break between guesses to restock the consumed ingredients.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:codebreaking_slate"
+			id: "7A8A000000001F00"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7A8A000000001F10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000001F11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7A8A000000001F12"
+					item: "embers:ash"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000001F01"
+				item: "embers:codebreaking_slate"
+				type: "item"
+			}]
+			title: "Read the Scars in the Ash"
+			x: 16.0d
+			y: -10.0d
+		}
+		{
+			dependencies: ["7A8A000000001E00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Select an available exchange recipe in JEI. Match its reagent and ingredients and solve the Aspectus assignments if the recipe calls for them.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Pulse the Tablet. When you hear success, right-click it empty-handed to collect the finished product.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"A successful hand collection qualifies you for Ashen Insulation. Leave a Bin off this Tablet for the hand-in.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:alchemy_tablet"
+			id: "7A8A000000002000"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7A8A000000002010"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A8A000000002011"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7A8A000000002012"
+					item: "embers:ash"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.3d
+			tasks: [{
+				icon: "embers:alchemy_tablet"
+				id: "7A8A000000002001"
+				milestone: "alchemy"
+				type: "auram:embers_milestone"
+			}]
+			title: "The First True Exchange"
+			x: 17.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7A8A000000001F00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Attach a Mnemonic Inscriber to the Tablet and supply paper before a successful exchange.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Keep the resulting Alchemical Note with the recipe. Try the Entropic Enumerator separately if you want to experiment with looser matches.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"The Enumerator can still fail randomly. The recorded combination is useful for a repeatable workshop.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:mnemonic_inscriber"
+			id: "7A8A000000002100"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7A8A000000002110"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000002111"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7A8A000000002112"
+					item: "minecraft:paper"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000002101"
+					item: "embers:mnemonic_inscriber"
+					type: "item"
+				}
+				{
+					id: "7A8A000000002102"
+					item: "embers:alchemical_note"
+					type: "item"
+				}
+			]
+			title: "Write Down the Answer"
+			x: 19.0d
+			y: -12.0d
+		}
+		{
+			dependencies: ["7A8A000000002000"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Find the simple exchanges for Adhesive and Isolated Materia in JEI. Keep the outputs for crafting and repairs.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Check the branches for Archaic Brick and reproducing a Motive Core if your first golem only dropped fragments.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Adhesive is a slime substitute. Isolated Materia can serve as a Dawnstone Anvil repair material.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:adhesive"
+			id: "7A8A000000002200"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7A8A000000002210"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000002211"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000002212"
+					item: "embers:ash"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000002201"
+					item: "embers:adhesive"
+					type: "item"
+				}
+				{
+					id: "7A8A000000002202"
+					item: "embers:isolated_materia"
+					type: "item"
+				}
+			]
+			title: "An Alchemist’s Supply Shelf"
+			x: 22.0d
+			y: -13.0d
+		}
+		{
+			dependencies: ["7A8A000000002200"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Combine the listed quartz and Ember ingredients by alchemy to get a Glimmer Crystal.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Use it to place temporary lights, then carry it back into sunlight to regain charge.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"The Glimmer Lamp is a permanent build option. Keep the portable crystal for surveying new bore sites.\",\"color\":\"#decab0\"}"
+			]
+			icon: {
+				Count: 1
+				id: "embers:glimmer_crystal"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7A8A000000002300"
+			rewards: [
+				{
+					amount: 27
+					auto: "no_toast"
+					id: "7A8A000000002310"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000002311"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000002312"
+					item: "minecraft:quartz"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000002301"
+				item: {
+					Count: 1
+					id: "embers:glimmer_crystal"
+					tag: {
+						Damage: 0
+					}
+				}
+				type: "item"
+			}]
+			title: "Light for the Deep"
+			x: 25.0d
+			y: -13.0d
+		}
+		{
+			dependencies: ["7A8A000000002000"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Use alchemy to make Ashen Fabric, then craft the Ashen Cloak. Check JEI for Goggles, Leggings and Boots.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Study Inflictor Gems and how their captured damage type can be stitched into an armor piece.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"An Ashen Cloak activates the benefit of Ashen Insulation once purchased. Inflictor slots vary by armor piece.\",\"color\":\"#decab0\"}"
+			]
+			icon: {
+				Count: 1
+				id: "embers:ashen_cloak"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7A8A000000002400"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7A8A000000002410"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000002411"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7A8A000000002412"
+					item: "minecraft:string"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000002401"
+				item: {
+					Count: 1
+					id: "embers:ashen_cloak"
+					tag: {
+						Damage: 0
+					}
+				}
+				type: "item"
+			}]
+			title: "Thread through Ash"
+			x: 21.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["7A8A000000002000"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Use the Tyrfing alchemy recipe shown in JEI to reshape a Lead Sword.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Defeat a hostile creature with a direct hit. Try it against armour to see the blade’s specialty.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Your own kill unlocks Tyrfing Edge. The native armor-dependent bonus still applies.\",\"color\":\"#decab0\"}"
+			]
+			icon: {
+				Count: 1
+				id: "embers:tyrfing"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7A8A000000002500"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7A8A000000002510"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000002511"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000002512"
+					item: "embers:lead_ingot"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "embers:tyrfing"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7A8A000000002501"
+				milestone: "tyrfing"
+				type: "auram:embers_milestone"
+			}]
+			title: "A Blade for Armoured Foes"
+			x: 21.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A8A000000002700"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Make a Mantle Bulb and charge it. Equip it in a Curios slot and try using powered gear.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Look up the Ember Ring, Amulet and Belt for other ways to stretch each full charge.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"The Bulb carries less Ember than a Jar but leaves ordinary slots free. Curios is installed in Auram.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ember_bulb"
+			id: "7A8A000000002600"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7A8A000000002610"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000002611"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000002601"
+				item: "embers:ember_bulb"
+				type: "item"
+			}]
+			title: "A Smaller Ember Reserve"
+			x: 25.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A8A000000002000"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Run the Ember Crystal Cluster exchange using the reagent and crystal pieces shown in JEI.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Save one cluster intact for the Wildfire Core exchange and reserve others for high-output projects.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"A cluster is a concentrated reagent. Your starter network still runs well on ordinary crystal fuel.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ember_crystal_cluster"
+			id: "7A8A000000002700"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7A8A000000002710"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000002711"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7A8A000000002712"
+					item: "embers:ember_shard"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000002701"
+				item: "embers:ember_crystal_cluster"
+				type: "item"
+			}]
+			title: "From Shards to Clusters"
+			x: 21.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7A8A000000002700"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Build a Field Chart and take it back to your deep workshop. Right-click to compare the region’s base Ember readings.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Choose another bore site with a strong reading and enough space to route fuel and crystals.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Keep the Atmospheric Gauge for a quick local check when the larger chart points you to a promising area.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:field_chart"
+			id: "7A8A000000002800"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7A8A000000002810"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000002811"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000002801"
+				item: "embers:field_chart"
+				type: "item"
+			}]
+			title: "Read the Ember Field"
+			x: 25.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["7A8A000000002700"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Use the Wildfire Core alchemy recipe to refine a Cluster. Leave its finished result in the Exchange Tablet, then take it by hand.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Keep the Core as a component for a high-temperature machine.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Wildfire opens the Smithing part of the Codex. The Journal’s power upgrades and forge branch now diverge.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:wildfire_core"
+			id: "7A8A000000002900"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7A8A000000002910"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A8A000000002911"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7A8A000000002912"
+					item: "embers:ash"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.3d
+			tasks: [{
+				icon: "embers:wildfire_core"
+				id: "7A8A000000002901"
+				milestone: "wildfire"
+				type: "auram:embers_milestone"
+			}]
+			title: "Tame the Cluster"
+			x: 25.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7A8A000000002900"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Put a fuel such as coal into the Combustion Chamber. Feed a compatible catalyst such as Ember Grit into the Catalysis Chamber.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Match the levels closely before coupling them to a Reactor. Check the Codex tables when changing either feed.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Coal and Ember Grit both have level two. Begin with that pair before spending stronger materials.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:combustion_chamber"
+			id: "7A8A000000002A00"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7A8A000000002A10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000002A11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7A8A000000002A12"
+					item: "embers:ember_grit"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000002A01"
+					item: "embers:combustion_chamber"
+					type: "item"
+				}
+				{
+					id: "7A8A000000002A02"
+					item: "embers:catalysis_chamber"
+					type: "item"
+				}
+			]
+			title: "Twin Chambers"
+			x: 27.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7A8A000000002A00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Place the Ignem Reactor next to the top sections of both active chambers. Feed it crystalline Ember.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Monitor the output with an Ember Dial. Compare yield with your Activator or Pressure Refinery.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Its multiplier adds the fuel and catalyst levels plus one. Keep those levels close and leave output capacity.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ignem_reactor"
+			id: "7A8A000000002B00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7A8A000000002B10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A8A000000002B11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7A8A000000002B12"
+					item: "embers:ember_crystal_cluster"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000002B01"
+				item: "embers:ignem_reactor"
+				type: "item"
+			}]
+			title: "Fire on an Industrial Scale"
+			x: 31.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7A8A000000002900"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Find a metal Crystal Seed in small ruins. Place an Ember Injector facing it and power the Injector.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Watch the seed grow and release nuggets. Check its purity with a Tinker’s Lens.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Auram’s injector reach is one block. Breaking the seed removes its accumulated purity.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:ember_injector"
+			id: "7A8A000000002C00"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7A8A000000002C10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000002C11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000002C12"
+					item: "embers:dawnstone_plate"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000002C01"
+				item: "embers:ember_injector"
+				type: "item"
+			}]
+			title: "Water a Seed with Ember"
+			x: 29.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"7A8A000000002900"
+				"7A8A000000001700"
+			]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Attach a Catalytic Plug or Wildfire Stirling to a compatible machine, with steam piped into the back.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Compare work speed with the Plug and Ember consumption with the Stirling. Try Dwarven Oil when a boiler’s expansion becomes difficult to manage.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Two Plugs can reach quadruple speed. Two Stirlings can cut cost to a quarter. Extra copies and long core chains have diminishing returns.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:wildfire_stirling"
+			id: "7A8A000000002D00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7A8A000000002D10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000002D11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7A8A000000002D12"
+					item: "embers:fluid_pipe"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000002D01"
+					item: "embers:catalytic_plug"
+					type: "item"
+				}
+				{
+					id: "7A8A000000002D02"
+					item: "embers:wildfire_stirling"
+					type: "item"
+				}
+			]
+			title: "Steam Does the Work"
+			x: 27.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["7A8A000000002900"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Place a Dawnstone Anvil. Load a documented repair material over a damaged tool, or try a breakdown recipe.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Finish the operation by hand with a Tinker Hammer. Check the output above the Anvil or in a Bin underneath.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"The Automatic Hammer works with Ember and redstone. This milestone records the player who lands the final manual blow.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:dawnstone_anvil"
+			id: "7A8A000000002E00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7A8A000000002E10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000002E11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7A8A000000002E12"
+					item: "embers:dawnstone_ingot"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "embers:dawnstone_anvil"
+				id: "7A8A000000002E01"
+				milestone: "anvil"
+				type: "auram:embers_milestone"
+			}]
+			title: "A Hammer Blow in Dawnstone"
+			x: 29.0d
+			y: -9.0d
+		}
+		{
+			dependencies: ["7A8A000000002E00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Use the Dawnstone Anvil to attach an Ancient Motive Core to equipment. Use the piece until its Heat bar fills.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Power an Inferno Forge, open its hatch, add the hot item and crystalline Ember, then close the hatch. Recover your equipment and check that its level rose.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"More crystalline fuel improves the odds. A successfully tempered piece has an open augment slot.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:inferno_forge"
+			id: "7A8A000000002F00"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7A8A000000002F10"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7A8A000000002F11"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7A8A000000002F12"
+					item: "embers:ember_crystal_cluster"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.3d
+			tasks: [{
+				icon: "embers:inferno_forge"
+				id: "7A8A000000002F01"
+				milestone: "tempered"
+				type: "auram:embers_milestone"
+			}]
+			title: "Teach the Metal Heat"
+			x: 33.0d
+			y: -11.0d
+		}
+		{
+			dependencies: ["7A8A000000002F00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Select a slot-consuming augment that fits your tempered equipment. Use JEI’s Dawnstone Anvil view to confirm the pairing.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Put the gear below the augment and finish the hammering by hand. Inspect the result to see the augment and its occupied slot.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Try a weapon, armor or projectile effect whose purpose you understand. The Epic roll stocks future tempering and augments.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:resonating_bell"
+			id: "7A8A000000003000"
+			rewards: [
+				{
+					amount: 81
+					auto: "no_toast"
+					id: "7A8A000000003010"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7A8A000000003011"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000003012"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7A8A000000003013"
+					item: "embers:dawnstone_plate"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7A8A000000003014"
+					table_id: 8829870019413340163L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.3d
+			tasks: [{
+				icon: "embers:resonating_bell"
+				id: "7A8A000000003001"
+				milestone: "augment"
+				type: "auram:embers_milestone"
+			}]
+			title: "A Work Worth Keeping"
+			x: 37.0d
+			y: -11.0d
+		}
+		{
+			dependencies: ["7A8A000000002E00"]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Set an Automatic Hammer over the Dawnstone Anvil, then supply Ember and a redstone signal.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Try a repair on spare equipment. Consult the dismantling recipe before hammering a finished augmented tool on its own.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Dismantling removes augments while preserving the embedded Motive Core and its heat record.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:automatic_hammer"
+			id: "7A8A000000003100"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7A8A000000003110"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7A8A000000003111"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7A8A000000003112"
+					item: "embers:dawnstone_ingot"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7A8A000000003101"
+				item: "embers:automatic_hammer"
+				type: "item"
+			}]
+			title: "Break Down and Build Again"
+			x: 33.0d
+			y: -7.0d
+		}
+		{
+			dependencies: [
+				"7A8A000000002400"
+				"7A8A000000003000"
+			]
+			description: [
+				"{\"text\":\"Fieldwork\",\"color\":\"#f6a332\",\"bold\":true}"
+				"{\"text\":\"• Use an Inflictor Gem to record a specific incoming damage type and stitch it into Ashen armor with string.\",\"color\":\"#f4e5d2\"}"
+				"{\"text\":\"• Compare that specialty with a compatible Inferno Forge augment, such as protection or mobility. Inspect the available slots before combining them.\",\"color\":\"#f4e5d2\"}"
+				""
+				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Gem sockets and tempering levels are separate systems. Check your armor’s tooltip to see what each contributes.\",\"color\":\"#decab0\"}"
+			]
+			icon: "embers:inflictor_gem"
+			id: "7A8A000000003200"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7A8A000000003210"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7A8A000000003211"
+					skill: "auram:pyrosmith"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7A8A000000003212"
+					item: "embers:ashen_fabric"
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "7A8A000000003201"
+					item: "embers:inflictor_gem"
+					type: "item"
+				}
+				{
+					id: "7A8A000000003202"
+					item: {
+						Count: 1
+						id: "embers:ashen_goggles"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+			]
+			title: "Two Ways to Wear the Forge"
+			x: 37.0d
+			y: -16.0d
+		}
+	]
+	title: "Embers Rekindled"
 }

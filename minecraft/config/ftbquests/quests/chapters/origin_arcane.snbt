@@ -1,145 +1,190 @@
 {
-  id: "7AD2010000000000"
-  group: "7AD2000000000000"
-  filename: "origin_arcane"
-  title: "Arcane"
-  icon: "minecraft:amethyst_shard"
-  order_index: 0
-  default_quest_shape: "hexagon"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AD2010000000100"
-      title: "Under the Mushroom Canopy"
-      icon: "minecraft:amethyst_shard"
-      x: 0d
-      y: 0d
-      size: 1.65d
-      invisible: 1b
-      invisible_until_tasks: 1
-      description: [
-        "{\"text\":\"First camp\",\"color\":\"#d6a7ef\",\"bold\":true}"
-        "• Start with shelter, food and iron. The golden axe is for wood. Bring a shield when you leave camp."
-        "• Open Books for Lexica Botania or the Thaumonomicon. Choose one magic route. You can hunt bosses while you study."
-        ""
-        "{\"text\":\"Leaving the forest\",\"color\":\"#d6a7ef\",\"bold\":true}"
-        "Finish one magic route and earn proof from two different late Twilight Forest bosses. Use the linked Journal quests for the steps along each route."
-      ]
-      tasks: [
-        {id: "7AD2010000000101", type: "auram:arcane_origin_milestone", milestone: "arrive", icon: "minecraft:amethyst_shard"}
-      ]
-    },
-    {
-      id: "7AD2010000000200"
-      title: "The Runic Garden"
-      icon: "botania:runic_altar"
-      x: -4d
-      y: 3.5d
-      size: 1.4d
-      optional: 1b
-      dependencies: ["7AD2010000000100"]
-      description: [
-        "{\"text\":\"Botania route\",\"color\":\"#a6d89a\",\"bold\":true}"
-        "• Plant a Pure Daisy. Place Twilight Oak Logs and Mossy Mazestone beside it for Livingwood and Livingrock. Search a Labyrinth for the mossy stone after the Lich."
-        "• Run Endoflames into a Mana Spreader and a Diluted Mana Pool. Infuse an Ironwood Ingot for Manasteel and an Ender Pearl for the altar. Check the Lich Tower chests for pearls."
-        "• Make a Runic Altar. For a Rune of Earth, use a Mana Powder, Manasteel Ingot, Stone, Block of Coal and a mushroom. Feed mana to the altar."
-        ""
-        "{\"text\":\"Finish the rune\",\"color\":\"#a6d89a\",\"bold\":true}"
-        "When the altar is charged, add Livingrock and use the Wand of the Forest. Any successful rune you finish yourself counts."
-      ]
-      tasks: [
-        {id: "7AD2010000000201", type: "auram:arcane_origin_milestone", milestone: "botania", icon: "botania:rune_earth"}
-      ]
-    },
-    {
-      id: "7AD2010000000300"
-      title: "The Working Matrix"
-      icon: "thaumaturge:infusion_matrix"
-      x: 0d
-      y: 3.5d
-      size: 1.4d
-      optional: 1b
-      dependencies: ["7AD2010000000100"]
-      description: [
-        "{\"text\":\"Thaumcraft route\",\"color\":\"#d6a7ef\",\"bold\":true}"
-        "• Follow First Steps in the Thaumonomicon. Make the Arcane Workbench and Thaumometer, then scan for observations. Twilight caves have the six primal crystals and quartz."
-        "• Work through Alchemy and the Infusion research. Set up the Matrix and pedestals from the guide, then distill the essentia the recipe needs."
-        "• Try a Cloud Ring with a Mundane Ring, Aer Crystal, feather and 50 Aer essentia. Place the ingredients symmetrically and start the infusion yourself."
-        ""
-        "{\"text\":\"Watch the center pedestal\",\"color\":\"#d6a7ef\",\"bold\":true}"
-        "Credit arrives when a successful infusion leaves its result. Any infusion recipe counts."
-      ]
-      tasks: [
-        {id: "7AD2010000000301", type: "auram:arcane_origin_milestone", milestone: "thaumcraft", icon: "thaumaturge:infusion_matrix"}
-      ]
-    },
-    {
-      id: "7AD2010000000400"
-      title: "One Art Mastered"
-      icon: "minecraft:enchanted_book"
-      x: -2d
-      y: 6.4d
-      size: 1.27d
-      dependencies: ["7AD2010000000200", "7AD2010000000300"]
-      dependency_requirement: "one_completed"
-      description: [
-        "{\"text\":\"Choose your craft\",\"color\":\"#d6a7ef\",\"bold\":true}"
-        "• Complete The Runic Garden or The Working Matrix. Either one qualifies."
-      ]
-      tasks: [
-        {id: "7AD2010000000401", type: "auram:arcane_origin_milestone", milestone: "magic", icon: "minecraft:enchanted_book"}
-      ]
-    },
-    {
-      id: "7AD2010000000500"
-      title: "Two Crowns of Twilight"
-      icon: "twilightforest:snow_queen_trophy"
-      x: 4d
-      y: 3.5d
-      size: 1.4d
-      dependencies: ["7AD2010000000100"]
-      description: [
-        "{\"text\":\"Follow the realm's boss routes\",\"color\":\"#a6d89a\",\"bold\":true}"
-        "• Start with the Naga and Lich. Then choose two branches below. The linked Twilight Forest Journal shows each prerequisite."
-        "• Swamp: defeat the Minoshroom in its Labyrinth before challenging the Hydra."
-        "• Dark Forest: use a trophy at the Knight Stronghold, defeat the Knight Phantoms, then climb the Dark Tower to the Ur-Ghast."
-        "• Glacier: defeat the Alpha Yeti, then find the Snow Queen in the Aurora Palace."
-        ""
-        "{\"text\":\"Keep the trophies\",\"color\":\"#a6d89a\",\"bold\":true}"
-        "Defeat two different listed bosses or take their trophies into your own inventory while in Twilight Forest. Kill credit and trophy credit can be mixed. Trophies stay with you."
-      ]
-      tasks: [
-        {id: "7AD2010000000501", type: "auram:arcane_origin_milestone", milestone: "forest", icon: "twilightforest:snow_queen_trophy"}
-      ]
-    },
-    {
-      id: "7AD2010000000600"
-      title: "Beyond the Canopy"
-      icon: "minecraft:compass"
-      x: 0.85d
-      y: 9.35d
-      size: 1.75d
-      dependencies: ["7AD2010000000400", "7AD2010000000500"]
-      description: [
-        "{\"text\":\"Open the way\",\"color\":\"#d6a7ef\",\"bold\":true}"
-        "• Finish either magic route and earn proof from two of the late bosses to unlock dimensional travel. The reward applies automatically once your own work qualifies."
-        "• Use a Twilight Forest portal to return to the Overworld. Afterward you can use other portals and accept cross-dimension teleports."
-        ""
-        "{\"text\":\"Travel is personal\",\"color\":\"#d6a7ef\",\"bold\":true}"
-        "Your party can explore together. Each Arcane player needs their own craft and two boss proofs to leave."
-      ]
-      tasks: [
-        {id: "7AD2010000000601", type: "auram:arcane_origin_milestone", milestone: "release", icon: "minecraft:compass"}
-      ]
-      rewards: [
-        {id: "7AD2010000000611", type: "auram:origin_travel", auto: "no_toast", team_reward: 0b}
-      ]
-    }
-  ]
-  quest_links: [
-    {id: "7AD2010000001001", linked_quest: "7A6A000000000100", x: -6.35d, y: 3.5d, size: 0.95d}
-    {id: "7AD2010000001002", linked_quest: "7A4A000000000500", x: 1.45d, y: 5.1d, size: 0.95d}
-    {id: "7AD2010000001003", linked_quest: "7AD1080000000100", x: 6.35d, y: 3.5d, size: 0.95d}
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "hexagon"
+	filename: "origin_arcane"
+	group: "7AD2000000000000"
+	hide_quest_until_deps_complete: true
+	icon: "minecraft:amethyst_shard"
+	id: "7AD2010000000000"
+	order_index: 0
+	quest_links: [
+		{
+			id: "7AD2010000001001"
+			linked_quest: "7A6A000000000100"
+			size: 0.95d
+			x: -6.35d
+			y: 3.5d
+		}
+		{
+			id: "7AD2010000001002"
+			linked_quest: "7A4A000000000500"
+			size: 0.95d
+			x: 1.45d
+			y: 5.1d
+		}
+		{
+			id: "7AD2010000001003"
+			linked_quest: "7AD1080000000100"
+			size: 0.95d
+			x: 6.35d
+			y: 3.5d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"First camp\",\"color\":\"#d6a7ef\",\"bold\":true}"
+				"• Start with shelter, food and iron. The golden axe is for wood. Bring a shield when you leave camp."
+				"• Open Books for Lexica Botania or the Thaumonomicon. Choose one magic route. You can hunt bosses while you study."
+				""
+				"{\"text\":\"Leaving the forest\",\"color\":\"#d6a7ef\",\"bold\":true}"
+				"Finish one magic route and earn proof from two different late Twilight Forest bosses. Use the linked Journal quests for the steps along each route."
+			]
+			icon: "minecraft:amethyst_shard"
+			id: "7AD2010000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			size: 1.65d
+			tasks: [{
+				icon: "minecraft:amethyst_shard"
+				id: "7AD2010000000101"
+				milestone: "arrive"
+				type: "auram:arcane_origin_milestone"
+			}]
+			title: "Under the Mushroom Canopy"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AD2010000000100"]
+			description: [
+				"{\"text\":\"Botania route\",\"color\":\"#a6d89a\",\"bold\":true}"
+				"• Plant a Pure Daisy. Place Twilight Oak Logs and Mossy Mazestone beside it for Livingwood and Livingrock. Search a Labyrinth for the mossy stone after the Lich."
+				"• Run Endoflames into a Mana Spreader and a Diluted Mana Pool. Infuse an Ironwood Ingot for Manasteel and an Ender Pearl for the altar. Check the Lich Tower chests for pearls."
+				"• Make a Runic Altar. For a Rune of Earth, use a Mana Powder, Manasteel Ingot, Stone, Block of Coal and a mushroom. Feed mana to the altar."
+				""
+				"{\"text\":\"Finish the rune\",\"color\":\"#a6d89a\",\"bold\":true}"
+				"When the altar is charged, add Livingrock and use the Wand of the Forest. Any successful rune you finish yourself counts."
+			]
+			icon: "botania:runic_altar"
+			id: "7AD2010000000200"
+			optional: true
+			size: 1.4d
+			tasks: [{
+				icon: "botania:rune_earth"
+				id: "7AD2010000000201"
+				milestone: "botania"
+				type: "auram:arcane_origin_milestone"
+			}]
+			title: "The Runic Garden"
+			x: -4.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["7AD2010000000100"]
+			description: [
+				"{\"text\":\"Thaumcraft route\",\"color\":\"#d6a7ef\",\"bold\":true}"
+				"• Follow First Steps in the Thaumonomicon. Make the Arcane Workbench and Thaumometer, then scan for observations. Twilight caves have the six primal crystals and quartz."
+				"• Work through Alchemy and the Infusion research. Set up the Matrix and pedestals from the guide, then distill the essentia the recipe needs."
+				"• Try a Cloud Ring with a Mundane Ring, Aer Crystal, feather and 50 Aer essentia. Place the ingredients symmetrically and start the infusion yourself."
+				""
+				"{\"text\":\"Watch the center pedestal\",\"color\":\"#d6a7ef\",\"bold\":true}"
+				"Credit arrives when a successful infusion leaves its result. Any infusion recipe counts."
+			]
+			icon: "thaumaturge:infusion_matrix"
+			id: "7AD2010000000300"
+			optional: true
+			size: 1.4d
+			tasks: [{
+				icon: "thaumaturge:infusion_matrix"
+				id: "7AD2010000000301"
+				milestone: "thaumcraft"
+				type: "auram:arcane_origin_milestone"
+			}]
+			title: "The Working Matrix"
+			x: 0.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"7AD2010000000200"
+				"7AD2010000000300"
+			]
+			dependency_requirement: "one_completed"
+			description: [
+				"{\"text\":\"Choose your craft\",\"color\":\"#d6a7ef\",\"bold\":true}"
+				"• Complete The Runic Garden or The Working Matrix. Either one qualifies."
+			]
+			icon: "minecraft:enchanted_book"
+			id: "7AD2010000000400"
+			size: 1.27d
+			tasks: [{
+				icon: "minecraft:enchanted_book"
+				id: "7AD2010000000401"
+				milestone: "magic"
+				type: "auram:arcane_origin_milestone"
+			}]
+			title: "One Art Mastered"
+			x: -2.0d
+			y: 6.4d
+		}
+		{
+			dependencies: ["7AD2010000000100"]
+			description: [
+				"{\"text\":\"Follow the realm's boss routes\",\"color\":\"#a6d89a\",\"bold\":true}"
+				"• Start with the Naga and Lich. Then choose two branches below. The linked Twilight Forest Journal shows each prerequisite."
+				"• Swamp: defeat the Minoshroom in its Labyrinth before challenging the Hydra."
+				"• Dark Forest: use a trophy at the Knight Stronghold, defeat the Knight Phantoms, then climb the Dark Tower to the Ur-Ghast."
+				"• Glacier: defeat the Alpha Yeti, then find the Snow Queen in the Aurora Palace."
+				""
+				"{\"text\":\"Keep the trophies\",\"color\":\"#a6d89a\",\"bold\":true}"
+				"Defeat two different listed bosses or take their trophies into your own inventory while in Twilight Forest. Kill credit and trophy credit can be mixed. Trophies stay with you."
+			]
+			icon: "twilightforest:snow_queen_trophy"
+			id: "7AD2010000000500"
+			size: 1.4d
+			tasks: [{
+				icon: "twilightforest:snow_queen_trophy"
+				id: "7AD2010000000501"
+				milestone: "forest"
+				type: "auram:arcane_origin_milestone"
+			}]
+			title: "Two Crowns of Twilight"
+			x: 4.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"7AD2010000000400"
+				"7AD2010000000500"
+			]
+			description: [
+				"{\"text\":\"Open the way\",\"color\":\"#d6a7ef\",\"bold\":true}"
+				"• Finish either magic route and earn proof from two of the late bosses to unlock dimensional travel. The reward applies automatically once your own work qualifies."
+				"• Use a Twilight Forest portal to return to the Overworld. Afterward you can use other portals and accept cross-dimension teleports."
+				""
+				"{\"text\":\"Travel is personal\",\"color\":\"#d6a7ef\",\"bold\":true}"
+				"Your party can explore together. Each Arcane player needs their own craft and two boss proofs to leave."
+			]
+			icon: "minecraft:compass"
+			id: "7AD2010000000600"
+			rewards: [{
+				auto: "no_toast"
+				id: "7AD2010000000611"
+				team_reward: false
+				type: "auram:origin_travel"
+			}]
+			size: 1.75d
+			tasks: [{
+				icon: "minecraft:compass"
+				id: "7AD2010000000601"
+				milestone: "release"
+				type: "auram:arcane_origin_milestone"
+			}]
+			title: "Beyond the Canopy"
+			x: 0.85d
+			y: 9.35d
+		}
+	]
+	title: "Arcane"
 }

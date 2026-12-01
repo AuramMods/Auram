@@ -1,14 +1,24 @@
 {
-  id: "7B0AF00000000200"
-  title: "Witchery Rare Alchemical Stocks"
-  loot_size: 1
-  rewards: [
-    {item: "witchery:gypsum", count: 3, weight: 22.0f}
-    {item: "witchery:oil_of_vitriol", count: 2, weight: 18.0f}
-    {item: "witchery:tear_of_the_goddess", count: 2, weight: 16.0f}
-    {item: "witchery:odour_of_purity", count: 2, weight: 14.0f}
-    {item: "witchery:whiff_of_magic", count: 2, weight: 13.0f}
-    {item: "witchery:chalkritual", count: 1, weight: 10.0f}
-    {item: "witchery:infernal_blood", count: 1, weight: 7.0f}
-  ]
+	id: "7B0AF00000000200"
+	loot_size: 1
+	order_index: 42
+	rewards: [
+		{ count: 3, item: "witchery:gypsum", weight: 22.0f }
+		{ count: 2, item: "witchery:oil_of_vitriol", weight: 18.0f }
+		{ count: 2, item: "witchery:tear_of_the_goddess", weight: 16.0f }
+		{ count: 2, item: "witchery:odour_of_purity", weight: 14.0f }
+		{ count: 2, item: "witchery:whiff_of_magic", weight: 13.0f }
+		{
+			item: {
+				Count: 1
+				id: "witchery:chalkritual"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 10.0f
+		}
+		{ item: "witchery:infernal_blood", weight: 7.0f }
+	]
+	title: "Witchery Rare Alchemical Stocks"
 }

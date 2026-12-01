@@ -1,13 +1,23 @@
 {
-  id: "7AFF00000000F002"
-  title: "Nomadic Tents · Rare Caravan Supplies"
-  loot_size: 1
-  rewards: [
-    {item: "nomadictents:tent_canvas", count: 6, weight: 5.0f}
-    {item: "nomadictents:mallet", count: 1, weight: 4.0f}
-    {item: "minecraft:white_wool", count: 6, weight: 4.0f}
-    {item: "minecraft:leather", count: 8, weight: 4.0f}
-    {item: "minecraft:iron_ingot", count: 6, weight: 4.0f}
-    {item: "minecraft:lantern", count: 4, weight: 3.0f}
-  ]
+	id: "7AFF00000000F002"
+	loot_size: 1
+	order_index: 92
+	rewards: [
+		{ count: 6, item: "nomadictents:tent_canvas", weight: 5.0f }
+		{
+			item: {
+				Count: 1
+				id: "nomadictents:mallet"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 4.0f
+		}
+		{ count: 6, item: "minecraft:white_wool", weight: 4.0f }
+		{ count: 8, item: "minecraft:leather", weight: 4.0f }
+		{ count: 6, item: "minecraft:iron_ingot", weight: 4.0f }
+		{ count: 4, item: "minecraft:lantern", weight: 3.0f }
+	]
+	title: "Nomadic Tents · Rare Caravan Supplies"
 }

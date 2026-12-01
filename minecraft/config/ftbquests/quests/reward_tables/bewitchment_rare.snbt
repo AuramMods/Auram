@@ -1,12 +1,23 @@
 {
-  id: "7AB500000000F002"
-  title: "Bewitchment · Working Apothecary"
-  loot_size: 1
-  rewards: [
-    {item: "bewitchment:earth_ichor", count: 2, weight: 5.0f}
-    {item: "bewitchment:aqua_cerate", count: 2, weight: 5.0f}
-    {item: "bewitchment:heaven_extract", count: 2, weight: 4.0f}
-    {item: "bewitchment:chalk", count: 2, weight: 3.0f}
-    {item: "bewitchment:silver_ingot", count: 4, weight: 3.0f}
-  ]
+	id: "7AB500000000F002"
+	loot_size: 1
+	order_index: 143
+	rewards: [
+		{ count: 2, item: "bewitchment:earth_ichor", weight: 5.0f }
+		{ count: 2, item: "bewitchment:aqua_cerate", weight: 5.0f }
+		{ count: 2, item: "bewitchment:heaven_extract", weight: 4.0f }
+		{
+			count: 2
+			item: {
+				Count: 1
+				id: "bewitchment:chalk"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 3.0f
+		}
+		{ count: 4, item: "bewitchment:silver_ingot", weight: 3.0f }
+	]
+	title: "Bewitchment · Working Apothecary"
 }

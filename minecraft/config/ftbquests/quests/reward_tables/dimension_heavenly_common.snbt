@@ -1,12 +1,22 @@
 {
-  id: "7AD103000000F001"
-  title: "The Aether · Common"
-  loot_size: 1
-  rewards: [
-    {item: "aether:skyroot_planks", count: 24, weight: 5.0f},
-    {item: "aether:ambrosium_torch", count: 12, weight: 5.0f},
-    {item: "aether:ambrosium_shard", count: 6, weight: 4.0f},
-    {item: "aether:holystone", count: 16, weight: 4.0f},
-    {item: "aether:cold_parachute", count: 1, weight: 3.0f}
-  ]
+	id: "7AD103000000F001"
+	loot_size: 1
+	order_index: 55
+	rewards: [
+		{ count: 24, item: "aether:skyroot_planks", weight: 5.0f }
+		{ count: 12, item: "aether:ambrosium_torch", weight: 5.0f }
+		{ count: 6, item: "aether:ambrosium_shard", weight: 4.0f }
+		{ count: 16, item: "aether:holystone", weight: 4.0f }
+		{
+			item: {
+				Count: 1
+				id: "aether:cold_parachute"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 3.0f
+		}
+	]
+	title: "The Aether · Common"
 }

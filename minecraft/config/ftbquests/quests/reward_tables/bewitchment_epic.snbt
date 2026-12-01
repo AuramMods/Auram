@@ -1,12 +1,22 @@
 {
-  id: "7AB500000000F003"
-  title: "Bewitchment · Witch’s Reserve"
-  loot_size: 1
-  rewards: [
-    {item: "bewitchment:nazar", count: 1, weight: 4.0f}
-    {item: "bewitchment:silver_candelabra", count: 2, weight: 5.0f}
-    {item: "bewitchment:alchemist_robes", count: 1, weight: 2.0f}
-    {item: "bewitchment:heaven_extract", count: 5, weight: 5.0f}
-    {item: "bewitchment:ectoplasm", count: 5, weight: 4.0f}
-  ]
+	id: "7AB500000000F003"
+	loot_size: 1
+	order_index: 0
+	rewards: [
+		{ item: "bewitchment:nazar", weight: 4.0f }
+		{ count: 2, item: "bewitchment:silver_candelabra", weight: 5.0f }
+		{
+			item: {
+				Count: 1
+				id: "bewitchment:alchemist_robes"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 2.0f
+		}
+		{ count: 5, item: "bewitchment:heaven_extract", weight: 5.0f }
+		{ count: 5, item: "bewitchment:ectoplasm", weight: 4.0f }
+	]
+	title: "Bewitchment · Witch’s Reserve"
 }

@@ -1,13 +1,33 @@
 {
-  id: "7B0300000000F001"
-  title: "Aquaculture · Common Dock Supplies"
-  loot_size: 1
-  rewards: [
-    {item: "aquaculture:worm", count: 2, weight: 5.0f}
-    {item: "aquaculture:iron_hook", count: 1, weight: 4.0f}
-    {item: "aquaculture:wooden_fillet_knife", count: 1, weight: 3.0f}
-    {item: "minecraft:string", count: 6, weight: 5.0f}
-    {item: "minecraft:seagrass", count: 5, weight: 4.0f}
-    {item: "aquaculture:driftwood", count: 4, weight: 4.0f}
-  ]
+	id: "7B0300000000F001"
+	loot_size: 1
+	order_index: 75
+	rewards: [
+		{
+			count: 2
+			item: {
+				Count: 1
+				id: "aquaculture:worm"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 5.0f
+		}
+		{ item: "aquaculture:iron_hook", weight: 4.0f }
+		{
+			item: {
+				Count: 1
+				id: "aquaculture:wooden_fillet_knife"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 3.0f
+		}
+		{ count: 6, item: "minecraft:string", weight: 5.0f }
+		{ count: 5, item: "minecraft:seagrass", weight: 4.0f }
+		{ count: 4, item: "aquaculture:driftwood", weight: 4.0f }
+	]
+	title: "Aquaculture · Common Dock Supplies"
 }

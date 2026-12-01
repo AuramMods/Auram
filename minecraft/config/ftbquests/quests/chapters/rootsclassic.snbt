@@ -1,1403 +1,2832 @@
 {
-  id: "7B05000000000000"
-  group: "7AD1000000000001"
-  filename: "rootsclassic"
-  title: "Roots Classic"
-  icon: "rootsclassic:runic_tablet"
-  order_index: -39
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7B05000000000100"
-      title: "Read the Runic Tablet"
-      icon: "rootsclassic:runic_tablet"
-      x: 0d
-      y: 0d
-      description: [
-        "{\"text\":\"Roots Classic\",\"color\":\"#B9E88B\",\"bold\":true}"
-        "{\"text\":\"• Open the Runic Tablet from Books, or start with a successful piece of Roots work.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Open Natural Arts for early materials and the other two tabs for recipes.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Craft the Tablet from an Old Root, stone and Wheat Seeds. You can bind the Tablet into an Akashic Tome.\",\"color\":\"#EEE9DA\"}"
-      ]
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000101", type: "auram:druid_milestone", milestone: "discovery", icon: "rootsclassic:runic_tablet"}
-      ]
-      rewards: [
-        {id: "7B05000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 30}
-        {id: "7B05000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 1}
-      ]
-    }
-    {
-      id: "7B05000000000200"
-      title: "Peel Your First Bark"
-      icon: "rootsclassic:bark_knife"
-      x: -13.749d
-      y: -4.945d
-      description: [
-        "{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Craft a Bark Knife and right-click an ordinary Oak Log.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Collect the Oak Bark that drops at the cut.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Knife also works on Acacia, Birch, Dark Oak, Jungle and Spruce. A cut sometimes strips the block.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000201", type: "auram:druid_milestone", milestone: "bark/harvest", icon: "rootsclassic:bark_knife"}
-      ]
-      rewards: [
-        {id: "7B05000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 51}
-        {id: "7B05000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 2}
-        {id: "7B05000000000212", auto: "disabled", type: "item", item: "minecraft:oak_sapling", count: 4}
-        {id: "7B05000000000213", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000000300"
-      title: "Learn the Four Rare Mixins"
-      icon: "rootsclassic:old_root"
-      x: -20.738d
-      y: -7.459d
-      description: [
-        "{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Break tall grass for Old Roots and harvest mature vanilla crops for Verdant Sprigs.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep some of each for the Mortar.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Later, mature Nether Wart can drop Infernal Bulbs, and Chorus Flowers can drop Dragon's Eyes.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000301", type: "auram:druid_milestone", milestone: "gear/rootsclassic:old_root", icon: "rootsclassic:old_root"}
-        {id: "7B05000000000302", type: "auram:druid_milestone", milestone: "gear/rootsclassic:verdant_sprig", icon: "rootsclassic:verdant_sprig"}
-      ]
-      rewards: [
-        {id: "7B05000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 48}
-        {id: "7B05000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000000312", auto: "disabled", type: "item", item: "rootsclassic:old_root", count: 2}
-        {id: "7B05000000000313", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000000400"
-      title: "Stock the Foraging Pouch"
-      icon: "rootsclassic:redcurrant"
-      x: -30.474d
-      y: -5.67d
-      description: [
-        "{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Collect the currants and Elderberries that can drop from leaves.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use the readily available ones in early components and the rest for salad.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep some Nightshade for spell recipes. It is poisonous if you snack on it.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000000300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000401", type: "auram:druid_milestone", milestone: "gear/rootsclassic:redcurrant", icon: "rootsclassic:redcurrant"}
-        {id: "7B05000000000402", type: "auram:druid_milestone", milestone: "gear/rootsclassic:blackcurrant", icon: "rootsclassic:blackcurrant"}
-        {id: "7B05000000000403", type: "auram:druid_milestone", milestone: "gear/rootsclassic:whitecurrant", icon: "rootsclassic:whitecurrant"}
-        {id: "7B05000000000404", type: "auram:druid_milestone", milestone: "gear/rootsclassic:elderberry", icon: "rootsclassic:elderberry"}
-      ]
-      rewards: [
-        {id: "7B05000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 54}
-        {id: "7B05000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000000412", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000000500"
-      title: "Pack a Rooty Stew"
-      icon: "rootsclassic:rooty_stew"
-      x: -25.809d
-      y: -11.945d
-      description: [
-        "{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Craft a Rooty Stew from wheat, a Bowl and an Old Root.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Finish eating it when hungry.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"For a separate Fruit Salad, check the four berry types and Melon in the Tablet or recipe viewer.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000501", type: "auram:druid_milestone", milestone: "food/rooty_stew", icon: "rootsclassic:rooty_stew"}
-      ]
-      rewards: [
-        {id: "7B05000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000000512", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000000600"
-      title: "Make a Forager's Salad"
-      icon: "rootsclassic:fruit_salad"
-      x: -39.149d
-      y: -4.251d
-      description: [
-        "{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Combine three slices of Melon, an Apple, a Bowl, Elderberry and three currants.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Bring the finished salad on your next expedition.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Elderberries eaten alone clear effects. Brewing a beneficial effect first makes that a poor snack.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000000400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000601", type: "auram:druid_milestone", milestone: "gear/rootsclassic:fruit_salad", icon: "rootsclassic:fruit_salad"}
-      ]
-      rewards: [
-        {id: "7B05000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 60}
-        {id: "7B05000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 5}
-        {id: "7B05000000000612", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000000700"
-      title: "Dress a Wound"
-      icon: "rootsclassic:healing_poultice"
-      x: -36.672d
-      y: -9.856d
-      description: [
-        "{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Craft Healing Poultices with Redcurrant, Paper, a Pestle and a Verdant Sprig.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use one while missing health and check the hearts restored.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"This is a real treatment. Using it at full health will leave this entry open.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000701", type: "auram:druid_milestone", milestone: "food/poultice", icon: "rootsclassic:healing_poultice"}
-      ]
-      rewards: [
-        {id: "7B05000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 69}
-        {id: "7B05000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 5}
-        {id: "7B05000000000712", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000000800"
-      title: "Reclaim a Patch of Dirt"
-      icon: "rootsclassic:growth_powder"
-      x: -21.006d
-      y: -15.406d
-      description: [
-        "{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
-        "{\"text\":\"• Craft Growth Powder from Wheat Seeds, Grass, Redstone and a Pestle.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use it directly on a Dirt block to turn it green.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The powder affects the clicked target. Try the Grow ritual later when you need a larger working area.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000000300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000801", type: "auram:druid_milestone", milestone: "growth/powder", icon: "rootsclassic:growth_powder"}
-      ]
-      rewards: [
-        {id: "7B05000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000000812", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000000900"
-      title: "Set Up a Mortar and Pestle"
-      icon: "rootsclassic:mortar"
-      x: -0.686d
-      y: -10.19d
-      description: [
-        "{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Craft and place a Mortar, then make the Pestle.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep the Runic Tablet nearby for spell ingredients.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"An empty hand removes the latest ingredient. A mistake can be corrected before the Pestle is used.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000901", type: "auram:druid_milestone", milestone: "gear/rootsclassic:mortar", icon: "rootsclassic:mortar"}
-        {id: "7B05000000000902", type: "auram:druid_milestone", milestone: "gear/rootsclassic:pestle", icon: "rootsclassic:pestle"}
-      ]
-      rewards: [
-        {id: "7B05000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 42}
-        {id: "7B05000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 2}
-        {id: "7B05000000000912", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000000A00"
-      title: "Grind Your First Spell"
-      icon: "rootsclassic:spell_powder"
-      x: -1.034d
-      y: -15.37d
-      description: [
-        "{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Place an Old Root in the Mortar with Dandelion, String, Feather and Whitecurrant.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use the Pestle and collect the named Dandelion Winds powder.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The exact tag on the powder holds the spell. Its plain inventory icon is shared with all other spells.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000A01", type: "auram:druid_milestone", milestone: "powder/dandelion", icon: "rootsclassic:spell_powder"}
-      ]
-      rewards: [
-        {id: "7B05000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 57}
-        {id: "7B05000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000000A12", auto: "disabled", type: "item", item: "minecraft:stick", count: 2}
-        {id: "7B05000000000A13", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000000B00"
-      title: "Imbue a Branch"
-      icon: "rootsclassic:staff"
-      x: -4.193d
-      y: -20.389d
-      description: [
-        "{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Put a Stick and the finished Spell Powder into the Imbuer.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Wait for the bound wooden staff to drop.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The base staff starts with 15 written uses in Auram. Each redstone efficiency level adds 15 more.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000B01", type: "auram:druid_milestone", milestone: "imbue/completed", icon: "rootsclassic:staff"}
-      ]
-      rewards: [
-        {id: "7B05000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000000B12", auto: "disabled", type: "item", item: "minecraft:redstone", count: 4}
-        {id: "7B05000000000B13", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000000C00"
-      title: "Spend Terra on a Real Cast"
-      icon: "rootsclassic:staff"
-      x: -5.25d
-      y: -25.529d
-      description: [
-        "{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Hold Use for about a second, aim the staff and release.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check for the cast and a lower Terra bar.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Give the bar time to refill. Releasing too soon or attempting a cast with low Terra can waste time or a staff charge.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000B00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000C01", type: "auram:druid_milestone", milestone: "cast/wood", icon: "rootsclassic:staff"}
-      ]
-      rewards: [
-        {id: "7B05000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 69}
-        {id: "7B05000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 5}
-        {id: "7B05000000000C12", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000000D00"
-      title: "Reserve a Modifier Slot"
-      icon: "rootsclassic:verdant_sprig"
-      x: 9.744d
-      y: -19.574d
-      description: [
-        "{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Put a Verdant Sprig in the Mortar before one modifier and an ordinary spell recipe.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Grind the tagged result with the Pestle.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Glowstone increases potency. Redstone improves efficiency. Gunpowder extends a spell's area.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000D01", type: "auram:druid_milestone", milestone: "powder/modified", icon: "rootsclassic:verdant_sprig"}
-      ]
-      rewards: [
-        {id: "7B05000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000000D12", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000000E00"
-      title: "Fill All Three Slots"
-      icon: "rootsclassic:dragons_eye"
-      x: 12.2d
-      y: -24.508d
-      description: [
-        "{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Start a recipe with a Dragon's Eye and use all three modifier slots.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Read the total modifiers on the Spell Powder.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"An Infernal Bulb supports two slots. You can stack several of one kind or split the slots between effects.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000000D00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000E01", type: "auram:druid_milestone", milestone: "powder/three", icon: "rootsclassic:dragons_eye"}
-      ]
-      rewards: [
-        {id: "7B05000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 69}
-        {id: "7B05000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 5}
-        {id: "7B05000000000E12", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000000F00"
-      title: "Keep a Remedy on a Staff"
-      icon: "minecraft:peony"
-      x: -18.555d
-      y: -28.501d
-      description: [
-        "{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Use the Tablet's Apple and Peony component recipes, bind them and cast both.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try the Apple with a removable negative effect and the Peony while injured.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Nature's Cure converts suitable effects. Regeneration is a distinct spell from instant Poultices.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000000C00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000000F01", type: "auram:druid_milestone", milestone: "cast/apple", icon: "minecraft:peony"}
-        {id: "7B05000000000F02", type: "auram:druid_milestone", milestone: "cast/peony", icon: "minecraft:peony"}
-      ]
-      rewards: [
-        {id: "7B05000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 75}
-        {id: "7B05000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 5}
-        {id: "7B05000000000F12", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000001000"
-      title: "Put Spellcraft to Work"
-      icon: "minecraft:azure_bluet"
-      x: -10.483d
-      y: -30.183d
-      description: [
-        "{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Prepare Shatter and Growth from Azure Bluet and Lilac recipes.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Test Shatter on suitable blocks and Growth facing a crop you want to help.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Tablet also covers Blue Orchid for Earth Spike and Oxeye Daisy for machine Acceleration.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000C00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001001", type: "auram:druid_milestone", milestone: "cast/azure_bluet", icon: "minecraft:azure_bluet"}
-        {id: "7B05000000001002", type: "auram:druid_milestone", milestone: "cast/lilac", icon: "minecraft:azure_bluet"}
-      ]
-      rewards: [
-        {id: "7B05000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 75}
-        {id: "7B05000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 5}
-        {id: "7B05000000001012", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000001100"
-      title: "Practice a Second Kind of Defense"
-      icon: "minecraft:orange_tulip"
-      x: -2.08d
-      y: -30.911d
-      description: [
-        "{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Grind Shielding from the Orange Tulip recipe and test a Lily Pad Water Blast staff.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Observe the different response to attacks or fire.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Poppy, Red Tulip, White Tulip and Pink Tulip support confusion, a spectral ally, cold and life drain.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000000C00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001101", type: "auram:druid_milestone", milestone: "powder/orange_tulip", icon: "minecraft:orange_tulip"}
-        {id: "7B05000000001102", type: "auram:druid_milestone", milestone: "cast/lily_pad", icon: "minecraft:orange_tulip"}
-      ]
-      rewards: [
-        {id: "7B05000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 75}
-        {id: "7B05000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 5}
-        {id: "7B05000000001112", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000001200"
-      title: "Prepare a Way Out"
-      icon: "minecraft:chorus_fruit"
-      x: 6.389d
-      y: -30.661d
-      description: [
-        "{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
-        "{\"text\":\"• Make an Ender Warp staff from the Chorus Fruit recipe and cast it somewhere with clear footing.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Compare it with the first Dandelion Winds cast.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Try Nether Wart for Inferno and use the Tablet to explore the remaining offensive components when ready.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000000C00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001201", type: "auram:druid_milestone", milestone: "cast/chorus", icon: "minecraft:chorus_fruit"}
-      ]
-      rewards: [
-        {id: "7B05000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 75}
-        {id: "7B05000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 5}
-        {id: "7B05000000001212", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000001300"
-      title: "Prepare Mutating Powder"
-      icon: "rootsclassic:mutating_powder"
-      x: 13.032d
-      y: -5.704d
-      description: [
-        "{\"text\":\"Elemental Gardens\",\"color\":\"#D9BDFF\",\"bold\":true}"
-        "{\"text\":\"• Craft Mutating Powder at the crafting grid.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Read the three plant entries near the end of the Tablet's Spellcraft tab.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Each transformation uses nearby dropped reagents, a particular flower and a potion effect. A failed throw still spends powder.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001301", type: "auram:druid_milestone", milestone: "gear/rootsclassic:mutating_powder", icon: "rootsclassic:mutating_powder"}
-      ]
-      rewards: [
-        {id: "7B05000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 42}
-        {id: "7B05000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 2}
-        {id: "7B05000000001312", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000001400"
-      title: "Raise a Radiant Daisy"
-      icon: "rootsclassic:radiant_daisy"
-      x: 14.814d
-      y: -12.013d
-      description: [
-        "{\"text\":\"Elemental Gardens\",\"color\":\"#D9BDFF\",\"bold\":true}"
-        "{\"text\":\"• Plant an Oxeye Daisy in the Overworld.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Near noon with Night Vision, drop one Glowstone block and one Prismarine Crystals beside it, then throw the powder at the flower.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The source flower becomes a Radiant Daisy. Its native reaction briefly blinds the caster.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000001300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001401", type: "auram:druid_milestone", milestone: "mutation/radiant_daisy", icon: "rootsclassic:radiant_daisy"}
-      ]
-      rewards: [
-        {id: "7B05000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 57}
-        {id: "7B05000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000001412", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000001500"
-      title: "Raise a Flare Orchid"
-      icon: "rootsclassic:flare_orchid"
-      x: 19.657d
-      y: -8.603d
-      description: [
-        "{\"text\":\"Elemental Gardens\",\"color\":\"#D9BDFF\",\"bold\":true}"
-        "{\"text\":\"• In the Nether, plant a Blue Orchid with eight Netherrack around it at the same height.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• With Fire Resistance, toss a Blaze Rod and a Lava Bucket nearby and throw the powder.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Make the ring before dropping your ingredients. The reaction can set the caster alight.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000001300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001501", type: "auram:druid_milestone", milestone: "mutation/flare_orchid", icon: "rootsclassic:flare_orchid"}
-      ]
-      rewards: [
-        {id: "7B05000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 57}
-        {id: "7B05000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000001512", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000001600"
-      title: "Raise a Midnight Bloom"
-      icon: "rootsclassic:midnight_bloom"
-      x: 22.715d
-      y: -4.412d
-      description: [
-        "{\"text\":\"Elemental Gardens\",\"color\":\"#D9BDFF\",\"bold\":true}"
-        "{\"text\":\"• In the End, put a Poppy on a planting block with Obsidian two blocks below the flower.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• While Slowed, drop one Coal Block nearby and use the powder.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The finished Midnight Bloom powers Time Stop. Be ready for the short freeze on transformation.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000001300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001601", type: "auram:druid_milestone", milestone: "mutation/midnight_bloom", icon: "rootsclassic:midnight_bloom"}
-      ]
-      rewards: [
-        {id: "7B05000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 57}
-        {id: "7B05000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000001612", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000001700"
-      title: "Grind Three Elemental Components"
-      icon: "rootsclassic:spell_powder"
-      x: 19.807d
-      y: -16.061d
-      description: [
-        "{\"text\":\"Elemental Gardens\",\"color\":\"#D9BDFF\",\"bold\":true}"
-        "{\"text\":\"• Use all three mutated flowers to grind Shining Ray, Combustion and Time Stop.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Follow their exact component recipes in the Runic Tablet.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep the powders distinct. Each can occupy one slot in the Crystal Staff.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000001400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001701", type: "auram:druid_milestone", milestone: "powder/radiant_daisy", icon: "rootsclassic:spell_powder"}
-        {id: "7B05000000001702", type: "auram:druid_milestone", milestone: "powder/flare_orchid", icon: "rootsclassic:spell_powder"}
-        {id: "7B05000000001703", type: "auram:druid_milestone", milestone: "powder/midnight_bloom", icon: "rootsclassic:spell_powder"}
-      ]
-      rewards: [
-        {id: "7B05000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000001712", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000001800"
-      title: "Master of the Three Gardens"
-      icon: "rootsclassic:crystal_staff"
-      x: 24.8d
-      y: -20.109d
-      description: [
-        "{\"text\":\"Elemental Gardens\",\"color\":\"#D9BDFF\",\"bold\":true}"
-        "{\"text\":\"• Complete all three transformations and fit at least two spells in one native Crystal Staff.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Cast with a charged slot and check the Terra cost.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Attuned branch teaches how to forge the staff, and the first circle teaches the Crystal Imbue ritual.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000001700"]
-      shape: "diamond"
-      size: 2.0d
-      tasks: [
-        {id: "7B05000000001801", type: "auram:druid_milestone", milestone: "mutation/radiant_daisy", icon: "rootsclassic:crystal_staff"}
-        {id: "7B05000000001802", type: "auram:druid_milestone", milestone: "mutation/flare_orchid", icon: "rootsclassic:crystal_staff"}
-        {id: "7B05000000001803", type: "auram:druid_milestone", milestone: "mutation/midnight_bloom", icon: "rootsclassic:crystal_staff"}
-        {id: "7B05000000001804", type: "auram:druid_milestone", milestone: "crystal/multiple", icon: "rootsclassic:crystal_staff"}
-        {id: "7B05000000001805", type: "auram:druid_milestone", milestone: "cast/crystal", icon: "rootsclassic:crystal_staff"}
-      ]
-      rewards: [
-        {id: "7B05000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 132}
-        {id: "7B05000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 8}
-        {id: "7B05000000001812", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7B05000000001813", auto: "disabled", type: "item", item: "rootsclassic:mutating_powder", count: 2}
-        {id: "7B05000000001814", auto: "disabled", type: "item", item: "rootsclassic:dragons_eye", count: 2}
-        {id: "7B05000000001815", auto: "disabled", type: "random", table_id: 8864491441548750851L}
-      ]
-    }
-    {
-      id: "7B05000000001900"
-      title: "Lay the Altar and Braziers"
-      icon: "rootsclassic:altar"
-      x: 14.189d
-      y: 4.391d
-      description: [
-        "{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Place the crafted Altar and at least four Braziers around it at the same height.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep them within four blocks on both horizontal axes.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Only the matching burning incenses belong in a recipe. Put one input in each brazier and light it with Flint and Steel.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001901", type: "auram:druid_milestone", milestone: "gear/rootsclassic:altar", icon: "rootsclassic:altar"}
-        {id: "7B05000000001902", type: "auram:druid_milestone", milestone: "gear/rootsclassic:brazier", icon: "rootsclassic:brazier"}
-      ]
-      rewards: [
-        {id: "7B05000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 42}
-        {id: "7B05000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 2}
-        {id: "7B05000000001912", auto: "disabled", type: "item", item: "minecraft:flint_and_steel", count: 1}
-        {id: "7B05000000001913", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000001A00"
-      title: "Wake a Living Pickaxe"
-      icon: "rootsclassic:living_pickaxe"
-      x: 23.698d
-      y: 0.518d
-      description: [
-        "{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Load a Wooden Pickaxe, Verdant Sprig and Gold Nugget into the Altar.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Light two Oak Bark in separate Braziers and sneak-use the Altar empty-handed.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The plain tier needs no stones. Wait for the Living Pickaxe to appear before removing any ingredients.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000001900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001A01", type: "auram:druid_milestone", milestone: "ritual/crafting/living_pickaxe", icon: "rootsclassic:living_pickaxe"}
-      ]
-      rewards: [
-        {id: "7B05000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 57}
-        {id: "7B05000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000001A12", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000001B00"
-      title: "Make a Living Tool Kit"
-      icon: "rootsclassic:living_axe"
-      x: 31.684d
-      y: 0.692d
-      description: [
-        "{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Use the Tablet's four other living tool recipes to build the kit.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Give used tools time in inventory to repair between jobs.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Try the hoe on the farm, then save the axe for ordinary cutting and keep a Bark Knife for bark.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000001A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001B01", type: "auram:druid_milestone", milestone: "gear/rootsclassic:living_axe", icon: "rootsclassic:living_axe"}
-        {id: "7B05000000001B02", type: "auram:druid_milestone", milestone: "gear/rootsclassic:living_shovel", icon: "rootsclassic:living_shovel"}
-        {id: "7B05000000001B03", type: "auram:druid_milestone", milestone: "gear/rootsclassic:living_sword", icon: "rootsclassic:living_sword"}
-        {id: "7B05000000001B04", type: "auram:druid_milestone", milestone: "gear/rootsclassic:living_hoe", icon: "rootsclassic:living_hoe"}
-      ]
-      rewards: [
-        {id: "7B05000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 54}
-        {id: "7B05000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000001B12", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000001C00"
-      title: "Wake the Crop Patch"
-      icon: "rootsclassic:grower_standing_stone"
-      x: 23.366d
-      y: 2.615d
-      description: [
-        "{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Set up an immature crop plot near the Altar and perform the plain Grow ritual.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check the crop stages as the ritual finishes.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"It considers a broad area and only helps some plants at once. Growth Powder is handy for a single clicked target.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000001900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001C01", type: "auram:druid_milestone", milestone: "ritual/grow", icon: "rootsclassic:grower_standing_stone"}
-      ]
-      rewards: [
-        {id: "7B05000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 57}
-        {id: "7B05000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000001C12", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000001D00"
-      title: "Build the First Circle"
-      icon: "rootsclassic:mundane_standing_stone"
-      x: 20.652d
-      y: 7.559d
-      description: [
-        "{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Craft eight Mundane Stones and set them three blocks from the Altar at the four corners and cardinal points.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep all eight at the Altar's height.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"The Runic Tablet supplies the tier I stone diagram.\",\"color\":\"#BEE8A0\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use the ritual diagram. A missing or shifted pillar fails the tier I check before spending incense.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000001900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001D01", type: "auram:druid_milestone", milestone: "gear/rootsclassic:mundane_standing_stone", icon: "rootsclassic:mundane_standing_stone"}
-      ]
-      rewards: [
-        {id: "7B05000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 48}
-        {id: "7B05000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000001D12", auto: "disabled", type: "item", item: "minecraft:stone", count: 10}
-        {id: "7B05000000001D13", auto: "disabled", type: "random", table_id: 8864491441548750849L}
-      ]
-    }
-    {
-      id: "7B05000000001E00"
-      title: "Call an Animal Back"
-      icon: "minecraft:wheat"
-      x: 30.211d
-      y: 6.234d
-      description: [
-        "{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Use Beef, Leather and Bone on the Altar with burning Wheat Seeds and Nether Wart to summon a Cow.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Make room above the Altar.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The same first circle supports Pig, Sheep, Chicken and Rabbit reanimation with different central ingredients.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000001D00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001E01", type: "auram:druid_milestone", milestone: "summon/passive", icon: "minecraft:wheat"}
-      ]
-      rewards: [
-        {id: "7B05000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000001E12", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000001F00"
-      title: "Shape the Weather"
-      icon: "minecraft:lily_pad"
-      x: 28.614d
-      y: 8.856d
-      description: [
-        "{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Use the first circle to start rain, then banish it.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Switch the Altar ingredient from Lily Pad to Wheat and relight Vine and Old Root for the second rite.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Wait for the actual rain to start or stop, and perform both rituals in the Overworld.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000001D00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000001F01", type: "auram:druid_milestone", milestone: "ritual/cause_rain", icon: "minecraft:lily_pad"}
-        {id: "7B05000000001F02", type: "auram:druid_milestone", milestone: "ritual/banish_rain", icon: "minecraft:lily_pad"}
-      ]
-      rewards: [
-        {id: "7B05000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000001F12", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002000"
-      title: "Turn the Clocks"
-      icon: "minecraft:clock"
-      x: 26.479d
-      y: 11.311d
-      description: [
-        "{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Put a Clock and Iron Ingot in the Altar and burn at least one additional Clock.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Note the change when the ritual finishes.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Every Clock burned as incense adds 1,000 ticks. The clock in the Altar provides the recipe input.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000001D00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002001", type: "auram:druid_milestone", milestone: "ritual/time_shift", icon: "minecraft:clock"}
-      ]
-      rewards: [
-        {id: "7B05000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000002012", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002100"
-      title: "Ignite a Cleared Arena"
-      icon: "rootsclassic:infernal_bulb"
-      x: 23.848d
-      y: 13.553d
-      description: [
-        "{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Use Flint, Coal and Charcoal with Gunpowder and Infernal Bulb incense.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Observe the Flare in a clear testing area near a suitable hostile mob.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The effect can reach outside the small ring. Make a safe separation for animals and other players.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000001D00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002101", type: "auram:druid_milestone", milestone: "ritual/flare", icon: "rootsclassic:infernal_bulb"}
-      ]
-      rewards: [
-        {id: "7B05000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000002112", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002200"
-      title: "Draw Life from the Hostile"
-      icon: "minecraft:bone"
-      x: 15.533d
-      y: 11.624d
-      description: [
-        "{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
-        "{\"text\":\"• Make the Life Drain ritual with Blaze Powder and Bone.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Bring an injured player and a hostile mob into its working area and follow the Tablet’s four incenses.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A player nearby can recover health based on what the ritual drains. Use a controlled area for the mob.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000001900"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002201", type: "auram:druid_milestone", milestone: "ritual/life_drain", icon: "minecraft:bone"}
-      ]
-      rewards: [
-        {id: "7B05000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 57}
-        {id: "7B05000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000002212", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002300"
-      title: "Plan an Attuned Circle"
-      icon: "rootsclassic:attuned_standing_stone"
-      x: 0.96d
-      y: 10.181d
-      description: [
-        "{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Build the first tier with eight Mundane Stones.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Craft four Attuned Stones and put them five blocks out at the cardinal points, one block higher than the Altar.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"The four outer positions are 5 horizontal blocks out and 1 block up.\",\"color\":\"#B4DBF6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Attuned ring keeps the first eight stones. The new ones extend its tier rather than replacing the first circle.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002301", type: "auram:druid_milestone", milestone: "gear/rootsclassic:attuned_standing_stone", icon: "rootsclassic:attuned_standing_stone"}
-      ]
-      rewards: [
-        {id: "7B05000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 42}
-        {id: "7B05000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 2}
-        {id: "7B05000000002312", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002400"
-      title: "Complete an Attuned Rite"
-      icon: "rootsclassic:wildwood_mask"
-      x: 1.448d
-      y: 15.356d
-      description: [
-        "{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Finish a genuine tier II ritual, such as forging the Wildwood Mask.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use the exact diagram and required incense from the Runic Tablet.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A completed ritual of this tier demonstrates both parts of the stone layout.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000002300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002401", type: "auram:druid_milestone", milestone: "ritual/tier_2", icon: "rootsclassic:wildwood_mask"}
-      ]
-      rewards: [
-        {id: "7B05000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 57}
-        {id: "7B05000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000002412", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002500"
-      title: "Dress for Sylvan Casting"
-      icon: "rootsclassic:sylvan_hood"
-      x: 14.516d
-      y: 18.287d
-      description: [
-        "{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Use the four Sylvan rites to replace leather gear with robes.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Wear the full set on a matching staff cast.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The full set adds one potency to the cast. Each piece can also contribute to Terra restoration.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000002400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002501", type: "auram:druid_milestone", milestone: "gear/rootsclassic:sylvan_hood", icon: "rootsclassic:sylvan_hood"}
-        {id: "7B05000000002502", type: "auram:druid_milestone", milestone: "gear/rootsclassic:sylvan_robe", icon: "rootsclassic:sylvan_robe"}
-        {id: "7B05000000002503", type: "auram:druid_milestone", milestone: "gear/rootsclassic:sylvan_tunic", icon: "rootsclassic:sylvan_tunic"}
-        {id: "7B05000000002504", type: "auram:druid_milestone", milestone: "gear/rootsclassic:sylvan_boots", icon: "rootsclassic:sylvan_boots"}
-      ]
-      rewards: [
-        {id: "7B05000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 54}
-        {id: "7B05000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000002512", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002600"
-      title: "Assemble a Wildwood Set"
-      icon: "rootsclassic:wildwood_plate"
-      x: 9.665d
-      y: 19.591d
-      description: [
-        "{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Grow a full set from the iron equipment bases in the four attuned recipes.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Wear all four pieces while recovering from a fight.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Wildwood equipment repairs over time, and the full set can restore a little health during normal play.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000002400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002601", type: "auram:druid_milestone", milestone: "gear/rootsclassic:wildwood_mask", icon: "rootsclassic:wildwood_mask"}
-        {id: "7B05000000002602", type: "auram:druid_milestone", milestone: "gear/rootsclassic:wildwood_plate", icon: "rootsclassic:wildwood_plate"}
-        {id: "7B05000000002603", type: "auram:druid_milestone", milestone: "gear/rootsclassic:wildwood_leggings", icon: "rootsclassic:wildwood_leggings"}
-        {id: "7B05000000002604", type: "auram:druid_milestone", milestone: "gear/rootsclassic:wildwood_boots", icon: "rootsclassic:wildwood_boots"}
-      ]
-      rewards: [
-        {id: "7B05000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 54}
-        {id: "7B05000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000002612", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002700"
-      title: "Forge the Crystal Staff"
-      icon: "rootsclassic:crystal_staff"
-      x: 4.549d
-      y: 20.357d
-      description: [
-        "{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Use a Diamond Block, Stick and Blaze Powder in the Attuned Altar.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Light the full four incenses shown for Crystal Forge and wait for the unbound staff.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"This is the forge step. An unbound staff still needs Crystal Imbue to cast.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000002400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002701", type: "auram:druid_milestone", milestone: "ritual/crafting/crystal_staff", icon: "rootsclassic:crystal_staff"}
-      ]
-      rewards: [
-        {id: "7B05000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000002712", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002800"
-      title: "Bind More Than One Spell"
-      icon: "rootsclassic:crystal_staff"
-      x: 5.696d
-      y: 25.488d
-      description: [
-        "{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Put the staff and a Verdant Sprig on the Altar and use the level I layout or leave all Attuned stones installed.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Light two to four tagged Spell Powders in separate braziers.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use only the powder incenses for this recipe. Sneak-use the staff to cycle through the stored spells.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000002700"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002801", type: "auram:druid_milestone", milestone: "crystal/multiple", icon: "rootsclassic:crystal_staff"}
-      ]
-      rewards: [
-        {id: "7B05000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 69}
-        {id: "7B05000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 5}
-        {id: "7B05000000002812", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002900"
-      title: "Cast through Crystal"
-      icon: "rootsclassic:crystal_staff"
-      x: 6.842d
-      y: 30.62d
-      description: [
-        "{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Select a filled spell slot, charge Use and cast the finished Crystal Staff.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try a second slot and check the effect and Terra bar.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Crystal Staff keeps its spells between casts. This build still uses normal Terra on artificial floors.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000002800"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002901", type: "auram:druid_milestone", milestone: "cast/crystal", icon: "rootsclassic:crystal_staff"}
-      ]
-      rewards: [
-        {id: "7B05000000002910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 75}
-        {id: "7B05000000002911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 5}
-        {id: "7B05000000002912", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002A00"
-      title: "Reanimate a Controlled Monster"
-      icon: "minecraft:bone"
-      x: -0.692d
-      y: 20.565d
-      description: [
-        "{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Build a closed working area and finish a hostile summoning recipe.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• A Zombie needs two Rotten Flesh, Bone, burning Coal and Nether Wart.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The same tier supports Skeleton, Spider, Creeper, Cave Spider, Slime and Enderman recipes from the Tablet.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000002400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002A01", type: "auram:druid_milestone", milestone: "summon/hostile", icon: "minecraft:bone"}
-      ]
-      rewards: [
-        {id: "7B05000000002A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000002A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000002A12", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002B00"
-      title: "Start a Herd Cycle"
-      icon: "minecraft:carrot"
-      x: -5.913d
-      y: 20.209d
-      description: [
-        "{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Gather eligible adult animals near the Attuned Altar.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use Glowstone Dust and Bone with Carrot, Wheat, Wheat Seeds and Cod incense.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Finished animals enter love mode. Watch the actual animal behavior rather than adding more incense.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000002400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002B01", type: "auram:druid_milestone", milestone: "ritual/mass_breeding", icon: "minecraft:carrot"}
-      ]
-      rewards: [
-        {id: "7B05000000002B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000002B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000002B12", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002C00"
-      title: "Learn a Bargain for Plants"
-      icon: "minecraft:flint"
-      x: -10.973d
-      y: 19.299d
-      description: [
-        "{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
-        "{\"text\":\"• Read the Sacrifice recipe and prepare the specified victim and reagents close to the Altar.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Watch for a random plant when the ritual completes.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use a controlled area. The result varies, so the Tablet remains useful for finding predictable early ingredients.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000002400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002C01", type: "auram:druid_milestone", milestone: "ritual/sacrifice", icon: "minecraft:flint"}
-      ]
-      rewards: [
-        {id: "7B05000000002C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 63}
-        {id: "7B05000000002C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000002C12", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002D00"
-      title: "Carve a Runic Focus"
-      icon: "rootsclassic:runic_focus"
-      x: -13.475d
-      y: 5.253d
-      description: [
-        "{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Follow the Runic Focus recipe at a plain Altar.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Complete the timed rite and collect the actual Focus.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep a spare uncharged focus for engraving. The charged item is a separate recipe and result.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000000100"]
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002D01", type: "auram:druid_milestone", milestone: "ritual/crafting/runic_focus", icon: "rootsclassic:runic_focus"}
-      ]
-      rewards: [
-        {id: "7B05000000002D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 51}
-        {id: "7B05000000002D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 2}
-        {id: "7B05000000002D12", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002E00"
-      title: "Charge a Second Focus"
-      icon: "rootsclassic:charged_runic_focus"
-      x: -14.598d
-      y: 12.124d
-      description: [
-        "{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Place a spare Runic Focus, Redstone and Glowstone Dust on the Altar.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Burn an Infernal Bulb and Wheat to make the Charged Runic Focus.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The blade lighting recipe uses the uncharged focus. Save a separate one if you want both variants.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000002D00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002E01", type: "auram:druid_milestone", milestone: "ritual/crafting/charged_runic_focus", icon: "rootsclassic:charged_runic_focus"}
-      ]
-      rewards: [
-        {id: "7B05000000002E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 57}
-        {id: "7B05000000002E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000002E12", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000002F00"
-      title: "Inscribe an Engraved Blade"
-      icon: "rootsclassic:engraved_blade"
-      x: -18.685d
-      y: 9.472d
-      description: [
-        "{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Use the Attuned circle with Stone Sword, Runic Focus and Glowstone Dust.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Burn the Golden Carrot and Golden Apple plus at least one supported bark.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Acacia gives Spikes, Spruce Forceful, Birch Holy, Jungle Aquatic and Dark Oak Shadow Step. Use up to four additional bark incenses.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000002D00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000002F01", type: "auram:druid_milestone", milestone: "ritual/engraved_blade", icon: "rootsclassic:engraved_blade"}
-        {id: "7B05000000002F02", type: "auram:druid_milestone", milestone: "blade/inscribed", icon: "rootsclassic:engraved_blade"}
-      ]
-      rewards: [
-        {id: "7B05000000002F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 57}
-        {id: "7B05000000002F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000002F12", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000003000"
-      title: "Energize a Standing Stone"
-      icon: "rootsclassic:healer_standing_stone"
-      x: -22.675d
-      y: 4.498d
-      description: [
-        "{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Use the Tablet and the required altar tier to energize a standing stone.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Grower and Healer are good first choices for a base.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Place the result where its effect belongs. It operates independently of the crafting circle.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000002D00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000003001", type: "auram:druid_milestone", milestone: "stone/powered", icon: "rootsclassic:healer_standing_stone"}
-      ]
-      rewards: [
-        {id: "7B05000000003010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 57}
-        {id: "7B05000000003011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 3}
-        {id: "7B05000000003012", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000003100"
-      title: "Set Up Item Push and Pull"
-      icon: "rootsclassic:vacuum_standing_stone"
-      x: -28.961d
-      y: 8.367d
-      description: [
-        "{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Make Repulsor and Vacuum Stones, then drop a spare item between selected signs of each device's range.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Move the stones until they route it where intended.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Put the receiving Vacuum where pulled items can be caught. The Repulsor sends items away.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000003000"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000003101", type: "auram:druid_milestone", milestone: "gear/rootsclassic:repulsor_standing_stone", icon: "rootsclassic:repulsor_standing_stone"}
-        {id: "7B05000000003102", type: "auram:druid_milestone", milestone: "gear/rootsclassic:vacuum_standing_stone", icon: "rootsclassic:vacuum_standing_stone"}
-      ]
-      rewards: [
-        {id: "7B05000000003110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 54}
-        {id: "7B05000000003111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000003112", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000003200"
-      title: "Tune a Stone for Your Workshop"
-      icon: "rootsclassic:accelerator_standing_stone"
-      x: -31.22d
-      y: 3.572d
-      description: [
-        "{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Craft the three specialized field stones for acceleration, entangling and ignition.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Try them in separate areas to see their effects.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Aesthetic Standing Stone is a decorative alternative. You can color its particles with its supported dyes.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7B05000000003000"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B05000000003201", type: "auram:druid_milestone", milestone: "gear/rootsclassic:accelerator_standing_stone", icon: "rootsclassic:accelerator_standing_stone"}
-        {id: "7B05000000003202", type: "auram:druid_milestone", milestone: "gear/rootsclassic:entangler_standing_stone", icon: "rootsclassic:entangler_standing_stone"}
-        {id: "7B05000000003203", type: "auram:druid_milestone", milestone: "gear/rootsclassic:igniter_standing_stone", icon: "rootsclassic:igniter_standing_stone"}
-      ]
-      rewards: [
-        {id: "7B05000000003210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 54}
-        {id: "7B05000000003211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 4}
-        {id: "7B05000000003212", auto: "disabled", type: "random", table_id: 8864491441548750850L}
-      ]
-    }
-    {
-      id: "7B05000000003300"
-      title: "Become the Attuned Keeper"
-      icon: "rootsclassic:charged_runic_focus"
-      x: -24.982d
-      y: 12.664d
-      description: [
-        "{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
-        "{\"text\":\"• Finish a genuinely attuned ritual, an inscribed blade, a charged focus and an energized stone.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Give each one a role in your camp.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A marker from another player can help you find the circle. Native work remains personal for Adapt unlocks.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B05000000002F00"]
-      shape: "diamond"
-      size: 2.0d
-      tasks: [
-        {id: "7B05000000003301", type: "auram:druid_milestone", milestone: "blade/inscribed", icon: "rootsclassic:charged_runic_focus"}
-        {id: "7B05000000003302", type: "auram:druid_milestone", milestone: "stone/powered", icon: "rootsclassic:charged_runic_focus"}
-        {id: "7B05000000003303", type: "auram:druid_milestone", milestone: "ritual/tier_2", icon: "rootsclassic:charged_runic_focus"}
-        {id: "7B05000000003304", type: "auram:druid_milestone", milestone: "ritual/crafting/charged_runic_focus", icon: "rootsclassic:charged_runic_focus"}
-      ]
-      rewards: [
-        {id: "7B05000000003310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:druid", amount: 132}
-        {id: "7B05000000003311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:druid", amount: 8}
-        {id: "7B05000000003312", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7B05000000003313", auto: "disabled", type: "item", item: "rootsclassic:infernal_bulb", count: 4}
-        {id: "7B05000000003314", auto: "disabled", type: "item", item: "rootsclassic:mundane_standing_stone", count: 4}
-        {id: "7B05000000003315", auto: "disabled", type: "random", table_id: 8864491441548750851L}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "rootsclassic"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "rootsclassic:runic_tablet"
+	id: "7B05000000000000"
+	order_index: 41
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Roots Classic\",\"color\":\"#B9E88B\",\"bold\":true}"
+				"{\"text\":\"• Open the Runic Tablet from Books, or start with a successful piece of Roots work.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Open Natural Arts for early materials and the other two tabs for recipes.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Craft the Tablet from an Old Root, stone and Wheat Seeds. You can bind the Tablet into an Akashic Tome.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:runic_tablet"
+			id: "7B05000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7B05000000000110"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B05000000000111"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:runic_tablet"
+				id: "7B05000000000101"
+				milestone: "discovery"
+				type: "auram:druid_milestone"
+			}]
+			title: "Read the Runic Tablet"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B05000000000100"]
+			description: [
+				"{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Craft a Bark Knife and right-click an ordinary Oak Log.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Collect the Oak Bark that drops at the cut.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Knife also works on Acacia, Birch, Dark Oak, Jungle and Spruce. A cut sometimes strips the block.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "rootsclassic:bark_knife"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7B05000000000200"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7B05000000000210"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B05000000000211"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B05000000000212"
+					item: "minecraft:oak_sapling"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000213"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "rootsclassic:bark_knife"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7B05000000000201"
+				milestone: "bark/harvest"
+				type: "auram:druid_milestone"
+			}]
+			title: "Peel Your First Bark"
+			x: -13.749d
+			y: -4.945d
+		}
+		{
+			dependencies: ["7B05000000000200"]
+			description: [
+				"{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Break tall grass for Old Roots and harvest mature vanilla crops for Verdant Sprigs.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep some of each for the Mortar.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Later, mature Nether Wart can drop Infernal Bulbs, and Chorus Flowers can drop Dragon's Eyes.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:old_root"
+			id: "7B05000000000300"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B05000000000310"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000000311"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B05000000000312"
+					item: "rootsclassic:old_root"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000313"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "rootsclassic:old_root"
+					id: "7B05000000000301"
+					milestone: "gear/rootsclassic:old_root"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:verdant_sprig"
+					id: "7B05000000000302"
+					milestone: "gear/rootsclassic:verdant_sprig"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Learn the Four Rare Mixins"
+			x: -20.738d
+			y: -7.459d
+		}
+		{
+			dependencies: ["7B05000000000300"]
+			description: [
+				"{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Collect the currants and Elderberries that can drop from leaves.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use the readily available ones in early components and the rest for salad.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep some Nightshade for spell recipes. It is poisonous if you snack on it.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:redcurrant"
+			id: "7B05000000000400"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B05000000000410"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000000411"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000412"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "rootsclassic:redcurrant"
+					id: "7B05000000000401"
+					milestone: "gear/rootsclassic:redcurrant"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:blackcurrant"
+					id: "7B05000000000402"
+					milestone: "gear/rootsclassic:blackcurrant"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:whitecurrant"
+					id: "7B05000000000403"
+					milestone: "gear/rootsclassic:whitecurrant"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:elderberry"
+					id: "7B05000000000404"
+					milestone: "gear/rootsclassic:elderberry"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Stock the Foraging Pouch"
+			x: -30.474d
+			y: -5.67d
+		}
+		{
+			dependencies: ["7B05000000000300"]
+			description: [
+				"{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Craft a Rooty Stew from wheat, a Bowl and an Old Root.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Finish eating it when hungry.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"For a separate Fruit Salad, check the four berry types and Melon in the Tablet or recipe viewer.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:rooty_stew"
+			id: "7B05000000000500"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000000510"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000000511"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000512"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:rooty_stew"
+				id: "7B05000000000501"
+				milestone: "food/rooty_stew"
+				type: "auram:druid_milestone"
+			}]
+			title: "Pack a Rooty Stew"
+			x: -25.809d
+			y: -11.945d
+		}
+		{
+			dependencies: ["7B05000000000400"]
+			description: [
+				"{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Combine three slices of Melon, an Apple, a Bowl, Elderberry and three currants.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Bring the finished salad on your next expedition.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Elderberries eaten alone clear effects. Brewing a beneficial effect first makes that a poor snack.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:fruit_salad"
+			id: "7B05000000000600"
+			optional: true
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B05000000000610"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B05000000000611"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000612"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:fruit_salad"
+				id: "7B05000000000601"
+				milestone: "gear/rootsclassic:fruit_salad"
+				type: "auram:druid_milestone"
+			}]
+			title: "Make a Forager's Salad"
+			x: -39.149d
+			y: -4.251d
+		}
+		{
+			dependencies: ["7B05000000000400"]
+			description: [
+				"{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Craft Healing Poultices with Redcurrant, Paper, a Pestle and a Verdant Sprig.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use one while missing health and check the hearts restored.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"This is a real treatment. Using it at full health will leave this entry open.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:healing_poultice"
+			id: "7B05000000000700"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B05000000000710"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B05000000000711"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000712"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:healing_poultice"
+				id: "7B05000000000701"
+				milestone: "food/poultice"
+				type: "auram:druid_milestone"
+			}]
+			title: "Dress a Wound"
+			x: -36.672d
+			y: -9.856d
+		}
+		{
+			dependencies: ["7B05000000000300"]
+			description: [
+				"{\"text\":\"Natural Arts\",\"color\":\"#F0D090\",\"bold\":true}"
+				"{\"text\":\"• Craft Growth Powder from Wheat Seeds, Grass, Redstone and a Pestle.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use it directly on a Dirt block to turn it green.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The powder affects the clicked target. Try the Grow ritual later when you need a larger working area.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:growth_powder"
+			id: "7B05000000000800"
+			optional: true
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000000810"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000000811"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000812"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:growth_powder"
+				id: "7B05000000000801"
+				milestone: "growth/powder"
+				type: "auram:druid_milestone"
+			}]
+			title: "Reclaim a Patch of Dirt"
+			x: -21.006d
+			y: -15.406d
+		}
+		{
+			dependencies: ["7B05000000000100"]
+			description: [
+				"{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Craft and place a Mortar, then make the Pestle.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep the Runic Tablet nearby for spell ingredients.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"An empty hand removes the latest ingredient. A mistake can be corrected before the Pestle is used.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:mortar"
+			id: "7B05000000000900"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7B05000000000910"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B05000000000911"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000912"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "rootsclassic:mortar"
+					id: "7B05000000000901"
+					milestone: "gear/rootsclassic:mortar"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:pestle"
+					id: "7B05000000000902"
+					milestone: "gear/rootsclassic:pestle"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Set Up a Mortar and Pestle"
+			x: -0.686d
+			y: -10.19d
+		}
+		{
+			dependencies: ["7B05000000000900"]
+			description: [
+				"{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Place an Old Root in the Mortar with Dandelion, String, Feather and Whitecurrant.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use the Pestle and collect the named Dandelion Winds powder.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The exact tag on the powder holds the spell. Its plain inventory icon is shared with all other spells.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:spell_powder"
+			id: "7B05000000000A00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B05000000000A10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000000A11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B05000000000A12"
+					item: "minecraft:stick"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000A13"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:spell_powder"
+				id: "7B05000000000A01"
+				milestone: "powder/dandelion"
+				type: "auram:druid_milestone"
+			}]
+			title: "Grind Your First Spell"
+			x: -1.034d
+			y: -15.37d
+		}
+		{
+			dependencies: ["7B05000000000A00"]
+			description: [
+				"{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Put a Stick and the finished Spell Powder into the Imbuer.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Wait for the bound wooden staff to drop.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The base staff starts with 15 written uses in Auram. Each redstone efficiency level adds 15 more.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:staff"
+			id: "7B05000000000B00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000000B10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000000B11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B05000000000B12"
+					item: "minecraft:redstone"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000B13"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:staff"
+				id: "7B05000000000B01"
+				milestone: "imbue/completed"
+				type: "auram:druid_milestone"
+			}]
+			title: "Imbue a Branch"
+			x: -4.193d
+			y: -20.389d
+		}
+		{
+			dependencies: ["7B05000000000B00"]
+			description: [
+				"{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Hold Use for about a second, aim the staff and release.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check for the cast and a lower Terra bar.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Give the bar time to refill. Releasing too soon or attempting a cast with low Terra can waste time or a staff charge.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:staff"
+			id: "7B05000000000C00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B05000000000C10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B05000000000C11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000C12"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:staff"
+				id: "7B05000000000C01"
+				milestone: "cast/wood"
+				type: "auram:druid_milestone"
+			}]
+			title: "Spend Terra on a Real Cast"
+			x: -5.25d
+			y: -25.529d
+		}
+		{
+			dependencies: ["7B05000000000A00"]
+			description: [
+				"{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Put a Verdant Sprig in the Mortar before one modifier and an ordinary spell recipe.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Grind the tagged result with the Pestle.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Glowstone increases potency. Redstone improves efficiency. Gunpowder extends a spell's area.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:verdant_sprig"
+			id: "7B05000000000D00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000000D10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000000D11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000D12"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:verdant_sprig"
+				id: "7B05000000000D01"
+				milestone: "powder/modified"
+				type: "auram:druid_milestone"
+			}]
+			title: "Reserve a Modifier Slot"
+			x: 9.744d
+			y: -19.574d
+		}
+		{
+			dependencies: ["7B05000000000D00"]
+			description: [
+				"{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Start a recipe with a Dragon's Eye and use all three modifier slots.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Read the total modifiers on the Spell Powder.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"An Infernal Bulb supports two slots. You can stack several of one kind or split the slots between effects.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:dragons_eye"
+			id: "7B05000000000E00"
+			optional: true
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B05000000000E10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B05000000000E11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000E12"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:dragons_eye"
+				id: "7B05000000000E01"
+				milestone: "powder/three"
+				type: "auram:druid_milestone"
+			}]
+			title: "Fill All Three Slots"
+			x: 12.2d
+			y: -24.508d
+		}
+		{
+			dependencies: ["7B05000000000C00"]
+			description: [
+				"{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Use the Tablet's Apple and Peony component recipes, bind them and cast both.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try the Apple with a removable negative effect and the Peony while injured.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Nature's Cure converts suitable effects. Regeneration is a distinct spell from instant Poultices.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:peony"
+			id: "7B05000000000F00"
+			optional: true
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7B05000000000F10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B05000000000F11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000000F12"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "minecraft:peony"
+					id: "7B05000000000F01"
+					milestone: "cast/apple"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "minecraft:peony"
+					id: "7B05000000000F02"
+					milestone: "cast/peony"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Keep a Remedy on a Staff"
+			x: -18.555d
+			y: -28.501d
+		}
+		{
+			dependencies: ["7B05000000000C00"]
+			description: [
+				"{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Prepare Shatter and Growth from Azure Bluet and Lilac recipes.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Test Shatter on suitable blocks and Growth facing a crop you want to help.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Tablet also covers Blue Orchid for Earth Spike and Oxeye Daisy for machine Acceleration.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:azure_bluet"
+			id: "7B05000000001000"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7B05000000001010"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B05000000001011"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001012"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "minecraft:azure_bluet"
+					id: "7B05000000001001"
+					milestone: "cast/azure_bluet"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "minecraft:azure_bluet"
+					id: "7B05000000001002"
+					milestone: "cast/lilac"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Put Spellcraft to Work"
+			x: -10.483d
+			y: -30.183d
+		}
+		{
+			dependencies: ["7B05000000000C00"]
+			description: [
+				"{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Grind Shielding from the Orange Tulip recipe and test a Lily Pad Water Blast staff.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Observe the different response to attacks or fire.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Poppy, Red Tulip, White Tulip and Pink Tulip support confusion, a spectral ally, cold and life drain.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:orange_tulip"
+			id: "7B05000000001100"
+			optional: true
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7B05000000001110"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B05000000001111"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001112"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "minecraft:orange_tulip"
+					id: "7B05000000001101"
+					milestone: "powder/orange_tulip"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "minecraft:orange_tulip"
+					id: "7B05000000001102"
+					milestone: "cast/lily_pad"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Practice a Second Kind of Defense"
+			x: -2.08d
+			y: -30.911d
+		}
+		{
+			dependencies: ["7B05000000000C00"]
+			description: [
+				"{\"text\":\"Spellcraft\",\"color\":\"#BEE8A0\",\"bold\":true}"
+				"{\"text\":\"• Make an Ender Warp staff from the Chorus Fruit recipe and cast it somewhere with clear footing.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Compare it with the first Dandelion Winds cast.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Try Nether Wart for Inferno and use the Tablet to explore the remaining offensive components when ready.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:chorus_fruit"
+			id: "7B05000000001200"
+			optional: true
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7B05000000001210"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B05000000001211"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001212"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "minecraft:chorus_fruit"
+				id: "7B05000000001201"
+				milestone: "cast/chorus"
+				type: "auram:druid_milestone"
+			}]
+			title: "Prepare a Way Out"
+			x: 6.389d
+			y: -30.661d
+		}
+		{
+			dependencies: ["7B05000000000100"]
+			description: [
+				"{\"text\":\"Elemental Gardens\",\"color\":\"#D9BDFF\",\"bold\":true}"
+				"{\"text\":\"• Craft Mutating Powder at the crafting grid.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Read the three plant entries near the end of the Tablet's Spellcraft tab.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Each transformation uses nearby dropped reagents, a particular flower and a potion effect. A failed throw still spends powder.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:mutating_powder"
+			id: "7B05000000001300"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7B05000000001310"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B05000000001311"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001312"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:mutating_powder"
+				id: "7B05000000001301"
+				milestone: "gear/rootsclassic:mutating_powder"
+				type: "auram:druid_milestone"
+			}]
+			title: "Prepare Mutating Powder"
+			x: 13.032d
+			y: -5.704d
+		}
+		{
+			dependencies: ["7B05000000001300"]
+			description: [
+				"{\"text\":\"Elemental Gardens\",\"color\":\"#D9BDFF\",\"bold\":true}"
+				"{\"text\":\"• Plant an Oxeye Daisy in the Overworld.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Near noon with Night Vision, drop one Glowstone block and one Prismarine Crystals beside it, then throw the powder at the flower.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The source flower becomes a Radiant Daisy. Its native reaction briefly blinds the caster.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:radiant_daisy"
+			id: "7B05000000001400"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B05000000001410"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000001411"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001412"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:radiant_daisy"
+				id: "7B05000000001401"
+				milestone: "mutation/radiant_daisy"
+				type: "auram:druid_milestone"
+			}]
+			title: "Raise a Radiant Daisy"
+			x: 14.814d
+			y: -12.013d
+		}
+		{
+			dependencies: ["7B05000000001300"]
+			description: [
+				"{\"text\":\"Elemental Gardens\",\"color\":\"#D9BDFF\",\"bold\":true}"
+				"{\"text\":\"• In the Nether, plant a Blue Orchid with eight Netherrack around it at the same height.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• With Fire Resistance, toss a Blaze Rod and a Lava Bucket nearby and throw the powder.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Make the ring before dropping your ingredients. The reaction can set the caster alight.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:flare_orchid"
+			id: "7B05000000001500"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B05000000001510"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000001511"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001512"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:flare_orchid"
+				id: "7B05000000001501"
+				milestone: "mutation/flare_orchid"
+				type: "auram:druid_milestone"
+			}]
+			title: "Raise a Flare Orchid"
+			x: 19.657d
+			y: -8.603d
+		}
+		{
+			dependencies: ["7B05000000001300"]
+			description: [
+				"{\"text\":\"Elemental Gardens\",\"color\":\"#D9BDFF\",\"bold\":true}"
+				"{\"text\":\"• In the End, put a Poppy on a planting block with Obsidian two blocks below the flower.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• While Slowed, drop one Coal Block nearby and use the powder.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The finished Midnight Bloom powers Time Stop. Be ready for the short freeze on transformation.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:midnight_bloom"
+			id: "7B05000000001600"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B05000000001610"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000001611"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001612"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:midnight_bloom"
+				id: "7B05000000001601"
+				milestone: "mutation/midnight_bloom"
+				type: "auram:druid_milestone"
+			}]
+			title: "Raise a Midnight Bloom"
+			x: 22.715d
+			y: -4.412d
+		}
+		{
+			dependencies: ["7B05000000001400"]
+			description: [
+				"{\"text\":\"Elemental Gardens\",\"color\":\"#D9BDFF\",\"bold\":true}"
+				"{\"text\":\"• Use all three mutated flowers to grind Shining Ray, Combustion and Time Stop.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Follow their exact component recipes in the Runic Tablet.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep the powders distinct. Each can occupy one slot in the Crystal Staff.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:spell_powder"
+			id: "7B05000000001700"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000001710"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000001711"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001712"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "rootsclassic:spell_powder"
+					id: "7B05000000001701"
+					milestone: "powder/radiant_daisy"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:spell_powder"
+					id: "7B05000000001702"
+					milestone: "powder/flare_orchid"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:spell_powder"
+					id: "7B05000000001703"
+					milestone: "powder/midnight_bloom"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Grind Three Elemental Components"
+			x: 19.807d
+			y: -16.061d
+		}
+		{
+			dependencies: ["7B05000000001700"]
+			description: [
+				"{\"text\":\"Elemental Gardens\",\"color\":\"#D9BDFF\",\"bold\":true}"
+				"{\"text\":\"• Complete all three transformations and fit at least two spells in one native Crystal Staff.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Cast with a charged slot and check the Terra cost.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Attuned branch teaches how to forge the staff, and the first circle teaches the Crystal Imbue ritual.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:crystal_staff"
+			id: "7B05000000001800"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7B05000000001810"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7B05000000001811"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B05000000001812"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B05000000001813"
+					item: "rootsclassic:mutating_powder"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B05000000001814"
+					item: "rootsclassic:dragons_eye"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001815"
+					table_id: 8864491441548750851L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 2.0d
+			tasks: [
+				{
+					icon: "rootsclassic:crystal_staff"
+					id: "7B05000000001801"
+					milestone: "mutation/radiant_daisy"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:crystal_staff"
+					id: "7B05000000001802"
+					milestone: "mutation/flare_orchid"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:crystal_staff"
+					id: "7B05000000001803"
+					milestone: "mutation/midnight_bloom"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:crystal_staff"
+					id: "7B05000000001804"
+					milestone: "crystal/multiple"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:crystal_staff"
+					id: "7B05000000001805"
+					milestone: "cast/crystal"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Master of the Three Gardens"
+			x: 24.8d
+			y: -20.109d
+		}
+		{
+			dependencies: ["7B05000000000100"]
+			description: [
+				"{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Place the crafted Altar and at least four Braziers around it at the same height.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep them within four blocks on both horizontal axes.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Only the matching burning incenses belong in a recipe. Put one input in each brazier and light it with Flint and Steel.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:altar"
+			id: "7B05000000001900"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7B05000000001910"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B05000000001911"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001912"
+					item: {
+						Count: 1
+						id: "minecraft:flint_and_steel"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001913"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "rootsclassic:altar"
+					id: "7B05000000001901"
+					milestone: "gear/rootsclassic:altar"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:brazier"
+					id: "7B05000000001902"
+					milestone: "gear/rootsclassic:brazier"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Lay the Altar and Braziers"
+			x: 14.189d
+			y: 4.391d
+		}
+		{
+			dependencies: ["7B05000000001900"]
+			description: [
+				"{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Load a Wooden Pickaxe, Verdant Sprig and Gold Nugget into the Altar.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Light two Oak Bark in separate Braziers and sneak-use the Altar empty-handed.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The plain tier needs no stones. Wait for the Living Pickaxe to appear before removing any ingredients.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "rootsclassic:living_pickaxe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7B05000000001A00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B05000000001A10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000001A11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001A12"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "rootsclassic:living_pickaxe"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7B05000000001A01"
+				milestone: "ritual/crafting/living_pickaxe"
+				type: "auram:druid_milestone"
+			}]
+			title: "Wake a Living Pickaxe"
+			x: 23.698d
+			y: 0.518d
+		}
+		{
+			dependencies: ["7B05000000001A00"]
+			description: [
+				"{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Use the Tablet's four other living tool recipes to build the kit.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Give used tools time in inventory to repair between jobs.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Try the hoe on the farm, then save the axe for ordinary cutting and keep a Bark Knife for bark.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "rootsclassic:living_axe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7B05000000001B00"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B05000000001B10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000001B11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001B12"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:living_axe"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000001B01"
+					milestone: "gear/rootsclassic:living_axe"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:living_shovel"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000001B02"
+					milestone: "gear/rootsclassic:living_shovel"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:living_sword"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000001B03"
+					milestone: "gear/rootsclassic:living_sword"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:living_hoe"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000001B04"
+					milestone: "gear/rootsclassic:living_hoe"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Make a Living Tool Kit"
+			x: 31.684d
+			y: 0.692d
+		}
+		{
+			dependencies: ["7B05000000001900"]
+			description: [
+				"{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Set up an immature crop plot near the Altar and perform the plain Grow ritual.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check the crop stages as the ritual finishes.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"It considers a broad area and only helps some plants at once. Growth Powder is handy for a single clicked target.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:grower_standing_stone"
+			id: "7B05000000001C00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B05000000001C10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000001C11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001C12"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:grower_standing_stone"
+				id: "7B05000000001C01"
+				milestone: "ritual/grow"
+				type: "auram:druid_milestone"
+			}]
+			title: "Wake the Crop Patch"
+			x: 23.366d
+			y: 2.615d
+		}
+		{
+			dependencies: ["7B05000000001900"]
+			description: [
+				"{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Craft eight Mundane Stones and set them three blocks from the Altar at the four corners and cardinal points.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep all eight at the Altar's height.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"The Runic Tablet supplies the tier I stone diagram.\",\"color\":\"#BEE8A0\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use the ritual diagram. A missing or shifted pillar fails the tier I check before spending incense.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:mundane_standing_stone"
+			id: "7B05000000001D00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B05000000001D10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000001D11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 10
+					id: "7B05000000001D12"
+					item: "minecraft:stone"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001D13"
+					table_id: 8864491441548750849L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:mundane_standing_stone"
+				id: "7B05000000001D01"
+				milestone: "gear/rootsclassic:mundane_standing_stone"
+				type: "auram:druid_milestone"
+			}]
+			title: "Build the First Circle"
+			x: 20.652d
+			y: 7.559d
+		}
+		{
+			dependencies: ["7B05000000001D00"]
+			description: [
+				"{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Use Beef, Leather and Bone on the Altar with burning Wheat Seeds and Nether Wart to summon a Cow.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Make room above the Altar.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The same first circle supports Pig, Sheep, Chicken and Rabbit reanimation with different central ingredients.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:wheat"
+			id: "7B05000000001E00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000001E10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000001E11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001E12"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "minecraft:wheat"
+				id: "7B05000000001E01"
+				milestone: "summon/passive"
+				type: "auram:druid_milestone"
+			}]
+			title: "Call an Animal Back"
+			x: 30.211d
+			y: 6.234d
+		}
+		{
+			dependencies: ["7B05000000001D00"]
+			description: [
+				"{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Use the first circle to start rain, then banish it.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Switch the Altar ingredient from Lily Pad to Wheat and relight Vine and Old Root for the second rite.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Wait for the actual rain to start or stop, and perform both rituals in the Overworld.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:lily_pad"
+			id: "7B05000000001F00"
+			optional: true
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000001F10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000001F11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000001F12"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "minecraft:lily_pad"
+					id: "7B05000000001F01"
+					milestone: "ritual/cause_rain"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "minecraft:lily_pad"
+					id: "7B05000000001F02"
+					milestone: "ritual/banish_rain"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Shape the Weather"
+			x: 28.614d
+			y: 8.856d
+		}
+		{
+			dependencies: ["7B05000000001D00"]
+			description: [
+				"{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Put a Clock and Iron Ingot in the Altar and burn at least one additional Clock.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Note the change when the ritual finishes.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Every Clock burned as incense adds 1,000 ticks. The clock in the Altar provides the recipe input.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:clock"
+			id: "7B05000000002000"
+			optional: true
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000002010"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000002011"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002012"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "minecraft:clock"
+				id: "7B05000000002001"
+				milestone: "ritual/time_shift"
+				type: "auram:druid_milestone"
+			}]
+			title: "Turn the Clocks"
+			x: 26.479d
+			y: 11.311d
+		}
+		{
+			dependencies: ["7B05000000001D00"]
+			description: [
+				"{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Use Flint, Coal and Charcoal with Gunpowder and Infernal Bulb incense.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Observe the Flare in a clear testing area near a suitable hostile mob.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The effect can reach outside the small ring. Make a safe separation for animals and other players.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:infernal_bulb"
+			id: "7B05000000002100"
+			optional: true
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000002110"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000002111"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002112"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:infernal_bulb"
+				id: "7B05000000002101"
+				milestone: "ritual/flare"
+				type: "auram:druid_milestone"
+			}]
+			title: "Ignite a Cleared Arena"
+			x: 23.848d
+			y: 13.553d
+		}
+		{
+			dependencies: ["7B05000000001900"]
+			description: [
+				"{\"text\":\"Altar and First Circle\",\"color\":\"#F3C286\",\"bold\":true}"
+				"{\"text\":\"• Make the Life Drain ritual with Blaze Powder and Bone.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Bring an injured player and a hostile mob into its working area and follow the Tablet’s four incenses.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A player nearby can recover health based on what the ritual drains. Use a controlled area for the mob.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:bone"
+			id: "7B05000000002200"
+			optional: true
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B05000000002210"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000002211"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002212"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "minecraft:bone"
+				id: "7B05000000002201"
+				milestone: "ritual/life_drain"
+				type: "auram:druid_milestone"
+			}]
+			title: "Draw Life from the Hostile"
+			x: 15.533d
+			y: 11.624d
+		}
+		{
+			dependencies: ["7B05000000000100"]
+			description: [
+				"{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Build the first tier with eight Mundane Stones.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Craft four Attuned Stones and put them five blocks out at the cardinal points, one block higher than the Altar.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"The four outer positions are 5 horizontal blocks out and 1 block up.\",\"color\":\"#B4DBF6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Attuned ring keeps the first eight stones. The new ones extend its tier rather than replacing the first circle.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:attuned_standing_stone"
+			id: "7B05000000002300"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7B05000000002310"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B05000000002311"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002312"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:attuned_standing_stone"
+				id: "7B05000000002301"
+				milestone: "gear/rootsclassic:attuned_standing_stone"
+				type: "auram:druid_milestone"
+			}]
+			title: "Plan an Attuned Circle"
+			x: 0.96d
+			y: 10.181d
+		}
+		{
+			dependencies: ["7B05000000002300"]
+			description: [
+				"{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Finish a genuine tier II ritual, such as forging the Wildwood Mask.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use the exact diagram and required incense from the Runic Tablet.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A completed ritual of this tier demonstrates both parts of the stone layout.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "rootsclassic:wildwood_mask"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7B05000000002400"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B05000000002410"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000002411"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002412"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "rootsclassic:wildwood_mask"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7B05000000002401"
+				milestone: "ritual/tier_2"
+				type: "auram:druid_milestone"
+			}]
+			title: "Complete an Attuned Rite"
+			x: 1.448d
+			y: 15.356d
+		}
+		{
+			dependencies: ["7B05000000002400"]
+			description: [
+				"{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Use the four Sylvan rites to replace leather gear with robes.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Wear the full set on a matching staff cast.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The full set adds one potency to the cast. Each piece can also contribute to Terra restoration.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "rootsclassic:sylvan_hood"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7B05000000002500"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B05000000002510"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000002511"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002512"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:sylvan_hood"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000002501"
+					milestone: "gear/rootsclassic:sylvan_hood"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:sylvan_robe"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000002502"
+					milestone: "gear/rootsclassic:sylvan_robe"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:sylvan_tunic"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000002503"
+					milestone: "gear/rootsclassic:sylvan_tunic"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:sylvan_boots"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000002504"
+					milestone: "gear/rootsclassic:sylvan_boots"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Dress for Sylvan Casting"
+			x: 14.516d
+			y: 18.287d
+		}
+		{
+			dependencies: ["7B05000000002400"]
+			description: [
+				"{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Grow a full set from the iron equipment bases in the four attuned recipes.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Wear all four pieces while recovering from a fight.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Wildwood equipment repairs over time, and the full set can restore a little health during normal play.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "rootsclassic:wildwood_plate"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7B05000000002600"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B05000000002610"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000002611"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002612"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:wildwood_mask"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000002601"
+					milestone: "gear/rootsclassic:wildwood_mask"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:wildwood_plate"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000002602"
+					milestone: "gear/rootsclassic:wildwood_plate"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:wildwood_leggings"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000002603"
+					milestone: "gear/rootsclassic:wildwood_leggings"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:wildwood_boots"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000002604"
+					milestone: "gear/rootsclassic:wildwood_boots"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Assemble a Wildwood Set"
+			x: 9.665d
+			y: 19.591d
+		}
+		{
+			dependencies: ["7B05000000002400"]
+			description: [
+				"{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Use a Diamond Block, Stick and Blaze Powder in the Attuned Altar.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Light the full four incenses shown for Crystal Forge and wait for the unbound staff.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"This is the forge step. An unbound staff still needs Crystal Imbue to cast.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:crystal_staff"
+			id: "7B05000000002700"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000002710"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000002711"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002712"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:crystal_staff"
+				id: "7B05000000002701"
+				milestone: "ritual/crafting/crystal_staff"
+				type: "auram:druid_milestone"
+			}]
+			title: "Forge the Crystal Staff"
+			x: 4.549d
+			y: 20.357d
+		}
+		{
+			dependencies: ["7B05000000002700"]
+			description: [
+				"{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Put the staff and a Verdant Sprig on the Altar and use the level I layout or leave all Attuned stones installed.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Light two to four tagged Spell Powders in separate braziers.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use only the powder incenses for this recipe. Sneak-use the staff to cycle through the stored spells.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:crystal_staff"
+			id: "7B05000000002800"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B05000000002810"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B05000000002811"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002812"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:crystal_staff"
+				id: "7B05000000002801"
+				milestone: "crystal/multiple"
+				type: "auram:druid_milestone"
+			}]
+			title: "Bind More Than One Spell"
+			x: 5.696d
+			y: 25.488d
+		}
+		{
+			dependencies: ["7B05000000002800"]
+			description: [
+				"{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Select a filled spell slot, charge Use and cast the finished Crystal Staff.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try a second slot and check the effect and Terra bar.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Crystal Staff keeps its spells between casts. This build still uses normal Terra on artificial floors.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:crystal_staff"
+			id: "7B05000000002900"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7B05000000002910"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B05000000002911"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002912"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:crystal_staff"
+				id: "7B05000000002901"
+				milestone: "cast/crystal"
+				type: "auram:druid_milestone"
+			}]
+			title: "Cast through Crystal"
+			x: 6.842d
+			y: 30.62d
+		}
+		{
+			dependencies: ["7B05000000002400"]
+			description: [
+				"{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Build a closed working area and finish a hostile summoning recipe.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• A Zombie needs two Rotten Flesh, Bone, burning Coal and Nether Wart.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The same tier supports Skeleton, Spider, Creeper, Cave Spider, Slime and Enderman recipes from the Tablet.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:bone"
+			id: "7B05000000002A00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000002A10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000002A11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002A12"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "minecraft:bone"
+				id: "7B05000000002A01"
+				milestone: "summon/hostile"
+				type: "auram:druid_milestone"
+			}]
+			title: "Reanimate a Controlled Monster"
+			x: -0.692d
+			y: 20.565d
+		}
+		{
+			dependencies: ["7B05000000002400"]
+			description: [
+				"{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Gather eligible adult animals near the Attuned Altar.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use Glowstone Dust and Bone with Carrot, Wheat, Wheat Seeds and Cod incense.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Finished animals enter love mode. Watch the actual animal behavior rather than adding more incense.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:carrot"
+			id: "7B05000000002B00"
+			optional: true
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000002B10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000002B11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002B12"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "minecraft:carrot"
+				id: "7B05000000002B01"
+				milestone: "ritual/mass_breeding"
+				type: "auram:druid_milestone"
+			}]
+			title: "Start a Herd Cycle"
+			x: -5.913d
+			y: 20.209d
+		}
+		{
+			dependencies: ["7B05000000002400"]
+			description: [
+				"{\"text\":\"Attuned Circle\",\"color\":\"#B4DBF6\",\"bold\":true}"
+				"{\"text\":\"• Read the Sacrifice recipe and prepare the specified victim and reagents close to the Altar.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Watch for a random plant when the ritual completes.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use a controlled area. The result varies, so the Tablet remains useful for finding predictable early ingredients.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:flint"
+			id: "7B05000000002C00"
+			optional: true
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B05000000002C10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000002C11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002C12"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "minecraft:flint"
+				id: "7B05000000002C01"
+				milestone: "ritual/sacrifice"
+				type: "auram:druid_milestone"
+			}]
+			title: "Learn a Bargain for Plants"
+			x: -10.973d
+			y: 19.299d
+		}
+		{
+			dependencies: ["7B05000000000100"]
+			description: [
+				"{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Follow the Runic Focus recipe at a plain Altar.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Complete the timed rite and collect the actual Focus.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep a spare uncharged focus for engraving. The charged item is a separate recipe and result.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:runic_focus"
+			id: "7B05000000002D00"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7B05000000002D10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B05000000002D11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002D12"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:runic_focus"
+				id: "7B05000000002D01"
+				milestone: "ritual/crafting/runic_focus"
+				type: "auram:druid_milestone"
+			}]
+			title: "Carve a Runic Focus"
+			x: -13.475d
+			y: 5.253d
+		}
+		{
+			dependencies: ["7B05000000002D00"]
+			description: [
+				"{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Place a spare Runic Focus, Redstone and Glowstone Dust on the Altar.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Burn an Infernal Bulb and Wheat to make the Charged Runic Focus.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The blade lighting recipe uses the uncharged focus. Save a separate one if you want both variants.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:charged_runic_focus"
+			id: "7B05000000002E00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B05000000002E10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000002E11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002E12"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:charged_runic_focus"
+				id: "7B05000000002E01"
+				milestone: "ritual/crafting/charged_runic_focus"
+				type: "auram:druid_milestone"
+			}]
+			title: "Charge a Second Focus"
+			x: -14.598d
+			y: 12.124d
+		}
+		{
+			dependencies: ["7B05000000002D00"]
+			description: [
+				"{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Use the Attuned circle with Stone Sword, Runic Focus and Glowstone Dust.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Burn the Golden Carrot and Golden Apple plus at least one supported bark.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Acacia gives Spikes, Spruce Forceful, Birch Holy, Jungle Aquatic and Dark Oak Shadow Step. Use up to four additional bark incenses.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "rootsclassic:engraved_blade"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7B05000000002F00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B05000000002F10"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000002F11"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000002F12"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:engraved_blade"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000002F01"
+					milestone: "ritual/engraved_blade"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: {
+						Count: 1
+						id: "rootsclassic:engraved_blade"
+						tag: {
+							Damage: 0
+						}
+					}
+					id: "7B05000000002F02"
+					milestone: "blade/inscribed"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Inscribe an Engraved Blade"
+			x: -18.685d
+			y: 9.472d
+		}
+		{
+			dependencies: ["7B05000000002D00"]
+			description: [
+				"{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Use the Tablet and the required altar tier to energize a standing stone.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Grower and Healer are good first choices for a base.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Place the result where its effect belongs. It operates independently of the crafting circle.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:healer_standing_stone"
+			id: "7B05000000003000"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B05000000003010"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B05000000003011"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000003012"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "rootsclassic:healer_standing_stone"
+				id: "7B05000000003001"
+				milestone: "stone/powered"
+				type: "auram:druid_milestone"
+			}]
+			title: "Energize a Standing Stone"
+			x: -22.675d
+			y: 4.498d
+		}
+		{
+			dependencies: ["7B05000000003000"]
+			description: [
+				"{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Make Repulsor and Vacuum Stones, then drop a spare item between selected signs of each device's range.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Move the stones until they route it where intended.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Put the receiving Vacuum where pulled items can be caught. The Repulsor sends items away.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:vacuum_standing_stone"
+			id: "7B05000000003100"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B05000000003110"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000003111"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000003112"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "rootsclassic:repulsor_standing_stone"
+					id: "7B05000000003101"
+					milestone: "gear/rootsclassic:repulsor_standing_stone"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:vacuum_standing_stone"
+					id: "7B05000000003102"
+					milestone: "gear/rootsclassic:vacuum_standing_stone"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Set Up Item Push and Pull"
+			x: -28.961d
+			y: 8.367d
+		}
+		{
+			dependencies: ["7B05000000003000"]
+			description: [
+				"{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Craft the three specialized field stones for acceleration, entangling and ignition.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Try them in separate areas to see their effects.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Aesthetic Standing Stone is a decorative alternative. You can color its particles with its supported dyes.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:accelerator_standing_stone"
+			id: "7B05000000003200"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B05000000003210"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B05000000003211"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000003212"
+					table_id: 8864491441548750850L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "rootsclassic:accelerator_standing_stone"
+					id: "7B05000000003201"
+					milestone: "gear/rootsclassic:accelerator_standing_stone"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:entangler_standing_stone"
+					id: "7B05000000003202"
+					milestone: "gear/rootsclassic:entangler_standing_stone"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:igniter_standing_stone"
+					id: "7B05000000003203"
+					milestone: "gear/rootsclassic:igniter_standing_stone"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Tune a Stone for Your Workshop"
+			x: -31.22d
+			y: 3.572d
+		}
+		{
+			dependencies: ["7B05000000002F00"]
+			description: [
+				"{\"text\":\"Runes and Standing Stones\",\"color\":\"#B6E3C2\",\"bold\":true}"
+				"{\"text\":\"• Finish a genuinely attuned ritual, an inscribed blade, a charged focus and an energized stone.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Give each one a role in your camp.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A marker from another player can help you find the circle. Native work remains personal for Adapt unlocks.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "rootsclassic:charged_runic_focus"
+			id: "7B05000000003300"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7B05000000003310"
+					skill: "auram:druid"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7B05000000003311"
+					skill: "auram:druid"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B05000000003312"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B05000000003313"
+					item: "rootsclassic:infernal_bulb"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B05000000003314"
+					item: "rootsclassic:mundane_standing_stone"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B05000000003315"
+					table_id: 8864491441548750851L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 2.0d
+			tasks: [
+				{
+					icon: "rootsclassic:charged_runic_focus"
+					id: "7B05000000003301"
+					milestone: "blade/inscribed"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:charged_runic_focus"
+					id: "7B05000000003302"
+					milestone: "stone/powered"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:charged_runic_focus"
+					id: "7B05000000003303"
+					milestone: "ritual/tier_2"
+					type: "auram:druid_milestone"
+				}
+				{
+					icon: "rootsclassic:charged_runic_focus"
+					id: "7B05000000003304"
+					milestone: "ritual/crafting/charged_runic_focus"
+					type: "auram:druid_milestone"
+				}
+			]
+			title: "Become the Attuned Keeper"
+			x: -24.982d
+			y: 12.664d
+		}
+	]
+	title: "Roots Classic"
 }

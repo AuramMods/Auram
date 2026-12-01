@@ -1,13 +1,24 @@
 {
-  id: "7B0700000000F003"
-  title: "Terramity · Epic Expedition Stock"
-  loot_size: 1
-  rewards: [
-    {item: "terramity:nyxium", count: 2, weight: 3.0f}
-    {item: "terramity:reverium", count: 2, weight: 3.0f}
-    {item: "terramity:exodium_superalloy", count: 2, weight: 3.0f}
-    {item: "terramity:antiprism", count: 2, weight: 4.0f}
-    {item: "terramity:profanum", count: 4, weight: 4.0f}
-    {item: "terramity:holy_round_projectile", count: 24, weight: 5.0f}
-  ]
+	id: "7B0700000000F003"
+	loot_size: 1
+	order_index: 104
+	rewards: [
+		{ count: 2, item: "terramity:nyxium", weight: 3.0f }
+		{ count: 2, item: "terramity:reverium", weight: 3.0f }
+		{ count: 2, item: "terramity:exodium_superalloy", weight: 3.0f }
+		{ count: 2, item: "terramity:antiprism", weight: 4.0f }
+		{ count: 4, item: "terramity:profanum", weight: 4.0f }
+		{
+			count: 24
+			item: {
+				Count: 1
+				id: "terramity:holy_round_projectile"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 5.0f
+		}
+	]
+	title: "Terramity · Epic Expedition Stock"
 }

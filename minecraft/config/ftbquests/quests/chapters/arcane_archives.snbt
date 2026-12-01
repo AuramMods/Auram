@@ -1,1027 +1,1859 @@
 {
-  id: "7AAC000000000000"
-  group: "7AD1000000000001"
-  filename: "arcane_archives"
-  title: "Arcane Archives"
-  icon: "arcanearchives:manifest"
-  order_index: -72
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AAC000000000100"
-      title: "Enter Your Name in the Register"
-      icon: "arcanearchives:tome_arcana"
-      x: 0.0d
-      y: -19.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Open the Tome of Arcana from Books, including a copy stored in your Book of Holding.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• You can craft it from a Book and a Gold Nugget. A bookshelf break can also offer one. Building a Resonator opens the same chapter.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Apprentices should retain this volume. The University has never been known to chase down an overdue book gently.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      invisible: 1b
-      invisible_until_tasks: 1
-      tasks: [
-        {id: "7AAC000000000101", type: "auram:archive_milestone", milestone: "discovery"}
-      ]
-    }
-    {
-      id: "7AAC000000000200"
-      title: "Strike the First Resonance"
-      icon: "arcanearchives:radiant_resonator"
-      x: 0.0d
-      y: -15.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Craft a Radiant Resonator from four Logs, two Gold Ingots, an Iron Bar and a Water Bucket.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Place it with a clear block above it. Keep the chunk loaded and stay online while it grows.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Three Resonators per owner and 6,000 active ticks per cluster are the stock limits. The block above must be empty.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000100"]
-      tasks: [
-        {id: "7AAC000000000201", type: "item", item: "arcanearchives:radiant_resonator"}
-      ]
-      rewards: [
-        {id: "7AAC000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 24}
-        {id: "7AAC000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 2}
-        {id: "7AAC000000000212", auto: "disabled", type: "item", item: "minecraft:iron_bars", count: 2}
-      ]
-    }
-    {
-      id: "7AAC000000000300"
-      title: "Log the First Cluster"
-      icon: "arcanearchives:raw_quartz"
-      x: 0.0d
-      y: -11.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Watch your Resonator grow an actual cluster. Break it for Raw Radiant Quartz.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Leave the top clear for the next cycle. A Comparator can read progress and the Revelation Scepter can report its state.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"A Silk Touch tool preserves the whole cluster. Craft that cluster back into a piece of quartz when you need raw stock.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAC000000000200"]
-      tasks: [
-        {id: "7AAC000000000301", type: "auram:archive_milestone", milestone: "resonance"}
-        {id: "7AAC000000000302", type: "item", item: "arcanearchives:raw_quartz"}
-      ]
-      rewards: [
-        {id: "7AAC000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 36}
-        {id: "7AAC000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-        {id: "7AAC000000000312", auto: "disabled", type: "random", table_id: 8839440168621502465L}
-      ]
-    }
-    {
-      id: "7AAC000000000400"
-      title: "Sweep the Shard Tray"
-      icon: "arcanearchives:quartz_sliver"
-      x: -8.0d
-      y: -10.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Hit the face of a solid block with a piece of Raw Radiant Quartz and collect any Slivers of Light that land.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Mount a Sliver somewhere a vanilla torch will not sit, such as the underside of a block.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"At stock odds a bash has a 40% single-sliver result and a 20% chance to shatter into 8–24 Slivers. Keep a spare crystal.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000300"]
-      tasks: [
-        {id: "7AAC000000000401", type: "auram:archive_milestone", milestone: "bashing"}
-        {id: "7AAC000000000402", type: "item", item: "arcanearchives:quartz_sliver"}
-      ]
-      rewards: [
-        {id: "7AAC000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 27}
-        {id: "7AAC000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 2}
-      ]
-    }
-    {
-      id: "7AAC000000000500"
-      title: "Preserve the Specimen"
-      icon: "arcanearchives:raw_quartz_cluster"
-      x: -13.0d
-      y: -14.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Harvest a whole cluster using Silk Touch. Condense nine spare Raw Radiant Quartz into a storage block.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Keep a cluster as a specimen or unpack it when the cutter needs more raw stock.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Use the raw quartz storage recipe for compression. A cluster unpacks to one piece.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000300"]
-      tasks: [
-        {id: "7AAC000000000501", type: "item", item: "arcanearchives:raw_quartz_cluster"}
-        {id: "7AAC000000000502", type: "item", item: "arcanearchives:storage_raw_quartz"}
-      ]
-      rewards: [
-        {id: "7AAC000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 30}
-        {id: "7AAC000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 2}
-      ]
-    }
-    {
-      id: "7AAC000000000600"
-      title: "An Instrument for Inspection"
-      icon: "arcanearchives:scepter_revelation"
-      x: 8.0d
-      y: -8.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Craft the Scepter of Revelation with Raw Radiant Quartz, a Gold Nugget and a Stick.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Use it while crouching to read your Resonator, Chest, or another device you have placed.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Use its readout before removing a device. For a tank it shows fluid, capacity, and any installed capacity upgrades.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000300"]
-      tasks: [
-        {id: "7AAC000000000601", type: "item", item: "arcanearchives:scepter_revelation"}
-      ]
-      rewards: [
-        {id: "7AAC000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 27}
-        {id: "7AAC000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 2}
-      ]
-    }
-    {
-      id: "7AAC000000000700"
-      title: "Open the Cutting Room"
-      icon: "arcanearchives:gemcutters_table"
-      x: 0.0d
-      y: -7.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Make a Gem Cutter’s Table using two Raw Radiant Quartz. Leave room for both halves of the station.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Open either accessible part, select Radiant Dust and put a raw quartz in the drawer or your inventory.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"The indicated stone tag is part of the live recipe. Use JEI or the Tome recipe diagram to match it.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000300"]
-      tasks: [
-        {id: "7AAC000000000701", type: "item", item: "arcanearchives:gemcutters_table"}
-      ]
-      rewards: [
-        {id: "7AAC000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 30}
-        {id: "7AAC000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000000800"
-      title: "Dust from a Single Cut"
-      icon: "arcanearchives:radiant_dust"
-      x: -3.0d
-      y: -3.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Take two Radiant Dust from an actual Gem Cutter batch that uses one raw quartz.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Try taking the result with one ingredient in the drawer and leave some dust in it for a later Brazier test.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"The Archive records a committed cut. A result preview or dust brought from another workshop will not sign the ledger.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAC000000000700"]
-      tasks: [
-        {id: "7AAC000000000801", type: "auram:archive_milestone", milestone: "cut/radiant_dust"}
-      ]
-      rewards: [
-        {id: "7AAC000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 36}
-        {id: "7AAC000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-        {id: "7AAC000000000812", auto: "disabled", type: "item", item: "minecraft:paper", count: 4}
-      ]
-    }
-    {
-      id: "7AAC000000000900"
-      title: "Polish a Piece of the Otherwhere"
-      icon: "arcanearchives:shaped_quartz"
-      x: 3.0d
-      y: -3.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Choose Shaped Radiant Quartz and take the result after consuming two raw quartz.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Leave some shaped stock for tools and keep the raw and shaped blocks in separate shelves.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Use the recipe drawer and player inventory together. The cutter checks the total for shapeless recipes.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAC000000000700"]
-      tasks: [
-        {id: "7AAC000000000901", type: "auram:archive_milestone", milestone: "cut/shaped_quartz"}
-      ]
-      rewards: [
-        {id: "7AAC000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 36}
-        {id: "7AAC000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-      ]
-    }
-    {
-      id: "7AAC000000000A00"
-      title: "Light the Reading Room"
-      icon: "arcanearchives:radiant_lantern"
-      x: -6.0d
-      y: -5.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut four Radiant Lanterns from two Raw Radiant Quartz and a Gold Nugget.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Mount one on a wall, one on the ceiling, and keep the other two for your reading room.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Lanterns can face any side and stay placed when their former support is removed.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000700"]
-      tasks: [
-        {id: "7AAC000000000A01", type: "auram:archive_milestone", milestone: "cut/radiant_lantern"}
-      ]
-      rewards: [
-        {id: "7AAC000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 24}
-        {id: "7AAC000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 2}
-      ]
-    }
-    {
-      id: "7AAC000000000B00"
-      title: "Give an Old Chest a New Interior"
-      icon: "arcanearchives:radiant_chest"
-      x: -10.0d
-      y: -4.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Put a recognizable stack in a wooden chest, then crouch-use Raw Radiant Quartz on the chest.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Open the converted Radiant Chest and count the original stack. Try a double chest when both halves are accessible.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"A Radiant Chest has 54 slots. The default limit is 256 per slot for items that normally stack to 64.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000300"]
-      tasks: [
-        {id: "7AAC000000000B01", type: "auram:archive_milestone", milestone: "conversion"}
-        {id: "7AAC000000000B02", type: "item", item: "arcanearchives:radiant_chest"}
-      ]
-      rewards: [
-        {id: "7AAC000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 36}
-        {id: "7AAC000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000000C00"
-      title: "Leave a Recipe on the Table"
-      icon: "arcanearchives:radiant_crafting_table"
-      x: -15.0d
-      y: -2.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Craft a vanilla Crafting Table with Raw Radiant Quartz to make a Radiant Crafting Table.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Make a small recipe, save it in one of the three bookmarks and craft it again from your inventory.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"The grid stays in the table. A bookmark saves the recipe; it does not create extra ingredients.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000B00"]
-      tasks: [
-        {id: "7AAC000000000C01", type: "item", item: "arcanearchives:radiant_crafting_table"}
-      ]
-      rewards: [
-        {id: "7AAC000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 30}
-        {id: "7AAC000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000000D00"
-      title: "Catalogue a Loaded Shelf"
-      icon: "arcanearchives:manifest"
-      x: -8.0d
-      y: 3.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut a Manifest using two Radiant Dust, Paper and Black Dye. Put a sample in your Radiant Chest.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Open the Manifest and search for the sample. Select a matching row to trace it to the loaded container.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"A tracking ray needs a target in your dimension. Read the chest name in the results and follow the line before it expires.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAC000000000800" "7AAC000000000B00"]
-      tasks: [
-        {id: "7AAC000000000D01", type: "auram:archive_milestone", milestone: "cut/manifest"}
-        {id: "7AAC000000000D02", type: "auram:archive_milestone", milestone: "manifest"}
-      ]
-      rewards: [
-        {id: "7AAC000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 45}
-        {id: "7AAC000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-      ]
-    }
-    {
-      id: "7AAC000000000E00"
-      title: "Set the Catalogue on a Stand"
-      icon: "arcanearchives:lectern_manifest"
-      x: -14.0d
-      y: 9.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Craft a Manifest Lectern using a Manifest, planks and sticks. Leave headroom for both blocks.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Open the lectern and check that a track starts from your position when you select a stored item.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"A named chest makes the same item easier to distinguish when it lives on several shelves.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000D00"]
-      tasks: [
-        {id: "7AAC000000000E01", type: "item", item: "arcanearchives:lectern_manifest"}
-      ]
-      rewards: [
-        {id: "7AAC000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 30}
-        {id: "7AAC000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000000F00"
-      title: "Bring an Ordinary Barrel into the Index"
-      icon: "arcanearchives:monitoring_crystal"
-      x: -6.0d
-      y: 8.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut a Monitoring Crystal and attach it to an ordinary barrel or chest with a sample inside.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Find the sample in the Manifest. A Revelation Scepter can tell you where the Crystal points.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Radiant Chests, Troves and Tanks already report to the Archive. Use the Crystal for other inventories.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000D00"]
-      tasks: [
-        {id: "7AAC000000000F01", type: "auram:archive_milestone", milestone: "cut/monitoring_crystal"}
-      ]
-      rewards: [
-        {id: "7AAC000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 33}
-        {id: "7AAC000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000001000"
-      title: "Instruments with Editorial Authority"
-      icon: "arcanearchives:scepter_manipulation"
-      x: 7.0d
-      y: 1.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut a Scepter of Manipulation from a Revelation Scepter plus Shaped Radiant Quartz.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Hold a sample in your off hand and use the Scepter on a Chest’s side to give that shelf a visible label.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Crouch-use on the Chest with an empty off hand to clear the label. Save the Scepter to open routing and storage settings.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000900" "7AAC000000000600"]
-      tasks: [
-        {id: "7AAC000000001001", type: "auram:archive_milestone", milestone: "cut/scepter_manipulation"}
-      ]
-      rewards: [
-        {id: "7AAC000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 33}
-        {id: "7AAC000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000001100"
-      title: "Wire a Signal into the Crystal"
-      icon: "arcanearchives:scintillating_inlay"
-      x: 0.0d
-      y: 3.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut a Scintillating Inlay from six Radiant Dust, twelve Redstone Dust, one Gold Ingot and six Gold Nuggets.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Build several when your quartz supply grows. An Inlay goes into the Brace, Interface and Field.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"The Cutter consumes the inputs only when you take the result.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000800"]
-      tasks: [
-        {id: "7AAC000000001101", type: "auram:archive_milestone", milestone: "cut/scintillating_inlay"}
-      ]
-      rewards: [
-        {id: "7AAC000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 33}
-        {id: "7AAC000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000001200"
-      title: "Three Fixtures for the Vault"
-      icon: "arcanearchives:matrix_brace"
-      x: 5.0d
-      y: 7.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Use Inlays to cut a Matrix Brace, a Material Interface and a Containment Field.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Set aside a second set of parts once you plan to upgrade both bulk storage devices.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"The Trove uses the Interface and the Tank uses the Field. Both use the Brace.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAC000000001100" "7AAC000000001000"]
-      tasks: [
-        {id: "7AAC000000001201", type: "auram:archive_milestone", milestone: "cut/matrix_brace"}
-        {id: "7AAC000000001202", type: "auram:archive_milestone", milestone: "cut/material_interface"}
-        {id: "7AAC000000001203", type: "auram:archive_milestone", milestone: "cut/containment_field"}
-      ]
-      rewards: [
-        {id: "7AAC000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 48}
-        {id: "7AAC000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-      ]
-    }
-    {
-      id: "7AAC000000001300"
-      title: "Feed the Brazier"
-      icon: "arcanearchives:brazier_of_hoarding"
-      x: -11.0d
-      y: 12.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut and place a Brazier of Hoarding near a Chest with a sample stack and available space.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Right-click it with another sample and check the held count falls while the Chest total rises.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"A rejected item means no suitable shelf accepted it. Start with a sample that already exists in your Archive.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAC000000000D00"]
-      tasks: [
-        {id: "7AAC000000001301", type: "auram:archive_milestone", milestone: "cut/brazier_of_hoarding"}
-        {id: "7AAC000000001302", type: "auram:archive_milestone", milestone: "routed"}
-      ]
-      rewards: [
-        {id: "7AAC000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 48}
-        {id: "7AAC000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 5}
-      ]
-    }
-    {
-      id: "7AAC000000001400"
-      title: "When the Shelves Disagree"
-      icon: "arcanearchives:manifest"
-      x: -9.0d
-      y: 18.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Set one Chest to existing items only, then seed it. Add an ordinary Chest and compare where a repeated deposit lands.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Check the Gem Cutter drawer using a sample already in it. Adjust the Brazier radius and personal-only switch as needed.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"A matching strict Chest wins before a matching Trove. Nearby devices must be loaded in the same dimension.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000001300" "7AAC000000000F00" "7AAC000000000E00"]
-      tasks: [
-        {id: "7AAC000000001401", type: "item", item: "arcanearchives:scepter_manipulation"}
-        {id: "7AAC000000001402", type: "auram:archive_milestone", milestone: "routed"}
-      ]
-      rewards: [
-        {id: "7AAC000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 36}
-        {id: "7AAC000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000001500"
-      title: "The Letter with a Real Signature"
-      icon: "arcanearchives:letter_invitation"
-      x: -3.0d
-      y: 8.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Use the Gem Cutter to issue a Letter of Invitation. Read its author before passing it to another player.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• If you invite a colleague, compare the personal and shared Manifest views after they accept.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"The signature belongs to the person who cut the letter. This exercise works solo by issuing the letter and saving it for later.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000000D00"]
-      tasks: [
-        {id: "7AAC000000001501", type: "auram:archive_milestone", milestone: "cut/letter_invitation"}
-      ]
-      rewards: [
-        {id: "7AAC000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 30}
-        {id: "7AAC000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000001600"
-      title: "The Terms of a Shared Archive"
-      icon: "arcanearchives:writ_expulsion"
-      x: -3.0d
-      y: 12.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Compare the Invitation, Resignation and Writ recipes in the Tome. Use a signed Invitation to establish a real shared hive when a colleague is available.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• A member signs their own Resignation. A hive owner names a signed Writ at an anvil with the member’s name.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"This elective checks a real shared hive. Your Journal team and Adapt progression use separate membership.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000001500"]
-      tasks: [
-        {id: "7AAC000000001601", type: "auram:archive_milestone", milestone: "hive"}
-      ]
-      rewards: [
-        {id: "7AAC000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 27}
-        {id: "7AAC000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 2}
-      ]
-    }
-    {
-      id: "7AAC000000001700"
-      title: "Bulk Stock in One Place"
-      icon: "arcanearchives:radiant_trove"
-      x: 2.0d
-      y: 11.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut Radiant Troves with two Shaped Radiant Quartz, a Material Interface and a Radiant Chest.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Seed one with a common item, deposit another stack and compare the count with a Comparator or Revelation Scepter.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"The stock Trove holds 32,768 of an ordinary item. Other item kinds or tagged variants need a separate Trove.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000001200"]
-      tasks: [
-        {id: "7AAC000000001701", type: "auram:archive_milestone", milestone: "cut/radiant_trove"}
-      ]
-      rewards: [
-        {id: "7AAC000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 39}
-        {id: "7AAC000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-      ]
-    }
-    {
-      id: "7AAC000000001800"
-      title: "One Fluid, One Vessel"
-      icon: "arcanearchives:radiant_tank"
-      x: 10.0d
-      y: 11.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut Radiant Tanks with two Shaped Radiant Quartz, a Containment Field and a Gold Ingot.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Fill one from a water bucket and confirm the Manifest reports 1,000 mB from that Tank.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"The base Tank holds sixteen buckets of one fluid. A full or incompatible Tank can refuse more.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000001200"]
-      tasks: [
-        {id: "7AAC000000001801", type: "auram:archive_milestone", milestone: "cut/radiant_tank"}
-      ]
-      rewards: [
-        {id: "7AAC000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 39}
-        {id: "7AAC000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-      ]
-    }
-    {
-      id: "7AAC000000001900"
-      title: "Reserve a Bin for Its Specimen"
-      icon: "arcanearchives:radiant_key"
-      x: -2.0d
-      y: 16.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut a set of Radiant Keys from Shaped Radiant Quartz and Gold.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Use a Key to retain a Trove’s item type, then withdraw the last item and confirm the reference stays.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Keep one locked Trove empty on purpose so its future assignment is clear to other archivists.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000001700"]
-      tasks: [
-        {id: "7AAC000000001901", type: "auram:archive_milestone", milestone: "cut/radiant_key"}
-      ]
-      rewards: [
-        {id: "7AAC000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 27}
-        {id: "7AAC000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000001A00"
-      title: "Discard with Permission"
-      icon: "arcanearchives:devouring_charm"
-      x: -5.0d
-      y: 18.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut Devouring Charms from Gold, Obsidian and Flint and Steel. Test with disposable material.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Set a precise pickup filter or fit a Charm as an optional overflow upgrade. Confirm the intended discard using a sample.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"The Archive will cheerfully void the wrong thing if you give it permission. Test with cobblestone before anything valuable.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000001700"]
-      tasks: [
-        {id: "7AAC000000001A01", type: "auram:archive_milestone", milestone: "cut/devouring_charm"}
-      ]
-      rewards: [
-        {id: "7AAC000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 33}
-        {id: "7AAC000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000001B00"
-      title: "A Remote Fluid Ledger"
-      icon: "arcanearchives:radiant_amphora"
-      x: 14.0d
-      y: 15.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut an Amphora using four Radiant Dust, four Clay Balls and four Gold Nuggets. Crouch-use it on your loaded Radiant Tank to bind it.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• In Fill mode take a nearby pool’s source block and check the Tank gains 1,000 mB. Toggle to Empty and try placing a source.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"If the Tank has unloaded, moved or become inaccessible, revisit it before trying another transfer.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAC000000001800"]
-      tasks: [
-        {id: "7AAC000000001B01", type: "auram:archive_milestone", milestone: "cut/radiant_amphora"}
-        {id: "7AAC000000001B02", type: "auram:archive_milestone", milestone: "amphora"}
-      ]
-      rewards: [
-        {id: "7AAC000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 48}
-        {id: "7AAC000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 5}
-      ]
-    }
-    {
-      id: "7AAC000000001C00"
-      title: "Pack a Shelf without Emptying It"
-      icon: "arcanearchives:radiant_trove"
-      x: 10.0d
-      y: 16.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Put expendable items and fluid in your devices and move each device to a new block. Check its inventory after replacing it.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Test the resulting item’s storage tooltip before putting it into a general sorter.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"An Amphora links to a specific placed Tank. Rebind it after you move the Tank.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000001800"]
-      tasks: [
-        {id: "7AAC000000001C01", type: "item", item: "arcanearchives:radiant_trove"}
-        {id: "7AAC000000001C02", type: "item", item: "arcanearchives:radiant_tank"}
-      ]
-      rewards: [
-        {id: "7AAC000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 30}
-        {id: "7AAC000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 2}
-      ]
-    }
-    {
-      id: "7AAC000000001D00"
-      title: "A Block for the Final Tier"
-      icon: "arcanearchives:storage_shaped_quartz"
-      x: 6.0d
-      y: 14.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Pack nine Shaped Radiant Quartz into a Shaped Radiant Quartz Block.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Reserve one for each device’s third capacity upgrade until the inspection shows it installed.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"This is a different part from a block of raw quartz. A Brace and the right device-specific part go in first.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000001200"]
-      tasks: [
-        {id: "7AAC000000001D01", type: "item", item: "arcanearchives:storage_shaped_quartz"}
-      ]
-      rewards: [
-        {id: "7AAC000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 33}
-        {id: "7AAC000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000001E00"
-      title: "Audit a Tenfold Trove"
-      icon: "arcanearchives:material_interface"
-      x: 3.0d
-      y: 20.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Use a Scepter of Manipulation on your Trove. Insert a Matrix Brace, Material Interface and Shaped Radiant Quartz Block in that order.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Interact with its upgrade slots and use Revelation to check that the capacity has reached ten times the base.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"The first two steps are three and six times base. An installed Key or Charm is an option in a separate slot.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAC000000001D00" "7AAC000000001700"]
-      tasks: [
-        {id: "7AAC000000001E01", type: "auram:archive_milestone", milestone: "full_trove"}
-      ]
-      rewards: [
-        {id: "7AAC000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 54}
-        {id: "7AAC000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 5}
-      ]
-    }
-    {
-      id: "7AAC000000001F00"
-      title: "Audit a Tenfold Tank"
-      icon: "arcanearchives:containment_field"
-      x: 11.0d
-      y: 20.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Use a Scepter of Manipulation on your Tank. Insert a Matrix Brace, Containment Field and Shaped Radiant Quartz Block in order.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Interact with the slots and check the Tank’s new 160,000 mB capacity with the Revelation Scepter.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Removing a capacity tier can be refused when the stored fluid would no longer fit.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAC000000001D00" "7AAC000000001B00"]
-      tasks: [
-        {id: "7AAC000000001F01", type: "auram:archive_milestone", milestone: "full_tank"}
-      ]
-      rewards: [
-        {id: "7AAC000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 54}
-        {id: "7AAC000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 5}
-      ]
-    }
-    {
-      id: "7AAC000000002000"
-      title: "Requisition More Fixtures"
-      icon: "arcanearchives:scintillating_inlay"
-      x: 6.0d
-      y: 23.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Compare the completed Tank and Trove upgrade screens and keep a full spare set of components for a second vault.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Check storage by hand before letting the new Brazier route into the installation.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"The Rare requisition replenishes parts you have already used, ready for another device.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000001E00" "7AAC000000001F00"]
-      tasks: [
-        {id: "7AAC000000002001", type: "item", item: "arcanearchives:scepter_manipulation"}
-      ]
-      rewards: [
-        {id: "7AAC000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 39}
-        {id: "7AAC000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-        {id: "7AAC000000002012", auto: "disabled", type: "random", table_id: 8839440168621502466L}
-      ]
-    }
-    {
-      id: "7AAC000000002100"
-      title: "Seal the Otherwhere Charter"
-      icon: "arcanearchives:lectern_manifest"
-      x: 0.0d
-      y: 25.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Bring up the Archive with a real Resonator cycle, a populated Manifest and a successful manual Brazier deposit.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Pass a fluid through an Amphora and inspect your own tenfold Trove and Tank.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Sign off when the supplies can make the trip from crystal to shelf without losing item counts. The multiplayer and Arsenal electives sit outside the charter.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "octagon"
-      size: 1.65d
-      dependencies: ["7AAC000000002000" "7AAC000000001400"]
-      tasks: [
-        {id: "7AAC000000002101", type: "auram:archive_milestone", milestone: "resonance"}
-        {id: "7AAC000000002102", type: "auram:archive_milestone", milestone: "manifest"}
-        {id: "7AAC000000002103", type: "auram:archive_milestone", milestone: "routed"}
-        {id: "7AAC000000002104", type: "auram:archive_milestone", milestone: "amphora"}
-        {id: "7AAC000000002105", type: "auram:archive_milestone", milestone: "full_trove"}
-        {id: "7AAC000000002106", type: "auram:archive_milestone", milestone: "full_tank"}
-      ]
-      rewards: [
-        {id: "7AAC000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 72}
-        {id: "7AAC000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 7}
-        {id: "7AAC000000002112", auto: "no_toast", type: "auram:adapt_power", skill: "auram:archival", amount: 1}
-        {id: "7AAC000000002113", auto: "disabled", type: "item", item: "arcanearchives:radiant_lantern", count: 8}
-        {id: "7AAC000000002114", auto: "disabled", type: "item", item: "arcanearchives:storage_shaped_quartz", count: 2}
-        {id: "7AAC000000002115", auto: "disabled", type: "random", table_id: 8839440168621502467L}
-      ]
-    }
-    {
-      id: "7AAC000000002200"
-      title: "An Elective in Chromatic Light"
-      icon: "arcanearchives:gemsocket"
-      x: 17.0d
-      y: -5.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Where the server enables Arcane Arsenal, cut a Gem Socket at the Gem Cutter. Open it and fit a gem.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Installed Curios can hold the Socket in its body slot. Review the effect and its charges before testing it.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"This elective appears after making your first Socket. The Archive charter is available on the stock server settings.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAC000000000900"]
-      invisible: 1b
-      invisible_until_tasks: 2
-      tasks: [
-        {id: "7AAC000000002201", type: "auram:archive_milestone", milestone: "arsenal_enabled"}
-        {id: "7AAC000000002202", type: "item", item: "arcanearchives:gemsocket"}
-      ]
-      rewards: [
-        {id: "7AAC000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 30}
-        {id: "7AAC000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000002300"
-      title: "The Asscher Practicum"
-      icon: "arcanearchives:agegleam"
-      x: 17.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut the six Asscher gems. Use an Agegleam beside a young animal and watch its growth and the gem’s spent charge.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Compare the combat toggles, the cleanse and the swap with the passive heal and looting effects.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Every Asscher gem targets an entity effect. The Tome and tooltips identify which effects are toggled or active.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000002200"]
-      tasks: [
-        {id: "7AAC000000002301", type: "item", item: "arcanearchives:slaughtergleam"}
-        {id: "7AAC000000002302", type: "item", item: "arcanearchives:murdergleam"}
-        {id: "7AAC000000002303", type: "item", item: "arcanearchives:agegleam"}
-        {id: "7AAC000000002304", type: "item", item: "arcanearchives:cleansegleam"}
-        {id: "7AAC000000002305", type: "item", item: "arcanearchives:switchgleam"}
-        {id: "7AAC000000002306", type: "item", item: "arcanearchives:salvegleam"}
-        {id: "7AAC000000002307", type: "auram:archive_milestone", milestone: "gem/agegleam"}
-      ]
-      rewards: [
-        {id: "7AAC000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 54}
-        {id: "7AAC000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-      ]
-    }
-    {
-      id: "7AAC000000002400"
-      title: "An Orderly Oval"
-      icon: "arcanearchives:orderstone"
-      x: 21.0d
-      y: 0.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut a Munchstone and an Orderstone. Use the latter on a sacrificial gravel block and follow the recipe chain in JEI.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Use a Munchstone on an allowed plant to recover hunger, then review its bonemeal recharge.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Try transformations on a test panel. The effects consume charge, and they can change placed blocks.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000002200"]
-      tasks: [
-        {id: "7AAC000000002401", type: "item", item: "arcanearchives:munchstone"}
-        {id: "7AAC000000002402", type: "item", item: "arcanearchives:orderstone"}
-        {id: "7AAC000000002403", type: "auram:archive_milestone", milestone: "gem/orderstone"}
-      ]
-      rewards: [
-        {id: "7AAC000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 45}
-        {id: "7AAC000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-      ]
-    }
-    {
-      id: "7AAC000000002500"
-      title: "Two Pampel Experiments"
-      icon: "arcanearchives:mindspindle"
-      x: 24.0d
-      y: 4.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut Mindspindle and Elixirspindle. Hold a charged Mindspindle while collecting a few XP orbs.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Try an inexpensive Potion with an Elixirspindle and watch the charge display before and after.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"An Enchanted Book and an Emerald supply part of the Mindspindle cut. Use a regular Book when recharging it.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000002200"]
-      tasks: [
-        {id: "7AAC000000002501", type: "item", item: "arcanearchives:mindspindle"}
-        {id: "7AAC000000002502", type: "item", item: "arcanearchives:elixirspindle"}
-        {id: "7AAC000000002503", type: "auram:archive_milestone", milestone: "gem/mindspindle"}
-      ]
-      rewards: [
-        {id: "7AAC000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 45}
-        {id: "7AAC000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-      ]
-    }
-    {
-      id: "7AAC000000002600"
-      title: "Three Stones for Water and Fire"
-      icon: "arcanearchives:rivertear"
-      x: 19.0d
-      y: 5.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut Rivertear, Mountaintear and Parchtear. Use Rivertear to make a source block in a safe basin.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Try the lava counterpart in a protected space and a crouched Parchtear on a single source.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Dun Rivertears and Mountaintears recharge in their own fluids. The Tome lists each gem’s current charge rule.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000002200"]
-      tasks: [
-        {id: "7AAC000000002601", type: "item", item: "arcanearchives:rivertear"}
-        {id: "7AAC000000002602", type: "item", item: "arcanearchives:mountaintear"}
-        {id: "7AAC000000002603", type: "item", item: "arcanearchives:parchtear"}
-        {id: "7AAC000000002604", type: "auram:archive_milestone", milestone: "gem/rivertear"}
-      ]
-      rewards: [
-        {id: "7AAC000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 48}
-        {id: "7AAC000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-      ]
-    }
-    {
-      id: "7AAC000000002700"
-      title: "A Place to Test a Storm"
-      icon: "arcanearchives:phoenixway"
-      x: 17.0d
-      y: 10.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Cut Phoenixway and Stormway. Light a contained test fire with Phoenixway. Test Stormway only in a clear open area.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Check more than one type of recharge. Phoenixway can use Gunpowder while Stormway uses rain.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Have a nonflammable target and a way to put out the result before starting the exam.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000002200"]
-      tasks: [
-        {id: "7AAC000000002701", type: "item", item: "arcanearchives:phoenixway"}
-        {id: "7AAC000000002702", type: "item", item: "arcanearchives:stormway"}
-        {id: "7AAC000000002703", type: "auram:archive_milestone", milestone: "gem/phoenixway"}
-      ]
-      rewards: [
-        {id: "7AAC000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 48}
-        {id: "7AAC000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 4}
-      ]
-    }
-    {
-      id: "7AAC000000002800"
-      title: "The Colours of Spare Light"
-      icon: "arcanearchives:full_spectrum_chromatic_powder"
-      x: 21.0d
-      y: 12.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Let a switchable gem go dun and recharge it with its particular material. A Slaughtergleam takes a Gold Nugget, and a Phoenixway can take Gunpowder.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• The Tome also describes matching and full-spectrum powders. This build’s native data accepts those powders but gives no survival recipe for making them.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Most gems go dun when empty. A socket can try to recharge its gem automatically.\",\"color\":\"#efdfc8\"}"
-      ]
-      dependencies: ["7AAC000000002300" "7AAC000000002400"]
-      tasks: [
-        {id: "7AAC000000002801", type: "auram:archive_milestone", milestone: "recharged"}
-      ]
-      rewards: [
-        {id: "7AAC000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 36}
-        {id: "7AAC000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 3}
-      ]
-    }
-    {
-      id: "7AAC000000002900"
-      title: "Close the Chromatic Practicum"
-      icon: "arcanearchives:gemsocket"
-      x: 19.0d
-      y: 16.0d
-      description: [
-        "{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
-        "{\"text\":\"• Demonstrate charge expenditure with the Agegleam, Orderstone, Mindspindle, Rivertear and Phoenixway.\",\"color\":\"#f2eafe\"}"
-        "{\"text\":\"• Keep your powders nearby and file the five cut families in separate compartments.\",\"color\":\"#f2eafe\"}"
-        ""
-        "{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
-        "{\"text\":\"Your research must have changed an actual target or process. Opening a socket or holding a gem leaves no work receipt.\",\"color\":\"#efdfc8\"}"
-      ]
-      shape: "octagon"
-      size: 1.65d
-      dependencies: ["7AAC000000002800" "7AAC000000002500" "7AAC000000002600" "7AAC000000002700"]
-      tasks: [
-        {id: "7AAC000000002901", type: "auram:archive_milestone", milestone: "gem/agegleam"}
-        {id: "7AAC000000002902", type: "auram:archive_milestone", milestone: "gem/orderstone"}
-        {id: "7AAC000000002903", type: "auram:archive_milestone", milestone: "gem/mindspindle"}
-        {id: "7AAC000000002904", type: "auram:archive_milestone", milestone: "gem/rivertear"}
-        {id: "7AAC000000002905", type: "auram:archive_milestone", milestone: "gem/phoenixway"}
-      ]
-      rewards: [
-        {id: "7AAC000000002910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:archival", amount: 66}
-        {id: "7AAC000000002911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:archival", amount: 6}
-        {id: "7AAC000000002912", auto: "disabled", type: "item", item: "minecraft:gunpowder", count: 8}
-        {id: "7AAC000000002913", auto: "disabled", type: "item", item: "arcanearchives:quartz_sliver", count: 12}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "arcane_archives"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "arcanearchives:manifest"
+	id: "7AAC000000000000"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Open the Tome of Arcana from Books, including a copy stored in your Book of Holding.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• You can craft it from a Book and a Gold Nugget. A bookshelf break can also offer one. Building a Resonator opens the same chapter.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Apprentices should retain this volume. The University has never been known to chase down an overdue book gently.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:tome_arcana"
+			id: "7AAC000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				id: "7AAC000000000101"
+				milestone: "discovery"
+				type: "auram:archive_milestone"
+			}]
+			title: "Enter Your Name in the Register"
+			x: 0.0d
+			y: -19.0d
+		}
+		{
+			dependencies: ["7AAC000000000100"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Craft a Radiant Resonator from four Logs, two Gold Ingots, an Iron Bar and a Water Bucket.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Place it with a clear block above it. Keep the chunk loaded and stay online while it grows.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Three Resonators per owner and 6,000 active ticks per cluster are the stock limits. The block above must be empty.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:radiant_resonator"
+			id: "7AAC000000000200"
+			rewards: [
+				{
+					amount: 24
+					auto: "no_toast"
+					id: "7AAC000000000210"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAC000000000211"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AAC000000000212"
+					item: "minecraft:iron_bars"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000000201"
+				item: "arcanearchives:radiant_resonator"
+				type: "item"
+			}]
+			title: "Strike the First Resonance"
+			x: 0.0d
+			y: -15.0d
+		}
+		{
+			dependencies: ["7AAC000000000200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Watch your Resonator grow an actual cluster. Break it for Raw Radiant Quartz.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Leave the top clear for the next cycle. A Comparator can read progress and the Revelation Scepter can report its state.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"A Silk Touch tool preserves the whole cluster. Craft that cluster back into a piece of quartz when you need raw stock.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:raw_quartz"
+			id: "7AAC000000000300"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAC000000000310"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000000311"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AAC000000000312"
+					table_id: 8839440168621502465L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [
+				{
+					id: "7AAC000000000301"
+					milestone: "resonance"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000000302"
+					item: "arcanearchives:raw_quartz"
+					type: "item"
+				}
+			]
+			title: "Log the First Cluster"
+			x: 0.0d
+			y: -11.0d
+		}
+		{
+			dependencies: ["7AAC000000000300"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Hit the face of a solid block with a piece of Raw Radiant Quartz and collect any Slivers of Light that land.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Mount a Sliver somewhere a vanilla torch will not sit, such as the underside of a block.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"At stock odds a bash has a 40% single-sliver result and a 20% chance to shatter into 8–24 Slivers. Keep a spare crystal.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:quartz_sliver"
+			id: "7AAC000000000400"
+			rewards: [
+				{
+					amount: 27
+					auto: "no_toast"
+					id: "7AAC000000000410"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAC000000000411"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAC000000000401"
+					milestone: "bashing"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000000402"
+					item: "arcanearchives:quartz_sliver"
+					type: "item"
+				}
+			]
+			title: "Sweep the Shard Tray"
+			x: -8.0d
+			y: -10.0d
+		}
+		{
+			dependencies: ["7AAC000000000300"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Harvest a whole cluster using Silk Touch. Condense nine spare Raw Radiant Quartz into a storage block.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Keep a cluster as a specimen or unpack it when the cutter needs more raw stock.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Use the raw quartz storage recipe for compression. A cluster unpacks to one piece.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:raw_quartz_cluster"
+			id: "7AAC000000000500"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AAC000000000510"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAC000000000511"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAC000000000501"
+					item: "arcanearchives:raw_quartz_cluster"
+					type: "item"
+				}
+				{
+					id: "7AAC000000000502"
+					item: "arcanearchives:storage_raw_quartz"
+					type: "item"
+				}
+			]
+			title: "Preserve the Specimen"
+			x: -13.0d
+			y: -14.0d
+		}
+		{
+			dependencies: ["7AAC000000000300"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Craft the Scepter of Revelation with Raw Radiant Quartz, a Gold Nugget and a Stick.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Use it while crouching to read your Resonator, Chest, or another device you have placed.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Use its readout before removing a device. For a tank it shows fluid, capacity, and any installed capacity upgrades.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:scepter_revelation"
+			id: "7AAC000000000600"
+			rewards: [
+				{
+					amount: 27
+					auto: "no_toast"
+					id: "7AAC000000000610"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAC000000000611"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000000601"
+				item: "arcanearchives:scepter_revelation"
+				type: "item"
+			}]
+			title: "An Instrument for Inspection"
+			x: 8.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["7AAC000000000300"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Make a Gem Cutter’s Table using two Raw Radiant Quartz. Leave room for both halves of the station.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Open either accessible part, select Radiant Dust and put a raw quartz in the drawer or your inventory.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"The indicated stone tag is part of the live recipe. Use JEI or the Tome recipe diagram to match it.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:gemcutters_table"
+			id: "7AAC000000000700"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AAC000000000710"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000000711"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000000701"
+				item: "arcanearchives:gemcutters_table"
+				type: "item"
+			}]
+			title: "Open the Cutting Room"
+			x: 0.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["7AAC000000000700"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Take two Radiant Dust from an actual Gem Cutter batch that uses one raw quartz.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Try taking the result with one ingredient in the drawer and leave some dust in it for a later Brazier test.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"The Archive records a committed cut. A result preview or dust brought from another workshop will not sign the ledger.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:radiant_dust"
+			id: "7AAC000000000800"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAC000000000810"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000000811"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7AAC000000000812"
+					item: "minecraft:paper"
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				id: "7AAC000000000801"
+				milestone: "cut/radiant_dust"
+				type: "auram:archive_milestone"
+			}]
+			title: "Dust from a Single Cut"
+			x: -3.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7AAC000000000700"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Choose Shaped Radiant Quartz and take the result after consuming two raw quartz.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Leave some shaped stock for tools and keep the raw and shaped blocks in separate shelves.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Use the recipe drawer and player inventory together. The cutter checks the total for shapeless recipes.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:shaped_quartz"
+			id: "7AAC000000000900"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAC000000000910"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000000911"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				id: "7AAC000000000901"
+				milestone: "cut/shaped_quartz"
+				type: "auram:archive_milestone"
+			}]
+			title: "Polish a Piece of the Otherwhere"
+			x: 3.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7AAC000000000700"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut four Radiant Lanterns from two Raw Radiant Quartz and a Gold Nugget.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Mount one on a wall, one on the ceiling, and keep the other two for your reading room.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Lanterns can face any side and stay placed when their former support is removed.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:radiant_lantern"
+			id: "7AAC000000000A00"
+			rewards: [
+				{
+					amount: 24
+					auto: "no_toast"
+					id: "7AAC000000000A10"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAC000000000A11"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000000A01"
+				milestone: "cut/radiant_lantern"
+				type: "auram:archive_milestone"
+			}]
+			title: "Light the Reading Room"
+			x: -6.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["7AAC000000000300"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Put a recognizable stack in a wooden chest, then crouch-use Raw Radiant Quartz on the chest.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Open the converted Radiant Chest and count the original stack. Try a double chest when both halves are accessible.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"A Radiant Chest has 54 slots. The default limit is 256 per slot for items that normally stack to 64.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:radiant_chest"
+			id: "7AAC000000000B00"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAC000000000B10"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000000B11"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAC000000000B01"
+					milestone: "conversion"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000000B02"
+					item: "arcanearchives:radiant_chest"
+					type: "item"
+				}
+			]
+			title: "Give an Old Chest a New Interior"
+			x: -10.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7AAC000000000B00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Craft a vanilla Crafting Table with Raw Radiant Quartz to make a Radiant Crafting Table.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Make a small recipe, save it in one of the three bookmarks and craft it again from your inventory.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"The grid stays in the table. A bookmark saves the recipe; it does not create extra ingredients.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:radiant_crafting_table"
+			id: "7AAC000000000C00"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AAC000000000C10"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000000C11"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000000C01"
+				item: "arcanearchives:radiant_crafting_table"
+				type: "item"
+			}]
+			title: "Leave a Recipe on the Table"
+			x: -15.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"7AAC000000000800"
+				"7AAC000000000B00"
+			]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut a Manifest using two Radiant Dust, Paper and Black Dye. Put a sample in your Radiant Chest.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Open the Manifest and search for the sample. Select a matching row to trace it to the loaded container.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"A tracking ray needs a target in your dimension. Read the chest name in the results and follow the line before it expires.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:manifest"
+			id: "7AAC000000000D00"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AAC000000000D10"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000000D11"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [
+				{
+					id: "7AAC000000000D01"
+					milestone: "cut/manifest"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000000D02"
+					milestone: "manifest"
+					type: "auram:archive_milestone"
+				}
+			]
+			title: "Catalogue a Loaded Shelf"
+			x: -8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["7AAC000000000D00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Craft a Manifest Lectern using a Manifest, planks and sticks. Leave headroom for both blocks.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Open the lectern and check that a track starts from your position when you select a stored item.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"A named chest makes the same item easier to distinguish when it lives on several shelves.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:lectern_manifest"
+			id: "7AAC000000000E00"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AAC000000000E10"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000000E11"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000000E01"
+				item: "arcanearchives:lectern_manifest"
+				type: "item"
+			}]
+			title: "Set the Catalogue on a Stand"
+			x: -14.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["7AAC000000000D00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut a Monitoring Crystal and attach it to an ordinary barrel or chest with a sample inside.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Find the sample in the Manifest. A Revelation Scepter can tell you where the Crystal points.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Radiant Chests, Troves and Tanks already report to the Archive. Use the Crystal for other inventories.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:monitoring_crystal"
+			id: "7AAC000000000F00"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AAC000000000F10"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000000F11"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000000F01"
+				milestone: "cut/monitoring_crystal"
+				type: "auram:archive_milestone"
+			}]
+			title: "Bring an Ordinary Barrel into the Index"
+			x: -6.0d
+			y: 8.0d
+		}
+		{
+			dependencies: [
+				"7AAC000000000900"
+				"7AAC000000000600"
+			]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut a Scepter of Manipulation from a Revelation Scepter plus Shaped Radiant Quartz.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Hold a sample in your off hand and use the Scepter on a Chest’s side to give that shelf a visible label.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Crouch-use on the Chest with an empty off hand to clear the label. Save the Scepter to open routing and storage settings.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:scepter_manipulation"
+			id: "7AAC000000001000"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AAC000000001010"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000001011"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000001001"
+				milestone: "cut/scepter_manipulation"
+				type: "auram:archive_milestone"
+			}]
+			title: "Instruments with Editorial Authority"
+			x: 7.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["7AAC000000000800"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut a Scintillating Inlay from six Radiant Dust, twelve Redstone Dust, one Gold Ingot and six Gold Nuggets.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Build several when your quartz supply grows. An Inlay goes into the Brace, Interface and Field.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"The Cutter consumes the inputs only when you take the result.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:scintillating_inlay"
+			id: "7AAC000000001100"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AAC000000001110"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000001111"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000001101"
+				milestone: "cut/scintillating_inlay"
+				type: "auram:archive_milestone"
+			}]
+			title: "Wire a Signal into the Crystal"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"7AAC000000001100"
+				"7AAC000000001000"
+			]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Use Inlays to cut a Matrix Brace, a Material Interface and a Containment Field.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Set aside a second set of parts once you plan to upgrade both bulk storage devices.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"The Trove uses the Interface and the Tank uses the Field. Both use the Brace.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:matrix_brace"
+			id: "7AAC000000001200"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAC000000001210"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000001211"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [
+				{
+					id: "7AAC000000001201"
+					milestone: "cut/matrix_brace"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000001202"
+					milestone: "cut/material_interface"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000001203"
+					milestone: "cut/containment_field"
+					type: "auram:archive_milestone"
+				}
+			]
+			title: "Three Fixtures for the Vault"
+			x: 5.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["7AAC000000000D00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut and place a Brazier of Hoarding near a Chest with a sample stack and available space.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Right-click it with another sample and check the held count falls while the Chest total rises.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"A rejected item means no suitable shelf accepted it. Start with a sample that already exists in your Archive.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:brazier_of_hoarding"
+			id: "7AAC000000001300"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAC000000001310"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AAC000000001311"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [
+				{
+					id: "7AAC000000001301"
+					milestone: "cut/brazier_of_hoarding"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000001302"
+					milestone: "routed"
+					type: "auram:archive_milestone"
+				}
+			]
+			title: "Feed the Brazier"
+			x: -11.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"7AAC000000001300"
+				"7AAC000000000F00"
+				"7AAC000000000E00"
+			]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Set one Chest to existing items only, then seed it. Add an ordinary Chest and compare where a repeated deposit lands.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Check the Gem Cutter drawer using a sample already in it. Adjust the Brazier radius and personal-only switch as needed.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"A matching strict Chest wins before a matching Trove. Nearby devices must be loaded in the same dimension.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:manifest"
+			id: "7AAC000000001400"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAC000000001410"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000001411"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAC000000001401"
+					item: "arcanearchives:scepter_manipulation"
+					type: "item"
+				}
+				{
+					id: "7AAC000000001402"
+					milestone: "routed"
+					type: "auram:archive_milestone"
+				}
+			]
+			title: "When the Shelves Disagree"
+			x: -9.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["7AAC000000000D00"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Use the Gem Cutter to issue a Letter of Invitation. Read its author before passing it to another player.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• If you invite a colleague, compare the personal and shared Manifest views after they accept.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"The signature belongs to the person who cut the letter. This exercise works solo by issuing the letter and saving it for later.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:letter_invitation"
+			id: "7AAC000000001500"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AAC000000001510"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000001511"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000001501"
+				milestone: "cut/letter_invitation"
+				type: "auram:archive_milestone"
+			}]
+			title: "The Letter with a Real Signature"
+			x: -3.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["7AAC000000001500"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Compare the Invitation, Resignation and Writ recipes in the Tome. Use a signed Invitation to establish a real shared hive when a colleague is available.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• A member signs their own Resignation. A hive owner names a signed Writ at an anvil with the member’s name.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"This elective checks a real shared hive. Your Journal team and Adapt progression use separate membership.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:writ_expulsion"
+			id: "7AAC000000001600"
+			rewards: [
+				{
+					amount: 27
+					auto: "no_toast"
+					id: "7AAC000000001610"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAC000000001611"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000001601"
+				milestone: "hive"
+				type: "auram:archive_milestone"
+			}]
+			title: "The Terms of a Shared Archive"
+			x: -3.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["7AAC000000001200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut Radiant Troves with two Shaped Radiant Quartz, a Material Interface and a Radiant Chest.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Seed one with a common item, deposit another stack and compare the count with a Comparator or Revelation Scepter.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"The stock Trove holds 32,768 of an ordinary item. Other item kinds or tagged variants need a separate Trove.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:radiant_trove"
+			id: "7AAC000000001700"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AAC000000001710"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000001711"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000001701"
+				milestone: "cut/radiant_trove"
+				type: "auram:archive_milestone"
+			}]
+			title: "Bulk Stock in One Place"
+			x: 2.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["7AAC000000001200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut Radiant Tanks with two Shaped Radiant Quartz, a Containment Field and a Gold Ingot.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Fill one from a water bucket and confirm the Manifest reports 1,000 mB from that Tank.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"The base Tank holds sixteen buckets of one fluid. A full or incompatible Tank can refuse more.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:radiant_tank"
+			id: "7AAC000000001800"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AAC000000001810"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000001811"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000001801"
+				milestone: "cut/radiant_tank"
+				type: "auram:archive_milestone"
+			}]
+			title: "One Fluid, One Vessel"
+			x: 10.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["7AAC000000001700"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut a set of Radiant Keys from Shaped Radiant Quartz and Gold.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Use a Key to retain a Trove’s item type, then withdraw the last item and confirm the reference stays.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Keep one locked Trove empty on purpose so its future assignment is clear to other archivists.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:radiant_key"
+			id: "7AAC000000001900"
+			rewards: [
+				{
+					amount: 27
+					auto: "no_toast"
+					id: "7AAC000000001910"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000001911"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000001901"
+				milestone: "cut/radiant_key"
+				type: "auram:archive_milestone"
+			}]
+			title: "Reserve a Bin for Its Specimen"
+			x: -2.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["7AAC000000001700"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut Devouring Charms from Gold, Obsidian and Flint and Steel. Test with disposable material.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Set a precise pickup filter or fit a Charm as an optional overflow upgrade. Confirm the intended discard using a sample.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"The Archive will cheerfully void the wrong thing if you give it permission. Test with cobblestone before anything valuable.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:devouring_charm"
+			id: "7AAC000000001A00"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AAC000000001A10"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000001A11"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000001A01"
+				milestone: "cut/devouring_charm"
+				type: "auram:archive_milestone"
+			}]
+			title: "Discard with Permission"
+			x: -5.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["7AAC000000001800"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut an Amphora using four Radiant Dust, four Clay Balls and four Gold Nuggets. Crouch-use it on your loaded Radiant Tank to bind it.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• In Fill mode take a nearby pool’s source block and check the Tank gains 1,000 mB. Toggle to Empty and try placing a source.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"If the Tank has unloaded, moved or become inaccessible, revisit it before trying another transfer.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:radiant_amphora"
+			id: "7AAC000000001B00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAC000000001B10"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AAC000000001B11"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [
+				{
+					id: "7AAC000000001B01"
+					milestone: "cut/radiant_amphora"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000001B02"
+					milestone: "amphora"
+					type: "auram:archive_milestone"
+				}
+			]
+			title: "A Remote Fluid Ledger"
+			x: 14.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["7AAC000000001800"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Put expendable items and fluid in your devices and move each device to a new block. Check its inventory after replacing it.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Test the resulting item’s storage tooltip before putting it into a general sorter.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"An Amphora links to a specific placed Tank. Rebind it after you move the Tank.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:radiant_trove"
+			id: "7AAC000000001C00"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AAC000000001C10"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAC000000001C11"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAC000000001C01"
+					item: "arcanearchives:radiant_trove"
+					type: "item"
+				}
+				{
+					id: "7AAC000000001C02"
+					item: "arcanearchives:radiant_tank"
+					type: "item"
+				}
+			]
+			title: "Pack a Shelf without Emptying It"
+			x: 10.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["7AAC000000001200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Pack nine Shaped Radiant Quartz into a Shaped Radiant Quartz Block.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Reserve one for each device’s third capacity upgrade until the inspection shows it installed.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"This is a different part from a block of raw quartz. A Brace and the right device-specific part go in first.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:storage_shaped_quartz"
+			id: "7AAC000000001D00"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AAC000000001D10"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000001D11"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000001D01"
+				item: "arcanearchives:storage_shaped_quartz"
+				type: "item"
+			}]
+			title: "A Block for the Final Tier"
+			x: 6.0d
+			y: 14.0d
+		}
+		{
+			dependencies: [
+				"7AAC000000001D00"
+				"7AAC000000001700"
+			]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Use a Scepter of Manipulation on your Trove. Insert a Matrix Brace, Material Interface and Shaped Radiant Quartz Block in that order.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Interact with its upgrade slots and use Revelation to check that the capacity has reached ten times the base.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"The first two steps are three and six times base. An installed Key or Charm is an option in a separate slot.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:material_interface"
+			id: "7AAC000000001E00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAC000000001E10"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AAC000000001E11"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				id: "7AAC000000001E01"
+				milestone: "full_trove"
+				type: "auram:archive_milestone"
+			}]
+			title: "Audit a Tenfold Trove"
+			x: 3.0d
+			y: 20.0d
+		}
+		{
+			dependencies: [
+				"7AAC000000001D00"
+				"7AAC000000001B00"
+			]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Use a Scepter of Manipulation on your Tank. Insert a Matrix Brace, Containment Field and Shaped Radiant Quartz Block in order.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Interact with the slots and check the Tank’s new 160,000 mB capacity with the Revelation Scepter.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Removing a capacity tier can be refused when the stored fluid would no longer fit.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:containment_field"
+			id: "7AAC000000001F00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAC000000001F10"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AAC000000001F11"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				id: "7AAC000000001F01"
+				milestone: "full_tank"
+				type: "auram:archive_milestone"
+			}]
+			title: "Audit a Tenfold Tank"
+			x: 11.0d
+			y: 20.0d
+		}
+		{
+			dependencies: [
+				"7AAC000000001E00"
+				"7AAC000000001F00"
+			]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Compare the completed Tank and Trove upgrade screens and keep a full spare set of components for a second vault.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Check storage by hand before letting the new Brazier route into the installation.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"The Rare requisition replenishes parts you have already used, ready for another device.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:scintillating_inlay"
+			id: "7AAC000000002000"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AAC000000002010"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000002011"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AAC000000002012"
+					table_id: 8839440168621502466L
+					type: "random"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000002001"
+				item: "arcanearchives:scepter_manipulation"
+				type: "item"
+			}]
+			title: "Requisition More Fixtures"
+			x: 6.0d
+			y: 23.0d
+		}
+		{
+			dependencies: [
+				"7AAC000000002000"
+				"7AAC000000001400"
+			]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Bring up the Archive with a real Resonator cycle, a populated Manifest and a successful manual Brazier deposit.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Pass a fluid through an Amphora and inspect your own tenfold Trove and Tank.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Sign off when the supplies can make the trip from crystal to shelf without losing item counts. The multiplayer and Arsenal electives sit outside the charter.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:lectern_manifest"
+			id: "7AAC000000002100"
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7AAC000000002110"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 7
+					auto: "no_toast"
+					id: "7AAC000000002111"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAC000000002112"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AAC000000002113"
+					item: "arcanearchives:radiant_lantern"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AAC000000002114"
+					item: "arcanearchives:storage_shaped_quartz"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AAC000000002115"
+					table_id: 8839440168621502467L
+					type: "random"
+				}
+			]
+			shape: "octagon"
+			size: 1.65d
+			tasks: [
+				{
+					id: "7AAC000000002101"
+					milestone: "resonance"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000002102"
+					milestone: "manifest"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000002103"
+					milestone: "routed"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000002104"
+					milestone: "amphora"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000002105"
+					milestone: "full_trove"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000002106"
+					milestone: "full_tank"
+					type: "auram:archive_milestone"
+				}
+			]
+			title: "Seal the Otherwhere Charter"
+			x: 0.0d
+			y: 25.0d
+		}
+		{
+			dependencies: ["7AAC000000000900"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Where the server enables Arcane Arsenal, cut a Gem Socket at the Gem Cutter. Open it and fit a gem.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Installed Curios can hold the Socket in its body slot. Review the effect and its charges before testing it.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"This elective appears after making your first Socket. The Archive charter is available on the stock server settings.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:gemsocket"
+			id: "7AAC000000002200"
+			invisible: true
+			invisible_until_tasks: 2
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AAC000000002210"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000002211"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [
+				{
+					id: "7AAC000000002201"
+					milestone: "arsenal_enabled"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000002202"
+					item: "arcanearchives:gemsocket"
+					type: "item"
+				}
+			]
+			title: "An Elective in Chromatic Light"
+			x: 17.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["7AAC000000002200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut the six Asscher gems. Use an Agegleam beside a young animal and watch its growth and the gem’s spent charge.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Compare the combat toggles, the cleanse and the swap with the passive heal and looting effects.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Every Asscher gem targets an entity effect. The Tome and tooltips identify which effects are toggled or active.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:agegleam"
+			id: "7AAC000000002300"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAC000000002310"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000002311"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAC000000002301"
+					item: "arcanearchives:slaughtergleam"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002302"
+					item: "arcanearchives:murdergleam"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002303"
+					item: "arcanearchives:agegleam"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002304"
+					item: "arcanearchives:cleansegleam"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002305"
+					item: "arcanearchives:switchgleam"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002306"
+					item: "arcanearchives:salvegleam"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002307"
+					milestone: "gem/agegleam"
+					type: "auram:archive_milestone"
+				}
+			]
+			title: "The Asscher Practicum"
+			x: 17.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AAC000000002200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut a Munchstone and an Orderstone. Use the latter on a sacrificial gravel block and follow the recipe chain in JEI.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Use a Munchstone on an allowed plant to recover hunger, then review its bonemeal recharge.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Try transformations on a test panel. The effects consume charge, and they can change placed blocks.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:orderstone"
+			id: "7AAC000000002400"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AAC000000002410"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000002411"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAC000000002401"
+					item: "arcanearchives:munchstone"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002402"
+					item: "arcanearchives:orderstone"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002403"
+					milestone: "gem/orderstone"
+					type: "auram:archive_milestone"
+				}
+			]
+			title: "An Orderly Oval"
+			x: 21.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AAC000000002200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut Mindspindle and Elixirspindle. Hold a charged Mindspindle while collecting a few XP orbs.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Try an inexpensive Potion with an Elixirspindle and watch the charge display before and after.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"An Enchanted Book and an Emerald supply part of the Mindspindle cut. Use a regular Book when recharging it.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:mindspindle"
+			id: "7AAC000000002500"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AAC000000002510"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000002511"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAC000000002501"
+					item: "arcanearchives:mindspindle"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002502"
+					item: "arcanearchives:elixirspindle"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002503"
+					milestone: "gem/mindspindle"
+					type: "auram:archive_milestone"
+				}
+			]
+			title: "Two Pampel Experiments"
+			x: 24.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7AAC000000002200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut Rivertear, Mountaintear and Parchtear. Use Rivertear to make a source block in a safe basin.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Try the lava counterpart in a protected space and a crouched Parchtear on a single source.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Dun Rivertears and Mountaintears recharge in their own fluids. The Tome lists each gem’s current charge rule.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:rivertear"
+			id: "7AAC000000002600"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAC000000002610"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000002611"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAC000000002601"
+					item: "arcanearchives:rivertear"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002602"
+					item: "arcanearchives:mountaintear"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002603"
+					item: "arcanearchives:parchtear"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002604"
+					milestone: "gem/rivertear"
+					type: "auram:archive_milestone"
+				}
+			]
+			title: "Three Stones for Water and Fire"
+			x: 19.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7AAC000000002200"]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Cut Phoenixway and Stormway. Light a contained test fire with Phoenixway. Test Stormway only in a clear open area.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Check more than one type of recharge. Phoenixway can use Gunpowder while Stormway uses rain.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Have a nonflammable target and a way to put out the result before starting the exam.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:phoenixway"
+			id: "7AAC000000002700"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAC000000002710"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAC000000002711"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAC000000002701"
+					item: "arcanearchives:phoenixway"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002702"
+					item: "arcanearchives:stormway"
+					type: "item"
+				}
+				{
+					id: "7AAC000000002703"
+					milestone: "gem/phoenixway"
+					type: "auram:archive_milestone"
+				}
+			]
+			title: "A Place to Test a Storm"
+			x: 17.0d
+			y: 10.0d
+		}
+		{
+			dependencies: [
+				"7AAC000000002300"
+				"7AAC000000002400"
+			]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Let a switchable gem go dun and recharge it with its particular material. A Slaughtergleam takes a Gold Nugget, and a Phoenixway can take Gunpowder.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• The Tome also describes matching and full-spectrum powders. This build’s native data accepts those powders but gives no survival recipe for making them.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Most gems go dun when empty. A socket can try to recharge its gem automatically.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:full_spectrum_chromatic_powder"
+			id: "7AAC000000002800"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAC000000002810"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAC000000002811"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAC000000002801"
+				milestone: "recharged"
+				type: "auram:archive_milestone"
+			}]
+			title: "The Colours of Spare Light"
+			x: 21.0d
+			y: 12.0d
+		}
+		{
+			dependencies: [
+				"7AAC000000002800"
+				"7AAC000000002500"
+				"7AAC000000002600"
+				"7AAC000000002700"
+			]
+			description: [
+				"{\"text\":\"Work order\",\"color\":\"#d5b2f9\",\"bold\":true}"
+				"{\"text\":\"• Demonstrate charge expenditure with the Agegleam, Orderstone, Mindspindle, Rivertear and Phoenixway.\",\"color\":\"#f2eafe\"}"
+				"{\"text\":\"• Keep your powders nearby and file the five cut families in separate compartments.\",\"color\":\"#f2eafe\"}"
+				""
+				"{\"text\":\"Archivist’s annotation\",\"color\":\"#f2ce88\",\"bold\":true}"
+				"{\"text\":\"Your research must have changed an actual target or process. Opening a socket or holding a gem leaves no work receipt.\",\"color\":\"#efdfc8\"}"
+			]
+			icon: "arcanearchives:gemsocket"
+			id: "7AAC000000002900"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AAC000000002910"
+					skill: "auram:archival"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 6
+					auto: "no_toast"
+					id: "7AAC000000002911"
+					skill: "auram:archival"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7AAC000000002912"
+					item: "minecraft:gunpowder"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7AAC000000002913"
+					item: "arcanearchives:quartz_sliver"
+					type: "item"
+				}
+			]
+			shape: "octagon"
+			size: 1.65d
+			tasks: [
+				{
+					id: "7AAC000000002901"
+					milestone: "gem/agegleam"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000002902"
+					milestone: "gem/orderstone"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000002903"
+					milestone: "gem/mindspindle"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000002904"
+					milestone: "gem/rivertear"
+					type: "auram:archive_milestone"
+				}
+				{
+					id: "7AAC000000002905"
+					milestone: "gem/phoenixway"
+					type: "auram:archive_milestone"
+				}
+			]
+			title: "Close the Chromatic Practicum"
+			x: 19.0d
+			y: 16.0d
+		}
+	]
+	title: "Arcane Archives"
 }

@@ -1,1380 +1,2855 @@
 {
-  id: "7B09000000000000"
-  group: "7AD1000000000001"
-  filename: "theurgy"
-  title: "Theurgy"
-  icon: "theurgy:the_hermetica_icon"
-  order_index: -35
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7B09000000000100"
-      title: "Open the Hermetica"
-      icon: {id:"modonomicon:modonomicon",Count:1b,tag:{"modonomicon:book_id":"theurgy:the_hermetica"}}
-      x: 0d
-      y: 0d
-      description: [
-        "{\"text\":\"Hermetica\",\"color\":\"#ECA869\",\"bold\":true}"
-        "{\"text\":\"• Open The Hermetica from Books, including your Akashic Tome copy.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Craft the guide from a Book and two Sand. Making a Glass Divination Rod or Liquefaction Cauldron also opens this chapter.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use the book to check apparatus diagrams and exact recipe inputs.\",\"color\":\"#EEE9DA\"}"
-      ]
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "diamond"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000101", type: "auram:theurgy_milestone", milestone: "discovery", icon: {id:"modonomicon:modonomicon",Count:1b,tag:{"modonomicon:book_id":"theurgy:the_hermetica"}}}
-      ]
-      rewards: [
-        {id: "7B09000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 24}
-        {id: "7B09000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 1}
-        {id: "7B09000000000112", auto: "disabled", type: "item", item: "minecraft:sand", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000000200"
-      title: "Shape the Glass Rod"
-      icon: "theurgy:divination_rod_t1"
-      x: -3d
-      y: -5d
-      description: [
-        "{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
-        "{\"text\":\"• Craft a Glass Divination Rod. Try an accessible ore such as exposed Coal Ore.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The native first rod has eight paid surveys. The Glass tier has fewer eligible targets than later rods.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000100"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000201", type: "auram:theurgy_milestone", milestone: "gear/divination_rod_t1", icon: "theurgy:divination_rod_t1"}
-      ]
-      rewards: [
-        {id: "7B09000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 36}
-        {id: "7B09000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 1}
-        {id: "7B09000000000212", auto: "disabled", type: "item", item: "minecraft:stick", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000000300"
-      title: "Set a Sample"
-      icon: "theurgy:divination_rod_t1"
-      x: -5d
-      y: -8d
-      description: [
-        "{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
-        "{\"text\":\"• Crouch-use the rod against an ore that its tier can attune to. Look for the linked target in the rod's name.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Check the target's mining tier when the tuning sound fails to play.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000301", type: "auram:theurgy_milestone", milestone: "rod/attune", icon: "theurgy:divination_rod_t1"}
-      ]
-      rewards: [
-        {id: "7B09000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 42}
-        {id: "7B09000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000000312", auto: "disabled", type: "item", item: "minecraft:torch", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000000400"
-      title: "Dowsing by Distance"
-      icon: "theurgy:divination_rod_t1"
-      x: -7d
-      y: -11d
-      description: [
-        "{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
-        "{\"text\":\"• Hold Use through the charged scan. A matching deposit within 96 blocks can produce a distance and a directional marker.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A quick reuse can redisplay a stored result. Move and rescan to narrow down the deposit.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000401", type: "auram:theurgy_milestone", milestone: "rod/scan", icon: "theurgy:divination_rod_t1"}
-      ]
-      rewards: [
-        {id: "7B09000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 48}
-        {id: "7B09000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000000412", auto: "disabled", type: "item", item: "minecraft:glass", count: 8}
-        {id: "7B09000000000413", auto: "disabled", type: "random", table_id: 8865881224246198528L}
-      ]
-    }
-    {
-      id: "7B09000000000500"
-      title: "Listen for Amethyst"
-      icon: "theurgy:amethyst_divination_rod"
-      x: -11d
-      y: -11d
-      description: [
-        "{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
-        "{\"text\":\"• Make the pre-attuned Amethyst rod and complete a charged survey underground.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"It detects Budding Amethyst. Bring a route marker so you can come back for later crystal growth.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000400"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000501", type: "auram:theurgy_milestone", milestone: "rod/amethyst", icon: "theurgy:amethyst_divination_rod"}
-      ]
-      rewards: [
-        {id: "7B09000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 45}
-        {id: "7B09000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 1}
-        {id: "7B09000000000512", auto: "disabled", type: "item", item: "minecraft:torch", count: 12}
-      ]
-    }
-    {
-      id: "7B09000000000600"
-      title: "Better Conductors"
-      icon: "theurgy:divination_rod_t2"
-      x: -6d
-      y: -15d
-      description: [
-        "{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
-        "{\"text\":\"• Make the Iron Divination Rod and use the native tier tags to tune it to a harder target.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"An Iron rod starts with sixteen paid scans.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000601", type: "auram:theurgy_milestone", milestone: "gear/divination_rod_t2", icon: "theurgy:divination_rod_t2"}
-      ]
-      rewards: [
-        {id: "7B09000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 51}
-        {id: "7B09000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000000612", auto: "disabled", type: "item", item: "minecraft:iron_nugget", count: 9}
-      ]
-    }
-    {
-      id: "7B09000000000700"
-      title: "Beyond the Iron Rod"
-      icon: "theurgy:divination_rod_t3"
-      x: -8d
-      y: -19d
-      description: [
-        "{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
-        "{\"text\":\"• Build a Diamond Divination Rod when you can spare its components.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"This tier starts with thirty-two paid scans. Test tuning before committing to a long survey.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000600"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000701", type: "auram:theurgy_milestone", milestone: "gear/divination_rod_t3", icon: "theurgy:divination_rod_t3"}
-      ]
-      rewards: [
-        {id: "7B09000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 54}
-        {id: "7B09000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000000712", auto: "disabled", type: "item", item: "minecraft:glass", count: 12}
-      ]
-    }
-    {
-      id: "7B09000000000800"
-      title: "A Surveyor's Reserve"
-      icon: "theurgy:divination_rod_t4"
-      x: -8d
-      y: -23d
-      description: [
-        "{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
-        "{\"text\":\"• Take a Netherite Divination Rod on a fully charged survey of its chosen target.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"It starts with 128 paid scans. The Hermetica can help you pick a practical tuning sample.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000700"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000801", type: "auram:theurgy_milestone", milestone: "rod/netherite", icon: "theurgy:divination_rod_t4"}
-      ]
-      rewards: [
-        {id: "7B09000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 72}
-        {id: "7B09000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 3}
-        {id: "7B09000000000812", auto: "disabled", type: "item", item: "theurgy:mercury_crystal", count: 2}
-      ]
-    }
-    {
-      id: "7B09000000000900"
-      title: "A Solvent in the Rock"
-      icon: "theurgy:sal_ammoniac_ore"
-      x: 4d
-      y: -5d
-      description: [
-        "{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
-        "{\"text\":\"• Mine Sal Ammoniac Ore or its deepslate form with a suitable pickaxe.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Look for it in Overworld stone layers. The deposits supply crystals for the higher-yield solvent recipe.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000100"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000901", type: "auram:theurgy_milestone", milestone: "mine/sal_ammoniac", icon: "theurgy:sal_ammoniac_ore"}
-      ]
-      rewards: [
-        {id: "7B09000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 42}
-        {id: "7B09000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 1}
-        {id: "7B09000000000912", auto: "disabled", type: "item", item: "minecraft:glass", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000000A00"
-      title: "Build a Two-Tier Tank"
-      icon: "theurgy:sal_ammoniac_accumulator"
-      x: 7d
-      y: -3d
-      description: [
-        "{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
-        "{\"text\":\"• Make a Sal Ammoniac Accumulator and Tank. Place the Accumulator directly on top of the Tank.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Add water to the top. The lower tank takes the result and lets you draw solvent by the bucket.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000100"]
-      shape: "square"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000A01", type: "auram:theurgy_milestone", milestone: "gear/sal_ammoniac_accumulator", icon: "theurgy:sal_ammoniac_accumulator"}
-        {id: "7B09000000000A02", type: "auram:theurgy_milestone", milestone: "gear/sal_ammoniac_tank", icon: "theurgy:sal_ammoniac_tank"}
-      ]
-      rewards: [
-        {id: "7B09000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 39}
-        {id: "7B09000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 1}
-        {id: "7B09000000000A12", auto: "disabled", type: "item", item: "minecraft:bucket", count: 2}
-      ]
-    }
-    {
-      id: "7B09000000000B00"
-      title: "Condense the Solvent"
-      icon: "theurgy:sal_ammoniac_bucket"
-      x: 11d
-      y: -4d
-      description: [
-        "{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
-        "{\"text\":\"• Feed the upper Accumulator 1,000 mB water. Allow 100 ticks for it to yield 100 mB Sal Ammoniac.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Repeat until the bottom tank has a full bucket, or feed it a crystal for the faster route.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000B01", type: "auram:theurgy_milestone", milestone: "batch/accumulation/sal_ammoniac_from_water", icon: "theurgy:sal_ammoniac_bucket"}
-      ]
-      rewards: [
-        {id: "7B09000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 48}
-        {id: "7B09000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000000B12", auto: "disabled", type: "item", item: "minecraft:glass", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000000C00"
-      title: "Seed the Accumulator"
-      icon: "theurgy:sal_ammoniac_crystal"
-      x: 14d
-      y: -8d
-      description: [
-        "{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
-        "{\"text\":\"• Add a Sal Ammoniac Crystal with each bucket's worth of water.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Look for 1,000 mB of solvent in the lower tank after the 100-tick recipe finishes.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000B00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000C01", type: "auram:theurgy_milestone", milestone: "batch/accumulation/sal_ammoniac_from_water_and_sal_ammoniac_crystal", icon: "theurgy:sal_ammoniac_crystal"}
-      ]
-      rewards: [
-        {id: "7B09000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 54}
-        {id: "7B09000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000000C12", auto: "disabled", type: "item", item: "theurgy:sal_ammoniac_crystal", count: 3}
-        {id: "7B09000000000C13", auto: "disabled", type: "random", table_id: 8865881224246198528L}
-      ]
-    }
-    {
-      id: "7B09000000000D00"
-      title: "Water on the Shelf"
-      icon: "theurgy:crystallized_water"
-      x: 12d
-      y: -12d
-      description: [
-        "{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
-        "{\"text\":\"• Craft Crystallized Water from a Water Bucket and an Alchemical Salt. Check the crafting recipe to restore it when needed.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The crystal transports a bucket of fluid as a stackable item. Keep an empty bucket ready for the reverse recipe.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000B00"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000D01", type: "auram:theurgy_milestone", milestone: "gear/crystallized_water", icon: "theurgy:crystallized_water"}
-      ]
-      rewards: [
-        {id: "7B09000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 42}
-        {id: "7B09000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 1}
-        {id: "7B09000000000D12", auto: "disabled", type: "item", item: "minecraft:bucket", count: 2}
-      ]
-    }
-    {
-      id: "7B09000000000E00"
-      title: "Carry a Pocket of Lava"
-      icon: "theurgy:crystallized_lava"
-      x: 16d
-      y: -13d
-      description: [
-        "{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
-        "{\"text\":\"• Craft a Lava Bucket with an Alchemical Salt and bring a crystal back when you need lava.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Craft with an empty Bucket to restore it. The crystal is useful for carrying future Brazier fuel.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000D00"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000E01", type: "auram:theurgy_milestone", milestone: "gear/crystallized_lava", icon: "theurgy:crystallized_lava"}
-      ]
-      rewards: [
-        {id: "7B09000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 48}
-        {id: "7B09000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 1}
-        {id: "7B09000000000E12", auto: "disabled", type: "item", item: "minecraft:bucket", count: 2}
-      ]
-    }
-    {
-      id: "7B09000000000F00"
-      title: "Light the Brazier"
-      icon: "theurgy:pyromantic_brazier"
-      x: -4d
-      y: 4d
-      description: [
-        "{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
-        "{\"text\":\"• Place a Pyromantic Brazier immediately below a compatible Theurgy apparatus. Add a solid fuel.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Listen for ignition and confirm heat reaches the apparatus above it.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000100"]
-      shape: "square"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000000F01", type: "auram:theurgy_milestone", milestone: "heat/brazier", icon: "theurgy:pyromantic_brazier"}
-      ]
-      rewards: [
-        {id: "7B09000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 39}
-        {id: "7B09000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 1}
-        {id: "7B09000000000F12", auto: "disabled", type: "item", item: "minecraft:charcoal", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000001000"
-      title: "Salt from Stone"
-      icon: "theurgy:alchemical_salt_strata"
-      x: -8d
-      y: 5d
-      description: [
-        "{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
-        "{\"text\":\"• Put Cobblestone in a heated Calcination Oven and collect Strata Salt from its output.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Strata Salt is used to restore common stone. Work it again when you need Mineral Salt.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000F00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001001", type: "auram:theurgy_milestone", milestone: "batch/calcination/strata_from_cobblestone", icon: "theurgy:alchemical_salt_strata"}
-      ]
-      rewards: [
-        {id: "7B09000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 45}
-        {id: "7B09000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001012", auto: "disabled", type: "item", item: "minecraft:cobblestone", count: 24}
-      ]
-    }
-    {
-      id: "7B09000000001100"
-      title: "Refine the White Salt"
-      icon: "theurgy:alchemical_salt_mineral"
-      x: -12d
-      y: 7d
-      description: [
-        "{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
-        "{\"text\":\"• Feed exactly five Strata Salts into the heated Calcination Oven to obtain one Mineral Salt.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The installed recipe uses five. The older number in the Strata entry can be ignored.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001000"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001101", type: "auram:theurgy_milestone", milestone: "batch/calcination/mineral_from_strata_salt", icon: "theurgy:alchemical_salt_mineral"}
-      ]
-      rewards: [
-        {id: "7B09000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 48}
-        {id: "7B09000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001112", auto: "disabled", type: "item", item: "theurgy:alchemical_salt_strata", count: 10}
-      ]
-    }
-    {
-      id: "7B09000000001200"
-      title: "A Shortcut through Charcoal"
-      icon: "theurgy:alchemical_salt_mineral"
-      x: -13d
-      y: 10d
-      description: [
-        "{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
-        "{\"text\":\"• Calcine a Charcoal to collect two Mineral Salts.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep one charcoal supply for solvent work and a second for heating your machines.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000F00"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001201", type: "auram:theurgy_milestone", milestone: "batch/calcination/mineral_from_other_minerals", icon: "theurgy:alchemical_salt_mineral"}
-      ]
-      rewards: [
-        {id: "7B09000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 48}
-        {id: "7B09000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001212", auto: "disabled", type: "item", item: "minecraft:charcoal", count: 8}
-        {id: "7B09000000001213", auto: "disabled", type: "random", table_id: 8865881224246198528L}
-      ]
-    }
-    {
-      id: "7B09000000001300"
-      title: "Distill a Mercury Shard"
-      icon: "theurgy:mercury_shard"
-      x: -8d
-      y: 2d
-      description: [
-        "{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
-        "{\"text\":\"• Set a Mercury Distiller over heat and load ten Cobblestone.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"One finished shard feeds an Incubator batch or serves as fuel in a Mercury Catalyst.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000F00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001301", type: "auram:theurgy_milestone", milestone: "batch/distillation/cobblestone", icon: "theurgy:mercury_shard"}
-      ]
-      rewards: [
-        {id: "7B09000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 48}
-        {id: "7B09000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001312", auto: "disabled", type: "item", item: "minecraft:cobblestone", count: 24}
-        {id: "7B09000000001313", auto: "disabled", type: "random", table_id: 8865881224246198528L}
-      ]
-    }
-    {
-      id: "7B09000000001400"
-      title: "Pour the First Iron Sulfur"
-      icon: "theurgy:alchemical_sulfur_iron"
-      x: 4d
-      y: 4d
-      description: [
-        "{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
-        "{\"text\":\"• Load raw iron and Sal Ammoniac into a heated Liquefaction Cauldron.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The raw form yields three Iron Sulfur for 10 mB solvent. Save at least one sample for reformation.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000B00", "7B09000000000F00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001401", type: "auram:theurgy_milestone", milestone: "batch/liquefaction/alchemical_sulfur_iron_from_raw_materials_iron", icon: "theurgy:alchemical_sulfur_iron"}
-      ]
-      rewards: [
-        {id: "7B09000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 60}
-        {id: "7B09000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001412", auto: "disabled", type: "item", item: "theurgy:sal_ammoniac_crystal", count: 2}
-      ]
-    }
-    {
-      id: "7B09000000001500"
-      title: "Seat the Three Vessels"
-      icon: "theurgy:incubator"
-      x: -2d
-      y: 8d
-      description: [
-        "{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
-        "{\"text\":\"• Make an Incubator and its Salt, Sulfur and Mercury Vessels. Place the vessels against three sides and place heat below.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Each vessel accepts its own principle. Leave a side free so you can inspect the result.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000F00"]
-      shape: "square"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001501", type: "auram:theurgy_milestone", milestone: "gear/incubator", icon: "theurgy:incubator"}
-        {id: "7B09000000001502", type: "auram:theurgy_milestone", milestone: "gear/incubator_salt_vessel", icon: "theurgy:incubator_salt_vessel"}
-        {id: "7B09000000001503", type: "auram:theurgy_milestone", milestone: "gear/incubator_sulfur_vessel", icon: "theurgy:incubator_sulfur_vessel"}
-        {id: "7B09000000001504", type: "auram:theurgy_milestone", milestone: "gear/incubator_mercury_vessel", icon: "theurgy:incubator_mercury_vessel"}
-      ]
-      rewards: [
-        {id: "7B09000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 48}
-        {id: "7B09000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001512", auto: "disabled", type: "item", item: "minecraft:charcoal", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000001600"
-      title: "Rebuild an Iron Ingot"
-      icon: "theurgy:incubator"
-      x: 2d
-      y: 12d
-      description: [
-        "{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
-        "{\"text\":\"• Supply Mineral Salt, Iron Sulfur and Mercury Shard in their own vessels. Run the heated Incubator.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"One of each principle yields one ingot. Compare the total work and material cost with regular smelting.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001400", "7B09000000001500"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001601", type: "auram:theurgy_milestone", milestone: "batch/incubation/ingots_iron_from_alchemical_sulfur_iron", icon: "theurgy:incubator"}
-      ]
-      rewards: [
-        {id: "7B09000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 69}
-        {id: "7B09000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 3}
-        {id: "7B09000000001612", auto: "disabled", type: "item", item: "theurgy:alchemical_salt_mineral", count: 4}
-        {id: "7B09000000001613", auto: "disabled", type: "random", table_id: 8865881224246198528L}
-      ]
-    }
-    {
-      id: "7B09000000001700"
-      title: "Tune from a Sulfur"
-      icon: "theurgy:sulfur_attuned_divination_rod_common"
-      x: 0d
-      y: -11d
-      description: [
-        "{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
-        "{\"text\":\"• Craft a pre-attuned Sulfur Rod with a valid Sulfur and perform a charged scan.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The sample's source tag becomes the target. Check that the target describes a block that generates in the world.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000000400"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001701", type: "auram:theurgy_milestone", milestone: "rod/sulfur", icon: "theurgy:sulfur_attuned_divination_rod_common"}
-      ]
-      rewards: [
-        {id: "7B09000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 54}
-        {id: "7B09000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001712", auto: "disabled", type: "item", item: "minecraft:glass", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000001800"
-      title: "Burn Mercury into Flux"
-      icon: "theurgy:mercury_catalyst"
-      x: -11d
-      y: -3d
-      description: [
-        "{\"text\":\"Mercury Flux\",\"color\":\"#A5D8BD\",\"bold\":true}"
-        "{\"text\":\"• Put a Mercury Shard in an owned Mercury Catalyst and let it charge its buffer.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Each shard has a budget of 800 flux. The Catalyst can continue converting while a redstone signal holds its output.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001300"]
-      shape: "square"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001801", type: "auram:theurgy_milestone", milestone: "energy/catalyst", icon: "theurgy:mercury_catalyst"}
-      ]
-      rewards: [
-        {id: "7B09000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 54}
-        {id: "7B09000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001812", auto: "disabled", type: "item", item: "theurgy:mercury_shard", count: 6}
-      ]
-    }
-    {
-      id: "7B09000000001900"
-      title: "Light from a Connection"
-      icon: "theurgy:caloric_flux_emitter"
-      x: -15d
-      y: -5d
-      description: [
-        "{\"text\":\"Mercury Flux\",\"color\":\"#A5D8BD\",\"bold\":true}"
-        "{\"text\":\"• Bind a held Caloric Flux Emitter to a compatible apparatus within eight blocks, then place it beside a Flux supply.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Watch the target heat. Each paid pulse costs 100 Mercury Flux and extends heat for 120 ticks.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001800"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001901", type: "auram:theurgy_milestone", milestone: "heat/caloric", icon: "theurgy:caloric_flux_emitter"}
-      ]
-      rewards: [
-        {id: "7B09000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 60}
-        {id: "7B09000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 3}
-        {id: "7B09000000001912", auto: "disabled", type: "item", item: "theurgy:mercury_shard", count: 6}
-        {id: "7B09000000001913", auto: "disabled", type: "random", table_id: 8865881224246198784L}
-      ]
-    }
-    {
-      id: "7B09000000001A00"
-      title: "Lay Out an Array"
-      icon: "theurgy:sulfuric_flux_emitter"
-      x: -16d
-      y: 0d
-      description: [
-        "{\"text\":\"Reformation\",\"color\":\"#B4C9F5\",\"bold\":true}"
-        "{\"text\":\"• Make an emitter and one pedestal of each kind. Bind the held emitter to its Target, Source and Result pedestals.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Place the linked emitter near the pedestals and beside a Mercury Flux supply. Inspect it to see the bound array.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001800"]
-      shape: "square"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001A01", type: "auram:theurgy_milestone", milestone: "gear/sulfuric_flux_emitter", icon: "theurgy:sulfuric_flux_emitter"}
-        {id: "7B09000000001A02", type: "auram:theurgy_milestone", milestone: "gear/reformation_target_pedestal", icon: "theurgy:reformation_target_pedestal"}
-        {id: "7B09000000001A03", type: "auram:theurgy_milestone", milestone: "gear/reformation_source_pedestal", icon: "theurgy:reformation_source_pedestal"}
-        {id: "7B09000000001A04", type: "auram:theurgy_milestone", milestone: "gear/reformation_result_pedestal", icon: "theurgy:reformation_result_pedestal"}
-      ]
-      rewards: [
-        {id: "7B09000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 54}
-        {id: "7B09000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001A12", auto: "disabled", type: "item", item: "theurgy:reformation_source_pedestal", count: 1}
-      ]
-    }
-    {
-      id: "7B09000000001B00"
-      title: "Extract a Pair of Gem Samples"
-      icon: "theurgy:alchemical_sulfur_quartz"
-      x: 7d
-      y: 7d
-      description: [
-        "{\"text\":\"Reformation\",\"color\":\"#B4C9F5\",\"bold\":true}"
-        "{\"text\":\"• Liquefy Lapis Lazuli and Nether Quartz separately to get Lapis Sulfur and Quartz Sulfur.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Keep Quartz Sulfur for the Target pedestal, and use Lapis Sulfur as the input on a Source pedestal.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001400"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001B01", type: "auram:theurgy_milestone", milestone: "batch/liquefaction/alchemical_sulfur_lapis_from_gems_lapis", icon: "theurgy:alchemical_sulfur_quartz"}
-        {id: "7B09000000001B02", type: "auram:theurgy_milestone", milestone: "batch/liquefaction/alchemical_sulfur_quartz_from_gems_quartz", icon: "theurgy:alchemical_sulfur_quartz"}
-      ]
-      rewards: [
-        {id: "7B09000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 54}
-        {id: "7B09000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001B12", auto: "disabled", type: "item", item: "minecraft:lapis_lazuli", count: 4}
-      ]
-    }
-    {
-      id: "7B09000000001C00"
-      title: "Direct One Gem into Another"
-      icon: "theurgy:reformation_result_pedestal"
-      x: -18d
-      y: 5d
-      description: [
-        "{\"text\":\"Reformation\",\"color\":\"#B4C9F5\",\"bold\":true}"
-        "{\"text\":\"• Reform Lapis Sulfur into Quartz Sulfur, using the quartz sample on Target and the lapis input on Source.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Result receives one Quartz Sulfur for every 100 flux spent. The Target sample remains in place.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001C01", type: "auram:theurgy_milestone", milestone: "batch/reformation/alchemical_sulfur_quartz_from_alchemical_sulfurs_gems_common", icon: "theurgy:reformation_result_pedestal"}
-      ]
-      rewards: [
-        {id: "7B09000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 72}
-        {id: "7B09000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 3}
-        {id: "7B09000000001C12", auto: "disabled", type: "item", item: "theurgy:mercury_shard", count: 8}
-        {id: "7B09000000001C13", auto: "disabled", type: "random", table_id: 8865881224246198784L}
-      ]
-    }
-    {
-      id: "7B09000000001D00"
-      title: "Quartz out of the Incubator"
-      icon: "minecraft:quartz"
-      x: -16d
-      y: 11d
-      description: [
-        "{\"text\":\"Reformation\",\"color\":\"#B4C9F5\",\"bold\":true}"
-        "{\"text\":\"• Bring a newly made Quartz Sulfur to the Incubator with Mineral Salt and a Mercury Shard.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The output is Nether Quartz. Leave your original Sulfur sample on the Target pedestal for later runs.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001C00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001D01", type: "auram:theurgy_milestone", milestone: "batch/incubation/gems_quartz_from_alchemical_sulfur_quartz", icon: "minecraft:quartz"}
-      ]
-      rewards: [
-        {id: "7B09000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 60}
-        {id: "7B09000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001D12", auto: "disabled", type: "item", item: "theurgy:alchemical_salt_mineral", count: 6}
-      ]
-    }
-    {
-      id: "7B09000000001E00"
-      title: "Seal the Ferment"
-      icon: "theurgy:fermentation_vat"
-      x: 9d
-      y: 1d
-      description: [
-        "{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
-        "{\"text\":\"• Make the Fermentation Vat. Add the Sulfur, a matching starter and water before sealing it.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Crouch-use with an empty hand to seal the vat. It can process several batches while closed.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001400"]
-      shape: "square"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001E01", type: "auram:theurgy_milestone", milestone: "gear/fermentation_vat", icon: "theurgy:fermentation_vat"}
-      ]
-      rewards: [
-        {id: "7B09000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 45}
-        {id: "7B09000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001E12", auto: "disabled", type: "item", item: "minecraft:sugar", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000001F00"
-      title: "Common Metal Niter"
-      icon: "theurgy:alchemical_sulfur_metals_common"
-      x: 12d
-      y: 3d
-      description: [
-        "{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
-        "{\"text\":\"• Seal a vat with a Common Metal Sulfur such as Iron Sulfur, sugar and water.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Recover Common Metals Niter after the 200-tick recipe spends 250 mB water. Reserve a sample for type conversion.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001E00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000001F01", type: "auram:theurgy_milestone", milestone: "niter/metals_common", icon: "theurgy:alchemical_sulfur_metals_common"}
-      ]
-      rewards: [
-        {id: "7B09000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 57}
-        {id: "7B09000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000001F12", auto: "disabled", type: "item", item: "minecraft:sugar", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000002000"
-      title: "Common Gem Niter"
-      icon: "theurgy:alchemical_sulfur_gems_common"
-      x: 12d
-      y: 6d
-      description: [
-        "{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
-        "{\"text\":\"• Repeat the sealed-vat procedure with Lapis Sulfur and sugar.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The label should show Common Gems. The recipe spends 250 mB water.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001E00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002001", type: "auram:theurgy_milestone", milestone: "niter/gems_common", icon: "theurgy:alchemical_sulfur_gems_common"}
-      ]
-      rewards: [
-        {id: "7B09000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 57}
-        {id: "7B09000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000002012", auto: "disabled", type: "item", item: "minecraft:sugar", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000002100"
-      title: "Trade Families, Keep the Grade"
-      icon: "theurgy:alchemical_sulfur_metals_common"
-      x: 16d
-      y: 8d
-      description: [
-        "{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
-        "{\"text\":\"• Use Common Gems Niter on Source and Common Metals Niter as the target sample.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"This native route costs 100 flux and delivers two Common Metals Niter.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001F00", "7B09000000002000"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002101", type: "auram:theurgy_milestone", milestone: "batch/reformation/alchemical_sulfur_metals_common_from_alchemical_sulfur_gems_common", icon: "theurgy:alchemical_sulfur_metals_common"}
-      ]
-      rewards: [
-        {id: "7B09000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 75}
-        {id: "7B09000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 3}
-        {id: "7B09000000002112", auto: "disabled", type: "item", item: "theurgy:mercury_shard", count: 8}
-        {id: "7B09000000002113", auto: "disabled", type: "random", table_id: 8865881224246198784L}
-      ]
-    }
-    {
-      id: "7B09000000002200"
-      title: "Turn Niter Back into Iron"
-      icon: "theurgy:alchemical_sulfur_iron"
-      x: 16d
-      y: 12d
-      description: [
-        "{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
-        "{\"text\":\"• Place Common Metals Niter on Source and Iron Sulfur on Target. Recover an Iron Sulfur for 100 flux.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"This route separates the identity sample from the material supplying the bulk of your output.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002100"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002201", type: "auram:theurgy_milestone", milestone: "batch/reformation/alchemical_sulfur_iron_from_alchemical_sulfur_metals_common", icon: "theurgy:alchemical_sulfur_iron"}
-      ]
-      rewards: [
-        {id: "7B09000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 66}
-        {id: "7B09000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 3}
-        {id: "7B09000000002212", auto: "disabled", type: "item", item: "theurgy:alchemical_salt_mineral", count: 6}
-      ]
-    }
-    {
-      id: "7B09000000002300"
-      title: "Bone in the Alchemist's Jar"
-      icon: "theurgy:alchemical_sulfur_bone"
-      x: 8d
-      y: 10d
-      description: [
-        "{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
-        "{\"text\":\"• Liquefy a Bone in the heated Cauldron. Keep some of the new Bone Sulfur to use as a template.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Bone belongs to the Abundant Mobs category in this release.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001E00"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002301", type: "auram:theurgy_milestone", milestone: "batch/liquefaction/alchemical_sulfur_bone_from_bone", icon: "theurgy:alchemical_sulfur_bone"}
-      ]
-      rewards: [
-        {id: "7B09000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 45}
-        {id: "7B09000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 1}
-        {id: "7B09000000002312", auto: "disabled", type: "item", item: "minecraft:sugar", count: 6}
-      ]
-    }
-    {
-      id: "7B09000000002400"
-      title: "Use a Mob Starter"
-      icon: "theurgy:alchemical_sulfur_mobs_abundant"
-      x: 9d
-      y: 14d
-      description: [
-        "{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
-        "{\"text\":\"• Seal a vat with a Bone Sulfur, sugar and at least 125 mB water.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"An Abundant Mobs Niter proves the same process extends beyond metals and gems.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002300"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002401", type: "auram:theurgy_milestone", milestone: "niter/mobs_abundant", icon: "theurgy:alchemical_sulfur_mobs_abundant"}
-      ]
-      rewards: [
-        {id: "7B09000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 48}
-        {id: "7B09000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000002412", auto: "disabled", type: "item", item: "minecraft:bone", count: 6}
-      ]
-    }
-    {
-      id: "7B09000000002500"
-      title: "Recover the Bone Sample"
-      icon: "theurgy:alchemical_sulfur_bone"
-      x: 12d
-      y: 16d
-      description: [
-        "{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
-        "{\"text\":\"• Feed Abundant Mobs Niter to the Array and use Bone Sulfur for the retained target.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Result receives Bone Sulfur for 50 flux. Try a valid alternative item from the same family later.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002400"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002501", type: "auram:theurgy_milestone", milestone: "batch/reformation/alchemical_sulfur_bone_from_alchemical_sulfur_mobs_abundant", icon: "theurgy:alchemical_sulfur_bone"}
-      ]
-      rewards: [
-        {id: "7B09000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 54}
-        {id: "7B09000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000002512", auto: "disabled", type: "item", item: "theurgy:mercury_shard", count: 4}
-      ]
-    }
-    {
-      id: "7B09000000002600"
-      title: "Build the Digestion Vat"
-      icon: "theurgy:digestion_vat"
-      x: 21d
-      y: 0d
-      description: [
-        "{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
-        "{\"text\":\"• Make a Digestion Vat. Identify which recipes use water and which ask for Sal Ammoniac.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"As with fermentation, add the right ingredients and fluid before sealing it.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001F00"]
-      shape: "square"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002601", type: "auram:theurgy_milestone", milestone: "gear/digestion_vat", icon: "theurgy:digestion_vat"}
-      ]
-      rewards: [
-        {id: "7B09000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 51}
-        {id: "7B09000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000002612", auto: "disabled", type: "item", item: "minecraft:bucket", count: 2}
-      ]
-    }
-    {
-      id: "7B09000000002700"
-      title: "Prepare Purified Gold"
-      icon: "theurgy:purified_gold"
-      x: 24d
-      y: 4d
-      description: [
-        "{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
-        "{\"text\":\"• Digest a Gold Ingot and any accepted Alchemical Salt in 1,000 mB water.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A batch takes 1,000 ticks and yields twenty pieces of Purified Gold for later tier changes.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002600"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002701", type: "auram:theurgy_milestone", milestone: "batch/digestion/purified_gold", icon: "theurgy:purified_gold"}
-      ]
-      rewards: [
-        {id: "7B09000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 63}
-        {id: "7B09000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 3}
-        {id: "7B09000000002712", auto: "disabled", type: "item", item: "theurgy:alchemical_salt_mineral", count: 4}
-      ]
-    }
-    {
-      id: "7B09000000002800"
-      title: "Raise Common Metal to Rare"
-      icon: "theurgy:alchemical_sulfur_metals_rare"
-      x: 25d
-      y: 8d
-      description: [
-        "{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
-        "{\"text\":\"• Seal four Common Metals Niter and one Purified Gold with Sal Ammoniac.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The native batch uses 15 mB in 1,000 ticks and yields one Rare Metals Niter. Preserve a sample for later branches.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002700"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002801", type: "auram:theurgy_milestone", milestone: "batch/digestion/alchemical_sulfur_metals_rare_from_common", icon: "theurgy:alchemical_sulfur_metals_rare"}
-      ]
-      rewards: [
-        {id: "7B09000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 78}
-        {id: "7B09000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 3}
-        {id: "7B09000000002812", auto: "disabled", type: "item", item: "theurgy:purified_gold", count: 4}
-        {id: "7B09000000002813", auto: "disabled", type: "random", table_id: 8865881224246198784L}
-      ]
-    }
-    {
-      id: "7B09000000002900"
-      title: "Bring a Tier Back Down"
-      icon: "theurgy:alchemical_sulfur_metals_common"
-      x: 29d
-      y: 8d
-      description: [
-        "{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
-        "{\"text\":\"• Digest one Rare Metals Niter with 15 mB Sal Ammoniac and collect four Common Metals Niter.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Down-tiering needs no Purified Gold. It is handy for converting stored material to a grade you can use.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002800"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002901", type: "auram:theurgy_milestone", milestone: "batch/digestion/alchemical_sulfur_metals_common_from_rare", icon: "theurgy:alchemical_sulfur_metals_common"}
-      ]
-      rewards: [
-        {id: "7B09000000002910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 57}
-        {id: "7B09000000002911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000002912", auto: "disabled", type: "item", item: "theurgy:sal_ammoniac_crystal", count: 3}
-      ]
-    }
-    {
-      id: "7B09000000002A00"
-      title: "Make a New Gold Sulfur"
-      icon: "theurgy:alchemical_sulfur_gold"
-      x: 24d
-      y: 12d
-      description: [
-        "{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
-        "{\"text\":\"• Liquefy a Gold Ingot for a target sample, then reform Rare Metals Niter into new Gold Sulfur.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Put the Niter on Source and keep the Gold Sulfur on Target. The conversion costs 150 flux.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002800"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002A01", type: "auram:theurgy_milestone", milestone: "batch/reformation/alchemical_sulfur_gold_from_alchemical_sulfur_metals_rare", icon: "theurgy:alchemical_sulfur_gold"}
-      ]
-      rewards: [
-        {id: "7B09000000002A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 75}
-        {id: "7B09000000002A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 3}
-        {id: "7B09000000002A12", auto: "disabled", type: "item", item: "theurgy:mercury_shard", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000002B00"
-      title: "Return Gold to the World"
-      icon: "minecraft:gold_ingot"
-      x: 23d
-      y: 16d
-      description: [
-        "{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
-        "{\"text\":\"• Recombine Gold Sulfur with Mineral Salt and Mercury Shard in the heated Incubator.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use the resulting ingot for another Purified Gold batch to keep feeding the digestion route.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002A00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002B01", type: "auram:theurgy_milestone", milestone: "batch/incubation/ingots_gold_from_alchemical_sulfur_gold", icon: "minecraft:gold_ingot"}
-      ]
-      rewards: [
-        {id: "7B09000000002B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 84}
-        {id: "7B09000000002B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 3}
-        {id: "7B09000000002B12", auto: "disabled", type: "item", item: "theurgy:purified_gold", count: 6}
-        {id: "7B09000000002B13", auto: "disabled", type: "random", table_id: 8865881224246198784L}
-      ]
-    }
-    {
-      id: "7B09000000002C00"
-      title: "Start from Renewable Charcoal"
-      icon: "theurgy:alchemical_sulfur_coal"
-      x: 4d
-      y: 9d
-      description: [
-        "{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
-        "{\"text\":\"• Liquefy charcoal in the heated Cauldron to collect Coal Sulfur.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The plant source can be regrown, but this Sulfur is classified as Abundant Other Minerals.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000001400"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002C01", type: "auram:theurgy_milestone", milestone: "batch/liquefaction/alchemical_sulfur_coal_from_charcoal", icon: "theurgy:alchemical_sulfur_coal"}
-      ]
-      rewards: [
-        {id: "7B09000000002C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 45}
-        {id: "7B09000000002C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000002C12", auto: "disabled", type: "item", item: "minecraft:charcoal", count: 12}
-      ]
-    }
-    {
-      id: "7B09000000002D00"
-      title: "An Abundant Supply of Niter"
-      icon: "theurgy:alchemical_sulfur_other_minerals_abundant"
-      x: 5d
-      y: 14d
-      description: [
-        "{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
-        "{\"text\":\"• Ferment Coal Sulfur with sugar and 125 mB water.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Produce four Abundant Other Minerals Niter before filling the Digestion Vat.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002C00"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002D01", type: "auram:theurgy_milestone", milestone: "niter/other_minerals_abundant", icon: "theurgy:alchemical_sulfur_other_minerals_abundant"}
-      ]
-      rewards: [
-        {id: "7B09000000002D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 51}
-        {id: "7B09000000002D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 2}
-        {id: "7B09000000002D12", auto: "disabled", type: "item", item: "minecraft:sugar", count: 12}
-      ]
-    }
-    {
-      id: "7B09000000002E00"
-      title: "Turn Renewable Stock into Metal"
-      icon: "theurgy:alchemical_sulfur_metals_common"
-      x: 19d
-      y: 21d
-      description: [
-        "{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
-        "{\"text\":\"• Raise four Abundant Other Minerals Niter to Common with one Purified Gold and 10 mB Sal Ammoniac. Repeat to make two Common Niter.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Bind two Source pedestals. Put one Common Other Minerals Niter on each and a Common Metals Niter on Target. Read the Result after it receives 100 flux.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002D00", "7B09000000002700"]
-      optional: 1b
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002E01", type: "auram:theurgy_milestone", milestone: "batch/digestion/alchemical_sulfur_other_minerals_common_from_abundant", icon: "theurgy:alchemical_sulfur_metals_common"}
-        {id: "7B09000000002E02", type: "auram:theurgy_milestone", milestone: "batch/reformation/alchemical_sulfur_metals_common_from_alchemical_sulfur_other_minerals_common", icon: "theurgy:alchemical_sulfur_metals_common"}
-      ]
-      rewards: [
-        {id: "7B09000000002E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 90}
-        {id: "7B09000000002E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 3}
-        {id: "7B09000000002E12", auto: "disabled", type: "item", item: "theurgy:alchemical_salt_mineral", count: 12}
-        {id: "7B09000000002E13", auto: "disabled", type: "random", table_id: 8865881224246198784L}
-      ]
-    }
-    {
-      id: "7B09000000002F00"
-      title: "A Precious Metals Charge"
-      icon: "theurgy:alchemical_sulfur_metals_precious"
-      x: 32d
-      y: 11d
-      description: [
-        "{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
-        "{\"text\":\"• Digest four Rare Metals Niter and one Purified Gold with 50 mB Sal Ammoniac.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"An unmistakable Precious Metals Niter label confirms the top tier. Keep a stock of some lower grades as well.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002800"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000002F01", type: "auram:theurgy_milestone", milestone: "batch/digestion/alchemical_sulfur_metals_precious_from_rare", icon: "theurgy:alchemical_sulfur_metals_precious"}
-      ]
-      rewards: [
-        {id: "7B09000000002F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 90}
-        {id: "7B09000000002F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 4}
-        {id: "7B09000000002F12", auto: "disabled", type: "item", item: "theurgy:purified_gold", count: 6}
-      ]
-    }
-    {
-      id: "7B09000000003000"
-      title: "An Anchor for Netherite"
-      icon: "theurgy:alchemical_sulfur_netherite"
-      x: 36d
-      y: 14d
-      description: [
-        "{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
-        "{\"text\":\"• Liquefy a Netherite Ingot to obtain a sample. Reform Precious Metals Niter into new Netherite Sulfur with that sample on Target.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"It costs 200 flux per Sulfur. Keep your original template for future batches.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002F00"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000003001", type: "auram:theurgy_milestone", milestone: "batch/reformation/alchemical_sulfur_netherite_from_alchemical_sulfur_metals_precious", icon: "theurgy:alchemical_sulfur_netherite"}
-      ]
-      rewards: [
-        {id: "7B09000000003010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 108}
-        {id: "7B09000000003011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 4}
-        {id: "7B09000000003012", auto: "disabled", type: "item", item: "theurgy:mercury_shard", count: 12}
-      ]
-    }
-    {
-      id: "7B09000000003100"
-      title: "The Netherite Principle"
-      icon: "minecraft:netherite_ingot"
-      x: 40d
-      y: 16d
-      description: [
-        "{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
-        "{\"text\":\"• Supply Netherite Sulfur, Mineral Salt and Mercury Shard to the heated Incubator.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A paid Netherite Ingot marks a working end-to-end metal route. Save some Mercury Flux for your next target.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000003000"]
-      shape: "diamond"
-      size: 2.0d
-      tasks: [
-        {id: "7B09000000003101", type: "auram:theurgy_milestone", milestone: "batch/incubation/ingots_netherite_from_alchemical_sulfur_netherite", icon: "minecraft:netherite_ingot"}
-      ]
-      rewards: [
-        {id: "7B09000000003110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 144}
-        {id: "7B09000000003111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 5}
-        {id: "7B09000000003112", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7B09000000003113", auto: "disabled", type: "item", item: "theurgy:purified_gold", count: 12}
-        {id: "7B09000000003114", auto: "disabled", type: "random", table_id: 8865881224246199040L}
-      ]
-    }
-    {
-      id: "7B09000000003200"
-      title: "From Rare Metal to Rare Gem"
-      icon: "theurgy:alchemical_sulfur_gems_rare"
-      x: 30d
-      y: 16d
-      description: [
-        "{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
-        "{\"text\":\"• Prepare your Rare Gems Niter target by fermenting a Rare Gem Sulfur, such as Amethyst Sulfur.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Bind two Source pedestals with Rare Metals Niter on both. The type conversion yields one Rare Gems Niter for 150 flux.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000002800"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000003201", type: "auram:theurgy_milestone", milestone: "batch/reformation/alchemical_sulfur_gems_rare_from_alchemical_sulfur_metals_rare", icon: "theurgy:alchemical_sulfur_gems_rare"}
-      ]
-      rewards: [
-        {id: "7B09000000003210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 78}
-        {id: "7B09000000003211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 3}
-        {id: "7B09000000003212", auto: "disabled", type: "item", item: "theurgy:mercury_shard", count: 8}
-      ]
-    }
-    {
-      id: "7B09000000003300"
-      title: "A Precious Gem Charge"
-      icon: "theurgy:alchemical_sulfur_gems_precious"
-      x: 33d
-      y: 20d
-      description: [
-        "{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
-        "{\"text\":\"• Digest four Rare Gems Niter and one Purified Gold with 50 mB Sal Ammoniac.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Collect Precious Gems Niter and save a copy of your Rare Gems sample before running in bulk.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000003200"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000003301", type: "auram:theurgy_milestone", milestone: "batch/digestion/alchemical_sulfur_gems_precious_from_rare", icon: "theurgy:alchemical_sulfur_gems_precious"}
-      ]
-      rewards: [
-        {id: "7B09000000003310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 90}
-        {id: "7B09000000003311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 4}
-        {id: "7B09000000003312", auto: "disabled", type: "item", item: "theurgy:purified_gold", count: 6}
-      ]
-    }
-    {
-      id: "7B09000000003400"
-      title: "Keep a Diamond Template"
-      icon: "theurgy:alchemical_sulfur_diamond"
-      x: 37d
-      y: 22d
-      description: [
-        "{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
-        "{\"text\":\"• Liquefy one Diamond to obtain a Diamond Sulfur sample. Use it on Target and supply Precious Gems Niter on Source.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The array spends 200 flux and produces another Diamond Sulfur for the Incubator.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000003300"]
-      shape: "circle"
-      size: 1.35d
-      tasks: [
-        {id: "7B09000000003401", type: "auram:theurgy_milestone", milestone: "batch/reformation/alchemical_sulfur_diamond_from_alchemical_sulfur_gems_precious", icon: "theurgy:alchemical_sulfur_diamond"}
-      ]
-      rewards: [
-        {id: "7B09000000003410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 108}
-        {id: "7B09000000003411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 4}
-        {id: "7B09000000003412", auto: "disabled", type: "item", item: "theurgy:mercury_shard", count: 12}
-      ]
-    }
-    {
-      id: "7B09000000003500"
-      title: "The Diamond Principle"
-      icon: "minecraft:diamond"
-      x: 41d
-      y: 24d
-      description: [
-        "{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
-        "{\"text\":\"• Incubate a Diamond Sulfur with Mineral Salt and Mercury Shard.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A finished Diamond confirms the whole route. One initial Diamond sample can now help make later batches.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7B09000000003400"]
-      shape: "diamond"
-      size: 2.0d
-      tasks: [
-        {id: "7B09000000003501", type: "auram:theurgy_milestone", milestone: "batch/incubation/gems_diamond_from_alchemical_sulfur_diamond", icon: "minecraft:diamond"}
-      ]
-      rewards: [
-        {id: "7B09000000003510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:theurgy", amount: 132}
-        {id: "7B09000000003511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:theurgy", amount: 5}
-        {id: "7B09000000003512", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7B09000000003513", auto: "disabled", type: "item", item: "theurgy:mercury_crystal", count: 8}
-        {id: "7B09000000003514", auto: "disabled", type: "random", table_id: 8865881224246199040L}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "theurgy"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "theurgy:the_hermetica_icon"
+	id: "7B09000000000000"
+	order_index: 46
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Hermetica\",\"color\":\"#ECA869\",\"bold\":true}"
+				"{\"text\":\"• Open The Hermetica from Books, including your Akashic Tome copy.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Craft the guide from a Book and two Sand. Making a Glass Divination Rod or Liquefaction Cauldron also opens this chapter.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use the book to check apparatus diagrams and exact recipe inputs.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "modonomicon:modonomicon"
+				tag: {
+					"modonomicon:book_id": "theurgy:the_hermetica"
+				}
+			}
+			id: "7B09000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 24
+					auto: "no_toast"
+					id: "7B09000000000110"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B09000000000111"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000000112"
+					item: "minecraft:sand"
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "modonomicon:modonomicon"
+					tag: {
+						"modonomicon:book_id": "theurgy:the_hermetica"
+					}
+				}
+				id: "7B09000000000101"
+				milestone: "discovery"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Open the Hermetica"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B09000000000100"]
+			description: [
+				"{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
+				"{\"text\":\"• Craft a Glass Divination Rod. Try an accessible ore such as exposed Coal Ore.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The native first rod has eight paid surveys. The Glass tier has fewer eligible targets than later rods.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "theurgy:divination_rod_t1"
+				tag: {
+					Damage: 0
+					"theurgy:divination.setting.allow_attuning": 1b
+					"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t1_allowed_blocks"
+					"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t1_disallowed_blocks"
+					"theurgy:divination.setting.duration": 40
+					"theurgy:divination.setting.max_damage": 8
+					"theurgy:divination.setting.range": 96
+					"theurgy:divination.setting.tier": "minecraft:stone"
+				}
+			}
+			id: "7B09000000000200"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7B09000000000210"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B09000000000211"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000000212"
+					item: "minecraft:stick"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "theurgy:divination_rod_t1"
+					tag: {
+						Damage: 0
+						"theurgy:divination.setting.allow_attuning": 1b
+						"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t1_allowed_blocks"
+						"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t1_disallowed_blocks"
+						"theurgy:divination.setting.duration": 40
+						"theurgy:divination.setting.max_damage": 8
+						"theurgy:divination.setting.range": 96
+						"theurgy:divination.setting.tier": "minecraft:stone"
+					}
+				}
+				id: "7B09000000000201"
+				milestone: "gear/divination_rod_t1"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Shape the Glass Rod"
+			x: -3.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["7B09000000000200"]
+			description: [
+				"{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
+				"{\"text\":\"• Crouch-use the rod against an ore that its tier can attune to. Look for the linked target in the rod's name.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Check the target's mining tier when the tuning sound fails to play.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "theurgy:divination_rod_t1"
+				tag: {
+					Damage: 0
+					"theurgy:divination.setting.allow_attuning": 1b
+					"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t1_allowed_blocks"
+					"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t1_disallowed_blocks"
+					"theurgy:divination.setting.duration": 40
+					"theurgy:divination.setting.max_damage": 8
+					"theurgy:divination.setting.range": 96
+					"theurgy:divination.setting.tier": "minecraft:stone"
+				}
+			}
+			id: "7B09000000000300"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7B09000000000310"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000000311"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000000312"
+					item: "minecraft:torch"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "theurgy:divination_rod_t1"
+					tag: {
+						Damage: 0
+						"theurgy:divination.setting.allow_attuning": 1b
+						"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t1_allowed_blocks"
+						"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t1_disallowed_blocks"
+						"theurgy:divination.setting.duration": 40
+						"theurgy:divination.setting.max_damage": 8
+						"theurgy:divination.setting.range": 96
+						"theurgy:divination.setting.tier": "minecraft:stone"
+					}
+				}
+				id: "7B09000000000301"
+				milestone: "rod/attune"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Set a Sample"
+			x: -5.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["7B09000000000300"]
+			description: [
+				"{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
+				"{\"text\":\"• Hold Use through the charged scan. A matching deposit within 96 blocks can produce a distance and a directional marker.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A quick reuse can redisplay a stored result. Move and rescan to narrow down the deposit.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "theurgy:divination_rod_t1"
+				tag: {
+					Damage: 0
+					"theurgy:divination.setting.allow_attuning": 1b
+					"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t1_allowed_blocks"
+					"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t1_disallowed_blocks"
+					"theurgy:divination.setting.duration": 40
+					"theurgy:divination.setting.max_damage": 8
+					"theurgy:divination.setting.range": 96
+					"theurgy:divination.setting.tier": "minecraft:stone"
+				}
+			}
+			id: "7B09000000000400"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B09000000000410"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000000411"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000000412"
+					item: "minecraft:glass"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000000413"
+					table_id: 8865881224246198528L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "theurgy:divination_rod_t1"
+					tag: {
+						Damage: 0
+						"theurgy:divination.setting.allow_attuning": 1b
+						"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t1_allowed_blocks"
+						"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t1_disallowed_blocks"
+						"theurgy:divination.setting.duration": 40
+						"theurgy:divination.setting.max_damage": 8
+						"theurgy:divination.setting.range": 96
+						"theurgy:divination.setting.tier": "minecraft:stone"
+					}
+				}
+				id: "7B09000000000401"
+				milestone: "rod/scan"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Dowsing by Distance"
+			x: -7.0d
+			y: -11.0d
+		}
+		{
+			dependencies: ["7B09000000000400"]
+			description: [
+				"{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
+				"{\"text\":\"• Make the pre-attuned Amethyst rod and complete a charged survey underground.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"It detects Budding Amethyst. Bring a route marker so you can come back for later crystal growth.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "theurgy:amethyst_divination_rod"
+				tag: {
+					Damage: 0
+					"theurgy:divination.setting.allow_attuning": 0b
+					"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t1_allowed_blocks"
+					"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t1_disallowed_blocks"
+					"theurgy:divination.setting.duration": 40
+					"theurgy:divination.setting.max_damage": 16
+					"theurgy:divination.setting.range": 96
+					"theurgy:divination.setting.tier": "minecraft:stone"
+				}
+			}
+			id: "7B09000000000500"
+			optional: true
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7B09000000000510"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B09000000000511"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7B09000000000512"
+					item: "minecraft:torch"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "theurgy:amethyst_divination_rod"
+					tag: {
+						Damage: 0
+						"theurgy:divination.setting.allow_attuning": 0b
+						"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t1_allowed_blocks"
+						"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t1_disallowed_blocks"
+						"theurgy:divination.setting.duration": 40
+						"theurgy:divination.setting.max_damage": 16
+						"theurgy:divination.setting.range": 96
+						"theurgy:divination.setting.tier": "minecraft:stone"
+					}
+				}
+				id: "7B09000000000501"
+				milestone: "rod/amethyst"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Listen for Amethyst"
+			x: -11.0d
+			y: -11.0d
+		}
+		{
+			dependencies: ["7B09000000000400"]
+			description: [
+				"{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
+				"{\"text\":\"• Make the Iron Divination Rod and use the native tier tags to tune it to a harder target.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"An Iron rod starts with sixteen paid scans.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "theurgy:divination_rod_t2"
+				tag: {
+					Damage: 0
+					"theurgy:divination.setting.allow_attuning": 1b
+					"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t2_allowed_blocks"
+					"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t2_disallowed_blocks"
+					"theurgy:divination.setting.duration": 40
+					"theurgy:divination.setting.max_damage": 16
+					"theurgy:divination.setting.range": 96
+					"theurgy:divination.setting.tier": "minecraft:iron"
+				}
+			}
+			id: "7B09000000000600"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7B09000000000610"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000000611"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 9
+					id: "7B09000000000612"
+					item: "minecraft:iron_nugget"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "theurgy:divination_rod_t2"
+					tag: {
+						Damage: 0
+						"theurgy:divination.setting.allow_attuning": 1b
+						"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t2_allowed_blocks"
+						"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t2_disallowed_blocks"
+						"theurgy:divination.setting.duration": 40
+						"theurgy:divination.setting.max_damage": 16
+						"theurgy:divination.setting.range": 96
+						"theurgy:divination.setting.tier": "minecraft:iron"
+					}
+				}
+				id: "7B09000000000601"
+				milestone: "gear/divination_rod_t2"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Better Conductors"
+			x: -6.0d
+			y: -15.0d
+		}
+		{
+			dependencies: ["7B09000000000600"]
+			description: [
+				"{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
+				"{\"text\":\"• Build a Diamond Divination Rod when you can spare its components.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"This tier starts with thirty-two paid scans. Test tuning before committing to a long survey.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "theurgy:divination_rod_t3"
+				tag: {
+					Damage: 0
+					"theurgy:divination.setting.allow_attuning": 1b
+					"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t3_allowed_blocks"
+					"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t3_disallowed_blocks"
+					"theurgy:divination.setting.duration": 40
+					"theurgy:divination.setting.max_damage": 32
+					"theurgy:divination.setting.range": 96
+					"theurgy:divination.setting.tier": "minecraft:diamond"
+				}
+			}
+			id: "7B09000000000700"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B09000000000710"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000000711"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7B09000000000712"
+					item: "minecraft:glass"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "theurgy:divination_rod_t3"
+					tag: {
+						Damage: 0
+						"theurgy:divination.setting.allow_attuning": 1b
+						"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t3_allowed_blocks"
+						"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t3_disallowed_blocks"
+						"theurgy:divination.setting.duration": 40
+						"theurgy:divination.setting.max_damage": 32
+						"theurgy:divination.setting.range": 96
+						"theurgy:divination.setting.tier": "minecraft:diamond"
+					}
+				}
+				id: "7B09000000000701"
+				milestone: "gear/divination_rod_t3"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Beyond the Iron Rod"
+			x: -8.0d
+			y: -19.0d
+		}
+		{
+			dependencies: ["7B09000000000700"]
+			description: [
+				"{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
+				"{\"text\":\"• Take a Netherite Divination Rod on a fully charged survey of its chosen target.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"It starts with 128 paid scans. The Hermetica can help you pick a practical tuning sample.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "theurgy:divination_rod_t4"
+				tag: {
+					Damage: 0
+					"theurgy:divination.setting.allow_attuning": 1b
+					"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t4_allowed_blocks"
+					"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t4_disallowed_blocks"
+					"theurgy:divination.setting.duration": 40
+					"theurgy:divination.setting.max_damage": 128
+					"theurgy:divination.setting.range": 96
+					"theurgy:divination.setting.tier": "minecraft:netherite"
+				}
+			}
+			id: "7B09000000000800"
+			optional: true
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7B09000000000810"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B09000000000811"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B09000000000812"
+					item: "theurgy:mercury_crystal"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "theurgy:divination_rod_t4"
+					tag: {
+						Damage: 0
+						"theurgy:divination.setting.allow_attuning": 1b
+						"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t4_allowed_blocks"
+						"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t4_disallowed_blocks"
+						"theurgy:divination.setting.duration": 40
+						"theurgy:divination.setting.max_damage": 128
+						"theurgy:divination.setting.range": 96
+						"theurgy:divination.setting.tier": "minecraft:netherite"
+					}
+				}
+				id: "7B09000000000801"
+				milestone: "rod/netherite"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "A Surveyor's Reserve"
+			x: -8.0d
+			y: -23.0d
+		}
+		{
+			dependencies: ["7B09000000000100"]
+			description: [
+				"{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
+				"{\"text\":\"• Mine Sal Ammoniac Ore or its deepslate form with a suitable pickaxe.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Look for it in Overworld stone layers. The deposits supply crystals for the higher-yield solvent recipe.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:sal_ammoniac_ore"
+			id: "7B09000000000900"
+			optional: true
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7B09000000000910"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B09000000000911"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000000912"
+					item: "minecraft:glass"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:sal_ammoniac_ore"
+				id: "7B09000000000901"
+				milestone: "mine/sal_ammoniac"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "A Solvent in the Rock"
+			x: 4.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["7B09000000000100"]
+			description: [
+				"{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
+				"{\"text\":\"• Make a Sal Ammoniac Accumulator and Tank. Place the Accumulator directly on top of the Tank.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Add water to the top. The lower tank takes the result and lets you draw solvent by the bucket.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:sal_ammoniac_accumulator"
+			id: "7B09000000000A00"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7B09000000000A10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B09000000000A11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B09000000000A12"
+					item: "minecraft:bucket"
+					type: "item"
+				}
+			]
+			shape: "square"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "theurgy:sal_ammoniac_accumulator"
+					id: "7B09000000000A01"
+					milestone: "gear/sal_ammoniac_accumulator"
+					type: "auram:theurgy_milestone"
+				}
+				{
+					icon: "theurgy:sal_ammoniac_tank"
+					id: "7B09000000000A02"
+					milestone: "gear/sal_ammoniac_tank"
+					type: "auram:theurgy_milestone"
+				}
+			]
+			title: "Build a Two-Tier Tank"
+			x: 7.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7B09000000000A00"]
+			description: [
+				"{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
+				"{\"text\":\"• Feed the upper Accumulator 1,000 mB water. Allow 100 ticks for it to yield 100 mB Sal Ammoniac.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Repeat until the bottom tank has a full bucket, or feed it a crystal for the faster route.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:sal_ammoniac_bucket"
+			id: "7B09000000000B00"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B09000000000B10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000000B11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000000B12"
+					item: "minecraft:glass"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:sal_ammoniac_bucket"
+				id: "7B09000000000B01"
+				milestone: "batch/accumulation/sal_ammoniac_from_water"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Condense the Solvent"
+			x: 11.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7B09000000000B00"]
+			description: [
+				"{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
+				"{\"text\":\"• Add a Sal Ammoniac Crystal with each bucket's worth of water.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Look for 1,000 mB of solvent in the lower tank after the 100-tick recipe finishes.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:sal_ammoniac_crystal"
+			id: "7B09000000000C00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B09000000000C10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000000C11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7B09000000000C12"
+					item: "theurgy:sal_ammoniac_crystal"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000000C13"
+					table_id: 8865881224246198528L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:sal_ammoniac_crystal"
+				id: "7B09000000000C01"
+				milestone: "batch/accumulation/sal_ammoniac_from_water_and_sal_ammoniac_crystal"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Seed the Accumulator"
+			x: 14.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["7B09000000000B00"]
+			description: [
+				"{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
+				"{\"text\":\"• Craft Crystallized Water from a Water Bucket and an Alchemical Salt. Check the crafting recipe to restore it when needed.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The crystal transports a bucket of fluid as a stackable item. Keep an empty bucket ready for the reverse recipe.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:crystallized_water"
+			id: "7B09000000000D00"
+			optional: true
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7B09000000000D10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B09000000000D11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B09000000000D12"
+					item: "minecraft:bucket"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:crystallized_water"
+				id: "7B09000000000D01"
+				milestone: "gear/crystallized_water"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Water on the Shelf"
+			x: 12.0d
+			y: -12.0d
+		}
+		{
+			dependencies: ["7B09000000000D00"]
+			description: [
+				"{\"text\":\"Sal Ammoniac\",\"color\":\"#90D6EF\",\"bold\":true}"
+				"{\"text\":\"• Craft a Lava Bucket with an Alchemical Salt and bring a crystal back when you need lava.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Craft with an empty Bucket to restore it. The crystal is useful for carrying future Brazier fuel.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:crystallized_lava"
+			id: "7B09000000000E00"
+			optional: true
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B09000000000E10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B09000000000E11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B09000000000E12"
+					item: "minecraft:bucket"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:crystallized_lava"
+				id: "7B09000000000E01"
+				milestone: "gear/crystallized_lava"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Carry a Pocket of Lava"
+			x: 16.0d
+			y: -13.0d
+		}
+		{
+			dependencies: ["7B09000000000100"]
+			description: [
+				"{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
+				"{\"text\":\"• Place a Pyromantic Brazier immediately below a compatible Theurgy apparatus. Add a solid fuel.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Listen for ignition and confirm heat reaches the apparatus above it.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:pyromantic_brazier"
+			id: "7B09000000000F00"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7B09000000000F10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B09000000000F11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000000F12"
+					item: "minecraft:charcoal"
+					type: "item"
+				}
+			]
+			shape: "square"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:pyromantic_brazier"
+				id: "7B09000000000F01"
+				milestone: "heat/brazier"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Light the Brazier"
+			x: -4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7B09000000000F00"]
+			description: [
+				"{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
+				"{\"text\":\"• Put Cobblestone in a heated Calcination Oven and collect Strata Salt from its output.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Strata Salt is used to restore common stone. Work it again when you need Mineral Salt.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_salt_strata"
+			id: "7B09000000001000"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7B09000000001010"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001011"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 24
+					id: "7B09000000001012"
+					item: "minecraft:cobblestone"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_salt_strata"
+				id: "7B09000000001001"
+				milestone: "batch/calcination/strata_from_cobblestone"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Salt from Stone"
+			x: -8.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7B09000000001000"]
+			description: [
+				"{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
+				"{\"text\":\"• Feed exactly five Strata Salts into the heated Calcination Oven to obtain one Mineral Salt.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The installed recipe uses five. The older number in the Strata entry can be ignored.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_salt_mineral"
+			id: "7B09000000001100"
+			optional: true
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B09000000001110"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001111"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 10
+					id: "7B09000000001112"
+					item: "theurgy:alchemical_salt_strata"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_salt_mineral"
+				id: "7B09000000001101"
+				milestone: "batch/calcination/mineral_from_strata_salt"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Refine the White Salt"
+			x: -12.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["7B09000000000F00"]
+			description: [
+				"{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
+				"{\"text\":\"• Calcine a Charcoal to collect two Mineral Salts.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep one charcoal supply for solvent work and a second for heating your machines.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_salt_mineral"
+			id: "7B09000000001200"
+			optional: true
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B09000000001210"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001211"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000001212"
+					item: "minecraft:charcoal"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000001213"
+					table_id: 8865881224246198528L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_salt_mineral"
+				id: "7B09000000001201"
+				milestone: "batch/calcination/mineral_from_other_minerals"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "A Shortcut through Charcoal"
+			x: -13.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["7B09000000000F00"]
+			description: [
+				"{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
+				"{\"text\":\"• Set a Mercury Distiller over heat and load ten Cobblestone.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"One finished shard feeds an Incubator batch or serves as fuel in a Mercury Catalyst.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:mercury_shard"
+			id: "7B09000000001300"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B09000000001310"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001311"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 24
+					id: "7B09000000001312"
+					item: "minecraft:cobblestone"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000001313"
+					table_id: 8865881224246198528L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:mercury_shard"
+				id: "7B09000000001301"
+				milestone: "batch/distillation/cobblestone"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Distill a Mercury Shard"
+			x: -8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"7B09000000000B00"
+				"7B09000000000F00"
+			]
+			description: [
+				"{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
+				"{\"text\":\"• Load raw iron and Sal Ammoniac into a heated Liquefaction Cauldron.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The raw form yields three Iron Sulfur for 10 mB solvent. Save at least one sample for reformation.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_iron"
+			id: "7B09000000001400"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B09000000001410"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001411"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B09000000001412"
+					item: "theurgy:sal_ammoniac_crystal"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_iron"
+				id: "7B09000000001401"
+				milestone: "batch/liquefaction/alchemical_sulfur_iron_from_raw_materials_iron"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Pour the First Iron Sulfur"
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7B09000000000F00"]
+			description: [
+				"{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
+				"{\"text\":\"• Make an Incubator and its Salt, Sulfur and Mercury Vessels. Place the vessels against three sides and place heat below.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Each vessel accepts its own principle. Leave a side free so you can inspect the result.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:incubator"
+			id: "7B09000000001500"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B09000000001510"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001511"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000001512"
+					item: "minecraft:charcoal"
+					type: "item"
+				}
+			]
+			shape: "square"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "theurgy:incubator"
+					id: "7B09000000001501"
+					milestone: "gear/incubator"
+					type: "auram:theurgy_milestone"
+				}
+				{
+					icon: "theurgy:incubator_salt_vessel"
+					id: "7B09000000001502"
+					milestone: "gear/incubator_salt_vessel"
+					type: "auram:theurgy_milestone"
+				}
+				{
+					icon: "theurgy:incubator_sulfur_vessel"
+					id: "7B09000000001503"
+					milestone: "gear/incubator_sulfur_vessel"
+					type: "auram:theurgy_milestone"
+				}
+				{
+					icon: "theurgy:incubator_mercury_vessel"
+					id: "7B09000000001504"
+					milestone: "gear/incubator_mercury_vessel"
+					type: "auram:theurgy_milestone"
+				}
+			]
+			title: "Seat the Three Vessels"
+			x: -2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: [
+				"7B09000000001400"
+				"7B09000000001500"
+			]
+			description: [
+				"{\"text\":\"Three Principles\",\"color\":\"#E8C792\",\"bold\":true}"
+				"{\"text\":\"• Supply Mineral Salt, Iron Sulfur and Mercury Shard in their own vessels. Run the heated Incubator.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"One of each principle yields one ingot. Compare the total work and material cost with regular smelting.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:incubator"
+			id: "7B09000000001600"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7B09000000001610"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B09000000001611"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B09000000001612"
+					item: "theurgy:alchemical_salt_mineral"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000001613"
+					table_id: 8865881224246198528L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:incubator"
+				id: "7B09000000001601"
+				milestone: "batch/incubation/ingots_iron_from_alchemical_sulfur_iron"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Rebuild an Iron Ingot"
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["7B09000000000400"]
+			description: [
+				"{\"text\":\"Divination\",\"color\":\"#D2A5FC\",\"bold\":true}"
+				"{\"text\":\"• Craft a pre-attuned Sulfur Rod with a valid Sulfur and perform a charged scan.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The sample's source tag becomes the target. Check that the target describes a block that generates in the world.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "theurgy:sulfur_attuned_divination_rod_common"
+				tag: {
+					Damage: 0
+					"theurgy:divination.setting.allow_attuning": 0b
+					"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t1_allowed_blocks"
+					"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t1_disallowed_blocks"
+					"theurgy:divination.setting.duration": 40
+					"theurgy:divination.setting.max_damage": 16
+					"theurgy:divination.setting.range": 96
+					"theurgy:divination.setting.tier": "minecraft:stone"
+				}
+			}
+			id: "7B09000000001700"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B09000000001710"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001711"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000001712"
+					item: "minecraft:glass"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "theurgy:sulfur_attuned_divination_rod_common"
+					tag: {
+						Damage: 0
+						"theurgy:divination.setting.allow_attuning": 0b
+						"theurgy:divination.setting.allowed_blocks_tag": "theurgy:divination_rod_t1_allowed_blocks"
+						"theurgy:divination.setting.disallowed_blocks_tag": "theurgy:divination_rod_t1_disallowed_blocks"
+						"theurgy:divination.setting.duration": 40
+						"theurgy:divination.setting.max_damage": 16
+						"theurgy:divination.setting.range": 96
+						"theurgy:divination.setting.tier": "minecraft:stone"
+					}
+				}
+				id: "7B09000000001701"
+				milestone: "rod/sulfur"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Tune from a Sulfur"
+			x: 0.0d
+			y: -11.0d
+		}
+		{
+			dependencies: ["7B09000000001300"]
+			description: [
+				"{\"text\":\"Mercury Flux\",\"color\":\"#A5D8BD\",\"bold\":true}"
+				"{\"text\":\"• Put a Mercury Shard in an owned Mercury Catalyst and let it charge its buffer.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Each shard has a budget of 800 flux. The Catalyst can continue converting while a redstone signal holds its output.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:mercury_catalyst"
+			id: "7B09000000001800"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B09000000001810"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001811"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7B09000000001812"
+					item: "theurgy:mercury_shard"
+					type: "item"
+				}
+			]
+			shape: "square"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:mercury_catalyst"
+				id: "7B09000000001801"
+				milestone: "energy/catalyst"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Burn Mercury into Flux"
+			x: -11.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7B09000000001800"]
+			description: [
+				"{\"text\":\"Mercury Flux\",\"color\":\"#A5D8BD\",\"bold\":true}"
+				"{\"text\":\"• Bind a held Caloric Flux Emitter to a compatible apparatus within eight blocks, then place it beside a Flux supply.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Watch the target heat. Each paid pulse costs 100 Mercury Flux and extends heat for 120 ticks.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:caloric_flux_emitter"
+			id: "7B09000000001900"
+			optional: true
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B09000000001910"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B09000000001911"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7B09000000001912"
+					item: "theurgy:mercury_shard"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000001913"
+					table_id: 8865881224246198784L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:caloric_flux_emitter"
+				id: "7B09000000001901"
+				milestone: "heat/caloric"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Light from a Connection"
+			x: -15.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["7B09000000001800"]
+			description: [
+				"{\"text\":\"Reformation\",\"color\":\"#B4C9F5\",\"bold\":true}"
+				"{\"text\":\"• Make an emitter and one pedestal of each kind. Bind the held emitter to its Target, Source and Result pedestals.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Place the linked emitter near the pedestals and beside a Mercury Flux supply. Inspect it to see the bound array.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:sulfuric_flux_emitter"
+			id: "7B09000000001A00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B09000000001A10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001A11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000001A12"
+					item: "theurgy:reformation_source_pedestal"
+					type: "item"
+				}
+			]
+			shape: "square"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "theurgy:sulfuric_flux_emitter"
+					id: "7B09000000001A01"
+					milestone: "gear/sulfuric_flux_emitter"
+					type: "auram:theurgy_milestone"
+				}
+				{
+					icon: "theurgy:reformation_target_pedestal"
+					id: "7B09000000001A02"
+					milestone: "gear/reformation_target_pedestal"
+					type: "auram:theurgy_milestone"
+				}
+				{
+					icon: "theurgy:reformation_source_pedestal"
+					id: "7B09000000001A03"
+					milestone: "gear/reformation_source_pedestal"
+					type: "auram:theurgy_milestone"
+				}
+				{
+					icon: "theurgy:reformation_result_pedestal"
+					id: "7B09000000001A04"
+					milestone: "gear/reformation_result_pedestal"
+					type: "auram:theurgy_milestone"
+				}
+			]
+			title: "Lay Out an Array"
+			x: -16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B09000000001400"]
+			description: [
+				"{\"text\":\"Reformation\",\"color\":\"#B4C9F5\",\"bold\":true}"
+				"{\"text\":\"• Liquefy Lapis Lazuli and Nether Quartz separately to get Lapis Sulfur and Quartz Sulfur.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Keep Quartz Sulfur for the Target pedestal, and use Lapis Sulfur as the input on a Source pedestal.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_quartz"
+			id: "7B09000000001B00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B09000000001B10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001B11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B09000000001B12"
+					item: "minecraft:lapis_lazuli"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "theurgy:alchemical_sulfur_quartz"
+					id: "7B09000000001B01"
+					milestone: "batch/liquefaction/alchemical_sulfur_lapis_from_gems_lapis"
+					type: "auram:theurgy_milestone"
+				}
+				{
+					icon: "theurgy:alchemical_sulfur_quartz"
+					id: "7B09000000001B02"
+					milestone: "batch/liquefaction/alchemical_sulfur_quartz_from_gems_quartz"
+					type: "auram:theurgy_milestone"
+				}
+			]
+			title: "Extract a Pair of Gem Samples"
+			x: 7.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["7B09000000001A00"]
+			description: [
+				"{\"text\":\"Reformation\",\"color\":\"#B4C9F5\",\"bold\":true}"
+				"{\"text\":\"• Reform Lapis Sulfur into Quartz Sulfur, using the quartz sample on Target and the lapis input on Source.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Result receives one Quartz Sulfur for every 100 flux spent. The Target sample remains in place.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:reformation_result_pedestal"
+			id: "7B09000000001C00"
+			rewards: [
+				{
+					amount: 72
+					auto: "no_toast"
+					id: "7B09000000001C10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B09000000001C11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000001C12"
+					item: "theurgy:mercury_shard"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000001C13"
+					table_id: 8865881224246198784L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:reformation_result_pedestal"
+				id: "7B09000000001C01"
+				milestone: "batch/reformation/alchemical_sulfur_quartz_from_alchemical_sulfurs_gems_common"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Direct One Gem into Another"
+			x: -18.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7B09000000001C00"]
+			description: [
+				"{\"text\":\"Reformation\",\"color\":\"#B4C9F5\",\"bold\":true}"
+				"{\"text\":\"• Bring a newly made Quartz Sulfur to the Incubator with Mineral Salt and a Mercury Shard.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The output is Nether Quartz. Leave your original Sulfur sample on the Target pedestal for later runs.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:quartz"
+			id: "7B09000000001D00"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7B09000000001D10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001D11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7B09000000001D12"
+					item: "theurgy:alchemical_salt_mineral"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "minecraft:quartz"
+				id: "7B09000000001D01"
+				milestone: "batch/incubation/gems_quartz_from_alchemical_sulfur_quartz"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Quartz out of the Incubator"
+			x: -16.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["7B09000000001400"]
+			description: [
+				"{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
+				"{\"text\":\"• Make the Fermentation Vat. Add the Sulfur, a matching starter and water before sealing it.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Crouch-use with an empty hand to seal the vat. It can process several batches while closed.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:fermentation_vat"
+			id: "7B09000000001E00"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7B09000000001E10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001E11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000001E12"
+					item: "minecraft:sugar"
+					type: "item"
+				}
+			]
+			shape: "square"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:fermentation_vat"
+				id: "7B09000000001E01"
+				milestone: "gear/fermentation_vat"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Seal the Ferment"
+			x: 9.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["7B09000000001E00"]
+			description: [
+				"{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
+				"{\"text\":\"• Seal a vat with a Common Metal Sulfur such as Iron Sulfur, sugar and water.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Recover Common Metals Niter after the 200-tick recipe spends 250 mB water. Reserve a sample for type conversion.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_metals_common"
+			id: "7B09000000001F00"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B09000000001F10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000001F11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000001F12"
+					item: "minecraft:sugar"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_metals_common"
+				id: "7B09000000001F01"
+				milestone: "niter/metals_common"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Common Metal Niter"
+			x: 12.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["7B09000000001E00"]
+			description: [
+				"{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
+				"{\"text\":\"• Repeat the sealed-vat procedure with Lapis Sulfur and sugar.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The label should show Common Gems. The recipe spends 250 mB water.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_gems_common"
+			id: "7B09000000002000"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B09000000002010"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000002011"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000002012"
+					item: "minecraft:sugar"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_gems_common"
+				id: "7B09000000002001"
+				milestone: "niter/gems_common"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Common Gem Niter"
+			x: 12.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"7B09000000001F00"
+				"7B09000000002000"
+			]
+			description: [
+				"{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
+				"{\"text\":\"• Use Common Gems Niter on Source and Common Metals Niter as the target sample.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"This native route costs 100 flux and delivers two Common Metals Niter.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_metals_common"
+			id: "7B09000000002100"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7B09000000002110"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B09000000002111"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000002112"
+					item: "theurgy:mercury_shard"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000002113"
+					table_id: 8865881224246198784L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_metals_common"
+				id: "7B09000000002101"
+				milestone: "batch/reformation/alchemical_sulfur_metals_common_from_alchemical_sulfur_gems_common"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Trade Families, Keep the Grade"
+			x: 16.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["7B09000000002100"]
+			description: [
+				"{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
+				"{\"text\":\"• Place Common Metals Niter on Source and Iron Sulfur on Target. Recover an Iron Sulfur for 100 flux.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"This route separates the identity sample from the material supplying the bulk of your output.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_iron"
+			id: "7B09000000002200"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7B09000000002210"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B09000000002211"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7B09000000002212"
+					item: "theurgy:alchemical_salt_mineral"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_iron"
+				id: "7B09000000002201"
+				milestone: "batch/reformation/alchemical_sulfur_iron_from_alchemical_sulfur_metals_common"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Turn Niter Back into Iron"
+			x: 16.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["7B09000000001E00"]
+			description: [
+				"{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
+				"{\"text\":\"• Liquefy a Bone in the heated Cauldron. Keep some of the new Bone Sulfur to use as a template.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Bone belongs to the Abundant Mobs category in this release.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_bone"
+			id: "7B09000000002300"
+			optional: true
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7B09000000002310"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B09000000002311"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7B09000000002312"
+					item: "minecraft:sugar"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_bone"
+				id: "7B09000000002301"
+				milestone: "batch/liquefaction/alchemical_sulfur_bone_from_bone"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Bone in the Alchemist's Jar"
+			x: 8.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["7B09000000002300"]
+			description: [
+				"{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
+				"{\"text\":\"• Seal a vat with a Bone Sulfur, sugar and at least 125 mB water.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"An Abundant Mobs Niter proves the same process extends beyond metals and gems.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_mobs_abundant"
+			id: "7B09000000002400"
+			optional: true
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7B09000000002410"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000002411"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7B09000000002412"
+					item: "minecraft:bone"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_mobs_abundant"
+				id: "7B09000000002401"
+				milestone: "niter/mobs_abundant"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Use a Mob Starter"
+			x: 9.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["7B09000000002400"]
+			description: [
+				"{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
+				"{\"text\":\"• Feed Abundant Mobs Niter to the Array and use Bone Sulfur for the retained target.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Result receives Bone Sulfur for 50 flux. Try a valid alternative item from the same family later.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_bone"
+			id: "7B09000000002500"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7B09000000002510"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000002511"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B09000000002512"
+					item: "theurgy:mercury_shard"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_bone"
+				id: "7B09000000002501"
+				milestone: "batch/reformation/alchemical_sulfur_bone_from_alchemical_sulfur_mobs_abundant"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Recover the Bone Sample"
+			x: 12.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["7B09000000001F00"]
+			description: [
+				"{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
+				"{\"text\":\"• Make a Digestion Vat. Identify which recipes use water and which ask for Sal Ammoniac.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"As with fermentation, add the right ingredients and fluid before sealing it.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:digestion_vat"
+			id: "7B09000000002600"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7B09000000002610"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000002611"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7B09000000002612"
+					item: "minecraft:bucket"
+					type: "item"
+				}
+			]
+			shape: "square"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:digestion_vat"
+				id: "7B09000000002601"
+				milestone: "gear/digestion_vat"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Build the Digestion Vat"
+			x: 21.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7B09000000002600"]
+			description: [
+				"{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
+				"{\"text\":\"• Digest a Gold Ingot and any accepted Alchemical Salt in 1,000 mB water.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A batch takes 1,000 ticks and yields twenty pieces of Purified Gold for later tier changes.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:purified_gold"
+			id: "7B09000000002700"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7B09000000002710"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B09000000002711"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B09000000002712"
+					item: "theurgy:alchemical_salt_mineral"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:purified_gold"
+				id: "7B09000000002701"
+				milestone: "batch/digestion/purified_gold"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Prepare Purified Gold"
+			x: 24.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7B09000000002700"]
+			description: [
+				"{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
+				"{\"text\":\"• Seal four Common Metals Niter and one Purified Gold with Sal Ammoniac.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The native batch uses 15 mB in 1,000 ticks and yields one Rare Metals Niter. Preserve a sample for later branches.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_metals_rare"
+			id: "7B09000000002800"
+			rewards: [
+				{
+					amount: 78
+					auto: "no_toast"
+					id: "7B09000000002810"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B09000000002811"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7B09000000002812"
+					item: "theurgy:purified_gold"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000002813"
+					table_id: 8865881224246198784L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_metals_rare"
+				id: "7B09000000002801"
+				milestone: "batch/digestion/alchemical_sulfur_metals_rare_from_common"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Raise Common Metal to Rare"
+			x: 25.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["7B09000000002800"]
+			description: [
+				"{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
+				"{\"text\":\"• Digest one Rare Metals Niter with 15 mB Sal Ammoniac and collect four Common Metals Niter.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Down-tiering needs no Purified Gold. It is handy for converting stored material to a grade you can use.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_metals_common"
+			id: "7B09000000002900"
+			optional: true
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7B09000000002910"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000002911"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7B09000000002912"
+					item: "theurgy:sal_ammoniac_crystal"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_metals_common"
+				id: "7B09000000002901"
+				milestone: "batch/digestion/alchemical_sulfur_metals_common_from_rare"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Bring a Tier Back Down"
+			x: 29.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["7B09000000002800"]
+			description: [
+				"{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
+				"{\"text\":\"• Liquefy a Gold Ingot for a target sample, then reform Rare Metals Niter into new Gold Sulfur.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Put the Niter on Source and keep the Gold Sulfur on Target. The conversion costs 150 flux.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_gold"
+			id: "7B09000000002A00"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7B09000000002A10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B09000000002A11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000002A12"
+					item: "theurgy:mercury_shard"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_gold"
+				id: "7B09000000002A01"
+				milestone: "batch/reformation/alchemical_sulfur_gold_from_alchemical_sulfur_metals_rare"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Make a New Gold Sulfur"
+			x: 24.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["7B09000000002A00"]
+			description: [
+				"{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
+				"{\"text\":\"• Recombine Gold Sulfur with Mineral Salt and Mercury Shard in the heated Incubator.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use the resulting ingot for another Purified Gold batch to keep feeding the digestion route.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:gold_ingot"
+			id: "7B09000000002B00"
+			rewards: [
+				{
+					amount: 84
+					auto: "no_toast"
+					id: "7B09000000002B10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B09000000002B11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7B09000000002B12"
+					item: "theurgy:purified_gold"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000002B13"
+					table_id: 8865881224246198784L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "minecraft:gold_ingot"
+				id: "7B09000000002B01"
+				milestone: "batch/incubation/ingots_gold_from_alchemical_sulfur_gold"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Return Gold to the World"
+			x: 23.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["7B09000000001400"]
+			description: [
+				"{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
+				"{\"text\":\"• Liquefy charcoal in the heated Cauldron to collect Coal Sulfur.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The plant source can be regrown, but this Sulfur is classified as Abundant Other Minerals.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_coal"
+			id: "7B09000000002C00"
+			optional: true
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7B09000000002C10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000002C11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7B09000000002C12"
+					item: "minecraft:charcoal"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_coal"
+				id: "7B09000000002C01"
+				milestone: "batch/liquefaction/alchemical_sulfur_coal_from_charcoal"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Start from Renewable Charcoal"
+			x: 4.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["7B09000000002C00"]
+			description: [
+				"{\"text\":\"Living Spagyrics\",\"color\":\"#BBD990\",\"bold\":true}"
+				"{\"text\":\"• Ferment Coal Sulfur with sugar and 125 mB water.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Produce four Abundant Other Minerals Niter before filling the Digestion Vat.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_other_minerals_abundant"
+			id: "7B09000000002D00"
+			optional: true
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7B09000000002D10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7B09000000002D11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7B09000000002D12"
+					item: "minecraft:sugar"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_other_minerals_abundant"
+				id: "7B09000000002D01"
+				milestone: "niter/other_minerals_abundant"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "An Abundant Supply of Niter"
+			x: 5.0d
+			y: 14.0d
+		}
+		{
+			dependencies: [
+				"7B09000000002D00"
+				"7B09000000002700"
+			]
+			description: [
+				"{\"text\":\"Digestion\",\"color\":\"#F0AA90\",\"bold\":true}"
+				"{\"text\":\"• Raise four Abundant Other Minerals Niter to Common with one Purified Gold and 10 mB Sal Ammoniac. Repeat to make two Common Niter.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Bind two Source pedestals. Put one Common Other Minerals Niter on each and a Common Metals Niter on Target. Read the Result after it receives 100 flux.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_metals_common"
+			id: "7B09000000002E00"
+			optional: true
+			rewards: [
+				{
+					amount: 90
+					auto: "no_toast"
+					id: "7B09000000002E10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B09000000002E11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7B09000000002E12"
+					item: "theurgy:alchemical_salt_mineral"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000002E13"
+					table_id: 8865881224246198784L
+					type: "random"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [
+				{
+					icon: "theurgy:alchemical_sulfur_metals_common"
+					id: "7B09000000002E01"
+					milestone: "batch/digestion/alchemical_sulfur_other_minerals_common_from_abundant"
+					type: "auram:theurgy_milestone"
+				}
+				{
+					icon: "theurgy:alchemical_sulfur_metals_common"
+					id: "7B09000000002E02"
+					milestone: "batch/reformation/alchemical_sulfur_metals_common_from_alchemical_sulfur_other_minerals_common"
+					type: "auram:theurgy_milestone"
+				}
+			]
+			title: "Turn Renewable Stock into Metal"
+			x: 19.0d
+			y: 21.0d
+		}
+		{
+			dependencies: ["7B09000000002800"]
+			description: [
+				"{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
+				"{\"text\":\"• Digest four Rare Metals Niter and one Purified Gold with 50 mB Sal Ammoniac.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"An unmistakable Precious Metals Niter label confirms the top tier. Keep a stock of some lower grades as well.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_metals_precious"
+			id: "7B09000000002F00"
+			rewards: [
+				{
+					amount: 90
+					auto: "no_toast"
+					id: "7B09000000002F10"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B09000000002F11"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7B09000000002F12"
+					item: "theurgy:purified_gold"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_metals_precious"
+				id: "7B09000000002F01"
+				milestone: "batch/digestion/alchemical_sulfur_metals_precious_from_rare"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "A Precious Metals Charge"
+			x: 32.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["7B09000000002F00"]
+			description: [
+				"{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
+				"{\"text\":\"• Liquefy a Netherite Ingot to obtain a sample. Reform Precious Metals Niter into new Netherite Sulfur with that sample on Target.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"It costs 200 flux per Sulfur. Keep your original template for future batches.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_netherite"
+			id: "7B09000000003000"
+			rewards: [
+				{
+					amount: 108
+					auto: "no_toast"
+					id: "7B09000000003010"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B09000000003011"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7B09000000003012"
+					item: "theurgy:mercury_shard"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_netherite"
+				id: "7B09000000003001"
+				milestone: "batch/reformation/alchemical_sulfur_netherite_from_alchemical_sulfur_metals_precious"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "An Anchor for Netherite"
+			x: 36.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["7B09000000003000"]
+			description: [
+				"{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
+				"{\"text\":\"• Supply Netherite Sulfur, Mineral Salt and Mercury Shard to the heated Incubator.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A paid Netherite Ingot marks a working end-to-end metal route. Save some Mercury Flux for your next target.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:netherite_ingot"
+			id: "7B09000000003100"
+			rewards: [
+				{
+					amount: 144
+					auto: "no_toast"
+					id: "7B09000000003110"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B09000000003111"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B09000000003112"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7B09000000003113"
+					item: "theurgy:purified_gold"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000003114"
+					table_id: 8865881224246199040L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 2.0d
+			tasks: [{
+				icon: "minecraft:netherite_ingot"
+				id: "7B09000000003101"
+				milestone: "batch/incubation/ingots_netherite_from_alchemical_sulfur_netherite"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "The Netherite Principle"
+			x: 40.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["7B09000000002800"]
+			description: [
+				"{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
+				"{\"text\":\"• Prepare your Rare Gems Niter target by fermenting a Rare Gem Sulfur, such as Amethyst Sulfur.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Bind two Source pedestals with Rare Metals Niter on both. The type conversion yields one Rare Gems Niter for 150 flux.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_gems_rare"
+			id: "7B09000000003200"
+			rewards: [
+				{
+					amount: 78
+					auto: "no_toast"
+					id: "7B09000000003210"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7B09000000003211"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000003212"
+					item: "theurgy:mercury_shard"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_gems_rare"
+				id: "7B09000000003201"
+				milestone: "batch/reformation/alchemical_sulfur_gems_rare_from_alchemical_sulfur_metals_rare"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "From Rare Metal to Rare Gem"
+			x: 30.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["7B09000000003200"]
+			description: [
+				"{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
+				"{\"text\":\"• Digest four Rare Gems Niter and one Purified Gold with 50 mB Sal Ammoniac.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Collect Precious Gems Niter and save a copy of your Rare Gems sample before running in bulk.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_gems_precious"
+			id: "7B09000000003300"
+			rewards: [
+				{
+					amount: 90
+					auto: "no_toast"
+					id: "7B09000000003310"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B09000000003311"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7B09000000003312"
+					item: "theurgy:purified_gold"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_gems_precious"
+				id: "7B09000000003301"
+				milestone: "batch/digestion/alchemical_sulfur_gems_precious_from_rare"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "A Precious Gem Charge"
+			x: 33.0d
+			y: 20.0d
+		}
+		{
+			dependencies: ["7B09000000003300"]
+			description: [
+				"{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
+				"{\"text\":\"• Liquefy one Diamond to obtain a Diamond Sulfur sample. Use it on Target and supply Precious Gems Niter on Source.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The array spends 200 flux and produces another Diamond Sulfur for the Incubator.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "theurgy:alchemical_sulfur_diamond"
+			id: "7B09000000003400"
+			rewards: [
+				{
+					amount: 108
+					auto: "no_toast"
+					id: "7B09000000003410"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7B09000000003411"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7B09000000003412"
+					item: "theurgy:mercury_shard"
+					type: "item"
+				}
+			]
+			shape: "circle"
+			size: 1.35d
+			tasks: [{
+				icon: "theurgy:alchemical_sulfur_diamond"
+				id: "7B09000000003401"
+				milestone: "batch/reformation/alchemical_sulfur_diamond_from_alchemical_sulfur_gems_precious"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "Keep a Diamond Template"
+			x: 37.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["7B09000000003400"]
+			description: [
+				"{\"text\":\"Precious Matter\",\"color\":\"#F3CD77\",\"bold\":true}"
+				"{\"text\":\"• Incubate a Diamond Sulfur with Mineral Salt and Mercury Shard.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A finished Diamond confirms the whole route. One initial Diamond sample can now help make later batches.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:diamond"
+			id: "7B09000000003500"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7B09000000003510"
+					skill: "auram:theurgy"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7B09000000003511"
+					skill: "auram:theurgy"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7B09000000003512"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 8
+					id: "7B09000000003513"
+					item: "theurgy:mercury_crystal"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7B09000000003514"
+					table_id: 8865881224246199040L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 2.0d
+			tasks: [{
+				icon: "minecraft:diamond"
+				id: "7B09000000003501"
+				milestone: "batch/incubation/gems_diamond_from_alchemical_sulfur_diamond"
+				type: "auram:theurgy_milestone"
+			}]
+			title: "The Diamond Principle"
+			x: 41.0d
+			y: 24.0d
+		}
+	]
+	title: "Theurgy"
 }

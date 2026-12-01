@@ -1,13 +1,32 @@
 {
-  id: "7B0000000000F003"
-  title: "Occultism · Epic Spirit Workshop"
-  loot_size: 1
-  rewards: [
-    {item: "occultism:storage_stabilizer_tier2", count: 1, weight: 4.0f}
-    {item: "occultism:otherworld_essence", count: 6, weight: 5.0f}
-    {item: "occultism:spirit_attuned_gem", count: 4, weight: 3.0f}
-    {item: "occultism:demons_dream_essence", count: 3, weight: 4.0f}
-    {item: "occultism:chalk_red", count: 1, weight: 4.0f}
-    {item: "occultism:chalk_purple", count: 1, weight: 3.0f}
-  ]
+	id: "7B0000000000F003"
+	loot_size: 1
+	order_index: 170
+	rewards: [
+		{ item: "occultism:storage_stabilizer_tier2", weight: 4.0f }
+		{ count: 6, item: "occultism:otherworld_essence", weight: 5.0f }
+		{ count: 4, item: "occultism:spirit_attuned_gem", weight: 3.0f }
+		{ count: 3, item: "occultism:demons_dream_essence", weight: 4.0f }
+		{
+			item: {
+				Count: 1
+				id: "occultism:chalk_red"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 4.0f
+		}
+		{
+			item: {
+				Count: 1
+				id: "occultism:chalk_purple"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 3.0f
+		}
+	]
+	title: "Occultism · Epic Spirit Workshop"
 }

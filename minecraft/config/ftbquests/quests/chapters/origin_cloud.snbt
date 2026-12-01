@@ -1,233 +1,429 @@
 {
-  id: "7AD2050000000000"
-  group: "7AD2000000000000"
-  filename: "origin_cloud"
-  title: "Cloud"
-  icon: "minecraft:feather"
-  order_index: 4
-  default_quest_shape: "hexagon"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AD2050000000100"
-      title: "Above the Cloudline"
-      icon: "minecraft:feather"
-      x: 0d
-      y: 0d
-      size: 1.6d
-      invisible: 1b
-      invisible_until_tasks: 1
-      description: [
-        "{\"text\":\"Make an island your home\",\"color\":\"#ceb9f5\",\"bold\":true}"
-        "• Harvest Skyroot, set a bed and keep bridges wide enough to cross safely. Mine Holystone with a Skyroot Pickaxe, then work up to Zanite."
-        "• The road out of the Aether takes three kinds of work. Establish an Etherium workshop, attune to a constellation, and clear Bronze, Silver, and Gold. The branches can be worked in parallel."
-      ]
-      tasks: [
-        {id: "7AD2050000000101", type: "auram:cloud_origin_milestone", milestone: "arrive", icon: "minecraft:feather"}
-      ]
-    },
-    {
-      id: "7AD2050000000200"
-      title: "Supplies for Two Workshops"
-      icon: "aether:zanite_gemstone"
-      x: 0d
-      y: 2.7d
-      size: 1.5d
-      dependencies: ["7AD2050000000100"]
-      description: [
-        "{\"text\":\"Find the purple seams\",\"color\":\"#ceb9f5\",\"bold\":true}"
-        "• Collect Zanite in the Aether, then claim the supplies here. Save the Liquid Essence for a new Arcane Compendium, the Ender Pearl for an Astral wand, and the Amethyst for your Astrolabe’s Spyglass."
-        "• Look for iron, gold, copper, Vinteum, Topaz, Aquamarine Shale, Rock Crystal Ore and white Astral Marble inside newly generated islands. Use a Zanite Pickaxe or better for the deeper deposits."
-      ]
-      tasks: [
-        {id: "7AD2050000000201", type: "auram:cloud_origin_milestone", milestone: "zanite", icon: "aether:zanite_gemstone"}
-      ]
-      rewards: [
-        {id: "7AD2050000000211", type: "item", item: "arsmagicalegacy:liquid_essence_bucket", count: 2, auto: "disabled", team_reward: 0b}
-        {id: "7AD2050000000212", type: "item", item: "minecraft:book", count: 2, auto: "disabled", team_reward: 0b}
-        {id: "7AD2050000000213", type: "item", item: "minecraft:sugar_cane", count: 4, auto: "disabled", team_reward: 0b}
-        {id: "7AD2050000000214", type: "item", item: "minecraft:glass", count: 16, auto: "disabled", team_reward: 0b}
-        {id: "7AD2050000000215", type: "item", item: "minecraft:amethyst_shard", count: 2, auto: "disabled", team_reward: 0b}
-        {id: "7AD2050000000216", type: "item", item: "minecraft:ender_pearl", count: 1, auto: "disabled", team_reward: 0b}
-        {id: "7AD2050000000217", type: "item", item: "minecraft:red_dye", count: 3, auto: "disabled", team_reward: 0b}
-        {id: "7AD2050000000218", type: "item", item: "minecraft:yellow_dye", count: 3, auto: "disabled", team_reward: 0b}
-        {id: "7AD2050000000219", type: "item", item: "minecraft:arrow", count: 3, auto: "disabled", team_reward: 0b}
-        {id: "7AD205000000021A", type: "item", item: "minecraft:snowball", count: 4, auto: "disabled", team_reward: 0b}
-        {id: "7AD205000000021B", type: "item", item: "minecraft:feather", count: 3, auto: "disabled", team_reward: 0b}
-        {id: "7AD205000000021C", type: "item", item: "minecraft:paper", count: 12, auto: "disabled", team_reward: 0b}
-        {id: "7AD205000000021D", type: "item", item: "minecraft:lapis_lazuli", count: 9, auto: "disabled", team_reward: 0b}
-      ]
-    },
-    {
-      id: "7AD2050000000300"
-      title: "The First Spell"
-      icon: "arsmagicalegacy:inscription_table"
-      x: -5.2d
-      y: 5.5d
-      size: 1.4d
-      dependencies: ["7AD2050000000200"]
-      description: [
-        "{\"text\":\"Write, build, and cast\",\"color\":\"#d8bd8e\",\"bold\":true}"
-        "• Craft your own Arcane Compendium with a Book and the Liquid Essence Bucket. Follow its introduction to start native Ars Magica progression and buy your first spell parts."
-        "• Inscribe Projectile and Physical Damage as an early spell. The Inscription Table lists the actual reagents. The Zanite rewards supply the arrow, snowball, paper, feather and dyes for that pattern."
-        "• Craft Cobblestone from Holystone. Build the Crafting Altar using the Compendium diagram. Cobblestone with five Lapis caps gives 10 power, or build with Stone Bricks and five Gold caps to reach 12 right away."
-        "• Use the formula at the altar, complete the listed ingredients in order, pick up the finished spell, and cast."
-      ]
-      tasks: [
-        {id: "7AD2050000000301", type: "auram:cloud_origin_milestone", milestone: "ars_spell", icon: "arsmagicalegacy:inscription_table"}
-      ]
-    },
-    {
-      id: "7AD2050000000400"
-      title: "A Line of Etherium"
-      icon: "arsmagicalegacy:crystal_wrench"
-      x: -5.2d
-      y: 8.3d
-      size: 1.45d
-      dependencies: ["7AD2050000000300"]
-      description: [
-        "{\"text\":\"Commission the workshop\",\"color\":\"#d8bd8e\",\"bold\":true}"
-        "• Complete a spell on a Crafting Altar with at least 12 power. Stone Bricks with Gold caps reach 12, or use Cobblestone with Topaz caps."
-        "• Set an Obelisk within 32 blocks of the Altar Core and fuel it with Vinteum Dust. Sneak-use a Crystal Wrench on the Obelisk, then use the wrench on the Altar Core to record a working link."
-        "• The linked source can supply spells with Etherium ingredients when the altar lever is on. Use the Ars Magica chapter for recipe and wiring diagrams."
-      ]
-      tasks: [
-        {id: "7AD2050000000401", type: "auram:cloud_origin_milestone", milestone: "ars_workshop", icon: "arsmagicalegacy:crystal_wrench"}
-      ]
-    },
-    {
-      id: "7AD2050000000500"
-      title: "Raise a Resonating Table"
-      icon: "astralsorcery:altar_resonance"
-      x: 0d
-      y: 5.5d
-      size: 1.45d
-      dependencies: ["7AD2050000000200"]
-      description: [
-        "{\"text\":\"Find starlight on the islands\",\"color\":\"#ceb9f5\",\"bold\":true}"
-        "• Mine Aquamarine Shale and Astral Marble. Make a Spyglass with the supplied Amethyst, then use the Astral Tome to build an Astrolabe and find a focal point on a newly generated island."
-        "• At night, use the focal point’s native recipes to make a Resonating Wand and the Illuminated Crafting Table. Bring raw iron to the point when you need Starmetal."
-        "• Mine Rock Crystal Ore, fill a Lightwell with Aquamarine or a Rock Crystal, and build the relay floor shown in the Tome. Use Liquid Starlight and a Rock Crystal to upgrade the table to Resonance."
-      ]
-      tasks: [
-        {id: "7AD2050000000501", type: "auram:cloud_origin_milestone", milestone: "resonance", icon: "astralsorcery:altar_resonance"}
-      ]
-    },
-    {
-      id: "7AD2050000000600"
-      title: "Under a Chosen Constellation"
-      icon: "astralsorcery:attunement_altar"
-      x: 0d
-      y: 8.3d
-      size: 1.45d
-      dependencies: ["7AD2050000000500"]
-      description: [
-        "{\"text\":\"Stand in the pattern\",\"color\":\"#ceb9f5\",\"bold\":true}"
-        "• The Resonance page of the Tome shows the Attunement Altar recipe and its plaza. Gather Marble in bulk. Combine it with coal or charcoal for Sooty Marble, and chisel Starmetal into Stardust."
-        "• Chart a bright constellation with the Astrolabe. At night, hold its Constellation Paper and place Focus Relays where the plaza marks the stars. When the pattern lights up, stand on the altar to attune yourself."
-      ]
-      tasks: [
-        {id: "7AD2050000000601", type: "auram:cloud_origin_milestone", milestone: "attunement", icon: "astralsorcery:attunement_altar"}
-      ]
-    },
-    {
-      id: "7AD2050000000700"
-      title: "Upward Ore"
-      icon: "aether:enchanted_gravitite"
-      x: 5.2d
-      y: 5.5d
-      size: 1.4d
-      dependencies: ["7AD2050000000200"]
-      description: [
-        "{\"text\":\"Fire up an Aether Altar\",\"color\":\"#94cce1\",\"bold\":true}"
-        "• Find pink Gravitite Ore on the lower faces of islands. Build a platform underneath before mining and use a Zanite Pickaxe or better."
-        "• Feed Ambrosium to an Aether Altar and enchant the ore. Bring tools and food on your dungeon expeditions. A Moa can make the gaps between islands easier to cross."
-      ]
-      tasks: [
-        {id: "7AD2050000000701", type: "auram:cloud_origin_milestone", milestone: "gravitite", icon: "aether:enchanted_gravitite"}
-      ]
-    },
-    {
-      id: "7AD2050000000800"
-      title: "The Bronze Trial"
-      icon: "aether:bronze_dungeon_key"
-      x: 5.2d
-      y: 8.3d
-      size: 1.4d
-      dependencies: ["7AD2050000000700"]
-      description: [
-        "{\"text\":\"Fight the Slider\",\"color\":\"#94cce1\",\"bold\":true}"
-        "• Find a Bronze Dungeon built into the side of an island. Bring a pickaxe and keep off the Slider’s straight paths across the room. Defeat it to earn your Bronze credit."
-      ]
-      tasks: [
-        {id: "7AD2050000000801", type: "auram:cloud_origin_milestone", milestone: "slider", icon: "aether:bronze_dungeon_key"}
-      ]
-    },
-    {
-      id: "7AD2050000000900"
-      title: "The Silver Trial"
-      icon: "aether:silver_dungeon_key"
-      x: 5.2d
-      y: 11.1d
-      size: 1.4d
-      dependencies: ["7AD2050000000800"]
-      description: [
-        "{\"text\":\"Earn an audience\",\"color\":\"#94cce1\",\"bold\":true}"
-        "• Find the pillared Silver Dungeon. Defeat its Valkyries for 10 Victory Medals. Speak to the Valkyrie Queen with the medals to start the duel, then defeat her for Silver credit."
-      ]
-      tasks: [
-        {id: "7AD2050000000901", type: "auram:cloud_origin_milestone", milestone: "valkyrie_queen", icon: "aether:silver_dungeon_key"}
-      ]
-    },
-    {
-      id: "7AD2050000000A00"
-      title: "The Gold Trial"
-      icon: "aether:gold_dungeon_key"
-      x: 5.2d
-      y: 13.9d
-      size: 1.4d
-      dependencies: ["7AD2050000000900"]
-      description: [
-        "{\"text\":\"Return the ice\",\"color\":\"#94cce1\",\"bold\":true}"
-        "• Find a Gold Dungeon and speak to the Sun Spirit until the fight begins. Reflect its ice projectiles back at it, and deal with the fire minions between shots. Defeat the Sun Spirit to earn Gold credit."
-      ]
-      tasks: [
-        {id: "7AD2050000000A01", type: "auram:cloud_origin_milestone", milestone: "sun_spirit", icon: "aether:gold_dungeon_key"}
-      ]
-    },
-    {
-      id: "7AD2050000000B00"
-      title: "Beyond the Aether"
-      icon: "minecraft:compass"
-      x: 0d
-      y: 17d
-      size: 1.75d
-      dependencies: ["7AD2050000000400", "7AD2050000000600", "7AD2050000000A00"]
-      description: [
-        "{\"text\":\"The way is open\",\"color\":\"#ceb9f5\",\"bold\":true}"
-        "• Bring the Ars workshop online, reach Astral Resonance and attune yourself, obtain Enchanted Gravitite, and defeat all three dungeon bosses. Your travel reward applies automatically when the game records your own work."
-        "• You can then use working portals and cross-dimension teleports. Falling out of the Aether is fatal for Cloud players, and your origin keeps your respawn in the Aether."
-      ]
-      tasks: [
-        {id: "7AD2050000000B01", type: "auram:cloud_origin_milestone", milestone: "release", icon: "minecraft:compass"}
-      ]
-      rewards: [
-        {id: "7AD2050000000B11", type: "auram:origin_travel", auto: "no_toast", team_reward: 0b}
-      ]
-    }
-  ]
-  quest_links: [
-    {id: "7AD2050000001001", linked_quest: "7AAA000000000C00", x: -7.45d, y: 5.45d, size: 0.95d}
-    {id: "7AD2050000001002", linked_quest: "7AAA000000001D00", x: -7.45d, y: 7.35d, size: 0.95d}
-    {id: "7AD2050000001003", linked_quest: "7AAA000000002700", x: -7.45d, y: 9.25d, size: 0.95d}
-    {id: "7AD2050000001004", linked_quest: "7A5A000000000700", x: -2.45d, y: 4.75d, size: 0.95d}
-    {id: "7AD2050000001005", linked_quest: "7A5A000000001500", x: -2.45d, y: 6.65d, size: 0.95d}
-    {id: "7AD2050000001006", linked_quest: "7A5A000000001700", x: -2.45d, y: 8.55d, size: 0.95d}
-    {id: "7AD2050000001007", linked_quest: "7AD1030000000400", x: 7.45d, y: 4.55d, size: 0.95d}
-    {id: "7AD2050000001008", linked_quest: "7AD1030000000600", x: 7.45d, y: 6.45d, size: 0.95d}
-    {id: "7AD2050000001009", linked_quest: "7AD1030000000700", x: 7.45d, y: 8.35d, size: 0.95d}
-    {id: "7AD205000000100A", linked_quest: "7AD1030000000800", x: 7.45d, y: 11.1d, size: 0.95d}
-    {id: "7AD205000000100B", linked_quest: "7AD1030000000900", x: 7.45d, y: 13.9d, size: 0.95d}
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "hexagon"
+	filename: "origin_cloud"
+	group: "7AD2000000000000"
+	hide_quest_until_deps_complete: true
+	icon: "minecraft:feather"
+	id: "7AD2050000000000"
+	order_index: 4
+	quest_links: [
+		{
+			id: "7AD2050000001001"
+			linked_quest: "7AAA000000000C00"
+			size: 0.95d
+			x: -7.45d
+			y: 5.45d
+		}
+		{
+			id: "7AD2050000001002"
+			linked_quest: "7AAA000000001D00"
+			size: 0.95d
+			x: -7.45d
+			y: 7.35d
+		}
+		{
+			id: "7AD2050000001003"
+			linked_quest: "7AAA000000002700"
+			size: 0.95d
+			x: -7.45d
+			y: 9.25d
+		}
+		{
+			id: "7AD2050000001004"
+			linked_quest: "7A5A000000000700"
+			size: 0.95d
+			x: -2.45d
+			y: 4.75d
+		}
+		{
+			id: "7AD2050000001005"
+			linked_quest: "7A5A000000001500"
+			size: 0.95d
+			x: -2.45d
+			y: 6.65d
+		}
+		{
+			id: "7AD2050000001006"
+			linked_quest: "7A5A000000001700"
+			size: 0.95d
+			x: -2.45d
+			y: 8.55d
+		}
+		{
+			id: "7AD2050000001007"
+			linked_quest: "7AD1030000000400"
+			size: 0.95d
+			x: 7.45d
+			y: 4.55d
+		}
+		{
+			id: "7AD2050000001008"
+			linked_quest: "7AD1030000000600"
+			size: 0.95d
+			x: 7.45d
+			y: 6.45d
+		}
+		{
+			id: "7AD2050000001009"
+			linked_quest: "7AD1030000000700"
+			size: 0.95d
+			x: 7.45d
+			y: 8.35d
+		}
+		{
+			id: "7AD205000000100A"
+			linked_quest: "7AD1030000000800"
+			size: 0.95d
+			x: 7.45d
+			y: 11.1d
+		}
+		{
+			id: "7AD205000000100B"
+			linked_quest: "7AD1030000000900"
+			size: 0.95d
+			x: 7.45d
+			y: 13.9d
+		}
+	]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Make an island your home\",\"color\":\"#ceb9f5\",\"bold\":true}"
+				"• Harvest Skyroot, set a bed and keep bridges wide enough to cross safely. Mine Holystone with a Skyroot Pickaxe, then work up to Zanite."
+				"• The road out of the Aether takes three kinds of work. Establish an Etherium workshop, attune to a constellation, and clear Bronze, Silver, and Gold. The branches can be worked in parallel."
+			]
+			icon: "minecraft:feather"
+			id: "7AD2050000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			size: 1.6d
+			tasks: [{
+				icon: "minecraft:feather"
+				id: "7AD2050000000101"
+				milestone: "arrive"
+				type: "auram:cloud_origin_milestone"
+			}]
+			title: "Above the Cloudline"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AD2050000000100"]
+			description: [
+				"{\"text\":\"Find the purple seams\",\"color\":\"#ceb9f5\",\"bold\":true}"
+				"• Collect Zanite in the Aether, then claim the supplies here. Save the Liquid Essence for a new Arcane Compendium, the Ender Pearl for an Astral wand, and the Amethyst for your Astrolabe’s Spyglass."
+				"• Look for iron, gold, copper, Vinteum, Topaz, Aquamarine Shale, Rock Crystal Ore and white Astral Marble inside newly generated islands. Use a Zanite Pickaxe or better for the deeper deposits."
+			]
+			icon: "aether:zanite_gemstone"
+			id: "7AD2050000000200"
+			rewards: [
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AD2050000000211"
+					item: "arsmagicalegacy:liquid_essence_bucket"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AD2050000000212"
+					item: "minecraft:book"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7AD2050000000213"
+					item: "minecraft:sugar_cane"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 16
+					id: "7AD2050000000214"
+					item: "minecraft:glass"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AD2050000000215"
+					item: "minecraft:amethyst_shard"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AD2050000000216"
+					item: "minecraft:ender_pearl"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD2050000000217"
+					item: "minecraft:red_dye"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD2050000000218"
+					item: "minecraft:yellow_dye"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD2050000000219"
+					item: "minecraft:arrow"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 4
+					id: "7AD205000000021A"
+					item: "minecraft:snowball"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AD205000000021B"
+					item: "minecraft:feather"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7AD205000000021C"
+					item: "minecraft:paper"
+					team_reward: false
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 9
+					id: "7AD205000000021D"
+					item: "minecraft:lapis_lazuli"
+					team_reward: false
+					type: "item"
+				}
+			]
+			size: 1.5d
+			tasks: [{
+				icon: "aether:zanite_gemstone"
+				id: "7AD2050000000201"
+				milestone: "zanite"
+				type: "auram:cloud_origin_milestone"
+			}]
+			title: "Supplies for Two Workshops"
+			x: 0.0d
+			y: 2.7d
+		}
+		{
+			dependencies: ["7AD2050000000200"]
+			description: [
+				"{\"text\":\"Write, build, and cast\",\"color\":\"#d8bd8e\",\"bold\":true}"
+				"• Craft your own Arcane Compendium with a Book and the Liquid Essence Bucket. Follow its introduction to start native Ars Magica progression and buy your first spell parts."
+				"• Inscribe Projectile and Physical Damage as an early spell. The Inscription Table lists the actual reagents. The Zanite rewards supply the arrow, snowball, paper, feather and dyes for that pattern."
+				"• Craft Cobblestone from Holystone. Build the Crafting Altar using the Compendium diagram. Cobblestone with five Lapis caps gives 10 power, or build with Stone Bricks and five Gold caps to reach 12 right away."
+				"• Use the formula at the altar, complete the listed ingredients in order, pick up the finished spell, and cast."
+			]
+			icon: "arsmagicalegacy:inscription_table"
+			id: "7AD2050000000300"
+			size: 1.4d
+			tasks: [{
+				icon: "arsmagicalegacy:inscription_table"
+				id: "7AD2050000000301"
+				milestone: "ars_spell"
+				type: "auram:cloud_origin_milestone"
+			}]
+			title: "The First Spell"
+			x: -5.2d
+			y: 5.5d
+		}
+		{
+			dependencies: ["7AD2050000000300"]
+			description: [
+				"{\"text\":\"Commission the workshop\",\"color\":\"#d8bd8e\",\"bold\":true}"
+				"• Complete a spell on a Crafting Altar with at least 12 power. Stone Bricks with Gold caps reach 12, or use Cobblestone with Topaz caps."
+				"• Set an Obelisk within 32 blocks of the Altar Core and fuel it with Vinteum Dust. Sneak-use a Crystal Wrench on the Obelisk, then use the wrench on the Altar Core to record a working link."
+				"• The linked source can supply spells with Etherium ingredients when the altar lever is on. Use the Ars Magica chapter for recipe and wiring diagrams."
+			]
+			icon: "arsmagicalegacy:crystal_wrench"
+			id: "7AD2050000000400"
+			size: 1.45d
+			tasks: [{
+				icon: "arsmagicalegacy:crystal_wrench"
+				id: "7AD2050000000401"
+				milestone: "ars_workshop"
+				type: "auram:cloud_origin_milestone"
+			}]
+			title: "A Line of Etherium"
+			x: -5.2d
+			y: 8.3d
+		}
+		{
+			dependencies: ["7AD2050000000200"]
+			description: [
+				"{\"text\":\"Find starlight on the islands\",\"color\":\"#ceb9f5\",\"bold\":true}"
+				"• Mine Aquamarine Shale and Astral Marble. Make a Spyglass with the supplied Amethyst, then use the Astral Tome to build an Astrolabe and find a focal point on a newly generated island."
+				"• At night, use the focal point’s native recipes to make a Resonating Wand and the Illuminated Crafting Table. Bring raw iron to the point when you need Starmetal."
+				"• Mine Rock Crystal Ore, fill a Lightwell with Aquamarine or a Rock Crystal, and build the relay floor shown in the Tome. Use Liquid Starlight and a Rock Crystal to upgrade the table to Resonance."
+			]
+			icon: "astralsorcery:altar_resonance"
+			id: "7AD2050000000500"
+			size: 1.45d
+			tasks: [{
+				icon: "astralsorcery:altar_resonance"
+				id: "7AD2050000000501"
+				milestone: "resonance"
+				type: "auram:cloud_origin_milestone"
+			}]
+			title: "Raise a Resonating Table"
+			x: 0.0d
+			y: 5.5d
+		}
+		{
+			dependencies: ["7AD2050000000500"]
+			description: [
+				"{\"text\":\"Stand in the pattern\",\"color\":\"#ceb9f5\",\"bold\":true}"
+				"• The Resonance page of the Tome shows the Attunement Altar recipe and its plaza. Gather Marble in bulk. Combine it with coal or charcoal for Sooty Marble, and chisel Starmetal into Stardust."
+				"• Chart a bright constellation with the Astrolabe. At night, hold its Constellation Paper and place Focus Relays where the plaza marks the stars. When the pattern lights up, stand on the altar to attune yourself."
+			]
+			icon: "astralsorcery:attunement_altar"
+			id: "7AD2050000000600"
+			size: 1.45d
+			tasks: [{
+				icon: "astralsorcery:attunement_altar"
+				id: "7AD2050000000601"
+				milestone: "attunement"
+				type: "auram:cloud_origin_milestone"
+			}]
+			title: "Under a Chosen Constellation"
+			x: 0.0d
+			y: 8.3d
+		}
+		{
+			dependencies: ["7AD2050000000200"]
+			description: [
+				"{\"text\":\"Fire up an Aether Altar\",\"color\":\"#94cce1\",\"bold\":true}"
+				"• Find pink Gravitite Ore on the lower faces of islands. Build a platform underneath before mining and use a Zanite Pickaxe or better."
+				"• Feed Ambrosium to an Aether Altar and enchant the ore. Bring tools and food on your dungeon expeditions. A Moa can make the gaps between islands easier to cross."
+			]
+			icon: "aether:enchanted_gravitite"
+			id: "7AD2050000000700"
+			size: 1.4d
+			tasks: [{
+				icon: "aether:enchanted_gravitite"
+				id: "7AD2050000000701"
+				milestone: "gravitite"
+				type: "auram:cloud_origin_milestone"
+			}]
+			title: "Upward Ore"
+			x: 5.2d
+			y: 5.5d
+		}
+		{
+			dependencies: ["7AD2050000000700"]
+			description: [
+				"{\"text\":\"Fight the Slider\",\"color\":\"#94cce1\",\"bold\":true}"
+				"• Find a Bronze Dungeon built into the side of an island. Bring a pickaxe and keep off the Slider’s straight paths across the room. Defeat it to earn your Bronze credit."
+			]
+			icon: "aether:bronze_dungeon_key"
+			id: "7AD2050000000800"
+			size: 1.4d
+			tasks: [{
+				icon: "aether:bronze_dungeon_key"
+				id: "7AD2050000000801"
+				milestone: "slider"
+				type: "auram:cloud_origin_milestone"
+			}]
+			title: "The Bronze Trial"
+			x: 5.2d
+			y: 8.3d
+		}
+		{
+			dependencies: ["7AD2050000000800"]
+			description: [
+				"{\"text\":\"Earn an audience\",\"color\":\"#94cce1\",\"bold\":true}"
+				"• Find the pillared Silver Dungeon. Defeat its Valkyries for 10 Victory Medals. Speak to the Valkyrie Queen with the medals to start the duel, then defeat her for Silver credit."
+			]
+			icon: "aether:silver_dungeon_key"
+			id: "7AD2050000000900"
+			size: 1.4d
+			tasks: [{
+				icon: "aether:silver_dungeon_key"
+				id: "7AD2050000000901"
+				milestone: "valkyrie_queen"
+				type: "auram:cloud_origin_milestone"
+			}]
+			title: "The Silver Trial"
+			x: 5.2d
+			y: 11.1d
+		}
+		{
+			dependencies: ["7AD2050000000900"]
+			description: [
+				"{\"text\":\"Return the ice\",\"color\":\"#94cce1\",\"bold\":true}"
+				"• Find a Gold Dungeon and speak to the Sun Spirit until the fight begins. Reflect its ice projectiles back at it, and deal with the fire minions between shots. Defeat the Sun Spirit to earn Gold credit."
+			]
+			icon: "aether:gold_dungeon_key"
+			id: "7AD2050000000A00"
+			size: 1.4d
+			tasks: [{
+				icon: "aether:gold_dungeon_key"
+				id: "7AD2050000000A01"
+				milestone: "sun_spirit"
+				type: "auram:cloud_origin_milestone"
+			}]
+			title: "The Gold Trial"
+			x: 5.2d
+			y: 13.9d
+		}
+		{
+			dependencies: [
+				"7AD2050000000400"
+				"7AD2050000000600"
+				"7AD2050000000A00"
+			]
+			description: [
+				"{\"text\":\"The way is open\",\"color\":\"#ceb9f5\",\"bold\":true}"
+				"• Bring the Ars workshop online, reach Astral Resonance and attune yourself, obtain Enchanted Gravitite, and defeat all three dungeon bosses. Your travel reward applies automatically when the game records your own work."
+				"• You can then use working portals and cross-dimension teleports. Falling out of the Aether is fatal for Cloud players, and your origin keeps your respawn in the Aether."
+			]
+			icon: "minecraft:compass"
+			id: "7AD2050000000B00"
+			rewards: [{
+				auto: "no_toast"
+				id: "7AD2050000000B11"
+				team_reward: false
+				type: "auram:origin_travel"
+			}]
+			size: 1.75d
+			tasks: [{
+				icon: "minecraft:compass"
+				id: "7AD2050000000B01"
+				milestone: "release"
+				type: "auram:cloud_origin_milestone"
+			}]
+			title: "Beyond the Aether"
+			x: 0.0d
+			y: 17.0d
+		}
+	]
+	title: "Cloud"
 }

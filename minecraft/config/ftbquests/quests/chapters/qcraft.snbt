@@ -1,791 +1,1463 @@
 {
-  id: "7AFD000000000000"
-  group: "7AD1000000000001"
-  filename: "qcraft"
-  title: "qCraft Reimagined"
-  icon: "qcraft:quantum_computer"
-  order_index: -47
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AFD000000000100"
-      title: "The Quantum Field Guide"
-      icon: "qcraft:quantum_computer"
-      x: 0d
-      y: 0d
-      description: [
-        "{\"text\":\"qCraft Reimagined\",\"color\":\"#A1F0A7\",\"bold\":true}"
-        "{\"text\":\"• Open the qCraft Field Guide from Books or begin genuine qCraft work.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Craft the Guide from a Book and Quantum Dust or switch your Akashic Tome to that exact guide.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The book contains native diagrams for every lab. Quantum XP comes from doing the work and the Journal keeps your next experiments in view.\",\"color\":\"#EEE9DA\"}"
-      ]
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AFD000000000101", type: "auram:quantum_milestone", milestone: "discovery", icon: "qcraft:quantum_computer"}
-      ]
-      rewards: [
-        {id: "7AFD000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 30}
-        {id: "7AFD000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 1}
-      ]
-    }
-    {
-      id: "7AFD000000000200"
-      title: "A Sample From Below"
-      icon: "qcraft:quantum_dust"
-      x: 6.22d
-      y: -9.464d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Bring an iron-tier pick or better when looking for Quantum Ore in the Overworld.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Take a Quantum Dust sample into the laboratory.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Quantum Ore glows when disturbed. Fortune improves dust yield and Silk Touch keeps the ore block.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AFD000000000201", type: "auram:quantum_milestone", milestone: "gear/qcraft:quantum_dust", icon: "qcraft:quantum_dust"}
-      ]
-      rewards: [
-        {id: "7AFD000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 42}
-        {id: "7AFD000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 2}
-        {id: "7AFD000000000212", auto: "disabled", type: "item", item: "qcraft:quantum_dust", count: 2}
-        {id: "7AFD000000000213", auto: "disabled", type: "random", table_id: 8862239641735065601L}
-      ]
-    }
-    {
-      id: "7AFD000000000300"
-      title: "Shallow Green Veins"
-      icon: "qcraft:quantum_ore"
-      x: -16.476d
-      y: -10.502d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Mine Quantum Ore in ordinary stone below Y 16 with a suitable pick.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Bring the Dust to your crafting bench or preserve a sample with Silk Touch.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"For Luminous Prospecting, use a tool that yields the ore's ordinary experience. The first such harvest unlocks the perk.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFD000000000200"]
-      tasks: [
-        {id: "7AFD000000000301", type: "auram:quantum_milestone", milestone: "mine/stone", icon: "qcraft:quantum_ore"}
-      ]
-      rewards: [
-        {id: "7AFD000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 57}
-        {id: "7AFD000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 3}
-        {id: "7AFD000000000312", auto: "disabled", type: "random", table_id: 8862239641735065601L}
-      ]
-    }
-    {
-      id: "7AFD000000000400"
-      title: "A Deeper Sample"
-      icon: "qcraft:deepslate_quantum_ore"
-      x: -10.097d
-      y: -13.582d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Search near the deepslate floor of the Overworld for the deeper form and mine it with an iron-tier or better tool.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Both ores yield the same Quantum Dust. Deepslate takes longer to mine and its veins are concentrated deeper.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFD000000000200"]
-      tasks: [
-        {id: "7AFD000000000401", type: "auram:quantum_milestone", milestone: "mine/deepslate", icon: "qcraft:deepslate_quantum_ore"}
-      ]
-      rewards: [
-        {id: "7AFD000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 57}
-        {id: "7AFD000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 3}
-        {id: "7AFD000000000412", auto: "disabled", type: "random", table_id: 8862239641735065601L}
-      ]
-    }
-    {
-      id: "7AFD000000000500"
-      title: "Nine Specimens in One Block"
-      icon: "qcraft:quantum_dust_block"
-      x: -2.516d
-      y: -15.044d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Pack nine Quantum Dust into a storage block in a full grid.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Put the block back in a crafting slot to recover nine dust.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The compact block is for storage and decoration. Save loose dust for the three distinct essence recipes.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFD000000000200"]
-      tasks: [
-        {id: "7AFD000000000501", type: "auram:quantum_milestone", milestone: "gear/qcraft:quantum_dust_block", icon: "qcraft:quantum_dust_block"}
-      ]
-      rewards: [
-        {id: "7AFD000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 48}
-        {id: "7AFD000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 3}
-        {id: "7AFD000000000512", auto: "disabled", type: "random", table_id: 8862239641735065601L}
-      ]
-    }
-    {
-      id: "7AFD000000000600"
-      title: "Essence of Observation"
-      icon: "qcraft:observation_essence"
-      x: 18.348d
-      y: -9.043d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Put four Quantum Dust in a cross around the empty center.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Keep this Observation Essence to program a block whose visible face depends on your position.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The same essence also supplies the goggles, automated observer and each pylon base.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000000200"]
-      tasks: [
-        {id: "7AFD000000000601", type: "auram:quantum_milestone", milestone: "gear/qcraft:observation_essence", icon: "qcraft:observation_essence"}
-      ]
-      rewards: [
-        {id: "7AFD000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 48}
-        {id: "7AFD000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 3}
-        {id: "7AFD000000000612", auto: "disabled", type: "random", table_id: 8862239641735065601L}
-      ]
-    }
-    {
-      id: "7AFD000000000700"
-      title: "Six Faces, One Block"
-      icon: "qcraft:observer_dependent_block"
-      x: 16.619d
-      y: -16.65d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Put Observation Essence in the center of a 3×3 grid and program a Gold Block on North.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use Stone on the other five faces, or experiment with Air in a face slot.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"World-direction face grid\",\"color\":\"#D6ED83\"}"
-        "{\"text\":\"Up       North    Empty\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"West    Essence East\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"Down   South    Empty\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Check the six labeled faces in the result tooltip. Use at least two distinct types and leave the two marked squares empty.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000000600"]
-      tasks: [
-        {id: "7AFD000000000701", type: "auram:quantum_milestone", milestone: "imprint/observer_dependent_block", icon: "qcraft:observer_dependent_block"}
-      ]
-      rewards: [
-        {id: "7AFD000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 63}
-        {id: "7AFD000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 4}
-        {id: "7AFD000000000712", auto: "disabled", type: "item", item: "minecraft:stone", count: 12}
-      ]
-    }
-    {
-      id: "7AFD000000000800"
-      title: "Look From Both Sides"
-      icon: "qcraft:observer_dependent_block"
-      x: 8.78d
-      y: -24.077d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Place a programmed block, stand several blocks north and look to display the northern face.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Look well away, allow release, then observe from the southern side.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Within two blocks, your presence can hold the observation even after you turn. Move back about four blocks for reliable tests.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000000700"]
-      tasks: [
-        {id: "7AFD000000000801", type: "auram:quantum_milestone", milestone: "observe/dependent", icon: "qcraft:observer_dependent_block"}
-      ]
-      rewards: [
-        {id: "7AFD000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 69}
-        {id: "7AFD000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 5}
-        {id: "7AFD000000000812", auto: "disabled", type: "random", table_id: 8862239641735065602L}
-      ]
-    }
-    {
-      id: "7AFD000000000900"
-      title: "A Mere Bystander"
-      icon: "qcraft:anti_observation_goggles"
-      x: 28.871d
-      y: -5.771d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Make Anti-Observation Goggles from Iron, Glass Panes and Observation Essence.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Equip them in the Curios Goggles slot while working near a qBlock.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The plain Quantum Goggles from creative are cosmetic. Other observers can still hold your block even while you wear the anti-observation pair.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFD000000000600"]
-      tasks: [
-        {id: "7AFD000000000901", type: "auram:quantum_milestone", milestone: "gear/qcraft:anti_observation_goggles", icon: "qcraft:anti_observation_goggles"}
-      ]
-      rewards: [
-        {id: "7AFD000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 54}
-        {id: "7AFD000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 4}
-      ]
-    }
-    {
-      id: "7AFD000000000A00"
-      title: "Essence of Superposition"
-      icon: "qcraft:superposition_essence"
-      x: 30.117d
-      y: 1.066d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Put Quantum Dust in a 2×2 square to make Superposition Essence.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use this version when you want two possible outcomes along a selected axis.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Observation and Superposition essences both use four dust, and the shape selects which behaviour the imprinted block gets.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000000600"]
-      tasks: [
-        {id: "7AFD000000000A01", type: "auram:quantum_milestone", milestone: "gear/qcraft:superposition_essence", icon: "qcraft:superposition_essence"}
-      ]
-      rewards: [
-        {id: "7AFD000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 54}
-        {id: "7AFD000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 4}
-        {id: "7AFD000000000A12", auto: "disabled", type: "random", table_id: 8862239641735065601L}
-      ]
-    }
-    {
-      id: "7AFD000000000B00"
-      title: "An Opposite Choice"
-      icon: "qcraft:quantum_block"
-      x: 37.387d
-      y: 1.323d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Program a Quantum Block with Gold on East and Stone on the other faces.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Observe from the east or west and release long enough before running the trial again.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Each trial chooses between that face and its opposite. A random trial can repeat last time's result.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000000A00"]
-      tasks: [
-        {id: "7AFD000000000B01", type: "auram:quantum_milestone", milestone: "imprint/quantum_block", icon: "qcraft:quantum_block"}
-        {id: "7AFD000000000B02", type: "auram:quantum_milestone", milestone: "observe/quantum", icon: "qcraft:quantum_block"}
-      ]
-      rewards: [
-        {id: "7AFD000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 69}
-        {id: "7AFD000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 5}
-        {id: "7AFD000000000B12", auto: "disabled", type: "random", table_id: 8862239641735065602L}
-      ]
-    }
-    {
-      id: "7AFD000000000C00"
-      title: "Unseen Storage"
-      icon: "minecraft:chest"
-      x: 25.713d
-      y: -18.003d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Program one face with a standalone Chest and observe it from the matching side.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Put a cheap labeled test item inside while that face is available.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Change to another face and come back to verify the contents. A powered observer can hold a machine open for steady use.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000000700"]
-      tasks: [
-        {id: "7AFD000000000C01", type: "auram:quantum_milestone", milestone: "observe/storage", icon: "minecraft:chest"}
-      ]
-      rewards: [
-        {id: "7AFD000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 69}
-        {id: "7AFD000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 5}
-      ]
-    }
-    {
-      id: "7AFD000000000D00"
-      title: "Two Inventories in One Space"
-      icon: "minecraft:barrel"
-      x: 24.642d
-      y: -24.687d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Make a test qBlock with two Chest faces on different directions and at least one other block type.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Give each visible Chest a different supply and switch between them.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The save belongs to its face, even if another face uses the same block type. A separate Barrel or other standalone machine is another useful test.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFD000000000C00"]
-      tasks: [
-        {id: "7AFD000000000D01", type: "auram:quantum_milestone", milestone: "storage/isolated", icon: "minecraft:barrel"}
-      ]
-      rewards: [
-        {id: "7AFD000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 75}
-        {id: "7AFD000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 5}
-        {id: "7AFD000000000D12", auto: "disabled", type: "random", table_id: 8862239641735065602L}
-      ]
-    }
-    {
-      id: "7AFD000000000E00"
-      title: "Pick Up the Whole Experiment"
-      icon: "qcraft:observer_dependent_block"
-      x: 35.861d
-      y: -17.675d
-      description: [
-        "{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
-        "{\"text\":\"• Mine your working qBlock with an appropriate tool and pick up the configured item.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Place it again and verify its programmed faces and any saved machine contents.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The decorative inert variants are separate creative items. A normal qBlock returns as a configured item even when its last appearance was inert.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFD000000000C00"]
-      tasks: [
-        {id: "7AFD000000000E01", type: "auram:quantum_milestone", milestone: "observe/recovered", icon: "qcraft:observer_dependent_block"}
-      ]
-      rewards: [
-        {id: "7AFD000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 75}
-        {id: "7AFD000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 5}
-        {id: "7AFD000000000E12", auto: "disabled", type: "random", table_id: 8862239641735065602L}
-      ]
-    }
-    {
-      id: "7AFD000000000F00"
-      title: "Essence of Entanglement"
-      icon: "qcraft:entanglement_essence"
-      x: 11.316d
-      y: 7.104d
-      description: [
-        "{\"text\":\"Entangled Observation\",\"color\":\"#B3D8FD\",\"bold\":true}"
-        "{\"text\":\"• Craft the five-dust Entanglement Essence.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Set it beside two matching block components when you are ready to link them.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Read the recipe pattern in the Guide before filling the bench. Use two unlinked inputs for every new pair.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AFD000000000F01", type: "auram:quantum_milestone", milestone: "gear/qcraft:entanglement_essence", icon: "qcraft:entanglement_essence"}
-      ]
-      rewards: [
-        {id: "7AFD000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 42}
-        {id: "7AFD000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 2}
-        {id: "7AFD000000000F12", auto: "disabled", type: "random", table_id: 8862239641735065601L}
-      ]
-    }
-    {
-      id: "7AFD000000001000"
-      title: "Two Blocks, One Frequency"
-      icon: "qcraft:entanglement_essence"
-      x: 16.597d
-      y: 10.419d
-      description: [
-        "{\"text\":\"Entangled Observation\",\"color\":\"#B3D8FD\",\"bold\":true}"
-        "{\"text\":\"• Put the Entanglement Essence between two unlinked qBlocks of the same type on one row.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• The faces and any stored machine data must agree on both inputs.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Check the matching Frequency lines on the two outputs. Set them in the same dimension, within loaded range of both sites.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000000F00"]
-      tasks: [
-        {id: "7AFD000000001001", type: "auram:quantum_milestone", milestone: "pair/qblock_known", icon: "qcraft:entanglement_essence"}
-      ]
-      rewards: [
-        {id: "7AFD000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 57}
-        {id: "7AFD000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 3}
-        {id: "7AFD000000001012", auto: "disabled", type: "item", item: "qcraft:observation_essence", count: 1}
-      ]
-    }
-    {
-      id: "7AFD000000001100"
-      title: "A Shared Observation"
-      icon: "qcraft:observer_dependent_block"
-      x: 21.877d
-      y: 13.734d
-      description: [
-        "{\"text\":\"Entangled Observation\",\"color\":\"#B3D8FD\",\"bold\":true}"
-        "{\"text\":\"• Place a linked pair where you can see both ends.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Observe one end from the chosen side and compare the other end's visible block.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The chosen face holds while either end remains observed. A paired display can wait until its chunk loads without forcing that chunk to stay loaded.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000001000"]
-      tasks: [
-        {id: "7AFD000000001101", type: "auram:quantum_milestone", milestone: "observe/entangled", icon: "qcraft:observer_dependent_block"}
-      ]
-      rewards: [
-        {id: "7AFD000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 63}
-        {id: "7AFD000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 4}
-        {id: "7AFD000000001112", auto: "disabled", type: "random", table_id: 8862239641735065602L}
-      ]
-    }
-    {
-      id: "7AFD000000001200"
-      title: "Let Both Ends Go"
-      icon: "qcraft:inert_observer_dependent_block"
-      x: 27.158d
-      y: 17.049d
-      description: [
-        "{\"text\":\"Entangled Observation\",\"color\":\"#B3D8FD\",\"bold\":true}"
-        "{\"text\":\"• Release the linked pair by turning away or switching off any powered observer at either end.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Watch from well outside the close-range hold.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A second person or powered observer can keep the selection alive. Ready both ends before making another measurement.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFD000000001100"]
-      tasks: [
-        {id: "7AFD000000001201", type: "auram:quantum_milestone", milestone: "observe/released", icon: "qcraft:inert_observer_dependent_block"}
-      ]
-      rewards: [
-        {id: "7AFD000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 69}
-        {id: "7AFD000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 5}
-      ]
-    }
-    {
-      id: "7AFD000000001300"
-      title: "The Redstone Lab"
-      icon: "qcraft:automated_observer"
-      x: -2.171d
-      y: 10.22d
-      description: [
-        "{\"text\":\"Redstone Trials\",\"color\":\"#E6AB90\",\"bold\":true}"
-        "{\"text\":\"• Craft an Automated Observer and set it directly next to a qBlock.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Power the opposite side with a lever or redstone input.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Place it as the operator who will earn Quantum XP for its observations. Its placement is recorded in the dimension's data.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AFD000000001301", type: "auram:quantum_milestone", milestone: "gear/qcraft:automated_observer", icon: "qcraft:automated_observer"}
-      ]
-      rewards: [
-        {id: "7AFD000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 42}
-        {id: "7AFD000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 2}
-        {id: "7AFD000000001312", auto: "disabled", type: "random", table_id: 8862239641735065601L}
-      ]
-    }
-    {
-      id: "7AFD000000001400"
-      title: "A Machine Makes the Observation"
-      icon: "qcraft:automated_observer"
-      x: -3.184d
-      y: 14.989d
-      description: [
-        "{\"text\":\"Redstone Trials\",\"color\":\"#E6AB90\",\"bold\":true}"
-        "{\"text\":\"• Power your placed observer while its target is released.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check that the qBlock takes on the face selected by the observer.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Wear Anti-Observation Goggles or stand well clear when testing. Stop other players from holding the block during a new trial.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000001300"]
-      tasks: [
-        {id: "7AFD000000001401", type: "auram:quantum_milestone", milestone: "observe/automation_known", icon: "qcraft:automated_observer"}
-      ]
-      rewards: [
-        {id: "7AFD000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 57}
-        {id: "7AFD000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 3}
-        {id: "7AFD000000001412", auto: "disabled", type: "item", item: "minecraft:redstone", count: 5}
-      ]
-    }
-    {
-      id: "7AFD000000001500"
-      title: "A Lamp With Two Answers"
-      icon: "minecraft:redstone_lamp"
-      x: -4.197d
-      y: 19.758d
-      description: [
-        "{\"text\":\"Redstone Trials\",\"color\":\"#E6AB90\",\"bold\":true}"
-        "{\"text\":\"• Program a Quantum Block with Redstone Block on East and Stone on its other faces.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Put Lever, Observer, Quantum Block and Lamp in a line running west to east.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"All four parts on the same Y level\",\"color\":\"#E6AB90\"}"
-        "{\"text\":\"W  Lever • Observer • qBlock • Lamp  E\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Power on and wait for the lamp. Power off and allow a complete reset before repeating until you've seen the light and dark results.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000001400"]
-      tasks: [
-        {id: "7AFD000000001501", type: "auram:quantum_milestone", milestone: "observe/redstone_known", icon: "minecraft:redstone_lamp"}
-      ]
-      rewards: [
-        {id: "7AFD000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 63}
-        {id: "7AFD000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 4}
-        {id: "7AFD000000001512", auto: "disabled", type: "random", table_id: 8862239641735065602L}
-      ]
-    }
-    {
-      id: "7AFD000000001600"
-      title: "Commission the Observation Lab"
-      icon: "qcraft:quantum_block"
-      x: -5.211d
-      y: 24.527d
-      description: [
-        "{\"text\":\"Redstone Trials\",\"color\":\"#E6AB90\",\"bold\":true}"
-        "{\"text\":\"• Run a real randomized lamp trial on your own observer and demonstrate the shared face of an entangled pair.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Use goggles to separate the two tests if you are working close up.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Claim the first personal Adapt Power point for a working lab. The redstone proof comes from the native powered observer displaying Redstone Block.\",\"color\":\"#EEE9DA\"}"
-      ]
-      hide_dependency_lines: 1b
-      dependencies: ["7AFD000000001500", "7AFD000000001100"]
-      shape: "diamond"
-      size: 1.7d
-      tasks: [
-        {id: "7AFD000000001601", type: "auram:quantum_milestone", milestone: "observe/redstone", icon: "qcraft:quantum_block"}
-        {id: "7AFD000000001602", type: "auram:quantum_milestone", milestone: "observe/entangled", icon: "qcraft:quantum_block"}
-      ]
-      rewards: [
-        {id: "7AFD000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 132}
-        {id: "7AFD000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 8}
-        {id: "7AFD000000001612", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7AFD000000001613", auto: "disabled", type: "item", item: "qcraft:superposition_essence", count: 2}
-        {id: "7AFD000000001614", auto: "disabled", type: "random", table_id: 8862239641735065603L}
-      ]
-    }
-    {
-      id: "7AFD000000001700"
-      title: "Build the Station Computers"
-      icon: "qcraft:quantum_computer"
-      x: -15.259d
-      y: 2.146d
-      description: [
-        "{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
-        "{\"text\":\"• Craft a Quantum Computer with Copper, Iron, Glowstone Dust, a Glass Pane and Quantum Dust.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Make a second for the receiving station.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Open its native screen to inspect the status. The two computers and pylons will stay fixed while eligible cargo swaps.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000000100"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AFD000000001701", type: "auram:quantum_milestone", milestone: "gear/qcraft:quantum_computer", icon: "qcraft:quantum_computer"}
-      ]
-      rewards: [
-        {id: "7AFD000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 42}
-        {id: "7AFD000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 2}
-        {id: "7AFD000000001712", auto: "disabled", type: "random", table_id: 8862239641735065601L}
-      ]
-    }
-    {
-      id: "7AFD000000001800"
-      title: "Send to a Paired Station"
-      icon: "qcraft:quantum_computer"
-      x: -21.061d
-      y: 5.914d
-      description: [
-        "{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
-        "{\"text\":\"• Put Entanglement Essence between the two unlinked computers.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check that the resulting computers have the same Frequency.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Plan the first build about 12 blocks apart in the same dimension so there is room for both stations and their cargo.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000001700"]
-      tasks: [
-        {id: "7AFD000000001801", type: "auram:quantum_milestone", milestone: "pair/computer_known", icon: "qcraft:quantum_computer"}
-      ]
-      rewards: [
-        {id: "7AFD000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 57}
-        {id: "7AFD000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 3}
-      ]
-    }
-    {
-      id: "7AFD000000001900"
-      title: "A Cold Start"
-      icon: "qcraft:coolant_cell"
-      x: -21.36d
-      y: -5.424d
-      description: [
-        "{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
-        "{\"text\":\"• Craft a Coolant Cell using two Iron Ingots and Blue Ice.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Insert it through the initiating computer screen or a hopper pointing down into the computer.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"A fresh cell has 100 charges. Keep its slot supplied until the initial swap is ready.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000001700"]
-      tasks: [
-        {id: "7AFD000000001901", type: "auram:quantum_milestone", milestone: "gear/qcraft:coolant_cell", icon: "qcraft:coolant_cell"}
-      ]
-      rewards: [
-        {id: "7AFD000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 48}
-        {id: "7AFD000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 3}
-      ]
-    }
-    {
-      id: "7AFD000000001A00"
-      title: "Eight Gold Faces"
-      icon: "qcraft:observer_dependent_block"
-      x: -27.762d
-      y: 7.796d
-      description: [
-        "{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
-        "{\"text\":\"• Craft eight Observer-Dependent bases with one inward Gold Block face and five Obsidian faces each.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Put four around each computer two blocks out at the same Y level.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"One station viewed from above\",\"color\":\"#BCD9CC\"}"
-        "{\"text\":\"Base two out on each compass arm.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"The face pointed toward the computer is Gold.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Use South Gold on the north base, North Gold on the south base, East Gold on the west base and West Gold on the east base.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000001800"]
-      tasks: [
-        {id: "7AFD000000001A01", type: "auram:quantum_milestone", milestone: "imprint/pylon", icon: "qcraft:observer_dependent_block"}
-      ]
-      rewards: [
-        {id: "7AFD000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 63}
-        {id: "7AFD000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 4}
-        {id: "7AFD000000001A12", auto: "disabled", type: "random", table_id: 8862239641735065602L}
-      ]
-    }
-    {
-      id: "7AFD000000001B00"
-      title: "Trade Marked Cargo"
-      icon: "qcraft:quantum_computer"
-      x: -34.464d
-      y: 9.678d
-      description: [
-        "{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
-        "{\"text\":\"• Build matching one-high pylons for a 3×3 interior and put a different ordinary cargo block southeast of each computer.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Load both sites and click Energize.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The marked blocks trade places and the source pays coolant. Keep qBlocks, chests, furnaces and other block entities outside the two cargo regions.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000001A00"]
-      tasks: [
-        {id: "7AFD000000001B01", type: "auram:quantum_milestone", milestone: "swap/basics", icon: "qcraft:quantum_computer"}
-      ]
-      rewards: [
-        {id: "7AFD000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 69}
-        {id: "7AFD000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 5}
-        {id: "7AFD000000001B12", auto: "disabled", type: "item", item: "qcraft:coolant_cell", count: 1}
-        {id: "7AFD000000001B13", auto: "disabled", type: "random", table_id: 8862239641735065602L}
-      ]
-    }
-    {
-      id: "7AFD000000001C00"
-      title: "Recharge the Cell"
-      icon: "qcraft:coolant_cell"
-      x: -31.622d
-      y: 20.919d
-      description: [
-        "{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
-        "{\"text\":\"• Remove a used Coolant Cell and combine it with one Blue Ice in any two crafting slots.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check the output is a fully charged cell.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The recipe accepts a worn cell. An actual refill unlocks Ice Salvage, which can return paid Blue Ice as your rank improves.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000001B00"]
-      tasks: [
-        {id: "7AFD000000001C01", type: "auram:quantum_milestone", milestone: "coolant/refill", icon: "qcraft:coolant_cell"}
-      ]
-      rewards: [
-        {id: "7AFD000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 75}
-        {id: "7AFD000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 5}
-        {id: "7AFD000000001C12", auto: "disabled", type: "random", table_id: 8862239641735065602L}
-      ]
-    }
-    {
-      id: "7AFD000000001D00"
-      title: "Diagnose Before Energizing"
-      icon: "qcraft:quantum_computer"
-      x: -41.165d
-      y: 11.559d
-      description: [
-        "{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
-        "{\"text\":\"• Inspect each station's status and compare its four inward gold faces, offsets and heights.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Clear cargo and confirm both regions are fully loaded before trying a new arrangement.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"The Guide lists the installed messages. A mismatched or unloaded pair does not spend a coolant charge.\",\"color\":\"#EEE9DA\"}"
-      ]
-      optional: 1b
-      dependencies: ["7AFD000000001B00"]
-      tasks: [
-        {id: "7AFD000000001D01", type: "auram:quantum_milestone", milestone: "station/aligned", icon: "qcraft:quantum_computer"}
-      ]
-      rewards: [
-        {id: "7AFD000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 75}
-        {id: "7AFD000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 5}
-      ]
-    }
-    {
-      id: "7AFD000000001E00"
-      title: "Increase the Working Envelope"
-      icon: "qcraft:quantum_computer"
-      x: -44.713d
-      y: 0.516d
-      description: [
-        "{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
-        "{\"text\":\"• Move both sets of bases farther out on a matched axis, or add one Obsidian block above every base at both stations.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Run a swap with distinct ordinary cargo in the expanded region.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Match every arm and height. Up to eight blocks along each arm count under the stock scanner.\",\"color\":\"#EEE9DA\"}"
-      ]
-      dependencies: ["7AFD000000001B00"]
-      tasks: [
-        {id: "7AFD000000001E01", type: "auram:quantum_milestone", milestone: "swap/expanded", icon: "qcraft:quantum_computer"}
-      ]
-      rewards: [
-        {id: "7AFD000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 75}
-        {id: "7AFD000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 5}
-      ]
-    }
-    {
-      id: "7AFD000000001F00"
-      title: "Quantum Freight in Service"
-      icon: "qcraft:quantum_computer"
-      x: -50.887d
-      y: 0.588d
-      description: [
-        "{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
-        "{\"text\":\"• Keep paired stations operational with a larger or taller moving region and demonstrate a real coolant refill.\",\"color\":\"#F9F3E6\"}"
-        "{\"text\":\"• Check that the full cargo crosses while the two machines remain fixed.\",\"color\":\"#F9F3E6\"}"
-        ""
-        "{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
-        "{\"text\":\"Claim the second personal Adapt Power point. Cryogenic Recovery applies to later successful exchanges once learned.\",\"color\":\"#EEE9DA\"}"
-      ]
-      hide_dependency_lines: 1b
-      dependencies: ["7AFD000000001E00", "7AFD000000001C00"]
-      shape: "diamond"
-      size: 1.7d
-      tasks: [
-        {id: "7AFD000000001F01", type: "auram:quantum_milestone", milestone: "swap/expanded", icon: "qcraft:quantum_computer"}
-        {id: "7AFD000000001F02", type: "auram:quantum_milestone", milestone: "coolant/refill", icon: "qcraft:quantum_computer"}
-      ]
-      rewards: [
-        {id: "7AFD000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:quantum", amount: 132}
-        {id: "7AFD000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:quantum", amount: 8}
-        {id: "7AFD000000001F12", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7AFD000000001F13", auto: "disabled", type: "item", item: "qcraft:quantum_dust_block", count: 1}
-        {id: "7AFD000000001F14", auto: "disabled", type: "random", table_id: 8862239641735065603L}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "qcraft"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "qcraft:quantum_computer"
+	id: "7AFD000000000000"
+	order_index: 33
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"qCraft Reimagined\",\"color\":\"#A1F0A7\",\"bold\":true}"
+				"{\"text\":\"• Open the qCraft Field Guide from Books or begin genuine qCraft work.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Craft the Guide from a Book and Quantum Dust or switch your Akashic Tome to that exact guide.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The book contains native diagrams for every lab. Quantum XP comes from doing the work and the Journal keeps your next experiments in view.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:quantum_computer"
+			id: "7AFD000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AFD000000000110"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AFD000000000111"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "qcraft:quantum_computer"
+				id: "7AFD000000000101"
+				milestone: "discovery"
+				type: "auram:quantum_milestone"
+			}]
+			title: "The Quantum Field Guide"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AFD000000000100"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Bring an iron-tier pick or better when looking for Quantum Ore in the Overworld.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Take a Quantum Dust sample into the laboratory.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Quantum Ore glows when disturbed. Fortune improves dust yield and Silk Touch keeps the ore block.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:quantum_dust"
+			id: "7AFD000000000200"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AFD000000000210"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AFD000000000211"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AFD000000000212"
+					item: "qcraft:quantum_dust"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000000213"
+					table_id: 8862239641735065601L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "qcraft:quantum_dust"
+				id: "7AFD000000000201"
+				milestone: "gear/qcraft:quantum_dust"
+				type: "auram:quantum_milestone"
+			}]
+			title: "A Sample From Below"
+			x: 6.22d
+			y: -9.464d
+		}
+		{
+			dependencies: ["7AFD000000000200"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Mine Quantum Ore in ordinary stone below Y 16 with a suitable pick.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Bring the Dust to your crafting bench or preserve a sample with Silk Touch.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"For Luminous Prospecting, use a tool that yields the ore's ordinary experience. The first such harvest unlocks the perk.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:quantum_ore"
+			id: "7AFD000000000300"
+			optional: true
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AFD000000000310"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFD000000000311"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000000312"
+					table_id: 8862239641735065601L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:quantum_ore"
+				id: "7AFD000000000301"
+				milestone: "mine/stone"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Shallow Green Veins"
+			x: -16.476d
+			y: -10.502d
+		}
+		{
+			dependencies: ["7AFD000000000200"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Search near the deepslate floor of the Overworld for the deeper form and mine it with an iron-tier or better tool.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Both ores yield the same Quantum Dust. Deepslate takes longer to mine and its veins are concentrated deeper.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:deepslate_quantum_ore"
+			id: "7AFD000000000400"
+			optional: true
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AFD000000000410"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFD000000000411"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000000412"
+					table_id: 8862239641735065601L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:deepslate_quantum_ore"
+				id: "7AFD000000000401"
+				milestone: "mine/deepslate"
+				type: "auram:quantum_milestone"
+			}]
+			title: "A Deeper Sample"
+			x: -10.097d
+			y: -13.582d
+		}
+		{
+			dependencies: ["7AFD000000000200"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Pack nine Quantum Dust into a storage block in a full grid.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Put the block back in a crafting slot to recover nine dust.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The compact block is for storage and decoration. Save loose dust for the three distinct essence recipes.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:quantum_dust_block"
+			id: "7AFD000000000500"
+			optional: true
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AFD000000000510"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFD000000000511"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000000512"
+					table_id: 8862239641735065601L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:quantum_dust_block"
+				id: "7AFD000000000501"
+				milestone: "gear/qcraft:quantum_dust_block"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Nine Specimens in One Block"
+			x: -2.516d
+			y: -15.044d
+		}
+		{
+			dependencies: ["7AFD000000000200"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Put four Quantum Dust in a cross around the empty center.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Keep this Observation Essence to program a block whose visible face depends on your position.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The same essence also supplies the goggles, automated observer and each pylon base.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:observation_essence"
+			id: "7AFD000000000600"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AFD000000000610"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFD000000000611"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000000612"
+					table_id: 8862239641735065601L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:observation_essence"
+				id: "7AFD000000000601"
+				milestone: "gear/qcraft:observation_essence"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Essence of Observation"
+			x: 18.348d
+			y: -9.043d
+		}
+		{
+			dependencies: ["7AFD000000000600"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Put Observation Essence in the center of a 3×3 grid and program a Gold Block on North.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use Stone on the other five faces, or experiment with Air in a face slot.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"World-direction face grid\",\"color\":\"#D6ED83\"}"
+				"{\"text\":\"Up       North    Empty\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"West    Essence East\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"Down   South    Empty\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Check the six labeled faces in the result tooltip. Use at least two distinct types and leave the two marked squares empty.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:observer_dependent_block"
+			id: "7AFD000000000700"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AFD000000000710"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFD000000000711"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 12
+					id: "7AFD000000000712"
+					item: "minecraft:stone"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:observer_dependent_block"
+				id: "7AFD000000000701"
+				milestone: "imprint/observer_dependent_block"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Six Faces, One Block"
+			x: 16.619d
+			y: -16.65d
+		}
+		{
+			dependencies: ["7AFD000000000700"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Place a programmed block, stand several blocks north and look to display the northern face.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Look well away, allow release, then observe from the southern side.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Within two blocks, your presence can hold the observation even after you turn. Move back about four blocks for reliable tests.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:observer_dependent_block"
+			id: "7AFD000000000800"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AFD000000000810"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFD000000000811"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000000812"
+					table_id: 8862239641735065602L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:observer_dependent_block"
+				id: "7AFD000000000801"
+				milestone: "observe/dependent"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Look From Both Sides"
+			x: 8.78d
+			y: -24.077d
+		}
+		{
+			dependencies: ["7AFD000000000600"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Make Anti-Observation Goggles from Iron, Glass Panes and Observation Essence.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Equip them in the Curios Goggles slot while working near a qBlock.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The plain Quantum Goggles from creative are cosmetic. Other observers can still hold your block even while you wear the anti-observation pair.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:anti_observation_goggles"
+			id: "7AFD000000000900"
+			optional: true
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AFD000000000910"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFD000000000911"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:anti_observation_goggles"
+				id: "7AFD000000000901"
+				milestone: "gear/qcraft:anti_observation_goggles"
+				type: "auram:quantum_milestone"
+			}]
+			title: "A Mere Bystander"
+			x: 28.871d
+			y: -5.771d
+		}
+		{
+			dependencies: ["7AFD000000000600"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Put Quantum Dust in a 2×2 square to make Superposition Essence.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use this version when you want two possible outcomes along a selected axis.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Observation and Superposition essences both use four dust, and the shape selects which behaviour the imprinted block gets.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:superposition_essence"
+			id: "7AFD000000000A00"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AFD000000000A10"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFD000000000A11"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000000A12"
+					table_id: 8862239641735065601L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:superposition_essence"
+				id: "7AFD000000000A01"
+				milestone: "gear/qcraft:superposition_essence"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Essence of Superposition"
+			x: 30.117d
+			y: 1.066d
+		}
+		{
+			dependencies: ["7AFD000000000A00"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Program a Quantum Block with Gold on East and Stone on the other faces.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Observe from the east or west and release long enough before running the trial again.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Each trial chooses between that face and its opposite. A random trial can repeat last time's result.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:quantum_block"
+			id: "7AFD000000000B00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AFD000000000B10"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFD000000000B11"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000000B12"
+					table_id: 8862239641735065602L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "qcraft:quantum_block"
+					id: "7AFD000000000B01"
+					milestone: "imprint/quantum_block"
+					type: "auram:quantum_milestone"
+				}
+				{
+					icon: "qcraft:quantum_block"
+					id: "7AFD000000000B02"
+					milestone: "observe/quantum"
+					type: "auram:quantum_milestone"
+				}
+			]
+			title: "An Opposite Choice"
+			x: 37.387d
+			y: 1.323d
+		}
+		{
+			dependencies: ["7AFD000000000700"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Program one face with a standalone Chest and observe it from the matching side.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Put a cheap labeled test item inside while that face is available.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Change to another face and come back to verify the contents. A powered observer can hold a machine open for steady use.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:chest"
+			id: "7AFD000000000C00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AFD000000000C10"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFD000000000C11"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:chest"
+				id: "7AFD000000000C01"
+				milestone: "observe/storage"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Unseen Storage"
+			x: 25.713d
+			y: -18.003d
+		}
+		{
+			dependencies: ["7AFD000000000C00"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Make a test qBlock with two Chest faces on different directions and at least one other block type.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Give each visible Chest a different supply and switch between them.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The save belongs to its face, even if another face uses the same block type. A separate Barrel or other standalone machine is another useful test.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:barrel"
+			id: "7AFD000000000D00"
+			optional: true
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AFD000000000D10"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFD000000000D11"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000000D12"
+					table_id: 8862239641735065602L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:barrel"
+				id: "7AFD000000000D01"
+				milestone: "storage/isolated"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Two Inventories in One Space"
+			x: 24.642d
+			y: -24.687d
+		}
+		{
+			dependencies: ["7AFD000000000C00"]
+			description: [
+				"{\"text\":\"Dust and Face Programming\",\"color\":\"#D6ED83\",\"bold\":true}"
+				"{\"text\":\"• Mine your working qBlock with an appropriate tool and pick up the configured item.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Place it again and verify its programmed faces and any saved machine contents.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The decorative inert variants are separate creative items. A normal qBlock returns as a configured item even when its last appearance was inert.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:observer_dependent_block"
+			id: "7AFD000000000E00"
+			optional: true
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AFD000000000E10"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFD000000000E11"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000000E12"
+					table_id: 8862239641735065602L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:observer_dependent_block"
+				id: "7AFD000000000E01"
+				milestone: "observe/recovered"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Pick Up the Whole Experiment"
+			x: 35.861d
+			y: -17.675d
+		}
+		{
+			dependencies: ["7AFD000000000100"]
+			description: [
+				"{\"text\":\"Entangled Observation\",\"color\":\"#B3D8FD\",\"bold\":true}"
+				"{\"text\":\"• Craft the five-dust Entanglement Essence.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Set it beside two matching block components when you are ready to link them.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Read the recipe pattern in the Guide before filling the bench. Use two unlinked inputs for every new pair.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:entanglement_essence"
+			id: "7AFD000000000F00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AFD000000000F10"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AFD000000000F11"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000000F12"
+					table_id: 8862239641735065601L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "qcraft:entanglement_essence"
+				id: "7AFD000000000F01"
+				milestone: "gear/qcraft:entanglement_essence"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Essence of Entanglement"
+			x: 11.316d
+			y: 7.104d
+		}
+		{
+			dependencies: ["7AFD000000000F00"]
+			description: [
+				"{\"text\":\"Entangled Observation\",\"color\":\"#B3D8FD\",\"bold\":true}"
+				"{\"text\":\"• Put the Entanglement Essence between two unlinked qBlocks of the same type on one row.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• The faces and any stored machine data must agree on both inputs.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Check the matching Frequency lines on the two outputs. Set them in the same dimension, within loaded range of both sites.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:entanglement_essence"
+			id: "7AFD000000001000"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AFD000000001010"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFD000000001011"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000001012"
+					item: "qcraft:observation_essence"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:entanglement_essence"
+				id: "7AFD000000001001"
+				milestone: "pair/qblock_known"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Two Blocks, One Frequency"
+			x: 16.597d
+			y: 10.419d
+		}
+		{
+			dependencies: ["7AFD000000001000"]
+			description: [
+				"{\"text\":\"Entangled Observation\",\"color\":\"#B3D8FD\",\"bold\":true}"
+				"{\"text\":\"• Place a linked pair where you can see both ends.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Observe one end from the chosen side and compare the other end's visible block.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The chosen face holds while either end remains observed. A paired display can wait until its chunk loads without forcing that chunk to stay loaded.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:observer_dependent_block"
+			id: "7AFD000000001100"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AFD000000001110"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFD000000001111"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000001112"
+					table_id: 8862239641735065602L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:observer_dependent_block"
+				id: "7AFD000000001101"
+				milestone: "observe/entangled"
+				type: "auram:quantum_milestone"
+			}]
+			title: "A Shared Observation"
+			x: 21.877d
+			y: 13.734d
+		}
+		{
+			dependencies: ["7AFD000000001100"]
+			description: [
+				"{\"text\":\"Entangled Observation\",\"color\":\"#B3D8FD\",\"bold\":true}"
+				"{\"text\":\"• Release the linked pair by turning away or switching off any powered observer at either end.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Watch from well outside the close-range hold.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A second person or powered observer can keep the selection alive. Ready both ends before making another measurement.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:inert_observer_dependent_block"
+			id: "7AFD000000001200"
+			optional: true
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AFD000000001210"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFD000000001211"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:inert_observer_dependent_block"
+				id: "7AFD000000001201"
+				milestone: "observe/released"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Let Both Ends Go"
+			x: 27.158d
+			y: 17.049d
+		}
+		{
+			dependencies: ["7AFD000000000100"]
+			description: [
+				"{\"text\":\"Redstone Trials\",\"color\":\"#E6AB90\",\"bold\":true}"
+				"{\"text\":\"• Craft an Automated Observer and set it directly next to a qBlock.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Power the opposite side with a lever or redstone input.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Place it as the operator who will earn Quantum XP for its observations. Its placement is recorded in the dimension's data.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:automated_observer"
+			id: "7AFD000000001300"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AFD000000001310"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AFD000000001311"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000001312"
+					table_id: 8862239641735065601L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "qcraft:automated_observer"
+				id: "7AFD000000001301"
+				milestone: "gear/qcraft:automated_observer"
+				type: "auram:quantum_milestone"
+			}]
+			title: "The Redstone Lab"
+			x: -2.171d
+			y: 10.22d
+		}
+		{
+			dependencies: ["7AFD000000001300"]
+			description: [
+				"{\"text\":\"Redstone Trials\",\"color\":\"#E6AB90\",\"bold\":true}"
+				"{\"text\":\"• Power your placed observer while its target is released.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check that the qBlock takes on the face selected by the observer.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Wear Anti-Observation Goggles or stand well clear when testing. Stop other players from holding the block during a new trial.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:automated_observer"
+			id: "7AFD000000001400"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AFD000000001410"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFD000000001411"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 5
+					id: "7AFD000000001412"
+					item: "minecraft:redstone"
+					type: "item"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:automated_observer"
+				id: "7AFD000000001401"
+				milestone: "observe/automation_known"
+				type: "auram:quantum_milestone"
+			}]
+			title: "A Machine Makes the Observation"
+			x: -3.184d
+			y: 14.989d
+		}
+		{
+			dependencies: ["7AFD000000001400"]
+			description: [
+				"{\"text\":\"Redstone Trials\",\"color\":\"#E6AB90\",\"bold\":true}"
+				"{\"text\":\"• Program a Quantum Block with Redstone Block on East and Stone on its other faces.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Put Lever, Observer, Quantum Block and Lamp in a line running west to east.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"All four parts on the same Y level\",\"color\":\"#E6AB90\"}"
+				"{\"text\":\"W  Lever • Observer • qBlock • Lamp  E\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Power on and wait for the lamp. Power off and allow a complete reset before repeating until you've seen the light and dark results.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "minecraft:redstone_lamp"
+			id: "7AFD000000001500"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AFD000000001510"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFD000000001511"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000001512"
+					table_id: 8862239641735065602L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "minecraft:redstone_lamp"
+				id: "7AFD000000001501"
+				milestone: "observe/redstone_known"
+				type: "auram:quantum_milestone"
+			}]
+			title: "A Lamp With Two Answers"
+			x: -4.197d
+			y: 19.758d
+		}
+		{
+			dependencies: [
+				"7AFD000000001500"
+				"7AFD000000001100"
+			]
+			description: [
+				"{\"text\":\"Redstone Trials\",\"color\":\"#E6AB90\",\"bold\":true}"
+				"{\"text\":\"• Run a real randomized lamp trial on your own observer and demonstrate the shared face of an entangled pair.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Use goggles to separate the two tests if you are working close up.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Claim the first personal Adapt Power point for a working lab. The redstone proof comes from the native powered observer displaying Redstone Block.\",\"color\":\"#EEE9DA\"}"
+			]
+			hide_dependency_lines: true
+			icon: "qcraft:quantum_block"
+			id: "7AFD000000001600"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7AFD000000001610"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7AFD000000001611"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AFD000000001612"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AFD000000001613"
+					item: "qcraft:superposition_essence"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000001614"
+					table_id: 8862239641735065603L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.7d
+			tasks: [
+				{
+					icon: "qcraft:quantum_block"
+					id: "7AFD000000001601"
+					milestone: "observe/redstone"
+					type: "auram:quantum_milestone"
+				}
+				{
+					icon: "qcraft:quantum_block"
+					id: "7AFD000000001602"
+					milestone: "observe/entangled"
+					type: "auram:quantum_milestone"
+				}
+			]
+			title: "Commission the Observation Lab"
+			x: -5.211d
+			y: 24.527d
+		}
+		{
+			dependencies: ["7AFD000000000100"]
+			description: [
+				"{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
+				"{\"text\":\"• Craft a Quantum Computer with Copper, Iron, Glowstone Dust, a Glass Pane and Quantum Dust.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Make a second for the receiving station.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Open its native screen to inspect the status. The two computers and pylons will stay fixed while eligible cargo swaps.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:quantum_computer"
+			id: "7AFD000000001700"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AFD000000001710"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AFD000000001711"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000001712"
+					table_id: 8862239641735065601L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "qcraft:quantum_computer"
+				id: "7AFD000000001701"
+				milestone: "gear/qcraft:quantum_computer"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Build the Station Computers"
+			x: -15.259d
+			y: 2.146d
+		}
+		{
+			dependencies: ["7AFD000000001700"]
+			description: [
+				"{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
+				"{\"text\":\"• Put Entanglement Essence between the two unlinked computers.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check that the resulting computers have the same Frequency.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Plan the first build about 12 blocks apart in the same dimension so there is room for both stations and their cargo.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:quantum_computer"
+			id: "7AFD000000001800"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AFD000000001810"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFD000000001811"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:quantum_computer"
+				id: "7AFD000000001801"
+				milestone: "pair/computer_known"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Send to a Paired Station"
+			x: -21.061d
+			y: 5.914d
+		}
+		{
+			dependencies: ["7AFD000000001700"]
+			description: [
+				"{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
+				"{\"text\":\"• Craft a Coolant Cell using two Iron Ingots and Blue Ice.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Insert it through the initiating computer screen or a hopper pointing down into the computer.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"A fresh cell has 100 charges. Keep its slot supplied until the initial swap is ready.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "qcraft:coolant_cell"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AFD000000001900"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AFD000000001910"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AFD000000001911"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "qcraft:coolant_cell"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AFD000000001901"
+				milestone: "gear/qcraft:coolant_cell"
+				type: "auram:quantum_milestone"
+			}]
+			title: "A Cold Start"
+			x: -21.36d
+			y: -5.424d
+		}
+		{
+			dependencies: ["7AFD000000001800"]
+			description: [
+				"{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
+				"{\"text\":\"• Craft eight Observer-Dependent bases with one inward Gold Block face and five Obsidian faces each.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Put four around each computer two blocks out at the same Y level.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"One station viewed from above\",\"color\":\"#BCD9CC\"}"
+				"{\"text\":\"Base two out on each compass arm.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"The face pointed toward the computer is Gold.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Use South Gold on the north base, North Gold on the south base, East Gold on the west base and West Gold on the east base.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:observer_dependent_block"
+			id: "7AFD000000001A00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AFD000000001A10"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AFD000000001A11"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000001A12"
+					table_id: 8862239641735065602L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:observer_dependent_block"
+				id: "7AFD000000001A01"
+				milestone: "imprint/pylon"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Eight Gold Faces"
+			x: -27.762d
+			y: 7.796d
+		}
+		{
+			dependencies: ["7AFD000000001A00"]
+			description: [
+				"{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
+				"{\"text\":\"• Build matching one-high pylons for a 3×3 interior and put a different ordinary cargo block southeast of each computer.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Load both sites and click Energize.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The marked blocks trade places and the source pays coolant. Keep qBlocks, chests, furnaces and other block entities outside the two cargo regions.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:quantum_computer"
+			id: "7AFD000000001B00"
+			rewards: [
+				{
+					amount: 69
+					auto: "no_toast"
+					id: "7AFD000000001B10"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFD000000001B11"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000001B12"
+					item: {
+						Count: 1
+						id: "qcraft:coolant_cell"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000001B13"
+					table_id: 8862239641735065602L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:quantum_computer"
+				id: "7AFD000000001B01"
+				milestone: "swap/basics"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Trade Marked Cargo"
+			x: -34.464d
+			y: 9.678d
+		}
+		{
+			dependencies: ["7AFD000000001B00"]
+			description: [
+				"{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
+				"{\"text\":\"• Remove a used Coolant Cell and combine it with one Blue Ice in any two crafting slots.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check the output is a fully charged cell.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The recipe accepts a worn cell. An actual refill unlocks Ice Salvage, which can return paid Blue Ice as your rank improves.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: {
+				Count: 1
+				id: "qcraft:coolant_cell"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AFD000000001C00"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AFD000000001C10"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFD000000001C11"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000001C12"
+					table_id: 8862239641735065602L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "qcraft:coolant_cell"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AFD000000001C01"
+				milestone: "coolant/refill"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Recharge the Cell"
+			x: -31.622d
+			y: 20.919d
+		}
+		{
+			dependencies: ["7AFD000000001B00"]
+			description: [
+				"{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
+				"{\"text\":\"• Inspect each station's status and compare its four inward gold faces, offsets and heights.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Clear cargo and confirm both regions are fully loaded before trying a new arrangement.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"The Guide lists the installed messages. A mismatched or unloaded pair does not spend a coolant charge.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:quantum_computer"
+			id: "7AFD000000001D00"
+			optional: true
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AFD000000001D10"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFD000000001D11"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:quantum_computer"
+				id: "7AFD000000001D01"
+				milestone: "station/aligned"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Diagnose Before Energizing"
+			x: -41.165d
+			y: 11.559d
+		}
+		{
+			dependencies: ["7AFD000000001B00"]
+			description: [
+				"{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
+				"{\"text\":\"• Move both sets of bases farther out on a matched axis, or add one Obsidian block above every base at both stations.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Run a swap with distinct ordinary cargo in the expanded region.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Match every arm and height. Up to eight blocks along each arm count under the stock scanner.\",\"color\":\"#EEE9DA\"}"
+			]
+			icon: "qcraft:quantum_computer"
+			id: "7AFD000000001E00"
+			rewards: [
+				{
+					amount: 75
+					auto: "no_toast"
+					id: "7AFD000000001E10"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AFD000000001E11"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "qcraft:quantum_computer"
+				id: "7AFD000000001E01"
+				milestone: "swap/expanded"
+				type: "auram:quantum_milestone"
+			}]
+			title: "Increase the Working Envelope"
+			x: -44.713d
+			y: 0.516d
+		}
+		{
+			dependencies: [
+				"7AFD000000001E00"
+				"7AFD000000001C00"
+			]
+			description: [
+				"{\"text\":\"Quantum Stations\",\"color\":\"#BCD9CC\",\"bold\":true}"
+				"{\"text\":\"• Keep paired stations operational with a larger or taller moving region and demonstrate a real coolant refill.\",\"color\":\"#F9F3E6\"}"
+				"{\"text\":\"• Check that the full cargo crosses while the two machines remain fixed.\",\"color\":\"#F9F3E6\"}"
+				""
+				"{\"text\":\"Field note\",\"color\":\"#B5DCAF\",\"bold\":true}"
+				"{\"text\":\"Claim the second personal Adapt Power point. Cryogenic Recovery applies to later successful exchanges once learned.\",\"color\":\"#EEE9DA\"}"
+			]
+			hide_dependency_lines: true
+			icon: "qcraft:quantum_computer"
+			id: "7AFD000000001F00"
+			rewards: [
+				{
+					amount: 132
+					auto: "no_toast"
+					id: "7AFD000000001F10"
+					skill: "auram:quantum"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7AFD000000001F11"
+					skill: "auram:quantum"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AFD000000001F12"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000001F13"
+					item: "qcraft:quantum_dust_block"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AFD000000001F14"
+					table_id: 8862239641735065603L
+					type: "random"
+				}
+			]
+			shape: "diamond"
+			size: 1.7d
+			tasks: [
+				{
+					icon: "qcraft:quantum_computer"
+					id: "7AFD000000001F01"
+					milestone: "swap/expanded"
+					type: "auram:quantum_milestone"
+				}
+				{
+					icon: "qcraft:quantum_computer"
+					id: "7AFD000000001F02"
+					milestone: "coolant/refill"
+					type: "auram:quantum_milestone"
+				}
+			]
+			title: "Quantum Freight in Service"
+			x: -50.887d
+			y: 0.588d
+		}
+	]
+	title: "qCraft Reimagined"
 }

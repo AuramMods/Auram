@@ -1,741 +1,1317 @@
 {
-  id: "7AB1000000000000"
-  group: "7AD1000000000001"
-  filename: "toms_storage"
-  title: "Tom’s Simple Storage"
-  icon: "toms_storage:ts.inventory_connector"
-  order_index: -67
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AB1000000000100"
-      title: "The Inventory Office"
-      icon: "toms_storage:ts.inventory_connector"
-      x: 0d
-      y: 0d
-      description: [
-        "{\"text\":\"Open the books\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Craft, place, carry, or use a Storage Terminal, Crafting Terminal, or Inventory Connector.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Hold Shift over a Tom’s item for its built-in guide. Look up the current recipe in JEI.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"One terminal can start on a single chest. Expand the storage when you need it.\",\"color\":\"#e7ddcb\"}"
-      ]
-      invisible: 1b
-      invisible_until_tasks: 1
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AB1000000000101", type: "auram:accounting_milestone", milestone: "discovery", icon: "toms_storage:ts.inventory_connector"}
-      ]
-      rewards: [
-        {id: "7AB1000000000110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 30}
-        {id: "7AB1000000000111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 1}
-      ]
-    }
-    {
-      id: "7AB1000000000200"
-      title: "The First Terminal"
-      icon: "toms_storage:ts.storage_terminal"
-      x: -2d
-      y: -2d
-      description: [
-        "{\"text\":\"The terminal desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Craft a Storage Terminal and place it against an accessible chest face.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Put a test stack in the chest, then open the terminal. Try the item name and mod sort options.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"A missing item usually points to the terminal’s facing or the filter at an endpoint.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000100"]
-      tasks: [
-        {id: "7AB1000000000201", type: "auram:accounting_milestone", milestone: "hardware/storage_terminal", icon: "toms_storage:ts.storage_terminal"}
-      ]
-      rewards: [
-        {id: "7AB1000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 36}
-        {id: "7AB1000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000000300"
-      title: "Post the First Deposit"
-      icon: "toms_storage:ts.storage_terminal"
-      x: -3.6d
-      y: -3.2d
-      description: [
-        "{\"text\":\"The terminal desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Pick up a stack on the cursor and click in the storage list, or shift-click from your player inventory.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Start with a stack you can identify easily, such as 16 torches.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"The entry count must increase. A successful deposit unlocks Posting Slip.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000200"]
-      tasks: [
-        {id: "7AB1000000000301", type: "auram:accounting_milestone", milestone: "desk/deposit", icon: "toms_storage:ts.storage_terminal"}
-      ]
-      rewards: [
-        {id: "7AB1000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 45}
-        {id: "7AB1000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-        {id: "7AB1000000000312", auto: "disabled", type: "random", table_id: 8840847543505055745L}
-      ]
-    }
-    {
-      id: "7AB1000000000400"
-      title: "Balance the First Entry"
-      icon: "toms_storage:ts.storage_terminal"
-      x: -5.1d
-      y: -2.7d
-      description: [
-        "{\"text\":\"The terminal desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Search for your test item and take a stack from the storage list.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Try a single-item pull using the shortcut shown by the terminal’s current controls.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"To check a partial transfer, leave room for just a few more matching items.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000300"]
-      tasks: [
-        {id: "7AB1000000000401", type: "auram:accounting_milestone", milestone: "desk/withdraw", icon: "toms_storage:ts.storage_terminal"}
-      ]
-      rewards: [
-        {id: "7AB1000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 36}
-        {id: "7AB1000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000000500"
-      title: "A Desk with a Grid"
-      icon: "toms_storage:ts.crafting_terminal"
-      x: -3.8d
-      y: -5.0d
-      description: [
-        "{\"text\":\"The crafting desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Craft the Crafting Terminal from a Storage Terminal, four crafting tables, and four diamonds.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Face it into the stock you want available for crafting. Start with spare planks.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"The player-inventory pull option is separate from the terminal’s storage contents.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000300"]
-      tasks: [
-        {id: "7AB1000000000501", type: "auram:accounting_milestone", milestone: "hardware/crafting_terminal", icon: "toms_storage:ts.crafting_terminal"}
-      ]
-      rewards: [
-        {id: "7AB1000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 45}
-        {id: "7AB1000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000000600"
-      title: "Pay the Crafting Bill"
-      icon: "toms_storage:ts.crafting_terminal"
-      x: -5.3d
-      y: -6.0d
-      description: [
-        "{\"text\":\"The crafting desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Load a planks-to-sticks recipe in the Crafting Terminal and take its result.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Leave more planks in the network and see the grid refill from the stored stock.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"Check the ingredient count after taking the result. Opening a recipe preview earns no work credit.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000500"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AB1000000000601", type: "auram:accounting_milestone", milestone: "desk/craft", icon: "toms_storage:ts.crafting_terminal"}
-      ]
-      rewards: [
-        {id: "7AB1000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 54}
-        {id: "7AB1000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 3}
-        {id: "7AB1000000000612", auto: "disabled", type: "item", item: "toms_storage:ts.inventory_cable", count: 6}
-      ]
-    }
-    {
-      id: "7AB1000000000700"
-      title: "Join the Chest Bank"
-      icon: "toms_storage:ts.inventory_connector"
-      x: 2.1d
-      y: -2.0d
-      description: [
-        "{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Place an Inventory Connector by two chests and face a terminal into it.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Store different items in each chest and open the terminal. Both names should appear.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"Keep separate connectors off the same inventory loop. A barrier entry warns about detected loops.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000100"]
-      tasks: [
-        {id: "7AB1000000000701", type: "auram:accounting_milestone", milestone: "hardware/inventory_connector", icon: "toms_storage:ts.inventory_connector"}
-      ]
-      rewards: [
-        {id: "7AB1000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 36}
-        {id: "7AB1000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000000800"
-      title: "Read the Slot Count"
-      icon: "toms_storage:ts.inventory_connector"
-      x: 3.8d
-      y: -3.2d
-      description: [
-        "{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Right-click the Inventory Connector once its attached storage is visible.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Read free slots and total slots, then add a chest and take a second reading.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"The audit of a connected inventory unlocks Network Survey.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000700"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AB1000000000801", type: "auram:accounting_milestone", milestone: "network/audit", icon: "toms_storage:ts.inventory_connector"}
-      ]
-      rewards: [
-        {id: "7AB1000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 51}
-        {id: "7AB1000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000000900"
-      title: "Bridge the Gap"
-      icon: "toms_storage:ts.trim"
-      x: 5.4d
-      y: -3.0d
-      description: [
-        "{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Place Inventory Trim between the chest bank and a disconnected chest.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Put a separate test item in the far chest. It should appear after the connector refreshes.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"Trim carries adjacency. For a long route into another room, use cable and a directed endpoint.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000800"]
-      tasks: [
-        {id: "7AB1000000000901", type: "auram:accounting_milestone", milestone: "hardware/trim", icon: "toms_storage:ts.trim"}
-      ]
-      rewards: [
-        {id: "7AB1000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 33}
-        {id: "7AB1000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000000A00"
-      title: "Match the Joinery"
-      icon: "toms_storage:ts.paint_kit"
-      x: 7.3d
-      y: -3.5d
-      description: [
-        "{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Sneak-use a Paint Kit on a full decorative block. Use it normally on compatible Inventory Trim to paint it.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• To recover plain trim, use its native cleaning recipe with a Water Bucket.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"Test with a spare piece where you can see the change.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000900"]
-      tasks: [
-        {id: "7AB1000000000A01", type: "auram:accounting_milestone", milestone: "hardware/paint_kit", icon: "toms_storage:ts.paint_kit"}
-      ]
-      rewards: [
-        {id: "7AB1000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 33}
-        {id: "7AB1000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 1}
-      ]
-    }
-    {
-      id: "7AB1000000000B00"
-      title: "Expose an Awkward Face"
-      icon: "toms_storage:ts.inventory_proxy"
-      x: 4.2d
-      y: -5.0d
-      description: [
-        "{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Aim an Inventory Proxy at the inventory face you want to expose.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Connect a pipe or terminal to the proxy and pass a test item through it.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"Use a proxy when access to one precise face matters. Check any side rules the target machine uses.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000800"]
-      tasks: [
-        {id: "7AB1000000000B01", type: "auram:accounting_milestone", milestone: "hardware/inventory_proxy", icon: "toms_storage:ts.inventory_proxy"}
-      ]
-      rewards: [
-        {id: "7AB1000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 39}
-        {id: "7AB1000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000000C00"
-      title: "Make a Collection Chute"
-      icon: "toms_storage:ts.open_crate"
-      x: 5.0d
-      y: -6.6d
-      description: [
-        "{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Place an Open Crate with a clear exit and feed a few cheap items into it.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Add a suitable collection system beneath the exit before sending a full batch.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"Items leave the crate as entities. Test the catch area before relying on the chute.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000B00"]
-      tasks: [
-        {id: "7AB1000000000C01", type: "auram:accounting_milestone", milestone: "hardware/open_crate", icon: "toms_storage:ts.open_crate"}
-      ]
-      rewards: [
-        {id: "7AB1000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 33}
-        {id: "7AB1000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 1}
-      ]
-    }
-    {
-      id: "7AB1000000000D00"
-      title: "Build the Frame Around It"
-      icon: "toms_storage:ts.inventory_cable_framed"
-      x: 6.1d
-      y: -4.7d
-      description: [
-        "{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Use four sticks around an Inventory Cable or an Inventory Cable Connector to frame it.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Keep the exposed face of the framed connector aimed at the same destination.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"Put a framed and unframed section side by side and confirm they route stock together.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000800"]
-      tasks: [
-        {id: "7AB1000000000D01", type: "auram:accounting_milestone", milestone: "hardware/inventory_cable_framed", icon: "toms_storage:ts.inventory_cable_framed"}
-        {id: "7AB1000000000D02", type: "auram:accounting_milestone", milestone: "hardware/inventory_cable_connector_framed", icon: "toms_storage:ts.inventory_cable_connector_framed"}
-      ]
-      rewards: [
-        {id: "7AB1000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 33}
-        {id: "7AB1000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000000E00"
-      title: "Run Cable to the Next Room"
-      icon: "toms_storage:ts.inventory_cable"
-      x: 2.1d
-      y: 1.5d
-      description: [
-        "{\"text\":\"Routing desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Place Inventory Cable from an Inventory Connector toward a distant chest.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Finish the run with an Inventory Cable Connector aimed into the chest.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"Put a named or uncommon item in the far chest and find it from the storage terminal.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000100"]
-      tasks: [
-        {id: "7AB1000000000E01", type: "auram:accounting_milestone", milestone: "hardware/inventory_cable", icon: "toms_storage:ts.inventory_cable"}
-        {id: "7AB1000000000E02", type: "auram:accounting_milestone", milestone: "hardware/inventory_cable_connector", icon: "toms_storage:ts.inventory_cable_connector"}
-      ]
-      rewards: [
-        {id: "7AB1000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 42}
-        {id: "7AB1000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000000F00"
-      title: "Give One Bank a Rule"
-      icon: "toms_storage:ts.inventory_cable_connector_filtered"
-      x: 3.7d
-      y: 1.2d
-      description: [
-        "{\"text\":\"Routing desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Add two paper and two nether quartz to a cable connector for a filtered endpoint.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Put a sample item in a filter slot. Switch between allow and reject matching and try two test items.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"Change a setting with a clear destination in mind. Keep Last and Priority solve different problems.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000E00"]
-      tasks: [
-        {id: "7AB1000000000F01", type: "auram:accounting_milestone", milestone: "hardware/inventory_cable_connector_filtered", icon: "toms_storage:ts.inventory_cable_connector_filtered"}
-      ]
-      rewards: [
-        {id: "7AB1000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 42}
-        {id: "7AB1000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000001000"
-      title: "File a Working Filter"
-      icon: "toms_storage:ts.inventory_cable_connector_filtered"
-      x: 5.2d
-      y: 1.5d
-      description: [
-        "{\"text\":\"Routing desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Use the panel of a Filtered Inventory Cable Connector to change its allow mode, priority, or Keep Last.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Make an Item Filter to describe several accepted items. Inspect its exact-match options.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"When two banks can take the same item, Higher Priority fills first. Keep Last retains a template item in a slot.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000F00"]
-      tasks: [
-        {id: "7AB1000000001001", type: "auram:accounting_milestone", milestone: "routing/endpoint", icon: "toms_storage:ts.inventory_cable_connector_filtered"}
-        {id: "7AB1000000001002", type: "auram:accounting_milestone", milestone: "hardware/item_filter", icon: "toms_storage:ts.item_filter"}
-      ]
-      rewards: [
-        {id: "7AB1000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 48}
-        {id: "7AB1000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-        {id: "7AB1000000001012", auto: "disabled", type: "random", table_id: 8840847543505055746L}
-      ]
-    }
-    {
-      id: "7AB1000000001100"
-      title: "File by Tag"
-      icon: "toms_storage:ts.tag_item_filter"
-      x: 6.9d
-      y: 0.7d
-      description: [
-        "{\"text\":\"Routing desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Upgrade an Item Filter with a comparator and a name tag.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Enter a useful tag such as minecraft:planks for a woodworking bank and test two kinds of plank.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"JEI and advanced tooltips can help identify items the tag actually includes.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000001000"]
-      tasks: [
-        {id: "7AB1000000001101", type: "auram:accounting_milestone", milestone: "hardware/tag_item_filter", icon: "toms_storage:ts.tag_item_filter"}
-      ]
-      rewards: [
-        {id: "7AB1000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 36}
-        {id: "7AB1000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000001200"
-      title: "File by Existing Stock"
-      icon: "toms_storage:ts.polymorphic_item_filter"
-      x: 6.9d
-      y: 2.7d
-      description: [
-        "{\"text\":\"Routing desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Upgrade an Item Filter with a comparator and diamond. Prime the destination with an item it should accept.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Test it with a matching item and then a new item type.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"A newly empty destination can no longer serve as a template. Keep a sample where appropriate.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000001000"]
-      tasks: [
-        {id: "7AB1000000001201", type: "auram:accounting_milestone", milestone: "hardware/polymorphic_item_filter", icon: "toms_storage:ts.polymorphic_item_filter"}
-      ]
-      rewards: [
-        {id: "7AB1000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 36}
-        {id: "7AB1000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000001300"
-      title: "Build a Dispatch Line"
-      icon: "toms_storage:ts.inventory_hopper_basic"
-      x: 3.0d
-      y: 3.0d
-      description: [
-        "{\"text\":\"Dispatch and stock\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Attach a Basic Inventory Hopper so at least one side reaches your cable network.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Use a held item to set its filter. Use a sneaking empty hand to clear the filter later.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"When extracting from the network, the filter is required. Redstone can disable the hopper.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000E00"]
-      tasks: [
-        {id: "7AB1000000001301", type: "auram:accounting_milestone", milestone: "hardware/inventory_hopper_basic", icon: "toms_storage:ts.inventory_hopper_basic"}
-      ]
-      rewards: [
-        {id: "7AB1000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 42}
-        {id: "7AB1000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000001400"
-      title: "Send the First Item"
-      icon: "toms_storage:ts.inventory_hopper_basic"
-      x: 4.5d
-      y: 4.4d
-      description: [
-        "{\"text\":\"Dispatch and stock\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Set the filter on your hopper, enable the line, and put a few matching items into its source.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Check the destination gains an item while the source loses one.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"This real transfer unlocks Scheduled Dispatch. A full or refusing destination leaves the line waiting.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000001300"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AB1000000001401", type: "auram:accounting_milestone", milestone: "routing/filter", icon: "toms_storage:ts.inventory_hopper_basic"}
-        {id: "7AB1000000001402", type: "auram:accounting_milestone", milestone: "routing/dispatch", icon: "toms_storage:ts.inventory_hopper_basic"}
-      ]
-      rewards: [
-        {id: "7AB1000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 54}
-        {id: "7AB1000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 3}
-      ]
-    }
-    {
-      id: "7AB1000000001500"
-      title: "Set a Reorder Point"
-      icon: "toms_storage:ts.level_emitter"
-      x: 1.4d
-      y: 3.4d
-      description: [
-        "{\"text\":\"Dispatch and stock\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Point a Level Emitter at a stock inventory or connect it to the cable bank. Place a lamp on its output side.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Set the stock item, threshold, and comparison in the panel. Submit the threshold with the item set.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"Use Less Than for a reorder lamp or Greater Than for a surplus warning.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000E00"]
-      tasks: [
-        {id: "7AB1000000001501", type: "auram:accounting_milestone", milestone: "hardware/level_emitter", icon: "toms_storage:ts.level_emitter"}
-        {id: "7AB1000000001502", type: "auram:accounting_milestone", milestone: "stock/configure", icon: "toms_storage:ts.level_emitter"}
-      ]
-      rewards: [
-        {id: "7AB1000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 48}
-        {id: "7AB1000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000001600"
-      title: "Count the Change"
-      icon: "toms_storage:ts.level_emitter"
-      x: 1.8d
-      y: 5.1d
-      description: [
-        "{\"text\":\"Dispatch and stock\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Add or remove the configured stock until the inventory crosses the threshold.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Watch the lamp turn on or off. At the stock setting, an exact equality is off.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"A genuine output change unlocks Steady Signal for small restock fluctuations.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000001500"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AB1000000001601", type: "auram:accounting_milestone", milestone: "stock/signal", icon: "toms_storage:ts.level_emitter"}
-      ]
-      rewards: [
-        {id: "7AB1000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 54}
-        {id: "7AB1000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 3}
-      ]
-    }
-    {
-      id: "7AB1000000001700"
-      title: "Bring the Desk Along"
-      icon: "toms_storage:ts.wireless_terminal"
-      x: -2d
-      y: 1.7d
-      description: [
-        "{\"text\":\"Portable desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Build a Wireless Terminal and point it directly at a visible terminal across the room.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Hold it in a hand for the test. Face the terminal before using the handheld.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"The default aiming reach is 16 blocks. Check the world’s setting if it differs.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000100"]
-      tasks: [
-        {id: "7AB1000000001701", type: "auram:accounting_milestone", milestone: "hardware/wireless_terminal", icon: "toms_storage:ts.wireless_terminal"}
-      ]
-      rewards: [
-        {id: "7AB1000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 39}
-        {id: "7AB1000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000001800"
-      title: "Open it from the Door"
-      icon: "toms_storage:ts.wireless_terminal"
-      x: -3.8d
-      y: 2.1d
-      description: [
-        "{\"text\":\"Portable desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Back away from a working terminal and open it with the Wireless Terminal in your hand.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Confirm it opens the correct stock. Move behind a solid wall to compare line of sight.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"An accepted opening unlocks Portable Desk.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000001700"]
-      tasks: [
-        {id: "7AB1000000001801", type: "auram:accounting_milestone", milestone: "remote/aimed", icon: "toms_storage:ts.wireless_terminal"}
-      ]
-      rewards: [
-        {id: "7AB1000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 48}
-        {id: "7AB1000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000001900"
-      title: "Bind the Advanced Desk"
-      icon: "toms_storage:ts.adv_wireless_terminal"
-      x: -5.1d
-      y: 3.4d
-      description: [
-        "{\"text\":\"Portable desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Smith your handheld with a Netherite Upgrade template and netherite ingot, then sneak-use it on a terminal.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Step away and use the Advanced Wireless Terminal or its assigned key to open the bound storage.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"The chunk with the terminal must be loaded. Keep the item’s binding tooltip handy.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000001800"]
-      shape: "diamond"
-      size: 1.2d
-      tasks: [
-        {id: "7AB1000000001901", type: "auram:accounting_milestone", milestone: "remote/bound", icon: "toms_storage:ts.adv_wireless_terminal"}
-      ]
-      rewards: [
-        {id: "7AB1000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 57}
-        {id: "7AB1000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 3}
-      ]
-    }
-    {
-      id: "7AB1000000001A00"
-      title: "Keep Access Across Town"
-      icon: "toms_storage:ts.adv_wireless_terminal"
-      x: -6.6d
-      y: 3.4d
-      description: [
-        "{\"text\":\"Portable desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Build a working beacon within eight blocks of the bound terminal. The default same-dimension threshold is level one.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Travel beyond short-range access, keep the target chunk loaded, and open it again.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"The terminal’s beacon indicator and the world’s wireless settings show the actual requirement.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000001900"]
-      tasks: [
-        {id: "7AB1000000001A01", type: "auram:accounting_milestone", milestone: "remote/beacon", icon: "toms_storage:ts.adv_wireless_terminal"}
-      ]
-      rewards: [
-        {id: "7AB1000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 63}
-        {id: "7AB1000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 3}
-      ]
-    }
-    {
-      id: "7AB1000000001B00"
-      title: "Take the Desk Through a Portal"
-      icon: "toms_storage:ts.adv_wireless_terminal"
-      x: -8.1d
-      y: 3.8d
-      description: [
-        "{\"text\":\"Portable desk\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Use an active level-four beacon near the bound terminal under default settings.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Leave the home terminal chunk loaded, travel to another dimension, and use the bound handheld.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"This branch is optional on servers that disable interdimensional wireless access.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000001A00"]
-      shape: "hexagon"
-      size: 1.2d
-      tasks: [
-        {id: "7AB1000000001B01", type: "auram:accounting_milestone", milestone: "remote/dimension", icon: "toms_storage:ts.adv_wireless_terminal"}
-      ]
-      rewards: [
-        {id: "7AB1000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 66}
-        {id: "7AB1000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 3}
-      ]
-    }
-    {
-      id: "7AB1000000001C00"
-      title: "Name a Private Stock Channel"
-      icon: "toms_storage:ts.inventory_cable_connector"
-      x: -2.8d
-      y: 3.8d
-      description: [
-        "{\"text\":\"Private inventory link\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Build a normal cable connector and aim it into a working beacon. Connect its cable side to the inventory you want to share.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Open Inventory Link, create a private channel, and set the endpoint to provide stock.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"A paired cable endpoint takes the same channel in access mode. Both endpoints need loaded chunks.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000001700"]
-      tasks: [
-        {id: "7AB1000000001C01", type: "auram:accounting_milestone", milestone: "hardware/inventory_cable_connector", icon: "toms_storage:ts.inventory_cable_connector"}
-      ]
-      rewards: [
-        {id: "7AB1000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 42}
-        {id: "7AB1000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 2}
-      ]
-    }
-    {
-      id: "7AB1000000001D00"
-      title: "Receive Stock at the Other Desk"
-      icon: "toms_storage:ts.inventory_cable_connector"
-      x: -3.5d
-      y: 5.5d
-      description: [
-        "{\"text\":\"Private inventory link\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• At a second stock bank, aim a cable connector into its beacon and select your channel in access mode.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• Check the receiving terminal for an item available only from the provider network.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"Default inventory linking is same-dimension at level one and cross-dimension at level two. This branch follows server settings.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000001C00"]
-      shape: "hexagon"
-      size: 1.2d
-      tasks: [
-        {id: "7AB1000000001D01", type: "auram:accounting_milestone", milestone: "remote/link", icon: "toms_storage:ts.inventory_cable_connector"}
-      ]
-      rewards: [
-        {id: "7AB1000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 63}
-        {id: "7AB1000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 3}
-      ]
-    }
-    {
-      id: "7AB1000000001E00"
-      title: "Sign the Master Ledger"
-      icon: "toms_storage:ts.inventory_connector"
-      x: 0d
-      y: -2.7d
-      description: [
-        "{\"text\":\"Close the books\",\"color\":\"#72deca\",\"bold\":true}"
-        "{\"text\":\"• Finish a posted withdrawal, paid craft, connector audit, filtered endpoint, hopper transfer, stock signal, and bound handheld opening.\",\"color\":\"#fff4df\"}"
-        "{\"text\":\"• The terminal, routing, monitoring, and portable branches can be completed in parallel.\",\"color\":\"#fff4df\"}"
-        ""
-        "{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
-        "{\"text\":\"The ledger is signed for operating the shop. Private beacon networks remain a separate specialty.\",\"color\":\"#e7ddcb\"}"
-      ]
-      dependencies: ["7AB1000000000400", "7AB1000000000600", "7AB1000000000800", "7AB1000000001000", "7AB1000000001400", "7AB1000000001600", "7AB1000000001900"]
-      hide_dependency_lines: 1b
-      shape: "hexagon"
-      size: 1.85d
-      tasks: [
-        {id: "7AB1000000001E01", type: "auram:accounting_milestone", milestone: "desk/withdraw", icon: "toms_storage:ts.inventory_connector"}
-        {id: "7AB1000000001E02", type: "auram:accounting_milestone", milestone: "desk/craft", icon: "toms_storage:ts.inventory_connector"}
-        {id: "7AB1000000001E03", type: "auram:accounting_milestone", milestone: "network/audit", icon: "toms_storage:ts.inventory_connector"}
-        {id: "7AB1000000001E04", type: "auram:accounting_milestone", milestone: "routing/endpoint", icon: "toms_storage:ts.inventory_connector"}
-        {id: "7AB1000000001E05", type: "auram:accounting_milestone", milestone: "routing/dispatch", icon: "toms_storage:ts.inventory_connector"}
-        {id: "7AB1000000001E06", type: "auram:accounting_milestone", milestone: "stock/signal", icon: "toms_storage:ts.inventory_connector"}
-        {id: "7AB1000000001E07", type: "auram:accounting_milestone", milestone: "remote/bound", icon: "toms_storage:ts.inventory_connector"}
-      ]
-      rewards: [
-        {id: "7AB1000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:accounting", amount: 99}
-        {id: "7AB1000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:accounting", amount: 5}
-        {id: "7AB1000000001E12", auto: "no_toast", type: "auram:adapt_power", amount: 1}
-        {id: "7AB1000000001E13", auto: "disabled", type: "item", item: "toms_storage:ts.inventory_cable", count: 24}
-        {id: "7AB1000000001E14", auto: "disabled", type: "item", item: "toms_storage:ts.inventory_cable_connector_filtered", count: 2}
-        {id: "7AB1000000001E15", auto: "disabled", type: "random", table_id: 8840847543505055747L}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "toms_storage"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "toms_storage:ts.inventory_connector"
+	id: "7AB1000000000000"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Open the books\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Craft, place, carry, or use a Storage Terminal, Crafting Terminal, or Inventory Connector.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Hold Shift over a Tom’s item for its built-in guide. Look up the current recipe in JEI.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"One terminal can start on a single chest. Expand the storage when you need it.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.inventory_connector"
+			id: "7AB1000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AB1000000000110"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AB1000000000111"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "toms_storage:ts.inventory_connector"
+				id: "7AB1000000000101"
+				milestone: "discovery"
+				type: "auram:accounting_milestone"
+			}]
+			title: "The Inventory Office"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7AB1000000000100"]
+			description: [
+				"{\"text\":\"The terminal desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Craft a Storage Terminal and place it against an accessible chest face.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Put a test stack in the chest, then open the terminal. Try the item name and mod sort options.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"A missing item usually points to the terminal’s facing or the filter at an endpoint.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.storage_terminal"
+			id: "7AB1000000000200"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AB1000000000210"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000000211"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.storage_terminal"
+				id: "7AB1000000000201"
+				milestone: "hardware/storage_terminal"
+				type: "auram:accounting_milestone"
+			}]
+			title: "The First Terminal"
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7AB1000000000200"]
+			description: [
+				"{\"text\":\"The terminal desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Pick up a stack on the cursor and click in the storage list, or shift-click from your player inventory.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Start with a stack you can identify easily, such as 16 torches.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"The entry count must increase. A successful deposit unlocks Posting Slip.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.storage_terminal"
+			id: "7AB1000000000300"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AB1000000000310"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000000311"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AB1000000000312"
+					table_id: 8840847543505055745L
+					type: "random"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.storage_terminal"
+				id: "7AB1000000000301"
+				milestone: "desk/deposit"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Post the First Deposit"
+			x: -3.6d
+			y: -3.2d
+		}
+		{
+			dependencies: ["7AB1000000000300"]
+			description: [
+				"{\"text\":\"The terminal desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Search for your test item and take a stack from the storage list.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Try a single-item pull using the shortcut shown by the terminal’s current controls.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"To check a partial transfer, leave room for just a few more matching items.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.storage_terminal"
+			id: "7AB1000000000400"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AB1000000000410"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000000411"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.storage_terminal"
+				id: "7AB1000000000401"
+				milestone: "desk/withdraw"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Balance the First Entry"
+			x: -5.1d
+			y: -2.7d
+		}
+		{
+			dependencies: ["7AB1000000000300"]
+			description: [
+				"{\"text\":\"The crafting desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Craft the Crafting Terminal from a Storage Terminal, four crafting tables, and four diamonds.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Face it into the stock you want available for crafting. Start with spare planks.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"The player-inventory pull option is separate from the terminal’s storage contents.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.crafting_terminal"
+			id: "7AB1000000000500"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AB1000000000510"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000000511"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.crafting_terminal"
+				id: "7AB1000000000501"
+				milestone: "hardware/crafting_terminal"
+				type: "auram:accounting_milestone"
+			}]
+			title: "A Desk with a Grid"
+			x: -3.8d
+			y: -5.0d
+		}
+		{
+			dependencies: ["7AB1000000000500"]
+			description: [
+				"{\"text\":\"The crafting desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Load a planks-to-sticks recipe in the Crafting Terminal and take its result.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Leave more planks in the network and see the grid refill from the stored stock.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"Check the ingredient count after taking the result. Opening a recipe preview earns no work credit.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.crafting_terminal"
+			id: "7AB1000000000600"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AB1000000000610"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AB1000000000611"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 6
+					id: "7AB1000000000612"
+					item: "toms_storage:ts.inventory_cable"
+					type: "item"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "toms_storage:ts.crafting_terminal"
+				id: "7AB1000000000601"
+				milestone: "desk/craft"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Pay the Crafting Bill"
+			x: -5.3d
+			y: -6.0d
+		}
+		{
+			dependencies: ["7AB1000000000100"]
+			description: [
+				"{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Place an Inventory Connector by two chests and face a terminal into it.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Store different items in each chest and open the terminal. Both names should appear.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"Keep separate connectors off the same inventory loop. A barrier entry warns about detected loops.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.inventory_connector"
+			id: "7AB1000000000700"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AB1000000000710"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000000711"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.inventory_connector"
+				id: "7AB1000000000701"
+				milestone: "hardware/inventory_connector"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Join the Chest Bank"
+			x: 2.1d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7AB1000000000700"]
+			description: [
+				"{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Right-click the Inventory Connector once its attached storage is visible.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Read free slots and total slots, then add a chest and take a second reading.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"The audit of a connected inventory unlocks Network Survey.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.inventory_connector"
+			id: "7AB1000000000800"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AB1000000000810"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000000811"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "toms_storage:ts.inventory_connector"
+				id: "7AB1000000000801"
+				milestone: "network/audit"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Read the Slot Count"
+			x: 3.8d
+			y: -3.2d
+		}
+		{
+			dependencies: ["7AB1000000000800"]
+			description: [
+				"{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Place Inventory Trim between the chest bank and a disconnected chest.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Put a separate test item in the far chest. It should appear after the connector refreshes.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"Trim carries adjacency. For a long route into another room, use cable and a directed endpoint.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.trim"
+			id: "7AB1000000000900"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AB1000000000910"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000000911"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.trim"
+				id: "7AB1000000000901"
+				milestone: "hardware/trim"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Bridge the Gap"
+			x: 5.4d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7AB1000000000900"]
+			description: [
+				"{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Sneak-use a Paint Kit on a full decorative block. Use it normally on compatible Inventory Trim to paint it.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• To recover plain trim, use its native cleaning recipe with a Water Bucket.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"Test with a spare piece where you can see the change.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: {
+				Count: 1
+				id: "toms_storage:ts.paint_kit"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AB1000000000A00"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AB1000000000A10"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AB1000000000A11"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: {
+					Count: 1
+					id: "toms_storage:ts.paint_kit"
+					tag: {
+						Damage: 0
+					}
+				}
+				id: "7AB1000000000A01"
+				milestone: "hardware/paint_kit"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Match the Joinery"
+			x: 7.3d
+			y: -3.5d
+		}
+		{
+			dependencies: ["7AB1000000000800"]
+			description: [
+				"{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Aim an Inventory Proxy at the inventory face you want to expose.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Connect a pipe or terminal to the proxy and pass a test item through it.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"Use a proxy when access to one precise face matters. Check any side rules the target machine uses.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.inventory_proxy"
+			id: "7AB1000000000B00"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AB1000000000B10"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000000B11"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.inventory_proxy"
+				id: "7AB1000000000B01"
+				milestone: "hardware/inventory_proxy"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Expose an Awkward Face"
+			x: 4.2d
+			y: -5.0d
+		}
+		{
+			dependencies: ["7AB1000000000B00"]
+			description: [
+				"{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Place an Open Crate with a clear exit and feed a few cheap items into it.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Add a suitable collection system beneath the exit before sending a full batch.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"Items leave the crate as entities. Test the catch area before relying on the chute.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.open_crate"
+			id: "7AB1000000000C00"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AB1000000000C10"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AB1000000000C11"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.open_crate"
+				id: "7AB1000000000C01"
+				milestone: "hardware/open_crate"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Make a Collection Chute"
+			x: 5.0d
+			y: -6.6d
+		}
+		{
+			dependencies: ["7AB1000000000800"]
+			description: [
+				"{\"text\":\"Local banks\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Use four sticks around an Inventory Cable or an Inventory Cable Connector to frame it.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Keep the exposed face of the framed connector aimed at the same destination.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"Put a framed and unframed section side by side and confirm they route stock together.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.inventory_cable_framed"
+			id: "7AB1000000000D00"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AB1000000000D10"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000000D11"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "toms_storage:ts.inventory_cable_framed"
+					id: "7AB1000000000D01"
+					milestone: "hardware/inventory_cable_framed"
+					type: "auram:accounting_milestone"
+				}
+				{
+					icon: "toms_storage:ts.inventory_cable_connector_framed"
+					id: "7AB1000000000D02"
+					milestone: "hardware/inventory_cable_connector_framed"
+					type: "auram:accounting_milestone"
+				}
+			]
+			title: "Build the Frame Around It"
+			x: 6.1d
+			y: -4.7d
+		}
+		{
+			dependencies: ["7AB1000000000100"]
+			description: [
+				"{\"text\":\"Routing desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Place Inventory Cable from an Inventory Connector toward a distant chest.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Finish the run with an Inventory Cable Connector aimed into the chest.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"Put a named or uncommon item in the far chest and find it from the storage terminal.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.inventory_cable"
+			id: "7AB1000000000E00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AB1000000000E10"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000000E11"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "toms_storage:ts.inventory_cable"
+					id: "7AB1000000000E01"
+					milestone: "hardware/inventory_cable"
+					type: "auram:accounting_milestone"
+				}
+				{
+					icon: "toms_storage:ts.inventory_cable_connector"
+					id: "7AB1000000000E02"
+					milestone: "hardware/inventory_cable_connector"
+					type: "auram:accounting_milestone"
+				}
+			]
+			title: "Run Cable to the Next Room"
+			x: 2.1d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7AB1000000000E00"]
+			description: [
+				"{\"text\":\"Routing desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Add two paper and two nether quartz to a cable connector for a filtered endpoint.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Put a sample item in a filter slot. Switch between allow and reject matching and try two test items.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"Change a setting with a clear destination in mind. Keep Last and Priority solve different problems.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.inventory_cable_connector_filtered"
+			id: "7AB1000000000F00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AB1000000000F10"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000000F11"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.inventory_cable_connector_filtered"
+				id: "7AB1000000000F01"
+				milestone: "hardware/inventory_cable_connector_filtered"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Give One Bank a Rule"
+			x: 3.7d
+			y: 1.2d
+		}
+		{
+			dependencies: ["7AB1000000000F00"]
+			description: [
+				"{\"text\":\"Routing desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Use the panel of a Filtered Inventory Cable Connector to change its allow mode, priority, or Keep Last.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Make an Item Filter to describe several accepted items. Inspect its exact-match options.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"When two banks can take the same item, Higher Priority fills first. Keep Last retains a template item in a slot.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.inventory_cable_connector_filtered"
+			id: "7AB1000000001000"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AB1000000001010"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000001011"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AB1000000001012"
+					table_id: 8840847543505055746L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					icon: "toms_storage:ts.inventory_cable_connector_filtered"
+					id: "7AB1000000001001"
+					milestone: "routing/endpoint"
+					type: "auram:accounting_milestone"
+				}
+				{
+					icon: "toms_storage:ts.item_filter"
+					id: "7AB1000000001002"
+					milestone: "hardware/item_filter"
+					type: "auram:accounting_milestone"
+				}
+			]
+			title: "File a Working Filter"
+			x: 5.2d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7AB1000000001000"]
+			description: [
+				"{\"text\":\"Routing desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Upgrade an Item Filter with a comparator and a name tag.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Enter a useful tag such as minecraft:planks for a woodworking bank and test two kinds of plank.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"JEI and advanced tooltips can help identify items the tag actually includes.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.tag_item_filter"
+			id: "7AB1000000001100"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AB1000000001110"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000001111"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.tag_item_filter"
+				id: "7AB1000000001101"
+				milestone: "hardware/tag_item_filter"
+				type: "auram:accounting_milestone"
+			}]
+			title: "File by Tag"
+			x: 6.9d
+			y: 0.7d
+		}
+		{
+			dependencies: ["7AB1000000001000"]
+			description: [
+				"{\"text\":\"Routing desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Upgrade an Item Filter with a comparator and diamond. Prime the destination with an item it should accept.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Test it with a matching item and then a new item type.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"A newly empty destination can no longer serve as a template. Keep a sample where appropriate.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.polymorphic_item_filter"
+			id: "7AB1000000001200"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AB1000000001210"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000001211"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.polymorphic_item_filter"
+				id: "7AB1000000001201"
+				milestone: "hardware/polymorphic_item_filter"
+				type: "auram:accounting_milestone"
+			}]
+			title: "File by Existing Stock"
+			x: 6.9d
+			y: 2.7d
+		}
+		{
+			dependencies: ["7AB1000000000E00"]
+			description: [
+				"{\"text\":\"Dispatch and stock\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Attach a Basic Inventory Hopper so at least one side reaches your cable network.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Use a held item to set its filter. Use a sneaking empty hand to clear the filter later.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"When extracting from the network, the filter is required. Redstone can disable the hopper.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.inventory_hopper_basic"
+			id: "7AB1000000001300"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AB1000000001310"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000001311"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.inventory_hopper_basic"
+				id: "7AB1000000001301"
+				milestone: "hardware/inventory_hopper_basic"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Build a Dispatch Line"
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["7AB1000000001300"]
+			description: [
+				"{\"text\":\"Dispatch and stock\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Set the filter on your hopper, enable the line, and put a few matching items into its source.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Check the destination gains an item while the source loses one.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"This real transfer unlocks Scheduled Dispatch. A full or refusing destination leaves the line waiting.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.inventory_hopper_basic"
+			id: "7AB1000000001400"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AB1000000001410"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AB1000000001411"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [
+				{
+					icon: "toms_storage:ts.inventory_hopper_basic"
+					id: "7AB1000000001401"
+					milestone: "routing/filter"
+					type: "auram:accounting_milestone"
+				}
+				{
+					icon: "toms_storage:ts.inventory_hopper_basic"
+					id: "7AB1000000001402"
+					milestone: "routing/dispatch"
+					type: "auram:accounting_milestone"
+				}
+			]
+			title: "Send the First Item"
+			x: 4.5d
+			y: 4.4d
+		}
+		{
+			dependencies: ["7AB1000000000E00"]
+			description: [
+				"{\"text\":\"Dispatch and stock\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Point a Level Emitter at a stock inventory or connect it to the cable bank. Place a lamp on its output side.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Set the stock item, threshold, and comparison in the panel. Submit the threshold with the item set.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"Use Less Than for a reorder lamp or Greater Than for a surplus warning.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.level_emitter"
+			id: "7AB1000000001500"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AB1000000001510"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000001511"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					icon: "toms_storage:ts.level_emitter"
+					id: "7AB1000000001501"
+					milestone: "hardware/level_emitter"
+					type: "auram:accounting_milestone"
+				}
+				{
+					icon: "toms_storage:ts.level_emitter"
+					id: "7AB1000000001502"
+					milestone: "stock/configure"
+					type: "auram:accounting_milestone"
+				}
+			]
+			title: "Set a Reorder Point"
+			x: 1.4d
+			y: 3.4d
+		}
+		{
+			dependencies: ["7AB1000000001500"]
+			description: [
+				"{\"text\":\"Dispatch and stock\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Add or remove the configured stock until the inventory crosses the threshold.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Watch the lamp turn on or off. At the stock setting, an exact equality is off.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"A genuine output change unlocks Steady Signal for small restock fluctuations.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.level_emitter"
+			id: "7AB1000000001600"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AB1000000001610"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AB1000000001611"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "toms_storage:ts.level_emitter"
+				id: "7AB1000000001601"
+				milestone: "stock/signal"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Count the Change"
+			x: 1.8d
+			y: 5.1d
+		}
+		{
+			dependencies: ["7AB1000000000100"]
+			description: [
+				"{\"text\":\"Portable desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Build a Wireless Terminal and point it directly at a visible terminal across the room.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Hold it in a hand for the test. Face the terminal before using the handheld.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"The default aiming reach is 16 blocks. Check the world’s setting if it differs.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.wireless_terminal"
+			id: "7AB1000000001700"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AB1000000001710"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000001711"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.wireless_terminal"
+				id: "7AB1000000001701"
+				milestone: "hardware/wireless_terminal"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Bring the Desk Along"
+			x: -2.0d
+			y: 1.7d
+		}
+		{
+			dependencies: ["7AB1000000001700"]
+			description: [
+				"{\"text\":\"Portable desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Back away from a working terminal and open it with the Wireless Terminal in your hand.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Confirm it opens the correct stock. Move behind a solid wall to compare line of sight.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"An accepted opening unlocks Portable Desk.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.wireless_terminal"
+			id: "7AB1000000001800"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AB1000000001810"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000001811"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.wireless_terminal"
+				id: "7AB1000000001801"
+				milestone: "remote/aimed"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Open it from the Door"
+			x: -3.8d
+			y: 2.1d
+		}
+		{
+			dependencies: ["7AB1000000001800"]
+			description: [
+				"{\"text\":\"Portable desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Smith your handheld with a Netherite Upgrade template and netherite ingot, then sneak-use it on a terminal.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Step away and use the Advanced Wireless Terminal or its assigned key to open the bound storage.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"The chunk with the terminal must be loaded. Keep the item’s binding tooltip handy.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.adv_wireless_terminal"
+			id: "7AB1000000001900"
+			rewards: [
+				{
+					amount: 57
+					auto: "no_toast"
+					id: "7AB1000000001910"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AB1000000001911"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			tasks: [{
+				icon: "toms_storage:ts.adv_wireless_terminal"
+				id: "7AB1000000001901"
+				milestone: "remote/bound"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Bind the Advanced Desk"
+			x: -5.1d
+			y: 3.4d
+		}
+		{
+			dependencies: ["7AB1000000001900"]
+			description: [
+				"{\"text\":\"Portable desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Build a working beacon within eight blocks of the bound terminal. The default same-dimension threshold is level one.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Travel beyond short-range access, keep the target chunk loaded, and open it again.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"The terminal’s beacon indicator and the world’s wireless settings show the actual requirement.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.adv_wireless_terminal"
+			id: "7AB1000000001A00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AB1000000001A10"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AB1000000001A11"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.adv_wireless_terminal"
+				id: "7AB1000000001A01"
+				milestone: "remote/beacon"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Keep Access Across Town"
+			x: -6.6d
+			y: 3.4d
+		}
+		{
+			dependencies: ["7AB1000000001A00"]
+			description: [
+				"{\"text\":\"Portable desk\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Use an active level-four beacon near the bound terminal under default settings.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Leave the home terminal chunk loaded, travel to another dimension, and use the bound handheld.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"This branch is optional on servers that disable interdimensional wireless access.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.adv_wireless_terminal"
+			id: "7AB1000000001B00"
+			rewards: [
+				{
+					amount: 66
+					auto: "no_toast"
+					id: "7AB1000000001B10"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AB1000000001B11"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				icon: "toms_storage:ts.adv_wireless_terminal"
+				id: "7AB1000000001B01"
+				milestone: "remote/dimension"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Take the Desk Through a Portal"
+			x: -8.1d
+			y: 3.8d
+		}
+		{
+			dependencies: ["7AB1000000001700"]
+			description: [
+				"{\"text\":\"Private inventory link\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Build a normal cable connector and aim it into a working beacon. Connect its cable side to the inventory you want to share.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Open Inventory Link, create a private channel, and set the endpoint to provide stock.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"A paired cable endpoint takes the same channel in access mode. Both endpoints need loaded chunks.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.inventory_cable_connector"
+			id: "7AB1000000001C00"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AB1000000001C10"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AB1000000001C11"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				icon: "toms_storage:ts.inventory_cable_connector"
+				id: "7AB1000000001C01"
+				milestone: "hardware/inventory_cable_connector"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Name a Private Stock Channel"
+			x: -2.8d
+			y: 3.8d
+		}
+		{
+			dependencies: ["7AB1000000001C00"]
+			description: [
+				"{\"text\":\"Private inventory link\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• At a second stock bank, aim a cable connector into its beacon and select your channel in access mode.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• Check the receiving terminal for an item available only from the provider network.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"Default inventory linking is same-dimension at level one and cross-dimension at level two. This branch follows server settings.\",\"color\":\"#e7ddcb\"}"
+			]
+			icon: "toms_storage:ts.inventory_cable_connector"
+			id: "7AB1000000001D00"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AB1000000001D10"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AB1000000001D11"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				icon: "toms_storage:ts.inventory_cable_connector"
+				id: "7AB1000000001D01"
+				milestone: "remote/link"
+				type: "auram:accounting_milestone"
+			}]
+			title: "Receive Stock at the Other Desk"
+			x: -3.5d
+			y: 5.5d
+		}
+		{
+			dependencies: [
+				"7AB1000000000400"
+				"7AB1000000000600"
+				"7AB1000000000800"
+				"7AB1000000001000"
+				"7AB1000000001400"
+				"7AB1000000001600"
+				"7AB1000000001900"
+			]
+			description: [
+				"{\"text\":\"Close the books\",\"color\":\"#72deca\",\"bold\":true}"
+				"{\"text\":\"• Finish a posted withdrawal, paid craft, connector audit, filtered endpoint, hopper transfer, stock signal, and bound handheld opening.\",\"color\":\"#fff4df\"}"
+				"{\"text\":\"• The terminal, routing, monitoring, and portable branches can be completed in parallel.\",\"color\":\"#fff4df\"}"
+				""
+				"{\"text\":\"Desk note\",\"color\":\"#ffc584\",\"bold\":true}"
+				"{\"text\":\"The ledger is signed for operating the shop. Private beacon networks remain a separate specialty.\",\"color\":\"#e7ddcb\"}"
+			]
+			hide_dependency_lines: true
+			icon: "toms_storage:ts.inventory_connector"
+			id: "7AB1000000001E00"
+			rewards: [
+				{
+					amount: 99
+					auto: "no_toast"
+					id: "7AB1000000001E10"
+					skill: "auram:accounting"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AB1000000001E11"
+					skill: "auram:accounting"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AB1000000001E12"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					count: 24
+					id: "7AB1000000001E13"
+					item: "toms_storage:ts.inventory_cable"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AB1000000001E14"
+					item: "toms_storage:ts.inventory_cable_connector_filtered"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AB1000000001E15"
+					table_id: 8840847543505055747L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.85d
+			tasks: [
+				{
+					icon: "toms_storage:ts.inventory_connector"
+					id: "7AB1000000001E01"
+					milestone: "desk/withdraw"
+					type: "auram:accounting_milestone"
+				}
+				{
+					icon: "toms_storage:ts.inventory_connector"
+					id: "7AB1000000001E02"
+					milestone: "desk/craft"
+					type: "auram:accounting_milestone"
+				}
+				{
+					icon: "toms_storage:ts.inventory_connector"
+					id: "7AB1000000001E03"
+					milestone: "network/audit"
+					type: "auram:accounting_milestone"
+				}
+				{
+					icon: "toms_storage:ts.inventory_connector"
+					id: "7AB1000000001E04"
+					milestone: "routing/endpoint"
+					type: "auram:accounting_milestone"
+				}
+				{
+					icon: "toms_storage:ts.inventory_connector"
+					id: "7AB1000000001E05"
+					milestone: "routing/dispatch"
+					type: "auram:accounting_milestone"
+				}
+				{
+					icon: "toms_storage:ts.inventory_connector"
+					id: "7AB1000000001E06"
+					milestone: "stock/signal"
+					type: "auram:accounting_milestone"
+				}
+				{
+					icon: "toms_storage:ts.inventory_connector"
+					id: "7AB1000000001E07"
+					milestone: "remote/bound"
+					type: "auram:accounting_milestone"
+				}
+			]
+			title: "Sign the Master Ledger"
+			x: 0.0d
+			y: -2.7d
+		}
+	]
+	title: "Tom’s Simple Storage"
 }

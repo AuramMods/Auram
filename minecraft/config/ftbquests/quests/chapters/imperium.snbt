@@ -1,970 +1,1636 @@
 {
-  id: "7AAD000000000000"
-  group: "7AD1000000000001"
-  filename: "imperium"
-  title: "Imperium"
-  icon: "imperium:wand"
-  order_index: -71
-  default_quest_shape: "circle"
-  default_hide_dependency_lines: 0b
-  hide_quest_until_deps_complete: 1b
-  quests: [
-    {
-      id: "7AAD000000000100"
-      title: "Register a New Worksite"
-      icon: "imperium:wand"
-      x: 0.0d
-      y: -19.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Open the Imperium guide from Books, including your Book of Holding copy. A Book with eight Lapis Lazuli crafts the field guide.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Make a Roh Wand, Core, Tap or Matter Pylon if you prefer to start directly with the tools.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"The guide reads server settings and your own permissions. Use its Configured Values pages when a working quote differs from an example.\",\"color\":\"#f1e1ce\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      invisible: 1b
-      invisible_until_tasks: 1
-      tasks: [
-        {id: "7AAD000000000101", type: "auram:roh_milestone", milestone: "discovery"}
-      ]
-    }
-    {
-      id: "7AAD000000000200"
-      title: "Cut a Lapis Wand"
-      icon: "imperium:wand"
-      x: -4.0d
-      y: -15.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Craft a Wand from three Lapis Lazuli arranged diagonally. Click two corners of a small test area to set P1 and P2.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Run /roh measure to inspect the volume before requesting any work.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Held wands take priority. One carried wand can act as context; if you have several, hold the one you mean to use.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000100"]
-      tasks: [
-        {id: "7AAD000000000201", type: "item", item: "imperium:wand"}
-      ]
-      rewards: [
-        {id: "7AAD000000000210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 24}
-        {id: "7AAD000000000211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 2}
-        {id: "7AAD000000000212", auto: "disabled", type: "item", item: "minecraft:lapis_lazuli", count: 3}
-      ]
-    }
-    {
-      id: "7AAD000000000300"
-      title: "Give the Network a Name"
-      icon: "imperium:roh_core"
-      x: 4.0d
-      y: -15.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Build a Roh Core from six Obsidian, two Lapis Blocks and an Ender Pearl.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Place it near the test site and crouch-right-click it with the Wand to bind the network identity.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"The stock radius is 64 blocks per axis. A good core location reaches the site, tap and storage from one loaded area.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000100"]
-      tasks: [
-        {id: "7AAD000000000301", type: "item", item: "imperium:roh_core"}
-      ]
-      rewards: [
-        {id: "7AAD000000000310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 30}
-        {id: "7AAD000000000311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000000400"
-      title: "Put a Tap on the Supply"
-      icon: "imperium:roh_energy_tap"
-      x: 5.0d
-      y: -10.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Craft an Energy Tap from a Matter Pylon surrounded by Copper Ingots. Crouch-right-click the Core to link it as an item.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Place the linked tap beside an FE source with a compatible output face.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"The tap funds an actual request. Check its side connection, buffered FE and the Core’s status before changing the construction plan.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000300"]
-      tasks: [
-        {id: "7AAD000000000401", type: "item", item: "imperium:roh_energy_tap"}
-      ]
-      rewards: [
-        {id: "7AAD000000000410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 33}
-        {id: "7AAD000000000411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000000500"
-      title: "Complete the Test Pad"
-      icon: "imperium:roh_core"
-      x: 0.0d
-      y: -6.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Select a small empty area in range with the core-linked Wand and carry enough Cobblestone.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Run /roh set minecraft:cobblestone. Watch Preparing, Accumulation and Applying until the pad actually appears.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Use the reported applied count and check the materials left in your inventory. A queued job is only a request.\",\"color\":\"#f1e1ce\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAD000000000200" "7AAD000000000400"]
-      tasks: [
-        {id: "7AAD000000000501", type: "auram:roh_milestone", milestone: "edit/set"}
-      ]
-      rewards: [
-        {id: "7AAD000000000510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 42}
-        {id: "7AAD000000000511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 4}
-        {id: "7AAD000000000512", auto: "disabled", type: "random", table_id: 8839721643598213121L}
-      ]
-    }
-    {
-      id: "7AAD000000000600"
-      title: "Mark the Ground Before Moving It"
-      icon: "imperium:wand"
-      x: -9.0d
-      y: -5.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Adjust the training selection with /roh shift, /roh expand or /roh contract and run /roh measure again.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Set P1/P2 by hand or use their commands. Use /roh center minecraft:cobblestone in a supplied test area to check the midpoint.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Clear a stale selection before walking away. The guide lists inset, outset, and WorldEdit-style shift syntax.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000500"]
-      tasks: [
-        {id: "7AAD000000000601", type: "item", item: "imperium:wand"}
-      ]
-      rewards: [
-        {id: "7AAD000000000610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 24}
-        {id: "7AAD000000000611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 2}
-      ]
-    }
-    {
-      id: "7AAD000000000700"
-      title: "Stop, Inspect, Restart"
-      icon: "minecraft:redstone"
-      x: -15.0d
-      y: -2.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Run /roh status before an edit. Use /roh abort on a large safe test request and observe the current phase, then inspect what already applied.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Recheck the materials and use the hover details before restarting a smaller request.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"An abort returns unused resources. Already-applied changes can require a separate paid undo.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000600"]
-      tasks: [
-        {id: "7AAD000000000701", type: "item", item: "imperium:roh_core"}
-      ]
-      rewards: [
-        {id: "7AAD000000000710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 24}
-        {id: "7AAD000000000711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 2}
-      ]
-    }
-    {
-      id: "7AAD000000000800"
-      title: "Stock the Pylon"
-      icon: "imperium:matter_pylon"
-      x: -7.0d
-      y: -1.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Craft and link a Matter Pylon, place it beside a chest, then seed the chest with the building blocks and tools for the next order.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Keep an empty slot for intended return items. Record the counts before an edit and compare them afterward.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Pylon storage is checked before your main inventory. A chest connected to a different network is a separate supply.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000500"]
-      tasks: [
-        {id: "7AAD000000000801", type: "item", item: "imperium:matter_pylon"}
-      ]
-      rewards: [
-        {id: "7AAD000000000810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 30}
-        {id: "7AAD000000000811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000000900"
-      title: "Change the Source, Keep the Core"
-      icon: "imperium:roh_mana_tap"
-      x: -13.0d
-      y: 4.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Link a Mana Tap and supply it from Botania. Request an actual edit and watch how the Mana Tap and your carried mana contribute.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Compare the server’s FE and Mana conversion examples. Keep the Energy Tap as a fallback during the test.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Carried mana is eligible while your own request has an online Mana Tap. The Core’s actual prices come from the server.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000800"]
-      tasks: [
-        {id: "7AAD000000000901", type: "item", item: "imperium:roh_mana_tap"}
-      ]
-      rewards: [
-        {id: "7AAD000000000910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 33}
-        {id: "7AAD000000000911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000000A00"
-      title: "Survey Local Aura"
-      icon: "imperium:roh_vis_tap"
-      x: -18.0d
-      y: 8.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Link a Vis Tap in usable Thaumaturge aura. Apply a small test edit and check the surrounding chunks have usable reserve.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Read the recipe for Vis Batteries if you want to buffer recovery during weak moon phases.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"The tap preserves at least half each chunk’s base Vis. Other sources can have priority on a shared Core.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000900"]
-      tasks: [
-        {id: "7AAD000000000A01", type: "item", item: "imperium:roh_vis_tap"}
-      ]
-      rewards: [
-        {id: "7AAD000000000A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 36}
-        {id: "7AAD000000000A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000000B00"
-      title: "Draw from the Altar Ledger"
-      icon: "imperium:roh_blood_tap"
-      x: -14.0d
-      y: 10.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Link a Blood Tap within reach of loaded Blood Altars and make a small Roh request.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• For an eligible manual request, carry both the linked wand and a Blood Orb bound to you to test personal LP fallback.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"The effective LP price appears in the guide. Shared altar supply and your personal Soul Network are separate inputs.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000900"]
-      tasks: [
-        {id: "7AAD000000000B01", type: "item", item: "imperium:roh_blood_tap"}
-      ]
-      rewards: [
-        {id: "7AAD000000000B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 36}
-        {id: "7AAD000000000B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000000C00"
-      title: "Set the Night Shift"
-      icon: "imperium:roh_starlight_tap"
-      x: -10.0d
-      y: 10.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Link a Starlight Tap and use an Astral Sorcery Linking Tool to aim a Focus Crystal or lens at it.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Make a small request and check the loaded connection in Jade at night. Compare the reading under different inputs.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"One stock tap peaks at 0.1 Roh per tick. Crystal source and beam losses determine the actual supply.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000900"]
-      tasks: [
-        {id: "7AAD000000000C01", type: "item", item: "imperium:roh_starlight_tap"}
-      ]
-      rewards: [
-        {id: "7AAD000000000C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 36}
-        {id: "7AAD000000000C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000000D00"
-      title: "Bring a Network Inventory Online"
-      icon: "imperium:matter_pylon"
-      x: -17.0d
-      y: 2.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Connect a Matter Pylon to an AE2 or Refined Storage interface. Submit a small job with accessible blocks, then one whose autocrafting supply is allowed.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Test Tom’s Simple Storage as an inventory route with its own filters and keep-last policy.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Similar physical slots are counted once across routes. Keep both the storage and the game chunk online while testing.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000800"]
-      tasks: [
-        {id: "7AAD000000000D01", type: "item", item: "imperium:matter_pylon"}
-      ]
-      rewards: [
-        {id: "7AAD000000000D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 36}
-        {id: "7AAD000000000D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000000E00"
-      title: "Lower a Real Work Quote"
-      icon: "imperium:roh_enhancer"
-      x: -6.0d
-      y: 4.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Make a Roh Enhancer from a Core and eight Quartz Blocks, link it and place it in range.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Compare the guide’s scan and work quote with the logged cost for the same small job before and after the upgrade.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"The Auram settings subtract ten percentage points per online Enhancer up to fifty percent. Keep the test job’s shape and material the same.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000800"]
-      tasks: [
-        {id: "7AAD000000000E01", type: "item", item: "imperium:roh_enhancer"}
-      ]
-      rewards: [
-        {id: "7AAD000000000E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 36}
-        {id: "7AAD000000000E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 4}
-      ]
-    }
-    {
-      id: "7AAD000000000F00"
-      title: "Schedule a Faster Front"
-      icon: "imperium:roh_accelerator"
-      x: -3.0d
-      y: 8.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Build an Accelerator from a Core and eight Redstone Blocks. Link it and compare two edits with the same layout and actual Roh supply.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Watch time spent Applying, then check the increased work fee and total charge.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Auram caps the actual application at twenty blocks per tick. Extra acceleration consumes Roh and uses the same system ceiling.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000E00"]
-      tasks: [
-        {id: "7AAD000000000F01", type: "item", item: "imperium:roh_accelerator"}
-      ]
-      rewards: [
-        {id: "7AAD000000000F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 39}
-        {id: "7AAD000000000F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 4}
-      ]
-    }
-    {
-      id: "7AAD000000001000"
-      title: "Move the Worksite Boundary"
-      icon: "imperium:roh_amplifier"
-      x: -7.0d
-      y: 8.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Make a Roh Amplifier from a Core and eight Lapis Blocks. Link and place it inside the previous boundary.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Move a small selection beyond the original radius and check the new reach and work fee.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"A regular Amplifier grants a further base radius and multiplies the affected-block ceiling by four at stock settings.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000E00"]
-      tasks: [
-        {id: "7AAD000000001001", type: "item", item: "imperium:roh_amplifier"}
-      ]
-      rewards: [
-        {id: "7AAD000000001010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 39}
-        {id: "7AAD000000001011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 4}
-      ]
-    }
-    {
-      id: "7AAD000000001100"
-      title: "Keep Spare Network Parts"
-      icon: "imperium:roh_enhancer"
-      x: -6.0d
-      y: 13.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Inspect your Core with all three workshop upgrades in range. Choose one named site for economy and another for capacity or speed.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Keep a spare set of parts for moving the worksite.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Compare the absolute Roh cost on the same job before deciding whether a duplicate unit is useful.\",\"color\":\"#f1e1ce\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAD000000000F00" "7AAD000000001000"]
-      tasks: [
-        {id: "7AAD000000001101", type: "item", item: "imperium:roh_enhancer"}
-        {id: "7AAD000000001102", type: "item", item: "imperium:roh_accelerator"}
-        {id: "7AAD000000001103", type: "item", item: "imperium:roh_amplifier"}
-      ]
-      rewards: [
-        {id: "7AAD000000001110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 42}
-        {id: "7AAD000000001111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 4}
-        {id: "7AAD000000001112", auto: "disabled", type: "random", table_id: 8839721643598213122L}
-      ]
-    }
-    {
-      id: "7AAD000000001200"
-      title: "Extend the Survey Across Dimensions"
-      icon: "imperium:roh_multiversal_amplifier"
-      x: -10.0d
-      y: 13.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Craft one Multiversal Amplifier from eight regular Amplifiers and an End Crystal. Link it and place it online on your Core network.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Run a small safe edit from another dimension with the same network, its supply in loaded chunks and required access enabled.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"One unit supplies the remote reach. Regular Amplifiers are the tools that increase the affected-block cap.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000001000"]
-      tasks: [
-        {id: "7AAD000000001201", type: "item", item: "imperium:roh_multiversal_amplifier"}
-      ]
-      rewards: [
-        {id: "7AAD000000001210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 60}
-        {id: "7AAD000000001211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 5}
-      ]
-    }
-    {
-      id: "7AAD000000001300"
-      title: "Pour a Plain Form"
-      icon: "minecraft:stone_bricks"
-      x: 4.0d
-      y: -3.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Try a tiny filled cylinder, such as /roh cyl minecraft:stone 2 1. Carry the stone and choose a clear center on the site.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Read the exact radius and height of your first completed form before increasing them.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Stay with a simple small form while learning. The current larger shape limit and cost stay visible in the guide.\",\"color\":\"#f1e1ce\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAD000000000500"]
-      tasks: [
-        {id: "7AAD000000001301", type: "auram:roh_milestone", milestone: "shape"}
-      ]
-      rewards: [
-        {id: "7AAD000000001310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 36}
-        {id: "7AAD000000001311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 4}
-      ]
-    }
-    {
-      id: "7AAD000000001400"
-      title: "Draw a Hollow Section"
-      icon: "minecraft:cut_copper"
-      x: 7.0d
-      y: 2.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Run /roh hcyl minecraft:stone 3 2 in clear space and inspect the interior. Compare filled and hollow input costs.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• The guide also gives /roh sphere, /roh hsphere, /roh ellipse and /roh hellipse for curved work.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Keep a surface reference so you can compare the actual protrusion in every direction after it applies.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000001300"]
-      tasks: [
-        {id: "7AAD000000001401", type: "auram:roh_milestone", milestone: "edit/hcyl"}
-      ]
-      rewards: [
-        {id: "7AAD000000001410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 39}
-        {id: "7AAD000000001411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 4}
-      ]
-    }
-    {
-      id: "7AAD000000001500"
-      title: "Run a Second Shape Family"
-      icon: "minecraft:sandstone"
-      x: 11.0d
-      y: -2.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Use a small supplied diameter with /roh pyramid minecraft:sandstone 3 and check the finished silhouette.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Rebuild the same form hollow with /roh hpyramid to compare how many blocks it changes.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Clear any scaffold in the interior before testing the hollow form as occupiable space.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000001300"]
-      tasks: [
-        {id: "7AAD000000001501", type: "auram:roh_milestone", milestone: "edit/pyramid"}
-      ]
-      rewards: [
-        {id: "7AAD000000001510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 39}
-        {id: "7AAD000000001511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000001600"
-      title: "Skin a Worksite"
-      icon: "minecraft:stone_brick_wall"
-      x: 5.0d
-      y: 23.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Cover a small existing surface with /roh overlay minecraft:moss_block 1. Test a one-block-thick /roh wall in a new selection.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Compare these with replacing selected blocks inside a volume.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Supply the exact block from your linked storage or main inventory and leave room for any original material.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000001400"]
-      tasks: [
-        {id: "7AAD000000001601", type: "auram:roh_milestone", milestone: "edit/overlay"}
-        {id: "7AAD000000001602", type: "auram:roh_milestone", milestone: "edit/wall"}
-      ]
-      rewards: [
-        {id: "7AAD000000001610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 45}
-        {id: "7AAD000000001611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 4}
-      ]
-    }
-    {
-      id: "7AAD000000001700"
-      title: "Lay a Curve from Three Points"
-      icon: "imperium:spline_wand"
-      x: 15.0d
-      y: 1.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Craft the Spline Wand from a Roh Wand and an Emerald, link it, then add three points with left-click.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Run /roh line minecraft:cobblestone 1 2. Compare the preview with the actual narrow-to-wide path.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Right-click removes the newest point. A Spline Wand uses points independently from cuboid P1/P2.\",\"color\":\"#f1e1ce\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAD000000001300"]
-      tasks: [
-        {id: "7AAD000000001701", type: "item", item: "imperium:spline_wand"}
-        {id: "7AAD000000001702", type: "auram:roh_milestone", milestone: "edit/line"}
-      ]
-      rewards: [
-        {id: "7AAD000000001710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 48}
-        {id: "7AAD000000001711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 5}
-      ]
-    }
-    {
-      id: "7AAD000000001800"
-      title: "Route Around the Pier"
-      icon: "imperium:connection_wand"
-      x: 15.0d
-      y: 20.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Link the Connection Wand and left-click a sample cable or build block. Right-click the target face to schedule the route.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Use Sticky to hug a surface and Manhattan for straight runs. Check the guide before allowing Burrow to remove terrain.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"A successful route pays the actual material and Roh bill. Take a few spare pieces to compare the route with its preview.\",\"color\":\"#f1e1ce\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAD000000001700"]
-      tasks: [
-        {id: "7AAD000000001801", type: "item", item: "imperium:connection_wand"}
-        {id: "7AAD000000001802", type: "auram:roh_milestone", milestone: "edit/connect"}
-      ]
-      rewards: [
-        {id: "7AAD000000001810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 51}
-        {id: "7AAD000000001811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 5}
-      ]
-    }
-    {
-      id: "7AAD000000001900"
-      title: "Let an Echo Mirror the Test"
-      icon: "imperium:echo_wand"
-      x: 18.0d
-      y: 22.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Link an Echo Wand and set its own P1/P2. Run /roh echo split while looking along the intended mirror axis.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Place a test block in the region and inspect the other side. Try the quad and eighths modes in an empty test area.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Use the wand’s crouch-right-click to stop an active echo. Its work uses the creator’s access and supply.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000001800"]
-      tasks: [
-        {id: "7AAD000000001901", type: "item", item: "imperium:echo_wand"}
-      ]
-      rewards: [
-        {id: "7AAD000000001910", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 45}
-        {id: "7AAD000000001911", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 4}
-      ]
-    }
-    {
-      id: "7AAD000000001A00"
-      title: "Account for What Comes Out"
-      icon: "minecraft:iron_pickaxe"
-      x: -7.0d
-      y: 19.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Use /roh replace minecraft:stone minecraft:cobblestone on a small specimen patch with a suitable pickaxe and stocked replacement material.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Compare the returned drops and durability with your expected bill. Try /roh cut and use /roh junk only when you understand its disposal rules.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Auram protects ore-tagged find targets in replace. Keep output space ready before the tool starts cutting.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000001100"]
-      tasks: [
-        {id: "7AAD000000001A01", type: "auram:roh_milestone", milestone: "edit/replace"}
-      ]
-      rewards: [
-        {id: "7AAD000000001A10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 39}
-        {id: "7AAD000000001A11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 4}
-      ]
-    }
-    {
-      id: "7AAD000000001B00"
-      title: "Clear a Source with a Bucket"
-      icon: "minecraft:water_bucket"
-      x: -12.0d
-      y: 23.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Fill a small basin, keep an empty bucket in accessible storage, and select one source cell. Run /roh set minecraft:air.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Read the resulting water bucket in storage. Rebuild the basin and test a solid displacement separately.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Use --hydrophobic for work that should preserve fluid positions. A solid can displace a standalone fluid directly.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000001A00"]
-      tasks: [
-        {id: "7AAD000000001B01", type: "item", item: "minecraft:water_bucket"}
-      ]
-      rewards: [
-        {id: "7AAD000000001B10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 30}
-        {id: "7AAD000000001B11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000001C00"
-      title: "Till a Survey Row"
-      icon: "minecraft:iron_hoe"
-      x: 10.0d
-      y: 9.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Select a short row of Dirt or Grass with air above. Add a Hoe to reachable storage and run /roh till.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Check the actual Farmland row and remaining hoe durability.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Prepare a water source nearby and leave room to harvest or replant.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000001400"]
-      tasks: [
-        {id: "7AAD000000001C01", type: "auram:roh_milestone", milestone: "edit/till"}
-      ]
-      rewards: [
-        {id: "7AAD000000001C10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 33}
-        {id: "7AAD000000001C11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000001D00"
-      title: "Sow Something You Can Replant"
-      icon: "minecraft:wheat_seeds"
-      x: 10.0d
-      y: 15.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Supply Wheat Seeds and run /roh sow minecraft:wheat_seeds over the tilled row.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Use --bonemeal only when the plant accepts it and you have stocked real growth supplies.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Try normal growth first so you can tell seed consumption from a separate fertilizer charge.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000001C00"]
-      tasks: [
-        {id: "7AAD000000001D01", type: "auram:roh_milestone", milestone: "edit/sow"}
-      ]
-      rewards: [
-        {id: "7AAD000000001D10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 36}
-        {id: "7AAD000000001D11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000001E00"
-      title: "Reap, Then Restore the Row"
-      icon: "minecraft:wheat"
-      x: 9.0d
-      y: 23.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Run /roh reap on a ripe sample. Refill the accessible seed supply, then run /roh replant on another ripe row.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Check stored drops and re-established plants. Hold back one unripe row to compare what gets skipped.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Fertilizer, seed, tool, drop storage and Roh each have their own bill. Replanting returns a real work receipt.\",\"color\":\"#f1e1ce\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAD000000001D00"]
-      tasks: [
-        {id: "7AAD000000001E01", type: "auram:roh_milestone", milestone: "edit/reap"}
-        {id: "7AAD000000001E02", type: "auram:roh_milestone", milestone: "edit/replant"}
-      ]
-      rewards: [
-        {id: "7AAD000000001E10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 51}
-        {id: "7AAD000000001E11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 5}
-      ]
-    }
-    {
-      id: "7AAD000000001F00"
-      title: "Lift a Pattern into the Clipboard"
-      icon: "imperium:plan"
-      x: 0.0d
-      y: 1.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Select a small completed shape and run /roh copy. Use /roh save field_sample -a to draft a reusable Matter Plan.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Load it with /roh load field_sample and check the saved clipboard origin before moving.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"The plan records block states. Use separate material and storage planning for anything inside a container.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000000500"]
-      tasks: [
-        {id: "7AAD000000001F01", type: "item", item: "imperium:plan"}
-      ]
-      rewards: [
-        {id: "7AAD000000001F10", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 30}
-        {id: "7AAD000000001F11", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000002000"
-      title: "Turn a Pattern Before You Pay"
-      icon: "imperium:plan"
-      x: -2.5d
-      y: 6.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Try /roh rotate 90 and /roh mirror x on the clipboard. View the transformed shape before placing it.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Use /roh stack 2 on a small selection to see how Imperium lays out repeated copies in the facing direction.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"A transformation changes the copied geometry. Placing it still needs the actual material and Roh bill.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000001F00"]
-      tasks: [
-        {id: "7AAD000000002001", type: "item", item: "imperium:plan"}
-      ]
-      rewards: [
-        {id: "7AAD000000002010", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 33}
-        {id: "7AAD000000002011", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000002100"
-      title: "Run the Missing Materials Report"
-      icon: "imperium:plan"
-      x: 0.0d
-      y: 12.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Run /roh missing field_sample at the intended site and read every shortage in chat.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Stock the main inventory or a linked Pylon and run it again before applying the plan.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"A named report uses the plan’s saved air handling. Verify the same destination before using the quote.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000001F00"]
-      tasks: [
-        {id: "7AAD000000002101", type: "item", item: "imperium:plan"}
-      ]
-      rewards: [
-        {id: "7AAD000000002110", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 30}
-        {id: "7AAD000000002111", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000002200"
-      title: "Build from Your Own Plan"
-      icon: "imperium:plan"
-      x: 0.0d
-      y: 16.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• At a clear destination, load the plan and run /roh paste -a. Check the resulting geometry.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Try the item workflow by linking a Matter Plan to the Core and crouch-using it from the correct position.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"The applied job spends real materials and Roh. Use /roh missing to resolve the whole shortage report first.\",\"color\":\"#f1e1ce\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAD000000002100"]
-      tasks: [
-        {id: "7AAD000000002201", type: "auram:roh_milestone", milestone: "edit/paste"}
-      ]
-      rewards: [
-        {id: "7AAD000000002210", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 54}
-        {id: "7AAD000000002211", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 5}
-      ]
-    }
-    {
-      id: "7AAD000000002300"
-      title: "Put the Last Change Back"
-      icon: "minecraft:chest"
-      x: 3.0d
-      y: 18.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Run /roh undo on a small valid recent edit and verify the original blocks return.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Keep required stored blocks, harvest tools and free slots. Review the result before trying multiple history entries.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Undo queues a separate paid operation. A spent Matter Pod uses a different history path.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000002200"]
-      tasks: [
-        {id: "7AAD000000002301", type: "auram:roh_milestone", milestone: "edit/undo"}
-      ]
-      rewards: [
-        {id: "7AAD000000002310", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 45}
-        {id: "7AAD000000002311", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 4}
-      ]
-    }
-    {
-      id: "7AAD000000002400"
-      title: "Make and Unlink a Plan Copy"
-      icon: "imperium:plan"
-      x: -3.0d
-      y: 15.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Duplicate a Matter Plan with a Book in a crafting grid. Test the standalone linked plan recipe to remove the link.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Keep one archive copy with a clear title and label the current construction copy.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Check the active processing recipe if the output or costs differ on a customized server.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000002100"]
-      tasks: [
-        {id: "7AAD000000002401", type: "item", item: "imperium:plan"}
-      ]
-      rewards: [
-        {id: "7AAD000000002410", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 27}
-        {id: "7AAD000000002411", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 3}
-      ]
-    }
-    {
-      id: "7AAD000000002500"
-      title: "Prepay a Deployment"
-      icon: "imperium:pod"
-      x: 0.0d
-      y: 20.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Keep the plan accessible and run /roh pod field_sample 2. Supply the full bill and watch two paid pods reach your inventory.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Keep one for the actual deployment. Reserve the second if you want to test the salvage route.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Each pod captures a paid bill and a fixed snapshot. Changes made to the original plan later leave the sealed copy intact.\",\"color\":\"#f1e1ce\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAD000000002200"]
-      tasks: [
-        {id: "7AAD000000002501", type: "auram:roh_milestone", milestone: "pod/funded"}
-      ]
-      rewards: [
-        {id: "7AAD000000002510", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 60}
-        {id: "7AAD000000002511", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 5}
-      ]
-    }
-    {
-      id: "7AAD000000002600"
-      title: "Build Where the Core Cannot Reach"
-      icon: "imperium:pod"
-      x: 0.0d
-      y: 25.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Walk to a clear site away from the Core. Stand at the intended anchor and crouch-right-click with one paid pod.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Wait for the deployment report and confirm blocks appeared at their saved offset.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"A dispatched pod uses prepaid materials. Existing matching blocks use no added input, and protection still applies.\",\"color\":\"#f1e1ce\"}"
-      ]
-      shape: "hexagon"
-      size: 1.2d
-      dependencies: ["7AAD000000002500"]
-      tasks: [
-        {id: "7AAD000000002601", type: "auram:roh_milestone", milestone: "pod/deployed"}
-      ]
-      rewards: [
-        {id: "7AAD000000002610", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 63}
-        {id: "7AAD000000002611", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 5}
-      ]
-    }
-    {
-      id: "7AAD000000002700"
-      title: "Reclaim an Unspent Bill"
-      icon: "imperium:pod"
-      x: -3.0d
-      y: 24.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Return to a working linked network with an unused pod in your main hand. Run /roh unpod 1.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Compare the returned item bill and credited Roh with the recorded amount.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"Refunds use the current tax and auxiliary recipe. Leave deployment pods for the separate field test.\",\"color\":\"#f1e1ce\"}"
-      ]
-      dependencies: ["7AAD000000002500"]
-      tasks: [
-        {id: "7AAD000000002701", type: "auram:roh_milestone", milestone: "pod/decomposed"}
-      ]
-      rewards: [
-        {id: "7AAD000000002710", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 45}
-        {id: "7AAD000000002711", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 4}
-      ]
-    }
-    {
-      id: "7AAD000000002800"
-      title: "Sign Off the Survey District"
-      icon: "imperium:roh_core"
-      x: 0.0d
-      y: 30.0d
-      description: [
-        "{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
-        "{\"text\":\"• Complete the first pad, a wall, a replanting job, a Connection Wand route and a reusable paid paste.\",\"color\":\"#e8f5fd\"}"
-        "{\"text\":\"• Send a funded Matter Pod to another site. Check the actual applied areas before signing the district survey.\",\"color\":\"#e8f5fd\"}"
-        ""
-        "{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
-        "{\"text\":\"This charter rewards demonstrated work across a complete network. The spare supply supports a second district or a cooperative build.\",\"color\":\"#f1e1ce\"}"
-      ]
-      shape: "octagon"
-      size: 1.65d
-      dependencies: ["7AAD000000001A00" "7AAD000000001600" "7AAD000000001E00" "7AAD000000001800" "7AAD000000002600"]
-      tasks: [
-        {id: "7AAD000000002801", type: "auram:roh_milestone", milestone: "edit/set"}
-        {id: "7AAD000000002802", type: "auram:roh_milestone", milestone: "edit/wall"}
-        {id: "7AAD000000002803", type: "auram:roh_milestone", milestone: "edit/replant"}
-        {id: "7AAD000000002804", type: "auram:roh_milestone", milestone: "edit/connect"}
-        {id: "7AAD000000002805", type: "auram:roh_milestone", milestone: "edit/paste"}
-        {id: "7AAD000000002806", type: "auram:roh_milestone", milestone: "pod/deployed"}
-      ]
-      rewards: [
-        {id: "7AAD000000002810", auto: "no_toast", type: "auram:adapt_skill_xp", skill: "auram:alteration", amount: 102}
-        {id: "7AAD000000002811", auto: "no_toast", type: "auram:adapt_knowledge", skill: "auram:alteration", amount: 8}
-        {id: "7AAD000000002812", auto: "no_toast", type: "auram:adapt_power", skill: "auram:alteration", amount: 1}
-        {id: "7AAD000000002813", auto: "disabled", type: "item", item: "imperium:roh_core", count: 1}
-        {id: "7AAD000000002814", auto: "disabled", type: "item", item: "imperium:matter_pylon", count: 2}
-        {id: "7AAD000000002815", auto: "disabled", type: "random", table_id: 8839721643598213123L}
-      ]
-    }
-  ]
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "imperium"
+	group: "7AD1000000000001"
+	hide_quest_until_deps_complete: true
+	icon: "imperium:wand"
+	id: "7AAD000000000000"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Open the Imperium guide from Books, including your Book of Holding copy. A Book with eight Lapis Lazuli crafts the field guide.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Make a Roh Wand, Core, Tap or Matter Pylon if you prefer to start directly with the tools.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"The guide reads server settings and your own permissions. Use its Configured Values pages when a working quote differs from an example.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:wand"
+			id: "7AAD000000000100"
+			invisible: true
+			invisible_until_tasks: 1
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				id: "7AAD000000000101"
+				milestone: "discovery"
+				type: "auram:roh_milestone"
+			}]
+			title: "Register a New Worksite"
+			x: 0.0d
+			y: -19.0d
+		}
+		{
+			dependencies: ["7AAD000000000100"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Craft a Wand from three Lapis Lazuli arranged diagonally. Click two corners of a small test area to set P1 and P2.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Run /roh measure to inspect the volume before requesting any work.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Held wands take priority. One carried wand can act as context; if you have several, hold the one you mean to use.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:wand"
+			id: "7AAD000000000200"
+			rewards: [
+				{
+					amount: 24
+					auto: "no_toast"
+					id: "7AAD000000000210"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAD000000000211"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					count: 3
+					id: "7AAD000000000212"
+					item: "minecraft:lapis_lazuli"
+					type: "item"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000201"
+				item: "imperium:wand"
+				type: "item"
+			}]
+			title: "Cut a Lapis Wand"
+			x: -4.0d
+			y: -15.0d
+		}
+		{
+			dependencies: ["7AAD000000000100"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Build a Roh Core from six Obsidian, two Lapis Blocks and an Ender Pearl.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Place it near the test site and crouch-right-click it with the Wand to bind the network identity.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"The stock radius is 64 blocks per axis. A good core location reaches the site, tap and storage from one loaded area.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_core"
+			id: "7AAD000000000300"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AAD000000000310"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000000311"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000301"
+				item: "imperium:roh_core"
+				type: "item"
+			}]
+			title: "Give the Network a Name"
+			x: 4.0d
+			y: -15.0d
+		}
+		{
+			dependencies: ["7AAD000000000300"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Craft an Energy Tap from a Matter Pylon surrounded by Copper Ingots. Crouch-right-click the Core to link it as an item.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Place the linked tap beside an FE source with a compatible output face.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"The tap funds an actual request. Check its side connection, buffered FE and the Core’s status before changing the construction plan.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_energy_tap"
+			id: "7AAD000000000400"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AAD000000000410"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000000411"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000401"
+				item: "imperium:roh_energy_tap"
+				type: "item"
+			}]
+			title: "Put a Tap on the Supply"
+			x: 5.0d
+			y: -10.0d
+		}
+		{
+			dependencies: [
+				"7AAD000000000200"
+				"7AAD000000000400"
+			]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Select a small empty area in range with the core-linked Wand and carry enough Cobblestone.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Run /roh set minecraft:cobblestone. Watch Preparing, Accumulation and Applying until the pad actually appears.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Use the reported applied count and check the materials left in your inventory. A queued job is only a request.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_core"
+			id: "7AAD000000000500"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AAD000000000510"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAD000000000511"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AAD000000000512"
+					table_id: 8839721643598213121L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				id: "7AAD000000000501"
+				milestone: "edit/set"
+				type: "auram:roh_milestone"
+			}]
+			title: "Complete the Test Pad"
+			x: 0.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["7AAD000000000500"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Adjust the training selection with /roh shift, /roh expand or /roh contract and run /roh measure again.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Set P1/P2 by hand or use their commands. Use /roh center minecraft:cobblestone in a supplied test area to check the midpoint.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Clear a stale selection before walking away. The guide lists inset, outset, and WorldEdit-style shift syntax.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:wand"
+			id: "7AAD000000000600"
+			rewards: [
+				{
+					amount: 24
+					auto: "no_toast"
+					id: "7AAD000000000610"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAD000000000611"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000601"
+				item: "imperium:wand"
+				type: "item"
+			}]
+			title: "Mark the Ground Before Moving It"
+			x: -9.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["7AAD000000000600"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Run /roh status before an edit. Use /roh abort on a large safe test request and observe the current phase, then inspect what already applied.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Recheck the materials and use the hover details before restarting a smaller request.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"An abort returns unused resources. Already-applied changes can require a separate paid undo.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "minecraft:redstone"
+			id: "7AAD000000000700"
+			rewards: [
+				{
+					amount: 24
+					auto: "no_toast"
+					id: "7AAD000000000710"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 2
+					auto: "no_toast"
+					id: "7AAD000000000711"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000701"
+				item: "imperium:roh_core"
+				type: "item"
+			}]
+			title: "Stop, Inspect, Restart"
+			x: -15.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7AAD000000000500"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Craft and link a Matter Pylon, place it beside a chest, then seed the chest with the building blocks and tools for the next order.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Keep an empty slot for intended return items. Record the counts before an edit and compare them afterward.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Pylon storage is checked before your main inventory. A chest connected to a different network is a separate supply.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:matter_pylon"
+			id: "7AAD000000000800"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AAD000000000810"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000000811"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000801"
+				item: "imperium:matter_pylon"
+				type: "item"
+			}]
+			title: "Stock the Pylon"
+			x: -7.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["7AAD000000000800"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Link a Mana Tap and supply it from Botania. Request an actual edit and watch how the Mana Tap and your carried mana contribute.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Compare the server’s FE and Mana conversion examples. Keep the Energy Tap as a fallback during the test.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Carried mana is eligible while your own request has an online Mana Tap. The Core’s actual prices come from the server.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_mana_tap"
+			id: "7AAD000000000900"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AAD000000000910"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000000911"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000901"
+				item: "imperium:roh_mana_tap"
+				type: "item"
+			}]
+			title: "Change the Source, Keep the Core"
+			x: -13.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7AAD000000000900"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Link a Vis Tap in usable Thaumaturge aura. Apply a small test edit and check the surrounding chunks have usable reserve.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Read the recipe for Vis Batteries if you want to buffer recovery during weak moon phases.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"The tap preserves at least half each chunk’s base Vis. Other sources can have priority on a shared Core.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_vis_tap"
+			id: "7AAD000000000A00"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAD000000000A10"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000000A11"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000A01"
+				item: "imperium:roh_vis_tap"
+				type: "item"
+			}]
+			title: "Survey Local Aura"
+			x: -18.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["7AAD000000000900"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Link a Blood Tap within reach of loaded Blood Altars and make a small Roh request.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• For an eligible manual request, carry both the linked wand and a Blood Orb bound to you to test personal LP fallback.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"The effective LP price appears in the guide. Shared altar supply and your personal Soul Network are separate inputs.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_blood_tap"
+			id: "7AAD000000000B00"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAD000000000B10"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000000B11"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000B01"
+				item: "imperium:roh_blood_tap"
+				type: "item"
+			}]
+			title: "Draw from the Altar Ledger"
+			x: -14.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["7AAD000000000900"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Link a Starlight Tap and use an Astral Sorcery Linking Tool to aim a Focus Crystal or lens at it.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Make a small request and check the loaded connection in Jade at night. Compare the reading under different inputs.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"One stock tap peaks at 0.1 Roh per tick. Crystal source and beam losses determine the actual supply.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_starlight_tap"
+			id: "7AAD000000000C00"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAD000000000C10"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000000C11"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000C01"
+				item: "imperium:roh_starlight_tap"
+				type: "item"
+			}]
+			title: "Set the Night Shift"
+			x: -10.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["7AAD000000000800"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Connect a Matter Pylon to an AE2 or Refined Storage interface. Submit a small job with accessible blocks, then one whose autocrafting supply is allowed.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Test Tom’s Simple Storage as an inventory route with its own filters and keep-last policy.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Similar physical slots are counted once across routes. Keep both the storage and the game chunk online while testing.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:matter_pylon"
+			id: "7AAD000000000D00"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAD000000000D10"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000000D11"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000D01"
+				item: "imperium:matter_pylon"
+				type: "item"
+			}]
+			title: "Bring a Network Inventory Online"
+			x: -17.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7AAD000000000800"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Make a Roh Enhancer from a Core and eight Quartz Blocks, link it and place it in range.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Compare the guide’s scan and work quote with the logged cost for the same small job before and after the upgrade.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"The Auram settings subtract ten percentage points per online Enhancer up to fifty percent. Keep the test job’s shape and material the same.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_enhancer"
+			id: "7AAD000000000E00"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAD000000000E10"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAD000000000E11"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000E01"
+				item: "imperium:roh_enhancer"
+				type: "item"
+			}]
+			title: "Lower a Real Work Quote"
+			x: -6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7AAD000000000E00"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Build an Accelerator from a Core and eight Redstone Blocks. Link it and compare two edits with the same layout and actual Roh supply.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Watch time spent Applying, then check the increased work fee and total charge.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Auram caps the actual application at twenty blocks per tick. Extra acceleration consumes Roh and uses the same system ceiling.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_accelerator"
+			id: "7AAD000000000F00"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AAD000000000F10"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAD000000000F11"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000000F01"
+				item: "imperium:roh_accelerator"
+				type: "item"
+			}]
+			title: "Schedule a Faster Front"
+			x: -3.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["7AAD000000000E00"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Make a Roh Amplifier from a Core and eight Lapis Blocks. Link and place it inside the previous boundary.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Move a small selection beyond the original radius and check the new reach and work fee.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"A regular Amplifier grants a further base radius and multiplies the affected-block ceiling by four at stock settings.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_amplifier"
+			id: "7AAD000000001000"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AAD000000001010"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAD000000001011"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000001001"
+				item: "imperium:roh_amplifier"
+				type: "item"
+			}]
+			title: "Move the Worksite Boundary"
+			x: -7.0d
+			y: 8.0d
+		}
+		{
+			dependencies: [
+				"7AAD000000000F00"
+				"7AAD000000001000"
+			]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Inspect your Core with all three workshop upgrades in range. Choose one named site for economy and another for capacity or speed.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Keep a spare set of parts for moving the worksite.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Compare the absolute Roh cost on the same job before deciding whether a duplicate unit is useful.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_enhancer"
+			id: "7AAD000000001100"
+			rewards: [
+				{
+					amount: 42
+					auto: "no_toast"
+					id: "7AAD000000001110"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAD000000001111"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					auto: "disabled"
+					id: "7AAD000000001112"
+					table_id: 8839721643598213122L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [
+				{
+					id: "7AAD000000001101"
+					item: "imperium:roh_enhancer"
+					type: "item"
+				}
+				{
+					id: "7AAD000000001102"
+					item: "imperium:roh_accelerator"
+					type: "item"
+				}
+				{
+					id: "7AAD000000001103"
+					item: "imperium:roh_amplifier"
+					type: "item"
+				}
+			]
+			title: "Keep Spare Network Parts"
+			x: -6.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["7AAD000000001000"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Craft one Multiversal Amplifier from eight regular Amplifiers and an End Crystal. Link it and place it online on your Core network.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Run a small safe edit from another dimension with the same network, its supply in loaded chunks and required access enabled.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"One unit supplies the remote reach. Regular Amplifiers are the tools that increase the affected-block cap.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_multiversal_amplifier"
+			id: "7AAD000000001200"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AAD000000001210"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AAD000000001211"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000001201"
+				item: "imperium:roh_multiversal_amplifier"
+				type: "item"
+			}]
+			title: "Extend the Survey Across Dimensions"
+			x: -10.0d
+			y: 13.0d
+		}
+		{
+			dependencies: ["7AAD000000000500"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Try a tiny filled cylinder, such as /roh cyl minecraft:stone 2 1. Carry the stone and choose a clear center on the site.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Read the exact radius and height of your first completed form before increasing them.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Stay with a simple small form while learning. The current larger shape limit and cost stay visible in the guide.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "minecraft:stone_bricks"
+			id: "7AAD000000001300"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAD000000001310"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAD000000001311"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				id: "7AAD000000001301"
+				milestone: "shape"
+				type: "auram:roh_milestone"
+			}]
+			title: "Pour a Plain Form"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7AAD000000001300"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Run /roh hcyl minecraft:stone 3 2 in clear space and inspect the interior. Compare filled and hollow input costs.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• The guide also gives /roh sphere, /roh hsphere, /roh ellipse and /roh hellipse for curved work.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Keep a surface reference so you can compare the actual protrusion in every direction after it applies.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "minecraft:cut_copper"
+			id: "7AAD000000001400"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AAD000000001410"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAD000000001411"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000001401"
+				milestone: "edit/hcyl"
+				type: "auram:roh_milestone"
+			}]
+			title: "Draw a Hollow Section"
+			x: 7.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7AAD000000001300"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Use a small supplied diameter with /roh pyramid minecraft:sandstone 3 and check the finished silhouette.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Rebuild the same form hollow with /roh hpyramid to compare how many blocks it changes.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Clear any scaffold in the interior before testing the hollow form as occupiable space.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "minecraft:sandstone"
+			id: "7AAD000000001500"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AAD000000001510"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000001511"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000001501"
+				milestone: "edit/pyramid"
+				type: "auram:roh_milestone"
+			}]
+			title: "Run a Second Shape Family"
+			x: 11.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7AAD000000001400"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Cover a small existing surface with /roh overlay minecraft:moss_block 1. Test a one-block-thick /roh wall in a new selection.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Compare these with replacing selected blocks inside a volume.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Supply the exact block from your linked storage or main inventory and leave room for any original material.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "minecraft:stone_brick_wall"
+			id: "7AAD000000001600"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AAD000000001610"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAD000000001611"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [
+				{
+					id: "7AAD000000001601"
+					milestone: "edit/overlay"
+					type: "auram:roh_milestone"
+				}
+				{
+					id: "7AAD000000001602"
+					milestone: "edit/wall"
+					type: "auram:roh_milestone"
+				}
+			]
+			title: "Skin a Worksite"
+			x: 5.0d
+			y: 23.0d
+		}
+		{
+			dependencies: ["7AAD000000001300"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Craft the Spline Wand from a Roh Wand and an Emerald, link it, then add three points with left-click.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Run /roh line minecraft:cobblestone 1 2. Compare the preview with the actual narrow-to-wide path.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Right-click removes the newest point. A Spline Wand uses points independently from cuboid P1/P2.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:spline_wand"
+			id: "7AAD000000001700"
+			rewards: [
+				{
+					amount: 48
+					auto: "no_toast"
+					id: "7AAD000000001710"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AAD000000001711"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [
+				{
+					id: "7AAD000000001701"
+					item: "imperium:spline_wand"
+					type: "item"
+				}
+				{
+					id: "7AAD000000001702"
+					milestone: "edit/line"
+					type: "auram:roh_milestone"
+				}
+			]
+			title: "Lay a Curve from Three Points"
+			x: 15.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["7AAD000000001700"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Link the Connection Wand and left-click a sample cable or build block. Right-click the target face to schedule the route.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Use Sticky to hug a surface and Manhattan for straight runs. Check the guide before allowing Burrow to remove terrain.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"A successful route pays the actual material and Roh bill. Take a few spare pieces to compare the route with its preview.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:connection_wand"
+			id: "7AAD000000001800"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AAD000000001810"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AAD000000001811"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [
+				{
+					id: "7AAD000000001801"
+					item: "imperium:connection_wand"
+					type: "item"
+				}
+				{
+					id: "7AAD000000001802"
+					milestone: "edit/connect"
+					type: "auram:roh_milestone"
+				}
+			]
+			title: "Route Around the Pier"
+			x: 15.0d
+			y: 20.0d
+		}
+		{
+			dependencies: ["7AAD000000001800"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Link an Echo Wand and set its own P1/P2. Run /roh echo split while looking along the intended mirror axis.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Place a test block in the region and inspect the other side. Try the quad and eighths modes in an empty test area.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Use the wand’s crouch-right-click to stop an active echo. Its work uses the creator’s access and supply.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:echo_wand"
+			id: "7AAD000000001900"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AAD000000001910"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAD000000001911"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000001901"
+				item: "imperium:echo_wand"
+				type: "item"
+			}]
+			title: "Let an Echo Mirror the Test"
+			x: 18.0d
+			y: 22.0d
+		}
+		{
+			dependencies: ["7AAD000000001100"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Use /roh replace minecraft:stone minecraft:cobblestone on a small specimen patch with a suitable pickaxe and stocked replacement material.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Compare the returned drops and durability with your expected bill. Try /roh cut and use /roh junk only when you understand its disposal rules.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Auram protects ore-tagged find targets in replace. Keep output space ready before the tool starts cutting.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: {
+				Count: 1
+				id: "minecraft:iron_pickaxe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AAD000000001A00"
+			rewards: [
+				{
+					amount: 39
+					auto: "no_toast"
+					id: "7AAD000000001A10"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAD000000001A11"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000001A01"
+				milestone: "edit/replace"
+				type: "auram:roh_milestone"
+			}]
+			title: "Account for What Comes Out"
+			x: -7.0d
+			y: 19.0d
+		}
+		{
+			dependencies: ["7AAD000000001A00"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Fill a small basin, keep an empty bucket in accessible storage, and select one source cell. Run /roh set minecraft:air.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Read the resulting water bucket in storage. Rebuild the basin and test a solid displacement separately.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Use --hydrophobic for work that should preserve fluid positions. A solid can displace a standalone fluid directly.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "minecraft:water_bucket"
+			id: "7AAD000000001B00"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AAD000000001B10"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000001B11"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000001B01"
+				item: "minecraft:water_bucket"
+				type: "item"
+			}]
+			title: "Clear a Source with a Bucket"
+			x: -12.0d
+			y: 23.0d
+		}
+		{
+			dependencies: ["7AAD000000001400"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Select a short row of Dirt or Grass with air above. Add a Hoe to reachable storage and run /roh till.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Check the actual Farmland row and remaining hoe durability.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Prepare a water source nearby and leave room to harvest or replant.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: {
+				Count: 1
+				id: "minecraft:iron_hoe"
+				tag: {
+					Damage: 0
+				}
+			}
+			id: "7AAD000000001C00"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AAD000000001C10"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000001C11"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000001C01"
+				milestone: "edit/till"
+				type: "auram:roh_milestone"
+			}]
+			title: "Till a Survey Row"
+			x: 10.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["7AAD000000001C00"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Supply Wheat Seeds and run /roh sow minecraft:wheat_seeds over the tilled row.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Use --bonemeal only when the plant accepts it and you have stocked real growth supplies.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Try normal growth first so you can tell seed consumption from a separate fertilizer charge.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "minecraft:wheat_seeds"
+			id: "7AAD000000001D00"
+			rewards: [
+				{
+					amount: 36
+					auto: "no_toast"
+					id: "7AAD000000001D10"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000001D11"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000001D01"
+				milestone: "edit/sow"
+				type: "auram:roh_milestone"
+			}]
+			title: "Sow Something You Can Replant"
+			x: 10.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["7AAD000000001D00"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Run /roh reap on a ripe sample. Refill the accessible seed supply, then run /roh replant on another ripe row.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Check stored drops and re-established plants. Hold back one unripe row to compare what gets skipped.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Fertilizer, seed, tool, drop storage and Roh each have their own bill. Replanting returns a real work receipt.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "minecraft:wheat"
+			id: "7AAD000000001E00"
+			rewards: [
+				{
+					amount: 51
+					auto: "no_toast"
+					id: "7AAD000000001E10"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AAD000000001E11"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [
+				{
+					id: "7AAD000000001E01"
+					milestone: "edit/reap"
+					type: "auram:roh_milestone"
+				}
+				{
+					id: "7AAD000000001E02"
+					milestone: "edit/replant"
+					type: "auram:roh_milestone"
+				}
+			]
+			title: "Reap, Then Restore the Row"
+			x: 9.0d
+			y: 23.0d
+		}
+		{
+			dependencies: ["7AAD000000000500"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Select a small completed shape and run /roh copy. Use /roh save field_sample -a to draft a reusable Matter Plan.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Load it with /roh load field_sample and check the saved clipboard origin before moving.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"The plan records block states. Use separate material and storage planning for anything inside a container.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:plan"
+			id: "7AAD000000001F00"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AAD000000001F10"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000001F11"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000001F01"
+				item: "imperium:plan"
+				type: "item"
+			}]
+			title: "Lift a Pattern into the Clipboard"
+			x: 0.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["7AAD000000001F00"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Try /roh rotate 90 and /roh mirror x on the clipboard. View the transformed shape before placing it.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Use /roh stack 2 on a small selection to see how Imperium lays out repeated copies in the facing direction.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"A transformation changes the copied geometry. Placing it still needs the actual material and Roh bill.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:plan"
+			id: "7AAD000000002000"
+			rewards: [
+				{
+					amount: 33
+					auto: "no_toast"
+					id: "7AAD000000002010"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000002011"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000002001"
+				item: "imperium:plan"
+				type: "item"
+			}]
+			title: "Turn a Pattern Before You Pay"
+			x: -2.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7AAD000000001F00"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Run /roh missing field_sample at the intended site and read every shortage in chat.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Stock the main inventory or a linked Pylon and run it again before applying the plan.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"A named report uses the plan’s saved air handling. Verify the same destination before using the quote.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:plan"
+			id: "7AAD000000002100"
+			rewards: [
+				{
+					amount: 30
+					auto: "no_toast"
+					id: "7AAD000000002110"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000002111"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000002101"
+				item: "imperium:plan"
+				type: "item"
+			}]
+			title: "Run the Missing Materials Report"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["7AAD000000002100"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• At a clear destination, load the plan and run /roh paste -a. Check the resulting geometry.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Try the item workflow by linking a Matter Plan to the Core and crouch-using it from the correct position.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"The applied job spends real materials and Roh. Use /roh missing to resolve the whole shortage report first.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:plan"
+			id: "7AAD000000002200"
+			rewards: [
+				{
+					amount: 54
+					auto: "no_toast"
+					id: "7AAD000000002210"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AAD000000002211"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				id: "7AAD000000002201"
+				milestone: "edit/paste"
+				type: "auram:roh_milestone"
+			}]
+			title: "Build from Your Own Plan"
+			x: 0.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["7AAD000000002200"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Run /roh undo on a small valid recent edit and verify the original blocks return.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Keep required stored blocks, harvest tools and free slots. Review the result before trying multiple history entries.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Undo queues a separate paid operation. A spent Matter Pod uses a different history path.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "minecraft:chest"
+			id: "7AAD000000002300"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AAD000000002310"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAD000000002311"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000002301"
+				milestone: "edit/undo"
+				type: "auram:roh_milestone"
+			}]
+			title: "Put the Last Change Back"
+			x: 3.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["7AAD000000002100"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Duplicate a Matter Plan with a Book in a crafting grid. Test the standalone linked plan recipe to remove the link.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Keep one archive copy with a clear title and label the current construction copy.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Check the active processing recipe if the output or costs differ on a customized server.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:plan"
+			id: "7AAD000000002400"
+			rewards: [
+				{
+					amount: 27
+					auto: "no_toast"
+					id: "7AAD000000002410"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 3
+					auto: "no_toast"
+					id: "7AAD000000002411"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000002401"
+				item: "imperium:plan"
+				type: "item"
+			}]
+			title: "Make and Unlink a Plan Copy"
+			x: -3.0d
+			y: 15.0d
+		}
+		{
+			dependencies: ["7AAD000000002200"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Keep the plan accessible and run /roh pod field_sample 2. Supply the full bill and watch two paid pods reach your inventory.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Keep one for the actual deployment. Reserve the second if you want to test the salvage route.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Each pod captures a paid bill and a fixed snapshot. Changes made to the original plan later leave the sealed copy intact.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:pod"
+			id: "7AAD000000002500"
+			rewards: [
+				{
+					amount: 60
+					auto: "no_toast"
+					id: "7AAD000000002510"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AAD000000002511"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				id: "7AAD000000002501"
+				milestone: "pod/funded"
+				type: "auram:roh_milestone"
+			}]
+			title: "Prepay a Deployment"
+			x: 0.0d
+			y: 20.0d
+		}
+		{
+			dependencies: ["7AAD000000002500"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Walk to a clear site away from the Core. Stand at the intended anchor and crouch-right-click with one paid pod.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Wait for the deployment report and confirm blocks appeared at their saved offset.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"A dispatched pod uses prepaid materials. Existing matching blocks use no added input, and protection still applies.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:pod"
+			id: "7AAD000000002600"
+			rewards: [
+				{
+					amount: 63
+					auto: "no_toast"
+					id: "7AAD000000002610"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 5
+					auto: "no_toast"
+					id: "7AAD000000002611"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				id: "7AAD000000002601"
+				milestone: "pod/deployed"
+				type: "auram:roh_milestone"
+			}]
+			title: "Build Where the Core Cannot Reach"
+			x: 0.0d
+			y: 25.0d
+		}
+		{
+			dependencies: ["7AAD000000002500"]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Return to a working linked network with an unused pod in your main hand. Run /roh unpod 1.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Compare the returned item bill and credited Roh with the recorded amount.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"Refunds use the current tax and auxiliary recipe. Leave deployment pods for the separate field test.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:pod"
+			id: "7AAD000000002700"
+			rewards: [
+				{
+					amount: 45
+					auto: "no_toast"
+					id: "7AAD000000002710"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 4
+					auto: "no_toast"
+					id: "7AAD000000002711"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+			]
+			tasks: [{
+				id: "7AAD000000002701"
+				milestone: "pod/decomposed"
+				type: "auram:roh_milestone"
+			}]
+			title: "Reclaim an Unspent Bill"
+			x: -3.0d
+			y: 24.0d
+		}
+		{
+			dependencies: [
+				"7AAD000000001A00"
+				"7AAD000000001600"
+				"7AAD000000001E00"
+				"7AAD000000001800"
+				"7AAD000000002600"
+			]
+			description: [
+				"{\"text\":\"Survey order\",\"color\":\"#80cafd\",\"bold\":true}"
+				"{\"text\":\"• Complete the first pad, a wall, a replanting job, a Connection Wand route and a reusable paid paste.\",\"color\":\"#e8f5fd\"}"
+				"{\"text\":\"• Send a funded Matter Pod to another site. Check the actual applied areas before signing the district survey.\",\"color\":\"#e8f5fd\"}"
+				""
+				"{\"text\":\"Site note\",\"color\":\"#ffc88e\",\"bold\":true}"
+				"{\"text\":\"This charter rewards demonstrated work across a complete network. The spare supply supports a second district or a cooperative build.\",\"color\":\"#f1e1ce\"}"
+			]
+			icon: "imperium:roh_core"
+			id: "7AAD000000002800"
+			rewards: [
+				{
+					amount: 102
+					auto: "no_toast"
+					id: "7AAD000000002810"
+					skill: "auram:alteration"
+					type: "auram:adapt_skill_xp"
+				}
+				{
+					amount: 8
+					auto: "no_toast"
+					id: "7AAD000000002811"
+					skill: "auram:alteration"
+					type: "auram:adapt_knowledge"
+				}
+				{
+					amount: 1
+					auto: "no_toast"
+					id: "7AAD000000002812"
+					type: "auram:adapt_power"
+				}
+				{
+					auto: "disabled"
+					id: "7AAD000000002813"
+					item: "imperium:roh_core"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					count: 2
+					id: "7AAD000000002814"
+					item: "imperium:matter_pylon"
+					type: "item"
+				}
+				{
+					auto: "disabled"
+					id: "7AAD000000002815"
+					table_id: 8839721643598213123L
+					type: "random"
+				}
+			]
+			shape: "octagon"
+			size: 1.65d
+			tasks: [
+				{
+					id: "7AAD000000002801"
+					milestone: "edit/set"
+					type: "auram:roh_milestone"
+				}
+				{
+					id: "7AAD000000002802"
+					milestone: "edit/wall"
+					type: "auram:roh_milestone"
+				}
+				{
+					id: "7AAD000000002803"
+					milestone: "edit/replant"
+					type: "auram:roh_milestone"
+				}
+				{
+					id: "7AAD000000002804"
+					milestone: "edit/connect"
+					type: "auram:roh_milestone"
+				}
+				{
+					id: "7AAD000000002805"
+					milestone: "edit/paste"
+					type: "auram:roh_milestone"
+				}
+				{
+					id: "7AAD000000002806"
+					milestone: "pod/deployed"
+					type: "auram:roh_milestone"
+				}
+			]
+			title: "Sign Off the Survey District"
+			x: 0.0d
+			y: 30.0d
+		}
+	]
+	title: "Imperium"
 }

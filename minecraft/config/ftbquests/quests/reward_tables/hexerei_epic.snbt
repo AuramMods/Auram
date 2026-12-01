@@ -1,13 +1,24 @@
 {
-  id: "7AF900000000F003"
-  title: "Hexerei · Coven Reserves"
-  loot_size: 1
-  rewards: [
-    {item: "hexerei:infused_fabric", count: 10, weight: 5.0f}
-    {item: "hexerei:dried_sage_bundle", count: 2, weight: 4.0f}
-    {item: "hexerei:wax_blend", count: 8, weight: 4.0f}
-    {item: "hexerei:gold_rings", count: 4, weight: 4.0f}
-    {item: "hexerei:polished_witch_hazel_planks", count: 32, weight: 5.0f}
-    {item: "hexerei:tallow_bucket", count: 2, weight: 4.0f}
-  ]
+	id: "7AF900000000F003"
+	loot_size: 1
+	order_index: 159
+	rewards: [
+		{ count: 10, item: "hexerei:infused_fabric", weight: 5.0f }
+		{
+			count: 2
+			item: {
+				Count: 1
+				id: "hexerei:dried_sage_bundle"
+				tag: {
+					Damage: 0
+				}
+			}
+			weight: 4.0f
+		}
+		{ count: 8, item: "hexerei:wax_blend", weight: 4.0f }
+		{ count: 4, item: "hexerei:gold_rings", weight: 4.0f }
+		{ count: 32, item: "hexerei:polished_witch_hazel_planks", weight: 5.0f }
+		{ count: 2, item: "hexerei:tallow_bucket", weight: 4.0f }
+	]
+	title: "Hexerei · Coven Reserves"
 }
