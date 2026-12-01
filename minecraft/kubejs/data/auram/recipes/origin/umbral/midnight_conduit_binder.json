@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "midnight"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enderio"
+    }
+  ],
+  "pattern": [
+    "gdg",
+    "sgs",
+    "gdg"
+  ],
+  "key": {
+    "g": {
+      "tag": "forge:gravel"
+    },
+    "d": {
+      "item": "midnight:night_dirt"
+    },
+    "s": {
+      "item": "midnight:strange_sand"
+    }
+  },
+  "result": {
+    "item": "enderio:conduit_binder_composite",
+    "count": 8
+  }
+}

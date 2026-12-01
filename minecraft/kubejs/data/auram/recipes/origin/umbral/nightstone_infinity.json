@@ -1,0 +1,31 @@
+{
+  "type": "enderio:fire_crafting",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "midnight"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "enderio"
+    }
+  ],
+  "base_blocks": [
+    "midnight:nightstone"
+  ],
+  "block_after_burning": "minecraft:cobbled_deepslate",
+  "dimensions": [
+    "midnight:the_midnight"
+  ],
+  "results": [
+    {
+      "chance": 1.0,
+      "max_count": 1,
+      "min_count": 1,
+      "result": {
+        "count": 1,
+        "id": "enderio:grains_of_infinity"
+      }
+    }
+  ]
+}
