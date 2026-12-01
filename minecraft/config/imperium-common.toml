@@ -351,6 +351,43 @@
 		#Range: 0.0 ~ 100.0
 		MAX_WORK_MILLIS_PER_TICK = 5.0
 
+	#Personal Roh source policies. These are intake limits, not bank capacities.
+	[Matter.Portable]
+		#Maximum actual FE accepted per wearer/tick across chargers and batteries; extra taps do not multiply it.
+		#Range: > 0
+		PORTABLE_FE_PER_TICK = 1000000
+		#Maximum actual Botania mana drawn per wearer/tick, for outstanding authorized demand only.
+		#Range: > 0
+		PORTABLE_MANA_PER_TICK = 1000000
+		#Allow personal ambient sky starlight generation; placed crystal-beam taps are unaffected.
+		PORTABLE_STARLIGHT_ENABLED = true
+		#Normalized ambient starlight per effective module/tick, multiplied by native nighttime distribution and open sky. No extra weather attenuation.
+		#Range: 0.0 ~ 1.0
+		PORTABLE_STARLIGHT_FRACTION = 0.25
+		#Maximum generated Roh per effective personal Starlight Tap/tick across all accepted prices.
+		#Range: 0.0 ~ 1000000.0
+		PORTABLE_STARLIGHT_MAX_ROH_PER_TICK = 0.025
+		#Personal bound Soul Network draw cadence; no idle LP draws or communal altar intake.
+		#Range: 1 ~ 1200
+		PORTABLE_LP_INTERVAL_TICKS = 20
+		#Maximum LP consumed per wearer/window; extra Blood Taps do not multiply it.
+		#Range: > 0
+		PORTABLE_LP_PER_WINDOW = 10000
+		#Personal local-aura collection cadence, shared per wearer.
+		#Range: 1 ~ 1200
+		PORTABLE_VIS_INTERVAL_TICKS = 20
+		#Maximum Vis drawn from each loaded chunk in the wearer's 3x3 footprint per collection window. Extra Vis Taps share this limit.
+		#Range: 0.0 ~ 1000000.0
+		PORTABLE_VIS_PER_CHUNK = 0.125
+		#Fraction of native aura base retained by personal draws.
+		#Range: 0.0 ~ 1.0
+		PORTABLE_VIS_RESERVE_FRACTION = 0.5
+		#Idle charger/environment collection stops at this Roh target. Outstanding jobs and refunds may exceed it.
+		#Range: 0.0 ~ 1.0E12
+		PORTABLE_IDLE_ROH_TARGET = 1000.0
+		#Allow direct charger FE input to equipped personal cores with Energy Taps.
+		PORTABLE_CHARGING_ENABLED = true
+
 #Per-player session defaults.
 [Session]
 	#Default blocks per minute used when a new edit session is created.
