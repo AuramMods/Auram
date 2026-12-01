@@ -30,3 +30,38 @@ A separate fixture ran the final release jar with JEI, Just Enough Resources, Su
 - Distant Horizons initializes data stores and generator queues for all loaded server dimensions. Benchmark with distant generation disabled in the fixture to distinguish queue activity from database work. Lazy database initialization needs to preserve chunk hooks, a player's first visit to a dimension, and shutdown ordering. DH 3.3.3 also moved `WorldGenerationQueue`, so the older AuramCore queue-priority mixin no longer reaches that target. Verify the new queue's scheduling before porting it.
 - The remaining datapack warnings include Malum's incomplete generated recipe unlock definitions, unresolved optional tag entries, Apotheotic Additions' loot rules, missing Curios slots, and Tinkers' recipe edge cases. Each needs a source-specific correction or a balance decision about the intended outcome.
 - Redirected and ModernFix intercept the same block-state cache allocation. The observed run used ModernFix's implementation. Flywheel's fallback and DH's OpenGL and custom-generator warnings require their own graphics or dimension tests. TT20's singleplayer warning needs a separate A/B test of its tick acceleration behavior.
+
+## Shared recipe and tag data
+
+AuramCore prepares fingerprints for shared crafting recipes and static tags at
+dedicated-server startup and after a datapack reload. Compatible clients compare
+them with the snapshot they prepared at launch. Matching sections are referenced
+by index. Forge sends unmatched recipes, mod-generated recipes, and dynamic
+registry tags in its normal order. The client reconstructs the complete recipe
+list before applying either update. The Forge registry handshake and player and
+mod data sync continue to run.
+
+The snapshot stores item and tag member names, so a server and client can share
+data even when their local numeric registry IDs differ. The client binds names to
+the active registries and copies recipe stacks before publishing a new recipe
+manager. Integrated sessions use their existing in-process sync. JEI publishes
+its runtime after the recipe and search indexes finish, with indexing split
+across frames after the spawn chunk becomes playable.
+
+To refresh the bundled snapshot after pack recipe, tag, or registry changes,
+install the target pack in a disposable dedicated Forge server directory. Use
+Java 17 and run the generator from the pack checkout.
+
+```sh
+python3 scripts/generate_join_snapshot.py /absolute/path/to/disposable-server --java /absolute/path/to/java17
+```
+
+The tool boots that server, exports its effective data, waits for a clean
+shutdown, and installs the snapshot under `minecraft/config/auram`. Commit the
+generated file with the pack update. An older, missing, or incompatible snapshot
+automatically falls back to the normal join packets for affected sections.
+
+For paired captures, run the same mod builds and world with
+`-Dauram.join.disableSnapshot=true` and `-Dauram.join.disableJeiScheduling=true`
+as the control. Compare first playable frames and confirmed JEI searches
+separately. The join packet probe reports payload bytes before compression.
