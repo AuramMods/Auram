@@ -48,7 +48,9 @@ manager. Integrated sessions use their existing in-process sync. JEI prepares
 localized names for static ingredients before joining and reuses them until the
 client language changes. It completes world-dependent recipe and tooltip indexes
 after the spawn chunk becomes playable, keeping plugin callbacks on the render
-thread.
+thread. During a server datapack reload, the client waits for the replacement
+recipe packet to finish applying before starting the JEI rebuild. This keeps
+recipe plugins from reading caches while serializers are updating them.
 
 To refresh the bundled snapshot after pack recipe, tag, or registry changes,
 install the target pack in a disposable dedicated Forge server directory. Use
@@ -89,3 +91,31 @@ The fixture also verified a newly added recipe and item tag after `/reload`,
 vanilla recipe and usage lookup, JEI transfer handler registration, and tooltip
 search. The full pack leaves Immersive Engineering's generated recipes in live
 sync because their serializer depends on join-time preparation.
+
+The full-pack paired captures used the same 63,000-recipe loopback fixture.
+First movement went from 58.7 s to 26.4 s on cold join and from 51.2 s to 17.2 s
+on reconnect. Treat elapsed times as individual runs affected by parallel
+work on the host. The packet readings were consistent across both joins.
+
+A later production-build run reached first movement at 18.8 s on cold join
+and 13.4 s on reconnect. JEI search was usable at 63.1 s and 50.0 s. Inventory
+opened during both joins before JEI finished. The live `/reload` changed the
+server fingerprint. The client received the new item tag and recipe in normal
+order and completed one JEI rebuild.
+
+| Full-pack payload | Normal sync | Snapshot |
+| --- | ---: | ---: |
+| Recipes | 18.45 MB | 11.78 MB |
+| Tags | 1.28 MB | 0.49 MB |
+| Cache recipe and tag layouts | — | 0.10 MB |
+| Recipe decode, cold | 5.38 s | 5.12 s |
+| Recipe decode, reconnect | 4.06 s | 4.39 s |
+
+The snapshot login offer adds about 8.4 KB before compression. The client also
+spent 195 ms on the cold join and 152 ms on reconnect binding 27,047 cached
+recipes. Forge's registry handshake and the 1.94 MB FTB Quests definition
+packet still ran.
+
+The singleplayer smoke switched between two distinct saves and verified that
+the second save's new recipe and item tag were present only there. Movement
+was ready at 77.9 s and 50.6 s. JEI search was ready at 174.2 s and 109.2 s.
