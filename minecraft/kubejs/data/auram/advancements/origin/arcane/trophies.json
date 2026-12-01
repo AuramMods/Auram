@@ -1,0 +1,72 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "criteria": {
+    "hydra": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "location": {
+            "dimension": "twilightforest:twilight_forest"
+          }
+        },
+        "items": [
+          {
+            "items": [
+              "twilightforest:hydra_trophy"
+            ]
+          }
+        ]
+      }
+    },
+    "ur_ghast": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "location": {
+            "dimension": "twilightforest:twilight_forest"
+          }
+        },
+        "items": [
+          {
+            "items": [
+              "twilightforest:ur_ghast_trophy"
+            ]
+          }
+        ]
+      }
+    },
+    "snow_queen": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "location": {
+            "dimension": "twilightforest:twilight_forest"
+          }
+        },
+        "items": [
+          {
+            "items": [
+              "twilightforest:snow_queen_trophy"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hydra"
+    ],
+    [
+      "ur_ghast"
+    ],
+    [
+      "snow_queen"
+    ]
+  ]
+}
