@@ -37,16 +37,18 @@ AuramCore prepares fingerprints for shared crafting recipes and static tags at
 dedicated-server startup and after a datapack reload. Compatible clients compare
 them with the snapshot they prepared at launch. Matching sections are referenced
 by index. Forge sends unmatched recipes, mod-generated recipes, and dynamic
-registry tags in its normal order. The client reconstructs the complete recipe
-list before applying either update. The Forge registry handshake and player and
-mod data sync continue to run.
+registry tags in their normal order. The client restores each complete packet
+before the existing Minecraft and Forge handlers apply it. The Forge registry
+handshake and player and mod data sync continue to run.
 
 The snapshot stores item and tag member names, so a server and client can share
 data even when their local numeric registry IDs differ. The client binds names to
 the active registries and copies recipe stacks before publishing a new recipe
-manager. Integrated sessions use their existing in-process sync. JEI publishes
-its runtime after the recipe and search indexes finish, with indexing split
-across frames after the spawn chunk becomes playable.
+manager. Integrated sessions use their existing in-process sync. JEI prepares
+localized names for static ingredients before joining and reuses them until the
+client language changes. It completes world-dependent recipe and tooltip indexes
+after the spawn chunk becomes playable, keeping plugin callbacks on the render
+thread.
 
 To refresh the bundled snapshot after pack recipe, tag, or registry changes,
 install the target pack in a disposable dedicated Forge server directory. Use
@@ -65,3 +67,25 @@ For paired captures, run the same mod builds and world with
 `-Dauram.join.disableSnapshot=true` and `-Dauram.join.disableJeiScheduling=true`
 as the control. Compare first playable frames and confirmed JEI searches
 separately. The join packet probe reports payload bytes before compression.
+
+### Join validation
+
+The paired 1,510-recipe Forge fixture ran on loopback. These are single runs per
+configuration. The payload figures exclude compression and the separate cache
+layout and negotiation packets.
+
+| Measurement | Normal sync | Snapshot and deferred JEI |
+| --- | ---: | ---: |
+| Cold join to first playable frame | 3.416 s | 2.950 s |
+| Cold join to usable JEI search | 3.420 s | 3.952 s |
+| Reconnect to first playable frame | 2.170 s | 1.946 s |
+| Reconnect to usable JEI search | 2.170 s | 2.383 s |
+| Recipe payload | 200,954 B | 74,077 B |
+| Tag payload | 33,893 B | 21,625 B |
+| Recipe decode, cold | 38.3 ms | 15.4 ms |
+| Recipe decode, reconnect | 6.0 ms | 3.2 ms |
+
+The fixture also verified a newly added recipe and item tag after `/reload`,
+vanilla recipe and usage lookup, JEI transfer handler registration, and tooltip
+search. The full pack leaves Immersive Engineering's generated recipes in live
+sync because their serializer depends on join-time preparation.
