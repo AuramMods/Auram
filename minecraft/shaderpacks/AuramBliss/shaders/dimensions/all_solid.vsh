@@ -57,6 +57,10 @@ float pi2wt = PI48*frameTimeCounter;
 attribute vec4 mc_Entity;
 attribute vec4 mc_midTexCoord;
 
+#if defined WORLD && defined IRIS_FEATURE_BLOCK_EMISSION_ATTRIBUTE
+    attribute vec4 at_midBlock;
+#endif
+
 uniform int blockEntityId;
 uniform int entityId;
 flat varying float blockID;
@@ -249,7 +253,10 @@ void main() {
 
 	blockID = mc_Entity.x ;
 
-	normalMat.a = auramTerrainFoliageMask(int(blockID));
+	normalMat.a = auramTerrainMaterialMask(int(blockID));
+    #if defined WORLD && defined IRIS_FEATURE_BLOCK_EMISSION_ATTRIBUTE
+        if (at_midBlock.w > 0.0 && normalMat.a == 1.0) normalMat.a = auramLpvEmissiveMask;
+    #endif
 
 
 	PORTAL = 0;

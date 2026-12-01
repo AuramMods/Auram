@@ -728,7 +728,7 @@ uvec2 blissLpvMaterial(int blockId) {
     if (blockId == BLOCK_REDSTONE_TORCH_LIT || blockId == ITEM_REDSTONE_TORCH) {
         lightColor = LightColor_RedstoneTorch;
         lightRange = 7.0;
-        mixWeight = 0.9;
+        mixWeight = 1.0;
     }
 
     switch (blockId) {
@@ -852,7 +852,7 @@ uvec2 blissLpvMaterial(int blockId) {
     ) {
         lightColor = vec3(0.1, 0.6, 1.0);
         lightRange = 10.0;
-        mixWeight = 0.8;
+        mixWeight = 1.0;
     }
 
     if (blockId == BLOCK_TORCH || blockId == ITEM_TORCH ||
@@ -860,7 +860,7 @@ uvec2 blissLpvMaterial(int blockId) {
     ) {
         lightColor = vec3(TORCH_R, TORCH_G, TORCH_B);
         lightRange = 14.0;
-        mixWeight = 0.8;
+        mixWeight = 1.0;
     }
 
     if (blockId >= BLOCK_LAMP_LIT_BLACK && blockId <= BLOCK_LAMP_LIT_YELLOW) {

@@ -187,6 +187,7 @@ vec3 toScreenSpace(vec3 p) {
 	#include "/lib/hsv.glsl"
 	#include "/lib/lpv_common.glsl"
 	#include "/lib/lpv_render.glsl"
+	#include "/lib/lpv_surface.glsl"
 #endif
 
 #include "/lib/diffuse_lighting.glsl"
@@ -985,7 +986,7 @@ void main() {
 		bool entities = abs(opaqueMasks-0.45) < 0.01;	
 		bool isGrass = abs(opaqueMasks-0.60) < 0.01;
 		bool hand = abs(opaqueMasks-0.75) < 0.01 && z < 1.0;
-		// bool blocklights = abs(opaqueMasks-0.8) <0.01;
+		// 0.8 marks a small light emitter.
 
 
 		if(hand){
@@ -1331,7 +1332,9 @@ void main() {
 				normalOffset = mix(normalOffset, texNormalOffset, (LPV_NORMAL_STRENGTH*0.01));
 			#endif
 
-			vec3 lpvPos = GetLpvPosition(feetPlayerPos) + normalOffset;
+			vec3 surfaceLpvPos = GetLpvPosition(feetPlayerPos);
+			bool smallEmitter = auramLpvUseEmitterCell(opaqueMasks, surfaceLpvPos);
+			vec3 lpvPos = smallEmitter ? auramLpvEmitterPosition(surfaceLpvPos) : surfaceLpvPos + normalOffset;
 		#else
 			const vec3 lpvPos = vec3(0.0);
 		#endif

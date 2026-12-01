@@ -142,6 +142,8 @@ uniform vec3 nsunColor;
 	#include "/lib/hsv.glsl"
 	#include "/lib/lpv_common.glsl"
 	#include "/lib/lpv_render.glsl"
+	#include "/lib/lpv_surface.glsl"
+	flat varying float lpvMaterialMask;
 #endif
 
 #include "/lib/diffuse_lighting.glsl"
@@ -721,7 +723,9 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 			}
 		#endif
 
-		vec3 lpvPos = GetLpvPosition(feetPlayerPos) + normalOffset;
+		vec3 surfaceLpvPos = GetLpvPosition(feetPlayerPos);
+		bool smallEmitter = auramLpvUseEmitterCell(lpvMaterialMask, surfaceLpvPos);
+		vec3 lpvPos = smallEmitter ? auramLpvEmitterPosition(surfaceLpvPos) : surfaceLpvPos + normalOffset;
 	#else
 		const vec3 lpvPos = vec3(0.0);
 	#endif

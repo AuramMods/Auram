@@ -131,11 +131,11 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
     data1 = clamp(data1,0.0,1.0);
 
     int blockId = int(parameters.customId);
-    float foliageMask = auramTerrainFoliageMask(blockId);
+    float materialMask = auramTerrainMaterialMask(blockId);
     DEFERRED_DATA.xyzw = vec4(  encodeVec2(Albedo.x, data1.x),
                                 encodeVec2(Albedo.y, data1.y),
                                 encodeVec2(Albedo.z, data1.z),
-                                encodeVec2(data1.w, foliageMask) );
+                                encodeVec2(data1.w, materialMask) );
 
     float subSurfaceScattering = 0.0;
     #if SSS_TYPE == 1 || SSS_TYPE == 2

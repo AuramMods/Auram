@@ -5,6 +5,14 @@
 #include "/lib/blocks.glsl"
 #include "/lib/thaumaturge_flux_light.glsl"
 
+#ifdef IS_LPV_ENABLED
+    #include "/lib/terrain_sss.glsl"
+    flat varying float lpvMaterialMask;
+    #if defined IRIS_FEATURE_BLOCK_EMISSION_ATTRIBUTE && !defined ENTITIES && !defined BLOCKENTITIES && !defined HAND
+        attribute vec4 at_midBlock;
+    #endif
+#endif
+
 uniform float frameTimeCounter;
 #include "/lib/Shadow_Params.glsl"
 
@@ -113,6 +121,15 @@ vec3 getWaveNormal(vec3 posxz, float range){
 //////////////////////////////VOID MAIN//////////////////////////////
 
 void main() {
+    #ifdef IS_LPV_ENABLED
+        lpvMaterialMask = 0.0;
+        #if !defined ENTITIES && !defined BLOCKENTITIES && !defined HAND
+            if (auramSmallTerrainEmitter(int(mc_Entity.x))) lpvMaterialMask = auramLpvEmitterMask;
+            #ifdef IRIS_FEATURE_BLOCK_EMISSION_ATTRIBUTE
+                else if (at_midBlock.w > 0.0) lpvMaterialMask = auramLpvEmissiveMask;
+            #endif
+        #endif
+    #endif
 
 	// lmtexcoord.xy = (gl_MultiTexCoord0).xy;
 	lmtexcoord.xy = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;

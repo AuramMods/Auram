@@ -123,6 +123,32 @@ float linearizeDepthFast(const in float depth, const in float near, const in flo
 		return color;
 	}
 
+    vec3 traceLpvFog(vec3 origin, vec3 direction, float start, float segmentLength, float densityScale, float dither) {
+        if (segmentLength <= 0.0) return vec3(0.0);
+
+        // One-block intervals keep nearby sources from falling between jittered fog samples.
+        const float nearRange = 12.0;
+        float end = start + segmentLength;
+        float nearEnd = min(end, nearRange);
+        vec3 scattering = vec3(0.0);
+        if (nearEnd > start) {
+            for (float cell = floor(start); cell < nearEnd; cell += 1.0) {
+                float entry = max(start, cell);
+                float exit = min(nearEnd, cell + 1.0);
+                vec3 position = origin + direction * (0.5 * (entry + exit));
+                scattering += LPV_FOG_ILLUMINATION(position, segmentLength, densityScale) * ((exit - entry) / segmentLength);
+            }
+        }
+
+        float farStart = max(start, nearRange);
+        float farLength = end - farStart;
+        if (farLength > 0.0) {
+            vec3 position = origin + direction * (farStart + farLength * dither);
+            scattering += LPV_FOG_ILLUMINATION(position, segmentLength, densityScale) * (farLength / segmentLength);
+        }
+        return scattering;
+    }
+
 #endif
 float invLinZ (float lindepth){
 	return -((2.0*near/lindepth)-far-near)/(far-near);

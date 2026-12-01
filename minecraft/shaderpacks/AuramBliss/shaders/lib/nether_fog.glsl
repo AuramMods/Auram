@@ -92,7 +92,8 @@ vec4 GetVolumetricFog(
 			: 1.0 - 0.5 * opticalDepth;
 		vec3 scattering = smokeScattering + hazeLighting * hazeDepth;
 		#if defined LPV_VL_FOG_ILLUMINATION && defined IS_LPV_ENABLED && defined EXCLUDE_WRITE_TO_LUT
-			scattering += LPV_FOG_ILLUMINATION(origin + sampleDistance * direction, max(fogLength, smokeLength), 1.0) * torchBrightness;
+			float lightStart = smokeLength > fogLength ? smokeStart : stepStart;
+			scattering += traceLpvFog(origin, direction, lightStart, max(fogLength, smokeLength), 1.0, dither) * torchBrightness;
 		#endif
 		color += scattering * visibility * absorbance;
 		absorbance *= transmission;

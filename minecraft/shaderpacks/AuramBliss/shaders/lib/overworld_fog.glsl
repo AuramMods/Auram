@@ -493,7 +493,8 @@ vec4 GetVolumetricFog(
 		//------ LPV FOG EFFECT
 		//------------------------------------
 			#if defined LPV_VL_FOG_ILLUMINATION && defined IS_LPV_ENABLED && defined EXCLUDE_WRITE_TO_LUT
-				vec3 voxelLight = LPV_FOG_ILLUMINATION(progressW-cameraPosition, 1.0, fogStepLength / 8.0) * TorchBrightness_autoAdjust * totalAbsorbance * mix(cloud.a, 1.0, beforeCloud);
+				vec3 voxelLight = traceLpvFog(vaporOrigin, worldDirection, stepEnd - stepLength, fogStepLength, 0.125, dither.x)
+                    * TorchBrightness_autoAdjust * totalAbsorbance * mix(cloud.a, 1.0, beforeCloud);
 				#ifdef ATUM_SHADER
 					localLight += voxelLight;
 				#else
