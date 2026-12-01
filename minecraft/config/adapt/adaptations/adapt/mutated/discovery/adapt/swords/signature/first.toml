@@ -1,0 +1,58 @@
+# Adapt configuration - adaptation:adapt:mutated/discovery/adapt/swords/signature/first
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Study a creature and your next sword hit on it lands as a finishing blow, whatever its health.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 0
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 0
+# Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
+# Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
+requires = []
+# Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
+# Effect: Higher values make it fire less often; 0 means no cooldown.
+cooldownMillisByLevel = [20000, 15000, 10000]
+# How long you study a creature at levels 1, 2 and 3, in milliseconds.
+# Effect: Lower values ready the blow faster.
+studyMillisByLevel = [3000, 2500, 2000]
+# Finishing bonus without Duelist's Verdict, as a share of the hit.
+# Effect: Higher values make the studied hit stronger.
+finishingBonus = 0.35
+# Farthest a creature can be studied from, in blocks.
+# Effect: Higher values study from farther away.
+gazeRange = 16.0
+
+# Server defaults and permitted choices for this adaptation's player preferences.
+# Effect: Each registered control can be locked or restricted without changing another player's saved choices.
+[playerPreferences]
+
+[playerPreferences.enabled]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+

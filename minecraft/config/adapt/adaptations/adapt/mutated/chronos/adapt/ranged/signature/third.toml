@@ -1,0 +1,73 @@
+# Adapt configuration - adaptation:adapt:mutated/chronos/adapt/ranged/signature/third
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Deja Vu learns the shooters that hit you, and their next shots slow down as they near you.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 0
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 0
+# Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
+# Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
+requires = []
+# Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
+# Effect: Higher values make it fire less often; 0 means no cooldown.
+cooldownMillisByLevel = [0, 0, 0]
+# How much slower a learned shot gets per repeat at levels 1, 2 and 3.
+# Effect: Higher values make learned shots crawl more.
+slowPerRepeatByLevel = [0.1, 0.2, 0.3]
+# Most repeats a shooter is remembered for.
+# Effect: Higher values let the slow build further.
+maxRepeats = 3
+# Largest share of speed a shot can lose.
+# Effect: Higher values can nearly stop a shot.
+maxSlow = 0.9
+# How long a shooter is remembered after its last hit, in milliseconds.
+# Effect: Higher values keep the lesson longer.
+memoryMillis = 60000
+# Distance from you at which a learned shot slows, in blocks.
+# Effect: Higher values slow shots earlier.
+slowRadius = 6.0
+# Most shooters remembered per player.
+# Effect: Higher values remember more shooters at a small memory cost.
+maxShooters = 16
+# Most learned shots in flight followed at once.
+# Effect: Higher values follow more shots but cost more per tick.
+maxTracked = 64
+# How long a learned shot is followed after launch, in milliseconds.
+# Effect: Higher values follow slower, longer shots.
+flightMillis = 5000
+
+# Server defaults and permitted choices for this adaptation's player preferences.
+# Effect: Each registered control can be locked or restricted without changing another player's saved choices.
+[playerPreferences]
+
+[playerPreferences.enabled]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+

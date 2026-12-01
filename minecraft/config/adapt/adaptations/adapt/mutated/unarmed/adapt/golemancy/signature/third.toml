@@ -1,0 +1,70 @@
+# Adapt configuration - adaptation:adapt:mutated/unarmed/adapt/golemancy/signature/third
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# A sneaking bare-hand grab hurls your own copper or frost golem at the first creature in its path.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 0
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 0
+# Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
+# Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
+requires = []
+# Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
+# Effect: Higher values make it fire less often; 0 means no cooldown.
+cooldownMillisByLevel = [15000, 12000, 10000]
+# Damage the landing golem deals at levels 1, 2 and 3.
+# Effect: Higher values hurt the target more.
+damageByLevel = [3.0, 4.0, 5.0]
+# Hurl force.
+# Effect: Higher values throw the golem farther.
+force = 1.4
+# Upward part of the hurl.
+# Effect: Higher values arc the golem higher.
+upward = 0.4
+# Blocks from the flying golem a creature is struck.
+# Effect: Higher values hit wider.
+hitRadius = 1.3
+# Ticks of Slowness on the struck creature.
+# Effect: Higher values slow it longer.
+slowTicks = 60
+# Time the tossed golem takes no fall damage, in milliseconds.
+# Effect: Higher values cover longer flights.
+safeMillis = 4000
+# Longest the toss is followed, in ticks.
+# Effect: Higher values follow longer throws.
+maxFlightTicks = 40
+
+# Server defaults and permitted choices for this adaptation's player preferences.
+# Effect: Each registered control can be locked or restricted without changing another player's saved choices.
+[playerPreferences]
+
+[playerPreferences.enabled]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+

@@ -1,0 +1,70 @@
+# Adapt configuration - adaptation:adapt:mutated/herbalism/adapt/golemancy/signature/second
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# A Compost Cascade beside your Deposit Node composts what your golems delivered and returns bone meal for them.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 0
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 0
+# Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
+# Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
+requires = []
+# Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
+# Effect: Higher values make it fire less often; 0 means no cooldown.
+cooldownMillisByLevel = [0, 0, 0]
+# Bone meal put in the node for each Harvester golem nearby at levels 1, 2 and 3.
+# Effect: Higher values feed your golem farms more.
+boneMealPerHarvesterByLevel = [1, 2, 3]
+# How far from the composter the Deposit Node may be, in blocks.
+# Effect: Higher values let nodes further away count as beside it.
+nodeReach = 2.0
+# How far from the composter Harvester golems count, in blocks.
+# Effect: Higher values count golems working further off.
+harvesterRadius = 32.0
+# Most Harvester golems counted per cascade.
+# Effect: Lower values cap the bone meal per cascade.
+maxHarvesters = 8
+# Most items taken from the node per cascade.
+# Effect: Higher values empty the node faster.
+maxItems = 64
+# Items composted for each composter level.
+# Effect: Lower values fill the composter faster.
+itemsPerLevel = 2
+# Items composted for each bone meal paid out, at most.
+# Effect: Lower values let less compost pay more bone meal.
+itemsPerBoneMeal = 4
+
+# Server defaults and permitted choices for this adaptation's player preferences.
+# Effect: Each registered control can be locked or restricted without changing another player's saved choices.
+[playerPreferences]
+
+[playerPreferences.enabled]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+

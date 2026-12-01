@@ -46,6 +46,9 @@ copperSlots = 2
 # Rune slots a bound iron golem has before Runic Augments adds extra slots, from 0 to 9.
 # Effect: Higher values let iron golems hold more runes.
 ironSlots = 3
+# How much each further rune of an aspect a golem already has counts, from 0 to 1. Its strongest rune counts in full; 0.5 makes the next count 50%, then 25%, and so on.
+# Effect: Higher values make stacking runes of one aspect stronger; 0 makes extra copies do nothing.
+stackFalloff = 0.5
 # Runes a golem body cannot use, as aspect:body entries such as ember:frost.
 # Effect: Listed runes cannot be slotted into that body, and any already slotted do nothing.
 runeBodyBlocks = ["ember:frost"]

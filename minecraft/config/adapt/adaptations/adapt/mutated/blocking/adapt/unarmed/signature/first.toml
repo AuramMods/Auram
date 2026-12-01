@@ -1,0 +1,70 @@
+# Adapt configuration - adaptation:adapt:mutated/blocking/adapt/unarmed/signature/first
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# A melee parry grabs the attacker; a throw that hits a wall spends your counter stacks on it.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 0
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 0
+# Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
+# Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
+requires = []
+# Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
+# Effect: Higher values make it fire less often; 0 means no cooldown.
+cooldownMillisByLevel = [0, 0, 0]
+# Ticks you can hold the grabbed attacker at levels 1, 2 and 3.
+# Effect: Higher values hold it longer.
+holdTicksByLevel = [20, 30, 40]
+# Most counter stacks a wall hit spends at levels 1, 2 and 3.
+# Effect: Higher values hit the wall harder.
+stacksSpentByLevel = [2, 3, 4]
+# Blocks in front of your eyes the attacker is held.
+# Effect: Higher values hold it farther off.
+holdDistance = 1.8
+# Speed of the throw.
+# Effect: Higher values throw farther.
+throwSpeed = 1.6
+# Upward speed added to the throw.
+# Effect: Higher values throw higher.
+throwLift = 0.3
+# Ticks a thrown mob is watched for a wall hit.
+# Effect: Higher values catch later impacts.
+flightTicks = 20
+# Share of its throw speed below which a thrown mob counts as stopped by a wall.
+# Effect: Higher values count softer stops.
+wallStop = 0.3
+
+# Server defaults and permitted choices for this adaptation's player preferences.
+# Effect: Each registered control can be locked or restricted without changing another player's saved choices.
+[playerPreferences]
+
+[playerPreferences.enabled]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+

@@ -1,0 +1,73 @@
+# Adapt configuration - adaptation:adapt:mutated/tragoul/adapt/agility/signature/first
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# A heavy hit fills Wind Up speed and Armor-Up armor and lets Kip-Up work on every jump for a while.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 0
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 0
+# Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
+# Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
+requires = []
+# Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
+# Effect: Higher values make it fire less often; 0 means no cooldown.
+cooldownMillisByLevel = [30000, 25000, 20000]
+# How full Wind Up speed and Armor-Up armor are set, at levels 1, 2 and 3.
+# Effect: Higher values give more speed and armor after a heavy hit.
+fillByLevel = [0.5, 0.75, 1.0]
+# How long Kip-Up works on every jump, in ticks, at levels 1, 2 and 3.
+# Effect: Higher values keep the jumps pushing longer.
+kipTicksByLevel = [40, 60, 80]
+# Damage, after armor, a hit must deal; matches Blood Pact's 2 hearts.
+# Effect: Lower values let lighter hits set it off.
+minDamage = 4.0
+# Speed bonus of a full Wind Up, as a multiplier of your speed.
+# Effect: Higher values make the escape faster.
+fullSpeed = 0.3
+# Armor of a full Armor-Up.
+# Effect: Higher values make the hit-back armor thicker.
+fullArmor = 7.5
+# How long the speed and armor last, in ticks.
+# Effect: Higher values keep the boost longer.
+boostTicks = 100
+# Lowest upward speed that counts as a jump.
+# Effect: Higher values need a stronger jump.
+jumpVelocity = 0.2
+# Horizontal speed of each Kip-Up push.
+# Effect: Higher values push you further with each jump.
+kipSpeed = 0.6
+
+# Server defaults and permitted choices for this adaptation's player preferences.
+# Effect: Each registered control can be locked or restricted without changing another player's saved choices.
+[playerPreferences]
+
+[playerPreferences.enabled]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+

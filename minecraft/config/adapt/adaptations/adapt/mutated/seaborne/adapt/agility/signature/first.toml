@@ -1,0 +1,67 @@
+# Adapt configuration - adaptation:adapt:mutated/seaborne/adapt/agility/signature/first
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# A Hydro Jet out through the surface keeps flying, with Air Dash charges and a landing that rolls itself.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 0
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 0
+# Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
+# Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
+requires = []
+# Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
+# Effect: Higher values make it fire less often; 0 means no cooldown.
+cooldownMillisByLevel = [0, 0, 0]
+# Air Dash charges a breach gives at levels 1, 2 and 3; left click in the air to dash.
+# Effect: Higher values allow more dashes after a breach.
+dashesByLevel = [1, 1, 2]
+# Longest fall in blocks the landing rolls off at levels 1, 2 and 3.
+# Effect: Higher values save you from higher falls.
+rollFallByLevel = [10.0, 15.0, 20.0]
+# How long after the breach the dashes and the roll stay ready, in milliseconds.
+# Effect: Higher values keep them ready longer.
+windowMillis = 6000
+# Upward push added as you leave the water.
+# Effect: Higher values throw you higher.
+lift = 0.4
+# Speed of each Air Dash in blocks per tick.
+# Effect: Higher values dash farther.
+dashSpeed = 1.1
+# Ticks after the jet within which leaving the water counts as a breach.
+# Effect: Higher values let longer jets breach.
+watchTicks = 20
+
+# Server defaults and permitted choices for this adaptation's player preferences.
+# Effect: Each registered control can be locked or restricted without changing another player's saved choices.
+[playerPreferences]
+
+[playerPreferences.enabled]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+

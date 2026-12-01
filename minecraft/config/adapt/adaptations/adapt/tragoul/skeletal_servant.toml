@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:tragoul/skeletal_servant
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# Sneak right-click with bones to raise a pack of temporary skeletal servants that gear up with your level, inherit your Tragoul perks, and hunt whatever you strike or whoever strikes you.
+# Sneak right-click with bones to raise a pack of skeletal servants, each a guard, bowman or berserker by your loadout, that gear up with your level, inherit your Tragoul perks, and hunt whatever you strike or whoever strikes you.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -40,6 +40,15 @@ durationTicksBase = 400.0
 # Additional servant lifetime ticks granted at max level.
 # Effect: Higher values increase the level-scaled lifetime growth.
 durationTicksFactor = 800.0
+# Longest a servant lasts in ticks; 2400 is 2 minutes. Lifetime granted past this is not added as time but becomes extra servant damage.
+# Effect: Higher values let timed servants last longer before extra lifetime turns into damage.
+lifetimeCeilingTicks = 2400
+# Adaptation level from which summoned servants never expire; 0 keeps every servant timed.
+# Effect: Lower values make servants permanent sooner.
+permanentAtLevel = 3
+# Extra servant damage per 10 seconds of lifetime granted past the ceiling, as a fraction. 0.015 is 1.5% more damage per 10 seconds.
+# Effect: Higher values make levels and Golemancy lifetime past the ceiling hit harder.
+damageBonusPerExtraTenSeconds = 0.015
 # Summon cooldown in milliseconds before level scaling.
 # Effect: Higher values slow how often a servant can be summoned.
 cooldownMillisBase = 10000.0
@@ -55,18 +64,57 @@ replaceOldestAtCap = true
 # Window in milliseconds during which the entity the owner last hit or was hit by stays the pack's priority target.
 # Effect: Higher values keep servants hunting the marked target for longer after the last combat event.
 playerThreatWindowMillis = 5000
-# Chance for each armor piece to be equipped on a freshly summoned servant.
-# Effect: Higher values produce more heavily armored servants.
-gearChancePerPiece = 0.55
 # Base chance for an equipped piece to receive an enchantment at mid gear tiers.
 # Effect: Higher values enchant servant gear more often before level scaling.
 enchantChanceBase = 0.0
 # Additional enchant chance granted at max level.
 # Effect: Higher values make high-level servants spawn with enchanted gear more often.
 enchantChanceFactor = 0.45
-# Chance a servant spawns with a bow instead of a sword.
-# Effect: Higher values produce more ranged servants.
-bowChance = 0.3
+# Guard max health as a multiple of a plain servant's.
+# Effect: Higher values make sword-and-shield guards harder to kill.
+guardHealthMultiplier = 1.2
+# Guard melee damage as a multiple of a plain servant's.
+# Effect: Higher values make guards hit harder.
+guardDamageMultiplier = 0.75
+# Chance for each armor slot of a new guard to hold a piece, 0-1.
+# Effect: Higher values armor guards more heavily.
+guardArmorChance = 0.8
+# Share of a hit from within 60 degrees of where a guard faces that its shield stops, 0-1.
+# Effect: Higher values make guards shrug off attacks they face.
+guardFrontBlockFraction = 0.4
+# Blocks a guard may stray from its owner before it drops its target and walks back; 0 lets guards roam.
+# Effect: Lower values keep guards closer to their owner.
+guardLeashRadius = 8.0
+# Bowman max health as a multiple of a plain servant's.
+# Effect: Higher values make bowmen harder to kill.
+bowmanHealthMultiplier = 0.75
+# Bowman arrow damage as a multiple of a plain servant archer's.
+# Effect: Higher values make bowmen shoot harder.
+bowmanArrowDamageMultiplier = 1.25
+# Chance for each armor slot of a new bowman to hold a piece, 0-1.
+# Effect: Higher values armor bowmen more heavily.
+bowmanArmorChance = 0.35
+# Blocks inside which a bowman steps back from its target; 0 lets bowmen stand their ground.
+# Effect: Higher values make bowmen keep more distance.
+bowmanRetreatDistance = 5.0
+# Berserker max health as a multiple of a plain servant's.
+# Effect: Higher values make berserkers harder to kill.
+berserkerHealthMultiplier = 0.8
+# Berserker melee damage as a multiple of a plain servant's, on top of the axe's own higher damage.
+# Effect: Higher values make berserkers hit harder.
+berserkerDamageMultiplier = 1.0
+# Chance for each armor slot of a new berserker to hold a piece, 0-1.
+# Effect: Higher values armor berserkers more heavily.
+berserkerArmorChance = 0.3
+# Berserker movement speed as a multiple of a plain skeleton's.
+# Effect: Higher values let berserkers close in faster.
+berserkerSpeedMultiplier = 1.15
+# Berserker target search radius and follow range as a multiple of a plain servant's, still capped at 24 blocks of search.
+# Effect: Higher values let berserkers chase targets further.
+berserkerChaseMultiplier = 1.5
+# Share of a landed berserker hit struck again half a swing later, 0-1; 0 turns the second blow off.
+# Effect: Higher values raise berserker damage per second.
+berserkerFollowUpFraction = 0.35
 # Bonus max health granted to servants per adaptation level.
 # Effect: Higher values make servants tankier as the owner levels.
 healthBonusPerLevel = 3.0
@@ -140,6 +188,61 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
+
+[playerPreferences.servant-slot-1]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "GUARD"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["GUARD", "BOWMAN", "BERSERKER"]
+
+[playerPreferences.servant-slot-2]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "BOWMAN"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["GUARD", "BOWMAN", "BERSERKER"]
+
+[playerPreferences.servant-slot-3]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "BERSERKER"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["GUARD", "BOWMAN", "BERSERKER"]
+
+[playerPreferences.servant-slot-4]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "GUARD"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["GUARD", "BOWMAN", "BERSERKER"]
+
+[playerPreferences.servant-slot-5]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "BOWMAN"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["GUARD", "BOWMAN", "BERSERKER"]
 
 [playerPreferences.stance]
 # Allows players to choose an unlocked permitted value.

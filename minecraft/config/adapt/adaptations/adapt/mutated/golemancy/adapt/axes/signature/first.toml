@@ -1,0 +1,73 @@
+# Adapt configuration - adaptation:adapt:mutated/golemancy/adapt/axes/signature/first
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Lumber golems fell whole trees, clear the crown from level 2 and throw axes at hostiles at level 3.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 0
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 0
+# Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
+# Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
+requires = []
+# Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
+# Effect: Higher values make it fire less often; 0 means no cooldown.
+cooldownMillisByLevel = [0, 0, 0]
+# Most logs felled after each chop at levels 1, 2 and 3.
+# Effect: Higher values fell bigger trees at once.
+logsByLevel = [16, 32, 64]
+# Level from which the crown's leaves are cleared too.
+# Effect: Lower values clear leaves sooner.
+leafLevel = 2
+# Most leaves cleared after each felling.
+# Effect: Higher values clear bigger crowns.
+maxLeaves = 64
+# Level from which Lumber golems throw their axe at hostiles.
+# Effect: Lower values arm golems sooner.
+throwLevel = 3
+# Time between two axe throws of your golems, in milliseconds.
+# Effect: Lower values throw more often.
+throwMillis = 4000
+# Damage of a thrown axe.
+# Effect: Higher values hit harder.
+throwDamage = 6.0
+# Blocks from a golem it throws at.
+# Effect: Higher values reach farther hostiles.
+throwRange = 10.0
+# Blocks from you within which Lumber golems throw.
+# Effect: Higher values cover farther work areas.
+reach = 96.0
+
+# Server defaults and permitted choices for this adaptation's player preferences.
+# Effect: Each registered control can be locked or restricted without changing another player's saved choices.
+[playerPreferences]
+
+[playerPreferences.enabled]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+
