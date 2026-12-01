@@ -7,6 +7,9 @@ language = "en_US"
 # Enables anonymous bStats usage reporting for Adapt.
 # Effect: Set to false to disable Adapt's bStats submissions entirely. Requires a restart to take effect.
 metrics = true
+# Reloads adapt.toml, models.toml, skill and adaptation configs and language files when they change on disk.
+# Effect: False starts no file watcher; edits then apply on /adapt reload or a restart. A change to this key applies like any other edit.
+hotload = false
 # Maximum distinct metrics retained for integration snapshot demand.
 # Effect: Clamped to 1 through 65536. Changes clear cached publications on the next one-second collection cycle.
 integrationSnapshotMaxMetrics = 65536
