@@ -1,0 +1,208 @@
+{
+  id: "7AD2030000000000"
+  group: "7AD2000000000000"
+  filename: "origin_dune"
+  title: "Dune"
+  icon: "atum:scarab"
+  order_index: 2
+  default_quest_shape: "hexagon"
+  default_hide_dependency_lines: 0b
+  hide_quest_until_deps_complete: 1b
+  quests: [
+    {
+      id: "7AD2030000000100"
+      title: "From the Lower Deck"
+      icon: "create:andesite_alloy"
+      x: 0d
+      y: 0d
+      size: 1.65d
+      invisible: 1b
+      invisible_until_tasks: 1
+      description: [
+        "{\"text\":\"Set up on the sands\",\"color\":\"#e7af5d\",\"bold\":true}"
+        "• Check the airship workshop and its chests. Set your waypoint or Waystone somewhere you can return to safely."
+        "• Prospect beneath the limestone for andesite, copper, zinc, iron and quartz. Find a water source and pick a site for your workshop."
+        ""
+        "{\"text\":\"Two ways to build a workshop\",\"color\":\"#80c6ca\",\"bold\":true}"
+        "Choose Create or Immersive Engineering. Either route qualifies. You can explore the pyramids while you build."
+      ]
+      tasks: [
+        {id: "7AD2030000000101", type: "auram:dune_origin_milestone", milestone: "arrive", icon: "create:andesite_alloy"}
+      ]
+    },
+    {
+      id: "7AD2030000000200"
+      title: "Put the Gears to Work"
+      icon: "create:mechanical_mixer"
+      x: -6.25d
+      y: 3.1d
+      size: 1.4d
+      optional: 1b
+      dependencies: ["7AD2030000000100"]
+      description: [
+        "{\"text\":\"Start a rotary workshop\",\"color\":\"#80c6ca\",\"bold\":true}"
+        "• Use a Water Wheel to turn your shafts. Step up the speed with cogwheels if the Mixer is too slow, and use Ponder to check the direction."
+        "• Put a powered Mechanical Mixer over a Basin. Mix Andesite with an Iron Nugget and collect the Andesite Alloy."
+        ""
+        "{\"text\":\"Heat for the next step\",\"color\":\"#e7af5d\",\"bold\":true}"
+        "Claim the occupied Blaze Burner after your batch. It lets you start hot work without a trip to the Nether."
+      ]
+      tasks: [
+        {id: "7AD2030000000201", type: "auram:dune_origin_milestone", milestone: "mix", icon: "create:mechanical_mixer"}
+      ]
+      rewards: [
+        {id: "7AD2030000000211", type: "item", item: "create:blaze_burner", auto: "disabled", team_reward: 0b}
+      ]
+    },
+    {
+      id: "7AD2030000000300"
+      title: "A Line in Brass"
+      icon: "create:precision_mechanism"
+      x: -6.25d
+      y: 6.35d
+      size: 1.4d
+      optional: 1b
+      dependencies: ["7AD2030000000200"]
+      description: [
+        "{\"text\":\"Make brass and build a Deployer\",\"color\":\"#80c6ca\",\"bold\":true}"
+        "• Place the Blaze Burner below the Basin and fuel it with coal. Mix Copper and Zinc Ingots for Brass, then press the Brass into sheets for a Brass Hand."
+        "• Make Paper from Papyrus for Sand Paper and polish the Rose Quartz for your Electron Tube. Six Linen Cloth make a Belt Connector in place of Dried Kelp."
+        "• Set up your own powered Deployer over a Belt. Press a Gold Sheet and run it under a Deployer with a Cogwheel, a Large Cogwheel, then an Iron Nugget."
+        "• Repeat that sequence five times on the same workpiece. You can swap the held part on one Deployer and feed the piece back through it."
+        ""
+        "{\"text\":\"Check the finished output\",\"color\":\"#e7af5d\",\"bold\":true}"
+        "A successful Precision Mechanism completes the route. The last pass can produce scrap, so prepare a spare Gold Sheet."
+      ]
+      tasks: [
+        {id: "7AD2030000000301", type: "auram:dune_origin_milestone", milestone: "precision", icon: "create:precision_mechanism"}
+      ]
+    },
+    {
+      id: "7AD2030000000400"
+      title: "Fire the Coke Oven"
+      icon: "immersiveengineering:cokebrick"
+      x: -1.85d
+      y: 3.1d
+      size: 1.4d
+      optional: 1b
+      dependencies: ["7AD2030000000100"]
+      description: [
+        "{\"text\":\"Work with local clay\",\"color\":\"#80c6ca\",\"bold\":true}"
+        "• Look for Marl around dried rivers. Grind it in an Atum Quern for Clay Balls, then smelt some of the clay into Bricks."
+        "• Use the Limestone recipe to craft 27 Coke Bricks. Build a 3×3×3 cube and use an Engineer's Hammer on the center of a side."
+        "• Run Coal through your oven until it produces Coal Coke. Save the coke for steel and bucket the Creosote for Treated Wood."
+      ]
+      tasks: [
+        {id: "7AD2030000000401", type: "auram:dune_origin_milestone", milestone: "coke", icon: "immersiveengineering:cokebrick"}
+      ]
+    },
+    {
+      id: "7AD2030000000500"
+      title: "Steel Under Pressure"
+      icon: "immersiveengineering:mold_plate"
+      x: -1.85d
+      y: 6.35d
+      size: 1.4d
+      optional: 1b
+      dependencies: ["7AD2030000000400"]
+      description: [
+        "{\"text\":\"From the furnace to the press\",\"color\":\"#80c6ca\",\"bold\":true}"
+        "• Fire Marl in an Atum Kiln for White Ceramic. Craft 27 Blast Bricks using White Ceramic, ordinary Bricks and Nebu Torches. Hammer the 3×3×3 cube as you did the Coke Oven."
+        "• Run Iron and Coal Coke through your Blast Furnace. Clear the slag and take the first Steel Ingot."
+        "• Follow the Engineer's Manual to assemble a Metal Press. Make a Piston with Cracked Limestone and Paper from Papyrus for the mold blueprint."
+        "• Fit a Plate Mold from the Engineer's Workbench and power the top, for example with a Water Wheel and Kinetic Dynamo."
+        ""
+        "{\"text\":\"Run an actual batch\",\"color\":\"#e7af5d\",\"bold\":true}"
+        "Feed an Iron Ingot into the input conveyor and watch for the plate at the other end. Form the machines yourself so their work counts for you."
+      ]
+      tasks: [
+        {id: "7AD2030000000501", type: "auram:dune_origin_milestone", milestone: "engineering", icon: "immersiveengineering:mold_plate"}
+      ]
+    },
+    {
+      id: "7AD2030000000600"
+      title: "A Workshop of Your Own"
+      icon: "minecraft:anvil"
+      x: -4.05d
+      y: 9.4d
+      size: 1.4d
+      dependencies: ["7AD2030000000300", "7AD2030000000500"]
+      dependency_requirement: "one_completed"
+      description: [
+        "{\"text\":\"Either craft qualifies\",\"color\":\"#80c6ca\",\"bold\":true}"
+        "Finish A Line in Brass or Steel Under Pressure. The next step also needs your own Pharaoh victory."
+      ]
+      tasks: [
+        {id: "7AD2030000000601", type: "auram:dune_origin_milestone", milestone: "workshop", icon: "minecraft:anvil"}
+      ]
+    },
+    {
+      id: "7AD2030000000700"
+      title: "Beneath the Dunes"
+      icon: "atum:sarcophagus"
+      x: 4d
+      y: 3.1d
+      size: 1.4d
+      dependencies: ["7AD2030000000100"]
+      description: [
+        "{\"text\":\"Find a pyramid\",\"color\":\"#e7af5d\",\"bold\":true}"
+        "• Look for a limestone pyramid from high ground. Bring light, food, a shield and Linen Bandages. Mark a clear path through the halls."
+        "• Bring four Nebu Torches to the burial chamber. A piece of coal and a Nebu Nugget make four. Mine Nebu Ore or search ruins for supplies along the way."
+      ]
+      tasks: [
+        {id: "7AD2030000000701", type: "auram:dune_origin_milestone", milestone: "pyramid", icon: "atum:sarcophagus"}
+      ]
+    },
+    {
+      id: "7AD2030000000800"
+      title: "Wake the Pharaoh"
+      icon: "atum:nebu_torch"
+      x: 4d
+      y: 6.35d
+      size: 1.4d
+      dependencies: ["7AD2030000000700"]
+      description: [
+        "{\"text\":\"Light the burial chamber\",\"color\":\"#e7af5d\",\"bold\":true}"
+        "• Place the four Nebu Torches on the corner markers around the sarcophagus. Interact with the sarcophagus to awaken the Pharaoh."
+        "• Keep room to dodge its orb and fight in the chamber. Land the killing blow to record your own victory. An unused pyramid chamber gives another player a fresh encounter."
+        ""
+        "{\"text\":\"Check the sarcophagus after the fight\",\"color\":\"#80c6ca\",\"bold\":true}"
+        "Victory opens the sarcophagus and counts toward leaving Atum."
+      ]
+      tasks: [
+        {id: "7AD2030000000801", type: "auram:dune_origin_milestone", milestone: "pharaoh", icon: "atum:nebu_torch"}
+      ]
+    },
+    {
+      id: "7AD2030000000900"
+      title: "Beyond the Sand Sea"
+      icon: "atum:scarab"
+      x: 0d
+      y: 12.15d
+      size: 1.75d
+      dependencies: ["7AD2030000000600", "7AD2030000000800"]
+      description: [
+        "{\"text\":\"Open the way\",\"color\":\"#80c6ca\",\"bold\":true}"
+        "• Finish either workshop route and defeat an Atum Pharaoh to unlock dimensional travel automatically."
+        "• To reach the Overworld, build an Atum portal from Limestone Bricks. Make a solid floor and rim around a 3×3 water basin, then add two blocks above the rim at each corner. Toss a crafted Scarab into the water."
+        ""
+        "{\"text\":\"Travel is personal\",\"color\":\"#e7af5d\",\"bold\":true}"
+        "Your party can share the expedition. Each Dune player needs their own machine work and Pharaoh kill credit to leave."
+      ]
+      tasks: [
+        {id: "7AD2030000000901", type: "auram:dune_origin_milestone", milestone: "release", icon: "atum:scarab"}
+      ]
+      rewards: [
+        {id: "7AD2030000000911", type: "auram:origin_travel", auto: "no_toast", team_reward: 0b}
+      ]
+    }
+  ]
+  quest_links: [
+    {id: "7AD2030000001001", linked_quest: "7AB4000000001300", x: -8.55d, y: 3.1d, size: 0.95d}
+    {id: "7AD2030000001002", linked_quest: "7AB4000000001700", x: -8.55d, y: 6.35d, size: 0.95d}
+    {id: "7AD2030000001003", linked_quest: "7AFC000000000A00", x: 0.4d, y: 3.1d, size: 0.95d}
+    {id: "7AD2030000001004", linked_quest: "7AFC000000001A00", x: 0.4d, y: 6.35d, size: 0.95d}
+    {id: "7AD2030000001005", linked_quest: "7AD1060000000700", x: 6.35d, y: 3.1d, size: 0.95d}
+    {id: "7AD2030000001006", linked_quest: "7AD1060000000800", x: 6.35d, y: 6.35d, size: 0.95d}
+  ]
+}
