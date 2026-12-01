@@ -1,0 +1,63 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.4
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "botania:white_petal",
+          "weight": 4,
+          "functions": [{"function": "minecraft:set_count", "count": 5}]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:green_petal",
+          "weight": 3,
+          "functions": [{"function": "minecraft:set_count", "count": 5}]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "botania:fertilizer",
+          "weight": 2,
+          "functions": [{"function": "minecraft:set_count", "count": 3}]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.35
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thaumaturge:stone_arcane",
+          "weight": 5,
+          "functions": [{"function": "minecraft:set_count", "count": 12}]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thaumaturge:stone_arcane_brick",
+          "weight": 4,
+          "functions": [{"function": "minecraft:set_count", "count": 12}]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "thaumaturge:salis_mundus",
+          "weight": 2,
+          "functions": [{"function": "minecraft:set_count", "count": 2}]
+        }
+      ]
+    }
+  ]
+}
