@@ -948,13 +948,18 @@ void main() {
 		vec3 slopednormal = normal;
 
 		float vanilla_AO = z < 1.0 ? clamp(normalAndAO.a,0,1) : 0.0;
-		normalAndAO.a = clamp(pow(normalAndAO.a*5,4),0,1);
-
 		if(isDHrange){
 			FlatNormals = normal;
 			normal = viewToWorld(normal);
 			slopednormal = normal;
+            #ifdef AURAM_VOXY_DEPTH
+                // Soften the diffuse response of grass cards without tilting the shadow-bias normal.
+                if (normalAndAO.a > 0.0 && auramHasVoxyDepth(DH_depth1)) {
+                    slopednormal = normalize(normal + vec3(0.0, 0.55 * normalAndAO.a, 0.0));
+                }
+            #endif
 		}
+		normalAndAO.a = clamp(pow(normalAndAO.a*5,4),0,1);
 
 
 	////// --------------- MASKS/BOOLEANS --------------- //////

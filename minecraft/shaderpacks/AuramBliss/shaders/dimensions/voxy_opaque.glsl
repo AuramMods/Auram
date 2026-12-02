@@ -95,6 +95,16 @@ layout(location = 2) out vec4 NORMAL_AND_AO;
 layout(location = 3) out float OPAQUE_LOD_DEPTH;
 #endif
 
+float voxyGrassDiffuseWeight(int blockId, uint face) {
+    // The packed nibble is the geometry LOD, independent of draw distance.
+    if (voxyUsesNearDepth || ((interData.w >> 8u) & 15u) != 0u || face < 2u) return 0.0;
+    if (blockId != BLOCK_GRASS_SHORT && blockId != BLOCK_GRASS_TALL_LOWER &&
+        blockId != BLOCK_GRASS_TALL_UPPER && blockId != BLOCK_GROUND_WAVING_VERTICAL) return 0.0;
+
+    vec2 offsetXZ = trackLocalPosition.xz - cameraSubPos.xz;
+    return 1.0 - smoothstep(64.0 * 64.0, 80.0 * 80.0, dot(offsetXZ, offsetXZ));
+}
+
 void voxy_emitFragment(VoxyFragmentParameters parameters) {
 #ifdef DH_OVERDRAW_PREVENTION
     // Voxy clears its depth where the regular terrain stencil was set, even after
@@ -109,7 +119,10 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
     // layout so the lighting pass uses the same normal and shadow bias.
     vec3 flatNormal = voxyUsesNearDepth ? viewNormal : normal;
     vec3 shadingNormal = voxyUsesNearDepth ? normal : viewNormal;
-    NORMAL_AND_AO = vec4(flatNormal * 0.5 + 0.5, 0.0);
+    int blockId = int(parameters.customId);
+    // This channel carries vanilla AO only for regular-depth pixels.
+    float grassDiffuseWeight = voxyGrassDiffuseWeight(blockId, parameters.face);
+    NORMAL_AND_AO = vec4(flatNormal * 0.5 + 0.5, grassDiffuseWeight);
 #ifdef BLISS_COMPAT
     NORMAL_AND_AO = roundEven(NORMAL_AND_AO * 255.0) / 255.0;
 #endif
@@ -130,7 +143,6 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
     Albedo = clamp(Albedo,0.0,1.0);
     data1 = clamp(data1,0.0,1.0);
 
-    int blockId = int(parameters.customId);
     float materialMask = auramTerrainMaterialMask(blockId);
     DEFERRED_DATA.xyzw = vec4(  encodeVec2(Albedo.x, data1.x),
                                 encodeVec2(Albedo.y, data1.y),
