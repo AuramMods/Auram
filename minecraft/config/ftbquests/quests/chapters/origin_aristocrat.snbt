@@ -252,6 +252,7 @@
 			description: [
 				"{\"text\":\"Change 1,000 blocks with Imperium. Each changed position adds one to this milestone.\",\"color\":\"#d6b37f\",\"bold\":true}"
 				"• Use the wand or /roh p1 and /roh p2 to set your corners. Test a small /roh set minecraft:cobblestone pad with cobblestone in your inventory."
+				"• With both corners set, use the arrow keys to shift the selection one block forward, back, or sideways. Page Up and Page Down move it up or down relative to your view. Hold Shift or Sneak to expand that face, or Alt to contract it."
 				"• Mark a second worksite to clear and use /roh cut. Keep the right tools and free inventory space for the drops. A Matter Pylon can bind the core to a nearby chest for larger jobs."
 				"• Claim the solar generator, energy storage, cable, charging tablet and tap here."
 			]
@@ -318,6 +319,31 @@
 			}]
 			title: "One Thousand"
 			x: -3.8d
+			y: 8.1d
+		}
+		{
+			dependencies: ["7AD2060000000400"]
+			description: [
+				"{\"text\":\"Craft a Staff of Alteration from a Roh Wand and an Enchanting Table.\",\"color\":\"#d6b37f\",\"bold\":true}"
+				"• Keep your Portable Roh Core equipped and charged, then put the staff in your off hand. If you use a placed Roh Core instead, sneak-right-click it with the staff in your main hand to bind it before swapping hands."
+				"• Left-click stone with a suitable pickaxe in your main hand to queue a /roh set air edit on that stone."
+				"• Right-click a block face with cobblestone in your main hand to queue a /roh set minecraft:cobblestone edit beside that face."
+				"• Try both on a scrap wall. The core pays Roh, uses placement materials and wears tools as usual. Your wand selection stays where you left it."
+				"• Successful staff edits count toward the 8,000-block goal in Work by Hand, alongside the workshop and flight trials."
+			]
+			icon: "imperium:alteration_staff"
+			id: "7AD2060000000B00"
+			progression_mode: "linear"
+			size: 1.4d
+			tasks: [{
+				consume_items: false
+				id: "7AD2060000000B01"
+				item: "imperium:alteration_staff"
+				only_from_crafting: true
+				type: "item"
+			}]
+			title: "Staff of Alteration"
+			x: 0.0d
 			y: 8.1d
 		}
 		{
@@ -472,6 +498,8 @@
 				"• Bring a shovel for dirt, an axe for wood, a pickaxe of the proper tier for stone and ore, and shears or a pruning tool for leaves and plants. Jade shows the required tool while this rule is in effect."
 				"• Work already done with Imperium stays on your ledger. Successful hand edits now count toward the final unlock."
 			]
+			hide_details_until_startable: false
+			hide_until_deps_complete: false
 			icon: {
 				Count: 1
 				id: "minecraft:iron_shovel"
