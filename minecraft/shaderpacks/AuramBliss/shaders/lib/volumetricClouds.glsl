@@ -296,7 +296,9 @@ float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, flo
 	vec3 weather = lowDeck && pos.y >= LAYER0_minHEIGHT && pos.y <= LAYER0_maxHEIGHT
 			? cloudWeather(pos.xz) : vec3(0.0);
 	float rain = smoothstep(0.025, 0.80, weather.y);
-	float coverageSP = cloudCov(layer, pos, samplePos, maxHeight, rain);
+	// Build cloud cover in moderate rain before the downpour shading and density kick in.
+	float stormCoverage = smoothstep(0.015, 0.48, weather.y);
+	float coverageSP = cloudCov(layer, pos, samplePos, maxHeight, stormCoverage);
 
 	if (coverageSP <= 0.001) return 0.0;
 	float erosion = fbmAmount * mix(1.0, 0.86, rain);
@@ -661,8 +663,8 @@ vec4 renderClouds(
 	float SdotV = clamp(dot(dV_Sun, viewPos), -1.0, 1.0);
 
 	float mieDay = phaseg(SdotV, 0.85) + phaseg(SdotV, 0.75);
-	#ifdef AETHER_SHADER
-		// Soften the forward-scattering peak when looking across the sunlit deck.
+	#if defined AETHER_SHADER || defined TWILIGHT_SHADER
+		// Soften the forward-scattering peak when looking toward the light.
 		mieDay /= 1.0 + 0.6 * mieDay;
 	#endif
 	float mieDayMulti = (phaseg(SdotV, 0.35) + phaseg(-SdotV, 0.35) * 0.5) ;
@@ -686,7 +688,11 @@ vec4 renderClouds(
 	
 	// terrible fake rayleigh scattering
 	vec3 rC = vec3(sky_coefficientRayleighR*1e-6, sky_coefficientRayleighG*1e-5, sky_coefficientRayleighB*1e-5)*3.0;
-	float atmosphere =  exp(abs(approxdistance.y) * -5.0);
+	#ifdef TWILIGHT_SHADER
+		// Preserve the cool moonlight tint as clouds approach the horizon.
+		rC = vec3(dot(rC, vec3(0.21, 0.72, 0.07)));
+	#endif
+	float atmosphere = exp(abs(approxdistance.y) * -5.0);
 	vec3 scatter = distantfog * exp(-10000.0 * rC * atmosphere);
 
 	directScattering *= scatter;

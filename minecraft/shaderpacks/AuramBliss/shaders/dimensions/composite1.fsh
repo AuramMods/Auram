@@ -1068,19 +1068,18 @@ void main() {
 		#ifdef OVERWORLD_SHADER	
 			#ifdef TWILIGHT_SHADER
 				vec3 starDirection = normalize(mat3(gbufferModelViewInverse) * toScreenSpace(vec3(texcoord / RENDER_SCALE, 1.0)));
-				float starFade = smoothstep(0.01, 0.23, starDirection.y);
+				float starFade = smoothstep(-0.025, 0.16, starDirection.y);
 				vec2 starCoord = sphereToCarte(starDirection) * vec2(192.0, 104.0);
 				vec2 starCell = floor(starCoord);
 				starCell.x = mod(starCell.x, 192.0);
 				float starSeed = hash12(starCell);
-				vec2 starCenter = 0.25 + vec2(hash12(starCell + 17.0), hash12(starCell - 31.0)) * 0.5;
-				float starRadius = mix(0.085, 0.17, pow(starSeed, 8.0));
-				float starShape = 1.0 - smoothstep(starRadius * 0.3, starRadius, length(fract(starCoord) - starCenter));
-				Background += vec3(starShape * max(starSeed - 0.90, 0.0) * 0.9 * starFade);
+				vec2 starCenter = 0.27 + vec2(hash12(starCell + 17.0), hash12(starCell - 31.0)) * 0.46;
+				float starRadius = mix(0.11, 0.19, pow(starSeed, 8.0));
+				float starShape = 1.0 - smoothstep(starRadius * 0.35, starRadius, length(fract(starCoord) - starCenter));
+				Background += vec3(0.79, 0.89, 1.0) * (starShape * smoothstep(0.89, 1.0, starSeed) * 0.18 * starFade);
 				#ifndef ambientLight_only
-					vec3 sunDirection = twilightSunDirection(WsunVec);
-					float disk = smoothstep(0.99965, 0.99982, dot(sunDirection, feetPlayerPos_normalized));
-					Background += DirectLightColor * (disk * 9.0);
+					float disk = twilightMoonDisk(starDirection, twilightMoonDirection(WsunVec));
+					Background = mix(Background, twilightMoonTint * (0.62 * TWILIGHT_MOON_GLOW), disk);
 				#endif
 			#elif !defined MIDNIGHT_SHADER && (RESOURCEPACK_SKY == 1 || RESOURCEPACK_SKY == 0 || RESOURCEPACK_SKY == 3)
 				// vec3 orbitstar = vec3(feetPlayerPos_normalized.x,abs(feetPlayerPos_normalized.y),feetPlayerPos_normalized.z); orbitstar.x -= WsunVec.x*0.2;
@@ -1135,7 +1134,7 @@ void main() {
 
 	} else {
 
-		#if defined OVERWORLD_SHADER && defined AURAM_BLISS_ASTRAL_SKY
+		#if defined OVERWORLD_SHADER && defined AURAM_BLISS_ASTRAL_SKY && !defined TWILIGHT_SHADER
 			DirectLightColor *= blissSolarVisibility() * blissLunarTint();
 		#endif
 		feetPlayerPos += gbufferModelViewInverse[3].xyz;

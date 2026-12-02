@@ -55,6 +55,8 @@ vec3 sunVec = normalize(mat3(gbufferModelViewInverse) * sunPosition);
 #include "/lib/ROBOBO_sky.glsl"
 #ifdef MIDNIGHT_SHADER
 	#include "/lib/midnight_atmosphere.glsl"
+#elif defined TWILIGHT_SHADER
+	#include "/lib/twilight_sky.glsl"
 #endif
 
 float luma(vec3 color) {
@@ -165,10 +167,10 @@ void main() {
 ////////////////////////////////////////
 
 	#ifdef TWILIGHT_SHADER
-		// Use the dimension's existing shadow direction with a fraction of the daylight intensity.
-		sunColor = (sunColorBase) * (TWILIGHT_SUN_STRENGTH / 4000.0) * vec3(1.0, 0.82, 0.64);
-		moonColor = vec3(0.0);
-		lightSourceColor = sunColor;
+		// Use Twilight Forest's fixed shadow direction for the moon.
+		sunColor = vec3(0.0);
+		moonColor = twilightMoonTint * TWILIGHT_MOON_STRENGTH;
+		lightSourceColor = moonColor;
 	#elif defined MIDNIGHT_SHADER
 		sunColor = vec3(0.0);
 		moonColor = vec3(0.0);

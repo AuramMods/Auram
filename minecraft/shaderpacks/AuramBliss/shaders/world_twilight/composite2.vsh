@@ -1,1 +1,6 @@
-#include "/world0/composite2.vsh"
+#version 120
+
+#define OVERWORLD_SHADER
+#define TWILIGHT_SHADER
+
+#include "/dimensions/composite1.vsh"

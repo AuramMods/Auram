@@ -1,1 +1,6 @@
-#include "/world0/gbuffers_water.fsh"
+#version 120
+
+#define OVERWORLD_SHADER
+#define TWILIGHT_SHADER
+
+#include "/dimensions/all_translucent.fsh"

@@ -204,7 +204,7 @@ void main() {
 	float rodCurve = clamp(mix(1.0, rodLum/(2.5+rodLum), purkinje),0.0,1.0);
 
 	#ifdef TWILIGHT_SHADER
-		vec3 rodTint = vec3(0.61, 0.75, 0.67);
+		vec3 rodTint = vec3(0.50, 0.69, 0.81);
 	#elif defined MIDNIGHT_SHADER
 		vec3 rodTint = vec3(0.57, 0.24, 0.94);
 	#else

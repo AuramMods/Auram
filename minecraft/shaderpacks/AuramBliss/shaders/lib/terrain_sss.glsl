@@ -10,7 +10,8 @@ bool auramSmallTerrainEmitter(int blockId) {
         (blockId >= BLOCK_SEA_PICKLE_WET_1 && blockId <= BLOCK_SEA_PICKLE_WET_4) ||
         (blockId >= BLOCK_THAUMATURGE_CRYSTAL_AER && blockId <= BLOCK_THAUMATURGE_CRYSTAL_VITIUM) ||
         (blockId >= BLOCK_MIDNIGHT_LIGHT_CUTOUT_FIRST && blockId <= BLOCK_MIDNIGHT_LIGHT_LAST) ||
-        (blockId > BLOCK_ROSE_QUARTZ_BLOCK && blockId <= BLOCK_ROSE_QUARTZ_BUD_SMALL);
+        (blockId > BLOCK_ROSE_QUARTZ_BLOCK && blockId <= BLOCK_ROSE_QUARTZ_BUD_SMALL) ||
+        blockId == BLOCK_TWILIGHT_FIREFLY || blockId == BLOCK_TWILIGHT_MOONWORM;
 }
 
 float auramTerrainMaterialMask(int blockId) {

@@ -31,6 +31,9 @@ vec3 doBlockLightLighting(
     float autoBrightness = mix(1.0, 30.0,  clamp(exp(-10.0*exposureValue),0.0,1.0));
     blockLight *= autoBrightness;
     
+    #ifdef TWILIGHT_SHADER
+        blockLight *= 1.22;
+    #endif
     return blockLight * TORCH_AMOUNT;
 }
 
@@ -46,7 +49,11 @@ vec3 doIndirectLighting(
 
     vec3 indirectLight = lightColor * lightmapCurve * ambient_brightness * 0.7; 
 
-    indirectLight += minimumLightColor * max(MIN_LIGHT_AMOUNT*0.01, nightVision * 0.1);
+    float minimumLight = MIN_LIGHT_AMOUNT * 0.01;
+    #ifdef TWILIGHT_SHADER
+        minimumLight *= 0.28;
+    #endif
+    indirectLight += minimumLightColor * max(minimumLight, nightVision * 0.1);
 
     return indirectLight;
 }

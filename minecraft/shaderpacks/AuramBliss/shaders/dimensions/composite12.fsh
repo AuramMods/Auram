@@ -102,25 +102,27 @@ vec3 colorGrading(vec3 color) {
 	return saturate(graded_shadows * shadows_amount + graded_mids * mids_amount + graded_highlights * highlights_amount);
 }
 
-vec3 contrastAdaptiveSharpening(vec3 color, vec2 texcoord){
+vec3 contrastAdaptiveSharpening(vec3 color, vec2 uv) {
+    vec2 offset = texelSize * (0.5 / MC_RENDER_QUALITY);
+    vec2 screenMin = 0.5 * texelSize;
+    vec2 screenMax = 1.0 - screenMin;
+    vec3 topRight = texture2D(colortex7, clamp(uv + offset, screenMin, screenMax)).rgb;
+    vec3 bottomRight = texture2D(colortex7, clamp(uv + vec2(offset.x, -offset.y), screenMin, screenMax)).rgb;
+    vec3 bottomLeft = texture2D(colortex7, clamp(uv - offset, screenMin, screenMax)).rgb;
+    vec3 topLeft = texture2D(colortex7, clamp(uv + vec2(-offset.x, offset.y), screenMin, screenMax)).rgb;
 
-  //Weights : 1 in the center, 0.5 middle, 0.25 corners
-  vec3 albedoCurrent1 = texture2D(colortex7, texcoord + vec2(texelSize.x,texelSize.y)/MC_RENDER_QUALITY*0.5).rgb;
-  vec3 albedoCurrent2 = texture2D(colortex7, texcoord + vec2(texelSize.x,-texelSize.y)/MC_RENDER_QUALITY*0.5).rgb;
-  vec3 albedoCurrent3 = texture2D(colortex7, texcoord + vec2(-texelSize.x,-texelSize.y)/MC_RENDER_QUALITY*0.5).rgb;
-  vec3 albedoCurrent4 = texture2D(colortex7, texcoord + vec2(-texelSize.x,texelSize.y)/MC_RENDER_QUALITY*0.5).rgb;
- 
-  vec3 m1 = -0.5/3.5*color + albedoCurrent1/3.5 + albedoCurrent2/3.5 + albedoCurrent3/3.5 + albedoCurrent4/3.5;
-  
-  vec3 std = abs(color - m1) + abs(albedoCurrent1 - m1) + abs(albedoCurrent2 - m1) +
-  abs(albedoCurrent3 - m1) + abs(albedoCurrent3 - m1) + abs(albedoCurrent4 - m1);
+    vec3 neighborSum = topRight + bottomRight + bottomLeft + topLeft;
+    vec3 mean = (neighborSum - 0.5 * color) / 3.5;
+    vec3 deviation = abs(color - mean) + abs(topRight - mean) + abs(bottomRight - mean)
+                   + abs(bottomLeft - mean) + abs(topLeft - mean);
+    float contrast = clamp(1.0 - luma(deviation) / 5.0, 0.0, 1.0);
+    float strength = (SHARPENING + UPSCALING_SHARPNENING) * contrast;
+    vec3 sharpened = color + (4.0 * color - neighborSum) * (strength / 3.0);
 
-  float contrast = 1.0 - luma(std)/5.0;
-
-  color = color*(1.0+(SHARPENING+UPSCALING_SHARPNENING)*contrast) -
-  (SHARPENING+UPSCALING_SHARPNENING)/(1.0-0.5/3.5)*contrast*(m1 - 0.5/3.5*color); 
-
-  return color;
+    // Prevent negative filter weights from drawing bright or dark rims at silhouettes.
+    vec3 low = min(color, min(min(topRight, bottomRight), min(bottomLeft, topLeft)));
+    vec3 high = max(color, max(max(topRight, bottomRight), max(bottomLeft, topLeft)));
+    return clamp(sharpened, low, high);
 }
 
 vec3 saturationAndCrosstalk(vec3 color){

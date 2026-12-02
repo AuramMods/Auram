@@ -182,7 +182,7 @@ vec4 GetVolumetricFog(
 	///// ----- fog lighting
 	//Mie phase + somewhat simulates multiple scattering (Horizon zero down cloud approx)
 	#ifdef TWILIGHT_SHADER
-		// Soft twilight illumination keeps the drafts from flaring in the sun's direction.
+		// Keep the moonlit haze diffuse so it does not wash out the stars.
 		float sunPhase = mix(0.18, 0.38, SdotV * 0.5 + 0.5);
 		float skyPhase = 0.0;
 	#else

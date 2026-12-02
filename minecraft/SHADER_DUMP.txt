@@ -1,0 +1,1664 @@
+#version 460 core
+#define PATCHED_SHADER 
+#define VOXY_TERRAIN_TRANSITION
+layout(binding = 0) uniform sampler2D uTexture;
+layout(binding = 1) uniform sampler2D uLightMap;
+layout(location = 0) in vec2 fUv;
+layout(location = 1) in vec2 fLightUv;
+layout(location = 2) in vec4 fColor;
+#ifdef PATCHED_SHADER
+layout(location = 3) flat in uint fFace;
+struct VoxyFragmentParameters {
+    vec4 sampledColour;
+    vec2 tile;
+    vec2 uv;
+    uint face;
+    uint modelId;
+    vec2 lightMap;
+    vec4 tinting;
+    uint customId;
+};
+void voxy_emitFragment(VoxyFragmentParameters parameters);
+#else
+layout(location = 0) out vec4 outColor;
+#endif
+void main() {
+    vec4 texel = texture(uTexture, fUv);
+    if (texel.a < 0.1) discard;
+#ifdef PATCHED_SHADER
+    voxy_emitFragment(VoxyFragmentParameters(vec4(texel.rgb, 1.0), vec2(0.0), fUv,
+            fFace, 0u, fLightUv, vec4(fColor.rgb, 1.0), 0u));
+#else
+    outColor = vec4(texel.rgb * fColor.rgb * texture(uLightMap, fLightUv).rgb, 1.0);
+#endif
+}
+
+
+layout(binding = 7, std140) uniform ShaderUniformBindings {
+	mat4 vxViewProj;
+	mat4 vxViewProjInv;
+	mat4 vxViewProjPrev;
+	mat4 vxModelView;
+	mat4 vxModelViewInv;
+	mat4 vxModelViewPrev;
+	mat4 vxProj;
+	mat4 vxProjInv;
+	mat4 vxProjPrev;
+	mat4 gbufferModelView;
+	mat4 gbufferModelViewInverse;
+	mat4 gbufferPreviousModelView;
+	mat4 gbufferProjection;
+	mat4 gbufferProjectionInverse;
+	mat4 gbufferPreviousProjection;
+	vec3 cameraPosition;
+	float vxNearRenderDistance;
+	vec3 previousCameraPosition;
+	float vxNear;
+	vec3 sunPosition;
+	float vxFar;
+	vec2 texelSize;
+	float near;
+	float far;
+	int frameCounter;
+	float frameTimeCounter;
+	int isEyeInWater;
+	int framemod8;
+	float sunElevation;
+};
+
+#define BASE_SAMPLER_BINDING_INDEX 6
+layout(binding=(BASE_SAMPLER_BINDING_INDEX+0)) uniform sampler2D colortex4;
+layout(binding=(BASE_SAMPLER_BINDING_INDEX+1)) uniform sampler2D colortex5;
+layout(binding=(BASE_SAMPLER_BINDING_INDEX+2)) uniform sampler2D vxDepthTexOpaque;
+layout(binding=(BASE_SAMPLER_BINDING_INDEX+3)) uniform sampler2D noisetex;
+
+
+
+
+// THANK YOU SIXTHSURGE FOR ALLOWING USAGE OF PHOTON CODE TO BUILD THIS VOXY IMPLEMENTATION FROM: https://github.com/sixthsurge/photon
+
+
+
+
+
+
+////////////////////////////////////////
+// ----- WATER RELATED SETTINGS ----- //
+////////////////////////////////////////
+
+//// #define Vanilla_like_water
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//// #define WATER_HQ_SMOOTHNESS	
+
+
+
+////////////////////////////////////////
+// ----- PLANT RELATED SETTINGS ----- //
+////////////////////////////////////////
+
+
+
+
+
+ 
+
+
+//// #define Snowy_Winter
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/////////////////////////////////////////////////
+// ----- INDIRECT LIGHT RELATED SETTINGS ----- //
+/////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//// #define SKY_CONTRIBUTION_IN_SSRT
+
+
+//// #define HQ_SSGI
+
+
+
+
+
+
+
+const float ambientOcclusionLevel = 1.0; // this controls vanilla minecrafts ambient occlusion. [0.0 0.01 0.02 0.03 0.04 0.05 0.06 0.07 0.08 0.09 0.1 0.11 0.12 0.13 0.14 0.15 0.16 0.17 0.18 0.19 0.2 0.21 0.22 0.23 0.24 0.25 0.26 0.27 0.28 0.29 0.3 0.31 0.32 0.33 0.34 0.35 0.36 0.37 0.38 0.39 0.4 0.41 0.42 0.43 0.44 0.45 0.46 0.47 0.48 0.49 0.5 0.51 0.52 0.53 0.54 0.55 0.56 0.57 0.58 0.59 0.6 0.61 0.62 0.63 0.64 0.65 0.66 0.67 0.68 0.69 0.7 0.71 0.72 0.73 0.74 0.75 0.76 0.77 0.78 0.79 0.8 0.81 0.82 0.83 0.84 0.85 0.86 0.87 0.88 0.89 0.9 0.91 0.92 0.93 0.94 0.95 0.96 0.97 0.98 0.99 1.0 ]
+
+
+
+/////////////////////////////////////////
+// ----- SHADOW RELATED SETTINGS ----- //
+/////////////////////////////////////////
+
+const float	sunPathRotation	= -35;	//[-90 -89 -88 -87 -86 -85 -84 -83 -82 -81 -80 -79 -78 -77 -76 -75 -74 -73 -72 -71 -70 -69 -68 -67 -66 -65 -64 -63 -62 -61 -60 -59 -58 -57 -56 -55 -54 -53 -52 -51 -50 -49 -48 -47 -46 -45 -44 -43 -42 -41 -40 -39 -38 -37 -36 -35 -34 -33 -32 -31 -30 -29 -28 -27 -26 -25 -24 -23 -22 -21 -20 -19 -18 -17 -16 -15 -14 -13 -12 -11 -10 -9 -8 -7 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 ]
+
+const int shadowMapResolution = 1024; // [512 768 1024 1536 2048 3172 4096 8192]
+const float shadowDistance = 64.0; // [32.0 48.0 64.0 80.0 96.0 112.0 128.0 144.0 160.0 176.0 192.0 208.0 224.0 240.0 256.0 272.0 288.0 304.0 320.0 336.0 352.0 368.0 384.0 512.0 768.0 1024.0 1536.0 2048.0 4096.0 8192.0]
+
+
+
+	
+	const float shadowDistanceRenderMul = 1;
+
+	
+	
+
+const float entityShadowDistanceMul = 0.25; // [0.01 0.02 0.03 0.04 0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.75 1.00]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//// #define TRANSLUCENT_COLORED_SHADOWS
+
+	
+
+
+//////////////////////////////////////
+// ----- FOG RELATED SETTINGS ----- //
+//////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+ 
+
+
+
+
+	
+
+
+
+
+//////////////////////////////////////////////////////
+// ----- BIOME SPECIFIC ENVIORNMENTS SETTINGS ----- //
+//////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// i have to do this so it shows up in the menu lmao
+
+
+
+
+
+
+
+
+
+
+
+///////////////////////////////////////////////////
+// ----- LABPBR MATERIALS RELATED SETTINGS ----- //
+///////////////////////////////////////////////////
+
+//// #define Specular_Reflections
+//// #define Screen_Space_Reflections
+//// #define Sky_reflection
+//// #define Rough_reflections
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+//// #define POM
+//// #define Horrible_slope_normals
+
+
+
+
+
+
+
+ 
+//// #define MISC_BLOCK_SSS
+
+
+
+
+
+
+//// #define Porosity
+
+	
+
+
+
+//// #define MATERIAL_AO
+
+
+//////////////////////////////////////
+// ----- SKY RELATED SETTINGS ----- //
+//////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+uniform int moonPhase;
+
+
+	
+	
+
+	
+
+	
+		
+		
+		
+	
+		
+	
+
+
+
+
+
+
+////////////////////////////////////////
+// ----- CLOUD RELATED SETTINGS ----- //
+////////////////////////////////////////
+
+
+
+
+    
+    
+    
+
+
+
+
+
+
+	
+		
+	
+	
+		
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//	// #define RAYMARCH_CLOUDS_WITH_FOG
+
+
+
+    
+    
+    
+    
+    
+
+    
+
+    
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//// #define CHOOSE_RANDOM_WEATHER_PROFILE
+
+
+// DAY 0 WEATHER PARAMETERS
+
+
+
+
+
+
+
+
+// DAY 1 WEATHER PARAMETERS
+
+
+
+
+
+
+
+
+// DAY 2 WEATHER PARAMETERS
+
+
+
+
+
+
+
+
+// DAY 3 WEATHER PARAMETERS
+
+
+
+
+
+
+
+
+// DAY 4 WEATHER PARAMETERS
+
+
+
+
+
+
+
+
+// DAY 5 WEATHER PARAMETERS
+
+
+
+
+
+
+
+
+// DAY 6 WEATHER PARAMETERS
+
+
+
+
+
+
+
+
+// DAY 7 WEATHER PARAMETERS
+
+
+
+
+
+
+
+
+// DAY 8 WEATHER PARAMETERS
+
+
+
+
+
+
+
+
+// DAY 9 WEATHER PARAMETERS
+
+
+
+
+
+
+
+
+
+
+
+//////////////////////////////////////
+// ----- TAA RELATED SETTINGS ----- //
+//////////////////////////////////////
+
+
+//// #define SCREENSHOT_MODE
+ 
+
+
+////#define NO_CLIP
+
+
+
+/////////////////////////////////////////////////
+// ----- DEPTH OF FIELD RELATED SETTINGS ----- //
+/////////////////////////////////////////////////
+
+
+
+
+////#define FAR_BLUR_ONLY
+
+
+const float aperture = 1.35/2.8;
+// #define aperture  0.8 // [0.05 0.1 0.15 0.2 0.25 0.3 0.35 0.4 0.45 0.5 0.55 0.6 0.65 0.7 0.75 0.8 0.85 0.9 0.95 1.0 1.05 1.1 1.15 1.2 1.25 1.3 1.35 1.4 1.45 1.5 1.55 1.6 1.65 1.7 1.75 1.8 1.85 1.9 1.95 2.0 2.05 2.1 2.15 2.2 2.25 2.3 2.35 2.4 2.45 2.5 2.55 2.6 2.65 2.7 2.75 2.8 2.85 2.9 2.95 3.0 3.05 3.1 3.15 3.2 3.25 3.3 3.35 3.4 3.45 3.5 3.55 3.6 3.65 3.7 3.75 3.8 3.85 3.9 3.95 4.0 4.05 4.1 4.15 4.2 4.25 4.3 4.35 4.4 4.45 4.5 4.55 4.6 4.65 4.7 4.75 4.8 4.85 4.9 4.95 5.0 5.05 5.1 5.15 5.2 5.25 5.3 5.35 5.4 5.45 5.5 5.55 5.6 5.65 5.7 5.75 5.8 5.85 5.9 5.95 6.0 6.05 6.1 6.15 6.2 6.25 6.3 6.35 6.4 6.45 6.5 6.55 6.6 6.65 6.7 6.75 6.8 6.85 6.9 6.95 7.0 7.05 7.1 7.15 7.2 7.25 7.3 7.35 7.4 7.45 7.5 7.55 7.6 7.65 7.7 7.75 7.8 7.85 7.9 7.95 8.0 8.05 8.1 8.15 8.2 8.25 8.3 8.35 8.4 8.45 8.5 8.55 8.6 8.65 8.7 8.75 8.8 8.85 8.9 8.95 9.0 9.05 9.1 9.15 9.2 9.25 9.3 9.35 9.4 9.45 9.5 9.55 9.6 9.65 9.7 9.75 9.8 9.85 9.9 9.95 ]
+
+
+
+//// #define DOF_JITTER_SHADOW
+// // #define DOF_JITTER_FOCUS 32 // [-1 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 19 20 21 22 24 25 26 28 29 30 32 33 35 36 38 40 41 43 45 47 48 50 52 54 56 58 60 63 65 67 70 72 75 77 80 83 85 88 91 94 98 101 104 108 111 115 119 123 127 132 136 141 146 151 156 161 167 173 179 186 193 200 207 215 224 232 242 251 262 273 284 297 310 324 339 355 372 391 411 433 457 483 512]
+
+
+
+////////////////////////////////////////////////////////
+// ----- COLOR/POST PROCESSING RELATED SETTINGS ----- //
+////////////////////////////////////////////////////////
+
+
+////#define USE_ACES_COLORSPACE_APPROXIMATION
+
+
+
+
+
+
+
+//// #define LUMINANCE_CURVE
+
+
+
+//// #define COLOR_GRADING_ENABLED
+
+
+
+
+const vec3 SHADOWS_TARGET = length(vec3(1.0, 1.0, 1.0)) < 0.001 ? vec3(0.0) : normalize(vec3(1.0, 1.0, 1.0));
+
+
+
+
+
+const vec3 MIDS_TARGET = length(vec3(1.0, 1.0, 1.0)) < 0.001 ? vec3(0.0) : normalize(vec3(1.0, 1.0, 1.0));
+
+
+
+
+
+const vec3 HIGHLIGHTS_TARGET = length(vec3(1.0, 1.0, 1.0)) < 0.001 ? vec3(0.0) : normalize(vec3(1.0, 1.0, 1.0));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//// #define AEROCHROME_MODE // Infra-red film colors ^~^
+//// #define AEROCHROME_WOOL_ENABLED // Technically wool things should be affected but it affects a lot of builds and stuff
+
+const vec3 aerochrome_color = mix(vec3(1.0, 0.0, 0.0), vec3(0.715, 0.303, 0.631), 0.3);
+
+//// #define CAMERA_GRIDLINES
+
+ 
+
+
+///////////////////////////////////////////////////////
+// ----- GAMEPLAY POST EFFECT RELATED SETTINGS ----- //
+///////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/////////////////////////////////////////
+// ----- NETHER RELATED SETTINGS ----- //
+/////////////////////////////////////////
+
+
+
+
+
+//////////////////////////////////////////
+// ----- AETHER ATMOSPHERE SETTINGS ----- //
+////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+////////////////////////////////////////
+// ----- TWILIGHT FOREST ATMOSPHERE SETTINGS ----- //
+////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+////////////////////////////////////////
+// ----- MIDNIGHT ATMOSPHERE SETTINGS ----- //
+//////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+///////////////////////////////////////
+// ----- ATUM ATMOSPHERE SETTINGS ----- //
+///////////////////////////////////////
+
+
+
+
+
+
+
+//////////////////////////////////////
+// ----- END RELATED SETTINGS ----- //
+//////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+//// #define DEBUG_endfog
+//// #define THE_ORB
+
+
+
+
+
+
+
+
+
+///////////////////////////////
+// ----- MISC SETTINGS ----- //
+///////////////////////////////
+
+
+
+//// #define ambientLight_only // THIS IS A DEBUG VIEW. turn the sunlight off. DOES NOT increase performance, the shadows are still working in the background
+//// #define WhiteWorld // THIS IS A DEBUG VIEW. uses to see AO easier. used to see fake GI better (green light)
+//// #define Compositing_Sky // make the sky some color to make compositing a sky in some photoediting software easier.
+//// #define display_LUT
+//// #define SSS_view
+//// #define BIOME_TINT_WATER
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+//	// #define TRANSLUCENT_ENTITIES
+
+
+
+
+
+//// #define HYPER_DETAILED_WAVES
+
+//// #define DISABLE_ENCHANT_GLINT
+//// #define DISABLE_VANILLA_EMISSIVES
+
+
+
+
+//// #define OLD_BLOOM
+//// #define BLOOMY_PARTICLES
+//// #define ORIGINAL_CHOCAPIC_SKY
+//// #define LARGE_WAVE_DISPLACEMENT
+
+
+
+
+
+
+
+
+
+///////////////////////////////////////////
+// ----- DISTANT HORIZONS SETTINGS ----- //
+///////////////////////////////////////////
+
+/// distant horizons stuff
+
+//// #define DISTANT_HORIZONS_SHADOWMAP
+
+	
+	
+	
+	
+
+
+//// #define DH_SHADOWPROJECTIONTWEAK
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+///////////////////////////////////////////
+// ----- FLOODFILL [LPV] SETTINGS ----- //
+///////////////////////////////////////////
+
+////#define FORCE_BLISS_COMPAT
+
+    
+
+    
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Fix for making nether/end work until next Iris release to fix shadow matrices
+////#define LPV_NOSHADOW_HACK
+
+
+    
+        
+            
+            
+        
+    
+        
+    
+    
+        const float voxelDistance = 64.0;
+    
+
+
+
+////////////////////////////////
+// ----- DEBUG SETTINGS ----- //
+////////////////////////////////
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// fix settings
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const float auramLpvEmitterMask = 0.8;
+const float auramLpvEmissiveMask = 0.85;
+
+vec3 auramLpvEmitterPosition(vec3 position) {
+    // Sample the source voxel even where the mesh faces the next block.
+    return floor(position) + 0.5;
+}
+
+bool auramLpvUseEmitterCell(float materialMask, vec3 position) {
+    if (abs(materialMask - auramLpvEmitterMask) < 0.01) return true;
+    if (abs(materialMask - auramLpvEmissiveMask) >= 0.01) return false;
+
+    // An unregistered light can use its own cell on inset geometry. Keep the
+    // outward offset on cube faces so they still pick up surrounding light.
+    return all(lessThan(abs(fract(position) - 0.5), vec3(0.46)));
+}
+
+bool auramSmallTerrainEmitter(int blockId) {
+    return blockId == 247 || blockId == 246 || blockId == 219 ||
+        blockId == 198 || blockId == 245 || blockId == 188 ||
+        blockId == 189 || blockId == 244 || blockId == 195 ||
+        blockId == 178 || blockId == 105 ||
+        (blockId >= 106 && blockId <= 177) ||
+        (blockId >= 101 && blockId <= 103) ||
+        (blockId >= 238 && blockId <= 241) ||
+        (blockId >= 266 && blockId <= 272) ||
+        (blockId >= 621 && blockId <= 646) ||
+        (blockId > 647 && blockId <= 651) ||
+        blockId == 652 || blockId == 653;
+}
+
+float auramTerrainMaterialMask(int blockId) {
+    if (auramSmallTerrainEmitter(blockId)) return auramLpvEmitterMask;
+    if (blockId == 56) return 0.55;
+    if (blockId == 55 || blockId == 12 ||
+        blockId == 13 || blockId == 14) return 0.60;
+    return 1.0;
+}
+
+float auramTerrainScattering(int blockId) {
+    if (blockId == 81 || blockId == 82 ||
+        blockId == 195 || blockId == 409 || blockId == 401 ||
+        blockId == 102 || blockId == 101 ||
+        blockId == 103 || blockId == 11 ||
+        blockId == 15 || blockId == 16) {
+        return 0.75;
+    }
+    if (blockId == 54 || blockId == 55 ||
+        blockId == 56 || blockId == 12 ||
+        blockId == 14 || blockId == 13 ||
+        blockId == 80) {
+        return 1.0;
+    }
+    
+        
+    
+    return 0.0;
+}
+
+bool voxyUsesNearDepth = false;
+
+
+
+  
+
+
+
+
+
+  
+  
+
+  
+  
+
+
+// TAA's scaled fullscreen passes only write pixels whose centers are inside the viewport.
+
+
+
+
+// Vanilla chunk range is horizontal, also when looking up or down a cliff.
+float dhChunkDistance(vec3 cameraRelativePosition) {
+    return length(cameraRelativePosition.xz);
+}
+
+float dhOverlapEnd(float vanillaFar) {
+    float overlapEnd = max(vanillaFar - 16.0 * 2, min(vanillaFar, 16.0));
+    
+        
+    
+    return overlapEnd;
+}
+
+float dhFadeEnd(float overlapEnd, float vanillaFar) {
+    return min(overlapEnd + float(16), vanillaFar);
+}
+
+float dhFadeCoverage(float startDistance, float endDistance, float distance) {
+    if (endDistance <= startDistance) return step(endDistance, distance);
+    return smoothstep(startDistance, endDistance, distance);
+}
+
+float dhTransitionDither(int frameCounter) {
+    vec2 pixel = floor(gl_FragCoord.xy);
+    
+        pixel += float(frameCounter % 64) * vec2(0.75487766, 0.56984029);
+    
+    return fract(52.9829189 * fract(dot(pixel, vec2(0.06711056, 0.00583715))));
+}
+
+bool dhKeepOpaqueLod(float distance, float vanillaFar, int frameCounter) {
+    float overlapEnd = dhOverlapEnd(vanillaFar);
+    float fadeStart = max(overlapEnd - float(16), 0.0);
+    // The LOD is drawn first. Hide nearby cached geometry before it can fill vanilla air.
+    return dhTransitionDither(frameCounter) < dhFadeCoverage(fadeStart, overlapEnd, distance);
+}
+
+bool dhKeepTranslucentLod(float distance, float vanillaFar, int frameCounter) {
+    float overlapEnd = dhOverlapEnd(vanillaFar);
+    float fadeStart = max(overlapEnd - float(16), 0.0);
+    // Water uses the whole overlap so the two representations never stack at the same pixel.
+    return dhTransitionDither(frameCounter) < dhFadeCoverage(fadeStart, dhFadeEnd(overlapEnd, vanillaFar), distance);
+}
+
+float voxyWaterCoverage(float distance, float nearDistance) {
+    float overlapStart = max(dhOverlapEnd(nearDistance) - float(16), 0.0);
+    // The loaded sections can extend past the nominal render circle.
+    return dhFadeCoverage(overlapStart, nearDistance + float(16), distance);
+}
+
+bool dhFadeVanillaTerrain(float distance, float vanillaFar, int frameCounter) {
+    float overlapEnd = dhOverlapEnd(vanillaFar);
+    return dhTransitionDither(frameCounter) < dhFadeCoverage(overlapEnd, dhFadeEnd(overlapEnd, vanillaFar), distance);
+}
+
+float dhViewDepth(float depth, mat4 projectionInverse) {
+    vec2 view = projectionInverse[2].zw * (depth * 2.0 - 1.0) + projectionInverse[3].zw;
+    return -view.x / view.y;
+}
+
+bool dhMatchesSurface(float lodDepth, mat4 dhProjectionInverse, vec3 vanillaViewPosition) {
+    if (lodDepth <= 0.0 || lodDepth >= 1.0) return false;
+    // Keep vanilla pixels when the only LOD is a different surface farther along the ray.
+    float vanillaDepth = -vanillaViewPosition.z;
+    float oneChunkInView = 16.0 * vanillaDepth / max(length(vanillaViewPosition), 1.0);
+    return abs(dhViewDepth(lodDepth, dhProjectionInverse) - vanillaDepth) <= oneChunkInView;
+}
+
+
+
+// Project a 0.6-block surface match tolerance onto the view depth axis.
+float auramVoxyOpaqueTolerance(vec3 lodPosition) {
+    return 0.6 * -lodPosition.z / max(length(lodPosition), 1.0);
+}
+
+
+
+bool voxy_keepOpaqueWithNearDepth(float nearDepth, float nearReadiness) {
+    vec2 uv = gl_FragCoord.xy * texelSize / vec2(0.85, 0.85);
+    vec4 view = vxProjInv * vec4(vec3(uv, gl_FragCoord.z) * 2.0 - 1.0, 1.0);
+    vec3 lod = view.xyz / view.w;
+    float tolerance = auramVoxyOpaqueTolerance(lod);
+    float gap = dhViewDepth(nearDepth, gbufferProjectionInverse) + lod.z;
+    if (gap < -tolerance) return false;
+    // A deeper near fragment can be a cave wall under a section still loading.
+    // Let a settled near section reveal real openings in the cached surface.
+    if (gap > tolerance) return nearReadiness < 1.0;
+
+    // Both passes wrote this surface. Choose one material per pixel so encoded
+    // normals and lightmaps survive the transition intact.
+    vec3 relativePosition = mat3(vxModelViewInv) * lod;
+    float nearDistance = vxNearRenderDistance;
+    float coverage = smoothstep(max(nearDistance - 16.0, 0.0), nearDistance + 8.0,
+                                dhChunkDistance(relativePosition));
+    if (nearReadiness >= 0.0) coverage = mix(1.0, coverage, nearReadiness);
+    voxyUsesNearDepth = dhTransitionDither(frameCounter) < coverage;
+    return voxyUsesNearDepth;
+}
+
+
+vec4 encode (vec3 n, vec2 lightmaps){
+	n.xy = n.xy / dot(abs(n), vec3(1.0));
+	n.xy = n.z <= 0.0 ? (1.0 - abs(n.yx)) * sign(n.xy) : n.xy;
+    vec2 encn = clamp(n.xy * 0.5 + 0.5,-1.0,1.0);
+
+    return vec4(encn,vec2(lightmaps.x,lightmaps.y));
+}
+
+float encodeVec2(vec2 a){
+    const vec2 constant1 = vec2( 1., 256.) / 65535.;
+    vec2 temp = floor( a * 255. );
+	return temp.x*constant1.x+temp.y*constant1.y;
+}
+
+float encodeVec2(float x,float y){
+    return encodeVec2(vec2(x,y));
+}
+
+float writeVoxyDepth(in float depth){
+    return depth*depth*65000.0;
+}
+
+float readVoxyDepth(sampler2D colortex, in ivec2 coords){
+    return sqrt(texelFetch(colortex, coords, 0).x/65000.0);
+}
+
+vec3 viewToWorld(vec3 viewPos) {
+    vec4 pos;
+    pos.xyz = viewPos;
+    pos.w = 0.0;
+    pos = gbufferModelViewInverse * pos ;
+    return pos.xyz;
+}
+
+vec3 worldToView(vec3 worldPos) {
+    vec4 pos = vec4(worldPos, 0.0);
+    pos = gbufferModelView * pos;
+    return pos.xyz;
+}
+
+/*
+struct VoxyFragmentParameters {
+    vec4 sampledColour;
+    vec2 tile;
+    vec2 uv;
+    uint face;
+    uint modelId;
+    vec2 lightMap;
+    vec4 tinting;
+    uint customId;//Same as iris's modelId
+};
+*/
+
+layout(location = 0) out vec4 DEFERRED_DATA;
+layout(location = 1) out vec4 SPECULAR_DATA;
+layout(location = 2) out vec4 NORMAL_AND_AO;
+
+layout(location = 3) out float OPAQUE_LOD_DEPTH;
+
+
+float voxyGrassDiffuseWeight(int blockId, uint face) {
+    // The packed nibble is the geometry LOD, independent of draw distance.
+    if (voxyUsesNearDepth || ((interData.w >> 8u) & 15u) != 0u || face < 2u) return 0.0;
+    if (blockId != 12 && blockId != 13 &&
+        blockId != 14 && blockId != 55) return 0.0;
+
+    vec2 offsetXZ = trackLocalPosition.xz - cameraSubPos.xz;
+    return 1.0 - smoothstep(64.0 * 64.0, 80.0 * 80.0, dot(offsetXZ, offsetXZ));
+}
+
+void voxy_emitFragment(VoxyFragmentParameters parameters) {
+
+    // Voxy clears its depth where the regular terrain stencil was set, even after
+    // the handoff drew a foreground LoD. Record the depth with the material.
+    OPAQUE_LOD_DEPTH = voxyUsesNearDepth ? 0.0 : gl_FragCoord.z;
+
+
+    vec3 normal = vec3( uint((parameters.face >> 1) == 2), uint((parameters.face >> 1) == 0), uint((parameters.face >> 1) == 1) ) * (float(int(parameters.face) & 1) * 2.0 - 1.0);
+    normal = normalize(normal);
+    vec3 viewNormal = worldToView(normal);
+    // An overlap pixel retains Embeddium's depth. Match the near G-buffer
+    // layout so the lighting pass uses the same normal and shadow bias.
+    vec3 flatNormal = voxyUsesNearDepth ? viewNormal : normal;
+    vec3 shadingNormal = voxyUsesNearDepth ? normal : viewNormal;
+    int blockId = int(parameters.customId);
+    // This channel carries vanilla AO only for regular-depth pixels.
+    float grassDiffuseWeight = voxyGrassDiffuseWeight(blockId, parameters.face);
+    NORMAL_AND_AO = vec4(flatNormal * 0.5 + 0.5, grassDiffuseWeight);
+
+    NORMAL_AND_AO = roundEven(NORMAL_AND_AO * 255.0) / 255.0;
+
+
+    vec3 Albedo = parameters.sampledColour.rgb * parameters.tinting.rgb;
+
+	
+		
+	
+
+    
+
+
+    // Voxy supplies texture sample centers. Bliss stores each light level on [0, 1].
+    vec2 lightMaps = clamp((parameters.lightMap * 16.0 - 0.5) / 15.0, 0.0, 1.0);
+    vec4 data1 = encode(shadingNormal, lightMaps);
+
+    Albedo = clamp(Albedo,0.0,1.0);
+    data1 = clamp(data1,0.0,1.0);
+
+    float materialMask = auramTerrainMaterialMask(blockId);
+    DEFERRED_DATA.xyzw = vec4(  encodeVec2(Albedo.x, data1.x),
+                                encodeVec2(Albedo.y, data1.y),
+                                encodeVec2(Albedo.z, data1.z),
+                                encodeVec2(data1.w, materialMask) );
+
+    float subSurfaceScattering = 0.0;
+    
+        subSurfaceScattering = auramTerrainScattering(blockId);
+    
+
+    float emission = 0.0;
+    
+        // Use the same material ID range as the near terrain, including glowstone and lava.
+        if (blockId >= 100 && blockId < 300) emission = 0.5;
+    
+
+    // colortex8 takes raw LabPBR channels. The compatibility pass packs them later.
+    SPECULAR_DATA = vec4(0.0, 0.02, subSurfaceScattering, emission);
+}
+

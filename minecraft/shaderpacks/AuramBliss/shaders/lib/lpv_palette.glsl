@@ -149,6 +149,13 @@ uvec2 blissLpvMaterial(int blockId) {
         if (blockId != BLOCK_ROSE_QUARTZ_BLOCK) mixWeight = 1.0;
     }
 
+    if (blockId == BLOCK_TWILIGHT_FIREFLY || blockId == BLOCK_TWILIGHT_MOONWORM) {
+        bool firefly = blockId == BLOCK_TWILIGHT_FIREFLY;
+        lightColor = firefly ? vec3(0.76, 1.0, 0.26) : vec3(0.89, 1.0, 0.54);
+        lightRange = firefly ? 15.0 : 14.0;
+        mixWeight = 1.0;
+    }
+
     if (blockId >= BLOCK_MIDNIGHT_LIGHT_FIRST && blockId <= BLOCK_MIDNIGHT_LIGHT_LAST) {
         // In block.properties order. RGB is from the lit texture areas, alpha is the LPV range.
         const vec4 emitters[47] = vec4[47](
