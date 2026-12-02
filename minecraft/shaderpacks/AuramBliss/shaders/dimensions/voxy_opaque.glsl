@@ -96,6 +96,9 @@ layout(location = 3) out float OPAQUE_LOD_DEPTH;
 #endif
 
 float voxyGrassDiffuseWeight(int blockId, uint face) {
+    // The model buffer is declared by Voxy's terrain shader. The separate
+    // distant-block shader shares this output path without the terrain inputs.
+#ifdef MODEL_BUFFER_BINDING
     // The packed nibble is the geometry LOD, independent of draw distance.
     if (voxyUsesNearDepth || ((interData.w >> 8u) & 15u) != 0u || face < 2u) return 0.0;
     if (blockId != BLOCK_GRASS_SHORT && blockId != BLOCK_GRASS_TALL_LOWER &&
@@ -103,6 +106,9 @@ float voxyGrassDiffuseWeight(int blockId, uint face) {
 
     vec2 offsetXZ = trackLocalPosition.xz - cameraSubPos.xz;
     return 1.0 - smoothstep(64.0 * 64.0, 80.0 * 80.0, dot(offsetXZ, offsetXZ));
+#else
+    return 0.0;
+#endif
 }
 
 void voxy_emitFragment(VoxyFragmentParameters parameters) {
