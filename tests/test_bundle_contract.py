@@ -41,4 +41,16 @@ class ContractTests(unittest.TestCase):
             self.assertTrue(selected(path, self.policy), path)
 
 
+    def test_controls_bundle_contains_only_the_author_layer(self):
+        self.assertTrue(selected("minecraft/config/auramcontrols.json", self.policy))
+        for path in (
+            "minecraft/playercontrols.json",
+            "minecraft/playercontrols.json.backup",
+            "minecraft/playercontrols.json.tmp-edit.json",
+            "minecraft/config/auramcontrols.json.backup",
+            "minecraft/config/auramcontrols.json.invalid",
+        ):
+            self.assertFalse(selected(path, self.policy), path)
+
+
 if __name__ == "__main__": unittest.main()
