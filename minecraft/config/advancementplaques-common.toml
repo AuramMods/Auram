@@ -4,17 +4,17 @@
 
 	[client.visual_options]
 		# If plaques should show on the top of the screen.
-		on_top = true
+		on_top = false
 		# The distance from the top or bottom of the screen, in pixels.
 		#Range: 8 ~ 256
-		distance = 16
+		distance = 8
 		# The horizontal offset from the center, in pixels.
 		#Range: -256 ~ 256
 		horizontal_offset = 0
 		# Hide waila/hwyla/jade popups while plaques are showing.
 		hide_waila = false
 		# If plaques should show for task advancements (normal advancements).
-		tasks = true
+		tasks = false
 		# If plaques should show for goal advancements (medium-difficulty advancements).
 		goals = true
 		# If plaques should show for challenge advancements (high-difficulty advancements).
@@ -42,7 +42,7 @@
 		goal_effect_fadeout = 1.5
 		# Duration of the plaques for goals (minus the effect fade in/out durations).
 		#Range: 2.0 ~ 10.0
-		goal_duration = 7.0
+		goal_duration = 3.0
 		# Duration of the shiny effect fade in for challenges.
 		#Range: 0.1 ~ 3.0
 		challenge_effect_fadein = 1.25
@@ -51,7 +51,7 @@
 		challenge_effect_fadeout = 1.5
 		# Duration of the plaques for challenges (minus the effect fade in/out durations).
 		#Range: 2.0 ~ 10.0
-		challenge_duration = 7.0
+		challenge_duration = 3.0
 
 	[client.functionality_options]
 		# Blacklist of advancements to never show plaques for.  Takes precedence over whitelist if they conflict.
@@ -65,11 +65,11 @@
 		whitelist = []
 		# Volume of task sounds.  Set to 0 to mute.
 		#Range: 0.0 ~ 1.0
-		task_volume = 1.0
+		task_volume = 0.25
 		# Volume of goal sounds.  Set to 0 to mute.
 		#Range: 0.0 ~ 1.0
-		goal_volume = 1.0
+		goal_volume = 0.4
 		# Volume of challenge sounds.  Set to 0 to mute.
 		#Range: 0.0 ~ 1.0
-		challenge_volume = 1.0
+		challenge_volume = 0.5
 
