@@ -13,9 +13,15 @@ vec3 auramResolveSand(vec3 color, vec2 uv) {
     mat3 viewToWorld = mat3(gbufferModelViewInverse);
     vec3 origin = cameraPosition + gbufferModelViewInverse[3].xyz;
     AuramWeatherSample weather = auramSampleWeather(origin.xz, false);
-    float storm = smoothstep(0.12, 0.65, weather.field.w);
+    if (!auramWeatherActive || auramWeatherDry) return color;
     float strength = length(weather.field.xy);
+#ifdef MARS_SHADER
+    if (origin.y <= auramHaboobBase - 15.0 || origin.y >= auramHaboobTop + 15.0) return color;
+    float storm = 1.0;
+#else
+    float storm = smoothstep(0.12, 0.65, weather.field.w);
     if (storm <= 0.0 || strength <= 0.01) return color;
+#endif
 
     vec4 viewRay = auramWeatherViewRay(uv);
     vec3 worldRay = viewToWorld * viewRay.xyz;
@@ -30,7 +36,8 @@ vec3 auramResolveSand(vec3 color, vec2 uv) {
     vec3 stride = auramSandCell / max(abs(ray), vec3(1e-5));
     vec3 edge = mix(fract(grid), 1.0 - fract(grid), step(vec3(0.0), ray)) * stride;
     edge = mix(vec3(1e6), edge, greaterThan(abs(ray), vec3(1e-5)));
-    vec3 flow = auramSandGridRotation * normalize(vec3(weather.field.x, -0.08 * strength, weather.field.y));
+    vec3 flow = auramSandGridRotation * (strength > 0.01
+              ? normalize(vec3(weather.field.x, -0.08 * strength, weather.field.y)) : vec3(1.0, 0.0, 0.0));
     vec3 stretchedRay = ray - 0.64 * dot(ray, flow) * flow;
     float inverseRayLengthSquared = 1.0 / dot(stretchedRay, stretchedRay);
     const float presenceFeather = 0.08;
@@ -59,8 +66,11 @@ vec3 auramResolveSand(vec3 color, vec2 uv) {
                 if (grain > 0.0) {
                     vec3 center = origin + transpose(auramSandGridRotation) * delta;
                     if (center.y > auramHaboobBase && center.y < auramHaboobTop) {
-                        vec2 wind = auramSampleWeather(center.xz, false).field.xy;
-                        float depth = auramHaboobProfile(center, wind).depth;
+                        AuramWeatherSample local = auramSampleWeather(center.xz, false);
+                        float depth = auramHaboobProfile(center, local.field.xy).depth;
+#ifdef MARS_SHADER
+                        depth *= auramDustStormStrength(local.field.w);
+#endif
                         float cutoff = mix(-presenceFeather, stormCutoff, depth);
                         float presence = smoothstep(pick - presenceFeather, pick + presenceFeather, cutoff);
                         if (presence > 0.0) {

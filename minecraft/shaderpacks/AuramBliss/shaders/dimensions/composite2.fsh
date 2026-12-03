@@ -168,7 +168,7 @@ float invLinZ (float lindepth){
 	#include "/lib/lightning_stuff.glsl"
 	#define BLISS_STABLE_VIEW_CLOUDS
 	#include "/lib/volumetricClouds.glsl"
-    #ifdef AURAM_ATUM_WEATHER
+    #ifdef AURAM_DUST_WEATHER
         #define AURAM_RESOLVE_HABOOB_COLOR
     #endif
 	#include "/lib/overworld_fog.glsl"
@@ -411,9 +411,9 @@ void main() {
 	#endif
 	
 	vec2 uv = tc / RENDER_SCALE;
-    #ifdef AURAM_ATUM_WEATHER
+    #ifdef AURAM_DUST_WEATHER
         if (isEyeInWater == 0 && auramWeatherActive && !auramWeatherDry) {
-            z0 = auramAtumFogNearDepth(z0, texture2D(depthtex1, tc).r, translucentMaterial, texture2D(colortex2, tc).a);
+            z0 = auramDustFogNearDepth(z0, texture2D(depthtex1, tc).r, translucentMaterial, texture2D(colortex2, tc).a);
         }
     #endif
 	#if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION

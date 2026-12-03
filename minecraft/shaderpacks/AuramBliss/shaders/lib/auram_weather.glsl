@@ -1,22 +1,22 @@
 #ifndef AURAM_WEATHER_INCLUDED
 #define AURAM_WEATHER_INCLUDED
 
-#if defined AURAM_WEATHER_BACKEND && defined OVERWORLD_SHADER && !defined ATUM_SHADER && !defined MIDNIGHT_SHADER && !defined AETHER_SHADER
+#if defined AURAM_WEATHER_BACKEND && defined OVERWORLD_SHADER && !defined ATUM_SHADER && !defined MARS_SHADER && !defined MIDNIGHT_SHADER && !defined AETHER_SHADER
 #define AURAM_LOCAL_WEATHER
-#elif defined AURAM_WEATHER_BACKEND && defined ATUM_SHADER
-#define AURAM_ATUM_WEATHER
+#elif defined AURAM_WEATHER_BACKEND && (defined ATUM_SHADER || defined MARS_SHADER)
+#define AURAM_DUST_WEATHER
 #endif
 
 #include "/lib/auram_flux.glsl"
 
-#if defined AURAM_LOCAL_WEATHER || defined AURAM_ATUM_WEATHER
+#if defined AURAM_LOCAL_WEATHER || defined AURAM_DUST_WEATHER
 uniform sampler2D auramWeather;
 uniform bool auramWeatherActive;
 uniform bool auramWeatherDry;
 uniform vec3 auramWeatherRoof;
 uniform float auramWeatherTime;
 
-#ifdef AURAM_ATUM_WEATHER
+#ifdef AURAM_DUST_WEATHER
 const ivec2 auramSandDriftPixel = ivec2(5, 37);
 const ivec2 auramSandDriftFractionPixel = ivec2(2, 37);
 const float auramSandCell = 0.625;
@@ -27,7 +27,7 @@ const mat3 auramSandGridRotation = mat3(
     0.0,        0.9396926, 0.3420201,
    -0.5,       -0.2961981, 0.8137977);
 
-float auramAtumFogNearDepth(float frontDepth, float opaqueDepth, float material, float particleAlpha) {
+float auramDustFogNearDepth(float frontDepth, float opaqueDepth, float material, float particleAlpha) {
     // A blended particle can write front depth without being a solid stopping surface.
     return material <= 0.0 && particleAlpha > 0.0 ? opaqueDepth : frontDepth;
 }

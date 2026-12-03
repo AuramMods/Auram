@@ -6,7 +6,7 @@ varying vec2 texcoord;
 uniform sampler2D colortex4;
 #ifdef AURAM_LOCAL_WEATHER
 flat varying vec2 auramVisualRainWind;
-#elif defined AURAM_ATUM_WEATHER
+#elif defined AURAM_DUST_WEATHER
 flat varying vec3 auramSandDrift;
 #endif
 
@@ -27,7 +27,7 @@ void main() {
         vec3 windStart = texelFetch2D(colortex4, auramRainWindStartPixel, 0).rgb;
         vec2 windTarget = texelFetch2D(colortex4, auramRainWindTargetPixel, 0).rg;
         auramVisualRainWind = auramBlendRainWind(windStart, windTarget);
-    #elif defined AURAM_ATUM_WEATHER
+    #elif defined AURAM_DUST_WEATHER
         auramSandDrift = texelFetch2D(colortex4, auramSandDriftPixel, 0).rgb
                        + texelFetch2D(colortex4, auramSandDriftFractionPixel, 0).rgb;
     #endif

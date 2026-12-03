@@ -20,7 +20,7 @@ vec2 auramHaboobInterval(vec3 origin, vec3 direction, float surfaceDistance) {
 vec2 auramHaboobSample(vec3 position, float distanceAlongRay) {
     float height = position.y - auramHaboobBase;
     AuramWeatherSample weather = auramSampleWeather(position.xz, false);
-    float storm = smoothstep(0.035, 0.54, weather.field.w);
+    float storm = auramDustStormStrength(weather.field.w);
     if (storm <= 0.0) return vec2(0.0);
 
     // Use the actual sky-blocking surface around the viewer. Dark skies can still carry dust.
@@ -31,7 +31,7 @@ vec2 auramHaboobSample(vec3 position, float distanceAlongRay) {
     float detailWeight = 1.0 - smoothstep(64.0, 280.0, distanceAlongRay);
     float detail = profile.broad;
     if (detailWeight > 0.0) {
-        float fine = densityAtPosFog(vec3(profile.billow.x * 1.45, height * 1.18 + auramWeatherTime * 0.79, profile.billow.y * 1.45));
+        float fine = densityAtPosFog(vec3(profile.billow.x * 1.45, height * (1.18 / auramDustHeightScale) + auramWeatherTime * 0.79, profile.billow.y * 1.45));
         detail = mix(profile.broad, fine, detailWeight);
     }
     float rolls = smoothstep(0.15, 0.83, mix(profile.broad, detail, 0.30));

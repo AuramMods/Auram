@@ -1,7 +1,7 @@
 #ifndef AURAM_FLUX_INCLUDED
 #define AURAM_FLUX_INCLUDED
 
-#if defined AURAM_LOCAL_WEATHER || defined AURAM_ATUM_WEATHER || defined AURAM_FLUX_BACKEND
+#if defined AURAM_LOCAL_WEATHER || defined AURAM_DUST_WEATHER || defined AURAM_FLUX_BACKEND
 uniform vec3 auramWeatherGrid;
 uniform vec4 auramWeatherBounds;
 

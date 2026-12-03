@@ -4,6 +4,10 @@
 
 
 
+#ifdef MARS_SHADER
+    #include "/lib/mars_atmosphere.glsl"
+#endif
+
 flat varying vec3 averageSkyCol_Clouds;
 flat varying vec3 averageSkyCol;
 
@@ -190,7 +194,7 @@ vec3 auramUpdateRainWind(ivec2 pixel) {
     }
     return pixel == auramRainWindStartPixel ? start : target;
 }
-#elif defined AURAM_ATUM_WEATHER
+#elif defined AURAM_DUST_WEATHER
 vec3 auramUpdateSandDrift(ivec2 pixel) {
     if (!auramWeatherActive) return vec3(0.0);
     // Keep fraction and whole cells separate so slowly moving grains survive the half-float LUT.
@@ -214,7 +218,7 @@ void main() {
         gl_FragData[0] = vec4(auramUpdateRainWind(pixel), 1.0);
         return;
     }
-#elif defined AURAM_ATUM_WEATHER
+#elif defined AURAM_DUST_WEATHER
     ivec2 pixel = ivec2(gl_FragCoord.xy);
     if (pixel == auramSandDriftPixel || pixel == auramSandDriftFractionPixel) {
         gl_FragData[0] = vec4(auramUpdateSandDrift(pixel), 1.0);
@@ -310,6 +314,8 @@ if (gl_FragCoord.x > 18. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257){
 		vec3 sky = twilightSkyRadiance(normalize(viewVector), moonDirection) * 4000.0;
 	#elif defined MIDNIGHT_SHADER
 		vec3 sky = midnightSkyRadiance(viewVector) * 4000.0;
+	#elif defined MARS_SHADER
+		vec3 sky = marsSkyRadiance(normalize(viewVector), normalize(WsunVec)) * 4000.0;
 	#else
 	vec2 planetSphere = vec2(0.0);
 	vec3 sky = vec3(0.0);
@@ -357,6 +363,10 @@ if (gl_FragCoord.x > 18.+257. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+
 		suncol = vec3(0.0);
 	#endif
 	
+	#ifdef MARS_SHADER
+		gl_FragData[0] = vec4(sky, 1.0);
+		return;
+	#endif
 	if (auramTentInterior) {
 		// The scene fog pass composites local vapor against actual depth.
 		gl_FragData[0] = vec4(sky, 1.0);
