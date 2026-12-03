@@ -6,6 +6,8 @@ uniform float darknessFactor;
 flat varying vec3 auramSandDrift;
 #include "/lib/auram_weather_particles.glsl"
 #include "/lib/auram_haboob_lighting.glsl"
+#include "/lib/fog_noise.glsl"
+#include "/lib/auram_haboob_profile.glsl"
 
 vec3 auramResolveSand(vec3 color, vec2 uv) {
     mat3 viewToWorld = mat3(gbufferModelViewInverse);
@@ -31,14 +33,15 @@ vec3 auramResolveSand(vec3 color, vec2 uv) {
     vec3 flow = auramSandGridRotation * normalize(vec3(weather.field.x, -0.08 * strength, weather.field.y));
     vec3 stretchedRay = ray - 0.64 * dot(ray, flow) * flow;
     float inverseRayLengthSquared = 1.0 / dot(stretchedRay, stretchedRay);
+    const float presenceFeather = 0.08;
+    float stormCutoff = storm * 0.85;
     float opacity = 0.0;
 
     for (int i = 0; i < 45; i++) {
         vec3 key = mod(cell, auramSandRepeat);
         vec2 seed = key.xz + key.y * vec2(13.13, 41.37);
         float pick = auramRainHash(seed);
-        float presence = smoothstep(pick - 0.08, pick + 0.08, storm * 0.85);
-        if (presence > 0.0) {
+        if (stormCutoff > pick - presenceFeather) {
             vec3 jitter = vec3(auramRainHash(seed + 11.5), auramRainHash(seed + 31.7), auramRainHash(seed - 17.1));
             // The largest blurred grain still fits within the owner's cell.
             vec3 delta = (cell - grid + 0.20 + 0.60 * jitter) * auramSandCell;
@@ -55,10 +58,18 @@ vec3 auramResolveSand(vec3 color, vec2 uv) {
                 float grain = profile * profile * auramStreakEnvelope(alongFlow);
                 if (grain > 0.0) {
                     vec3 center = origin + transpose(auramSandGridRotation) * delta;
-                    float exposed = smoothstep(-0.25, 0.25, auramRainRoofClearance(center));
-                    float fade = smoothstep(0.35, 1.0, along) * (1.0 - smoothstep(7.0, 15.0, along))
-                               * smoothstep(0.0, 0.20, end - along);
-                    opacity += (1.0 - opacity) * grain * presence * exposed * fade * mix(0.40, 0.72, storm);
+                    if (center.y > auramHaboobBase && center.y < auramHaboobTop) {
+                        vec2 wind = auramSampleWeather(center.xz, false).field.xy;
+                        float depth = auramHaboobProfile(center, wind).depth;
+                        float cutoff = mix(-presenceFeather, stormCutoff, depth);
+                        float presence = smoothstep(pick - presenceFeather, pick + presenceFeather, cutoff);
+                        if (presence > 0.0) {
+                            float exposed = smoothstep(-0.25, 0.25, auramRainRoofClearance(center));
+                            float fade = smoothstep(0.35, 1.0, along) * (1.0 - smoothstep(7.0, 15.0, along))
+                                       * smoothstep(0.0, 0.20, end - along);
+                            opacity += (1.0 - opacity) * grain * presence * exposed * fade * mix(0.40, 0.72, storm);
+                        }
+                    }
                 }
             }
         }

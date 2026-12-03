@@ -1,13 +1,12 @@
 #include "/lib/auram_haboob_lighting.glsl"
+#include "/lib/auram_haboob_profile.glsl"
 
-const float auramHaboobBase = 48.0;
-const float auramHaboobHeight = 168.0;
 const float auramHaboobStepSize = 24.0;
 
 vec2 auramHaboobInterval(vec3 origin, vec3 direction, float surfaceDistance) {
     if (!auramWeatherActive || auramWeatherDry) return vec2(0.0);
     float end = surfaceDistance < 0.0 ? 768.0 : min(surfaceDistance, 768.0);
-    vec2 heights = vec2(auramHaboobBase, auramHaboobBase + auramHaboobHeight);
+    vec2 heights = vec2(auramHaboobBase, auramHaboobTop);
     if (abs(direction.y) < 1e-6) {
         return origin.y > heights.x && origin.y < heights.y ? vec2(0.0, end) : vec2(0.0);
     }
@@ -28,22 +27,16 @@ vec2 auramHaboobSample(vec3 position, float distanceAlongRay) {
     float clearance = auramRainRoofClearance(position);
     if (clearance <= -1.0) return vec2(0.0);
 
-    // Wind leans the billows at altitude while the simulated pressure field moves the entire front.
-    vec2 billow = position.xz - weather.field.xy * (height * 0.48);
-    float time = auramWeatherTime;
-    float broad = densityAtPosFog(vec3(billow.x * 0.46, height * 0.56 + time * 0.45, billow.y * 0.46));
+    AuramHaboobProfile profile = auramHaboobProfile(position, weather.field.xy);
     float detailWeight = 1.0 - smoothstep(64.0, 280.0, distanceAlongRay);
-    float detail = broad;
+    float detail = profile.broad;
     if (detailWeight > 0.0) {
-        float fine = densityAtPosFog(vec3(billow.x * 1.45, height * 1.18 + time * 0.79, billow.y * 1.45));
-        detail = mix(broad, fine, detailWeight);
+        float fine = densityAtPosFog(vec3(profile.billow.x * 1.45, height * 1.18 + auramWeatherTime * 0.79, profile.billow.y * 1.45));
+        detail = mix(profile.broad, fine, detailWeight);
     }
-    float crest = 56.0 + 112.0 * broad;
-    float crestHeight = height / crest;
-    float depth = smoothstep(0.0, 10.0, height) * (1.0 - smoothstep(0.54, 1.0, crestHeight));
-    float rolls = smoothstep(0.15, 0.83, mix(broad, detail, 0.30));
-    float density = mix(0.042, 0.22, rolls) * storm * depth * smoothstep(-1.0, 1.0, clearance);
-    float exposure = mix(0.16, 1.0, smoothstep(0.20, 0.88, crestHeight));
+    float rolls = smoothstep(0.15, 0.83, mix(profile.broad, detail, 0.30));
+    float density = mix(0.042, 0.22, rolls) * storm * profile.depth * smoothstep(-1.0, 1.0, clearance);
+    float exposure = mix(0.16, 1.0, smoothstep(0.20, 0.88, profile.crestHeight));
     exposure *= mix(0.72, 1.0, smoothstep(0.25, 0.75, detail));
     return vec2(density, exposure);
 }
