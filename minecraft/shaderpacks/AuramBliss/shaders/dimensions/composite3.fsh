@@ -147,7 +147,7 @@ vec2 decodeVec2(float a){
         #define AURAM_VAPOR_EDGE_TAPS
         uniform bool auramVaporActive;
     #endif
-#ifdef AURAM_ATUM_WEATHER
+#ifdef AURAM_DUST_WEATHER
     uniform int worldTime;
     #include "/lib/fog_noise.glsl"
     #include "/lib/auram_haboob_fog.glsl"
@@ -155,14 +155,14 @@ vec2 decodeVec2(float a){
 vec2 frontFogDepths(ivec2 pixel, vec2 uv) {
     float nearDepth = texelFetch2D(depthtex0, pixel, 0).x;
     float lodDepth = sampleLodDepth(dhDepthTex, uv).x;
-    #if defined DH_OVERDRAW_PREVENTION || defined AURAM_ATUM_WEATHER
+    #if defined DH_OVERDRAW_PREVENTION || defined AURAM_DUST_WEATHER
         float nearOpaque = texelFetch2D(depthtex1, pixel, 0).r;
     #endif
-    #ifdef AURAM_ATUM_WEATHER
+    #ifdef AURAM_DUST_WEATHER
         if (isEyeInWater == 0 && auramWeatherActive && !auramWeatherDry) {
             float material = texelFetch2D(colortex7, pixel, 0).a;
             float particleAlpha = texelFetch2D(colortex2, pixel, 0).a;
-            nearDepth = auramAtumFogNearDepth(nearDepth, nearOpaque, material, particleAlpha);
+            nearDepth = auramDustFogNearDepth(nearDepth, nearOpaque, material, particleAlpha);
         }
     #endif
     #ifdef DH_OVERDRAW_PREVENTION
@@ -209,7 +209,7 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
 
 	vec4 RESULT = vec4(0.0);
 	float SUM = 0.0;
-    #if defined AURAM_ATUM_WEATHER
+    #if defined AURAM_DUST_WEATHER
         bool foregroundHasVolume = isEyeInWater == 0;
     #elif defined AURAM_VAPOR_EDGE_TAPS
         bool foregroundHasVolume = auramVaporActive;
@@ -225,7 +225,7 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
 
         ivec2 colorPixel = posColor + radius + pos;
         ivec2 depthPixel = posDepth + (radius + pos) * scaling;
-        #if defined AURAM_ATUM_WEATHER || (defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN)
+        #if defined AURAM_DUST_WEATHER || (defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN)
             vec4 fogGuide = texelFetch2D(tex2, colorPixel, 0);
         #endif
         #if defined AURAM_VOXY_DEPTH && defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
@@ -246,7 +246,7 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
                 }
                 continue;
             }
-            #ifdef AURAM_ATUM_WEATHER
+            #ifdef AURAM_DUST_WEATHER
                 float EDGES = 1.0 - smoothstep(0.35, 1.0, depthDifference / diffThreshold);
             #else
                 float EDGES = 1.0;
@@ -264,7 +264,7 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
         #if defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
             CLOUDALPHA += fogGuide.r * EDGES;
         #endif
-        #ifdef AURAM_ATUM_WEATHER
+        #ifdef AURAM_DUST_WEATHER
             sandColor += fogGuide.ba * EDGES;
         #endif
 		
@@ -272,7 +272,7 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
 	}
 
     #if defined AURAM_VOXY_DEPTH && defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
-        #ifdef AURAM_ATUM_WEATHER
+        #ifdef AURAM_DUST_WEATHER
             const float minimumFogSupport = 0.25;
         #else
             const float minimumFogSupport = 0.0;
@@ -281,7 +281,7 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
         if (SUM <= minimumFogSupport) {
             vec4 fallback = vec4(0.0, 0.0, 0.0, 1.0);
             float fallbackCloud = 1.0;
-            #ifdef AURAM_ATUM_WEATHER
+            #ifdef AURAM_DUST_WEATHER
                 vec2 fallbackSand = vec2(0.0);
                 if (isEyeInWater == 0 && auramWeatherActive && !auramWeatherDry) {
                     vec2 uv = gl_FragCoord.xy * texelSize;
@@ -299,12 +299,12 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
                 if (foreground.a * foregroundGuide.r <= fallback.a) {
                     fallback = foreground;
                     fallbackCloud = foregroundGuide.r;
-                    #ifdef AURAM_ATUM_WEATHER
+                    #ifdef AURAM_DUST_WEATHER
                         fallbackSand = foregroundGuide.ba;
                     #endif
                 }
             }
-            #ifdef AURAM_ATUM_WEATHER
+            #ifdef AURAM_DUST_WEATHER
                 if (SUM > 0.0) {
                     vec4 filtered = RESULT / SUM;
                     filtered.a *= CLOUDALPHA / SUM;
@@ -324,7 +324,7 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
         CLOUDALPHA /= SUM;
     #endif
 
-    #ifdef AURAM_ATUM_WEATHER
+    #ifdef AURAM_DUST_WEATHER
         sandColor /= SUM;
     #endif
 	return RESULT / SUM;
@@ -709,7 +709,7 @@ void main() {
   // if(texcoord.x > 0.5 )color.rgb = skyCloudsFromTex(np3, colortex4).rgb/30.0;
 
   gl_FragData[0].r = bloomyFogMult; // pass fog alpha so bloom can do bloomy fog
-  #ifdef AURAM_ATUM_WEATHER
+  #ifdef AURAM_DUST_WEATHER
     gl_FragData[0].g = volumeTransmission;
     gl_FragData[0].ba = sandColor * clamp(visibility, 0.0, 1.0);
   #endif

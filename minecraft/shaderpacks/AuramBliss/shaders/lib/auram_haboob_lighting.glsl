@@ -1,7 +1,11 @@
 #ifndef AURAM_HABOOB_LIGHTING
 #define AURAM_HABOOB_LIGHTING
 
+#ifdef MARS_SHADER
+const vec3 auramHaboobSandColor = vec3(1.0, 0.43, 0.23);
+#else
 const vec3 auramHaboobSandColor = vec3(1.0, 0.69, 0.38);
+#endif
 
 float auramHaboobDaylight(int dayTime) {
     // Atum follows the dimension clock. Dust stays lit under its overcast sky.

@@ -175,6 +175,11 @@ void main() {
 		sunColor = vec3(0.0);
 		moonColor = vec3(0.0);
 		lightSourceColor = vec3(0.0);
+	#elif defined MARS_SHADER
+		float day = smoothstep(0.0, 0.24, sunElevation);
+		sunColor = mix(vec3(0.44, 0.60, 0.92), vec3(1.0, 0.81, 0.61), day) * (sunColorBase / 4000.0);
+		moonColor = vec3(0.0);
+		lightSourceColor = sunColor * smoothstep(0.0, 0.05, sunElevation);
 	#else
 	vec2 planetSphere = vec2(0.0);
 

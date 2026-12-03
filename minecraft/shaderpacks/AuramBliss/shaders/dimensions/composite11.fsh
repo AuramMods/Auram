@@ -111,7 +111,7 @@ float bloomWeight(){
 #ifdef AURAM_LOCAL_WEATHER
     flat varying vec2 auramVisualRainWind;
     #include "/lib/auram_rain.glsl"
-#elif defined AURAM_ATUM_WEATHER
+#elif defined AURAM_DUST_WEATHER
     #include "/lib/auram_haboob_particles.glsl"
 #endif
 
@@ -184,7 +184,7 @@ void main() {
 	#endif	
 
   	VL_abs = clamp((1.0-VL_abs)*BLOOMY_FOG*0.75*(1.0+rainStrength) * (1.0-purkinje*0.3),0.0,1.0)*clamp(1.0-pow(cdist(texcoord.xy),15.0),0.0,1.0);
-    #ifdef AURAM_ATUM_WEATHER
+    #ifdef AURAM_DUST_WEATHER
         if (auramWeatherActive && !auramWeatherDry && isEyeInWater == 0) {
             // Screen-space bloom taps can come from bright terrain outside this ray.
             float bloomVisibility = smoothstep(0.0, 0.22, fogGuide.g);
@@ -225,7 +225,7 @@ void main() {
 
 		col = clamp(col * ACESOutputMat, 0.0, 1.0);
 	#endif
-    #ifdef AURAM_ATUM_WEATHER
+    #ifdef AURAM_DUST_WEATHER
         if (auramWeatherActive && !auramWeatherDry && isEyeInWater == 0) {
             // The volume already attenuated the scene. Add its sand color after exposure and the rod tint.
             col += auramResolveHaboobColor(fogGuide.ba);
