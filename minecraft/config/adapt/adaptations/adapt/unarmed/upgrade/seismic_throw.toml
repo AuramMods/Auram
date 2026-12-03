@@ -88,6 +88,12 @@ maxTargetFxPerActivation = 8
 # Skill XP for each target the shockwave pushes.
 # Effect: Higher values reward throwing into groups.
 xpPerTargetHit = 10.0
+# Heaviest creature a real hold can lift before level scaling, where holds exist.
+# Effect: Higher values let low levels hold bigger creatures.
+maxHoldMassBase = 40.0
+# Holdable mass added per level, where holds exist.
+# Effect: Higher values let high levels hold bigger creatures.
+maxHoldMassPerLevel = 25.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

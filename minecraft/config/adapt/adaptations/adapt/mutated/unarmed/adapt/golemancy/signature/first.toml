@@ -43,6 +43,15 @@ slamLift = 0.6
 # Longest a thrown creature is watched, in ticks.
 # Effect: Higher values catch longer throws.
 maxFlightTicks = 40
+# Ticks the golem holds a caught creature aloft before the slam.
+# Effect: Higher values hold it longer.
+catchTicks = 12
+# Heaviest creature the golem can catch.
+# Effect: Higher values let it catch bigger creatures.
+maxCatchMass = 4.0
+# Downward speed of the slam after a catch.
+# Effect: Higher values slam harder.
+slamDrop = 0.8
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

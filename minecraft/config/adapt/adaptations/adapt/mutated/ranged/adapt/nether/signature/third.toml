@@ -31,6 +31,9 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [10000, 7000, 4000]
+# Entity or item ids or #tags of the projectiles it works with, such as minecraft:trident or #minecraft:arrows; * for any.
+# Effect: Only listed projectiles are changed; tipped and spectral arrows keep their effects.
+projectiles = ["minecraft:arrow", "minecraft:spectral_arrow", "#minecraft:arrows", "minecraft:trident"]
 # Gold ingots one shot hands over.
 # Effect: Higher values spend more gold per shot.
 ingotsPerShot = 1

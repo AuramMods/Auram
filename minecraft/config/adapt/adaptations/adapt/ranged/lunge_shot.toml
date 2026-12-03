@@ -28,6 +28,9 @@ initialCost = 1
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Entity or item ids or #tags of the projectiles it works with, such as minecraft:trident or #minecraft:arrows; * for any.
+# Effect: Only listed projectiles are changed; tipped and spectral arrows keep their effects.
+projectiles = ["minecraft:arrow", "minecraft:spectral_arrow", "#minecraft:arrows", "minecraft:trident"]
 # Scaling applied to the adapt:ranged/lunge_shot adaptation.
 factor = 0.935
 

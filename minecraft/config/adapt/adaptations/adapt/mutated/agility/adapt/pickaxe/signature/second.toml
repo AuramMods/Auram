@@ -31,6 +31,9 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
+# Ticks a scored groove stays on the rock after the pick passes.
+# Effect: Higher values leave the groove up longer.
+grooveTicks = 60
 # Share of the fall speed kept while braking at levels 1, 2 and 3.
 # Effect: Lower values slow the fall harder.
 fallShareByLevel = [0.6, 0.5, 0.4]

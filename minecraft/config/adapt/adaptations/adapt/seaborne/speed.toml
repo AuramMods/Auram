@@ -28,6 +28,21 @@ initialCost = 2
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Speed added along the look each tick of a predicted sprint-swim at the top level.
+# Effect: Higher values make swimmers reach top speed sooner.
+swimAccel = 0.03
+# Top swim speed of a predicted swimmer at level 0, in blocks per tick.
+# Effect: Higher values raise every level's top speed.
+swimCapBase = 0.35
+# Top swim speed added between level 0 and the top level, in blocks per tick.
+# Effect: Higher values reward higher levels more.
+swimCapFactor = 0.35
+# Speed a predicted dolphin kick adds at the top level, in blocks per tick.
+# Effect: Higher values make each kick stronger.
+kickStrength = 0.6
+# Ticks between two predicted dolphin kicks.
+# Effect: Lower values allow kicks more often.
+kickCooldownTicks = 30
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

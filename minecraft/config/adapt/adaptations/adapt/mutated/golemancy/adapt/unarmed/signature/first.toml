@@ -43,6 +43,15 @@ hurlSpeed = 1.1
 # Upward speed of the hurl.
 # Effect: Higher values throw targets higher.
 hurlLift = 0.5
+# Ticks the golem holds the target overhead before the throw, where held throws run.
+# Effect: Higher values hold the target up longer.
+liftTicks = 12
+# Heaviest target the golem can lift overhead, in hold mass.
+# Effect: Higher values let it lift bigger mobs.
+liftMass = 6.0
+# Damage the thrown target takes when it lands, where held throws run.
+# Effect: Higher values hurt more on landing.
+landingDamage = 4.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

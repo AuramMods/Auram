@@ -31,6 +31,12 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [30000, 20000, 10000]
+# Item ids or #tags of the bows, crossbows and other launchers it works with, modded ones included; * for any.
+# Effect: Only shots from a listed launcher trigger it; a riptide trident never does.
+launchers = ["minecraft:bow"]
+# Entity or item ids or #tags of the projectiles it works with, such as minecraft:trident or #minecraft:arrows; * for any.
+# Effect: Only listed projectiles are changed; tipped and spectral arrows keep their effects.
+projectiles = ["minecraft:arrow", "minecraft:spectral_arrow", "#minecraft:arrows", "minecraft:trident"]
 # Farthest the table may be from you, in blocks, at levels 1, 2 and 3.
 # Effect: Higher values reroll from farther away.
 rangeByLevel = [8.0, 12.0, 16.0]

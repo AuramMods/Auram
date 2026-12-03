@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:chronos/rewind
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# Sneak and swap hands to mark a moment in time, then do it again within the window to snap back with health and hunger restored.
+# Sneak and swap hands to mark a moment in time, then do it again within the window to snap back with health and hunger restored. With the Adapt client mod, one press runs you back along your last seconds and restores the health you had then.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -36,6 +36,18 @@ hungerCost = 6
 # Window in milliseconds after marking a snapshot during which the rewind can be completed.
 # Effect: Higher values give more time to trigger the snap back.
 snapshotWindowMillis = 10000
+# With the client mod: how far back a rewind runs, in milliseconds.
+# Effect: Higher values carry the player further back along their way.
+historyMillis = 10000
+# With the client mod: how often the way is sampled, in milliseconds.
+# Effect: Lower values follow the way more closely at a small cost.
+traceSampleMillis = 100
+# With the client mod: how long running back takes, in ticks.
+# Effect: Higher values make the run back slower.
+traceTicks = 24
+# With the client mod: ticks after the run back during which the player still takes no damage and is not targeted.
+# Effect: Higher values give a longer safe moment on arrival.
+traceProtectionTicks = 10
 # Base cooldown in milliseconds applied after a completed rewind.
 # Effect: Higher values force longer waits between rewinds.
 baseCooldownMillis = 45000

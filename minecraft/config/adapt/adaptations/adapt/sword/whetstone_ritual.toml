@@ -28,14 +28,18 @@ initialCost = 1
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
-# Controls Strength base for the adapt:sword/whetstone_ritual adaptation.
+# Sharpness tier at level 1, where 0 is Sharpness I.
+# Effect: Higher values start the buff at a higher Sharpness level.
 strengthBase = 0.0
-# Scaling applied to the adapt:sword/whetstone_ritual adaptation.
-strengthFactor = 2.0
-# Duration or timing used by the adapt:sword/whetstone_ritual adaptation.
+# Sharpness tiers added per level after the first.
+# Effect: Higher values add more Sharpness per level.
+strengthPerLevel = 1.0
+# Buff duration at level 1, in ticks.
+# Effect: Higher values keep the buff longer at level 1.
 durationTicksBase = 200.0
-# Scaling applied to the adapt:sword/whetstone_ritual adaptation.
-durationTicksFactor = 400.0
+# Buff duration added per level after the first, in ticks.
+# Effect: Higher values add more duration per level.
+durationTicksPerLevel = 600.0
 # Durability consumed from the sword per ritual.
 # Effect: Higher values wear the blade faster for each sharpening.
 durabilityCost = 15

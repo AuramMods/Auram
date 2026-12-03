@@ -7,6 +7,12 @@ language = "en_US"
 # Enables anonymous bStats usage reporting for Adapt.
 # Effect: Set to false to disable Adapt's bStats submissions entirely. Requires a restart to take effect.
 metrics = true
+# Reloads adapt.toml, models.toml, skill and adaptation configs and language files when they change on disk.
+# Effect: False starts no file watcher; edits then apply on /adapt reload or a restart. A change to this key applies like any other edit.
+hotload = true
+# Applies language files Adapt downloads, updates and newly installed locales, to the running server right away.
+# Effect: False still writes them to the languages folder; they apply on /adapt reload or a restart.
+applyLanguageUpdatesLive = false
 # Maximum distinct metrics retained for integration snapshot demand.
 # Effect: Clamped to 1 through 65536. Changes clear cached publications on the next one-second collection cycle.
 integrationSnapshotMaxMetrics = 65536
@@ -22,6 +28,9 @@ xpInCreative = true
 # Pays skill XP for mobs from spawners, trial spawners, spawn eggs, buckets, breeding, portals, commands and golem, snowman or wither builds.
 # Effect: False pays nothing for them in every skill, mutation and upgrade. True pays them like naturally spawned mobs.
 rewardSpawnedMobKills = false
+# Applies Adapt's XP anti-farming rules: skill freshness and repeat decay, novelty, stillness and field-cycle decay, the per-minute XP earning limits, less XP each time one block spot is mined again, no XP for placed, replaced or bone-mealed blocks or for spawner, egg, bucket and bred mobs, the per-victim combat XP budget, the item transfer XP allowance and the per-minute cap on upgrade XP.
+# Effect: False turns all of them off at once and pays every source in full, whatever farmPrevention, xpIntegrity, xpEarningLimits and rewardSpawnedMobKills say. Minions, grave mobs and the killer's own pets still pay nothing, and placed blocks still give no extra drops. A skill's own xpProtections table overrides this per rule. Hot-reloadable.
+xpProtections = true
 # Allows using adaptations in creative mode.
 allowAdaptationsInCreative = true
 # Allows players to customize their skill and adaptation settings.
@@ -45,7 +54,10 @@ experienceMaxLevel = 1000
 preventHunterSkillsWhenHungerApplied = true
 # Level curve mapping skill xp to skill level. Default ADAPT_BALANCED is xp(L) = 100*L^2 + 1200*L, inverted as L(xp) = (sqrt(1440000 + 400*xp) - 1200) / 200.
 # Effect: Every family in the Curves enum is selectable and each one changes xp-per-level for skills, master xp and power; docs/05 - Configuration Math.md lists the formulas.
-xpCurve = "AURAM"
+xpCurve = "ADAPT_BALANCED"
+# Name of a level curve an addon registers, used instead of xpCurve while that addon is installed. Blank uses xpCurve.
+# Effect: A name no installed addon registers leaves xpCurve in charge. Like xpCurve it changes xp-per-level for skills, master xp and power.
+addonXpCurve = "auram"
 # Flat master xp granted for each skill level a player gains.
 # Effect: Clamped to a finite non-negative value. Master xp for skill level i is playerXpPerSkillLevelUpBase + i*playerXpPerSkillLevelUpLevelMultiplier.
 playerXpPerSkillLevelUpBase = 100.0
@@ -102,9 +114,12 @@ actionbarNotifyMasterLevel = true
 # Milliseconds skill-level and master-level notifications remain visible on the action bar.
 # Effect: Clamped to 100-60000 milliseconds and hot-reloadable. This does not change the XP ticker duration.
 actionbarLevelDurationMillis = 2500
-# Plays sounds caused by skill-level and master-level progression.
-# Effect: Disable this to mute progression sounds without muting adaptation gameplay sounds; effects.soundsEnabled and the player's effects preference remain additional global gates.
+# Plays sounds caused by skill-level and master-level progression and adaptation learning.
+# Effect: Disable this to mute progression sounds without muting adaptation gameplay sounds; the player's aesthetic effects preference also mutes them for that player.
 progressionSoundsEnabled = true
+# Draws the particles of skill level-ups and adaptation learning.
+# Effect: Disable this to keep level-ups and learning free of particles; the burst is small either way, and the player's aesthetic effects preference also hides it.
+progressionParticlesEnabled = true
 # Controls Unlearn all button.
 unlearnAllButton = false
 # Lists every enabled skill in the skills GUI even when a player has no progress in it.
@@ -166,12 +181,38 @@ showInactiveSkills = true
 # Effect: Listed adaptations are placed first in this order; every other adaptation follows in the normal alphabetical order and unknown names are ignored.
 [gui.adaptationOrder]
 
+# Settings for Dark mode preference.
+[gui.darkModePreference]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "LIGHT"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["LIGHT", "DARK"]
+
 # Settings for Effects.
 [effects]
-# Controls Particles enabled in the effects section.
-particlesEnabled = true
-# Controls Sounds enabled in the effects section.
-soundsEnabled = true
+# Draws the aesthetic particles of skills and adaptations: trails, sparkles, auras and celebration bursts.
+# Effect: False hides them for everyone. Functional particles such as pings, range markers and telegraphs always show. Hot-reloadable.
+aestheticParticles = true
+# Plays the aesthetic sounds of skills and adaptations, and menu click sounds.
+# Effect: False mutes them for everyone. Functional sounds such as warnings and ready cues always play. Hot-reloadable.
+aestheticSounds = true
+
+# Settings for Aesthetic preference.
+[effects.aestheticPreference]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
 
 # Controls Adaptation particle overrides in the effects.adaptationParticleOverrides section.
 [effects.adaptationParticleOverrides]
@@ -315,27 +356,6 @@ sameActionSmallerShare = 0.25
 # Multiplier on the XP rate allowance of a mutated skill compared with a single skill.
 # Effect: Higher values let a mutated skill earn faster before the rate limit applies.
 rateAllowanceMultiplier = 1.5
-# Graft and Echo cooldown at level 1, in milliseconds.
-# Effect: Lower values let a Trigger set off its Strike more often.
-triggerCooldownMillisAtFirstLevel = 8000
-# Graft and Echo cooldown at the top level, in milliseconds.
-# Effect: Lower values let a Trigger set off its Strike more often.
-triggerCooldownMillisAtTopLevel = 4000
-# Convergence cooldown, in milliseconds.
-# Effect: Lower values let both Strikes fire more often.
-convergenceCooldownMillis = 45000
-# Barter cooldown, in milliseconds.
-# Effect: Lower values let the gesture spend its Fuel more often.
-barterCooldownMillis = 6000
-# Time between Attunement boons while its State holds, in milliseconds.
-# Effect: Lower values grant the Boon more often.
-attunementIntervalMillis = 20000
-# Radius in blocks within which a hostile makes an either Trigger use the fight Strike and becomes its target.
-# Effect: Higher values pick the fight Strike from farther away.
-hostileRadius = 6.0
-# Longest gap between the two presses of Barter's double-tap sneak, in milliseconds.
-# Effect: Higher values make the double-tap easier and accidental casts likelier.
-doubleSneakWindowMillis = 400
 # Most skill XP one upgrade pays a player each minute.
 # Effect: Lower values limit how fast repeating an upgrade levels a skill.
 upgradeXpPerMinute = 600.0
@@ -349,7 +369,7 @@ buildBlocksPerTick = 64
 # Settings for Redis.
 [redis]
 # Accelerates fenced player-data handoff between SQL-backed servers over Redis.
-# Effect: Ignored unless sql.enabled is also true; request-correlated transfer snapshots never replace SQL ownership, and the endpoint must be reachable at startup when enabled.
+# Effect: Ignored while sql.mode is JSON; request-correlated transfer snapshots never replace SQL ownership, and the endpoint must be reachable at startup when enabled.
 enabled = false
 # Hostname or address of the Redis server.
 # Effect: Used for both the pub/sub subscriber and the publisher connection.
@@ -366,11 +386,17 @@ password = ""
 
 # Settings for Sql.
 [sql]
-# Stores player data in a MySQL-compatible database instead of local json files.
-# Effect: When disabled Adapt reads and writes data/players/<uuid>.json; when enabled the settings below must point at reachable InnoDB tables or Adapt fails closed without loading a local fallback.
-enabled = false
+# Player data store: SQLITE, JSON or MYSQL.
+# Effect: SQLITE keeps every profile in the file named by sql.file. JSON writes players/<uuid>.json. MYSQL uses the server settings below. Changing it converts every profile into the new store at the next start and archives the old one under archive/; a MySQL source is left in place. If conversion fails Adapt does not start.
+mode = "SQLITE"
+# SQLite database file, relative to the Adapt data folder unless absolute.
+# Effect: Only read while sql.mode is SQLITE or while converting from or to it. Missing folders are created.
+file = "adapt.db"
+# SQLite journal mode: WAL, DELETE or TRUNCATE.
+# Effect: WAL keeps adapt.db-wal and adapt.db-shm beside the database and needs a local disk. DELETE and TRUNCATE use a rollback journal and work on network and container file systems. Every mode syncs each commit to disk.
+journalMode = "WAL"
 # Hostname or address of the SQL server.
-# Effect: Used to build the jdbc:mysql url; only read while sql.enabled is true.
+# Effect: Used to build the jdbc:mysql url; only read while sql.mode is MYSQL or while converting from or to it.
 host = "localhost"
 # TCP port the SQL server listens on.
 # Effect: Must match the server; 3306 is the MySQL default.
@@ -451,83 +477,26 @@ stack = false
 # Effect: With stack off only the highest node a player holds is multiplied into the boost total; with stack on every held node is multiplied together. Values at or below zero are ignored.
 [permissionXpMultipliers.multipliers]
 
-# Settings for Pack.
-[pack]
-# Offers players without the Adapt client mod a resource pack that turns Adapt menus into book pages.
-# Effect: Unless required is on, players who decline or cannot load it keep the chest menus. Applies on restart.
-enabled = false
-# When the pack is offered: join, first-open or off.
-# Effect: join offers it on every join once the client mod handshake window has passed, first-open when the player first opens an Adapt menu on each join, off only through /adapt pack offer. A player the pack is required for is offered it at join under every value. Applies on restart.
-offer = "join"
-# Offers the pack again on later joins to a player who declined it before.
-# Effect: Off remembers the declined pack and offers it unasked only once its hash changes or the player runs /adapt pack offer. Applies on config reload.
-reofferAfterDecline = true
-# Tells a player without the pack about it in chat once after joining: how to load it, or how to let their client accept server packs after a decline.
-# Effect: Players with the Adapt client mod, Bedrock players and players who loaded the pack hear nothing. Applies on config reload.
-joinNudge = false
-# Repeats that chat line when a player without the pack opens an Adapt menu, at most every two minutes.
-# Effect: Applies on config reload.
-menuNudge = false
-# Puts a Get the book menus item into the chest menus of players without the pack; clicking it offers the pack again or prints how to accept server packs.
-# Effect: Applies on config reload.
-menuItem = false
-# Names the Adapt client mod next to the pack in the prompt, the chat lines, the menu item and the required-pack message.
-# Effect: Applies on config reload.
-mentionMod = false
-# Download page of the Adapt client mod linked from the chat lines.
-# Effect: Blank names the mod without a link. Applies on config reload.
+# Settings for Client.
+[client]
+# Download page of the Adapt client mod.
+# Effect: Fabric, Forge and NeoForge servers put it in the message that disconnects a player without the matching mod; Bukkit links it from the pack chat lines. Blank names the mod without a link. Applies on config reload.
 modUrl = "https://github.com/VolmitSoftware/Adapt/releases"
-# Shows the full pack prompt text that describes the book menus.
-# Effect: Off shows only the short promptKey text. Applies on config reload.
-strongPrompt = false
-# Sends the pack as required: the client prompts even with server packs disabled for this server, and declining disconnects the player.
-# Effect: Players with the Adapt client mod are never sent the pack; players with adapt.pack.optional get it as optional. With nothing to host the pack nobody is required to load it. Applies on config reload for later offers.
-required = false
-# Plays vanilla click and page sounds to the player using pack book menus.
-# Effect: effects.soundsEnabled and the player's effects preference also mute them. Applies on config reload.
-uiSounds = true
-# Where players using the pack see skill xp, ability cooldowns and statuses: corner, hotbar or off.
-# Effect: corner draws parchment rows in the top left of the screen through the pack's text shader, as the client mod does; hotbar draws one line of icons and bars above the hotbar, for players whose other packs replace the text shader; off shows them the plain text everyone else sees. Notices stay above the hotbar. Applies on config reload.
-hud = "corner"
-# Milliseconds after joining that Adapt waits for the Adapt client mod before offering the pack.
-# Effect: Players whose client mod answers in this window are never offered the pack. Clamped to 0-60000. Applies on restart.
-handshakeWindowMillis = 3000
-# Serves the pack from a built-in HTTP listener on its own port.
-# Effect: The port must be reachable by players. Ignored while externalUrl is set; opened only when releaseUrl is blank, the pack differs from the released one, or a player could not download it from there. Applies on restart.
-serve = false
-# Address the pack listener binds.
-# Effect: 0.0.0.0 listens on every interface. Applies on restart.
-bind = "0.0.0.0"
-# TCP port of the pack listener.
-# Effect: 0 picks a free port at start. Applies on restart.
-port = 8164
-# Base address players download the served pack from, such as http://play.example.com:8164.
-# Effect: Blank uses the bind address, or this machine's address when binding 0.0.0.0. Applies on restart.
-publicUrl = ""
-# Address of a pack you host yourself; {sha1} is replaced with the pack hash.
-# Effect: When set, the built-in listener stays closed and players download from this address. Applies on restart.
-externalUrl = ""
-# Address of the released Adapt pack; {version} is replaced with the Adapt version.
-# Effect: Players download from it while this server's pack is byte for byte the released one and externalUrl is blank. The first failed download before any player loaded it switches to the built-in listener. Blank turns it off. Applies on restart.
-releaseUrl = "https://github.com/VolmitSoftware/Adapt/releases/download/ResourcePack/Adapt.Pack.v{version}.zip"
-# Language key of the text shown in the pack prompt.
-# Effect: Unknown keys fall back to the built-in prompt. Applies on restart.
-promptKey = "adapt.pack.prompt"
-# Writes the pack zip and its unzipped files to pack/export for merging into Nexo, ItemsAdder or CraftEngine.
-# Effect: Rewritten only when the pack's hash differs from the export already there. Applies on restart.
-export = false
-# Set when players get the Adapt pack inside another pack, such as one merged into Nexo, ItemsAdder or CraftEngine or set in server.properties.
-# Effect: Adapt then neither serves nor offers its own pack, but still bakes and exports it; a player gets book menus once their client reports any server pack loaded, until a pack is declined, fails or is discarded. A client that loaded an unrelated pack counts too. Bedrock players keep chest menus. Applies on restart.
-merged = false
-# Threads that bake the pack at start and after asset changes; 0 uses half the cores, at most four.
-# Effect: More threads bake faster and need more memory. Clamped to 0-16. Applies on restart.
-bakeThreads = 0
 
 # Settings for Addons.
 [addons]
 # Namespaces whose skills and adaptations other addons may not disable at runtime.
 # Effect: List adapt to keep every built-in skill and adaptation available whatever addons are installed. An addon's attempt to disable listed content is refused and logged. Hot-reloadable for later attempts; vetoes already in force stay until lifted.
 vetoProtectedNamespaces = []
+
+# Settings for Armor.
+[armor]
+# Items that count as armor besides the ones Adapt finds by tag, equipment slot and armor value: item ids such as examplemod:robe_top, or #tags such as #forge:armors/hazmat.
+# Effect: Listed items count as armor for Corpse Lance, Masterwork, Deconstruction, golem armor slots and Multi-Armor. Glass Cannon goes by the armor points worn items add, so a listed item without armor points leaves it naked. Unknown items and empty tags are logged once. Hot-reloadable.
+extraArmor = []
+# Items that never count as armor, by id or #tag, even when a tag or their armor value says so.
+# Effect: Wins over extraArmor; their armor points are ignored too. Unknown items and empty tags are logged once. Hot-reloadable.
+excludedArmor = []
 
 # Controls Adaptation usage conflicts in the adaptationUsageConflicts section.
 [adaptationUsageConflicts]

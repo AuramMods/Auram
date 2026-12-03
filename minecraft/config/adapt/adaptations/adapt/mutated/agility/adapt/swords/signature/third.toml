@@ -31,6 +31,12 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [12000, 10000, 8000]
+# Speed of the rising lunge toward the attacker, in blocks per tick.
+# Effect: Higher values close the gap faster.
+lungeSpeed = 0.6
+# Least upward speed of the rising lunge, in blocks per tick.
+# Effect: Higher values rise higher into the riposte.
+lungeLift = 0.42
 # Share of the riposte bonus dealt at levels 1, 2 and 3.
 # Effect: Higher values riposte harder.
 bonusShareByLevel = [0.5, 0.75, 1.0]

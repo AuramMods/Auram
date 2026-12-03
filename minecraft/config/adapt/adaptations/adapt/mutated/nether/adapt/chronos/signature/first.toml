@@ -43,6 +43,9 @@ slownessAmplifier = 2
 # Wither length each pulse refreshes, in ticks.
 # Effect: Higher values wither mobs past the field's end.
 witherTicks = 40
+# Share of normal speed mobs keep inside the field, where the platform can slow their ticks.
+# Effect: Lower values slow mobs in the field more.
+fieldTickScale = 0.4
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

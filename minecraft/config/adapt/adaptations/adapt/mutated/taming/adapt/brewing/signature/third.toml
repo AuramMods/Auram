@@ -40,6 +40,18 @@ cutByLevel = [0.5, 0.75, 1.0]
 # Strength of the pet's leap.
 # Effect: Higher values make the leap longer.
 leapStrength = 0.8
+# Radius around a thrown splash potion searched for players it might reach, in blocks.
+# Effect: Higher values guard against longer throws.
+watchRadius = 24.0
+# Distance from your body at which a potion's flight counts as reaching you, in blocks.
+# Effect: Higher values send the pet for nearer misses.
+reachRadius = 1.6
+# Ticks of flight short of you where the pet meets the potion.
+# Effect: Higher values meet it farther out.
+leadTicks = 3
+# Strongest leap a pet makes to meet a potion.
+# Effect: Higher values let pets reach farther.
+maxLeap = 1.4
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

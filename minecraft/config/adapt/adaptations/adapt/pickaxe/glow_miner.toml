@@ -1,0 +1,73 @@
+# Adapt configuration - adaptation:adapt:pickaxe/glow_miner
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# While you wear a golden helmet, ores near you give off light only you can see.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 2
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 1.0
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 1
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
+# Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
+requires = []
+# Glow range in blocks at Pickaxes level 0.
+# Effect: Higher values light ores farther away from the start.
+rangeBase = 4.0
+# Blocks of range added per Pickaxes skill level.
+# Effect: Higher values make the range grow faster with the skill.
+rangePerSkillLevel = 0.12
+# Largest glow range in blocks; values above 24 count as 24.
+# Effect: Higher values light farther ores but each scan reads more blocks.
+rangeMax = 12
+# Most private light blocks one player sees at once; values above 256 count as 256.
+# Effect: Higher values light more ore faces but send more block updates.
+maxLights = 64
+# Most world blocks read per tick for one player's scan; values above 8192 count as 8192.
+# Effect: Higher values finish scans sooner but cost more server time per tick.
+blockReadsPerTick = 1024
+# Light level of coal, copper and nether quartz ore.
+# Effect: Higher values make common ores glow brighter.
+dimLight = 6
+# Light level of iron, redstone and lapis ore.
+# Effect: Higher values make mid-tier ores glow brighter.
+mediumLight = 9
+# Light level of gold and nether gold ore.
+# Effect: Higher values make gold ores glow brighter.
+brightLight = 12
+# Light level of diamond, emerald and ancient debris.
+# Effect: Higher values make the rarest ores glow brighter.
+brilliantLight = 15
+
+# Server defaults and permitted choices for this adaptation's player preferences.
+# Effect: Each registered control can be locked or restricted without changing another player's saved choices.
+[playerPreferences]
+
+[playerPreferences.enabled]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+

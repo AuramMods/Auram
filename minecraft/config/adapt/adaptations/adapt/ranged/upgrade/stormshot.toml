@@ -55,6 +55,9 @@ returnSharePerLevel = 0.15
 # Stacks of 64 the Quiver holds before adding the level.
 # Effect: Higher values let the Quiver hold more arrows.
 quiverStacksBase = 1
+# Entity or item ids or #tags of the projectiles it works with, such as minecraft:trident or #minecraft:arrows; * for any.
+# Effect: Only listed projectiles are changed; tipped and spectral arrows keep their effects.
+projectiles = ["minecraft:arrow", "minecraft:spectral_arrow", "#minecraft:arrows", "minecraft:trident"]
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

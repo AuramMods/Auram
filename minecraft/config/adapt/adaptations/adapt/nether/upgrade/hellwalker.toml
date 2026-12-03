@@ -70,6 +70,15 @@ itemFloatLevel = 2
 # How long a dropped item floats in lava before it can burn, in ticks.
 # Effect: Higher values give more time to pick items back up.
 itemFloatTicks = 100
+# Blocks walked on solid lava for each hunger charge, where lava can be made solid underfoot.
+# Effect: Higher values make long lava walks cheaper.
+blocksPerHunger = 8
+# How much faster a predicted sprint-swim through lava is than a plain swim.
+# Effect: Higher values make sprint-swimming in lava faster.
+sprintSwimFactor = 1.6
+# Share of gravity a predicted lava swimmer keeps, from 0 to 1.
+# Effect: Lower values keep swimmers afloat more easily.
+lavaBuoyancy = 0.15
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -82,6 +91,17 @@ playerEditable = true
 # Default preference value, using its registered uppercase name.
 # Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
 defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+
+[playerPreferences.sneak-drop]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]

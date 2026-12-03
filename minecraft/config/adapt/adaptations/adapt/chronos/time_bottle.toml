@@ -163,6 +163,24 @@ xpPerEntityAgeTick = 0.06
 xpPerGrowthStep = 2.0
 # XP gain tuning for the adapt:chronos/time_bottle adaptation.
 maxXPPerUse = 55.0
+# Highest tick factor a bottle reaches at level 1 where blocks tick for real.
+# Effect: Higher values let repeat uses speed a block up further at low levels.
+baseFactorCap = 4.0
+# Extra tick factor cap per level beyond the first where blocks tick for real.
+# Effect: Higher values make leveling raise the cap faster.
+factorCapPerLevel = 2.0
+# Server-wide ceiling on the tick factor any bottle can set.
+# Effect: Lower values protect busy servers from heavy acceleration.
+maxAccelerationFactor = 16.0
+# Longest single acceleration in ticks where blocks tick for real.
+# Effect: Higher values make one use last longer and cost more.
+accelerationTicks = 600
+# Stored seconds paid for each extra second of game time an accelerated block runs.
+# Effect: Higher values drain the bottle faster at high factors.
+secondsPerExtraSecond = 0.5
+# Experience per extra tick an accelerated block runs.
+# Effect: Higher values reward real acceleration with more XP.
+xpPerAcceleratedTick = 0.02
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

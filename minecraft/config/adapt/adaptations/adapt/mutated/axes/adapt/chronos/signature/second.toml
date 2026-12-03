@@ -37,6 +37,9 @@ stacksByLevel = [2, 3, 4]
 # Stacks that root the target in place.
 # Effect: Lower values root with fewer throws.
 rootStacks = 4
+# Tick-rate cut per stack on modded servers, where the target's whole clock slows.
+# Effect: Higher values slow the target harder per stack.
+tickSlowPerStack = 0.35
 # Milliseconds stacks last after the last throw.
 # Effect: Higher values give more time for the second throw.
 stackMillis = 4000

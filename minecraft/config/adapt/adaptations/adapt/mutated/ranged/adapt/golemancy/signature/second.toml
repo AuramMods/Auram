@@ -31,6 +31,9 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
+# Entity or item ids or #tags of the projectiles it works with, such as minecraft:trident or #minecraft:arrows; * for any.
+# Effect: Only listed projectiles are changed; tipped and spectral arrows keep their effects.
+projectiles = ["minecraft:arrow", "minecraft:spectral_arrow", "#minecraft:arrows", "minecraft:trident"]
 # Golem bounces per arrow at levels 1, 2 and 3.
 # Effect: Higher values chain through more golems.
 bouncesByLevel = [1, 1, 2]
@@ -40,6 +43,12 @@ bonusByLevel = [0.1, 0.2, 0.3]
 # Least speed of a bounced arrow, in blocks per tick.
 # Effect: Higher values keep slow arrows lively off the bounce.
 leastSpeed = 1.5
+# Degrees a bounced arrow turns toward the golem's foe each tick.
+# Effect: Higher values bend harder onto the foe.
+homeDegreesPerTick = 12.0
+# Longest a bounced arrow keeps turning toward the golem's foe, in ticks.
+# Effect: Higher values chase a moving foe longer.
+homeTicks = 60
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

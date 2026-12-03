@@ -28,6 +28,9 @@ initialCost = 1
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Item ids or #tags of the bows, crossbows and other launchers it works with, modded ones included; * for any.
+# Effect: Only shots from a listed launcher trigger it; a riptide trident never does.
+launchers = ["minecraft:bow", "minecraft:crossbow", "minecraft:trident", "minecraft:snowball", "minecraft:egg", "minecraft:ender_pearl", "minecraft:splash_potion", "minecraft:lingering_potion", "minecraft:experience_bottle"]
 # Controls Segments base for the adapt:ranged/trajectory_sight adaptation.
 segmentsBase = 18.0
 # Scaling applied to the adapt:ranged/trajectory_sight adaptation.

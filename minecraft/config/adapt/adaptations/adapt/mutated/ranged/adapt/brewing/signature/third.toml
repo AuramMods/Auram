@@ -31,6 +31,9 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
+# Entity or item ids or #tags of the projectiles it works with, such as minecraft:trident or #minecraft:arrows; * for any.
+# Effect: Only listed projectiles are changed; tipped and spectral arrows keep their effects.
+projectiles = ["minecraft:arrow", "minecraft:spectral_arrow", "#minecraft:arrows", "minecraft:trident"]
 # How many times their remaining time harmful effects last after the lift, at levels 1, 2 and 3.
 # Effect: Higher values keep the dose on longer.
 stretchByLevel = [1.25, 1.5, 2.0]

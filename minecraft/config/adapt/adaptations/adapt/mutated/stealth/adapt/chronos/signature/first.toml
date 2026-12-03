@@ -34,7 +34,7 @@ cooldownMillisByLevel = [0, 0, 0]
 # Reach in blocks of the slowing aura at levels 1, 2 and 3.
 # Effect: Higher values slow more mobs.
 radiusByLevel = [4.0, 6.0, 8.0]
-# Slowness amplifier at levels 1, 2 and 3; each step slows by 15%.
+# Slowness amplifier at levels 1, 2 and 3; mobs run at 1/(2 + amplifier) speed where time can be scaled, else each step slows by 15%.
 # Effect: Higher values slow mobs more.
 slownessAmplifierByLevel = [0, 1, 2]
 # Level from which projectiles near you hang in the air.
@@ -52,6 +52,9 @@ maxEntities = 32
 # Most projectiles held at once.
 # Effect: Bounds the projectiles kept hanging.
 maxProjectiles = 16
+# Longest a projectile hangs before it falls, in milliseconds.
+# Effect: Higher values keep projectiles still longer.
+maxHoldMillis = 10000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

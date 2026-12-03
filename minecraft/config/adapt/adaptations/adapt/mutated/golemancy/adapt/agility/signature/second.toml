@@ -40,6 +40,15 @@ golemCooldownMillisByLevel = [3000, 2000, 1000]
 # Sideways speed of the dodge.
 # Effect: Higher values slide golems farther aside.
 nudge = 0.35
+# Blocks from a shot's line within which a golem reads it as incoming, where shots fly as bolts.
+# Effect: Higher values make golems react to near misses.
+readWidth = 1.2
+# Ticks before a read shot arrives that the golem starts its slide.
+# Effect: Higher values start the slide earlier.
+leadTicks = 3
+# How much stronger a read slide is than the hit-time nudge.
+# Effect: Higher values slide golems farther from read shots.
+slideBoost = 1.6
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

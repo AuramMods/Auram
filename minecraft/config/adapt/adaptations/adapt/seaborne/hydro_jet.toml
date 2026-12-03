@@ -49,6 +49,12 @@ hungerCost = 2.0
 # Bonus XP granted per jet burst.
 # Effect: Higher values reward jetting with more skill XP.
 jetXp = 6.0
+# Ticks a predicted jet keeps driving the swimmer, where the client predicts movement.
+# Effect: Higher values make each jet carry farther.
+jetTicks = 8
+# Share of the look a predicted jet turns toward each tick, from 0 to 1.
+# Effect: Higher values steer the jet more tightly.
+jetSteer = 0.25
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:nether/lava_walker
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# Stride over lava in the Nether at the cost of hunger.
+# Stride over lava at the cost of hunger.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -44,6 +44,9 @@ cooldownMillisFactor = 700.0
 fireResistTicks = 80
 # XP gain tuning for the adapt:nether/lava_walker adaptation.
 xpPerStride = 3.5
+# Blocks walked on solid lava for each hunger charge, where lava can be made solid underfoot.
+# Effect: Higher values make long lava walks cheaper.
+blocksPerHunger = 8
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

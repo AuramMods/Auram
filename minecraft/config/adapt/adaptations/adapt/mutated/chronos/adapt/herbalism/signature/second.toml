@@ -46,6 +46,12 @@ saplingLevel = 3
 # Bone meal tries spent growing one sapling.
 # Effect: Higher values grow stubborn saplings more surely.
 saplingTries = 12
+# Tick rate a sapling runs at while the bottle speeds it up, where block time can be sped up.
+# Effect: Higher values grow it sooner; the server cap still applies.
+saplingFactor = 64.0
+# Ticks a sapling is sped up for before bone meal finishes the job, where block time can be sped up.
+# Effect: Higher values give real growth more time.
+saplingTicks = 40
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

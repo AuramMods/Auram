@@ -52,18 +52,15 @@ minimumStrikeEvery = 2
 # Shortest time between two strikes on the same target, in milliseconds.
 # Effect: Higher values limit strikes on one target.
 targetStrikeGapMillis = 1500
-# Shortest time between any two of your strikes, in milliseconds.
+# Shortest time between two of your strikes, in milliseconds; strikes on hits your hits set off, such as Globe of Pain shares, keep their own count.
 # Effect: Higher values limit strikes against crowds.
 strikeGapMillis = 600
 # Time a target is remembered after your last hit on it, in milliseconds; after that the next hit counts as the first again.
 # Effect: Lower values let returning to a target strike again sooner.
 targetMemoryMillis = 20000
-# Seaborne XP for each strike on a natural mob; strikes on players pay none.
+# Seaborne XP for each strike on a natural hostile mob; strikes on other mobs and players pay none.
 # Effect: Higher values level Seaborne faster in storms.
 xpPerStrike = 4.0
-# Whether strikes land on mobs that are not hostile, such as animals, villagers and mobs that only fight back.
-# Effect: True lets lightning hit passive and neutral mobs.
-strikePassiveMobs = false
 # Whether strikes land on other players where PvP is allowed.
 # Effect: True lets lightning hit players.
 strikePlayers = false

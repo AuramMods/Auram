@@ -43,6 +43,12 @@ checkTicks = 10
 # Most ticks one hook keeps a mob slowed.
 # Effect: Higher values let a line hold longer.
 maxHoldTicks = 600
+# Shortest line a hooked mob is tethered on, in blocks.
+# Effect: Higher values give hooked mobs more room.
+minimumLine = 3.0
+# Strongest pull back toward you per tick when a hooked mob strains past the line.
+# Effect: Higher values snap mobs back harder.
+maxPull = 0.6
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

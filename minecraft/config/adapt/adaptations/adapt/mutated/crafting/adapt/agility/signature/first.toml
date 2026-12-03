@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:mutated/crafting/adapt/agility/signature/first
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# Boots you craft are broken in: sprints start fast and Marathoner saves more sprint hunger.
+# Boots you craft are broken in: sprints start fast.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -34,12 +34,12 @@ cooldownMillisByLevel = [3000, 3000, 3000]
 # How far toward top speed a sprint starts at levels 1, 2 and 3.
 # Effect: Higher values give a longer starting burst.
 startByLevel = [0.2, 0.3, 0.4]
-# Extra share of sprint hunger saved at levels 1, 2 and 3.
-# Effect: Higher values sprint longer on a meal.
-hungerSavedByLevel = [0.15, 0.25, 0.35]
 # Ticks of Speed I at the top start share, scaled down for lower levels.
 # Effect: Higher values make the burst last longer.
 burstTicks = 40
+# Forward push of the sprint start at the middle level where the client predicts motion.
+# Effect: Higher values launch the sprint harder.
+burstPush = 0.35
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

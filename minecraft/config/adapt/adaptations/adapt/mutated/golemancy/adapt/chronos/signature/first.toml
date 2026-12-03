@@ -31,21 +31,18 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
+# Extra tick speed per point of rate where blocks can tick faster, so 2 at rate 1 runs a block three times as fast.
+# Effect: Higher values speed nearby blocks up more.
+tickFactorPerRate = 2.0
 # Blocks around a working golem its aura reaches at levels 1, 2 and 3.
 # Effect: Higher values speed up a wider area.
 radiusByLevel = [2.0, 3.0, 4.0]
-# Share of the aura's full rate at levels 1, 2 and 3.
+# Share of your Accelerate's rate the aura applies each second at levels 1, 2 and 3.
 # Effect: Higher values speed things up more.
 rateByLevel = [0.4, 0.7, 1.0]
-# Chance at the full rate that a sampled crop grows a stage.
-# Effect: Higher values grow crops faster.
-growChance = 0.35
-# Share of a furnace's cook time, or of a brew, skipped per sample at the full rate.
-# Effect: Higher values cook and brew faster.
-cookBoost = 0.1
-# Blocks sampled around each working golem per second.
-# Effect: Higher values speed things up more but cost more.
-samplesPerGolem = 4
+# Most blocks visited around each working golem per second.
+# Effect: Lower values cap what a large farm costs; a level 3 aura spans 243 blocks.
+maxBlocksPerGolem = 256
 # Most working golems that carry the aura at once.
 # Effect: Higher values speed up more workplaces at once.
 maxGolems = 8

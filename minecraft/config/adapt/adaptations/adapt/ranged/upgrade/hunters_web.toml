@@ -28,6 +28,9 @@ initialCost = 4
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Blocks above where it was hit that a caged creature hangs where real holds exist.
+# Effect: Higher values hang it higher.
+cageLift = 1.2
 # Cage duration before level scaling, in ticks.
 # Effect: Higher values hold targets longer.
 durationTicksBase = 30
@@ -49,6 +52,9 @@ recageMillis = 4000
 # Skill XP for each caged target.
 # Effect: Higher values reward caging.
 xpPerCage = 8.0
+# Item ids or #tags of the bows, crossbows and other launchers it works with, modded ones included; * for any.
+# Effect: Only shots from a listed launcher trigger it; a riptide trident never does.
+launchers = ["*"]
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

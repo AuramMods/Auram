@@ -58,8 +58,8 @@ ownerInvisibilityRefreshTicks = 30
 # Amplifier for the temporary invisibility effect.
 # Effect: Most servers should leave this at 0.
 ownerInvisibilityAmplifier = 0
-# Smoke particles emitted around the invisible owner each tick while decoy is active.
-# Effect: Higher values create a stronger visible trail.
+# Smoke particles in each owner trail puff while a decoy is active, at most 1.
+# Effect: 0 or 1; the trail stays one faint mote per puff.
 ownerTrailParticles = 5
 # Horizontal spread for owner smoke trail.
 # Effect: Higher values make the trail wider.
@@ -70,8 +70,8 @@ ownerTrailVerticalSpread = 0.05
 # Particle speed for owner smoke trail.
 # Effect: Higher values make trail movement more turbulent.
 ownerTrailSpeed = 0.01
-# Milliseconds between owner trail particle bursts while decoy is active.
-# Effect: Lower values make the owner trail denser; higher values reduce particle cost.
+# Milliseconds between owner trail puffs while a decoy is active, at least 400.
+# Effect: Higher values make the trail sparser.
 ownerTrailIntervalMillis = 75
 # How often owner equipment-hide packets are resent while invisible, in milliseconds.
 # Effect: Lower values keep visuals tighter for joining viewers, higher values reduce packet traffic.

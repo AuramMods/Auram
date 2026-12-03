@@ -40,6 +40,9 @@ hiddenHitBonus = 0.5
 # How far from you hunting mobs are checked, in blocks.
 # Effect: Higher values hide you from farther mobs.
 reach = 16.0
+# How long after a mob last tried to target you it still counts as hunting you, in milliseconds.
+# Effect: Higher values let a wall hide you from mobs that went for you longer ago.
+huntMemoryMillis = 3000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

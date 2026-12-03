@@ -31,6 +31,9 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [1000, 1000, 1000]
+# Item ids or #tags of the bows, crossbows and other launchers it works with, modded ones included; * for any.
+# Effect: Only shots from a listed launcher trigger it; a riptide trident never does.
+launchers = ["minecraft:bow"]
 # Blocks along the aim that are searched at levels 1, 2 and 3.
 # Effect: Higher values reveal ore farther along the aim.
 reachByLevel = [8.0, 12.0, 16.0]

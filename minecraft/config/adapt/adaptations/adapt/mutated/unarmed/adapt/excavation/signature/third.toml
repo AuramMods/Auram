@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:mutated/unarmed/adapt/excavation/signature/third
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# A bare-hand kill on a mob Grave Digger raised can roll its loot again.
+# Earthen digs open graves; a bare-hand kill on a grave mob can roll its loot again.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -31,6 +31,12 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
+# Chance an earthen shovel dig opens a grave.
+# Effect: Higher values raise more grave mobs.
+graveChance = 0.03
+# Milliseconds between graves for one player.
+# Effect: Higher values space graves out.
+graveCooldownMillis = 20000
 # Chance of the second roll at levels 1, 2 and 3.
 # Effect: Higher values double the loot more often.
 chanceByLevel = [0.3, 0.6, 1.0]

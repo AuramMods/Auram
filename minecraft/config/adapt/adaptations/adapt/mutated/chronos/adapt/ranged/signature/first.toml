@@ -40,6 +40,9 @@ frozenTicksByLevel = [20, 40, 60]
 # Most shots one use freezes.
 # Effect: Higher values catch bigger volleys at a higher cost.
 maxShots = 24
+# Entity or item ids or #tags of the projectiles it works with, such as minecraft:trident or #minecraft:arrows; * for any.
+# Effect: Only listed projectiles are changed; tipped and spectral arrows keep their effects.
+projectiles = ["minecraft:arrow", "minecraft:spectral_arrow", "#minecraft:arrows", "minecraft:trident"]
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

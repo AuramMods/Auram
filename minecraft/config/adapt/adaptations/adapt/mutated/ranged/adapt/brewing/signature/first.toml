@@ -31,6 +31,12 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
+# Item ids or #tags of the bows, crossbows and other launchers it works with, modded ones included; * for any.
+# Effect: Only shots from a listed launcher trigger it; a riptide trident never does.
+launchers = ["minecraft:bow"]
+# Entity or item ids or #tags of the projectiles it works with, such as minecraft:trident or #minecraft:arrows; * for any.
+# Effect: Only listed projectiles are changed; tipped and spectral arrows keep their effects.
+projectiles = ["minecraft:arrow", "minecraft:spectral_arrow", "#minecraft:arrows", "minecraft:trident"]
 # Shots one potion lasts at levels 1, 2 and 3.
 # Effect: Higher values spend fewer potions.
 shotsPerPotionByLevel = [2, 3, 4]
@@ -40,6 +46,9 @@ strengthByLevel = [0.4, 0.6, 0.8]
 # Radius of an arrow's splash, in blocks.
 # Effect: Higher values reach more creatures around the impact.
 splashRadius = 4.0
+# Ticks a lingering cloud stays where the arrow landed, where the server can leave one.
+# Effect: Higher values leave the cloud longer.
+lingerTicks = 200
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

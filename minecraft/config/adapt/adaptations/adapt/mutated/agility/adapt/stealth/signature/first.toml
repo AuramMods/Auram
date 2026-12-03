@@ -34,6 +34,9 @@ cooldownMillisByLevel = [10000, 8000, 6000]
 # Distance past which mobs cannot start targeting you at top speed, at levels 1, 2 and 3, in blocks.
 # Effect: Lower values hide you from closer mobs.
 blurBlocksByLevel = [20.0, 16.0, 12.0]
+# Ticks a shooter that lost you looks around for you.
+# Effect: Higher values keep it searching longer.
+searchTicks = 60
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

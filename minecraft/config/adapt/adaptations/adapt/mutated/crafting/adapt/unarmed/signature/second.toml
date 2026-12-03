@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:mutated/crafting/adapt/unarmed/signature/second
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# Masterwork hand wraps add Combo Chain stacks, one per 50 Masterwork points.
+# Masterwork hand wraps add damage steps to bare handed punches, one per 25 Masterwork points.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -31,14 +31,14 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
-# Most extra stacks at levels 1, 2 and 3.
+# Most damage steps at levels 1, 2 and 3.
 # Effect: Higher values let better wraps hit harder.
 stacksByLevel = [1, 2, 3]
-# Masterwork points per extra stack.
-# Effect: Lower values give stacks to plainer wraps.
+# Masterwork points per damage step.
+# Effect: Lower values give steps to plainer wraps.
 pointsPerStack = 50
-# Damage each extra stack adds, as a share of the punch.
-# Effect: Higher values make each stack count for more.
+# Damage each step adds, as a share of the punch.
+# Effect: Higher values make each step count for more.
 damagePerStack = 0.05
 
 # Server defaults and permitted choices for this adaptation's player preferences.

@@ -31,6 +31,9 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
+# Heaviest creature a burning grip lifts and holds, where creatures can be held.
+# Effect: Higher values let you hold bigger creatures while they burn.
+maxHeldMass = 40.0
 # Fire damage each second a creature stays held, at levels 1, 2 and 3.
 # Effect: Higher values burn held creatures faster.
 damagePerSecondByLevel = [1.0, 2.0, 3.0]

@@ -43,6 +43,9 @@ reduction = 0.5
 # Ticks you stay low after the roll.
 # Effect: Higher values keep the roll pose longer.
 proneTicks = 10
+# Falling speed, in blocks per tick, past which a client with the mod softens the landing before the server confirms it.
+# Effect: Lower values predict the roll on shorter falls.
+predictFallSpeed = 0.9
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

@@ -37,6 +37,9 @@ perStackByLevel = [0.02, 0.035, 0.05]
 # Highest finishing threshold at levels 1, 2 and 3.
 # Effect: Higher values let stacks finish healthier targets.
 capByLevel = [0.2, 0.3, 0.4]
+# Ticks the finish line stays on the target's health bar after a hit where clients draw marks.
+# Effect: Higher values keep it up longer between hits.
+notchTicks = 80
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

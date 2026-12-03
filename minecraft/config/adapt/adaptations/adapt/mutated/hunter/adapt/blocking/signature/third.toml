@@ -37,6 +37,12 @@ seekByLevel = [8.0, 12.0, 16.0]
 # Slowest speed a bent shot flies at.
 # Effect: Higher values keep slow shots dangerous.
 minSpeed = 1.2
+# Degrees a sent-back shot turns toward the trailed mob each tick.
+# Effect: Higher values bend harder onto the prey.
+homeDegreesPerTick = 15.0
+# Longest a sent-back shot keeps turning toward the trailed mob, in ticks.
+# Effect: Higher values chase moving prey longer.
+homeTicks = 60
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

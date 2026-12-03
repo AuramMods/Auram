@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:mutated/chronos/adapt/rift/signature/second
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# Your ender pearl hangs in your stasis field until it ends, then flies on.
+# Press the Pearl Stasis key to stop your ender pearls in flight; they fly on when the hold ends.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -31,9 +31,12 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
-# Longest a pearl is held, in ticks, at levels 1, 2 and 3.
+# How long pearls hang, in ticks, at levels 1, 2 and 3.
 # Effect: Higher values let you arrive later.
 holdTicksByLevel = [60, 100, 160]
+# Most pearls one press stops.
+# Effect: Higher values hold more pearls at once.
+maxPearls = 8
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

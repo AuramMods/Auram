@@ -31,6 +31,9 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [10000, 8000, 6000]
+# Most command lines drawn from golems to the target on a client with the mod.
+# Effect: Higher values draw a line from more golems.
+maxPingLines = 6
 # How long you hold the look at levels 1, 2 and 3, in milliseconds.
 # Effect: Lower values send golems faster.
 gazeMillisByLevel = [1500, 1000, 500]

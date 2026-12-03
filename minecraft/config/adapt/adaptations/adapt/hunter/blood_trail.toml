@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:hunter/blood_trail
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# Mobs you wound below half health leave a private glowing blood trail only you can see.
+# Mobs you wound below half health leave a private glowing blood trail only you can see. Following it builds bonus damage for your next hit on that mob.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -47,6 +47,27 @@ trailThickness = 0.06
 # Duration of each private glowing blood trail segment, in ticks.
 # Effect: Higher values leave a longer-lived trail behind wounded targets.
 displayDurationTicks = 30
+# How long each blood drop stays on the ground on a client running the Adapt mod, in ticks.
+# Effect: Higher values leave a longer trail behind wounded targets.
+dropLingerTicks = 540
+# How close in blocks the hunter must pass to a blood drop for it to count as followed.
+# Effect: Higher values make the trail easier to follow.
+trackingReach = 1.25
+# Bonus damage fraction gained for each blood drop reached in order along the trail.
+# Effect: Higher values build the bonus faster.
+trackingBonusPerDrop = 0.05
+# Base cap on the trail-following damage bonus, as a fraction of damage.
+# Effect: Higher values allow a bigger hit.
+trackingBonusMaxBase = 0.4
+# Additional cap on the trail-following damage bonus gained across levels; 1.0 total doubles damage.
+# Effect: Higher values allow a bigger hit at high levels.
+trackingBonusMaxFactor = 0.6
+# Ticks without reaching a new drop before the trail-following bonus starts to fade.
+# Effect: Higher values forgive longer pauses.
+trackingGraceTicks = 40
+# Bonus damage fraction lost per second once the hunter stops following the trail.
+# Effect: Higher values make the bonus fade faster.
+trackingDecayPerSecond = 0.25
 # Silent xp granted when a fresh target starts bleeding for the Hunter Blood Trail adaptation.
 xpPerWound = 3.0
 

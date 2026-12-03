@@ -1,0 +1,97 @@
+# Adapt configuration - adaptation:adapt:architect/gravity_shift
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Turn your own gravity onto a wall or the ceiling with the arrow keys.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.6
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 3
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
+# Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
+requires = []
+# Seconds outside world gravity at level 1.
+# Effect: Higher values let a player stay on walls longer.
+budgetSecondsLevel1 = 20.0
+# Seconds outside world gravity at level 2.
+# Effect: Higher values let a player stay on walls longer.
+budgetSecondsLevel2 = 45.0
+# Seconds outside world gravity at level 3; -1 means no limit.
+# Effect: Higher values let a player stay on walls longer; -1 lets them stay until they return or something sends them home.
+budgetSecondsLevel3 = -1.0
+# Budget refilled per tick spent in world gravity, as a fraction of a tick.
+# Effect: Higher values refill the budget faster.
+refillRate = 0.5
+# Seconds left when the warning plays.
+# Effect: Higher values warn earlier.
+warningSeconds = 3.0
+# Hunger exhaustion added by each shift.
+# Effect: Higher values make shifting cost more food.
+exhaustionPerShift = 1.5
+# Milliseconds before a player can shift again after returning to world gravity.
+# Effect: Higher values space out shifts.
+cooldownMillis = 3000
+# Blocks to the face a level 1 wall turn needs in the new down direction.
+# Effect: Higher values allow turns onto farther walls.
+wallReach = 3.0
+# Blocks to the face a level 2 turn or flip needs in the new down direction.
+# Effect: Higher values allow turns onto farther faces.
+flipReach = 8.0
+# Blocks Face Pick reaches at level 3.
+# Effect: Higher values pick faces farther away.
+facePickRange = 16.0
+# Fall distance in blocks ignored on the first landing after a shift at level 1.
+# Effect: Higher values forgive longer falls.
+graceBlocksLevel1 = 6.0
+# Fall distance in blocks ignored on the first landing after a shift at level 2.
+# Effect: Higher values forgive longer falls.
+graceBlocksLevel2 = 12.0
+# Fall distance in blocks ignored on the first landing after a shift at level 3.
+# Effect: Higher values forgive longer falls.
+graceBlocksLevel3 = 24.0
+# Blocks of unsupported fall outside world gravity before the player returns to it.
+# Effect: Higher values allow longer falls across open air.
+noFloorBlocks = 64.0
+# Blocks past the build height limits before the player returns to world gravity.
+# Effect: Higher values let a player go farther past the limits.
+buildLimitMargin = 16.0
+# Ticks the camera and model ease over on each turn.
+# Effect: Higher values make turns slower and smoother.
+easeTicks = 8
+# Worlds where Gravity Shift is off, by name.
+# Effect: Listed worlds refuse every shift.
+disabledWorlds = []
+
+# Server defaults and permitted choices for this adaptation's player preferences.
+# Effect: Each registered control can be locked or restricted without changing another player's saved choices.
+[playerPreferences]
+
+[playerPreferences.enabled]
+# Allows players to choose an unlocked permitted value.
+# Effect: False forces the server default without deleting saved player choices.
+playerEditable = true
+# Default preference value, using its registered uppercase name.
+# Effect: Applies when locked or when a saved choice is unavailable; level requirements still apply.
+defaultValue = "ON"
+# Preference values permitted by the server.
+# Effect: Only listed values can be selected; the default must be included.
+allowedValues = ["ON", "OFF"]
+

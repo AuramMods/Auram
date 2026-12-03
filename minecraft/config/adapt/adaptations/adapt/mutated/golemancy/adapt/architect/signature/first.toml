@@ -28,6 +28,9 @@ initialCost = 0
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Most ghost blocks of the stamp a client with the mod draws while the golem builds.
+# Effect: Higher values preview larger stamps in full.
+maxGhosts = 512
 # Cooldown after the ability fires, in milliseconds.
 # Effect: Higher values make it fire less often.
 cooldownMillis = 45000

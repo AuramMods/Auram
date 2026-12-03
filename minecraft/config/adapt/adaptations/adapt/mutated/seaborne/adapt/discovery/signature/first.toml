@@ -34,10 +34,7 @@ cooldownMillisByLevel = [60000, 60000, 60000]
 # Chance a catch brings up a chart at levels 1, 2 and 3.
 # Effect: Higher values give charts more often.
 chanceByLevel = [0.1, 0.14, 0.2]
-# Structure types a chart can lead to, one picked at random.
-# Effect: Add or remove structures to change where charts point.
-structures = ["minecraft:shipwreck", "minecraft:ocean_ruin_cold", "minecraft:ocean_ruin_warm", "minecraft:buried_treasure", "minecraft:monument"]
-# How far a chart searches, in chunks.
+# How far a chart searches for each structure type Cartographer Pulse finds, in chunks.
 # Effect: Higher values find farther structures but search longer.
 searchChunks = 32
 

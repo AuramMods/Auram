@@ -31,6 +31,9 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
+# Item ids or #tags of the bows, crossbows and other launchers it works with, modded ones included; * for any.
+# Effect: Only shots from a listed launcher trigger it; a riptide trident never does.
+launchers = ["minecraft:bow"]
 # Health a bone hit drains from the target to you at levels 1, 2 and 3.
 # Effect: Higher values heal you more.
 drainByLevel = [0.5, 1.0, 2.0]

@@ -40,6 +40,9 @@ holdMillis = 5000
 # Most banked shots remembered before old ones are dropped.
 # Effect: Higher values keep more shots in flight.
 maxTrackedShots = 64
+# Item ids or #tags of the bows, crossbows and other launchers it works with, modded ones included; * for any.
+# Effect: Only shots from a listed launcher trigger it; a riptide trident never does.
+launchers = ["minecraft:bow", "minecraft:crossbow"]
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

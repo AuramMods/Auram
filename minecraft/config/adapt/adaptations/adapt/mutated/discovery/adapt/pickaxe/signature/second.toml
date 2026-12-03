@@ -31,6 +31,9 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [60000, 45000, 30000]
+# Distance within which a client with the mod outlines the vein itself, in blocks.
+# Effect: Higher values outline veins from farther away.
+outlineRange = 24.0
 # Vein search reach at levels 1, 2 and 3, in blocks.
 # Effect: Higher values find veins farther away but read more blocks.
 reachByLevel = [24, 32, 48]

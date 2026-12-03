@@ -40,6 +40,12 @@ damagePerOrb = 1.0
 # Most orbs stored for the next shot at levels 1, 2 and 3.
 # Effect: Higher values allow bigger charged shots.
 maximumOrbsByLevel = [3, 4, 5]
+# Item ids or #tags of the bows, crossbows and other launchers it works with, modded ones included; * for any.
+# Effect: Only shots from a listed launcher trigger it; a riptide trident never does.
+launchers = ["*"]
+# Entity or item ids or #tags of the projectiles it works with, such as minecraft:trident or #minecraft:arrows; * for any.
+# Effect: Only listed projectiles are changed; tipped and spectral arrows keep their effects.
+projectiles = ["*"]
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

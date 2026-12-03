@@ -31,6 +31,9 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
+# Entity or item ids or #tags of the projectiles it works with, such as minecraft:trident or #minecraft:arrows; * for any.
+# Effect: Only listed projectiles are changed; tipped and spectral arrows keep their effects.
+projectiles = ["minecraft:arrow", "minecraft:spectral_arrow", "#minecraft:arrows", "minecraft:trident"]
 # Aberrant Touch stacks each pinning hit adds at levels 1, 2 and 3.
 # Effect: Higher values root sooner.
 stacksPerHitByLevel = [1, 1, 2]
@@ -52,6 +55,9 @@ maxSlownessAmplifier = 3
 # Ticks of slowness each stack gives at least.
 # Effect: Higher values keep the slow on longer.
 slownessTicks = 60
+# Lowest share of normal speed the stacks slow a creature's time to, where the server scales ticks.
+# Effect: Lower values slow pinned creatures further.
+leastTimeScale = 0.25
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

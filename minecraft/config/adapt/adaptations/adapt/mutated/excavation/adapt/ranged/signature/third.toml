@@ -34,9 +34,15 @@ cooldownMillisByLevel = [0, 0, 0]
 # Share of the missing draw a shot from the shaft makes up at levels 1, 2 and 3.
 # Effect: Higher values make quick shots fly like full draws.
 drawByLevel = [0.15, 0.25, 0.35]
+# Ticks a bow drawn in the shaft keeps the faster draw.
+# Effect: Higher values cover slower, held draws.
+drawWindowTicks = 60
 # Milliseconds a dug shaft counts as your foxhole.
 # Effect: Higher values let you come back to older shafts.
 shaftMillis = 300000
+# Item ids or #tags of the bows, crossbows and other launchers it works with, modded ones included; * for any.
+# Effect: Only shots from a listed launcher trigger it; a riptide trident never does.
+launchers = ["minecraft:bow"]
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

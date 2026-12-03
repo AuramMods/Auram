@@ -46,6 +46,12 @@ speedPerStep = 0.025
 # Ticks of speed each step lasts.
 # Effect: Higher values keep the rush going longer.
 ticksPerStep = 10
+# Burst speed of the sprint start where it is predicted.
+# Effect: Higher values launch the rush harder.
+burstBase = 0.4
+# Burst speed each banked step adds where the sprint start is predicted.
+# Effect: Higher values reward longer veins.
+burstPerStep = 0.04
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

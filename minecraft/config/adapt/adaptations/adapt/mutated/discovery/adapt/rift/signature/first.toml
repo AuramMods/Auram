@@ -31,6 +31,12 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
+# Speed of the thrown eye where it flies as a bolt, in blocks per tick.
+# Effect: Higher values reach the bearing sooner.
+eyeSpeed = 0.8
+# Ticks the thrown eye lasts where it flies as a bolt.
+# Effect: Higher values keep it hanging longer.
+eyeHangTicks = 80
 # Search reach at levels 1, 2 and 3, in blocks.
 # Effect: Higher values find structures farther away but search longer.
 reachByLevel = [500, 1000, 2000]

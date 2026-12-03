@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:mutated/golemancy/adapt/nether/signature/second
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# Your Breaker golems break basalt, blackstone and netherrack faster in the Nether.
+# Your Breaker golems break basalt, blackstone and netherrack faster.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -31,9 +31,12 @@ requires = []
 # Cooldown after the ability fires, at levels 1, 2 and 3, in milliseconds.
 # Effect: Higher values make it fire less often; 0 means no cooldown.
 cooldownMillisByLevel = [0, 0, 0]
-# How much faster Breakers work in the Nether at levels 1, 2 and 3. 0.25 is 25% faster.
+# How much faster Breakers clear Nether rock at levels 1, 2 and 3: each block they break there banks this share of one more basalt, blackstone or netherrack break. 0.25 is 25% faster.
 # Effect: Higher values clear Nether rock faster.
 fasterByLevel = [0.25, 0.5, 0.75]
+# How far from the golem a banked break reaches, in blocks.
+# Effect: Higher values let it bring down rock farther away.
+reach = 3.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

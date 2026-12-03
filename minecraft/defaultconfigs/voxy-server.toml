@@ -9,6 +9,10 @@ chunkJobs = 4
 #Maximum in-flight Voxy chunk jobs when no players are online.
 #Range: 1 ~ 64
 idleChunkJobs = 32
+#Use Chunky to generate Minecraft terrain while idle, if installed.
+useChunky = true
+#Ignore the local host for distant generation in singleplayer. LAN guests still count.
+singleplayerIdleGeneration = true
 #Voxy terrain bandwidth per remote player in KiB/s at 20 TPS.
 #Range: 1 ~ 16384
 playerStreamKiBPerSecond = 512

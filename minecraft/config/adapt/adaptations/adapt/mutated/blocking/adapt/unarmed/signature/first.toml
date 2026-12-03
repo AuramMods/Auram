@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:mutated/blocking/adapt/unarmed/signature/first
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# A melee parry grabs the attacker; a throw that hits a wall spends your counter stacks on it.
+# A melee parry grabs the attacker; a throw that hits a wall spends your counter stacks on it. Blocked hits build the stacks.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -52,6 +52,9 @@ flightTicks = 20
 # Share of its throw speed below which a thrown mob counts as stopped by a wall.
 # Effect: Higher values count softer stops.
 wallStop = 0.3
+# Heaviest creature a real hold can lift at levels 1, 2 and 3, where real holds exist.
+# Effect: Higher values catch bigger attackers.
+maxMassByLevel = [40.0, 80.0, 160.0]
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

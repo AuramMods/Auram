@@ -37,6 +37,9 @@ rangeByLevel = [20, 30, 40]
 # Least bow draw, 0 to 1, that fires a block.
 # Effect: Lower values fire blocks from shorter draws.
 fullDraw = 0.95
+# Item ids or #tags of the bows, crossbows and other launchers it works with, modded ones included; * for any.
+# Effect: Only shots from a listed launcher trigger it; a riptide trident never does.
+launchers = ["*"]
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

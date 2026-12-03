@@ -37,6 +37,9 @@ draughtMillisByLevel = [180000, 300000, 480000]
 # How long a spotted target glows, in ticks.
 # Effect: Higher values keep targets marked longer.
 spotTicks = 60
+# Item ids or #tags of the bows, crossbows and other launchers it works with, modded ones included; * for any.
+# Effect: Only drawing a listed launcher spots targets; every shot still marks its landing.
+launchers = ["minecraft:bow"]
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

@@ -34,6 +34,12 @@ cooldownMillisByLevel = [0, 0, 0]
 # Shortest time between two rearms at levels 1, 2 and 3, in milliseconds.
 # Effect: Lower values rearm the blink more often.
 intervalMillisByLevel = [12000, 9000, 6000]
+# Ticks the readied blink shows at the screen edge where the client draws it.
+# Effect: Higher values keep the cue up longer.
+pipTicks = 40
+# Speed the frenzy burst keeps along the blink when the readied blink fires, in blocks per tick.
+# Effect: Higher values carry more of the burst through the blink.
+chainSpeed = 0.8
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

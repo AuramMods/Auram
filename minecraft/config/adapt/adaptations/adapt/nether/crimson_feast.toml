@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:nether/crimson_feast
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# Eat nether fungi and warped flora for food, and gain fire resistance from any meal in the Nether.
+# Eat nether fungi and warped flora for food, and gain fire resistance from any meal.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -44,6 +44,9 @@ resistTicksFactor = 140.0
 eatCooldownMillis = 350
 # XP gain tuning for the adapt:nether/crimson_feast adaptation.
 xpPerFungus = 4.0
+# Ticks it takes to eat Nether flora where it is real food.
+# Effect: Higher values make each bite slower.
+eatTicks = 24
 # XP gain tuning for the adapt:nether/crimson_feast adaptation.
 xpPerNetherMeal = 3.0
 
