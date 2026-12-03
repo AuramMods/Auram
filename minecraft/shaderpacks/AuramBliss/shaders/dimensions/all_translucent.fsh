@@ -668,6 +668,9 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 			Shadows *= pow(GetCloudShadow(feetPlayerPos),3);
 		}
 
+		#ifdef MOON_SHADER
+			Shadows = step(0.5, Shadows);
+		#endif
 		Direct_lighting = DirectLightColor * NdotL * Shadows;
 
 		vec3 AmbientLightColor = averageSkyCol_Clouds/30.0;

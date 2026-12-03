@@ -1,7 +1,7 @@
 #ifndef AURAM_WEATHER_INCLUDED
 #define AURAM_WEATHER_INCLUDED
 
-#if defined AURAM_WEATHER_BACKEND && defined OVERWORLD_SHADER && !defined ATUM_SHADER && !defined MARS_SHADER && !defined MIDNIGHT_SHADER && !defined AETHER_SHADER
+#if defined AURAM_WEATHER_BACKEND && defined OVERWORLD_SHADER && !defined ATUM_SHADER && !defined MARS_SHADER && !defined MIDNIGHT_SHADER && !defined AETHER_SHADER && !defined MOON_SHADER
 #define AURAM_LOCAL_WEATHER
 #elif defined AURAM_WEATHER_BACKEND && (defined ATUM_SHADER || defined MARS_SHADER)
 #define AURAM_DUST_WEATHER

@@ -314,6 +314,8 @@ if (gl_FragCoord.x > 18. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257){
 		vec3 sky = twilightSkyRadiance(normalize(viewVector), moonDirection) * 4000.0;
 	#elif defined MIDNIGHT_SHADER
 		vec3 sky = midnightSkyRadiance(viewVector) * 4000.0;
+	#elif defined MOON_SHADER
+		vec3 sky = vec3(0.0);
 	#elif defined MARS_SHADER
 		vec3 sky = marsSkyRadiance(normalize(viewVector), normalize(WsunVec)) * 4000.0;
 	#else
@@ -363,7 +365,7 @@ if (gl_FragCoord.x > 18.+257. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+
 		suncol = vec3(0.0);
 	#endif
 	
-	#ifdef MARS_SHADER
+	#if defined MARS_SHADER || defined MOON_SHADER
 		gl_FragData[0] = vec4(sky, 1.0);
 		return;
 	#endif

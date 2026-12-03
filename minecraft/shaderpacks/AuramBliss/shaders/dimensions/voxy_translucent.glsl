@@ -7,6 +7,9 @@
 #include "/lib/thaumaturge_flux_light.glsl"
 #include "/lib/waterBump.glsl"
 #include "/lib/water_cloud_reflection.glsl"
+#ifdef MOON_SHADER
+    #include "/lib/block_light.glsl"
+#endif
 #ifdef DH_OVERDRAW_PREVENTION
     #include "/lib/dh_chunk_transition.glsl"
 #endif
@@ -107,13 +110,20 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
         vec3 sun = worldSun * (sunElevation > 0.0 ? 1.0 : -1.0);
         float normalLight = clamp((-15.0 + max(dot(worldNormal, sun), 0.0) * 255.0) / 240.0, 0.0, 1.0);
         direct = texelFetch(colortex4, ivec2(6, 37), 0).rgb / 80.0 * normalLight;
-        vec3 normalWeights = worldNormal / dot(abs(worldNormal), vec3(1.0));
-        float skylight = max(pow(worldNormal.y * 0.5 + 0.5, 0.1) + normalWeights.y * 1.5, 0.2);
-        ambient = texelFetch(colortex4, ivec2(0, 37), 0).rgb / 30.0 * skylight;
-        #ifdef AETHER_SHADER
-            // Match the skylight response of the nearby translucent pass.
-            float skyCurve = (pow(skyLight, 15.0) * 2.0 + pow(skyLight, 2.5)) * 0.5;
-            ambient = ambient * skyCurve * ambient_brightness * 0.7 + vec3(MIN_LIGHT_AMOUNT * 0.01);
+        #ifdef MOON_SHADER
+            direct *= step(0.96, skyLight);
+            float blockLight = (parameters.lightMap.x * 16.0 - 0.5) / 15.0;
+            float exposure = texelFetch(colortex4, ivec2(10, 37), 0).r;
+            ambient = vec3(TORCH_R, TORCH_G, TORCH_B) * blockLightCurve(blockLight) * blockLightExposureBoost(exposure) * TORCH_AMOUNT;
+        #else
+            vec3 normalWeights = worldNormal / dot(abs(worldNormal), vec3(1.0));
+            float skylight = max(pow(worldNormal.y * 0.5 + 0.5, 0.1) + normalWeights.y * 1.5, 0.2);
+            ambient = texelFetch(colortex4, ivec2(0, 37), 0).rgb / 30.0 * skylight;
+            #ifdef AETHER_SHADER
+                // Match the skylight response of the nearby translucent pass.
+                float skyCurve = (pow(skyLight, 15.0) * 2.0 + pow(skyLight, 2.5)) * 0.5;
+                ambient = ambient * skyCurve * ambient_brightness * 0.7 + vec3(MIN_LIGHT_AMOUNT * 0.01);
+            #endif
         #endif
     #endif
 
@@ -144,7 +154,7 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
                     }
                 }
             #endif
-            #ifdef OVERWORLD_SHADER
+            #if defined OVERWORLD_SHADER && !defined MOON_SHADER
                 if (underwater) {
                     reflection = exp(-8.0 * vec3(Water_Absorb_R, Water_Absorb_G, Water_Absorb_B)) * max(worldSun.y, 0.0);
                 }

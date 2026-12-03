@@ -175,7 +175,9 @@ vec3 toScreenSpace(vec3 p) {
 #include "/lib/Shadows.glsl"
 #include "/lib/stars.glsl"
 #ifdef MARS_SHADER
-    #include "/lib/mars_atmosphere.glsl"
+	#include "/lib/mars_atmosphere.glsl"
+#elif defined MOON_SHADER
+	#include "/lib/moon_lighting.glsl"
 #endif
 #include "/lib/auram_astral_sky.glsl"
 
@@ -1084,6 +1086,8 @@ void main() {
 					float disk = twilightMoonDisk(starDirection, twilightMoonDirection(WsunVec));
 					Background = mix(Background, twilightMoonTint * (0.62 * TWILIGHT_MOON_GLOW), disk);
 				#endif
+			#elif defined MOON_SHADER
+				Background = moonSky(feetPlayerPos_normalized, unsigned_WsunVec, stars(feetPlayerPos_normalized));
 			#elif defined MARS_SHADER
 				vec3 direction = feetPlayerPos_normalized;
 				float night = 1.0 - smoothstep(-0.26, -0.07, unsigned_WsunVec.y);
@@ -1121,7 +1125,7 @@ void main() {
 			Background = auramNetherSkyColor();
 		#endif
 
-		#if !defined TWILIGHT_SHADER && !defined MIDNIGHT_SHADER && !defined MARS_SHADER && (RESOURCEPACK_SKY == 1 || RESOURCEPACK_SKY == 2 || RESOURCEPACK_SKY == 3)
+		#if !defined TWILIGHT_SHADER && !defined MIDNIGHT_SHADER && !defined MARS_SHADER && !defined MOON_SHADER && (RESOURCEPACK_SKY == 1 || RESOURCEPACK_SKY == 2 || RESOURCEPACK_SKY == 3)
 			vec3 resourcePackskyBox = toLinear(texture2D(colortex10, texcoord).rgb * 5.0) * 15.0 * clamp(unsigned_WsunVec.y*2.0,0.1,1.0);
 
 			#ifdef SKY_GROUND
@@ -1129,7 +1133,7 @@ void main() {
 			#endif
 
 			Background += resourcePackskyBox;
-		#elif defined OVERWORLD_SHADER && defined AURAM_BLISS_ASTRAL_SKY && !defined TWILIGHT_SHADER && !defined MIDNIGHT_SHADER && !defined MARS_SHADER
+		#elif defined OVERWORLD_SHADER && defined AURAM_BLISS_ASTRAL_SKY && !defined TWILIGHT_SHADER && !defined MIDNIGHT_SHADER && !defined MARS_SHADER && !defined MOON_SHADER
 			Background += toLinear(texture2D(colortex10, texcoord).rgb * 5.0) * 15.0;
 		#endif
 
@@ -1142,7 +1146,7 @@ void main() {
 
 	} else {
 
-		#if defined OVERWORLD_SHADER && defined AURAM_BLISS_ASTRAL_SKY && !defined TWILIGHT_SHADER && !defined MARS_SHADER
+		#if defined OVERWORLD_SHADER && defined AURAM_BLISS_ASTRAL_SKY && !defined TWILIGHT_SHADER && !defined MARS_SHADER && !defined MOON_SHADER
 			DirectLightColor *= blissSolarVisibility() * blissLunarTint();
 		#endif
 		feetPlayerPos += gbufferModelViewInverse[3].xyz;
@@ -1516,6 +1520,9 @@ void main() {
 		#endif
 
 		#ifdef OVERWORLD_SHADER
+			#ifdef MOON_SHADER
+				Shadows = step(0.5, Shadows);
+			#endif
 			Direct_lighting =  max(DirectLightColor * NdotL * Shadows, DirectLightColor * Direct_SSS);
 		#endif
 

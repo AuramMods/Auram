@@ -163,6 +163,9 @@ void main() {
         }
     #endif
 
+	#ifdef MOON_SHADER
+		col *= exposure.rgb;
+	#else
 	vec2 clampedRes = max(vec2(viewWidth,viewHeight),vec2(1920.0,1080.));
 
 
@@ -211,12 +214,16 @@ void main() {
 		vec3 rodTint = vec3(Purkinje_R, Purkinje_G, Purkinje_B);
 	#endif
 	col = mix(lum * rodTint * Purkinje_Multiplier, col, rodCurve);
+	#endif
 	#ifdef RF_FLOW_STREAKS
 		#ifdef AURAM_RF_BACKEND
 			col += rfStreakLight(texcoord);
 		#endif
 	#endif
 
+	#ifdef MOON_SHADER
+		bool moonUnlit = all(lessThanEqual(col, vec3(0.0)));
+	#endif
 	#ifndef USE_ACES_COLORSPACE_APPROXIMATION
 		col = TONEMAP(col);
 	#else
@@ -234,7 +241,11 @@ void main() {
     #endif
 	col = LinearTosRGB(col);
 
-	gl_FragData[0].rgb = clamp(int8Dither(col,texcoord),0.0,1.0);
+	#ifdef MOON_SHADER
+		gl_FragData[0].rgb = moonUnlit ? vec3(0.0) : clamp(int8Dither(col,texcoord),0.0,1.0);
+	#else
+		gl_FragData[0].rgb = clamp(int8Dither(col,texcoord),0.0,1.0);
+	#endif
 	
 	#if DOF_QUALITY == 5
 		#if FOCUS_LASER_COLOR == 0 // Red

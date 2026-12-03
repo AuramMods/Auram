@@ -1,9 +1,11 @@
+#include "/lib/block_light.glsl"
+
 vec3 doBlockLightLighting(
     vec3 lightColor, float lightmap, float exposureValue,
     vec3 lpvPos, bool preserveLodBlockLight
 ){
 
-    float lightmapCurve = pow(1.0-sqrt(1.0-clamp(lightmap,0.0,1.0)),2.0) * 2.0;
+    float lightmapCurve = blockLightCurve(lightmap);
     
     vec3 blockLight = lightColor * lightmapCurve; //;
     
@@ -28,8 +30,7 @@ vec3 doBlockLightLighting(
     #endif
 
     // try to make blocklight have consistent visiblity in different light levels.
-    float autoBrightness = mix(1.0, 30.0,  clamp(exp(-10.0*exposureValue),0.0,1.0));
-    blockLight *= autoBrightness;
+    blockLight *= blockLightExposureBoost(exposureValue);
     
     #ifdef TWILIGHT_SHADER
         blockLight *= 1.22;
@@ -44,7 +45,9 @@ vec3 doBlockLightLighting(vec3 lightColor, float lightmap, float exposureValue, 
 vec3 doIndirectLighting(
     vec3 lightColor, vec3 minimumLightColor, float lightmap
 ){
-
+#ifdef MOON_SHADER
+    return vec3(0.0);
+#else
     float lightmapCurve = (pow(lightmap,15.0)*2.0 + pow(lightmap,2.5))*0.5;
 
     vec3 indirectLight = lightColor * lightmapCurve * ambient_brightness * 0.7; 
@@ -56,4 +59,5 @@ vec3 doIndirectLighting(
     indirectLight += minimumLightColor * max(minimumLight, nightVision * 0.1);
 
     return indirectLight;
+#endif
 }
