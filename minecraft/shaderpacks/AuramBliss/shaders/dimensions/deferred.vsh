@@ -57,6 +57,8 @@ vec3 sunVec = normalize(mat3(gbufferModelViewInverse) * sunPosition);
 	#include "/lib/midnight_atmosphere.glsl"
 #elif defined TWILIGHT_SHADER
 	#include "/lib/twilight_sky.glsl"
+#elif defined MOON_SHADER
+	#include "/lib/moon_lighting.glsl"
 #endif
 
 float luma(vec3 color) {
@@ -125,6 +127,7 @@ void main() {
 	averageSkyCol_Clouds = vec3(0.0);
 	averageSkyCol = vec3(0.0);
 
+	#ifndef MOON_SHADER
 	vec2 sample3x3[9] = vec2[](
 
      	vec2(-1.0, -0.3),
@@ -161,6 +164,7 @@ void main() {
 	// vec3 minimumlight =  vec3(0.5,0.75,1.0) * nightVision;
 	averageSkyCol_Clouds = max(	normalize(averageSkyCol_Clouds) * min(luma(averageSkyCol_Clouds) * 3.0,2.5) * (1.0-rainStrength*0.7), minimumlight);
 	averageSkyCol = max(averageSkyCol * PLANET_GROUND_BRIGHTNESS, minimumlight);
+	#endif
 
 ////////////////////////////////////////
 /// --- SUNLIGHT/MOONLIGHT STUFF --- ///
@@ -175,6 +179,10 @@ void main() {
 		sunColor = vec3(0.0);
 		moonColor = vec3(0.0);
 		lightSourceColor = vec3(0.0);
+	#elif defined MOON_SHADER
+		sunColor = vec3(sun_illuminance / 4000.0);
+		moonColor = vec3(0.0);
+		lightSourceColor = sunColor * moonSunVisibility(sunElevation);
 	#elif defined MARS_SHADER
 		float day = smoothstep(0.0, 0.24, sunElevation);
 		sunColor = mix(vec3(0.44, 0.60, 0.92), vec3(1.0, 0.81, 0.61), day) * (sunColorBase / 4000.0);

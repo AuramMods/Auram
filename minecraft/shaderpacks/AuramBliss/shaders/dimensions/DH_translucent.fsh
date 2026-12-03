@@ -28,6 +28,9 @@ uniform sampler2D colortex5;
 #include "/lib/sky_gradient.glsl"
 #include "/lib/waterBump.glsl"
 #include "/lib/Shadow_Params.glsl"
+#ifdef MOON_SHADER
+    #include "/lib/block_light.glsl"
+#endif
 
 varying vec4 pos;
 varying vec4 gcolor;
@@ -350,7 +353,11 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
     	float NdotL = clamp(dot(normals, normalize(WsunVec2)),0.0,1.0); 
         NdotL = clamp((-15 + NdotL*255.0) / 240.0  ,0.0,1.0);
 
-        float Shadows = 1.0;
+        #ifdef MOON_SHADER
+            float Shadows = step(0.96, lightmapCoords.y * 1.05);
+        #else
+            float Shadows = 1.0;
+        #endif
 
         #ifdef DISTANT_HORIZONS_SHADOWMAP
     	    vec3 feetPlayerPos_shadow = mat3(gbufferModelViewInverse) * pos.xyz + gbufferModelViewInverse[3].xyz;
@@ -381,7 +388,11 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
     		Shadows *= pow(GetCloudShadow(playerPos),3);
         #endif
 
-    	Direct_lighting = DirectLightColor * NdotL * Shadows;
+        #ifdef MOON_SHADER
+            Shadows = step(0.5, Shadows);
+            float exposure = texelFetch2D(colortex4, ivec2(10, 37), 0).r;
+            vec3 AmbientLightColor = vec3(TORCH_R, TORCH_G, TORCH_B) * blockLightCurve(lightmapCoords.x * 1.05) * blockLightExposureBoost(exposure) * TORCH_AMOUNT;
+        #else
 
     	vec3 AmbientLightColor = averageSkyCol_Clouds/30.0;
 
@@ -390,6 +401,8 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
     
     	float skylight = max(pow(viewToWorld(normals_and_materials.xyz).y*0.5+0.5,0.1) + SkylightDir, 0.2);
     	AmbientLightColor *= skylight;
+        #endif
+        Direct_lighting = DirectLightColor * NdotL * Shadows;
     #endif
 	
     #ifndef OVERWORLD_SHADER
