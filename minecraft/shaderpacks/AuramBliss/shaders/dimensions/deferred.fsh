@@ -55,6 +55,7 @@ vec4 lightCol = vec4(lightSourceColor, float(sunElevation > 1e-5)*2-1.);
 
 #include "/lib/util.glsl"
 #include "/lib/ROBOBO_sky.glsl"
+#include "/lib/astral_twilight.glsl"
 #include "/lib/sky_gradient.glsl"
 #include "/lib/Shadow_Params.glsl"
 
@@ -336,6 +337,14 @@ if (gl_FragCoord.x > 18. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257){
 	// fade atmosphere conditions for rain away when you pass above the cloud plane.
 	float heightRelativeToClouds = clamp(1.0 - max(eyeAltitude - CloudLayer0_height,0.0) / 200.0 ,0.0,1.0);
 	if (cloudRainStrength > 0.0) sky = mix(sky, averageSkyCol*4000 * (skyAbsorb*0.7+0.3), clamp(1.0 - exp(pow(clamp(-viewVector.y+0.9,0.0,1.0),2) * -5.0),0.0,1.0) * heightRelativeToClouds * cloudRainStrength);
+	#ifdef AURAM_WEATHER_BACKEND
+		if (auramAstralDimension) {
+			float weight = astralTwilightWeight(sunElevation);
+			if (weight > 0.0) {
+				sky = astralTwilightSky(sky, viewVector, normalize(WsunVec), weight, cloudRainStrength * heightRelativeToClouds);
+			}
+		}
+	#endif
 	
 	#ifdef ATUM_SHADER
 		sky = tintAtumSky(sky, viewVector.y, sunElevation);

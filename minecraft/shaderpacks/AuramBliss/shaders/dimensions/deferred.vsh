@@ -53,6 +53,7 @@ vec3 sunVec = normalize(mat3(gbufferModelViewInverse) * sunPosition);
 #include "/lib/sky_gradient.glsl"
 #include "/lib/util.glsl"
 #include "/lib/ROBOBO_sky.glsl"
+#include "/lib/astral_twilight.glsl"
 #ifdef MIDNIGHT_SHADER
 	#include "/lib/midnight_atmosphere.glsl"
 #elif defined TWILIGHT_SHADER
@@ -197,6 +198,11 @@ void main() {
 	vec3 skyAbsorb = vec3(0.0);
 	sunColor = calculateAtmosphere(vec3(0.0), sunVec, vec3(0.0,1.0,0.0), sunVec, -sunVec, planetSphere, skyAbsorb, 25,0.0);
 	sunColor = sunColorBase/4000.0 * skyAbsorb;
+	#ifdef AURAM_WEATHER_BACKEND
+		if (auramAstralDimension) {
+			sunColor = astralTwilightSun(sunColor, astralTwilightWeight(sunElevation));
+		}
+	#endif
 	moonColor = moonColorBase/4000.0;
 
 	lightSourceColor = (sunVis >= 1e-5 ? sunColor * sunVis : moonColor * moonVis) ;
