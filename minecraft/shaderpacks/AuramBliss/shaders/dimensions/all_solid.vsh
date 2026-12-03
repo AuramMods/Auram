@@ -296,6 +296,9 @@ void main() {
 
 	// normal block lightsources		
 	if(mc_Entity.x >= 100 && mc_Entity.x < 300) EMISSIVE = 0.5;
+	if (blockID >= BLOCK_MIDNIGHT_LIGHT_FIRST && blockID <= BLOCK_MIDNIGHT_GILL_LAST && gl_Normal.y < -0.5) {
+		EMISSIVE = 0.85;
+	}
 	
 	// special cases light lightning and beacon beams...	
 	#ifdef ENTITIES

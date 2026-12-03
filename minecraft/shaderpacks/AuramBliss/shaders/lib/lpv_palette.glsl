@@ -159,11 +159,11 @@ uvec2 blissLpvMaterial(int blockId) {
     if (blockId >= BLOCK_MIDNIGHT_LIGHT_FIRST && blockId <= BLOCK_MIDNIGHT_LIGHT_LAST) {
         // In block.properties order. RGB is from the lit texture areas, alpha is the LPV range.
         const vec4 emitters[47] = vec4[47](
-            vec4(142.0, 108.0, 255.0, 6.0), // nightshroom cap
-            vec4(77.0, 252.0, 235.0, 6.0), // dewshroom cap
-            vec4(141.0, 248.0, 174.0, 6.0), // viridshroom cap
-            vec4(205.0, 236.0, 245.0, 6.0), // moonshroom cap
-            vec4(231.0, 192.0, 146.0, 6.0), // bogshroom cap
+            vec4(142.0, 108.0, 255.0, 9.0), // nightshroom cap
+            vec4(77.0, 252.0, 235.0, 9.0), // dewshroom cap
+            vec4(141.0, 248.0, 174.0, 9.0), // viridshroom cap
+            vec4(205.0, 236.0, 245.0, 9.0), // moonshroom cap
+            vec4(231.0, 192.0, 146.0, 9.0), // bogshroom cap
             vec4(224.0, 160.0, 235.0, 10.0), // glob fungus cap
             vec4(236.0, 248.0, 250.0, 11.0), // ghost plant stem
             vec4(168.0, 87.0, 94.0, 9.0), // malignant plant
@@ -212,6 +212,7 @@ uvec2 blissLpvMaterial(int blockId) {
         float neutral = dot(color, vec3(0.2126, 0.7152, 0.0722));
         lightColor = mix(vec3(neutral), color, 0.85);
         lightRange = source.a;
+        if (blockId <= BLOCK_MIDNIGHT_GILL_LAST) mixMask = BuildLpvMask(0u, 0u, 0u, 0u, 0u, 1u);
         if (blockId >= BLOCK_MIDNIGHT_LIGHT_CUTOUT_FIRST) mixWeight = 1.0;
     }
 
