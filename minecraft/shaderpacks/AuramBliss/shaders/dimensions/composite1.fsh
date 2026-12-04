@@ -174,6 +174,7 @@ vec3 toScreenSpace(vec3 p) {
 #include "/lib/Shadow_Params.glsl"
 #include "/lib/Shadows.glsl"
 #include "/lib/stars.glsl"
+#include "/lib/glacio_atmosphere.glsl"
 #ifdef MARS_SHADER
 	#include "/lib/mars_atmosphere.glsl"
 #elif defined MOON_SHADER
@@ -1093,7 +1094,13 @@ void main() {
 				float night = 1.0 - smoothstep(-0.26, -0.07, unsigned_WsunVec.y);
 				Background += stars(direction) * 4.0 * night * smoothstep(0.0, 0.15, direction.y);
 				Background += marsSolarDisk(direction, unsigned_WsunVec);
-			#elif !defined MIDNIGHT_SHADER && (RESOURCEPACK_SKY == 1 || RESOURCEPACK_SKY == 0 || RESOURCEPACK_SKY == 3)
+			#elif !defined MIDNIGHT_SHADER
+				if (auramGlacioDimension) {
+					vec3 direction = feetPlayerPos_normalized;
+					Background = glacioCelestials(direction, unsigned_WsunVec, stars(direction));
+				}
+				#if RESOURCEPACK_SKY == 1 || RESOURCEPACK_SKY == 0 || RESOURCEPACK_SKY == 3
+				else {
 				// vec3 orbitstar = vec3(feetPlayerPos_normalized.x,abs(feetPlayerPos_normalized.y),feetPlayerPos_normalized.z); orbitstar.x -= WsunVec.x*0.2;
 				vec3 orbitstar = normalize(mat3(gbufferModelViewInverse) * toScreenSpace(vec3(texcoord/RENDER_SCALE,1.0)));
 				float radiance = 2.39996 - (worldTime + worldDay*24000.0) / 24000.0;
@@ -1117,6 +1124,8 @@ void main() {
 				#endif
 
 				Background *= atmosphereGround;
+				}
+				#endif
 			#endif
 
 			vec3 Sky = skyFromTex(feetPlayerPos_normalized, colortex4)/30.0 * Sky_Brightness;
@@ -1132,9 +1141,9 @@ void main() {
 				resourcePackskyBox *= atmosphereGround;
 			#endif
 
-			Background += resourcePackskyBox;
+			if (!auramGlacioDimension) Background += resourcePackskyBox;
 		#elif defined OVERWORLD_SHADER && defined AURAM_BLISS_ASTRAL_SKY && !defined TWILIGHT_SHADER && !defined MIDNIGHT_SHADER && !defined MARS_SHADER && !defined MOON_SHADER
-			Background += toLinear(texture2D(colortex10, texcoord).rgb * 5.0) * 15.0;
+			if (!auramGlacioDimension) Background += toLinear(texture2D(colortex10, texcoord).rgb * 5.0) * 15.0;
 		#endif
 
 		#if defined OVERWORLD_SHADER && defined VOLUMETRIC_CLOUDS && !defined CLOUDS_INTERSECT_TERRAIN
