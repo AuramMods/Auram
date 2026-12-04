@@ -92,6 +92,41 @@ class BundleBuildTests(unittest.TestCase):
         self.build(target,self.cache/self.base["name"]/"auram-pack.json")
         self.assertEqual((self.cache/"objects"/oid).read_bytes(),b"{}\n")
 
+    def test_world_defaults_have_a_dedicated_bundle_even_if_unchanged(self):
+        unchanged = "minecraft/defaultconfigs/mod.toml"
+        changed = "minecraft/defaultconfigs/nested/mod.snbt"
+        self.write(unchanged, b"stable template")
+        self.write(changed, b"old template")
+        self.write("minecraft/saves/world/serverconfig/mod.toml", b"local edit")
+        self.commit("Add world defaults")
+        base = self.release(self.base)
+
+        self.write(changed, b"new template")
+        self.write("minecraft/config/common.toml", b"common config")
+        self.commit("Update world and common configs")
+        target = self.release(base)
+        info, document = self.build(target)
+
+        unchanged_sha = document["files"][unchanged]["sha"]
+        changed_sha = document["files"][changed]["sha"]
+        bundle = document["objects"][unchanged_sha]
+        self.assertEqual(document["objects"][changed_sha], bundle)
+        self.assertNotIn(unchanged, document["history"][0]["changes"])
+        self.assertNotIn("minecraft/saves/world/serverconfig/mod.toml", document["files"])
+        asset = f"pack-{bundle}.zip"
+        self.assertIn(asset, info["assets"])
+        with zipfile.ZipFile(self.cache / target["name"] / asset) as archive:
+            self.assertEqual(set(archive.namelist()), {f"objects/{unchanged_sha}", f"objects/{changed_sha}"})
+            self.assertEqual(archive.read(f"objects/{unchanged_sha}"), b"stable template")
+            self.assertEqual(archive.read(f"objects/{changed_sha}"), b"new template")
+
+        self.write("README.md", b"No pack content changed")
+        self.commit("Update notes")
+        next_target = self.release(target)
+        next_info, next_document = self.build(next_target, self.cache / target["name"] / "auram-pack.json")
+        self.assertEqual(next_info["payloadBytes"], 0)
+        self.assertEqual(next_document["bundles"][bundle], document["bundles"][bundle])
+
     def test_signature_and_selected_symlink_fail_without_publication(self):
         info,_=self.build(self.base)
         output=self.cache/self.base["name"]

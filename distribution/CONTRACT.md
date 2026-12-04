@@ -26,10 +26,14 @@ Verify the archive and each member before cache promotion. Duplicate/unknown
 members, links, wrong sizes/modes/hashes, unsafe names and expansion beyond the
 declared member bounds are errors. No archive writes directly into an instance.
 
-Only new distinct target objects compared with the previous release are bundled.
-Objects inherit immutable locations from already verified older catalogs when
-available. An object without a bundle locator is available from the pinned Git
-snapshot. Fresh installation and routes needing more than eight uncached payload
+Ordinary bundles include only new distinct target objects compared with the
+previous release. The builder groups all `minecraft/defaultconfigs/` objects in
+dedicated bundles, including unchanged defaults, because launchers reapply them
+to existing worlds even when the defaults did not change. The builder reuses a
+verified older bundle when it contains the exact group. Saves never enter the
+inventory or bundles. Objects inherit immutable locations from already verified
+older catalogs when available. An object without a bundle locator is available
+from the pinned Git snapshot. Fresh installation and routes needing more than eight uncached payload
 archives use a single persistent shallow/partial Git cache and sparse selection.
 Large objects are separate payloads; small objects share bounded archives. Counts
 refer to actually required uncached archives after final-state/cache reuse, not

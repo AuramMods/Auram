@@ -215,6 +215,23 @@ class Builder:
         finally: path.unlink(missing_ok=True)
 
 
+def bundle_groups(objects: dict, policy: dict):
+    small = {}
+    small_size = 0
+    for sha, member in sorted(objects.items()):
+        if member["size"] >= policy["smallObjectBytes"]:
+            yield {sha: member}
+        else:
+            if small and small_size + member["size"] > policy["smallBundleBytes"]:
+                yield small
+                small = {}
+                small_size = 0
+            small[sha] = member
+            small_size += member["size"]
+    if small:
+        yield small
+
+
 def build(root: Path, tag: str, output: Path, key: Path, previous: Path | None = None, public: Path | None = None) -> dict:
     tool_root = Path(__file__).resolve().parents[1]
     policy = json.loads((tool_root/"distribution/policy.json").read_bytes())
@@ -229,7 +246,10 @@ def build(root: Path, tag: str, output: Path, key: Path, previous: Path | None =
         base = history[0]["base"]
         baseline = builder.snapshot(base["sha"]) if base else {}
         old_objects = {f["sha"] for f in baseline.values()}
-        new = {f["sha"]:{k:f[k] for k in ("size","sha256")} for f in files.values() if f["sha"] not in old_objects}
+        members = {file["sha"]: {key: file[key] for key in ("size", "sha256")} for file in files.values()}
+        new = {sha: member for sha, member in members.items() if sha not in old_objects}
+        defaults = {file["sha"]: members[file["sha"]] for path, file in files.items()
+                    if path.startswith("minecraft/defaultconfigs/")}
         document = {"schema":1,"policy":policy["version"],"repository":REPO,"target":target,
                     "producer":git(tool_root,"rev-parse","HEAD").decode().strip(),"files":files,"history":history,
                     "packIgnore":git(root,"show",f"{target['sha']}:.packignore").decode() if git(root,"ls-tree",target["sha"],"--",".packignore") else "",
@@ -242,15 +262,13 @@ def build(root: Path, tag: str, output: Path, key: Path, previous: Path | None =
                 if location:
                     document["objects"][file["sha"]] = location
                     document["bundles"][location] = older["bundles"][location]
-        groups=[]; small={}; small_size=0
-        for sha,member in sorted(new.items()):
-            if member["size"] >= policy["smallObjectBytes"]:
-                groups.append({sha:member})
-            else:
-                if small and small_size+member["size"] > policy["smallBundleBytes"]:
-                    groups.append(small); small={}; small_size=0
-                small[sha]=member; small_size+=member["size"]
-        if small: groups.append(small)
+        groups = []
+        for group in bundle_groups(defaults, policy):
+            inherited = document["objects"].get(next(iter(group)))
+            if (inherited is None or document["bundles"][inherited]["members"] != group
+                    or any(document["objects"].get(sha) != inherited for sha in group)):
+                groups.append(group)
+        groups.extend(bundle_groups({sha: member for sha, member in new.items() if sha not in defaults}, policy))
         published=[]
         for group in groups:
             sha,bundle=builder.archive(group,output)
@@ -259,6 +277,7 @@ def build(root: Path, tag: str, output: Path, key: Path, previous: Path | None =
             document["bundles"][sha]=bundle
             for oid in group: document["objects"][oid]=sha
             published.append(f"pack-{sha}.zip")
+        document["bundles"] = {sha: document["bundles"][sha] for sha in set(document["objects"].values())}
         validate(document,policy)
         payload=canonical(document)
         if len(payload)*4//3+4096 > MAX_METADATA: raise ValueError("Pack metadata exceeds its bound")
