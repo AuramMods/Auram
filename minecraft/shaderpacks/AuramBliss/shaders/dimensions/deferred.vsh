@@ -54,6 +54,7 @@ vec3 sunVec = normalize(mat3(gbufferModelViewInverse) * sunPosition);
 #include "/lib/util.glsl"
 #include "/lib/ROBOBO_sky.glsl"
 #include "/lib/astral_twilight.glsl"
+#include "/lib/glacio_atmosphere.glsl"
 #ifdef MIDNIGHT_SHADER
 	#include "/lib/midnight_atmosphere.glsl"
 #elif defined TWILIGHT_SHADER
@@ -204,6 +205,10 @@ void main() {
 		}
 	#endif
 	moonColor = moonColorBase/4000.0;
+	if (auramGlacioDimension) {
+		sunColor = glacioSunTint(sunElevation) * (sunColorBase / 4000.0);
+		moonColor = vec3(0.0);
+	}
 
 	lightSourceColor = (sunVis >= 1e-5 ? sunColor * sunVis : moonColor * moonVis) ;
 	#endif

@@ -142,7 +142,8 @@ float GetAltostratusDensity(vec3 pos) {
     large = max(large + LAYER2_COVERAGE - 0.7, 0.0);
     float medium = 1.0 - texture2D(noisetex, (pos.xz - cloud_movement) / 7500.0 + vec2(-large, 1.0-large) / 5.0).b;
     float shape = max(large - medium * 0.4 * clamp(1.5 - large, 0.0, 1.0), 0.0);
-    return shape * shape;
+    float density = shape * shape;
+    return auramGlacioDimension ? density * glacioCloudDensity(cloudWeather(pos.xz).y) : density;
 }
 
 float cloudCov(int layer, in vec3 pos, vec3 samplePos, float maxHeight, float storm){
@@ -311,7 +312,10 @@ float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, flo
     float lightMultiplier = (1.0 - 0.24 * weather.z) * (1.0 - 0.80 * rain) * (1.0 - 0.45 * downpour);
     cloudLight = vec2(mix(1.0, lightMultiplier, shade), weather.y);
     float denseStorm = 0.22 * smoothstep(0.55, 0.98, rain);
-    return density * (1.0 + 0.30 * weather.x + (0.70 * rain + denseStorm) * body);
+    float weatherDensity = density * (1.0 + 0.30 * weather.x + (0.70 * rain + denseStorm) * body);
+    if (!auramGlacioDimension) return weatherDensity;
+    float snow = lowDeck ? weather.y : cloudWeather(pos.xz).y;
+    return weatherDensity * glacioCloudDensity(snow);
 }
 
 float GetCumulusDensity(int layer, in vec3 pos, in int LoD, float minHeight, float maxHeight) {

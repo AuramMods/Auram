@@ -1,3 +1,5 @@
+#include "/lib/glacio_atmosphere.glsl"
+
 #if defined AURAM_LOCAL_WEATHER && defined VOLUMETRIC_CLOUDS && defined CloudLayer0
 
 const float auramFlashCellSize = 208.0;
@@ -13,7 +15,8 @@ const float auramFlashMinChance = 0.5;
 
 vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness, float chance) {
     float seed = auramRainHash(cell + vec2(29.0, 71.0));
-    float period = mix(20.0, 34.0, seed) / (2.10 * auramFlashFrequency);
+    float frequency = auramGlacioDimension ? 4.0 : auramFlashFrequency;
+    float period = mix(20.0, 34.0, seed) / (2.10 * frequency);
     float clock = auramWeatherTime / period + seed;
     float age = fract(clock) * period;
     if (age >= 0.49) return vec3(0.0);
@@ -35,7 +38,8 @@ vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness, floa
     float first = smoothstep(0.0, 0.024, age) * (1.0 - smoothstep(0.055, 0.21, age));
     float second = smoothstep(0.15, 0.18, age) * (1.0 - smoothstep(0.22, 0.49, age));
     float flash = (first + 0.46 * second) * reach * reach;
-    vec3 tint = mix(vec3(0.30, 0.30, 1.0), vec3(0.64, 0.31, 1.0), seed);
+    vec3 tint = auramGlacioDimension ? mix(vec3(0.15, 0.48, 1.0), vec3(0.29, 0.67, 1.0), seed)
+                                    : mix(vec3(0.30, 0.30, 1.0), vec3(0.64, 0.31, 1.0), seed);
     return tint * (8.97 * flash * fade);
 }
 
