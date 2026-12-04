@@ -75,6 +75,13 @@ float ld(float depth) {
 #ifdef AURAM_LOD_DEPTH
 uniform sampler2D dhDepthTex;
 #endif
+#ifdef MOON_SHADER
+uniform float sunElevation;
+#include "/lib/moon_lighting.glsl"
+#ifdef AURAM_LOD_DEPTH
+uniform sampler2D dhDepthTex1;
+#endif
+#endif
 uniform float dhNearPlane;
 uniform float dhFarPlane;
 
@@ -231,6 +238,21 @@ void main() {
 		col = TONEMAP(col);
 
 		col = clamp(col * ACESOutputMat, 0.0, 1.0);
+	#endif
+	#ifdef MOON_SHADER
+		float peak = max(col.r, max(col.g, col.b));
+		float sunlight = moonSunVisibility(sunElevation);
+		if (sunlight > 0.0 && peak > 0.45) {
+			vec2 depthUV = texcoord * RENDER_SCALE;
+			bool surface = texture2D(depthtex0, depthUV).r < 1.0;
+			#ifdef AURAM_LOD_DEPTH
+				if (!surface) {
+					float lodDepth = sampleLodOpaqueDepth(dhDepthTex1, depthUV);
+					surface = lodDepth > 0.0 && lodDepth < 1.0;
+				}
+			#endif
+			if (surface) col *= 1.0 - 0.12 * sunlight * smoothstep(0.45, 1.0, peak);
+		}
 	#endif
     #ifdef AURAM_DUST_WEATHER
         if (auramWeatherActive && !auramWeatherDry && isEyeInWater == 0) {

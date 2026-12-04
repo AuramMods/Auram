@@ -1530,7 +1530,7 @@ void main() {
 
 		#ifdef OVERWORLD_SHADER
 			#ifdef MOON_SHADER
-				Shadows = step(0.5, Shadows);
+				Shadows = smoothstep(0.30, 0.70, Shadows);
 			#endif
 			Direct_lighting =  max(DirectLightColor * NdotL * Shadows, DirectLightColor * Direct_SSS);
 		#endif
