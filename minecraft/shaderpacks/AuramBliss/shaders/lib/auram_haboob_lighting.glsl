@@ -2,10 +2,18 @@
 #define AURAM_HABOOB_LIGHTING
 
 #ifdef MARS_SHADER
-const vec3 auramHaboobSandColor = vec3(1.0, 0.43, 0.23);
-#else
-const vec3 auramHaboobSandColor = vec3(1.0, 0.69, 0.38);
+    #include "/lib/rocky_planet.glsl"
 #endif
+
+vec3 auramHaboobSandColor() {
+    #ifdef MARS_SHADER
+        if (auramRockyPlanet == auramVenus) return vec3(1.0, 0.70, 0.29);
+        if (auramRockyPlanet == auramMercury) return vec3(1.0, 0.31, 0.15);
+        return vec3(1.0, 0.43, 0.23);
+    #else
+        return vec3(1.0, 0.69, 0.38);
+    #endif
+}
 
 float auramHaboobDaylight(int dayTime) {
     // Atum follows the dimension clock. Dust stays lit under its overcast sky.
@@ -28,7 +36,7 @@ vec2 auramHaboobColorGuide(float daylight, float exposure, float fluxFog, float 
 }
 
 vec3 auramResolveHaboobColor(vec2 guide) {
-    vec3 sand = auramHaboobSandColor * guide.x;
+    vec3 sand = auramHaboobSandColor() * guide.x;
     #ifdef AURAM_FLUX_BACKEND
         sand = auramTintFluxLight(sand, guide.y / max(guide.x, 1e-6));
     #endif

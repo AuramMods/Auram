@@ -64,7 +64,7 @@ vec2 auramHaboobOptics(vec3 origin, vec3 direction, vec2 interval, float start, 
 vec3 auramHaboobLight(float daylight, float exposure, float fluxFog) {
     // Diffuse skylight reaches the body of the bank, with more light on its exposed crests.
     vec3 night = vec3(0.94, 0.80, 0.61) * mix(0.03432, 0.06396, exposure);
-    vec3 day = auramHaboobSandColor * mix(2.75, 4.20, exposure);
+    vec3 day = auramHaboobSandColor() * mix(2.75, 4.20, exposure);
     vec3 light = mix(night, day, daylight);
     #ifdef AURAM_FLUX_BACKEND
         light = auramTintFluxLight(light, 0.55 * fluxFog * auramFluxFogTintScale);

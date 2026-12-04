@@ -6,6 +6,9 @@ uniform float noPuddleAreas;
 #ifdef AURAM_DUST_WEATHER
     #include "/lib/auram_haboob_fog.glsl"
 #endif
+#ifdef MARS_SHADER
+    #include "/lib/venus_smoke.glsl"
+#endif
 
 #if defined TWILIGHT_SHADER && defined TWILIGHT_SMOKE
     #define DIMENSION_SMOKE
@@ -142,6 +145,11 @@ vec4 GetVolumetricFog(
         vec2 haboobInterval = auramHaboobInterval(worldOrigin, worldDirection, surfaceDistance);
         marchEnd = max(fogEnd, haboobInterval.y);
     #endif
+    #ifdef MARS_SHADER
+        vec2 venusSmoke = venusSmokeInterval(worldOrigin, worldDirection, surfaceDistance);
+        if (venusSmoke.y > venusSmoke.x) marchEnd = max(marchEnd, venusSmoke.y);
+        float venusDaylight = smoothstep(-0.12, 0.28, sunElevation);
+    #endif
 	float rayEnd = marchEnd;
 	#ifdef AURAM_RENDER_VAPOR
 		VaporRay vaporRay = vaporRayInterval(vaporOrigin, worldDirection, surfaceDistance);
@@ -266,6 +274,9 @@ vec4 GetVolumetricFog(
             vec2 haboob = auramHaboobOptics(worldOrigin, worldDirection, haboobInterval, stepStart, stepEnd);
             float haboobDepth = haboob.x;
         #endif
+        #ifdef MARS_SHADER
+            vec2 venusOptics = venusSmokeOptics(worldOrigin, worldDirection, venusSmoke, stepStart, stepEnd, dither.x) * inACave;
+        #endif
 		float sampleDistance = stepStart + stepLength * dither.x;
 		float beforeCloud = cloud.a < 1.0 ? clamp((cloudDistance - stepStart) / stepLength, 0.0, 1.0) : 1.0;
 		bool crossesCloud = !cloudAdded && cloud.a < 1.0 && cloudDistance <= stepEnd;
@@ -338,10 +349,14 @@ vec4 GetVolumetricFog(
                 fogDensity = fogDensity * (1.0 + 0.18 * fluxFog)
                            + 0.009 * fluxFog * exp2(-0.014 * max(progressW.y - SEA_LEVEL - 48.0, 0.0)) * inACave;
             #endif
-			float fogOpticalDepth = fogDensity * fogStepLength / 8.0;
+			float localDepth = 0.0;
             #ifdef AURAM_DUST_WEATHER
-                fogOpticalDepth += haboobDepth;
+                localDepth += haboobDepth;
             #endif
+            #ifdef MARS_SHADER
+                localDepth += venusOptics.x;
+            #endif
+			float fogOpticalDepth = fogDensity * fogStepLength / 8.0 + localDepth;
 			#ifdef DIMENSION_SMOKE
 				fogOpticalDepth += smokeDepth;
 			#elif defined MIDNIGHT_SHADER && defined MIDNIGHT_SMOKE
@@ -350,14 +365,8 @@ vec4 GetVolumetricFog(
 			float fogVolumeCoeff = exp(-fogOpticalDepth);
 			float fogToCloud = beforeCloud == 1.0 ? fogVolumeCoeff : exp(-fogOpticalDepth * beforeCloud);
             // Ordinary haze fades in low skylight while the dust still blocks the ray.
-            float localTransmission = 1.0;
-            float localToCloud = 1.0;
-            #ifdef AURAM_DUST_WEATHER
-                if (haboobDepth > 0.0) {
-                    localTransmission = exp(-haboobDepth);
-                    localToCloud = beforeCloud == 1.0 ? localTransmission : exp(-haboobDepth * beforeCloud);
-                }
-            #endif
+            float localTransmission = exp(-localDepth);
+            float localToCloud = beforeCloud == 1.0 ? localTransmission : exp(-localDepth * beforeCloud);
             float visibleToCloud = mix(localToCloud, fogToCloud, lightLevelZero);
             float visibleTransmission = mix(localTransmission, fogVolumeCoeff, lightLevelZero);
 
@@ -395,6 +404,18 @@ vec4 GetVolumetricFog(
                 #endif
 			#endif
 
+            #ifdef MARS_SHADER
+                if (venusOptics.x > 0.0) {
+                    float smokeEdge = venusOptics.y / venusOptics.x;
+                    vec3 smokeLight = mix(vec3(0.047, 0.021, 0.006), vec3(0.46, 0.28, 0.09), venusDaylight);
+                    smokeLight *= mix(0.55, 1.0, smokeEdge);
+                    float visibleDepth = mix(localDepth, fogOpticalDepth, lightLevelZero);
+                    float smokeWeight = totalAbsorbance * ((1.0 - visibleToCloud)
+                                      + (visibleToCloud - visibleTransmission) * cloud.a);
+                    color += smokeLight * (smokeWeight * venusOptics.x / max(visibleDepth, 1e-6));
+                    lighting *= 1.0 - venusOptics.x / max(fogOpticalDepth, 1e-6);
+                }
+            #endif
 			float scatteringWeight = ((1.0 - fogToCloud) + (fogToCloud - fogVolumeCoeff) * cloud.a) * fogAbsorbance;
             #ifdef AURAM_DUST_WEATHER
                 if (haboobDepth > 0.0) {
@@ -403,7 +424,7 @@ vec4 GetVolumetricFog(
                         const float fluxFog = 0.0;
                     #endif
                     #ifdef AURAM_RESOLVE_HABOOB_COLOR
-                        float visibleDepth = mix(haboobDepth, fogOpticalDepth, lightLevelZero);
+                        float visibleDepth = mix(localDepth, fogOpticalDepth, lightLevelZero);
                         float sandWeight = totalAbsorbance * ((1.0 - visibleToCloud)
                                          + (visibleToCloud - visibleTransmission) * cloud.a)
                                          * haboobDepth / max(visibleDepth, 1e-6);

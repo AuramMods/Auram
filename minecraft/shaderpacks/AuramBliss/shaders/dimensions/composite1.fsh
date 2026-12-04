@@ -1091,9 +1091,7 @@ void main() {
 				Background = moonSky(feetPlayerPos_normalized, unsigned_WsunVec, stars(feetPlayerPos_normalized));
 			#elif defined MARS_SHADER
 				vec3 direction = feetPlayerPos_normalized;
-				float night = 1.0 - smoothstep(-0.26, -0.07, unsigned_WsunVec.y);
-				Background += stars(direction) * 4.0 * night * smoothstep(0.0, 0.15, direction.y);
-				Background += marsSolarDisk(direction, unsigned_WsunVec);
+				Background += rockyPlanetCelestials(direction, unsigned_WsunVec, stars(direction), frameTimeCounter, noisetex);
 			#elif !defined MIDNIGHT_SHADER
 				if (auramGlacioDimension) {
 					vec3 direction = feetPlayerPos_normalized;

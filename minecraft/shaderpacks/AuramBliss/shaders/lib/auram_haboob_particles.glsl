@@ -90,7 +90,7 @@ vec3 auramResolveSand(vec3 color, vec2 uv) {
         cell += mix(vec3(0.0), stepAxis, crossed);
     }
 
-    vec3 sand = auramHaboobSandColor * auramHaboobDisplayIntensity(auramHaboobDaylight(worldTime), 0.30);
+    vec3 sand = auramHaboobSandColor() * auramHaboobDisplayIntensity(auramHaboobDaylight(worldTime), 0.30);
     opacity *= (1.0 - blindness) * (1.0 - 0.80 * darknessFactor);
     return mix(color, sand, opacity);
 }
