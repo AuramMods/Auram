@@ -54,8 +54,12 @@ AuramWeatherSample auramMixWeather(AuramWeatherSample a, AuramWeatherSample b, f
 AuramWeatherSample auramReadWeather(vec2 cell, float side, vec2 scale, bool fullField) {
     // This tap stays within its tile, so the filtered snapshots share one update clock.
     ivec2 clock = ivec2(cell / 16.0) + ivec2(0, int(side * 3.0) + 128);
-    vec2 timing = texelFetch2D(auramWeather, clock, 0).rg;
-    float blend = clamp((auramWeatherTime - timing.x) * timing.y, 0.0, 1.0);
+    vec3 timing = texelFetch2D(auramWeather, clock, 0).rgb;
+    float age = max(0.0, auramWeatherTime - timing.x);
+    float blend = min(age * timing.y, 1.0);
+    #ifdef AURAM_DUST_WEATHER
+        if (timing.z > 0.0) blend = 1.0 - exp2(-age * timing.z);
+    #endif
     vec4 previous = texture2DLod(auramWeather, cell / scale, 0.0);
     vec4 latest = texture2DLod(auramWeather, (cell + vec2(0.0, side)) / scale, 0.0);
     vec4 field = mix(previous, latest, blend);
