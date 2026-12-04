@@ -319,7 +319,7 @@ if (gl_FragCoord.x > 18. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257){
 	#elif defined MOON_SHADER
 		vec3 sky = vec3(0.0);
 	#elif defined MARS_SHADER
-		vec3 sky = marsSkyRadiance(normalize(viewVector), normalize(WsunVec)) * 4000.0;
+		vec3 sky = rockyPlanetSky(normalize(viewVector), normalize(WsunVec), frameTimeCounter, noisetex) * 4000.0;
 	#else
 	vec3 sky;
 	if (auramGlacioDimension) {
