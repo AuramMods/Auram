@@ -74,6 +74,12 @@ containerRescanSeconds = 300
 # Milliseconds between checks of each player's own inventory for new item types, which catches items from commands, other plugins and any other route.
 # Effect: Lower values pay sooner but read player inventories more often.
 inventorySweepMillis = 1000
+# Length of the rolling window, in seconds, over which vanilla experience pays Discovery XP up to orbXpPerWindow.
+# Effect: Longer windows clamp large experience dumps harder; shorter windows let them pay sooner again.
+orbXpWindowSeconds = 60
+# Most vanilla experience points that pay Discovery XP per player within one orbXpWindowSeconds window; points past it pay nothing. 0 removes the limit.
+# Effect: Higher values let larger bursts such as furnace and farm dumps pay; lower values clamp them sooner.
+orbXpPerWindow = 250
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

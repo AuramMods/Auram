@@ -37,6 +37,12 @@ blocksPerHealthByLevel = [4, 6, 8]
 # Hearts left at which it stops at levels 1, 2 and 3.
 # Effect: Lower values let it build until you are nearly dead.
 stopHeartsByLevel = [3.0, 2.0, 1.0]
+# Most bone blocks laid within one window.
+# Effect: Higher values let one player turn more health into bone blocks.
+blocksPerWindow = 32
+# Length of the bone block window, in milliseconds, counted from its first block.
+# Effect: Lower values refill the bone block allowance sooner.
+windowMillis = 300000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

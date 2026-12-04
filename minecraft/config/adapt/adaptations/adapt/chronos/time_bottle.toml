@@ -40,6 +40,9 @@ maxStoredSecondsPerLevel = 180.0
 chargePerSecond = 0.1
 # Controls Charge per second per level for the adapt:chronos/time_bottle adaptation.
 chargePerSecondPerLevel = 0.02
+# Lets every carried bottle charge each second instead of only the first one that is not full.
+# Effect: True multiplies stored time by the number of bottles carried.
+chargeAllCarriedBottles = false
 # Maximum learned players processed in one bottle charge pass.
 # Effect: Higher values refresh more inventories immediately; lower values spread owner-thread inventory work across passes.
 maxPlayersPerPass = 32

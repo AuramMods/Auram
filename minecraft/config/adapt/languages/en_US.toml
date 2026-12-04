@@ -232,11 +232,11 @@ lore2 = "Lasts After Your Last Log"
 lore1 = "Absorption Cap"
 
 [adapt.axe.shield_splitter]
-lore = ["Shield Disable Duration", "Bonus Damage vs Blocking"]
+lore = ["Shield Down for at Least", "Bonus Damage Past the Shield"]
 name = "Shield Splitter"
-description = "Axe hits on blocking foes disable their shield longer and deal bonus damage."
-lore2 = "Bonus Damage vs Blocking"
-lore1 = "Shield Disable Duration"
+description = "Axe hits on blocking foes keep their shield down for at least the listed time, and hits that get past the shield deal bonus damage."
+lore2 = "Bonus Damage Past the Shield"
+lore1 = "Shield Down for at Least"
 
 [adapt.axe.cleave]
 lore = ["Cleave Arc", "Max Extra Targets", "Damage Share"]
@@ -248,9 +248,9 @@ lore1 = "Cleave Arc"
 
 [adapt.axe.chop]
 lore = ["Blocks Per Chop", "Chop Cooldown", "Axe Durability Per Log"]
-usage = "Right click the base log of a tree"
+usage = "Sneak and right click the base log of a tree"
 name = "Axe Chop"
-description = "Fell a whole tree from its base log."
+description = "Chop logs off the top of a trunk, more per click as you level."
 lore2 = "Chop Cooldown"
 short_name = "Chop"
 lore3 = "Axe Durability Per Log"
@@ -262,12 +262,11 @@ name = "Lucy's Log-Swapper"
 description = "Convert logs to another wood type."
 
 [adapt.axe.leaf_miner]
-lore = ["Mines connected leaves", "Range in Blocks", "Leaves broken this way drop nothing"]
+lore = ["Mines connected leaves", "Range in Blocks"]
 usage = "Sneak and break leaves with an axe"
 name = "Leaf-Miner"
 description = "Break whole clusters of leaves at once."
 lore2 = "Range in Blocks"
-lore3 = "Leaves broken this way drop nothing"
 lore1 = "Mines connected leaves"
 
 [adapt.axe.drop_to_inventory]
@@ -308,7 +307,7 @@ lore1 = "Gain "
 lore = ["Unseen Time Before Invisibility"]
 usage = "Stay sneaking while undetected."
 name = "Shadowmeld"
-description = "Become invisible while undetected. Being detected, acting, taking damage, or standing ends it."
+description = "Become invisible after staying undetected. Acting, taking damage, or standing up ends it."
 lore1 = "Unseen Time Before Invisibility"
 
 [adapt.stealth.decoy_swap]
@@ -364,12 +363,13 @@ lore2 = "Cloud Duration"
 lore1 = "Cloud Radius"
 
 [adapt.stealth.silent_step]
-lore = ["Extra Radius for Shaking Off Mobs", "Mob Backstab Damage Bonus", "Player Backstab Damage Bonus"]
+lore = ["Extra Radius for Shaking Off Mobs", "Mob Backstab Damage Bonus", "Player Backstab Damage Bonus", "Extra Blocks You Can Fall While Sneaking"]
 name = "Silent Step"
-description = "Core concealment for backstabs, Cutpurse, and Assassinate. Sneaking, invisibility, or a Shadow Decoy keeps you undetected."
+description = "Core concealment for backstabs, Cutpurse, and Assassinate. Sneaking, invisibility, or a Shadow Decoy keeps you undetected. Mobs that spot you or that you hit still fight back, and bosses, wardens and phantoms see through it."
 lore2 = "Mob Backstab Damage Bonus"
 lore3 = "Player Backstab Damage Bonus"
 lore1 = "Extra Radius for Shaking Off Mobs"
+lore4 = "Extra Blocks You Can Fall While Sneaking"
 
 [adapt.stealth.shadow_decoy]
 lore = ["Decoy Duration", "Decoy Attraction Radius", "Decoy Cooldown"]
@@ -563,11 +563,11 @@ description = "Gain virtual bookshelf power to improve enchanting table offer qu
 lore1 = "Bookshelves Added"
 
 [adapt.enchanting.return]
-lore = ["Committed enchants return vanilla XP after a cooldown", "Experience Points per Enchant"]
+lore = ["Survival enchants return vanilla XP, never more than they cost, after a cooldown", "Most Experience Points per Enchant"]
 name = "XP Return"
 description = "Committed enchants periodically return a bounded vanilla XP orb."
-lore2 = "Experience Points per Enchant"
-lore1 = "Committed enchants return vanilla XP after a cooldown"
+lore2 = "Most Experience Points per Enchant"
+lore1 = "Survival enchants return vanilla XP, never more than they cost, after a cooldown"
 
 [adapt.enchanting.offer_reroll]
 lore = ["Reroll Cooldown", "Lapis Cost"]
@@ -605,7 +605,7 @@ lore1 = "Seconds of cooldown between throws"
 
 [adapt.nether.lava_walker]
 lore = ["Lava Stride Speed", "Hunger Cost per Push"]
-usage = "Walk onto lava; sneak to sink"
+usage = "Walk onto lava; turn on Sneak to drop through to sink by sneaking"
 name = "Lava Walker"
 description = "Stride over lava at the cost of hunger."
 lore2 = "Hunger Cost per Push"
@@ -776,6 +776,7 @@ description = "Bore a 3 by 3 face through stone, deepslate and obsidian at stone
 lore2 = "Speed Gain on Deepslate and Obsidian"
 lore3 = "Extra Durability per Bored Block"
 lore1 = "Bore Size"
+usage = "Sneak and mine stone, deepslate or obsidian"
 
 [adapt.upgrade.architect.master_builder]
 stopped = "{placed} placed, stopped"
@@ -1182,7 +1183,7 @@ lore1 = "Blink Distance"
 
 [adapt.upgrade.rift.voidborn]
 name = "Voidborn"
-description = "Lethal damage blinks you to safety, endermen ignore you, and levitation obeys you."
+description = "Lethal damage blinks you to safety, endermen ignore you unless you hit them, and levitation obeys you."
 lore2 = "Resistance Duration after an Escape"
 lore3 = "Levitation Release Cooldown"
 lore1 = "Escape Cooldown"
@@ -4339,7 +4340,7 @@ description = "Land 50 critical hits with swords"
 title = "Critical Striker"
 
 [adapt.advancement.challenge_unarmed_combo_25]
-description = "Reach a 25-hit combo"
+description = "Land 25 hits in one unbroken combo"
 title = "Infinite Combo"
 
 [adapt.advancement.challenge_crafting_provisioner_5k]
@@ -4482,7 +4483,7 @@ lore1 = "Works at a Crafting Table"
 [adapt.crafting.thrifty_hands]
 lore = ["chance to refund one ingredient unit (3+ different materials)"]
 name = "Thrifty Hands"
-description = "Crafts using at least three different materials have a chance to refund one ingredient unit."
+description = "Crafts using at least three different materials have a chance to refund one ingredient unit. Rare ingredients such as smithing templates and nether stars almost never come back."
 lore1 = "chance to refund one ingredient unit (3+ different materials)"
 
 [adapt.crafting.backpacks]
@@ -5246,13 +5247,13 @@ name = "Elevator"
 description = "Build fast vertical elevators."
 
 [adapt.architect.gravity_shift]
-lore = ["Seconds off world gravity", "Blocks of fall forgiven after a shift", "Turns onto a wall within 3 blocks", "Adds the ceiling flip, faces within 8 blocks", "No face needed; Face Pick up to 16 blocks"]
+lore = ["Seconds off world gravity", "Blocks of fall forgiven after a shift", "Turns onto a wall within 3 blocks", "Turns onto a face within 8 blocks", "Turns need no face nearby"]
 unlimited = "No time limit off world gravity"
-usage = "Shift plus an arrow key: a direction turns onto that wall, Up flips to the ceiling, Down returns, Left steps back"
+usage = "Shift plus an arrow key turns you onto the wall that way; the arrow toward the world floor returns you to normal gravity"
 name = "Gravity Shift"
-lore4 = "Adds the ceiling flip, faces within 8 blocks"
+lore4 = "Turns onto a face within 8 blocks"
 description = "Turn your own gravity onto a wall or the ceiling."
-lore5 = "No face needed; Face Pick up to 16 blocks"
+lore5 = "Turns need no face nearby"
 lore2 = "Blocks of fall forgiven after a shift"
 lore3 = "Turns onto a wall within 3 blocks"
 lore1 = "Seconds off world gravity"
@@ -5512,6 +5513,10 @@ use = "Right-Click to gain this experience"
 xp = "Experience"
 xporb = "Experience Orb"
 
+[adapt.snippets.orb]
+skipped = "Skipped: {skills}."
+unusable = "Nothing in this orb can be used."
+
 [adapt.agilityrolllanding.preferences]
 preference_food_reserve_none = "No reserve"
 preference_food_reserve = "Food reserve"
@@ -5640,11 +5645,12 @@ lore3 = "Bash Cooldown"
 lore1 = "Bash Range"
 
 [adapt.blocking.tempered_guard]
-lore = ["Repair Chance Per Blocked Hit", "Durability Restored Per Repair"]
+lore = ["Repair Chance Per Blocked Hit", "Durability Restored Per Repair", "Max Share Of A Hit's Wear Restored"]
 name = "Tempered Guard"
 description = "Blocked hits can temper your gear, restoring a sliver of shield and armor durability."
 lore2 = "Durability Restored Per Repair"
 lore1 = "Repair Chance Per Blocked Hit"
+lore3 = "Max Share Of A Hit's Wear Restored"
 
 [adapt.stealthtrapsense.preferences]
 preference_sculk = "Sculk traps"
@@ -6384,7 +6390,7 @@ lava = "Immune to lava damage"
 armor = "Armor: +{value}"
 channels = "Select up to {value} channels"
 attack = "Melee attackers: +{value} damage"
-yield = "Eligible work drops: {value}% chance to double"
+yield = "Eligible work drops: {value}% chance to double (enchanted items excluded)"
 fire = "Immune to fire damage"
 carry = "Workers: +{value}% carry capacity"
 radius = "Work and mob detection reach: +{value} blocks"
@@ -6681,10 +6687,10 @@ description = "Open your ender chest without placing it."
 lore1 = "Reopen Cooldown"
 
 [adapt.rift.visage]
-lore = ["Endermen will not become aggressive if you have Ender Pearls in your inventory."]
+lore = ["Endermen will not become aggressive if you have Ender Pearls in your inventory, unless you hit them."]
 name = "Rift Visage"
 description = "Endermen stay calm while you carry ender pearls."
-lore1 = "Endermen will not become aggressive if you have Ender Pearls in your inventory."
+lore1 = "Endermen will not become aggressive if you have Ender Pearls in your inventory, unless you hit them."
 
 [adapt.rift.resist]
 lore = ["Pearl or eye use gives Resistance", "Also on Blink, Gate and Easy Enderchest"]
@@ -6709,7 +6715,7 @@ confirm_unbind = "Confirm unbinding"
 lore = ["Blink Range", "Self-Damage (hearts)", "Phases through walls"]
 usage = "Double-jump to blink."
 name = "Rift Blink"
-description = "Blink where you look. At level 2 a reactive blink can dodge attacks instead. Blinks cost no pearl and hurt less than one."
+description = "Blink where you look. At level 2 a reactive blink can dodge attacks instead. Blinks cost no pearl; they hurt like one at level 1 and less from level 2."
 lore2 = "Self-Damage (hearts)"
 short_name = "Blink"
 lore3 = "Phases through walls"
@@ -6756,18 +6762,18 @@ lore3 = "Links across dimensions"
 lore1 = "Items Per Flow"
 
 [adapt.rift.descent]
-lore = ["Levitation ends in a slow fall"]
+lore = ["No fall damage after Levitation ends"]
 usage = "Tap sneak while levitating."
 name = "Anti-Levitation"
 cooldown = "Cooldown: {duration}"
-description = "Cancel Levitation and drift down gently with Slow Falling."
-lore1 = "Levitation ends in a slow fall"
+description = "Cancel Levitation and take no fall damage for a few seconds."
+lore1 = "No fall damage after Levitation ends"
 
 [adapt.rift.void_magnet]
 lore = ["Magnet Radius", "Max Items Per Pulse", "Pulse Delay"]
 usage = "Sneak to pull items."
 name = "Void Magnet"
-description = "Pull nearby item drops into your ender chest first, then your inventory."
+description = "Pull nearby item drops into your ender chest or inventory."
 lore2 = "Max Items Per Pulse"
 lore3 = "Pulse Delay"
 lore1 = "Magnet Radius"
@@ -6920,12 +6926,12 @@ lore2 = "Damage Reduction"
 lore1 = "Bonus Damage"
 
 [adapt.sword.whetstone_ritual]
-lore = ["Sharpness Level", "Buff Duration"]
+lore = ["Bonus Damage on Sword Hits", "Buff Duration"]
 usage = "Sneak and right click a grindstone with a sword"
 name = "Whetstone Ritual"
 description = "Grind a temporary sharpness buff onto your sword for durability and XP levels."
 lore2 = "Buff Duration"
-lore1 = "Sharpness Level"
+lore1 = "Bonus Damage on Sword Hits"
 
 [adapt.sword.riposte_window]
 lore = ["Riposte Window", "Riposte Damage Bonus"]
@@ -8568,6 +8574,10 @@ label = "Spawned Mobs"
 description = ["Skill freshness and repeat-reward staleness decay.", "Effect: off stops repeated awards of this skill from paying less over time."]
 label = "Freshness"
 
+[adapt.config.fields.skills.chronos.speedPotionClockXpCap]
+label = "Speed Potion Clock Xp Cap"
+description = ["Most Chronos XP a clock can raise one Speed potion to.", "Effect: The clock never lowers a potion's XP; lower values make clocked potion spam pay less."]
+
 [adapt.config.fields.skills.rift.challengeRiftReward]
 description = ["Controls Challenge rift reward for the Rift skill."]
 label = "Challenge Rift Reward"
@@ -8791,6 +8801,10 @@ label = "Spawned Mobs"
 [adapt.config.fields.skills.brewing.xpProtections.freshness]
 description = ["Skill freshness and repeat-reward staleness decay.", "Effect: off stops repeated awards of this skill from paying less over time."]
 label = "Freshness"
+
+[adapt.config.fields.skills.brewing.drinkEffectPowerCap]
+label = "Drink Effect Power Cap"
+description = ["Most custom-effect power, the sum of (amplifier + 1) times seconds, that counts toward drink XP.", "Effect: Lower values keep lengthened potions from paying much more than plain ones."]
 
 [adapt.config.fields.skills.ranged.challengeRangedLongshotReward]
 description = ["Distance/area limit used by the Ranged skill."]
@@ -9287,6 +9301,14 @@ label = "Spawned Mobs"
 [adapt.config.fields.skills.discovery.xpProtections.freshness]
 description = ["Skill freshness and repeat-reward staleness decay.", "Effect: off stops repeated awards of this skill from paying less over time."]
 label = "Freshness"
+
+[adapt.config.fields.skills.discovery.orbXpWindowSeconds]
+label = "Orb Xp Window Seconds"
+description = ["Length of the rolling window, in seconds, over which vanilla experience pays Discovery XP up to orbXpPerWindow.", "Effect: Longer windows clamp large experience dumps harder; shorter windows let them pay sooner again."]
+
+[adapt.config.fields.skills.discovery.orbXpPerWindow]
+label = "Orb Xp Per Window"
+description = ["Most vanilla experience points that pay Discovery XP per player within one orbXpWindowSeconds window; points past it pay nothing. 0 removes the limit.", "Effect: Higher values let larger bursts such as furnace and farm dumps pay; lower values clamp them sooner."]
 
 [adapt.config.fields.skills.seaborne.waterBreathingSwimXpBonusMultiplier]
 description = ["Additional passive swimming XP multiplier for players actively moving in water with Water Breathing or Conduit Power.", "Effect: 1.0 adds one base swim XP award for 2x total; 0 disables the bonus while retaining the base moving-swimmer award."]
@@ -11136,6 +11158,10 @@ label = "Learn Unlearn Button Delay Ticks"
 description = ["Controls Unlearn all button in the core.unlearnAllButton section."]
 label = "Unlearn All Button"
 
+[adapt.config.fields.core.addonXpCurve]
+description = ["Name of a level curve an addon registers, used instead of xpCurve while that addon is installed. Blank uses xpCurve.", "Effect: A name no installed addon registers leaves xpCurve in charge. Like xpCurve it changes xp-per-level for skills, master xp and power."]
+label = "Addon Xp Curve"
+
 [adapt.config.fields.core.adaptActivatorBlockName]
 description = ["Display name used in UI text for the activator block."]
 label = "Adapt Activator Block Name"
@@ -11209,7 +11235,7 @@ description = ["Address of a pack you host yourself; {sha1} is replaced with the
 label = "External Url"
 
 [adapt.config.fields.core.pack.reofferAfterDecline]
-description = ["Offers the pack again on later joins to a player who declined it before.", "Effect: Off remembers the declined pack and offers it unasked only once its hash changes or the player runs /adapt pack offer. Applies on config reload."]
+description = ["Offers the pack again on later joins to a player who declined it before.", "Effect: Off remembers the declined pack and offers it unasked only once its hash changes or the player runs /adapt pack. Applies on config reload."]
 label = "Reoffer After Decline"
 
 [adapt.config.fields.core.pack.merged]
@@ -11249,7 +11275,7 @@ description = ["Sends the pack as required: the client prompts even with server 
 label = "Required"
 
 [adapt.config.fields.core.pack.offer]
-description = ["When the pack is offered: join, first-open or off.", "Effect: join offers it on every join once the client mod handshake window has passed, first-open when the player first opens an Adapt menu on each join, off only through /adapt pack offer. A player the pack is required for is offered it at join under every value. Applies on restart."]
+description = ["When the pack is offered: join, first-open or off.", "Effect: join offers it on every join once the client mod handshake window has passed, first-open when the player first opens an Adapt menu on each join, off only through /adapt pack. A player the pack is required for is offered it at join under every value. Applies on restart."]
 label = "Offer"
 
 [adapt.config.fields.core.pack.promptKey]
@@ -11292,6 +11318,18 @@ label = "Release Url"
 description = ["Writes the pack zip and its unzipped files to pack/export for merging into Nexo, ItemsAdder or CraftEngine.", "Effect: Rewritten only when the pack's hash differs from the export already there. Applies on restart."]
 label = "Export"
 
+[adapt.config.fields.core.pack.itemBridge]
+label = "Item Bridge"
+description = ["Keeps Adapt's item art and another plugin's on the same vanilla item by sending a second, small pack on top of both.", "Effect: Adapt reads the packs ItemsAdder, CraftEngine, Nexo and Oraxen build in their folders and the paths in neighborPacks, looks again every 30 seconds, and serves the small pack from the built-in listener, so serve must be on and externalUrl blank. Off, the pack loaded last wins on a shared item. Not used while merged is on. Applies on restart."]
+
+[adapt.config.fields.core.pack.neighborPacks]
+label = "Neighbor Packs"
+description = ["Other resource packs to keep item art next to: paths of pack zips or unzipped pack folders.", "Effect: Read like the packs found in plugin folders. Applies on restart."]
+
+[adapt.config.fields.core.applyLanguageUpdatesLive]
+description = ["Applies language files Adapt downloads, updates and newly installed locales, to the running server right away.", "Effect: False still writes them to the languages folder; they apply on /adapt reload or a restart."]
+label = "Apply Language Updates Live"
+
 [adapt.config.fields.core.actionbarLevelDurationMillis]
 description = ["Milliseconds skill-level and master-level notifications remain visible on the action bar.", "Effect: Clamped to 100-60000 milliseconds and hot-reloadable. This does not change the XP ticker duration."]
 label = "Actionbar Level Duration Millis"
@@ -11332,6 +11370,10 @@ label = "Default Value"
 description = ["Plays the aesthetic sounds of skills and adaptations, and menu click sounds.", "Effect: False mutes them for everyone. Functional sounds such as warnings and ready cues always play. Hot-reloadable."]
 label = "Aesthetic Sounds"
 
+[adapt.config.fields.core.effects.mode]
+label = "Mode"
+description = ["How skill and adaptation effects are drawn: FULL, SIMPLE or PER_PLAYER.", "Effect: FULL draws every effect as designed: client meshes on the modded client and display-entity rigs elsewhere. SIMPLE replaces meshes and rigs with small vanilla particles in the skill's colour, plus the effect's sounds, seen by everyone nearby. PER_PLAYER draws the same particles and plays the sounds for the player who caused the effect only; effects without a causing player show to nobody. Functional effects such as pings, range markers and telegraphs are drawn as in FULL in every mode. Hot-reloadable."]
+
 [adapt.config.fields.core.armor]
 description = ["Controls Armor in the core.armor section."]
 label = "Armor"
@@ -11345,7 +11387,7 @@ description = ["Items that never count as armor, by id or #tag, even when a tag 
 label = "Excluded Armor"
 
 [adapt.config.fields.core.hotload]
-description = ["Reloads adapt.toml, models.toml, skill and adaptation configs and language files when they change on disk.", "Effect: False starts no file watcher; edits then apply on /adapt reload or a restart. A change to this key applies like any other edit."]
+description = ["Reloads adapt.toml, models.toml, skill and adaptation configs and language files when they change on disk.", "Effect: False starts no file watcher; edits then apply on /adapt config reload or a restart. A change to this key applies like any other edit."]
 label = "Hotload"
 
 [adapt.config.fields.core.blacklistedWorlds]
@@ -11445,7 +11487,7 @@ description = ["Connection pool size requested by the advancement database backe
 label = "Pool Size"
 
 [adapt.config.fields.core.sql.mode]
-description = ["Player data store: SQLITE, JSON or MYSQL.", "Effect: SQLITE keeps every profile in the file named by sql.file. JSON writes players/<uuid>.json. MYSQL uses the server settings below. Changing it converts every profile into the new store at the next start and archives the old one under archive/; a MySQL source is left in place. If conversion fails Adapt does not start."]
+description = ["Player data store: SQLITE, JSON or MYSQL.", "Effect: SQLITE keeps every profile in the file named by sql.file. JSON writes players/<uuid>.json. MYSQL uses the server settings below. Changing it converts every profile into the new store at the next start and archives the old one under archive/; a MySQL source is left in place. Converting into MYSQL keeps a MySQL profile whose last login or logout is not older than the converted copy and saves every row it replaces under archive/. If conversion fails Adapt does not start."]
 label = "Mode"
 
 [adapt.config.fields.core.sql.database]
@@ -11635,14 +11677,6 @@ label = "Max Power Scale"
 [adapt.config.fields.core.xpProtections]
 description = ["Applies Adapt's XP anti-farming rules: skill freshness and repeat decay, novelty, stillness and field-cycle decay, the per-minute XP earning limits, less XP each time one block spot is mined again, no XP for placed, replaced or bone-mealed blocks or for spawner, egg, bucket and bred mobs, the per-victim combat XP budget, the item transfer XP allowance and the per-minute cap on upgrade XP.", "Effect: False turns all of them off at once and pays every source in full, whatever farmPrevention, xpIntegrity, xpEarningLimits and rewardSpawnedMobKills say. Minions, grave mobs and the killer's own pets still pay nothing, and placed blocks still give no extra drops. A skill's own xpProtections table overrides this per rule. Hot-reloadable."]
 label = "Xp Protections"
-
-[adapt.config.fields.core.applyLanguageUpdatesLive]
-label = "Apply Language Updates Live"
-description = ["Applies language files Adapt downloads, updates and newly installed locales, to the running server right away.", "Effect: False still writes them to the languages folder; they apply on /adapt reload or a restart."]
-
-[adapt.config.fields.core.addonXpCurve]
-label = "Addon Xp Curve"
-description = ["Name of a level curve an addon registers, used instead of xpCurve while that addon is installed. Blank uses xpCurve.", "Effect: A name no installed addon registers leaves xpCurve in charge. Like xpCurve it changes xp-per-level for skills, master xp and power."]
 
 [adapt.config.fields.adaptations.tragoul.blood_pact.maxLevel]
 description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
@@ -11859,6 +11893,10 @@ label = "Self Damage At Max Level"
 [adapt.config.fields.adaptations.tragoul.lance.requires]
 description = ["Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.", "Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned."]
 label = "Requires"
+
+[adapt.config.fields.adaptations.tragoul.lance.maxLanceDamage]
+label = "Max Lance Damage"
+description = ["Most damage one lance deals, after every multiplier.", "Effect: Higher values let lances from heavy killing blows hit harder; pair lances start from this cap too."]
 
 [adapt.config.fields.adaptations.tragoul.upgrade.deathless.maxLevel]
 description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
@@ -12212,6 +12250,10 @@ label = "Nova Base Damage"
 description = ["Plague spread radius added per level, in blocks.", "Effect: Higher values widen the spread at higher levels; capped at 24."]
 label = "Plague Radius Per Level"
 
+[adapt.config.fields.adaptations.tragoul.upgrade.plague_nova.lanceMaxDamage]
+label = "Lance Max Damage"
+description = ["Most damage one lance deals, after every multiplier.", "Effect: Higher values let lances from heavy killing blows hit harder."]
+
 [adapt.config.fields.adaptations.tragoul.fuel.maxLevel]
 description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
 label = "Max Level"
@@ -12317,7 +12359,7 @@ description = ["Extra servant damage per 10 seconds of lifetime granted past the
 label = "Damage Bonus Per Extra Ten Seconds"
 
 [adapt.config.fields.adaptations.tragoul.skeletal_servant.xpPerSummon]
-description = ["XP granted per servant summon.", "Effect: Higher values accelerate skill progression from this adaptation."]
+description = ["XP granted per servant summon into a free pack slot; a summon that replaces the oldest servant pays none.", "Effect: Higher values accelerate skill progression from this adaptation."]
 label = "Xp Per Summon"
 
 [adapt.config.fields.adaptations.tragoul.skeletal_servant.boneCostReduction]
@@ -16352,17 +16394,9 @@ label = "Max Level"
 description = ["Ticks the camera and model ease over on each turn.", "Effect: Higher values make turns slower and smoother."]
 label = "Ease Ticks"
 
-[adapt.config.fields.adaptations.architect.gravity_shift.facePickRange]
-description = ["Blocks Face Pick reaches at level 3.", "Effect: Higher values pick faces farther away."]
-label = "Face Pick Range"
-
 [adapt.config.fields.adaptations.architect.gravity_shift.noFloorBlocks]
 description = ["Blocks of unsupported fall outside world gravity before the player returns to it.", "Effect: Higher values allow longer falls across open air."]
 label = "No Floor Blocks"
-
-[adapt.config.fields.adaptations.architect.gravity_shift.flipReach]
-description = ["Blocks to the face a level 2 turn or flip needs in the new down direction.", "Effect: Higher values allow turns onto farther faces."]
-label = "Flip Reach"
 
 [adapt.config.fields.adaptations.architect.gravity_shift.showParticles]
 description = ["Shows the particle effects for this adaptation."]
@@ -16409,7 +16443,7 @@ description = ["Milliseconds between ticks of this adaptation, when it ticks.", 
 label = "Set Interval"
 
 [adapt.config.fields.adaptations.architect.gravity_shift.budgetSecondsLevel3]
-description = ["Seconds outside world gravity at level 3; -1 means no limit.", "Effect: Higher values let a player stay on walls longer; -1 lets them stay until they return or something sends them home."]
+description = ["Seconds outside world gravity at level 3; -1 means no limit.", "Effect: Higher values let a player stay on walls longer; -1 lets them stay until they turn back toward the world floor or something sends them home."]
 label = "Budget Seconds Level3"
 
 [adapt.config.fields.adaptations.architect.gravity_shift.budgetSecondsLevel1]
@@ -16455,6 +16489,10 @@ label = "Cooldown Millis"
 [adapt.config.fields.adaptations.architect.gravity_shift.requires]
 description = ["Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.", "Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned."]
 label = "Requires"
+
+[adapt.config.fields.adaptations.architect.gravity_shift.wallReachLevel2]
+label = "Wall Reach Level2"
+description = ["Blocks to the face a level 2 turn needs in the new down direction.", "Effect: Higher values allow turns onto farther faces."]
 
 [adapt.config.fields.adaptations.architect.stonecutter_savant.maxLevel]
 description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
@@ -18124,6 +18162,14 @@ label = "Cooldown Millis"
 description = ["Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.", "Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned."]
 label = "Requires"
 
+[adapt.config.fields.adaptations.chronos.aberrant_touch.playerRootDurationTicks]
+label = "Player Root Duration Ticks"
+description = ["Ticks of the heavy slow a player gets in place of the root.", "Effect: Higher values hold players in place longer."]
+
+[adapt.config.fields.adaptations.chronos.aberrant_touch.playerRootAmplifier]
+label = "Player Root Amplifier"
+description = ["Slowness amplifier a player gets in place of the root; 3 is Slowness IV.", "Effect: Higher values slow players harder; 10 or more roots them like mobs."]
+
 [adapt.config.fields.adaptations.chronos.stasis_field.maxLevel]
 description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
 label = "Max Level"
@@ -18647,6 +18693,10 @@ label = "Base Cook Ticks Per Stored Second"
 [adapt.config.fields.adaptations.chronos.time_bottle.maxEntityAgeTicksPerUse]
 description = ["Duration or timing used by the Time in a Bottle adaptation."]
 label = "Max Entity Age Ticks Per Use"
+
+[adapt.config.fields.adaptations.chronos.time_bottle.chargeAllCarriedBottles]
+label = "Charge All Carried Bottles"
+description = ["Lets every carried bottle charge each second instead of only the first one that is not full.", "Effect: True multiplies stored time by the number of bottles carried."]
 
 [adapt.config.fields.adaptations.chronos.time_bomb.fieldTickPitchStart]
 description = ["Controls Field tick pitch start for the Time Bomb adaptation."]
@@ -23688,6 +23738,10 @@ label = "Repair Chance Base"
 description = ["Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.", "Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned."]
 label = "Requires"
 
+[adapt.config.fields.adaptations.blocking.tempered_guard.maxWearShareRepaired]
+label = "Max Wear Share Repaired"
+description = ["Most of a blocked hit's shield wear one temper can restore, shared between shield and armor.", "Effect: Higher values repair more per hit; at 1 or more a lucky temper undoes the whole hit."]
+
 [adapt.config.fields.adaptations.seaborne.upgrade.maelstrom.maxLevel]
 description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
 label = "Max Level"
@@ -25888,10 +25942,6 @@ label = "Initial Cost"
 description = ["Enables or disables this feature.", "Effect: Set to false to disable behavior without uninstalling files."]
 label = "Enabled"
 
-[adapt.config.fields.adaptations.excavation.clod_hurler.cooldownMillisAtLevelOne]
-description = ["Milliseconds between throws at level 1.", "Effect: Higher values slow how often digs can throw."]
-label = "Cooldown Millis At Level One"
-
 [adapt.config.fields.adaptations.excavation.clod_hurler.setInterval]
 description = ["Milliseconds between ticks of this adaptation, when it ticks.", "Effect: Lower values react faster and cost more server time; 0 keeps the adaptation's own interval."]
 label = "Set Interval"
@@ -25899,10 +25949,6 @@ label = "Set Interval"
 [adapt.config.fields.adaptations.excavation.clod_hurler.rangeFactor]
 description = ["Range in blocks added at maximum level.", "Effect: Higher values grow the range faster with level."]
 label = "Range Factor"
-
-[adapt.config.fields.adaptations.excavation.clod_hurler.cooldownMillisAtTopLevel]
-description = ["Milliseconds between throws at the top level; levels between are linear.", "Effect: Lower values let high levels throw more often."]
-label = "Cooldown Millis At Top Level"
 
 [adapt.config.fields.adaptations.excavation.clod_hurler.baseCost]
 description = ["Base knowledge cost used when learning this adaptation.", "Effect: Higher values make each level cost more knowledge."]
@@ -27627,6 +27673,14 @@ label = "Requires"
 [adapt.config.fields.adaptations.stealth.silent_step.maxThreatEntitiesPerScan]
 description = ["Maximum mobs and players inspected by each threat-awareness scan.", "Effect: Caps cross-entity dispatch in dense hubs; higher values improve awareness coverage at greater scheduler cost."]
 label = "Max Threat Entities Per Scan"
+
+[adapt.config.fields.adaptations.stealth.silent_step.safeFallBlocksPerLevel]
+label = "Safe Fall Blocks Per Level"
+description = ["Extra blocks a sneaking player may fall without damage, per level of Silent Step.", "Effect: Higher values soften longer falls while sneaking."]
+
+[adapt.config.fields.adaptations.stealth.silent_step.retaliationMemoryMillis]
+label = "Retaliation Memory Millis"
+description = ["Milliseconds a mob the player hurt may keep targeting them while they sneak.", "Effect: Higher values let struck mobs fight back for longer."]
 
 [adapt.config.fields.adaptations.stealth.shadow_decoy.maxLevel]
 description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
@@ -32220,6 +32274,10 @@ label = "Speed Ticks"
 description = ["XP gain tuning for the Strider Bond adaptation."]
 label = "Xp Per Rescue"
 
+[adapt.config.fields.adaptations.nether.strider_bond.rescueXpCooldownMillis]
+label = "Rescue Xp Cooldown Millis"
+description = ["Milliseconds after a paid lava rescue before another rescue pays XP again; the rescue itself always happens.", "Effect: Higher values stop mount-and-dismount loops from farming rescue XP."]
+
 [adapt.config.fields.adaptations.nether.ashwalker.maxLevel]
 description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
 label = "Max Level"
@@ -33516,6 +33574,10 @@ label = "Xp On Link"
 description = ["Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.", "Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned."]
 label = "Requires"
 
+[adapt.config.fields.adaptations.rift.conduit.transferXpWindowMillis]
+label = "Transfer Xp Window Millis"
+description = ["Milliseconds to replenish one stack of flow XP credit per material.", "Effect: Higher values reduce rewards for moving the same material back and forth."]
+
 [adapt.config.fields.adaptations.rift.descent.maxLevel]
 description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
 label = "Max Level"
@@ -33633,7 +33695,7 @@ description = ["Duration or timing used by the Void Magnet adaptation."]
 label = "Pulse Ticks Base"
 
 [adapt.config.fields.adaptations.rift.void_magnet.allowEnderChestOverflow]
-description = ["Controls Allow ender chest overflow for the Void Magnet adaptation.", "Effect: When true, leftovers that do not fit in ender chest can spill into player inventory."]
+description = ["Controls Allow ender chest overflow for the Void Magnet adaptation.", "Effect: When true, leftovers that do not fit in the first container a player picked spill into the other; false keeps each pickup to its first container."]
 label = "Allow Ender Chest Overflow"
 
 [adapt.config.fields.adaptations.rift.void_magnet.requires]
@@ -33719,6 +33781,10 @@ label = "Large Width Threshold"
 [adapt.config.fields.adaptations.rift.ender_taglock.requires]
 description = ["Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.", "Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned."]
 label = "Requires"
+
+[adapt.config.fields.adaptations.rift.ender_taglock.tagXpWindowMillis]
+label = "Tag Xp Window Millis"
+description = ["Milliseconds to replenish one stack of tagging XP credit.", "Effect: Higher values reduce rewards for tagging pearl after pearl."]
 
 [adapt.config.fields.adaptations.rift.void_skin.maxLevel]
 description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
@@ -38416,6 +38482,14 @@ label = "Requires"
 description = ["Maximum refund chance at full level.", "Effect: Higher values raise the ceiling on refund chance."]
 label = "Refund Chance Max"
 
+[adapt.config.fields.adaptations.crafting.thrifty_hands.rareIngredients]
+label = "Rare Ingredients"
+description = ["Ingredients refunded only rarely. Use item ids; a leading * matches any id ending with the rest.", "Effect: Add items that should almost never come back from a refund."]
+
+[adapt.config.fields.adaptations.crafting.thrifty_hands.rareRefundChance]
+label = "Rare Refund Chance"
+description = ["Chance a refund that lands on a rare ingredient hands it back; otherwise a common ingredient comes back instead.", "Effect: Higher values return smithing templates, nether stars and other rare parts more often."]
+
 [adapt.config.fields.adaptations.crafting.fuel.maxLevel]
 description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
 label = "Max Level"
@@ -39967,6 +40041,10 @@ label = "Glimmer Duration Ticks Base"
 [adapt.config.fields.adaptations.discovery.keen_eye.requires]
 description = ["Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.", "Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned."]
 label = "Requires"
+
+[adapt.config.fields.adaptations.discovery.keen_eye.maxRememberedGlimmers]
+label = "Max Remembered Glimmers"
+description = ["Most chests and spawners remembered per player as already counted toward the glimmer milestones.", "Effect: Higher values stop more revisits from counting again, at the cost of a larger player save."]
 
 [adapt.config.fields.adaptations.discovery.field_notes.maxLevel]
 description = ["Maximum level a player can reach for this adaptation.", "Effect: Higher values allow more levels; lower values cap progression sooner."]
@@ -43685,12 +43763,11 @@ lore2 = "dynamically swaps to the right tool on the fly, based on your needs."
 lore1 = "Merges your tools into a single omni-tool that"
 
 [adapt.excavation.clod_hurler]
-lore = ["Damage Multiplier", "Throw Range", "Throw Cooldown"]
+lore = ["Damage Multiplier", "Throw Range"]
 usage = "Dig soft ground with a shovel while a hostile mob is in sight."
 name = "Clod Hurler"
 description = "Flings dug soft blocks at the nearest hostile mob. The drop flies back to you."
 lore2 = "Throw Range"
-lore3 = "Throw Cooldown"
 lore1 = "Damage Multiplier"
 
 [adapt.excavation.treasure_hunter]
@@ -43915,7 +43992,7 @@ item = "Hunter's Snare"
 lore = ["Seconds mobs are rooted", "Trigger charges per snare"]
 usage = "Craft the snare from string and iron, then right-click the ground"
 name = "Snare Line"
-description = "Hunter's snares root hostile mobs that cross them briefly."
+description = "Hunter's snares root hostile mobs that cross them briefly. Bosses, wardens and elder guardians are immune."
 lore2 = "Trigger charges per snare"
 lore1 = "Seconds mobs are rooted"
 
@@ -44040,6 +44117,7 @@ name = "Alchemist's Bandolier"
 active = "Active: {potion} ({slot}/{count})"
 empty = "No potions loaded"
 full = "Bandolier full"
+stacked = "Hold one Bandolier, not a stack"
 
 [adapt.tool.ranged.ricochet_arrow]
 name = "Ricochet Arrow"
@@ -44048,6 +44126,7 @@ name = "Ricochet Arrow"
 spectral_arrows = "Spectral Arrows"
 name = "Quiver"
 arrows = "Arrows"
+stacked = "Hold one Quiver, not a stack"
 
 [adapt.tool.ranged.snare_arrow]
 name = "Snare Arrow"
@@ -44301,7 +44380,7 @@ preference_sneak = "Require sneaking"
 lore = ["Jump height (blocks)"]
 usage = "Sneak + jump"
 name = "Super Jump"
-description = "Launch a higher jump. Levels raise the apex from 1.5 to 2.5 blocks."
+description = "Launch a higher jump. Levels raise the apex from 1.5 to 3.75 blocks."
 lore1 = "Jump height (blocks)"
 
 [adapt.agility.roll_landing]
@@ -44612,6 +44691,7 @@ description = "Killing an enemy launches a corpse lance at nearby mobs, tripled 
 lore2 = "Flat life cost falls from 3 hearts to 1 heart and uses normal damage mitigation"
 lore3 = "Max lances per chain: "
 lore1 = "Killing blows launch seeking corpse lances, including lance chain kills"
+max_damage = "Max lance damage: {damage}"
 
 [adapt.tragoul.skeletal_servant]
 lore = ["Servant Lifetime", "Bones consumed per summon", "Summon Cooldown", "Max living servants", "Servant damage from lifetime past the cap", "Max health lost per living servant"]
@@ -44755,9 +44835,9 @@ lore1 = "Spawners drop with Silk Touch"
 
 [adapt.pickaxe.vein_miner]
 lore = ["Vein reach in blocks"]
-usage = "Sneak and mine an ore"
+usage = "Sneak and mine an ore or obsidian"
 name = "Veinminer"
-description = "Break a whole vein of ore at once."
+description = "Break a whole vein of ore or connected obsidian at once."
 lore2 = "Vein reach in blocks"
 
 [adapt.pickaxe.gem_polish]
@@ -44978,11 +45058,12 @@ lore1 = "Of each hit delayed"
 [adapt.chronos.aberrant_touch]
 lore = ["Melee attacks apply stacking slowness", "Slowness duration cap on mobs", "Slowness amplifier cap on players"]
 name = "Aberrant Touch"
-description = "Melee hits stack slowness at the cost of hunger, with strict PvP caps. Five stacks root the target."
+description = "Melee hits stack slowness at the cost of hunger, with strict PvP caps. Five stacks root a mob and slow a player harder."
 lore2 = "Slowness duration cap on mobs"
 lore3 = "Slowness amplifier cap on players"
-root_lore = "{stacks} stacks root the target for {seconds}s"
+root_lore = "{stacks} stacks root a mob for {seconds}s"
 lore1 = "Melee attacks apply stacking slowness"
+root_player_lore = "Players get Slowness {level} for {seconds}s instead"
 
 [adapt.chronos.stasis_field]
 lore_cost_shard = "Consumes the amethyst shard on cast"
@@ -45035,12 +45116,12 @@ lore3 = "Nearby mobs and players are briefly slowed"
 lore1 = "Invulnerability after a save"
 
 [adapt.chronos.time_in_a_bottle]
-lore = ["Stored seconds charged each tick", "Time acceleration per stored second"]
+lore = ["Stored seconds gained per second", "Time acceleration per stored second"]
 usage = "Hold the bottle and use it on a target to spend stored time."
 name = "Time in a Bottle"
 description = "A bottle that stores time and spends it to speed up timed blocks, growing plants and young animals."
 lore2 = "Time acceleration per stored second"
-lore1 = "Stored seconds charged each tick"
+lore1 = "Stored seconds gained per second"
 max_stored_lore = "Maximum stored time"
 
 [adapt.chronos.temporal_echo]
@@ -45186,7 +45267,7 @@ lore1 = "Fetch Radius"
 chance = "Chance: {chance}"
 lore = ["Chance to Get an Arrow Back on a Hit", "Chance: "]
 name = "Arrow Recovery"
-description = "Recover Arrows after you have killed an enemy."
+description = "Chance to get your arrow back when it hits a creature."
 lore2 = "Chance: "
 lore1 = "Chance to Get an Arrow Back on a Hit"
 
@@ -45217,7 +45298,7 @@ lore1 = "Pin Chance"
 [adapt.ranged.web_shot]
 lore = ["seconds of a cage, roughly."]
 name = "Web Snare"
-description = "Surround cobwebs around your target when you hit them!"
+description = "Throw a crafted web snare to wrap the spot it lands in cobwebs."
 lore1 = "seconds of a cage, roughly."
 
 [adapt.ranged.trajectory_sight]
@@ -47519,7 +47600,7 @@ lore1 = "Thorns last after placing"
 
 [adapt.mutated.signature.architect.tragoul.second]
 name = "Marrow Masonry"
-description = "When Magic Foundation runs out and leaves you over the drop, it keeps going on your health and lays bone blocks instead."
+description = "When Magic Foundation runs out and leaves you over the drop, it keeps going on your health and lays bone blocks instead. It lays only a limited number every few minutes."
 lore2 = "Hearts left when it stops"
 lore1 = "Bone blocks per half heart"
 
@@ -49945,12 +50026,12 @@ lore1 = "Stacks per pinning hit"
 
 [adapt.mutated.signature.ranged.chronos.first]
 name = "Replayed Shot"
-description = "A fully drawn bow shot fires again 1.5 s later from where it left, on the same path, without using an arrow. The replay sets off no Ranged effects."
+description = "A fully drawn bow shot fires again 1.5 s later from where it left, on the same path, without using an arrow. The replay is your shot, with its XP and Ranged effects."
 lore1 = "Replay damage share"
 
 [adapt.mutated.signature.ranged.chronos.second]
 name = "Unspent Quiver"
-description = "A Rewind, Instant Recall or Second Chance returns to your quiver the arrows you shot in the seconds it took you back through."
+description = "A Second Chance rewind returns to your quiver the arrows you shot and lost in the seconds it took you back through."
 lore1 = "Share of recent arrows returned"
 
 [adapt.mutated.signature.ranged.rift.third]
@@ -50154,7 +50235,7 @@ lore1 = "Marks at or under this health"
 [adapt.mutated.signature.ranged.hunter.second]
 usage = "Fully draw a bow with a Snare Line snare in your off hand"
 name = "Snare Bolt"
-description = "The arrow carries the snare. A mob it hits is snared in place, and a miss sets the snare where the arrow lands."
+description = "The arrow carries the snare. A mob it hits is snared in place, and a miss sets the snare where the arrow lands. Bosses, wardens and elder guardians shrug it off."
 lore1 = "Held for"
 
 [adapt.mutated.signature.ranged.golemancy.third]
@@ -50715,7 +50796,7 @@ lore1 = "Ritual bonus"
 
 [adapt.mutated.signature.crafting.chronos.third]
 name = "Familiar Pattern"
-description = "Crafting the same recipe again soon after hands some ingredients back. Each repeat refreshes the window."
+description = "Crafting the same recipe again soon after hands some ingredients back. Each repeat refreshes the window. Rare parts such as nether stars almost never come back."
 lore2 = "Time to repeat the craft"
 lore1 = "Ingredients back per repeat"
 
@@ -52495,7 +52576,7 @@ lore1 = "Extra reach for enchanted items (blocks)"
 
 [adapt.mutated.signature.stealth.enchanting.first]
 name = "Lifted Enchant"
-description = "An unseen hit on a mob wearing or holding enchanted gear lifts its highest enchantment onto a book in your inventory, and the mob's item loses it. Once per mob."
+description = "An unseen hit on a mob wearing or holding enchanted gear lifts its highest enchantment onto a book in your inventory, and the mob's item loses it. Once per mob. Gear the mob picked up is left alone."
 lore1 = "Enchantment levels lost on the book"
 
 [adapt.mutated.signature.stealth.enchanting.second]
@@ -52802,7 +52883,7 @@ lore1 = "Bonus damage on the first hit"
 
 [adapt.mutated.signature.stealth.hunter.first]
 name = "Stalker's Ramp"
-description = "An unseen hit starts a Predator Focus ramp on the target part way up and opens a Blood Trail on it, so the chase after an ambush hits hard from the first swing."
+description = "An unseen hit starts the ramp of Apex Predator, which stands in for Predator Focus, part way up on the target and opens a Blood Trail on it, so the chase after an ambush hits hard from the first swing."
 lore1 = "Ramp start, share of the full ramp"
 
 [adapt.mutated.signature.stealth.hunter.second]
@@ -54949,17 +55030,13 @@ preference_linking = "Link containers"
 [adapt.command.help]
 unlearn_all_adaptations_across_all_skill_lines = "Unlearn all adaptations across all skill lines"
 experience_per_orb = "Experience per orb"
-reset_a_skill_config_to_defaults = "Reset a skill config to defaults"
-bypass_costs_and_permanence_prerequisites_still_apply = "Bypass costs and permanence; prerequisites still apply"
 explicit_on_off_state_omit_to_toggle = "Explicit on/off state, omit to toggle"
 permanently_delete_all_adapt_data_for_a_player = "Permanently delete all Adapt data for a player"
 item_id_a_category_such_as_golemancy_or_all = "Item id, a category such as golemancy, or all"
 give_an_experience_orb_to_yourself_or_a_target_player = "Give an experience orb to yourself or a target player"
 release_one_of_a_player_s_golems = "Release one of a player's golems"
-unmutate_player = "The player whose mutation to remove"
 show_adapt_ticker_hotspots = "Show Adapt ticker hotspots"
 merge_two_of_your_skills = "Merge two of your skills into one mutated skill. This cannot be undone."
-remove_a_player_s_mutations = "Remove all of a player's skill mutations; both parent skills of each come back"
 adapt_debug_command = "Adapt Debug Command"
 level_between_0_and_100_clamped_to_the_adaptation_max = "Level between 0 and 100, clamped to the adaptation max"
 strength_of_the_boost = "Additive XP multiplier from -0.99 to 999"
@@ -54978,50 +55055,32 @@ golem_id_or_enough_of_its_first_characters_to_match_one_golem = "Golem id, or en
 list_a_player_s_golems = "List a player's golems"
 version = "Show the installed plugin version"
 partner_skill = "Skill merged into the lead"
-skill_to_reset = "skill to reset"
-reset_all_configs_to_defaults_and_archive_the_old_settings = "Reset ALL configs to defaults and archive the old settings"
 apply_config_files_edited_on_disk = "Apply config files edited on disk"
 orphans_purge = "Delete all of a namespace's orphaned progress"
 knowledge_per_orb = "Knowledge per orb"
 open_your_golem_roster = "Open your golem roster"
 clear_all_discovery_data_biomes_mobs_foods_items_recipes_etc = "Clear all discovery data (biomes, mobs, foods, items, recipes, etc.)"
 toggle_verbose_mode = "Toggle verbose mode"
-adaptation_to_reset_skill_adaptation = "Adaptation to reset, by id such as herbalism/luck"
 give_adapt_items_to_yourself_or_a_target_player = "Give Adapt items to yourself or a target player"
 orphans_list = "List saved progress of a namespace that no installed content uses"
-true_to_learn_false_to_unlearn = "true to learn, false to unlearn"
-reset_configs_to_defaults = "Reset configs to defaults"
 summon_a_particle_at_your_location_for_testing = "Summon a particle at your location for testing!"
-assign_or_unassign_an_adaptation_for_a_player_as_if_learning_unlearning_it = "Assign or unassign an adaptation for a player, as if learning / unlearning it."
 clear_player_progression_data = "Clear player progression data"
 open_the_in_game_adapt_config_editor = "Open the in-game Adapt config editor"
 clear_the_stats_map = "Clear the stats map"
-reset_an_adaptation_config_to_defaults = "Reset an adaptation config to defaults"
-boost_global_experience_gain = "Boost Global Experience gain."
 particle_type_to_spawn = "Particle type to spawn"
-generate_perms_for_adaptations = "Generate Perms for Adaptations!"
-permanently_delete_all_adapt_data_for_a_player_requires_adapt_clear_run_twice_to_confirm = "Permanently delete all Adapt data for a player. Requires adapt.clear. Run twice to confirm."
-set_a_player_s_skill_line_level_between_0_and_100_for_custom_ui_integration = "Set a player's skill line level between 0 and 100 for custom UI integration."
-generate_perms_for_skills = "Generate Perms for Skills!"
 orphan_namespace = "The namespace of the missing addon, or * for every one"
 top_results_to_print = "Top results to print"
 orphan_player = "Online player, defaults to every online player"
-skill_line_to_set = "Skill line to set"
-adaptation_level_to_apply = "Adaptation level to apply"
 toggle_aesthetic_effects = "Turn the aesthetic effects of your abilities on or off"
 theme = "Show the Adapt book on light or dark paper"
 orphans = "Saved progress whose addon is not installed"
-unmutate = "Remove one of a player's skill mutations; both parent skills come back"
-adaptation_to_modify_as_skill_adaptation = "Adaptation to modify, by id such as herbalism/luck"
 show_client_ui_status = "Show a player's Adapt client UI status and power use"
 amount_of_seconds = "Positive duration in seconds"
 clear_all_player_data_xp_knowledge_adaptations_stats_discoveries_advancements_wisdom = "Clear all player data (XP, knowledge, adaptations, stats, discoveries, advancements, wisdom)"
 reset_metrics_after_printing = "Reset metrics after printing"
 wake_a_player_s_loaded_golems = "Wake a player's loaded golems"
-boost_target_player_experience_gain = "Boost Target player Experience gain."
 toggle_debug_mode_reveals_every_skill_and_adaptation_and_makes_learning_free_and_uncapped = "Toggle debug mode: reveals every skill and adaptation and makes learning free and uncapped"
 bypass_power_knowledge_and_permanence_checks = "Bypass power, knowledge, and permanence checks"
-mutated_skill = "The mutated skill, its lead or its partner"
 golem_roster_and_admin_tools = "Golem roster and admin tools"
 lead_skill = "Skill that leads the mutation and names it"
 orphans_refund = "Delete a namespace's orphaned adaptations and refund their knowledge"
@@ -55032,18 +55091,33 @@ clear_knowledge_across_all_skill_lines = "Clear knowledge across all skill lines
 clear_xp_across_all_skill_lines = "Clear XP across all skill lines"
 debug_upload = "Upload the report to mclo.gs"
 play_a_sound_at_your_location_for_testing = "Play a sound at your location for testing!"
-gui_to_open_main_skill_name_or_adaptation_name = "GUI to open: main, skill:<name>, or adaptation:<name>"
 level_between_0_and_100 = "Level between 0 and 100"
+boost = "Boost a player's XP gain, or every player's with global=true"
+boost_global = "Boost every player instead; needs adapt.boost.global"
+gui_target = "main, a skill or an adaptation"
+remove_mutations = "Remove one or all of a player's skill mutations; both parent skills of each come back"
+mutation_or_all = "The mutated skill, its lead or its partner, or all"
+set = "Set a player's skill or adaptation level"
+set_skill = "Set the level of one or all of a player's skill lines"
+skill_or_all = "A skill, or all"
+add = "Give a player XP or knowledge"
+add_xp = "Add XP to one or all of a player's skill lines"
+xp_amount = "XP to add, above 0"
+add_knowledge = "Add knowledge to one or all of a player's skill lines; a negative amount removes it"
+knowledge_amount = "Knowledge to add, not 0"
+orb = "Give experience or knowledge orbs"
+config = "Edit, reload and reset the Adapt configs"
+config_reset = "Reset a skill, an adaptation or every config to defaults; all archives the old files first"
+config_reset_target = "A skill id, an adaptation id, or all"
+debug_adaptation_permissions = "Print the use permission of every adaptation to the console"
+debug_skill_permissions = "Print the use permission of every skill to the console"
 
 [adapt.command.runtime]
 golem_release_active_unloaded = "Golem {id} of {player} is active in an unloaded chunk. Load its chunk to release it, or release it once it shows as missing."
 golem_return_unavailable = "The node return is unavailable, already resolved, or still processing. Load its chunk and retry."
 mutation_unmutated = "Removed {mutation} from {player}. {lead} and {partner} are back."
-player_only_or_reference = "You must be a player to use this command, or reference a player."
-giving_all_orbs = "Giving all orbs."
 target_dispatch_failed = "Could not schedule the target player operation. Try again."
 reset_deleted = "All Adapt data for {player} has been permanently deleted."
-learned_adaptation = "Learned {adaptation} for {player}, now at level {level}."
 golem_returns_header = "Unresolved node returns discovered in loaded chunks: {count}. Confirm delivery before selecting outcome=delivered or outcome=missing."
 particle_data_required = "Particle {particle} requires data of type {type} and cannot be spawned by this command."
 reset_warning = "WARNING: This will permanently delete ALL Adapt data for {player}."
@@ -55052,52 +55126,41 @@ mutation_cancelled = "Another plugin stopped this mutation."
 orphans_refunded = "Refunded {knowledge} knowledge of {namespace} adaptations to {player}."
 power_insufficient = "Not enough available power. Need {needed}, have {available}."
 perf_no_metrics = "No tick metrics collected yet."
-debug_disabled = "Debug mode disabled for {player}. Adaptations learned in debug mode persist; use /adapt clear adaptations or /adapt determine to remove them."
 mutations_reset = "Removed {count} mutations from {player}. Both parent skills of each are back."
 gui_open_denied = "Failed to open GUI for {target} for {player} - permission denied by the adapt.use node."
 power_free = "{skill}: {adaptation} at level {level} uses no power."
 permissions_printed = "Permissions have been printed to console."
 set_adaptation_level = "Set {player} {adaptation} to level {level}."
 invalid_xp_boost = "XP boosts require 1 to {seconds} seconds and a finite multiplier from {minimum} to {maximum}."
-insufficient_permissions = "Insufficient permissions."
 reset_includes = "This includes XP, skills, adaptations, discoveries, stats, and advancements."
 power_usage = "{player} uses {used} of {max} power."
 required_by_dependents = "{adaptation} is required by {dependents} for {player}; use force=true to remove them as well."
 unknown_toggle_state = "Unknown state '{state}'. Use on, off, or omit to toggle."
-unknown_adaptation_in_skill_plain = "Unknown adaptation: {adaptation} in skill {skill}."
 adaptation_reset_unsupported = "Adaptation {adaptation} does not support config reset."
 verbose_enabled = "Verbose is now enabled."
-no_description = "No description"
 no_skills_registered = "No skills are registered."
-skill_level_range = "Skill claim level must be between 0 and 100."
 mutation_not_held = "{player} has no mutation with {skill}."
 perf_ticker_window = "Ticker window: {window}ms"
 mutation_limit_reached = "This server allows at most {limit} mutations."
 perf_successful_checks = "Successful checks: {perSecond}/s ({perMinute}/m)"
-adaptation_level_range = "Adaptation claim level must be between 0 and 100."
 orphans_purged = "Deleted {count} orphaned entries of {namespace} from {player}."
 unknown_skill = "Unknown skill: {skill}."
-unlearned_adaptation = "Unlearned {adaptation} for {player}, now at level {level}."
 boosted_xp = "Boosted XP by {multiplier} for {seconds} seconds."
 operator_only = "This command can only be run by server operators."
-configurator_required = "You need operator status or the permission 'adapt.configurator'."
 giving_random_orb = "Giving a random orb."
 unknown_adaptation = "Unknown adaptation: {adaptation}."
 vault_insufficient_funds = "The player does not have enough Vault currency."
 requirements_missing = "{player} needs {requirements} before learning {adaptation}."
-unknown_gui_target = "Unknown GUI target '{target}'. Use main, skill:<name>, or adaptation:<name>."
 no_adaptation_change = "No change: {adaptation} for {player} remains at level {level}. The request was refused (power, knowledge, or permanence) or was already applied; use force=true to override."
 adaptation_change_cancelled = "Another plugin stopped the change to {adaptation}."
 power_held = "{skill}: {adaptation} at level {level} uses 1 power."
 adapt_server_not_ready = "Adapt server is not ready yet. Try again in a few seconds."
 giving_skill_orb = "Giving a {skill} orb."
 permanent_adaptation_lower = "{adaptation} is permanent and cannot be lowered without force=true."
-knowledge_spend_failed = "Failed to spend required knowledge ({knowledge})."
 player_only = "You must be a player to use this command."
 golem_not_found = "{player} has no golem whose id starts with {id}."
 mutation_already_mutated = "A skill can be part of only one mutation."
 golem_list_entry = "{id}: {golem}, {status}. {location}"
-unknown_skill_quoted = "Unknown skill '{skill}'."
 cleared_discoveries = "Cleared discoveries for {player}."
 skill_reset_unsupported = "Skill {skill} does not support config reset."
 given_many = "Gave {player} {count} items."
@@ -55144,12 +55207,9 @@ client_ui_absent = "{player} uses the chest and action bar UI (no Adapt client n
 debug_enabled = "Debug mode enabled for {player}: all skills and adaptations are visible and learning is free and uncapped. The toggle resets on logout; adaptations learned while it is on persist."
 config_reloaded = "Applied {count} changed config files."
 cleared_stats = "Cleared stats for {player}."
-unknown_adaptation_in_skill = "Unknown adaptation '{adaptation}' in skill {skill}."
 golem_list_header = "{player} has {count} golems:"
-player_required_from_console_short = "You must specify a player from console."
 configs_reset = "Reset {count} configs to defaults."
 missing_permission = "You lack the permission '{permission}'."
-parameters_ignored = "Parameters ignored: {parameters}"
 give_dropped = "Items that did not fit were dropped at {player}'s feet: {count}."
 orphan_line = "{player}: line {line} ({namespace}) with {xp} XP, {knowledge} knowledge and {adaptations} adaptations."
 cleared_adaptations = "Cleared adaptations for {player}."
@@ -55158,6 +55218,24 @@ golem_return_outcome = "Use outcome=list, delivered, or missing. Select missing 
 cleared_xp = "Cleared XP for {player}."
 configs_archived = "Archived {count} config files to config-archive/{timestamp}/."
 golem_released = "Released golem {id} from {player}'s roster."
+gui_target_unknown = "Unknown GUI target '{target}'. Use main, a skill or an adaptation."
+debug_mode_disabled = "Debug mode disabled for {player}. Adaptations learned in debug mode persist; use /adapt clear adaptations or /adapt set adaptation to remove them."
+command_failed = "The command failed: {reason}"
+not_applied = "Failed for {items}."
+reason_unavailable = "unavailable"
+reason_disabled = "disabled"
+reason_cancelled = "stopped by another plugin"
+level_range = "The level must be between 0 and 100."
+amount_not_positive = "The amount must be above 0."
+amount_zero = "The amount must not be 0."
+set_skill_levels = "Set {count} skill lines of {player} to level {level}."
+added_xp = "Added {amount} XP to {skill} for {player}."
+added_xp_all = "Added {amount} XP to {count} skill lines of {player}."
+added_knowledge = "Changed the {skill} knowledge of {player} by {amount}."
+added_knowledge_all = "Changed the knowledge of {count} skill lines of {player} by {amount}."
+giving_orbs = "Giving an orb for {count} skills."
+global_boost_with_player = "A global boost covers every player. Leave out player=."
+unknown_config_target = "Unknown skill or adaptation: {target}."
 
 [adapt.agilitywalljump.preferences]
 preference_control_tap = "Tap to latch and jump"

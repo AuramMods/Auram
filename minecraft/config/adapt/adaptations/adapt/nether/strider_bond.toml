@@ -50,6 +50,9 @@ xpPerRide = 2.0
 xpIntervalMillis = 1500
 # XP gain tuning for the adapt:nether/strider_bond adaptation.
 xpPerRescue = 30.0
+# Milliseconds after a paid lava rescue before another rescue pays XP again; the rescue itself always happens.
+# Effect: Higher values stop mount-and-dismount loops from farming rescue XP.
+rescueXpCooldownMillis = 60000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

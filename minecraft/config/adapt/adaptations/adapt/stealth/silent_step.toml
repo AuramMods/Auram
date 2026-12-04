@@ -69,6 +69,12 @@ allMobsAffectStealthVisibility = true
 # Entity types that are NOT ignored by stealth targeting suppression.
 # Effect: Mobs listed here can still detect or target sneaking players using Stealth.
 targetingBlacklistTypes = ["WARDEN", "WITHER", "PHANTOM", "ENDER_DRAGON"]
+# Extra blocks a sneaking player may fall without damage, per level of Silent Step.
+# Effect: Higher values soften longer falls while sneaking.
+safeFallBlocksPerLevel = 2.0
+# Milliseconds a mob the player hurt may keep targeting them while they sneak.
+# Effect: Higher values let struck mobs fight back for longer.
+retaliationMemoryMillis = 10000
 # Milliseconds between nearby threat-awareness scans while sneaking.
 # Effect: Lower values update threat glows faster but increase nearby-entity scan frequency.
 threatScanIntervalMillis = 250

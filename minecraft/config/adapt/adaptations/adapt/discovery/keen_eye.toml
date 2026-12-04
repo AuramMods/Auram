@@ -45,6 +45,9 @@ maxHighlightsPerScan = 6
 # Milliseconds between line-of-sight scans for a single player.
 # Effect: Higher values scan less often and reduce ray tracing work.
 scanIntervalMillis = 1500
+# Most chests and spawners remembered per player as already counted toward the glimmer milestones.
+# Effect: Higher values stop more revisits from counting again, at the cost of a larger player save.
+maxRememberedGlimmers = 2048
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

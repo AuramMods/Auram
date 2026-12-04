@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:rift/void_magnet
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# Sneak to periodically pull nearby dropped items into your ender chest first.
+# Sneak to periodically pull nearby dropped items into your ender chest or inventory.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -29,7 +29,7 @@ initialCost = 2
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
 # Controls Allow ender chest overflow for the adapt:rift/void_magnet adaptation.
-# Effect: When true, leftovers that do not fit in ender chest can spill into player inventory.
+# Effect: When true, leftovers that do not fit in the first container a player picked spill into the other; false keeps each pickup to its first container.
 allowEnderChestOverflow = false
 # Distance/area limit used by the adapt:rift/void_magnet adaptation.
 radiusBase = 5.0

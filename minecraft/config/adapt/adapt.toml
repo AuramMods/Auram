@@ -8,7 +8,7 @@ language = "en_US"
 # Effect: Set to false to disable Adapt's bStats submissions entirely. Requires a restart to take effect.
 metrics = true
 # Reloads adapt.toml, models.toml, skill and adaptation configs and language files when they change on disk.
-# Effect: False starts no file watcher; edits then apply on /adapt reload or a restart. A change to this key applies like any other edit.
+# Effect: False starts no file watcher; edits then apply on /adapt config reload or a restart. A change to this key applies like any other edit.
 hotload = true
 # Applies language files Adapt downloads, updates and newly installed locales, to the running server right away.
 # Effect: False still writes them to the languages folder; they apply on /adapt reload or a restart.
@@ -195,6 +195,9 @@ allowedValues = ["LIGHT", "DARK"]
 
 # Settings for Effects.
 [effects]
+# How skill and adaptation effects are drawn: FULL, SIMPLE or PER_PLAYER.
+# Effect: FULL draws every effect as designed: client meshes on the modded client and display-entity rigs elsewhere. SIMPLE replaces meshes and rigs with small vanilla particles in the skill's colour, plus the effect's sounds, seen by everyone nearby. PER_PLAYER draws the same particles and plays the sounds for the player who caused the effect only; effects without a causing player show to nobody. Functional effects such as pings, range markers and telegraphs are drawn as in FULL in every mode. Hot-reloadable.
+mode = "FULL"
 # Draws the aesthetic particles of skills and adaptations: trails, sparkles, auras and celebration bursts.
 # Effect: False hides them for everyone. Functional particles such as pings, range markers and telegraphs always show. Hot-reloadable.
 aestheticParticles = true
@@ -387,7 +390,7 @@ password = ""
 # Settings for Sql.
 [sql]
 # Player data store: SQLITE, JSON or MYSQL.
-# Effect: SQLITE keeps every profile in the file named by sql.file. JSON writes players/<uuid>.json. MYSQL uses the server settings below. Changing it converts every profile into the new store at the next start and archives the old one under archive/; a MySQL source is left in place. If conversion fails Adapt does not start.
+# Effect: SQLITE keeps every profile in the file named by sql.file. JSON writes players/<uuid>.json. MYSQL uses the server settings below. Changing it converts every profile into the new store at the next start and archives the old one under archive/; a MySQL source is left in place. Converting into MYSQL keeps a MySQL profile whose last login or logout is not older than the converted copy and saves every row it replaces under archive/. If conversion fails Adapt does not start.
 mode = "SQLITE"
 # SQLite database file, relative to the Adapt data folder unless absolute.
 # Effect: Only read while sql.mode is SQLITE or while converting from or to it. Missing folders are created.

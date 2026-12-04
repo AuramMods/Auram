@@ -40,6 +40,9 @@ repairAmountBase = 2.0
 repairAmountFactor = 6.0
 # XP gain tuning for the adapt:blocking/tempered_guard adaptation.
 xpPerDurabilityRepaired = 2.0
+# Most of a blocked hit's shield wear one temper can restore, shared between shield and armor.
+# Effect: Higher values repair more per hit; at 1 or more a lucky temper undoes the whole hit.
+maxWearShareRepaired = 0.75
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

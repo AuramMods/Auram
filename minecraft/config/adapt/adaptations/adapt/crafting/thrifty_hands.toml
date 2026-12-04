@@ -37,6 +37,12 @@ refundChanceFactor = 0.5
 # Maximum refund chance at full level.
 # Effect: Higher values raise the ceiling on refund chance.
 refundChanceMax = 0.6
+# Ingredients refunded only rarely. Use item ids; a leading * matches any id ending with the rest.
+# Effect: Add items that should almost never come back from a refund.
+rareIngredients = ["*_smithing_template", "nether_star", "netherite_ingot", "netherite_scrap", "ancient_debris", "heart_of_the_sea", "heavy_core", "echo_shard", "totem_of_undying", "elytra", "dragon_egg", "dragon_head", "wither_skeleton_skull", "enchanted_golden_apple", "shulker_shell", "trident"]
+# Chance a refund that lands on a rare ingredient hands it back; otherwise a common ingredient comes back instead.
+# Effect: Higher values return smithing templates, nether stars and other rare parts more often.
+rareRefundChance = 0.02
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

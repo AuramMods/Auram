@@ -49,6 +49,9 @@ xpOnLink = 30.0
 # Skill XP granted per item flowed between linked containers.
 # Effect: Higher values grant more skill XP as items move through the conduit.
 xpPerFlow = 0.4
+# Milliseconds to replenish one stack of flow XP credit per material.
+# Effect: Higher values reduce rewards for moving the same material back and forth.
+transferXpWindowMillis = 600000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.

@@ -35,7 +35,7 @@ budgetSecondsLevel1 = 20.0
 # Effect: Higher values let a player stay on walls longer.
 budgetSecondsLevel2 = 45.0
 # Seconds outside world gravity at level 3; -1 means no limit.
-# Effect: Higher values let a player stay on walls longer; -1 lets them stay until they return or something sends them home.
+# Effect: Higher values let a player stay on walls longer; -1 lets them stay until they turn back toward the world floor or something sends them home.
 budgetSecondsLevel3 = -1.0
 # Budget refilled per tick spent in world gravity, as a fraction of a tick.
 # Effect: Higher values refill the budget faster.
@@ -52,12 +52,9 @@ cooldownMillis = 3000
 # Blocks to the face a level 1 wall turn needs in the new down direction.
 # Effect: Higher values allow turns onto farther walls.
 wallReach = 3.0
-# Blocks to the face a level 2 turn or flip needs in the new down direction.
+# Blocks to the face a level 2 turn needs in the new down direction.
 # Effect: Higher values allow turns onto farther faces.
-flipReach = 8.0
-# Blocks Face Pick reaches at level 3.
-# Effect: Higher values pick faces farther away.
-facePickRange = 16.0
+wallReachLevel2 = 8.0
 # Fall distance in blocks ignored on the first landing after a shift at level 1.
 # Effect: Higher values forgive longer falls.
 graceBlocksLevel1 = 6.0
