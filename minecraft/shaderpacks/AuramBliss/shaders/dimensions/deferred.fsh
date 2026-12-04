@@ -56,6 +56,7 @@ vec4 lightCol = vec4(lightSourceColor, float(sunElevation > 1e-5)*2-1.);
 #include "/lib/util.glsl"
 #include "/lib/ROBOBO_sky.glsl"
 #include "/lib/astral_twilight.glsl"
+#include "/lib/glacio_atmosphere.glsl"
 #include "/lib/sky_gradient.glsl"
 #include "/lib/Shadow_Params.glsl"
 
@@ -320,8 +321,11 @@ if (gl_FragCoord.x > 18. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257){
 	#elif defined MARS_SHADER
 		vec3 sky = marsSkyRadiance(normalize(viewVector), normalize(WsunVec)) * 4000.0;
 	#else
+	vec3 sky;
+	if (auramGlacioDimension) {
+		sky = glacioSkyRadiance(viewVector, normalize(WsunVec)) * 4000.0;
+	} else {
 	vec2 planetSphere = vec2(0.0);
-	vec3 sky = vec3(0.0);
 	vec3 skyAbsorb = vec3(0.0);
 	
 	vec3 mC = vec3(fog_coefficientMieR*1e-6, fog_coefficientMieG*1e-6, fog_coefficientMieB*1e-6);
@@ -349,6 +353,7 @@ if (gl_FragCoord.x > 18. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257){
 	#ifdef ATUM_SHADER
 		sky = tintAtumSky(sky, viewVector.y, sunElevation);
 	#endif
+	}
 	#endif
 	#ifdef AEROCHROME_MODE
 		sky *= vec3(0.0, 0.18, 0.35);
