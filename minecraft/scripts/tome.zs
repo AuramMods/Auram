@@ -60,5 +60,6 @@ craftingTable.addShapeless("create_inspiration_book", <item:auram:create_inspira
 craftingTable.remove(<item:akashictome:tome>);
 craftingTable.addShapeless("tome_of_holding", tome, [
     <tag:items:forge:books>,
-    <tag:items:forge:bookshelves>
+    <tag:items:forge:bookshelves>,
+    <item:minecraft:nether_star>
 ]);
