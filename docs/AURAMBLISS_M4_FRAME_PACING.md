@@ -24,3 +24,15 @@ In a second diagnostic run, synchronous Vapor capture ran in 141 of 299 rainy wa
 Voxy live palette snapshots averaged 0.033 ms per rainy walking frame. Its lighting-upload scope ran in 19 frames with a 3.24 ms active median and a 4.34 ms maximum. In the same route, near shadow terrain replay averaged 1.21 ms and entity replay averaged 0.34 ms. Retaining invariant entity replay uniforms cut the measured entity scope to 0.16 ms in a separate rainy window, and from 0.92 to 0.47 ms while stationary. These first two runs saw different server tick costs, deferred startup work and overlapping host builds. Their whole-frame differences cannot establish a shipping decision.
 
 The archive holds the two raw JFRs, method samples, interval exports and per-window summaries under the prefixes stock-stages and uniform-stages. Each diagnostic window had 299 measured interior intervals and every interval exceeded both frame budgets.
+
+### Voxy partial upload submission
+
+A hidden GLFW context on the same M4 Max and GLA 1.0.1 replayed the production upload plan on a synthetic translated 256³ volume with six edited cells. Each variant copied the retained regions and uploaded the same changed texels to a freshly allocated destination. After two warmups, 18 interleaved repetitions per variant measured host submission separately from packing. A blocking readback outside every timing window compared all 16,777,216 R16UI values and found zero mismatches.
+
+| Upload source | Median host submission | Largest of 18 submissions |
+|---|---:|---:|
+| Strided rows from the original volume | 4.795 ms | 5.423 ms |
+| Contiguous changed rows in host memory | 1.008 ms | 1.083 ms |
+| Contiguous changed rows via a pixel-unpack buffer | 0.828 ms | 0.845 ms |
+
+Preparing the contiguous buffer took a median 0.765 ms. The GL timer returned zero for these transfers. This fixture measures a single upload with a drained GPU queue. In-game publication latency and frame tails require a separate trial. The fixture source, runner and results are under lpv-staging in the campaign archive.
