@@ -50,3 +50,17 @@ Eight interleaved 300-frame walks in one JVM exercised the live precipitation ma
 The stock windows included both the fastest individual frames and the longest stalls. Server tick load varied and JEI startup continued into the early route. The stage timings support a follow-up after JEI finishes. Neither arm met the frame budgets. Across separate unscored verification windows in this replay, 543 complete 35,937-cell precipitation masks matched the reference. The GPU probe found 14,491 occupied Vapor texels at the initial checkpoint. Both snapshots reported a 1920 × 982 framebuffer and GL error zero, including after shader reload.
 
 The rain-repeat directory, JFR, CSV and rain-repeat-arms.txt hold this result. The diagnostic AuramCore JAR has SHA-256 `78b5d93d5d2010fac57451b5395c46ed8a2e3a8ebcd16ae47838465b573525cb`. The route’s weather transitions failed on this full pack. The explicit weather control sets the integrated server rain state, applies AuramCore’s local precipitation command as the player and samples both the input Vapor receives and the shader precipitation at the camera.
+
+### Voxy worker reconstruction and render-thread submission
+
+The incremental worker built a second volume from the same locked cached sections and immutable client palettes. Across 69 publications, the independently rebuilt CPU volume and the published GPU texture matched all 16,777,216 texels. The copied world exercised X, Y and Z shifts, glowstone placement and removal, a teleport across zero, shader reload and a return to the original area. Up to 810 live sections and 432 cached sections were reused in a rebuild. This run measured correctness. The full rebuild and GPU readbacks both ran outside the performance trial.
+
+A separate dry walk measured two windows per transfer method after JEI completed startup. Both the camera’s shader precipitation and the precipitation input to Vapor read zero. Each window contained 300 frames.
+
+| Transfer source | Active upload median (ms) | Active intervals / 598 | Whole-frame p50 / p95 / p99 (ms) | Over 16.67 / 12.50 ms |
+|---|---:|---:|---:|---:|
+| Stock strided host memory | 6.474 | 20 | 27.31 / 46.82 / 75.09 | 92.14% / 99.67% |
+| Packed host memory | 0.850 | 23 | 29.99 / 48.35 / 74.09 | 93.98% / 99.83% |
+| Packed pixel-unpack buffer | 0.579 | 20 | 30.79 / 52.72 / 89.06 | 97.16% / 99.83% |
+
+Both packed variants reduced render-thread submission on the frames that uploaded lighting. Neither produced a repeatable whole-frame gain here. The PBO arm had the worst pooled p95. The packed-host windows had p95s of 44.57 and 56.11 ms, compared with 45.45 and 48.07 ms on stock. The full-pack proof log is in voxy-proof-run. Individual timings, worker spans, publication delays and transferred bytes are in staging-ab-arms.txt and staging-ab-publications.txt.
