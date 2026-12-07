@@ -12,7 +12,7 @@ vec3 marsSkyRadiance(vec3 direction, vec3 sunDirection) {
     vec3 duskSky = mix(vec3(0.021, 0.020, 0.028), vec3(0.14, 0.075, 0.047), horizon);
     float sunAngle = 1.0 - max(dot(direction, sunDirection), 0.0);
     vec3 blueAureole = vec3(0.21, 0.43, 0.77) * (0.35 * exp(-18.0 * sunAngle) + 0.65 * exp(-82.0 * sunAngle));
-    return aboveGround * (mix(nightSky, daySky, daylight) + twilight * (duskSky + blueAureole));
+    return aboveGround * (mix(nightSky, daySky * 0.55, daylight) + twilight * (duskSky + blueAureole));
 }
 
 vec3 marsSolarDisk(vec3 direction, vec3 sunDirection) {
@@ -24,7 +24,7 @@ vec3 marsSolarDisk(vec3 direction, vec3 sunDirection) {
 }
 
 float rockyPlanetCloudCover(vec3 direction, float time, sampler2D noiseAtlas) {
-    if (auramRockyPlanet == 0) return 0.0;
+    if (auramRockyPlanet == auramMars) return 0.0;
     bool venus = auramRockyPlanet == auramVenus;
     vec2 cloudUV = direction.xz / (0.28 + max(direction.y, 0.0));
     cloudUV *= venus ? vec2(0.008, 0.028) : vec2(0.046, 0.087);
@@ -37,7 +37,7 @@ float rockyPlanetCloudCover(vec3 direction, float time, sampler2D noiseAtlas) {
 }
 
 vec3 rockyPlanetSky(vec3 direction, vec3 sunDirection, float time, sampler2D noiseAtlas) {
-    if (auramRockyPlanet == 0) return marsSkyRadiance(direction, sunDirection);
+    if (auramRockyPlanet == auramMars) return marsSkyRadiance(direction, sunDirection);
     bool venus = auramRockyPlanet == auramVenus;
     float daylight = smoothstep(-0.17, 0.36, sunDirection.y);
     float horizon = exp(-3.8 * abs(direction.y));
@@ -59,7 +59,7 @@ vec3 rockyPlanetSky(vec3 direction, vec3 sunDirection, float time, sampler2D noi
 vec3 rockyPlanetCelestials(vec3 direction, vec3 sunDirection, float starLight, float time, sampler2D noiseAtlas) {
     float night = 1.0 - smoothstep(-0.26, -0.07, sunDirection.y);
     vec3 stars = vec3(starLight * 4.0 * night * smoothstep(0.0, 0.15, direction.y));
-    if (auramRockyPlanet == 0) return stars + marsSolarDisk(direction, sunDirection);
+    if (auramRockyPlanet == auramMars) return stars + marsSolarDisk(direction, sunDirection);
     float cloud = rockyPlanetCloudCover(direction, time, noiseAtlas);
     if (auramRockyPlanet == auramVenus) {
         float angle = 1.0 - max(dot(direction, sunDirection), 0.0);

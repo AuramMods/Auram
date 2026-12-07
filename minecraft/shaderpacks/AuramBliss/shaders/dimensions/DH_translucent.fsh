@@ -354,7 +354,7 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
         NdotL = clamp((-15 + NdotL*255.0) / 240.0  ,0.0,1.0);
 
         #ifdef MOON_SHADER
-            float Shadows = step(0.96, lightmapCoords.y * 1.05);
+            float Shadows = smoothstep(0.80, 1.0, lightmapCoords.y * 1.05);
         #else
             float Shadows = 1.0;
         #endif
@@ -389,9 +389,10 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
         #endif
 
         #ifdef MOON_SHADER
-            Shadows = step(0.5, Shadows);
             float exposure = texelFetch2D(colortex4, ivec2(10, 37), 0).r;
-            vec3 AmbientLightColor = vec3(TORCH_R, TORCH_G, TORCH_B) * blockLightCurve(lightmapCoords.x * 1.05) * blockLightExposureBoost(exposure) * TORCH_AMOUNT;
+            float skyLight = clamp(lightmapCoords.y * 1.05, 0.0, 1.0);
+            vec3 AmbientLightColor = averageSkyCol_Clouds / 30.0 * pow(skyLight, 2.5) * ambient_brightness;
+            AmbientLightColor += vec3(TORCH_R, TORCH_G, TORCH_B) * blockLightCurve(lightmapCoords.x * 1.05) * blockLightExposureBoost(exposure) * TORCH_AMOUNT;
         #else
 
     	vec3 AmbientLightColor = averageSkyCol_Clouds/30.0;

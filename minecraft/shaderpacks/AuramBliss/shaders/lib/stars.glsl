@@ -9,6 +9,17 @@ float hash12(vec2 p)
     p3 += dot(p3, p3.yzx + 19.19);
     return fract((p3.x + p3.y) * p3.z);
 }
+float gridStars(vec2 skyCoord) {
+    vec2 starCoord = skyCoord * vec2(192.0, 104.0);
+    vec2 starCell = floor(starCoord);
+    starCell.x = mod(starCell.x, 192.0);
+    float starSeed = hash12(starCell);
+    vec2 starCenter = 0.27 + vec2(hash12(starCell + 17.0), hash12(starCell - 31.0)) * 0.46;
+    float starRadius = mix(0.11, 0.19, pow(starSeed, 8.0));
+    float starShape = 1.0 - smoothstep(starRadius * 0.35, starRadius, length(fract(starCoord) - starCenter));
+    return starShape * smoothstep(0.89, 1.0, starSeed);
+}
+
 //  1 out, 3 in...
 float hash13(vec3 p3)
 {

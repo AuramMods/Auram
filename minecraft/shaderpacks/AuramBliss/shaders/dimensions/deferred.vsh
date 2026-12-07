@@ -131,7 +131,10 @@ void main() {
 	averageSkyCol_Clouds = vec3(0.0);
 	averageSkyCol = vec3(0.0);
 
-	#ifndef MOON_SHADER
+	#ifdef MOON_SHADER
+		// Diffuse bounce from the surface fills shadows outdoors. The sky stays black.
+		averageSkyCol_Clouds = vec3(mix(0.006, 0.085, smoothstep(-0.10, 0.15, sunElevation)));
+	#else
 	vec2 sample3x3[9] = vec2[](
 
      	vec2(-1.0, -0.3),
@@ -168,6 +171,9 @@ void main() {
 	// vec3 minimumlight =  vec3(0.5,0.75,1.0) * nightVision;
 	averageSkyCol_Clouds = max(	normalize(averageSkyCol_Clouds) * min(luma(averageSkyCol_Clouds) * 3.0,2.5) * (1.0-rainStrength*0.7), minimumlight);
 	averageSkyCol = max(averageSkyCol * PLANET_GROUND_BRIGHTNESS, minimumlight);
+	#ifdef MARS_SHADER
+		averageSkyCol_Clouds *= 0.16;
+	#endif
 	#endif
 
 ////////////////////////////////////////
@@ -184,7 +190,7 @@ void main() {
 		moonColor = vec3(0.0);
 		lightSourceColor = vec3(0.0);
 	#elif defined MOON_SHADER
-		sunColor = vec3(sun_illuminance / 4000.0);
+		sunColor = vec3(0.065 * sun_illuminance / 4000.0);
 		moonColor = vec3(0.0);
 		lightSourceColor = sunColor * moonSunVisibility(sunElevation);
 	#elif defined MARS_SHADER
@@ -269,6 +275,16 @@ void main() {
 /// --- EXPOSURE STUFF --- ///
 //////////////////////////////
 
+	#if defined MOON_SHADER || defined MARS_SHADER
+		avgBrightness = 0.0;
+		avgL2 = 0.0;
+		#ifdef MOON_SHADER
+			exposure = 0.32 * EXPOSURE_MULTIPLIER;
+		#else
+			exposure = rockyPlanetExposure(sunElevation) * EXPOSURE_MULTIPLIER;
+		#endif
+		rodExposure = 0.0;
+	#else
 	float avgLuma = 0.0;
 	float m2 = 0.0;
 	int n=100;
@@ -308,8 +324,8 @@ void main() {
 	#else
 		exposure = max(targetExposure*EXPOSURE_MULTIPLIER, 0.0);
 	#endif
-	// exposure = mix(0.0, 1.0, min(targetExposure,1.0));
-	// exposure = 1;
+	rodExposure = targetrodExposure;
+	#endif
 
 	#if DOF_QUALITY >= 0 && MANUAL_FOCUS == -2
 	float currCenterDepth = ld(texture2D(depthtex2, vec2(0.5)*RENDER_SCALE).r);
@@ -318,8 +334,6 @@ void main() {
 	#else
 		centerDepth = 0.0;
 	#endif
-
-	rodExposure = targetrodExposure;
 
 	#ifndef AUTO_EXPOSURE
 	 exposure = Manual_exposure_value;

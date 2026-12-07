@@ -99,12 +99,17 @@ public final class HeldLightSources {
         if (main == 0 && off == 0) return;
 
         int slot = (int) MIN.w;
-        float x = (int) Math.floor(eye.f_82479_) - cameraBlock.x;
-        float y = (int) Math.floor(eye.f_82480_ - 0.45) - cameraBlock.y;
-        float z = (int) Math.floor(eye.f_82481_) - cameraBlock.z;
+        float x = (float) (eye.f_82479_ - cameraBlock.x);
+        float y = (float) (eye.f_82480_ - cameraBlock.y - 0.45);
+        float z = (float) (eye.f_82481_ - cameraBlock.z);
         SOURCES[slot].set(x, y, z, main + off * PALETTE_SIZE);
-        MIN.set(Math.min(MIN.x, x), Math.min(MIN.y, y), Math.min(MIN.z, z), slot + 1);
-        MAX.set(Math.max(MAX.x, x), Math.max(MAX.y, y), Math.max(MAX.z, z), 0);
+        // Voxel centers sit a half block past their integer index.
+        MIN.set(Math.min(MIN.x, (float) Math.floor(x - 0.5)),
+            Math.min(MIN.y, (float) Math.floor(y - 0.5)),
+            Math.min(MIN.z, (float) Math.floor(z - 0.5)), slot + 1);
+        MAX.set(Math.max(MAX.x, (float) Math.floor(x + 0.5)),
+            Math.max(MAX.y, (float) Math.floor(y + 0.5)),
+            Math.max(MAX.z, (float) Math.floor(z + 0.5)), 0);
     }
 
     private static int paletteId(ItemStack stack) {

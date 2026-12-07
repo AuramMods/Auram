@@ -954,7 +954,6 @@ const vec3 aerochrome_color = mix(vec3(1.0, 0.0, 0.0), vec3(0.715, 0.303, 0.631)
     #undef TOGGLE_VL_FOG
     #undef VOLUMETRIC_VAPOR
     #undef AURAM_BLISS_WARP_MIST
-    #undef BASIC_SHADOW_FILTER
     #undef Variable_Penumbra_Shadows
     #undef SSS_TYPE
     #define SSS_TYPE 0

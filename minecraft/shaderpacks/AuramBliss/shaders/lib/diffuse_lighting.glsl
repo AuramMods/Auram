@@ -45,19 +45,17 @@ vec3 doBlockLightLighting(vec3 lightColor, float lightmap, float exposureValue, 
 vec3 doIndirectLighting(
     vec3 lightColor, vec3 minimumLightColor, float lightmap
 ){
-#ifdef MOON_SHADER
-    return vec3(0.0);
-#else
     float lightmapCurve = (pow(lightmap,15.0)*2.0 + pow(lightmap,2.5))*0.5;
 
     vec3 indirectLight = lightColor * lightmapCurve * ambient_brightness * 0.7; 
 
     float minimumLight = MIN_LIGHT_AMOUNT * 0.01;
-    #ifdef TWILIGHT_SHADER
+    #ifdef MOON_SHADER
+        minimumLight *= 0.20;
+    #elif defined TWILIGHT_SHADER
         minimumLight *= 0.28;
     #endif
     indirectLight += minimumLightColor * max(minimumLight, nightVision * 0.1);
 
     return indirectLight;
-#endif
 }

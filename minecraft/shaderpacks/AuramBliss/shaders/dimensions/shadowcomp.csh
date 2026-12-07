@@ -74,6 +74,15 @@ layout (local_size_x = 8, local_size_y = 8, local_size_z = 8) in;
         #endif
     }
 
+    #ifdef Hand_Held_lights
+    uint blissHeldLightFaceMask(ivec3 voxel) {
+        uint id = GetVoxelBlock(voxel);
+        if (id == 0u) return 0xffffu;
+        uint tintAndMask = imageLoad(imgBlockData, int(id)).g;
+        return (tintAndMask & 0x00ffffffu) == 0u ? 0u : tintAndMask >> 24u;
+    }
+    #endif
+
     void PopulateSharedIndex(const in ivec3 imgCoordOffset, const in ivec3 workGroupOffset, const in uint i) {
         ivec3 pos = workGroupOffset + ivec3(i / lpvFlatten) % 10;
 
@@ -169,7 +178,7 @@ void main() {
             lightMixed.rgb *= tintColor;
             lightValue += lightMixed;
             #ifdef Hand_Held_lights
-                lightValue.rgb += blissHeldLightEmission(ivec3(imgCoord));
+                lightValue.rgb += blissHeldLightEmission(imgCoord, mixMask);
             #endif
         }
 

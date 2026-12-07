@@ -431,9 +431,6 @@ void main() {
 				Shadows *= GetCloudShadow(feetPlayerPos);
 			#endif
 
-			#ifdef MOON_SHADER
-				Shadows = step(0.5, Shadows);
-			#endif
 			Direct_lighting = directLightColor * Shadows;
 
 			#ifndef LINES

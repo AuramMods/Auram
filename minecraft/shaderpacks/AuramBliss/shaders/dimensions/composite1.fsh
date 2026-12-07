@@ -1075,20 +1075,15 @@ void main() {
 			#ifdef TWILIGHT_SHADER
 				vec3 starDirection = normalize(mat3(gbufferModelViewInverse) * toScreenSpace(vec3(texcoord / RENDER_SCALE, 1.0)));
 				float starFade = smoothstep(-0.025, 0.16, starDirection.y);
-				vec2 starCoord = sphereToCarte(starDirection) * vec2(192.0, 104.0);
-				vec2 starCell = floor(starCoord);
-				starCell.x = mod(starCell.x, 192.0);
-				float starSeed = hash12(starCell);
-				vec2 starCenter = 0.27 + vec2(hash12(starCell + 17.0), hash12(starCell - 31.0)) * 0.46;
-				float starRadius = mix(0.11, 0.19, pow(starSeed, 8.0));
-				float starShape = 1.0 - smoothstep(starRadius * 0.35, starRadius, length(fract(starCoord) - starCenter));
-				Background += vec3(0.79, 0.89, 1.0) * (starShape * smoothstep(0.89, 1.0, starSeed) * 0.18 * starFade);
+				Background += vec3(0.79, 0.89, 1.0) * (gridStars(sphereToCarte(starDirection)) * 0.18 * starFade);
 				#ifndef ambientLight_only
 					float disk = twilightMoonDisk(starDirection, twilightMoonDirection(WsunVec));
 					Background = mix(Background, twilightMoonTint * (0.62 * TWILIGHT_MOON_GLOW), disk);
 				#endif
 			#elif defined MOON_SHADER
-				Background = moonSky(feetPlayerPos_normalized, unsigned_WsunVec, stars(feetPlayerPos_normalized));
+				vec3 direction = feetPlayerPos_normalized;
+				float starLight = gridStars(sphereToCarte(direction)) * smoothstep(-0.025, 0.12, direction.y);
+				Background = moonSky(direction, unsigned_WsunVec, 1.3 * starLight);
 			#elif defined MARS_SHADER
 				vec3 direction = feetPlayerPos_normalized;
 				Background += rockyPlanetCelestials(direction, unsigned_WsunVec, stars(direction), frameTimeCounter, noisetex);
@@ -1527,9 +1522,6 @@ void main() {
 		#endif
 
 		#ifdef OVERWORLD_SHADER
-			#ifdef MOON_SHADER
-				Shadows = smoothstep(0.30, 0.70, Shadows);
-			#endif
 			Direct_lighting =  max(DirectLightColor * NdotL * Shadows, DirectLightColor * Direct_SSS);
 		#endif
 

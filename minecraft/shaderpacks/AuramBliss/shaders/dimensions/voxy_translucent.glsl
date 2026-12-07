@@ -111,10 +111,11 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
         float normalLight = clamp((-15.0 + max(dot(worldNormal, sun), 0.0) * 255.0) / 240.0, 0.0, 1.0);
         direct = texelFetch(colortex4, ivec2(6, 37), 0).rgb / 80.0 * normalLight;
         #ifdef MOON_SHADER
-            direct *= step(0.96, skyLight);
+            direct *= smoothstep(0.80, 1.0, skyLight);
             float blockLight = (parameters.lightMap.x * 16.0 - 0.5) / 15.0;
             float exposure = texelFetch(colortex4, ivec2(10, 37), 0).r;
-            ambient = vec3(TORCH_R, TORCH_G, TORCH_B) * blockLightCurve(blockLight) * blockLightExposureBoost(exposure) * TORCH_AMOUNT;
+            ambient = texelFetch(colortex4, ivec2(0, 37), 0).rgb / 30.0 * pow(skyLight, 2.5) * ambient_brightness;
+            ambient += vec3(TORCH_R, TORCH_G, TORCH_B) * blockLightCurve(blockLight) * blockLightExposureBoost(exposure) * TORCH_AMOUNT;
         #else
             vec3 normalWeights = worldNormal / dot(abs(worldNormal), vec3(1.0));
             float skylight = max(pow(worldNormal.y * 0.5 + 0.5, 0.1) + normalWeights.y * 1.5, 0.2);

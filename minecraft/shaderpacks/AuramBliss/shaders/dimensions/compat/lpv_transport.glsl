@@ -51,6 +51,15 @@ uvec2 materialData(uint id) {
     return texelFetch(light_data_sampler, ivec2(int(id), 0), 0).rg;
 }
 
+#ifdef Hand_Held_lights
+uint blissHeldLightFaceMask(ivec3 voxel) {
+    uint id = voxelId(voxel);
+    if (id == 0u) return 0xffffu;
+    uint tintAndMask = materialData(id).y;
+    return (tintAndMask & 0x00ffffffu) == 0u ? 0u : tintAndMask >> 24u;
+}
+#endif
+
 vec4 previousEncodedLight(ivec3 voxel) {
     if (any(lessThan(voxel, ivec3(0))) || any(greaterThanEqual(voxel, ivec3(LpvSize)))) return vec4(0.0);
     return texelFetch(previous_light, voxel, 0);
@@ -140,7 +149,7 @@ void main() {
         incoming *= (1.0 / 6.0) * vec4(vec3(LPV_BLOCK_FALLOFF), 0.96);
         incoming.rgb *= tint;
         #ifdef Hand_Held_lights
-            incoming.rgb += blissHeldLightEmission(voxel);
+            incoming.rgb += blissHeldLightEmission(voxel, mask);
         #endif
     }
     if (id != 0u && emission.a > 0.0) {

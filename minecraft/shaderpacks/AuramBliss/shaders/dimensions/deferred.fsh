@@ -380,7 +380,8 @@ if (gl_FragCoord.x > 18.+257. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+
 	#endif
 	
 	#if defined MARS_SHADER || defined MOON_SHADER
-		gl_FragData[0] = vec4(sky, 1.0);
+		// Match the RGB scale of the main sky atlas and its readers.
+		gl_FragData[0] = vec4(sky * 150.0, 1.0);
 		return;
 	#endif
 	if (auramTentInterior) {
