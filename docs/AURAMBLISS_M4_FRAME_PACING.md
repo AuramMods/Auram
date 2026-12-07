@@ -64,3 +64,18 @@ A separate dry walk measured two windows per transfer method after JEI completed
 | Packed pixel-unpack buffer | 0.579 | 20 | 30.79 / 52.72 / 89.06 | 97.16% / 99.83% |
 
 Both packed variants reduced render-thread submission on the frames that uploaded lighting. Neither produced a repeatable whole-frame gain here. The PBO arm had the worst pooled p95. The packed-host windows had p95s of 44.57 and 56.11 ms, compared with 45.45 and 48.07 ms on stock. The full-pack proof log is in voxy-proof-run. Individual timings, worker spans, publication delays and transferred bytes are in staging-ab-arms.txt and staging-ab-publications.txt.
+
+### Reusing section data and comparing upload regions
+
+Two dry 300-frame walks per arm used the same loaded world and 256³ lighting. P95 includes 598 frame intervals per arm. The worker ran concurrently with rendering.
+
+| Worker change | Frame p50 / p95 / p99 (ms) | Individual p95 range (ms) | Over 16.67 / 12.50 ms |
+|---|---:|---:|---:|
+| Stock | 23.46 / 41.59 / 52.84 | 39.15–43.79 | 85.79% / 98.66% |
+| Reuse immutable palette snapshots | 23.35 / 41.61 / 53.84 | 40.90–42.52 | 81.61% / 96.66% |
+| Reconstruct changed sections and exposed regions | 22.45 / 37.89 / 49.34 | 36.72–37.90 | 83.28% / 97.83% |
+| Compare unchanged rows in bulk | 22.06 / 40.91 / 52.60 | 40.39–41.77 | 82.44% / 97.99% |
+
+Snapshot reuse alone increased median active snapshot time from about 0.60 to 0.79–0.85 ms. Incremental reconstruction cut the two windows’ median request-to-publication delays from 271 and 217 ms to 129 and 155 ms. Its cached raw LOD arrays occupied 97.3 MB at the median and peaked at 103.3 MB. The compact-cache experiment stores runs of block identifiers, the component of those arrays that the lighting reconstruction uses.
+
+Bulk row comparison reduced worker comparison time overlapping each rendered frame from 1.63 and 0.96 ms to 0.38 and 0.19 ms. Eighteen fixture configurations produced the same upload and copy boxes. Voxy commit `17005453` contains that change. Forge tests and the production slim-JAR build passed. The archive contains the full window results in reuse-ab-arms.txt and reuse-ab-publications.txt. An independent GPU readback also verified 81 PBO and 47 packed-host publications from the preceding transfer trial.
