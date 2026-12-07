@@ -4,14 +4,14 @@
 
 The installed full pack used AuramCore 1.0.309, Neo-Voxy 0.4.53-beta.1, Oculus 1.8.0, GLA 1.0.1 and AuramBliss with 256³ compute lighting. The 1920 × 982 framebuffer matched a gameplay screenshot from the same day. The client kept the player's three-chunk near render distance, 64-section Voxy distance, VSync and 120 FPS cap. The disposable profile omitted Dynamic FPS because its unfocused setting caps a hidden window at 5 FPS. The renderer confirmed the window was hidden and unfocused, both occupancy replay hooks ran, and the GL error count was zero.
 
-The integrated server used a copy of an explored Overworld near 3320.5, 97, −2263.5. The camera stood still, turned 85 degrees in place, then moved 38 blocks east and 28 south while turning 80 degrees. The last window repeated the movement in rain with two lit campfires. The benchmark held daylight fixed. This initial diagnostic run collected frame and pass timings together. Its single window per scene establishes the workload for subsequent comparisons.
+The integrated server used a copy of an explored Overworld near 3320.5, 97, −2263.5. The camera stood still, turned 85 degrees in place, then moved 38 blocks east and 28 south while turning 80 degrees. The last window repeated the movement with two lit campfires. The copied save already had active precipitation. Server logs later showed the fixture’s vanilla weather commands failed, so the two walks do not establish a clear-versus-rain comparison. The benchmark held daylight fixed. This initial diagnostic run collected frame and pass timings together. Its single window per scene establishes the workload for subsequent comparisons.
 
 | Scene | Frame median / p95 / p99 (ms) | Render-thread CPU median (ms) | GPU world median (ms) |
 |---|---:|---:|---:|
 | Stationary | 35.88 / 46.37 / 56.07 | 30.83 | 13.93 |
 | Turn | 34.19 / 41.36 / 54.71 | 27.49 | 19.52 |
-| Walk in clear weather | 48.47 / 84.27 / 113.19 | 38.40 | 19.33 |
-| Walk in rain | 48.00 / 78.55 / 97.74 | 38.54 | 20.22 |
+| First walk | 48.47 / 84.27 / 113.19 | 38.40 | 19.33 |
+| Repeated walk with campfires | 48.00 / 78.55 / 97.74 | 38.54 | 20.22 |
 
 Each game-probe window contained 300 frames. All 299 interior JFR intervals in each window exceeded 16.67 ms. Stationary Voxy geometry uploads and forced buffer drains were both zero. The Oculus shadow scope averaged 8.26 ms per stationary frame. During the two walks, the lighting-upload scope averaged 0.28 and 0.31 ms across all frames and peaked at 5.80 and 7.98 ms within an interval. The client tick averaged 14.42 and 13.53 ms across the walking frames, up from 4.17 ms while stationary. These are overlapping wall-time scopes. GPU pass timings describe the GL queries that GLA reports; Metal execution and presentation require separate timing.
 
@@ -36,3 +36,17 @@ A hidden GLFW context on the same M4 Max and GLA 1.0.1 replayed the production u
 | Contiguous changed rows via a pixel-unpack buffer | 0.828 ms | 0.845 ms |
 
 Preparing the contiguous buffer took a median 0.765 ms. The GL timer returned zero for these transfers. This fixture measures a single upload with a drained GPU queue. In-game publication latency and frame tails require a separate trial. The fixture source, runner and results are under lpv-staging in the campaign archive.
+
+
+### Reusing biome corner offsets in Vapor
+
+Eight interleaved 300-frame walks in one JVM exercised the live precipitation mask. The candidate reused the deterministic biome corner offsets and fetched the current biome from the live source for each lookup. The four windows per arm yielded 1,196 interior JFR intervals per arm.
+
+| Arm | Active capture median | Capture mean across all frames | Frame p50 / p95 / p99 | Per-window p95 range | Over 16.67 / 12.50 ms |
+|---|---:|---:|---:|---:|---:|
+| Installed sampler | 15.20 ms | 8.57 ms | 46.01 / 107.69 / 160.80 ms | 82.71–124.92 ms | 96.15% / 99.33% |
+| Cached offsets | 6.20 ms | 3.29 ms | 44.94 / 66.99 / 86.50 ms | 62.81–69.69 ms | 100% / 100% |
+
+The stock windows included both the fastest individual frames and the longest stalls. Server tick load varied and JEI startup continued into the early route. The stage timings support a follow-up after JEI finishes. Neither arm met the frame budgets. Across separate unscored verification windows in this replay, 543 complete 35,937-cell precipitation masks matched the reference. The GPU probe found 14,491 occupied Vapor texels at the initial checkpoint. Both snapshots reported a 1920 × 982 framebuffer and GL error zero, including after shader reload.
+
+The rain-repeat directory, JFR, CSV and rain-repeat-arms.txt hold this result. The diagnostic AuramCore JAR has SHA-256 `78b5d93d5d2010fac57451b5395c46ed8a2e3a8ebcd16ae47838465b573525cb`. The route’s weather transitions failed on this full pack. The explicit weather control sets the integrated server rain state, applies AuramCore’s local precipitation command as the player and samples both the input Vapor receives and the shader precipitation at the camera.
