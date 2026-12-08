@@ -169,3 +169,22 @@ The same stock client ran both routes with the normal LPV GPU query disabled. Ea
 Instruments overlapped 114 complete Atum walking intervals and 152 turning intervals on the repeated trace. Walking medians were 26.73 ms between frames, 23.03 ms of render-thread CPU, 7.17 ms of GPU activity and 17.90 ms overlapping main-thread command-buffer submission. Turning medians were 20.96, 18.69, 7.60 and 15.97 ms, respectively. The driver reported zero explicit GPU waits on the main thread. Window-update and swap wall time was 1.02 ms at the walking median and 1.59 ms at p95. These measurements reproduce the earlier CPU/driver split with one fewer issued query per frame. A Gradle build overlapped the second scored Atum walk and the subsequent diagnostic trace. The first scored walk finished before that build started.
 
 The stock Overworld client reported wet inputs of 1.0 for Vapor and 0.984 for the shader. Post-score Java sampling found 150 of 452 wet-motion render-thread samples in the vanilla biome lookup as leaf. A 12-second native sample observed Metal submission in 95 of 854 render-thread stacks. The animated-atlas scope averaged 1.57 ms and reached 17.01 ms at p95 in the scored rainy walk. The raw archive includes stock-a-summary.json, combined-stock-a-overworld-methods.txt, combined-stock-a-overworld-native-report.txt, combined-stock-a-atum-aligned.csv and noquery-short-driver-report.txt.
+
+### First combined clean builds
+
+The intermediate build used AuramCore’s seeded biome corner offsets and Voxy’s unchanged-row comparison. The next build added the cached winning biome corner and bulk open-mask packing. Each build ran both routes in fresh clients against the pinned stock game, using the same probe and camera path. Each cell reports p50 / p95 / p99 in milliseconds followed by the percentages of intervals above 16.67 / 12.50 ms. These are single-launch comparisons.
+
+| Scene | Intermediate build | All three Core changes + Voxy |
+|---|---:|---:|
+| Overworld stationary | 19.47 / 30.42 / 34.40 · 65.2% / 93.0% | 19.63 / 34.03 / 41.30 · 67.6% / 97.3% |
+| Overworld turning | 21.07 / 34.22 / 40.94 · 85.6% / 98.0% | 22.42 / 39.92 / 50.24 · 81.6% / 99.0% |
+| Overworld dry movement | 24.31 / 44.44 / 63.21 · 82.9% / 99.7% | 24.16 / 46.22 / 67.73 · 83.3% / 96.3% |
+| Overworld rainy movement | 35.80 / 48.93 / 55.78 · 100.0% / 100.0% | 34.22 / 50.83 / 63.88 · 100.0% / 100.0% |
+| Atum stationary | 16.86 / 21.91 / 22.98 · 54.2% / 100.0% | 16.89 / 22.52 / 24.54 · 53.8% / 100.0% |
+| Atum turning | 20.15 / 25.96 / 31.12 · 89.6% / 100.0% | 19.74 / 26.41 / 45.42 · 94.3% / 100.0% |
+| Atum first walk | 20.97 / 36.99 / 65.80 · 74.2% / 100.0% | 21.32 / 33.10 / 41.10 · 76.9% / 100.0% |
+| Atum repeated walk | 20.43 / 32.13 / 36.31 · 68.2% / 99.7% | 19.68 / 30.86 / 36.69 · 64.5% / 100.0% |
+
+In rain, the combined build reduced mean render-thread CPU from 25.95 to 21.17 ms per frame. Inclusive Vapor tick wall time fell from 7.37 to 1.84 ms, client tick from 11.93 to 9.78 ms, and rendering rose from 17.14 to 19.10 ms. Wet movement still missed the 60 FPS frame budget in every interval. The first and repeated Atum walks improved from stock p95s of 35.11 and 35.12 ms to 33.10 and 30.86 ms. Overworld turning p95 rose from 34.93 to 39.92 ms. The repeat controls and exact-file comparisons determine how much of each change persists across launches.
+
+The active AuramBliss shader tree and quality settings matched stock. The all-three-Core input JAR was b8a7898370090982fac4727eea9200f39360b2660bf4b8dcfcddf497e18514f5 and Voxy was 5d490044fd846c673d5a74ede4e1e7e79cab0914fe0380c64c5011f4dbc92134. The archive keeps full-resolution images, packed-depth measurements, raw and comment-free property values, and per-window CPU observations alongside the combined-core-voxy and combined-bulk-corners runs.
