@@ -212,3 +212,16 @@ In a second set of four interleaved walks per arm, the seeded-corner sampler red
 The separate fixture matched 612 full erosion masks during movement, changed cover, rain restart and reload. The client confirmed neighboring desert and plains biomes after the server replaced them. A second boundary trial with the winning-corner cache matched 89 full masks and 2,599,566 live biome lookups. Active Vapor remained present after cover changed. Matched screenshots showed the same terrain, overcast lighting, visible rain and campfire plume; particle positions varied. RGB MAE was 7.38 between stock repeats, 3.70 between candidate repeats and 5.46–9.46 across arms. Two of four cross-arm pairs exceeded the stock-repeat value. The archive holds both raw route logs and rain-settled-views.jpg.
 
 The production AuramCore worktree completed its full Gradle build with the tested pack’s AuramAdapt 3.0.4 dependency. All 273 Core tests and the bootstrap test passed. Using the default dependency on this machine failed compilation against an older Adapt API. The build property auramAdaptJar selects the dependency used by the actual game.
+
+### Distant shadows and lighting invalidations
+
+The Voxy far-shadow experiment bounded a coverage lookup using the submitted near terrain. Across two trials per arm, the stock far-shadow GPU pass took 2.72 and 3.38 ms at the median, versus 3.11 and 3.19 ms with bounds. The near-shadow pass measured 0.66–0.76 ms independently. Whole-frame stock p50/p95/p99 were 29.61/47.53/62.98 ms and bounded were 29.09/40.84/60.13 ms. All intervals exceeded both budgets. The stock window p95 ranged from 36.50 to 53.33 ms. Both bounded depth buffers matched the second stock buffer byte-for-byte at the first sun angle. The second angle varied within each arm. The experiment produced no reproducible savings on the intended GPU pass, so the original shader stays in the pack. The archive includes all eight float depth buffers and distant-shadow-ab/depth-comparison.json.
+
+A separate Voxy trial filtered lighting invalidation requests outside the current volume. In the complete seconds inside all four filtered timing windows, the filter rejected zero requests. Each walking window, including both stock controls, still published eight times with 16 changed regions. Post-score edits and a vertical teleport did exercise the filter. The 256³ volume at the elevated position reported 102,819 occupied cells, 28 emitting cells and zero GL errors.
+
+| View | Stock frame p50 / p95 / p99 | Filtered p50 / p95 / p99 | Stock over 16.67 / 12.50 ms | Filtered over 16.67 / 12.50 ms |
+|---|---:|---:|---:|---:|
+| Stationary | 17.05 / 28.44 / 34.25 | 17.07 / 29.27 / 33.24 | 53.01% / 86.96% | 52.34% / 85.79% |
+| Moving | 21.94 / 39.13 / 54.17 | 21.06 / 37.65 / 55.96 | 78.93% / 94.65% | 77.76% / 94.98% |
+
+The filter did not avoid work inside the sampled walking windows and moving p99 increased. Keep the existing invalidation behavior. The counter joins and frame distributions are archived as invalidation-ab-counters.txt and invalidation-ab-*-arms.txt.
