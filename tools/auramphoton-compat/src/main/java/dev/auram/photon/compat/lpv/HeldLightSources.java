@@ -28,6 +28,7 @@ public final class HeldLightSources {
     private static final int ITEM_LIGHT_SOURCES = 1000;
     private static final double RANGE_SQUARED = 32.0 * 32.0;
     private static final Vector4f[] SOURCES = new Vector4f[MAX_SOURCES];
+    private static final Vector4f LOCAL = new Vector4f();
     private static final Vector4f MIN = new Vector4f();
     private static final Vector4f MAX = new Vector4f();
     private static WeakReference<ClientLevel> lastLevel = new WeakReference<>(null);
@@ -42,6 +43,10 @@ public final class HeldLightSources {
     private HeldLightSources() {}
 
     public static void addUniforms(UniformHolder uniforms) {
+        uniforms.uniform4f(PER_FRAME, "blissLocalHand", () -> {
+            prepare();
+            return LOCAL;
+        });
         uniforms.uniform4f(PER_FRAME, "blissHeldLightMin", () -> {
             prepare();
             return MIN;
@@ -69,13 +74,20 @@ public final class HeldLightSources {
 
         MIN.set(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY, 0);
         MAX.set(Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, 0);
+        LOCAL.zero();
         if (level == null) return;
 
         var camera = CameraUniforms.getUnshiftedCameraPosition();
         var cameraBlock = CameraUniforms.getCameraPositionInt(camera);
         float partialTick = CapturedRenderingState.INSTANCE.getTickDelta();
         Player local = client.f_91074_;
-        if (local != null) addPlayer(local, camera, cameraBlock, partialTick);
+        if (local != null && !local.m_5833_()) {
+            var eye = local.m_20299_(partialTick);
+            LOCAL.set((float) (eye.f_82479_ - cameraBlock.x),
+                    (float) (eye.f_82480_ - 0.45 - cameraBlock.y),
+                    (float) (eye.f_82481_ - cameraBlock.z),
+                    paletteId(local.m_21205_()) + PALETTE_SIZE * paletteId(local.m_21206_()));
+        }
         // The clients already know what tracked players are holding through normal equipment sync.
         for (Player player : level.m_6907_()) {
             if (MIN.w == SOURCES.length) break;

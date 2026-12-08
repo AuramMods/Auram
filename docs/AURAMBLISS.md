@@ -4,6 +4,18 @@ AuramBliss is Auram's port of Bliss v2.1.2 by X0nk, based on Chocapic13's shader
 
 Auram commit `bdd9d03` imported 344 runtime files. All 344 match upstream release `a0e48db09cdd1f2a7a39dd9eec5d54700486cbda` after normalizing CRLF line endings. The six omitted upstream files are in `shaders/template/` and generate block, item and entity properties. The tracking branch began from Auram build 327 plus the two existing pack commits through `4a8fa22`.
 
+## Find a frame-time spike in game
+
+Hold **F3** and tap **Y** during gameplay. Repeat the chord to close the overlay and clear its history. On a Mac configured to use media keys, hold **Fn** as well.
+
+The chart scrolls through ten seconds from left to right. Each column covers 100 ms and shows the largest measurement for each feature in that interval. The vertical marker selects the slowest whole frame. The numbers on the right are milliseconds spent in each feature **on that frame**. The caption records how long ago it happened, whether the camera moved or turned, and whether the local Auram weather field reported precipitation. The rows share a logarithmic height scale so short upload or particle spikes remain visible alongside a long frame.
+
+**Frame** is elapsed time between client frames. **Host** rows time calls on the client thread, including waits inside them. **GPU** rows use asynchronous OpenGL elapsed queries. A dash means the selected frame has no positive GPU sample for that pass. On GLA, compute flood fill can report zero even while it runs. The lighting row groups the surface shading passes. Fog and Vapor share shader passes, as do procedural rain and postprocessing. CPU and GPU can overlap, and uninstrumented work also contributes to the frame. To compare situations, watch the same view while standing, turning, and walking, then repeat with precipitation.
+
+## Local handheld light
+
+With AuramBliss handheld lights and colored lighting enabled, both hands contribute their item palette colors from a continuous position tied to the local player. The same light reaches surfaces, particles, shader precipitation and illuminated fog or Vapor. Placed sources and nearby players still use voxel transport. The local light uses distance falloff, so thin walls can transmit its glow.
+
 ## Baseline
 
 A disposable Overworld save ran with Minecraft 1.20.1, Forge 47.4.10, Oculus 1.8.0 and Embeddium 0.3.31. The Apple M4 Max reported OpenGL 4.1 Metal 91.7. Test windows were hidden and sampled for focus, with master volume zero, narrator off and accessibility onboarding off. Oculus shader debugging exported the transformed GLSL.
