@@ -28,6 +28,8 @@ public final class PlanetFieldView {
     private static WeakReference<ClientLevel> previousLevel = new WeakReference<>(null);
     private static int frame = -1;
     private static int face;
+    private static int historyFace;
+    private static final Vector3f cameraDelta = new Vector3f();
     private static final Vector3i cell = new Vector3i();
     private static final Vector3i movement = new Vector3i();
     private static final Vector3f fraction = new Vector3f();
@@ -44,6 +46,8 @@ public final class PlanetFieldView {
 
     public static void addUniforms(UniformHolder uniforms) {
         uniforms.uniform1i(PER_FRAME, "auramCubeViewFace", () -> { prepare(); return face; });
+        uniforms.uniform1i(PER_FRAME, "auramCubeHistoryFace", () -> { prepare(); return historyFace; });
+        uniforms.uniform3f(PER_FRAME, "auramCubeCameraDelta", () -> { prepare(); return cameraDelta; });
         uniforms.uniform3i(PER_FRAME, "auramCubeCameraCell", () -> { prepare(); return cell; });
         uniforms.uniform3i(PER_FRAME, "auramCubeCameraStep", () -> { prepare(); return movement; });
         uniforms.uniform3f(PER_FRAME, "auramCubeCameraFraction", () -> { prepare(); return fraction; });
@@ -81,6 +85,8 @@ public final class PlanetFieldView {
         if (sameLevel && frame == nextFrame) return;
         if (!sameLevel) previousLevel = new WeakReference<>(level);
         int previousFace = face;
+        historyFace = sameLevel && nextFrame == frame + 1 ? previousFace : 0;
+        cameraDelta.zero();
         frame = nextFrame;
         face = 0;
         movement.zero();
@@ -90,6 +96,8 @@ public final class PlanetFieldView {
         if (face == 0) return;
         int x = (int) Math.floor(eye.x), y = (int) Math.floor(eye.y), z = (int) Math.floor(eye.z);
         if (sameLevel && previousFace != 0) movement.set(x - cell.x, y - cell.y, z - cell.z);
+        if (historyFace != 0) cameraDelta.set(eye.x - cell.x - fraction.x,
+                eye.y - cell.y - fraction.y, eye.z - cell.z - fraction.z);
         cell.set(x, y, z);
         fraction.set(eye.x - x, eye.y - y, eye.z - z);
     }
