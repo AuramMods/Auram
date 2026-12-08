@@ -107,6 +107,7 @@ uniform vec3 nsunColor;
 #include "/lib/sky_gradient.glsl"
 #include "/lib/water_cloud_reflection.glsl"
 #include "/lib/waterBump.glsl"
+#include "/lib/auram_cube_water.glsl"
 
 #if defined BorderFog && defined OVERWORLD_SHADER
 	#include "/lib/border_fog.glsl"
@@ -577,7 +578,7 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 	TangentNormal = NormalTex.xy*0.5+0.5;
 	
 	#ifndef HAND
-		if (isWater){
+		if (isWater && auramCubeViewFace == 0){
 			vec3 posxz = (mat3(gbufferModelViewInverse) * viewPos + gbufferModelViewInverse[3].xyz) + cameraPosition;
 			
 			// make the waves flow in the direction the water faces, except for perfectly up facing parts.
@@ -594,6 +595,14 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 	#endif
 
 	normal = applyBump(tbnMatrix, NormalTex.xyz, 1.0);
+    #ifndef HAND
+        if (isWater && auramCubeViewFace != 0) {
+            vec3 relative = (gbufferModelViewInverse * vec4(viewPos, 1.0)).xyz;
+            vec2 tangentBump;
+            normal = worldToView(auramCubeWaterNormal(relative, viewToWorld(normalMat.xyz), tangentBump));
+            TangentNormal = tangentBump / 6.0 + 0.5;
+        }
+    #endif
 
 	gl_FragData[2] = vec4(encodeVec2(TangentNormal), encodeVec2(GLASS_TINT_COLORS.rg), encodeVec2(GLASS_TINT_COLORS.ba), 1.0);
 

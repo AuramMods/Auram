@@ -1,18 +1,7 @@
 #ifndef AURAM_CUBE_FIELD
 #define AURAM_CUBE_FIELD
-uniform int auramCubeViewFace;
-uniform ivec3 auramCubeCameraCell;
+#include "/lib/auram_cube_axes.glsl"
 uniform ivec3 auramCubeCameraStep;
-uniform vec3 auramCubeCameraFraction;
-
-vec3 cubeFieldDirection(vec3 v) {
-    if (auramCubeViewFace == 2) return vec3(v.y, -v.x, v.z);
-    if (auramCubeViewFace == 3) return vec3(-v.x, -v.y, v.z);
-    if (auramCubeViewFace == 4) return vec3(-v.y, v.x, v.z);
-    if (auramCubeViewFace == 5) return vec3(v.x, -v.z, v.y);
-    if (auramCubeViewFace == 6) return vec3(v.x, v.z, -v.y);
-    return v;
-}
 
 uniform int auramCubeHistoryFace;
 uniform vec3 auramCubeCameraDelta;

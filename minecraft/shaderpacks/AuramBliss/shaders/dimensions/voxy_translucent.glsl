@@ -6,6 +6,8 @@
 #include "/lib/blocks.glsl"
 #include "/lib/thaumaturge_flux_light.glsl"
 #include "/lib/waterBump.glsl"
+#define AURAM_VOXY_WATER
+#include "/lib/auram_cube_water.glsl"
 #include "/lib/water_cloud_reflection.glsl"
 #ifdef MOON_SHADER
     #include "/lib/block_light.glsl"
@@ -70,7 +72,12 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
     vec3 viewPosition = voxyViewPosition();
     vec3 playerPosition = (vxModelViewInv * vec4(viewPosition, 1.0)).xyz;
 
-    if (water && abs(worldNormal.y) > 0.1) {
+    if (water && auramCubeViewFace != 0) {
+        mat3 toCamera = mat3(gbufferModelViewInverse) * mat3(vxModelView);
+        vec3 relative = (gbufferModelViewInverse * vec4(viewPosition, 1.0)).xyz;
+        vec2 tangentBump;
+        worldNormal = auramCubeWaterNormal(relative, toCamera * worldNormal, tangentBump) * toCamera;
+    } else if (water && abs(worldNormal.y) > 0.1) {
         vec3 bump = auramWaterSurfaceBump(playerPosition + cameraPosition);
         worldNormal = bump.xzy * sign(worldNormal.y);
     }
