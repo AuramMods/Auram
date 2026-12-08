@@ -269,12 +269,18 @@ uniform vec3 eyePosition;
 #endif
 
 #if defined WEATHER && defined AURAM_WEATHER_BACKEND && defined OVERWORLD_SHADER && !defined ATUM_SHADER && !defined TWILIGHT_SHADER && !defined MIDNIGHT_SHADER && !defined AETHER_SHADER
-uniform bool auramWeatherHasField;
+#ifdef AURAM_WEATHER_DRAW_CULLING
+    uniform bool auramDiscardVanillaWeather;
+    #define AURAM_DISCARD_WEATHER auramDiscardVanillaWeather
+#else
+    uniform bool auramWeatherHasField;
+    #define AURAM_DISCARD_WEATHER auramWeatherHasField
+#endif
 #endif
 
 void main() {
 #if defined WEATHER && defined AURAM_WEATHER_BACKEND && defined OVERWORLD_SHADER && !defined ATUM_SHADER && !defined TWILIGHT_SHADER && !defined MIDNIGHT_SHADER && !defined AETHER_SHADER
-    if (auramWeatherHasField) discard;
+    if (AURAM_DISCARD_WEATHER) discard;
 #endif
 	
 #ifdef DAMAGE_BLOCK_EFFECT
