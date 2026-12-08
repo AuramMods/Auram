@@ -101,3 +101,17 @@ The final-pass copy trial changed five framebuffer-to-texture copies per frame t
 | Moving | 30.45 / 57.15 / 77.81 | 29.79 / 47.53 / 72.69 | 93.31% / 98.83% | 97.83% / 100.00% |
 
 During the moving windows, the observed median CPU wall time spent issuing those five copies was 0.092 and 0.096 ms/frame on stock, 0.075 and 0.070 ms/frame with direct copy. The overall moving final-pass mean was 0.257 versus 0.254 ms. The large frame-tail change cannot be attributed to time inside the copy calls. The order-reversed trial and same-frame GPU readbacks test this candidate before any production decision. The full per-window results and call counts are in final-ab-scoped-gl.json, final-static-arms.txt and final-moving-arms.txt.
+
+### Dense shadow replay on the Mac
+
+The fixture summoned 20 entities and used the normal Oculus caster draws for every arm. The stock, uniform-reuse and terrain-batch arms each ran two stationary and two moving windows. Each window covered 300 frames on the settled client.
+
+| Arm | Stationary p50 / p95 / p99 (ms) | Stationary over 16.67 / 12.50 ms | Moving p50 / p95 / p99 (ms) | Moving over 16.67 / 12.50 ms |
+|---|---:|---:|---:|---:|
+| Stock | 27.36 / 46.26 / 58.11 | 93.98% / 99.67% | 34.59 / 56.09 / 81.31 | 96.66% / 100.00% |
+| Reuse invariant entity uniforms | 36.74 / 56.93 / 79.08 | 98.83% / 100.00% | 30.22 / 50.99 / 73.51 | 95.48% / 100.00% |
+| Reuse uniforms and batch terrain replay setup | 29.10 / 48.03 / 71.51 | 98.33% / 100.00% | 32.63 / 50.82 / 69.76 | 99.33% / 100.00% |
+
+For 16 stationary terrain draws, the stock path issued 240 state reads and 32 framebuffer binds. The batch issued 16 reads while recording commands, then 48 reads and six framebuffer binds while drawing the same 16 submissions. Stationary immediate replay averaged 0.901 ms/frame on stock. Batched command capture averaged 0.031 ms/frame, and the two batched flush windows averaged 0.399 and 0.471 ms/frame. Moving replay fell from 1.121 ms/frame to 0.047 ms of command capture plus 0.480–0.528 ms of flush work. Frame p95 improved in motion and worsened in the stationary scene.
+
+Two same-frame comparisons matched all 16,777,216 shadow occupancy cells. All six arm snapshots returned nonempty occupancy and zero GL errors. Individual images include moving entities and clouds. Some cross-build differences exceeded the single stock-repeat RGB difference, so those images cannot establish exact pixel equality. The same-frame comparison directly verifies the lighting input. Separately, two final framebuffer copy checks each observed changes in all five destinations. The direct and original copies matched across 9,427,200 destination pixels per view. The archive includes shadow-repeat-scoped-gl.json, shadow-repeat-readbacks.json and shadow-repeat-views.jpg.
