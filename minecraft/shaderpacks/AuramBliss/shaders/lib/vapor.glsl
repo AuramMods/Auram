@@ -1,4 +1,5 @@
 #include "/lib/vapor_bounds.glsl"
+#include "/lib/auram_cube_field.glsl"
 
 #ifdef VOLUMETRIC_VAPOR
 #ifdef AURAM_VAPOR_BACKEND
@@ -39,7 +40,9 @@ VaporRay vaporRayInterval(vec3 origin, vec3 direction, float surfaceDistance) {
     #else
         const vec3 halfExtent = vec3(float(VAPOR_RENDER_RANGE));
     #endif
-    vec3 center = vaporCenter();
+    origin = cubeFieldDirection(origin);
+    direction = cubeFieldDirection(direction);
+    vec3 center = cubeFieldDirection(vaporCenter());
     float rayEnd = length(abs(origin - center) + halfExtent);
     vec2 cube = vaporBoundsInterval(origin, direction, center - halfExtent, center + halfExtent, rayEnd);
     if (cube.y <= cube.x) return VaporRay(vec2(0.0));
@@ -140,7 +143,11 @@ VaporScattering traceVapor(vec3 origin, vec3 direction, VaporRay ray, float star
         if (minimumTransmission >= 1.0) return VaporScattering(vec3(0.0), vec3(0.0), 1.0);
     #endif
     // AuramCore publishes an integer world voxel origin relative to the camera.
-    ivec3 worldOrigin = cameraPositionInt + ivec3(round(cameraPositionFract + auramVaporOrigin));
+    vec3 viewOrigin = origin, viewDirection = direction;
+    origin = cubeFieldDirection(origin);
+    direction = cubeFieldDirection(direction);
+    ivec3 worldOrigin = auramCubeViewFace == 0 ? cameraPositionInt + ivec3(round(cameraPositionFract + auramVaporOrigin))
+        : auramCubeCameraCell + ivec3(round(auramCubeCameraFraction + auramVaporOrigin));
     vec3 localOrigin = origin - auramVaporOrigin;
     float bandWidth = vaporGridBandWidth * exp2(floor(log2(1.0 + first / vaporGridBandWidth)));
     VaporGrid grid = vaporWorldGrid(worldOrigin, localOrigin, direction, first, bandWidth - vaporGridBandWidth, bandWidth);
@@ -191,7 +198,7 @@ VaporScattering traceVapor(vec3 origin, vec3 direction, VaporRay ray, float star
             if (sampleLength <= 0.0) continue;
             float sampleDistance = samples == 1 ? midpoint
                 : midpoint + (i == 0 ? -0.28867513 : 0.28867513) * cellLength;
-            vec3 position = origin + direction * sampleDistance;
+            vec3 position = viewOrigin + viewDirection * sampleDistance;
             vec3 local = localOrigin + direction * sampleDistance;
             float fluxFraction;
             float density = vaporDensity(local, bendOrigin + local * bendFrequency,
