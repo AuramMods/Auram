@@ -225,3 +225,17 @@ A separate Voxy trial filtered lighting invalidation requests outside the curren
 | Moving | 21.94 / 39.13 / 54.17 | 21.06 / 37.65 / 55.96 | 78.93% / 94.65% | 77.76% / 94.98% |
 
 The filter did not avoid work inside the sampled walking windows and moving p99 increased. Keep the existing invalidation behavior. The counter joins and frame distributions are archived as invalidation-ab-counters.txt and invalidation-ab-*-arms.txt.
+
+### Compact section reuse for the 256³ Voxy lighting volume
+
+The worker can reuse a region of the published volume when its source blocks, live-versus-LOD ownership and clipped bounds still match. The compact representation stores runs of block IDs for cached LOD sections. A palette snapshot on the render thread remains independent of later chunk mutations. One raw-cache arm instead retained complete section voxel words. Two moving gameplay windows per arm used the same client.
+
+| Arm | Frame p50 / p95 / p99 (ms) | Over 16.67 / 12.50 ms | Median request-to-publication in each window |
+|---|---:|---:|---:|
+| Full rebuild | 21.11 / 40.02 / 55.00 | 77.76% / 96.82% | 294.6 / 196.8 ms |
+| Reuse with raw section words | 20.76 / 35.02 / 44.65 | 75.25% / 95.32% | 124.4 / 110.7 ms |
+| Reuse with compact runs | 20.16 / 35.00 / 54.46 | 75.92% / 95.82% | 141.3 / 134.7 ms |
+
+Compact runs retained 7.26–7.30 MB of encoded section data at the window medians and peaked at 7.60 MB, versus 96.47 MB median and 103.28 MB peak for raw words. These counts exclude map entries, client palette snapshots and the fixed 128 KiB encoding scratch buffer. One compact publication took 549.5 ms, compared with a stock maximum of 563.5 ms. The improvement is clearest in typical publication latency. Stock’s last timing window ran after the compact arm and its QA instance still held the previous arm’s unused arrays. The production full-rebuild control contains no such cache.
+
+Across 86 separate publications the worker output matched a full oracle and GPU readbacks matched all 16,777,216 texels each time. The route covered axis shifts, negative coordinates, edits, return travel and shader reload. Voxy commit c1857f7f retains the compact path for the measured 256³ volume. Smaller volumes keep direct reconstruction. The Forge build includes a regression test for long runs, maximum 20-bit IDs, alternating IDs and independent changes to light and biome bits. The clean JAR combining all three Voxy changes is 7e254453c1467a00191d49a714eef7166669849704c671c5b2ea192b940160ea.
