@@ -335,6 +335,28 @@ vec3 projectCloudShadow(vec3 position, vec3 lightDirection, float layerHeight) {
 	return position + vec3(horizontalOffset.x, heightGap * sign(lightDirection.y), horizontalOffset.y);
 }
 
+// The shared field puts block centers at half-integers. The cloud shells use the geometric center.
+vec3 cloudCubeCamera() {
+    return vec3(auramCubeCameraCell) + (auramCubeCameraFraction - 0.5);
+}
+
+// A storage face owns the wedge y >= abs(x), y >= abs(z) about the cube center.
+vec3 cloudFaceLocal(int face, vec3 p) {
+    if (face == 2) return vec3(-p.y, p.x, p.z);
+    if (face == 3) return vec3(-p.x, -p.y, p.z);
+    if (face == 4) return vec3(p.y, -p.x, p.z);
+    if (face == 5) return vec3(p.x, p.z, -p.y);
+    if (face == 6) return vec3(p.x, -p.z, p.y);
+    return p;
+}
+
+int cloudFaceAt(vec3 p) {
+    vec3 a = abs(p);
+    if (a.y >= a.x && a.y >= a.z) return p.y >= 0.0 ? 1 : 3;
+    if (a.x >= a.z) return p.x >= 0.0 ? 2 : 4;
+    return p.z >= 0.0 ? 5 : 6;
+}
+
 #ifndef CLOUDSHADOWSONLY
 uniform sampler2D colortex4; //Skybox
 
@@ -803,27 +825,10 @@ vec4 renderFaceClouds(
 	
 }
 
-// A storage face owns the wedge y >= abs(x), y >= abs(z) about the cube center.
-vec3 cloudFaceLocal(int face, vec3 p) {
-    if (face == 2) return vec3(-p.y, p.x, p.z);
-    if (face == 3) return vec3(-p.x, -p.y, p.z);
-    if (face == 4) return vec3(p.y, -p.x, p.z);
-    if (face == 5) return vec3(p.x, p.z, -p.y);
-    if (face == 6) return vec3(p.x, -p.z, p.y);
-    return p;
-}
-
 void clipCloudFace(inout vec2 span, float distance, float slope) {
     if (slope > 0.0) span.x = max(span.x, -distance / slope);
     else if (slope < 0.0) span.y = min(span.y, -distance / slope);
     else if (distance < 0.0) span.y = -1.0;
-}
-
-int cloudFaceAt(vec3 p) {
-    vec3 a = abs(p);
-    if (a.y >= a.x && a.y >= a.z) return p.y >= 0.0 ? 1 : 3;
-    if (a.x >= a.z) return p.x >= 0.0 ? 2 : 4;
-    return p.z >= 0.0 ? 5 : 6;
 }
 
 vec4 renderClouds(vec3 viewDirection, float surfaceDistance, vec2 dither,
@@ -840,7 +845,7 @@ vec4 renderClouds(vec3 viewDirection, float surfaceDistance, vec2 dither,
     if (auramCubeViewFace == 0)
         return renderFaceClouds(view, cameraPosition, sun, WsunVec.y, range, false, surfaceDistance, dither, light, sky, cloudDistance);
 
-    vec3 origin = vec3(auramCubeCameraCell) + auramCubeCameraFraction;
+    vec3 origin = cloudCubeCamera();
     vec3 direction = normalize(cubeFieldDirection(view));
     vec3 cubeSun = cubeFieldDirection(sun);
     vec3 shadowSun = cubeFieldDirection(WsunVec);
@@ -892,6 +897,58 @@ vec4 renderClouds(vec3 viewDirection, float surfaceDistance, vec2 dither,
 #endif
 
 #ifdef CLOUDS_SHADOWS
+// The cloud sample height defines a cube shell. A ray outside can hit both its near and far sides.
+bool cloudShadowSlab(float p, float d, float radius, inout vec2 span) {
+    if (d == 0.0) return abs(p) <= radius;
+    vec2 times = (vec2(-radius, radius) - p) / d;
+    span.x = max(span.x, min(times.x, times.y));
+    span.y = min(span.y, max(times.x, times.y));
+    return span.y >= max(span.x, 0.0);
+}
+
+float cubeShadowLayer(int layer, vec3 origin, vec3 light, float centerHeight, float height) {
+    float radius = height - centerHeight;
+    vec2 span = vec2(-1e20, 1e20);
+    if (radius <= 0.0 || !cloudShadowSlab(origin.x, light.x, radius, span)
+        || !cloudShadowSlab(origin.y, light.y, radius, span)
+        || !cloudShadowSlab(origin.z, light.z, radius, span)) return 0.0;
+    float density = 0.0;
+    for (int i = 0; i < 2; ++i) {
+        float t = span[i];
+        if (t < 0.0 || (i == 1 && t == span.x)) continue;
+        vec3 hit = origin + t * light;
+        int face = cloudFaceAt(hit);
+        vec3 pos = cloudFaceLocal(face, hit);
+        pos.y = height;
+        float elevation = abs(cloudFaceLocal(face, light).y);
+        float sampleDensity;
+        if (layer == 0) sampleDensity = GetCumulusDensity(0, pos, 0, LAYER0_minHEIGHT, LAYER0_maxHEIGHT);
+        else if (layer == 1) sampleDensity = GetCumulusDensity(1, pos, 0, LAYER1_minHEIGHT, LAYER1_maxHEIGHT);
+        else sampleDensity = GetAltostratusDensity(pos) * (1.0 - elevation);
+        density += sampleDensity * sqrt(smoothstep(0.08, 0.34, elevation));
+    }
+    return density;
+}
+
+float cubeCloudShadowDensity(vec3 relativePos, vec3 light, float midOffset, float highDensity) {
+    vec3 camera = cloudCubeCamera();
+    float centerHeight = cameraPosition.y - dot(camera, cubeFieldDirection(vec3(0.0, 1.0, 0.0)));
+    vec3 origin = camera + cubeFieldDirection(relativePos);
+    vec3 direction = cubeFieldDirection(light);
+    float density = 0.0;
+    #ifdef CloudLayer0
+        density += LAYER0_DENSITY * cubeShadowLayer(0, origin, direction, centerHeight, LAYER0_minHEIGHT + 30.0);
+    #endif
+    #ifdef CloudLayer1
+        if (LAYER1_DENSITY > 0.0)
+            density += LAYER1_DENSITY * cubeShadowLayer(1, origin, direction, centerHeight, LAYER1_minHEIGHT + midOffset);
+    #endif
+    #ifdef CloudLayer2
+        density += highDensity * cubeShadowLayer(2, origin, direction, centerHeight, LAYER2_HEIGHT);
+    #endif
+    return clamp(density, 0.0, 1.0);
+}
+
 #ifdef CloudLayer0
 float getLowCloudShadowDensity(vec3 worldPos, vec3 lightDirection) {
 	#ifdef AETHER_SHADER
@@ -926,7 +983,11 @@ float projectedCloudShadowDensity(vec3 worldPos, vec3 lightDirection, float midL
 
 float GetCloudShadow(vec3 feetPlayerPos) {
 	#ifdef CLOUDS_SHADOWS
-		float weight = cloudShadowElevationWeight(WsunVec);
+		if (auramCubeViewFace != 0 && !auramTentInterior) {
+            float density = cubeCloudShadowDensity(feetPlayerPos, WsunVec, 50.0, CloudLayer2_density);
+            return mix(1.0, exp2(-100.0 * density * density), CLOUD_SHADOW_STRENGTH);
+        }
+        float weight = cloudShadowElevationWeight(WsunVec);
 		if (!auramTentInterior && weight > 0.0) {
 			float density = projectedCloudShadowDensity(feetPlayerPos + cameraPosition, WsunVec, 50.0, CloudLayer2_density);
 			return mix(1.0, exp2(-100.0 * density * density), CLOUD_SHADOW_STRENGTH * weight);
@@ -937,7 +998,11 @@ float GetCloudShadow(vec3 feetPlayerPos) {
 
 float GetCloudShadow_VLFOG(vec3 worldPos, vec3 lightDirection) {
 	#ifdef CLOUDS_SHADOWS
-		float weight = cloudShadowElevationWeight(lightDirection);
+		if (auramCubeViewFace != 0 && !auramTentInterior) {
+            float density = cubeCloudShadowDensity(worldPos - cameraPosition, lightDirection, 30.0, LAYER2_DENSITY);
+            return mix(1.0, exp(-100.0 * density * density), CLOUD_SHADOW_STRENGTH);
+        }
+        float weight = cloudShadowElevationWeight(lightDirection);
 		if (!auramTentInterior && weight > 0.0) {
 			float density = projectedCloudShadowDensity(worldPos, lightDirection, 30.0, LAYER2_DENSITY);
 			return mix(1.0, exp(-100.0 * density * density), CLOUD_SHADOW_STRENGTH * weight);
