@@ -271,3 +271,36 @@ The released files ran the separate rainy Metal capture successfully. Across 239
 Explicit GPU waits affected 26 of the 239 release frames, with 9.77 ms of wait overlap at p95 and 20.07 ms at p99. Among the 213 frames with zero explicit waits, the frame interval was still 33.98 ms median and 57.73 ms p95. No drawable-wait rows were exported. Across independent launches, the final wet GPU readbacks on stock, selected and released profiles all reported 2,663 emitting cells, 251 emitting palette entries and GL error zero. Total occupied cells varied between 1,470,643 and 1,470,772. The same-frame cell-by-cell oracles are documented above.
 
 For Atum the remaining practical target is fewer CPU/driver submissions for the same draws. In the wet Overworld a CPU-only fix cannot explain a path to 60 FPS on these captures. GPU work also exceeds the budget, especially in the timed precipitation/postprocessing and fog passes. The measured shader rewrites and direct framebuffer copy did not establish a repeatable saving that closes that gap.
+
+### Stock and installed distributions at the player's settings
+
+Each cell summarizes 299 interior frame intervals from a warmed 300-frame window. The four launches per dimension ran in stock, selected, installed, stock order, with fresh save copies. The selected and installed binaries had identical class files. The tables use the nearest-rank percentile (rank rounded up). The individual diagnostic windows.txt quick summaries round the zero-based index to the nearest observation, so a displayed percentile can differ by one sorted frame. Miss percentages use all 299 intervals and the exact 1000/60 and 1000/80 ms cutoffs.
+
+The stock range covers both minimal-probe control launches. The retained range covers the selected build and its first installed replay. Stock and retained profiles had identical shader-tree digests and normalized shader, Oculus and game options. Both dimensions ran on the integrated server. Light and depth readbacks occurred outside gameplay timing windows. The separate wet Instruments windows are excluded.
+
+#### Overworld
+
+| Scene | Stock A p50 / p95 / p99 ms | Installed p50 / p95 / p99 ms | Stock A–B p95 range | Retained p95 range | Installed over 60 / 80 (%) | Installed p95 gap to 60 / 80 (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| Stationary | 19.92 / 31.48 / 39.78 | 14.91 / 24.24 / 25.72 | 27.86–31.48 | 24.24–28.36 | 23.75 / 85.62 | 7.57 / 11.74 |
+| Turn | 22.03 / 34.33 / 40.27 | 17.86 / 28.11 / 37.42 | 30.59–34.33 | 28.11–35.15 | 65.89 / 96.99 | 11.44 / 15.61 |
+| Dry walk | 24.57 / 46.39 / 74.04 | 23.11 / 42.20 / 67.54 | 41.78–46.39 | 40.53–42.20 | 76.59 / 93.31 | 25.53 / 29.70 |
+| Rainy walk | 34.54 / 48.13 / 93.61 | 35.58 / 59.11 / 68.44 | 48.13–48.39 | 46.69–59.11 | 99.67 / 100.00 | 42.44 / 46.61 |
+
+final-dry RGB mean absolute error was 1.24 between stock repeats and 1.63–2.14 across stock and retained builds (0–255 scale).
+final-wet RGB mean absolute error was 1.48 between stock repeats and 1.26–1.41 across stock and retained builds (0–255 scale).
+
+#### Atum
+
+| Scene | Stock A p50 / p95 / p99 ms | Installed p50 / p95 / p99 ms | Stock A–B p95 range | Retained p95 range | Installed over 60 / 80 (%) | Installed p95 gap to 60 / 80 (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| Stationary | 16.98 / 22.45 / 23.30 | 14.94 / 20.79 / 25.05 | 22.45–22.48 | 16.51–20.79 | 36.45 / 100.00 | 4.12 / 8.29 |
+| Turn | 19.74 / 25.29 / 55.55 | 19.58 / 28.75 / 44.50 | 24.97–25.29 | 21.33–28.75 | 77.93 / 100.00 | 12.08 / 16.25 |
+| First walk | 20.24 / 29.67 / 39.19 | 20.70 / 32.24 / 41.64 | 29.67–30.24 | 27.12–32.24 | 71.91 / 100.00 | 15.57 / 19.74 |
+| Repeated walk | 16.45 / 26.21 / 37.55 | 17.79 / 31.62 / 41.59 | 26.21–29.73 | 30.55–31.62 | 56.19 / 96.66 | 14.96 / 19.12 |
+
+final-atum RGB mean absolute error was 0.56 between stock repeats and 0.37–0.57 across stock and retained builds (0–255 scale).
+
+The selected Atum stationary window reached 16.51 ms p95 once. On the production-file replay the same view measured 20.79 ms. The repeated Atum walk had longer p95 in both retained launches than in either stock launch. Rainy movement also varied substantially. The largest reliable savings are in the individually verified CPU stages and lighting publication latency. Across these launches, the strongest whole-frame improvement was in stationary Overworld and dry walking. Measured external CPU load varied, and the host observations are too sparse to adjust these results for it.
+
+The screenshot pairs preserve the Overworld treeline, clouds, shadowed roof, wet canopy visibility and Atum silhouettes. HUD timings, rain streaks and smoke particles differ. The earlier independent stock dry repeat had RGB MAE 4.97. In both wet and dry captures, independent-launch depth CRCs can differ even between stock repeats. All final packed-depth targets retained their resolution and format and reported GL 0. The same-frame full-volume oracles give the stronger correctness check for the changed lighting paths.
