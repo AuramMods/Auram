@@ -304,3 +304,16 @@ final-atum RGB mean absolute error was 0.56 between stock repeats and 0.37–0.5
 The selected Atum stationary window reached 16.51 ms p95 once. On the production-file replay the same view measured 20.79 ms. The repeated Atum walk had longer p95 in both retained launches than in either stock launch. Rainy movement also varied substantially. The largest reliable savings are in the individually verified CPU stages and lighting publication latency. Across these launches, the strongest whole-frame improvement was in stationary Overworld and dry walking. Measured external CPU load varied, and the host observations are too sparse to adjust these results for it.
 
 The screenshot pairs preserve the Overworld treeline, clouds, shadowed roof, wet canopy visibility and Atum silhouettes. HUD timings, rain streaks and smoke particles differ. The earlier independent stock dry repeat had RGB MAE 4.97. In both wet and dry captures, independent-launch depth CRCs can differ even between stock repeats. All final packed-depth targets retained their resolution and format and reported GL 0. The same-frame full-volume oracles give the stronger correctness check for the changed lighting paths.
+
+#### Independent repeat with the installed Overworld files
+
+The first production replay had a longer rainy tail than both stock controls. After the reverse stock pair, a further fresh-world replay used the same installed hashes and ordinary four-window route. The rainy p95 fell from 59.11 to 45.38 ms, compared with 48.13 and 48.39 ms for stock. The repeat establishes that the longer rainy tail was not consistent. It also leaves insufficient evidence for a repeatable rainy p95 gain. Dry walking medians were 22.80 and 23.11 ms on the released files versus 24.10 and 24.57 ms on stock.
+
+| Overworld | Second installed p50 / p95 / p99 (ms) | Both installed p95s (ms) | Second installed over 60 / 80 (%) | Second p95 gap to 60 / 80 (ms) |
+|---|---:|---:|---:|---:|
+| stationary-1 | 16.36 / 29.97 / 38.61 | 24.24 / 29.97 | 48.49 / 73.91 | 13.30 / 17.47 |
+| turning-1 | 20.64 / 33.47 / 41.18 | 28.11 / 33.47 | 81.27 / 97.99 | 16.80 / 20.97 |
+| walk-clear-1 | 22.80 / 41.55 / 73.36 | 42.20 / 41.55 | 73.91 / 95.32 | 24.88 / 29.05 |
+| walk-rain-1 | 30.49 / 45.38 / 51.99 | 59.11 / 45.38 | 100.00 / 100.00 | 28.71 / 32.88 |
+
+Neither installed launch sustained the 60 or 80 FPS target at p95 in any tested scene. The raw per-launch distributions, hashes, Metal exports, parity checks, trial patches and reproduction commands are archived under [the campaign directory](</Users/cyberpwn/Documents/Auram Benchmarks/2026-12-07-m4-frame-campaign>). REPLAY.md gives the launch commands and LEDGER.md records the cycle decisions. The release evidence is under delivery/.
