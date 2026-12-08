@@ -150,3 +150,22 @@ Wet capture across all frames averaged 2.472 ms with the seeded corners and 1.21
 The open-mask GPU upload itself took about 0.09 ms with either method. Each of 309 GPU readbacks matched all 549,250 reference words. The production implementation supports native little-endian bulk transfer and the existing scalar layout on big-endian buffers. The regression test exercises both byte orders, sparse and empty masks, and adjacent guard data.
 
 The three AuramCore source commits are 9490c7d6, b27e968b and 77be77bf. Their combined pre-release reobfuscated JarJar has SHA-256 b8a7898370090982fac4727eea9200f39360b2660bf4b8dcfcddf497e18514f5. The archive contains winner-ab.jfr, winner-ab-sampler-arms.txt, winner-ab-upload-details.txt and winner-ab-upload-arms.txt. These are individual trial results at the existing settings.
+
+### Stock control without the per-frame LPV timer
+
+The same stock client ran both routes with the normal LPV GPU query disabled. Each scored window below has 299 interior intervals. A separate diagnostic trace attached after all four Atum gameplay windows. All scenes exceeded the 16.67 ms and 12.50 ms targets at p95.
+
+| Scene | Frame p50 / p95 / p99 (ms) | Over 16.67 / 12.50 ms |
+|---|---:|---:|
+| Overworld stationary | 20.45 / 32.94 / 38.31 | 64.5% / 88.3% |
+| Overworld turning | 21.87 / 34.93 / 43.40 | 72.9% / 95.3% |
+| Overworld dry walk | 23.93 / 49.18 / 90.21 | 84.6% / 98.0% |
+| Overworld rainy walk | 34.38 / 53.16 / 62.10 | 100% / 100% |
+| Atum stationary | 16.73 / 22.61 / 23.99 | 50.8% / 100% |
+| Atum turning | 21.02 / 28.96 / 37.55 | 88.6% / 100% |
+| Atum first walk | 22.35 / 35.11 / 42.36 | 84.9% / 100% |
+| Atum repeated walk | 23.34 / 35.12 / 41.94 | 82.9% / 100% |
+
+Instruments overlapped 114 complete Atum walking intervals and 152 turning intervals on the repeated trace. Walking medians were 26.73 ms between frames, 23.03 ms of render-thread CPU, 7.17 ms of GPU activity and 17.90 ms overlapping main-thread command-buffer submission. Turning medians were 20.96, 18.69, 7.60 and 15.97 ms, respectively. The driver reported zero explicit GPU waits on the main thread. Window-update and swap wall time was 1.02 ms at the walking median and 1.59 ms at p95. These measurements reproduce the earlier CPU/driver split with one fewer issued query per frame. A Gradle build overlapped the second scored Atum walk and the subsequent diagnostic trace. The first scored walk finished before that build started.
+
+The stock Overworld client reported wet inputs of 1.0 for Vapor and 0.984 for the shader. Post-score Java sampling found 150 of 452 wet-motion render-thread samples in the vanilla biome lookup as leaf. A 12-second native sample observed Metal submission in 95 of 854 render-thread stacks. The animated-atlas scope averaged 1.57 ms and reached 17.01 ms at p95 in the scored rainy walk. The raw archive includes stock-a-summary.json, combined-stock-a-overworld-methods.txt, combined-stock-a-overworld-native-report.txt, combined-stock-a-atum-aligned.csv and noquery-short-driver-report.txt.
