@@ -1357,7 +1357,7 @@ void main() {
 
 			vec3 surfaceLpvPos = GetLpvPosition(feetPlayerPos);
 			bool smallEmitter = auramLpvUseEmitterCell(opaqueMasks, surfaceLpvPos);
-			vec3 lpvPos = smallEmitter ? auramLpvEmitterPosition(surfaceLpvPos) : surfaceLpvPos + normalOffset;
+			vec3 lpvPos = smallEmitter ? auramLpvEmitterPosition(surfaceLpvPos) : surfaceLpvPos + cubeFieldDirection(normalOffset);
 		#else
 			const vec3 lpvPos = vec3(0.0);
 		#endif
