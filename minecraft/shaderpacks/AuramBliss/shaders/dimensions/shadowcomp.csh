@@ -90,7 +90,7 @@ layout (local_size_x = 8, local_size_y = 8, local_size_z = 8) in;
         
         if (blockId > 0 && blockId != BLOCK_EMPTY) {
             uvec2 blockData = imageLoad(imgBlockData, int(blockId)).rg;
-            mask = (blockData.g >> 24) & 0xFFFF;
+            mask = fieldMask(blockData.g >> 24, ivec3(gl_WorkGroupID * gl_WorkGroupSize) + pos - ivec3(LpvSize / 2u));
         }
 
         return lpvSharedData[shared_index] * ((mask >> mask_index) & 1u);
@@ -123,7 +123,7 @@ void main() {
         // Pre-populate shared-memory buffer for improved sampling performance
         uint i = uint(gl_LocalInvocationIndex) * 2u;
         if (i < 1000u) {
-            ivec3 imgCoordOffset = ivec3(floor(cameraPosition) - floor(previousCameraPosition));
+            ivec3 imgCoordOffset = fieldMovement(cameraPosition, previousCameraPosition);
             ivec3 workGroupOffset = ivec3(gl_WorkGroupID * gl_WorkGroupSize) - 1;
 
             PopulateSharedIndex(imgCoordOffset, workGroupOffset, i);
@@ -152,7 +152,7 @@ void main() {
             lightRange = lightColorRange.a * 255.0;
             vec4 tintColorMask = unpackUnorm4x8(blockData.g);
             tintColor = srgbToLinear(tintColorMask.rgb);
-            mixMask = (blockData.g >> 24) & 0xFFFF;
+            mixMask = fieldMask(blockData.g >> 24, imgCoord - ivec3(LpvSize / 2u));
         }
 
         #if defined AURAM_LIGHT_BACKEND || defined AURAM_TINKERS_FLUID_BACKEND
