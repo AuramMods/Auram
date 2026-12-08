@@ -79,3 +79,25 @@ Two dry 300-frame walks per arm used the same loaded world and 256³ lighting. P
 Snapshot reuse alone increased median active snapshot time from about 0.60 to 0.79–0.85 ms. Incremental reconstruction cut the two windows’ median request-to-publication delays from 271 and 217 ms to 129 and 155 ms. Its cached raw LOD arrays occupied 97.3 MB at the median and peaked at 103.3 MB. The compact-cache experiment stores runs of block identifiers, the component of those arrays that the lighting reconstruction uses.
 
 Bulk row comparison reduced worker comparison time overlapping each rendered frame from 1.63 and 0.96 ms to 0.38 and 0.19 ms. Eighteen fixture configurations produced the same upload and copy boxes. Voxy commit `17005453` contains that change. Forge tests and the production slim-JAR build passed. The archive contains the full window results in reuse-ab-arms.txt and reuse-ab-publications.txt. An independent GPU readback also verified 81 PBO and 47 packed-host publications from the preceding transfer trial.
+
+### Wet shader passes and final framebuffer copies
+
+The wet Overworld scene reported 1.0 for both the Vapor input and shader precipitation. Stock averaged 21.90 ms of GPU world work in the first stationary profile, including 6.62 ms in composite12 (postprocessing and precipitation) and 4.57 ms in composite3 (including fog). All four moving weather profiles confirmed both rain inputs at 1.0. Each profiled window returned 300 GPU samples with no skipped frames or GL errors.
+
+| Shader trial | Stock pass medians (ms) | Candidate pass medians (ms) | Result |
+|---|---:|---:|---|
+| Skip erosion noise when fog shape is zero, stationary composite3 | 4.770, 4.172 | 4.794, 4.527 | No repeatable stationary pass saving. Moving p95 warrants a moving GPU profile. |
+| Simplify original caster vertex work, stationary shadow stage | 1.659, 2.081 | 1.658, 1.762 | Moving frame p95 rose from 65.00 to 69.20 ms. Discard. |
+| Sample camera precipitation in the fullscreen vertex shader, moving composite12 | 5.907, 5.856 | 5.972, 5.619 | Moving frame p99 rose from 104.58 to 117.12 ms. Discard. |
+| Use rain- and snow-specific constant arguments in the plane loops, moving composite12 | 6.151, 6.504 | 6.641, 6.284 | No repeatable pass saving. Discard. |
+
+The fog screenshots had a stock-repeat mean absolute difference of 5.44 on the 0–255 RGB scale. Across builds it ranged from 3.08 to 5.31. The matched canopy silhouette and cloud outline remained visible in all four captures. The weather animation and temporal noise continued between snapshots. Cross-build differences within the repeat range bound this test's sensitivity. Both sets of Windows-targeted exports linked 821 graphics programs and 24 compute stages each across 11 NVIDIA, AMD and Intel configurations on the Mac. The archive contains both link reports and the original sources.
+
+The final-pass copy trial changed five framebuffer-to-texture copies per frame to direct texture-image copies in the same hidden JVM. Each method ran twice with a stationary camera and twice in motion.
+
+| Route | Stock frame p50 / p95 / p99 (ms) | Direct copy p50 / p95 / p99 (ms) | Stock over 16.67 / 12.50 ms | Direct over 16.67 / 12.50 ms |
+|---|---:|---:|---:|---:|
+| Stationary | 23.71 / 42.22 / 53.00 | 21.25 / 34.94 / 46.12 | 87.12% / 98.83% | 79.93% / 98.83% |
+| Moving | 30.45 / 57.15 / 77.81 | 29.79 / 47.53 / 72.69 | 93.31% / 98.83% | 97.83% / 100.00% |
+
+During the moving windows, the observed median CPU wall time spent issuing those five copies was 0.092 and 0.096 ms/frame on stock, 0.075 and 0.070 ms/frame with direct copy. The overall moving final-pass mean was 0.257 versus 0.254 ms. The large frame-tail change cannot be attributed to time inside the copy calls. The order-reversed trial and same-frame GPU readbacks test this candidate before any production decision. The full per-window results and call counts are in final-ab-scoped-gl.json, final-static-arms.txt and final-moving-arms.txt.
