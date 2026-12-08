@@ -133,3 +133,20 @@ The median frame started 15 command buffers when walking and 14 when turning. In
 Before Instruments attached, Atum p50/p95/p99 were 18.55/25.04/28.02 ms standing, 22.00/28.07/34.47 turning, 26.20/40.03/49.14 on the first walk and 24.17/39.18/59.28 on its repeat. A separate Overworld control measured 22.58/35.15/48.64 standing, 28.28/51.79/74.00 turning, 27.86/55.64/74.65 on dry movement and 35.91/56.03/70.75 with both rain inputs confirmed wet. These runs still issued one LPV timer query per scored frame. The combined controls omit that query to measure its influence.
 
 A 12-second native sample captured 819 Overworld render-thread stacks during diagnostic setup and wet movement. The outermost named GLA entry points included 47 stacks in glDrawElements, 36 in glMultiDrawElementsBaseVertex, 24 in glClear, 13 in glTexSubImage3D and eight in glBufferSubData. Sixty-nine stacks included Metal command-buffer submission. The largest group of 619 samples had another or unresolved outer entry. The archive contains the trace, raw native sample, aligned frame CSVs, atum-short-driver-report.txt and overworld-light-native-report.txt.
+
+### Repeated wet biome lookups and Vapor mask upload
+
+Eight settled walks with both precipitation inputs at 1.0 compared the seeded-corner cache against caching the winning corner as well. The latter still resolves the biome at that corner from the current world. Four more walks isolated the CPU cost of packing the open-block mask for the compute shader.
+
+| Trial arm | Median active CPU work (ms) | Frame p50 / p95 / p99 (ms) | Per-window p95 range (ms) | Over 16.67 / 12.50 ms |
+|---|---:|---:|---:|---:|
+| Seeded corners | 4.676 | 33.74 / 50.43 / 66.04 | 49.40–52.87 | 99.41% / 100% |
+| Cached winning corner | 1.787 | 32.08 / 48.61 / 67.73 | 47.07–52.77 | 99.75% / 99.92% |
+| Scalar open-mask packing | 0.854–0.863 | 31.12 / 47.57 / 63.54 | 46.41–49.66 | 99.50% / 99.83% |
+| Bulk open-mask packing | 0.291–0.294 | 31.99 / 46.19 / 59.78 | 46.19–46.45 | 99.83% / 100% |
+
+Wet capture across all frames averaged 2.472 ms with the seeded corners and 1.210 ms with the winning corner. Every one of the 519 full 33³ reference masks matched, including 430 with positive biome-query counts. The visual fixture observed 21,896 occupied Vapor texels through changed cover and 15,119 after shader reload. Cross-arm screenshot RGB mean absolute differences ranged from 3.88 to 9.86 against 10.52 for the stock repeat.
+
+The open-mask GPU upload itself took about 0.09 ms with either method. Each of 309 GPU readbacks matched all 549,250 reference words. The production implementation supports native little-endian bulk transfer and the existing scalar layout on big-endian buffers. The regression test exercises both byte orders, sparse and empty masks, and adjacent guard data.
+
+The three AuramCore source commits are 9490c7d6, b27e968b and 77be77bf. Their combined pre-release reobfuscated JarJar has SHA-256 b8a7898370090982fac4727eea9200f39360b2660bf4b8dcfcddf497e18514f5. The archive contains winner-ab.jfr, winner-ab-sampler-arms.txt, winner-ab-upload-details.txt and winner-ab-upload-arms.txt. These are individual trial results at the existing settings.
