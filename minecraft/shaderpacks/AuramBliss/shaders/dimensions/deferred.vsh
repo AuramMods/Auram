@@ -39,6 +39,9 @@ uniform vec3 sunPosition;
 uniform vec2 texelSize;
 uniform float sunElevation;
 uniform float eyeAltitude;
+#ifdef MOON_SHADER
+uniform ivec2 eyeBrightnessSmooth;
+#endif
 uniform float near;
 // uniform float far;
 uniform float frameTime;
@@ -282,6 +285,10 @@ void main() {
 			vec2 ij = R2_samples((frameCounter%2000)*maxITexp+i);
 			vec2 tc = 0.5 + (ij-0.5) * 0.7;
 			vec3 sp = texture2D(colortex6, tc/16. * resScale+vec2(0.375*resScale.x+4.5*texelSize.x,.0)).rgb;
+			#ifdef MOON_SHADER
+				// Unlit lunar shadows and the vacuum sky can be exactly black.
+				sp = max(sp, vec3(0.00003051757));
+			#endif
 			avgExp += log(luma(sp));
 			avgB += log(min(dot(sp,vec3(0.07,0.22,0.71)),8e-2));
 	}
@@ -303,6 +310,14 @@ void main() {
 	#ifdef TWILIGHT_SHADER
 		// Preserve the night level when auto exposure adapts to a dark view.
 		exposure = clamp(targetExposure, 0.0, TWILIGHT_EXPOSURE_LIMIT) * EXPOSURE_MULTIPLIER;
+	#elif defined MOON_SHADER
+		// Meter the sunlit surface by its incident light. Black sky coverage varies with camera pitch.
+		float daylight = moonSunVisibility(sunElevation);
+		float skylight = smoothstep(0.0, 240.0, float(eyeBrightnessSmooth.y));
+		// Match the direct-light units used by lunar terrain (deferred LUT scale / shading divisor).
+		float incident = sunColor.r * (150.0 / 80.0) * max(sunElevation, 0.35);
+		float surfaceExposure = 1.0 / max(incident, 1.0);
+		exposure = mix(targetExposure, surfaceExposure, daylight * skylight) * EXPOSURE_MULTIPLIER;
 	#elif defined MIDNIGHT_SHADER
 		exposure = clamp(targetExposure, 0.0, MIDNIGHT_EXPOSURE_LIMIT) * EXPOSURE_MULTIPLIER;
 	#else
