@@ -251,3 +251,15 @@ The retained companion groups compatible terrain occupancy draws on macOS and re
 The stock minimal-probe run recorded 236 complete rainy walking frames within the Instruments trace. Median frame interval was 39.43 ms, render-thread CPU 34.65 ms, GPU active time 25.43 ms and main-thread command-buffer submission overlap 32.81 ms. Median client tick time was 17.56 ms. These clocks overlap. Explicit GPU waits occurred in eight trace-wide events totaling 75.19 ms. Their per-frame median and p95 were zero, with 11.10 ms at p99. The trace exported zero drawable-wait rows. Under these conditions, eliminating explicit waits alone cannot recover the frame budget. In contrast, the repeated Atum walk measured 7.17 ms median GPU activity and 23.03 ms render-thread CPU.
 
 GPU interval exports and frame-by-frame intersections are archived under minimal-stock-a-overworld-metal-* and minimal-stock-a-overworld-aligned.csv. Instruments ran during a separate diagnostic window after the four scored scenes. Before Instruments started, the scored stock rainy walk measured 34.54 / 48.11 / 93.48 ms p50 / p95 / p99. Both local weather inputs were wet, and a subsequent 256³ readback reported 1,470,772 occupied cells, 2,663 emitting cells and zero GL errors.
+
+### Production delivery
+
+AuramCore 1.0.310 and Forge Voxy 0.4.54-beta.1 were published from their production branches. The Prism instance received the downloaded runtime jars. The respective SHA-256 digests matched the builds, GitHub release assets, installed files, campaign checkout and replay inputs. The pack-owned companion uses its existing filename.
+
+| Component | Retained source cycles | Release source | Pack commit | Installed file and SHA-256 |
+|---|---|---|---|---|
+| AuramCore | 9490c7d6, b27e968b, 77be77bf | 82cd9825 | 4c12947d | AuramCore-1.0.310.jar · `9cc0e4526c8a03c23bae47d1f1fb54f38da853f699ebf07e24be5fe895c6900a` |
+| Forge Voxy | 17005453, 4a2fc7ba, c1857f7f | 4edf3d20 | 6e7127e6 | neo-voxy-0.4.54-beta.1.jar · `1c23846a17e05f4c46fb7ed35bcdc90783c64f719ee3fed3f204a7a601e7e70d` |
+| Companion | 926be68f | 926be68f | 926be68f | auramphoton-compat-0.1.0-dh333.jar · `bbb87022ce9af1eb3d3a4914bcf11cababd9e501049346f54876e4671a6caf73` |
+
+The prior installed filenames were AuramCore-1.0.309.jar and neo-voxy-0.4.53-beta.1.jar. The Core production build ran all 274 tests, including its bootstrap test. The Voxy Forge build passed 123 tests and skipped the adjacent-column write benchmark. All code entries in the release jars matched the game-tested candidates. Core differed in its manifest and mod metadata. Voxy differed in mod metadata and in line ordering of its 20-line access transformer file. The same 20 lines were present. Both repositories and the pack accepted fast-forward pushes; the scoped commits are on the production branches. Voxy retained its prerelease designation. The pack content update did not publish a launcher build. [AuramCore release](https://github.com/AuramMods/AuramCore/releases/tag/1.0.310) · [Forge Voxy prerelease](https://github.com/AuramMods/voxy/releases/tag/v0.4.54-beta.1) · [Pack delivery](https://github.com/AuramMods/Auram/commit/6e7127e6)
