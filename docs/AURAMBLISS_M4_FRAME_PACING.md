@@ -188,3 +188,19 @@ The intermediate build used AuramCore’s seeded biome corner offsets and Voxy�
 In rain, the combined build reduced mean render-thread CPU from 25.95 to 21.17 ms per frame. Inclusive Vapor tick wall time fell from 7.37 to 1.84 ms, client tick from 11.93 to 9.78 ms, and rendering rose from 17.14 to 19.10 ms. Wet movement still missed the 60 FPS frame budget in every interval. The first and repeated Atum walks improved from stock p95s of 35.11 and 35.12 ms to 33.10 and 30.86 ms. Overworld turning p95 rose from 34.93 to 39.92 ms. The repeat controls and exact-file comparisons determine how much of each change persists across launches.
 
 The active AuramBliss shader tree and quality settings matched stock. The all-three-Core input JAR was b8a7898370090982fac4727eea9200f39360b2660bf4b8dcfcddf497e18514f5 and Voxy was 5d490044fd846c673d5a74ede4e1e7e79cab0914fe0380c64c5011f4dbc92134. The archive keeps full-resolution images, packed-depth measurements, raw and comment-free property values, and per-window CPU observations alongside the combined-core-voxy and combined-bulk-corners runs.
+
+### Fenced textures for animated atlas uploads
+
+When the stock GLA renderer has three pending staging textures, it falls back to an upload per sprite region. Eight settled rainy walks alternated the stock limit with a twelve-page limit. Both paths preserved upload order, source pixels and fences. The extra pages consume at most 9 MiB of texture storage, allocated on demand.
+
+| Measurement | Three pages | Twelve pages |
+|---|---:|---:|
+| Atlas wall time per frame, range of four window means | 1.27–1.60 ms | 0.31–0.36 ms |
+| Atlas wall time per frame, range of four window p95s | 9.65–18.14 ms | 0.66–0.78 ms |
+| Whole frame p50 / p95 / p99 | 33.79 / 51.49 / 72.62 ms | 32.85 / 48.48 / 63.72 ms |
+| Window p95 range | 51.05–52.52 ms | 46.58–51.08 ms |
+| Over 16.67 / 12.50 ms | 99.58% / 100% | 99.58% / 99.92% |
+
+Counters from complete one-second intervals inside the four stock walks recorded 45 exhausted-page batches and 225 single-region fallback copies. The expanded pool used one of the extra pages on 55 occasions with zero fallback copies in its matched intervals. After timing, 210 GPU readbacks verified the destination region against the original staged RGBA pixels. The post-reload snapshot confirmed the active pipeline at 1920 × 982 with zero GL errors.
+
+Retained in Voxy commit 4a2fc7ba. The Forge client tests and slimJar task passed. The clean pre-release artifact containing both Voxy changes has SHA-256 ebd91fc18311a00a7844657ff21959b62f6a46032a57e750982c7c1a0adf5124. The archive contains atlas-pages-ab-arms.txt, atlas-pages-ab-counters.txt, the actual console with parity observations and the scored JFR.
