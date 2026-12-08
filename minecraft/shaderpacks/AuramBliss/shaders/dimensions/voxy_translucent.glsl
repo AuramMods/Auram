@@ -10,9 +10,6 @@
 #ifdef MOON_SHADER
     #include "/lib/block_light.glsl"
 #endif
-#ifdef DH_OVERDRAW_PREVENTION
-    #include "/lib/dh_chunk_transition.glsl"
-#endif
 
 layout(location = 0) out vec4 FORWARD_RENDERED_COLOR;
 layout(location = 1) out vec4 TINT_AND_MASK;
@@ -24,23 +21,10 @@ vec3 voxyViewPosition() {
 }
 
 #ifdef DH_OVERDRAW_PREVENTION
-bool voxy_keepWaterWithNearDepth(float nearDepth) {
-    vec3 viewPosition = voxyViewPosition();
-    if (nearDepth < 1.0 - 1e-5) {
-        vec4 nearClip = gbufferProjection * vec4(viewPosition, 1.0);
-        float waterDepth = nearClip.z / nearClip.w * 0.5 + 0.5;
-        if (waterDepth >= nearDepth) return false;
-    }
-    #ifdef VOXY_SUBMITTED_NEAR_COVERAGE
-        // Opaque depth beneath the water does not prove a near water mesh exists.
-        if (!submittedNearInterior(nearSectionReadiness())) return true;
-    #endif
-    vec3 waterPosition = (vxModelViewInv * vec4(viewPosition, 1.0)).xyz;
-    return dhTransitionDither(frameCounter) < voxyWaterCoverage(dhChunkDistance(waterPosition), vxNearRenderDistance);
-}
-
-bool voxy_keepWaterOverlap() {
-    return voxy_keepWaterWithNearDepth(1.0);
+bool voxy_inFrontOfNearDepth(float nearDepth) {
+    if (nearDepth >= 1.0 - 1e-5) return true;
+    vec4 nearClip = gbufferProjection * vec4(voxyViewPosition(), 1.0);
+    return nearClip.z / nearClip.w * 0.5 + 0.5 < nearDepth;
 }
 #endif
 

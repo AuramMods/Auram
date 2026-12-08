@@ -47,13 +47,6 @@ uniform sampler2D depthtex0;
 	uniform sampler2D dhDepthTex;
 	uniform sampler2D dhDepthTex1;
 	#include "/lib/dh_chunk_transition.glsl"
-#elif defined VOXY && defined DH_OVERDRAW_PREVENTION && !defined HAND && !defined ENTITIES && !defined BLOCKENTITIES
-	#define AURAM_VOXY_WATER_TRANSITION
-	uniform sampler2D vxDepthTexTrans;
-	uniform sampler2D vxDepthTexOpaque;
-	uniform mat4 vxProjInv;
-	uniform float vxNearRenderDistance;
-	#include "/lib/dh_chunk_transition.glsl"
 #endif
 uniform sampler2D colortex12;
 uniform sampler2D colortex14;
@@ -511,16 +504,6 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 			// The DH water pass has already selected its pixels. Use water from one pass per pixel.
 			if (lodFront < lodOpaque && dhMatchesSurface(lodFront, dhProjectionInverse, viewPos)) discard;
 		}
-	#elif defined AURAM_VOXY_WATER_TRANSITION
-		if (isWater && vxNearRenderDistance > 0.0) {
-			vec2 lodUv = gl_FragCoord.xy * texelSize / RENDER_SCALE;
-			float lodFront = texture2D(vxDepthTexTrans, lodUv).r;
-			float lodOpaque = texture2D(vxDepthTexOpaque, lodUv).r;
-			// Voxy already chose the overlap pixels. Yield only to the same water surface.
-			float oneBlockInView = -viewPos.z / max(length(viewPos), 1.0);
-			if (lodFront > 0.0 && lodFront < lodOpaque
-			    && abs(dhViewDepth(lodFront, vxProjInv) + viewPos.z) <= oneBlockInView) discard;
-		}
 	#endif
 	bool isReflectiveEntity = abs(MATERIALS - 0.8) < 0.01;
 	bool isReflective = abs(MATERIALS - 0.7) < 0.01 || isWater || isReflectiveEntity;
@@ -861,11 +844,6 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
                     float historyCoverage = smoothstep(0.5, 16.0, min(historyEdge.x, historyEdge.y));
                     if (historyCoverage > 0.0) {
                         Reflections.a = historyCoverage;
-						#ifdef AURAM_VOXY_WATER_TRANSITION
-						if (isWater && vxNearRenderDistance > 0.0) {
-							Reflections.a *= 1.0 - voxyWaterCoverage(dhChunkDistance(feetPlayerPos), vxNearRenderDistance);
-						}
-						#endif
 						Reflections.rgb = texture2D(colortex5, previousPosition.xy).rgb * Metals;
 					}
 				}
