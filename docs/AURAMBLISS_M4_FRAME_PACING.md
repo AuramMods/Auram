@@ -115,3 +115,21 @@ The fixture summoned 20 entities and used the normal Oculus caster draws for eve
 For 16 stationary terrain draws, the stock path issued 240 state reads and 32 framebuffer binds. The batch issued 16 reads while recording commands, then 48 reads and six framebuffer binds while drawing the same 16 submissions. Stationary immediate replay averaged 0.901 ms/frame on stock. Batched command capture averaged 0.031 ms/frame, and the two batched flush windows averaged 0.399 and 0.471 ms/frame. Moving replay fell from 1.121 ms/frame to 0.047 ms of command capture plus 0.480–0.528 ms of flush work. Frame p95 improved in motion and worsened in the stationary scene.
 
 Two same-frame comparisons matched all 16,777,216 shadow occupancy cells. All six arm snapshots returned nonempty occupancy and zero GL errors. Individual images include moving entities and clouds. Some cross-build differences exceeded the single stock-repeat RGB difference, so those images cannot establish exact pixel equality. The same-frame comparison directly verifies the lighting input. Separately, two final framebuffer copy checks each observed changes in all five destinations. The direct and original copies matched across 9,427,200 destination pixels per view. The archive includes shadow-repeat-scoped-gl.json, shadow-repeat-readbacks.json and shadow-repeat-views.jpg.
+
+### Where the Atum client spent its frame
+
+An eight-second Metal System Trace attached to the hidden Atum JVM after four lightly instrumented windows. The trace overlapped 96 complete walking frames and 171 turning frames. Times below are median / p95 milliseconds, aligned on the trace and JFR clocks.
+
+| Atum measurement | Walking | Turning |
+|---|---:|---:|
+| Frame interval | 26.14 / 39.44 | 22.70 / 36.93 |
+| Render-thread CPU | 23.22 / 30.78 | 20.11 / 25.29 |
+| GPU active for this client | 7.38 / 8.05 | 7.69 / 8.77 |
+| Main-thread Metal command-buffer submission spans | 17.76 / 28.58 | 16.88 / 24.97 |
+| Window update and swap wall time | 1.00 / 4.10 | 0.98 / 4.18 |
+
+The median frame started 15 command buffers when walking and 14 when turning. Instruments submission spans include command encoding and can overlap other frame work. The driver recorded three explicit GPU waits totaling 0.495 ms over the trace. Main-thread memory wiring totaled 3.645 ms over 849 events. The exported Core Animation drawable-wait table contained zero rows. The captured Atum frames have substantial render-thread and command-encoding cost even with GPU execution under 9 ms at p95.
+
+Before Instruments attached, Atum p50/p95/p99 were 18.55/25.04/28.02 ms standing, 22.00/28.07/34.47 turning, 26.20/40.03/49.14 on the first walk and 24.17/39.18/59.28 on its repeat. A separate Overworld control measured 22.58/35.15/48.64 standing, 28.28/51.79/74.00 turning, 27.86/55.64/74.65 on dry movement and 35.91/56.03/70.75 with both rain inputs confirmed wet. These runs still issued one LPV timer query per scored frame. The combined controls omit that query to measure its influence.
+
+A 12-second native sample captured 819 Overworld render-thread stacks during diagnostic setup and wet movement. The outermost named GLA entry points included 47 stacks in glDrawElements, 36 in glMultiDrawElementsBaseVertex, 24 in glClear, 13 in glTexSubImage3D and eight in glBufferSubData. Sixty-nine stacks included Metal command-buffer submission. The largest group of 619 samples had another or unresolved outer entry. The archive contains the trace, raw native sample, aligned frame CSVs, atum-short-driver-report.txt and overworld-light-native-report.txt.
