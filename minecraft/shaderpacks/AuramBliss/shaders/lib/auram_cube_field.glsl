@@ -1,20 +1,7 @@
 #ifndef AURAM_CUBE_FIELD
 #define AURAM_CUBE_FIELD
-#include "/lib/auram_cube_axes.glsl"
+#include "/lib/auram_cube_history.glsl"
 uniform ivec3 auramCubeCameraStep;
-
-uniform int auramCubeHistoryFace;
-uniform vec3 auramCubeCameraDelta;
-
-// Inverse of the previous storage face's axis rotation.
-vec3 previousFaceDirection(vec3 v) {
-    if (auramCubeHistoryFace == 2) return vec3(-v.y, v.x, v.z);
-    if (auramCubeHistoryFace == 3) return vec3(-v.x, -v.y, v.z);
-    if (auramCubeHistoryFace == 4) return vec3(v.y, -v.x, v.z);
-    if (auramCubeHistoryFace == 5) return vec3(v.x, v.z, -v.y);
-    if (auramCubeHistoryFace == 6) return vec3(v.x, -v.z, v.y);
-    return v;
-}
 
 vec3 fieldRelativePosition(vec3 playerPos, vec3 camera) {
     return auramCubeViewFace == 0 ? playerPos + fract(camera)

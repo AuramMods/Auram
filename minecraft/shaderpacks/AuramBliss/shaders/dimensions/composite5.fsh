@@ -322,7 +322,7 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 		}
 	#endif
 
-	if (auramCubeViewFace != 0 && auramCubeHistoryFace == 0) return vec4(currentFrame, 1.0);
+	if (!auramHistoryAvailable()) return vec4(currentFrame, 1.0);
 	vec2 previousUV;
 	if (sky) {
 		// Empty depth represents a direction, with no camera translation or LOD projection.
@@ -344,8 +344,7 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 			vec3 viewPos = toScreenSpace(closestToCamera);
 		#endif
 		vec3 playerPos = mat3(gbufferModelViewInverse) * viewPos + gbufferModelViewInverse[3].xyz;
-		if (auramCubeViewFace != 0) playerPos = previousFaceDirection(cubeFieldDirection(playerPos) + auramCubeCameraDelta);
-		else playerPos += cameraPosition - previousCameraPosition;
+		playerPos = auramPreviousPlayerPosition(playerPos, cameraPosition - previousCameraPosition);
 		vec3 previousPosition = mat3(gbufferPreviousModelView) * playerPos + gbufferPreviousModelView[3].xyz;
 		#ifdef AURAM_LOD_DEPTH
 			previousPosition = toClipSpace3Prev_DH(previousPosition, noNearSurface);

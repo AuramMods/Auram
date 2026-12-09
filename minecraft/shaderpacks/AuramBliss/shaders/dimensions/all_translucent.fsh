@@ -107,6 +107,7 @@ uniform vec3 nsunColor;
 #include "/lib/sky_gradient.glsl"
 #include "/lib/water_cloud_reflection.glsl"
 #include "/lib/waterBump.glsl"
+#include "/lib/auram_cube_history.glsl"
 #include "/lib/auram_cube_water.glsl"
 
 #if defined BorderFog && defined OVERWORLD_SHADER
@@ -846,13 +847,13 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 			#ifdef SCREENSPACE_REFLECTIONS
 				float reflectLength = 0.0;
 				vec3 rtPos = rayTrace(reflectedVector, viewPos.xyz, interleaved_gradientNoise_temporal(), fresnel, isEyeInWater == 1,reflectLength);
-				if (rtPos.z < 1.0){
-					vec3 previousPosition = mat3(gbufferModelViewInverse) * toScreenSpace(rtPos) + gbufferModelViewInverse[3].xyz + cameraPosition-previousCameraPosition;
+				if (rtPos.z < 1.0 && auramHistoryAvailable()){
+					vec3 previousPosition = auramPreviousPlayerPosition(mat3(gbufferModelViewInverse) * toScreenSpace(rtPos) + gbufferModelViewInverse[3].xyz, cameraPosition - previousCameraPosition);
 					previousPosition = mat3(gbufferPreviousModelView) * previousPosition + gbufferPreviousModelView[3].xyz;
 					previousPosition.xy = projMAD(gbufferPreviousProjection, previousPosition).xy / -previousPosition.z * 0.5 + 0.5;
 					vec2 historyEdge = min(previousPosition.xy, 1.0 - previousPosition.xy) / texelSize;
                     float historyCoverage = smoothstep(0.5, 16.0, min(historyEdge.x, historyEdge.y));
-                    if (historyCoverage > 0.0) {
+                    if (previousPosition.z < 0.0 && historyCoverage > 0.0) {
                         Reflections.a = historyCoverage;
 						Reflections.rgb = texture2D(colortex5, previousPosition.xy).rgb * Metals;
 					}
