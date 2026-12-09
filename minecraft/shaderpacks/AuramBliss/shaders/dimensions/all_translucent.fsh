@@ -669,9 +669,10 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 		if (auramTentInterior) AmbientLightColor = auramTentNeutralLight(AmbientLightColor);
 
 		vec3 ambientcoefs = worldSpaceNormal / dot(abs(worldSpaceNormal), vec3(1.0));
-		float SkylightDir = ambientcoefs.y*1.5;
+		vec3 surfaceUp = auramSurfaceUp(feetPlayerPos);
+		float SkylightDir = dot(ambientcoefs, surfaceUp)*1.5;
 		
-		float skylight = max(pow(viewToWorld(flatnormal).y*0.5+0.5,0.1) + SkylightDir, 0.2);
+		float skylight = max(pow(clamp(dot(viewToWorld(flatnormal), surfaceUp)*0.5+0.5, 0.0, 1.0),0.1) + SkylightDir, 0.2);
 		AmbientLightColor *= skylight;
 		
 		Indirect_lighting = doIndirectLighting(AmbientLightColor, MinimumLightColor, lightmap.y);

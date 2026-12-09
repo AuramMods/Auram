@@ -18,6 +18,7 @@
 
 #include "/lib/util.glsl"
 #include "/lib/res_params.glsl"
+#include "/lib/auram_cube_axes.glsl"
 #include "/lib/voxy_scattering.glsl"
 
 
@@ -1309,10 +1310,11 @@ void main() {
 			float skylight = 1.0;
 		
 			#if indirect_effect == 0 || indirect_effect == 1 || indirect_effect == 2
-				float SkylightDir = (slopednormal / dot(abs(slopednormal),vec3(1.0))).y*1.5;
+				vec3 surfaceUp = auramSurfaceUp(feetPlayerPos);
+				float SkylightDir = dot(slopednormal, surfaceUp) / dot(abs(slopednormal),vec3(1.0))*1.5;
 				if(isGrass) SkylightDir = 1.5;
 
-				skylight = max(pow(viewToWorld(FlatNormals).y*0.5+0.5,0.1) + SkylightDir, 0.2 + (1-lightmap.y)*0.8);
+				skylight = max(pow(clamp(dot(viewToWorld(FlatNormals), surfaceUp)*0.5+0.5, 0.0, 1.0),0.1) + SkylightDir, 0.2 + (1-lightmap.y)*0.8);
 
 				#if indirect_effect == 1
 					skylight =  min(skylight, mix(0.95, 2.5, pow(1-pow(1-SSAO_SSS.x, 0.5),2.0)	));
