@@ -2,6 +2,13 @@
 #define AURAM_BLISS_OPTICS_PORTAL_ATMOSPHERE
 
 #ifdef AURAM_OPTICS_PORTALS
+#include "/lib/midnight_atmosphere.glsl"
+
+bool opticsPortalIsMidnight(int view) {
+    return textureSize(opticsPortalContexts, 0).x >= 11
+        && texelFetch(opticsPortalContexts, ivec2(10, view), 0).w == 1.0;
+}
+
 int opticsPortalParent(int view) {
     int parent = int(texelFetch(opticsPortalContexts, ivec2(10, view), 0).z);
     return parent > 0 && parent < view ? parent : 0;
@@ -25,6 +32,9 @@ vec3 opticsPortalFog(vec3 color, int view, float distance) {
     float skylight = texelFetch(opticsPortalContexts, ivec2(2, view), 0).a;
     float scale = texelFetch(opticsPortalContexts, ivec2(3, view), 0).y;
     float start = texelFetch(opticsPortalContexts, ivec2(4, view), 0).a;
+    if (opticsPortalIsMidnight(view)) {
+        return mix(color, midnightTint * 0.032, opticsPortalFogAmount(distance * scale * MIDNIGHT_FOG_DENSITY, 0.0, fog.a));
+    }
     float end = skylight > 0.0 ? max(fog.a, 640.0) : fog.a;
     return mix(color, toLinear(fog.rgb) * mix(1.0, skyFactor, skylight),
         opticsPortalFogAmount(distance * scale, start, end));

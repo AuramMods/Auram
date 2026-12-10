@@ -867,9 +867,11 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
     if (lodDistance > 0.0) hit = normalize(hit) * lodDistance / environment.y;
     vec3 entry = toScreenSpace(vec3(uv, entryDepth));
     vec3 direction = normalize(mat3(gbufferModelViewInverse) * hit);
+    bool midnight = opticsPortalIsMidnight(view);
     vec3 fogColor = toLinear(fog.rgb);
     vec3 skyColor = toLinear(sky.rgb) * sky.a * Sky_Brightness;
     if (depth >= 1.0 && lodDistance == 0.0) {
+        if (midnight) return midnightSkyRadiance(direction) * (4000.0 / 30.0) * Sky_Brightness;
         if (sun.a == 0.0) return fogColor;
         float sunDisk = smoothstep(0.9999, 0.99996, dot(direction, sun.xyz)) * sky.a * (1.0 - environment.z);
         return mix(fogColor * sky.a, skyColor, smoothstep(-0.02, 0.45, direction.y)) + sunDisk * vec3(3.0, 2.85, 2.5);
@@ -877,12 +879,14 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
 
     float light = clamp((lightmap.y - 0.05) * 1.06, 0.0, 1.0);
     float skyExposure = pow(light, 2.5) * sun.a;
-    vec3 ambient = vec3(MIN_LIGHT_AMOUNT * 0.01 + environment.x);
+    vec3 ambient = midnight ? midnightTint * min(MIN_LIGHT_AMOUNT, 0.0005)
+        : vec3(MIN_LIGHT_AMOUNT * 0.01 + environment.x);
     if (sun.a == 0.0) ambient += fogColor * 0.25;
-    ambient += skyColor * skyExposure * ambient_brightness * 0.7;
+    ambient += (midnight ? midnightSkyRadiance(vec3(0.0, 1.0, 0.0)) : skyColor)
+        * skyExposure * ambient_brightness * 0.7;
     float incidence = max(dot(normal, sun.xyz), 0.0);
     vec2 sunAndShadow = opticsPortalSunAndShadow(view, sun.y);
-    float direct = incidence * max(sunAndShadow.x, 0.0) * skyExposure * sky.a;
+    float direct = midnight ? 0.0 : incidence * max(sunAndShadow.x, 0.0) * skyExposure * sky.a;
     if (sunAndShadow.y > 0.0 && direct > 0.0) {
         vec3 receiver = (gbufferModelViewInverse * vec4(hit, 1.0)).xyz;
         direct *= opticsPortalShadow(view, int(sunAndShadow.y) - 1, receiver, normal, incidence);
