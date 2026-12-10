@@ -29,6 +29,7 @@ import org.lwjgl.system.Platform;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -67,6 +68,7 @@ public final class RasterLightVolume implements AutoCloseable {
     private final float[] chunkOffset = new float[3];
     private final Map<Integer, Integer> entityChunkOffsets = new HashMap<>();
     private final Map<EntityAttributes, EntityReplay> entityPrograms = new HashMap<>();
+    private EntityReplay entityFrameUniforms;
     private boolean capturedBlissEntityDraw;
     private boolean capturingBlissEntityBatch;
     private int transportProgram;
@@ -397,11 +399,15 @@ public final class RasterLightVolume implements AutoCloseable {
 
     private void replayEntities(int shader, int count, int type, EntityAttributes attributes, Matrix4fc modelView) {
         if (shader == 0) return;
+        if (deferTerrain) flushTerrain();
 
         EntityReplay replay = entityPrograms.computeIfAbsent(attributes, this::linkEntityReplay);
         glProgramUniformMatrix4fv(replay.program(), replay.modelView(), false, modelView.get(drawMatrix));
-        glProgramUniformMatrix4fv(replay.program(), replay.shadowInverse(), false, shadowMatrix);
-        glProgramUniform3fv(replay.program(), replay.camera(), camera);
+        if (entityFrameUniforms != replay) {
+            glProgramUniformMatrix4fv(replay.program(), replay.shadowInverse(), false, shadowMatrix);
+            glProgramUniform3fv(replay.program(), replay.camera(), camera);
+            entityFrameUniforms = replay;
+        }
         glProgramUniform1i(replay.program(), replay.renderStage(), GbufferPrograms.getCurrentPhase().ordinal());
         int location = entityChunkOffsets.computeIfAbsent(shader, glProgram -> glGetUniformLocation(glProgram, "iris_ChunkOffset"));
         if (location < 0) {
@@ -429,9 +435,70 @@ public final class RasterLightVolume implements AutoCloseable {
     private record EntityReplay(int program, int modelView, int chunkOffset, int shadowInverse, int camera,
             int renderStage) {}
 
+    private boolean deferTerrain;
+    private int terrainDrawCount;
+    private final ArrayList<TerrainDraw> terrainDraws = new ArrayList<>();
+
+    private static final class TerrainDraw {
+        ByteBuffer arguments;
+        int vertexArray, indexType, count;
+        float x, y, z;
+
+        void capture(long counts, long indices, long baseVertices, int draws) {
+            // Embeddium reuses the native command arrays for its next region.
+            int bytes = Math.multiplyExact(draws, Long.BYTES + 2 * Integer.BYTES);
+            if (arguments == null) arguments = MemoryUtil.memAlloc(bytes);
+            else if (arguments.capacity() < bytes) arguments = MemoryUtil.memRealloc(arguments, bytes);
+            long address = MemoryUtil.memAddress(arguments);
+            MemoryUtil.memCopy(indices, address, 8L * draws);
+            MemoryUtil.memCopy(counts, address + 8L * draws, 4L * draws);
+            MemoryUtil.memCopy(baseVertices, address + 12L * draws, 4L * draws);
+            count = draws;
+        }
+
+        void submit() {
+            long address = MemoryUtil.memAddress(arguments);
+            nglMultiDrawElementsBaseVertex(GL_POINTS, address + 8L * count, indexType, address, count,
+                    address + 12L * count);
+        }
+    }
+
+    public static void enterTerrainPass() {
+        if (active == null) return;
+        active.deferTerrain = active.capturing && active.bliss && Platform.get() == Platform.MACOSX;
+        active.terrainDrawCount = 0;
+    }
+
+    public static void leaveTerrainPass() {
+        if (active == null || !active.deferTerrain) return;
+        active.deferTerrain = false;
+        active.flushTerrain();
+    }
+
+    private void flushTerrain() {
+        if (terrainDrawCount == 0) return;
+        int previousVao = glGetInteger(GL_VERTEX_ARRAY_BINDING);
+        int activeUnit = glGetInteger(GL_ACTIVE_TEXTURE);
+        try (DrawState draw = new DrawState(0, true);
+                TextureBinding material = TextureBinding.bind(0, GL_TEXTURE_2D, GL_TEXTURE_BINDING_2D, palette.texture())) {
+            draw.bind(occupancy.framebuffer(), occupancyProgram, atlasWidth, atlasHeight);
+            for (int i = 0; i < terrainDrawCount; i++) {
+                TerrainDraw region = terrainDraws.get(i);
+                glBindVertexArray(region.vertexArray);
+                glProgramUniform3f(occupancyProgram, regionOffsetLocation, region.x, region.y, region.z);
+                region.submit();
+            }
+            glProgramUniform3f(occupancyProgram, regionOffsetLocation, terrainRegionX, terrainRegionY, terrainRegionZ);
+        } finally {
+            glBindVertexArray(previousVao);
+            glActiveTexture(activeUnit);
+            terrainDrawCount = 0;
+        }
+        recordTerrainCapture();
+    }
+
     private void begin() {
-        capturing = false;
-        terrainBatch.reset();
+        entityFrameUniforms = null;
         capturingBlissEntityBatch = false;
         shadowInverse.set(ShadowRenderer.MODELVIEW).invert().get(shadowMatrix);
         try (DrawState draw = new DrawState(0, false)) {
@@ -449,6 +516,7 @@ public final class RasterLightVolume implements AutoCloseable {
     }
 
     private void uploadModelView(Matrix4fc matrix) {
+        if (deferTerrain) flushTerrain();
         if (occupancyProgram == 0) {
             // Oculus first patches its terrain programs at the start of the terrain pass.
             String source = pipeline.getSodiumTerrainPipeline().getShadowVertexShaderSource().orElseThrow();
@@ -484,6 +552,17 @@ public final class RasterLightVolume implements AutoCloseable {
     }
 
     private void replay(long counts, int type, long indices, int draws, long baseVertices) {
+        if (deferTerrain) {
+            if (terrainDrawCount == terrainDraws.size()) terrainDraws.add(new TerrainDraw());
+            TerrainDraw region = terrainDraws.get(terrainDrawCount++);
+            region.capture(counts, indices, baseVertices, draws);
+            region.vertexArray = glGetInteger(GL_VERTEX_ARRAY_BINDING);
+            region.indexType = type;
+            region.x = terrainRegionX;
+            region.y = terrainRegionY;
+            region.z = terrainRegionZ;
+            return;
+        }
         int activeUnit = bliss ? glGetInteger(GL_ACTIVE_TEXTURE) : 0;
         try (DrawState draw = new DrawState(0, true);
                 TextureBinding material = bliss ? TextureBinding.bind(0, GL_TEXTURE_2D, GL_TEXTURE_BINDING_2D,
@@ -494,6 +573,10 @@ public final class RasterLightVolume implements AutoCloseable {
         } finally {
             if (bliss) glActiveTexture(activeUnit);
         }
+        recordTerrainCapture();
+    }
+
+    private void recordTerrainCapture() {
         if (!capturedTerrain) {
             capturedTerrain = true;
             Iris.logger.info("Captured " + (bliss ? "AuramBliss" : "AuramPhoton")
@@ -596,6 +679,7 @@ public final class RasterLightVolume implements AutoCloseable {
 
     @Override
     public void close() {
+        for (TerrainDraw region : terrainDraws) MemoryUtil.memFree(region.arguments);
         terrainBatch.close();
         if (active == this) active = null;
         if (metal != null) {

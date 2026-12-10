@@ -17,6 +17,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = DefaultChunkRenderer.class, remap = false)
 abstract class EmbeddiumTerrainSectionsMixin {
+    @Inject(method = "render", at = @At("HEAD"))
+    private void beginPass(CallbackInfo ci) {
+        RasterLightVolume.enterTerrainPass();
+    }
+
+    @Inject(method = "render", at = @At(value = "INVOKE", target =
+            "Lme/jellysquid/mods/sodium/client/render/chunk/ShaderChunkRenderer;end(Lme/jellysquid/mods/sodium/client/render/chunk/terrain/TerrainRenderPass;)V"))
+    private void endPass(CallbackInfo ci) {
+        RasterLightVolume.leaveTerrainPass();
+    }
+
     @Shadow
     private static void addDrawCommands(MultiDrawBatch batch, long section, int faces, int indexMask) {
         throw new AssertionError();

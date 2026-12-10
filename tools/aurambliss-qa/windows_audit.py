@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import csv
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -36,9 +37,6 @@ def verify(work, compiler):
             images = (case / "images.txt").read_text().splitlines()
             groups = sorted({shader.parent for shader in case.rglob("shader.*")})
             compute = sum((group / "shader.comp").exists() for group in groups)
-            if not groups or (mode == "compute" and (len(images) != 4 or compute != 6)) or (mode != "compute" and (images or compute)):
-                raise RuntimeError(f"Unexpected shader or image coverage in {case}")
-
             def link(group):
                 stages = sorted(group.glob("shader.*"))
                 result = subprocess.run([compiler, "-l", *map(str, stages)], capture_output=True, text=True)
@@ -48,13 +46,19 @@ def verify(work, compiler):
                 return None
 
             failures = [failure for failure in pool.map(link, groups) if failure]
+            # The compute profile owns these four LPV images. Tool rendering can add images in every profile.
+            lpv = {"imgBlockData", "imgVoxelMask", "imgLpv1", "imgLpv2"}
+            names = set(re.findall(r"ImageInformation\[name=([^,]+)", "\n".join(images)))
+            expected_lpv = lpv if mode == "compute" else set()
+            if not groups or names & lpv != expected_lpv or compute != (6 if mode == "compute" else 0):
+                failures.append(f"Coverage mismatch: {len(groups)} programs, {compute} compute stages, images {sorted(names)}")
             report[name] = {"vendor": vendor, "mode": mode, "dh": dh == "true", "graphics": len(groups) - compute,
                             "compute": compute, "images": len(images), "failures": failures}
     (work / "link-results.json").write_text(json.dumps(report, indent=2) + "\n")
     print(f"Linked {sum(case['graphics'] for case in report.values())} graphics programs and "
           f"{sum(case['compute'] for case in report.values())} compute stages across {len(report)} cases")
     if any(case["failures"] for case in report.values()):
-        raise SystemExit(f"Link errors are listed in {work / 'link-results.json'}")
+        raise SystemExit(f"Shader audit failures are listed in {work / 'link-results.json'}")
 
 
 if __name__ == "__main__":

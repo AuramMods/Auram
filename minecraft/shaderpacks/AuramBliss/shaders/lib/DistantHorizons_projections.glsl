@@ -33,9 +33,6 @@ vec3 toScreenSpace_DH( vec2 texcoord, float depth, float DHdepth ) {
 }
 
 #ifdef AURAM_VOXY_DEPTH
-#ifdef DH_OVERDRAW_PREVENTION
-#include "/lib/voxy_opaque_depth.glsl"
-#endif
 
 bool auramHasVoxyDepth(float depth) {
     return depth > 0.0 && depth < 1.0;
@@ -63,16 +60,7 @@ float auramVisibleNearOpaqueDepth(vec2 uv, float nearDepth, float lodDepth) {
     vec2 viewDepth = (dhProjectionInverse * clip).zw;
     float lodZ = viewDepth.x / viewDepth.y;
     float gap = auramAxialDepth(nearDepth, gbufferProjectionInverse) + lodZ;
-    // For a point in front of the camera the projected match tolerance is
-    // between zero and 0.6 blocks. Resolve the clear cases along the view axis.
-    if (lodZ <= 0.0) {
-        if (gap <= 0.0) return nearDepth;
-        if (gap > 0.601) return 1.0;
-    }
-    vec2 viewXY = (dhProjectionInverse * clip).xy / viewDepth.y;
-    vec3 lod = vec3(viewXY, lodZ);
-    // A Voxy fragment beyond the match tolerance wrote its own material and depth.
-    return gap > auramVoxyOpaqueTolerance(lod) ? 1.0 : nearDepth;
+    return gap > 0.0 ? 1.0 : nearDepth;
 }
 
 vec2 auramVoxyFogSurface(vec2 uv, float nearFront, float nearOpaque, float lodFront, float lodOpaque) {

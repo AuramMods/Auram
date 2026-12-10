@@ -4,6 +4,22 @@ AuramBliss is Auram's port of Bliss v2.1.2 by X0nk, based on Chocapic13's shader
 
 Auram commit `bdd9d03` imported 344 runtime files. All 344 match upstream release `a0e48db09cdd1f2a7a39dd9eec5d54700486cbda` after normalizing CRLF line endings. The six omitted upstream files are in `shaders/template/` and generate block, item and entity properties. The tracking branch began from Auram build 327 plus the two existing pack commits through `4a8fa22`.
 
+## Find a frame-time spike in game
+
+Hold **F3** and tap **Y** during gameplay. Repeat the chord to close the overlay and clear its history. On a Mac configured to use media keys, hold **Fn** as well.
+
+The chart scrolls through ten seconds from left to right. Each column covers 100 ms and shows each feature’s largest measurement in that interval. The number on the right is that row’s **highest cost for a single frame in the last completed one-second window**. Numbers and row order update together once a second. **Frame** stays at the top. The remaining rows sort from largest peak to smallest. A brief Flood fill spike can top its row even if the slowest whole frame happened at a different time.
+
+The vertical marker and camera caption refer to the slowest whole frame in the ten-second graph. Follow the marker down the rows to see which features spiked in the same 100 ms. The caption records camera movement, turning and local precipitation. The graph uses a common logarithmic height scale.
+
+**Host** rows measure elapsed client-thread time, including driver calls and waits. World render includes work such as shadows, near terrain and Voxy opaque terrain. Client tick can include weather, Vapor and texture updates. Chunk upload measures the Embeddium upload call. Swap + events measures the display update, and FPS limiter measures time in Minecraft’s frame cap. These scopes overlap and their peaks can occur on different frames, so adding the rows will overcount.
+
+**GPU** rows use asynchronous OpenGL elapsed queries. A dash means no positive GPU sample was available for that pass in the displayed second. On GLA, compute flood fill can report zero even while it runs. Lighting groups the surface shading passes. Fog and Vapor share shader passes, as do procedural rain and postprocessing.
+
+## Local handheld light
+
+With AuramBliss handheld lights and colored lighting enabled, both hands contribute their item palette colors from a continuous position tied to the local player. The same light reaches surfaces, particles, shader precipitation and illuminated fog or Vapor. Placed sources and nearby players still use voxel transport. The local light uses distance falloff, so thin walls can transmit its glow.
+
 ## Baseline
 
 A disposable Overworld save ran with Minecraft 1.20.1, Forge 47.4.10, Oculus 1.8.0 and Embeddium 0.3.31. The Apple M4 Max reported OpenGL 4.1 Metal 91.7. Test windows were hidden and sampled for focus, with master volume zero, narrator off and accessibility onboarding off. Oculus shader debugging exported the transformed GLSL.

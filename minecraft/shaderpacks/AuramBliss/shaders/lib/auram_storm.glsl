@@ -3,36 +3,29 @@
 #if defined AURAM_LOCAL_WEATHER && defined VOLUMETRIC_CLOUDS && defined CloudLayer0
 
 const float auramFlashCellSize = 208.0;
+uniform vec4 auramStormGrid;
 #ifdef TWILIGHT_SHADER
-    const float auramFlashFrequency = 2.0;
     const float auramFlashSize = 0.70;
 #else
-    const float auramFlashFrequency = 1.0;
     const float auramFlashSize = 1.0;
 #endif
 const float auramFlashRadius = 111.0 * auramFlashSize;
 const float auramFlashMinChance = 0.5;
 
-vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness, float chance) {
+vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness) {
+    ivec2 local = ivec2(cell - auramStormGrid.xy);
+    int side = int(auramStormGrid.z);
+    if (any(lessThan(local, ivec2(0))) || any(greaterThanEqual(local, ivec2(side)))) return vec3(0.0);
+    int stride = int(auramStormGrid.w);
+    int index = local.y * side + local.x;
+    ivec2 clocks = ivec2(int(auramWeatherGrid.z) / 16, int(auramWeatherGrid.z) * 3 + 128);
+    vec4 pulse = texelFetch2D(auramWeather, clocks + ivec2(index % stride, index / stride), 0);
+    float age = auramWeatherTime - pulse.z;
+    if (pulse.w <= 0.0 || age < 0.0 || age >= 0.49) return vec3(0.0);
+
     float seed = auramRainHash(cell + vec2(29.0, 71.0));
-    float frequency = auramGlacioDimension ? 4.0 : auramFlashFrequency;
-    float period = mix(20.0, 34.0, seed) / (2.10 * frequency);
-    float clock = auramWeatherTime / period + seed;
-    float age = fract(clock) * period;
-    if (age >= 0.49) return vec3(0.0);
-
-    vec2 event = cell + vec2(floor(clock) * 2.13, floor(clock) * 4.37);
-    float eventSeed = auramRainHash(event + vec2(92.0, 19.0));
-    if (eventSeed < 0.37) return vec3(0.0);
-    // Keep the event's position independent of the additional precipitation roll.
-    float onset = max(auramFlashMinChance, auramRainHash(event + vec2(61.0, 43.0)));
-    if (chance <= onset) return vec3(0.0);
-    float fade = smoothstep(onset, min(1.0, onset + 0.08), chance);
-
-    vec2 center = vec2(eventSeed, auramRainHash(event + vec2(31.0, 67.0)));
-    center = (cell + mix(vec2(0.36), vec2(0.64), center)) * auramFlashCellSize;
     float coreY = base + thickness * mix(0.54, 0.71, seed);
-    vec3 offset = vec3(position.xz - center, (position.y - coreY) * 1.32);
+    vec3 offset = vec3(position.xz - pulse.xy, (position.y - coreY) * 1.32);
     float reach = 1.0 - smoothstep(10.5 * auramFlashSize, auramFlashRadius, length(offset));
 
     float first = smoothstep(0.0, 0.024, age) * (1.0 - smoothstep(0.055, 0.21, age));
@@ -40,12 +33,12 @@ vec3 auramStormPulse(vec3 position, vec2 cell, float base, float thickness, floa
     float flash = (first + 0.46 * second) * reach * reach;
     vec3 tint = auramGlacioDimension ? mix(vec3(0.15, 0.48, 1.0), vec3(0.29, 0.67, 1.0), seed)
                                     : mix(vec3(0.30, 0.30, 1.0), vec3(0.64, 0.31, 1.0), seed);
-    return tint * (8.97 * flash * fade);
+    return tint * (8.97 * flash * pulse.w);
 }
 
 vec3 auramStormFlash(vec3 position, float base, float top, float density, float precipitation) {
     float chance = precipitation * precipitation;
-    if (chance <= auramFlashMinChance) return vec3(0.0);
+    if (!auramWeatherActive || auramStormGrid.z == 0.0 || chance <= auramFlashMinChance) return vec3(0.0);
     float h = (position.y - base) / (top - base);
     float interior = smoothstep(0.20, 0.50, h) * (1.0 - smoothstep(0.76, 0.96, h))
                    * smoothstep(0.08, 0.39, density);
@@ -59,10 +52,10 @@ vec3 auramStormFlash(vec3 position, float base, float top, float density, float 
     const float border = auramFlashRadius / auramFlashCellSize - 0.36;
 
     // A pulse can cross a scheduling-cell boundary without a cut in its glow.
-    vec3 light = auramStormPulse(position, cell, base, top - base, chance);
-    if (edge.x < border) light += auramStormPulse(position, cell + vec2(neighbor.x, 0.0), base, top - base, chance);
-    if (edge.y < border) light += auramStormPulse(position, cell + vec2(0.0, neighbor.y), base, top - base, chance);
-    if (edge.x < border && edge.y < border) light += auramStormPulse(position, cell + neighbor, base, top - base, chance);
+    vec3 light = auramStormPulse(position, cell, base, top - base);
+    if (edge.x < border) light += auramStormPulse(position, cell + vec2(neighbor.x, 0.0), base, top - base);
+    if (edge.y < border) light += auramStormPulse(position, cell + vec2(0.0, neighbor.y), base, top - base);
+    if (edge.x < border && edge.y < border) light += auramStormPulse(position, cell + neighbor, base, top - base);
     return light * interior;
 }
 
