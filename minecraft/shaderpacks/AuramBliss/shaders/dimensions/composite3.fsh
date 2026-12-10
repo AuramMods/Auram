@@ -407,6 +407,10 @@ vec3 opticsCompositeDestinationLayers(vec3 opaque, ivec2 pixel, int view) {
 
 #include "/lib/auram_tent.glsl"
 #include "/lib/auram_warp_mist.glsl"
+#include "/lib/optics_portal_atmosphere.glsl"
+#if defined AURAM_OPTICS_PORTALS && !defined AURAM_BLISS_WARP_MIST
+  uniform vec3 fogColor;
+#endif
 
 void main() {
   /* DRAWBUFFERS:73 */
@@ -480,6 +484,25 @@ void main() {
       vec3 destination = cycle ? vec3(0.0) : texelFetch(colortex3, portalPixel, 0).rgb;
       if (!cycle && opticsPortalTranslucencyReady) {
         destination = opticsCompositeDestinationLayers(destination, portalPixel, portalView);
+      }
+      if (!cycle && textureSize(opticsPortalContexts, 0).x >= 12) {
+        vec2 uv = texcoord / RENDER_SCALE - TAA_Offset * texelSize * 0.5;
+        float entryDepth = texelFetch(opticsPortalEntryDepth, portalPixel, 0).r;
+        vec3 entry = toScreenSpace(vec3(uv, entryDepth));
+        vec3 ray = normalize(mat3(gbufferModelViewInverse) * entry);
+        float distance = length(entry);
+        destination = opticsPortalAncestorFog(destination, portalView, ray, distance);
+        #if defined NETHER_SHADER
+          const float homeFogStart = 10.0;
+          const float homeFogEnd = 96.0;
+        #elif defined OVERWORLD_SHADER
+          const float homeFogStart = 0.0;
+          const float homeFogEnd = 640.0;
+        #else
+          const float homeFogStart = 0.0;
+          float homeFogEnd = farPlane;
+        #endif
+        destination = mix(destination, toLinear(fogColor), opticsPortalFogAmount(distance, homeFogStart, homeFogEnd));
       }
       #ifdef Glass_Tint
         if (TranslucentShader.a > 0.0 && albedo.a > 0.1 && texelFetch(colortex7, portalPixel, 0).a <= 0.99) {

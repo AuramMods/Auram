@@ -851,6 +851,8 @@ vec3 SubsurfaceScattering_sky(vec3 albedo, float Scattering, float Density){
 	return scatter;
 }
 
+#include "/lib/optics_portal_atmosphere.glsl"
+
 #ifdef AURAM_OPTICS_PORTALS
 vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 normal, vec2 lightmap) {
     vec4 fog = texelFetch(opticsPortalContexts, ivec2(0, view), 0);
@@ -888,11 +890,12 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
     vec3 lambert = vec3(1.0, 0.94, 0.82) * direct * (1.0 - environment.z);
     float torch = clamp((lightmap.x - 0.05) * 1.06, 0.0, 1.0);
     vec3 localLight = toLinear(blockLight.rgb) * blockLightCurve(torch) * blockLightExposureBoost(exposure) * TORCH_AMOUNT;
-    float distance = max(length(hit) - length(entry), 0.0) * environment.y;
-    float fogEnd = sun.a > 0.0 ? max(fog.a, 640.0) : fog.a;
-    float fogDistance = max(distance - blockLight.a, 0.0) / max(fogEnd - blockLight.a, 1.0);
-    float fogAmount = 1.0 - exp(-6.0 * fogDistance * fogDistance);
-    return mix(albedo * (ambient + lambert + localLight), fogColor * mix(1.0, sky.a, sun.a), fogAmount);
+    float entryDistance = length(entry);
+    if (textureSize(opticsPortalContexts, 0).x >= 12) {
+        entryDistance = opticsPortalEntryDistance(view, direction, entryDistance);
+    }
+    return opticsPortalFog(albedo * (ambient + lambert + localLight), view,
+        max(length(hit) - entryDistance, 0.0));
 }
 #endif
 
