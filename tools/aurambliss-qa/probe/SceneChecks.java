@@ -14,6 +14,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.glfw.GLFWVidMode;
+import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
 
 import static org.lwjgl.opengl.GL41C.*;
@@ -74,6 +75,65 @@ public final class SceneChecks {
     }
 
     private record PortalCapture(String label, String state, Class<?> lighting) {}
+
+    public static void portalLayer(String argument) throws ReflectiveOperationException {
+        String[] settings = argument.split("\\s+");
+        if (settings.length != 3 && settings.length != 5) {
+            throw new IllegalArgumentException("Expected capture label and framebuffer X Y, with optional width and height");
+        }
+        int x = Integer.parseInt(settings[1]), y = Integer.parseInt(settings[2]);
+        int width = settings.length == 5 ? Integer.parseInt(settings[3]) : 1;
+        int height = settings.length == 5 ? Integer.parseInt(settings[4]) : 1;
+        if (width <= 0 || height <= 0 || (long) width * height > 2048) {
+            throw new IllegalArgumentException("Sample rectangle must contain 1 to 2048 pixels");
+        }
+        int size = width * height;
+        var lighting = Class.forName("art.arcane.portalforge.BlissPortalLighting");
+        int owners = (int) lighting.getMethod("ownerTexture").invoke(null);
+        int opticalDepth = (int) lighting.getMethod("translucentOpticalDepth").invoke(null);
+        if (!glIsTexture(owners) || !glIsTexture(opticalDepth)) {
+            throw new IllegalStateException("Portal layer textures are unavailable");
+        }
+        int previousFramebuffer = glGetInteger(GL_READ_FRAMEBUFFER_BINDING);
+        int previousBuffer = glGetInteger(GL_PIXEL_PACK_BUFFER_BINDING);
+        int framebuffer = glGenFramebuffers();
+        int[] pack = new int[PACK_FIELDS.length];
+        for (int i = 0; i < pack.length; i++) {
+            pack[i] = glGetInteger(PACK_FIELDS[i]);
+            glPixelStorei(PACK_FIELDS[i], i == 0 ? 1 : 0);
+        }
+        try (var stack = MemoryStack.stackPush()) {
+            glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, framebuffer);
+            glReadBuffer(GL_COLOR_ATTACHMENT0);
+            var owner = stack.callocInt(size);
+            var layer = stack.callocFloat(size * 4);
+            glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, owners, 0);
+            glReadPixels(x, y, width, height, GL_RED_INTEGER, GL_UNSIGNED_INT, owner);
+            glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, opticalDepth, 0);
+            glReadPixels(x, y, width, height, GL_RGBA, GL_FLOAT, layer);
+            int covered = 0;
+            int wet = 0;
+            float water = 0.0F;
+            float tau = 0.0F;
+            for (int pixel = 0; pixel < size; pixel++) {
+                if (owner.get(pixel) == 0) continue;
+                covered++;
+                float thickness = layer.get(pixel * 4 + 3);
+                if (thickness > 0.01F) wet++;
+                water = Math.max(water, thickness);
+                tau = Math.max(tau, layer.get(pixel * 4));
+            }
+            System.out.printf(java.util.Locale.ROOT,
+                "QA_PORTAL_LAYER %s covered=%d wet=%d opticalDepth=%.6f water=%.6f gl=%d%n",
+                settings[0], covered, wet, tau, water, glGetError());
+        } finally {
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, previousFramebuffer);
+            glBindBuffer(GL_PIXEL_PACK_BUFFER, previousBuffer);
+            glDeleteFramebuffers(framebuffer);
+            for (int i = 0; i < pack.length; i++) glPixelStorei(PACK_FIELDS[i], pack[i]);
+        }
+    }
 
     public static CompletableFuture<Void> command(String statement) throws ReflectiveOperationException {
         return commands(List.of(statement));

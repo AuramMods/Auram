@@ -80,6 +80,7 @@ abstract class LifecycleProbe {
                 case "capture" -> SceneChecks.capture(argument);
                 case "move-player" -> SceneChecks.movePlayer(argument);
                 case "watch-portal-frame" -> SceneChecks.watchPortalFrame(argument);
+                case "portal-layer" -> SceneChecks.portalLayer(argument);
                 case "weather-status" -> WeatherProbe.capture(argument);
                 case "weather-sleep" -> {
                     String requested = command;
