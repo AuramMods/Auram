@@ -26,10 +26,10 @@ vec3 rfFaceNormal(int face) {
     return rfAxis(face / 2) * ((face & 1) == 0 ? 1.0 : -1.0);
 }
 
-vec3 rfFacePoint(vec3 center, int face, bool entering) {
+vec3 rfFacePoint(vec3 center, int face, bool entering, vec3 phaseOrigin) {
     int axis = face / 2;
     vec3 point = center + 0.5 * rfFaceNormal(face);
-    vec3 world = point + auramRfPhaseOrigin;
+    vec3 world = point + phaseOrigin;
     float along = world[axis];
     world[axis] = 0.0;
     bool negative = ((face & 1) != 0) != entering;
@@ -81,10 +81,10 @@ struct RfPulseParameters {
 };
 
 bool rfPreparePulse(ivec3 block, float phase, int inFace, uint inRate, int outFace, uint outRate,
-                    out RfPulseParameters pulse) {
-    float centerPhase = rfCenterPhase(block);
+                    vec3 phaseOrigin, out RfPulseParameters pulse) {
+    float centerPhase = rfCenterPhase(block, phaseOrigin);
     vec3 center = vec3(block) + 0.5;
-    vec3 worldCell = center + auramRfPhaseOrigin;
+    vec3 worldCell = center + phaseOrigin;
     vec3 inputFace = inFace < 0 ? vec3(0.0) : 0.5 * rfFaceNormal(inFace);
     vec3 outputFace = outFace < 0 ? vec3(0.0) : 0.5 * rfFaceNormal(outFace);
     float start = centerPhase - (inFace < 0 ? 0.0 : 0.5) + rfPhaseShift(worldCell + inputFace);
@@ -96,8 +96,8 @@ bool rfPreparePulse(ivec3 block, float phase, int inFace, uint inRate, int outFa
     float energyOut = rfBrightness(outRate);
     if (max(energyIn, energyOut) <= 0.0) return false;
 
-    vec3 a = inFace < 0 ? center : rfFacePoint(center, inFace, true);
-    vec3 d = outFace < 0 ? center : rfFacePoint(center, outFace, false);
+    vec3 a = inFace < 0 ? center : rfFacePoint(center, inFace, true, phaseOrigin);
+    vec3 d = outFace < 0 ? center : rfFacePoint(center, outFace, false, phaseOrigin);
     vec3 enter = inFace < 0 ? rfFaceNormal(outFace) : -rfFaceNormal(inFace);
     vec3 exit = outFace < 0 ? -rfFaceNormal(inFace) : rfFaceNormal(outFace);
     // Face-normal tangents and shared endpoints make the curve smooth across blocks.
@@ -122,7 +122,13 @@ bool rfPreparePulse(ivec3 block, float phase, int inFace, uint inRate, int outFa
     return true;
 }
 
-vec3 rfTracePulse(vec3 ro, vec3 rd, vec2 interval, ivec3 block, RfPulseParameters pulse, bool prepared) {
+bool rfPreparePulse(ivec3 block, float phase, int inFace, uint inRate, int outFace, uint outRate,
+                    out RfPulseParameters pulse) {
+    return rfPreparePulse(block, phase, inFace, inRate, outFace, outRate, auramRfPhaseOrigin, pulse);
+}
+
+vec3 rfTracePulse(vec3 ro, vec3 rd, vec2 interval, ivec3 block, RfPulseParameters pulse, bool prepared,
+                   vec3 phaseOrigin) {
     vec3 center = vec3(block) + 0.5;
     vec3 a = pulse.a.xyz, b = pulse.b.xyz, c = pulse.c.xyz, d = pulse.d.xyz;
     vec3 bend = pulse.bend.xyz, twist = pulse.twist.xyz;
@@ -171,7 +177,7 @@ vec3 rfTracePulse(vec3 ro, vec3 rd, vec2 interval, ivec3 block, RfPulseParameter
             float angle = pulse.shimmer - age * 3.1 + rfTau * dot(point - center, vec3(3.0, 1.0, 5.0)) / 32.0;
             tint = rfBandTintFromWave(0.5 + 0.5 * cos(angle), tintRate);
         } else {
-            tint = rfBandTint(auramRfPhaseOrigin + point, age, tintRate);
+            tint = rfBandTint(phaseOrigin + point, age, tintRate);
         }
         light = max(light, tint * energy * rfEnvelope(age) * (2.4 * core + glow * RF_HALO_BRIGHTNESS));
     }
@@ -179,10 +185,10 @@ vec3 rfTracePulse(vec3 ro, vec3 rd, vec2 interval, ivec3 block, RfPulseParameter
 }
 
 vec3 rfPulse(vec3 ro, vec3 rd, vec2 interval, ivec3 block, float phase,
-             int inFace, uint inRate, int outFace, uint outRate) {
+             int inFace, uint inRate, int outFace, uint outRate, vec3 phaseOrigin) {
     RfPulseParameters pulse;
-    if (!rfPreparePulse(block, phase, inFace, inRate, outFace, outRate, pulse)) return vec3(0.0);
-    return rfTracePulse(ro, rd, interval, block, pulse, false);
+    if (!rfPreparePulse(block, phase, inFace, inRate, outFace, outRate, phaseOrigin, pulse)) return vec3(0.0);
+    return rfTracePulse(ro, rd, interval, block, pulse, false, phaseOrigin);
 }
 
 #endif
