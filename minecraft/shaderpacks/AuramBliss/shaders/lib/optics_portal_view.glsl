@@ -8,6 +8,8 @@ uniform sampler2D opticsPortalEntryDepth;
 uniform sampler2D opticsPortalContexts;
 uniform sampler2D opticsPortalLodDistances;
 uniform sampler2D opticsPortalShadowAtlas;
+uniform sampler2D opticsPortalMotionShadowAtlas;
+uniform int opticsPortalMotionShadowTiles;
 uniform int opticsPortalLodStamp;
 uniform vec4 opticsPortalBounds;
 
@@ -64,13 +66,19 @@ float opticsPortalShadow(int view, int tile, vec3 sourcePosition, vec3 normal, f
     float faceZ = min(dot(normal, normalize(rowZ.xyz)), -0.05);
     vec2 slope = -vec2(dot(normal, normalize(rowX.xyz)), dot(normal, normalize(rowY.xyz))) * depthToWidth / faceZ;
     float bias = (0.045 + 0.08 * (1.0 - cosine)) / depthSpan;
+    bool hasMotion = (opticsPortalMotionShadowTiles & (1 << tile)) != 0;
     float lit = 0.0;
     for (int y = -1; y <= 1; y++) {
         for (int x = -1; x <= 1; x++) {
             ivec2 tap = clamp(center + ivec2(x, y), ivec2(0), ivec2(size - 1));
             vec2 delta = (vec2(tap) + 0.5) / float(size) - (clip.xy * 0.5 + 0.5);
             float receiver = clip.z * 0.5 + 0.5 + dot(slope, delta) - bias;
-            lit += step(receiver, texelFetch(opticsPortalShadowAtlas, offset + tap, 0).r);
+            ivec2 texel = offset + tap;
+            float casterDepth = texelFetch(opticsPortalShadowAtlas, texel, 0).r;
+            if (hasMotion) {
+                casterDepth = min(casterDepth, texelFetch(opticsPortalMotionShadowAtlas, texel, 0).r);
+            }
+            lit += step(receiver, casterDepth);
         }
     }
     return mix(1.0, lit / 9.0, weight);
