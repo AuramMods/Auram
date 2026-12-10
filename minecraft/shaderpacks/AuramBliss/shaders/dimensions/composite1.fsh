@@ -466,8 +466,12 @@ vec2 SSRT_Shadows(vec3 viewPos, bool depthCheck, vec3 lightDir, float noise, boo
 	float minZ = screenPos.z;
 	float maxZ = screenPos.z;
 
-	for (int i = 0; i < int(steps); i++) {
-		
+    for (int i = 0; i < int(steps); i++, screenPos += rayDir, maxZ += rayDir.z) {
+        if (!depthCheck && opticsPortalCoversPixel(ivec2(floor(screenPos.xy / texelSize)))) {
+            minZ = maxZ;
+            continue;
+        }
+
         #ifdef BLISS_COMPAT
             vec2 opaqueDepths = texture2D(colortex12, screenPos.xy).rg;
             float samplePos = depthCheck ? opaqueDepths.g : convertHandDepth_2(opaqueDepths.r, hand);
@@ -489,9 +493,6 @@ vec2 SSRT_Shadows(vec3 viewPos, bool depthCheck, vec3 lightDir, float noise, boo
 		} 
 		
 		minZ = maxZ - (isSSS ? 1.0 : 0.0001) / swapperlinZ(samplePos, _near, _far);
-		maxZ += rayDir.z;
-
-		screenPos += rayDir;
 	}
 	return vec2(Shadow, SSS);
 }
@@ -648,6 +649,7 @@ void BilateralUpscale_REUSE_Z(sampler2D tex1, sampler2D tex2, sampler2D depth, v
 			ivec2 radius = getRadius[i];
 
             ivec2 samplePixel = posColor + radius + pos;
+            if (opticsPortalCoversPixel(samplePixel)) continue;
             #if defined AURAM_VOXY_DEPTH
                 ivec2 viewport = ivec2(TAA_VIEWPORT_SIZE(vec2(viewWidth, viewHeight)));
                 if (any(lessThan(samplePixel, ivec2(0))) || any(greaterThanEqual(samplePixel, viewport))) continue;
