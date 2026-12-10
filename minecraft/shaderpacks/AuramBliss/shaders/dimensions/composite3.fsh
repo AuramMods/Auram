@@ -1,6 +1,7 @@
 #include "/lib/settings.glsl"
 #include "/lib/auram_lod_depth.glsl"
 #include "/lib/auram_weather.glsl"
+#include "/lib/optics_portal_view.glsl"
 #ifdef MIDNIGHT_SHADER
   #include "/lib/midnight_atmosphere.glsl"
 #endif
@@ -449,6 +450,14 @@ void main() {
   if(albedo.a < 0.01) tangentNormals = vec2(0.0);
 
   vec4 TranslucentShader = texture2D(colortex2, texcoord);
+
+  #ifdef AURAM_OPTICS_PORTALS
+    if (opticsPortalCycleAt(ivec2(gl_FragCoord.xy))) {
+      gl_FragData[0] = vec4(0.0);
+      gl_FragData[1].rgb = TranslucentShader.rgb * 10.0;
+      return;
+    }
+  #endif
 
 	////// --------------- UNPACK MISC --------------- //////
 	// 1.0 = water mask

@@ -17,6 +17,7 @@ uniform int hideGUI;
 #include "/lib/color_transforms.glsl"
 #include "/lib/color_dither.glsl"
 #include "/lib/res_params.glsl"
+#include "/lib/optics_portal_view.glsl"
 
 
 float interleaved_gradientNoise(){
@@ -95,6 +96,14 @@ void main() {
     vec3 COLOR = doMotionBlur(texcoord, depth, noise);
   #else
     vec3 COLOR = texture2D(colortex7,texcoord).rgb;
+  #endif
+
+  #ifdef AURAM_OPTICS_PORTALS
+    ivec2 portalPixel = ivec2(texcoord * RENDER_SCALE / texelSize);
+    if (opticsPortalCycleAt(portalPixel)
+        && texelFetch(depthtex0, portalPixel, 0).r >= texelFetch(opticsPortalEntryDepth, portalPixel, 0).r) {
+      COLOR = vec3(0.0);
+    }
   #endif
 
   #if defined LOW_HEALTH_EFFECT || defined DAMAGE_TAKEN_EFFECT || defined WATER_ON_CAMERA_EFFECT  

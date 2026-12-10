@@ -20,5 +20,10 @@ int opticsPortalViewAt(ivec2 pixel) {
     int view = int(texelFetch(opticsPortalOwners, pixel, 0).r);
     return view != 0 && texelFetch(opticsPortalContexts, ivec2(3, view), 0).a > 0.0 ? view : 0;
 }
+bool opticsPortalCycleAt(ivec2 pixel) {
+    int view = opticsPortalViewAt(pixel);
+    return view != 0 && texelFetch(opticsPortalContexts, ivec2(3, view), 0).a > 1.0;
+}
+
 #endif
 #endif
