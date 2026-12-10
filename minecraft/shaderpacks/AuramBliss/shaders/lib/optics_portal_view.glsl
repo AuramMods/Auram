@@ -7,6 +7,7 @@ uniform usampler2D opticsPortalOwners;
 uniform sampler2D opticsPortalEntryDepth;
 uniform sampler2D opticsPortalContexts;
 uniform sampler2D opticsPortalLodDistances;
+uniform sampler2D opticsPortalShadowAtlas;
 uniform int opticsPortalLodStamp;
 uniform vec4 opticsPortalBounds;
 
@@ -37,6 +38,42 @@ bool opticsPortalCycleAt(ivec2 pixel) {
 
 vec3 opticsPortalClampSample(sampler2D color, ivec2 pixel, int view, vec3 center) {
     return opticsPortalViewAt(pixel) == view ? texelFetch(color, pixel, 0).rgb : center;
+}
+
+vec2 opticsPortalSunAndShadow(int view, float fallbackElevation) {
+    // Older Optics supplies the first seven columns.
+    return textureSize(opticsPortalContexts, 0).x >= 11
+        ? texelFetch(opticsPortalContexts, ivec2(10, view), 0).yx : vec2(fallbackElevation, 0.0);
+}
+
+float opticsPortalShadow(int view, int tile, vec3 sourcePosition, vec3 normal, float cosine) {
+    const int tilesPerRow = 4;
+    const float depthSpan = 256.0;
+    vec4 position = vec4(sourcePosition, 1.0);
+    vec4 rowX = texelFetch(opticsPortalContexts, ivec2(7, view), 0);
+    vec4 rowY = texelFetch(opticsPortalContexts, ivec2(8, view), 0);
+    vec4 rowZ = texelFetch(opticsPortalContexts, ivec2(9, view), 0);
+    vec3 clip = vec3(dot(rowX, position), dot(rowY, position), dot(rowZ, position));
+    float weight = 1.0 - smoothstep(0.84, 0.99, max(max(abs(clip.x), abs(clip.y)), abs(clip.z)));
+    if (weight <= 0.0) return 1.0;
+    int size = textureSize(opticsPortalShadowAtlas, 0).x / tilesPerRow;
+    ivec2 offset = ivec2(tile % tilesPerRow, tile / tilesPerRow) * size;
+    ivec2 center = ivec2((clip.xy * 0.5 + 0.5) * float(size));
+    // Evaluate the receiver plane at each texel center to avoid self-shadowing on slopes.
+    float depthToWidth = length(rowZ.xyz) / length(rowX.xyz);
+    float faceZ = min(dot(normal, normalize(rowZ.xyz)), -0.05);
+    vec2 slope = -vec2(dot(normal, normalize(rowX.xyz)), dot(normal, normalize(rowY.xyz))) * depthToWidth / faceZ;
+    float bias = (0.045 + 0.08 * (1.0 - cosine)) / depthSpan;
+    float lit = 0.0;
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+            ivec2 tap = clamp(center + ivec2(x, y), ivec2(0), ivec2(size - 1));
+            vec2 delta = (vec2(tap) + 0.5) / float(size) - (clip.xy * 0.5 + 0.5);
+            float receiver = clip.z * 0.5 + 0.5 + dot(slope, delta) - bias;
+            lit += step(receiver, texelFetch(opticsPortalShadowAtlas, offset + tap, 0).r);
+        }
+    }
+    return mix(1.0, lit / 9.0, weight);
 }
 
 #endif

@@ -878,7 +878,13 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
     vec3 ambient = vec3(MIN_LIGHT_AMOUNT * 0.01 + environment.x);
     if (sun.a == 0.0) ambient += fogColor * 0.25;
     ambient += skyColor * skyExposure * ambient_brightness * 0.7;
-    float direct = max(dot(normal, sun.xyz), 0.0) * max(sun.y, 0.0) * skyExposure * sky.a;
+    float incidence = max(dot(normal, sun.xyz), 0.0);
+    vec2 sunAndShadow = opticsPortalSunAndShadow(view, sun.y);
+    float direct = incidence * max(sunAndShadow.x, 0.0) * skyExposure * sky.a;
+    if (sunAndShadow.y > 0.0 && direct > 0.0) {
+        vec3 receiver = (gbufferModelViewInverse * vec4(hit, 1.0)).xyz;
+        direct *= opticsPortalShadow(view, int(sunAndShadow.y) - 1, receiver, normal, incidence);
+    }
     vec3 lambert = vec3(1.0, 0.94, 0.82) * direct * (1.0 - environment.z);
     float torch = clamp((lightmap.x - 0.05) * 1.06, 0.0, 1.0);
     vec3 localLight = toLinear(blockLight.rgb) * blockLightCurve(torch) * blockLightExposureBoost(exposure) * TORCH_AMOUNT;
