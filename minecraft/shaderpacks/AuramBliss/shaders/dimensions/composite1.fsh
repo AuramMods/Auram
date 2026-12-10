@@ -895,13 +895,22 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
     vec3 entry = toScreenSpace(vec3(uv, entryDepth));
     vec3 direction = normalize(mat3(gbufferModelViewInverse) * hit);
     bool midnight = opticsPortalIsMidnight(view);
+    float entryDistance = length(entry);
+    if (textureSize(opticsPortalContexts, 0).x >= 12) {
+        entryDistance = opticsPortalEntryDistance(view, direction, entryDistance);
+    }
+    bool skyPixel = depth >= 1.0 && lodDistance == 0.0;
+    float weatherDistance = skyPixel ? entryDistance + 24.0 / environment.y : length(hit);
+    vec2 weather = opticsPortalWeatherAt(view, gbufferModelViewInverse[3].xyz + direction * weatherDistance, environment);
+    sky.a *= (1.0 - 0.45 * weather.x) / (1.0 - 0.45 * environment.z);
     vec3 fogColor = toLinear(fog.rgb);
     vec3 skyColor = toLinear(sky.rgb) * sky.a * Sky_Brightness;
-    if (depth >= 1.0 && lodDistance == 0.0) {
+    if (skyPixel) {
         if (midnight) return midnightSkyRadiance(direction) * (4000.0 / 30.0) * Sky_Brightness;
         if (sun.a == 0.0) return fogColor;
-        float sunDisk = smoothstep(0.9999, 0.99996, dot(direction, sun.xyz)) * sky.a * (1.0 - environment.z);
-        return mix(fogColor * sky.a, skyColor, smoothstep(-0.02, 0.45, direction.y)) + sunDisk * vec3(3.0, 2.85, 2.5);
+        float sunDisk = smoothstep(0.9999, 0.99996, dot(direction, sun.xyz)) * sky.a * (1.0 - weather.x) * (1.0 - weather.y);
+        vec3 radiance = mix(fogColor * sky.a, skyColor, smoothstep(-0.02, 0.45, direction.y));
+        return mix(radiance, toLinear(vec3(0.66, 0.39, 0.22)) * sky.a, weather.y) + sunDisk * vec3(3.0, 2.85, 2.5);
     }
 
     float light = clamp((lightmap.y - 0.05) * 1.06, 0.0, 1.0);
@@ -918,19 +927,15 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
         vec3 receiver = (gbufferModelViewInverse * vec4(hit, 1.0)).xyz;
         direct *= opticsPortalShadow(view, int(sunAndShadow.y) - 1, receiver, normal, incidence);
     }
-    vec3 lambert = vec3(1.0, 0.94, 0.82) * direct * (1.0 - environment.z);
+    vec3 lambert = vec3(1.0, 0.94, 0.82) * direct * (1.0 - weather.x) * (1.0 - weather.y);
     float torch = clamp((lightmap.x - 0.05) * 1.06, 0.0, 1.0);
     vec3 localLight = toLinear(blockLight.rgb) * blockLightCurve(torch);
     #ifdef IS_LPV_ENABLED
         localLight = opticsPortalBlockLight(view, hit, normal, environment.y, localLight);
     #endif
     localLight *= blockLightExposureBoost(exposure) * TORCH_AMOUNT;
-    float entryDistance = length(entry);
-    if (textureSize(opticsPortalContexts, 0).x >= 12) {
-        entryDistance = opticsPortalEntryDistance(view, direction, entryDistance);
-    }
     return opticsPortalFog(albedo * (ambient + lambert + localLight), view,
-        max(length(hit) - entryDistance, 0.0));
+        max(length(hit) - entryDistance, 0.0), weather);
 }
 #endif
 
