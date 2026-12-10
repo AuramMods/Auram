@@ -408,6 +408,7 @@ vec3 opticsCompositeDestinationLayers(vec3 opaque, ivec2 pixel, int view) {
 #include "/lib/auram_tent.glsl"
 #include "/lib/auram_warp_mist.glsl"
 #include "/lib/optics_portal_atmosphere.glsl"
+#include "/lib/optics_portal_vapor.glsl"
 #if defined AURAM_OPTICS_PORTALS && !defined AURAM_BLISS_WARP_MIST
   uniform vec3 fogColor;
 #endif
@@ -491,6 +492,18 @@ void main() {
         vec3 entry = toScreenSpace(vec3(uv, entryDepth));
         vec3 ray = normalize(mat3(gbufferModelViewInverse) * entry);
         float distance = length(entry);
+        #if defined VOLUMETRIC_VAPOR && defined AURAM_VAPOR_BACKEND
+          if (opticsPortalVaporReady && textureSize(opticsPortalContexts, 0).x >= 24) {
+            float surface = length(toScreenSpace(vec3(uv, texelFetch(depthtex1, portalPixel, 0).r)));
+            float lod = opticsPortalLodDistance(portalPixel);
+            if (lod > 0.0) surface = lod / texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y;
+            for (int path = portalView; path != 0; path = opticsPortalParent(path)) {
+              float first = opticsPortalEntryDistance(path, ray, distance);
+              destination = opticsPortalVapor(destination, path, ray, first, surface);
+              surface = first;
+            }
+          }
+        #endif
         destination = opticsPortalAncestorFog(destination, portalView, ray, distance);
         #if defined NETHER_SHADER
           const float homeFogStart = 10.0;
