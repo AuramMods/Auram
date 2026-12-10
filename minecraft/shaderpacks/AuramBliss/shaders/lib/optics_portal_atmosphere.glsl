@@ -12,16 +12,30 @@ float opticsPortalWeatherCell(ivec2 cell, int row, float fallback) {
     return float((packedCell >> 24u) & 63u) / 63.0;
 }
 
+mat3 opticsPortalToDestination(int view) {
+    return mat3(
+        texelFetch(opticsPortalContexts, ivec2(12, view), 0).xyz,
+        texelFetch(opticsPortalContexts, ivec2(13, view), 0).xyz,
+        texelFetch(opticsPortalContexts, ivec2(14, view), 0).xyz);
+}
+
+#ifdef OVERWORLD_SHADER
+bool opticsPortalSharesSky(int view) {
+    return textureSize(opticsPortalContexts, 0).x >= 15
+        && texelFetch(opticsPortalContexts, ivec2(12, view), 0).w > 0.5;
+}
+
+vec3 opticsSharedSky(vec3 direction) {
+    return skyFromTex(direction, colortex4) / 30.0 * Sky_Brightness;
+}
+#endif
+
 vec2 opticsPortalWeatherAt(int view, vec3 world, vec4 environment) {
     vec2 fallback = vec2(environment.z, 0.0);
     if (textureSize(opticsPortalContexts, 0).x < 25) return fallback;
     vec4 tile = texelFetch(opticsPortalContexts, ivec2(24, view), 0);
     if (tile.z < 1.0) return fallback;
-    mat3 rotation = mat3(
-        texelFetch(opticsPortalContexts, ivec2(12, view), 0).xyz,
-        texelFetch(opticsPortalContexts, ivec2(13, view), 0).xyz,
-        texelFetch(opticsPortalContexts, ivec2(14, view), 0).xyz);
-    vec2 position = tile.xy + (rotation * world).xz * environment.y;
+    vec2 position = tile.xy + (opticsPortalToDestination(view) * world).xz * environment.y;
     vec2 grid = position / 16.0 - 0.5;
     int side = textureSize(opticsPortalWeather, 0).x;
     if (any(lessThan(grid, vec2(-1.0))) || any(greaterThanEqual(grid, vec2(side)))) return fallback;
@@ -60,7 +74,7 @@ float opticsPortalFogAmount(float distance, float start, float end) {
     return 1.0 - exp(-6.0 * opticalDistance * opticalDistance);
 }
 
-vec3 opticsPortalFog(vec3 color, int view, float distance, vec2 weather) {
+vec3 opticsPortalFog(vec3 color, int view, float distance, vec2 weather, vec3 ray) {
     vec4 fog = texelFetch(opticsPortalContexts, ivec2(0, view), 0);
     float skyFactor = texelFetch(opticsPortalContexts, ivec2(1, view), 0).a;
     float skylight = texelFetch(opticsPortalContexts, ivec2(2, view), 0).a;
@@ -72,7 +86,15 @@ vec3 opticsPortalFog(vec3 color, int view, float distance, vec2 weather) {
     float end = skylight > 0.0 ? max(fog.a, 640.0) : fog.a;
     end *= mix(1.0, 0.53, weather.x) * mix(1.0, 0.16, weather.y);
     vec3 scatter = mix(toLinear(fog.rgb), toLinear(vec3(0.66, 0.39, 0.22)), weather.y);
-    return mix(color, scatter * mix(1.0, skyFactor, skylight), opticsPortalFogAmount(distance * scale, start, end));
+    scatter *= mix(1.0, skyFactor, skylight);
+    #ifdef OVERWORLD_SHADER
+        if (opticsPortalSharesSky(view)) {
+            vec3 direction = opticsPortalToDestination(view) * ray;
+            vec3 horizon = normalize(vec3(direction.x, max(direction.y, 0.05), direction.z));
+            scatter = opticsSharedSky(horizon);
+        }
+    #endif
+    return mix(color, scatter, opticsPortalFogAmount(distance * scale, start, end));
 }
 
 vec3 opticsPortalAncestorFog(vec3 color, int view, vec3 ray, float rootDistance) {
@@ -81,7 +103,7 @@ vec3 opticsPortalAncestorFog(vec3 color, int view, vec3 ray, float rootDistance)
         float start = min(opticsPortalEntryDistance(parent, ray, rootDistance), end);
         vec4 environment = texelFetch(opticsPortalContexts, ivec2(3, parent), 0);
         vec2 weather = opticsPortalWeatherAt(parent, gbufferModelViewInverse[3].xyz + ray * (0.5 * (start + end)), environment);
-        color = opticsPortalFog(color, parent, end - start, weather);
+        color = opticsPortalFog(color, parent, end - start, weather, ray);
         end = start;
     }
     return color;
