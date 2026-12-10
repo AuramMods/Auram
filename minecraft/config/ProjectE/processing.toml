@@ -15,7 +15,7 @@
 
 	#Increases the EMC value to take into account any enchantments on an item.
 	[processors.EnchantmentProcessor]
-		enabled = true
+		enabled = false
 		persistent = true
 
 	#Takes the different sherds into account for each decorated pot.
@@ -36,3 +36,7 @@
 	[processors.MekanismContentsProcessor]
 		enabled = true
 
+	#Adds the computed price of each enchantment, from the cost of an enchanting-table roll split by result rarity.
+	[processors.AuramEnchantmentProcessor]
+		enabled = true
+		persistent = true
