@@ -85,4 +85,14 @@ float opticsPortalShadow(int view, int tile, vec3 sourcePosition, vec3 normal, f
 }
 
 #endif
+
+// Home-world lighting must not interpret destination depth as a nearby occluder.
+bool opticsPortalCoversPixel(ivec2 pixel) {
+#ifdef AURAM_OPTICS_PORTALS
+    return opticsPortalDataReady && opticsPortalInBounds(pixel, opticsPortalBounds, 0.0)
+        && opticsPortalViewAt(pixel) != 0;
+#else
+    return false;
+#endif
+}
 #endif
