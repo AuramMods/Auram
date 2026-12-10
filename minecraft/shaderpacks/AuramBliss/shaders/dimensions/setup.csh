@@ -19,5 +19,7 @@ void main() {
 // Register the companion source with Oculus's include graph.
 #if 0
     #include "/dimensions/compat/lpv_palette.fsh"
+    #include "/dimensions/compat/optics_lpv_palette.csh"
+    #include "/dimensions/compat/optics_lpv_transport.csh"
     #include "/dimensions/compat/lpv_entities.vsh"
 #endif

@@ -854,6 +854,33 @@ vec3 SubsurfaceScattering_sky(vec3 albedo, float Scattering, float Density){
 #include "/lib/optics_portal_atmosphere.glsl"
 
 #ifdef AURAM_OPTICS_PORTALS
+#ifdef IS_LPV_ENABLED
+uniform sampler3D opticsPortalLightVolume;
+
+vec3 opticsPortalBlockLight(int view, vec3 hit, vec3 normal, float scale, vec3 vanillaLight) {
+    if (textureSize(opticsPortalContexts, 0).x < 16) return vanillaLight;
+    vec4 origin = texelFetch(opticsPortalContexts, ivec2(15, view), 0);
+    if (origin.w <= 0.0) return vanillaLight;
+    mat3 destinationRotation = mat3(
+        texelFetch(opticsPortalContexts, ivec2(12, view), 0).xyz,
+        texelFetch(opticsPortalContexts, ivec2(13, view), 0).xyz,
+        texelFetch(opticsPortalContexts, ivec2(14, view), 0).xyz);
+    vec3 world = (gbufferModelViewInverse * vec4(hit, 1.0)).xyz;
+    vec3 position = origin.xyz + destinationRotation * (world * scale + normal * 0.5);
+    vec3 extent = vec3(48.0);
+    vec3 border = clamp(min(position - 0.5, extent - 0.5 - position) / 8.0, 0.0, 1.0);
+    float influence = border.x * border.y * border.z;
+    if (influence == 0.0) return vanillaLight;
+    vec3 coord = (clamp(position, vec3(0.5), extent - 0.5) + vec3(0.0, 0.0, origin.w - 1.0))
+        / vec3(textureSize(opticsPortalLightVolume, 0));
+    vec3 encoded = textureLod(opticsPortalLightVolume, coord, 0).rgb;
+    vec3 hsv = RgbToHsv(encoded);
+    hsv.z = lpvCurve(hsv.z) * LpvBlockSkyRange.x;
+    vec3 light = GetLpvBlockLight(vec4(HsvToRgb(hsv), 0.0)) / 5.0;
+    return mix(vanillaLight, light, 1.0 - pow(1.0 - pow(influence, 1.5), 3.0));
+}
+#endif
+
 vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 normal, vec2 lightmap) {
     vec4 fog = texelFetch(opticsPortalContexts, ivec2(0, view), 0);
     vec4 sky = texelFetch(opticsPortalContexts, ivec2(1, view), 0);
@@ -893,7 +920,11 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
     }
     vec3 lambert = vec3(1.0, 0.94, 0.82) * direct * (1.0 - environment.z);
     float torch = clamp((lightmap.x - 0.05) * 1.06, 0.0, 1.0);
-    vec3 localLight = toLinear(blockLight.rgb) * blockLightCurve(torch) * blockLightExposureBoost(exposure) * TORCH_AMOUNT;
+    vec3 localLight = toLinear(blockLight.rgb) * blockLightCurve(torch);
+    #ifdef IS_LPV_ENABLED
+        localLight = opticsPortalBlockLight(view, hit, normal, environment.y, localLight);
+    #endif
+    localLight *= blockLightExposureBoost(exposure) * TORCH_AMOUNT;
     float entryDistance = length(entry);
     if (textureSize(opticsPortalContexts, 0).x >= 12) {
         entryDistance = opticsPortalEntryDistance(view, direction, entryDistance);
