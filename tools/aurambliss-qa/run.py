@@ -1,6 +1,7 @@
 """Run a hidden Prism Forge test client and observe its renderer log."""
 
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
 import locale
@@ -201,6 +202,35 @@ def build_background_agent(work):
     return agent
 
 
+@contextmanager
+def focus_audit(work, argfile):
+    if platform.system() != "Darwin":
+        yield
+        return
+
+    executable = work / "focus-audit"
+    subprocess.run(["xcrun", "clang", "-fobjc-arc", "-Wall", "-Wextra", "-framework", "AppKit",
+                    "-o", executable, ROOT / "FocusAudit.m"], check=True)
+    done = work / "focus-audit-done"
+    done.unlink(missing_ok=True)
+    log = work / "focus-audit.log"
+    with log.open("w") as output, subprocess.Popen([executable, f"@{argfile}", done],
+                                                  stdout=subprocess.PIPE, stderr=output, text=True) as watcher:
+        try:
+            # The watcher subscribes to macOS activation notifications before the JVM starts.
+            ready = watcher.stdout.readline()
+            if not ready:
+                raise RuntimeError(f"Could not start the macOS focus audit. See {log}")
+            output.write(ready)
+            output.flush()
+            yield
+        finally:
+            done.touch()
+            output.write(watcher.stdout.read())
+            if watcher.wait() != 0:
+                raise RuntimeError(f"macOS focus audit failed. See {log}")
+
+
 def launch_command(args, work, game):
     prism = args.prism or args.instance.parent.parent
     libraries = prism / "libraries"
@@ -285,7 +315,7 @@ def observe(args, command, work, game):
     deadline = time.monotonic() + args.timeout
     environment = dict(os.environ, ALSOFT_DRIVERS="null")
     joined = "Connected to a modded server." if args.server else "joined the game"
-    with log.open("w") as output:
+    with focus_audit(work, argfile), log.open("w") as output:
         child = subprocess.Popen([command[0], f"@{argfile}"], cwd=game, env=environment,
                                  stdout=output, stderr=subprocess.STDOUT)
         try:
