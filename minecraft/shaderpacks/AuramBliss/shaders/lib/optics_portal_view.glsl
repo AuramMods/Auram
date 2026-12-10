@@ -6,6 +6,14 @@ uniform bool opticsPortalDataReady;
 uniform usampler2D opticsPortalOwners;
 uniform sampler2D opticsPortalEntryDepth;
 uniform sampler2D opticsPortalContexts;
+uniform sampler2D opticsPortalLodDistances;
+uniform int opticsPortalLodStamp;
+
+float opticsPortalLodDistance(ivec2 pixel) {
+    if (opticsPortalLodStamp == 0) return 0.0;
+    vec2 distanceAndStamp = texelFetch(opticsPortalLodDistances, pixel, 0).rg;
+    return distanceAndStamp.y == float(opticsPortalLodStamp) ? distanceAndStamp.x : 0.0;
+}
 
 int opticsPortalViewAt(ivec2 pixel) {
     if (!opticsPortalDataReady || any(greaterThanEqual(pixel, textureSize(opticsPortalOwners, 0)))) return 0;
