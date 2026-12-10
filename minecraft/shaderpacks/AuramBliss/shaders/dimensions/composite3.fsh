@@ -515,7 +515,11 @@ void main() {
           const float homeFogStart = 0.0;
           float homeFogEnd = farPlane;
         #endif
-        destination = mix(destination, toLinear(fogColor), opticsPortalFogAmount(distance, homeFogStart, homeFogEnd));
+        vec3 homeScatter = toLinear(fogColor);
+        #ifdef OVERWORLD_SHADER
+          if (opticsPortalSharesSky(portalView)) homeScatter = opticsSharedSky(ray);
+        #endif
+        destination = mix(destination, homeScatter, opticsPortalFogAmount(distance, homeFogStart, homeFogEnd));
       }
       #ifdef Glass_Tint
         if (TranslucentShader.a > 0.0 && albedo.a > 0.1 && texelFetch(colortex7, portalPixel, 0).a <= 0.99) {
