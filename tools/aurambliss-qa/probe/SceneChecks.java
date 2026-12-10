@@ -37,6 +37,14 @@ public final class SceneChecks {
         return key.getClass().getMethod("m_135782_").invoke(key).toString();
     }
 
+    public static void movePlayer(String position) {
+        String[] coordinates = position.split("\\s+");
+        if (coordinates.length != 3) throw new IllegalArgumentException("Expected X Y Z");
+        var player = Minecraft.m_91087_().f_91074_;
+        player.m_7678_(Double.parseDouble(coordinates[0]), Double.parseDouble(coordinates[1]),
+            Double.parseDouble(coordinates[2]), player.m_146908_(), player.m_146909_());
+    }
+
     public static CompletableFuture<Void> command(String statement) throws ReflectiveOperationException {
         return commands(List.of(statement));
     }
