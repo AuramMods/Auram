@@ -58,6 +58,28 @@ uint voxyPortalOwner() {
     return voxyPortalTranslucentId;
 }
 
+#ifdef VOXY_PORTAL_ANCESTORS
+float voxyPortalSegmentEnd(uint owner, uint winner, vec3 position, float distance) {
+    int view = int(owner);
+    int child = int(winner);
+    while (child > view) {
+        int parent = int(texelFetch(voxyPortalContexts, ivec2(10, child), 0).z);
+        if (parent == view) {
+            vec4 plane = texelFetch(voxyPortalContexts, ivec2(11, child), 0);
+            mat3 toDestination = mat3(texelFetch(voxyPortalContexts, ivec2(12, view), 0).xyz,
+                texelFetch(voxyPortalContexts, ivec2(13, view), 0).xyz,
+                texelFetch(voxyPortalContexts, ivec2(14, view), 0).xyz);
+            float alignment = dot(toDestination * plane.xyz, position / distance);
+            float scale = texelFetch(voxyPortalContexts, ivec2(3, view), 0).y;
+            return abs(alignment) > 1e-6 ? plane.w * scale / alignment : -1.0;
+        }
+        if (parent >= child) break;
+        child = parent;
+    }
+    return -1.0;
+}
+#endif
+
 void voxy_emitPortalTranslucent(VoxyFragmentParameters parameters, uint owner, vec3 position,
                                float lodDistance) {
     int view = int(owner);
@@ -77,14 +99,20 @@ void voxy_emitPortalTranslucent(VoxyFragmentParameters parameters, uint owner, v
     float alpha = clamp(color.a, 0.0, 0.98);
     if (water) {
         ivec2 pixel = ivec2(gl_FragCoord.xy);
-        float nearDepth = texelFetch(voxyPortalNearDepth, pixel, 0).r;
-        float opaqueDistance = texelFetch(voxyPortalContexts, ivec2(0, view), 0).a;
-        if (nearDepth < 1.0) {
-            vec4 clip = voxyPortalNearClip * vec4(position, 1.0);
-            opaqueDistance = distance * (clip.z / clip.w + voxyPortalDepthProjection)
-                / (nearDepth * 2.0 - 1.0 + voxyPortalDepthProjection);
+        float opaqueDistance = lodDistance;
+        #ifdef VOXY_PORTAL_ANCESTORS
+        if (!voxyPortalAncestorSurface)
+        #endif
+        {
+            float nearDepth = texelFetch(voxyPortalNearDepth, pixel, 0).r;
+            opaqueDistance = texelFetch(voxyPortalContexts, ivec2(0, view), 0).a;
+            if (nearDepth < 1.0) {
+                vec4 clip = voxyPortalNearClip * vec4(position, 1.0);
+                opaqueDistance = distance * (clip.z / clip.w + voxyPortalDepthProjection)
+                    / (nearDepth * 2.0 - 1.0 + voxyPortalDepthProjection);
+            }
+            if (lodDistance > 0.0) opaqueDistance = min(opaqueDistance, lodDistance);
         }
-        if (lodDistance > 0.0) opaqueDistance = min(opaqueDistance, lodDistance);
         thickness = (entering ? 1.0 : -1.0) * max(0.0, opaqueDistance - distance);
         alpha = entering ? 0.02 + 0.32 * pow(1.0 - abs(facing), 5.0) : 0.0;
     } else if (alpha < 0.004) {
@@ -98,7 +126,7 @@ void voxy_emitPortalTranslucent(VoxyFragmentParameters parameters, uint owner, v
         + sky.rgb * sky.a * light.y * light.y
         + blockTint * light.x * light.x;
     float tau = -log(1.0 - alpha);
-    float weight = tau / (1.0 + 0.0125 * distance);
+    float weight = tau / (1.0 + 0.0125 * distance / environment.y);
     FORWARD_RENDERED_COLOR = vec4(vec3(tau), thickness);
     TINT_AND_MASK = vec4(voxyLinearColor(color.rgb) * illumination * weight, weight);
 }
