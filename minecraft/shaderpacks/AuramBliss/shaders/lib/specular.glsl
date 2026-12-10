@@ -1,3 +1,4 @@
+#include "/lib/auram_cube_history.glsl"
 uniform int framemod8;
 
 const vec2[8] offsets = vec2[8](vec2(1./8.,-3./8.),
@@ -268,12 +269,12 @@ void DoSpecularReflections(
 			
 			if(Roughness <= 0.0) LOD = 0.0;
 
-			if (RaytracePos.z < 1.0){
-				vec3 previousPosition = mat3(gbufferModelViewInverse) * toScreenSpace(RaytracePos) + gbufferModelViewInverse[3].xyz + cameraPosition-previousCameraPosition;
+			if (RaytracePos.z < 1.0 && auramHistoryAvailable()){
+				vec3 previousPosition = auramPreviousPlayerPosition(mat3(gbufferModelViewInverse) * toScreenSpace(RaytracePos) + gbufferModelViewInverse[3].xyz, cameraPosition - previousCameraPosition);
 				previousPosition = mat3(gbufferPreviousModelView) * previousPosition + gbufferPreviousModelView[3].xyz;
 				previousPosition.xy = projMAD(gbufferPreviousProjection, previousPosition).xy / -previousPosition.z * 0.5 + 0.5;
 		
-				if (previousPosition.x > 0.0 && previousPosition.y > 0.0 && previousPosition.x < 1.0 && previousPosition.x < 1.0) {
+				if (previousPosition.z < 0.0 && all(greaterThan(previousPosition.xy, vec2(0.0))) && all(lessThan(previousPosition.xy, vec2(1.0)))) {
 					SS_Reflections.a = 1.0;
 					SS_Reflections.rgb = texture2DLod(colortex5, previousPosition.xy, LOD).rgb * Metals;
 				}

@@ -6,6 +6,8 @@
 #include "/lib/blocks.glsl"
 #include "/lib/thaumaturge_flux_light.glsl"
 #include "/lib/waterBump.glsl"
+#define AURAM_VOXY_WATER
+#include "/lib/auram_cube_water.glsl"
 #include "/lib/water_cloud_reflection.glsl"
 #ifdef MOON_SHADER
     #include "/lib/block_light.glsl"
@@ -13,6 +15,11 @@
 
 layout(location = 0) out vec4 FORWARD_RENDERED_COLOR;
 layout(location = 1) out vec4 TINT_AND_MASK;
+layout(location = 2) out vec4 REFRACTION_DATA;
+
+float voxyPackChannels(vec2 value) {
+    return dot(floor(clamp(value, 0.0, 1.0) * 255.0), vec2(1.0, 256.0)) / 65535.0;
+}
 
 vec3 voxyViewPosition() {
     vec2 uv = gl_FragCoord.xy * texelSize / RENDER_SCALE;
@@ -70,13 +77,19 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
     vec3 viewPosition = voxyViewPosition();
     vec3 playerPosition = (vxModelViewInv * vec4(viewPosition, 1.0)).xyz;
 
-    if (water && abs(worldNormal.y) > 0.1) {
+    vec2 tangentBump = vec2(0);
+    if (water && auramCubeViewFace != 0) {
+        mat3 toCamera = mat3(gbufferModelViewInverse) * mat3(vxModelView);
+        vec3 relative = (gbufferModelViewInverse * vec4(viewPosition, 1.0)).xyz;
+        worldNormal = auramCubeWaterNormal(relative, toCamera * worldNormal, tangentBump) * toCamera;
+    } else if (water && abs(worldNormal.y) > 0.1) {
         vec3 bump = auramWaterSurfaceBump(playerPosition + cameraPosition);
         worldNormal = bump.xzy * sign(worldNormal.y);
     }
     worldNormal = normalize(worldNormal);
 
     vec4 color = parameters.sampledColour * parameters.tinting;
+    float inputAlpha = color.a;
     #ifdef WhiteWorld
         color = vec4(vec3(0.5), 1.0);
     #elif !defined Vanilla_like_water
@@ -85,6 +98,15 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
 
     vec3 albedo = voxyLinearColor(color.rgb);
     TINT_AND_MASK = vec4(albedo, water ? 1.0 : (reflective ? 0.7 : 0.6));
+    REFRACTION_DATA = vec4(0);
+    if (auramCubeViewFace != 0) {
+        vec3 tint = albedo;
+        #ifdef BIOME_TINT_WATER
+            if (water) tint = voxyLinearColor(parameters.tinting.rgb);
+        #endif
+        REFRACTION_DATA = vec4(voxyPackChannels(tangentBump / 6.0 + 0.5),
+            voxyPackChannels(tint.rg), voxyPackChannels(vec2(tint.b, inputAlpha)), 1.0);
+    }
     float alpha = color.a;
 
     vec3 direct = vec3(0.0);

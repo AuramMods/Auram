@@ -54,13 +54,7 @@ float getWaterHeightmap(vec2 posxz) {
 	return (heightSum / 60.0) * WavesLarge;
 }
 
-vec3 getWaveNormal(vec3 posxz, bool isLOD){
-
-	// vary the normal's "smooth" factor as distance changes, to avoid noise from too much details.
-	// float range = pow(clamp(1.0 - length(posxz - cameraPosition)/(32*4),0.0,1.0),2.0);
-	// float deltaPos = mix(0.5, 0.1, range);
-	
-	float range = min(length(posxz - cameraPosition) / (16*14.0), 3.0);
+vec3 auramWaveNormalAtRange(vec2 coord, float range) {
 	float deltaPos = range + 0.15;
 
 	// float normalMult = 1.0 * WATER_WAVE_STRENGTH;
@@ -75,7 +69,7 @@ vec3 getWaveNormal(vec3 posxz, bool isLOD){
 		deltaPos = 0.025;
 	#endif
 	
-	vec2 coord = posxz.xz;
+	
 
 	float h0 = getWaterHeightmap(coord);
 	float h1 = getWaterHeightmap(coord + vec2(deltaPos,0.0));
@@ -88,6 +82,10 @@ vec3 getWaveNormal(vec3 posxz, bool isLOD){
 	vec3 wave = normalize(vec3(xDelta, yDelta,	1.0-pow(abs(xDelta+yDelta),2.0)));
 
 	return wave;
+}
+
+vec3 getWaveNormal(vec3 position, bool isLOD) {
+    return auramWaveNormalAtRange(position.xz, min(length(position - cameraPosition) / 224.0, 3.0));
 }
 
 vec3 auramWaterSurfaceBump(vec3 position) {

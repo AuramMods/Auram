@@ -18,6 +18,7 @@
 
 #include "/lib/util.glsl"
 #include "/lib/res_params.glsl"
+#include "/lib/auram_cube_axes.glsl"
 #include "/lib/voxy_scattering.glsl"
 
 
@@ -1144,6 +1145,12 @@ void main() {
 			if (!auramGlacioDimension) Background += toLinear(texture2D(colortex10, texcoord).rgb * 5.0) * 15.0;
 		#endif
 
+        #ifdef AURAM_ORBITAL_BACKDROP
+            // The sky branch only runs where neither regular terrain nor LoD supplied opaque depth.
+            vec4 backdrop = texelFetch2D(colortex10, ivec2(gl_FragCoord.xy), 0);
+            if (backdrop.a > 0.5) Background = toLinear(backdrop.rgb);
+        #endif
+
 		#if defined OVERWORLD_SHADER && defined VOLUMETRIC_CLOUDS && !defined CLOUDS_INTERSECT_TERRAIN
 			vec4 Clouds = texture2D_bicubic_offset(colortex0, texcoord*CLOUDS_QUALITY, noise, RENDER_SCALE.x);
 			Background = Background * Clouds.a + Clouds.rgb;
@@ -1309,10 +1316,11 @@ void main() {
 			float skylight = 1.0;
 		
 			#if indirect_effect == 0 || indirect_effect == 1 || indirect_effect == 2
-				float SkylightDir = (slopednormal / dot(abs(slopednormal),vec3(1.0))).y*1.5;
+				vec3 surfaceUp = auramSurfaceUp(feetPlayerPos);
+				float SkylightDir = dot(slopednormal, surfaceUp) / dot(abs(slopednormal),vec3(1.0))*1.5;
 				if(isGrass) SkylightDir = 1.5;
 
-				skylight = max(pow(viewToWorld(FlatNormals).y*0.5+0.5,0.1) + SkylightDir, 0.2 + (1-lightmap.y)*0.8);
+				skylight = max(pow(clamp(dot(viewToWorld(FlatNormals), surfaceUp)*0.5+0.5, 0.0, 1.0),0.1) + SkylightDir, 0.2 + (1-lightmap.y)*0.8);
 
 				#if indirect_effect == 1
 					skylight =  min(skylight, mix(0.95, 2.5, pow(1-pow(1-SSAO_SSS.x, 0.5),2.0)	));
@@ -1357,7 +1365,7 @@ void main() {
 
 			vec3 surfaceLpvPos = GetLpvPosition(feetPlayerPos);
 			bool smallEmitter = auramLpvUseEmitterCell(opaqueMasks, surfaceLpvPos);
-			vec3 lpvPos = smallEmitter ? auramLpvEmitterPosition(surfaceLpvPos) : surfaceLpvPos + normalOffset;
+			vec3 lpvPos = smallEmitter ? auramLpvEmitterPosition(surfaceLpvPos) : surfaceLpvPos + cubeFieldDirection(normalOffset);
 		#else
 			const vec3 lpvPos = vec3(0.0);
 		#endif

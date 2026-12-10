@@ -69,6 +69,7 @@ uniform float caveDetection;
 #include "/lib/sky_gradient.glsl"
 #include "/lib/Shadow_Params.glsl"
 #include "/lib/waterBump.glsl"
+#include "/lib/auram_cube_axes.glsl"
 
 #include "/lib/DistantHorizons_projections.glsl"
 
@@ -405,6 +406,18 @@ void main() {
                 Vdiff = max(length(viewPos1) - length(viewPos0), 0.0);
                 estimatedDepth = max(-(mat3(gbufferModelViewInverse) * waterColumn).y, 0.0);
                 estimatedSunDepth = estimatedDepth / max(abs(WsunVec.y), 0.15);
+                if (auramCubeViewFace != 0) {
+                    vec3 relative = (gbufferModelViewInverse * vec4(viewPos0, 1.0)).xyz;
+                    vec3 surface = vec3(auramCubeCameraCell) + auramCubeCameraFraction + cubeFieldDirection(relative);
+                    vec3 a = abs(surface);
+                    vec3 up;
+                    if (a.y >= a.x && a.y >= a.z) up = vec3(0, sign(surface.y), 0);
+                    else if (a.x >= a.z) up = vec3(sign(surface.x), 0, 0);
+                    else up = vec3(0, 0, sign(surface.z));
+                    vec3 column = cubeFieldDirection(mat3(gbufferModelViewInverse) * waterColumn);
+                    estimatedDepth = max(-dot(column, up), 0.0);
+                    estimatedSunDepth = estimatedDepth / max(abs(dot(cubeFieldDirection(WsunVec), up)), 0.15);
+                }
             }
         #endif
 

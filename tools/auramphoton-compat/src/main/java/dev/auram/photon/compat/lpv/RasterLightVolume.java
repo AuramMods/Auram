@@ -78,6 +78,7 @@ public final class RasterLightVolume implements AutoCloseable {
     private int shadowInverseLocation;
     private int viewInverseLocation;
     private int cameraLocation;
+    private PlanetFieldView.Replay terrainField;
     private int stageLocation;
     private int transportCameraLocation;
     private int transportViewInverseLocation;
@@ -194,7 +195,10 @@ public final class RasterLightVolume implements AutoCloseable {
         ProgramUniforms.Builder builder = ProgramUniforms.builder("AuramPhoton LPV transport", transportProgram);
         CameraUniforms.addCameraUniforms(builder, pipeline.getFrameUpdateNotifier());
         MatrixUniforms.addMatrixUniforms(builder, set.getPackDirectives());
-        if (bliss) HeldLightSources.addUniforms(builder);
+        if (bliss) {
+            HeldLightSources.addUniforms(builder);
+            PlanetFieldView.addUniforms(builder);
+        }
         boolean rfLight = bliss && glGetUniformLocation(transportProgram, "auramRfVolume") >= 0;
         boolean fluidLight = bliss && glGetUniformLocation(transportProgram, "auramTinkersFluidLight") >= 0;
         boolean voxyOccupancy = bliss && glGetUniformLocation(transportProgram, "voxyLpvOccupancy") >= 0;
@@ -278,7 +282,7 @@ public final class RasterLightVolume implements AutoCloseable {
         glProgramUniform1i(program, glGetUniformLocation(program, "blissRawPosition"), blissRawEntityPosition ? 1 : 0);
         return new EntityReplay(program, glGetUniformLocation(program, "iris_ModelViewMat"),
                 glGetUniformLocation(program, "iris_ChunkOffset"), glGetUniformLocation(program, "shadowModelViewInverse"),
-                glGetUniformLocation(program, "cameraPosition"), glGetUniformLocation(program, "blissRenderStage"));
+                glGetUniformLocation(program, "cameraPosition"), glGetUniformLocation(program, "blissRenderStage"), PlanetFieldView.Replay.of(program));
     }
 
     private void uploadBlissHandheldPalette() {
@@ -406,6 +410,7 @@ public final class RasterLightVolume implements AutoCloseable {
         if (entityFrameUniforms != replay) {
             glProgramUniformMatrix4fv(replay.program(), replay.shadowInverse(), false, shadowMatrix);
             glProgramUniform3fv(replay.program(), replay.camera(), camera);
+            replay.field().upload(replay.program());
             entityFrameUniforms = replay;
         }
         glProgramUniform1i(replay.program(), replay.renderStage(), GbufferPrograms.getCurrentPhase().ordinal());
@@ -433,7 +438,7 @@ public final class RasterLightVolume implements AutoCloseable {
 
     private record EntityAttributes(int position, int entity) {}
     private record EntityReplay(int program, int modelView, int chunkOffset, int shadowInverse, int camera,
-            int renderStage) {}
+            int renderStage, PlanetFieldView.Replay field) {}
 
     private boolean deferTerrain;
     private int terrainDrawCount;
@@ -526,6 +531,7 @@ public final class RasterLightVolume implements AutoCloseable {
             shadowInverseLocation = glGetUniformLocation(occupancyProgram, "shadowModelViewInverse");
             viewInverseLocation = glGetUniformLocation(occupancyProgram, "gbufferModelViewInverse");
             cameraLocation = glGetUniformLocation(occupancyProgram, "cameraPosition");
+            terrainField = PlanetFieldView.Replay.of(occupancyProgram);
             stageLocation = glGetUniformLocation(occupancyProgram, "renderStage");
             uploadFrameUniforms();
         }
@@ -549,6 +555,7 @@ public final class RasterLightVolume implements AutoCloseable {
         glProgramUniformMatrix4fv(occupancyProgram, shadowInverseLocation, false, shadowMatrix);
         glProgramUniformMatrix4fv(occupancyProgram, viewInverseLocation, false, viewMatrix);
         glProgramUniform3fv(occupancyProgram, cameraLocation, camera);
+        terrainField.upload(occupancyProgram);
     }
 
     private void replay(long counts, int type, long indices, int draws, long baseVertices) {
