@@ -1,4 +1,4 @@
-#include "/lib/auram_cube_axes.glsl"
+#include "/lib/auram_cube_clouds.glsl"
 #include "/lib/auram_tent.glsl"
 #include "/lib/auram_weather.glsl"
 #include "/lib/auram_radiation.glsl"
@@ -50,14 +50,13 @@ uniform int worldTime;
 	const float aetherCloudHeightScale = 100.0 / (LAYER0_maxHEIGHT - LAYER0_minHEIGHT);
 	const float lowCloudDensityScale = AETHER_CLOUD_DENSITY;
 #else
-	float LAYER0_minHEIGHT = CloudLayer0_height;
-	float LAYER0_maxHEIGHT = LAYER0_minHEIGHT + 100.0;
+	float LAYER0_minHEIGHT = auramProfileCloudBase;
+	float LAYER0_maxHEIGHT = auramProfileLowCloudTop;
 	const float lowCloudDensityScale = 1.0;
 #endif
 
-float LAYER1_width = 100.0; 
 float LAYER1_minHEIGHT = max(CloudLayer1_height, LAYER0_maxHEIGHT); 
-float LAYER1_maxHEIGHT = LAYER1_width + LAYER1_minHEIGHT;
+float LAYER1_maxHEIGHT = auramProfileMiddleCloudTop;
 
 float LAYER2_HEIGHT = max(CloudLayer2_height, LAYER1_maxHEIGHT); 
 
@@ -328,16 +327,11 @@ float cloudShadowElevationWeight(vec3 lightDirection) {
 	return smoothstep(0.08, 0.34, abs(lightDirection.y));
 }
 
-vec3 projectCloudShadow(vec3 position, vec3 lightDirection, float layerHeight) {
+vec3 projectCloudShadow(vec3 position, vec3 lightDirection, float layerHeight, float heightScale) {
 	// Limit horizontal travel at grazing angles while sampling the same height in the deck.
 	float heightGap = max(layerHeight - position.y, 0.0);
-	vec2 horizontalOffset = lightDirection.xz * (heightGap / max(abs(lightDirection.y), 0.28));
+	vec2 horizontalOffset = lightDirection.xz * (heightGap * heightScale / max(abs(lightDirection.y), 0.28));
 	return position + vec3(horizontalOffset.x, heightGap * sign(lightDirection.y), horizontalOffset.y);
-}
-
-// The shared field puts block centers at half-integers. The cloud shells use the geometric center.
-vec3 cloudCubeCamera() {
-    return vec3(auramCubeCameraCell) + (auramCubeCameraFraction - 0.5);
 }
 
 // A storage face owns the wedge y >= abs(x), y >= abs(z) about the cube center.
@@ -432,6 +426,7 @@ vec4 renderLayer(
 	float minHeight,
 	float maxHeight,
 	vec3 dV_Sun,
+	float heightScale,
 	float cloudDensity,
 	vec3 skyLightCol,
 	vec3 sunScatter,
@@ -446,6 +441,7 @@ vec4 renderLayer(
 	if (notVisible || cloudDensity == 0.0) return vec4(COLOR, TOTAL_EXTINCTION);
 
 	float projectedShadowWeight = cloudShadowElevationWeight(dV_Sun);
+	vec3 profileSun = vec3(dV_Sun.x, dV_Sun.y / heightScale, dV_Sun.z);
 
 	float rayEnd = min(interval.y, traceDistance);
 	float rayLength = rayEnd - interval.x;
@@ -474,7 +470,7 @@ vec4 renderLayer(
 			for (int j = 0; j < 2; j++){
 				
 				// lower the step size as the sun gets higher in the sky
-				vec3 shadowSamplePos_high = rayProgress + dV_Sun * (1.0 + j * dither.x) / (pow(abs(dV_Sun.y*0.5),3.0) * 0.995 + 0.005);
+				vec3 shadowSamplePos_high = rayProgress + profileSun * (1.0 + j * dither.x) / (pow(abs(dV_Sun.y*0.5),3.0) * 0.995 + 0.005);
 
 				// lower density as the sun gets higher in the sky to simulate.... multiscattering or something idk it looks better this way
 				directLight += GetAltostratusDensity(shadowSamplePos_high) * cloudDensity * (1.0-abs(dV_Sun.y));
@@ -552,7 +548,7 @@ vec4 renderLayer(
 				#ifdef AETHER_SHADER
 					shadowStep /= aetherCloudHeightScale;
 				#endif
-				vec3 shadowSamplePos = rayProgress + dV_Sun * shadowStep;
+				vec3 shadowSamplePos = rayProgress + profileSun * shadowStep;
 				directLight += GetCumulusDensity(layer, shadowSamplePos, 0, minHeight, maxHeight) * cloudDensity;
 			}
 
@@ -560,14 +556,14 @@ vec4 renderLayer(
 			/// large cumulus -> small cumulus
 			#if defined CloudLayer1 && defined CloudLayer0
 				if (layer == 0 && LAYER1_DENSITY > 0.0 && projectedShadowWeight > 0.0) {
-					vec3 shadowPosition = projectCloudShadow(rayProgress, dV_Sun, LAYER1_minHEIGHT + 70.0 * dither.x);
+					vec3 shadowPosition = projectCloudShadow(rayProgress, dV_Sun, LAYER1_minHEIGHT + 70.0 * dither.x, heightScale);
 					directLight += projectedShadowWeight * LAYER1_DENSITY * 2.0 * GetCumulusDensity(1, shadowPosition, 0, LAYER1_minHEIGHT, LAYER1_maxHEIGHT);
 				}
 			#endif
 			// altostratus -> cumulus
 			#ifdef CloudLayer2
 				if (projectedShadowWeight > 0.0) {
-					vec3 shadowPosition = projectCloudShadow(rayProgress, dV_Sun, LAYER2_HEIGHT);
+					vec3 shadowPosition = projectCloudShadow(rayProgress, dV_Sun, LAYER2_HEIGHT, heightScale);
 					directLight += projectedShadowWeight * GetAltostratusDensity(shadowPosition) * CloudLayer2_density * (1.0 - abs(dV_Sun.y));
 				}
 			#endif
@@ -617,6 +613,8 @@ vec4 renderFaceClouds(
 	float total_extinction = 1.0;
 	vec4 scattering = vec4(0.0);
 
+	float heightScale = planet ? auramCubeCloudHeightScale : 1.0;
+	if (planet) cloudOrigin.y = auramCloudProfileHeight(cloudOrigin.y);
 	float heightRelativeToClouds = clamp(1.0 - max(cloudOrigin.y - LAYER0_minHEIGHT,0.0) / 100.0 ,0.0,1.0);
 
 //////////////////////////////////////////
@@ -631,6 +629,8 @@ vec4 renderFaceClouds(
 		// Retain cloud curvature while keeping ray distances in world units.
 		vec3 dV_view = planet ? viewPos : normalize(viewPos + vec3(0.0, 0.025 * heightRelativeToClouds, 0.0));
 	#endif
+	// Keep the ray parameter in world blocks for depth clipping and extinction.
+	dV_view.y /= heightScale;
 	float traceDistance = maxCloudTraceDistance;
 	#ifdef CLOUDS_INTERSECT_TERRAIN
 		if (surfaceDistance >= 0.0) traceDistance = min(traceDistance, surfaceDistance);
@@ -704,7 +704,7 @@ vec4 renderFaceClouds(
 		float heightAboveCloudBase = cloudOrigin.y - LAYER0_minHEIGHT;
 		horizonFadeStrength = 1.0 - smoothstep(-8.0, 12.0, heightAboveCloudBase);
 	#endif
-	vec3 approxdistance = dV_view;
+	vec3 approxdistance = planet ? viewPos : dV_view;
 	#ifdef SKY_GROUND
 		float distantfog = mix(1.0, max(1.0 - clamp(exp2(pow(abs(approxdistance.y),mix(1.5, 4.0, cloudRainStrength)) * -mix(100.0, 35.0, cloudRainStrength)),0.0,1.0),0.0), horizonFadeStrength);
 	#else
@@ -743,7 +743,7 @@ vec4 renderFaceClouds(
 
 	#ifdef CloudLayer0
 		float distance0;
-		vec4 layer0 = renderLayer(0, cloudOrigin, dV_view, traceDistance, interval0, Dither, viewSteps, MinHeight, MaxHeight, dV_Sun, LAYER0_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, false, distance0);
+		vec4 layer0 = renderLayer(0, cloudOrigin, dV_view, traceDistance, interval0, Dither, viewSteps, MinHeight, MaxHeight, dV_Sun, heightScale, LAYER0_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, false, distance0);
 		#ifdef AETHER_SHADER
 			// Fade premultiplied cloud color and opacity together into the sky beyond the deck.
 			float deckVisibility = 1.0 - smoothstep(512.0, maxCloudTraceDistance, interval0.x);
@@ -762,7 +762,7 @@ vec4 renderFaceClouds(
 
 	#ifdef CloudLayer1
 		float distance1;
-		vec4 layer1 = renderLayer(1, cloudOrigin, dV_view, traceDistance, interval1, Dither, viewSteps, MinHeight1, MaxHeight1, dV_Sun, LAYER1_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, notVisible, distance1);
+		vec4 layer1 = renderLayer(1, cloudOrigin, dV_view, traceDistance, interval1, Dither, viewSteps, MinHeight1, MaxHeight1, dV_Sun, heightScale, LAYER1_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, notVisible, distance1);
 		vec4 scattering1 = vec4(layer1.rgb, distance1 * (1.0 - layer1.a));
 		total_extinction *= layer1.a;
 
@@ -772,7 +772,7 @@ vec4 renderFaceClouds(
 
 	#ifdef CloudLayer2
 		float distance2;
-		vec4 layer2 = renderLayer(2, cloudOrigin, dV_view, traceDistance, interval2, Dither, viewSteps, Height2, Height2, dV_Sun, LAYER2_DENSITY, SkyColor, directScattering * (1.0 + cloudRainStrength*3), directMultiScattering * (1.0 + cloudRainStrength*3), distantfog, altoNotVisible, distance2);
+		vec4 layer2 = renderLayer(2, cloudOrigin, dV_view, traceDistance, interval2, Dither, viewSteps, Height2, Height2, dV_Sun, heightScale, LAYER2_DENSITY, SkyColor, directScattering * (1.0 + cloudRainStrength*3), directMultiScattering * (1.0 + cloudRainStrength*3), distantfog, altoNotVisible, distance2);
 		vec4 scattering2 = vec4(layer2.rgb, distance2 * (1.0 - layer2.a));
 		total_extinction *= layer2.a;
 	#endif
@@ -849,7 +849,7 @@ vec4 renderClouds(vec3 viewDirection, float surfaceDistance, vec2 dither,
     vec3 direction = normalize(cubeFieldDirection(view));
     vec3 cubeSun = cubeFieldDirection(sun);
     vec3 shadowSun = cubeFieldDirection(WsunVec);
-    float centerHeight = cameraPosition.y - dot(origin, cubeFieldDirection(vec3(0.0, 1.0, 0.0)));
+    float centerHeight = auramCloudCenterHeight(cameraPosition.y, origin);
     if (surfaceDistance >= 0.0) range.y = min(range.y, surfaceDistance);
 
     // A straight ray visits each convex wedge at most once. Blend segments in ray order.
@@ -898,20 +898,10 @@ vec4 renderClouds(vec3 viewDirection, float surfaceDistance, vec2 dither,
 
 #ifdef CLOUDS_SHADOWS
 // The cloud sample height defines a cube shell. A ray outside can hit both its near and far sides.
-bool cloudShadowSlab(float p, float d, float radius, inout vec2 span) {
-    if (d == 0.0) return abs(p) <= radius;
-    vec2 times = (vec2(-radius, radius) - p) / d;
-    span.x = max(span.x, min(times.x, times.y));
-    span.y = min(span.y, max(times.x, times.y));
-    return span.y >= max(span.x, 0.0);
-}
-
 float cubeShadowLayer(int layer, vec3 origin, vec3 light, float centerHeight, float height) {
-    float radius = height - centerHeight;
-    vec2 span = vec2(-1e20, 1e20);
-    if (radius <= 0.0 || !cloudShadowSlab(origin.x, light.x, radius, span)
-        || !cloudShadowSlab(origin.y, light.y, radius, span)
-        || !cloudShadowSlab(origin.z, light.z, radius, span)) return 0.0;
+    float radius = auramCloudPhysicalHeight(height) - centerHeight;
+    vec2 span;
+    if (!auramCloudShellInterval(origin, light, radius, span)) return 0.0;
     float density = 0.0;
     for (int i = 0; i < 2; ++i) {
         float t = span[i];
@@ -932,7 +922,7 @@ float cubeShadowLayer(int layer, vec3 origin, vec3 light, float centerHeight, fl
 
 float cubeCloudShadowDensity(vec3 relativePos, vec3 light, float midOffset, float highDensity) {
     vec3 camera = cloudCubeCamera();
-    float centerHeight = cameraPosition.y - dot(camera, cubeFieldDirection(vec3(0.0, 1.0, 0.0)));
+    float centerHeight = auramCloudCenterHeight(cameraPosition.y, camera);
     vec3 origin = camera + cubeFieldDirection(relativePos);
     vec3 direction = cubeFieldDirection(light);
     float density = 0.0;
@@ -957,7 +947,7 @@ float getLowCloudShadowDensity(vec3 worldPos, vec3 lightDirection) {
 	#else
 		float layerHeight = LAYER0_minHEIGHT + 30.0;
 	#endif
-	vec3 samplePos = projectCloudShadow(worldPos, lightDirection, layerHeight);
+	vec3 samplePos = projectCloudShadow(worldPos, lightDirection, layerHeight, 1.0);
 	return GetCumulusDensity(0, samplePos, 0, LAYER0_minHEIGHT, LAYER0_maxHEIGHT) * LAYER0_DENSITY;
 }
 #endif
@@ -969,12 +959,12 @@ float projectedCloudShadowDensity(vec3 worldPos, vec3 lightDirection, float midL
 	#endif
 	#ifdef CloudLayer1
 		if (LAYER1_DENSITY > 0.0) {
-			vec3 samplePos = projectCloudShadow(worldPos, lightDirection, CloudLayer1_height + midLayerOffset);
+			vec3 samplePos = projectCloudShadow(worldPos, lightDirection, CloudLayer1_height + midLayerOffset, 1.0);
 			shadow += GetCumulusDensity(1, samplePos, 0, CloudLayer1_height, CloudLayer1_height + 100.0) * LAYER1_DENSITY;
 		}
 	#endif
 	#ifdef CloudLayer2
-		vec3 samplePos = projectCloudShadow(worldPos, lightDirection, CloudLayer2_height);
+		vec3 samplePos = projectCloudShadow(worldPos, lightDirection, CloudLayer2_height, 1.0);
 		shadow += GetAltostratusDensity(samplePos) * highLayerDensity * (1.0 - abs(lightDirection.y));
 	#endif
 	return clamp(shadow, 0.0, 1.0);
