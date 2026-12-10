@@ -194,6 +194,13 @@ def build_window_agent(work):
     return agent
 
 
+def build_background_agent(work):
+    agent = work / "background-application.dylib"
+    subprocess.run(["xcrun", "clang", "-dynamiclib", "-fobjc-arc", "-framework", "AppKit",
+                    "-o", agent, ROOT / "BackgroundApplication.m"], check=True)
+    return agent
+
+
 def launch_command(args, work, game):
     prism = args.prism or args.instance.parent.parent
     libraries = prism / "libraries"
@@ -232,7 +239,9 @@ def launch_command(args, work, game):
         launch = json.loads(archive.read("version.json"))["arguments"]
     substitutions = {"library_directory": str(libraries), "version_name": forge, "classpath_separator": os.pathsep}
     jvm = [re.sub(r"\$\{([^}]+)\}", lambda key: substitutions[key[1]], arg) for arg in launch["jvm"]]
-    mac = ["-XstartOnFirstThread", "-Dapple.awt.UIElement=true"] if host == "Darwin" else []
+    mac = []
+    if host == "Darwin":
+        mac = ["-XstartOnFirstThread", "-Dapple.awt.UIElement=true", f"-agentpath:{build_background_agent(work)}"]
     width, height = args.size.split("x")
     quick_play = ["--quickPlayMultiplayer", args.server] if args.server else ["--quickPlaySingleplayer", "ShaderLab"]
     return [str(args.java.resolve()), *mac, "--add-exports", ASM_EXPORT, f"-javaagent:{build_window_agent(work)}",
