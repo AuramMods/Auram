@@ -1,6 +1,6 @@
 # AuramBliss isolated renderer replay
 
-Use Python 3, a JDK with `javac` and `jar` on PATH, a native Java 17 executable, and a PrismLauncher installation that has launched Auram on this machine. The runner copies an existing fixture save and gives it the local directory name `ShaderLab`. It mutes every launch, disables narrator and accessibility onboarding, and creates a hidden GLFW window with a real GPU context. Find the resulting launcher arguments, Oculus-transformed shaders and logs in the printed work directory.
+Use Python 3, a JDK with `javac` and `jar` on PATH, a native Java 17 executable, and a PrismLauncher installation that has launched Auram on this machine. The runner copies a singleplayer fixture save to `ShaderLab`, or joins an existing Forge test server with `--server 127.0.0.1:25565` in place of the save path. Run server commands through the dedicated server console during multiplayer replays. The runner sets Minecraft's master volume to zero, selects OpenAL's silent backend, disables narrator and accessibility onboarding, and creates a hidden GLFW window with a real GPU context. Find the resulting launcher arguments, Oculus-transformed shaders and logs in the printed work directory.
 
 ```sh
 python3 tools/aurambliss-qa/run.py "/path/to/PrismLauncher/instances/Auram" \

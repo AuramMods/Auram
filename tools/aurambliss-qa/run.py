@@ -1,4 +1,4 @@
-"""Launch a disposable, offline Prism Forge client and observe its renderer log."""
+"""Run a hidden Prism Forge test client and observe its renderer log."""
 
 import argparse
 from datetime import datetime, timezone
@@ -33,7 +33,8 @@ READBACK_ACTIONS = {
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("instance", type=Path, help="PrismLauncher instance directory")
-    parser.add_argument("world", type=Path, help="Existing test save to copy")
+    parser.add_argument("world", type=Path, nargs="?", help="Existing singleplayer test save to copy")
+    parser.add_argument("--server", help="Dedicated test server address, with an optional port")
     parser.add_argument("--shader", type=Path, required=True, help="Shader directory or ZIP")
     parser.add_argument("--additional-shader", type=Path, action="append", default=[])
     parser.add_argument("--lifecycle", type=Path, help="File with one lifecycle command per line")
@@ -71,6 +72,8 @@ def parse_args():
     parser.add_argument("--command-gap", type=float, default=2.0,
                         help="Quiet period after a lifecycle command, in addition to explicit waits")
     args = parser.parse_args()
+    if (args.world is None) == (args.server is None):
+        parser.error("Provide a singleplayer test save or --server")
     if args.profile_passes:
         if args.readback not in (None, "perf"):
             parser.error("--profile-passes uses the perf readback")
@@ -173,8 +176,9 @@ def prepare(args, work):
         "pauseOnLostFocus:false\nsoundCategory_master:0.0\nnarrator:0\nonboardAccessibility:false\ntutorialStep:none\n"
         + "\n".join(resource_settings) + "\n"
     )
-    cache_filter = shutil.ignore_patterns("DistantHorizons.sqlite*") if args.cold_dh else None
-    shutil.copytree(args.world, game / "saves/ShaderLab", copy_function=copy_file, ignore=cache_filter)
+    if args.world is not None:
+        cache_filter = shutil.ignore_patterns("DistantHorizons.sqlite*") if args.cold_dh else None
+        shutil.copytree(args.world, game / "saves/ShaderLab", copy_function=copy_file, ignore=cache_filter)
     return game
 
 
@@ -230,13 +234,14 @@ def launch_command(args, work, game):
     jvm = [re.sub(r"\$\{([^}]+)\}", lambda key: substitutions[key[1]], arg) for arg in launch["jvm"]]
     mac = ["-XstartOnFirstThread", "-Dapple.awt.UIElement=true"] if host == "Darwin" else []
     width, height = args.size.split("x")
+    quick_play = ["--quickPlayMultiplayer", args.server] if args.server else ["--quickPlaySingleplayer", "ShaderLab"]
     return [str(args.java.resolve()), *mac, "--add-exports", ASM_EXPORT, f"-javaagent:{build_window_agent(work)}",
             "-Xms512m", f"-Xmx{args.heap}", *args.java_option, "-DlegacyClassPath=" + classpath, "-cp", classpath,
             *jvm, "cpw.mods.bootstraplauncher.BootstrapLauncher", *launch["game"], "--username", "AuramShaderLab",
             "--version", forge, "--gameDir", str(game), "--assetsDir", str(prism / "assets"),
             "--assetIndex", minecraft["assetIndex"]["id"], "--uuid", "c353450e38ce3f339d996096d2a2ac45",
             "--accessToken", "0", "--userType", "legacy", "--versionType", "release",
-            "--width", width, "--height", height, "--quickPlaySingleplayer", "ShaderLab"]
+            "--width", width, "--height", height, *quick_play]
 
 
 def request_readback(game, kind, passes=False, motion=None):
@@ -269,8 +274,11 @@ def observe(args, command, work, game):
     profile_start = None
     profiles = []
     deadline = time.monotonic() + args.timeout
+    environment = dict(os.environ, ALSOFT_DRIVERS="null")
+    joined = "Connected to a modded server." if args.server else "joined the game"
     with log.open("w") as output:
-        child = subprocess.Popen([command[0], f"@{argfile}"], cwd=game, stdout=output, stderr=subprocess.STDOUT)
+        child = subprocess.Popen([command[0], f"@{argfile}"], cwd=game, env=environment,
+                                 stdout=output, stderr=subprocess.STDOUT)
         try:
             while time.monotonic() < deadline:
                 trace = log.read_text(errors="replace")
@@ -281,7 +289,7 @@ def observe(args, command, work, game):
                 world_loaded = (
                     f"Using shaderpack: {args.shader.name}" in trace
                     and "Creating pipeline for dimension" in trace
-                    and "joined the game" in trace
+                    and joined in trace
                     and (args.no_dh or "Renderer setup complete" in trace)
                 )
                 if world_loaded and ready_at is None:
