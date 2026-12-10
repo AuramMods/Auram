@@ -16,6 +16,7 @@ public final class PassMetrics {
     private static final ArrayDeque<Frame> pending = new ArrayDeque<>();
     private static final ArrayDeque<Integer> idleQueries = new ArrayDeque<>();
     private static final Map<String, List<Long>> timings = new TreeMap<>();
+    private static final Map<String, Integer> fullscreenDraws = new TreeMap<>();
     private static boolean active;
     private static int issuedFrames;
     private static int skippedFrames;
@@ -54,6 +55,7 @@ public final class PassMetrics {
         totalVertexBufferDraws = 0;
         totalShadowVertexBufferDraws = 0;
         totalCachedItemCalls = 0;
+        fullscreenDraws.clear();
         active = true;
     }
 
@@ -110,6 +112,7 @@ public final class PassMetrics {
     public static Span beginProgram(String kind) {
         if (current == null) return null;
         String name = programNames.getOrDefault(currentProgram, "program-" + currentProgram);
+        if (kind.equals("draw")) fullscreenDraws.merge(name, 1, Integer::sum);
         return beginSpan(kind + "/" + name);
     }
 
@@ -173,11 +176,14 @@ public final class PassMetrics {
         String passes = timings.entrySet().stream()
                 .map(entry -> "\"" + entry.getKey() + "\":" + PerfMetrics.quantiles(entry.getValue()))
                 .collect(Collectors.joining(","));
+        String draws = fullscreenDraws.entrySet().stream()
+                .map(entry -> "\"" + entry.getKey() + "\":" + entry.getValue())
+                .collect(Collectors.joining(","));
         System.out.printf(java.util.Locale.ROOT, "QA_EVT {\"event\":\"render_pass_timing\",\"status\":\"info\","
-                        + "\"context\":{\"frames\":%d,\"skippedFrames\":%d,\"gpu\":{%s},"
+                        + "\"context\":{\"frames\":%d,\"skippedFrames\":%d,\"gpu\":{%s},\"fullscreenDraws\":{%s},"
                         + "\"vertexBufferDrawsPerFrame\":%.3f,\"shadowVertexBufferDrawsPerFrame\":%.3f,"
                         + "\"cachedItemCallsPerFrame\":%.3f,\"gl\":%d}}%n",
-                issuedFrames, skippedFrames, passes, (double) totalVertexBufferDraws / issuedFrames,
+                issuedFrames, skippedFrames, passes, draws, (double) totalVertexBufferDraws / issuedFrames,
                 (double) totalShadowVertexBufferDraws / issuedFrames, (double) totalCachedItemCalls / issuedFrames, glGetError());
         while (!idleQueries.isEmpty()) glDeleteQueries(idleQueries.removeFirst());
         timings.clear();

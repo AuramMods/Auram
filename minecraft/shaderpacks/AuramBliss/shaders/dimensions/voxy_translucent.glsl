@@ -49,6 +49,89 @@ float voxySunReflection(vec3 normal, vec3 eye, vec3 light) {
     return normalLight * roughnessSquared * 0.02 / max(3.14159265 * denominator * denominator, 0.0001);
 }
 
+#ifdef VOXY_PORTAL_TRANSLUCENCY
+layout(binding = 3) uniform sampler2D voxyPortalContexts;
+uniform uint voxyPortalTranslucentId;
+uniform float voxyPortalDepthProjection;
+
+uint voxyPortalOwner() {
+    return voxyPortalTranslucentId;
+}
+
+#ifdef VOXY_PORTAL_ANCESTORS
+float voxyPortalSegmentEnd(uint owner, uint winner, vec3 position, float distance) {
+    int view = int(owner);
+    int child = int(winner);
+    while (child > view) {
+        int parent = int(texelFetch(voxyPortalContexts, ivec2(10, child), 0).z);
+        if (parent == view) {
+            vec4 plane = texelFetch(voxyPortalContexts, ivec2(11, child), 0);
+            mat3 toDestination = mat3(texelFetch(voxyPortalContexts, ivec2(12, view), 0).xyz,
+                texelFetch(voxyPortalContexts, ivec2(13, view), 0).xyz,
+                texelFetch(voxyPortalContexts, ivec2(14, view), 0).xyz);
+            float alignment = dot(toDestination * plane.xyz, position / distance);
+            float scale = texelFetch(voxyPortalContexts, ivec2(3, view), 0).y;
+            return abs(alignment) > 1e-6 ? plane.w * scale / alignment : -1.0;
+        }
+        if (parent >= child) break;
+        child = parent;
+    }
+    return -1.0;
+}
+#endif
+
+void voxy_emitPortalTranslucent(VoxyFragmentParameters parameters, uint owner, vec3 position,
+                               float lodDistance) {
+    int view = int(owner);
+    vec4 environment = texelFetch(voxyPortalContexts, ivec2(3, view), 0);
+    if (environment.a != 1.0) discard;
+
+    float distance = length(position);
+    bool water = parameters.customId == 8u;
+    vec3 normal = vec3(uint((parameters.face >> 1) == 2), uint((parameters.face >> 1) == 0),
+                      uint((parameters.face >> 1) == 1)) * (float(parameters.face & 1u) * 2.0 - 1.0);
+    float facing = dot(normal, normalize(position));
+    bool entering = facing < 0.0;
+    if (!water && !entering) discard;
+
+    float thickness = 0.0;
+    vec4 color = parameters.sampledColour * parameters.tinting;
+    float alpha = clamp(color.a, 0.0, 0.98);
+    if (water) {
+        ivec2 pixel = ivec2(gl_FragCoord.xy);
+        float opaqueDistance = lodDistance;
+        #ifdef VOXY_PORTAL_ANCESTORS
+        if (!voxyPortalAncestorSurface)
+        #endif
+        {
+            float nearDepth = texelFetch(voxyPortalNearDepth, pixel, 0).r;
+            opaqueDistance = texelFetch(voxyPortalContexts, ivec2(0, view), 0).a;
+            if (nearDepth < 1.0) {
+                vec4 clip = voxyPortalNearClip * vec4(position, 1.0);
+                opaqueDistance = distance * (clip.z / clip.w + voxyPortalDepthProjection)
+                    / (nearDepth * 2.0 - 1.0 + voxyPortalDepthProjection);
+            }
+            if (lodDistance > 0.0) opaqueDistance = min(opaqueDistance, lodDistance);
+        }
+        thickness = (entering ? 1.0 : -1.0) * max(0.0, opaqueDistance - distance);
+        alpha = entering ? 0.02 + 0.32 * pow(1.0 - abs(facing), 5.0) : 0.0;
+    } else if (alpha < 0.004) {
+        discard;
+    }
+
+    vec4 sky = texelFetch(voxyPortalContexts, ivec2(1, view), 0);
+    vec3 blockTint = texelFetch(voxyPortalContexts, ivec2(4, view), 0).rgb;
+    vec2 light = clamp((parameters.lightMap * 16.0 - 0.5) / 15.0, vec2(0.0), vec2(1.0));
+    vec3 illumination = vec3(max(environment.r, 0.035))
+        + sky.rgb * sky.a * light.y * light.y
+        + blockTint * light.x * light.x;
+    float tau = -log(1.0 - alpha);
+    float weight = tau / (1.0 + 0.0125 * distance / environment.y);
+    FORWARD_RENDERED_COLOR = vec4(vec3(tau), thickness);
+    TINT_AND_MASK = vec4(voxyLinearColor(color.rgb) * illumination * weight, weight);
+}
+#endif
+
 void voxy_emitFragment(VoxyFragmentParameters parameters) {
     #ifdef AURAM_RENDER_FLUX_GAS_AS_VAPOR
         if (parameters.customId == uint(BLOCK_THAUMATURGE_FLUX_GAS)) discard;
