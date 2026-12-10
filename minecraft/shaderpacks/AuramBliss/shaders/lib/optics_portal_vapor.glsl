@@ -5,6 +5,7 @@
 #include "/lib/vapor_interval.glsl"
 #include "/lib/vapor_noise.glsl"
 #include "/lib/thaumaturge_flux_light.glsl"
+#include "/lib/optics_portal_lpv.glsl"
 
 uniform sampler3D opticsPortalVaporVolume;
 uniform bool opticsPortalVaporReady;
@@ -37,6 +38,13 @@ vec3 opticsPortalVapor(vec3 color, int view, vec3 worldRay, float entry, float s
     float stepLength = length / float(samples);
     float extinction = 0.0;
     float fluxGlow = 0.0;
+    #if defined IS_LPV_ENABLED && defined LPV_VL_FOG_ILLUMINATION
+        vec4 lightOrigin = texelFetch(opticsPortalContexts, ivec2(15, view), 0);
+        vec3 lightOffset = lightOrigin.xyz - origin.xyz;
+        vec3 scattering = vec3(0.0);
+        float blockScale = VAPOR_LIGHT_BRIGHTNESS * (LPV_VL_FOG_ILLUMINATION_BRIGHTNESS / 100.0);
+        float remainingOpacity = VAPOR_MAX_OPACITY / 100.0;
+    #endif
     ivec3 volumeSize = textureSize(opticsPortalVaporVolume, 0);
     ivec3 atlasOffset = ivec3(0, 0, int(origin.w) - 1);
     for (int i = 0; i < samples; i++) {
@@ -52,6 +60,26 @@ vec3 opticsPortalVapor(vec3 color, int view, vec3 worldRay, float entry, float s
         float wisps = smoothstep(0.27, 0.75, detail);
         density *= mix(1.0, mix(0.22, 1.45, wisps), 1.0 - smoothstep(0.1, 0.5, density));
         float absorption = VAPOR_EXTINCTION * density * stepLength;
+        #if defined IS_LPV_ENABLED && defined LPV_VL_FOG_ILLUMINATION
+            if (lightOrigin.w > 0.0 && remainingOpacity > 0.0) {
+                float weight = min(remainingOpacity, exp(-extinction) * (1.0 - exp(-absorption)));
+                remainingOpacity -= weight;
+                vec3 lampPosition = position + lightOffset;
+                vec3 border = opticsPortalLpvBorder(lampPosition, LPV_FOG_EDGE_FADE);
+                float influence = border.x * border.y * border.z;
+                if (influence > 0.0) {
+                    vec3 light = opticsPortalLpvLight(lightOrigin, lampPosition) * blockScale * influence;
+                    #if VAPOR_LIGHT_LIMIT > 0
+                        light *= min(1.0, float(VAPOR_LIGHT_LIMIT) / max(max(light.r, max(light.g, light.b)), 1e-6));
+                    #endif
+                    #if VAPOR_LIGHT_SATURATION != 100
+                        float neutral = dot(light, vec3(0.2126, 0.7152, 0.0722));
+                        light = max(mix(vec3(neutral), light, VAPOR_LIGHT_SATURATION / 100.0), vec3(0.0));
+                    #endif
+                    scattering += light * weight;
+                }
+            }
+        #endif
         #ifdef AURAM_FLUX_VAPOR_BACKEND
             fluxGlow += exp(-extinction) * (1.0 - exp(-absorption)) * min(1.0, sampleData.a / max(sampleData.g, 0.001));
         #endif
@@ -63,7 +91,16 @@ vec3 opticsPortalVapor(vec3 color, int view, vec3 worldRay, float entry, float s
     float skylight = texelFetch(opticsPortalContexts, ivec2(2, view), 0).a;
     vec3 ambient = mix(toLinear(fog.rgb), toLinear(sky.rgb) * sky.a, skylight) * 0.8 + 0.045;
     float opacity = min(1.0 - exp(-extinction), VAPOR_MAX_OPACITY / 100.0);
-    vec3 result = mix(color, ambient, opacity);
+    vec3 fogLight = ambient * opacity;
+    #if defined IS_LPV_ENABLED && defined LPV_VL_FOG_ILLUMINATION
+        float neutral = min(scattering.r, min(scattering.g, scattering.b));
+        vec3 chroma = VAPOR_LIGHT_CHROMA * (scattering - neutral);
+        float strength = max(chroma.r, max(chroma.g, chroma.b));
+        float fogStrength = max(fogLight.r, max(fogLight.g, fogLight.b));
+        fogLight *= 1.0 - VAPOR_AMBIENT_SUPPRESSION * strength / max(fogStrength + strength, 1e-6);
+        fogLight += scattering + chroma;
+    #endif
+    vec3 result = color * (1.0 - opacity) + fogLight;
     #ifdef AURAM_FLUX_VAPOR_BACKEND
         result += fluxGlow * thaumaturgeFluxLight;
     #endif
