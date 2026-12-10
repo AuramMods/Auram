@@ -1,5 +1,7 @@
 # Crystalcraft ore-gem EMC
 
+> **Superseded.** Auram's computed EMC economy (AuramCore, `docs/EMC_ECONOMY.md`) now sets every EMC value. The worldgen census prices these gems from their ore rarity, `custom_emc.json` is empty, and every ProjectE mapper except `AuramEconomyMapper` is off. The rest of this page records the old fixed 4,096 EMC override.
+
 The local ProjectE overrides assign **4,096 EMC each to 101 distinct Crystalcraft gem items that drop directly from ore blocks**. The values are stored in `minecraft/config/ProjectE/custom_emc.json`.
 
 ## Finding the list

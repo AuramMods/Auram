@@ -8,9 +8,13 @@ Auram commit `bdd9d03` imported 344 runtime files. All 344 match upstream releas
 
 Hold **F3** and tap **Y** during gameplay. Repeat the chord to close the overlay and clear its history. On a Mac configured to use media keys, hold **Fn** as well.
 
-The chart scrolls through ten seconds from left to right. Each column covers 100 ms and shows the largest measurement for each feature in that interval. The vertical marker selects the slowest whole frame. The numbers on the right are milliseconds spent in each feature **on that frame**. The caption records how long ago it happened, whether the camera moved or turned, and whether the local Auram weather field reported precipitation. The rows share a logarithmic height scale so short upload or particle spikes remain visible alongside a long frame.
+The chart scrolls through ten seconds from left to right. Each column covers 100 ms and shows each feature’s largest measurement in that interval. The number on the right is that row’s **highest cost for a single frame in the last completed one-second window**. Numbers and row order update together once a second. **Frame** stays at the top. The remaining rows sort from largest peak to smallest. A brief Flood fill spike can top its row even if the slowest whole frame happened at a different time.
 
-**Frame** is elapsed time between client frames. **Host** rows time calls on the client thread, including waits inside them. **GPU** rows use asynchronous OpenGL elapsed queries. A dash means the selected frame has no positive GPU sample for that pass. On GLA, compute flood fill can report zero even while it runs. The lighting row groups the surface shading passes. Fog and Vapor share shader passes, as do procedural rain and postprocessing. CPU and GPU can overlap, and uninstrumented work also contributes to the frame. To compare situations, watch the same view while standing, turning, and walking, then repeat with precipitation.
+The vertical marker and camera caption refer to the slowest whole frame in the ten-second graph. Follow the marker down the rows to see which features spiked in the same 100 ms. The caption records camera movement, turning and local precipitation. The graph uses a common logarithmic height scale.
+
+**Host** rows measure elapsed client-thread time, including driver calls and waits. World render includes work such as shadows, near terrain and Voxy opaque terrain. Client tick can include weather, Vapor and texture updates. Chunk upload measures the Embeddium upload call. Swap + events measures the display update, and FPS limiter measures time in Minecraft’s frame cap. These scopes overlap and their peaks can occur on different frames, so adding the rows will overcount.
+
+**GPU** rows use asynchronous OpenGL elapsed queries. A dash means no positive GPU sample was available for that pass in the displayed second. On GLA, compute flood fill can report zero even while it runs. Lighting groups the surface shading passes. Fog and Vapor share shader passes, as do procedural rain and postprocessing.
 
 ## Local handheld light
 
