@@ -233,7 +233,8 @@ vec3 rayTrace_GI(vec3 dir,vec3 position,float dither, float quality){
 		float currZ = linZ(spos.z);
 		float nextZ = linZ(sp);
 
-		if(nextZ < currZ && (sp <= max(minZ,maxZ) && sp >= min(minZ,maxZ))) return vec3(spos.xy/RENDER_SCALE,sp);
+		if(nextZ < currZ && (sp <= max(minZ,maxZ) && sp >= min(minZ,maxZ))
+			&& !opticsPortalCoversPixel(ivec2(spos.xy / texelSize))) return vec3(spos.xy/RENDER_SCALE,sp);
 		
 		float biasamount = 0.00005;
 
@@ -342,7 +343,8 @@ vec3 RT_alternate(vec3 dir, vec3 position, float noise, float stepsizes, bool ha
 		float currZ = linZ(spos.z);
 		float nextZ = linZ(sp);
 
-		if(nextZ < currZ && (sp <= max(minZ,maxZ) && sp >= min(minZ,maxZ))) return vec3(spos.xy/RENDER_SCALE,sp);
+		if(nextZ < currZ && (sp <= max(minZ,maxZ) && sp >= min(minZ,maxZ))
+			&& !opticsPortalCoversPixel(ivec2(spos.xy / texelSize))) return vec3(spos.xy/RENDER_SCALE,sp);
 		
 		float biasamount = 0.00005;
 

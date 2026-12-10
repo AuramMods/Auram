@@ -5,6 +5,7 @@
 #endif
 #include "/lib/auram_lod_depth.glsl"
 #include "/lib/voxy_scattering.glsl"
+#include "/lib/optics_portal_view.glsl"
 
 
 flat varying vec3 WsunVec;
@@ -279,6 +280,7 @@ vec2 SSAO(
 		ivec2 offset = ivec2(gl_FragCoord.xy + sampleOffset*vec2(viewWidth,viewHeight*aspectRatio)*RENDER_SCALE);
 
 		if (offset.x >= 0 && offset.y >= 0 && offset.x < viewWidth*RENDER_SCALE.x && offset.y < viewHeight*RENDER_SCALE.y ) {
+			if (opticsPortalCoversPixel(offset)) continue;
 			vec2 sampleUV = (vec2(offset) + 0.5) * texelSize;
 			#ifdef AURAM_LOD_DEPTH
 				float dhdepth = sampleLodOpaqueDepth(dhDepthTex1, sampleUV);
@@ -310,7 +312,7 @@ vec2 SSAO(
 			}
 		}
 	}
-	return max(1.0 - vec2(occlusion*AO_Strength, sss)/n, 0.0);
+	return max(1.0 - vec2(occlusion*AO_Strength, sss)/max(n, 1), 0.0);
 }
 
 vec4 encode (vec3 n, vec2 lightmaps){
@@ -482,7 +484,7 @@ void main() {
 
     #if defined DENOISE_SSS_AND_SSAO && indirect_effect == 1
 		vec2 SSAO_SSS = vec2(1.0, 0.0);
-		if (!(swappedDepth >= 1.0)) {
+		if (swappedDepth < 1.0 && !opticsPortalCoversPixel(ivec2(gl_FragCoord.xy))) {
 			vec3 FlatNormals = z >= 1.0 ? normal : texture2D(colortex15, texcoord).rgb * 2.0 - 1.0;
 			SSAO_SSS = SSAO(viewPos, FlatNormals, hand, isLeaf, noise);
 		}
