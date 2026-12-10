@@ -54,11 +54,11 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
         if (parameters.customId == uint(BLOCK_THAUMATURGE_FLUX_GAS)) discard;
     #endif
     bool water = parameters.customId == 8;
+    bool plainGlass = auramPlainGlass(int(parameters.customId));
     #ifdef AETHER_SHADER
-        // Match the nearby pass's distinction between translucent clouds and glass.
-        bool reflective = water || (parameters.customId >= 301u && parameters.customId <= 321u);
+        bool reflective = water || (parameters.customId >= uint(BLOCK_HONEY) && parameters.customId <= uint(BLOCK_SLIME));
     #else
-        const bool reflective = true;
+        bool reflective = !plainGlass;
     #endif
     #ifdef OVERWORLD_SHADER
         float skyLight = clamp((parameters.lightMap.y * 16.0 - 0.5) / 15.0, 0.0, 1.0);
@@ -84,6 +84,7 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
     #endif
 
     vec3 albedo = voxyLinearColor(color.rgb);
+    if (plainGlass && color.a == 0.0) discard;
     TINT_AND_MASK = vec4(albedo, water ? 1.0 : (reflective ? 0.7 : 0.6));
     float alpha = color.a;
 

@@ -1,3 +1,6 @@
+#ifndef AURAM_BLOCKS_GLSL
+#define AURAM_BLOCKS_GLSL
+
 #define BLOCK_LPV_SOLID 1
 #define BLOCK_WATER 8
 #define BLOCK_BAMBOO 11
@@ -213,6 +216,11 @@
 #define BLOCK_ICE 319
 #define BLOCK_NETHER_PORTAL 320
 #define BLOCK_SLIME 321
+
+// Tinted glass uses the solid light-volume ID to block flood fill.
+bool auramPlainGlass(int blockId) {
+    return blockId == BLOCK_LPV_SOLID || (blockId >= BLOCK_GLASS && blockId <= BLOCK_GLASS_YELLOW);
+}
 #define BLOCK_CARPET 401
 #define BLOCK_DOOR_N 402
 #define BLOCK_DOOR_E 403
@@ -325,3 +333,5 @@
 #define BLOCK_ROSE_QUARTZ_BUD_SMALL 651
 #define BLOCK_TWILIGHT_FIREFLY 652
 #define BLOCK_TWILIGHT_MOONWORM 653
+
+#endif
