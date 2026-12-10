@@ -2,7 +2,7 @@
 distantGeneration = true
 #Horizontal generation and streaming radius in Minecraft chunks.
 #Range: 1 ~ 2048
-radiusChunks = 512
+radiusChunks = 256
 #Generate smaller radii across all targets before expanding to the next radius.
 layeredPriority = true
 #Maximum in-flight Voxy chunk jobs across all dimensions with players online.
@@ -17,7 +17,7 @@ premeshJobs = 32
 #Use Chunky to generate Minecraft terrain while idle, if installed.
 useChunky = true
 #Ignore the local host for distant generation in singleplayer. LAN guests still count.
-singleplayerIdleGeneration = true
+singleplayerIdleGeneration = false
 #Voxy terrain bandwidth per remote player in KiB/s at 20 TPS.
 #Range: 1 ~ 16384
 playerStreamKiBPerSecond = 512

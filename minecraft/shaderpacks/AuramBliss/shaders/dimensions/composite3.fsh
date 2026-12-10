@@ -1,6 +1,7 @@
 #include "/lib/settings.glsl"
 #include "/lib/auram_lod_depth.glsl"
 #include "/lib/auram_weather.glsl"
+#include "/lib/optics_portal_view.glsl"
 #ifdef MIDNIGHT_SHADER
   #include "/lib/midnight_atmosphere.glsl"
 #endif
@@ -384,8 +385,33 @@ void ApplyDistortion(inout vec2 Texcoord, vec2 TangentNormals, float lineardista
 uniform int dhRenderDistance;
 uniform float eyeAltitude;
 
+#ifdef AURAM_OPTICS_PORTALS
+uniform bool opticsPortalTranslucencyReady;
+uniform sampler2D opticsPortalTranslucentOpticalDepth;
+uniform sampler2D opticsPortalTranslucentScattering;
+
+vec3 opticsCompositeDestinationLayers(vec3 opaque, ivec2 pixel, int view) {
+    vec4 opticalDepth = texelFetch(opticsPortalTranslucentOpticalDepth, pixel, 0);
+    vec4 scattering = texelFetch(opticsPortalTranslucentScattering, pixel, 0);
+    vec3 waterAbsorption = vec3(Water_Absorb_R, Water_Absorb_G, Water_Absorb_B)
+        + vec3(Dirt_Absorb_R, Dirt_Absorb_G, Dirt_Absorb_B) * (Dirt_Amount + 0.01);
+    vec3 transmission = exp(-waterAbsorption * max(opticalDepth.a, 0.0));
+    vec4 sky = texelFetch(opticsPortalContexts, ivec2(1, view), 0);
+    vec3 waterScatter = sky.rgb * sky.a * exp(-waterAbsorption * 8.0) * 0.12;
+    vec3 behindGlass = opaque * transmission + waterScatter * (1.0 - transmission);
+    vec3 surfaceTransmission = exp(-opticalDepth.rgb);
+    return behindGlass * surfaceTransmission
+        + scattering.rgb / max(scattering.a, 0.0001) * (1.0 - surfaceTransmission);
+}
+#endif
+
 #include "/lib/auram_tent.glsl"
 #include "/lib/auram_warp_mist.glsl"
+#include "/lib/optics_portal_atmosphere.glsl"
+#include "/lib/optics_portal_vapor.glsl"
+#if defined AURAM_OPTICS_PORTALS && !defined AURAM_BLISS_WARP_MIST
+  uniform vec3 fogColor;
+#endif
 
 void main() {
   /* DRAWBUFFERS:73 */
@@ -449,6 +475,58 @@ void main() {
   if(albedo.a < 0.01) tangentNormals = vec2(0.0);
 
   vec4 TranslucentShader = texture2D(colortex2, texcoord);
+
+  #ifdef AURAM_OPTICS_PORTALS
+    ivec2 portalPixel = ivec2(gl_FragCoord.xy);
+    int portalView = opticsPortalViewAt(portalPixel);
+    if (portalView != 0) {
+      // Portal lighting already supplies the destination sky and surface fog.
+      bool cycle = opticsPortalCycle(portalView);
+      vec3 destination = cycle ? vec3(0.0) : texelFetch(colortex3, portalPixel, 0).rgb;
+      if (!cycle && opticsPortalTranslucencyReady) {
+        destination = opticsCompositeDestinationLayers(destination, portalPixel, portalView);
+      }
+      if (!cycle && textureSize(opticsPortalContexts, 0).x >= 12) {
+        vec2 uv = texcoord / RENDER_SCALE - TAA_Offset * texelSize * 0.5;
+        float entryDepth = texelFetch(opticsPortalEntryDepth, portalPixel, 0).r;
+        vec3 entry = toScreenSpace(vec3(uv, entryDepth));
+        vec3 ray = normalize(mat3(gbufferModelViewInverse) * entry);
+        float distance = length(entry);
+        #if defined VOLUMETRIC_VAPOR && defined AURAM_VAPOR_BACKEND
+          if (opticsPortalVaporReady && textureSize(opticsPortalContexts, 0).x >= 24) {
+            float surface = length(toScreenSpace(vec3(uv, texelFetch(depthtex1, portalPixel, 0).r)));
+            float lod = opticsPortalLodDistance(portalPixel);
+            if (lod > 0.0) surface = lod / texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y;
+            for (int path = portalView; path != 0; path = opticsPortalParent(path)) {
+              float first = opticsPortalEntryDistance(path, ray, distance);
+              destination = opticsPortalVapor(destination, path, ray, first, surface);
+              surface = first;
+            }
+          }
+        #endif
+        destination = opticsPortalAncestorFog(destination, portalView, ray, distance);
+        #if defined NETHER_SHADER
+          const float homeFogStart = 10.0;
+          const float homeFogEnd = 96.0;
+        #elif defined OVERWORLD_SHADER
+          const float homeFogStart = 0.0;
+          const float homeFogEnd = 640.0;
+        #else
+          const float homeFogStart = 0.0;
+          float homeFogEnd = farPlane;
+        #endif
+        destination = mix(destination, toLinear(fogColor), opticsPortalFogAmount(distance, homeFogStart, homeFogEnd));
+      }
+      #ifdef Glass_Tint
+        if (TranslucentShader.a > 0.0 && albedo.a > 0.1 && texelFetch(colortex7, portalPixel, 0).a <= 0.99) {
+          destination *= normalize(albedo.rgb + 0.0001) * 0.9 + 0.1;
+        }
+      #endif
+      gl_FragData[0] = vec4(cycle ? 0.0 : 1.0, 1.0, 0.0, 0.0);
+      gl_FragData[1].rgb = destination * (1.0 - TranslucentShader.a) + TranslucentShader.rgb * 10.0;
+      return;
+    }
+  #endif
 
 	////// --------------- UNPACK MISC --------------- //////
 	// 1.0 = water mask

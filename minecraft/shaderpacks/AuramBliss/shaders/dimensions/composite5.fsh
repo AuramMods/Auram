@@ -117,6 +117,7 @@ uniform int hideGUI;
 
 uniform int framemod8;
 #include "/lib/TAA_jitter.glsl"
+#include "/lib/optics_portal_temporal.glsl"
 
 vec2 decodeVec2(float a){
     const vec2 constant1 = 65535. / vec2( 256., 65536.);
@@ -230,9 +231,10 @@ vec3 toScreenSpace_DH_special(vec3 POS, bool depthCheck ) {
 }
 
 //Modified texture interpolation from inigo quilez
-vec4 smoothfilter(in sampler2D tex, in vec2 uv, vec2 lastCenter)
+vec4 smoothfilter(in sampler2D tex, in vec2 uv, vec2 lastCenter, int owner)
 {
 	vec2 textureResolution = vec2(viewWidth,viewHeight);
+    ivec2 nearest = ivec2(clamp(uv, texelSize * 0.5, lastCenter) / texelSize);
 	uv = uv*textureResolution + 0.5;
 	vec2 iuv = floor( uv );
 	vec2 fuv = fract( uv );
@@ -246,7 +248,27 @@ vec4 smoothfilter(in sampler2D tex, in vec2 uv, vec2 lastCenter)
 
 	uv = (uv - 0.5)/textureResolution;
 	
-	return texture2D(tex, clamp(uv, texelSize * 0.5, lastCenter));
+	uv = clamp(uv, texelSize * 0.5, lastCenter);
+    #ifdef AURAM_OPTICS_PORTALS
+        if (owner >= 0) {
+            vec2 p = uv / texelSize - 0.5;
+            ivec2 first = ivec2(floor(p));
+            ivec2 edge = ivec2(lastCenter / texelSize);
+            vec2 frac = fract(p);
+            vec4 color = vec4(0.0);
+            float sum = 0.0;
+            for (int i = 0; i < 4; ++i) {
+                ivec2 offset = ivec2(i & 1, i >> 1);
+                ivec2 pixel = clamp(first + offset, ivec2(0), edge);
+                if (opticsPortalViewAt(pixel) != owner) continue;
+                vec2 weight = mix(1.0 - frac, frac, vec2(offset));
+                color += texelFetch(tex, pixel, 0) * weight.x * weight.y;
+                sum += weight.x * weight.y;
+            }
+            return sum > 0.0 ? color / sum : texelFetch(tex, nearest, 0);
+        }
+    #endif
+    return texture2D(tex, uv);
 }
 //approximation from SMAA presentation from siggraph 2016
 vec3 FastCatmulRom(sampler2D colorTex, vec2 texcoord, vec4 rtMetrics, float sharpenAmount)
@@ -279,7 +301,7 @@ vec3 FastCatmulRom(sampler2D colorTex, vec2 texcoord, vec4 rtMetrics, float shar
 
 }
 
-vec3 closestToCamera5taps(vec2 uv, sampler2D depth, bool hand, vec2 lastCenter, vec2 uvScale)
+vec3 closestToCamera5taps(vec2 uv, sampler2D depth, bool hand, vec2 lastCenter, vec2 uvScale, int owner)
 {
 	vec2 firstCenter = texelSize * 0.5;
 	vec2 low = max(uv - texelSize * 2.0, firstCenter);
@@ -291,8 +313,16 @@ vec3 closestToCamera5taps(vec2 uv, sampler2D depth, bool hand, vec2 lastCenter, 
 	vec3 dbl = vec3(uv + vec2(-texelSize.x, texelSize.y), texture2D(depth, vec2(low.x, high.y) * uvScale).x);
 	vec3 dbr = vec3(uv + texelSize, texture2D(depth, high * uvScale).x);
 
-	if(hand){
-		convertHandDepth(dtl.z);
+    #ifdef AURAM_OPTICS_PORTALS
+        if (owner >= 0) {
+            if (opticsPortalViewAt(ivec2(low / texelSize)) != owner) dtl.z = dmc.z;
+            if (opticsPortalViewAt(ivec2(vec2(high.x, low.y) / texelSize)) != owner) dtr.z = dmc.z;
+            if (opticsPortalViewAt(ivec2(vec2(low.x, high.y) / texelSize)) != owner) dbl.z = dmc.z;
+            if (opticsPortalViewAt(ivec2(high / texelSize)) != owner) dbr.z = dmc.z;
+        }
+    #endif
+    if(hand){
+        convertHandDepth(dtl.z);
 		convertHandDepth(dtr.z);
 		convertHandDepth(dmc.z);
 		convertHandDepth(dbl.z);
@@ -309,10 +339,48 @@ vec3 closestToCamera5taps(vec2 uv, sampler2D depth, bool hand, vec2 lastCenter, 
 	return dmin;
 }
 
+vec3 taaNeighbor(vec2 uv, vec2 lastCenter, int owner, vec3 center) {
+    #ifdef AURAM_OPTICS_PORTALS
+        if (owner >= 0) {
+            ivec2 pixel = ivec2(clamp(uv, texelSize * 0.5, lastCenter) / texelSize);
+            return opticsPortalClampSample(colortex3, pixel, owner, center);
+        }
+    #endif
+    return texture2D(colortex3, uv).rgb;
+}
+
+#ifdef AURAM_OPTICS_PORTALS
+vec4 samplePortalHistory(vec2 uv, vec2 jitter, int previousView) {
+    vec2 p = uv / texelSize - 0.5;
+    ivec2 lo = ivec2(floor(p));
+    ivec2 hi = ivec2(1.0 / texelSize + 0.5) - 1;
+    vec2 frac = fract(p);
+    vec4 color = vec4(0.0);
+    float sum = 0.0;
+    for (int i = 0; i < 4; ++i) {
+        ivec2 step = ivec2(i & 1, i >> 1);
+        ivec2 pixel = clamp(lo + step, ivec2(0), hi);
+        ivec2 ownerPixel = opticsPortalPixel((vec2(pixel) + 0.5) * texelSize, jitter);
+        if (opticsPortalPreviousViewAt(ownerPixel) != previousView) continue;
+        vec2 weight = mix(1.0 - frac, frac, vec2(step));
+        color += texelFetch(colortex5, pixel, 0) * (weight.x * weight.y);
+        sum += weight.x * weight.y;
+    }
+    return sum > 0.0 ? color / sum : texelFetch(colortex5, clamp(ivec2(uv / texelSize), ivec2(0), hi), 0);
+}
+#endif
+
 vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 
 	vec2 jitter = offsets[framemod8] * texelSize * 0.5;
-	vec3 currentFrame = smoothfilter(colortex3, texcoord * RENDER_SCALE + jitter, lastCenter).rgb;
+	int owner = -1;
+    #ifdef AURAM_OPTICS_PORTALS
+        ivec2 portalPixel = opticsPortalPixel(texcoord, jitter);
+        if (!hand && opticsPortalDataReady && opticsPortalInBounds(portalPixel, opticsPortalBounds, 2.0)) {
+            owner = opticsPortalViewAt(portalPixel);
+        }
+    #endif
+    vec3 currentFrame = smoothfilter(colortex3, texcoord * RENDER_SCALE + jitter, lastCenter, owner).rgb;
 
 	bool noNearSurface = texture2D(depthtex0, adjTC).x >= 1.0;
 	bool sky = noNearSurface;
@@ -324,8 +392,17 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 	#endif
 
 	if (!auramHistoryAvailable()) return vec4(currentFrame, 1.0);
-	vec2 previousUV;
-	if (sky) {
+    vec2 previousUV;
+    #ifdef AURAM_OPTICS_PORTALS
+        if (owner > 0) {
+            vec2 currentSample = ((vec2(portalPixel) + 0.5) * texelSize - jitter) / RENDER_SCALE;
+            float depth = texelFetch(depthtex0, portalPixel, 0).r;
+            vec4 projected = opticsPortalPreviousClip(currentSample, portalPixel, owner, depth);
+            if (!(projected.w > 0.0)) return vec4(currentFrame, 1.0);
+            previousUV = texcoord + projected.xy / projected.w * 0.5 + 0.5 - currentSample;
+        } else
+    #endif
+    if (sky) {
 		// Empty depth represents a direction, with no camera translation or LOD projection.
 		vec3 viewRay = toScreenSpaceVector(vec3(texcoord, 0.5));
 		vec3 worldRay = mat3(gbufferModelViewInverse) * viewRay;
@@ -337,11 +414,11 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 		// Keep the nearest-surface velocity at geometry edges.
 		#ifdef AURAM_LOD_DEPTH
 			vec3 closestToCamera = noNearSurface
-				? closestToCamera5taps(adjTC, dhDepthTex, hand, lastCenter, AURAM_LOD_UV_SCALE)
-				: closestToCamera5taps(adjTC, depthtex0, hand, lastCenter, vec2(1.0));
+				? closestToCamera5taps(adjTC, dhDepthTex, hand, lastCenter, AURAM_LOD_UV_SCALE, owner)
+				: closestToCamera5taps(adjTC, depthtex0, hand, lastCenter, vec2(1.0), owner);
 			vec3 viewPos = toScreenSpace_DH_special(closestToCamera, noNearSurface);
 		#else
-			vec3 closestToCamera = closestToCamera5taps(adjTC, depthtex0, hand, lastCenter, vec2(1.0));
+			vec3 closestToCamera = closestToCamera5taps(adjTC, depthtex0, hand, lastCenter, vec2(1.0), owner);
 			vec3 viewPos = toScreenSpace(closestToCamera);
 		#endif
 		vec3 playerPos = mat3(gbufferModelViewInverse) * viewPos + gbufferModelViewInverse[3].xyz;
@@ -354,10 +431,21 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 		#endif
 		previousUV = texcoord + (previousPosition.xy - closestToCamera.xy);
 	}
-	vec2 velocity = previousUV - texcoord;
+	#ifdef DAMAGE_TAKEN_EFFECT
+        if(CriticalDamageTaken > 0.01) previousUV = texcoord;
+    #endif
+    vec2 velocity = previousUV - texcoord;
 
 	//reject history if off-screen and early exit
 	if (any(lessThan(previousUV, vec2(0.0))) || any(greaterThan(previousUV, vec2(1.0)))) return vec4(currentFrame, 1.0);
+    #ifdef AURAM_OPTICS_PORTALS
+        vec2 previousJitter = offsets[(framemod8 + 7) & 7] * texelSize * 0.5;
+        ivec2 previousPixel = opticsPortalPixel(previousUV, previousJitter);
+        int previousOwner = opticsPortalPreviousViewAt(previousPixel);
+        if (!hand && !opticsPortalSamePath(max(owner, 0), previousOwner)) return vec4(currentFrame, 1.0);
+        bool filterHistory = !hand && opticsPortalHistoryReady
+            && opticsPortalInBounds(previousPixel, opticsPortalPreviousBounds, 2.0);
+    #endif
 
 	#ifdef TAA_UPSCALING
 		// Interpolating neighboorhood clampling boundaries between pixels
@@ -366,14 +454,14 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 	#else
 		//Assuming the history color is a blend of the 3x3 neighborhood, we clamp the history to the min and max of each channel in the 3x3 neighborhood
 		vec3 col0 = currentFrame; // can use this because its the center sample.
-		vec3 col1 = texture2D(colortex3, adjTC + vec2( texelSize.x,	 texelSize.y)).rgb;
-		vec3 col2 = texture2D(colortex3, adjTC + vec2( texelSize.x,	-texelSize.y)).rgb;
-		vec3 col3 = texture2D(colortex3, adjTC + vec2(-texelSize.x,	-texelSize.y)).rgb;
-		vec3 col4 = texture2D(colortex3, adjTC + vec2(-texelSize.x,	 texelSize.y)).rgb;
-		vec3 col5 = texture2D(colortex3, adjTC + vec2( 0.0,			 texelSize.y)).rgb;
-		vec3 col6 = texture2D(colortex3, adjTC + vec2( 0.0,			-texelSize.y)).rgb;
-		vec3 col7 = texture2D(colortex3, adjTC + vec2(-texelSize.x,	 		 0.0)).rgb;
-		vec3 col8 = texture2D(colortex3, adjTC + vec2( texelSize.x,	 		 0.0)).rgb;
+		vec3 col1 = taaNeighbor(adjTC + vec2( texelSize.x,	 texelSize.y), lastCenter, owner, col0);
+		vec3 col2 = taaNeighbor(adjTC + vec2( texelSize.x,	-texelSize.y), lastCenter, owner, col0);
+		vec3 col3 = taaNeighbor(adjTC + vec2(-texelSize.x,	-texelSize.y), lastCenter, owner, col0);
+		vec3 col4 = taaNeighbor(adjTC + vec2(-texelSize.x,	 texelSize.y), lastCenter, owner, col0);
+		vec3 col5 = taaNeighbor(adjTC + vec2( 0.0,			 texelSize.y), lastCenter, owner, col0);
+		vec3 col6 = taaNeighbor(adjTC + vec2( 0.0,			-texelSize.y), lastCenter, owner, col0);
+		vec3 col7 = taaNeighbor(adjTC + vec2(-texelSize.x,	 		 0.0), lastCenter, owner, col0);
+		vec3 col8 = taaNeighbor(adjTC + vec2( texelSize.x,	 		 0.0), lastCenter, owner, col0);
 
 		vec3 colMax = max(col0,max(col1,max(col2,max(col3, max(col4, max(col5, max(col6, max(col7, col8))))))));
 		vec3 colMin = min(col0,min(col1,min(col2,min(col3, min(col4, min(col5, min(col6, min(col7, col8))))))));
@@ -384,12 +472,14 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 		colMin = 0.5 * (colMin + colMin5);
 		colMax = 0.5 * (colMax + colMax5);
 	#endif
-    #ifdef DAMAGE_TAKEN_EFFECT
-		// when this triggers, use current frame UV to sample history, for a funny trailing effect.
-		if(CriticalDamageTaken > 0.01) previousUV = texcoord;
-	#endif
 
-	vec3 frameHistory = max(FastCatmulRom(colortex5, previousUV, vec4(texelSize, 1.0/texelSize), 0.75).xyz,0.0);
+    vec4 history;
+    #ifdef AURAM_OPTICS_PORTALS
+        if (filterHistory) history = samplePortalHistory(previousUV, previousJitter, previousOwner);
+        else
+    #endif
+    history = vec4(FastCatmulRom(colortex5, previousUV, vec4(texelSize, 1.0/texelSize), 0.75), 1.0);
+    vec3 frameHistory = max(history.rgb, 0.0);
 	vec3 clampedframeHistory = clamp(frameHistory, colMin, colMax);
 
 	float blendingFactor = BLEND_FACTOR;
@@ -410,6 +500,9 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 		if (hideGUI == 0) return vec4(finalResult, 1.0);
 
 		vec4 superSampledHistory = texture2D(colortex5, previousUV);
+        #ifdef AURAM_OPTICS_PORTALS
+            if (filterHistory) superSampledHistory = history;
+        #endif
 		vec3 superSampledResult = superSampledHistory.rgb * superSampledHistory.a + currentFrame;
 
 		return vec4(superSampledResult/(superSampledHistory.a+1.0), superSampledHistory.a+1.0);
