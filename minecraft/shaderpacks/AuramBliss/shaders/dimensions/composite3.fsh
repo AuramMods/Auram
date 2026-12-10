@@ -385,6 +385,26 @@ void ApplyDistortion(inout vec2 Texcoord, vec2 TangentNormals, float lineardista
 uniform int dhRenderDistance;
 uniform float eyeAltitude;
 
+#ifdef AURAM_OPTICS_PORTALS
+uniform bool opticsPortalTranslucencyReady;
+uniform sampler2D opticsPortalTranslucentOpticalDepth;
+uniform sampler2D opticsPortalTranslucentScattering;
+
+vec3 opticsCompositeDestinationLayers(vec3 opaque, ivec2 pixel, int view) {
+    vec4 opticalDepth = texelFetch(opticsPortalTranslucentOpticalDepth, pixel, 0);
+    vec4 scattering = texelFetch(opticsPortalTranslucentScattering, pixel, 0);
+    vec3 waterAbsorption = vec3(Water_Absorb_R, Water_Absorb_G, Water_Absorb_B)
+        + vec3(Dirt_Absorb_R, Dirt_Absorb_G, Dirt_Absorb_B) * (Dirt_Amount + 0.01);
+    vec3 transmission = exp(-waterAbsorption * max(opticalDepth.a, 0.0));
+    vec4 sky = texelFetch(opticsPortalContexts, ivec2(1, view), 0);
+    vec3 waterScatter = sky.rgb * sky.a * exp(-waterAbsorption * 8.0) * 0.12;
+    vec3 behindGlass = opaque * transmission + waterScatter * (1.0 - transmission);
+    vec3 surfaceTransmission = exp(-opticalDepth.rgb);
+    return behindGlass * surfaceTransmission
+        + scattering.rgb / max(scattering.a, 0.0001) * (1.0 - surfaceTransmission);
+}
+#endif
+
 #include "/lib/auram_tent.glsl"
 #include "/lib/auram_warp_mist.glsl"
 
@@ -458,6 +478,9 @@ void main() {
       // Portal lighting already supplies the destination sky and surface fog.
       bool cycle = opticsPortalCycle(portalView);
       vec3 destination = cycle ? vec3(0.0) : texelFetch(colortex3, portalPixel, 0).rgb;
+      if (!cycle && opticsPortalTranslucencyReady) {
+        destination = opticsCompositeDestinationLayers(destination, portalPixel, portalView);
+      }
       #ifdef Glass_Tint
         if (TranslucentShader.a > 0.0 && albedo.a > 0.1 && texelFetch(colortex7, portalPixel, 0).a <= 0.99) {
           destination *= normalize(albedo.rgb + 0.0001) * 0.9 + 0.1;
