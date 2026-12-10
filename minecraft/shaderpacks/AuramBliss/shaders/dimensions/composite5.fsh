@@ -58,6 +58,7 @@ const bool colortex7Clear = false;
 const bool colortex8Clear = false;
 const bool colortex9Clear = true;
 const bool colortex10Clear = true;
+const vec4 colortex10ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 const bool colortex11Clear = true;
 const bool colortex12Clear = false;
 const bool colortex13Clear = false;

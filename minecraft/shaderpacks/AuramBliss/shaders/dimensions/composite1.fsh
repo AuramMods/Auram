@@ -1145,6 +1145,12 @@ void main() {
 			if (!auramGlacioDimension) Background += toLinear(texture2D(colortex10, texcoord).rgb * 5.0) * 15.0;
 		#endif
 
+        #ifdef AURAM_ORBITAL_BACKDROP
+            // The sky branch only runs where neither regular terrain nor LoD supplied opaque depth.
+            vec4 backdrop = texelFetch2D(colortex10, ivec2(gl_FragCoord.xy), 0);
+            if (backdrop.a > 0.5) Background = toLinear(backdrop.rgb);
+        #endif
+
 		#if defined OVERWORLD_SHADER && defined VOLUMETRIC_CLOUDS && !defined CLOUDS_INTERSECT_TERRAIN
 			vec4 Clouds = texture2D_bicubic_offset(colortex0, texcoord*CLOUDS_QUALITY, noise, RENDER_SCALE.x);
 			Background = Background * Clouds.a + Clouds.rgb;
