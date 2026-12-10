@@ -452,9 +452,19 @@ void main() {
   vec4 TranslucentShader = texture2D(colortex2, texcoord);
 
   #ifdef AURAM_OPTICS_PORTALS
-    if (opticsPortalCycleAt(ivec2(gl_FragCoord.xy))) {
-      gl_FragData[0] = vec4(0.0);
-      gl_FragData[1].rgb = TranslucentShader.rgb * 10.0;
+    ivec2 portalPixel = ivec2(gl_FragCoord.xy);
+    int portalView = opticsPortalViewAt(portalPixel);
+    if (portalView != 0) {
+      // Portal lighting already supplies the destination sky and surface fog.
+      bool cycle = opticsPortalCycle(portalView);
+      vec3 destination = cycle ? vec3(0.0) : texelFetch(colortex3, portalPixel, 0).rgb;
+      #ifdef Glass_Tint
+        if (TranslucentShader.a > 0.0 && albedo.a > 0.1 && texelFetch(colortex7, portalPixel, 0).a <= 0.99) {
+          destination *= normalize(albedo.rgb + 0.0001) * 0.9 + 0.1;
+        }
+      #endif
+      gl_FragData[0] = vec4(cycle ? 0.0 : 1.0, 1.0, 0.0, 0.0);
+      gl_FragData[1].rgb = destination * (1.0 - TranslucentShader.a) + TranslucentShader.rgb * 10.0;
       return;
     }
   #endif
