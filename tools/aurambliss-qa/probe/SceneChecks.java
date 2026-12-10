@@ -22,6 +22,7 @@ public final class SceneChecks {
     private static final int[] PACK_FIELDS = {
         GL_PACK_ALIGNMENT, GL_PACK_ROW_LENGTH, GL_PACK_SKIP_ROWS, GL_PACK_SKIP_PIXELS
     };
+    private static PortalCapture portalCapture;
 
     private SceneChecks() {}
 
@@ -44,6 +45,35 @@ public final class SceneChecks {
         player.m_7678_(Double.parseDouble(coordinates[0]), Double.parseDouble(coordinates[1]),
             Double.parseDouble(coordinates[2]), player.m_146908_(), player.m_146909_());
     }
+
+    public static void watchPortalFrame(String argument) throws ReflectiveOperationException {
+        String[] settings = argument.split("\\s+");
+        if (settings.length != 2 || !List.of("open", "steady", "close", "idle").contains(settings[1])) {
+            throw new IllegalArgumentException("Expected capture label and open, steady, close or idle");
+        }
+        var lighting = Class.forName("art.arcane.portalforge.BlissPortalLighting");
+        portalCapture = new PortalCapture(settings[0], settings[1], lighting);
+    }
+
+    public static void pollPortalFrame() throws Exception {
+        if (portalCapture == null) return;
+        var request = portalCapture;
+        var lighting = request.lighting();
+        boolean present = (boolean) lighting.getMethod("available").invoke(null);
+        boolean previous = (boolean) lighting.getMethod("historyAvailable").invoke(null);
+        String state = present ? (previous ? "steady" : "open") : (previous ? "close" : "idle");
+        if (!state.equals(request.state())) return;
+        portalCapture = null;
+        int owners = present ? (int) lighting.getMethod("ownerTexture").invoke(null) : 0;
+        int history = previous ? (int) lighting.getMethod("previousOwnerTexture").invoke(null) : 0;
+        if ((present && !glIsTexture(owners)) || (previous && !glIsTexture(history)) || (present && owners == history)) {
+            throw new IllegalStateException("Invalid portal ownership textures for " + request.label());
+        }
+        capture(request.label());
+        System.out.printf("QA_PORTAL_FRAME %s state=%s owners=%d previous=%d%n", request.label(), state, owners, history);
+    }
+
+    private record PortalCapture(String label, String state, Class<?> lighting) {}
 
     public static CompletableFuture<Void> command(String statement) throws ReflectiveOperationException {
         return commands(List.of(statement));

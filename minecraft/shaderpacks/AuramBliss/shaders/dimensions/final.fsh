@@ -17,7 +17,6 @@ uniform int hideGUI;
 #include "/lib/color_transforms.glsl"
 #include "/lib/color_dither.glsl"
 #include "/lib/res_params.glsl"
-#include "/lib/optics_portal_view.glsl"
 
 
 float interleaved_gradientNoise(){
@@ -53,11 +52,40 @@ uniform mat4 gbufferPreviousModelView;
 
 #include "/lib/util.glsl"
 #include "/lib/projections.glsl"
+#include "/lib/optics_portal_temporal.glsl"
+
+#if defined AURAM_OPTICS_PORTALS && defined MOTION_BLUR
+    #ifdef TAA
+        uniform int framemod8;
+        #include "/lib/TAA_jitter.glsl"
+    #endif
+
+vec4 portalMotionSample(vec2 uv, vec2 jitter, int owner) {
+    ivec2 center = opticsPortalPixel(uv, jitter);
+    if (!opticsPortalInBounds(center, opticsPortalBounds, 2.0)) {
+        return owner == 0 ? vec4(texture2D(colortex7, uv).rgb, 1.0) : vec4(0.0);
+    }
+    vec2 p = uv / texelSize - 0.5;
+    ivec2 first = ivec2(floor(p));
+    ivec2 last = ivec2(1.0 / texelSize + 0.5) - 1;
+    vec2 frac = fract(p);
+    vec4 result = vec4(0.0);
+    for (int i = 0; i < 4; ++i) {
+        ivec2 step = ivec2(i & 1, i >> 1);
+        ivec2 pixel = clamp(first + step, ivec2(0), last);
+        ivec2 ownerPixel = opticsPortalPixel((vec2(pixel) + 0.5) * texelSize, jitter);
+        if (opticsPortalViewAt(ownerPixel) != owner) continue;
+        vec2 weight = mix(1.0 - frac, frac, vec2(step));
+        result += vec4(texelFetch(colortex7, pixel, 0).rgb, 1.0) * weight.x * weight.y;
+    }
+    return result;
+}
+#endif
 
 vec3 doMotionBlur(vec2 texcoord, float depth, float noise){
   
   float samples = 4.0;
-  vec3 color = vec3(0.0);
+  vec4 color = vec4(0.0);
 
   float blurMult = 1.0;
   if(depth < 0.56) blurMult = 0.0;
@@ -68,21 +96,52 @@ vec3 doMotionBlur(vec2 texcoord, float depth, float noise){
 	vec3 previousPosition = mat3(gbufferPreviousModelView) * viewPos + gbufferPreviousModelView[3].xyz;
   previousPosition = toClipSpace3(previousPosition);
 
+  #if defined AURAM_OPTICS_PORTALS && defined MOTION_BLUR
+    vec2 jitter = vec2(0.0);
+    vec2 previousJitter = vec2(0.0);
+    #ifdef TAA
+      jitter = offsets[framemod8] * texelSize * 0.5;
+      previousJitter = offsets[(framemod8 + 7) & 7] * texelSize * 0.5;
+    #endif
+    int owner = -1;
+    if (opticsPortalDataReady && depth >= 0.56) {
+      ivec2 pixel = opticsPortalPixel(texcoord, jitter);
+      owner = opticsPortalViewAt(pixel);
+      if (owner != 0 && !opticsPortalCycle(owner)) {
+        vec2 currentSample = ((vec2(pixel) + 0.5) * texelSize - jitter) / RENDER_SCALE;
+        float portalDepth = texelFetch(depthtex0, pixel, 0).r;
+        vec4 projected = opticsPortalPreviousClip(currentSample, pixel, owner, portalDepth);
+        previousPosition.xy = texcoord;
+        if (projected.w > 0.0) {
+          vec2 previousUv = texcoord + projected.xy / projected.w * 0.5 + 0.5 - currentSample;
+          int previousOwner = opticsPortalPreviousViewAt(opticsPortalPixel(previousUv, previousJitter));
+          if (opticsPortalSamePath(owner, previousOwner)) previousPosition.xy = previousUv;
+        }
+      }
+    }
+  #endif
+
 	vec2 velocity = texcoord - previousPosition.xy;
   
   // thank you Capt Tatsu for letting me use these
   velocity = (velocity / (1.0 + length(velocity))) * 0.05 * blurMult * MOTION_BLUR_STRENGTH;
+  vec2 centerUv = texcoord;
   texcoord = texcoord - velocity*(samples*0.5 + noise);
   vec2 screenEdges = texelSize * 0.5;
 
 	for (int i = 0; i < int(samples); i++) {
 
     texcoord += velocity;
-    color += texture2D(colortex7, clamp(texcoord, screenEdges, 1.0-screenEdges)).rgb;
+    vec2 uv = clamp(texcoord, screenEdges, 1.0 - screenEdges);
+    #if defined AURAM_OPTICS_PORTALS && defined MOTION_BLUR
+      if (owner >= 0) color += portalMotionSample(uv, jitter, owner);
+      else
+    #endif
+    color += vec4(texture2D(colortex7, uv).rgb, 1.0);
 
   }
   // return vec3(texcoord,0.0);
-  return color / samples;
+  return color.a > 0.0 ? color.rgb / color.a : texture2D(colortex7, centerUv).rgb;
 }
 
 uniform sampler2D shadowcolor1;
