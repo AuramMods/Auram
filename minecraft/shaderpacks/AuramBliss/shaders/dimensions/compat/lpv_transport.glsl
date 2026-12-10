@@ -6,22 +6,32 @@
 uniform vec3 cameraPosition;
 uniform vec3 previousCameraPosition;
 uniform sampler3D previous_light;
-uniform usampler2D voxel_sampler;
+#ifdef OPTICS_DESTINATION_LPV
+    uniform usampler3D voxel_sampler;
+    uniform int opticsLayer;
+    const ivec3 volumeSize = ivec3(48);
+    #undef Hand_Held_lights
+#else
+    uniform usampler2D voxel_sampler;
+#endif
 uniform usampler2D light_data_sampler;
 uniform int voxel_atlas_columns;
 
 #include "/lib/lpv_common.glsl"
-#include "/lib/voxy_lpv.glsl"
+#ifndef OPTICS_DESTINATION_LPV
+    #include "/lib/voxy_lpv.glsl"
+    const ivec3 volumeSize = ivec3(LpvSize);
+#endif
 #ifdef Hand_Held_lights
     #include "/lib/lpv_held_light.glsl"
 #endif
 
-#if defined RF_FLOW_STREAKS && defined AURAM_RF_BACKEND && defined AURAM_BLISS_RF_LPV
+#if defined RF_FLOW_STREAKS && defined AURAM_RF_BACKEND && defined AURAM_BLISS_RF_LPV && !defined OPTICS_DESTINATION_LPV
     uniform float frameTimeCounter;
     #include "/lib/rf_field.glsl"
 #endif
 
-#if defined AURAM_LIGHT_BACKEND || defined AURAM_TINKERS_FLUID_BACKEND
+#if (defined AURAM_LIGHT_BACKEND || defined AURAM_TINKERS_FLUID_BACKEND) && !defined OPTICS_DESTINATION_LPV
     #include "/lib/blocks.glsl"
     #include "/lib/tinkers_fluid_light.glsl"
 #endif
@@ -37,13 +47,17 @@ uniform int voxel_atlas_columns;
 #endif
 
 uint voxelId(ivec3 voxel) {
-    if (any(lessThan(voxel, ivec3(0))) || any(greaterThanEqual(voxel, ivec3(LpvSize)))) return 0u;
-    ivec2 tile = ivec2(voxel.z % voxel_atlas_columns, voxel.z / voxel_atlas_columns);
-    uint material = texelFetch(voxel_sampler, voxel.xy + tile * int(LpvSize), 0).r;
-    #ifdef VOXY_LPV_OCCUPANCY
-        return voxyLpvMaterial(material, voxel);
+    if (any(lessThan(voxel, ivec3(0))) || any(greaterThanEqual(voxel, volumeSize))) return 0u;
+    #ifdef OPTICS_DESTINATION_LPV
+        return texelFetch(voxel_sampler, voxel + ivec3(0, 0, opticsLayer), 0).r;
     #else
-        return material;
+        ivec2 tile = ivec2(voxel.z % voxel_atlas_columns, voxel.z / voxel_atlas_columns);
+        uint material = texelFetch(voxel_sampler, voxel.xy + tile * int(LpvSize), 0).r;
+        #ifdef VOXY_LPV_OCCUPANCY
+            return voxyLpvMaterial(material, voxel);
+        #else
+            return material;
+        #endif
     #endif
 }
 
@@ -52,7 +66,10 @@ uvec2 materialData(uint id) {
 }
 
 vec4 previousEncodedLight(ivec3 voxel) {
-    if (any(lessThan(voxel, ivec3(0))) || any(greaterThanEqual(voxel, ivec3(LpvSize)))) return vec4(0.0);
+    if (any(lessThan(voxel, ivec3(0))) || any(greaterThanEqual(voxel, volumeSize))) return vec4(0.0);
+    #ifdef OPTICS_DESTINATION_LPV
+        voxel.z += opticsLayer;
+    #endif
     return texelFetch(previous_light, voxel, 0);
 }
 
@@ -90,7 +107,11 @@ vec4 decodeLight(vec4 encoded) {
 void main() {
     const ivec3 directions[6] = ivec3[6](ivec3(-1, 0, 0), ivec3(1, 0, 0),
         ivec3(0, -1, 0), ivec3(0, 1, 0), ivec3(0, 0, -1), ivec3(0, 0, 1));
-    ivec3 movement = fieldMovement(cameraPosition, previousCameraPosition);
+    #ifdef OPTICS_DESTINATION_LPV
+        const ivec3 movement = ivec3(0);
+    #else
+        ivec3 movement = fieldMovement(cameraPosition, previousCameraPosition);
+    #endif
     #ifdef AURAM_BLISS_COMPUTE_TRANSPORT
         ivec3 voxel = ivec3(gl_GlobalInvocationID);
         ivec3 local = ivec3(gl_LocalInvocationID) + 1;
@@ -107,7 +128,7 @@ void main() {
     vec4 incoming = vec4(0.0);
     vec4 emission = blissUnpackMaterial(material.x);
     vec3 fluidLight = vec3(0.0);
-    #if defined AURAM_LIGHT_BACKEND || defined AURAM_TINKERS_FLUID_BACKEND
+    #if (defined AURAM_LIGHT_BACKEND || defined AURAM_TINKERS_FLUID_BACKEND) && !defined OPTICS_DESTINATION_LPV
         fluidLight = tinkersFluidEmission(voxel, int(LpvSize), cameraPosition);
         if (replacesFluidLightFallback(id, fluidLight)) {
             tint = vec3(0.0);
@@ -149,7 +170,7 @@ void main() {
         incoming.rgb += HsvToRgb(hsv);
     }
 
-    #if defined RF_FLOW_STREAKS && defined AURAM_RF_BACKEND && defined AURAM_BLISS_RF_LPV
+    #if defined RF_FLOW_STREAKS && defined AURAM_RF_BACKEND && defined AURAM_BLISS_RF_LPV && !defined OPTICS_DESTINATION_LPV
         incoming.rgb += rfVoxelEmission(voxel, int(LpvSize), cameraPosition);
     #endif
 
@@ -161,7 +182,9 @@ void main() {
         encoded = vec4(HsvToRgb(hsvSky.xyz), hsvSky.w);
     }
     #ifdef AURAM_BLISS_COMPUTE_TRANSPORT
-        // The extra last layer contains the handheld palette.
+        #ifdef OPTICS_DESTINATION_LPV
+            voxel.z += opticsLayer;
+        #endif
         imageStore(next_light, voxel, encoded);
     #else
         light = encoded;

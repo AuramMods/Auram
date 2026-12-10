@@ -57,9 +57,9 @@ float rfPhaseShift(vec3 world) {
     return dot(sin(angle), vec2(0.14, 0.09));
 }
 
-float rfCenterPhase(ivec3 block) {
+float rfCenterPhase(ivec3 block, vec3 phaseOrigin) {
     // The two sides of each shared cable face meet at the same phase modulo two.
-    return mod(dot(vec3(block) + auramRfPhaseOrigin, vec3(1.0)), rfPulseSpacing);
+    return mod(dot(vec3(block) + phaseOrigin, vec3(1.0)), rfPulseSpacing);
 }
 
 float rfEnvelope(float age) {

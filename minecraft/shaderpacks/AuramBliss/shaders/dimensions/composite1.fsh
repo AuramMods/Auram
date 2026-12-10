@@ -20,6 +20,7 @@
 #include "/lib/res_params.glsl"
 #include "/lib/auram_cube_axes.glsl"
 #include "/lib/voxy_scattering.glsl"
+#include "/lib/optics_portal_view.glsl"
 
 
 #define diagonal3_old(m) vec3((m)[0].x, (m)[1].y, m[2].z)
@@ -851,6 +852,87 @@ vec3 SubsurfaceScattering_sky(vec3 albedo, float Scattering, float Density){
 	return scatter;
 }
 
+#include "/lib/optics_portal_atmosphere.glsl"
+#include "/lib/optics_portal_lpv.glsl"
+
+#ifdef AURAM_OPTICS_PORTALS
+#ifdef IS_LPV_ENABLED
+vec3 opticsPortalBlockLight(int view, vec3 hit, vec3 normal, float scale, vec3 vanillaLight) {
+    if (textureSize(opticsPortalContexts, 0).x < 16) return vanillaLight;
+    vec4 origin = texelFetch(opticsPortalContexts, ivec2(15, view), 0);
+    if (origin.w <= 0.0) return vanillaLight;
+    mat3 destinationRotation = mat3(
+        texelFetch(opticsPortalContexts, ivec2(12, view), 0).xyz,
+        texelFetch(opticsPortalContexts, ivec2(13, view), 0).xyz,
+        texelFetch(opticsPortalContexts, ivec2(14, view), 0).xyz);
+    vec3 world = (gbufferModelViewInverse * vec4(hit, 1.0)).xyz;
+    vec3 position = origin.xyz + destinationRotation * (world * scale + normal * 0.5);
+    vec3 border = opticsPortalLpvBorder(position, 8.0);
+    float influence = border.x * border.y * border.z;
+    if (influence == 0.0) return vanillaLight;
+    vec3 light = opticsPortalLpvLight(origin, position) / 5.0;
+    return mix(vanillaLight, light, 1.0 - pow(1.0 - pow(influence, 1.5), 3.0));
+}
+#endif
+
+vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 normal, vec2 lightmap) {
+    vec4 fog = texelFetch(opticsPortalContexts, ivec2(0, view), 0);
+    vec4 sky = texelFetch(opticsPortalContexts, ivec2(1, view), 0);
+    vec4 sun = texelFetch(opticsPortalContexts, ivec2(2, view), 0);
+    vec4 environment = texelFetch(opticsPortalContexts, ivec2(3, view), 0);
+    vec4 blockLight = texelFetch(opticsPortalContexts, ivec2(4, view), 0);
+    float depth = texelFetch(depthtex1, pixel, 0).r;
+    float entryDepth = texelFetch(opticsPortalEntryDepth, pixel, 0).r;
+    float lodDistance = opticsPortalLodDistance(pixel);
+    vec3 hit = toScreenSpace(vec3(uv, depth));
+    if (lodDistance > 0.0) hit = normalize(hit) * lodDistance / environment.y;
+    vec3 entry = toScreenSpace(vec3(uv, entryDepth));
+    vec3 direction = normalize(mat3(gbufferModelViewInverse) * hit);
+    bool midnight = opticsPortalIsMidnight(view);
+    float entryDistance = length(entry);
+    if (textureSize(opticsPortalContexts, 0).x >= 12) {
+        entryDistance = opticsPortalEntryDistance(view, direction, entryDistance);
+    }
+    bool skyPixel = depth >= 1.0 && lodDistance == 0.0;
+    float weatherDistance = skyPixel ? entryDistance + 24.0 / environment.y : length(hit);
+    vec2 weather = opticsPortalWeatherAt(view, gbufferModelViewInverse[3].xyz + direction * weatherDistance, environment);
+    sky.a *= (1.0 - 0.45 * weather.x) / (1.0 - 0.45 * environment.z);
+    vec3 fogColor = toLinear(fog.rgb);
+    vec3 skyColor = toLinear(sky.rgb) * sky.a * Sky_Brightness;
+    if (skyPixel) {
+        if (midnight) return midnightSkyRadiance(direction) * (4000.0 / 30.0) * Sky_Brightness;
+        if (sun.a == 0.0) return fogColor;
+        float sunDisk = smoothstep(0.9999, 0.99996, dot(direction, sun.xyz)) * sky.a * (1.0 - weather.x) * (1.0 - weather.y);
+        vec3 radiance = mix(fogColor * sky.a, skyColor, smoothstep(-0.02, 0.45, direction.y));
+        return mix(radiance, toLinear(vec3(0.66, 0.39, 0.22)) * sky.a, weather.y) + sunDisk * vec3(3.0, 2.85, 2.5);
+    }
+
+    float light = clamp((lightmap.y - 0.05) * 1.06, 0.0, 1.0);
+    float skyExposure = pow(light, 2.5) * sun.a;
+    vec3 ambient = midnight ? midnightTint * min(MIN_LIGHT_AMOUNT, 0.0005)
+        : vec3(MIN_LIGHT_AMOUNT * 0.01 + environment.x);
+    if (sun.a == 0.0) ambient += fogColor * 0.25;
+    ambient += (midnight ? midnightSkyRadiance(vec3(0.0, 1.0, 0.0)) : skyColor)
+        * skyExposure * ambient_brightness * 0.7;
+    float incidence = max(dot(normal, sun.xyz), 0.0);
+    vec2 sunAndShadow = opticsPortalSunAndShadow(view, sun.y);
+    float direct = midnight ? 0.0 : incidence * max(sunAndShadow.x, 0.0) * skyExposure * sky.a;
+    if (sunAndShadow.y > 0.0 && direct > 0.0) {
+        vec3 receiver = (gbufferModelViewInverse * vec4(hit, 1.0)).xyz;
+        direct *= opticsPortalShadow(view, int(sunAndShadow.y) - 1, receiver, normal, incidence);
+    }
+    vec3 lambert = vec3(1.0, 0.94, 0.82) * direct * (1.0 - weather.x) * (1.0 - weather.y);
+    float torch = clamp((lightmap.x - 0.05) * 1.06, 0.0, 1.0);
+    vec3 localLight = toLinear(blockLight.rgb) * blockLightCurve(torch);
+    #ifdef IS_LPV_ENABLED
+        localLight = opticsPortalBlockLight(view, hit, normal, environment.y, localLight);
+    #endif
+    localLight *= blockLightExposureBoost(exposure) * TORCH_AMOUNT;
+    return opticsPortalFog(albedo * (ambient + lambert + localLight), view,
+        max(length(hit) - entryDistance, 0.0), weather);
+}
+#endif
+
 void main() {
 
 		vec3 DEBUG = vec3(1.0);
@@ -925,6 +1007,15 @@ void main() {
 		vec3 albedo = toLinear(vec3(dataUnpacked0.xz,dataUnpacked1.x));
 		vec3 normal = decode(dataUnpacked0.yw);
 		vec2 lightmap = dataUnpacked1.yz;
+#ifdef AURAM_OPTICS_PORTALS
+        ivec2 portalPixel = ivec2(gl_FragCoord.xy);
+        int portalView = opticsPortalViewAt(portalPixel);
+        if (portalView != 0) {
+            vec2 portalUv = texcoord / RENDER_SCALE - TAA_Offset * texelSize * 0.5;
+            gl_FragData[0].rgb = opticsPortalLighting(portalView, portalPixel, portalUv, albedo, normal, lightmap);
+            return;
+        }
+#endif
 		
 		lightmap.xy = min(max(lightmap.xy - 0.05,0.0)*1.06,1.0); // small offset to hide flickering from precision error in the encoding/decoding on values close to 1.0 or 0.0
 		

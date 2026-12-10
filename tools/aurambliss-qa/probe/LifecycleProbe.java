@@ -26,6 +26,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class LifecycleProbe {
     @Inject(method = "m_109093_(FJZ)V", at = @At("TAIL"))
     private void runLifecycleCommand(CallbackInfo callback) {
+        try {
+            SceneChecks.pollPortalFrame();
+        } catch (Exception error) {
+            completeLifecycle("watch-portal-frame", 0, error);
+        }
         Path path = Path.of("bliss-lifecycle-command");
         if (!Files.isRegularFile(path)) return;
         String command = "";
@@ -73,6 +78,9 @@ abstract class LifecycleProbe {
                 }
                 case "audit-windows" -> WindowsShaders.export(Path.of(argument));
                 case "capture" -> SceneChecks.capture(argument);
+                case "move-player" -> SceneChecks.movePlayer(argument);
+                case "watch-portal-frame" -> SceneChecks.watchPortalFrame(argument);
+                case "portal-layer" -> SceneChecks.portalLayer(argument);
                 case "weather-status" -> WeatherProbe.capture(argument);
                 case "weather-sleep" -> {
                     String requested = command;
