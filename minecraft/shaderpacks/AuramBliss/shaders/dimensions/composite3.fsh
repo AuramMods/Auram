@@ -222,6 +222,12 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
     #else
         const bool foregroundHasVolume = false;
     #endif
+    #ifdef AURAM_OPTICS_PORTALS
+        // This branch shades the local scene. The low-resolution fog ray was traced
+        // at depthPixel and may belong to the world visible through the opening.
+        bool excludedPortalRay = false;
+        bool nearPortal = opticsPortalDataReady && opticsPortalInBounds(ivec2(gl_FragCoord.xy), opticsPortalBounds, 3.0 * scaling.x);
+    #endif
     float foregroundDepth = -1.0;
     ivec2 foregroundTap = ivec2(0);
 
@@ -231,6 +237,12 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
 
         ivec2 colorPixel = posColor + radius + pos;
         ivec2 depthPixel = posDepth + (radius + pos) * scaling;
+        #ifdef AURAM_OPTICS_PORTALS
+            if (nearPortal && opticsPortalViewAt(depthPixel) != 0) {
+                excludedPortalRay = true;
+                continue;
+            }
+        #endif
         #if defined AURAM_DUST_WEATHER || (defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN)
             vec4 fogGuide = texelFetch2D(tex2, colorPixel, 0);
         #endif
@@ -324,6 +336,13 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
             #endif
             CLOUDALPHA = fallbackCloud;
             return fallback;
+        }
+    #endif
+    #ifdef AURAM_OPTICS_PORTALS
+        if (excludedPortalRay && SUM <= 5e-5) {
+            CLOUDALPHA = 1.0;
+            sandColor = vec2(0.0);
+            return vec4(0.0, 0.0, 0.0, 1.0);
         }
     #endif
     #if defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN

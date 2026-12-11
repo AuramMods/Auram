@@ -450,6 +450,14 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 		// Interpolating neighboorhood clampling boundaries between pixels
 		vec3 colMax = texture2D(colortex0, adjTC).rgb;
 		vec3 colMin = texture2D(colortex6, adjTC).rgb;
+        #ifdef AURAM_OPTICS_PORTALS
+            // composite4 already computed owner-matched bounds for this jittered sample.
+            // Blending bounds from another pixel can admit its HDR history at a silhouette.
+            if (owner >= 0) {
+                colMax = texelFetch(colortex0, portalPixel, 0).rgb;
+                colMin = texelFetch(colortex6, portalPixel, 0).rgb;
+            }
+        #endif
 	#else
 		//Assuming the history color is a blend of the 3x3 neighborhood, we clamp the history to the min and max of each channel in the 3x3 neighborhood
 		vec3 col0 = currentFrame; // can use this because its the center sample.
