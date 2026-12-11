@@ -2,6 +2,7 @@ package dev.auram.bliss.test;
 
 import dev.auram.bliss.qa.BaseFixture;
 import dev.auram.bliss.qa.FieldFixture;
+import dev.auram.bliss.qa.PassMetrics;
 import dev.auram.bliss.qa.SceneChecks;
 import dev.auram.bliss.qa.RfFixture;
 import dev.auram.bliss.qa.VisualClock;
@@ -26,6 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class LifecycleProbe {
     @Inject(method = "m_109093_(FJZ)V", at = @At("TAIL"))
     private void runLifecycleCommand(CallbackInfo callback) {
+        PassMetrics.finishPresentation();
         try {
             SceneChecks.pollPortalFrame();
         } catch (Exception error) {
@@ -49,6 +51,7 @@ abstract class LifecycleProbe {
                     Iris.reload();
                 }
                 case "shader-reload" -> Iris.reload();
+                case "pipeline-audit" -> PassMetrics.auditPipeline(argument);
                 case "hide-hud" -> Minecraft.m_91087_().f_91066_.f_92062_ = true;
                 case "freeze-shader-time" -> VisualClock.freeze(argument);
                 case "rf-backend" -> {

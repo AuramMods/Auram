@@ -18,6 +18,11 @@ public final class PassMetrics {
     private static final Map<String, List<Long>> timings = new TreeMap<>();
     private static final Map<String, Integer> fullscreenDraws = new TreeMap<>();
     private static boolean active;
+    private static boolean auditingPipeline;
+    private static int pipelineStarts;
+    private static int pipelineFinals;
+    private static int auditedPresentations;
+    private static int mismatchedPresentations;
     private static int issuedFrames;
     private static int skippedFrames;
     private static int currentProgram;
@@ -63,7 +68,40 @@ public final class PassMetrics {
         return active;
     }
 
+    public static void auditPipeline(String action) {
+        switch (action) {
+            case "start" -> {
+                auditedPresentations = mismatchedPresentations = pipelineStarts = pipelineFinals = 0;
+                auditingPipeline = true;
+            }
+            case "stop" -> {
+                if (!auditingPipeline) throw new IllegalStateException("Pipeline audit was never started");
+                auditingPipeline = false;
+                System.out.println("QA_PIPELINE presentations=" + auditedPresentations
+                        + " mismatches=" + mismatchedPresentations);
+                if (auditedPresentations == 0 || mismatchedPresentations != 0) {
+                    throw new IllegalStateException("Expected one Oculus start and final per game presentation");
+                }
+            }
+            default -> throw new IllegalArgumentException("Expected pipeline-audit start or stop");
+        }
+    }
+
+    public static void finishPresentation() {
+        if (!auditingPipeline) return;
+        auditedPresentations++;
+        if (pipelineStarts != 1 || pipelineFinals != 1) {
+            mismatchedPresentations++;
+            if (mismatchedPresentations == 1) {
+                System.out.println("QA_PIPELINE first mismatch at presentation " + auditedPresentations
+                        + ", starts=" + pipelineStarts + ", finals=" + pipelineFinals);
+            }
+        }
+        pipelineStarts = pipelineFinals = 0;
+    }
+
     public static void beginFrame() {
+        if (auditingPipeline) pipelineStarts++;
         if (!active) return;
         collectReadyFrames();
         if (issuedFrames == PerfMetrics.FRAME_COUNT) {
@@ -84,6 +122,7 @@ public final class PassMetrics {
     }
 
     public static void endFrame() {
+        if (auditingPipeline) pipelineFinals++;
         if (current == null) return;
         finishQuery();
         pending.addLast(current);
