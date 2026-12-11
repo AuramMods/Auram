@@ -352,7 +352,7 @@ vec3 taaNeighbor(vec2 uv, vec2 lastCenter, int owner, vec3 center) {
 }
 
 #ifdef AURAM_OPTICS_PORTALS
-vec4 samplePortalHistory(vec2 uv, vec2 jitter, int previousView) {
+vec4 samplePortalHistory(vec2 uv, vec2 jitter, int previousView, vec3 current) {
     vec2 p = uv / texelSize - 0.5;
     ivec2 lo = ivec2(floor(p));
     ivec2 hi = ivec2(1.0 / texelSize + 0.5) - 1;
@@ -368,7 +368,7 @@ vec4 samplePortalHistory(vec2 uv, vec2 jitter, int previousView) {
         color += texelFetch(colortex5, pixel, 0) * (weight.x * weight.y);
         sum += weight.x * weight.y;
     }
-    return sum > 0.0 ? color / sum : texelFetch(colortex5, clamp(ivec2(uv / texelSize), ivec2(0), hi), 0);
+    return sum > 0.0 ? color / sum : vec4(current, 1.0);
 }
 #endif
 
@@ -474,7 +474,7 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 
     vec4 history;
     #ifdef AURAM_OPTICS_PORTALS
-        if (filterHistory) history = samplePortalHistory(previousUV, previousJitter, previousOwner);
+        if (filterHistory) history = samplePortalHistory(previousUV, previousJitter, previousOwner, currentFrame);
         else
     #endif
     history = vec4(FastCatmulRom(colortex5, previousUV, vec4(texelSize, 1.0/texelSize), 0.75), 1.0);

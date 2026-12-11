@@ -75,6 +75,15 @@ bool opticsGridTap(ivec2 tap, int owner, uint face, vec2 cell, vec2 grid) {
     return check.z > 0.0 && all(equal(floor(check.xy / check.z * grid), cell));
 }
 
+ivec2 opticsCellPixel(vec3 point, int owner) {
+    vec2 pixel = point.xy / point.z;
+#ifdef TAA
+    // The exact mask jitters with Bliss. Explicit-grid geometry is sampled on an unjittered lattice.
+    if (texelFetch(opticsPortalContexts, ivec2(45, owner), 0).w > 0.5) pixel -= 0.5 * TAA_Offset;
+#endif
+    return ivec2(floor(pixel));
+}
+
 // Each representative must also choose itself in the lighting pass.
 // Subpixel cells, cutouts and foreground intersections retain the original sample.
 ivec2 opticsLightSample(ivec2 pixel, int owner, vec4 policy) {
@@ -87,7 +96,7 @@ ivec2 opticsLightSample(ivec2 pixel, int owner, vec4 policy) {
         vec2 cell = floor(uv * policy.xy);
         vec3 point = fromUv * vec3((cell + 0.5) / policy.xy, 1.0);
         if (point.z <= 0.0) return pixel;
-        representative = ivec2(floor(point.xy / point.z));
+        representative = opticsCellPixel(point, owner);
         return opticsGridTap(representative, owner, face, cell, policy.xy) ? representative : pixel;
     } else if (policy.z > 0.0 && policy.z < 1.0) {
         vec4 crop = texelFetch(opticsPortalContexts, ivec2(44, owner), 0);
