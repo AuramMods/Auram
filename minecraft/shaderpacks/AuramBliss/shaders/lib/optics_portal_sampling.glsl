@@ -13,6 +13,19 @@ mat3 opticsSampleTransform(int column, int owner) {
                 texelFetch(opticsPortalContexts, ivec2(column + 2, owner), 0).xyz);
 }
 
+ivec2 opticsWarpPixel(ivec2 pixel, int owner, float displayTime) {
+    if (textureSize(opticsPortalContexts, 0).x < 48) return pixel;
+    vec3 warp = texelFetch(opticsPortalContexts, ivec2(47, owner), 0).xyz;
+    float amplitude = warp.x + warp.y * texelFetch(opticsPortalContexts, ivec2(26, owner), 0).y;
+    if (amplitude <= 0.0) return pixel;
+    float phase = displayTime * warp.z * 6.2831853;
+    vec2 p = vec2(pixel) * 0.06;
+    vec2 offset = 0.5 * amplitude * vec2(sin(p.y + phase) + sin(p.y * 0.39 - phase),
+                                         cos(p.x - phase) + cos(p.x * 0.41 + phase));
+    ivec2 displaced = pixel + ivec2(round(offset));
+    return opticsPortalViewAt(displaced) == owner ? displaced : pixel;
+}
+
 // Each representative must also choose itself in the lighting pass.
 // Subpixel cells, cutouts and foreground intersections retain the original sample.
 ivec2 opticsLightSample(ivec2 pixel, int owner, vec4 policy) {

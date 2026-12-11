@@ -415,9 +415,33 @@ vec3 opticsLitSample(ivec2 pixel, int owner, vec4 policy) {
     return opticsPortalTranslucencyReady ? opticsCompositeDestinationLayers(lit, samplePixel, owner) : lit;
 }
 
+vec3 opticsGridBilinear(ivec2 pixel, int owner, vec4 policy, vec3 fallback) {
+    mat3 toUv = opticsSampleTransform(40, owner);
+    vec3 uv = toUv * vec3(vec2(pixel) + 0.5, 1.0);
+    if (uv.z <= 0.0) return fallback;
+    vec2 grid = uv.xy / uv.z * policy.xy - 0.5;
+    vec2 weights = fract(grid);
+    mat3 fromUv = opticsSampleTransform(37, owner);
+    vec3 sum = vec3(0.0);
+    float total = 0.0;
+    for (int i = 0; i < 4; ++i) {
+        vec2 corner = vec2(i % 2, i / 2);
+        vec3 h = fromUv * vec3((floor(grid) + corner + 0.5) / policy.xy, 1.0);
+        if (h.z <= 0.0) continue;
+        ivec2 tap = ivec2(floor(h.xy / h.z));
+        if (opticsPortalViewAt(tap) != owner) continue;
+        vec2 w = mix(1.0 - weights, weights, corner);
+        sum += w.x * w.y * opticsLitSample(tap, owner, policy);
+        total += w.x * w.y;
+    }
+    return total > 0.0001 ? sum / total : fallback;
+}
+
 vec3 opticsFilteredProjection(ivec2 pixel, int owner) {
     vec4 policy = opticsImagePolicy(owner);
     vec3 center = opticsLitSample(pixel, owner, policy);
+    if (policy.x > 0.0 && texelFetch(opticsPortalContexts, ivec2(45, owner), 0).x == 0.0)
+        center = opticsGridBilinear(pixel, owner, policy, center);
     if (policy.w <= 0.01) return center;
     // Bounded tent reconstruction. Every tap resolves its own shading representative.
     int radius = int(clamp(ceil(policy.w), 1.0, 8.0));
@@ -520,7 +544,8 @@ void main() {
       #else
         const bool held = false;
       #endif
-      if (!held && !cycle) destination = opticsFilteredProjection(portalPixel, portalView);
+      ivec2 displayPixel = opticsWarpPixel(portalPixel, portalView, frameTimeCounter);
+      if (!held && !cycle) destination = opticsFilteredProjection(displayPixel, portalView);
       if (textureSize(opticsPortalContexts, 0).x >= 12) {
         vec2 uv = texcoord / RENDER_SCALE - TAA_Offset * texelSize * 0.5;
         float entryDepth = texelFetch(opticsPortalEntryDepth, portalPixel, 0).r;
