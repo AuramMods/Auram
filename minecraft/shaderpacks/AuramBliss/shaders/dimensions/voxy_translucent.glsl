@@ -98,7 +98,11 @@ void voxy_emitPortalTranslucent(VoxyFragmentParameters parameters, uint owner, v
     vec4 color = parameters.sampledColour * parameters.tinting;
     float alpha = clamp(color.a, 0.0, 0.98);
     if (water) {
+#ifdef VOXY_PORTAL_CROP_COORDS
+        ivec2 pixel = voxyPortalSourcePixel();
+#else
         ivec2 pixel = ivec2(gl_FragCoord.xy);
+#endif
         float opaqueDistance = lodDistance;
         #ifdef VOXY_PORTAL_ANCESTORS
         if (!voxyPortalAncestorSurface)
