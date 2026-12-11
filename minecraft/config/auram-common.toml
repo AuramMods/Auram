@@ -27,8 +27,6 @@
 	reuseTerrainNoise = true
 	#Reuse mapped noise samplers across chunks for biomes, terrain fill, surface and carvers.
 	reuseChunkNoise = true
-	#Skip terrain probes for audited structures when no legal biome is present in the chunk.
-	prefilterStructureBiomes = true
 	#Run structure starts, structure references, surface and carvers on the worker pool instead of the single worldgen queue. Features stay serialized.
 	parallelWorldgen = true
 	#Skip surface-rule biome dithering only where every possible sampled biome agrees.
