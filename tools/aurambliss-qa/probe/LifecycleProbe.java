@@ -79,6 +79,7 @@ abstract class LifecycleProbe {
                 case "audit-windows" -> WindowsShaders.export(Path.of(argument));
                 case "capture" -> SceneChecks.capture(argument);
                 case "move-player" -> SceneChecks.movePlayer(argument);
+                case "portal-step" -> SceneChecks.portalStep(argument);
                 case "watch-portal-frame" -> SceneChecks.watchPortalFrame(argument);
                 case "portal-layer" -> SceneChecks.portalLayer(argument);
                 case "weather-status" -> WeatherProbe.capture(argument);
