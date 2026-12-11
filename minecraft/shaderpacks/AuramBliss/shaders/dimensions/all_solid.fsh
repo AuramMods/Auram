@@ -555,7 +555,7 @@ void main() {
 				Albedo.rgb = mix(Albedo.rgb, aerochrome_color, 0.3);
 			}
 		#endif
-		else if(blockID == BLOCK_WATER || (blockID >= 300 && blockID < 400))
+		else if(blockID == BLOCK_WATER || (blockID >= BLOCK_HONEY && blockID <= BLOCK_SLIME))
 		{
 		// IR Absorbsive? Dark.
 			Albedo.rgb = mix(Albedo.rgb, vec3(0.01, 0.08, 0.15), 0.5);

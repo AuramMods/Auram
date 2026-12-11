@@ -180,7 +180,8 @@ void main() {
 	#endif
 
 	// translucent blocks
-	if (mc_Entity.x >= 301 && mc_Entity.x <= 321) mat = 0.7;
+	if (auramPlainGlass(int(mc_Entity.x))) mat = 0.4;
+	if (mc_Entity.x >= BLOCK_HONEY && mc_Entity.x <= BLOCK_SLIME) mat = 0.7;
 	if (mc_Entity.x == BLOCK_THAUMATURGE_FLUX_GOO) mat = 0.6;
 	#ifdef AURAM_RENDER_FLUX_GAS_AS_VAPOR
 		if (mc_Entity.x == BLOCK_THAUMATURGE_FLUX_GAS) mat = 0.5;
