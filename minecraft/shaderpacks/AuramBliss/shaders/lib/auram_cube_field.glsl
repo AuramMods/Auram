@@ -8,6 +8,13 @@ vec3 fieldRelativePosition(vec3 playerPos, vec3 camera) {
         : cubeFieldDirection(playerPos) + auramCubeCameraFraction;
 }
 
+vec3 viewFromFieldRelativePosition(vec3 fieldPosition, vec3 camera) {
+    if (auramCubeViewFace == 0) return fieldPosition - fract(camera);
+    mat3 viewToCube = mat3(cubeFieldDirection(vec3(1, 0, 0)), cubeFieldDirection(vec3(0, 1, 0)),
+                           cubeFieldDirection(vec3(0, 0, 1)));
+    return (fieldPosition - auramCubeCameraFraction) * viewToCube;
+}
+
 ivec3 fieldMovement(vec3 camera, vec3 previous) {
     return auramCubeViewFace == 0 ? ivec3(floor(camera) - floor(previous)) : auramCubeCameraStep;
 }

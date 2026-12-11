@@ -2,7 +2,7 @@
 #define AURAM_VAPOR_BOUNDS
 
 #ifdef AURAM_VAPOR_BACKEND
-uniform bool auramVaporActive;
+#include "/lib/vapor_active.glsl"
     #ifdef AURAM_VAPOR_RADIUS
 uniform vec3 auramVaporCenter;
     #endif

@@ -340,7 +340,7 @@ vec4 GetVolumetricFog(
 			#endif
 	}
 	#ifdef AURAM_RENDER_VAPOR
-		if (auramVaporActive && dL > 1e-6) {
+		if (vaporActive() && dL > 1e-6) {
 			vec3 vaporOrigin = gbufferModelViewInverse[3].xyz;
 			vec3 vaporDirection = dVWorld / dL;
 			VaporRay vaporRay = vaporRayInterval(vaporOrigin, vaporDirection, surfaceDistance);

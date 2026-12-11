@@ -102,7 +102,7 @@ vec4 GetVolumetricFog(
 	}
 
 	#ifdef AURAM_RENDER_VAPOR
-		if (auramVaporActive) {
+		if (vaporActive()) {
 			VaporRay vaporRay = vaporRayInterval(origin, direction, surfaceDistance);
 			float vaporTransmission = 1.0;
 			VaporScattering vapor = traceVapor(origin, direction, vaporRay, 0.0, vaporRay.visible.y, ambient * 0.13, vaporTransmission);
