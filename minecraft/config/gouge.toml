@@ -1,0 +1,250 @@
+
+# =======================================================
+# GOUGE CONFIGURATION
+# Easiest: edit it in-game (Mods list, needs Cloth Config). By hand: save, then '/gouge reload'.
+# Out-of-range values are clamped on load. Pickaxe stats are at the bottom.
+# Optional tables you can add (or edit in-game under Blocks):
+#   [block_overrides]  "minecraft:sandstone" = "hard" or "soft" (default: tool-required vanilla blocks and modded blocks are hard)
+#   [block_grip]       "minecraft:ice" = 0.25 or "#minecraft:logs" = 1.5 (hang time multiplier, 0 to 10)
+#   pickaxe_blacklist  ["modid:some_pickaxe", "#c:hammers"] (items or #tags that can never grip)
+# =======================================================
+# GRIP
+# Grabbing a wall with a pickaxe and staying on it.
+# =======================================================
+[grip]
+	# -- Grab --
+	# How far from a wall you can be and still grab it, in blocks. (0.5 to 32, default 2.5)
+	reach = 2.5
+	# Open air needed below you to grab, in blocks. Stops a plain jump from latching on. (0 to 32, default 1.5)
+	min_fall_distance = 1.5
+	# How far you can drift sideways from where you grabbed before slipping, in blocks. (0 to 16, default 1.5)
+	max_drift = 1.5
+	# -- Cooldowns --
+	# Seconds before you can grab again after slipping off. 0 removes the cooldown. (0 to 600, default 5)
+	slip_cooldown = 5.0
+	# Seconds before you can grab again after letting go on purpose. Never shortens a longer slip cooldown. (0 to 600, default 0.5)
+	release_cooldown = 0.5
+	# -- Dual pickaxes --
+	# Holding a pickaxe in both hands extends hang time. (default on)
+	dual_enabled = true
+	# Hang time multiplier with two pickaxes. 1.5 means 50% longer. (1 to 10, default 1.5)
+	dual_multiplier = 1.5
+	# -- Rules --
+	# Sandbox: never slip from a timer. Pickaxe durability still drains. (default off)
+	unlimited = false
+	# Treat every block as hard (hang-able). Entries in block_overrides still win. (default off)
+	cling_everything = false
+	# While a pickaxe can grip or is gripping, the other hand cannot use items (bow, food, shield). (default on)
+	block_other_hand = true
+	# Client-side: predict the slide on your own screen to keep it smooth. Turn off if it looks wrong on a modded server. (default on)
+	client_prediction = true
+
+# =======================================================
+# SOFT-BLOCK SLIDE
+# Sliding down soft blocks (dirt, sand, leaves...).
+# =======================================================
+[slide]
+	# Fall damage multiplier when landing on a soft block after sliding. 0.5 is half, 0 is none. (0 to 1, default 0.5)
+	fall_damage = 0.5
+	# Most damage a soft-block slide can deal, in half-hearts (2 = 1 heart). 0 disables the cap. (0 to 40, default 6)
+	fall_damage_cap = 6.0
+	# Blocks that show the crack trail behind you while sliding. 0 disables it. (0 to 16, default 5)
+	trail_length = 5
+	# How much the slide speeds up each tick. 0 jumps straight to full speed. (0 to 1, default 0.05)
+	ramp = 0.05
+
+# =======================================================
+# STAMINA (EXPERIMENTAL)
+# EXPERIMENTAL: may change or be removed. Off by default.
+# =======================================================
+[stamina]
+	# -- Stamina pool --
+	# Use Gouge's own stamina pool, carried over between grips. Hanging, climbing and shimmying drain it, it refills over time and the wheel is shown. Off: every grab starts with a full hang timer. Ignored when a stamina mod provides the stamina or grip.unlimited is on. (default off)
+	enabled = false
+	# Seconds to refill an empty pool while not gripping. 0 refills instantly. (0 to 120, default 3)
+	refill_time = 3.0
+	# Seconds to wait after letting go before refilling starts. (0 to 30, default 0)
+	refill_delay = 0.0
+	# -- Drain --
+	# Stamina spent per second while gripping, as a percent of the bar. The cost rises steeply toward 100. Also applies to Paraglider/ParCool. (0 to 100, default 12)
+	hang_cost = 12.0
+	# Drain while climbing compared to hanging. 2 is twice as fast, 0 makes climbing free. (0 to 10, default 1)
+	climb_multiplier = 1.0
+	# Drain while shimmying sideways compared to hanging. (0 to 10, default 1)
+	shimmy_multiplier = 1.0
+	# When Paraglider or ParCool is installed, spend its stamina instead of the hang timer. No effect without such a mod. (default on)
+	use_mod = true
+
+# =======================================================
+# CLIMBING
+# Hold Space while gripping to climb up the wall.
+# =======================================================
+[climbing]
+	# Allow climbing. (default on)
+	enabled = true
+	# Require a pickaxe in both hands. Off: one is enough. (default on)
+	requires_dual = true
+	# Upward speed in blocks per tick. (0.01 to 0.5, default 0.08)
+	speed = 0.08
+	# Wall reach while climbing, in blocks. (0.5 to 32, default 2.5)
+	reach = 2.5
+	# Allow moving sideways while climbing. Off: vertical only. (default off)
+	allow_diagonal = false
+	# Extra durability drained per second while climbing. (0 to 100, default 1)
+	durability_cost = 1
+	# With two pickaxes, damage both. Off: only the active one. (default on)
+	damage_both_tools = true
+	# Stop climbing when your hands reach a soft block, so you cannot climb through dirt or leaves. (default on)
+	stop_at_soft_block = true
+
+# =======================================================
+# SHIMMY
+# Move sideways along a wall while hanging (hold A / D).
+# =======================================================
+[shimmy]
+	# Allow shimmying. (default on)
+	enabled = true
+	# Require a pickaxe in both hands. (default on)
+	requires_dual = true
+	# Sideways speed in blocks per tick. (0.01 to 0.3, default 0.06)
+	speed = 0.06
+	# Extra durability drained per second while shimmying, on top of the hang drain. (0 to 100, default 0)
+	durability_cost = 0
+
+# =======================================================
+# LAUNCH
+# Keep holding Space under a short soft cap on top of the rock to spring up and over it.
+# =======================================================
+[launch]
+	# Allow the climb-over-soft-cap launch. (default on)
+	enabled = true
+	# Seconds you must hold Space against the cap before launching. Prevents accidental launches. (0 to 5, default 0.3)
+	charge_time = 0.3
+	# Launch power when auto_height is off. 0.75 clears about 2 blocks. (0.1 to 2, default 0.75)
+	upward_boost = 0.75
+	# Tallest soft cap you can launch over, in blocks. It needs standable ground on top. (1 to 4, default 3)
+	max_cap_height = 3
+	# Size the launch to land you on top of the cap. Off: always use upward_boost. (default on)
+	auto_height = true
+	# Gentle push toward the wall while you rise so you land on the cap. 0 disables it. (0 to 0.5, default 0.15)
+	assist_speed = 0.15
+
+# =======================================================
+# WALL JUMP
+# Tap crouch to release, then again within the window to jump off the wall.
+# =======================================================
+[wall_jump]
+	# Seconds you have to double-tap crouch. (0.05 to 5, default 0.7)
+	time_window = 0.7
+	# How hard you are thrown away from the wall. Lower it if other mods react badly to the speed. (0 to 5, default 1.4)
+	forward_boost = 1.4
+	# How hard you are thrown upward. (0 to 5, default 1.1)
+	upward_boost = 1.1
+
+# =======================================================
+# ENCHANTMENTS
+# Per-level strength of the Gouge enchantments.
+# =======================================================
+[enchantments]
+	# Extra launch and wall-jump power per Spring level. 0.15 is +15%. (0 to 2, default 0.15)
+	spring_bonus = 0.15
+	# Extra soft-cap blocks you can launch over per Spring level, on top of launch.max_cap_height. (0 to 4, default 1)
+	spring_cap_bonus = 1
+	# Extra shimmy speed per Shimmy level. 0.5 is +50%. (0 to 5, default 0.5)
+	shimmy_bonus = 0.5
+	# Extra seconds of hang time per Grip level. (0 to 60, default 2)
+	grip_bonus = 2.0
+	# Seconds removed from the slip cooldown per Momentum level. (0 to 60, default 1)
+	momentum_reduction = 1.0
+
+# =======================================================
+# EFFECTS
+# Particles and sounds. Gameplay is not affected.
+# =======================================================
+[effects]
+	# Show chip and dust particles. (default on)
+	particles = true
+	# Play grip, scrape and launch sounds. (default on)
+	sounds = true
+	# Volume multiplier for Gouge sounds. (0 to 2, default 1)
+	volume = 1.0
+
+# =======================================================
+# HUD
+# The grip stamina wheel beside the crosshair. Client-side, only drawn without a stamina mod.
+# =======================================================
+[hud]
+	# -- Wheel --
+	# Show the wheel. (default on)
+	enabled = true
+	# Only show the wheel while stamina is below this fraction. 1 shows it whenever you grip or refill, 0.25 only when low. (0 to 1, default 1)
+	show_below = 1.0
+	# Seconds the wheel stays on screen after it is no longer needed. (0 to 10, default 0.75)
+	hold_time = 0.75
+	# Show one gold pip per held pickaxe under the wheel. (default on)
+	show_pips = true
+	# Show one extra ring per Grip level. Off: always a single ring. (default on)
+	show_rings = true
+	# Blink when stamina is low and shake when it runs out. (default on)
+	blink_when_low = true
+	# -- Position --
+	# Draw the wheel left of the crosshair instead of right. (default off)
+	left_side = false
+	# Move the wheel horizontally in GUI pixels (positive is right). (-400 to 400, default 0)
+	offset_x = 0
+	# Move the wheel vertically in GUI pixels (positive is down). (-400 to 400, default 0)
+	offset_y = 0
+	# Whole-number size multiplier. (1 to 4, default 1)
+	scale = 1
+	# Overall opacity. (0.1 to 1, default 1)
+	opacity = 1.0
+	# -- Colors --
+	# Below this fraction the wheel switches to the mid colour. (0 to 1, default 0.5)
+	mid_threshold = 0.5
+	# Below this fraction the wheel switches to the low colour and blinks. (0 to 1, default 0.25)
+	low_threshold = 0.25
+	# Wheel colour while stamina is high, as #RRGGBB.
+	high_color = "#55C43A"
+	# Wheel colour while stamina is getting low, as #RRGGBB.
+	mid_color = "#F0C933"
+	# Wheel colour while stamina is nearly gone, as #RRGGBB.
+	low_color = "#D93A2C"
+
+#=======================================================
+#PICKAXES
+#How long each pickaxe lets you hang and how fast it wears.
+#Keys: an item ("minecraft:diamond_pickaxe"), a tag ("#c:pickaxes") or "fallback".
+#Priority: item, then tag, then fallback.
+#hang_time: seconds before slipping (0 - 3600).
+#damage_rate: durability lost per second while hanging or sliding (0 - 1000).
+#=======================================================
+[pickaxes]
+
+	[pickaxes."minecraft:wooden_pickaxe"]
+		hang_time = 2.0
+		damage_rate = 1
+
+	[pickaxes."minecraft:stone_pickaxe"]
+		hang_time = 4.0
+		damage_rate = 2
+
+	[pickaxes."minecraft:golden_pickaxe"]
+		hang_time = 1.5
+		damage_rate = 1
+
+	[pickaxes."minecraft:iron_pickaxe"]
+		hang_time = 6.0
+		damage_rate = 3
+
+	[pickaxes."minecraft:diamond_pickaxe"]
+		hang_time = 10.0
+		damage_rate = 5
+
+	[pickaxes."minecraft:netherite_pickaxe"]
+		hang_time = 15.0
+		damage_rate = 7
+
+	[pickaxes.fallback]
+		hang_time = 3.0
+		damage_rate = 2
+
