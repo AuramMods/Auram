@@ -27,13 +27,11 @@ vec3 voxyViewPosition() {
     return position.xyz / position.w;
 }
 
-#ifdef DH_OVERDRAW_PREVENTION
 bool voxy_inFrontOfNearDepth(float nearDepth) {
-    if (nearDepth >= 1.0 - 1e-5) return true;
+    if (nearDepth == 1.0) return true;
     vec4 nearClip = gbufferProjection * vec4(voxyViewPosition(), 1.0);
     return nearClip.z / nearClip.w * 0.5 + 0.5 < nearDepth;
 }
-#endif
 
 vec3 voxyLinearColor(vec3 srgb) {
     return srgb * (srgb * (srgb * 0.305306011 + 0.682171111) + 0.012522878);
