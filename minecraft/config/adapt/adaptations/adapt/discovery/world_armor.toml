@@ -31,6 +31,18 @@ requires = []
 # Maximum players examined per scheduler pass.
 # Effect: Higher values refresh large servers faster but increase per-tick block reads.
 maxPlayersPerPass = 16
+# Masterwork: armor points World Armor gains for a few seconds after you take a hit.
+# Effect: Higher values make you harder to hurt after a hit.
+masterworkHitArmor = 3.0
+# Masterwork: how long the extra armor after a hit lasts, in ticks.
+# Effect: Higher values keep it up longer.
+masterworkHitArmorTicks = 120
+# Survivor Mastery: armor points World Armor adds while you are in cover.
+# Effect: Higher values make you harder to hurt near blocks.
+survivorArmor = 3.0
+# Survivor Mastery: how long World Armor holds after you leave cover, in milliseconds.
+# Effect: Higher values keep the armor up longer in the open.
+survivorHoldMillis = 7000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -46,4 +58,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

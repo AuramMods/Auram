@@ -37,6 +37,9 @@ refundChanceFactor = 0.2
 # Upper bound on the lapis refund chance.
 # Effect: Higher values allow the scaled chance to climb further.
 maxRefundChance = 0.4
+# Milliseconds after a refund before the next one can happen.
+# Effect: Higher values refund lapis less often.
+cooldownMillis = 20000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -52,4 +55,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

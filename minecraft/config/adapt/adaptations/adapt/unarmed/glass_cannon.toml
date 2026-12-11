@@ -34,6 +34,18 @@ perLevelBonusMultiplier = 0.25
 maxDamageFactor = 4.0
 # Scaling applied to the adapt:unarmed/glass_cannon adaptation.
 maxDamagePerLevelMultiplier = 0.15
+# Radius in blocks of the masterwork shatter around an armorless kill.
+# Effect: Higher values reach more enemies around the body.
+masterworkShatterRange = 3.5
+# Knockback of the masterwork shatter.
+# Effect: Higher values push enemies further from the body.
+masterworkShatterForce = 0.8
+# Upward part of the masterwork shatter knockback.
+# Effect: Higher values pop enemies into the air.
+masterworkShatterUpwardForce = 0.3
+# Most enemies one masterwork shatter hits.
+# Effect: Lower values cap the shatter in crowds; clamped to 16.
+masterworkShatterMaxTargets = 8
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -49,4 +61,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

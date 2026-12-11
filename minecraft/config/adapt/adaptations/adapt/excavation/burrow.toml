@@ -48,6 +48,12 @@ cooldownMillisBase = 14000.0
 cooldownMillisFactor = 7000.0
 # XP gain tuning for the adapt:excavation/burrow adaptation.
 xpPerBlock = 2.0
+# Milliseconds after a masterworked burrow finishes that a jump at its floor still springs you to the top.
+# Effect: Higher values give you longer to jump.
+masterworkSpringWindowMillis = 5000
+# Milliseconds after a masterworked shaft spring that a fall is cushioned.
+# Effect: Higher values cover longer flights.
+masterworkSpringCushionMillis = 5000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -96,4 +102,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

@@ -13,6 +13,30 @@ minXp = 100.0
 # Scales every gameplay XP award of this skill, before anti-farming rules and boosts.
 # Effect: 2 doubles it, 0.5 halves it and 0 stops it. XP from orbs and admin grants is not scaled. Hot-reloadable.
 xpMultiplier = 1.0
+# Masterwork: blocks from the owner Alpha's Command gathers every combat pet.
+# Effect: Higher values call pets from further away.
+masterworkPackRange = 32.0
+# Masterwork: speed in blocks per tick a commanded pet leaps at the mark with.
+# Effect: Higher values throw pets at the mark faster.
+masterworkPackLeap = 0.9
+# Pack Strength Mastery: blocks between two pets that the leader aura passes across.
+# Effect: Higher values carry the aura to pets spread further apart.
+masteryPackStrengthReach = 8.0
+# Whistle Call Mastery: most pets one Beast Recall brings.
+# Effect: Higher values recall more of the pack at once.
+masteryWhistleCallPets = 6
+# Whistle Call Mastery: how long each recalled pet holds Battle Bond's buffs, in milliseconds.
+# Effect: Higher values keep the recalled pack buffed longer.
+masteryWhistleCallBondMillis = 5000
+# Oathbound Mastery: how long a pet that took your share of a hit holds Resistance, in milliseconds.
+# Effect: Higher values keep sharing pets hardened longer.
+masteryOathboundResistanceMillis = 3000
+# Oathbound Mastery: amplifier of that Resistance; 0 is Resistance I, and values above 3 count as 3.
+# Effect: Higher values make sharing pets take less damage.
+masteryOathboundResistanceAmplifier = 0
+# Capstone: health every pet of the pack regains when your Alpha's Command mark dies; 2 is one heart.
+# Effect: Higher values heal the pack more for each marked kill.
+capstonePackHeal = 8.0
 # XP for breeding two animals.
 breedXp = 40.0
 # Milliseconds before the same two parents can pay breeding XP again.
@@ -80,4 +104,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

@@ -50,6 +50,9 @@ hungerCost = 1.0
 minimumFoodLevel = 4
 # Controls Root at stacks for the adapt:chronos/aberrant_touch adaptation.
 rootAtStacks = 5
+# Mastery Still Point: stacks one hit adds to a mob inside your own Stasis Field.
+# Effect: Higher values slow and root mobs in the field in fewer hits.
+masteryStillPointStacks = 2
 # Duration or timing used by the adapt:chronos/aberrant_touch adaptation.
 rootDurationTicks = 20
 # Controls Root amplifier for the adapt:chronos/aberrant_touch adaptation.
@@ -64,6 +67,12 @@ playerRootAmplifier = 3
 stackResetMillis = 2500
 # Cooldown between the adapt:chronos/aberrant_touch adaptation activations.
 cooldownMillis = 250
+# Masterworked: radius in blocks round a rooted mob in which other hostiles take one stack of slowed time.
+# Effect: Higher values spread the slow further.
+masterworkSpreadRadius = 4.0
+# Masterworked: most hostiles one root spreads slowed time to.
+# Effect: Higher values slow more of a crowd at once.
+masterworkSpreadMaxTargets = 8
 # XP gain tuning for the adapt:chronos/aberrant_touch adaptation.
 xpPerProc = 4.0
 # XP gain tuning for the adapt:chronos/aberrant_touch adaptation.
@@ -127,4 +136,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

@@ -68,6 +68,27 @@ toolCapabilityRule = true
 # Counts items that are the correct tool for stone as a pickaxe, and pays Pickaxes XP for a mineable/pickaxe, ore or stone block broken with its correct tool.
 # Effect: Set to false to recognise tools only by lists, tags and loader actions.
 toolBehaviourRule = true
+# Blocks of extra reach a masterworked player gets while holding a pickaxe.
+# Effect: Higher values let masterworked miners break and place blocks from farther away.
+masterworkReach = 3.0
+# Veinbreaker Mastery: blocks of stone between two ores of the same vein that Veinminer jumps.
+# Effect: Higher values join ores farther apart into one vein.
+veinbreakerGap = 1
+# Borer Mastery: ticks the Deep Core and Obsidian Rush speed boosts last longer.
+# Effect: Higher values keep the boosts running longer between swings.
+borerBonusTicks = 100
+# Ore Reader Mastery: how long a Quarry Sense scan widens Glow Miner's range, in milliseconds.
+# Effect: Higher values keep the wider range longer after each scan.
+oreReaderGlowMillis = 60000
+# Ore Reader Mastery: what a Quarry Sense scan multiplies Glow Miner's range by.
+# Effect: Higher values light ores farther away after each scan.
+oreReaderRangeFactor = 2.0
+# Capstone on mod loaders: blocks of extra reach while holding a pickaxe, in place of the masterwork reach.
+# Effect: Higher values let miners break and place blocks from farther away.
+capstoneReach = 5.0
+# Capstone on Bukkit servers: blocks added to the Veinminer range.
+# Effect: Higher values let Veinminer follow a vein farther.
+capstoneVeinminerRange = 2
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -124,4 +145,3 @@ upgradeXpCap = "inherit"
 # Block ids or #tags that count as this skill's work, each with the XP one block gives before placed-block scaling.
 # Effect: Listed blocks use this XP instead of the derived value, and any tool of this skill earns it.
 [extraBlocks]
-

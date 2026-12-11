@@ -250,6 +250,27 @@ infuseRuneTier3Xp = 450.0
 # Skill XP paid for each Masterwork Heart infused at an Animus Plinth.
 # Effect: Higher values reward Masterwork Heart infusions more; 0 pays nothing.
 infuseMasterworkHeartXp = 1500.0
+# Masterwork: blocks from you within which your golems work faster, hit harder and share your beneficial potion effects.
+# Effect: Higher values reach golems farther away.
+masterworkPresenceRange = 24.0
+# Masterwork: how much faster golems near you work, and how much more damage their hits deal, as a fraction. 0.25 is 25%.
+# Effect: Higher values make golems near you work and fight harder; 0 turns both off.
+masterworkPresenceBonus = 0.25
+# Masterwork: ticks between shares of your beneficial potion effects with golems near you. A shared effect lasts this long plus half a second, never longer than you have it.
+# Effect: Lower values add and drop shared effects sooner but cost more server time.
+masterworkPresencePulseTicks = 20
+# Capstone: blocks from you within which Artificer's Presence reaches your golems once the Capstone is bought.
+# Effect: Higher values reach golems farther away.
+capstonePresenceRange = 48.0
+# Binding group, Linked Nodes: nodes of its kind past its work radius a golem also works when nothing within its radius needs work. Values below 0 count as 0.
+# Effect: Higher values let one golem serve more distant nodes; 0 turns the perk off.
+masterworkLinkedNodesCount = 3
+# Binding group, Linked Nodes: farthest a linked node may be from the golem's home, in blocks. While working a linked node, a golem's leash is measured from that node.
+# Effect: Higher values link nodes farther from home.
+masterworkLinkedNodesRange = 96.0
+# Gathering group, Wide Fields: how many times larger on each axis a harvest, lumber, breaker, pasture or fishing node's work area is, clamped to 1-4. Stored areas and the area editor keep their own sizes.
+# Effect: Higher values make gathering nodes cover more ground; 1 turns the perk off.
+masterworkWideFieldsScale = 1.5
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -878,4 +899,3 @@ unlockLevel = 5
 # Allows this infusion.
 # Effect: Set to false to turn the infusion off without deleting it.
 enabled = true
-

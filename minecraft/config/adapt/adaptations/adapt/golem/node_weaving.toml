@@ -31,6 +31,9 @@ requires = ["adapt:golem/animus_binding@1"]
 # Most nodes you can own at once, by Node Weaving level from level 1 upward.
 # Effect: Higher values let players place more nodes.
 nodeCapByLevel = [4, 8, 12, 18, 24]
+# Multiplier on nodeCapByLevel while you have Golemancy masterworked. Values below 1 load as 1.
+# Effect: Higher values let a masterworked Golemancy own more nodes.
+masterworkNodeCapMultiplier = 2
 # Largest face distance from a node in blocks, by Node Weaving level from level 1 upward. Values are clamped to 1 through 15; each area dimension is at most 16 blocks.
 # Effect: Higher values let players shift areas farther from the node while keeping it inside; new nodes start at radius 2 or this cap, whichever is lower.
 maxAreaRadiusByLevel = [8, 12, 15, 15, 15]
@@ -120,4 +123,3 @@ enabled = true
 [depositNodeRecipe.keys]
 B = "golemancy:blank_node"
 X = "CHEST"
-

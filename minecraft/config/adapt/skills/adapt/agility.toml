@@ -23,6 +23,27 @@ jumpXpPassive = 0.3
 climbXpPassive = 0.8
 # XP gain tuning for the adapt:agility skill.
 moveXpPassive = 0.15
+# Apex in blocks of the masterwork air jump, measured from where it is pressed.
+# Effect: Higher values make the mid-air jump rise further.
+masterworkAirJumpHeight = 1.25
+# Masterwork: milliseconds a different Agility move has to follow the last to add a Flow stack, and how long Flow outlasts the player's last step.
+# Effect: Higher values make Flow easier to build and keep.
+masterworkFlowMillis = 3000
+# Masterwork: most Flow stacks; at this many, Agility moves have no cooldown.
+# Effect: Higher values take more different moves to reach full Flow.
+masterworkFlowStacks = 5
+# Masterwork: share of move speed each Flow stack adds.
+# Effect: Higher values make Flow faster.
+masterworkFlowSpeedPerStack = 0.06
+# Long Stride Mastery: milliseconds Wind Up's built-up speed and Armor-Up's plating outlast a stopped sprint.
+# Effect: Higher values forgive longer pauses in a run.
+masteryLongStrideMillis = 2000
+# Capstone: most Flow stacks; at this many, Agility moves have no cooldown.
+# Effect: Higher values take more different moves to reach full Flow and give more speed at full Flow.
+capstoneFlowStacks = 7
+# Capstone: milliseconds a different Agility move has to follow the last to add a Flow stack, and how long Flow outlasts the player's last step.
+# Effect: Higher values make Flow easier to build and keep.
+capstoneFlowMillis = 5000
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -75,4 +96,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

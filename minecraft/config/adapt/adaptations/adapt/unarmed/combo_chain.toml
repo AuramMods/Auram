@@ -44,6 +44,9 @@ comboWindowMillisFactor = 1400.0
 missResetGraceMillis = 280
 # XP gain tuning for the adapt:unarmed/combo_chain adaptation.
 xpPerBonusDamage = 4.1
+# Mastery Rushdown: combo stacks a sprinting first punch starts at.
+# Effect: Higher values open the combo stronger.
+masteryRushdownOpeningStacks = 3
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -59,4 +62,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

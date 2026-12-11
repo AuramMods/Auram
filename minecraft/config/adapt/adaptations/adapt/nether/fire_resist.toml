@@ -32,6 +32,9 @@ requires = []
 fireResistBase = 0.1
 # Scaling applied to the adapt:nether/fire_resist adaptation.
 fireResistFactor = 0.25
+# Share of the burn negate chance that also negates lava contact damage while Nether is masterworked.
+# Effect: Higher values make lava damage easier to shrug off.
+masterworkLavaChanceFactor = 0.5
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -47,4 +50,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

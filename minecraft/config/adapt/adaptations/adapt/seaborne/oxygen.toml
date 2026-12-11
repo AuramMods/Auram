@@ -34,6 +34,9 @@ airPerLevelTics = 19
 # First level that also gives Night Vision while your head is underwater.
 # Effect: Higher values make the sight a later reward; 0 gives it at every level.
 nightVisionFromLevel = 2
+# With Seaborne masterworked, ticks Night Vision stays after you surface; 20 ticks are one second.
+# Effect: Higher values keep shorelines and sea caves lit longer.
+masterworkNightVisionLingerTicks = 600
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -49,4 +52,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

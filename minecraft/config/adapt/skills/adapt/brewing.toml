@@ -26,6 +26,33 @@ splashMultiplier = 0.4
 # Most custom-effect power, the sum of (amplifier + 1) times seconds, that counts toward drink XP.
 # Effect: Lower values keep lengthened potions from paying much more than plain ones.
 drinkEffectPowerCap = 100.0
+# Masterwork: blocks around the creature a set-off mix spreads both brews.
+# Effect: Higher values reach more creatures.
+masterworkMixRadius = 6.0
+# Masterwork: milliseconds a set-off mix's stronger effects last.
+# Effect: Higher values keep the stronger effects for longer.
+masterworkMixMillis = 5000
+# Masterwork: milliseconds a creature counts as under a brew that acts at once, such as Harming.
+# Effect: Higher values give more time to land the second brew.
+masterworkMixWindowMillis = 3000
+# Poisoner's Rack: blocks around a harmful brew's splash its cloud reaches.
+# Effect: Higher values dose creatures farther from the splash.
+poisonersRackCloudRadius = 3.0
+# Poisoner's Rack: milliseconds a harmful brew's cloud stays.
+# Effect: Higher values catch creatures that walk in later.
+poisonersRackCloudMillis = 4000
+# Poisoner's Rack: share of the brew's time a creature walking into the cloud gets.
+# Effect: Higher values make the cloud's effects last longer.
+poisonersRackDoseFraction = 0.25
+# Tonic Rack: share of its brewed time a drunk Absorption, Life, Resistance or Haste tonic runs longer.
+# Effect: Higher values keep each tonic you drink running longer.
+tonicRackDurationBonus = 0.25
+# Capstone: blocks around the creature the same brew twice spreads.
+# Effect: Higher values reach more creatures.
+capstoneSameBrewRadius = 6.0
+# Capstone: levels the same brew twice adds to its effects.
+# Effect: Higher values make the burst stronger.
+capstoneSameBrewLevels = 1
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -78,4 +105,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

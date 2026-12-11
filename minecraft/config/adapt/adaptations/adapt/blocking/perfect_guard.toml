@@ -50,8 +50,14 @@ minFacingAlignment = 0.15
 # Cooldown between the adapt:blocking/perfect_guard adaptation activations.
 # Effect: Higher values space out how often a perfect guard can fire and bound abuse.
 cooldownMillis = 1500
+# Cooldown between parries while Blocking is masterworked, in milliseconds.
+# Effect: Higher values space out masterworked parries; 0 lets every timed raise parry.
+masterworkCooldownMillis = 0
 # XP gain tuning for the adapt:blocking/perfect_guard adaptation.
 xpOnNegate = 14.0
+# Mastery Turnabout: how much longer the Perfect Guard timing window is, in milliseconds.
+# Effect: Higher values make a Perfect Guard easier to time.
+masteryTurnaboutWindowMillis = 100
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -78,4 +84,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

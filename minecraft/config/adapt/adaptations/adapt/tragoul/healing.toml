@@ -34,6 +34,12 @@ drainDamageStart = 0.5
 # Life drained from each attacker at maximum adaptation level.
 # Effect: Higher values make the passive retaliation stronger at high levels.
 drainDamageEnd = 2.0
+# Masterwork: drain multiplier against an attacker under Curse of Frailty.
+# Effect: Higher values drain cursed attackers harder once Trag Oul is masterworked.
+masterworkCursedDrainMultiplier = 2.0
+# Blood Reserve: most drain taken past full health banked as absorption each second.
+# Effect: Higher values fill the reserve faster from Will of Pain.
+bloodReserveDrainPerSecond = 2.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -49,4 +55,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

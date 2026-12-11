@@ -13,6 +13,24 @@ minXp = 100.0
 # Scales every gameplay XP award of this skill, before anti-farming rules and boosts.
 # Effect: 2 doubles it, 0.5 halves it and 0 stops it. XP from orbs and admin grants is not scaled. Hot-reloadable.
 xpMultiplier = 1.0
+# Masterwork: most levels Bloodrush adds to Struck boons.
+# Effect: Higher values let hits taken raise the boons further.
+masterworkRushStacks = 2
+# Masterwork: how long Bloodrush lasts after a hit taken or dealt, in milliseconds.
+# Effect: Higher values keep the raised boons longer.
+masterworkRushMillis = 8000
+# Capstone: Bloodrush stacks from which your hits knock creatures back farther.
+# Effect: Lower values bring the stronger knockback sooner.
+capstoneKnockbackStacks = 2
+# Capstone: what the knockback of your hits is multiplied by at those stacks.
+# Effect: Higher values throw the creatures you hit farther.
+capstoneKnockbackFactor = 2.0
+# Mastery Cornered: share of max health below which your own hits fire your Struck boons.
+# Effect: Higher values let your hits fire the boons at higher health.
+masteryCorneredHealth = 0.6
+# Mastery Trophy Hunter: max health from which any mob takes Big Game Hunter's bonus damage.
+# Effect: Lower values let the bonus reach smaller mobs.
+masteryTrophyHunterMaxHealth = 50.0
 # XP gain tuning for the adapt:hunter skill.
 getXpForAttackingWithTools = true
 # Scaling applied to the adapt:hunter skill.
@@ -79,4 +97,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

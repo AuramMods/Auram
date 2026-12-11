@@ -34,6 +34,9 @@ ignoreChancePerLevel = 0.04
 # Maximum total chance to ignore durability loss.
 # Effect: Higher values allow more durability loss to be ignored at max level.
 maxIgnoreChance = 0.25
+# Durability a spare pickaxe needs left to swap into a masterworked hand the pact just held.
+# Effect: Higher values skip spares that are nearly worn out too.
+masterworkSpareMinimumDurability = 10
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -60,4 +63,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

@@ -28,9 +28,18 @@ initialCost = 1
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Masterworked: ticks the mob behind a familiar hit stays slowed.
+# Effect: Higher values slow it longer.
+masterworkSlowTicks = 40
+# Masterworked: Slowness amplifier on that mob.
+# Effect: Higher values slow it more.
+masterworkSlowAmplifier = 1
 # Window in milliseconds during which a repeated damage cause counts as familiar.
 # Effect: Higher values keep the damage memory alive longer between hits.
 memoryWindowMillis = 8000
+# Mastery Borrowed Hours: milliseconds after an Hourglass Guard save during which every damage type counts as familiar.
+# Effect: Higher values keep the wider protection longer after a save.
+masteryBorrowedHoursMemoryMillis = 10000
 # Base fraction of repeated damage that is absorbed.
 # Effect: Higher values reduce familiar damage more before level scaling.
 baseReductionFraction = 0.15
@@ -61,4 +70,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

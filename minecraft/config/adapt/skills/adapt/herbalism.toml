@@ -20,6 +20,9 @@ harvestXpCooldown = 3500.0
 foodConsumeXP = 35.0
 # XP gain tuning for the adapt:herbalism skill.
 shearXP = 35.0
+# Milliseconds before shearing the same animal pays Herbalism XP again.
+# Effect: Higher values pay less for shearing one flock over and over.
+shearRepeatMillis = 300000.0
 # XP gain tuning for the adapt:herbalism skill.
 harvestPerAgeXP = 5.0
 # XP gain tuning for the adapt:herbalism skill.
@@ -32,6 +35,30 @@ composterLevelXPMultiplier = 1.25
 composterNonZeroLevelBonus = 25.0
 # Bonus XP when a composter empties after collection.
 composterEmptyBonus = 5.0
+# Milliseconds between Herbalism XP awards for composting.
+# Effect: Higher values pay less for feeding composters quickly.
+composterXpCooldown = 10000.0
+# Masterwork: most ripe crops one Harvest Moon sweep harvests and replants, besides the one broken.
+# Effect: Higher values sweep larger fields in one break.
+masterworkSweepCrops = 128
+# Masterwork: most crops of one field, ripe or not, a Harvest Moon sweep looks at.
+# Effect: Higher values follow larger fields; lower values cap the work of one break.
+masterworkFieldScanLimit = 512
+# Masterwork: spare seeds a Harvest Moon sweep composts to grow the least grown crop of the field one stage.
+# Effect: Lower values grow the field more from the same seeds; 0 turns composting off.
+masterworkSeedsPerStage = 7
+# Tended Ground: farthest block, in blocks, a flower holder's Growth Aura can work where they look.
+# Effect: Higher values let the aura reach crops farther away.
+tendedGroundReach = 5.0
+# Field Hand: blocks added to the Compost Cascade radius.
+# Effect: Higher values gather drops and crops from farther away.
+fieldHandCascadeReach = 4.0
+# Forager's Table: seconds of Resistance I a Hungry Hippo meal gives when it runs past full.
+# Effect: Higher values keep the Resistance longer.
+foragersTableResistanceSeconds = 5.0
+# Capstone Long Rows: most ripe crops one Harvest Moon sweep harvests and replants, besides the one broken.
+# Effect: Higher values sweep larger fields in one break.
+capstoneSweepCrops = 192
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -84,4 +111,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

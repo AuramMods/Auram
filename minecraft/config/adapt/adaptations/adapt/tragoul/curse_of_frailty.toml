@@ -46,6 +46,12 @@ perAttackerCooldownMillis = 4000
 # XP granted per curse applied.
 # Effect: Higher values accelerate skill progression from this adaptation.
 xpPerCurse = 5.0
+# Masterwork: radius in blocks around a cursed attacker within which hostile mobs are cursed too.
+# Effect: Higher values spread the curse through more of a crowd once Trag Oul is masterworked.
+masterworkSpreadRadius = 3.0
+# Masterwork: most extra hostile mobs one curse spreads to.
+# Effect: Lower values bound the work and the crowd control of each spread.
+masterworkSpreadMaxTargets = 8
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -61,4 +67,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

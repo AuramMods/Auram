@@ -34,6 +34,9 @@ minimumJumpHeight = 1.5
 # Jump apex in blocks at the configured maximum level.
 # Effect: Higher values make the final super-jump level rise further.
 maximumJumpHeight = 3.75
+# Milliseconds after a masterworked Super Jump within which its landing takes no fall damage.
+# Effect: Higher values cover longer falls after the jump; the cover ends at the first landing either way.
+masterworkLandingGraceMillis = 5000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -71,4 +74,3 @@ defaultValue = "FULL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["FULL", "HALF", "QUARTER"]
-

@@ -67,6 +67,12 @@ maxCookBoostFraction = 0.6
 # XP granted per accelerated block.
 # Effect: Higher values grant more skill XP from the aura.
 xpPerAcceleratedBlock = 1.2
+# Masterworked: ticks each pulse ages the baby animals inside the aura toward adulthood.
+# Effect: Higher values grow babies up faster.
+masterworkBabyAgeTicks = 600
+# Masterworked: most baby animals one pulse ages.
+# Effect: Higher values age more of a herd at more server cost.
+masterworkMaxBabiesPerPulse = 8
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -126,4 +132,3 @@ defaultValue = "FULL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["FULL", "HALF", "QUARTER"]
-

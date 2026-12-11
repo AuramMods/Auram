@@ -31,6 +31,12 @@ requires = []
 # Duration in ticks that Hasty Excavator remains active after mining begins.
 # Effect: Longer durations prevent mining progress from repeatedly changing speed during slow block breaks and are clamped between 40 and 600 ticks.
 hasteDurationTicks = 100
+# Most extra haste tiers a masterworked unbroken dig adds, one per block dug in a row.
+# Effect: Higher values let long digs get faster.
+masterworkMaxStreakTiers = 4
+# Milliseconds without a dug block that end a masterworked dig streak.
+# Effect: Higher values forgive longer pauses.
+masterworkPauseMillis = 1500
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -57,4 +63,3 @@ defaultValue = "FULL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["FULL", "HALF", "QUARTER"]
-

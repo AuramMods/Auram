@@ -39,6 +39,15 @@ netherQuartzOreXp = 62.5
 netherGoldOreXp = 52.5
 # XP for mining ancient debris.
 ancientDebrisXp = 105.0
+# How often a masterworked player is checked for lava to give or take back Lavaborn, in milliseconds.
+# Effect: Lower values clear the lava fog sooner after you go under.
+masterworkLavaSightPulseMillis = 500
+# Masterwork: speed in blocks per tick a masterworked player swims under lava.
+# Effect: Higher values swim faster; 0.2 matches swimming in water.
+masterworkLavaSwimSpeed = 0.2
+# Masterwork: how many times faster hunger drains while a masterworked player's eyes are under lava.
+# Effect: Higher values make lava swimming cost more food.
+masterworkLavaHungerMultiplier = 2.0
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -91,4 +100,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

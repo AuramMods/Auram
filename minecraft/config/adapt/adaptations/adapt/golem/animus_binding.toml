@@ -46,6 +46,9 @@ titheIronByLevel = [3, 3, 2, 2, 1]
 # Seconds after a golem is built during which only the player who built it can bind it.
 # Effect: Higher values protect fresh builds longer; 0 lets anyone bind a golem at once.
 builderExclusiveSeconds = 300
+# Multiplier on the ritual length while Golemancy is masterworked, from 0 to 1.
+# Effect: Lower values let masterworked players bind golems faster.
+masterworkRitualMultiplier = 0.5
 # Lets players bind iron golems that no player built, such as village iron golems.
 # Effect: Set to true to let any iron golem be bound.
 allowBindingVillageGolems = false
@@ -120,4 +123,3 @@ enabled = true
 A = "AMETHYST_SHARD"
 P = "ENDER_PEARL"
 R = "REDSTONE"
-

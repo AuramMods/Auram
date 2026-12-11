@@ -34,6 +34,9 @@ bonusBlocksMax = 8.0
 durabilityCostPerBonusBlock = 1
 # XP gain tuning for the adapt:excavation/tunneler adaptation.
 xpPerBonusBlock = 1.5
+# Bonus blocks at maximum level while the skill is masterworked, carving up to a 5 by 5 face.
+# Effect: Higher values carve more of the face, up to all 24 blocks around the dug one.
+masterworkBonusBlocksMax = 24.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -82,4 +85,3 @@ defaultValue = "SNEAK"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["SNEAK", "SUPPRESS", "ALWAYS"]
-

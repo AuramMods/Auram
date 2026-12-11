@@ -40,6 +40,9 @@ inputWindowMillisBase = 450.0
 # Extra crouch-input window granted at max level, in milliseconds.
 # Effect: Higher values make leveling widen the roll timing more.
 inputWindowMillisFactor = 350.0
+# Multiplier on the crouch-input window while Agility is masterworked.
+# Effect: Higher values let masterworked players arm the roll earlier in a fall.
+masterworkInputWindowMultiplier = 2.0
 # Controls Hunger per damage base for the adapt:agility/roll_landing adaptation.
 hungerPerDamageBase = 1.4
 # Controls Hunger per damage reduction for the adapt:agility/roll_landing adaptation.
@@ -83,4 +86,3 @@ defaultValue = "NONE"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["NONE", "FOUR", "EIGHT"]
-

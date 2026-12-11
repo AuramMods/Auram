@@ -55,6 +55,9 @@ maxTargets = 12
 # Window in milliseconds during which a nova-damaged mob cannot trigger another nova.
 # Effect: Prevents chain-reaction detonations.
 chainSuppressionMillis = 5000
+# Masterwork: further nova generations a nova-killed corpse can chain through.
+# Effect: Higher values let novas cascade further through packed groups once Trag Oul is masterworked; 0 keeps chains suppressed.
+masterworkChainDepth = 2
 # XP granted per hostile mob hit by a nova.
 # Effect: Higher values accelerate skill progression from this adaptation.
 xpPerMobHit = 6.0
@@ -95,4 +98,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "UNDEAD", "ARTHROPODS", "NON_PLAYERS"]
-

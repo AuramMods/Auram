@@ -49,6 +49,9 @@ basePoisonFromLevel = 6
 # Controls Consumable for the adapt:hunter/regen adaptation.
 # Effect: Changing this alters the identifier or text used by the feature.
 consumable = "ROTTEN_FLESH"
+# Extra regeneration levels a masterworked Hunter gets when struck near death, scaled down to none at full health.
+# Effect: Higher values heal faster at low health.
+masterworkLowHealthAmplifier = 2
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -75,4 +78,3 @@ defaultValue = "NONE"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["NONE", "FIVE", "TEN", "FIFTEEN"]
-

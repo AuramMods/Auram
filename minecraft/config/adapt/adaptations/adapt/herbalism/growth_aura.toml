@@ -38,6 +38,9 @@ maxFoodCost = 0.4
 radiusFactor = 18.0
 # Scaling applied to the adapt:herbalism/growth_aura adaptation.
 strengthFactor = 0.75
+# Masterwork: multiplier on the aura radius of a masterworked player.
+# Effect: Higher values let a masterworked aura reach crops farther away.
+masterworkRadiusMultiplier = 1.25
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -306,4 +309,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

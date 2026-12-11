@@ -28,6 +28,9 @@ initialCost = 2
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Mastery Shieldsmith: how long a shield bash gives Resistance, in ticks.
+# Effect: Higher values keep Resistance up longer after a bash.
+masteryShieldsmithResistanceTicks = 60
 # Controls Base damage for the adapt:blocking/bulwark_bash adaptation.
 baseDamage = 1.0
 # Controls Damage bonus base for the adapt:blocking/bulwark_bash adaptation.
@@ -122,4 +125,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

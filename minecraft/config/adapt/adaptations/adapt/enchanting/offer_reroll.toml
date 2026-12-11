@@ -40,6 +40,9 @@ cooldownTicksFactor = 220.0
 xpLevelCost = 1
 # XP gain tuning for the adapt:enchanting/offer_reroll adaptation.
 xpGainOnReroll = 15.0
+# Masterwork: how far away, in blocks, a table you look at can be rerolled by sneak-right-clicking air.
+# Effect: Higher values reach tables from farther away.
+masterworkReach = 16
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -88,4 +91,3 @@ defaultValue = "NONE"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["NONE", "FIVE", "TEN"]
-

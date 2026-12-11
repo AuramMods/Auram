@@ -35,6 +35,9 @@ firstKillXpFactor = 240.0
 # Damage bonus banked against a species per kill until the cap is reached.
 # Effect: Higher values reach the per-species cap in fewer kills.
 bonusPerKill = 0.15
+# Field Guide Mastery: what a kill banks is multiplied by this while Insight is reading that species.
+# Effect: Higher values fill a species' notes in fewer kills; the cap does not move.
+fieldGuideProgressFactor = 2.0
 # Maximum cap applied to the adapt:discovery/field_notes adaptation.
 perSpeciesCapBase = 0.5
 # Scaling applied to the adapt:discovery/field_notes adaptation.
@@ -65,4 +68,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

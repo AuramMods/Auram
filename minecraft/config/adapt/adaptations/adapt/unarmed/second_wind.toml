@@ -52,6 +52,9 @@ cooldownMillis = 3000
 # XP granted per second wind trigger.
 # Effect: Higher values speed up unarmed skill progression from kills.
 xpPerSecondWind = 18.0
+# Masterwork: milliseconds a bare-hand kill holds the Combo Chain window open past its usual length, until the next hit.
+# Effect: Higher values give more time to reach the next target without losing the combo.
+masterworkComboExtensionMillis = 2000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -67,4 +70,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

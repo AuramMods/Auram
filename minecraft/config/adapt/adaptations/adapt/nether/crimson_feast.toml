@@ -49,6 +49,9 @@ xpPerFungus = 4.0
 eatTicks = 24
 # XP gain tuning for the adapt:nether/crimson_feast adaptation.
 xpPerNetherMeal = 3.0
+# Longest Fire Resistance meals can stack up to while Nether is masterworked, in ticks.
+# Effect: Higher values let a run of meals bank more fire immunity.
+masterworkMaxResistTicks = 6000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -86,4 +89,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

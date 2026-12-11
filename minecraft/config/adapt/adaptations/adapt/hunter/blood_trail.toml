@@ -38,6 +38,9 @@ rangeBase = 16.0
 rangeFactor = 32.0
 # Fraction of max health a target must fall to or below to bleed for the Hunter Blood Trail adaptation.
 woundHealthFraction = 0.5
+# Fraction of max health a target must fall to or below to bleed when the Hunter skill is masterworked.
+# Effect: Higher values start trails sooner.
+masterworkWoundHealthFraction = 0.75
 # Maximum simultaneously tracked blood trails for the Hunter Blood Trail adaptation.
 # Effect: Lower values reduce scheduling and particle work.
 maxTrackedWounds = 64
@@ -107,4 +110,3 @@ defaultValue = "BLOOD"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["BLOOD", "WHITE", "CYAN", "GOLD"]
-

@@ -53,6 +53,18 @@ maxSurge = 1.1
 cooldownMillis = 350.0
 # XP gain tuning for the adapt:sword/lunge_strike adaptation.
 xpPerLunge = 6.0
+# Masterwork: your normal attack reach in blocks; the swing lunge only fires on targets beyond it.
+# Effect: Higher values stop the swing lunge from firing on targets you could already hit.
+masterworkAttackReach = 3.0
+# Masterwork: extra blocks past your reach a sprinting swing lunges across.
+# Effect: Higher values let you lunge at farther targets.
+masterworkLungeBlocks = 3.0
+# Masterwork: lunge speed for each block between you and the target.
+# Effect: Higher values carry the swing lunge farther per block.
+masterworkSurgePerBlock = 0.3
+# Masterwork: blocks short of the target the swing lunge aims to stop.
+# Effect: Higher values land you farther from the target.
+masterworkStopShort = 1.5
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -79,4 +91,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

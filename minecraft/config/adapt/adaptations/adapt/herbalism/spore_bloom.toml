@@ -70,6 +70,9 @@ cooldownMillisBase = 1700.0
 cooldownMillisFactor = 1100.0
 # XP gain tuning for the adapt:herbalism/spore_bloom adaptation.
 xpPerMushroomPlaced = 1.4
+# Masterwork: multiplier on the blocks a masterworked bloom converts each pulse; the bloom covers the same ground, only faster.
+# Effect: Higher values make masterworked blooms finish sooner.
+masterworkSpreadSpeedMultiplier = 2.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -118,4 +121,3 @@ defaultValue = "FULL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["FULL", "HALF", "QUARTER"]
-

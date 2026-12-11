@@ -13,7 +13,17 @@ minXp = 100.0
 # Scales every gameplay XP award of this skill, before anti-farming rules and boosts.
 # Effect: 2 doubles it, 0.5 halves it and 0 stops it. XP from orbs and admin grants is not scaled. Hot-reloadable.
 xpMultiplier = 1.0
-# XP gain tuning for the adapt:ranged skill.
+# Masterwork: milliseconds a full draw is held before the shot is Focused.
+# Effect: Lower values Focus sooner.
+masterworkFocusMillis = 1500
+# Masterwork: extra targets a Focused shot pierces.
+# Effect: Higher values let a Focused shot pass through more creatures.
+masterworkFocusPierce = 2
+# Capstone: milliseconds a full draw is held before the shot is Focused once the Capstone is bought.
+# Effect: Lower values Focus sooner; values above masterworkFocusMillis change nothing.
+capstoneFocusMillis = 750
+# XP for an arrow, spectral arrow or trident that hits a creature; a shot that hits nothing pays nothing.
+# Effect: Higher values pay more per landed shot.
 shootXP = 5.0
 # XP for a kill made with a bow or crossbow in hand.
 killXp = 40.0
@@ -23,6 +33,12 @@ cooldownDelay = 1250
 hitDamageXPMultiplier = 1.75
 # XP gain tuning for the adapt:ranged skill.
 hitDistanceXPMultiplier = 1.2
+# Long Draw: milliseconds a full draw is held before the shot flies straight and Heavy Draw stops slowing it.
+# Effect: Lower values make the steady shot come sooner.
+masteryLongDrawHoldMillis = 750
+# Hobbling Shots: milliseconds between two sure pins, and between two sure levitations.
+# Effect: Lower values let sneaking and mid-air shots land their effect more often.
+masteryHobblingCooldownMillis = 5000
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -75,4 +91,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

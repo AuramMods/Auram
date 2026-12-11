@@ -13,6 +13,24 @@ minXp = 100.0
 # Scales every gameplay XP award of this skill, before anti-farming rules and boosts.
 # Effect: 2 doubles it, 0.5 halves it and 0 stops it. XP from orbs and admin grants is not scaled. Hot-reloadable.
 xpMultiplier = 1.0
+# Masterwork: axe hits on one target that make a Heavy Blow.
+# Effect: Lower values make Heavy Blows more frequent.
+masterworkChainHits = 3
+# Masterwork: longest gap between hits of a Heavy Blow chain, in milliseconds.
+# Effect: Higher values make the chain easier to keep.
+masterworkChainMillis = 4000
+# Masterwork: upward speed a Heavy Blow launches its target with.
+# Effect: Higher values toss the target higher.
+masterworkLaunchLift = 0.55
+# Masterwork: speed a Heavy Blow pushes its target away with.
+# Effect: Higher values throw the target farther.
+masterworkLaunchPush = 0.35
+# Masterwork: multiple of the Cleave arc a Heavy Blow swings.
+# Effect: Higher values widen the Heavy Blow arc, up to a full circle.
+masterworkArcMultiplier = 2.0
+# Capstone: longest gap between hits of a Heavy Blow chain, in milliseconds.
+# Effect: Higher values make the chain easier to keep.
+capstoneChainMillis = 6000
 # XP gain tuning for the adapt:axes skill.
 getXpForAttackingWithTools = true
 # Maximum cap applied to the adapt:axes skill.
@@ -106,4 +124,3 @@ upgradeXpCap = "inherit"
 # Block ids or #tags that count as this skill's work, each with the XP one block gives before placed-block scaling.
 # Effect: Listed blocks use this XP instead of the derived value, and any tool of this skill earns it.
 [extraBlocks]
-

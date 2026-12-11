@@ -35,6 +35,12 @@ healthBoostBase = 0.57
 # Maximum loaded tameables examined per scheduler pass.
 # Effect: Higher values refresh very large pet populations faster but increase per-tick work.
 maxTameablesPerPass = 128
+# Masterwork: ticks of Resistance I a pet gets when a hit drops it below a third of its health.
+# Effect: Higher values keep a hurt pet protected longer.
+masterworkResistanceTicks = 80
+# Masterwork: milliseconds before the same pet can get the low-health Resistance again.
+# Effect: Lower values let one pet get the burst more often.
+masterworkResistanceCooldownMillis = 60000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -50,4 +56,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

@@ -40,6 +40,9 @@ maxDrainReduction = 0.6
 # Experience granted per unit of saturation saved.
 # Effect: Higher values reward long-distance sprinting with more skill xp.
 xpPerSaturationSaved = 0.6
+# Masterwork: ticks of Speed I each sprint step keeps on a masterworked runner.
+# Effect: Higher values let the Speed outlast the sprint longer.
+masterworkSpeedTicks = 40
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -55,4 +58,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

@@ -64,6 +64,18 @@ frostbiteFreezeTicks = 100
 # Milliseconds before Frostbite can freeze the same target again.
 # Effect: Lower values let Frostbite freeze a target more often.
 frostbitePerTargetCooldownMillis = 10000
+# Blocks around a frost golem within which, while you have Golemancy masterworked, a Frostbite freeze makes it throw a bonus snowball at the nearest other hostile mob.
+# Effect: Higher values find bonus targets farther from the golem.
+masterworkFrostbiteShotRadius = 10.0
+# Masterwork: blocks around each of your awake frost golems within which hostile mobs are slowed while you have the Golems masterwork group (Apex Forms), from 0 to 16.
+# Effect: Higher values slow hostiles farther from the golem; 0 turns the aura off.
+masterworkApexSlowRadius = 4.0
+# Masterwork: ticks of Slowness I each Apex Forms aura pulse gives the hostile mobs it reaches. Values below 1 load as 1.
+# Effect: Higher values keep hostiles slowed longer after they leave the aura.
+masterworkApexSlowTicks = 30
+# Masterwork: milliseconds between Apex Forms aura pulses. Values below 250 load as 250.
+# Effect: Lower values catch hostiles entering the aura sooner but cost more server time.
+masterworkApexPulseMillis = 1000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -79,4 +91,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

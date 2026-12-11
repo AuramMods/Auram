@@ -106,6 +106,12 @@ decoySkinLayerMask = 127
 # Experience granted on each decoy spawn.
 # Effect: Higher values level the adaptation faster.
 xpOnDecoy = 18.0
+# Masterworked: radius of the smoke cloud a dissolving decoy leaves.
+# Effect: Higher values shake off mobs across a wider area.
+masterworkSmokeRadius = 4.0
+# Masterworked: pulses of that smoke cloud, half a second each.
+# Effect: Higher values keep the cloud up longer.
+masterworkSmokePulses = 6
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -132,4 +138,3 @@ defaultValue = "RELEASE"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["RELEASE", "DOUBLE", "ARMED_RELEASE"]
-

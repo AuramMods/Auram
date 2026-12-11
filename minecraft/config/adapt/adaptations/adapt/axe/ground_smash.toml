@@ -45,6 +45,9 @@ forceBase = 0.27
 cooldownTicksBase = 80.0
 # Cooldown between the adapt:axe/ground_smash adaptation activations.
 cooldownTicksInverseLevelMultiplier = 225.0
+# Mastery Ironbark: extra smash radius and damage for each Bark Hide heart spent, as a fraction.
+# Effect: Higher values make a bark-fed smash wider and harder.
+masteryIronbarkBoostPerHeart = 0.2
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -82,4 +85,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

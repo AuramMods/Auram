@@ -40,6 +40,9 @@ inkRadius = 4.0
 # Ticks the ink blinds.
 # Effect: Higher values buy more time.
 blindTicks = 40
+# Upward speed of a kick from a jump stroke in deep water, in blocks per tick.
+# Effect: Higher values lift you further toward the surface.
+strokeLift = 0.3
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -55,4 +58,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

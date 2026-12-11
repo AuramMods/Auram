@@ -33,6 +33,12 @@ baseRange = 2
 # Maximum blocks mined by one Veinminer activation.
 # Effect: Higher values allow larger artificial veins but increase the worst-case block update cost.
 maxBlocks = 64
+# Blocks around a finished masterworked vein searched for the next vein of the same ore.
+# Effect: Higher values find veins farther away at a higher block-read cost.
+masterworkNextVeinRadius = 6
+# Ticks the next vein glows after a masterworked vein finishes.
+# Effect: Higher values keep the next vein lit longer.
+masterworkNextVeinGlowTicks = 100
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -70,4 +76,3 @@ defaultValue = "SNEAK"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["SNEAK", "NOT_SNEAKING", "ALWAYS"]
-

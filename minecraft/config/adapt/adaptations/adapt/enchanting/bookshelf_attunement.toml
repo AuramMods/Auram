@@ -32,6 +32,9 @@ requires = []
 powerBase = 1.0
 # Scaling applied to the adapt:enchanting/bookshelf_attunement adaptation.
 powerFactor = 5.0
+# Virtual bookshelves Bookshelf Attunement counts as while its skill is masterworked.
+# Effect: Higher values give better offers at a bare table; 15 matches a full vanilla shelf ring.
+masterworkShelves = 15
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -58,4 +61,3 @@ defaultValue = "FULL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["FULL", "HALF", "QUARTER"]
-

@@ -43,6 +43,12 @@ combatLockoutMillis = 8000
 # Maximum squared movement distance still considered stationary.
 # Effect: Higher values tolerate more drift while meditating.
 stationaryEpsilonSquared = 0.01
+# Milliseconds after combat before a masterworked player's meditation can resume.
+# Effect: Higher values force a longer calm period after fighting.
+masterworkCombatLockoutMillis = 2000
+# Maximum squared movement distance still considered stationary for a masterworked player.
+# Effect: Higher values tolerate more drift while meditating.
+masterworkStationaryEpsilonSquared = 0.04
 # Silent XP granted per meditation pulse.
 # Effect: Higher values speed up unarmed skill progression from meditating.
 xpPerPulse = 1.2
@@ -83,4 +89,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

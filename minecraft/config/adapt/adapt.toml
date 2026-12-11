@@ -368,6 +368,27 @@ overchargeStrength = 1.5
 # Most blocks all build batches together place, break or undo in one server tick.
 # Effect: Lower values spread large fills over more ticks and keep the server smoother.
 buildBlocksPerTick = 64
+# Mutations this server refuses: a skill id such as "swords" refuses every mutation with that skill, two ids joined by + such as "swords+stealth" refuse that pair in either order.
+# Effect: Refused partners show greyed out in the partner picker. Mutations players already hold are kept. Applies on config reload.
+deniedMutations = []
+
+# Settings for Masterwork.
+[masterwork]
+# Levels every learned adaptation of a masterworked skill acts above its learned level, at no knowledge or power cost; 0 turns the bonus off.
+# Effect: Adaptations that would make more items, XP or durability stop at their max level; the others act past it. Skills reach masterwork at mutations.requiredSkillLevel.
+bonusLevels = 1
+# Who is told in chat when a player masterworks a skill: OFF, NEARBY (players within announceRadius blocks) or SERVER (everyone online).
+# Effect: The player who masterworked always sees the title and the ceremony; this only adds the chat line for others. /adapt masterwork preview never announces.
+announce = "NEARBY"
+# Blocks from the player within which NEARBY announces a masterwork.
+# Effect: Clamped to 8 through 256. Players in other worlds are never told under NEARBY.
+announceRadius = 48
+# Knowledge of the skill one Mastery of a masterworked skill costs.
+# Effect: A bought Mastery holds its learned adaptations in one power slot and turns on its joint effect. Undoing the masterwork returns what was paid.
+masteryCost = 20
+# Knowledge of the skill the capstone of a masterworked skill costs.
+# Effect: The capstone upgrades the skill's masterwork perk and needs every Mastery of the skill first.
+capstoneCost = 30
 
 # Settings for Redis.
 [redis]
@@ -509,4 +530,3 @@ excludedArmor = []
 
 [protectionOverrides.adaptation-name]
 WorldGuard = true
-

@@ -32,6 +32,9 @@ requires = []
 baseDamage = 0.2
 # Scaling applied to the adapt:unarmed/sucker_punch adaptation.
 damageFactor = 0.55
+# Ticks a masterworked sprint punch keeps a blocking player's shield down.
+# Effect: Higher values leave the shield unusable longer.
+masterworkShieldLockTicks = 40
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -47,4 +50,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

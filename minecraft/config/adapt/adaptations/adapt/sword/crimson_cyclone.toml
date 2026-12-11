@@ -72,6 +72,9 @@ maxAffectedPerActivation = 12
 # Maximum hit targets that receive individual crimson spark effects.
 # Effect: Lower values reduce particle dispatch while preserving the cyclone ring; values are clamped to an absolute maximum of 12.
 maxTargetFxPerActivation = 9
+# Masterwork: multiplies the cyclone radius.
+# Effect: Higher values reach farther targets; hunger and durability are still paid.
+masterworkRadiusMultiplier = 1.25
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -120,4 +123,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

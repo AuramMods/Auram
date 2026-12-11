@@ -39,6 +39,9 @@ focusTicksFactor = 120.0
 # Amplifier of the speed and strength focus buff applied to commanded pets.
 # Effect: Higher values give commanded pets a stronger pursuit buff.
 focusSpeedAmplifier = 0
+# Masterwork: extra focus buff tiers for commanded pets; commands also spend no bone.
+# Effect: Higher values give masterworked commands a stronger pursuit buff.
+masterworkFocusAmplifierBonus = 1
 # Cooldown in milliseconds between commands.
 # Effect: Higher values reduce how often the pack can be re-commanded.
 commandCooldownMillis = 3000
@@ -95,4 +98,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "HOSTILE", "NON_PLAYERS"]
-

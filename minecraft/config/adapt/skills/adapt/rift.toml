@@ -13,6 +13,15 @@ minXp = 100.0
 # Scales every gameplay XP award of this skill, before anti-farming rules and boosts.
 # Effect: 2 doubles it, 0.5 halves it and 0 stops it. XP from orbs and admin grants is not scaled. Hot-reloadable.
 xpMultiplier = 1.0
+# Masterwork: Rift Blink charges a masterworked player holds.
+# Effect: Higher values allow more blinks in a row before waiting.
+masterworkBlinkCharges = 3
+# Masterwork: damage a blink deals to each creature on its line.
+# Effect: Higher values make blinking through creatures hurt more.
+masterworkBlinkLineDamage = 4.0
+# Masterwork: ticks a creature on a blink's line glows.
+# Effect: Higher values keep creatures marked longer.
+masterworkBlinkGlowTicks = 60
 # XP gain tuning for the adapt:rift skill.
 destroyEndCrystalXP = 250.0
 # XP gain tuning for the adapt:rift skill.
@@ -95,4 +104,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

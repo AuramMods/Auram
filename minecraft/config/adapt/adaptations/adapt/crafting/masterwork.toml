@@ -58,6 +58,9 @@ attackDamageBonus = 1.0
 # Armor granted by a masterwork armor attribute bonus.
 # Effect: Higher values make masterwork armor more protective.
 armorBonus = 1.0
+# Masterwork: a roll that would miss for this many committed crafts in a row is forced through instead.
+# Effect: Lower values guarantee a Masterwork piece sooner; 0 turns the guarantee off.
+masterworkPityEvery = 5
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -106,4 +109,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

@@ -46,6 +46,9 @@ doubleTapWindowMillis = 400
 # Experience granted per successful swap.
 # Effect: Higher values level the adaptation faster.
 xpOnSwap = 12.0
+# Masterworked: after a swap your decoy lasts at least this many more ticks.
+# Effect: Higher values keep the decoy up longer through a fight.
+masterworkDecoyLifeTicks = 80
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -72,4 +75,3 @@ defaultValue = "DOUBLE"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["DOUBLE", "HAND_SWAP"]
-

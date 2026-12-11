@@ -38,6 +38,9 @@ durationTicksBase = 120.0
 durationTicksFactor = 180.0
 # XP gain tuning for the adapt:sword/crescent_guard adaptation.
 xpPerGuard = 8.0
+# Masterwork: most absorption tiers that kills while the guard is still up stack above the normal tier.
+# Effect: Higher values let a kill streak build a bigger guard.
+masterworkExtraTiers = 2
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -53,4 +56,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

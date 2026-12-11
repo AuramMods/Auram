@@ -17,6 +17,21 @@ xpMultiplier = 1.0
 xpValueMultiplier = 1.5
 # XP gain tuning for the adapt:architect skill.
 xpBase = 3.0
+# Masterwork: longest side, in blocks, of a Chalk Line rectangle Master Plan fills or turns.
+# Effect: Higher values allow larger canvases per click.
+masterworkPlanSide = 16
+# Capstone: longest side, in blocks, of a Chalk Line rectangle Master Plan fills or turns.
+# Effect: Higher values allow larger canvases per click.
+capstonePlanSide = 24
+# High Steel: how far, in blocks, the owner may stand from their temporary scaffolds and foundations to keep them standing past their timer.
+# Effect: Higher values let the owner wander farther before the blocks dissolve.
+highSteelRange = 10.0
+# High Steel: ticks between checks of whether the owner is still in range of a held temporary block.
+# Effect: Lower values dissolve blocks sooner after the owner leaves, at a small cost per block.
+highSteelCheckTicks = 20
+# High Steel: most seconds one temporary scaffold or foundation may stand past its timer, however close the owner stays.
+# Effect: Higher values let held blocks stand longer; 0 turns the hold off.
+highSteelMaxHoldSeconds = 300
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -69,4 +84,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

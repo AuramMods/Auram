@@ -25,6 +25,12 @@ cooldownDelay = 450
 damageReceivedXpMultiplier = 14.4
 # XP gain tuning for the adapt:tragoul skill.
 lowHealthSurvivalXP = 84.0
+# Masterwork: how many times longer the Last Rites spirit lasts.
+# Effect: Higher values keep a masterworked player a spirit longer.
+masterworkSpiritMultiplier = 2.0
+# Masterwork: share of max health a kill made as a spirit returns the player at.
+# Effect: Higher values bring the player back healthier.
+masterworkKillHealthFraction = 0.5
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -77,4 +83,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

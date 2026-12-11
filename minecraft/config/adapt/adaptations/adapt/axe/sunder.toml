@@ -49,6 +49,12 @@ durationTicks = 120
 # XP granted per Sunder stack applied.
 # Effect: Higher values accelerate skill progression from shredding armor.
 xpPerStack = 3.0
+# Mastery Armor Breaker: extra axe damage while a full shred's bonus lasts, as a fraction.
+# Effect: Higher values make axe hits after a full shred hit harder.
+masteryArmorBreakerDamageBonus = 0.15
+# Mastery Armor Breaker: how long the bonus of a full shred lasts, in milliseconds.
+# Effect: Higher values keep the bonus up longer.
+masteryArmorBreakerMillis = 4000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -64,4 +70,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

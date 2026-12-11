@@ -31,6 +31,9 @@ requires = []
 # Entity or item ids or #tags of the projectiles it works with, such as minecraft:trident or #minecraft:arrows; * for any.
 # Effect: Only listed projectiles are changed; tipped and spectral arrows keep their effects.
 projectiles = ["minecraft:arrow", "minecraft:spectral_arrow", "#minecraft:arrows", "minecraft:trident"]
+# Damage fraction an arrow gains for each creature it has already pierced while the skill is masterworked.
+# Effect: Higher values make each later hit of a piercing shot stronger.
+masterworkDamagePerPierce = 0.15
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -57,4 +60,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "BOW", "CROSSBOW", "ARROWS", "TRIDENTS", "THROWN"]
-

@@ -42,6 +42,12 @@ minCooldownMillis = 60000.0
 invulnTicks = 60
 # Xp granted each time Last Breath saves a pet.
 xpPerSave = 40.0
+# Masterwork: ticks of Regeneration a pet gets when Last Breath saves it.
+# Effect: Higher values heal the saved pet for longer after its shield ends.
+masterworkRegenerationTicks = 100
+# Masterwork: Regeneration amplifier for a saved pet, where 0 is Regeneration I.
+# Effect: Higher values heal the saved pet faster.
+masterworkRegenerationAmplifier = 1
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -68,4 +74,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "WOLVES", "CATS", "HORSES"]
-

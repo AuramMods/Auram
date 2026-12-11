@@ -35,6 +35,12 @@ damageFactor = 0.65
 # Maximum loaded tameables examined per scheduler pass.
 # Effect: Higher values refresh very large pet populations faster but increase per-tick work.
 maxTameablesPerPass = 128
+# Masterwork: extra pet attack damage, as a fraction of base damage, after the pet lands a kill.
+# Effect: Higher values make a pack hit harder through a group of mobs.
+masterworkKillDamageBonus = 0.25
+# Masterwork: ticks the kill damage bonus lasts on the pet.
+# Effect: Higher values keep the bonus up longer between kills.
+masterworkKillBoostTicks = 100
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -50,4 +56,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

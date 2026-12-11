@@ -47,6 +47,9 @@ unarmoredDamageMultiplier = 3.0
 # Most damage one lance deals, after every multiplier.
 # Effect: Higher values let lances from heavy killing blows hit harder; pair lances start from this cap too.
 maxLanceDamage = 24.0
+# Mastery Charnel: what a lance's damage is multiplied by on a mob a corpse blast already hit.
+# Effect: Higher values make lances finish blasted mobs faster.
+masteryCharnelBlastedFactor = 2.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -84,4 +87,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "UNDEAD", "ARTHROPODS", "NON_PLAYERS"]
-

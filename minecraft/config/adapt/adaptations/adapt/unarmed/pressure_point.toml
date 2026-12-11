@@ -49,6 +49,9 @@ weaknessDurationTicks = 50
 # XP granted per pressure strike.
 # Effect: Higher values speed up unarmed skill progression from strikes.
 xpPerStrike = 3.1
+# Radius in blocks a masterworked pressured victim's effects jump to the nearest enemy.
+# Effect: Higher values find an enemy further from the body.
+masterworkSpreadRadius = 4.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -64,4 +67,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

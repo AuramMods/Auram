@@ -51,6 +51,9 @@ xpOnThrow = 5.0
 damageSender = true
 # XP gain tuning for the adapt:rift/ender_taglock adaptation.
 xpOnTeleport = 14.0
+# Ticks of Slowness and Weakness a taglocked target lands with when the thrower masterworked Rift.
+# Effect: Higher values keep a sent target dazed for longer.
+masterworkDazeTicks = 40
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -88,4 +91,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "HOSTILES", "ANIMALS", "PLAYERS"]
-

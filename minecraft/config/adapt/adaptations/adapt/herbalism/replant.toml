@@ -38,6 +38,9 @@ cooldownFactor = 30.0
 bonusCooldown = 20.0
 # Distance/area limit used by the adapt:herbalism/replant adaptation.
 radiusSub = 1
+# Ticks after a masterworked harvest sweep before its empty farmland is sown, so the sweep's own replanting lands first.
+# Effect: Higher values sow later; values under 7 can sow cells the sweep is still harvesting.
+masterworkSowDelayTicks = 8
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -75,4 +78,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

@@ -118,6 +118,24 @@ anvilDropReward = 500.0
 anvilUseXpPerLevel = 15.0
 # XP per enchantment level a grindstone removes, curses excluded.
 grindstoneXpPerEnchantLevel = 10.0
+# Masterwork: horizontal speed in blocks per second above which movement stores Momentum.
+# Effect: Lower values store Momentum at a slower pace.
+masterworkMomentumSpeed = 8.0
+# Masterwork: most Momentum a player can store.
+# Effect: Higher values take longer to fill.
+masterworkMomentumMax = 100.0
+# Masterwork: Momentum stored per block covered above the Momentum speed.
+# Effect: Higher values fill Momentum over a shorter run.
+masterworkMomentumPerBlock = 2.5
+# Masterwork: share of extra damage a mace or spear hit deals at full Momentum.
+# Effect: Higher values make a full-Momentum hit stronger.
+masterworkMomentumDamage = 0.6
+# Masterwork: push in blocks per tick a full-Momentum hit adds to the target.
+# Effect: Higher values throw the target further.
+masterworkMomentumKnockback = 0.6
+# Capstone: milliseconds of standing still after which stored Momentum fades.
+# Effect: Higher values keep Momentum through longer pauses.
+capstoneMomentumFadeMillis = 4000
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -170,4 +188,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

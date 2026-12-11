@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:architect/fuel
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# 4 blocks from your hand.
+# 4 blocks of one kind from your inventory.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -28,7 +28,7 @@ initialCost = 0
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
-# Blocks taken from the held stack per use.
+# Blocks taken from one carried stack per use.
 # Effect: Higher values cost more blocks.
 amount = 4
 
@@ -46,4 +46,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

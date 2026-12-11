@@ -49,6 +49,9 @@ durabilityPerDamage = 1.0
 exhaustionPerRedirect = 1.0
 # XP gain tuning for the adapt:blocking/interpose adaptation.
 xpPerDamageRedirected = 3.0
+# Multiplier on the reach while Blocking is masterworked.
+# Effect: Higher values let masterworked players interpose for allies farther away.
+masterworkRangeMultiplier = 2.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -86,4 +89,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

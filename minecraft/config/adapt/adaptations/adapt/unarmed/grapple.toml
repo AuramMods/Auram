@@ -64,6 +64,24 @@ maxHoldMassBase = 40.0
 # Extra holdable mass granted at max level, where holds exist.
 # Effect: Higher values let high levels hold bigger creatures.
 maxHoldMassFactor = 80.0
+# Radius in blocks of the masterwork shockwave where a hurled creature lands.
+# Effect: Higher values push enemies further from the landing.
+masterworkLandingRange = 2.5
+# Knockback of the masterwork landing shockwave.
+# Effect: Higher values push enemies further.
+masterworkLandingForce = 0.7
+# Upward part of the masterwork landing shockwave knockback.
+# Effect: Higher values pop enemies into the air.
+masterworkLandingUpwardForce = 0.3
+# Most enemies one masterwork landing shockwave pushes.
+# Effect: Lower values cap the shockwave in crowds; clamped to 16.
+masterworkLandingMaxTargets = 8
+# Longest a masterwork hurl is followed for its landing, in ticks.
+# Effect: Higher values catch landings after longer flights.
+masterworkMaxFlightTicks = 60
+# Mastery Wrestler: Weakness amplifier on a grabbed player while held; 0 is Weakness I.
+# Effect: Higher values weaken held players more.
+masteryWrestlerWeaknessAmplifier = 0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -101,4 +119,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "HOSTILE", "NON_PLAYERS"]
-

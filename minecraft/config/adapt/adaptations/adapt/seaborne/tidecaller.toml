@@ -104,6 +104,9 @@ replaceVerticalMomentum = false
 # Re-applies swimming pose after dash when the player started swimming and remains in water.
 # Effect: Prevents dash teleports from popping swimmers out of swim posture.
 preserveSwimmingAfterDash = true
+# With Seaborne masterworked, ticks of Dolphin's Grace each surge gives you; 20 ticks are one second.
+# Effect: Higher values carry the surge's speed longer.
+masterworkGraceTicks = 60
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -196,4 +199,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

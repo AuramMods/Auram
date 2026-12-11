@@ -73,6 +73,18 @@ rebornResistanceSeconds = 10
 # Amplifier of the Resistance a reborn golem gains, where 0 is Resistance I and 1 is Resistance II. Values load between 0 and 255.
 # Effect: Higher values make reborn golems take less damage.
 rebornResistanceAmplifier = 1
+# Masterwork: blocks from you within which a golem gets Field Repair while you have the Command masterwork group, from 0 to 64.
+# Effect: Higher values repair golems farther from you.
+masterworkFieldRepairRadius = 16.0
+# Masterwork: fraction of its maximum health a golem must drop below for Field Repair, from 0 to 1. 0.3 is 30%.
+# Effect: Higher values repair golems sooner in a fight.
+masterworkFieldRepairThreshold = 0.3
+# Masterwork: fraction of its maximum health Field Repair heals at once, from 0 to 1, paid with the repair items you carry at their usual heal per item. 0.4 is 40%.
+# Effect: Higher values heal more per repair and use more items.
+masterworkFieldRepairFraction = 0.4
+# Masterwork: seconds before the same golem can get Field Repair again. Values below 1 load as 1.
+# Effect: Lower values let one golem be repaired more often.
+masterworkFieldRepairCooldownSeconds = 30
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -88,4 +100,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

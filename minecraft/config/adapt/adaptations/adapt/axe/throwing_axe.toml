@@ -61,6 +61,18 @@ returnUnlockLevelPercent = 1.0
 # XP granted per thrown-axe hit on an entity.
 # Effect: Higher values accelerate skill progression from throwing.
 xpPerHit = 6.0
+# Most creatures a returning axe strikes on its way back while the Axes skill is masterworked.
+# Effect: Higher values cut through larger crowds on the way back.
+masterworkReturnTargets = 8
+# Fraction of the throw damage each creature on the return path takes while masterworked.
+# Effect: Higher values make the return hit harder.
+masterworkReturnDamageRatio = 0.5
+# How far from the line between the impact and you a creature is struck on the return, in blocks.
+# Effect: Higher values widen the return path.
+masterworkReturnPathWidth = 1.25
+# Axe durability each creature struck on the return costs while masterworked.
+# Effect: Higher values wear the axe faster; the return never breaks it.
+masterworkReturnDurabilityPerHit = 1
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -98,4 +110,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

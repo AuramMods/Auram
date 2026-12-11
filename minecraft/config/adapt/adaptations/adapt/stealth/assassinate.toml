@@ -52,6 +52,9 @@ cooldownFactor = 20000.0
 # Experience granted for a successful execution.
 # Effect: Higher values level the adaptation faster.
 xpOnExecution = 45.0
+# Masterworked: cooldown left after a strike that kills, in milliseconds; 0 resets it fully.
+# Effect: Higher values slow down chained executions.
+masterworkKillCooldownMillis = 0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -89,4 +92,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "HOSTILES", "ANIMALS"]
-

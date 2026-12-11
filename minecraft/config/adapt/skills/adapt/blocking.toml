@@ -21,6 +21,21 @@ blockedAttackMinXp = 10.0
 cooldownDelay = 1500
 # XP gain tuning for the adapt:blocking skill.
 passiveXpForUsingShield = 0
+# Masterwork: how long a Perfect Guard keeps the Riposte open, in milliseconds.
+# Effect: Higher values give more time to counter after a parry.
+masterworkRiposteMillis = 3000
+# Masterwork: how many times more area Shield Wall covers during a Riposte.
+# Effect: Higher values shelter allies further away.
+masterworkWallAreaMultiplier = 2.0
+# Capstone: how long a Perfect Guard keeps the Riposte open, in milliseconds.
+# Effect: Higher values give more time to counter after a parry.
+capstoneRiposteMillis = 4000
+# Capstone: how much longer each Counter Guard strike keeps the Riposte open, in milliseconds.
+# Effect: Higher values let counters chain the Riposte longer.
+capstoneRiposteStepMillis = 500
+# Capstone: longest a Riposte can stay open with counters, in milliseconds.
+# Effect: Higher values let a Riposte run longer.
+capstoneRiposteMaxMillis = 6000
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -73,4 +88,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

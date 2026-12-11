@@ -54,6 +54,9 @@ cooldownMillisFactor = 1200.0
 minReflectedVelocitySquared = 0.08
 # XP gain tuning for the adapt:blocking/mirror_block adaptation.
 xpOnReflect = 8.0
+# How soon after raising the shield a shot still counts as timed while Blocking is masterworked, in milliseconds.
+# Effect: Higher values make the always-reflect timing easier to land.
+masterworkWindowMillis = 300
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -80,4 +83,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

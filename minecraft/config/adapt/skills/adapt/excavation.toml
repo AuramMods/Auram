@@ -26,6 +26,27 @@ valueXPMultiplier = 0.6
 cooldownDelay = 1250
 # XP gain tuning for the adapt:excavation skill.
 axeDamageXPMultiplier = 4.0
+# Masterwork: most Earth a player can load.
+# Effect: Higher values store more ability uses.
+masterworkEarthMax = 64
+# Masterwork: Earth one Earth Mover or Burrow spends in place of its cooldown.
+# Effect: Higher values need more digging per extra use.
+masterworkEarthCost = 16
+# Dowser Mastery: how long Seismic Ping outlines the nearest ore's whole vein, in milliseconds.
+# Effect: Higher values keep the vein visible longer.
+dowserOutlineMillis = 20000
+# Dowser Mastery: most blocks of one vein Seismic Ping outlines.
+# Effect: Higher values outline more of a large vein.
+dowserVeinBlocks = 64
+# Gravedigger's Lot Mastery: how long Resistance lasts after you disturb a grave, in milliseconds.
+# Effect: Higher values protect longer against the risen mob.
+gravediggersLotResistanceMillis = 4000
+# Gravedigger's Lot Mastery: Resistance amplifier; 0 is Resistance I.
+# Effect: Higher values block more damage.
+gravediggersLotResistanceAmplifier = 0
+# Capstone: damage the dirt or cobblestone a melee hit flings adds to the hit.
+# Effect: Higher values make each flung block hit harder.
+capstoneDamage = 4.0
 # Item ids or #tags that also count as a shovel for this skill and all its adaptations, such as mekanismtools:osmium_paxel or #forge:tools/hammers.
 # Effect: Listed tools earn Excavation XP and trigger its adaptations; a tag covers every item in it.
 extraTools = []
@@ -100,4 +121,3 @@ upgradeXpCap = "inherit"
 # Block ids or #tags that count as this skill's work, each with the XP one block gives before placed-block scaling.
 # Effect: Listed blocks use this XP instead of the derived value, and any tool of this skill earns it.
 [extraBlocks]
-

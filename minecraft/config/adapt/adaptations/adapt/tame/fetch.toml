@@ -60,6 +60,9 @@ fetchDeadlineMillis = 9000
 # Ticks between re-issuing a walking wolf its path, clamped to 1 - 20.
 # Effect: Lower values hold the route tighter against vanilla goals but schedule more often.
 maintenanceIntervalTicks = 5
+# Masterwork: movement speed multiplier while a wolf walks a fetch, clamped to 0.1 - 4.0; every eligible drop is fetched.
+# Effect: Higher values make masterworked fetch trips finish sooner.
+masterworkFetchWalkSpeed = 1.5
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -97,4 +100,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "FOOD", "BLOCKS", "VALUABLES"]
-

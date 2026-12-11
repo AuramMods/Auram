@@ -51,6 +51,9 @@ xpCost = 2
 cooldownMillis = 60000.0
 # XP gain tuning for the adapt:sword/whetstone_ritual adaptation.
 skillXpOnRitual = 14.0
+# Masterwork: multiplies how long the sharpening lasts.
+# Effect: Higher values keep a masterworked edge longer; levels and durability are still paid.
+masterworkDurationMultiplier = 2.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -88,4 +91,3 @@ defaultValue = "NONE"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["NONE", "FIVE", "TEN", "THIRTY"]
-

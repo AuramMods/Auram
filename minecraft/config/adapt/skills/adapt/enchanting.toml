@@ -17,6 +17,12 @@ xpMultiplier = 1.0
 enchantPowerXPMultiplier = 45.0
 # Cooldown between the adapt:enchanting skill activations.
 cooldownDelay = 5250
+# Masterwork: highest level cost your anvil jobs can reach, after prior work is taken off.
+# Effect: Lower values make heavy anvil jobs cheaper; values of 40 or more let the vanilla refusal return for jobs that reach 40.
+masterworkAnvilCostCap = 30
+# Capstone: highest level cost your anvil jobs can reach once the Capstone is bought.
+# Effect: Lower values make heavy anvil jobs cheaper.
+capstoneAnvilCostCap = 20
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -69,4 +75,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

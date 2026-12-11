@@ -40,6 +40,12 @@ maxTrackedPerPlayer = 64
 # Adaptation xp granted per demolished block.
 # Effect: Higher values speed up adaptation progression from demolition.
 xpPerDemolish = 1.0
+# Most touching fresh placements of the same block a masterworked erase takes with the one erased.
+# Effect: Higher values clear more at once.
+masterworkChainBlocks = 16
+# Site Stores Mastery: most touching fresh placements, of any block, an erase takes with the one erased.
+# Effect: Higher values clear longer runs at once.
+siteStoresRowBlocks = 64
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -77,4 +83,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

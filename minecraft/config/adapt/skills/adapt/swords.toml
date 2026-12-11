@@ -19,6 +19,15 @@ cooldownDelay = 1250
 damageXPMultiplier = 6.0
 # XP for killing a mob with a sword.
 killXp = 40.0
+# Masterwork: how long before a melee hit lands a sword swing parries it, in milliseconds.
+# Effect: Higher values make the parry easier to time.
+masterworkParryWindowMillis = 250
+# Masterwork: wait between two parries, in milliseconds.
+# Effect: Higher values space parries out.
+masterworkParryCooldownMillis = 2000
+# Capstone: how long before a hit lands a sword swing parries it, in milliseconds.
+# Effect: Higher values make the parry easier to time.
+capstoneParryWindowMillis = 350
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -71,4 +80,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

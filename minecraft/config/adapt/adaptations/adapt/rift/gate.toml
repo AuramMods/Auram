@@ -36,6 +36,9 @@ requireCraftedEye = true
 # Ticks a gate doorway stands open after its channel, where doorways can stand.
 # Effect: Higher values give the player and followers longer to walk through.
 doorwayOpenTicks = 200
+# Share of the channel a masterworked gate keeps; its arrival also skips Blindness.
+# Effect: Lower values make a masterworked gate channel shorter.
+masterworkChannelShare = 0.5
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -84,4 +87,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

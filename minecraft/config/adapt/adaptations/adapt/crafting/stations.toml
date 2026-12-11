@@ -33,6 +33,9 @@ cooldown = 125
 # Hunger points consumed each time a portable station is opened.
 # Effect: Higher values make portable station access cost more food; 0 disables the cost.
 hungerCost = 2
+# Masterwork: reuse wait in ticks after opening a portable station.
+# Effect: Lower values let masterworked players reopen stations sooner.
+masterworkCooldown = 40
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -125,4 +128,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

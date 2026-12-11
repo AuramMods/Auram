@@ -64,6 +64,12 @@ maxInFlight = 64
 # XP for each throw that hits a natural mob.
 # Effect: Higher values speed up Excavation from fighting with thrown blocks.
 xpPerHit = 4.0
+# Blocks around a hit mob a masterworked clod looks for another hostile to bounce onto.
+# Effect: Higher values bounce farther.
+masterworkBounceRange = 6.0
+# Share of the clod's damage its masterworked bounce deals to the second mob.
+# Effect: Higher values make the bounce hit harder.
+masterworkBounceShare = 0.5
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -90,4 +96,3 @@ defaultValue = "ALWAYS"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["SNEAK", "SUPPRESS", "ALWAYS"]
-

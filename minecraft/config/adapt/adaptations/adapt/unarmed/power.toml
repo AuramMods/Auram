@@ -30,6 +30,9 @@ initialCost = 2
 requires = []
 # Scaling applied to the adapt:unarmed/power adaptation.
 damageFactor = 2.57
+# Attack speed multiplier a masterworked player gains bare-handed; 0.25 recharges punches 25% faster.
+# Effect: Higher values let the stronger punch come out more often.
+masterworkAttackSpeedBonus = 0.25
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -45,4 +48,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

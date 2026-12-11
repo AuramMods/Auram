@@ -64,6 +64,9 @@ xpPerStrike = 4.0
 # Whether strikes land on other players where PvP is allowed.
 # Effect: True lets lightning hit players.
 strikePlayers = false
+# With Seaborne masterworked, how far a strike arcs to a second hostile, in blocks.
+# Effect: Higher values let the arc reach hostiles farther from the target.
+masterworkArcRadius = 4.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -79,4 +82,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

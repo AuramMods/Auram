@@ -35,6 +35,9 @@ allowEnderChestOverflow = false
 radiusBase = 5.0
 # Scaling applied to the adapt:rift/void_magnet adaptation.
 radiusFactor = 9.0
+# Multiplies the pull radius for a player who masterworked Rift; the hard radius cap still applies.
+# Effect: Higher values widen the masterworked pull.
+masterworkRadiusMultiplier = 1.5
 # Base number of separate item drops pulled per pulse for the Rift Void Magnet adaptation.
 # Effect: Higher values pull more distinct drops each pulse; stack size does not count against this limit.
 maxItemsBase = 10.0
@@ -95,4 +98,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "BLOCKS", "FOOD"]
-

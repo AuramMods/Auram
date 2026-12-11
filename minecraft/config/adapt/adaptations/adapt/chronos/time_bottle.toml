@@ -164,6 +164,12 @@ xpPerCampfireTick = 0.08
 xpPerEntityAgeTick = 0.06
 # XP gain tuning for the adapt:chronos/time_bottle adaptation.
 xpPerGrowthStep = 2.0
+# Masterworked: stored seconds spent to stop a creature a Chronos slow holds.
+# Effect: Higher values make each stop drain the bottle faster.
+masterworkStopCostSeconds = 20.0
+# Masterworked: ticks a stopped creature is held in place.
+# Effect: Higher values hold it longer.
+masterworkStopTicks = 40
 # XP gain tuning for the adapt:chronos/time_bottle adaptation.
 maxXPPerUse = 55.0
 # Highest tick factor a bottle reaches at level 1 where blocks tick for real.
@@ -276,4 +282,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

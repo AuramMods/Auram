@@ -48,6 +48,9 @@ maxWalkSpeed = 0.35
 # Minimum horizontal movement speed required for max-speed stat credit.
 # Effect: Higher values require clearer movement before counting max-speed ticks.
 movementVelocityThreshold = 0.015
+# Milliseconds a masterworked run keeps its built-up speed after a sneak press drops the sprint.
+# Effect: Higher values forgive longer sneaks; the speed is lost if the sprint has not resumed by then.
+masterworkSneakCarryMillis = 1500
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -74,4 +77,3 @@ defaultValue = "FULL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["FULL", "HALF", "QUARTER"]
-

@@ -40,6 +40,9 @@ absorbPercentFactor = 0.3
 # Hard cap on the absorbed fraction of a hit.
 # Effect: Prevents full damage immunity at high levels.
 maxAbsorbPercent = 0.6
+# Mastery Hexed Hide: what the absorbed share of a hit is multiplied by when the attacker is under the curse.
+# Effect: Higher values let a bone absorb more of a cursed attacker's hit.
+masteryHexedHideAbsorbFactor = 2.0
 # Internal cooldown in milliseconds before level scaling.
 # Effect: Higher values stop damage bursts from draining the bone supply.
 internalCooldownMillisBase = 4000.0
@@ -75,4 +78,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

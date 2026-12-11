@@ -38,6 +38,15 @@ maxDetectionRange = 500.0
 # Milliseconds between sense pulses for a single player.
 # Effect: Higher values pulse less often and reduce structure search work.
 pulseIntervalMillis = 4000
+# Masterwork: how far from you chests and spawners inside the reached structure are outlined, in blocks.
+# Effect: Higher values outline containers deeper inside.
+masterworkRevealRange = 24.0
+# Masterwork: most chests and spawners outlined on entering the structure.
+# Effect: Higher values outline more at once.
+masterworkRevealLimit = 12
+# Masterwork: how long the outlines last, in ticks.
+# Effect: Higher values keep them up longer.
+masterworkRevealTicks = 160
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -97,4 +106,3 @@ defaultValue = "DEFAULT"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["DEFAULT", "SETTLEMENTS", "MINESHAFT", "MONUMENT", "STRONGHOLD", "FORTRESS", "END_CITY"]
-

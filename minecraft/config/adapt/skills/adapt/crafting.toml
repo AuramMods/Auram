@@ -30,6 +30,15 @@ furnaceXpCooldown = 10000
 craftingValueXPMultiplier = 2.0
 # XP gain tuning for the adapt:crafting skill.
 baseCraftingXP = 1.5
+# Masterwork: blocks from the player within which a recipe book click at a crafting table takes ingredients from containers.
+# Effect: Higher values reach containers farther away.
+masterworkWorkshopRange = 8.0
+# Production Line Mastery: how many touching furnaces, the opened one included, a stack shift-clicked into a furnace splits across.
+# Effect: Higher values spread one stack over more furnaces.
+productionLineFurnaces = 3
+# Capstone: blocks from the player within which a recipe book click at a crafting table takes ingredients from containers.
+# Effect: Higher values reach containers farther away.
+capstoneWorkshopRange = 16.0
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -82,4 +91,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

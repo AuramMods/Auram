@@ -28,6 +28,9 @@ initialCost = 1
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Milliseconds a species still counts as being read after Insight last showed one of its creatures.
+# Effect: Higher values give the Field Guide Mastery longer to land the kill after you look away.
+readingLingerMillis = 3000
 # Base inspection range in blocks.
 # Effect: Higher values allow inspection from farther away.
 rangeBase = 6.0
@@ -46,6 +49,15 @@ xpCooldownMs = 10000
 # Maximum viewers examined per scheduler tick, capped internally at 32.
 # Effect: Higher values refresh Insight faster on large servers but increase player and target owned work.
 maxPlayersPerPass = 32
+# Masterwork: how long a look must stay on one creature to mark it, in milliseconds.
+# Effect: Lower values mark faster.
+masterworkStudyMillis = 2000
+# Masterwork: how long a studied creature stays marked, in milliseconds.
+# Effect: Higher values keep the outline and bonus longer.
+masterworkMarkMillis = 20000
+# Masterwork: Field Notes bonus multiplier against a studied creature.
+# Effect: Higher values hit studied creatures harder.
+masterworkStudyBonusMultiplier = 2.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -127,4 +139,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

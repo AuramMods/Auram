@@ -42,6 +42,9 @@ cooldownMillisBase = 900.0
 cooldownMillisFactor = 700.0
 # Duration or timing used by the adapt:nether/lava_walker adaptation.
 fireResistTicks = 80
+# Masterwork: ticks of Fire Resistance each stride or solid-lava step gives a masterworked player, in place of fireResistTicks.
+# Effect: Higher values keep masterworked players fireproof longer after leaving lava.
+masterworkFireResistTicks = 200
 # XP gain tuning for the adapt:nether/lava_walker adaptation.
 xpPerStride = 3.5
 # Blocks walked on solid lava for each hunger charge, where lava can be made solid underfoot.
@@ -84,4 +87,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

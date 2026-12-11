@@ -142,6 +142,15 @@ xpRepeatSourceRadius = 3.5
 xpRepeatTargetRadius = 3.5
 # XP gain tuning for the adapt:chronos/instant_recall adaptation.
 xpRepeatPenaltyMultiplier = 0.2
+# Masterworked: radius in blocks round the spot a recall leaves in which creatures are slowed.
+# Effect: Higher values slow chasers from further away; capped at 12.
+masterworkSlowRadius = 5.0
+# Masterworked: duration of that slow, in ticks.
+# Effect: Higher values keep chasers slowed longer.
+masterworkSlowTicks = 60
+# Masterworked: Slowness amplifier of that slow.
+# Effect: Higher values slow chasers more.
+masterworkSlowAmplifier = 2
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -300,4 +309,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

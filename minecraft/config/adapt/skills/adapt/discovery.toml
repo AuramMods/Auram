@@ -80,6 +80,21 @@ orbXpWindowSeconds = 60
 # Most vanilla experience points that pay Discovery XP per player within one orbXpWindowSeconds window; points past it pay nothing. 0 removes the limit.
 # Effect: Higher values let larger bursts such as furnace and farm dumps pay; lower values clamp them sooner.
 orbXpPerWindow = 250
+# Masterwork: how far from you a Studied creature glows for you through walls, in blocks.
+# Effect: Higher values show Studied creatures farther away but check more entities.
+masterworkStudiedRange = 24.0
+# Masterwork: most Studied creatures glowing at once per player, nearest first.
+# Effect: Lower values bound the glow work.
+masterworkMaxStudiedGlows = 16
+# Masterwork: milliseconds a Studied creature must go without hitting you before its next hit opens a new fight and deals nothing.
+# Effect: Lower values void hits more often.
+masterworkFightGapMillis = 30000
+# Capstone: how far from you a Studied creature glows for you through walls, in blocks.
+# Effect: Higher values show Studied creatures farther away but check more entities.
+capstoneStudiedRange = 32.0
+# Capstone: damage multiplier of your first hit on a Studied creature in each fight; 1.5 is the vanilla critical hit.
+# Effect: Higher values open fights harder.
+capstoneCritMultiplier = 1.5
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -132,4 +147,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

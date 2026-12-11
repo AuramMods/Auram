@@ -49,6 +49,12 @@ hungerCost = 2.0
 # Experience granted per successful dash.
 # Effect: Higher values reward dashing with more skill xp.
 xpPerDash = 3.0
+# Momentum Line Mastery: dash charges held at any level.
+# Effect: Higher values allow more mid-air dashes before landing.
+momentumLineCharges = 2
+# Momentum Line Mastery: dashes a Slipstream Slide gives back for the next take-off.
+# Effect: Higher values give more extra dashes per slide.
+momentumLineRefund = 1
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -86,4 +92,3 @@ defaultValue = "ANY"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ANY", "SNEAK", "EMPTY_HAND"]
-

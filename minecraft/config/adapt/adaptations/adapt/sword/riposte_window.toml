@@ -38,6 +38,18 @@ damageBonusBase = 0.22
 damageBonusFactor = 0.75
 # XP gain tuning for the adapt:sword/riposte_window adaptation.
 xpPerBuffedDamage = 1.8
+# Masterwork: speed the riposte throws the attacker back with.
+# Effect: Higher values throw the attacker farther.
+masterworkThrowSpeed = 1.05
+# Masterwork: upward lift of the riposte throw.
+# Effect: Higher values toss the attacker higher.
+masterworkThrowLift = 0.35
+# Masterwork: how long the riposted attacker is slowed, in milliseconds.
+# Effect: Higher values keep it slow longer.
+masterworkSlowMillis = 1500
+# Masterwork: slowness amplifier on the riposted attacker; 0 is Slowness I.
+# Effect: Higher values slow it more.
+masterworkSlowAmplifier = 1
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -53,4 +65,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

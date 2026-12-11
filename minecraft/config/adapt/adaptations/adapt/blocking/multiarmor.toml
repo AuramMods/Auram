@@ -30,6 +30,9 @@ initialCost = 6
 requires = []
 # Controls Starting slots for the adapt:blocking/multiarmor adaptation.
 startingSlots = 1
+# Wait between chestplate and elytra swaps while Blocking is masterworked, in milliseconds.
+# Effect: Higher values space out masterworked swaps; the unmasterworked wait is 3 seconds.
+masterworkSwapCooldownMillis = 250
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -78,4 +81,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

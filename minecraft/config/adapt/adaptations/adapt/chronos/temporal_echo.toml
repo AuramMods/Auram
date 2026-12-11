@@ -28,6 +28,12 @@ initialCost = 2
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Masterworked: ticks an echo roots a creature already under slowed time.
+# Effect: Higher values hold it in place longer.
+masterworkRootTicks = 20
+# Masterworked: Slowness amplifier of that root where ticks do not scale.
+# Effect: Higher values slow it harder; 10 or more stops it.
+masterworkRootAmplifier = 10
 # Duration or timing used by the adapt:chronos/temporal_echo adaptation.
 echoDelayTicksBase = 18.0
 # Scaling applied to the adapt:chronos/temporal_echo adaptation.
@@ -103,4 +109,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

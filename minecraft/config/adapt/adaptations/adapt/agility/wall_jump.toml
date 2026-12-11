@@ -42,6 +42,9 @@ backwardIntentDotThreshold = 0.35
 inputMovementThreshold = 0.0025
 # Duration or timing used by the adapt:agility/wall_jump adaptation.
 inputWindowMs = 450
+# Freerunner Mastery: wall grabs added to Wall Jump's own before the player must land.
+# Effect: Higher values allow longer wall-jump chains.
+freerunnerGrabs = 2
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -68,4 +71,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

@@ -45,6 +45,36 @@ seaCreatureMaxHealthXpMultiplier = 5.0
 # Additional passive swimming XP multiplier for players actively moving in water with Water Breathing or Conduit Power.
 # Effect: 1.0 adds one base swim XP award for 2x total; 0 disables the bonus while retaining the base moving-swimmer award.
 waterBreathingSwimXpBonusMultiplier = 1.0
+# Masterwork: how long a called squall lasts, in milliseconds.
+# Effect: Higher values keep the rain up longer.
+masterworkSquallMillis = 60000
+# Masterwork: blocks from the caller a squall counts as rain.
+# Effect: Higher values cover more players.
+masterworkSquallRadius = 12.0
+# Masterwork: milliseconds between two squalls.
+# Effect: Higher values make squalls rarer.
+masterworkSquallCooldownMillis = 300000
+# Deepdiver Mastery: how long you count as wet after leaving water, in milliseconds.
+# Effect: Higher values keep wet effects going longer on land.
+deepdiverWetMillis = 15000
+# Tideguard Mastery: how long Brine Skin's regeneration and Rain-Fed's free hunger last after you dry off, in milliseconds.
+# Effect: Higher values keep healing and free hunger going longer on land.
+tideguardLingerMillis = 20000
+# Stormlord Mastery: how long a Tidecaller surge keeps the creatures around you soaked, in milliseconds.
+# Effect: Higher values leave more time to strike soaked creatures.
+stormlordSoakMillis = 8000
+# Stormlord Mastery: blocks around you a Tidecaller surge soaks creatures.
+# Effect: Higher values soak creatures farther away.
+stormlordSoakRadius = 5.0
+# Capstone: how much longer each of your lightning strikes keeps your squall up, in milliseconds.
+# Effect: Higher values stretch a squall faster.
+capstoneSquallStepMillis = 5000
+# Capstone: the longest a squall can last, in milliseconds.
+# Effect: Higher values let strikes keep a squall up longer.
+capstoneSquallMaxMillis = 120000
+# Capstone: milliseconds between two squalls.
+# Effect: Higher values make squalls rarer.
+capstoneSquallCooldownMillis = 240000
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -97,4 +127,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

@@ -54,6 +54,15 @@ enemySlowTicks = 50
 # Slowness amplifier applied to nearby enemies on save.
 # Effect: Higher values slow enemies more severely.
 enemySlowAmplifier = 2
+# Masterworked: how far back a killing blow rewinds you, in milliseconds.
+# Effect: Higher values rewind further from the fight.
+masterworkRewindMillis = 4000
+# Masterworked: milliseconds between two recorded positions on the rewind trail.
+# Effect: Lower values land the rewind more precisely at more cost.
+masterworkSnapshotIntervalMillis = 100
+# Masterworked: most health the rewind leaves, as a share of maximum health; never more than you had before the blow.
+# Effect: Higher values leave you healthier after the rewind.
+masterworkSaveHealthShare = 0.5
 # XP granted when a save triggers.
 # Effect: Higher values grant more skill XP per save.
 xpOnSave = 60.0
@@ -97,4 +106,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

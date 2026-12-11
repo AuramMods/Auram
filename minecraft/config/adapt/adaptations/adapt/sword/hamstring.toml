@@ -41,6 +41,15 @@ durationTicksFactor = 80.0
 fleeSpeedThreshold = 0.14
 # XP gain tuning for the adapt:sword/hamstring adaptation.
 xpPerHamstring = 5.0
+# Masterwork: hamstrings on one target that root it in place.
+# Effect: Lower values root targets sooner.
+masterworkRootHits = 3
+# Masterwork: how long the root holds, in ticks.
+# Effect: Higher values pin the target longer.
+masterworkRootTicks = 20
+# Masterwork: slowness amplifier of the root; 6 is Slowness VII.
+# Effect: Higher values hold the target more firmly.
+masterworkRootAmplifier = 6
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -56,4 +65,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

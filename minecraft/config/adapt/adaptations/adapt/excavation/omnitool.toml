@@ -30,6 +30,9 @@ initialCost = 3
 requires = []
 # Controls Starting slots for the adapt:excavation/omnitool adaptation.
 startingSlots = 1
+# Tools an omni-tool can hold at any level while the skill is masterworked.
+# Effect: Five holds every tool kind at once.
+masterworkSlots = 5
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -78,4 +81,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

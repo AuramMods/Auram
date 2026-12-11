@@ -31,6 +31,9 @@ requires = ["adapt:golem/runic_augments@3", "adapt:golem/animus_binding@5"]
 # Masterwork golems you can have at once, by Masterwork level from level 1 upward. Masterworks that are unloaded, packed or shattered count.
 # Effect: Higher values let you designate more masterwork golems.
 maxMasterworksByLevel = [1, 1, 2]
+# Masterwork golems you can have on top of maxMasterworksByLevel while you have Golemancy masterworked. Values below 0 load as 0.
+# Effect: Higher values let a masterworked Golemancy keep more masterwork golems.
+masterworkExtraMasterworks = 1
 # Fraction added to a masterwork golem's maximum health. 0.25 is 25% more. Values below 0 load as 0.
 # Effect: Higher values make masterwork golems tougher.
 healthBonusFraction = 0.25
@@ -78,4 +81,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

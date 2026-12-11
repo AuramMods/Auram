@@ -28,6 +28,9 @@ initialCost = 3
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Masterworked: ticks each kill inside your own field adds to it, up to the field's own limit.
+# Effect: Higher values hold the field open longer per kill.
+masterworkKillExtendTicks = 20
 # Controls Play clock sounds for the adapt:chronos/stasis_field adaptation.
 # Effect: True enables deployment and rejection sounds.
 playClockSounds = true
@@ -119,4 +122,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

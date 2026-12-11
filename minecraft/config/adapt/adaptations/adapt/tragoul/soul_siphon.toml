@@ -43,6 +43,15 @@ healCapPerSecondFactor = 6.5
 # XP granted per successful siphon heal.
 # Effect: Higher values accelerate skill progression from this adaptation.
 xpPerHeal = 3.0
+# Masterwork: most absorption points overflow siphon healing can build up.
+# Effect: Higher values let a masterworked player bank more overflow healing as absorption.
+masterworkMaxAbsorption = 4.0
+# Masterwork: ticks the raised absorption ceiling lasts after the last overflow.
+# Effect: Higher values keep banked absorption longer before it is clamped away.
+masterworkAbsorptionTicks = 600
+# Mastery Blood Reserve: most absorption points overflow lifesteal can build up.
+# Effect: Higher values let a player with Blood Reserve bank more overflow healing as absorption.
+masteryBloodReserveMaxAbsorption = 20.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -58,4 +67,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

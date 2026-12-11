@@ -55,6 +55,9 @@ jetTicks = 8
 # Share of the look a predicted jet turns toward each tick, from 0 to 1.
 # Effect: Higher values steer the jet more tightly.
 jetSteer = 0.25
+# Masterwork: multiplier on the burst force of a masterworked swimmer's jets.
+# Effect: Higher values launch masterworked swimmers farther.
+masterworkBurstForceMultiplier = 1.25
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -103,4 +106,3 @@ defaultValue = "NONE"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["NONE", "FOUR", "EIGHT"]
-

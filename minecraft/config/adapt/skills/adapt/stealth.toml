@@ -13,6 +13,15 @@ minXp = 100.0
 # Scales every gameplay XP award of this skill, before anti-farming rules and boosts.
 # Effect: 2 doubles it, 0.5 halves it and 0 stops it. XP from orbs and admin grants is not scaled. Hot-reloadable.
 xpMultiplier = 1.0
+# Masterwork: share of the owner's attack damage a Shadow Decoy strike deals.
+# Effect: Higher values make the decoy hit harder.
+masterworkDecoyStrikeShare = 0.4
+# Masterwork: milliseconds between two decoy strikes on the same mob.
+# Effect: Lower values make the decoy hit more often.
+masterworkDecoyStrikeMillis = 1000
+# Masterwork: blocks from the decoy a drawn mob can be struck.
+# Effect: Higher values let the decoy hit mobs further away.
+masterworkDecoyStrikeReach = 3.5
 # XP gain tuning for the adapt:stealth skill.
 sneakXP = 0.4
 # XP gain tuning for the adapt:stealth skill.
@@ -26,6 +35,15 @@ sneakKillXP = 60.0
 unawareOpenerXp = 150.0
 # Extra XP for that first hit when you are sneaking and the mob is not looking at you.
 unseenOpenerBonusXp = 200.0
+# Mastery Nightcloak: how many times faster Shadowmeld returns after you attack.
+# Effect: Higher values bring invisibility back sooner after a hit.
+masteryNightcloakSpeedup = 2.0
+# Mastery Knife Work: how long an Assassinate kill hides you, in milliseconds.
+# Effect: Higher values keep you hidden longer after the kill.
+masteryKnifeWorkHideMillis = 2000
+# Capstone: how many Shadow Decoys stand at once.
+# Effect: Higher values keep more decoys up for Decoy Swap to cycle through.
+capstoneDecoys = 2
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -78,4 +96,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

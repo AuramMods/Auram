@@ -34,6 +34,9 @@ latticeSlotsByLevel = [0, 2, 3]
 # Rune aspects the Bone Lattice accepts, as aspect ids such as might.
 # Effect: Listed aspects can be slotted into the lattice; other runes are refused.
 latticeAspects = ["swiftness", "might", "ember", "bulwark"]
+# Rune aspects the Bone Lattice also accepts while you have Golemancy masterworked, as aspect ids such as tide.
+# Effect: Listed aspects can be slotted into the lattice while Golemancy is masterworked.
+masterworkLatticeAspects = ["tide", "entropy"]
 # Share of the owned-golem kill XP that your skeletal servants' kills pay into Golemancy, by Bone Frame level from level 1 upward. 1.0 pays the full golem kill value.
 # Effect: Higher values level Golemancy faster from servant kills.
 servantShareByLevel = [0.35, 0.35, 1.0]
@@ -66,4 +69,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

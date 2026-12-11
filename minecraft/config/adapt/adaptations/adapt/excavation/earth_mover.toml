@@ -76,6 +76,9 @@ maxAffectedPerActivation = 12
 # Maximum launched mobs that receive individual block-particle effects.
 # Effect: Lower values reduce particle dispatch while preserving the main wave effect; values are clamped to an absolute maximum of 12.
 maxTargetFxPerActivation = 8
+# Milliseconds each Clod Hurler clod that hits a mob takes off the wave's cooldown while the skill is masterworked.
+# Effect: Higher values let clod hits recharge the wave faster.
+masterworkClodCooldownCutMillis = 2000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -124,4 +127,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

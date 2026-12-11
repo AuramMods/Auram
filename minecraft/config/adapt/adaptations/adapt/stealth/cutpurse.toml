@@ -52,6 +52,9 @@ lootStacksFactor = 2.0
 # Experience granted per successful steal.
 # Effect: Higher values level the adaptation faster.
 xpOnSteal = 15.0
+# Masterworked: ticks a robbed mob stays blinded.
+# Effect: Higher values give more time to slip away.
+masterworkBlindTicks = 40
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -78,4 +81,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "ILLAGERS", "PIGLINS"]
-

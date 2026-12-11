@@ -33,6 +33,9 @@ requires = []
 projectiles = ["*"]
 # Scaling applied to the adapt:ranged/force adaptation.
 speedFactor = 1.135
+# Damage multiplier of a Force Shot that hits from more than 30 blocks while the skill is masterworked.
+# Effect: Higher values make long-range Force Shots hit harder.
+masterworkLongShotMultiplier = 1.5
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -59,4 +62,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "BOW", "CROSSBOW", "ARROWS", "TRIDENTS", "THROWN"]
-

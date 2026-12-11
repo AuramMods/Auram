@@ -28,6 +28,12 @@ initialCost = 1
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Masterwork: how long what your Fatigue splash hits cannot jump, in milliseconds.
+# Effect: Higher values pin targets longer.
+masterworkNoJumpMillis = 3000
+# Masterwork: time before the same target can be stopped from jumping again, in milliseconds.
+# Effect: Lower values pin the same target more often.
+masterworkPerTargetMillis = 16000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -43,4 +49,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

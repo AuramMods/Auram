@@ -61,6 +61,9 @@ allowPhasing = true
 # Maximum extra blocks searched upward for a landing when verticality is preferred, bounded from 0 to 16.
 # Effect: Higher values allow higher visible ledges within the normal blink range.
 verticalSearchHeight = 6
+# How long a sneak-hit swap tag waits for the next blink, in milliseconds, for a player who masterworked Rift.
+# Effect: Higher values keep the tag longer.
+masterworkSwapTagMillis = 30000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -153,4 +156,3 @@ defaultValue = "DISTANCE"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["DISTANCE", "VERTICALITY"]
-

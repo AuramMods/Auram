@@ -62,6 +62,12 @@ beePullStrengthBase = 0.07
 beePullStrengthFactor = 0.14
 # XP gain tuning for the adapt:herbalism/bee_shepherd adaptation.
 xpPerGrowth = 0.9
+# Most herded bees sent at a mob that targets a masterworked shepherd holding a flower.
+# Effect: Higher values send a thicker swarm.
+masterworkSwarmBees = 3
+# Ticks a mob swarmed by a masterworked shepherd's bees stays blind.
+# Effect: Higher values keep the mob lost longer.
+masterworkBlindTicks = 60
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -121,4 +127,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

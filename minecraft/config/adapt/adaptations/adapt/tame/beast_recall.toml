@@ -49,6 +49,9 @@ maxCandidatesPerActivation = 16
 # Maximum pets recalled by one activation.
 # Effect: This is hard-clamped to 1; set to 0 to disable recall effects without disabling the adaptation.
 maxAffectedPerActivation = 1
+# Masterwork: multiplier on the recall cooldown.
+# Effect: Lower values let the lead reposition a pet more often.
+masterworkCooldownMultiplier = 0.5
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -97,4 +100,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

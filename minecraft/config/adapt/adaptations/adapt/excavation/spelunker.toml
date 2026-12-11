@@ -47,6 +47,15 @@ highlightDurationTicks = 100
 # Client view-range multiplier for glowing ore displays.
 # Effect: Higher values allow markers to render farther away and values are clamped between 0.5 and 2.0.
 displayViewRange = 1.0
+# Seconds between Spelunker scans while the skill is masterworked.
+# Effect: Lower values let masterworked players scan more often.
+masterworkCooldown = 3.0
+# Scan radius in blocks while the skill is masterworked, capped at 64.
+# Effect: Higher values reveal ore farther away at the same block-check budget.
+masterworkScanRadius = 48
+# Maximum ore markers one scan creates while the skill is masterworked, capped at 32.
+# Effect: Higher values reveal more ore at once but create more temporary displays.
+masterworkMaxHighlights = 32
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -95,4 +104,3 @@ defaultValue = "FULL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["FULL", "HALF", "QUARTER"]
-

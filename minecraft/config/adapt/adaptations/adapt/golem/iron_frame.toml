@@ -52,6 +52,12 @@ sweepDamageFraction = 0.5
 # Blocks around the punched mob within which Sweeping Fists finds extra hostile mobs, from 0 to 8.
 # Effect: Higher values let Sweeping Fists reach mobs farther from the punched one.
 sweepRadius = 2.0
+# Multiplier on sweepRadius for a bound iron golem in Colossus Form while you have Golemancy masterworked. The result loads capped at 8.
+# Effect: Higher values let Colossus sweeps reach farther.
+masterworkColossusSweepRadiusMultiplier = 2.0
+# Extra hostile mobs each Sweeping Fists punch hits for a bound iron golem in Colossus Form while you have Golemancy masterworked. Values below 0 load as 0.
+# Effect: Higher values let Colossus sweeps hit more mobs.
+masterworkColossusExtraSweepTargets = 2
 # Iron Frame level at which the Golem menu offers Colossus Form for your bound iron golems. Golems in Colossus Form shrink back when you drop below it.
 # Effect: Lower values unlock Colossus Form sooner.
 colossusLevel = 5
@@ -90,4 +96,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

@@ -30,6 +30,9 @@ initialCost = 6
 requires = []
 # XP gain tuning for the adapt:discovery/unity adaptation.
 xpGainedMultiplier = 8.0
+# Scholar Mastery: how many skills you can pick that Experimental Unity never feeds, at most 5.
+# Effect: Higher values let you steer more of Unity's XP.
+scholarPicks = 5
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -45,4 +48,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

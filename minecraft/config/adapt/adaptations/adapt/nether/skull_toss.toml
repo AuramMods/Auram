@@ -35,6 +35,21 @@ ignorePassiveMobs = false
 baseCooldown = 15
 # Cooldown between the adapt:nether/skull_toss adaptation activations.
 levelCooldown = 5
+# How far ahead a thrown skull looks for a hostile to curve toward while Nether is masterworked, in blocks.
+# Effect: Higher values pick targets further away.
+masterworkSeekRange = 24.0
+# How wide the cone in front of you is that a seeking skull picks its target from, in degrees from your aim.
+# Effect: Higher values pick targets further off your aim.
+masterworkSeekConeDegrees = 30.0
+# How sharply a seeking skull turns each step, from 0 to 1.
+# Effect: Higher values home harder; the turn is meant to stay gentle.
+masterworkSeekTurn = 0.1
+# How long a seeking skull keeps turning, in ticks.
+# Effect: Higher values follow targets further.
+masterworkSeekTicks = 60
+# Witherbound Mastery: blocks around a mob that dies withered by you that its Wither spreads to.
+# Effect: Higher values spread the Wither to mobs further away.
+witherboundRadius = 8.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -61,4 +76,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

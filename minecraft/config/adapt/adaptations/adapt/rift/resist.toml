@@ -35,6 +35,9 @@ duration = 80
 # Cooldown between manual right-click-air activations in milliseconds.
 # Effect: Higher values slow repeated activations and the XP they grant; lower values allow faster reuse.
 activationCooldownMillis = 4000
+# Blinkstrider Mastery: ticks of Resistance every rift teleport gives.
+# Effect: Higher values keep the Resistance up longer after each teleport.
+blinkstriderResistanceTicks = 60
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -50,4 +53,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

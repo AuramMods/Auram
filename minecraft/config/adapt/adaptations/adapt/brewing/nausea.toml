@@ -28,6 +28,12 @@ initialCost = 1
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Masterwork: sideways speed a mob hit by your Nausea splash stumbles off with.
+# Effect: Higher values send mobs farther.
+masterworkStumbleSpeed = 0.6
+# Masterwork: upward speed added to the stumble.
+# Effect: Higher values lift mobs off the ground more.
+masterworkStumbleLift = 0.2
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -43,4 +49,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

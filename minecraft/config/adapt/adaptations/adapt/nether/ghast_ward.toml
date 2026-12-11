@@ -1,7 +1,7 @@
 # Adapt configuration - adaptation:adapt:nether/ghast_ward
 # This file is canonicalized on load; comments and new keys may update automatically.
 #
-# Harden against ghast blasts and wither-skeleton pressure.
+# Cuts damage from ghast fireballs, explosions and the arrows of bow-carrying wither skeletons.
 
 # Enables or disables this feature.
 # Effect: Set to false to disable behavior without uninstalling files.
@@ -40,6 +40,12 @@ explosionReductionBase = 0.08
 explosionReductionFactor = 0.42
 # XP gain tuning for the adapt:nether/ghast_ward adaptation.
 maxExplosionReduction = 0.65
+# Fireproof Mastery: share of a warded fireball's knockback that is left; 0.5 is half.
+# Effect: Lower values throw you less far when a fireball lands.
+fireproofKnockbackFactor = 0.5
+# Fireproof Mastery: milliseconds after a warded fireball hit during which its blast knockback is cut.
+# Effect: Higher values still catch a blast that arrives late.
+fireproofKnockbackWindowMillis = 500
 # Controls Wither skeleton reduction base for the adapt:nether/ghast_ward adaptation.
 witherSkeletonReductionBase = 0.1
 # Scaling applied to the adapt:nether/ghast_ward adaptation.
@@ -67,4 +73,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

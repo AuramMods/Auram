@@ -40,6 +40,15 @@ breakChance = 0.25
 damagePerBlockBase = 1.0
 # Scaling applied to the adapt:pickaxe/chisel adaptation.
 damageFactorInverseMultiplier = 2.0
+# Ticks the rest of a vein glows after a masterworked chisel tap reads it.
+# Effect: Higher values keep the vein lit longer.
+masterworkVeinGlowTicks = 300
+# Most vein blocks a masterworked chisel tap reads, not counting the tapped ore.
+# Effect: Higher values read bigger veins at a higher block-read cost.
+masterworkVeinMaxBlocks = 32
+# Farthest a read vein block may be from the tapped ore, in blocks.
+# Effect: Higher values follow long veins farther.
+masterworkVeinRadius = 8
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -77,4 +86,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

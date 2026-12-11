@@ -49,6 +49,12 @@ lootTable = ["BONE:40:1:2", "BONE_MEAL:25:2:4", "ROTTEN_FLESH:20:1:2", "BONE_BLO
 xpPerLoot = 8.0
 # XP gain tuning for the adapt:excavation/grave_digger adaptation.
 xpPerGrave = 35.0
+# Extra ticks a grave mob stays dazed after rising while the skill is masterworked.
+# Effect: Higher values give a longer free opening on dug-up mobs.
+masterworkExtraDazeTicks = 60
+# Slowness amplifier a grave mob rises with while the skill is masterworked.
+# Effect: Higher values slow dug-up mobs more.
+masterworkSlownessAmplifier = 1
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -64,4 +70,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

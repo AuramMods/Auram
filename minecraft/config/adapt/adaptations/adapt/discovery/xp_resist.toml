@@ -40,6 +40,9 @@ levelCostAdd = 12
 amplifier = 1.0
 # Minimum threshold required for the adapt:discovery/xp_resist adaptation.
 triggerHealthThreshold = 10.0
+# Masterwork: radius in blocks within which mobs targeting you lose track of you when Experimental Resistance saves you.
+# Effect: Higher values shake off mobs from farther away.
+masterworkShakeOffRadius = 8.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -66,4 +69,3 @@ defaultValue = "NONE"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["NONE", "FIVE", "TEN"]
-

@@ -38,6 +38,12 @@ rampCapFactor = 6.0
 decayMillis = 3500
 # Silent xp granted per ramped hit for the Hunter Predator Focus adaptation.
 xpPerRampedHit = 2.0
+# Milliseconds a masterworked Hunter keeps a mob's ramp stacks after switching away from it.
+# Effect: Higher values let you leave a target longer and resume its ramp.
+masterworkKeptMillis = 20000
+# Mobs whose ramp stacks a masterworked Hunter keeps at once.
+# Effect: Higher values juggle more targets.
+masterworkKeptTargets = 4
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -53,4 +59,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

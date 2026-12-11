@@ -36,6 +36,24 @@ reductionFactor = 0.85
 maxReduction = 1.0
 # XP gain tuning for the adapt:excavation/soft_fall adaptation.
 xpPerDamagePrevented = 3.0
+# Fall damage a masterworked landing must cushion before it heaves nearby hostile mobs.
+# Effect: Higher values need a longer fall before the heave.
+masterworkHeaveMinPrevented = 4.0
+# Radius in blocks of the masterworked landing heave.
+# Effect: Higher values reach mobs farther from the landing.
+masterworkHeaveRadius = 4.0
+# Share of the cushioned fall damage the heave deals to each hostile mob.
+# Effect: Higher values make long falls hit harder.
+masterworkHeaveDamageShare = 0.5
+# Horizontal push of the masterworked landing heave.
+# Effect: Higher values knock mobs farther back.
+masterworkHeaveForce = 0.9
+# Upward lift of the masterworked landing heave.
+# Effect: Higher values toss mobs higher.
+masterworkHeaveLift = 0.35
+# Ticks of Slowness the masterworked landing heave leaves on mobs it hits.
+# Effect: Higher values keep heaved mobs slow longer.
+masterworkHeaveSlowTicks = 60
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -51,4 +69,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

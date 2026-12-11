@@ -42,6 +42,9 @@ maxOwnersPerPass = 16
 # Maximum indexed tameables examined per scheduler tick, capped internally at 48.
 # Effect: Higher values refresh very large pet populations faster but schedule more entity-owned work per tick.
 maxTameablesPerPass = 48
+# Masterwork: extra attack damage, as a fraction of base damage, for pets inside the aura.
+# Effect: Higher values make pets near their owner hit harder.
+masterworkDamageBonus = 0.2
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -79,4 +82,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

@@ -32,6 +32,15 @@ requires = []
 maxBlocks = 20
 # Distance/area limit used by the adapt:axe/wood_veinminer adaptation.
 baseRange = 3
+# Log cap while the Axes skill is masterworked, enough for a large dark oak or jungle tree.
+# Effect: Higher values let a masterworked break fell bigger trees in one go.
+masterworkMaxBlocks = 96
+# Search range in blocks while the Axes skill is masterworked.
+# Effect: Higher values reach the top of taller trees.
+masterworkRange = 32
+# Mastery Woodsman: extra blocks the Wood-Miner and Leaf-Miner reach.
+# Effect: Higher values fell taller trees and wider canopies.
+masteryWoodsmanReach = 4
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -69,4 +78,3 @@ defaultValue = "FULL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["FULL", "HALF", "QUARTER"]
-

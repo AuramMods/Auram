@@ -13,6 +13,24 @@ minXp = 100.0
 # Scales every gameplay XP award of this skill, before anti-farming rules and boosts.
 # Effect: 2 doubles it, 0.5 halves it and 0 stops it. XP from orbs and admin grants is not scaled. Hot-reloadable.
 xpMultiplier = 1.0
+# Masterwork: blocks around the player Stop the Clock freezes creatures and projectiles.
+# Effect: Higher values freeze a wider area.
+masterworkStopRadius = 8.0
+# Masterwork: milliseconds Stop the Clock holds its freeze.
+# Effect: Higher values freeze for longer.
+masterworkStopMillis = 3000
+# Masterwork: stored seconds Stop the Clock takes from a Time in a Bottle.
+# Effect: Higher values make each stop cost more stored time.
+masterworkStopCostSeconds = 20.0
+# Masterwork: milliseconds between two uses of Stop the Clock.
+# Effect: Lower values let the clock be stopped more often.
+masterworkStopCooldownMillis = 45000
+# Capstone: blocks around the player Stop the Clock freezes once the Capstone is bought.
+# Effect: Higher values freeze a wider area.
+capstoneStopRadius = 10.0
+# Capstone: milliseconds Stop the Clock holds its freeze once the Capstone is bought.
+# Effect: Higher values freeze for longer.
+capstoneStopMillis = 4000
 # Minimum threshold required for the adapt:chronos skill.
 minimumMovementForActiveCheck = 0.35
 # XP gain tuning for the adapt:chronos skill.
@@ -125,4 +143,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

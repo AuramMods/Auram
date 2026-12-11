@@ -19,6 +19,15 @@ damageXPMultiplier = 5.0
 killXp = 300.0
 # Cooldown between the adapt:unarmed skill activations.
 cooldownDelay = 1250
+# Masterwork: share of frontal damage a bare-handed sneak blocks.
+# Effect: Higher values block more; 0.5 halves the hit.
+masterworkFrontalBlock = 0.5
+# Masterwork: how long after starting a sneak a projectile is deflected, in milliseconds.
+# Effect: Higher values make the deflect easier to time.
+masterworkDeflectMillis = 300
+# Masterwork: Combo Chain stacks a deflect adds.
+# Effect: Higher values build the combo faster from deflects.
+masterworkDeflectStacks = 2
 
 # Server defaults and permitted choices for this skill's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -71,4 +80,3 @@ itemTransfer = "inherit"
 # The per-minute cap on XP from this skill's upgrades.
 # Effect: off lets this skill's upgrades pay without the upgradeXpPerMinute cap.
 upgradeXpCap = "inherit"
-

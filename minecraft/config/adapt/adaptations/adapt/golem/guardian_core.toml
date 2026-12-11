@@ -58,6 +58,9 @@ bulwarkRadius = 4.0
 # Fraction of damage Bulwark Presence removes, from 0 to 1. 0.15 is 15% less. More Guardians nearby do not add to it.
 # Effect: Higher values make you take less damage near your Guardians.
 bulwarkDamageReduction = 0.15
+# Most awake Guardians whose Bulwark Presence stacks while you have Golemancy masterworked; each one near you adds bulwarkDamageReduction again. Values below 1 load as 1.
+# Effect: Higher values let more Guardians stack their protection.
+masterworkBulwarkMaxGuardians = 3
 # Guardian Core level at which badly hurt Guardians gain Resistance with Last Stand.
 # Effect: Lower values unlock Last Stand sooner.
 lastStandLevel = 5
@@ -76,6 +79,18 @@ lastStandCooldownMillis = 60000
 # Blocks within which frost Guardians shoot, from 1 to 10, the snow golem's throwing range. Frost Guardians attack only mobs this close to them and never chase mobs farther away.
 # Effect: Higher values let frost Guardians shoot mobs farther away.
 sentryRange = 10.0
+# Bodyguards Mastery: blocks from a creature you hit within which your awake Guardians and skeletal servants count as near it.
+# Effect: Higher values let guards farther from the creature slow it and join the fight.
+masteryBodyguardsRadius = 8.0
+# Bodyguards Mastery: fraction of its movement speed a creature you hit near your guards loses, from 0 to 1. 0.2 is 20% slower.
+# Effect: Higher values slow the creature more.
+masteryBodyguardsSlow = 0.2
+# Bodyguards Mastery: ticks the slow lasts after each hit.
+# Effect: Higher values keep the creature slowed longer.
+masteryBodyguardsSlowTicks = 60
+# Bodyguards Mastery: milliseconds your guards near the creature stay on it before they go back to their own targets.
+# Effect: Higher values keep your guards on the creature longer.
+masteryBodyguardsAttackMillis = 10000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -157,4 +172,3 @@ enabled = true
 [guardNodeRecipe.keys]
 B = "golemancy:blank_node"
 X = "IRON_SWORD"
-

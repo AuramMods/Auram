@@ -28,6 +28,9 @@ initialCost = 2
 # Adaptations the player must already have learned, each written as adaptationId@level; an id without a namespace is in this adaptation's namespace.
 # Effect: Learning or leveling this adaptation is refused until every listed adaptation is learned at that level, and those adaptations cannot be unlearned below it while this one is learned.
 requires = []
+# Most joined glass blocks of the same type a masterworked lift takes with the one lifted.
+# Effect: Higher values lift larger panes of glass at once.
+masterworkChainBlocks = 8
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -54,4 +57,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "CLEAR", "STAINED"]
-

@@ -32,6 +32,9 @@ requires = []
 baseRange = 5
 # Maximum cap applied to the adapt:axe/leaf_veinminer adaptation.
 maxBlocks = 128
+# Multiplier on the leaf radius and block cap while the Axes skill is masterworked.
+# Effect: Higher values let a masterworked break strip larger canopies.
+masterworkReachMultiplier = 2.0
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -69,4 +72,3 @@ defaultValue = "FULL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["FULL", "HALF", "QUARTER"]
-

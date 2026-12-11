@@ -41,6 +41,9 @@ xpPerPulse = 25.0
 # Food points consumed per compass pulse.
 # Effect: Higher values make each pulse cost more hunger; 0 disables the cost.
 hungerCost = 2
+# Masterwork: multiplier on the search range of a masterworked pulse.
+# Effect: Higher values let masterworked players find structures farther away.
+masterworkSearchRangeMultiplier = 1.5
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -89,4 +92,3 @@ defaultValue = "DEFAULT"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["DEFAULT", "SETTLEMENTS", "MINESHAFT", "MONUMENT", "STRONGHOLD", "FORTRESS", "END_CITY"]
-

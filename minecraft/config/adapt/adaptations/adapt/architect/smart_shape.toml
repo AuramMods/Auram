@@ -32,6 +32,9 @@ requires = []
 minXpPerRotate = 0.4
 # XP gain tuning for the adapt:architect/smart_shape adaptation.
 xpPerOrientationOption = 0.16
+# Most joined blocks in the same state a masterworked turn takes with the one turned.
+# Effect: Higher values turn longer runs at once.
+masterworkRunBlocks = 16
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -69,4 +72,3 @@ defaultValue = "OFF"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-

@@ -57,6 +57,9 @@ minimumPostBounceSpeed = 0.45
 spawnOffsetFromSurface = 0.22
 # Controls Spawn offset along direction for the adapt:ranged/ricochet_bolt adaptation.
 spawnOffsetAlongDirection = 0.14
+# Radius around a bounce searched for a hostile to bend the arrow toward while the skill is masterworked.
+# Effect: Higher values let bounced arrows find hostiles further from the wall; 0 turns the bend off.
+masterworkSeekRadius = 6.0
 # Controls Spark spread for the adapt:ranged/ricochet_bolt adaptation.
 sparkSpread = 0.18
 # Controls Crit spread for the adapt:ranged/ricochet_bolt adaptation.
@@ -105,4 +108,3 @@ defaultValue = "ALL"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ALL", "BOW", "CROSSBOW", "ARROWS", "TRIDENTS", "THROWN"]
-

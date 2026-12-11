@@ -48,6 +48,9 @@ amountMultiplierBase = 1.0
 amountMultiplierFactor = 0.5
 # XP gain tuning for the adapt:nether/piglin_broker adaptation.
 xpOnBoostedBarter = 12.0
+# Time piglins may attack you after you hit one, open a container they guard or break their gold while Nether is masterworked, in milliseconds.
+# Effect: Higher values keep piglins hostile longer after you provoke them.
+masterworkProvokedMillis = 30000
 
 # Server defaults and permitted choices for this adaptation's player preferences.
 # Effect: Each registered control can be locked or restricted without changing another player's saved choices.
@@ -63,4 +66,3 @@ defaultValue = "ON"
 # Preference values permitted by the server.
 # Effect: Only listed values can be selected; the default must be included.
 allowedValues = ["ON", "OFF"]
-
