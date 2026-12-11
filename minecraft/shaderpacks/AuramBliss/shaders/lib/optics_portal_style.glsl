@@ -63,7 +63,12 @@ vec3 opticsPortalGrade(vec3 radiance, int view) {
     if (view > 0 && textureSize(opticsPortalContexts, 0).x >= 26) {
         vec4 grade = texelFetch(opticsPortalContexts, ivec2(25, view), 0);
         float luminance = dot(radiance, vec3(0.2126, 0.7152, 0.0722));
-        return mix(radiance, vec3(luminance), grade.a) * grade.rgb;
+        radiance = mix(radiance, vec3(luminance), grade.a) * grade.rgb;
+        if (textureSize(opticsPortalContexts, 0).x >= 48) {
+            vec4 haze = texelFetch(opticsPortalContexts, ivec2(46, view), 0);
+            radiance = mix(radiance, haze.rgb, haze.a);
+        }
+        return radiance;
     }
 #endif
     return radiance;
