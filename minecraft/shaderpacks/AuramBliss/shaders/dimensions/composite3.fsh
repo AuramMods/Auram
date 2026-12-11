@@ -6,7 +6,6 @@
 #include "/lib/auram_weather.glsl"
 #include "/lib/optics_portal_view.glsl"
 #include "/lib/optics_portal_capture.glsl"
-#include "/lib/optics_portal_sampling.glsl"
 #ifdef MIDNIGHT_SHADER
   #include "/lib/midnight_atmosphere.glsl"
 #endif
@@ -14,6 +13,7 @@
 flat varying vec3 zMults;
 
 flat varying vec2 TAA_Offset;
+#include "/lib/optics_portal_sampling.glsl"
 flat varying vec3 WsunVec;
 
 #ifdef OVERWORLD_SHADER
@@ -428,7 +428,7 @@ vec3 opticsGridBilinear(ivec2 pixel, int owner, vec4 policy, vec3 fallback) {
         vec2 corner = vec2(i % 2, i / 2);
         vec3 h = fromUv * vec3((floor(grid) + corner + 0.5) / policy.xy, 1.0);
         if (h.z <= 0.0) continue;
-        ivec2 tap = ivec2(floor(h.xy / h.z));
+        ivec2 tap = opticsCellPixel(h, owner);
         if (!opticsGridTap(tap, owner, face, floor(grid) + corner, policy.xy)) continue;
         vec2 w = mix(1.0 - weights, weights, corner);
         sum += w.x * w.y * opticsLitSample(tap, owner, policy);
@@ -437,10 +437,46 @@ vec3 opticsGridBilinear(ivec2 pixel, int owner, vec4 policy, vec3 fallback) {
     return total > 0.0001 ? sum / total : fallback;
 }
 
+// Reconstruct neighboring lit grid cells in aperture UV, or sample the screen-space image for a density style.
+vec3 opticsGaussianProjection(ivec2 pixel, int owner, vec4 policy, vec3 center) {
+    vec2 uv;
+    mat3 fromUv;
+    uint face;
+    bool grid = policy.x > 0.0;
+    if (grid && !opticsGridFrame(pixel, owner, uv, fromUv, face)) return center;
+    vec2 coord = grid ? uv * policy.xy - 0.5 : vec2(pixel);
+    float sigma = max(grid ? 0.8 : 1.2, policy.w);
+    float stride = max(1.0, floor(sigma + 0.5));
+    vec2 base = floor(coord + 0.5);
+    vec3 sum = vec3(0);
+    float total = 0.0;
+    for (int y = -2; y <= 2; ++y) for (int x = -2; x <= 2; ++x) {
+        vec2 sampleCoord = base + vec2(x,y) * stride;
+        ivec2 tap;
+        if (grid) {
+            vec3 h = fromUv * vec3((sampleCoord + 0.5) / policy.xy, 1.0);
+            if (h.z <= 0.0) continue;
+            tap = opticsCellPixel(h, owner);
+            if (!opticsGridTap(tap, owner, face, sampleCoord, policy.xy)) continue;
+        } else {
+            tap = ivec2(sampleCoord);
+            if (opticsPortalViewAt(tap) != owner) continue;
+        }
+        vec2 delta = (sampleCoord - coord) / sigma;
+        float weight = exp(-0.5 * dot(delta, delta));
+        sum += weight * opticsLitSample(tap, owner, policy);
+        total += weight;
+    }
+    return total > 0.0 ? sum / total : center;
+}
+
 vec3 opticsFilteredProjection(ivec2 pixel, int owner) {
     vec4 policy = opticsImagePolicy(owner);
     vec3 center = opticsLitSample(pixel, owner, policy);
-    if (policy.x > 0.0 && texelFetch(opticsPortalContexts, ivec2(45, owner), 0).x == 0.0)
+    vec4 filterMode = textureSize(opticsPortalContexts, 0).x >= 46
+        ? texelFetch(opticsPortalContexts, ivec2(45, owner), 0) : vec4(0);
+    if (filterMode.z > 0.5) return opticsGaussianProjection(pixel, owner, policy, center);
+    if (policy.x > 0.0 && filterMode.x == 0.0)
         center = opticsGridBilinear(pixel, owner, policy, center);
     if (policy.w <= 0.01) return center;
     // Bounded tent reconstruction. Every tap resolves its own shading representative.
@@ -575,7 +611,12 @@ void main() {
                 deepestKey = imageLoad(opticsCaptureKeys, address);
             }
 #endif
-            destination = stored.a == 0.0 ? texelFetch(opticsPortalContexts, ivec2(0, portalView), 0).rgb : stored.rgb;
+            destination = stored.rgb;
+            if (stored.a == 0.0) {
+                // Moving wisps expose texels outside the previous capture. Match the destination's
+                // current linear, daylit atmosphere until the next refresh.
+                destination = opticsPortalFog(vec3(0), portalView, 1e6, vec2(0), ray);
+            }
             hitKind = opticsHitKind(stored.a);
             cycle = hitKind == OPTICS_CYCLE;
             hit = opticsHitDistance(stored.a) > 0.0 ? opticsHitDistance(stored.a) / texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y : stored.a;
