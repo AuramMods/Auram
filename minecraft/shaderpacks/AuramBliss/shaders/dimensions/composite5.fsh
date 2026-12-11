@@ -44,15 +44,20 @@ const int colortex15Format = RGBA8;               // Flat normals and vanilla AO
 const bool colortex0Clear = false;
 const bool colortex1Clear = false;
 const bool colortex2Clear = true;
-const bool colortex3Clear = false;
 const bool colortex4Clear = false;
 const bool colortex5Clear = false;
 const bool colortex6Clear = false;
 #ifdef AURAM_VOXY_DEPTH
-// The opaque Voxy pass does not write the translucent material mask.
+// Before deferred3, Voxy uses 3 for material and 13 for premultiplied color.
+const bool colortex3Clear = true;
+const bool colortex13Clear = true;
+const vec4 colortex3ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
+const vec4 colortex13ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 const bool colortex7Clear = true;
 const vec4 colortex7ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 #else
+const bool colortex3Clear = false;
+const bool colortex13Clear = false;
 const bool colortex7Clear = false;
 #endif
 const bool colortex8Clear = false;
@@ -60,7 +65,6 @@ const bool colortex9Clear = true;
 const bool colortex10Clear = true;
 const bool colortex11Clear = true;
 const bool colortex12Clear = false;
-const bool colortex13Clear = false;
 const bool colortex14Clear = true;
 const bool colortex15Clear = false;
 #if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION

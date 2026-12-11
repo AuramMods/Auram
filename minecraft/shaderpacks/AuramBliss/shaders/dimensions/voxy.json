@@ -16,7 +16,12 @@
 #else
     "opaqueDrawBuffers": [1, 8, 15],
 #endif
+#ifdef DISTANT_HORIZONS
     "translucentDrawBuffers": [2, 7],
+#else
+    // Stage premultiplied color and material until near cutout geometry has finished.
+    "translucentDrawBuffers": [13, 3],
+#endif
     "blending": {
         "-1": "off",
         "0": "SRC_ALPHA ONE_MINUS_SRC_ALPHA ONE_MINUS_DST_ALPHA ONE"

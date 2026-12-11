@@ -172,7 +172,13 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
 
     vec3 albedo = voxyLinearColor(color.rgb);
     if (plainGlass && color.a == 0.0) discard;
-    TINT_AND_MASK = vec4(albedo, water ? 1.0 : (reflective ? 0.7 : 0.6));
+    // The direct Voxy pass uses the red channel of colortex3 until deferred3.
+    float material = water ? 10.0 : (reflective ? 7.0 : 6.0);
+    #ifdef DISTANT_HORIZONS
+        TINT_AND_MASK = vec4(albedo, material * 0.1);
+    #else
+        TINT_AND_MASK = vec4(material, 0.0, 0.0, 0.0);
+    #endif
     float alpha = color.a;
 
     vec3 direct = vec3(0.0);
