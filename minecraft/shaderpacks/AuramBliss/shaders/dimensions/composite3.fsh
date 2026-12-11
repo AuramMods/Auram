@@ -146,7 +146,7 @@ vec2 decodeVec2(float a){
 #if defined AURAM_VOXY_DEPTH && defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
     #if defined AURAM_VAPOR_BACKEND && defined VOLUMETRIC_VAPOR
         #define AURAM_VAPOR_EDGE_TAPS
-        uniform bool auramVaporActive;
+        #include "/lib/vapor_active.glsl"
     #endif
 #ifdef AURAM_DUST_WEATHER
     uniform int worldTime;
@@ -213,7 +213,7 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
     #if defined AURAM_DUST_WEATHER
         bool foregroundHasVolume = isEyeInWater == 0;
     #elif defined AURAM_VAPOR_EDGE_TAPS
-        bool foregroundHasVolume = auramVaporActive;
+        bool foregroundHasVolume = vaporActive();
     #else
         const bool foregroundHasVolume = false;
     #endif

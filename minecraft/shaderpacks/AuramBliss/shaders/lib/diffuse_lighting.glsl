@@ -1,4 +1,7 @@
 #include "/lib/block_light.glsl"
+#ifdef IS_LPV_ENABLED
+    #include "/lib/auram_ship_light.glsl"
+#endif
 
 vec3 doBlockLightLighting(
     vec3 lightColor, float lightmap, float exposureValue,
@@ -10,6 +13,9 @@ vec3 doBlockLightLighting(
     vec3 blockLight = lightColor * lightmapCurve; //;
     
     #ifdef IS_LPV_ENABLED
+        #ifdef AURAM_SHIP_FIELDS
+            vec3 vanillaBlockLight = blockLight;
+        #endif
         vec4 lpvSample = SampleLpvLinear(lpvPos);
         vec3 lpvBlockLight = GetLpvBlockLight(lpvSample) / 5.0;
         if (preserveLodBlockLight) {
@@ -27,6 +33,16 @@ vec3 doBlockLightLighting(
         
         // outside the voxel volume, lerp to vanilla lighting as a fallback
         blockLight = mix(blockLight, lpvBlockLight, voxelRangeFalloff);
+
+        #ifdef AURAM_SHIP_FIELDS
+            // Ship blocks live in Sable plots, outside the world volume. Their own light comes from the
+            // lightmap, or from the ship's colored-light volume near the camera.
+            if (auramShipCount > 0) {
+                vec3 probe = lpvPos - fract(cameraPosition) - vec3(LpvSize3 / 2u);
+                vec4 shipLight = auramShipBlockLight(probe, vanillaBlockLight);
+                if (shipLight.a > 0.0) blockLight = max(blockLight, shipLight.rgb);
+            }
+        #endif
     #endif
 
     // try to make blocklight have consistent visiblity in different light levels.

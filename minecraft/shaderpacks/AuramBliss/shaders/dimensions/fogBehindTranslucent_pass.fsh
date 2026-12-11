@@ -439,7 +439,7 @@ void main() {
 				#endif
 			}
 		#elif defined AURAM_RENDER_VAPOR
-			if (!iswater && auramVaporActive) {
+			if (!iswater && vaporActive()) {
 				vec4 ray = volumeViewRay(tc / RENDER_SCALE, z, DH_z);
 				vec3 origin = gbufferModelViewInverse[3].xyz;
 				vec3 direction = mat3(gbufferModelViewInverse) * ray.xyz;

@@ -9,7 +9,12 @@ uniform sampler3D previous_light;
 #ifdef OPTICS_DESTINATION_LPV
     uniform usampler3D voxel_sampler;
     uniform int opticsLayer;
-    const ivec3 volumeSize = ivec3(48);
+    #if defined AURAM_SHIP_LPV && defined AURAM_SHIP_LPV_SIDE
+        // AuramCore propagates each nearby ship's light in that ship's own grid.
+        const ivec3 volumeSize = ivec3(AURAM_SHIP_LPV_SIDE);
+    #else
+        const ivec3 volumeSize = ivec3(48);
+    #endif
     #undef Hand_Held_lights
 #else
     uniform usampler2D voxel_sampler;
@@ -19,6 +24,9 @@ uniform int voxel_atlas_columns;
 
 #include "/lib/lpv_common.glsl"
 #ifndef OPTICS_DESTINATION_LPV
+    #ifdef AURAM_SHIP_FIELDS
+        #include "/lib/auram_ship_spill.glsl"
+    #endif
     #include "/lib/voxy_lpv.glsl"
     const ivec3 volumeSize = ivec3(LpvSize);
 #endif
@@ -160,6 +168,9 @@ void main() {
         }
         incoming *= (1.0 / 6.0) * vec4(vec3(LPV_BLOCK_FALLOFF), 0.96);
         incoming.rgb *= tint;
+        #if defined AURAM_SHIP_FIELDS && !defined OPTICS_DESTINATION_LPV
+            incoming.rgb = max(incoming.rgb, auramShipBoundaryLight(voxel, tint));
+        #endif
         #ifdef Hand_Held_lights
             incoming.rgb += blissHeldLightEmission(voxel);
         #endif

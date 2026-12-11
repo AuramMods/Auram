@@ -427,7 +427,7 @@ void main() {
     #ifdef AURAM_RENDER_VAPOR
         // Particle sprites have blended color but no translucent surface material.
         // Keep their depth from punching holes in the local vapor behind them.
-        if (auramVaporActive && translucentMaterial <= 0.0 && texture2D(colortex2, tc).a > 0.0) {
+        if (vaporActive() && translucentMaterial <= 0.0 && texture2D(colortex2, tc).a > 0.0) {
             float opaqueDepth = texture2D(depthtex1, tc).r;
             if (z0 < opaqueDepth) {
                 #ifdef AURAM_LOD_DEPTH

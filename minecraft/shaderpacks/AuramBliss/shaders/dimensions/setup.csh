@@ -21,5 +21,6 @@ void main() {
     #include "/dimensions/compat/lpv_palette.fsh"
     #include "/dimensions/compat/optics_lpv_palette.csh"
     #include "/dimensions/compat/optics_lpv_transport.csh"
+    #include "/dimensions/compat/auram_ship_lpv_transport.csh"
     #include "/dimensions/compat/lpv_entities.vsh"
 #endif

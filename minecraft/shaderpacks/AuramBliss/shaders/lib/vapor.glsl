@@ -13,6 +13,7 @@ uniform vec3 auramVaporMaximum;
 uniform ivec3 cameraPositionInt;
 uniform vec3 cameraPositionFract;
 #include "/lib/vapor_noise.glsl"
+#include "/lib/auram_ship_fields.glsl"
 #ifdef VAPOR_BEHIND_TRANSLUCENT
 float vaporTranslucentStart = 0.0;
 #elif defined EXCLUDE_WRITE_TO_LUT
@@ -28,7 +29,7 @@ struct VaporRay {
 };
 
 VaporRay vaporRayInterval(vec3 origin, vec3 direction, float surfaceDistance) {
-    if (!auramVaporActive) return VaporRay(vec2(0.0));
+    if (!vaporActive()) return VaporRay(vec2(0.0));
     // Configured range is an axis-aligned radius. The backend may be older and provide less data.
     #ifdef AURAM_VAPOR_RADIUS
         const vec3 halfExtent = vec3(float(min(VAPOR_RENDER_RANGE, AURAM_VAPOR_RADIUS)));
@@ -39,7 +40,16 @@ VaporRay vaporRayInterval(vec3 origin, vec3 direction, float surfaceDistance) {
     float rayEnd = length(abs(origin - center) + halfExtent);
     vec2 cube = vaporBoundsInterval(origin, direction, center - halfExtent, center + halfExtent, rayEnd);
     if (cube.y <= cube.x) return VaporRay(vec2(0.0));
-    vec2 interval = vaporBoundsInterval(origin, direction, auramVaporMinimum, auramVaporMaximum, cube.y);
+    vec2 interval = auramVaporActive
+        ? vaporBoundsInterval(origin, direction, auramVaporMinimum, auramVaporMaximum, cube.y) : vec2(0.0);
+    #ifdef AURAM_SHIP_FIELDS
+        // Ship vapor moves with its ship. Its interval joins the world's, so one march covers both.
+        vec2 ships = auramShipVaporInterval(origin, direction, cube.y);
+        if (ships.y > ships.x) {
+            interval = interval.y > interval.x ? vec2(min(interval.x, ships.x), max(interval.y, ships.y)) : ships;
+        }
+    #endif
+    if (interval.y <= interval.x) return VaporRay(vec2(0.0));
     float first = max(interval.x, cube.x);
     float last = interval.y;
     #ifdef VAPOR_BEHIND_TRANSLUCENT
@@ -78,17 +88,36 @@ VaporGrid vaporWorldGrid(ivec3 worldOrigin, vec3 localOrigin, vec3 direction,
     return VaporGrid(bandWidth, bandStart + bandWidth, cellStart, next, spacing);
 }
 
-float vaporDensity(vec3 local, vec3 bendPosition, vec3 detailPosition, out float fluxFraction) {
+float vaporDensity(vec3 position, vec3 local, vec3 bendPosition, vec3 detailPosition, out float fluxFraction) {
     fluxFraction = 0.0;
+    float density = 0.0;
+    float fluxDensity = 0.0;
     ivec3 size = textureSize(auramVaporVolume, 0);
-    ivec3 cell = clamp(ivec3(floor(local)), ivec3(0), size - 1);
-    // Full collision cells mask the trilinear filter at glass and walls.
-    if (texelFetch(auramVaporVolume, cell, 0).b < 0.5) return 0.0;
-    vec4 sampleData = textureLod(auramVaporVolume, local / vec3(size), 0.0);
-    float density = mix(sampleData.r, sampleData.g, auramVaporBlend);
+    // Ship intervals can carry the ray outside the world volume.
+    if (auramVaporActive && all(greaterThanEqual(local, vec3(0.0))) && all(lessThan(local, vec3(size)))) {
+        ivec3 cell = ivec3(floor(local));
+        // Full collision cells mask the trilinear filter at glass and walls.
+        if (texelFetch(auramVaporVolume, cell, 0).b >= 0.5) {
+            vec4 sampleData = textureLod(auramVaporVolume, local / vec3(size), 0.0);
+            density = mix(sampleData.r, sampleData.g, auramVaporBlend);
+            fluxDensity = density * min(1.0, sampleData.a / max(sampleData.g, 0.001));
+        }
+    }
+    #ifdef AURAM_SHIP_FIELDS
+        if (auramShipVaporActive) {
+            vec3 shipPosition;
+            float shipDensity = auramShipVaporDensity(position, fluxDensity, shipPosition);
+            if (shipDensity > density) {
+                shipPosition.y -= frameTimeCounter * 0.8;
+                bendPosition = shipPosition * vaporBendScale;
+                detailPosition = shipPosition * vaporDetailScale;
+            }
+            density += shipDensity;
+        }
+    #endif
     if (density <= 0.001) return 0.0;
     #ifdef AURAM_FLUX_VAPOR_BACKEND
-        fluxFraction = min(1.0, sampleData.a / max(sampleData.g, 0.001));
+        fluxFraction = min(1.0, fluxDensity / max(density, 0.001));
     #endif
     float bend = vaporDetailNoise(bendPosition) - 0.5;
     float detail = vaporDetailNoise(detailPosition + bend * vec3(2.4, 0.75, -2.0));
@@ -96,6 +125,10 @@ float vaporDensity(vec3 local, vec3 bendPosition, vec3 detailPosition, out float
     float edge = 1.0 - smoothstep(0.1, 0.5, density);
     return density * mix(1.0, mix(0.22, 1.45, wisps), edge);
 }
+
+#if (defined LPV_VL_FOG_ILLUMINATION && defined IS_LPV_ENABLED && defined EXCLUDE_WRITE_TO_LUT) || defined VAPOR_TRANSLUCENT_LPV
+    #include "/lib/auram_ship_light.glsl"
+#endif
 
 struct VaporScattering {
     vec3 ambient;
@@ -168,7 +201,7 @@ VaporScattering traceVapor(vec3 origin, vec3 direction, VaporRay ray, float star
             vec3 position = origin + direction * sampleDistance;
             vec3 local = localOrigin + direction * sampleDistance;
             float fluxFraction;
-            float density = vaporDensity(local, bendOrigin + local * bendFrequency,
+            float density = vaporDensity(position, local, bendOrigin + local * bendFrequency,
                 detailOrigin + local * detailFrequency, fluxFraction);
             if (density <= 0.001) continue;
             float segmentTransmission = exp(-VAPOR_EXTINCTION * density * sampleLength);
@@ -178,8 +211,21 @@ VaporScattering traceVapor(vec3 origin, vec3 direction, VaporRay ray, float star
             #endif
             #if (defined LPV_VL_FOG_ILLUMINATION && defined IS_LPV_ENABLED && defined EXCLUDE_WRITE_TO_LUT) || defined VAPOR_TRANSLUCENT_LPV
                 vec3 lpv = GetLpvPosition(position);
+                vec3 mediaLight = vec3(0.0);
+                bool lit = false;
                 if (all(greaterThanEqual(lpv, vec3(0.5))) && all(lessThan(lpv, LpvSize3 - 0.5))) {
-                    vec3 light = GetLpvBlockLight(SampleLpvLinear(lpv)) * blockLightScale;
+                    mediaLight = GetLpvBlockLight(SampleLpvLinear(lpv));
+                    lit = true;
+                }
+                #if defined AURAM_SHIP_FIELDS && defined IS_LPV_ENABLED
+                    if (auramShipCount > 0) {
+                        vec3 shipLight = auramShipMediaLight(position);
+                        mediaLight = max(mediaLight, shipLight);
+                        lit = lit || any(greaterThan(shipLight, vec3(0.0)));
+                    }
+                #endif
+                if (lit) {
+                    vec3 light = mediaLight * blockLightScale;
                     #if VAPOR_LIGHT_LIMIT > 0
                         float peak = max(max(light.r, light.g), light.b);
                         light *= min(1.0, float(VAPOR_LIGHT_LIMIT) / max(peak, 1e-6));
