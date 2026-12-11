@@ -1029,6 +1029,12 @@ void main() {
         int portalView = opticsPortalViewAt(portalPixel);
         if (portalView != 0) {
             vec2 portalUv = texcoord / RENDER_SCALE - TAA_Offset * texelSize * 0.5;
+            #ifdef AURAM_OPTICS_FRAME_CACHE
+            if (texelFetch(opticsPortalContexts, ivec2(27, portalView), 0).x >= 2.0) {
+                gl_FragData[0].rgb = vec3(0.0);
+                return;
+            }
+            #endif
             gl_FragData[0].rgb = opticsPortalLighting(portalView, portalPixel, portalUv, albedo, normal, lightmap);
             return;
         }

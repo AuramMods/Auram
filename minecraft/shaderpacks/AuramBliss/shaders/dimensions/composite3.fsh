@@ -1,7 +1,11 @@
+#ifdef AURAM_OPTICS_FRAME_CACHE
+  #extension GL_ARB_shader_image_load_store : enable
+#endif
 #include "/lib/settings.glsl"
 #include "/lib/auram_lod_depth.glsl"
 #include "/lib/auram_weather.glsl"
 #include "/lib/optics_portal_view.glsl"
+#include "/lib/optics_portal_capture.glsl"
 #ifdef MIDNIGHT_SHADER
   #include "/lib/midnight_atmosphere.glsl"
 #endif
@@ -483,28 +487,56 @@ void main() {
       // Portal lighting already supplies the destination sky and surface fog.
       bool cycle = opticsPortalCycle(portalView);
       vec3 destination = cycle ? vec3(0.0) : texelFetch(colortex3, portalPixel, 0).rgb;
-      if (!cycle && opticsPortalTranslucencyReady) {
+      #ifdef AURAM_OPTICS_FRAME_CACHE
+        vec4 cacheInfo = opticsCaptureInfo(portalView);
+        bool held = cacheInfo.x >= 2.0;
+      #else
+        const bool held = false;
+      #endif
+      if (!held && !cycle && opticsPortalTranslucencyReady) {
         destination = opticsCompositeDestinationLayers(destination, portalPixel, portalView);
       }
-      if (!cycle && textureSize(opticsPortalContexts, 0).x >= 12) {
+      if (textureSize(opticsPortalContexts, 0).x >= 12) {
         vec2 uv = texcoord / RENDER_SCALE - TAA_Offset * texelSize * 0.5;
         float entryDepth = texelFetch(opticsPortalEntryDepth, portalPixel, 0).r;
         vec3 entry = toScreenSpace(vec3(uv, entryDepth));
         vec3 ray = normalize(mat3(gbufferModelViewInverse) * entry);
         float distance = length(entry);
-        #if defined VOLUMETRIC_VAPOR && defined AURAM_VAPOR_BACKEND
-          if (opticsPortalVaporReady && textureSize(opticsPortalContexts, 0).x >= 24) {
-            float surface = length(toScreenSpace(vec3(uv, texelFetch(depthtex1, portalPixel, 0).r)));
-            float lod = opticsPortalLodDistance(portalPixel);
-            if (lod > 0.0) surface = lod / texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y;
-            for (int path = portalView; path != 0; path = opticsPortalParent(path)) {
-              float first = opticsPortalEntryDistance(path, ray, distance);
-              destination = opticsPortalVapor(destination, path, ray, first, surface);
-              surface = first;
-            }
+        float zHit = texelFetch(depthtex1, portalPixel, 0).r;
+        float surface = length(toScreenSpace(vec3(uv, zHit)));
+        float lod = opticsPortalLodDistance(portalPixel);
+        if (lod > 0.0) surface = lod / texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y;
+        float hit = lod > 0.0 || zHit < 1.0 ? surface : -1.0;
+        #ifdef AURAM_OPTICS_FRAME_CACHE
+          if (held) {
+            vec4 stored = opticsReadCapture(portalView, portalPixel, ray, cacheInfo);
+            destination = stored.a == 0.0 ? texelFetch(opticsPortalContexts, ivec2(0, portalView), 0).rgb : stored.rgb;
+            cycle = stored.a == -2.0;
+            hit = stored.a > 0.0 ? stored.a / texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y : stored.a;
           }
         #endif
-        destination = opticsPortalAncestorFog(destination, portalView, ray, distance);
+        for (int path = portalView; path != 0; path = opticsPortalParent(path)) {
+          float first = opticsPortalEntryDistance(path, ray, distance);
+          if (!cycle && !(held && path == portalView)) {
+            #if defined VOLUMETRIC_VAPOR && defined AURAM_VAPOR_BACKEND
+              if (opticsPortalVaporReady) destination = opticsPortalVapor(destination, path, ray, first, surface);
+            #endif
+            if (path != portalView) {
+              vec4 environment = texelFetch(opticsPortalContexts, ivec2(3, path), 0);
+              vec2 weather = opticsPortalWeatherAt(path, gbufferModelViewInverse[3].xyz + ray * (0.5 * (first + surface)), environment);
+              destination = opticsPortalFog(destination, path, max(0.0, surface - first), weather, ray);
+            }
+            destination = opticsPortalGrade(destination, path);
+          }
+          #ifdef AURAM_OPTICS_FRAME_CACHE
+            vec4 writer = opticsCaptureInfo(path);
+            if (writer.x == 1.0) {
+              float scaleToDestination = texelFetch(opticsPortalContexts, ivec2(3, path), 0).y;
+              opticsWriteCapture(path, portalPixel, writer, destination, cycle ? -2.0 : (hit > 0.0 ? hit * scaleToDestination : -1.0));
+            }
+          #endif
+          surface = first;
+        }
         #if defined NETHER_SHADER
           const float homeFogStart = 10.0;
           const float homeFogEnd = 96.0;
@@ -519,7 +551,7 @@ void main() {
         #ifdef OVERWORLD_SHADER
           if (opticsPortalSharesSky(portalView)) homeScatter = opticsSharedSky(ray);
         #endif
-        destination = mix(destination, homeScatter, opticsPortalFogAmount(distance, homeFogStart, homeFogEnd));
+        if (!cycle) destination = mix(destination, homeScatter, opticsPortalFogAmount(distance, homeFogStart, homeFogEnd));
       }
       #ifdef Glass_Tint
         if (TranslucentShader.a > 0.0 && albedo.a > 0.1 && texelFetch(colortex7, portalPixel, 0).a <= 0.99) {
