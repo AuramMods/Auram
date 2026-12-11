@@ -860,7 +860,6 @@ vec3 SubsurfaceScattering_sky(vec3 albedo, float Scattering, float Density){
 #include "/lib/optics_portal_lpv.glsl"
 
 #ifdef AURAM_OPTICS_PORTALS
-#ifdef IS_LPV_ENABLED
 #include "/lib/optics_portal_sampling.glsl"
 #ifdef OPTICS_LIGHTING_PROBE
 layout(r32ui) uniform uimage2D opticsLightingCounts;
@@ -869,6 +868,7 @@ layout(r32ui) uniform uimage2D opticsLightingCounts;
 #define OPTICS_COUNT(n)
 #endif
 
+#ifdef IS_LPV_ENABLED
 vec3 opticsPortalBlockLight(int view, vec3 hit, vec3 normal, float scale, vec3 vanillaLight) {
     if (textureSize(opticsPortalContexts, 0).x < 16) return vanillaLight;
     vec4 origin = texelFetch(opticsPortalContexts, ivec2(15, view), 0);
