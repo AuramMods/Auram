@@ -465,6 +465,7 @@ vec3 opticsFilteredProjection(ivec2 pixel, int owner) {
 #include "/lib/optics_portal_atmosphere.glsl"
 #include "/lib/optics_portal_vapor.glsl"
 #include "/lib/optics_portal_surface.glsl"
+#include "/lib/optics_portal_effect_history.glsl"
 #if defined AURAM_OPTICS_PORTALS && !defined AURAM_BLISS_WARP_MIST
   uniform vec3 fogColor;
 #endif
@@ -558,14 +559,29 @@ void main() {
         float lod = opticsPortalLodDistance(portalPixel);
         if (lod > 0.0) surface = lod / texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y;
         float hit = lod > 0.0 || zHit < 1.0 ? surface : -1.0;
+        uvec4 deepestKey = uvec4(0u);
+#ifdef AURAM_OPTICS_HISTORY_FX
+        deepestKey = opticsPathKey(portalView);
+#endif
         #ifdef AURAM_OPTICS_FRAME_CACHE
           if (held) {
-            vec4 stored = opticsReadCapture(portalView, portalPixel, ray, cacheInfo);
+            ivec2 address;
+            vec4 stored = opticsReadCapture(portalView, portalPixel, ray, cacheInfo, address);
+#ifdef AURAM_OPTICS_HISTORY_FX
+            if (stored.a != 0.0) deepestKey = imageLoad(opticsCaptureKeys, address);
+#endif
             destination = stored.a == 0.0 ? texelFetch(opticsPortalContexts, ivec2(0, portalView), 0).rgb : stored.rgb;
             cycle = stored.a == -2.0;
             hit = stored.a > 0.0 ? stored.a / texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y : stored.a;
           }
         #endif
+#ifdef AURAM_OPTICS_HISTORY_FX
+        vec4 deepestHistory = texelFetch(opticsPortalContexts, ivec2(50, portalView), 0);
+        if (!held && !cycle && deepestHistory.z > 0.0 && deepestHistory.w > 0.0) {
+            float scale = texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y;
+            destination = opticsShutter(destination, portalView, displayPixel, ray, hit * scale, deepestHistory.z);
+        }
+#endif
         vec3 volumeNormal = cross(dFdx(entry), dFdy(entry));
         for (int path = portalView; path != 0; path = opticsPortalParent(path)) {
           float first = opticsPortalEntryDistance(path, ray, distance);
@@ -582,10 +598,27 @@ void main() {
           }
           #ifdef AURAM_OPTICS_FRAME_CACHE
             vec4 writer = opticsCaptureInfo(path);
+#ifdef AURAM_OPTICS_HISTORY_FX
+            vec4 history = texelFetch(opticsPortalContexts, ivec2(50, path), 0);
+            vec4 prior = vec4(0.0);
+            if (!cycle && writer.x > 0.0 && history.w > 0.0 && (history.x > 0.0 || history.y > 0.0)) {
+                prior = opticsPriorRadiance(path, writer, portalPixel, deepestKey);
+                if (prior.a != 0.0 && writer.x == 1.0 && history.y > 0.0)
+                    destination = mix(destination, prior.rgb, exp2(-history.w / history.y));
+            }
+#endif
             if (writer.x == 1.0) {
               float scaleToDestination = texelFetch(opticsPortalContexts, ivec2(3, path), 0).y;
-              opticsWriteCapture(path, portalPixel, writer, destination, cycle ? -2.0 : (hit > 0.0 ? hit * scaleToDestination : -1.0));
+              opticsWriteCapture(path, portalPixel, writer, destination, cycle ? -2.0 : (hit > 0.0 ? hit * scaleToDestination : -1.0), deepestKey);
             }
+#ifdef AURAM_OPTICS_HISTORY_FX
+            if (prior.a != 0.0 && history.x > 0.0) {
+                // Publish raw/trail radiance, then fade the displayed image over one capture interval at most.
+                float fade = min(history.x, history.w);
+                float weight = 1.0 - clamp(writer.w / max(0.00001, fade), 0.0, 1.0);
+                destination = mix(destination, prior.rgb, weight);
+            }
+#endif
           #endif
           if (!cycle) destination = opticsCoatedSurface(destination, path, ray, first, volumeNormal);
           surface = first;

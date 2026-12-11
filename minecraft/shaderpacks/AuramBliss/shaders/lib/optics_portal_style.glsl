@@ -16,6 +16,15 @@ struct OpticsPortalPath {
     float instability;
 };
 
+#ifdef AURAM_OPTICS_PORTALS
+uvec4 opticsPathKey(int owner) {
+    uvec4 high = uvec4(texelFetch(opticsPortalContexts, ivec2(5, owner), 0));
+    uvec4 low = uvec4(texelFetch(opticsPortalContexts, ivec2(6, owner), 0));
+    return uvec4(high.x | (high.y << 16u), high.z | (high.w << 16u),
+             low.x | (low.y << 16u), low.z | (low.w << 16u));
+}
+#endif
+
 OpticsPortalPath opticsDescribePortal(ivec2 pixel) {
     OpticsPortalPath path = OpticsPortalPath(0, 0, 0, 0, false, uvec4(0u), 0.0, 0.0);
 #ifdef AURAM_OPTICS_PORTALS
@@ -33,10 +42,7 @@ OpticsPortalPath opticsDescribePortal(ivec2 pixel) {
         }
     }
     if (columns >= 7) {
-        uvec4 high = uvec4(texelFetch(opticsPortalContexts, ivec2(5, path.owner), 0));
-        uvec4 low = uvec4(texelFetch(opticsPortalContexts, ivec2(6, path.owner), 0));
-        path.key = uvec4(high.x | (high.y << 16u), high.z | (high.w << 16u),
-                         low.x | (low.y << 16u), low.z | (low.w << 16u));
+        path.key = opticsPathKey(path.owner);
     }
     if (columns >= 27) {
         vec3 meta = texelFetch(opticsPortalContexts, ivec2(26, path.owner), 0).rgb;
