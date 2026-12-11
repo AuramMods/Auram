@@ -6,6 +6,7 @@
 #include "/lib/auram_weather.glsl"
 #include "/lib/optics_portal_view.glsl"
 #include "/lib/optics_portal_capture.glsl"
+#include "/lib/optics_portal_sampling.glsl"
 #ifdef MIDNIGHT_SHADER
   #include "/lib/midnight_atmosphere.glsl"
 #endif
@@ -407,6 +408,32 @@ vec3 opticsCompositeDestinationLayers(vec3 opaque, ivec2 pixel, int view) {
     return behindGlass * surfaceTransmission
         + scattering.rgb / max(scattering.a, 0.0001) * (1.0 - surfaceTransmission);
 }
+
+vec3 opticsLitSample(ivec2 pixel, int owner, vec4 policy) {
+    ivec2 samplePixel = opticsLightSample(pixel, owner, policy);
+    vec3 lit = texelFetch(colortex3, samplePixel, 0).rgb;
+    return opticsPortalTranslucencyReady ? opticsCompositeDestinationLayers(lit, samplePixel, owner) : lit;
+}
+
+vec3 opticsFilteredProjection(ivec2 pixel, int owner) {
+    vec4 policy = opticsImagePolicy(owner);
+    vec3 center = opticsLitSample(pixel, owner, policy);
+    if (policy.w <= 0.01) return center;
+    // Bounded tent reconstruction. Every tap resolves its own shading representative.
+    int radius = int(clamp(ceil(policy.w), 1.0, 8.0));
+    float tapWeight = min(policy.w / float(radius), 1.0) * 0.5;
+    vec3 sum = center;
+    float total = 1.0;
+    for (int i = 0; i < 4; i++) {
+        ivec2 axis = i < 2 ? ivec2(radius, 0) : ivec2(0, radius);
+        ivec2 tap = pixel + (i % 2 == 0 ? axis : -axis);
+        if (opticsPortalViewAt(tap) == owner) {
+            sum += tapWeight * opticsLitSample(tap, owner, policy);
+            total += tapWeight;
+        }
+    }
+    return sum / total;
+}
 #endif
 
 #include "/lib/auram_tent.glsl"
@@ -486,16 +513,14 @@ void main() {
     if (portalView != 0) {
       // Portal lighting already supplies the destination sky and surface fog.
       bool cycle = opticsPortalCycle(portalView);
-      vec3 destination = cycle ? vec3(0.0) : texelFetch(colortex3, portalPixel, 0).rgb;
+      vec3 destination = vec3(0.0);
       #ifdef AURAM_OPTICS_FRAME_CACHE
         vec4 cacheInfo = opticsCaptureInfo(portalView);
         bool held = cacheInfo.x >= 2.0;
       #else
         const bool held = false;
       #endif
-      if (!held && !cycle && opticsPortalTranslucencyReady) {
-        destination = opticsCompositeDestinationLayers(destination, portalPixel, portalView);
-      }
+      if (!held && !cycle) destination = opticsFilteredProjection(portalPixel, portalView);
       if (textureSize(opticsPortalContexts, 0).x >= 12) {
         vec2 uv = texcoord / RENDER_SCALE - TAA_Offset * texelSize * 0.5;
         float entryDepth = texelFetch(opticsPortalEntryDepth, portalPixel, 0).r;
@@ -602,6 +627,10 @@ void main() {
   #endif
   
   ////// --------------- MAIN COLOR BUFFER
+  #ifdef AURAM_OPTICS_PORTALS
+    // Refraction in the home scene can reach the edge of a remote shading lattice.
+    if (opticsPortalCoversPixel(ivec2(refractedCoord / texelSize))) refractedCoord = texcoord;
+  #endif
   vec3 color = texture2D(colortex3, refractedCoord).rgb;
   #if defined AURAM_DRACONIC_TOOL_CAPTURE && defined IRIS_FEATURE_CUSTOM_IMAGES
     ivec2 toolPixel = ivec2(gl_FragCoord.xy);

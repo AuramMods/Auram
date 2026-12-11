@@ -1,3 +1,6 @@
+#ifdef OPTICS_LIGHTING_PROBE
+#extension GL_ARB_shader_image_load_store : enable
+#endif
 #include "/lib/settings.glsl"
 #include "/lib/auram_lod_depth.glsl"
 #if defined BorderFog && defined OVERWORLD_SHADER
@@ -858,6 +861,14 @@ vec3 SubsurfaceScattering_sky(vec3 albedo, float Scattering, float Density){
 
 #ifdef AURAM_OPTICS_PORTALS
 #ifdef IS_LPV_ENABLED
+#include "/lib/optics_portal_sampling.glsl"
+#ifdef OPTICS_LIGHTING_PROBE
+layout(r32ui) uniform uimage2D opticsLightingCounts;
+#define OPTICS_COUNT(n) imageAtomicAdd(opticsLightingCounts, ivec2(n, 0), 1u)
+#else
+#define OPTICS_COUNT(n)
+#endif
+
 vec3 opticsPortalBlockLight(int view, vec3 hit, vec3 normal, float scale, vec3 vanillaLight) {
     if (textureSize(opticsPortalContexts, 0).x < 16) return vanillaLight;
     vec4 origin = texelFetch(opticsPortalContexts, ivec2(15, view), 0);
@@ -1031,10 +1042,17 @@ void main() {
             vec2 portalUv = texcoord / RENDER_SCALE - TAA_Offset * texelSize * 0.5;
             #ifdef AURAM_OPTICS_FRAME_CACHE
             if (texelFetch(opticsPortalContexts, ivec2(27, portalView), 0).x >= 2.0) {
+                OPTICS_COUNT(2);
                 gl_FragData[0].rgb = vec3(0.0);
                 return;
             }
             #endif
+            if (any(notEqual(portalPixel, opticsLightSample(portalPixel, portalView, opticsImagePolicy(portalView))))) {
+                OPTICS_COUNT(1);
+                gl_FragData[0].rgb = vec3(0.0);
+                return;
+            }
+            OPTICS_COUNT(0);
             gl_FragData[0].rgb = opticsPortalLighting(portalView, portalPixel, portalUv, albedo, normal, lightmap);
             return;
         }
