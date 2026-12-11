@@ -47,6 +47,17 @@ public final class SceneChecks {
             Double.parseDouble(coordinates[2]), player.m_146908_(), player.m_146909_());
     }
 
+    /** Send the fixture's movement in this presentation, including immediately after changing dimensions. */
+    public static void portalStep(String position) {
+        var client = Minecraft.m_91087_();
+        var player = client.f_91074_;
+        System.out.println("QA_PORTAL_STEP dimension=" + player.m_9236_().m_46472_().m_135782_()
+            + " from=" + player.m_20182_() + " to=" + position);
+        movePlayer(position);
+        player.f_108617_.m_104955_(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Pos(
+            player.m_20185_(), player.m_20186_(), player.m_20189_(), player.m_20096_()));
+    }
+
     public static void watchPortalFrame(String argument) throws ReflectiveOperationException {
         String[] settings = argument.split("\\s+");
         if (settings.length != 2 || !List.of("open", "steady", "close", "idle").contains(settings[1])) {

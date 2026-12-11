@@ -10,7 +10,7 @@ struct OpticsProjection {
     float entryBlocks;       // unfolded distance from the eye to the surface, in the same units
     float entryDepth;        // root entrance device depth at the current pixel
     vec3 entryNormal;        // camera/view-space surface normal
-    vec2 uv;                 // planar entrance coordinates; (-1,-1) when unavailable
+    vec2 uv;                 // entrance coordinates on the winning plane or volume face; (-1,-1) when unavailable
     float density;
     int captureMode;         // 0 direct, 1 fresh, 2 held surface, 3 held depth
     float age;
@@ -26,6 +26,13 @@ OpticsProjection opticsProjectionAt(int view, ivec2 pixel, uvec4 key, int kind, 
     if (dot(n,n) < 0.000001) n = volumeNormal;
     if (dot(n,n) > 0.000001) n = normalize(n);
     vec3 coord = columns >= 46 ? opticsSampleTransform(40, view) * vec3(vec2(pixel) + 0.5, 1.0) : vec3(0.0);
+#ifdef AURAM_OPTICS_VOLUME_GRID
+    vec3 volumeSize = texelFetch(opticsPortalContexts, ivec2(74, view), 0).xyz;
+    if (volumeSize.x > 0.0) {
+        vec3 p = opticsVolumePoint(view, pixel);
+        coord = vec3(opticsFaceUV(p, opticsVolumeAxis(p), volumeSize), 1.0);
+    }
+#endif
     float scale = texelFetch(opticsPortalContexts, ivec2(3, view), 0).y;
     vec4 info = columns >= 37 ? texelFetch(opticsPortalContexts, ivec2(27, view), 0) : vec4(0.0);
     vec2 clocks = columns >= 62 ? texelFetch(opticsPortalContexts, ivec2(61, view), 0).xy : vec2(0.0);

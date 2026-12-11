@@ -1,6 +1,8 @@
 #ifndef AURAM_BLISS_OPTICS_PORTAL_SAMPLING
 #define AURAM_BLISS_OPTICS_PORTAL_SAMPLING
 
+#include "/lib/optics_portal_volume.glsl"
+
 #ifdef AURAM_OPTICS_PORTALS
 vec4 opticsImagePolicy(int owner) {
     return textureSize(opticsPortalContexts, 0).x >= 46
@@ -26,20 +28,67 @@ ivec2 opticsWarpPixel(ivec2 pixel, int owner, float displayTime) {
     return opticsPortalViewAt(displaced) == owner ? displaced : pixel;
 }
 
+// Older contexts leave the lattice owner at zero; their own opening defines the grid.
+int opticsGridOwner(int owner) {
+    int lattice = int(texelFetch(opticsPortalContexts, ivec2(45, owner), 0).y);
+    return lattice > 0 ? lattice : owner;
+}
+
+// The two matrices parameterize the exact plane at this pixel. Hull faces may lie inside the bounding box.
+bool opticsGridFrame(ivec2 pixel, int owner, out vec2 uv, out mat3 fromUv, out uint face) {
+    owner = opticsGridOwner(owner);
+    face = 0u;
+#ifdef AURAM_OPTICS_VOLUME_GRID
+    vec3 size = texelFetch(opticsPortalContexts, ivec2(74, owner), 0).xyz;
+    if (size.x > 0.0) {
+        vec3 p = opticsVolumePoint(owner, pixel);
+        int axis = opticsVolumeAxis(p);
+        face = opticsVolumeFace(p, axis);
+        uv = opticsFaceUV(p, axis, size);
+        mat4 proj = opticsVolumeMatrix(owner, 62);
+        vec3 origin = opticsFacePoint(p, axis, size, vec2(0.0));
+        fromUv = mat3((proj * vec4(opticsFacePoint(p, axis, size, vec2(1,0)) - origin, 0)).xyw,
+                      (proj * vec4(opticsFacePoint(p, axis, size, vec2(0,1)) - origin, 0)).xyw,
+                      (proj * vec4(origin, 1)).xyw);
+        return true;
+    }
+#endif
+    vec3 h = opticsSampleTransform(40, owner) * vec3(vec2(pixel) + 0.5, 1.0);
+    if (h.z <= 0.0) return false;
+    uv = h.xy / h.z;
+    fromUv = opticsSampleTransform(37, owner);
+    return true;
+}
+
+bool opticsGridTap(ivec2 tap, int owner, uint face, vec2 cell, vec2 grid) {
+    if (opticsPortalViewAt(tap) != owner) return false;
+    owner = opticsGridOwner(owner);
+#ifdef AURAM_OPTICS_VOLUME_GRID
+    if (face != 0u) {
+        vec3 p = opticsVolumePoint(owner, tap);
+        int axis = opticsVolumeAxis(p);
+        vec3 size = texelFetch(opticsPortalContexts, ivec2(74, owner), 0).xyz;
+        return opticsVolumeFace(p, axis) == face && all(equal(floor(opticsFaceUV(p, axis, size) * grid), cell));
+    }
+#endif
+    vec3 check = opticsSampleTransform(40, owner) * vec3(vec2(tap) + 0.5, 1.0);
+    return check.z > 0.0 && all(equal(floor(check.xy / check.z * grid), cell));
+}
+
 // Each representative must also choose itself in the lighting pass.
 // Subpixel cells, cutouts and foreground intersections retain the original sample.
 ivec2 opticsLightSample(ivec2 pixel, int owner, vec4 policy) {
     ivec2 representative;
     if (policy.x > 0.0) {
-        mat3 toUv = opticsSampleTransform(40, owner);
-        vec3 coords = toUv * vec3(vec2(pixel) + 0.5, 1.0);
-        if (coords.z <= 0.0) return pixel;
-        vec2 cell = floor(coords.xy / coords.z * policy.xy);
-        vec3 point = opticsSampleTransform(37, owner) * vec3((cell + 0.5) / policy.xy, 1.0);
+        vec2 uv;
+        mat3 fromUv;
+        uint face;
+        if (!opticsGridFrame(pixel, owner, uv, fromUv, face)) return pixel;
+        vec2 cell = floor(uv * policy.xy);
+        vec3 point = fromUv * vec3((cell + 0.5) / policy.xy, 1.0);
         if (point.z <= 0.0) return pixel;
         representative = ivec2(floor(point.xy / point.z));
-        vec3 check = toUv * vec3(vec2(representative) + 0.5, 1.0);
-        if (check.z <= 0.0 || any(notEqual(floor(check.xy / check.z * policy.xy), cell))) return pixel;
+        return opticsGridTap(representative, owner, face, cell, policy.xy) ? representative : pixel;
     } else if (policy.z > 0.0 && policy.z < 1.0) {
         vec4 crop = texelFetch(opticsPortalContexts, ivec2(44, owner), 0);
         vec2 cells = ceil(crop.zw * policy.z);

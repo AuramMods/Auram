@@ -9,7 +9,9 @@ vec4 opticsPriorRadiance(int view, vec4 capture, ivec2 pixel, uvec4 key) {
     ivec2 offset = ivec2(floor(point.xy / point.z - bounds.xy));
     if (any(lessThan(offset, ivec2(0))) || any(greaterThanEqual(offset, ivec2(bounds.zw)))) return vec4(0.0);
     ivec2 address = ivec2(capture.yz) + offset;
+    OPTICS_TRAFFIC(3, 1u);
     if (any(notEqual(imageLoad(opticsHistoryKeys, address), key))) return vec4(0.0);
+    OPTICS_TRAFFIC(3, 1u);
     return imageLoad(opticsHistoryColor, address);
 }
 
