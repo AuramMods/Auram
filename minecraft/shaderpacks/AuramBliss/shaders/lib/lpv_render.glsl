@@ -29,11 +29,16 @@ vec3 blissDirectHand(int id, float distanceToHand) {
 #endif
 
 vec4 SampleLpvLinear(const in vec3 lpvPos) {
-    vec3 texcoord = lpvPos / LpvSize3;
+    // Trilinear filtering changes slope abruptly at the center of a bright voxel.
+    // Round the interpolation over the nearest quarter-block on each side.
+    vec3 offset = fract(lpvPos) - 0.5;
+    vec3 shoulder = max(1.0 - 4.0 * abs(offset), vec3(0.0));
+    vec3 samplePos = lpvPos - offset * shoulder * shoulder;
+    vec3 texcoord = samplePos / LpvSize3;
 
     #ifdef BLISS_RASTER_LPV
         // The last slice holds the handheld material colors.
-        float z = clamp(lpvPos.z, 0.5, float(LpvSize) - 0.5) / float(LpvSize + 1u);
+        float z = clamp(samplePos.z, 0.5, float(LpvSize) - 0.5) / float(LpvSize + 1u);
         vec4 lpvSample = textureLod(auram_bliss_light, vec3(texcoord.xy, z), 0);
     #else
         vec4 lpvSample = (frameCounter % 2) == 0
