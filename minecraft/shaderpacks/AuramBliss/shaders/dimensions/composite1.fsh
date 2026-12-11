@@ -915,6 +915,8 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
         return mix(radiance, toLinear(vec3(0.66, 0.39, 0.22)) * sky.a, weather.y) + sunDisk * vec3(3.0, 2.85, 2.5);
     }
 
+    albedo = OPTICS_DESTINATION_MATERIAL(albedo, opticsPortalToDestination(view) * normal,
+        max(length(hit) - entryDistance, 0.0) * environment.y, lodDistance > 0.0, view);
     float light = clamp((lightmap.y - 0.05) * 1.06, 0.0, 1.0);
     float skyExposure = pow(light, 2.5) * sun.a;
     vec3 ambient = midnight ? midnightTint * min(MIN_LIGHT_AMOUNT, 0.0005)

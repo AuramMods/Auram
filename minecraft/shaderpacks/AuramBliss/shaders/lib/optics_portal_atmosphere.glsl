@@ -3,6 +3,7 @@
 
 #ifdef AURAM_OPTICS_PORTALS
 #include "/lib/midnight_atmosphere.glsl"
+#include "/lib/optics_portal_style.glsl"
 
 uniform usampler2D opticsPortalWeather;
 
@@ -98,12 +99,13 @@ vec3 opticsPortalFog(vec3 color, int view, float distance, vec2 weather, vec3 ra
 }
 
 vec3 opticsPortalAncestorFog(vec3 color, int view, vec3 ray, float rootDistance) {
+    color = opticsPortalGrade(color, view);
     float end = opticsPortalEntryDistance(view, ray, rootDistance);
     for (int parent = opticsPortalParent(view); parent != 0; parent = opticsPortalParent(parent)) {
         float start = min(opticsPortalEntryDistance(parent, ray, rootDistance), end);
         vec4 environment = texelFetch(opticsPortalContexts, ivec2(3, parent), 0);
         vec2 weather = opticsPortalWeatherAt(parent, gbufferModelViewInverse[3].xyz + ray * (0.5 * (start + end)), environment);
-        color = opticsPortalFog(color, parent, end - start, weather, ray);
+        color = opticsPortalGrade(opticsPortalFog(color, parent, end - start, weather, ray), parent);
         end = start;
     }
     return color;
