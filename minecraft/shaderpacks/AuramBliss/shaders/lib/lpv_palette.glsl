@@ -91,6 +91,13 @@ uvec2 blissLpvMaterial(int blockId) {
 
     // lightsources
 
+    if (blockId == BLOCK_YELLOW_BIOSHROOM_CAP || blockId == BLOCK_YELLOW_BIOSHROOM_PLANT) {
+        bool plant = blockId == BLOCK_YELLOW_BIOSHROOM_PLANT;
+        lightColor = vec3(0.54, 0.44, 0.055);
+        lightRange = plant ? 2.0 : 4.0;
+        if (plant) mixWeight = 1.0;
+    }
+
     if (blockId == BLOCK_AMETHYST_BUD_LARGE || blockId == ITEM_AMETHYST_BUD_LARGE) {
         lightColor = LightColor_Amethyst;
         lightRange = 4.0;
