@@ -570,7 +570,10 @@ void main() {
             ivec2 address;
             vec4 stored = opticsReadCapture(portalView, portalPixel, ray, cacheInfo, address);
 #ifdef AURAM_OPTICS_HISTORY_FX
-            if (stored.a != 0.0) deepestKey = imageLoad(opticsCaptureKeys, address);
+            if (stored.a != 0.0) {
+                OPTICS_TRAFFIC(3, 1u);
+                deepestKey = imageLoad(opticsCaptureKeys, address);
+            }
 #endif
             destination = stored.a == 0.0 ? texelFetch(opticsPortalContexts, ivec2(0, portalView), 0).rgb : stored.rgb;
             hitKind = opticsHitKind(stored.a);

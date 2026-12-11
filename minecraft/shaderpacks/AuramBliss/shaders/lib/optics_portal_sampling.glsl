@@ -28,8 +28,15 @@ ivec2 opticsWarpPixel(ivec2 pixel, int owner, float displayTime) {
     return opticsPortalViewAt(displaced) == owner ? displaced : pixel;
 }
 
+// Older contexts leave the lattice owner at zero; their own opening defines the grid.
+int opticsGridOwner(int owner) {
+    int lattice = int(texelFetch(opticsPortalContexts, ivec2(45, owner), 0).y);
+    return lattice > 0 ? lattice : owner;
+}
+
 // The two matrices parameterize the exact plane at this pixel. Hull faces may lie inside the bounding box.
 bool opticsGridFrame(ivec2 pixel, int owner, out vec2 uv, out mat3 fromUv, out uint face) {
+    owner = opticsGridOwner(owner);
     face = 0u;
 #ifdef AURAM_OPTICS_VOLUME_GRID
     vec3 size = texelFetch(opticsPortalContexts, ivec2(74, owner), 0).xyz;
@@ -55,6 +62,7 @@ bool opticsGridFrame(ivec2 pixel, int owner, out vec2 uv, out mat3 fromUv, out u
 
 bool opticsGridTap(ivec2 tap, int owner, uint face, vec2 cell, vec2 grid) {
     if (opticsPortalViewAt(tap) != owner) return false;
+    owner = opticsGridOwner(owner);
 #ifdef AURAM_OPTICS_VOLUME_GRID
     if (face != 0u) {
         vec3 p = opticsVolumePoint(owner, tap);

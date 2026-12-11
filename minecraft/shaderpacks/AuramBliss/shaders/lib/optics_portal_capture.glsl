@@ -26,6 +26,13 @@ float opticsEncodeHit(int kind, float distance) {
 #ifdef AURAM_OPTICS_VOLUME_GRID
 layout(r32ui) uniform uimage2D opticsVolumeFaces;
 #endif
+#ifdef OPTICS_CAPTURE_TRAFFIC_PROBE
+layout(r32ui) uniform uimage2D opticsLightingCounts;
+// Count actual image operations, in 16-byte RGBA and 4-byte face texels.
+#define OPTICS_TRAFFIC(slot, count) imageAtomicAdd(opticsLightingCounts, ivec2(slot, 0), count)
+#else
+#define OPTICS_TRAFFIC(slot, count)
+#endif
 layout(rgba32f) uniform image2D opticsCaptureAtlas;
 #ifdef AURAM_OPTICS_HISTORY_FX
 layout(rgba32ui) uniform uimage2D opticsCaptureKeys;
@@ -43,6 +50,7 @@ vec4 opticsCapturedTexel(vec3 recorded, vec4 bounds, vec2 origin, out ivec2 addr
     ivec2 offset = ivec2(floor(recorded.xy / recorded.z - bounds.xy));
     if (any(lessThan(offset, ivec2(0))) || any(greaterThanEqual(offset, ivec2(bounds.zw)))) return vec4(0.0);
     address = ivec2(origin) + offset;
+    OPTICS_TRAFFIC(3, 1u);
     return imageLoad(opticsCaptureAtlas, address);
 }
 
@@ -61,6 +69,7 @@ vec4 opticsReadCapture(int view, ivec2 pixel, vec3 ray, vec4 info, out ivec2 add
         vec4 projected = opticsVolumeMatrix(view, 70) * vec4(local, 1.0);
         vec4 value = opticsCapturedTexel(projected.xyw, bounds, info.yz, address);
         if (value.a == 0.0) return value;
+        OPTICS_TRAFFIC(4, 1u);
         if (imageLoad(opticsVolumeFaces, address).r != opticsVolumeFace(local, opticsVolumeAxis(local)))
             return vec4(0.0);
         return value;
@@ -83,6 +92,7 @@ vec4 opticsReadCapture(int view, ivec2 pixel, vec3 ray, vec4 info, out ivec2 add
         vec4 nextSample = opticsCapturedTexel(direction * t + offset, bounds, info.yz, nextAddress);
         if (nextSample.a == 0.0) return vec4(0.0);
 #ifdef AURAM_OPTICS_HISTORY_FX
+        OPTICS_TRAFFIC(3, 2u);
         if (any(notEqual(imageLoad(opticsCaptureKeys, nextAddress), imageLoad(opticsCaptureKeys, address)))) return vec4(0.0);
 #endif
         bool converged = abs(nextSample.a - sampleValue.a) < 0.01;
@@ -100,11 +110,14 @@ void opticsWriteCapture(int view, ivec2 pixel, vec4 info, vec3 radiance, float h
 #ifdef AURAM_OPTICS_VOLUME_GRID
         if (texelFetch(opticsPortalContexts, ivec2(74, view), 0).w > 0.0) {
             vec3 p = opticsVolumePoint(view, pixel);
+            OPTICS_TRAFFIC(6, 1u);
             imageStore(opticsVolumeFaces, ivec2(info.yz) + offset, uvec4(opticsVolumeFace(p, opticsVolumeAxis(p))));
         }
 #endif
+        OPTICS_TRAFFIC(5, 1u);
         imageStore(opticsCaptureAtlas, ivec2(info.yz) + offset, vec4(radiance, hit));
 #ifdef AURAM_OPTICS_HISTORY_FX
+        OPTICS_TRAFFIC(5, 1u);
         imageStore(opticsCaptureKeys, ivec2(info.yz) + offset, key);
 #endif
     }
