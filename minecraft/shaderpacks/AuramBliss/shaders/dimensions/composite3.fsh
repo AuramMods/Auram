@@ -464,6 +464,7 @@ vec3 opticsFilteredProjection(ivec2 pixel, int owner) {
 #include "/lib/auram_warp_mist.glsl"
 #include "/lib/optics_portal_atmosphere.glsl"
 #include "/lib/optics_portal_vapor.glsl"
+#include "/lib/optics_portal_surface.glsl"
 #if defined AURAM_OPTICS_PORTALS && !defined AURAM_BLISS_WARP_MIST
   uniform vec3 fogColor;
 #endif
@@ -565,6 +566,7 @@ void main() {
             hit = stored.a > 0.0 ? stored.a / texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y : stored.a;
           }
         #endif
+        vec3 volumeNormal = cross(dFdx(entry), dFdy(entry));
         for (int path = portalView; path != 0; path = opticsPortalParent(path)) {
           float first = opticsPortalEntryDistance(path, ray, distance);
           if (!cycle && !(held && path == portalView)) {
@@ -585,6 +587,7 @@ void main() {
               opticsWriteCapture(path, portalPixel, writer, destination, cycle ? -2.0 : (hit > 0.0 ? hit * scaleToDestination : -1.0));
             }
           #endif
+          if (!cycle) destination = opticsCoatedSurface(destination, path, ray, first, volumeNormal);
           surface = first;
         }
         #if defined NETHER_SHADER
