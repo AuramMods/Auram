@@ -416,12 +416,12 @@ vec3 opticsLitSample(ivec2 pixel, int owner, vec4 policy) {
 }
 
 vec3 opticsGridBilinear(ivec2 pixel, int owner, vec4 policy, vec3 fallback) {
-    mat3 toUv = opticsSampleTransform(40, owner);
-    vec3 uv = toUv * vec3(vec2(pixel) + 0.5, 1.0);
-    if (uv.z <= 0.0) return fallback;
-    vec2 grid = uv.xy / uv.z * policy.xy - 0.5;
+    vec2 uv;
+    mat3 fromUv;
+    uint face;
+    if (!opticsGridFrame(pixel, owner, uv, fromUv, face)) return fallback;
+    vec2 grid = uv * policy.xy - 0.5;
     vec2 weights = fract(grid);
-    mat3 fromUv = opticsSampleTransform(37, owner);
     vec3 sum = vec3(0.0);
     float total = 0.0;
     for (int i = 0; i < 4; ++i) {
@@ -429,7 +429,7 @@ vec3 opticsGridBilinear(ivec2 pixel, int owner, vec4 policy, vec3 fallback) {
         vec3 h = fromUv * vec3((floor(grid) + corner + 0.5) / policy.xy, 1.0);
         if (h.z <= 0.0) continue;
         ivec2 tap = ivec2(floor(h.xy / h.z));
-        if (opticsPortalViewAt(tap) != owner) continue;
+        if (!opticsGridTap(tap, owner, face, floor(grid) + corner, policy.xy)) continue;
         vec2 w = mix(1.0 - weights, weights, corner);
         sum += w.x * w.y * opticsLitSample(tap, owner, policy);
         total += w.x * w.y;
