@@ -523,6 +523,8 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 	gl_FragData[0] = texture2D(texture, lmtexcoord.xy, Texture_MipMap_Bias) * color;
 
 	float UnchangedAlpha = gl_FragData[0].a;
+	bool plainGlass = abs(MATERIALS - 0.4) < 0.01;
+	if (plainGlass && UnchangedAlpha == 0.0) discard;
 	
 	#ifdef WhiteWorld
 		gl_FragData[0].rgb = vec3(0.5);
@@ -546,7 +548,8 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 		Albedo.rgb = mix(Albedo.rgb, entityColor.rgb, clamp(entityColor.a*1.5,0,1));
 	#endif
 
-	vec4 GLASS_TINT_COLORS = vec4(Albedo, UnchangedAlpha);
+	// Zero auxiliary alpha skips background tint and refraction in composite3.
+	vec4 GLASS_TINT_COLORS = vec4(Albedo, plainGlass ? 0.0 : UnchangedAlpha);
 	
 	#ifdef BIOME_TINT_WATER
 		if (isWater) GLASS_TINT_COLORS.rgb = toLinear(color.rgb);
@@ -796,7 +799,7 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 		// make sure zero alpha is not forced to be full alpha by fresnel on items with funny normal padding	
 		if(UnchangedAlpha <= 0.0 && !isReflective) f0 = 0.0;
 		
-		if (f0 > 0.0){
+		if (!plainGlass && f0 > 0.0){
 
 			if(isReflective) f0 = max(f0, 0.02);
 
@@ -907,7 +910,7 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
     }
 
 	#ifndef HAND
-		gl_FragData[1] = vec4(Albedo, MATERIALS);
+		gl_FragData[1] = vec4(Albedo, plainGlass ? 0.0 : MATERIALS);
 	#endif
 	#if DEBUG_VIEW == debug_DH_WATER_BLENDING
 		if(gl_FragCoord.x*texelSize.x < 0.47) gl_FragData[0] = vec4(0.0);
