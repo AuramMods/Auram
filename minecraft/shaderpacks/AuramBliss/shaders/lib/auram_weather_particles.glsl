@@ -5,6 +5,7 @@
 #define diagonal3(m) vec3((m)[0].x, (m)[1].y, (m)[2].z)
 #define projMAD(m, v) (diagonal3(m) * (v) + (m)[3].xyz)
 #include "/lib/DistantHorizons_projections.glsl"
+#include "/lib/optics_portal_view.glsl"
 
 vec4 auramWeatherViewRay(vec2 uv) {
     vec2 depthUV = uv * RENDER_SCALE;
@@ -24,6 +25,11 @@ vec4 auramWeatherViewRay(vec2 uv) {
             nearDepth = depths.x;
             lodDepth = depths.y;
         #endif
+    #endif
+    #ifdef AURAM_OPTICS_PORTALS
+        // Clip local precipitation after Voxy resolves the visible near/LOD surface.
+        ivec2 pixel = ivec2(depthUV * vec2(textureSize(depthtex0, 0)));
+        nearDepth = min(nearDepth, opticsPortalSourceDepth(pixel));
     #endif
     return volumeViewRay(uv, nearDepth, lodDepth);
 }

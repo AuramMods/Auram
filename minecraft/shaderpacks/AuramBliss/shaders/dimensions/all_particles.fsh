@@ -278,7 +278,22 @@ uniform vec3 eyePosition;
 #endif
 #endif
 
+#if defined AURAM_OPTICS_PORTALS && (defined PARTICLES || defined WEATHER)
+#include "/lib/optics_portal_view.glsl"
+#endif
+
 void main() {
+#if defined AURAM_OPTICS_PORTALS && (defined PARTICLES || defined WEATHER)
+    vec2 portalCoord = gl_FragCoord.xy;
+    #ifdef WEATHER
+        // Weather vertices use the full, unjittered viewport. The root mask uses the internal viewport.
+        portalCoord *= RENDER_SCALE;
+        #ifdef TAA
+            portalCoord += offsets[framemod8] * 0.5;
+        #endif
+    #endif
+    if (gl_FragCoord.z > opticsPortalSourceDepth(ivec2(portalCoord))) discard;
+#endif
 #if defined WEATHER && defined AURAM_WEATHER_BACKEND && defined OVERWORLD_SHADER && !defined ATUM_SHADER && !defined TWILIGHT_SHADER && !defined MIDNIGHT_SHADER && !defined AETHER_SHADER
     if (AURAM_DISCARD_WEATHER) discard;
 #endif
