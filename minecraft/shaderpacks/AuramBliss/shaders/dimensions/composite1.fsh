@@ -1177,18 +1177,15 @@ void main() {
         #endif
 		vec3 FlatNormals = normalAndAO.rgb * 2.0 - 1.0;
 		vec3 slopednormal = normal;
+        #ifdef AURAM_VOXY_DEPTH
+            float grassDiffuseWeight = normalAndAO.a;
+        #endif
 
 		float vanilla_AO = z < 1.0 ? clamp(normalAndAO.a,0,1) : 0.0;
 		if(isDHrange){
 			FlatNormals = normal;
 			normal = viewToWorld(normal);
 			slopednormal = normal;
-            #ifdef AURAM_VOXY_DEPTH
-                // Soften the diffuse response of grass cards without tilting the shadow-bias normal.
-                if (normalAndAO.a > 0.0 && auramHasVoxyDepth(DH_depth1)) {
-                    slopednormal = normalize(normal + vec3(0.0, 0.55 * normalAndAO.a, 0.0));
-                }
-            #endif
 		}
 		normalAndAO.a = clamp(pow(normalAndAO.a*5,4),0,1);
 
@@ -1237,6 +1234,12 @@ void main() {
 		#endif
 		
 		vec3 feetPlayerPos = mat3(gbufferModelViewInverse) * viewPos;
+        #ifdef AURAM_VOXY_DEPTH
+            // Bias diffuse light toward the grass card's up without tilting the shadow-bias normal.
+            if (isDHrange && grassDiffuseWeight > 0.0 && auramHasVoxyDepth(DH_depth1)) {
+                slopednormal = normalize(normal + auramSurfaceUp(feetPlayerPos) * (0.55 * grassDiffuseWeight));
+            }
+        #endif
 		vec3 feetPlayerPos_normalized = normVec(feetPlayerPos);
 
 		#ifdef POM

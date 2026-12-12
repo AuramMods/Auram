@@ -74,17 +74,13 @@ layout(location = 2) out vec4 NORMAL_AND_AO;
 layout(location = 3) out float OPAQUE_LOD_DEPTH;
 #endif
 
-float voxyGrassDiffuseWeight(int blockId, uint face) {
-    // The model buffer is declared by Voxy's terrain shader. The separate
-    // distant-block shader shares this output path without the terrain inputs.
-#ifdef MODEL_BUFFER_BINDING
-    // The packed nibble is the geometry LOD, independent of draw distance.
-    if (((interData.w >> 8u) & 15u) != 0u || face < 2u) return 0.0;
+float voxyGrassDiffuseWeight(VoxyFragmentParameters parameters) {
+#ifdef VOXY_TERRAIN_FRAGMENT_CONTEXT
+    if (parameters.lodLevel != 0 || parameters.modelFace < 2u) return 0.0;
+    int blockId = int(parameters.customId);
     if (blockId != BLOCK_GRASS_SHORT && blockId != BLOCK_GRASS_TALL_LOWER &&
         blockId != BLOCK_GRASS_TALL_UPPER && blockId != BLOCK_GROUND_WAVING_VERTICAL) return 0.0;
-
-    vec2 offsetXZ = trackLocalPosition.xz - cameraSubPos.xz;
-    return 1.0 - smoothstep(64.0 * 64.0, 80.0 * 80.0, dot(offsetXZ, offsetXZ));
+    return 1.0 - smoothstep(64.0 * 64.0, 80.0 * 80.0, parameters.horizontalDistanceSquared);
 #else
     return 0.0;
 #endif
@@ -108,7 +104,7 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
 #endif
     int blockId = int(parameters.customId);
     // This channel carries vanilla AO only for regular-depth pixels.
-    float grassDiffuseWeight = voxyGrassDiffuseWeight(blockId, parameters.face);
+    float grassDiffuseWeight = voxyGrassDiffuseWeight(parameters);
     NORMAL_AND_AO = vec4(normal * 0.5 + 0.5, grassDiffuseWeight);
 #ifdef BLISS_COMPAT
     NORMAL_AND_AO = roundEven(NORMAL_AND_AO * 255.0) / 255.0;
