@@ -1,0 +1,1 @@
+../../../.agents/skills/pack-issue/SKILL.md

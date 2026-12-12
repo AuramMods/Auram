@@ -19,7 +19,7 @@ each step.
 | `duplicate` | The same problem as an earlier issue | anyone, with a link to the original |
 | `READY` | The user has reviewed the issue, agrees with it, and an agent can solve it end to end without human input | **the user only** |
 | `STALL` | An agent took a READY issue and could not finish it | agents |
-| `PLANNED` | An agent reviewed the issue on the user's behalf and judged it actionable, safe and worth doing | review agents |
+| `PLANNED` | The user requested filing via PackIssue, or a review agent judged the issue actionable, safe and worth doing | PackIssue or review agents |
 
 ### Type and side
 
@@ -93,8 +93,9 @@ resumes from them instead of repeating them.
 
 ### PLANNED
 
-PLANNED marks issues that a review agent has checked on the user's behalf and
-found ready to implement. An issue earns it only when it is:
+Every issue created at the user's request through [PackIssue](.agents/skills/pack-issue/SKILL.md) receives PLANNED at filing.
+
+For a separate review, the reviewer adds PLANNED when the issue is:
 
 - **real:** the cited code exists in the installed mod version and does what
   the issue says, and the cited benchmark numbers reproduce with perfkit;
@@ -150,7 +151,7 @@ The user decides how automation uses PLANNED.
    [performance/README.md](performance/README.md#issue-body) and take their
    numbers from perfkit, as [performance/AGENTS.md](performance/AGENTS.md)
    requires.
-5. **Labels:** one type label, plus `client` and/or `server`. Never READY or
+5. **Labels:** one type label, plus `client` and/or `server`. Add PLANNED when filing through PackIssue. Never READY or
    STALL.
 6. **Context:** if you found the problem while working on something else, say
    what you were doing.
