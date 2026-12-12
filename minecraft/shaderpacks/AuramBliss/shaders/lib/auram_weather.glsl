@@ -10,22 +10,46 @@ uniform vec4 auramWeatherBounds;
 uniform vec3 auramWeatherRoof;
 uniform float auramWeatherTime;
 
-vec4 auramSampleWeather(vec2 worldPosition) {
+vec4 auramSampleWeather(vec2 worldPosition, bool cloudScale, out float lowPressure) {
+    lowPressure = 0.0;
     if (!auramWeatherActive) return vec4(0.0);
+    float lod = 0.0;
+    #ifdef AURAM_WEATHER_CLOUD_LOD
+        // Clouds bilinearly sample texels averaged over a wider patch of the weather grid.
+        if (cloudScale) lod = float(AURAM_WEATHER_CLOUD_LOD);
+    #endif
+    float halfTexel = exp2(lod) * 0.5;
     vec2 chunk = worldPosition / 16.0;
     vec2 boundary = min(chunk - auramWeatherBounds.xy, auramWeatherBounds.zw - chunk);
-    float edge = smoothstep(0.0, 2.0, min(boundary.x, boundary.y));
+    float edge = smoothstep(0.0, max(2.0, 2.0 * halfTexel), min(boundary.x, boundary.y));
     if (edge <= 0.0) return vec4(0.0);
     float side = auramWeatherGrid.z;
-    vec2 cell = clamp(chunk - auramWeatherGrid.xy, vec2(0.5), vec2(side - 0.5));
+    vec2 cell = clamp(chunk - auramWeatherGrid.xy, vec2(halfTexel), vec2(side - halfTexel));
     vec2 scale = vec2(max(128.0, side), side * 3.0 + 128.0);
-    // The timing plane follows the nearest cell; field amplitudes interpolate across cell centers.
+    vec2 metaOffset = vec2(0.0, side * 2.0);
     vec2 clockCell = floor(cell / 16.0) * 16.0 + 8.5;
-    vec2 timing = texture2DLod(auramWeather, (clockCell + vec2(0.0, side * 2.0)) / scale, 0.0).rg;
+    vec2 timing;
+    vec2 pressure = vec2(0.0);
+    if (cloudScale) {
+        // A tile has one clock. Reuse the filtered pressure fetch for timing within its interior.
+        vec4 meta = texture2DLod(auramWeather, (cell + metaOffset) / scale, lod);
+        vec2 inTile = mod(cell, 16.0);
+        bool crossesTile = any(lessThan(inTile, vec2(halfTexel))) || any(greaterThan(inTile, vec2(16.0 - halfTexel)));
+        timing = crossesTile ? texture2DLod(auramWeather, (clockCell + metaOffset) / scale, 0.0).rg : meta.rg;
+        pressure = meta.ba;
+    } else {
+        timing = texture2DLod(auramWeather, (clockCell + metaOffset) / scale, 0.0).rg;
+    }
     float blend = clamp((auramWeatherTime - timing.x) * timing.y, 0.0, 1.0);
-    vec4 previous = texture2DLod(auramWeather, cell / scale, 0.0);
-    vec4 latest = texture2DLod(auramWeather, (cell + vec2(0.0, side)) / scale, 0.0);
+    vec4 previous = texture2DLod(auramWeather, cell / scale, lod);
+    vec4 latest = texture2DLod(auramWeather, (cell + vec2(0.0, side)) / scale, lod);
+    lowPressure = mix(pressure.x, pressure.y, blend) * edge;
     return mix(previous, latest, blend) * edge;
+}
+
+vec4 auramSampleWeather(vec2 worldPosition) {
+    float unusedPressure;
+    return auramSampleWeather(worldPosition, false, unusedPressure);
 }
 
 bool auramRainRoof(vec3 position) {
@@ -52,13 +76,11 @@ float auramRainHash(vec2 cell) {
     return fract((p.x + p.y) * p.z);
 }
 
-float auramRainVolume(vec3 origin, vec3 ray, float distance) {
-    if (!auramWeatherActive || distance < 0.9) return 0.0;
-    float opacity = 0.0;
-    // Each band represents a longer stretch of air as distance grows.
-    for (int band = 0; band < 7; band++) {
+vec2 auramRainVolume(vec3 origin, vec3 ray, float distance) {
+    vec2 opacity = vec2(0.0);
+    float along = 1.1;
+    for (int band = 0; band < 5; band++, along *= 2.15) {
         float layer = float(band);
-        float along = 1.5 * pow(2.20, layer);
         if (along >= distance - 0.15) break;
         vec3 position = origin + ray * along;
         vec4 weather = auramSampleWeather(position.xz);
@@ -66,23 +88,27 @@ float auramRainVolume(vec3 origin, vec3 ray, float distance) {
         float intensity = abs(weather.w);
         if (intensity < 0.015 || auramRainRoof(position)) continue;
 
-        float scale = max(0.32, along * 0.012);
-        vec2 tilted = (position.xz + position.y * weather.xy * (snow ? 0.72 : 0.48)) / scale;
+        float scale = max(0.23, along * 0.017);
+        float height = position.y - origin.y;
+        vec2 tilted = (position.xz + height * weather.xy * (snow ? 0.72 : 0.48)) / scale;
         if (snow) {
             tilted += vec2(sin(position.y * 0.27 + auramWeatherTime), cos(position.y * 0.33)) * 0.28;
         }
         vec2 cell = floor(tilted);
         float rng = auramRainHash(cell + vec2(layer * 37.0, 0.0));
         vec2 offset = vec2(rng, auramRainHash(cell - vec2(0.0, 51.0 + layer))) * 0.54 + 0.23;
-        float dropRadius = snow ? 0.12 : 0.056;
-        float drop = 1.0 - smoothstep(dropRadius * 0.40, dropRadius, length(fract(tilted) - offset));
-        float falling = fract((position.y + auramWeatherTime * (snow ? 1.7 : 10.0)) / (scale * 9.0) + rng);
+        float dropRadius = snow ? 0.14 : 0.082;
+        float dropDistance = length(fract(tilted) - offset);
+        float drop = 1.0 - smoothstep(dropRadius * 0.36, dropRadius, dropDistance);
+        float falling = fract((position.y + auramWeatherTime * (snow ? 1.7 : 12.0)) / (scale * 10.0) + rng);
         float streak = smoothstep(0.03, 0.07, falling)
-                * (1.0 - smoothstep(snow ? 0.11 : 0.25, snow ? 0.17 : 0.39, falling));
-        float visible = 1.0 - smoothstep(intensity * 0.85, intensity * 0.85 + 0.15, rng);
-        opacity += drop * streak * visible * mix(0.24, 0.095, layer / 6.0);
+                * (1.0 - smoothstep(snow ? 0.12 : 0.35, snow ? 0.18 : 0.52, falling));
+        float visible = smoothstep(rng * 0.87, rng * 0.87 + 0.13, intensity);
+        float alpha = drop * streak * visible * mix(0.54, 0.31, layer / 4.0);
+        // Some drops scatter light, others read as silhouettes against the sky.
+        opacity += !snow && rng > 0.48 ? vec2(0.0, alpha) : vec2(alpha, 0.0);
     }
-    return clamp(opacity, 0.0, 0.75);
+    return min(opacity, vec2(0.82));
 }
 #endif
 

@@ -79,6 +79,81 @@ float fogPhase(float lightPoint){
 	return exponential;
 }
 
+#if defined AURAM_LOCAL_WEATHER && defined CloudLayer0 && defined VOLUMETRIC_CLOUDS && defined CLOUDS_INTERSECT_TERRAIN
+// Integrate the rain curtains on the same reduced-resolution target as the fog and clouds.
+void blendDistantRain(vec4 viewRay, vec3 ambientLight, float dither, inout vec4 cloud, inout float cloudDistance) {
+    if (!auramWeatherActive) return;
+
+    const float nearRain = 26.0;
+    const float farRain = 1024.0;
+    vec3 origin = cameraPosition + gbufferModelViewInverse[3].xyz;
+    vec3 ray = mat3(gbufferModelViewInverse) * viewRay.xyz;
+    float end = viewRay.w < 0.0 ? farRain : min(viewRay.w, farRain);
+    // No rain column starts above the highest possible low cloud base.
+    float highestBase = LAYER0_minHEIGHT + 17.0;
+    float start = nearRain;
+    if (ray.y > 1e-5) end = min(end, (highestBase - origin.y) / ray.y);
+    else if (ray.y < -1e-5) start = max(start, (highestBase - origin.y) / ray.y);
+    else if (origin.y >= highestBase) return;
+    if (end <= start) return;
+
+    float transmission = 1.0;
+    float rainDistance = 0.0;
+    float stepStart = start;
+    // Keep the band boundaries stable as the view hits terrain or enters a cloud.
+    // Stagger sampling within each band to soften costly long-range steps.
+    for (int i = 1; i <= 6; ++i) {
+        float fraction = float(i) / 6.0;
+        float boundary = mix(nearRain, farRain, fraction * fraction);
+        if (boundary <= stepStart) continue;
+        float stepEnd = min(boundary, end);
+        float phase = mix(0.15, 0.85, fract(dither + float(i) * 0.618034));
+        float sampleDistance = mix(stepStart, stepEnd, phase);
+        vec3 position = origin + ray * sampleDistance;
+        CloudWeather conditions = getCloudWeather(position.xz);
+        if (conditions.precipitation > 0.035) {
+            float cloudBase = highestBase - weatherCloudDrop(conditions);
+            float belowDeck = 1.0 - smoothstep(cloudBase - 34.0, cloudBase, position.y);
+            if (belowDeck > 0.0) {
+                // Project the low deck's coverage noise down through the rain column.
+                vec3 cloudFootprint = vec3(position.x, highestBase, position.z);
+                vec3 samplePos = cloudFootprint * vec3(1.0, 1.0 / 48.0, 1.0) / 4.0;
+                float cover = cloudCov(0, cloudFootprint, samplePos, LAYER0_maxHEIGHT, conditions);
+                float curtain = smoothstep(0.12, 0.62, cover);
+                float bands = texture2DLod(noisetex, position.xz / 380.0, 0.0).r;
+                curtain *= mix(0.55, 1.0, smoothstep(0.25, 0.74, bands));
+                float rain = smoothstep(0.035, 0.85, conditions.precipitation);
+                float depth = 0.011 * rain * curtain * belowDeck * (stepEnd - stepStart)
+                            * smoothstep(nearRain, 75.0, sampleDistance);
+                float segmentTransmission = exp(-depth);
+                rainDistance += sampleDistance * (1.0 - segmentTransmission) * transmission;
+                transmission *= segmentTransmission;
+            }
+        }
+        stepStart = stepEnd;
+        if (stepStart >= end || transmission < 0.02) break;
+    }
+
+    float rainOpacity = 1.0 - transmission;
+    if (rainOpacity <= 1e-5) return;
+    rainDistance /= rainOpacity;
+    rainOpacity = min(rainOpacity, 0.68);
+    transmission = 1.0 - rainOpacity;
+    vec3 rainLight = ambientLight * vec3(0.50, 0.56, 0.63) * rainOpacity;
+    float cloudOpacity = 1.0 - cloud.a;
+    if (rainDistance < cloudDistance) {
+        cloud.rgb = rainLight + cloud.rgb * transmission;
+        cloudDistance = (rainDistance * rainOpacity + cloudDistance * cloudOpacity * transmission)
+                      / (rainOpacity + cloudOpacity * transmission);
+    } else {
+        cloud.rgb += rainLight * cloud.a;
+        cloudDistance = (rainDistance * rainOpacity * cloud.a + cloudDistance * cloudOpacity)
+                      / (rainOpacity * cloud.a + cloudOpacity);
+    }
+    cloud.a *= transmission;
+}
+#endif
+
 uniform ivec2 eyeBrightness;
 vec4 GetVolumetricFog(
 	vec3 viewDirection,

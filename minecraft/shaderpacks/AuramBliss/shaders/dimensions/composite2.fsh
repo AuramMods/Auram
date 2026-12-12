@@ -430,6 +430,9 @@ void main() {
 
 	#if defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
 		VolumetricClouds = renderClouds(volumeRay.xyz, volumeRay.w, vec2(noise_1,noise_2), directLightColor, indirectLightColor, cloudDistance);
+		#if defined AURAM_LOCAL_WEATHER && defined CloudLayer0 && defined VOLUMETRIC_CLOUDS
+			if (isEyeInWater == 0) blendDistantRain(volumeRay, indirectLightColor, noise_2, VolumetricClouds, cloudDistance);
+		#endif
 		
 		#if defined CAVE_FOG && defined CAVE_FOG_DARKEN_SKY 
   	  		float skyhole = (1.0-pow(clamp(1.0-pow(max(playerPos_normalized.y - 0.6,0.0)*5.0,2.0),0.0,1.0),2)* caveDetection) ;

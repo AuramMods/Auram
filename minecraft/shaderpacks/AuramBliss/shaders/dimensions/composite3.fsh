@@ -592,11 +592,12 @@ void main() {
 
   #ifdef AURAM_LOCAL_WEATHER
     if (isEyeInWater == 0 && auramWeatherActive) {
-      float rainAlpha = auramRainVolume(cameraPosition, np3, linearDistance);
-      vec3 airLight = texelFetch2D(colortex4, ivec2(6, 37), 0).rgb;
-      vec3 scatter = color * 1.4 + clamp(airLight * 0.055 + vl.rgb * 0.18, vec3(0.12), vec3(6.0));
-      vec3 rainColor = color + scatter;
-      color = mix(color, rainColor, rainAlpha);
+      vec2 rainAlpha = auramRainVolume(cameraPosition, np3, linearDistance);
+      if (rainAlpha.x + rainAlpha.y > 0.0) {
+        vec3 airLight = texelFetch2D(colortex4, ivec2(6, 37), 0).rgb;
+        vec3 scatter = color * 1.7 + clamp(airLight * 0.10 + vl.rgb * 0.25, 0.20, 8.0);
+        color = color * (1.0 - 0.72 * rainAlpha.y) + scatter * rainAlpha.x;
+      }
     }
   #endif
   bloomyFogMult *= mix(vl.a,vl.a*0.5 + 0.5, rainStrength);
