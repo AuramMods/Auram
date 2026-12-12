@@ -4,6 +4,14 @@ Use `$QuestOut <mod>` in goal mode from the Auram project to build a Journal
 chapter, its Adapt skill line, and its tiered rewards. See the
 [Quest authoring guide](docs/QUEST_AUTHORING.md).
 
+## Landing changes
+
+Unless the user explicitly asks you to stop at a local commit, a branch, or an open PR, finish each change by merging it into the remote default branch of every repository you changed. This includes requests to “commit your changes.”
+
+You are authorized to push, open PRs, resolve conflicts, and follow required checks through merge. Before reporting completion, fetch the remote and verify that the intended change is present on its default branch. Then remove your own merged branches and worktrees once they are no longer in use. If a blocker prevents the merge, report exactly what remains and link the PR or identify the branch.
+
+See [AGENTS.md](AGENTS.md) for the repository's agent instructions.
+
 ## Publishing a pack update
 
 Requires Git, Python 3.10+, Minisign, authenticated GitHub CLI (`gh`), a configured
