@@ -19,6 +19,7 @@ each step.
 | `duplicate` | The same problem as an earlier issue | anyone, with a link to the original |
 | `READY` | The user has reviewed the issue, agrees with it, and an agent can solve it end to end without human input | **the user only** |
 | `STALL` | An agent took a READY issue and could not finish it | agents |
+| `PLANNED` | An agent reviewed the issue on the user's behalf and judged it actionable, safe and worth doing | review agents |
 
 ### Type and side
 
@@ -89,6 +90,28 @@ user can answer, a file or capture, or a choice between named options.
 **Kept:** branches, commits, PRs and releases already made, so the next agent
 resumes from them instead of repeating them.
 ```
+
+### PLANNED
+
+PLANNED marks issues that a review agent has checked on the user's behalf and
+found ready to implement. An issue earns it only when it is:
+
+- **real:** the cited code exists in the installed mod version and does what
+  the issue says, and the cited benchmark numbers reproduce with perfkit;
+- **actionable:** an agent could take it from claim to deployed fix without
+  asking a question (the definition of ready in
+  [performance/README.md](performance/README.md#definition-of-ready));
+- **safe:** player-visible behavior and game state stay the same, threading
+  and cache invalidation are sound, and nothing risks saves or desync;
+- **worth doing:** the gain justifies the effort and risk;
+- **verifiable:** its verification plan can actually be run;
+- **independent:** it depends on no issue that is not PLANNED itself, and it
+  does not conflict with another PLANNED issue on the same code.
+
+The reviewer posts a `**Review: PLANNED.**` comment saying what was verified.
+Issues that fail get a `**Review: not planned (<reason>).**` comment saying
+what they would need. PLANNED does not replace READY, which stays the user's.
+The user decides how automation uses PLANNED.
 
 ## Filing an issue
 
