@@ -63,6 +63,7 @@ const bool colortex7Clear = false;
 const bool colortex8Clear = false;
 const bool colortex9Clear = true;
 const bool colortex10Clear = true;
+const vec4 colortex10ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 const bool colortex11Clear = true;
 const bool colortex12Clear = false;
 const bool colortex14Clear = true;
@@ -115,6 +116,7 @@ uniform int hideGUI;
 
 #include "/lib/util.glsl"
 #include "/lib/projections.glsl"
+#include "/lib/auram_cube_field.glsl"
 
 
 uniform int framemod8;
@@ -393,6 +395,7 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 		}
 	#endif
 
+	if (!auramHistoryAvailable()) return vec4(currentFrame, 1.0);
     vec2 previousUV;
     #ifdef AURAM_OPTICS_PORTALS
         if (owner > 0) {
@@ -407,6 +410,7 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 		// Empty depth represents a direction, with no camera translation or LOD projection.
 		vec3 viewRay = toScreenSpaceVector(vec3(texcoord, 0.5));
 		vec3 worldRay = mat3(gbufferModelViewInverse) * viewRay;
+		if (auramCubeViewFace != 0) worldRay = previousFaceDirection(cubeFieldDirection(worldRay));
 		vec4 previousClip = gbufferPreviousProjection * vec4(mat3(gbufferPreviousModelView) * worldRay, 0.0);
 		if (previousClip.w <= 0.0) return vec4(currentFrame, 1.0);
 		previousUV = previousClip.xy / previousClip.w * 0.5 + 0.5;
@@ -421,7 +425,8 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 			vec3 closestToCamera = closestToCamera5taps(adjTC, depthtex0, hand, lastCenter, vec2(1.0), owner);
 			vec3 viewPos = toScreenSpace(closestToCamera);
 		#endif
-		vec3 playerPos = mat3(gbufferModelViewInverse) * viewPos + gbufferModelViewInverse[3].xyz + (cameraPosition - previousCameraPosition);
+		vec3 playerPos = mat3(gbufferModelViewInverse) * viewPos + gbufferModelViewInverse[3].xyz;
+		playerPos = auramPreviousPlayerPosition(playerPos, cameraPosition - previousCameraPosition);
 		vec3 previousPosition = mat3(gbufferPreviousModelView) * playerPos + gbufferPreviousModelView[3].xyz;
 		#ifdef AURAM_LOD_DEPTH
 			previousPosition = toClipSpace3Prev_DH(previousPosition, noNearSurface);

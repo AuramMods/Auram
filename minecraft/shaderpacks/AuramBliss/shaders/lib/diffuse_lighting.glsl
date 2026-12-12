@@ -1,6 +1,7 @@
 #include "/lib/block_light.glsl"
 #ifdef IS_LPV_ENABLED
     #include "/lib/auram_ship_light.glsl"
+    #include "/lib/auram_cube_field.glsl"
 #endif
 
 vec3 doBlockLightLighting(
@@ -38,7 +39,7 @@ vec3 doBlockLightLighting(
             // Ship blocks live in Sable plots, outside the world volume. Their own light comes from the
             // lightmap, or from the ship's colored-light volume near the camera.
             if (auramShipCount > 0) {
-                vec3 probe = lpvPos - fract(cameraPosition) - vec3(LpvSize3 / 2u);
+                vec3 probe = viewFromFieldRelativePosition(lpvPos - vec3(LpvSize3 / 2u), cameraPosition);
                 vec4 shipLight = auramShipBlockLight(probe, vanillaBlockLight);
                 if (shipLight.a > 0.0) blockLight = max(blockLight, shipLight.rgb);
             }

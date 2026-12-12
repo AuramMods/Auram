@@ -118,7 +118,7 @@ void main() {
     #ifdef OPTICS_DESTINATION_LPV
         const ivec3 movement = ivec3(0);
     #else
-        ivec3 movement = ivec3(floor(cameraPosition) - floor(previousCameraPosition));
+        ivec3 movement = fieldMovement(cameraPosition, previousCameraPosition);
     #endif
     #ifdef AURAM_BLISS_COMPUTE_TRANSPORT
         ivec3 voxel = ivec3(gl_GlobalInvocationID);
@@ -130,7 +130,7 @@ void main() {
         uint id = voxelId(voxel);
     #endif
     uvec2 material = id == 0u ? uvec2(0u) : materialData(id);
-    uint mask = id == 0u ? 0xffffu : material.y >> 24u;
+    uint mask = id == 0u ? 0xffffu : fieldMask(material.y >> 24u, voxel - ivec3(LpvSize / 2u));
     vec3 tint = id == 0u ? vec3(1.0) : srgbToLinear(blissUnpackMaterial(material.y).rgb);
 
     vec4 incoming = vec4(0.0);
@@ -158,7 +158,7 @@ void main() {
                 if (encoded == vec4(0.0)) continue;
                 uint neighborId = voxelId(neighbor);
             #endif
-            uint neighborMask = neighborId == 0u ? 0xffffu : materialData(neighborId).y >> 24u;
+            uint neighborMask = neighborId == 0u ? 0xffffu : fieldMask(materialData(neighborId).y >> 24u, voxel + directions[direction] - ivec3(LpvSize / 2u));
             if (((neighborMask >> (direction ^ 1)) & 1u) == 0u) continue;
             #ifdef AURAM_BLISS_COMPUTE_TRANSPORT
                 incoming += neighborLight;

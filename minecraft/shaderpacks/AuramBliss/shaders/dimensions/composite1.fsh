@@ -21,6 +21,7 @@
 
 #include "/lib/util.glsl"
 #include "/lib/res_params.glsl"
+#include "/lib/auram_cube_axes.glsl"
 #include "/lib/voxy_scattering.glsl"
 #include "/lib/optics_portal_view.glsl"
 
@@ -870,10 +871,10 @@ void blissSurfaceLightColors(inout vec3 direct, inout vec3 ambient, float receiv
     }
 }
 
-float blissDirectionalSkylight(vec3 normal, float faceY, bool grass, float skylight, float visibility) {
+float blissDirectionalSkylight(vec3 normal, vec3 up, float flatNormalUp, bool grass, float skylight, float visibility) {
     #if indirect_effect <= 2
-        float direction = grass ? 1.5 : 1.5 * normal.y / dot(abs(normal), vec3(1.0));
-        float sky = max(pow(clamp(faceY * 0.5 + 0.5, 0.0, 1.0), 0.1) + direction, 0.2 + (1.0 - skylight) * 0.8);
+        float direction = grass ? 1.5 : 1.5 * dot(normal, up) / dot(abs(normal), vec3(1.0));
+        float sky = max(pow(clamp(flatNormalUp * 0.5 + 0.5, 0.0, 1.0), 0.1) + direction, 0.2 + (1.0 - skylight) * 0.8);
         #if indirect_effect == 1
             sky = min(sky, mix(0.95, 2.5, pow(1.0 - sqrt(1.0 - clamp(visibility, 0.0, 1.0)), 2.0)));
         #endif
@@ -992,7 +993,7 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
             // The main-view SSAO includes foreground geometry at a different location.
             // Use the destination mesh's baked visibility for the directional sky response.
             float ao = lodDistance > 0.0 ? 0.0 : vanillaAo;
-            float skylight = blissDirectionalSkylight(destinationNormal, destinationNormal.y,
+            float skylight = blissDirectionalSkylight(destinationNormal, vec3(0.0, 1.0, 0.0), destinationNormal.y,
                 abs(mask - 0.60) < 0.01, light, 1.0 - ao);
             vec3 minimumLight = vec3(1.0 + 0.7 * dot(destinationNormal, toDestination * direction));
             vec3 skyLight = averageSkyCol_Clouds / 30.0;
@@ -1355,6 +1356,12 @@ void main() {
 			if (!auramGlacioDimension) Background += toLinear(texture2D(colortex10, texcoord).rgb * 5.0) * 15.0;
 		#endif
 
+        #ifdef AURAM_ORBITAL_BACKDROP
+            // The sky branch only runs where neither regular terrain nor LoD supplied opaque depth.
+            vec4 backdrop = texelFetch2D(colortex10, ivec2(gl_FragCoord.xy), 0);
+            if (backdrop.a > 0.5) Background = toLinear(backdrop.rgb);
+        #endif
+
 		#if defined OVERWORLD_SHADER && defined VOLUMETRIC_CLOUDS && !defined CLOUDS_INTERSECT_TERRAIN
 			vec4 Clouds = texture2D_bicubic_offset(colortex0, texcoord*CLOUDS_QUALITY, noise, RENDER_SCALE.x);
 			Background = Background * Clouds.a + Clouds.rgb;
@@ -1517,7 +1524,13 @@ void main() {
 	/////////////////////////////////////////////////////////////////////////////////
 
 		#if defined OVERWORLD_SHADER
-            float skylight = blissDirectionalSkylight(slopednormal, viewToWorld(FlatNormals).y, isGrass, lightmap.y, SSAO_SSS.x);
+            #if indirect_effect <= 2
+                vec3 surfaceUp = auramSurfaceUp(feetPlayerPos);
+                float skylight = blissDirectionalSkylight(slopednormal, surfaceUp,
+                    dot(viewToWorld(FlatNormals), surfaceUp), isGrass, lightmap.y, SSAO_SSS.x);
+            #else
+                float skylight = auramCubeViewFace == 0 ? 2.5 : 1.0;
+            #endif
 
 			Indirect_lighting += doIndirectLighting(AmbientLightColor * skylight, MinimumLightColor, lightmap.y);
 
@@ -1553,7 +1566,7 @@ void main() {
 
 			vec3 surfaceLpvPos = GetLpvPosition(feetPlayerPos);
 			bool smallEmitter = auramLpvUseEmitterCell(opaqueMasks, surfaceLpvPos);
-			vec3 lpvPos = smallEmitter ? auramLpvEmitterPosition(surfaceLpvPos) : surfaceLpvPos + normalOffset;
+			vec3 lpvPos = smallEmitter ? auramLpvEmitterPosition(surfaceLpvPos) : surfaceLpvPos + cubeFieldDirection(normalOffset);
 		#else
 			const vec3 lpvPos = vec3(0.0);
 		#endif

@@ -1,6 +1,7 @@
 package dev.auram.photon.compat.mixin;
 
 import dev.auram.photon.compat.lpv.HeldLightSources;
+import dev.auram.photon.compat.lpv.PlanetFieldView;
 import net.irisshaders.iris.gl.state.FogMode;
 import net.irisshaders.iris.gl.uniform.DynamicUniformHolder;
 import net.irisshaders.iris.uniforms.CommonUniforms;
@@ -14,5 +15,6 @@ abstract class IrisHeldLightUniformsMixin {
     @Inject(method = "addDynamicUniforms", at = @At("TAIL"))
     private static void auramBliss$addHeldLights(DynamicUniformHolder uniforms, FogMode mode, CallbackInfo callback) {
         HeldLightSources.addUniforms(uniforms);
+        PlanetFieldView.addUniforms(uniforms);
     }
 }

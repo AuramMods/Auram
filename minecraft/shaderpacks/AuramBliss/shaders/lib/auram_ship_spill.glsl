@@ -1,4 +1,5 @@
 #include "/lib/auram_ship_fields.glsl"
+#include "/lib/auram_cube_field.glsl"
 
 uniform sampler3D auramShipLight;
 uniform vec3 auramShipSpillMin;
@@ -7,7 +8,7 @@ uniform vec3 auramShipSpillMax;
 // Seed open world voxels in a one-block shell around the hull. The world LPV then
 // propagates this boundary value using its own terrain, materials and face masks.
 vec3 auramShipBoundaryLight(ivec3 voxel, vec3 tint) {
-    vec3 position = vec3(voxel - ivec3(LpvSize / 2u)) + 0.5 - fract(cameraPosition);
+    vec3 position = viewFromFieldRelativePosition(vec3(voxel - ivec3(LpvSize / 2u)) + 0.5, cameraPosition);
     if (any(lessThan(position, auramShipSpillMin)) || any(greaterThan(position, auramShipSpillMax)))
         return vec3(0.0);
     vec3 boundary = vec3(0.0);

@@ -1,11 +1,11 @@
+#include "/lib/auram_cube_field.glsl"
 #ifdef BLISS_RASTER_LPV
     ivec4 auram_photon_voxel = ivec4(0);
     #include "/lib/lpv_unpack.glsl"
 #endif
 
 ivec3 GetVoxelIndex(const in vec3 playerPos) {
-	vec3 cameraOffset = fract(cameraPosition);
-	return ivec3(floor(playerPos + cameraOffset) + VoxelSize3/2u);
+	return ivec3(floor(fieldRelativePosition(playerPos, cameraPosition)) + VoxelSize3/2u);
 }
 
 void SetVoxelBlock(const in vec3 playerPos, const in uint blockId) {
@@ -38,7 +38,11 @@ void PopulateShadowVoxel(const in vec3 playerPos) {
 			voxelId = renderStage == MC_RENDER_STAGE_TERRAIN_SOLID ? BLOCK_LPV_SOLID : BLOCK_LPV_IGNORE;
 		}
 
-		originPos += at_midBlock.xyz/64.0;
+		vec3 toCenter = at_midBlock.xyz/64.0;
+        #ifndef BLISS_RASTER_ENTITY_PASS
+            if (auramCubeViewFace != 0) toCenter = mat3(shadowModelViewInverse) * mat3(gl_ModelViewMatrix) * toCenter;
+        #endif
+        originPos += toCenter;
 	}
 	
 	// Raster entity lighting runs in its own pass with a dedicated integer palette.

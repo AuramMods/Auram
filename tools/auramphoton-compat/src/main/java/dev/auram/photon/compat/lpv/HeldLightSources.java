@@ -77,21 +77,23 @@ public final class HeldLightSources {
         LOCAL.zero();
         if (level == null) return;
 
-        var camera = CameraUniforms.getUnshiftedCameraPosition();
+        var camera = new Vector3d(CameraUniforms.getUnshiftedCameraPosition());
+        boolean folded = PlanetFieldView.project(level, camera) != 0;
         var cameraBlock = CameraUniforms.getCameraPositionInt(camera);
         float partialTick = CapturedRenderingState.INSTANCE.getTickDelta();
         Player local = client.f_91074_;
         if (local != null && !local.m_5833_()) {
             var eye = local.m_20299_(partialTick);
-            LOCAL.set((float) (eye.f_82479_ - cameraBlock.x),
-                    (float) (eye.f_82480_ - 0.45 - cameraBlock.y),
-                    (float) (eye.f_82481_ - cameraBlock.z),
+            var hand = new Vector3d(eye.f_82479_, eye.f_82480_ - 0.45, eye.f_82481_);
+            if (folded) PlanetFieldView.project(level, hand);
+            LOCAL.set((float) (hand.x - cameraBlock.x), (float) (hand.y - cameraBlock.y),
+                    (float) (hand.z - cameraBlock.z),
                     paletteId(local.m_21205_()) + PALETTE_SIZE * paletteId(local.m_21206_()));
         }
         // The clients already know what tracked players are holding through normal equipment sync.
         for (Player player : level.m_6907_()) {
             if (MIN.w == SOURCES.length) break;
-            if (player != local) addPlayer(player, camera, cameraBlock, partialTick);
+            if (player != local) addPlayer(level, player, camera, cameraBlock, partialTick, folded);
         }
         if (MIN.w == 0) {
             MIN.zero();
@@ -99,21 +101,22 @@ public final class HeldLightSources {
         }
     }
 
-    private static void addPlayer(Player player, Vector3d camera, Vector3i cameraBlock, float partialTick) {
+    private static void addPlayer(ClientLevel level, Player player, Vector3d camera, Vector3i cameraBlock, float partialTick, boolean folded) {
         if (player.m_5833_()) return;
         var eye = player.m_20299_(partialTick);
-        double dx = eye.f_82479_ - camera.x;
-        double dy = eye.f_82480_ - camera.y;
-        double dz = eye.f_82481_ - camera.z;
-        if (dx * dx + dy * dy + dz * dz > RANGE_SQUARED) return;
+        var point = new Vector3d(eye.f_82479_, eye.f_82480_, eye.f_82481_);
+        if (folded && PlanetFieldView.project(level, point) == 0) return;
+        if (point.distanceSquared(camera) > RANGE_SQUARED) return;
         int main = paletteId(player.m_21205_());
         int off = paletteId(player.m_21206_());
         if (main == 0 && off == 0) return;
 
         int slot = (int) MIN.w;
-        float x = (int) Math.floor(eye.f_82479_) - cameraBlock.x;
-        float y = (int) Math.floor(eye.f_82480_ - 0.45) - cameraBlock.y;
-        float z = (int) Math.floor(eye.f_82481_) - cameraBlock.z;
+        point.set(eye.f_82479_, eye.f_82480_ - 0.45, eye.f_82481_);
+        if (folded) PlanetFieldView.project(level, point);
+        float x = (int) Math.floor(point.x) - cameraBlock.x;
+        float y = (int) Math.floor(point.y) - cameraBlock.y;
+        float z = (int) Math.floor(point.z) - cameraBlock.z;
         SOURCES[slot].set(x, y, z, main + off * PALETTE_SIZE);
         MIN.set(Math.min(MIN.x, x), Math.min(MIN.y, y), Math.min(MIN.z, z), slot + 1);
         MAX.set(Math.max(MAX.x, x), Math.max(MAX.y, y), Math.max(MAX.z, z), 0);

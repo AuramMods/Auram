@@ -15,20 +15,22 @@
     "opaqueDrawBuffers": [1, 8, 15],
 #endif
 #ifdef DISTANT_HORIZONS
-    "translucentDrawBuffers": [2, 7],
+    "translucentDrawBuffers": [2, 7, 11],
 #else
     // Stage premultiplied color and material until near cutout geometry has finished.
-    "translucentDrawBuffers": [13, 3],
+    "translucentDrawBuffers": [13, 3, 11],
 #endif
     "blending": {
         "-1": "off",
-        "0": "SRC_ALPHA ONE_MINUS_SRC_ALPHA ONE_MINUS_DST_ALPHA ONE"
+        "0": "SRC_ALPHA ONE_MINUS_SRC_ALPHA ONE_MINUS_DST_ALPHA ONE",
+        "2": "SRC_ALPHA ONE_MINUS_SRC_ALPHA ONE ONE_MINUS_SRC_ALPHA"
     },
     "samplers": ["noisetex", "colortex4", "colortex5", "vxDepthTexOpaque"],
     "uniforms": [
         "vxViewProj", "vxViewProjInv", "vxViewProjPrev",
         "vxModelView", "vxModelViewInv", "vxModelViewPrev",
         "vxProj", "vxProjInv", "vxProjPrev",
+        "auramCubeViewFace", "auramCubeCameraFraction", "auramCubeCameraCell",
         "vxNear", "vxFar", "vxNearRenderDistance",
         "gbufferModelView", "gbufferModelViewInverse",
         "gbufferProjection", "gbufferProjectionInverse",

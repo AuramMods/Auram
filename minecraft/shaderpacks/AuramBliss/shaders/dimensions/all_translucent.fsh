@@ -108,6 +108,8 @@ uniform vec3 nsunColor;
 #include "/lib/sky_gradient.glsl"
 #include "/lib/water_cloud_reflection.glsl"
 #include "/lib/waterBump.glsl"
+#include "/lib/auram_cube_history.glsl"
+#include "/lib/auram_cube_water.glsl"
 
 #if defined BorderFog && defined OVERWORLD_SHADER
 	#include "/lib/border_fog.glsl"
@@ -585,7 +587,7 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 	TangentNormal = NormalTex.xy*0.5+0.5;
 	
 	#ifndef HAND
-		if (isWater){
+		if (isWater && auramCubeViewFace == 0){
 			vec3 posxz = (mat3(gbufferModelViewInverse) * viewPos + gbufferModelViewInverse[3].xyz) + cameraPosition;
 			
 			// make the waves flow in the direction the water faces, except for perfectly up facing parts.
@@ -602,6 +604,14 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 	#endif
 
 	normal = applyBump(tbnMatrix, NormalTex.xyz, 1.0);
+    #ifndef HAND
+        if (isWater && auramCubeViewFace != 0) {
+            vec3 relative = (gbufferModelViewInverse * vec4(viewPos, 1.0)).xyz;
+            vec2 tangentBump;
+            normal = worldToView(auramCubeWaterNormal(relative, viewToWorld(normalMat.xyz), tangentBump));
+            TangentNormal = tangentBump / 6.0 + 0.5;
+        }
+    #endif
 
 	gl_FragData[2] = vec4(encodeVec2(TangentNormal), encodeVec2(GLASS_TINT_COLORS.rg), encodeVec2(GLASS_TINT_COLORS.ba), 1.0);
 
@@ -668,9 +678,10 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 		if (auramTentInterior) AmbientLightColor = auramTentNeutralLight(AmbientLightColor);
 
 		vec3 ambientcoefs = worldSpaceNormal / dot(abs(worldSpaceNormal), vec3(1.0));
-		float SkylightDir = ambientcoefs.y*1.5;
+		vec3 surfaceUp = auramSurfaceUp(feetPlayerPos);
+		float SkylightDir = dot(ambientcoefs, surfaceUp)*1.5;
 		
-		float skylight = max(pow(viewToWorld(flatnormal).y*0.5+0.5,0.1) + SkylightDir, 0.2);
+		float skylight = max(pow(clamp(dot(viewToWorld(flatnormal), surfaceUp)*0.5+0.5, 0.0, 1.0),0.1) + SkylightDir, 0.2);
 		AmbientLightColor *= skylight;
 		
 		Indirect_lighting = doIndirectLighting(AmbientLightColor, MinimumLightColor, lightmap.y);
@@ -719,7 +730,7 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 
 		vec3 surfaceLpvPos = GetLpvPosition(feetPlayerPos);
 		bool smallEmitter = auramLpvUseEmitterCell(lpvMaterialMask, surfaceLpvPos);
-		vec3 lpvPos = smallEmitter ? auramLpvEmitterPosition(surfaceLpvPos) : surfaceLpvPos + normalOffset;
+		vec3 lpvPos = smallEmitter ? auramLpvEmitterPosition(surfaceLpvPos) : surfaceLpvPos + cubeFieldDirection(normalOffset);
 	#else
 		const vec3 lpvPos = vec3(0.0);
 	#endif
@@ -844,13 +855,13 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 			#ifdef SCREENSPACE_REFLECTIONS
 				float reflectLength = 0.0;
 				vec3 rtPos = rayTrace(reflectedVector, viewPos.xyz, interleaved_gradientNoise_temporal(), fresnel, isEyeInWater == 1,reflectLength);
-				if (rtPos.z < 1.0){
-					vec3 previousPosition = mat3(gbufferModelViewInverse) * toScreenSpace(rtPos) + gbufferModelViewInverse[3].xyz + cameraPosition-previousCameraPosition;
+				if (rtPos.z < 1.0 && auramHistoryAvailable()){
+					vec3 previousPosition = auramPreviousPlayerPosition(mat3(gbufferModelViewInverse) * toScreenSpace(rtPos) + gbufferModelViewInverse[3].xyz, cameraPosition - previousCameraPosition);
 					previousPosition = mat3(gbufferPreviousModelView) * previousPosition + gbufferPreviousModelView[3].xyz;
 					previousPosition.xy = projMAD(gbufferPreviousProjection, previousPosition).xy / -previousPosition.z * 0.5 + 0.5;
 					vec2 historyEdge = min(previousPosition.xy, 1.0 - previousPosition.xy) / texelSize;
                     float historyCoverage = smoothstep(0.5, 16.0, min(historyEdge.x, historyEdge.y));
-                    if (historyCoverage > 0.0) {
+                    if (previousPosition.z < 0.0 && historyCoverage > 0.0) {
                         Reflections.a = historyCoverage;
 						Reflections.rgb = texture2D(colortex5, previousPosition.xy).rgb * Metals;
 					}

@@ -29,7 +29,7 @@ void main() {
 		vec4 COLOR = texture2D(texture, texcoord.xy)*color;
 		#ifdef AURAM_BLISS_ASTRAL_SKY
 			if (auramAstralConstellation != 0) {
-				gl_FragData[0] = vec4(COLOR.rgb / 5.0, COLOR.a);
+				gl_FragData[0] = vec4(COLOR.rgb / 5.0, 0.0);
 				return;
 			}
 			#if RESOURCEPACK_SKY == 0
@@ -51,7 +51,7 @@ void main() {
 
 		COLOR.rgb = max(COLOR.rgb - COLOR.rgb * interleaved_gradientNoise()*0.05, 0.0);
 		
-		gl_FragData[0] = vec4(COLOR.rgb/5.0, COLOR.a);
+		gl_FragData[0] = vec4(COLOR.rgb/5.0, 0.0);
 	#else
 		discard;
 	#endif
