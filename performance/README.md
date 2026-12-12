@@ -12,6 +12,15 @@ not only the three largest costs. A benchmark set should feed many fixes, and a
 new full benchmark should be needed once per checkpoint, not after every one or
 two fixes.
 
+The first phase goes after waste: work that runs more often than its result
+can change, runs when nothing would notice, or runs on the server thread or
+render thread when it could run later or elsewhere. Phase 1 fixes are small
+and local to one mod or call site. Broad mechanisms come later. See
+[Phase 1: wasted work](#phase-1-wasted-work).
+
+All benchmark numbers come from [perfkit](tools/README.md), the command-line
+index over `performance/benchmarks/`. Agents follow [AGENTS.md](AGENTS.md).
+
 ## Principles
 
 1. **Absolute units, never percentages.** Every cost is recorded as time or
@@ -24,11 +33,13 @@ two fixes.
    thin across a mod, and the same mistake repeated in many mods.
 3. **Group by root cause.** Findings are clustered into families by the kind
    of mistake (blocking chunk access, idle ticking, per-tick serialization).
-   When one mechanism can fix a whole family, that is the issue, and the
-   individual call sites become its sub-issues.
-4. **Remove work before speeding it up.** Work that has no visible effect is
-   removed first. Allocations are removed at the source rather than pooled
-   (see [allocation policy](#allocation-policy)).
+   When one small mechanism can fix a whole family, that is the issue, and the
+   individual call sites become its sub-issues. Larger shared mechanisms wait
+   for phase 2.
+4. **Remove work before speeding it up.** Work with no visible effect is
+   removed, and work that runs more often than its result changes is made to
+   run less often, before anything is optimized. Allocations are removed at
+   the source rather than pooled (see [allocation policy](#allocation-policy)).
 5. **Prove fixes one at a time, confirm them together.** Each fix is proven by
    a focused fixture that checks output is unchanged (parity) and measures the
    one change, as in [#4](https://github.com/AuramMods/Auram/issues/4). Full-pack
@@ -39,6 +50,72 @@ two fixes.
 7. **Real operations decide.** Workers run the real build, test, push and
    release. A failure of the real operation is the signal to stop or retry.
    Nothing is skipped because of a guess made from secondary evidence.
+
+## Phase 1: wasted work
+
+Server cost in this pack depends mostly on what is loaded, not on how many
+players are online: the loaded chunks, the entities and block entities in
+them, and the housekeeping that hundreds of mods run every tick on the server
+thread and the client render thread. Much of that housekeeping does not need
+to happen at the rate, at the time or on the thread where it happens now.
+
+For example, suppose Dynamic Surroundings scans the blocks around the player
+every client tick to choose ambient sounds. The surroundings rarely change
+within a second, and the scan only reads the client's local copy of the world.
+It could run once per second, spread its scan over several ticks, or run on a
+background thread from a snapshot, and the player would hear the same thing.
+
+### Levers
+
+For each cost, check the levers in this order. The earlier ones remove work,
+the later ones only make it cheaper.
+
+| Lever | Question | Typical change |
+|---|---|---|
+| Skip | Does the result have any visible effect? | Return early when idle, empty, unloaded, out of range or unchanged |
+| Throttle | Is it computed more often than the result can change or be noticed? | Run every N ticks or once per second, or only when a dirty flag is set |
+| Spread | Does a batch of work land in a single tick? | Process a fixed budget per tick, or stagger by entity ID or position hash |
+| Defer | Is the result needed now? | Compute on first use, or after the tick or frame |
+| Offload | Must it run on the server or render thread? | Compute from a snapshot on a background executor, apply the result on the owning thread |
+| Coalesce | Do several mods or call sites compute the same thing? | Compute once per tick and share it, or batch the requests |
+| Cache | Is the same input computed again? | Memoize with explicit invalidation |
+| Cheapen | If it really must run this often | Fewer allocations, better data structures, less indirection |
+
+### Rate audit
+
+Each hot frame gets two rates: how often it runs (`runs_every`) and how often
+its result is needed or can change (`result_needed_every`). A large gap
+between them is a phase 1 finding. The first rate comes from perfkit (cost
+per tick, call counts, `perf timeline`). The second comes from reading the
+code: what consumes the result, what invalidates it, and whether the player or
+the simulation could tell the difference.
+
+### Offloading rules
+
+- The server's 4 cores are shared with worldgen, lighting, IO and LOD workers.
+  Offloading must not raise total CPU per tick, so skip and throttle come
+  before offload.
+- A background task reads only immutable or copied data, never live world,
+  chunk or entity state that the owning thread mutates. Results are applied
+  on the owning thread.
+- Server work whose result affects game state in the same tick (block
+  updates, redstone, entity movement, inventories) is not throttled, deferred
+  or offloaded unless the change is shown to be equivalent.
+- Client cosmetic work (sounds, particles, ambient effects, HUD values,
+  tooltips) tolerates staleness and is the first place to look.
+
+### Scope
+
+Phase 1 fixes are small and local: an early return, a tick interval, a dirty
+flag, a cache, a per-tick budget, or moving one computation to an existing
+executor. Each lives in one mod, as an AuramCore mixin or a direct patch to an
+owned mod. Phase 1 does not introduce shared frameworks such as a pack-wide
+scheduler, a priority thread pool for mod housekeeping or a common caching
+layer.
+
+Ideas of that kind are filed as `phase:2` issues that list the phase 1 issues
+that would use them. A human reviews them once phase 1 has shown which
+patterns repeat often enough to justify one mechanism.
 
 ## Targets
 
@@ -68,10 +145,16 @@ work, not more hardware.
 
 | Measure | Goal |
 |---|---|
-| p95 MSPT, steady-state scenarios at the target player count | ≤ 25 ms |
+| p95 MSPT, steady-state scenarios at the pack's default view and simulation distance | ≤ 25 ms |
 | Ticks over 100 ms outside new-chunk generation | 0 |
 | Total CPU time per tick, all threads | reduced at every checkpoint |
-| Idle floor (no players, then 1 idle player) | recorded at checkpoint 0, then driven down |
+| Server-thread ms per tick per 1,000 loaded chunks | recorded at checkpoint 0, then driven down |
+| Idle floor (spawn chunks only, then 1 idle player) | recorded at checkpoint 0, then driven down |
+
+Player count matters little on its own. Cost follows the loaded chunks and
+what is in them, so server costs are compared at a known chunk, entity and
+block entity count. spark records these per minute (`perf info`,
+`perf timeline`).
 
 Total CPU per tick matters because worldgen, lighting, LOD and IO workers
 compete with the server thread for the same 4 cores. A change that moves work
@@ -94,6 +177,7 @@ checkpoint, and retained heap must stay flat over the soak.
 | Frame | `Render thread`, under `GameRenderer.render`, plus chunk builder threads | ms per frame |
 | GPU | GL timer queries, Metal system trace | ms per frame per pass |
 | Allocation | per thread | bytes per tick or frame, and MB/s |
+| Load | server costs against spark's loaded chunk, entity and block entity counts | ms per tick per 1,000 chunks |
 
 Sampled time is samples × interval for the thread. The server tick rate is
 fixed at 20 TPS while it keeps up, so server costs divide by the tick count in
@@ -102,6 +186,9 @@ other per-frame cost look larger per second. Client costs therefore divide by
 the frame count recorded during the capture. CPU-cost comparisons between two
 builds also run at a fixed FPS cap that both builds can hold. Throughput and
 FPS captures run at the player settings.
+
+perfkit's `--per auto` divides by the tick count spark recorded. Per-frame
+costs need the frame count from the capture's `frames` data.
 
 ## Scenario matrix
 
@@ -118,7 +205,7 @@ Scenario definitions will live in `performance/scenarios/<id>.md`.
 | `base` | Dense base with machines, storage and farms | ✓ | ✓ |
 | `combat` | Mob-dense fight | ✓ | ✓ |
 | `dims` | Nether and modded dimensions | ✓ | spot check |
-| `mp` | N players spread across the world | | ✓ |
+| `spread` | Several separate loaded areas far apart (players or force-loaded chunks), with the same chunk count every run | | ✓ |
 | `soak` | 60 minutes or more of mixed play | ✓ | ✓ |
 
 ### Capture kinds
@@ -156,15 +243,23 @@ doing work. CPU render fixes do not raise FPS in a scenario limited by the GPU.
 
 ## Capture storage and manifest
 
-Raw captures stay out of Git, in the existing benchmark archive:
-`~/Documents/Auram Benchmarks/<YYYY-MM-DD>-checkpoint-<n>/`. Checkpoint reports
-and summary tables are committed under `performance/checkpoints/`.
+Raw captures go in `performance/benchmarks/<capture>/`, one folder per capture
+session, for example `performance/benchmarks/2026-12-20-checkpoint-0/`. The
+folder is gitignored. perfkit reads it from this checkout, or from the main
+checkout when run in a linked worktree. Agents' working notes go in an
+`analysis/` folder inside the capture folder, which perfkit does not index.
+Checkpoint reports and summary tables are committed under
+`performance/checkpoints/`.
+
+Older captures in `~/Documents/Auram Benchmarks/` are copied into
+`performance/benchmarks/` to be analyzed.
 
 Capture IDs follow `b<build>-<side>-<scenario>-<kind>-r<run>`, where side is
 `sp` (singleplayer), `cl` (client joined to a dedicated server) or `ds`
 (dedicated server). Example: `b1491-ds-base-cpu-r2`.
 
-Each capture has a `<id>.json` manifest next to it:
+Each capture has a `<id>.json` manifest next to it, which perfkit indexes as
+metadata:
 
 ```json
 {
@@ -191,6 +286,7 @@ Each capture has a `<id>.json` manifest next to it:
   "save": "<save name and copy hash>",
   "route": "performance/scenarios/base.md",
   "players": 1,
+  "loaded_chunks": 0,
   "warmup_discarded_s": 60,
   "duration_s": 300,
   "frame_count": 0,
@@ -200,40 +296,40 @@ Each capture has a `<id>.json` manifest next to it:
 }
 ```
 
-## Ledger tool
+## perfkit
 
-`tools/perf-ledger/` (to be built) turns captures into flat tables that agents
-analyze with scripts instead of reading the spark viewer.
+[perfkit](tools/README.md) indexes every file in `performance/benchmarks/`
+into one SQLite database and answers questions from the command line with
+`performance/perf <command>`. It reads spark CPU and allocation profiles,
+spark heap summaries, JProfiler HTML exports of any view, JFR recordings, GC
+logs, Forge and server logs, and CSV, JSON and text files. It translates SRG
+names to Mojang names, attributes classes to mods, detects duplicate exports,
+normalizes costs per tick, second or minute, and lines sources up by mod, by
+wall-clock time, and before against after.
 
-- **Inputs:** `.sparkprofile` files (protobuf, using spark's published schema),
-  JFR recordings (extending the approach in
-  [`CpuSamples.java`](../tools/aurambliss-qa/CpuSamples.java)), frame CSVs,
-  GC logs and manifests.
-- **Mod attribution:** a map from Java package to jar, built from
-  `minecraft/mods`. Frames injected by Mixin are attributed using the
-  `-Dmixin.debug.export=true` output.
-- **`ledger.csv`:** one row per capture, thread group, root (tick, frame or
-  worker) and frame, with self and total time, per-unit cost, allocated bytes
-  per unit, owning mod, and how many runs contained it.
-- **Rollups:** `by-mod.csv` (cost per mod), `by-family.csv` (cost per
-  root-cause family, using frame patterns in `families.yaml`) and `hooks.csv`
-  (a census of listeners on hot Forge events and mixins on hot vanilla
-  methods, from a small AuramCore debug command and the mixin export).
-- **`diff <a> <b>`:** per-frame and per-mod deltas between two ledgers, with
-  noise bands from run-to-run variance. Only changes outside the noise band
-  are flagged.
-- **`verify <issue>`:** reads the frames in an issue's evidence block and
-  reports their before and after cost per unit. Checkpoints use it to confirm
-  or reopen issues.
+Agents take every number from the captures through perfkit
+([AGENTS.md](AGENTS.md)). The per-mod totals, rate audit, callers of generic
+frames, cross-source line-ups and before/after comparisons in this plan are
+perfkit commands. A capture type it cannot read gets a reader before it is
+analyzed.
 
-The tool is checked against at least one capture by comparing its totals with
-the spark viewer before any agent relies on it.
+Not built yet. Each is added when the campaign needs it:
+
+- Per-frame normalization from a frame-count capture. Today `--per auto`
+  divides by spark's tick count.
+- Noise bands from repeated runs in `compare`, so only changes outside
+  run-to-run variance are flagged.
+- A rollup by root-cause family, using frame patterns in a `families.yaml`.
+- A census of listeners on hot Forge events and mixins on hot vanilla methods,
+  from an AuramCore debug command and `-Dmixin.debug.export=true` output.
+- `verify <issue>`, which reads an issue's evidence block and reports the
+  before and after cost of its frames.
 
 ## Harvest lanes
 
-Harvest agents are read-only. They read ledgers and, when forming a
-hypothesis, the source of owned mods or decompiled classes of third-party
-mods. They write candidates in the [candidate format](#candidate-format) and
+Harvest agents are read-only. They query perfkit and, when forming a
+hypothesis, read the source of owned mods or decompiled classes of
+third-party mods. They write candidates in the [candidate format](#candidate-format) and
 never file issues. One lead does the synthesis and filing, so several lanes
 reporting the same root cause produce one issue.
 
@@ -253,13 +349,17 @@ that tick while idle), random and scheduled ticks, chunk loading and waits
 (`managedBlock`, `join`), worldgen on the main thread, saves, datapack
 functions, mod handlers on server, level and player tick events, AI and
 pathfinding, and packet encoding and sync. Workers are measured as total CPU
-per tick. Spike captures are analyzed separately from steady state.
+per tick. Spike captures are analyzed separately from steady state. Costs are
+read against loaded chunks, entities and block entities. Every mod handler on
+a server, level or player tick event gets a rate audit.
 
 ### `ctick`
 
 Under `Minecraft.tick`: client level and entity tick, particles, sound
 (including Dynamic Surroundings), mod client tick handlers, HUD state updates,
-and packet handling on the main thread.
+and packet handling on the main thread. Every mod client tick handler gets a
+rate audit. Cosmetic work (sounds, particles, ambient effects, HUD values) is
+the first candidate for throttling and offloading.
 
 ### `frame`
 
@@ -290,28 +390,33 @@ performance and efficiency cores on Apple Silicon. Starts from
 
 ### Lenses
 
-Every lane applies every lens:
+Every lane applies every lens. In phase 1, the rate audit and wasted-work
+lenses come first.
 
 1. **Threshold sweep.** Record every frame above the noise floor.
 2. **Per-mod totals.** A mod costing 3 ms spread across 40 methods never
    appears in a top list, but it becomes one issue.
-3. **Shared-hook fan-out.** Count the listeners on hot Forge events and the
+3. **Rate audit.** Compare how often each hot frame runs with how often its
+   result is needed, and name the [lever](#levers) that closes the gap.
+4. **Wasted work.** Work with no visible effect: idle block entities ticking,
+   recomputing unchanged values, rendering hidden things, redundant syncs.
+5. **Shared-hook fan-out.** Count the listeners on hot Forge events and the
    mixins injected into hot vanilla methods. Each is cheap, but together they
    cost a lot.
-4. **Root-cause families.** Classify findings by the kind of mistake rather
-   than the method. Starting families: blocking chunk access, full NBT
-   serialization each tick, capability lookups that allocate, streams and
-   lambdas in hot loops, `BlockPos` churn, entity area scans, syncing
-   unchanged data, unneeded relighting or remeshing, per-frame copies, and
-   idle ticking. Issues #1, #8, #9 and #11 were all blocking chunk access, so
-   one general fix could have covered them and any others.
-5. **Fixed overhead.** Cost that is the same in every scenario, starting with
+6. **Root-cause families.** Classify findings by the kind of mistake rather
+   than the method. Starting families: per-tick area or block scans, polling
+   where an event exists, recomputing rarely changing results every tick,
+   blocking chunk access, full NBT serialization each tick, capability lookups
+   that allocate, streams and lambdas in hot loops, `BlockPos` churn, entity
+   area scans, syncing unchanged data, unneeded relighting or remeshing,
+   per-frame copies, string building and logging on hot paths, and idle
+   ticking. Issues #1, #8, #9 and #11 were all blocking chunk access, so one
+   general fix could have covered them and any others.
+7. **Fixed overhead.** Cost that is the same in every scenario, starting with
    `idle`, is paid all the time.
-6. **Wasted work.** Work with no visible effect: idle block entities ticking,
-   recomputing unchanged values, rendering hidden things, redundant syncs.
-7. **Spikes versus steady state.** p99 stalls usually have different causes
+8. **Spikes versus steady state.** p99 stalls usually have different causes
    (GC, saves, chunk joins) than averages.
-8. **Redundancy, settings and contention.** Two mods doing one job, cheap
+9. **Redundancy, settings and contention.** Two mods doing one job, cheap
    config wins, and worker pools competing with the main threads.
 
 ### Candidate format
@@ -330,10 +435,17 @@ cost:
 alloc:
   base: 2.1 MB/tick
 runs_seen: 3/3
-lenses: [mod-total, waste]
+sources: ["#12", "#13", "#14"]
+evidence: perf top 12 --thread '^Server thread$' --mod examplemod --by total
+lenses: [mod-total, rate-audit, waste]
 family: idle-ticking
+runs_every: every tick, per machine
+result_needed_every: when the input inventory changes
+lever: skip                  # skip | throttle | spread | defer | offload | coalesce | cache | cheapen
+offloadable: no              # yes | no | needs-snapshot
 hypothesis: Every machine looks up its recipe each tick even with empty input.
 fix_shape: auramcore-mixin   # auramcore-mixin | owned-mod | config | shader | jvm | remove
+phase: 1                     # 1 local fix | 2 needs a shared mechanism
 confidence: high             # high | medium | low
 notes: ""
 ```
@@ -350,12 +462,14 @@ The lead turns all candidates into issues:
    call tree, their gains do not add up and one may hide the other. Overlaps
    become `Depends on` links. Candidates without overlaps can be fixed in
    parallel from the same baseline.
-4. **Choose the fix shape:** general mechanism, single patch, config change,
-   shader change, JVM change, or removal.
+4. **Choose the fix shape and phase:** single patch, small family fix, config
+   change, shader change, JVM change, or removal. A fix that needs a new
+   shared mechanism is `phase:2`.
 5. **Score.** Priority = (absolute gain × time players spend in that scenario ×
    confidence) ÷ (effort × risk). The targets decide which scenarios count
    most: the question per checkpoint is which set of fixes brings the worst
-   scenario under its target.
+   scenario under its target. In phase 1, cheap low-risk fixes such as an
+   early return or a tick interval rank above larger changes of similar gain.
 6. **File.** A candidate is filed when its gain is outside the noise band and
    it reaches 0.25 ms per tick or frame, or 1 MB/s, or belongs to a family or
    mod whose total does. Smaller items are listed inside their family or mod
@@ -376,6 +490,7 @@ state and priority, and the issue body carries numbers and dependencies.
 | Group | Labels |
 |---|---|
 | Campaign | `perf` (all campaign issues); `bug` for non-performance bugs found along the way |
+| Phase | `phase:1` (local fix), `phase:2` (needs a shared mechanism, human review before ready) |
 | Area | `area:server-tick`, `area:client-tick`, `area:render`, `area:alloc`, `area:worldgen`, `area:memory`, `area:jvm` |
 | Fix location | `fix:auramcore`, `fix:owned-mod`, `fix:config`, `fix:shader`, `fix:jvm` |
 | Family | `family:<name>`, for example `family:blocking-chunk` |
@@ -465,7 +580,8 @@ a deployed pack release.
 ### Pick
 
 List open issues labeled `perf` and `status:ready`. Order by priority, then by
-age. Skip any issue whose `Depends on` list contains an open issue. Take the
+age. A `phase:2` issue only gets `status:ready` after a human has reviewed
+it. Skip any issue whose `Depends on` list contains an open issue. Take the
 first remaining issue.
 
 ### Claim
@@ -500,6 +616,8 @@ Each fix includes:
   each, reported as the median of run medians.
 - Allocation measured alongside CPU.
 - Results in absolute units. FPS claims are not made from a fixture.
+- For a throttle, defer or offload fix: how stale the result may now be, and
+  why that is not noticeable.
 
 The fix PR references the issue as `Refs AuramMods/Auram#N`, not `Fixes`. A
 closing keyword would close the issue when the fix merges, before it reaches
@@ -545,9 +663,13 @@ low, or after any JVM change.
 
 1. Capture the scenario matrix on the current build. At minimum, capture the
    `idle` floor and every cell that a pending issue targets.
-2. Build the ledgers and diff them against the previous checkpoint.
-3. Run `verify` for each `verify:pending` issue. Label it `verify:confirmed`,
-   or reopen it with `verify:no-gain` or `verify:regressed` and the numbers.
+2. Copy the captures into `performance/benchmarks/`, run `perf ingest`, and
+   compare against the previous checkpoint with `perf compare`, `perf mods`
+   and `perf lineup`.
+3. For each `verify:pending` issue, read the cost of its evidence frames in
+   both checkpoints (`perf top <source> --grep <frame>`, or `verify` once it
+   exists). Label it `verify:confirmed`, or reopen it with `verify:no-gain` or
+   `verify:regressed` and the numbers.
 4. Harvest costs that the fixes exposed and file them as `status:triage`.
 5. Write `performance/checkpoints/<n>.md` with the targets table, the diff
    summary and the issues confirmed or reopened.
@@ -616,31 +738,52 @@ a fixture.
 
 ## Running the analysis with multiple agents
 
-The analysis of a checkpoint runs in stages. Stages 2 and 5 run in parallel.
+The analysis of a checkpoint runs in stages. Stages 2, 3 and 5 run in
+parallel. Every agent uses perfkit and follows [AGENTS.md](AGENTS.md).
 
 | Stage | Agents | Output |
 |---|---|---|
-| 0. Ledger tool | 1 | `tools/perf-ledger`, checked against the spark viewer on one capture |
-| 1. Intake | 1 | Manifests for every capture (missing fields listed for the user), ledgers for every capture, and a coverage matrix of scenario cells versus captures |
-| 2. Harvest | 5 in parallel: `server`, `ctick`, `frame`, `alloc`, `config` | `candidates/<lane>.md` in the checkpoint's archive folder |
-| 3. Verify | 1 per lane, in parallel | Every candidate's numbers re-derived from the ledger, with unsupported or misattributed candidates removed |
-| 4. Synthesis | 1 (lead) | Families, overlaps, scores and draft issues for human review, then filed as `status:triage` |
-| 5. Refinement | 1 per issue or small batch, in parallel | Code located, cause confirmed, fix approach, parity and fixture written, label moved to `status:ready` |
+| 1. Intake | 1 | `perf inventory`, `perf ingest` and `perf report <capture>` for every capture folder; manifests checked, with missing fields listed for the user; a coverage matrix of scenario cells against source ids; a perfkit reader for any file it cannot read yet |
+| 2. Harvest | 5 in parallel: `server`, `ctick`, `frame`, `alloc`, `config` | `analysis/candidates-<lane>.md` in the capture folder |
+| 3. Verify | 1 per lane, in parallel | Every candidate's `evidence` command re-run, attribution checked, and unsupported or misattributed candidates removed |
+| 4. Synthesis | 1 (lead) | Families, overlaps, phases, scores and draft issues for human review, then filed as `status:triage` |
+| 5. Refinement | 1 per issue or small batch, in parallel | Code located, cause confirmed, rate gap explained, fix approach, parity and fixture written, label moved to `status:ready` |
 
-Intermediate files (ledgers, candidates, verifier notes) stay in the
-checkpoint's archive folder. The tracker and the committed checkpoint report
-are the durable record.
+The tracker and the committed checkpoint report are the durable record.
+Reports, candidates and verifier notes stay in the capture folder's
+`analysis/` directory.
+
+### Lane starting points
+
+Each harvest agent starts from the intake report and these commands, then
+follows what it finds with `tree --focus`, `callers` and `find`:
+
+| Lane | First commands |
+|---|---|
+| `server` | `perf threads <src>`; `perf top <src> --thread '^Server thread$' -n 200`; `perf mods --thread '^Server thread$'`; `perf tree <src> --thread '^Server thread$' --focus tickServer --depth 12`; `perf timeline --capture <c>` for chunk, entity and MSPT context |
+| `ctick` | `perf top <src> --thread '^Render thread$' --grep 'Minecraft.tick' --by total`; `perf tree <src> --thread '^Render thread$' --focus 'Minecraft.tick$' --depth 12`; `perf mods --thread '^Render thread$'` |
+| `frame` | `perf tree <src> --thread '^Render thread$' --focus 'GameRenderer.render$' --depth 12`; `perf top <src> --thread 'Chunk|Builder|Worker'`; frame CSVs with `perf table` |
+| `alloc` | allocation-mode sources from `perf inventory`; `perf top <src> --group mod`; `perf callers <src> --frame <hot allocating frame>`; `perf heap <src> --group mod`; GC from `perf timeline` and `perf info` |
+| `config` | `perf lineup`; `perf find <modid>` for each heavy mod; `perf log <src>` for log spam and warnings; the mod's config in `minecraft/config` |
 
 A harvest agent's brief contains:
 
-- the lane section of this document and the [lenses](#lenses);
-- the ledger and rollup paths, and the coverage matrix;
+- the lane section and the [lenses](#lenses) of this document, and
+  [Phase 1: wasted work](#phase-1-wasted-work);
+- the capture folders, the intake report and the coverage matrix;
+- the perfkit manual and the lane's starting commands;
 - the [candidate format](#candidate-format) and the output path;
 - the rule that it is read-only: no code, config or tracker changes;
-- the rule that every number must come from the ledger with its capture IDs,
-  and every hypothesis must say whether it was confirmed against source.
+- the rule that every number comes from perfkit, with source ids and the
+  command that produced it, and every hypothesis says whether it was
+  confirmed against source.
 
 The verifier exists because a lane agent can misread call trees,
 double-count nested frames, or attribute a mixin frame to the wrong mod. It
-recomputes every candidate's cost from the ledger and checks the frame
-attribution.
+re-runs each candidate's `evidence` command, checks attribution with
+`perf callers` and `perf modmap --lookup`, and checks that totals were not
+summed across nested frames.
+
+The lead uses `perf lineup` to see where CPU, allocation, heap, lock and log
+evidence point at the same mod, and merges candidates that share frames or
+callers.
