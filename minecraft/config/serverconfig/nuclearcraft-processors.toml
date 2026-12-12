@@ -1,0 +1,46 @@
+#Allow Mekanism gas transfer with NuclearCraft fluid tanks and the Universal Bin.
+enable_mek_gas = true
+#Include legacy fluid aliases in stock recipes. Order: Mekanism, Tech Reborn.
+enable_fluid_recipe_expansion = [true, true]
+#Enable default Melter recipes for ore blocks.
+ore_processing = true
+#Accept processor ingredients that can be combined with the other stored inputs.
+smart_processor_input = true
+#Show particles from running stock and scripted processors.
+processor_particles = true
+#Enable the default recipe catalogs for NuclearCraft processors.
+default_processor_recipes_global = true
+#Enable defaults per processor, in processor_time order. The Electric Furnace uses furnace recipes.
+default_processor_recipes = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+#Manufactory wood yields in order: planks from a log, sticks from a plank.
+manufactory_wood = [6, 4]
+#Divide stock fluid-only batches and their durations by their greatest common divisor.
+factor_recipes = false
+#Legacy conversion factor used for the IndustrialCraft coolant heating recipe.
+#Range: 1 ~ 65536
+rf_per_eu = 16
+
+[rates]
+	#Range: 0.001 ~ 255.0
+	processor_time_multiplier = 1.0
+	#Range: 0.0 ~ 255.0
+	processor_power_multiplier = 1.0
+	processor_time = [400, 800, 800, 400, 400, 600, 800, 600, 3200, 600, 400, 600, 800, 600, 1600, 600, 2400, 1200, 400, 200]
+	processor_power = [20, 10, 10, 20, 10, 10, 40, 20, 40, 10, 0, 40, 10, 20, 10, 10, 10, 10, 20, 20]
+
+[upgrades]
+	#Order: Processor Time, Processor Power, Generator Time, Generator Power.
+	speed_upgrade_power_laws_fp = [1.0, 2.0, 2.0, 1.0]
+	#Order: Processor Time, Processor Power, Generator Time, Generator Power.
+	speed_upgrade_multipliers_fp = [1.0, 1.0, 1.0, 1.0]
+	#Order: Processor Power, Generator Time.
+	energy_upgrade_power_laws_fp = [1.0, 1.0]
+	#Order: Processor Power, Generator Time.
+	energy_upgrade_multipliers_fp = [1.0, 1.0]
+	#Stack limits for Speed Upgrades and Energy Upgrades.
+	upgrade_stack_sizes = [64, 64]
+
+[rock_crusher]
+	#Use the legacy alternate granite and andesite products.
+	alternate_outputs = false
+

@@ -1,0 +1,99 @@
+
+[decay_generator]
+	#Range: 1 ~ 1200
+	update_interval = 20
+
+	[decay_generator.thorium]
+		#Range: 1.0 ~ 1.6777215E7
+		lifetime = 165260.0
+		#Range: 0.0 ~ 32767.0
+		power = 1.45
+
+	[decay_generator.uranium]
+		#Range: 1.0 ~ 1.6777215E7
+		lifetime = 136120.0
+		#Range: 0.0 ~ 32767.0
+		power = 1.75
+
+	[decay_generator.uranium_238]
+		#Range: 1.0 ~ 1.6777215E7
+		lifetime = 145415.0
+		#Range: 0.0 ~ 32767.0
+		power = 1.65
+
+	[decay_generator.neptunium_237]
+		#Range: 1.0 ~ 1.6777215E7
+		lifetime = 19740.0
+		#Range: 0.0 ~ 32767.0
+		power = 12.15
+
+	[decay_generator.plutonium_242]
+		#Range: 1.0 ~ 1.6777215E7
+		lifetime = 6360.0
+		#Range: 0.0 ~ 32767.0
+		power = 37.75
+
+	[decay_generator.americium_243]
+		#Range: 1.0 ~ 1.6777215E7
+		lifetime = 1680.0
+		#Range: 0.0 ~ 32767.0
+		power = 142.8
+
+	[decay_generator.curium_246]
+		#Range: 1.0 ~ 1.6777215E7
+		lifetime = 1545.0
+		#Range: 0.0 ~ 32767.0
+		power = 155.1
+
+	[decay_generator.berkelium_247]
+		#Range: 1.0 ~ 1.6777215E7
+		lifetime = 1265.0
+		#Range: 0.0 ~ 32767.0
+		power = 190.1
+
+	[decay_generator.californium_252]
+		#Range: 1.0 ~ 1.6777215E7
+		lifetime = 645.0
+		#Range: 0.0 ~ 32767.0
+		power = 370.7
+
+[rtg_uranium]
+	#Output in FE per tick.
+	#Range: > 1
+	power = 1
+
+[rtg_plutonium]
+	#Output in FE per tick.
+	#Range: > 1
+	power = 40
+
+[rtg_americium]
+	#Output in FE per tick.
+	#Range: > 1
+	power = 10
+
+[rtg_californium]
+	#Output in FE per tick.
+	#Range: > 1
+	power = 200
+
+[solar_panel_basic]
+	#Maximum daytime output in FE per tick.
+	#Range: > 1
+	power = 5
+
+[solar_panel_advanced]
+	#Maximum daytime output in FE per tick.
+	#Range: > 1
+	power = 20
+
+[solar_panel_du]
+	#Maximum daytime output in FE per tick.
+	#Range: > 1
+	power = 80
+
+[solar_panel_elite]
+	#Maximum daytime output in FE per tick.
+	#Range: > 1
+	power = 320
+

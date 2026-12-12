@@ -1,0 +1,60 @@
+#Range: 0.001 ~ 2.147483647E9
+coolant_heat_per_mb = 32.0
+#Range: 0.0 ~ 255.0
+intrinsic_flux_efficiency = 1.0
+#Range: 0.001 ~ 255.0
+emergency_cooling_multiplier = 1.0
+
+[cooling_rate]
+	#Range: 0 ~ 32767
+	oxygen = 60
+	#Range: 0 ~ 32767
+	hydrogen = 110
+	#Range: 0 ~ 32767
+	helium = 125
+	#Range: 0 ~ 32767
+	nitrogen = 115
+	#Range: 0 ~ 32767
+	fluorine = 75
+	#Range: 0 ~ 32767
+	methane = 100
+	#Range: 0 ~ 32767
+	carbon_dioxide = 120
+	#Range: 0 ~ 32767
+	carbon_monoxide = 105
+	#Range: 0 ~ 32767
+	ethene = 85
+	#Range: 0 ~ 32767
+	ethyne = 80
+	#Range: 0 ~ 32767
+	fluoromethane = 65
+	#Range: 0 ~ 32767
+	ammonia = 95
+	#Range: 0 ~ 32767
+	diborane = 70
+	#Range: 0 ~ 32767
+	sulfur_dioxide = 50
+	#Range: 0 ~ 32767
+	sulfur_trioxide = 55
+	#Range: 0 ~ 32767
+	sulfur_hexafluoride = 90
+
+#Placement conditions for each cooler or heater. These use the legacy fission rule syntax.
+[placement_rules]
+	oxygen = "one chamber"
+	hydrogen = "exactly two chambers"
+	helium = "three chambers"
+	nitrogen = "exactly two oxygen coolers"
+	fluorine = "one moderator"
+	methane = "two axial moderators"
+	carbon_dioxide = "three moderators"
+	carbon_monoxide = "exactly one oxygen cooler"
+	ethene = "exactly one methane cooler"
+	ethyne = "one ethene cooler && exactly one moderator"
+	fluoromethane = "one fluorine cooler"
+	ammonia = "exactly two nitrogen coolers && one casing"
+	diborane = "two hydrogen coolers"
+	sulfur_dioxide = "one reflector"
+	sulfur_trioxide = "one sulfur_dioxide cooler"
+	sulfur_hexafluoride = "two axial sulfur_trioxide coolers && one casing"
+

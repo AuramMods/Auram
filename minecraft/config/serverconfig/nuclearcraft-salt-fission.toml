@@ -1,0 +1,112 @@
+#Range: 0.0 ~ 255.0
+intrinsic_flux_efficiency = 1.0
+#Range: 0.001 ~ 255.0
+fuel_time_multiplier = 1.0
+#Range: 0.0 ~ 255.0
+fuel_heat_multiplier = 1.0
+#Range: 0.0 ~ 255.0
+fuel_efficiency_multiplier = 1.0
+#Range: 0.001 ~ 255.0
+emergency_cooling_multiplier = 1.0
+
+[cooling_rate]
+	#Range: 0 ~ 32767
+	standard = 55
+	#Range: 0 ~ 32767
+	iron = 50
+	#Range: 0 ~ 32767
+	redstone = 85
+	#Range: 0 ~ 32767
+	quartz = 80
+	#Range: 0 ~ 32767
+	obsidian = 70
+	#Range: 0 ~ 32767
+	nether_brick = 105
+	#Range: 0 ~ 32767
+	glowstone = 90
+	#Range: 0 ~ 32767
+	lapis = 100
+	#Range: 0 ~ 32767
+	gold = 110
+	#Range: 0 ~ 32767
+	prismarine = 115
+	#Range: 0 ~ 32767
+	slime = 145
+	#Range: 0 ~ 32767
+	end_stone = 65
+	#Range: 0 ~ 32767
+	purpur = 95
+	#Range: 0 ~ 32767
+	diamond = 200
+	#Range: 0 ~ 32767
+	emerald = 195
+	#Range: 0 ~ 32767
+	copper = 75
+	#Range: 0 ~ 32767
+	tin = 120
+	#Range: 0 ~ 32767
+	lead = 60
+	#Range: 0 ~ 32767
+	boron = 160
+	#Range: 0 ~ 32767
+	lithium = 130
+	#Range: 0 ~ 32767
+	magnesium = 125
+	#Range: 0 ~ 32767
+	manganese = 150
+	#Range: 0 ~ 32767
+	aluminum = 175
+	#Range: 0 ~ 32767
+	silver = 170
+	#Range: 0 ~ 32767
+	fluorite = 165
+	#Range: 0 ~ 32767
+	villiaumite = 180
+	#Range: 0 ~ 32767
+	carobbiite = 140
+	#Range: 0 ~ 32767
+	arsenic = 135
+	#Range: 0 ~ 32767
+	liquid_nitrogen = 185
+	#Range: 0 ~ 32767
+	liquid_helium = 190
+	#Range: 0 ~ 32767
+	enderium = 155
+	#Range: 0 ~ 32767
+	cryotheum = 205
+
+#Placement conditions for each cooler or heater. These use the legacy fission rule syntax.
+[placement_rules]
+	standard = "one vessel"
+	iron = "one moderator"
+	redstone = "one vessel && one moderator"
+	quartz = "one redstone heater"
+	obsidian = "two axial glowstone heaters"
+	nether_brick = "one obsidian heater"
+	glowstone = "two moderators"
+	lapis = "one vessel && one casing"
+	gold = "exactly two iron heaters"
+	prismarine = "two standard heaters"
+	slime = "exactly one standard heater && two lead heaters"
+	end_stone = "one reflector"
+	purpur = "one reflector && one iron heater"
+	diamond = "one vessel && one gold heater"
+	emerald = "one moderator && one prismarine heater"
+	copper = "one standard heater"
+	tin = "two axial lapis heaters"
+	lead = "one iron heater"
+	boron = "exactly one quartz heater && one casing"
+	lithium = "exactly two axial lead heaters && one casing"
+	magnesium = "exactly one moderator && one casing"
+	manganese = "two vessels"
+	aluminum = "one quartz heater && one lapis heater"
+	silver = "two glowstone heaters && one tin heater"
+	fluorite = "one gold heater && one prismarine heater"
+	villiaumite = "one redstone heater && one end_stone heater"
+	carobbiite = "one end_stone heater && one copper heater"
+	arsenic = "two axial reflectors"
+	liquid_nitrogen = "two copper heaters && one purpur heater"
+	liquid_helium = "exactly two redstone heaters"
+	enderium = "three moderators"
+	cryotheum = "three vessels"
+

@@ -1,0 +1,32 @@
+#Minimum interior length on each axis
+#Range: 1 ~ 255
+min_size = 1
+#Maximum interior length on each axis
+#Range: 2 ~ 255
+max_size = 24
+#Range: 0.001 ~ 2.147483647E9
+gas_coolant_heat_multiplier = 1.0
+#Range: 0.001 ~ 2.147483647E9
+nak_coolant_heat_multiplier = 2.0
+#Range: 0.001 ~ 2.147483647E9
+nak_coolant_heat_per_mb = 128.0
+logarithmic_mean_temperature_difference = false
+alternate_high_pressure_steam_recipe = false
+alternate_exhaust_steam_recipe = false
+
+[conductivity]
+	#Range: 0.001 ~ 2.147483647E9
+	copper = 16.0
+	#Range: 0.001 ~ 2.147483647E9
+	hard_carbon = 24.0
+	#Range: 0.001 ~ 2.147483647E9
+	thermoconducting = 32.0
+
+[retention]
+	#Range: 0.01 ~ 1.0
+	copper = 0.9
+	#Range: 0.01 ~ 1.0
+	hard_carbon = 0.95
+	#Range: 0.01 ~ 1.0
+	thermoconducting = 1.0
+

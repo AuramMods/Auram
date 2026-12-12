@@ -1,0 +1,262 @@
+#Log Circle Magic offerings, completions, and failures to the server log.
+traceRites = false
+#Increase the chance bonus from an aligned filtered fume funnel from 30% to 80%.
+doubleFumeFilterChance = false
+#One in this many scheduled ticks removes a disease fluid cell. Zero keeps the cells.
+#Range: > 0
+diseaseBlockRemovalChance = 10
+allowVolatilityPotionBlockDamage = true
+#Let other mods veto Witchery terrain changes through Forge block break events.
+allowInterModBlockBreakEvents = true
+#Percentage of players who must be asleep before dawn or dusk for Dreamweaves to grant their effects.
+#Range: 1 ~ 100
+percentageOfPlayersSleepingForBuff = 100
+#Eating a Creeper Heart makes a strength-three blast that breaks blocks. False gives a strength-one blast without block damage.
+creeperHeartsExplodeWithDamageWhenEaten = true
+#Block collecting other players' taglocks while server PvP is disabled.
+restrictTaglockCollectionOnNonPvpServers = false
+#Block collecting taglocks from server operators.
+restrictTaglockCollectionForOps = false
+#One in this many otherwise suitable spawn attempts produces a coven witch.
+#Range: > 1
+covenWitchSpawnWeight = 2
+#Allow coven witches to visit players near their respawn beds.
+allowCovenWitchVisits = true
+#Limit Poppet Shelf protection to the Overworld, Nether, End, and Dream.
+restrictPoppetShelvesToVanillaAndSpiritDimensions = true
+allowVampireRitual = true
+#Allow Prior Incarnation to recover expired player death drops.
+allowDeathItemRecoveryRite = true
+#Yield death storage to Corail Tombstone, GraveStone Mod, Corpse, or You're in Grave Danger.
+respectOtherDeathChestMods = true
+allowVampireQuests = true
+allowStakingVampires = true
+#Minutes before items dropped by a vampire player on death despawn.
+#Range: 5 ~ 30
+vampireDeathItemKeepAliveMins = 12
+#Chance every five seconds that a village reports a disliked vampire at rank ten.
+#Range: 0.0 ~ 1.0
+vampireHunterSpawnChance = 0.01
+allowVampireWerewolfHybrids = true
+allowPlayerToPlayerWolfInfection = true
+decurseDirectedEnabled = false
+decurseTeleportPullEnabled = false
+#Horizontal range of a Statue of Broken Curses, in blocks.
+#Range: 0 ~ 128
+decurseDirectedProtectRadius = 32
+#Horizontal range of a Statue of Occluded Summons, in blocks.
+#Range: 0 ~ 128
+decurseTeleportPullProtectRadius = 32
+allowDeathsHoodToFreezeVictims = true
+#Generate eight chamber tiers in new Mirror chunks. Existing chambers and links are preserved.
+shrinkMirrorWorld = false
+#Chance that a Mirror introduces a new Fairest during an eligible conversation.
+#Range: 0.01 ~ 1.0
+newFairestOfThemAllSpawnChance = 0.01
+allowChatMasquerading = true
+allowNameplateMasquerading = true
+#Allow the Rite of Climate Change to edit saved chunk biomes.
+allowBiomeModificationRituals = true
+#Allow an active cat familiar to make the Hell on Earth rite ignite plants.
+allowHellOnEarthFires = true
+#Additional Mutandis inputs and outcomes. Use block IDs, block states, or legacy IDs followed by comma and metadata.
+#Repeat an entry to increase its chance. An empty list keeps only the base outcomes.
+mutandisAdditionalBlocks = ["witchery:glintweed", "minecraft:fern"]
+#Additional ground that the Rite of Nature's Power may replace, alongside its datapack block tag.
+#Use block IDs for all states, explicit block states, or legacy block IDs with numeric metadata.
+naturesPowerReplaceableBlocks = ["minecraft:mycelium"]
+#Export Staff of Duplication captures as schematic.txt and schematic2.txt in the server config directory.
+saveDupStaffTemplate = false
+#Seconds between eclipses in a dimension with more than one player. Zero allows consecutive casts.
+#Range: 0 ~ 3600
+riteOfEclipseCooldownInSecs = 0
+#Generate Wicker Men in new chunks.
+generateWickerMen = true
+#Generate coven circles in new chunks.
+generateCovens = true
+#Generate witches' shacks in new chunks.
+generateShacks = true
+#Generate hobgoblin huts in new chunks.
+generateHobgoblinHuts = true
+#Add Witchery bookshops to newly generated villages.
+generateBookShops = true
+#Add apothecaries to newly generated villages.
+generateApothecaries = true
+#Add coven witches' huts to newly generated villages.
+generateWitchHuts = true
+#Wall eligibility per new village. 0 disables walls, 1 gives each village a chance, and 2 makes every village eligible.
+#Range: 0 ~ 2
+townWallMode = 1
+#Village house pool weight for the town wall.
+#Range: 0 ~ 1000
+townWallWeight = 100
+#Keep eligibility per new village. 0 disables keeps, 1 gives each village a chance, and 2 makes every village eligible.
+#Range: 0 ~ 2
+townKeepMode = 1
+#Village house pool weight for the keep.
+#Range: 0 ~ 1000
+townKeepWeight = 100
+#Number of independently limited watchtower entries in each new village's house pool.
+#Range: 0 ~ 1000
+townGuardTowerClusterGroups = 4
+#Village house pool weight per watchtower group.
+#Range: 0 ~ 1000
+townGuardTowerClusterWeight = 20
+#Lower bound of the placement limit drawn per watchtower group.
+#Range: 0 ~ 2147483646
+townGuardTowerClusterMin = 0
+#Upper bound of the placement limit drawn per watchtower group.
+#Range: 0 ~ 2147483646
+townGuardTowerClusterMax = 1
+#Allow village expansion into additional sandy biomes.
+townBiomeSandyAllowed = true
+#Allow village expansion into additional plains biomes.
+townBiomePlainsAllowed = true
+#Allow village expansion into additional mountain biomes.
+townBiomeMountainAllowed = true
+#Allow village expansion into additional hills biomes.
+townBiomeHillsAllowed = true
+#Allow village expansion into additional forest biomes.
+townBiomeForestAllowed = true
+#Allow village expansion into additional snowy biomes.
+townBiomeSnowyAllowed = true
+#Allow village expansion into additional wasteland biomes.
+townBiomeWastelandAllowed = true
+#Allow village expansion into additional mesa biomes.
+townBiomeMesaAllowed = true
+#Allow village expansion into additional jungle biomes.
+townBiomeJungleAllowed = false
+#Zombie attacks on villagers. 0 uses normal damage, 1 sets damage to half a health point, and 2 also prevents targeting villagers.
+#Range: 0 ~ 2
+townZombieAttackReductionMode = 1
+#Number of additional GardenHouse groups in new villages.
+#Range: 0 ~ 1000
+townGardenHouseClusterGroups = 3
+#Village house pool weight per group.
+#Range: 0 ~ 1000
+townGardenHouseClusterWeight = 20
+#Lower bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townGardenHouseClusterMin = 3
+#Upper bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townGardenHouseClusterMax = 5
+#Number of additional House groups in new villages.
+#Range: 0 ~ 1000
+townHouseClusterGroups = 3
+#Village house pool weight per group.
+#Range: 0 ~ 1000
+townHouseClusterWeight = 20
+#Lower bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townHouseClusterMin = 3
+#Upper bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townHouseClusterMax = 5
+#Number of additional WoodHut groups in new villages.
+#Range: 0 ~ 1000
+townWoodHutClusterGroups = 3
+#Village house pool weight per group.
+#Range: 0 ~ 1000
+townWoodHutClusterWeight = 20
+#Lower bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townWoodHutClusterMin = 3
+#Upper bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townWoodHutClusterMax = 5
+#Number of additional Hall groups in new villages.
+#Range: 0 ~ 1000
+townHallClusterGroups = 3
+#Village house pool weight per group.
+#Range: 0 ~ 1000
+townHallClusterWeight = 20
+#Lower bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townHallClusterMin = 3
+#Upper bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townHallClusterMax = 5
+#Number of additional House3 groups in new villages.
+#Range: 0 ~ 1000
+townHouse3ClusterGroups = 3
+#Village house pool weight per group.
+#Range: 0 ~ 1000
+townHouse3ClusterWeight = 20
+#Lower bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townHouse3ClusterMin = 3
+#Upper bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townHouse3ClusterMax = 5
+#Number of additional SingleField groups in new villages.
+#Range: 0 ~ 1000
+townSingleFieldClusterGroups = 3
+#Village house pool weight per group.
+#Range: 0 ~ 1000
+townSingleFieldClusterWeight = 20
+#Lower bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townSingleFieldClusterMin = 3
+#Upper bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townSingleFieldClusterMax = 5
+#Number of additional DoubleField groups in new villages.
+#Range: 0 ~ 1000
+townDoubleFieldClusterGroups = 3
+#Village house pool weight per group.
+#Range: 0 ~ 1000
+townDoubleFieldClusterWeight = 20
+#Lower bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townDoubleFieldClusterMin = 3
+#Upper bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townDoubleFieldClusterMax = 5
+#Number of additional Blacksmith groups in new villages.
+#Range: 0 ~ 1000
+townBlacksmithClusterGroups = 1
+#Village house pool weight per group.
+#Range: 0 ~ 1000
+townBlacksmithClusterWeight = 5
+#Lower bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townBlacksmithClusterMin = 0
+#Upper bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townBlacksmithClusterMax = 1
+#Number of additional Church groups in new villages.
+#Range: 0 ~ 1000
+townChurchClusterGroups = 0
+#Village house pool weight per group.
+#Range: 0 ~ 1000
+townChurchClusterWeight = 10
+#Lower bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townChurchClusterMin = 0
+#Upper bound for the seeded placement quota per group.
+#Range: 0 ~ 2147483646
+townChurchClusterMax = 1
+#Extra bookshop stock as item IDs or legacy item IDs followed by comma and metadata. Repeat entries for additional weight.
+townBookshopAllowedBooks = ["minecraft:book", "witchery:ingredient,46", "witchery:ingredient,47", "witchery:ingredient,48", "witchery:ingredient,49", "witchery:ingredient,81", "witchery:ingredient,106", "witchery:ingredient,107", "witchery:ingredient,127", "witchery:bookbiomes2", "witchery:cauldronbook", "thaumcraft:thaumonomicon", "tconstruct:materials_and_you", "tconstruct:puny_smelting", "tconstruct:mighty_smelting", "tconstruct:tinkers_gadgetry"]
+hobgoblinDespawnBlock = true
+#Wild hobgoblin spawn weight in forests and swamps. Plains use one less, with a minimum of one.
+#Range: > 1
+hobgoblinSpawnWeight = 4
+#Relative natural spawn weight for Hellhounds in the Nether.
+#Range: > 1
+hellhoundSpawnWeight = 25
+#Relative natural spawn weight for Spirits in the Dream.
+#Range: 1 ~ 1000
+spiritSpawnWeight = 1
+#Chance out of 10,000 for a statue with fifteen worshippers to summon Mog and Gulg each pulse.
+#Range: 0 ~ 100
+hobgoblinGodSpawnChance = 10
+#Witchery surface structures use regions this many chunks wide plus eight.
+#Range: 1 ~ 64
+worldGenFrequency = 12
+#Allow Witchery surface structures in the Twilight Forest when installed.
+worldGenInTwilightForest = true
+#Entity IDs for new Wicker Man spawners. Repeat an entry to make it more likely.
+strawmanSpawnerRules = ["minecraft:zombie", "minecraft:zombie", "minecraft:skeleton"]
+

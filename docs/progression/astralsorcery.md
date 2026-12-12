@@ -14,7 +14,7 @@ sources to listed dungeon, ruin, treasure and ship loot tables. The
 installed ObserverLib supplies the multiblock observer and Curios supplies
 the supported amulet slot.
 [Book of Holding](../../minecraft/scripts/tome.zs) ·
-[Pack's Astral server defaults](../../minecraft/defaultconfigs/astralsorcery.toml) ·
+[Pack's Astral server defaults](../../minecraft/config/serverconfig/astralsorcery.toml) ·
 [Forge port's Tome entries](https://github.com/AuramMods/AstralSorcery/blob/84d233ffefd48bbd403111d438afd3f45b695d45/src/main/resources/assets/astralsorcery/lang/en_us.json) ·
 [Astral startup config](../../minecraft/config/astralsorcery-startup.toml)
 

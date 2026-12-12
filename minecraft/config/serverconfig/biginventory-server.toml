@@ -1,0 +1,15 @@
+
+[storage]
+	#Weighted capacity of the player's storage, excluding the hotbar.
+	#Range: > 0
+	baseCapacity = 500
+	#Each stored item's footprint is ceil(footprintFactor / max stack size).
+	#Explore the weight curve in Desmos at https://www.desmos.com/calculator/py8ad6ng5t
+	#Range: 1 ~ 8192
+	footprintFactor = 32
+	#Refill an empty hotbar slot from storage after its stack is used up or its tool breaks.
+	refillHotbar = true
+	#Signed capacity changes for equipped Curios. Format: mod:item=200 or mod:item@ring=-50.
+	#A slot-specific rule replaces the item rule for that slot. The last matching rule wins.
+	curioCapacity = []
+

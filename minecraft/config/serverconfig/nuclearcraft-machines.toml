@@ -1,0 +1,45 @@
+#Minimum interior length on each axis
+#Range: 1 ~ 255
+min_size = 1
+#Maximum interior length on each axis
+#Range: 3 ~ 255
+max_size = 24
+
+[distiller]
+	#Range: 1 ~ 128000
+	time = 800
+	#Range: 1 ~ 128000
+	power = 10
+	#Range: 0.0 ~ 15.0
+	sound_volume = 1.0
+	#Reject fluid combinations that cannot match any Distiller recipe
+	smart_input = true
+	#Divide recipe amounts and duration by their greatest common divisor
+	factor_recipes = false
+
+	[distiller.sieve_efficiency]
+		#Range: 0.0 ~ 255.0
+		steel = 0.8
+		#Range: 0.0 ~ 255.0
+		polytetrafluoroethene = 0.9
+		#Range: 0.0 ~ 255.0
+		hastelloy = 1.0
+
+[infiltrator]
+	#Range: 1 ~ 128000
+	time = 1600
+	#Range: 1 ~ 128000
+	power = 320
+	#Range: 0.0 ~ 15.0
+	sound_volume = 1.0
+	smart_input = true
+
+[electrolyzer]
+	#Range: 1 ~ 128000
+	time = 20
+	#Range: 1 ~ 128000
+	power = 320
+	#Range: 0.0 ~ 15.0
+	sound_volume = 1.0
+	smart_input = true
+

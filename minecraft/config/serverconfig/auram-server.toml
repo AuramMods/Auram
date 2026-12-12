@@ -1,0 +1,62 @@
+
+[projecte]
+	#Fraction of incoming EMC retained by Energy Condensers MK1.
+	#Range: 0.05 ~ 1.0
+	condenserMk1Yield = 0.6
+	#Fraction of incoming EMC retained by Energy Condensers MK2.
+	#Range: 0.05 ~ 1.0
+	condenserMk2Yield = 0.85
+
+	#ProjectE's fixed EMC amounts are tied to the computed economy: each stock amount is scaled by
+	#v(diamond) / 8192, so it buys the same number of diamonds as stock ProjectE, then by these multipliers.
+	[projecte.economy]
+		#Global Energy Collector output multiplier (0.5 keeps Auram's halved collectors).
+		#Range: 0.0 ~ 100.0
+		collectorMultiplier = 0.5
+		#Range: 0.0 ~ 100.0
+		collectorMk1Multiplier = 1.0
+		#Range: 0.0 ~ 100.0
+		collectorMk2Multiplier = 1.0
+		#Range: 0.0 ~ 100.0
+		collectorMk3Multiplier = 1.0
+		#Relay transfer rate, storage and bonus multiplier.
+		#Range: 0.0 ~ 100.0
+		relayMultiplier = 1.0
+		#Klein Star capacity multiplier.
+		#Range: 0.0 ~ 100.0
+		kleinStarMultiplier = 1.0
+		#Multiplier for EMC that ProjectE items and tools spend.
+		#Range: 0.0 ~ 100.0
+		itemCostMultiplier = 1.0
+		#Collector and condenser heat per diamond of EMC. 2 doubles heat build-up.
+		#Range: 0.0 ~ 100.0
+		heatMultiplier = 1.0
+
+[dimensionMaps]
+	#Dimensions where maps, new FTB Chunks claims and distant terrain generation are disabled.
+	#Use namespace:path for one dimension or namespace:* for all its dimensions.
+	#An empty list disables the Auram dimension restrictions.
+	blockedDimensions = ["nomadictents:*", "compactmachines:compact_world"]
+
+[surfaceMap]
+	#Build and serve shared surface map tiles.
+	enabled = true
+	#Per-player tile uploads per second for the visible map.
+	#Range: 1 ~ 20
+	nearbyTilesPerSecond = 10
+	#Per-player tile uploads per second outside the visible map.
+	#Range: 0.05 ~ 20.0
+	backgroundTilesPerSecond = 1.0
+
+[weather]
+	enabled = true
+	#Radius in chunks around each player in the Overworld, Twilight Forest, or Atum.
+	#Range: 5 ~ 256
+	radius = 64
+	#Weather pass deadline and interval, in milliseconds.
+	#Range: 250 ~ 10000
+	intervalMillis = 1000
+	#Percent of the distance to the target covered per second.
+	#Range: 1 ~ 100
+	chasePercent = 15
+

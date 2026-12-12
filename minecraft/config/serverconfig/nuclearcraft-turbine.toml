@@ -1,0 +1,57 @@
+#Range: 1 ~ 255
+min_size = 1
+#Range: 3 ~ 255
+max_size = 24
+#Steel, extreme alloy, SiC-SiC CMC.
+#Each value must be between 0.01 and 15.0.
+blade_efficiency = [1.0, 1.1, 1.2]
+#Steel, extreme alloy, SiC-SiC CMC.
+#Each value must be between 1.0 and 15.0.
+blade_expansion = [1.4, 1.6, 1.8]
+#Range: 0.01 ~ 1.0
+stator_expansion = 0.75
+#Magnesium, beryllium, aluminum, gold, copper, silver.
+#Each value must be between 0.01 and 15.0.
+coil_conductivity = [0.88, 0.9, 1.0, 1.04, 1.06, 1.12]
+#Magnesium, beryllium, aluminum, gold, copper, silver.
+coil_rule = ["one bearing || one connector", "one magnesium coil", "two magnesium coils", "one aluminum coil", "one beryllium coil", "one gold coil && one copper coil"]
+#Placement rule for the coil connector.
+connector_rule = ["one of any coil"]
+#High-pressure steam, low-pressure steam, steam, hot gas.
+#Each value must be between 0.0 and 255.0.
+power_per_mb = [16.0, 4.0, 4.0, 32.0]
+#High-pressure steam, low-pressure steam, steam, hot gas.
+#Each value must be between 1.0 and 255.0.
+expansion_level = [4.0, 2.0, 2.0, 2.0]
+#High-pressure steam, low-pressure steam, steam, hot gas.
+#Each value must be between 0.0 and 255.0.
+spin_up_multiplier = [1.0, 1.0, 1.0, 1.0]
+#Range: 0.0 ~ 255.0
+spin_up_multiplier_global = 1.0
+#Range: 0.01 ~ 255.0
+spin_down_multiplier = 1.0
+#Range: 1 ~ 32767
+mb_per_blade = 100
+#Minimum throughput efficiency and throughput fraction at which efficiency reaches one.
+#Each value must be between 0.0 and 1.0.
+throughput_leniency_params = [0.5, 0.75]
+#Range: 1.0 ~ 255.0
+tension_throughput_factor = 2.0
+#Range: 0.0 ~ 1.0
+tension_leniency = 0.05
+#Range: 0.0 ~ 255.0
+power_bonus_multiplier = 1.0
+#Range: > 1
+base_energy_capacity = 16000
+#Range: 0.01 ~ 4.0
+render_blade_width = 1.4142135623730951
+render_blade_fast = false
+#Range: 1.0 ~ 15.0
+render_rotor_expansion = 4.0
+#Range: 0.0 ~ 15.0
+render_rotor_speed = 1.0
+#Range: 0.0 ~ 1.0
+particles = 0.025
+#Range: 0.0 ~ 15.0
+sound_volume = 1.0
+

@@ -1,0 +1,252 @@
+
+[features]
+	#Give each player an Information Book on their first login.
+	infoBook = false
+	explosiveEnchantment = true
+	#Allow Unstable III blasts to break blocks.
+	explosiveEnchantGrief = true
+	lastStandEnchantment = true
+	flimFlamEnchantment = true
+	#XP cost when a hit would leave less than half a heart. Variables are hp, dmg, ench and xp.
+	lastStandFormula = "max(1, 50*(1-(hp-dmg))/ench)"
+
+[cursor]
+	#Maximum squared distance of a Cursor activation. Default 64 means less than eight blocks.
+	#Range: > 0
+	cursorMaxDistance = 64
+
+[elevator]
+	#Range: > 1
+	searchDistance = 20
+	#Range: > 0
+	maxPassThrough = 4
+	ignoreAllBlocks = false
+	ignoreHalfBlocks = false
+	centerOnBlock = false
+	#Allow non-air blocks at the landing if they do not intersect the player.
+	irregularBlocksArePassable = true
+	#Experience points per vertical block between the elevators.
+	#Range: 0.0 ~ 2.147483647E9
+	elevatorXpDrainRatio = 0.0
+	#Each rule is a block ID followed by :ignore, :abort or :increment. Example: minecraft:glass:ignore.
+	specialBlockRules = []
+	#Use another block as an elevator. Example: minecraft:blue_wool;blue or minecraft:oak_slab[type=top];white.
+	overrides = []
+
+[ladder]
+	#A single rope ladder extends to the next obstruction. Rungs placed in this mode do not drop.
+	infiniteMode = false
+
+[scaffolding]
+	#A scaffold breaks on one in this many random ticks. 0 breaks on every random tick.
+	#Range: > 0
+	despawnRate = 4
+
+[graves]
+	#Keep a separate administrator recovery file for grave loot.
+	storeContents = true
+	#Chance that a successful dig plays the grave sound and starts a short thunderstorm.
+	#Range: 0.0 ~ 1.0
+	specialActionFrequency = 0.03
+	#Replace suitable solid blocks only if the initial search finds no space.
+	destructiveGraves = false
+	#The search extends by half this value along each axis.
+	#Range: 0 ~ 64
+	spawnRange = 10
+	requiresGraveInInv = false
+	canSpawnBase = true
+	#Use the smallest integer for six blocks above the dimension floor.
+	#Range: > -2147483648
+	minimalPosY = -2147483648
+	#Use the largest integer for six blocks below the dimension ceiling.
+	#Range: > -2147483648
+	maximalPosY = 2147483647
+	spawnSkeletons = true
+	#Per-tick chance to try spawning a skeleton or bat at a grave.
+	#Range: 0.0 ~ 1.0
+	skeletonSpawnRate = 0.002
+
+[additional]
+	#Save a separate inventory snapshot for administrator recovery when a player dies.
+	dumpDeadPlayersInventories = true
+	#Entity IDs, such as minecraft:bat, prevented from joining a server level.
+	disableMobNames = []
+
+[sponge]
+	#Liquid removal radius of the sponge block.
+	#Range: 0 ~ 32
+	spongeRange = 3
+	#Notify neighbors when the sponge block removes liquids.
+	blockUpdate = false
+	#Liquid removal radius of the Sponge on a Stick.
+	#Range: 0 ~ 32
+	spongeStickRange = 3
+	#Range: > 1
+	spongeStickUseCount = 256
+	#Notify neighbors when the Sponge on a Stick removes liquids.
+	stickBlockUpdate = false
+
+[tanks]
+	#Range: 1 ~ 32767
+	bucketsPerTank = 16
+	tankTicks = true
+	#Range: > 0
+	fluidDifferenceUpdateThreshold = 0
+	allowBucketDrain = true
+	#Additional fluid container item IDs that can be filled from a placed tank.
+	bucketItems = []
+	emitLight = true
+	displayAllFluids = true
+
+[xpBucket]
+	#Allow buckets to pick up Liquid XP source blocks. Tanks have their own bucket setting.
+	directFill = true
+	#Include the XP Bucket in the Open Blocks creative tab and creative search.
+	showInCreativeGui = true
+
+[experience]
+	#Millibuckets of XP Juice per experience point.
+	#Range: 1 ~ 268435455
+	xpToLiquidRatio = 20
+	#Extra XP liquids in registry-id=millibuckets-per-point form. Unqualified legacy names match any namespace.
+	additionalXpFluids = ["experience=20"]
+
+[breaker]
+	#Maximum number of break attempts per machine in one tick.
+	#Range: > 0
+	actionLimit = 16
+	#Item IDs to try in order when choosing a tool for the target block.
+	fakePlayerBlockBreakTools = ["minecraft:diamond_pickaxe", "minecraft:diamond_shovel", "minecraft:diamond_axe", "minecraft:diamond_sword", "minecraft:shears"]
+
+[placer]
+	#Maximum number of placement attempts per machine in one tick.
+	#Range: > 0
+	actionLimit = 16
+
+[itemdropper]
+	#Maximum launch speed selectable in the Item Dropper menu, in blocks per tick.
+	#Range: 0.0 ~ 2.147483647E8
+	maxItemDropSpeed = 4.0
+
+[sprinkler]
+	#One growth attempt in this many active ticks without bone meal.
+	#Range: > 1
+	fertilizeChance = 500
+	#One growth attempt in this many active ticks while boosted by bone meal.
+	#Range: > 1
+	bonemealFertilizeChance = 200
+	#Horizontal growth range on each side of the sprinkler.
+	#Range: 0 ~ 1073741823
+	effectiveRange = 4
+	#Range: > 1
+	internalTankCapacity = 50
+	#Active ticks per bone meal consumed.
+	#Range: > 1
+	bonemealConsumeRate = 600
+	#Active ticks per millibucket of water consumed.
+	#Range: > 1
+	waterConsumeRate = 20
+
+[fan]
+	#Maximum horizontal velocity added per tick at full power. Force falls off with distance.
+	#Range: 0.0 ~ 4.0
+	fanForce = 0.05
+	#Distance from the airflow cone's origin, in blocks.
+	#Range: 0.0 ~ 128.0
+	fanRange = 10.0
+	#Scale airflow and blade rotation by incoming redstone strength. Otherwise fans always run at full power.
+	isRedstoneActivated = true
+
+[devnull]
+	#Require sneaking when opening the /dev/null by clicking the air.
+	sneakClickToGui = true
+
+[hangglider]
+	#Enable daytime thermal lift and weather effects for the Hang Glider.
+	enableThermal = true
+
+[crane]
+	doCraneCollisionCheck = false
+	#Hold sneak to lower the magnet. When false, each use reverses direction.
+	boringMode = true
+	#Allow CC: Tweaked turtles to deploy a Miracle Magnet.
+	addTurtles = true
+	#Maximum target offset on each turtle axis.
+	#Range: 0.0 ~ 1024.0
+	turtleMagnetRange = 32.0
+	#Maximum distance at which a turtle can deactivate its magnet.
+	#Range: 0.0 ~ 1024.0
+	turtleMagnetDeactivateRange = 3.0
+	magnetBlockWhitelist = []
+	magnetEntityWhitelist = []
+	magnetTileEntityWhitelist = []
+
+[magnet]
+	pickEntities = true
+	pickBlocks = true
+
+[cartographer]
+	#Block registry IDs the Cartographer should see through.
+	blockBlacklist = []
+	#Log when a missing saved height map is replaced by a new map.
+	reportInvalidRequest = false
+
+[guide]
+	#Guide redstone mode. 1 requires power, -1 requires no power, and 0 ignores redstone.
+	#Range: -1 ~ 1
+	redstoneSensitivity = 1
+	#Maximum number of blocks a Guide can extend along each half-axis.
+	#Range: 8 ~ 128
+	maxHalfAxis = 64
+
+[projector]
+	lightUpWhenWorking = true
+	#Range: 0 ~ 15
+	lightLevel = 10
+
+[debug]
+	#Show the structure ID and coordinates selected by the Golden Eye.
+	goldenEyeDebug = false
+	#Log how death drops are handled and where a grave is placed.
+	gravesDebug = false
+
+[trophy]
+	#Base trophy chance. Multiplied by the sum of Looting level and a random bias below 0.25.
+	#Range: 0.0 ~ 1.0
+	trophyDropChance = 0.001
+	#A trophy drops when this formula returns a positive number. Variables are looting and chance.
+	trophyDropChanceFormula = "let([bias=rand()/4, selection=rand()], (looting + bias) * chance - selection)"
+
+[egg]
+	#The hatching Golden Egg can lift nearby blocks.
+	pickBlocks = true
+
+[imaginary]
+	#Placement charges in new creative inventory and pick-block pencils and crayons.
+	#Range: 0.5 ~ 1000000.0
+	numberOfUses = 10.0
+
+[loot]
+	#Add Technicolor Glasses to mineshaft and dungeon loot.
+	technicolorGlasses = true
+
+[radio]
+	#Generate new Audiophile trades. Existing offers stay available.
+	radioVillagerEnabled = true
+
+[canvas]
+	#Allow brushes to paint suitable blocks by wrapping their original block state.
+	paintbrushReplacesBlocks = true
+	#Block IDs that brush and stencil tools cannot wrap in a canvas.
+	replaceBlacklist = []
+
+[tomfoolery]
+	#Disable Tasty Clay digestion and the Be Silly action.
+	weAreSeriousPeople = true
+	#Effect IDs to exclude from the Flim-Flam enchantment.
+	flimFlamBlacklist = []
+	#Use the effect list as an allowlist.
+	reverseBlacklist = false
+	#Limit automatic Flim-Flam effects to the original safe group.
+	safeOnly = false
+
