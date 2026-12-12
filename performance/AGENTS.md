@@ -53,6 +53,8 @@ or working on the performance campaign described in [README.md](README.md).
 - Candidates, issues and fixes follow [README.md](README.md): the candidate
   format, the issue body, the definition of ready, and phase 1's focus on
   wasted work.
+- Labels, claiming, READY and STALL follow [ISSUES.md](../ISSUES.md). Agents
+  never add READY.
 
 ## Git
 

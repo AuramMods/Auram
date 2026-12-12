@@ -113,9 +113,10 @@ owned mod. Phase 1 does not introduce shared frameworks such as a pack-wide
 scheduler, a priority thread pool for mod housekeeping or a common caching
 layer.
 
-Ideas of that kind are filed as `phase:2` issues that list the phase 1 issues
-that would use them. A human reviews them once phase 1 has shown which
-patterns repeat often enough to justify one mechanism.
+Ideas of that kind are filed as phase 2 proposals: labels `performance` and
+`enhancement`, a title starting with `Phase 2:`, and a list of the phase 1
+issues that would use them. The user reviews them once phase 1 has shown
+which patterns repeat often enough to justify one mechanism.
 
 ## Targets
 
@@ -464,7 +465,7 @@ The lead turns all candidates into issues:
    parallel from the same baseline.
 4. **Choose the fix shape and phase:** single patch, small family fix, config
    change, shader change, JVM change, or removal. A fix that needs a new
-   shared mechanism is `phase:2`.
+   shared mechanism is a phase 2 proposal.
 5. **Score.** Priority = (absolute gain × time players spend in that scenario ×
    confidence) ÷ (effort × risk). The targets decide which scenarios count
    most: the question per checkpoint is which set of fixes brings the worst
@@ -474,54 +475,41 @@ The lead turns all candidates into issues:
    it reaches 0.25 ms per tick or frame, or 1 MB/s, or belongs to a family or
    mod whose total does. Smaller items are listed inside their family or mod
    issue rather than filed separately. Rejected candidates are filed as
-   closed, not-planned issues labeled `perf:rejected` with the reason, so
-   later checkpoints do not re-investigate them.
+   `performance` issues closed as not planned, with the reason, so later
+   checkpoints find them in a search and do not re-investigate them.
 
 The first issue list from checkpoint 0 is reviewed by a human before filing,
 because it sets the whole queue.
 
 ## Tracker
 
-All issues are in `AuramMods/Auram`. There is no project board. Labels carry
-state and priority, and the issue body carries numbers and dependencies.
-
-### Labels
-
-| Group | Labels |
-|---|---|
-| Campaign | `perf` (all campaign issues); `bug` for non-performance bugs found along the way |
-| Phase | `phase:1` (local fix), `phase:2` (needs a shared mechanism, human review before ready) |
-| Area | `area:server-tick`, `area:client-tick`, `area:render`, `area:alloc`, `area:worldgen`, `area:memory`, `area:jvm` |
-| Fix location | `fix:auramcore`, `fix:owned-mod`, `fix:config`, `fix:shader`, `fix:jvm` |
-| Family | `family:<name>`, for example `family:blocking-chunk` |
-| Priority | `priority:high`, `priority:medium`, `priority:low` |
-| Status | `status:triage`, `status:ready`, `status:claimed`, `status:merged`, `status:blocked` |
-| Verification | `verify:pending`, `verify:confirmed`, `verify:no-gain`, `verify:regressed` |
-| Rejected | `perf:rejected` |
+All issues are in `AuramMods/Auram` and follow [ISSUES.md](../ISSUES.md):
+its labels, the claim comment, READY (added only by the user) and STALL.
+There is no project board. Campaign issues are labeled `performance` plus
+`client`, `server` or both. The issue body carries the numbers, priority and
+dependencies.
 
 ### Lifecycle
 
-```text
-status:triage  ──refinement──▶  status:ready  ──worker claims──▶  status:claimed
-                                                                      │
-                                     fix merged in its repository     ▼
-                         (parallel mode only)  status:merged  ◀───────┤
-                                                    │                 │
-                                     pack release   ▼                 ▼
-                              closed + verify:pending  ◀──────────────┘
-                                                    │
-                                     checkpoint     ▼
-                    verify:confirmed   or   reopened + verify:no-gain / verify:regressed
-
-Any state can move to status:blocked with a comment saying what would unblock it.
-```
+1. **Filed** by the lead after synthesis, without READY.
+2. **Refined** by an agent to the [definition of ready](#definition-of-ready).
+   It comments `Ready for review:` and leaves READY to the user.
+3. **READY:** the user agrees with the issue and adds the label.
+4. **Claimed** by a worker with a claim comment.
+5. **Closed** once the fix ships in a pack release. The closing comment names
+   the frames the next checkpoint should see drop.
+   Or **STALL**: the worker cannot finish, comments what it needs, removes
+   READY and adds STALL. The user answers and adds READY again.
+6. **Checked** at the next checkpoint: a comment with before and after
+   numbers, or reopened without READY if the gain did not appear or something
+   regressed.
 
 ### Families and sub-issues
 
 A family that one mechanism fixes is a parent issue with GitHub sub-issues for
-each call site. Only the parent receives `status:ready`, and the worker that
-fixes it closes the sub-issues it covers. A family fixed by separate patches
-has its sub-issues marked ready instead.
+each call site. Only the parent is put up for READY, and the worker that fixes
+it closes the sub-issues it covers. A family fixed by separate patches has its
+sub-issues put up for READY instead.
 
 ### Issue body
 
@@ -554,14 +542,17 @@ number of runs per arm.
 ## Expected gain and risk
 Gain in absolute units per scenario. Risk and what could break.
 
+## Priority
+high | medium | low, from the synthesis score.
+
 ## Depends on
 #12, #15 (or "none")
 ```
 
 ### Definition of ready
 
-An issue gets `status:ready` only when an agent could take it from claim to
-deploy without asking a question:
+The user adds READY when an agent could take an issue from claim to deploy
+without asking a question. Refinement agents prepare issues to this bar:
 
 - Evidence names captures, frames, absolute cost per scenario and runs seen.
 - The mod, its exact version and jar, and the fix repository are named.
@@ -569,8 +560,9 @@ deploy without asking a question:
 - Parity cases and a fixture recipe are written down.
 - Dependencies are listed, or the body says none.
 
-Refinement agents bring `status:triage` issues to this state, or leave a
-comment with what is missing.
+When an issue meets it, the refinement agent comments `Ready for review:`
+with a short summary. It never adds READY. If something is missing that it
+cannot find out itself, it comments what is missing.
 
 ## Worker automation
 
@@ -579,21 +571,17 @@ a deployed pack release.
 
 ### Pick
 
-List open issues labeled `perf` and `status:ready`. Order by priority, then by
-age. A `phase:2` issue only gets `status:ready` after a human has reviewed
-it. Skip any issue whose `Depends on` list contains an open issue. Take the
+List open issues labeled `performance` and READY. Order by the `Priority`
+section of the body, then by issue number. Skip any issue whose `Depends on`
+list contains an open issue, and any issue with an active claim. Take the
 first remaining issue.
 
 ### Claim
 
-1. Add `status:claimed`, remove `status:ready`, and post a comment
-   `Claimed by <worker run ID> at <UTC time>`.
-2. Re-read the issue's comments. If an earlier claim comment from another
-   worker exists and is still active, delete your comment, leave the labels to
-   the other worker and pick again. All agents act as the same GitHub user, so
-   the claim comment is the identifier, not the assignee.
-3. A claim with no comment, commit or PR activity for 12 hours is stale. A new
-   worker may take it over, saying so in its claim comment.
+Claim the issue with a comment as described in
+[ISSUES.md](../ISSUES.md#working-on-an-issue): post the claim, re-read the
+comments, and back off if another worker claimed it earlier. A claim with no
+activity for 12 hours is stale and can be taken over.
 
 ### Fix
 
@@ -630,12 +618,12 @@ the pack.
 2. Release the pack with `$release-pack`.
 3. Close the issue with a comment naming the pack build, fix commit, mod
    release, parity result, fixture result, and the frames the next checkpoint
-   should see drop. Add `verify:pending`.
+   should see drop.
 
-If the worker cannot finish, it labels the issue `status:blocked`, removes
-`status:claimed`, and comments with the concrete error and what would unblock
-it. Completed commits and releases are kept, and the next worker resumes from
-them rather than repeating them.
+If the worker cannot finish, it [stalls](../ISSUES.md#stall) the issue: a
+comment with the concrete error and what would unblock it, READY removed and
+STALL added. Completed commits and releases are kept and named in the
+comment, and the next worker resumes from them rather than repeating them.
 
 ### Concurrency
 
@@ -647,10 +635,11 @@ tree, so deploys are never concurrent.
   deploy and close.
 - **Parallel mode.** Several workers claim and fix in parallel, each in its
   own worktree of the fix repository. They stop after the fix PR merges and
-  label the issue `status:merged`. A single release train runs on its own
-  schedule: it releases every repository with merged, unreleased fixes once,
-  releases the pack once, and closes every included issue with the build
-  number. This also avoids parallel AuramCore version bumps.
+  comment the PR on the issue. A single release train runs on its own
+  schedule: it finds merged PRs that reference an open issue
+  (`Refs AuramMods/Auram#N`) since the last release, releases each of those
+  repositories once, releases the pack once, and closes every included issue
+  with the build number. This also avoids parallel AuramCore version bumps.
 
 Pushes are never forced. A rejected push means another worker landed first:
 fetch, rebase, rebuild and retry.
@@ -658,19 +647,19 @@ fetch, rebase, rebuild and retry.
 ## Checkpoints
 
 Checkpoint 0 is the baseline currently being captured. Later checkpoints run
-after about 10 issues close with `verify:pending`, when the ready queue runs
-low, or after any JVM change.
+after about 10 campaign issues close, when the READY queue runs low, or after
+any JVM change.
 
 1. Capture the scenario matrix on the current build. At minimum, capture the
    `idle` floor and every cell that a pending issue targets.
 2. Copy the captures into `performance/benchmarks/`, run `perf ingest`, and
    compare against the previous checkpoint with `perf compare`, `perf mods`
    and `perf lineup`.
-3. For each `verify:pending` issue, read the cost of its evidence frames in
-   both checkpoints (`perf top <source> --grep <frame>`, or `verify` once it
-   exists). Label it `verify:confirmed`, or reopen it with `verify:no-gain` or
-   `verify:regressed` and the numbers.
-4. Harvest costs that the fixes exposed and file them as `status:triage`.
+3. For each campaign issue closed since the last checkpoint, read the cost of
+   its evidence frames in both checkpoints (`perf top <source> --grep
+   <frame>`, or `verify` once it exists) and comment the numbers. If the gain
+   did not appear or something regressed, reopen it without READY.
+4. Harvest costs that the fixes exposed and file them without READY.
 5. Write `performance/checkpoints/<n>.md` with the targets table, the diff
    summary and the issues confirmed or reopened.
 
@@ -717,7 +706,7 @@ still needs its own parity and fixture proof.
 ## JVM and GC track
 
 This track has low priority. Real code problems outweigh runtime changes, and
-each experiment is one `fix:jvm` issue measured at a checkpoint rather than in
+each experiment is one issue measured at a checkpoint rather than in
 a fixture.
 
 - **macOS clients stay on Java 17**, on the runtime currently in
@@ -746,8 +735,8 @@ parallel. Every agent uses perfkit and follows [AGENTS.md](AGENTS.md).
 | 1. Intake | 1 | `perf inventory`, `perf ingest` and `perf report <capture>` for every capture folder; manifests checked, with missing fields listed for the user; a coverage matrix of scenario cells against source ids; a perfkit reader for any file it cannot read yet |
 | 2. Harvest | 5 in parallel: `server`, `ctick`, `frame`, `alloc`, `config` | `analysis/candidates-<lane>.md` in the capture folder |
 | 3. Verify | 1 per lane, in parallel | Every candidate's `evidence` command re-run, attribution checked, and unsupported or misattributed candidates removed |
-| 4. Synthesis | 1 (lead) | Families, overlaps, phases, scores and draft issues for human review, then filed as `status:triage` |
-| 5. Refinement | 1 per issue or small batch, in parallel | Code located, cause confirmed, rate gap explained, fix approach, parity and fixture written, label moved to `status:ready` |
+| 4. Synthesis | 1 (lead) | Families, overlaps, phases, scores and draft issues for the user's review, then filed without READY |
+| 5. Refinement | 1 per issue or small batch, in parallel | Code located, cause confirmed, rate gap explained, fix approach, parity and fixture written, then a `Ready for review:` comment. The user adds READY. |
 
 The tracker and the committed checkpoint report are the durable record.
 Reports, candidates and verifier notes stay in the capture folder's
