@@ -30,6 +30,18 @@ int opticsPortalViewAt(ivec2 pixel) {
     int view = int(texelFetch(opticsPortalOwners, pixel, 0).r);
     return view != 0 && texelFetch(opticsPortalContexts, ivec2(3, view), 0).a > 0.0 ? view : 0;
 }
+// The root mask retains the nearest source-space opening even when a nested view wins ownership.
+float opticsPortalSourceDepth(ivec2 pixel) {
+    // AsyncParticles can bind a program before and after Optics publishes the mask in one frame.
+    // The depth sampler is rebound at each draw. Its extent is zero while the mask is unavailable.
+    ivec2 size = textureSize(opticsPortalEntryDepth, 0);
+    if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, size))) return 1.0;
+    float entry = texelFetch(opticsPortalEntryDepth, pixel, 0).r;
+    if (entry >= 1.0) return 1.0;
+    int view = int(texelFetch(opticsPortalOwners, pixel, 0).r);
+    return view != 0 && texelFetch(opticsPortalContexts, ivec2(3, view), 0).a > 0.0 ? entry : 1.0;
+}
+
 bool opticsPortalCycle(int view) {
     return view != 0 && texelFetch(opticsPortalContexts, ivec2(3, view), 0).a > 1.0;
 }

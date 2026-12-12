@@ -463,7 +463,7 @@ uniform vec3 eyePosition;
 void main() {
 #if defined AURAM_OPTICS_PORTALS && !defined HAND
     ivec2 portalPixel = ivec2(gl_FragCoord.xy);
-    if (opticsPortalViewAt(portalPixel) != 0 && gl_FragCoord.z > texelFetch(opticsPortalEntryDepth, portalPixel, 0).r) discard;
+    if (gl_FragCoord.z > opticsPortalSourceDepth(portalPixel)) discard;
 #endif
 if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	{
 	

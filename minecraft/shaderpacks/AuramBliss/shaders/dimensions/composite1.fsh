@@ -857,6 +857,34 @@ vec3 SubsurfaceScattering_sky(vec3 albedo, float Scattering, float Density){
 	return scatter;
 }
 
+#ifdef OVERWORLD_SHADER
+void blissSurfaceLightColors(inout vec3 direct, inout vec3 ambient, float receiverDistance) {
+    #ifdef PER_BIOME_ENVIRONMENT
+        vec3 biomeDirect = direct;
+        vec3 biomeAmbient = ambient;
+        float inBiome = BiomeVLFogColors(biomeDirect, biomeAmbient);
+        direct = mix(direct, biomeDirect, inBiome * clamp(2.0 * (1.0 - receiverDistance / 256.0), 0.0, 1.0));
+    #endif
+    if (auramTentInterior) {
+        ambient = auramTentNeutralLight(ambient);
+        direct = auramTentNeutralLight(direct);
+    }
+}
+
+float blissDirectionalSkylight(vec3 normal, vec3 up, float flatNormalUp, bool grass, float skylight, float visibility) {
+    #if indirect_effect <= 2
+        float direction = grass ? 1.5 : 1.5 * dot(normal, up) / dot(abs(normal), vec3(1.0));
+        float sky = max(pow(clamp(flatNormalUp * 0.5 + 0.5, 0.0, 1.0), 0.1) + direction, 0.2 + (1.0 - skylight) * 0.8);
+        #if indirect_effect == 1
+            sky = min(sky, mix(0.95, 2.5, pow(1.0 - sqrt(1.0 - clamp(visibility, 0.0, 1.0)), 2.0)));
+        #endif
+        return sky;
+    #else
+        return 2.5;
+    #endif
+}
+#endif
+
 #include "/lib/optics_portal_atmosphere.glsl"
 #include "/lib/optics_portal_lpv.glsl"
 
@@ -870,7 +898,7 @@ layout(r32ui) uniform uimage2D opticsLightingCounts;
 #endif
 
 #ifdef IS_LPV_ENABLED
-vec3 opticsPortalBlockLight(int view, vec3 hit, vec3 normal, float scale, vec3 vanillaLight) {
+vec3 opticsRemoteBlockLight(int view, vec3 hit, vec3 normal, float scale, vec3 vanillaLight) {
     if (textureSize(opticsPortalContexts, 0).x < 16) return vanillaLight;
     vec4 origin = texelFetch(opticsPortalContexts, ivec2(15, view), 0);
     if (origin.w <= 0.0) return vanillaLight;
@@ -888,7 +916,7 @@ vec3 opticsPortalBlockLight(int view, vec3 hit, vec3 normal, float scale, vec3 v
 }
 #endif
 
-vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 normal, vec2 lightmap) {
+vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 normal, vec2 lightmap, float mask) {
     vec4 fog = texelFetch(opticsPortalContexts, ivec2(0, view), 0);
     vec4 sky = texelFetch(opticsPortalContexts, ivec2(1, view), 0);
     vec4 sun = texelFetch(opticsPortalContexts, ivec2(2, view), 0);
@@ -916,7 +944,12 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
         #ifdef OVERWORLD_SHADER
             if (opticsPortalSharesSky(view)) {
                 vec3 destinationRay = opticsPortalToDestination(view) * direction;
-                return opticsSharedSky(destinationRay);
+                #ifdef VOLUMETRIC_CLOUDS
+                    // Bliss already integrates the full sky for reflections, including offscreen directions.
+                    return skyCloudsFromTex(destinationRay, colortex4).rgb / 30.0 * Sky_Brightness;
+                #else
+                    return opticsSharedSky(destinationRay);
+                #endif
             }
         #endif
         if (midnight) return midnightSkyRadiance(direction) * (4000.0 / 30.0) * Sky_Brightness;
@@ -926,7 +959,13 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
         return mix(radiance, toLinear(vec3(0.66, 0.39, 0.22)) * sky.a, weather.y) + sunDisk * vec3(3.0, 2.85, 2.5);
     }
 
-    albedo = OPTICS_DESTINATION_MATERIAL(albedo, opticsPortalToDestination(view) * normal,
+    mat3 toDestination = opticsPortalToDestination(view);
+    vec3 destinationNormal = toDestination * normal;
+    vec3 receiver = (gbufferModelViewInverse * vec4(hit, 1.0)).xyz;
+    bool sharedReceiver = textureSize(opticsPortalContexts, 0).x > 75 && texelFetch(opticsPortalContexts, ivec2(12, view), 0).w > 0.5;
+    vec3 destinationReceiver = sharedReceiver ? texelFetch(opticsPortalContexts, ivec2(75, view), 0).xyz
+        + toDestination * receiver * environment.y : vec3(0.0);
+    albedo = OPTICS_DESTINATION_MATERIAL(albedo, destinationNormal,
         max(length(hit) - entryDistance, 0.0) * environment.y, lodDistance > 0.0, view);
     float light = clamp((lightmap.y - 0.05) * 1.06, 0.0, 1.0);
     float skyExposure = pow(light, 2.5) * sun.a;
@@ -938,26 +977,78 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
     float incidence = max(dot(normal, sun.xyz), 0.0);
     vec2 sunAndShadow = opticsPortalSunAndShadow(view, sun.y);
     vec3 direct = vec3(1.0, 0.94, 0.82) * (midnight ? 0.0 : incidence * max(sunAndShadow.x, 0.0) * skyExposure * sky.a);
+    // The lighting preparation pass packs both material attachments together in compatibility mode.
+    #ifdef BLISS_COMPAT
+        float packedMaterial = round(texelFetch(colortex15, pixel, 0).a * 65535.0);
+        float emission = mod(packedMaterial, 256.0) / 255.0;
+        float vanillaAo = floor(packedMaterial / 256.0) / 255.0;
+    #else
+        float emission = texelFetch(colortex8, pixel, 0).a;
+        float vanillaAo = texelFetch(colortex15, pixel, 0).a;
+    #endif
+    float indirectVisibility = 1.0;
     #ifdef OVERWORLD_SHADER
         if (!midnight && opticsPortalSharesSky(view)) {
-            vec3 destinationNormal = opticsPortalToDestination(view) * normal;
-            incidence = max(dot(destinationNormal, WsunVec), 0.0);
-            ambient = doIndirectLighting(averageSkyCol_Clouds / 30.0, vec3(1.0), light);
-            direct = lightCol.rgb / 80.0 * incidence * skyExposure;
+            incidence = clamp((dot(destinationNormal, WsunVec) * 255.0 - 15.0) / 240.0, 0.0, 1.0);
+            // The main-view SSAO includes foreground geometry at a different location.
+            // Use the destination mesh's baked visibility for the directional sky response.
+            float ao = lodDistance > 0.0 ? 0.0 : vanillaAo;
+            float skylight = blissDirectionalSkylight(destinationNormal, vec3(0.0, 1.0, 0.0), destinationNormal.y,
+                abs(mask - 0.60) < 0.01, light, 1.0 - ao);
+            vec3 minimumLight = vec3(1.0 + 0.7 * dot(destinationNormal, toDestination * direction));
+            vec3 skyLight = averageSkyCol_Clouds / 30.0;
+            vec3 sunLight = lightCol.rgb / 80.0;
+            // Biome uniforms describe the local camera's neighborhood.
+            blissSurfaceLightColors(sunLight, skyLight, sharedReceiver ? length(destinationReceiver) : 256.0);
+            ambient = doIndirectLighting(skyLight * skylight, minimumLight, light);
+            #if indirect_effect <= 2
+                indirectVisibility = pow(1.0 - ao * ao, 5.0);
+            #endif
+            direct = sunLight * incidence * skyExposure;
+            #if defined AURAM_BLISS_ASTRAL_SKY && !defined TWILIGHT_SHADER && !defined MARS_SHADER && !defined MOON_SHADER
+                direct *= blissSolarVisibility() * blissLunarTint();
+            #endif
+            #ifdef CLOUDS_SHADOWS
+                if (incidence > 0.0 && sharedReceiver) direct *= GetCloudShadow(destinationReceiver);
+            #endif
         }
     #endif
     if (sunAndShadow.y > 0.0 && any(greaterThan(direct, vec3(0.0)))) {
-        vec3 receiver = (gbufferModelViewInverse * vec4(hit, 1.0)).xyz;
         direct *= opticsPortalShadow(view, int(sunAndShadow.y) - 1, receiver, normal, incidence);
     }
-    direct *= (1.0 - weather.x) * (1.0 - weather.y);
+    // The shared Bliss sun already includes the active dimension's weather.
+    // The synthetic cross-dimension sun still needs its destination weather attenuation.
+    #ifdef OVERWORLD_SHADER
+        if (midnight || !opticsPortalSharesSky(view))
+    #endif
+        direct *= (1.0 - weather.x) * (1.0 - weather.y);
     float torch = clamp((lightmap.x - 0.05) * 1.06, 0.0, 1.0);
     vec3 localLight = toLinear(blockLight.rgb) * blockLightCurve(torch);
     #ifdef IS_LPV_ENABLED
-        localLight = opticsPortalBlockLight(view, hit, normal, environment.y, localLight);
+        // Nearby same-world projections can sample the actual scene light volume.
+        // Cross-world views and streamed geometry beyond local terrain keep their own volume.
+        vec3 lpvPos = vec3(0.0);
+        float sceneWeight = 0.0;
+        if (sharedReceiver) {
+            vec3 cell = GetLpvPosition(destinationReceiver);
+            lpvPos = auramLpvUseEmitterCell(mask, cell) ? auramLpvEmitterPosition(cell) : cell + destinationNormal * 0.5;
+            vec3 inside = min(lpvPos, vec3(LpvSize3) - lpvPos) - 10.0;
+            float coverage = min(min(inside.x, inside.y), inside.z);
+            coverage = min(coverage, far - max(abs(destinationReceiver.x), abs(destinationReceiver.z)));
+            sceneWeight = smoothstep(0.0, 10.0, coverage);
+        }
+        if (sceneWeight < 1.0) localLight = opticsRemoteBlockLight(view, hit, normal, environment.y, localLight);
     #endif
     localLight *= blockLightExposureBoost(exposure) * TORCH_AMOUNT;
-    return opticsPortalFog(albedo * (ambient + direct + localLight), view,
+    #ifdef IS_LPV_ENABLED
+        if (sceneWeight > 0.0) {
+            vec3 sceneLight = doBlockLightLighting(vec3(TORCH_R, TORCH_G, TORCH_B), torch, exposure, lpvPos, lodDistance > 0.0);
+            localLight = mix(localLight, sceneLight, sceneWeight);
+        }
+    #endif
+    vec3 radiance = albedo * ((ambient + localLight) * indirectVisibility + direct);
+    Emission(radiance, albedo, emission, exposure);
+    return opticsPortalFog(radiance, view,
         max(length(hit) - entryDistance, 0.0), weather, direction);
 }
 #endif
@@ -1054,7 +1145,7 @@ void main() {
                 return;
             }
             OPTICS_COUNT(0);
-            gl_FragData[0].rgb = opticsPortalLighting(portalView, portalPixel, portalUv, albedo, normal, lightmap);
+            gl_FragData[0].rgb = opticsPortalLighting(portalView, portalPixel, portalUv, albedo, normal, lightmap, dataUnpacked1.w);
             return;
         }
 #endif
@@ -1179,20 +1270,7 @@ void main() {
 			DirectLightColor = lightCol.rgb / 80.0;
 			AmbientLightColor = averageSkyCol_Clouds / 30.0;
 			
-			#ifdef PER_BIOME_ENVIRONMENT
-				// BiomeSunlightColor(DirectLightColor);
-				vec3 biomeDirect = DirectLightColor; 
-				vec3 biomeIndirect = AmbientLightColor;
-				float inBiome = BiomeVLFogColors(biomeDirect, biomeIndirect);
-
-				float maxDistance = inBiome * min(max(1.0 -  length(feetPlayerPos)/(32*8),0.0)*2.0,1.0);
-				DirectLightColor = mix(DirectLightColor, biomeDirect, maxDistance);
-			#endif
-
-			if (auramTentInterior) {
-				AmbientLightColor = auramTentNeutralLight(AmbientLightColor);
-				DirectLightColor = auramTentNeutralLight(DirectLightColor);
-			}
+            blissSurfaceLightColors(DirectLightColor, AmbientLightColor, length(feetPlayerPos));
 			bool inShadowmapBounds = false;
 		#endif
 
@@ -1446,24 +1524,14 @@ void main() {
 	/////////////////////////////////////////////////////////////////////////////////
 
 		#if defined OVERWORLD_SHADER
-			float skylight = 1.0;
-		
-			#if indirect_effect == 0 || indirect_effect == 1 || indirect_effect == 2
-				vec3 surfaceUp = auramSurfaceUp(feetPlayerPos);
-				float SkylightDir = dot(slopednormal, surfaceUp) / dot(abs(slopednormal),vec3(1.0))*1.5;
-				if(isGrass) SkylightDir = 1.5;
+            #if indirect_effect <= 2
+                vec3 surfaceUp = auramSurfaceUp(feetPlayerPos);
+                float skylight = blissDirectionalSkylight(slopednormal, surfaceUp,
+                    dot(viewToWorld(FlatNormals), surfaceUp), isGrass, lightmap.y, SSAO_SSS.x);
+            #else
+                float skylight = auramCubeViewFace == 0 ? 2.5 : 1.0;
+            #endif
 
-				skylight = max(pow(clamp(dot(viewToWorld(FlatNormals), surfaceUp)*0.5+0.5, 0.0, 1.0),0.1) + SkylightDir, 0.2 + (1-lightmap.y)*0.8);
-
-				#if indirect_effect == 1
-					skylight =  min(skylight, mix(0.95, 2.5, pow(1-pow(1-SSAO_SSS.x, 0.5),2.0)	));
-				#endif
-			#endif
-
-			#if indirect_effect == 3 || indirect_effect == 4
-				skylight = 2.5;
-			#endif
-			
 			Indirect_lighting += doIndirectLighting(AmbientLightColor * skylight, MinimumLightColor, lightmap.y);
 
 		#endif
