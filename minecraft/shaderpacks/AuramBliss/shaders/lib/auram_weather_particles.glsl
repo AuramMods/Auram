@@ -1,4 +1,4 @@
-#if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
+#ifdef AURAM_VOXY_DEPTH
     uniform sampler2D dhDepthTex1;
 #endif
 
@@ -18,7 +18,7 @@ vec4 auramWeatherViewRay(vec2 uv) {
     float lodDepth = 1.0;
     #ifdef AURAM_LOD_DEPTH
         lodDepth = sampleLodDepth(dhDepthTex, depthUV).r;
-        #if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
+        #ifdef AURAM_VOXY_DEPTH
             float nearOpaque = texture2DLod(depthtex1, depthUV, 0.0).r;
             float lodOpaque = sampleLodOpaqueDepth(dhDepthTex1, depthUV);
             vec2 depths = auramVoxyFogSurface(uv, nearDepth, nearOpaque, lodDepth, lodOpaque);

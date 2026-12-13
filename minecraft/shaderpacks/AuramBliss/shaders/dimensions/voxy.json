@@ -8,12 +8,8 @@
     "excludeLodsFromVanillaDepth": true,
     "skipUnusedPreHandDepth": true,
     "waterDepthTest": true,
-#ifdef DH_OVERDRAW_PREVENTION
     "terrainDepthTest": true,
     "opaqueDrawBuffers": [1, 8, 15, 16],
-#else
-    "opaqueDrawBuffers": [1, 8, 15],
-#endif
 #ifdef DISTANT_HORIZONS
     "translucentDrawBuffers": [2, 7, 11],
 #else

@@ -161,9 +161,7 @@ vec2 decodeVec2(float a){
 vec2 frontFogDepths(ivec2 pixel, vec2 uv) {
     float nearDepth = texelFetch2D(depthtex0, pixel, 0).x;
     float lodDepth = sampleLodDepth(dhDepthTex, uv).x;
-    #if defined DH_OVERDRAW_PREVENTION || defined AURAM_DUST_WEATHER
-        float nearOpaque = texelFetch2D(depthtex1, pixel, 0).r;
-    #endif
+    float nearOpaque = texelFetch2D(depthtex1, pixel, 0).r;
     #ifdef AURAM_DUST_WEATHER
         if (isEyeInWater == 0 && auramWeatherActive && !auramWeatherDry) {
             float material = texelFetch2D(colortex7, pixel, 0).a;
@@ -171,13 +169,8 @@ vec2 frontFogDepths(ivec2 pixel, vec2 uv) {
             nearDepth = auramDustFogNearDepth(nearDepth, nearOpaque, material, particleAlpha);
         }
     #endif
-    #ifdef DH_OVERDRAW_PREVENTION
-        float lodOpaque = sampleLodOpaqueDepth(dhDepthTex1, uv);
-        vec2 frontDepths = auramVoxyFogSurface(uv / RENDER_SCALE, nearDepth, nearOpaque, lodDepth, lodOpaque);
-        nearDepth = frontDepths.x;
-        lodDepth = frontDepths.y;
-    #endif
-    return vec2(nearDepth, lodDepth);
+    float lodOpaque = sampleLodOpaqueDepth(dhDepthTex1, uv);
+    return auramVoxyFogSurface(uv / RENDER_SCALE, nearDepth, nearOpaque, lodDepth, lodOpaque);
 }
 
 float frontViewDepth(ivec2 pixel) {
@@ -541,7 +534,7 @@ void main() {
 	#ifdef AURAM_LOD_DEPTH
     float DH_depth0 = sampleLodDepth(dhDepthTex,texcoord).x;
     float DH_depth1 = sampleLodOpaqueDepth(dhDepthTex1, texcoord);
-    #if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
+    #ifdef AURAM_VOXY_DEPTH
         DH_depth0 = auramVoxyFrontDepth(DH_depth0, DH_depth1);
     #endif
 

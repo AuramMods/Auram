@@ -362,7 +362,7 @@ void main() {
 		vec3 indirectLightColor = averageSkyCol/30.0;
 		vec3 indirectLightColor_dynamic = averageSkyCol_Clouds/30.0;
 
-		#if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
+		#ifdef AURAM_VOXY_DEPTH
 			#ifdef AURAM_RENDER_VAPOR
 				vec2 vaporFront = auramVoxyFogSurface(tc / RENDER_SCALE, z0, z, DH_z0, DH_z);
 			#endif
@@ -372,7 +372,7 @@ void main() {
 		vec3 viewPos1 = auramSurfaceViewPosition(tc/RENDER_SCALE, z, DH_z);
 		vec3 viewPos0 = auramFrontViewPosition(tc/RENDER_SCALE, z0, DH_z0);
 		#ifdef AURAM_RENDER_VAPOR
-			#if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
+			#ifdef AURAM_VOXY_DEPTH
 				vec4 vaporFrontRay = volumeViewRay(tc / RENDER_SCALE, vaporFront.x, vaporFront.y);
 				vaporTranslucentStart = vaporFrontRay.w >= 0.0 ? vaporFrontRay.w : 1e6;
 			#else
