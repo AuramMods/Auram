@@ -11,10 +11,12 @@ vec3 auramWaterSkyDirection(vec3 reflected, vec3 surfaceOffset, float cameraAlti
             float up = dot(reflected, auramSurfaceUp(surfaceOffset));
             vec3 camera = cloudCubeCamera();
             vec3 surface = camera + cubeFieldDirection(surfaceOffset);
-            float radius = auramCloudPhysicalHeight(cloudHeight) - auramCloudCenterHeight(cameraAltitude, camera);
+            float centerHeight = auramCloudCenterHeight(cameraAltitude, camera);
+            float radius = auramCloudPhysicalHeight(cloudHeight) - centerHeight;
+            float core = auramCloudCore(centerHeight);
             vec2 span;
-            if (up > 0.002 && max(max(abs(surface.x), abs(surface.y)), abs(surface.z)) < radius
-                    && auramCloudShellInterval(surface, cubeFieldDirection(reflected), radius, span)) {
+            if (up > 0.002 && length(auramCloudNormalVector(surface, core)) < radius - core
+                    && auramCloudShellInterval(surface, cubeFieldDirection(reflected), core, radius, span)) {
                 // The sky atlas is centered on the camera, so aim at the same point on the cloud shell.
                 vec3 cameraToCloud = surfaceOffset + reflected * span.y;
                 return normalize(mix(reflected, normalize(cameraToCloud), smoothstep(0.002, 0.018, up)));

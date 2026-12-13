@@ -1,6 +1,9 @@
 #include "/lib/settings.glsl"
 #include "/lib/res_params.glsl"
 #include "/lib/items.glsl"
+#ifdef WEATHER
+	#include "/lib/auram_cube_clouds.glsl"
+#endif
 
 /*
 !! DO NOT REMOVE !!
@@ -105,16 +108,13 @@ void main() {
 	#ifdef WEATHER
 		vec3 position = mat3(gl_ModelViewMatrix) * vec3(gl_Vertex) + gl_ModelViewMatrix[3].xyz;
 
-   		vec3 worldpos = mat3(gbufferModelViewInverse) * position + gbufferModelViewInverse[3].xyz + cameraPosition;
-		bool istopv = worldpos.y > cameraPosition.y + 5.0 && lmtexcoord.w > 0.94;
-
-		if(!istopv){
-			worldpos.xyz -= cameraPosition;
-		}else{
-			worldpos.xyz -= cameraPosition + vec3(2.0,0.0,2.0);
+		vec3 relative = mat3(gbufferModelViewInverse) * position + gbufferModelViewInverse[3].xyz;
+		if (auramCubeViewFace == 0) {
+			vec3 worldpos = relative + cameraPosition;
+			bool istopv = worldpos.y > cameraPosition.y + 5.0 && lmtexcoord.w > 0.94;
+			worldpos -= istopv ? cameraPosition + vec3(2.0, 0.0, 2.0) : cameraPosition;
+			position = mat3(gbufferModelView) * worldpos + gbufferModelView[3].xyz;
 		}
-
-		position = mat3(gbufferModelView) * worldpos + gbufferModelView[3].xyz;
 
 		gl_Position = toClipSpace3(position);
 	#else
@@ -123,6 +123,27 @@ void main() {
 
 
 	color = gl_Color;
+	#if defined WEATHER && defined VOLUMETRIC_CLOUDS && (defined CloudLayer0 || defined CloudLayer1 || defined CloudLayer2)
+		// Cubism already bends precipitation toward the ground. Stop it in the
+		// first enabled cloud deck even when the camera flies above a corner.
+		if (auramCubeViewFace != 0) {
+			vec3 camera = cloudCubeCamera();
+			float center = auramCloudCenterHeight(cameraPosition.y, camera);
+			float core = auramCloudCore(center);
+			float altitude = center + core + length(auramCloudNormalVector(camera + cubeFieldDirection(relative), core));
+			#ifdef CloudLayer0
+				float base = auramCubeCloudBase;
+				float top = auramCloudPhysicalHeight(auramProfileLowCloudTop);
+			#elif defined CloudLayer1
+				float base = auramCloudPhysicalHeight(auramProfileMiddleCloudTop - 100.0);
+				float top = auramCloudPhysicalHeight(auramProfileMiddleCloudTop);
+			#else
+				float base = auramCloudPhysicalHeight(auramProfileCloudTop - 5.0);
+				float top = auramCubeCloudTop;
+			#endif
+			color.a *= 1.0 - smoothstep(base, top, altitude);
+		}
+	#endif
 	
 	exposure = texelFetch2D(colortex4,ivec2(10,37),0).r;
 	// color.rgb = worldpos;
