@@ -416,7 +416,7 @@ void main() {
             z0 = auramDustFogNearDepth(z0, texture2D(depthtex1, tc).r, translucentMaterial, texture2D(colortex2, tc).a);
         }
     #endif
-	#if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
+	#ifdef AURAM_VOXY_DEPTH
 		float lodOpaque = sampleLodOpaqueDepth(dhDepthTex1, tc);
 		float nearOpaque = texture2D(depthtex1, tc).r;
 		vec2 frontDepths = auramVoxyFogSurface(uv, z0, nearOpaque, DH_z0, lodOpaque);
@@ -435,7 +435,7 @@ void main() {
                 #else
                     const float lodOpaqueDepth = 0.0;
                 #endif
-                #if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
+                #ifdef AURAM_VOXY_DEPTH
                     opaqueDepth = auramVisibleNearOpaqueDepth(uv, opaqueDepth, lodOpaqueDepth);
                 #endif
                 vaporOpaqueDistance = volumeViewRay(uv, opaqueDepth, DH_z0).w;

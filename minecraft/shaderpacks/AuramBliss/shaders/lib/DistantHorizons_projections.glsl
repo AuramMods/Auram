@@ -53,7 +53,6 @@ vec3 auramVoxyViewPosition(vec2 texcoord, float lodDepth) {
     return viewPosition.xyz / viewPosition.w;
 }
 
-#ifdef DH_OVERDRAW_PREVENTION
 float auramVisibleNearOpaqueDepth(vec2 uv, float nearDepth, float lodDepth) {
     if (nearDepth >= 1.0 || !auramHasVoxyDepth(lodDepth)) return nearDepth;
     vec4 clip = vec4(vec3(uv, lodDepth) * 2.0 - 1.0, 1.0);
@@ -67,7 +66,6 @@ vec2 auramVoxyFogSurface(vec2 uv, float nearFront, float nearOpaque, float lodFr
     if (nearFront >= nearOpaque) nearFront = auramVisibleNearOpaqueDepth(uv, nearFront, lodOpaque);
     return vec2(nearFront, auramVoxyFrontDepth(lodFront, lodOpaque));
 }
-#endif
 #endif
 
 vec3 auramSurfaceViewPosition(vec2 texcoord, float depth, float lodDepth) {

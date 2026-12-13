@@ -607,9 +607,7 @@ float voxyOpaqueViewDepth(ivec2 pixel, bool hand) {
         vec2 opaqueDepths = texelFetch2D(colortex12, pixel, 0).rg;
     #else
         vec2 opaqueDepths = vec2(texelFetch2D(depthtex1, pixel, 0).x, sampleLodOpaqueDepth(dhDepthTex1, uv));
-        #ifdef DH_OVERDRAW_PREVENTION
-            opaqueDepths.x = auramVisibleNearOpaqueDepth(uv / RENDER_SCALE, opaqueDepths.x, opaqueDepths.y);
-        #endif
+        opaqueDepths.x = auramVisibleNearOpaqueDepth(uv / RENDER_SCALE, opaqueDepths.x, opaqueDepths.y);
     #endif
     float nearDepth = opaqueDepths.x < 1.0 ? convertHandDepth_2(opaqueDepths.x, hand) : 1.0;
     if (nearDepth >= 1.0 && (opaqueDepths.y <= 0.0 || opaqueDepths.y >= 1.0)) return dhFarPlane;
@@ -1092,7 +1090,7 @@ void main() {
                 float DH_mixedLinearZ = sqrt(texture2D(colortex12, texcoord).a / 65000.0);
                 float DH_depth0 = sampleLodDepth(dhDepthTex, texcoord).x;
                 float DH_depth1 = sampleLodOpaqueDepth(dhDepthTex1, texcoord);
-                #if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
+                #ifdef AURAM_VOXY_DEPTH
                     z = auramVisibleNearOpaqueDepth(texcoord / RENDER_SCALE, z, DH_depth1);
                     DH_depth0 = auramVoxyFrontDepth(DH_depth0, DH_depth1);
                 #endif

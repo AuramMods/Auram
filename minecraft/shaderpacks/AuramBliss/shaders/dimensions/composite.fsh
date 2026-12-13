@@ -289,7 +289,7 @@ vec2 SSAO(
 			#endif
 
 			float nearDepth = texelFetch2D(depthtex1, offset, 0).x;
-			#if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
+			#ifdef AURAM_VOXY_DEPTH
 				nearDepth = auramVisibleNearOpaqueDepth(sampleUV / RENDER_SCALE, nearDepth, dhdepth);
 			#endif
 			vec3 t0 = auramSurfaceViewPosition((sampleUV + acc) / RENDER_SCALE, convertHandDepth_2(nearDepth, hand), dhdepth);
@@ -400,7 +400,7 @@ void main() {
 	float z = texture2D(depthtex1,texcoord).x;
 	#ifdef AURAM_LOD_DEPTH
 		float DH_depth1 = sampleLodOpaqueDepth(dhDepthTex1, texcoord);
-		#if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
+		#ifdef AURAM_VOXY_DEPTH
 			z = auramVisibleNearOpaqueDepth(texcoord / RENDER_SCALE, z, DH_depth1);
 		#endif
 		float swappedDepth = z >= 1.0 ? DH_depth1 : z;
@@ -473,7 +473,7 @@ void main() {
 
         #ifdef BLISS_PACKED_DH_DEPTH
             float lodFront = sampleLodDepth(dhDepthTex, texcoord).x;
-            #if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
+            #ifdef AURAM_VOXY_DEPTH
                 lodFront = auramVoxyFrontDepth(lodFront, DH_depth1);
             #endif
             gl_FragData[2] = vec4(visibleNearOpaqueDepth, DH_depth1, lodFront, blissEncodeMixedDepth(depth));

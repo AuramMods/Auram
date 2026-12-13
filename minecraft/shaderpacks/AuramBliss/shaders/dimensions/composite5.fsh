@@ -68,7 +68,7 @@ const bool colortex11Clear = true;
 const bool colortex12Clear = false;
 const bool colortex14Clear = true;
 const bool colortex15Clear = false;
-#if defined AURAM_VOXY_DEPTH && defined DH_OVERDRAW_PREVENTION
+#ifdef AURAM_VOXY_DEPTH
 /*
 const int colortex16Format = R32F;                  // Opaque Voxy depth written with its material.
 */
