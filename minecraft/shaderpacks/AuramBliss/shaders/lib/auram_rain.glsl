@@ -6,6 +6,7 @@ uniform float blindness;
 uniform float darknessFactor;
 uniform float darknessLightFactor;
 #include "/lib/auram_weather_particles.glsl"
+#include "/lib/auram_cube_clouds.glsl"
 
 #ifdef IS_LPV_ENABLED
     #include "/lib/lpv_samplers.glsl"
@@ -177,8 +178,18 @@ void auramTracePrecipitationPlane(inout AuramRainSample sampleHit, vec3 position
                                   bool snow, float snowAlpha, float snowOnset,
                                   inout bool otherPhase) {
     #if defined VOLUMETRIC_CLOUDS && defined CloudLayer0
+        float height = position.y;
+        if (auramCubeViewFace != 0) {
+            // Evaluate the streak on the same rounded shell and compressed height scale as the deck.
+            vec3 camera = cloudCubeCamera();
+            float center = auramCloudCenterHeight(cameraPosition.y, camera);
+            float core = auramCloudCore(center);
+            vec3 point = camera + cubeFieldDirection(position - cameraPosition);
+            float altitude = center + core + length(auramCloudNormalVector(point, core));
+            height = auramProfileCloudBase + (altitude - auramCubeCloudBase) / auramCubeCloudHeightScale;
+        }
         precipitation *= 1.0 - smoothstep(float(CloudLayer0_height) + 18.0,
-                                          float(CloudLayer0_height) + 62.0, position.y);
+                                          float(CloudLayer0_height) + 62.0, height);
     #endif
     otherPhase = otherPhase || (snow ? precipitation.x : precipitation.y) > 0.035;
     float intensity = snow ? precipitation.y : precipitation.x;
