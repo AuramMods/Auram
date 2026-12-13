@@ -4,6 +4,17 @@ Use `$QuestOut <mod>` in goal mode from the Auram project to build a Journal
 chapter, its Adapt skill line, and its tiered rewards. See the
 [Quest authoring guide](docs/QUEST_AUTHORING.md).
 
+## Working with game configs
+
+Run this once per clone to keep Java properties timestamps out of Git diffs:
+
+```sh
+git config --local filter.auram-properties.clean 'python3 scripts/redact_properties_dates.py'
+```
+
+Mods can still write the current date to disk. Git stores that comment as
+`#Last Read Date Redacted for Git Sanity` when comparing or staging pack configs.
+
 ## Landing changes
 
 Unless the user explicitly asks you to stop at a local commit, a branch, or an open PR, finish each change by merging it into the remote default branch of every repository you changed. This includes requests to “commit your changes.”
