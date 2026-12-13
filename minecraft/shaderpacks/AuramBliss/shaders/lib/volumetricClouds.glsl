@@ -340,11 +340,34 @@ float planetCloudNoise(vec3 p) {
     return 2.0 * densityAtPos(p * vec3(1080.0, 18.0, 1080.0));
 }
 
-float planetCloudDensity(int layer, vec3 point, float h) {
+float planetCloudStripWeight(vec3 point) {
+    vec3 up = cubeFieldDirection(vec3(0.0, 1.0, 0.0));
+    float height = dot(point, up);
+    vec3 across = abs(point - up * height);
+    return smoothstep(0.0, 16.0, height - max(max(across.x, across.y), across.z));
+}
+
+// Project the rounded deck onto the 32-block rain shell. Only the camera's
+// strip has a local weather texture, so taper its influence at the fold.
+float planetCloudRain(int layer, vec3 point, vec3 normal) {
+    #ifdef AURAM_LOCAL_WEATHER
+        if (auramWeatherActive && !auramWeatherDry && layer == 0) {
+            float weight = planetCloudStripWeight(point);
+            if (weight > 0.0) {
+                vec3 offset = point - normal + 32.0 * normalize(normal) - cloudCubeCamera();
+                vec2 column = cameraPosition.xz + vec2(dot(offset, cubeFieldDirection(vec3(1, 0, 0))),
+                                                       dot(offset, cubeFieldDirection(vec3(0, 0, 1))));
+                return weight * min(cloudWeather(column).y, 1.0);
+            }
+        }
+    #endif
+    return 0.0;
+}
+
+float planetCloudDensity(int layer, vec3 point, float h, float localRain) {
     if (h <= 0.0 || h >= 1.0) return 0.0;
-    // Local precipitation fields have storage X/Z coordinates. Planets use
-    // level rain and one moving noise field in the shared physical frame.
-    float cover = layer == 0 ? LAYER0_COVERAGE : layer == 1 ? LAYER1_COVERAGE : LAYER2_COVERAGE;
+    float cover = layer == 0 ? mix(LAYER0_COVERAGE, Rain_coverage, localRain)
+                : layer == 1 ? LAYER1_COVERAGE : LAYER2_COVERAGE;
     vec3 wind = vec3(cloud_movement, 0.0, cloud_movement);
     vec3 p = (point - wind) / (layer == 0 ? 46.0 : 78.0);
     float front = planetCloudNoise(p + vec3(5.4, 11.7, 2.9));
@@ -873,13 +896,18 @@ vec4 renderClouds(vec3 viewDirection, float surfaceDistance, vec2 dither,
     #ifdef CloudLayer2
         density.z = LAYER2_DENSITY;
     #endif
+    bvec3 enabled = greaterThan(density, vec3(0.0));
+    #if defined CloudLayer0 && defined AURAM_LOCAL_WEATHER
+        // A storm can fill the low deck even on days with zero fair-weather density.
+        enabled.x = enabled.x || (auramWeatherActive && !auramWeatherDry);
+    #endif
     vec3 bases = vec3(LAYER0_minHEIGHT, LAYER1_minHEIGHT, LAYER2_HEIGHT - 2.5);
     vec3 tops = vec3(LAYER0_maxHEIGHT, LAYER1_maxHEIGHT, LAYER2_HEIGHT + 2.5);
     vec2 spans[6];
     vec2 radii[3];
     for (int layer = 0; layer < 3; ++layer) {
         radii[layer] = vec2(auramCloudPhysicalHeight(bases[layer]), auramCloudPhysicalHeight(tops[layer])) - centerHeight;
-        if (density[layer] > 0.0)
+        if (enabled[layer])
             planetCloudSpans(origin, direction, core, radii[layer], limit, spans[2-layer], spans[3+layer]);
     }
 
@@ -891,7 +919,7 @@ vec4 renderClouds(vec3 viewDirection, float surfaceDistance, vec2 dither,
     // The shells are nested. Visit high to low on entry, low to high on exit.
     for (int i = 0; i < 6 && result.a > 0.001; ++i) {
         int layer = i < 3 ? 2-i : i-3;
-        if (density[layer] <= 0.0) continue;
+        if (!enabled[layer]) continue;
         vec2 span = spans[i];
         if (span.y <= span.x) continue;
         float bottom = radii[layer].x - core;
@@ -903,25 +931,24 @@ vec4 renderClouds(vec3 viewDirection, float surfaceDistance, vec2 dither,
             vec3 point = origin + direction * t;
             vec3 normal = auramCloudNormalVector(point, core);
             float h = (length(normal) - bottom) / thickness;
-            float body = planetCloudDensity(layer, point, h) * density[layer];
+            float localRain = planetCloudRain(layer, point, normal);
+            float extinction = mix(density[layer], lowCloudDensityScale, localRain);
+            float body = planetCloudDensity(layer, point, h, localRain) * extinction;
             if (body <= 1e-5) continue;
             float shadow = 0.0;
             for (int k = 0; k < 3; ++k) {
                 vec3 samplePoint = point + toLight * ((float(k) + 0.5 + dither.x) * thickness * 0.36);
                 float sampleHeight = (length(auramCloudNormalVector(samplePoint, core)) - bottom) / thickness;
-                shadow += planetCloudDensity(layer, samplePoint, sampleHeight) * density[layer];
+                shadow += planetCloudDensity(layer, samplePoint, sampleHeight, localRain) * extinction;
             }
             float daylight = smoothstep(-0.32, 0.22, dot(normalize(normal), toLight));
             vec3 lighting = DoCloudLighting(body, sky, 1.0 - h, shadow, direct * daylight, multiple * daylight, 1.0);
-            lighting *= 1.0 - 0.52 * cloudRainStrength * smoothstep(0.0, 0.65, body);
+            lighting *= 1.0 - 0.52 * max(cloudRainStrength, localRain) * smoothstep(0.0, 0.65, body);
             #ifdef AURAM_FLUX_BACKEND
                 // The weather texture belongs to the current storage strip. Fade
                 // its glow at the fold before a ray reaches the opposite face.
                 if (auramFluxActive || auramRadiationActive) {
-                    vec3 up = cubeFieldDirection(vec3(0.0, 1.0, 0.0));
-                    float height = dot(point, up);
-                    vec3 across = abs(point - up * height);
-                    float weight = smoothstep(0.0, 16.0, height - max(max(across.x, across.y), across.z));
+                    float weight = planetCloudStripWeight(point);
                     lighting += weight * auramAtmosphericCloudLighting(vec3(0.0), cameraPosition + view * t);
                 }
             #endif
@@ -949,10 +976,13 @@ float cubeShadowLayer(int layer, vec3 origin, vec3 light, float centerHeight, fl
         float t = span[i];
         if (t < 0.0 || (i == 1 && t == span.x)) continue;
         vec3 hit = origin + t * light;
-        float elevation = abs(dot(normalize(auramCloudNormalVector(hit, core)), light));
+        vec3 normal = auramCloudNormalVector(hit, core);
+        float elevation = abs(dot(normalize(normal), light));
         float h = layer == 0 ? (height - LAYER0_minHEIGHT) / (LAYER0_maxHEIGHT - LAYER0_minHEIGHT)
                 : layer == 1 ? (height - LAYER1_minHEIGHT) / (LAYER1_maxHEIGHT - LAYER1_minHEIGHT) : 0.5;
-        float sampleDensity = planetCloudDensity(layer, hit, h);
+        float localRain = planetCloudRain(layer, hit, normal);
+        float sampleDensity = planetCloudDensity(layer, hit, h, localRain);
+        if (layer == 0) sampleDensity *= mix(LAYER0_DENSITY, lowCloudDensityScale, localRain);
         if (layer == 2) sampleDensity *= 1.0 - elevation;
         density += sampleDensity * sqrt(smoothstep(0.08, 0.34, elevation));
     }
@@ -967,7 +997,7 @@ float cubeCloudShadowDensity(vec3 relativePos, vec3 light, float midOffset, floa
     if (dot(direction, direction) < 1e-8) return 0.0;
     float density = 0.0;
     #ifdef CloudLayer0
-        density += LAYER0_DENSITY * cubeShadowLayer(0, origin, direction, centerHeight, LAYER0_minHEIGHT + 30.0);
+        density += cubeShadowLayer(0, origin, direction, centerHeight, LAYER0_minHEIGHT + 30.0);
     #endif
     #ifdef CloudLayer1
         if (LAYER1_DENSITY > 0.0)
