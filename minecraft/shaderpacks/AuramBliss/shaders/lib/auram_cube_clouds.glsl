@@ -23,10 +23,6 @@ float auramCloudPhysicalHeight(float profileHeight) {
     return auramCubeCloudBase + (profileHeight - auramProfileCloudBase) * auramCubeCloudHeightScale;
 }
 
-float auramCloudProfileHeight(float physicalHeight) {
-    return auramProfileCloudBase + (physicalHeight - auramCubeCloudBase) / auramCubeCloudHeightScale;
-}
-
 // The shared field puts block centers at half-integers. Cloud shells use the geometric center.
 vec3 cloudCubeCamera() {
     return vec3(auramCubeCameraCell) + (auramCubeCameraFraction - 0.5);
@@ -36,19 +32,47 @@ float auramCloudCenterHeight(float cameraY, vec3 cubeCamera) {
     return cameraY - dot(cubeCamera, cubeFieldDirection(vec3(0.0, 1.0, 0.0)));
 }
 
-bool auramCloudShellSlab(float p, float d, float radius, inout vec2 span) {
-    if (d == 0.0) return abs(p) <= radius;
-    vec2 times = (vec2(-radius, radius) - p) / d;
-    span.x = max(span.x, min(times.x, times.y));
-    span.y = min(span.y, max(times.x, times.y));
-    return span.y >= max(span.x, 0.0);
+// Use the same 32-block inset as PlanetTime and the slanted rain columns. The
+// face center is at storage Y=64.5, including the half-block grid offset.
+float auramCloudCore(float centerHeight) {
+    return max(32.5 - centerHeight, 0.0);
 }
 
-bool auramCloudShellInterval(vec3 origin, vec3 direction, float radius, out vec2 span) {
-    span = vec2(-1e20, 1e20);
-    return radius > 0.0 && auramCloudShellSlab(origin.x, direction.x, radius, span)
-        && auramCloudShellSlab(origin.y, direction.y, radius, span)
-        && auramCloudShellSlab(origin.z, direction.z, radius, span);
+vec3 auramCloudNormalVector(vec3 point, float core) {
+    return point - clamp(point, -core, core);
+}
+
+// A plane tangent to the rounded box clips only empty space. Start at the
+// bounding box and converge from outside, including at a curved silhouette.
+bool auramCloudBoundary(vec3 origin, vec3 direction, float core, float rounding, inout float t) {
+    for (int i = 0; i < 10; ++i) {
+        vec3 normal = auramCloudNormalVector(origin + direction * t, core);
+        float dist = length(normal);
+        if (dist - rounding <= 0.002) return true;
+        float approach = -dot(normal, direction);
+        if (approach <= 0.0) return false;
+        t += (dist - rounding) * dist / approach;
+    }
+    return false;
+}
+
+bool auramCloudShellInterval(vec3 origin, vec3 direction, float core, float radius, out vec2 span) {
+    vec3 inverseRay = 1.0 / mix(direction, vec3(1e-12), lessThan(abs(direction), vec3(1e-12)));
+    vec3 a = (-radius - origin) * inverseRay;
+    vec3 b = (radius - origin) * inverseRay;
+    vec3 nearHit = min(a, b), farHit = max(a, b);
+    span = vec2(max(max(nearHit.x, nearHit.y), nearHit.z), min(min(farHit.x, farHit.y), farHit.z));
+    if (span.y < max(0.0, span.x)) return false;
+    float rounding = radius - core;
+    // From below the deck only the forward exit is visible. Keep the
+    // negative entry behind the eye so it cannot cast another shadow.
+    if (span.x >= 0.0 || length(auramCloudNormalVector(origin, core)) > rounding) {
+        if (!auramCloudBoundary(origin, direction, core, rounding, span.x)) return false;
+    }
+    float reverseHit = -span.y;
+    if (!auramCloudBoundary(origin, -direction, core, rounding, reverseHit)) return false;
+    span.y = -reverseHit;
+    return span.y >= max(0.0, span.x);
 }
 
 #endif

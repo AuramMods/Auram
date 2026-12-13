@@ -327,28 +327,39 @@ float cloudShadowElevationWeight(vec3 lightDirection) {
 	return smoothstep(0.08, 0.34, abs(lightDirection.y));
 }
 
-vec3 projectCloudShadow(vec3 position, vec3 lightDirection, float layerHeight, float heightScale) {
+vec3 projectCloudShadow(vec3 position, vec3 lightDirection, float layerHeight) {
 	// Limit horizontal travel at grazing angles while sampling the same height in the deck.
 	float heightGap = max(layerHeight - position.y, 0.0);
-	vec2 horizontalOffset = lightDirection.xz * (heightGap * heightScale / max(abs(lightDirection.y), 0.28));
+	vec2 horizontalOffset = lightDirection.xz * (heightGap / max(abs(lightDirection.y), 0.28));
 	return position + vec3(horizontalOffset.x, heightGap * sign(lightDirection.y), horizontalOffset.y);
 }
 
-// A storage face owns the wedge y >= abs(x), y >= abs(z) about the cube center.
-vec3 cloudFaceLocal(int face, vec3 p) {
-    if (face == 2) return vec3(-p.y, p.x, p.z);
-    if (face == 3) return vec3(-p.x, -p.y, p.z);
-    if (face == 4) return vec3(p.y, -p.x, p.z);
-    if (face == 5) return vec3(p.x, p.z, -p.y);
-    if (face == 6) return vec3(p.x, -p.z, p.y);
-    return p;
+// The two noise channels are consecutive 3D slices. Match their vertical
+// spacing to the horizontal billow size so clouds also curl around the sides.
+float planetCloudNoise(vec3 p) {
+    return 2.0 * densityAtPos(p * vec3(1080.0, 18.0, 1080.0));
 }
 
-int cloudFaceAt(vec3 p) {
-    vec3 a = abs(p);
-    if (a.y >= a.x && a.y >= a.z) return p.y >= 0.0 ? 1 : 3;
-    if (a.x >= a.z) return p.x >= 0.0 ? 2 : 4;
-    return p.z >= 0.0 ? 5 : 6;
+float planetCloudDensity(int layer, vec3 point, float h) {
+    if (h <= 0.0 || h >= 1.0) return 0.0;
+    // Local precipitation fields have storage X/Z coordinates. Planets use
+    // level rain and one moving noise field in the shared physical frame.
+    float cover = layer == 0 ? LAYER0_COVERAGE : layer == 1 ? LAYER1_COVERAGE : LAYER2_COVERAGE;
+    vec3 wind = vec3(cloud_movement, 0.0, cloud_movement);
+    vec3 p = (point - wind) / (layer == 0 ? 46.0 : 78.0);
+    float front = planetCloudNoise(p + vec3(5.4, 11.7, 2.9));
+    float roll = planetCloudNoise(p.zxy * 3.1 + front * 0.65);
+    float detail = planetCloudNoise(p.yzx * 8.0 + roll * 0.75);
+    float shape = mix(front, roll, 0.36) + (detail - 0.5) * (0.38 * fbmAmount);
+    // Increasing coverage in a downpour should still leave gaps between banks.
+    float threshold = 0.79 - 0.23 * min(cover, 1.0) - 0.12 * max(cover - 1.0, 0.0);
+    if (layer == 2) {
+        float wisp = smoothstep(threshold - 0.14, threshold + 0.26, shape);
+        return 0.30 * wisp * (4.0 * h * (1.0 - h));
+    }
+    float edge = abs(h - 0.48 + 0.18 * (roll - 0.5));
+    float bank = smoothstep(threshold - 0.08, threshold + 0.30, shape - 1.25 * edge * edge);
+    return bank * smoothstep(0.0, 0.19, h) * (1.0 - smoothstep(0.70, 1.0, h));
 }
 
 #ifndef CLOUDSHADOWSONLY
@@ -426,7 +437,6 @@ vec4 renderLayer(
 	float minHeight,
 	float maxHeight,
 	vec3 dV_Sun,
-	float heightScale,
 	float cloudDensity,
 	vec3 skyLightCol,
 	vec3 sunScatter,
@@ -441,7 +451,6 @@ vec4 renderLayer(
 	if (notVisible || cloudDensity == 0.0) return vec4(COLOR, TOTAL_EXTINCTION);
 
 	float projectedShadowWeight = cloudShadowElevationWeight(dV_Sun);
-	vec3 profileSun = vec3(dV_Sun.x, dV_Sun.y / heightScale, dV_Sun.z);
 
 	float rayEnd = min(interval.y, traceDistance);
 	float rayLength = rayEnd - interval.x;
@@ -470,7 +479,7 @@ vec4 renderLayer(
 			for (int j = 0; j < 2; j++){
 				
 				// lower the step size as the sun gets higher in the sky
-				vec3 shadowSamplePos_high = rayProgress + profileSun * (1.0 + j * dither.x) / (pow(abs(dV_Sun.y*0.5),3.0) * 0.995 + 0.005);
+				vec3 shadowSamplePos_high = rayProgress + dV_Sun * (1.0 + j * dither.x) / (pow(abs(dV_Sun.y*0.5),3.0) * 0.995 + 0.005);
 
 				// lower density as the sun gets higher in the sky to simulate.... multiscattering or something idk it looks better this way
 				directLight += GetAltostratusDensity(shadowSamplePos_high) * cloudDensity * (1.0-abs(dV_Sun.y));
@@ -548,7 +557,7 @@ vec4 renderLayer(
 				#ifdef AETHER_SHADER
 					shadowStep /= aetherCloudHeightScale;
 				#endif
-				vec3 shadowSamplePos = rayProgress + profileSun * shadowStep;
+				vec3 shadowSamplePos = rayProgress + dV_Sun * shadowStep;
 				directLight += GetCumulusDensity(layer, shadowSamplePos, 0, minHeight, maxHeight) * cloudDensity;
 			}
 
@@ -556,14 +565,14 @@ vec4 renderLayer(
 			/// large cumulus -> small cumulus
 			#if defined CloudLayer1 && defined CloudLayer0
 				if (layer == 0 && LAYER1_DENSITY > 0.0 && projectedShadowWeight > 0.0) {
-					vec3 shadowPosition = projectCloudShadow(rayProgress, dV_Sun, LAYER1_minHEIGHT + 70.0 * dither.x, heightScale);
+					vec3 shadowPosition = projectCloudShadow(rayProgress, dV_Sun, LAYER1_minHEIGHT + 70.0 * dither.x);
 					directLight += projectedShadowWeight * LAYER1_DENSITY * 2.0 * GetCumulusDensity(1, shadowPosition, 0, LAYER1_minHEIGHT, LAYER1_maxHEIGHT);
 				}
 			#endif
 			// altostratus -> cumulus
 			#ifdef CloudLayer2
 				if (projectedShadowWeight > 0.0) {
-					vec3 shadowPosition = projectCloudShadow(rayProgress, dV_Sun, LAYER2_HEIGHT, heightScale);
+					vec3 shadowPosition = projectCloudShadow(rayProgress, dV_Sun, LAYER2_HEIGHT);
 					directLight += projectedShadowWeight * GetAltostratusDensity(shadowPosition) * CloudLayer2_density * (1.0 - abs(dV_Sun.y));
 				}
 			#endif
@@ -600,8 +609,8 @@ vec4 renderLayer(
 	return vec4(COLOR, TOTAL_EXTINCTION);
 }
 
-vec4 renderFaceClouds(
-	vec3 viewPos, vec3 cloudOrigin, vec3 worldSunDirection, float skySunY, vec2 faceRange, bool planet,
+vec4 renderFlatClouds(
+	vec3 viewPos, vec3 cloudOrigin, vec3 worldSunDirection, float skySunY,
 	float surfaceDistance,
 	vec2 Dither,
 	vec3 LightColor,
@@ -613,8 +622,6 @@ vec4 renderFaceClouds(
 	float total_extinction = 1.0;
 	vec4 scattering = vec4(0.0);
 
-	float heightScale = planet ? auramCubeCloudHeightScale : 1.0;
-	if (planet) cloudOrigin.y = auramCloudProfileHeight(cloudOrigin.y);
 	float heightRelativeToClouds = clamp(1.0 - max(cloudOrigin.y - LAYER0_minHEIGHT,0.0) / 100.0 ,0.0,1.0);
 
 //////////////////////////////////////////
@@ -627,10 +634,8 @@ vec4 renderFaceClouds(
 		vec3 dV_view = viewPos;
 	#else
 		// Retain cloud curvature while keeping ray distances in world units.
-		vec3 dV_view = planet ? viewPos : normalize(viewPos + vec3(0.0, 0.025 * heightRelativeToClouds, 0.0));
+		vec3 dV_view = normalize(viewPos + vec3(0.0, 0.025 * heightRelativeToClouds, 0.0));
 	#endif
-	// Keep the ray parameter in world blocks for depth clipping and extinction.
-	dV_view.y /= heightScale;
 	float traceDistance = maxCloudTraceDistance;
 	#ifdef CLOUDS_INTERSECT_TERRAIN
 		if (surfaceDistance >= 0.0) traceDistance = min(traceDistance, surfaceDistance);
@@ -648,18 +653,15 @@ vec4 renderFaceClouds(
 	bool hitsCloud = false;
 	#ifdef CloudLayer0
 		vec2 interval0 = cloudRayInterval(cloudOrigin.y, dV_view.y, MinHeight, MaxHeight, maxCloudTraceDistance);
-		interval0 = vec2(max(faceRange.x, interval0.x), min(faceRange.y, interval0.y));
 		hitsCloud = LAYER0_DENSITY != 0.0 && min(interval0.y, traceDistance) > interval0.x;
 	#endif
 	#ifdef CloudLayer1
 		vec2 interval1 = cloudRayInterval(cloudOrigin.y, dV_view.y, MinHeight1, MaxHeight1, maxCloudTraceDistance);
-		interval1 = vec2(max(faceRange.x, interval1.x), min(faceRange.y, interval1.y));
 		hitsCloud = hitsCloud || (LAYER1_DENSITY != 0.0 && min(interval1.y, traceDistance) > interval1.x);
 	#endif
 	#ifdef CloudLayer2
 		// Altostratus contributes across its five-block slab.
 		vec2 interval2 = cloudRayInterval(cloudOrigin.y, dV_view.y, Height2 - 2.5, Height2 + 2.5, maxCloudTraceDistance);
-		interval2 = vec2(max(faceRange.x, interval2.x), min(faceRange.y, interval2.y));
 		hitsCloud = hitsCloud || (LAYER2_DENSITY != 0.0 && min(interval2.y, traceDistance) > interval2.x);
 	#endif
 	if (!hitsCloud) return vec4(0.0, 0.0, 0.0, 1.0);
@@ -704,7 +706,7 @@ vec4 renderFaceClouds(
 		float heightAboveCloudBase = cloudOrigin.y - LAYER0_minHEIGHT;
 		horizonFadeStrength = 1.0 - smoothstep(-8.0, 12.0, heightAboveCloudBase);
 	#endif
-	vec3 approxdistance = planet ? viewPos : dV_view;
+	vec3 approxdistance = dV_view;
 	#ifdef SKY_GROUND
 		float distantfog = mix(1.0, max(1.0 - clamp(exp2(pow(abs(approxdistance.y),mix(1.5, 4.0, cloudRainStrength)) * -mix(100.0, 35.0, cloudRainStrength)),0.0,1.0),0.0), horizonFadeStrength);
 	#else
@@ -743,7 +745,7 @@ vec4 renderFaceClouds(
 
 	#ifdef CloudLayer0
 		float distance0;
-		vec4 layer0 = renderLayer(0, cloudOrigin, dV_view, traceDistance, interval0, Dither, viewSteps, MinHeight, MaxHeight, dV_Sun, heightScale, LAYER0_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, false, distance0);
+		vec4 layer0 = renderLayer(0, cloudOrigin, dV_view, traceDistance, interval0, Dither, viewSteps, MinHeight, MaxHeight, dV_Sun, LAYER0_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, false, distance0);
 		#ifdef AETHER_SHADER
 			// Fade premultiplied cloud color and opacity together into the sky beyond the deck.
 			float deckVisibility = 1.0 - smoothstep(512.0, maxCloudTraceDistance, interval0.x);
@@ -762,7 +764,7 @@ vec4 renderFaceClouds(
 
 	#ifdef CloudLayer1
 		float distance1;
-		vec4 layer1 = renderLayer(1, cloudOrigin, dV_view, traceDistance, interval1, Dither, viewSteps, MinHeight1, MaxHeight1, dV_Sun, heightScale, LAYER1_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, notVisible, distance1);
+		vec4 layer1 = renderLayer(1, cloudOrigin, dV_view, traceDistance, interval1, Dither, viewSteps, MinHeight1, MaxHeight1, dV_Sun, LAYER1_DENSITY, SkyColor, directScattering, directMultiScattering, distantfog, notVisible, distance1);
 		vec4 scattering1 = vec4(layer1.rgb, distance1 * (1.0 - layer1.a));
 		total_extinction *= layer1.a;
 
@@ -772,7 +774,7 @@ vec4 renderFaceClouds(
 
 	#ifdef CloudLayer2
 		float distance2;
-		vec4 layer2 = renderLayer(2, cloudOrigin, dV_view, traceDistance, interval2, Dither, viewSteps, Height2, Height2, dV_Sun, heightScale, LAYER2_DENSITY, SkyColor, directScattering * (1.0 + cloudRainStrength*3), directMultiScattering * (1.0 + cloudRainStrength*3), distantfog, altoNotVisible, distance2);
+		vec4 layer2 = renderLayer(2, cloudOrigin, dV_view, traceDistance, interval2, Dither, viewSteps, Height2, Height2, dV_Sun, LAYER2_DENSITY, SkyColor, directScattering * (1.0 + cloudRainStrength*3), directMultiScattering * (1.0 + cloudRainStrength*3), distantfog, altoNotVisible, distance2);
 		vec4 scattering2 = vec4(layer2.rgb, distance2 * (1.0 - layer2.a));
 		total_extinction *= layer2.a;
 	#endif
@@ -825,10 +827,21 @@ vec4 renderFaceClouds(
 	
 }
 
-void clipCloudFace(inout vec2 span, float distance, float slope) {
-    if (slope > 0.0) span.x = max(span.x, -distance / slope);
-    else if (slope < 0.0) span.y = min(span.y, -distance / slope);
-    else if (distance < 0.0) span.y = -1.0;
+// Subtract the inner rounded box from the outer one. A ray grazing the
+// limb has one uninterrupted span, while a ray through the deck has two.
+void planetCloudSpans(vec3 origin, vec3 direction, float core, vec2 radii, float limit,
+                      out vec2 front, out vec2 back) {
+    front = back = vec2(0.0);
+    vec2 outer, inner;
+    if (!auramCloudShellInterval(origin, direction, core, radii.y, outer)) return;
+    outer = vec2(max(outer.x, 0.0), min(outer.y, limit));
+    if (outer.y <= outer.x) return;
+    if (auramCloudShellInterval(origin, direction, core, radii.x, inner)) {
+        front = vec2(outer.x, min(outer.y, inner.x));
+        back = vec2(max(outer.x, inner.y), outer.y);
+    } else {
+        front = outer;
+    }
 }
 
 vec4 renderClouds(vec3 viewDirection, float surfaceDistance, vec2 dither,
@@ -841,54 +854,82 @@ vec4 renderClouds(vec3 viewDirection, float surfaceDistance, vec2 dither,
 
     vec3 view = mat3(gbufferModelViewInverse) * viewDirection;
     vec3 sun = mat3(gbufferModelViewInverse) * sunVec;
-    vec2 range = vec2(0.0, maxCloudTraceDistance);
     if (auramCubeViewFace == 0)
-        return renderFaceClouds(view, cameraPosition, sun, WsunVec.y, range, false, surfaceDistance, dither, light, sky, cloudDistance);
+        return renderFlatClouds(view, cameraPosition, sun, WsunVec.y, surfaceDistance, dither, light, sky, cloudDistance);
 
     vec3 origin = cloudCubeCamera();
     vec3 direction = normalize(cubeFieldDirection(view));
-    vec3 cubeSun = cubeFieldDirection(sun);
-    vec3 shadowSun = cubeFieldDirection(WsunVec);
+    vec3 toLight = cubeFieldDirection(sun) * (sunElevation > 1e-5 ? 1.0 : -1.0);
     float centerHeight = auramCloudCenterHeight(cameraPosition.y, origin);
-    if (surfaceDistance >= 0.0) range.y = min(range.y, surfaceDistance);
-
-    // A straight ray visits each convex wedge at most once. Blend segments in ray order.
+    float core = auramCloudCore(centerHeight);
+    float limit = surfaceDistance < 0.0 ? maxCloudTraceDistance : min(maxCloudTraceDistance, surfaceDistance);
+    vec3 density = vec3(0.0);
+    #ifdef CloudLayer0
+        density.x = LAYER0_DENSITY;
+    #endif
+    #ifdef CloudLayer1
+        density.y = LAYER1_DENSITY;
+    #endif
+    #ifdef CloudLayer2
+        density.z = LAYER2_DENSITY;
+    #endif
+    vec3 bases = vec3(LAYER0_minHEIGHT, LAYER1_minHEIGHT, LAYER2_HEIGHT - 2.5);
+    vec3 tops = vec3(LAYER0_maxHEIGHT, LAYER1_maxHEIGHT, LAYER2_HEIGHT + 2.5);
     vec2 spans[6];
-    int faces[6];
-    int count = 0;
-    for (int face = 1; face <= 6; ++face) {
-        vec3 p = cloudFaceLocal(face, origin);
-        vec3 d = cloudFaceLocal(face, direction);
-        vec2 span = range;
-        clipCloudFace(span, p.y - p.x, d.y - d.x);
-        clipCloudFace(span, p.y + p.x, d.y + d.x);
-        clipCloudFace(span, p.y - p.z, d.y - d.z);
-        clipCloudFace(span, p.y + p.z, d.y + d.z);
-        if (span.y <= span.x) continue;
-        if (cloudFaceAt(origin + direction * (0.5 * (span.x + span.y))) != face) continue;
-        int at = count;
-        while (at > 0) {
-            if (spans[at - 1].x <= span.x) break;
-            spans[at] = spans[at - 1];
-            faces[at] = faces[at - 1];
-            --at;
-        }
-        spans[at] = span;
-        faces[at] = face;
-        ++count;
+    vec2 radii[3];
+    for (int layer = 0; layer < 3; ++layer) {
+        radii[layer] = vec2(auramCloudPhysicalHeight(bases[layer]), auramCloudPhysicalHeight(tops[layer])) - centerHeight;
+        if (density[layer] > 0.0)
+            planetCloudSpans(origin, direction, core, radii[layer], limit, spans[2-layer], spans[3+layer]);
     }
+
+    float mu = clamp(dot(toLight, direction), -1.0, 1.0);
+    vec3 direct = light * (phaseg(mu, 0.85) + phaseg(mu, 0.75)) * 3.14;
+    vec3 multiple = light * (phaseg(mu, 0.35) + 0.5 * phaseg(-mu, 0.35)) * 6.28;
     vec4 result = vec4(0.0, 0.0, 0.0, 1.0);
     float moment = 0.0;
-    for (int i = 0; i < count; ++i) {
-        int face = faces[i];
-        vec3 p = cloudFaceLocal(face, origin) + vec3(0.0, centerHeight, 0.0);
-        float distance;
-        vec4 segment = renderFaceClouds(cloudFaceLocal(face, direction), p, cloudFaceLocal(face, cubeSun),
-                cloudFaceLocal(face, shadowSun).y, spans[i], true, surfaceDistance, dither, light, sky, distance);
-        moment += result.a * (1.0 - segment.a) * distance;
-        result.rgb += result.a * segment.rgb;
-        result.a *= segment.a;
-        if (result.a < 1e-5) break;
+    // The shells are nested. Visit high to low on entry, low to high on exit.
+    for (int i = 0; i < 6 && result.a > 0.001; ++i) {
+        int layer = i < 3 ? 2-i : i-3;
+        if (density[layer] <= 0.0) continue;
+        vec2 span = spans[i];
+        if (span.y <= span.x) continue;
+        float bottom = radii[layer].x - core;
+        float thickness = radii[layer].y - radii[layer].x;
+        int steps = layer == 2 ? 1 : min(maxIT, maxIT_clouds);
+        float stride = (span.y - span.x) / float(steps);
+        for (int j = 0; j < steps && result.a > 0.001; ++j) {
+            float t = span.x + (float(j) + fract(dither.y + float(j) * 0.61803399)) * stride;
+            vec3 point = origin + direction * t;
+            vec3 normal = auramCloudNormalVector(point, core);
+            float h = (length(normal) - bottom) / thickness;
+            float body = planetCloudDensity(layer, point, h) * density[layer];
+            if (body <= 1e-5) continue;
+            float shadow = 0.0;
+            for (int k = 0; k < 3; ++k) {
+                vec3 samplePoint = point + toLight * ((float(k) + 0.5 + dither.x) * thickness * 0.36);
+                float sampleHeight = (length(auramCloudNormalVector(samplePoint, core)) - bottom) / thickness;
+                shadow += planetCloudDensity(layer, samplePoint, sampleHeight) * density[layer];
+            }
+            float daylight = smoothstep(-0.32, 0.22, dot(normalize(normal), toLight));
+            vec3 lighting = DoCloudLighting(body, sky, 1.0 - h, shadow, direct * daylight, multiple * daylight, 1.0);
+            lighting *= 1.0 - 0.52 * cloudRainStrength * smoothstep(0.0, 0.65, body);
+            #ifdef AURAM_FLUX_BACKEND
+                // The weather texture belongs to the current storage strip. Fade
+                // its glow at the fold before a ray reaches the opposite face.
+                if (auramFluxActive || auramRadiationActive) {
+                    vec3 up = cubeFieldDirection(vec3(0.0, 1.0, 0.0));
+                    float height = dot(point, up);
+                    vec3 across = abs(point - up * height);
+                    float weight = smoothstep(0.0, 16.0, height - max(max(across.x, across.y), across.z));
+                    lighting += weight * auramAtmosphericCloudLighting(vec3(0.0), cameraPosition + view * t);
+                }
+            #endif
+            float opacity = result.a * (1.0 - exp(-stride * body * 0.23));
+            moment += t * opacity;
+            result.rgb += max(lighting, 0.0) * opacity;
+            result.a -= opacity;
+        }
     }
     if (result.a < 1.0) cloudDistance = moment / (1.0 - result.a);
     return result;
@@ -897,24 +938,22 @@ vec4 renderClouds(vec3 viewDirection, float surfaceDistance, vec2 dither,
 #endif
 
 #ifdef CLOUDS_SHADOWS
-// The cloud sample height defines a cube shell. A ray outside can hit both its near and far sides.
+// The cloud sample height defines a rounded shell. A ray outside can hit both its near and far sides.
 float cubeShadowLayer(int layer, vec3 origin, vec3 light, float centerHeight, float height) {
     float radius = auramCloudPhysicalHeight(height) - centerHeight;
     vec2 span;
-    if (!auramCloudShellInterval(origin, light, radius, span)) return 0.0;
+    float core = auramCloudCore(centerHeight);
+    if (!auramCloudShellInterval(origin, light, core, radius, span)) return 0.0;
     float density = 0.0;
     for (int i = 0; i < 2; ++i) {
         float t = span[i];
         if (t < 0.0 || (i == 1 && t == span.x)) continue;
         vec3 hit = origin + t * light;
-        int face = cloudFaceAt(hit);
-        vec3 pos = cloudFaceLocal(face, hit);
-        pos.y = height;
-        float elevation = abs(cloudFaceLocal(face, light).y);
-        float sampleDensity;
-        if (layer == 0) sampleDensity = GetCumulusDensity(0, pos, 0, LAYER0_minHEIGHT, LAYER0_maxHEIGHT);
-        else if (layer == 1) sampleDensity = GetCumulusDensity(1, pos, 0, LAYER1_minHEIGHT, LAYER1_maxHEIGHT);
-        else sampleDensity = GetAltostratusDensity(pos) * (1.0 - elevation);
+        float elevation = abs(dot(normalize(auramCloudNormalVector(hit, core)), light));
+        float h = layer == 0 ? (height - LAYER0_minHEIGHT) / (LAYER0_maxHEIGHT - LAYER0_minHEIGHT)
+                : layer == 1 ? (height - LAYER1_minHEIGHT) / (LAYER1_maxHEIGHT - LAYER1_minHEIGHT) : 0.5;
+        float sampleDensity = planetCloudDensity(layer, hit, h);
+        if (layer == 2) sampleDensity *= 1.0 - elevation;
         density += sampleDensity * sqrt(smoothstep(0.08, 0.34, elevation));
     }
     return density;
@@ -925,6 +964,7 @@ float cubeCloudShadowDensity(vec3 relativePos, vec3 light, float midOffset, floa
     float centerHeight = auramCloudCenterHeight(cameraPosition.y, camera);
     vec3 origin = camera + cubeFieldDirection(relativePos);
     vec3 direction = cubeFieldDirection(light);
+    if (dot(direction, direction) < 1e-8) return 0.0;
     float density = 0.0;
     #ifdef CloudLayer0
         density += LAYER0_DENSITY * cubeShadowLayer(0, origin, direction, centerHeight, LAYER0_minHEIGHT + 30.0);
@@ -947,7 +987,7 @@ float getLowCloudShadowDensity(vec3 worldPos, vec3 lightDirection) {
 	#else
 		float layerHeight = LAYER0_minHEIGHT + 30.0;
 	#endif
-	vec3 samplePos = projectCloudShadow(worldPos, lightDirection, layerHeight, 1.0);
+	vec3 samplePos = projectCloudShadow(worldPos, lightDirection, layerHeight);
 	return GetCumulusDensity(0, samplePos, 0, LAYER0_minHEIGHT, LAYER0_maxHEIGHT) * LAYER0_DENSITY;
 }
 #endif
@@ -959,12 +999,12 @@ float projectedCloudShadowDensity(vec3 worldPos, vec3 lightDirection, float midL
 	#endif
 	#ifdef CloudLayer1
 		if (LAYER1_DENSITY > 0.0) {
-			vec3 samplePos = projectCloudShadow(worldPos, lightDirection, CloudLayer1_height + midLayerOffset, 1.0);
+			vec3 samplePos = projectCloudShadow(worldPos, lightDirection, CloudLayer1_height + midLayerOffset);
 			shadow += GetCumulusDensity(1, samplePos, 0, CloudLayer1_height, CloudLayer1_height + 100.0) * LAYER1_DENSITY;
 		}
 	#endif
 	#ifdef CloudLayer2
-		vec3 samplePos = projectCloudShadow(worldPos, lightDirection, CloudLayer2_height, 1.0);
+		vec3 samplePos = projectCloudShadow(worldPos, lightDirection, CloudLayer2_height);
 		shadow += GetAltostratusDensity(samplePos) * highLayerDensity * (1.0 - abs(lightDirection.y));
 	#endif
 	return clamp(shadow, 0.0, 1.0);
