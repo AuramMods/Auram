@@ -24,6 +24,29 @@ float opticsPortalLodDistance(ivec2 pixel) {
     return distanceAndStamp.y == float(opticsPortalLodStamp) ? distanceAndStamp.x : 0.0;
 }
 
+// A camera projects onto a physical display. Its raster basis may stretch or shear
+// a ray, while the G-buffer normals use an orthogonal basis.
+int opticsCameraScreen(int view) {
+    return textureSize(opticsPortalContexts, 0).x >= 79
+        ? int(texelFetch(opticsPortalContexts, ivec2(76, view), 0).w) : 0;
+}
+
+bool opticsCameraLens(int view) {
+    return textureSize(opticsPortalContexts, 0).x >= 79
+        && texelFetch(opticsPortalContexts, ivec2(77, view), 0).w > 0.5;
+}
+
+vec3 opticsViewEyeOffset(int view, vec3 observerOffset) {
+    return opticsCameraScreen(view) == 0 ? observerOffset : vec3(0.0);
+}
+
+mat3 opticsRayCorrection(int view) {
+    if (opticsCameraScreen(view) == 0) return mat3(1.0);
+    return mat3(texelFetch(opticsPortalContexts, ivec2(76, view), 0).xyz,
+                texelFetch(opticsPortalContexts, ivec2(77, view), 0).xyz,
+                texelFetch(opticsPortalContexts, ivec2(78, view), 0).xyz);
+}
+
 int opticsPortalViewAt(ivec2 pixel) {
     if (!opticsPortalDataReady || any(lessThan(pixel, ivec2(0)))
         || any(greaterThanEqual(pixel, textureSize(opticsPortalOwners, 0)))) return 0;

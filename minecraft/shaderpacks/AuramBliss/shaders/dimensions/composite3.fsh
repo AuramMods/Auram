@@ -613,7 +613,8 @@ void main() {
         float zHit = texelFetch(depthtex1, portalPixel, 0).r;
         float surface = length(toScreenSpace(vec3(uv, zHit)));
         float lod = opticsPortalLodDistance(portalPixel);
-        if (lod > 0.0) surface = lod / texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y;
+        if (lod > 0.0) surface = lod / (texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y
+            * length(opticsRayCorrection(portalView) * ray));
         float hit = lod > 0.0 || zHit < 1.0 ? surface : -1.0;
         int hitKind = cycle ? OPTICS_CYCLE : lod > 0.0 ? OPTICS_LOD : hit > 0.0 ? OPTICS_NEAR : OPTICS_SKY;
         uvec4 deepestKey = uvec4(0u);
@@ -634,7 +635,7 @@ void main() {
             if (stored.a == 0.0) {
                 // Moving wisps expose texels outside the previous capture. Match the destination's
                 // current linear, daylit atmosphere until the next refresh.
-                destination = opticsPortalFog(vec3(0), portalView, 1e6, vec2(0), ray);
+                destination = opticsPortalFog(vec3(0), portalView, 1e6, vec2(0), normalize(opticsRayCorrection(portalView) * ray));
             }
             hitKind = opticsHitKind(stored.a);
             cycle = hitKind == OPTICS_CYCLE;
@@ -652,13 +653,19 @@ void main() {
         for (int path = portalView; path != 0; path = opticsPortalParent(path)) {
           float first = opticsPortalEntryDistance(path, ray, distance);
           if (!cycle && !(held && path == portalView)) {
+            mat3 correction = opticsRayCorrection(path);
+            vec3 mappedRay = correction * ray;
+            float rayScale = length(mappedRay);
+            vec3 direction = mappedRay / rayScale;
+            float start = opticsCameraLens(path) ? 0.0 : first * rayScale;
+            float end = surface * rayScale;
             #if defined VOLUMETRIC_VAPOR && defined AURAM_VAPOR_BACKEND
-              if (opticsPortalVaporReady) destination = opticsPortalVapor(destination, path, ray, first, surface);
+              if (opticsPortalVaporReady) destination = opticsPortalVapor(destination, path, direction, start, end);
             #endif
             if (path != portalView) {
               vec4 environment = texelFetch(opticsPortalContexts, ivec2(3, path), 0);
-              vec2 weather = opticsPortalWeatherAt(path, gbufferModelViewInverse[3].xyz + ray * (0.5 * (first + surface)), environment);
-              destination = opticsPortalFog(destination, path, max(0.0, surface - first), weather, ray);
+              vec2 weather = opticsPortalWeatherAt(path, opticsViewEyeOffset(path, gbufferModelViewInverse[3].xyz) + direction * (0.5 * (start + end)), environment);
+              destination = opticsPortalFog(destination, path, max(0.0, end - start), weather, direction);
             }
             destination = opticsPortalGrade(destination, path);
           }

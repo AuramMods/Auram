@@ -898,7 +898,7 @@ layout(r32ui) uniform uimage2D opticsLightingCounts;
 #endif
 
 #ifdef IS_LPV_ENABLED
-vec3 opticsRemoteBlockLight(int view, vec3 hit, vec3 normal, float scale, vec3 vanillaLight) {
+vec3 opticsRemoteBlockLight(int view, vec3 world, vec3 normal, float scale, vec3 vanillaLight) {
     if (textureSize(opticsPortalContexts, 0).x < 16) return vanillaLight;
     vec4 origin = texelFetch(opticsPortalContexts, ivec2(15, view), 0);
     if (origin.w <= 0.0) return vanillaLight;
@@ -906,7 +906,6 @@ vec3 opticsRemoteBlockLight(int view, vec3 hit, vec3 normal, float scale, vec3 v
         texelFetch(opticsPortalContexts, ivec2(12, view), 0).xyz,
         texelFetch(opticsPortalContexts, ivec2(13, view), 0).xyz,
         texelFetch(opticsPortalContexts, ivec2(14, view), 0).xyz);
-    vec3 world = (gbufferModelViewInverse * vec4(hit, 1.0)).xyz;
     vec3 position = origin.xyz + destinationRotation * (world * scale + normal * 0.5);
     vec3 border = opticsPortalLpvBorder(position, 8.0);
     float influence = border.x * border.y * border.z;
@@ -926,24 +925,32 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
     float entryDepth = texelFetch(opticsPortalEntryDepth, pixel, 0).r;
     float lodDistance = opticsPortalLodDistance(pixel);
     vec3 hit = toScreenSpace(vec3(uv, depth));
-    if (lodDistance > 0.0) hit = normalize(hit) * lodDistance / environment.y;
     vec3 entry = toScreenSpace(vec3(uv, entryDepth));
-    vec3 direction = normalize(mat3(gbufferModelViewInverse) * hit);
+    vec3 rasterRay = normalize(mat3(gbufferModelViewInverse) * hit);
+    mat3 correction = opticsRayCorrection(view);
+    vec3 mappedRay = correction * rasterRay;
+    float rayScale = length(mappedRay);
+    vec3 direction = mappedRay / rayScale;
+    // Voxy already reports the distance in destination blocks. Near depth is in raster space.
+    float hitDistance = lodDistance > 0.0 ? lodDistance / environment.y : length(hit) * rayScale;
+    vec3 eyeOffset = opticsViewEyeOffset(view, gbufferModelViewInverse[3].xyz);
+    vec3 receiver = eyeOffset + direction * hitDistance;
     bool midnight = opticsPortalIsMidnight(view);
     float entryDistance = length(entry);
     if (textureSize(opticsPortalContexts, 0).x >= 12) {
-        entryDistance = opticsPortalEntryDistance(view, direction, entryDistance);
+        entryDistance = opticsCameraLens(view) ? 0.0 : opticsPortalEntryDistance(view, rasterRay, entryDistance) * rayScale;
     }
     bool skyPixel = depth >= 1.0 && lodDistance == 0.0;
-    float weatherDistance = skyPixel ? entryDistance + 24.0 / environment.y : length(hit);
-    vec2 weather = opticsPortalWeatherAt(view, gbufferModelViewInverse[3].xyz + direction * weatherDistance, environment);
+    float weatherDistance = skyPixel ? entryDistance + 24.0 / environment.y : hitDistance;
+    vec2 weather = opticsPortalWeatherAt(view, eyeOffset + direction * weatherDistance, environment);
     sky.a *= (1.0 - 0.45 * weather.x) / (1.0 - 0.45 * environment.z);
     vec3 fogColor = toLinear(fog.rgb);
     vec3 skyColor = toLinear(sky.rgb) * sky.a * Sky_Brightness;
+    mat3 toDestination = opticsPortalToDestination(view);
+    vec3 destinationRay = toDestination * direction;
     if (skyPixel) {
         #ifdef OVERWORLD_SHADER
             if (opticsPortalSharesSky(view)) {
-                vec3 destinationRay = opticsPortalToDestination(view) * direction;
                 #ifdef VOLUMETRIC_CLOUDS
                     // Bliss already integrates the full sky for reflections, including offscreen directions.
                     return skyCloudsFromTex(destinationRay, colortex4).rgb / 30.0 * Sky_Brightness;
@@ -952,21 +959,20 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
                 #endif
             }
         #endif
-        if (midnight) return midnightSkyRadiance(direction) * (4000.0 / 30.0) * Sky_Brightness;
+        vec3 skyRay = opticsCameraScreen(view) != 0 ? destinationRay : direction;
+        if (midnight) return midnightSkyRadiance(skyRay) * (4000.0 / 30.0) * Sky_Brightness;
         if (sun.a == 0.0) return fogColor;
         float sunDisk = smoothstep(0.9999, 0.99996, dot(direction, sun.xyz)) * sky.a * (1.0 - weather.x) * (1.0 - weather.y);
-        vec3 radiance = mix(fogColor * sky.a, skyColor, smoothstep(-0.02, 0.45, direction.y));
+        vec3 radiance = mix(fogColor * sky.a, skyColor, smoothstep(-0.02, 0.45, skyRay.y));
         return mix(radiance, toLinear(vec3(0.66, 0.39, 0.22)) * sky.a, weather.y) + sunDisk * vec3(3.0, 2.85, 2.5);
     }
 
-    mat3 toDestination = opticsPortalToDestination(view);
     vec3 destinationNormal = toDestination * normal;
-    vec3 receiver = (gbufferModelViewInverse * vec4(hit, 1.0)).xyz;
     bool sharedReceiver = textureSize(opticsPortalContexts, 0).x > 75 && texelFetch(opticsPortalContexts, ivec2(12, view), 0).w > 0.5;
     vec3 destinationReceiver = sharedReceiver ? texelFetch(opticsPortalContexts, ivec2(75, view), 0).xyz
         + toDestination * receiver * environment.y : vec3(0.0);
     albedo = OPTICS_DESTINATION_MATERIAL(albedo, destinationNormal,
-        max(length(hit) - entryDistance, 0.0) * environment.y, lodDistance > 0.0, view);
+        max(hitDistance - entryDistance, 0.0) * environment.y, lodDistance > 0.0, view);
     float light = clamp((lightmap.y - 0.05) * 1.06, 0.0, 1.0);
     float skyExposure = pow(light, 2.5) * sun.a;
     vec3 ambient = midnight ? midnightTint * min(MIN_LIGHT_AMOUNT, 0.0005)
@@ -995,7 +1001,7 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
             float ao = lodDistance > 0.0 ? 0.0 : vanillaAo;
             float skylight = blissDirectionalSkylight(destinationNormal, vec3(0.0, 1.0, 0.0), destinationNormal.y,
                 abs(mask - 0.60) < 0.01, light, 1.0 - ao);
-            vec3 minimumLight = vec3(1.0 + 0.7 * dot(destinationNormal, toDestination * direction));
+            vec3 minimumLight = vec3(1.0 + 0.7 * dot(destinationNormal, destinationRay));
             vec3 skyLight = averageSkyCol_Clouds / 30.0;
             vec3 sunLight = lightCol.rgb / 80.0;
             // Biome uniforms describe the local camera's neighborhood.
@@ -1037,7 +1043,7 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
             coverage = min(coverage, far - max(abs(destinationReceiver.x), abs(destinationReceiver.z)));
             sceneWeight = smoothstep(0.0, 10.0, coverage);
         }
-        if (sceneWeight < 1.0) localLight = opticsRemoteBlockLight(view, hit, normal, environment.y, localLight);
+        if (sceneWeight < 1.0) localLight = opticsRemoteBlockLight(view, receiver, normal, environment.y, localLight);
     #endif
     localLight *= blockLightExposureBoost(exposure) * TORCH_AMOUNT;
     #ifdef IS_LPV_ENABLED
@@ -1049,7 +1055,7 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
     vec3 radiance = albedo * ((ambient + localLight) * indirectVisibility + direct);
     Emission(radiance, albedo, emission, exposure);
     return opticsPortalFog(radiance, view,
-        max(length(hit) - entryDistance, 0.0), weather, direction);
+        max(hitDistance - entryDistance, 0.0), weather, direction);
 }
 #endif
 

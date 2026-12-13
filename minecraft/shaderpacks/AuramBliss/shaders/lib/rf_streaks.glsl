@@ -104,7 +104,7 @@ vec3 opticsRfTrace(int view, float entry, float stop, vec3 worldRay) {
     vec3 maximum = texelFetch(opticsPortalContexts, ivec2(18, view), 0).xyz;
     vec3 phase = texelFetch(opticsPortalContexts, ivec2(19, view), 0).xyz;
     float scale = texelFetch(opticsPortalContexts, ivec2(3, view), 0).y;
-    vec3 eye = origin.xyz + rotation * gbufferModelViewInverse[3].xyz * scale;
+    vec3 eye = origin.xyz + rotation * opticsViewEyeOffset(view, gbufferModelViewInverse[3].xyz) * scale;
     return rfTraceField(opticsPortalRfVolume, int(origin.w) - 1, phase, false, eye, rotation * worldRay,
         minimum, maximum, entry * scale, min(stop * scale, entry * scale + float(RF_RENDER_RANGE)));
 }
@@ -140,11 +140,14 @@ vec3 rfStreakLight(vec2 uv) {
             if (opticsPortalRfReady && !opticsPortalCycle(view) && textureSize(opticsPortalContexts, 0).x >= 20) {
                 float depth = length(rfUnproject(uv, sceneDepth));
                 float lod = opticsPortalLodDistance(pixel);
-                if (lod > 0.0) depth = lod / texelFetch(opticsPortalContexts, ivec2(3, view), 0).y;
+                if (lod > 0.0) depth = lod / (texelFetch(opticsPortalContexts, ivec2(3, view), 0).y * length(opticsRayCorrection(view) * rd));
                 for (int path = view; path != 0;) {
                     int parent = int(texelFetch(opticsPortalContexts, ivec2(10, path), 0).z);
-                    float entry = parent == 0 ? root : opticsRfEntry(path, rd, root);
-                    light += opticsRfTrace(path, entry, depth, rd);
+                    float entry = parent == 0 ? root : opticsRfEntry(path, rd, opticsCameraScreen(parent) == 0 ? root : 0.0);
+                    vec3 mappedRay = opticsRayCorrection(path) * rd;
+                    float rayScale = length(mappedRay);
+                    float start = opticsCameraLens(path) ? 0.0 : entry * rayScale;
+                    light += opticsRfTrace(path, start, depth * rayScale, mappedRay / rayScale);
                     depth = entry;
                     path = parent > 0 && parent < path ? parent : 0;
                 }

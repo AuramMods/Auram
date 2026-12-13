@@ -67,7 +67,9 @@ float opticsPortalEntryDistance(int view, vec3 ray, float rootDistance) {
     if (opticsPortalParent(view) == 0) return rootDistance;
     vec4 plane = texelFetch(opticsPortalContexts, ivec2(11, view), 0);
     float alignment = dot(plane.xyz, ray);
-    return abs(alignment) > 1e-6 ? max(plane.w / alignment, rootDistance) : rootDistance;
+    // A nested aperture in a camera feed can be nearer its lens than the physical screen is to the player.
+    float minimum = opticsCameraScreen(opticsPortalParent(view)) != 0 ? 0.0 : rootDistance;
+    return abs(alignment) > 1e-6 ? max(plane.w / alignment, minimum) : minimum;
 }
 
 float opticsPortalFogAmount(float distance, float start, float end) {

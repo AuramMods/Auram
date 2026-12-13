@@ -21,7 +21,7 @@ vec3 opticsPortalVapor(vec3 color, int view, vec3 worldRay, float entry, float s
     vec3 maximum = texelFetch(opticsPortalContexts, ivec2(22, view), 0).xyz;
     vec4 phase = texelFetch(opticsPortalContexts, ivec2(23, view), 0);
     float scale = texelFetch(opticsPortalContexts, ivec2(3, view), 0).y;
-    vec3 eye = origin.xyz + rotation * gbufferModelViewInverse[3].xyz * scale;
+    vec3 eye = origin.xyz + rotation * opticsViewEyeOffset(view, gbufferModelViewInverse[3].xyz) * scale;
     vec3 direction = rotation * worldRay;
     float end = min(stop * scale, entry * scale + float(VAPOR_RENDER_RANGE));
     vec2 interval = vaporBoundsInterval(eye, direction, minimum, maximum, end);
