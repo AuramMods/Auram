@@ -526,6 +526,25 @@ vec3 opticsFilteredProjection(ivec2 pixel, int owner) {
   uniform vec3 fogColor;
 #endif
 
+#ifdef AURAM_OPTICS_DISCONNECTED_SURFACE
+uniform usampler2D opticsDisconnectedSurface;
+
+uvec2 opticsShimmerAt(ivec2 pixel) {
+    // Optics binds a one-texel zero texture in frames with no disconnected surfaces.
+    if (textureSize(opticsDisconnectedSurface, 0).x <= 1) return uvec2(0u);
+    return texelFetch(opticsDisconnectedSurface, pixel, 0).rg;
+}
+
+vec3 opticsShimmer(vec3 scene, uvec2 surface, int parent) {
+    if (surface.x == 0u || int(surface.x >> 8u) != parent) return scene;
+    float ripple = float((surface.x & 255u) - 1u) / 254.0;
+    float luminance = luma(scene);
+    // A cool film follows the light behind it. Keep the exposure meter on that same scene.
+    vec3 pearl = luminance * vec3(0.68, 1.055, 1.38);
+    return mix(scene, pearl, 0.06 + 0.28 * ripple) * (0.985 + 0.08 * ripple);
+}
+#endif
+
 void main() {
   /* DRAWBUFFERS:73 */
 
@@ -591,6 +610,9 @@ void main() {
 
   #ifdef AURAM_OPTICS_PORTALS
     ivec2 portalPixel = ivec2(gl_FragCoord.xy);
+    #ifdef AURAM_OPTICS_DISCONNECTED_SURFACE
+      uvec2 shimmer = opticsShimmerAt(portalPixel);
+    #endif
     int portalView = opticsPortalViewAt(portalPixel);
     if (portalView != 0) {
       // Portal lighting already supplies the destination sky and surface fog.
@@ -669,6 +691,9 @@ void main() {
             }
             destination = opticsPortalGrade(destination, path);
           }
+          #ifdef AURAM_OPTICS_DISCONNECTED_SURFACE
+            destination = opticsShimmer(destination, shimmer, path);
+          #endif
           #ifdef AURAM_OPTICS_FRAME_CACHE
             vec4 writer = opticsCaptureInfo(path);
 #ifdef AURAM_OPTICS_HISTORY_FX
@@ -720,6 +745,9 @@ void main() {
         #endif
         if (!cycle) destination = mix(destination, homeScatter, opticsPortalFogAmount(distance, homeFogStart, homeFogEnd));
       }
+      #ifdef AURAM_OPTICS_DISCONNECTED_SURFACE
+        destination = opticsShimmer(destination, shimmer, 0);
+      #endif
       #ifdef Glass_Tint
         if (TranslucentShader.a > 0.0 && albedo.a > 0.1 && texelFetch(colortex7, portalPixel, 0).a <= 0.99) {
           destination *= normalize(albedo.rgb + 0.0001) * 0.9 + 0.1;
@@ -837,6 +865,16 @@ void main() {
     #endif
   #endif
 
+  #ifdef AURAM_OPTICS_DISCONNECTED_SURFACE
+    bool shimmerInFront = false;
+    if (shimmer.x != 0u) {
+        float filmDepth = -toScreenSpace(vec3(0.5, 0.5, uintBitsToFloat(shimmer.y))).z;
+        vec2 sceneUv = texcoord / RENDER_SCALE - vec2(TAA_Offset) * texelSize * 0.5;
+        float opaqueDepth = -auramFrontViewPosition(sceneUv, z2, DH_depth1).z;
+        shimmerInFront = filmDepth <= -fragpos.z;
+        if (!shimmerInFront && filmDepth <= opaqueDepth) color = opticsShimmer(color, shimmer, 0);
+    }
+  #endif
   if (TranslucentShader.a > 0.0){
     #ifdef Glass_Tint
       if(!isWater) color *= mix(normalize(albedo.rgb+0.0001)*0.9+0.1, vec3(1.0), max(fog, min(max(0.1-albedo.a,0.0) * 1000.0,1.0))) ;
@@ -849,6 +887,10 @@ void main() {
     color *= (1.0-TranslucentShader.a);
     color += TranslucentShader.rgb*10.0;
   }
+  #ifdef AURAM_OPTICS_DISCONNECTED_SURFACE
+    if (shimmerInFront) color = opticsShimmer(color, shimmer, 0);
+  #endif
+
 
   #if defined AURAM_DRACONIC_TOOL_CAPTURE && defined IRIS_FEATURE_CUSTOM_IMAGES
     if (toolColor.a > 0.0 && toolInFront) color = mix(color, toolColor.rgb, toolColor.a);
