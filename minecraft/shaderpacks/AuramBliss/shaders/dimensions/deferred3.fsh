@@ -23,7 +23,12 @@ void main() {
     if (lodMaterial == 0.0) return;
 
     float nearDepth = texelFetch(depthtex1, pixel, 0).r;
-    if (nearDepth < 1.0 && !opticsPortalCoversPixel(pixel)) {
+#ifdef AURAM_OPTICS_PORTALS
+    // Optics has replaced the scene depth inside the aperture with destination terrain.
+    // Source-world water and glass stop at the original entrance, including over destination sky.
+    if (opticsPortalCoversPixel(pixel)) nearDepth = texelFetch(opticsPortalEntryDepth, pixel, 0).r;
+#endif
+    if (nearDepth < 1.0) {
         // Color and Voxy depth were written by the same fragment at this framebuffer pixel.
         float lodDepth = texelFetch(vxDepthTexTrans, pixel, 0).r;
         vec4 nearInLodClip = vxProj * (gbufferProjectionInverse * vec4(0.0, 0.0, nearDepth * 2.0 - 1.0, 1.0));

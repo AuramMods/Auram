@@ -1131,7 +1131,7 @@ void main() {
         ivec2 portalPixel = ivec2(gl_FragCoord.xy);
         int portalView = opticsPortalViewAt(portalPixel);
         if (portalView != 0) {
-            vec2 portalUv = texcoord / RENDER_SCALE - TAA_Offset * texelSize * 0.5;
+            vec2 portalUv = (texcoord - TAA_Offset * texelSize * 0.5) / RENDER_SCALE;
             #ifdef AURAM_OPTICS_FRAME_CACHE
             if (texelFetch(opticsPortalContexts, ivec2(27, portalView), 0).x >= 2.0) {
                 OPTICS_COUNT(2);

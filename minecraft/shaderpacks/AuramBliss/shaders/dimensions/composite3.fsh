@@ -605,7 +605,7 @@ void main() {
       ivec2 displayPixel = opticsWarpPixel(portalPixel, portalView, frameTimeCounter);
       if (!held && !cycle) destination = opticsFilteredProjection(displayPixel, portalView);
       if (textureSize(opticsPortalContexts, 0).x >= 12) {
-        vec2 uv = texcoord / RENDER_SCALE - TAA_Offset * texelSize * 0.5;
+        vec2 uv = (texcoord - TAA_Offset * texelSize * 0.5) / RENDER_SCALE;
         float entryDepth = texelFetch(opticsPortalEntryDepth, portalPixel, 0).r;
         vec3 entry = toScreenSpace(vec3(uv, entryDepth));
         vec3 ray = normalize(mat3(gbufferModelViewInverse) * entry);

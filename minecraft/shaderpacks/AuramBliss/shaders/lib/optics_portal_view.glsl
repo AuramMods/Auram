@@ -72,7 +72,12 @@ float opticsPortalShadow(int view, int tile, vec3 sourcePosition, vec3 normal, f
     if (weight <= 0.0) return 1.0;
     int size = textureSize(opticsPortalShadowAtlas, 0).x / tilesPerRow;
     ivec2 offset = ivec2(tile % tilesPerRow, tile / tilesPerRow) * size;
-    ivec2 center = ivec2((clip.xy * 0.5 + 0.5) * float(size));
+    vec2 atlasPixel = (clip.xy * 0.5 + 0.5) * float(size);
+    ivec2 center = ivec2(floor(atlasPixel));
+    // Integrate a two-texel box. The outer taps enter and leave continuously as the receiver moves.
+    vec2 phase = fract(atlasPixel);
+    vec3 weightsX = 0.5 * vec3(1.0 - phase.x, 1.0, phase.x);
+    vec3 weightsY = 0.5 * vec3(1.0 - phase.y, 1.0, phase.y);
     // Evaluate the receiver plane at each texel center to avoid self-shadowing on slopes.
     float depthToWidth = length(rowZ.xyz) / length(rowX.xyz);
     float faceZ = min(dot(normal, normalize(rowZ.xyz)), -0.05);
@@ -90,10 +95,10 @@ float opticsPortalShadow(int view, int tile, vec3 sourcePosition, vec3 normal, f
             if (hasMotion) {
                 casterDepth = min(casterDepth, texelFetch(opticsPortalMotionShadowAtlas, texel, 0).r);
             }
-            lit += step(receiver, casterDepth);
+            lit += step(receiver, casterDepth) * weightsX[x + 1] * weightsY[y + 1];
         }
     }
-    return mix(1.0, lit / 9.0, weight);
+    return mix(1.0, lit, weight);
 }
 
 #endif
