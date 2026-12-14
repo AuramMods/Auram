@@ -19,7 +19,11 @@
     "blending": {
         "-1": "off",
         "0": "SRC_ALPHA ONE_MINUS_SRC_ALPHA ONE_MINUS_DST_ALPHA ONE",
+#ifdef DISTANT_HORIZONS
         "2": "SRC_ALPHA ONE_MINUS_SRC_ALPHA ONE ONE_MINUS_SRC_ALPHA"
+#else
+        "2": "ONE_MINUS_DST_ALPHA DST_ALPHA ZERO ONE"
+#endif
     },
     "samplers": ["noisetex", "colortex4", "colortex5", "vxDepthTexOpaque"],
     "uniforms": [

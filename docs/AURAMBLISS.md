@@ -176,6 +176,10 @@ A hidden macOS GLA test linked the Voxy translucency patch for all seven dimensi
 
 ### Water at Voxy LOD seams
 
+Without Distant Horizons, `deferred3` checks distant water and glass against the final opaque depth before applying their color, material, and refraction. Otherwise, hidden water can turn the player or leaves black on planets.
+
+Voxy writes packed refraction and tint into `colortex11.rgb` only where the alpha channel is zero. It leaves alpha unchanged. Nearby geometry sets alpha to one, so `deferred3` can clear hidden Voxy data without erasing nearby fragments. The nearest translucent surface replaces the material ID in `colortex7.a` even when its color blends with water behind it.
+
 AuramBliss clears the translucent material mask before each frame with Voxy active. When a water fragment moves off an ice or terrain edge, the uncovered pixel loses its water mask immediately. Voxy also aligns the exposed side faces of coarse sea-level water to the same height as their top faces, while stacked water still connects to the cell above.
 
 ## Vapor Range

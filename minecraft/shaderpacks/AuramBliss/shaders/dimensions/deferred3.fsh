@@ -2,9 +2,10 @@
 // Resolve the distant layer against the completed opaque depth before nearby translucency.
 #include "/lib/optics_portal_view.glsl"
 
-/* RENDERTARGETS:2,7 */
+/* RENDERTARGETS:2,7,11 */
 uniform sampler2D colortex2;
 uniform sampler2D colortex7;
+uniform sampler2D colortex11;
 uniform sampler2D colortex13;
 uniform sampler2D colortex3;
 uniform sampler2D depthtex1;
@@ -16,8 +17,11 @@ void main() {
     ivec2 pixel = ivec2(gl_FragCoord.xy);
     vec4 nearColor = texelFetch(colortex2, pixel, 0);
     vec4 nearMaterial = texelFetch(colortex7, pixel, 0);
+    vec4 refraction = texelFetch(colortex11, pixel, 0);
+    bool nearOwnsRefraction = refraction.a > 0.0;
     gl_FragData[0] = nearColor;
     gl_FragData[1] = nearMaterial;
+    gl_FragData[2] = nearOwnsRefraction ? refraction : vec4(0.0);
 
     float lodMaterial = texelFetch(colortex3, pixel, 0).r;
     if (lodMaterial == 0.0) return;
@@ -37,5 +41,8 @@ void main() {
 
     vec4 lodColor = texelFetch(colortex13, pixel, 0);
     gl_FragData[0] = nearColor + (1.0 - nearColor.a) * lodColor;
-    gl_FragData[1].a = nearMaterial.a + (1.0 - nearMaterial.a) * lodMaterial * 0.1;
+    if (!nearOwnsRefraction && nearMaterial.a == 0.0) {
+        gl_FragData[1].a = lodMaterial * 0.1;
+        gl_FragData[2] = refraction;
+    }
 }
