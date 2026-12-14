@@ -54,6 +54,27 @@ vec4 opticsCapturedTexel(vec3 recorded, vec4 bounds, vec2 origin, out ivec2 addr
     return imageLoad(opticsCaptureAtlas, address);
 }
 
+vec4 opticsSurfaceCapture(vec3 point, vec4 bounds, vec2 origin, uint face, out ivec2 address) {
+    address = ivec2(-1);
+    if (point.z <= 0.0) return vec4(0.0);
+    vec2 center = floor(point.xy / point.z) + 0.5;
+    const ivec2 taps[9] = ivec2[9](ivec2(0), ivec2(1,0), ivec2(-1,0), ivec2(0,1), ivec2(0,-1),
+                                 ivec2(1,1), ivec2(-1,1), ivec2(1,-1), ivec2(-1,-1));
+    for (int tap = 0; tap < 9; ++tap) {
+        vec3 projected = vec3(center + vec2(taps[tap]), 1.0);
+        vec4 value = opticsCapturedTexel(projected, bounds, origin, address);
+        if (value.a == 0.0) continue;
+#ifdef AURAM_OPTICS_VOLUME_GRID
+        if (face != 0u) {
+            OPTICS_TRAFFIC(4, 1u);
+            if (imageLoad(opticsVolumeFaces, address).r != face) continue;
+        }
+#endif
+        return value;
+    }
+    return vec4(0.0);
+}
+
 mat3 opticsCaptureMatrix(int view, int column) {
     return mat3(texelFetch(opticsPortalContexts, ivec2(column, view), 0).xyz,
                 texelFetch(opticsPortalContexts, ivec2(column + 1, view), 0).xyz,
@@ -62,38 +83,41 @@ mat3 opticsCaptureMatrix(int view, int column) {
 
 vec4 opticsReadCapture(int view, ivec2 pixel, vec3 ray, vec4 info, out ivec2 address) {
     vec4 bounds = texelFetch(opticsPortalContexts, ivec2(28, view), 0);
-    vec3 surfacePixel = opticsCaptureMatrix(view, 29) * vec3(vec2(pixel) + 0.5, 1.0);
 #ifdef AURAM_OPTICS_VOLUME_GRID
     if (info.x == 2.0 && texelFetch(opticsPortalContexts, ivec2(74, view), 0).w > 0.0) {
         vec3 local = opticsVolumePoint(view, pixel);
         vec4 projected = opticsVolumeMatrix(view, 70) * vec4(local, 1.0);
-        vec4 value = opticsCapturedTexel(projected.xyw, bounds, info.yz, address);
-        if (value.a == 0.0) return value;
-        OPTICS_TRAFFIC(4, 1u);
-        if (imageLoad(opticsVolumeFaces, address).r != opticsVolumeFace(local, opticsVolumeAxis(local)))
-            return vec4(0.0);
-        return value;
+        return opticsSurfaceCapture(projected.xyw, bounds, info.yz, opticsVolumeFace(local, opticsVolumeAxis(local)), address);
     }
 #endif
-    if (info.x == 2.0) return opticsCapturedTexel(surfacePixel, bounds, info.yz, address);
-    vec3 direction = opticsCaptureMatrix(view, 32) * ray;
-    vec4 sampleValue = opticsCapturedTexel(direction, bounds, info.yz, address);
-    if (sampleValue.a == 0.0) sampleValue = opticsCapturedTexel(surfacePixel, bounds, info.yz, address);
-    vec3 offset = texelFetch(opticsPortalContexts, ivec2(35, view), 0).xyz;
+    vec3 direction = vec3(0.0);
+    vec4 sampleValue = vec4(0.0);
+    if (info.x != 2.0) {
+        direction = opticsCaptureMatrix(view, 32) * ray;
+        sampleValue = opticsCapturedTexel(direction, bounds, info.yz, address);
+    }
+    if (sampleValue.a == 0.0) {
+        vec3 surfacePixel = opticsCaptureMatrix(view, 29) * vec3(vec2(pixel) + 0.5, 1.0);
+        if (surfacePixel.z <= 0.0) surfacePixel = direction;
+        sampleValue = opticsSurfaceCapture(surfacePixel, bounds, info.yz, 0u, address);
+    }
+    if (info.x == 2.0 || opticsHitDistance(sampleValue.a) <= 0.0) return sampleValue;
     vec3 delta = texelFetch(opticsPortalContexts, ivec2(36, view), 0).xyz;
+    if (all(equal(delta, vec3(0.0)))) return sampleValue;
+    vec3 offset = texelFetch(opticsPortalContexts, ivec2(35, view), 0).xyz;
     float along = dot(ray, delta);
     for (int i = 0; i < 3 && opticsHitDistance(sampleValue.a) > 0.0; ++i) {
         float recordedHit = opticsHitDistance(sampleValue.a);
         float radicand = along * along + recordedHit * recordedHit - dot(delta, delta);
-        if (radicand <= 0.0) return vec4(0.0);
+        if (radicand <= 0.0) break;
         float t = sqrt(radicand) - along;
-        if (t <= 0.0) return vec4(0.0);
+        if (t <= 0.0) break;
         ivec2 nextAddress;
         vec4 nextSample = opticsCapturedTexel(direction * t + offset, bounds, info.yz, nextAddress);
-        if (nextSample.a == 0.0) return vec4(0.0);
+        if (nextSample.a == 0.0 || all(equal(nextAddress, address))) break;
 #ifdef AURAM_OPTICS_HISTORY_FX
         OPTICS_TRAFFIC(3, 2u);
-        if (any(notEqual(imageLoad(opticsCaptureKeys, nextAddress), imageLoad(opticsCaptureKeys, address)))) return vec4(0.0);
+        if (any(notEqual(imageLoad(opticsCaptureKeys, nextAddress), imageLoad(opticsCaptureKeys, address)))) break;
 #endif
         bool converged = abs(nextSample.a - sampleValue.a) < 0.01;
         sampleValue = nextSample;

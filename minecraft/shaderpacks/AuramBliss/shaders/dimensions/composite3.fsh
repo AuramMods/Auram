@@ -617,8 +617,11 @@ void main() {
       #else
         const bool held = false;
       #endif
-      ivec2 displayPixel = opticsWarpPixel(portalPixel, portalView, frameTimeCounter);
-      if (!held && !cycle) destination = opticsFilteredProjection(displayPixel, portalView);
+      ivec2 displayPixel = portalPixel;
+      if (!held && !cycle) {
+        displayPixel = opticsWarpPixel(portalPixel, portalView, frameTimeCounter);
+        destination = opticsFilteredProjection(displayPixel, portalView);
+      }
       if (textureSize(opticsPortalContexts, 0).x >= 12) {
         vec2 uv = (texcoord - TAA_Offset * texelSize * 0.5) / RENDER_SCALE;
         float entryDepth = texelFetch(opticsPortalEntryDepth, portalPixel, 0).r;
@@ -647,11 +650,6 @@ void main() {
             }
 #endif
             destination = stored.rgb;
-            if (stored.a == 0.0) {
-                // Moving wisps expose texels outside the previous capture. Match the destination's
-                // current linear, daylit atmosphere until the next refresh.
-                destination = opticsPortalFog(vec3(0), portalView, 1e6, vec2(0), normalize(opticsRayCorrection(portalView) * ray));
-            }
             hitKind = opticsHitKind(stored.a);
             cycle = hitKind == OPTICS_CYCLE;
             hit = opticsHitDistance(stored.a) > 0.0 ? opticsHitDistance(stored.a) / texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y : stored.a;
