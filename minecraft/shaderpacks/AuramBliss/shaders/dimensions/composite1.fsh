@@ -1078,6 +1078,12 @@ void main() {
         #else
             float z0 = texture2D(depthtex0, texcoord).x;
             float z = texture2D(depthtex1, texcoord).x;
+            #ifdef AURAM_OPTICS_PORTALS
+                if (z0 < z) {
+                    float encodedParticleDepth = texelFetch2D(colortex14, ivec2(gl_FragCoord.xy), 0).b;
+                    z = min(z, 1.0 - encodedParticleDepth * encodedParticleDepth);
+                }
+            #endif
         #endif
 		float swappedDepth = z;
 

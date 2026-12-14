@@ -324,13 +324,19 @@ vec3 dimensionalPortalColor(vec2 screenUV) {
 //////////////////////////////VOID MAIN//////////////////////////////
 //////////////////////////////VOID MAIN//////////////////////////////
 
-#if defined HAND || defined ENTITIES || defined BLOCKENTITIES
+#if defined BLOCKENTITIES && defined AURAM_OPTICS_PORTALS
+    /* RENDERTARGETS:1,8,15,2,14 */
+    uniform int renderStage;
+#elif defined HAND || defined ENTITIES || defined BLOCKENTITIES
 	/* RENDERTARGETS:1,8,15,2 */
 #else
 	/* RENDERTARGETS:1,8,15 */
 #endif
 
 void main() {
+    #if defined BLOCKENTITIES && defined AURAM_OPTICS_PORTALS
+        gl_FragData[4] = vec4(0.0);
+    #endif
 	
 	bool ifPOM = false;
 
@@ -498,6 +504,17 @@ void main() {
 	}
 #endif
 	if(!ifPOM) adjustedTexCoord = lmtexcoord.xy;
+
+    #if defined BLOCKENTITIES && defined AURAM_OPTICS_PORTALS
+        if (renderStage == MC_RENDER_STAGE_PARTICLES) {
+            #ifdef POM
+                float particleDepth = gl_FragDepth;
+            #else
+                float particleDepth = gl_FragCoord.z;
+            #endif
+            gl_FragData[4].b = sqrt(max(1.0 - particleDepth, 0.0));
+        }
+    #endif
 	
 
 	//////////////////////////////// 				////////////////////////////////

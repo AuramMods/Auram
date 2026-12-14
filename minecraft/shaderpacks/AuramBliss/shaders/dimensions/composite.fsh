@@ -398,6 +398,16 @@ void main() {
 	vec2 texcoord = gl_FragCoord.xy*texelSize;
 
 	float z = texture2D(depthtex1,texcoord).x;
+    #if defined BLISS_COMPAT || defined AURAM_OPTICS_PORTALS
+        float frontDepth = texture2D(depthtex0, texcoord).x;
+    #endif
+    #ifdef AURAM_OPTICS_PORTALS
+        float encodedParticleDepth = 0.0;
+        if (frontDepth < z) {
+            encodedParticleDepth = texelFetch2D(colortex14, ivec2(gl_FragCoord.xy), 0).b;
+            z = min(z, 1.0 - encodedParticleDepth * encodedParticleDepth);
+        }
+    #endif
 	#ifdef AURAM_LOD_DEPTH
 		float DH_depth1 = sampleLodOpaqueDepth(dhDepthTex1, texcoord);
 		#ifdef AURAM_VOXY_DEPTH
@@ -425,7 +435,6 @@ void main() {
 	gl_FragData[1] = vec4(0.0,0.0,0.0, texture2D(colortex14,floor(gl_FragCoord.xy)/VL_RENDER_RESOLUTION*texelSize+0.5*texelSize).a);
 
     #ifdef BLISS_COMPAT
-        float frontDepth = texture2D(depthtex0, texcoord).x;
         float translucentMask = texture2D(colortex7, texcoord).a;
         bool isWater = translucentMask > 0.99;
         if (translucentMask > 0.0) gl_FragData[1].a += 2.0;
@@ -436,6 +445,8 @@ void main() {
         vec4 normalsAndAO = texture2D(colortex15, texcoord);
         vec4 specular = texture2D(colortex8, texcoord);
         gl_FragData[3] = (round(normalsAndAO * 255.0) * 256.0 + round(specular * 255.0)) / 65535.0;
+    #elif defined AURAM_OPTICS_PORTALS
+        gl_FragData[1].b = encodedParticleDepth;
     #endif
 
 
