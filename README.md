@@ -15,6 +15,15 @@ git config --local filter.auram-properties.clean 'python3 scripts/redact_propert
 Mods can still write the current date to disk. Git stores that comment as
 `#Last Read Date Redacted for Git Sanity` when comparing or staging pack configs.
 
+## Bundled resource packs
+
+Put bundled ZIPs or unpacked packs in `minecraft/oresourcepacks/`. In
+[`packs.json`](minecraft/oresourcepacks/packs.json), list their exact names in
+`enabled` from lowest to highest priority. Unlisted packs stay inactive. Press
+F3+T to reload changes. AuramCore keeps these packs out of the selection screen
+and `options.txt`. Players can override them with their own packs in
+`minecraft/resourcepacks/`.
+
 ## Landing changes
 
 Unless the user explicitly asks you to stop at a local commit, a branch, or an open PR, finish each change by merging it into the remote default branch of every repository you changed. This includes requests to “commit your changes.”
