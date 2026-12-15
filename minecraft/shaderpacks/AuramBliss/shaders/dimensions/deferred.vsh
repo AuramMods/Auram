@@ -54,6 +54,8 @@ vec3 sunVec = normalize(mat3(gbufferModelViewInverse) * sunPosition);
 // vec3 sunVec = normalize(LightDir);
 
 #include "/lib/sky_gradient.glsl"
+#include "/lib/auram_cube_axes.glsl"
+#include "/lib/auram_sky_up.glsl"
 #include "/lib/util.glsl"
 #include "/lib/ROBOBO_sky.glsl"
 #include "/lib/astral_twilight.glsl"
@@ -157,6 +159,17 @@ void main() {
 	for (int i = 0; i < maxIT; i++) {
 		vec3 pos = vec3(0.0,1.0,0.0);
 		pos.xy += normalize(sample3x3[i]) * vec2(0.3183,0.9000);
+		if (auramCubeViewFace != 0) {
+			// Storage axes turn at a planet seam, by a multiple of 90 degrees about the sky up.
+			// Sample around the eased sky up at four headings so the ambient color holds.
+			for (int j = 0; j < 4; j++) {
+				vec3 heading = j == 0 ? pos : j == 1 ? vec3(-pos.z, pos.y, pos.x) : j == 2 ? vec3(-pos.x, pos.y, -pos.z) : vec3(pos.z, pos.y, -pos.x);
+				vec3 turned = auramSkySample(heading);
+				averageSkyCol_Clouds += 0.375 * (skyCloudsFromTex(turned,colortex4).rgb/maxIT/150.0);
+				averageSkyCol += 0.375 * (skyFromTex(turned,colortex4).rgb/maxIT/150.0);
+			}
+			continue;
+		}
 
 		averageSkyCol_Clouds += 1.5 * (skyCloudsFromTex(pos,colortex4).rgb/maxIT/150.0);
 		averageSkyCol += 1.5 * (skyFromTex(pos,colortex4).rgb/maxIT/150.0);

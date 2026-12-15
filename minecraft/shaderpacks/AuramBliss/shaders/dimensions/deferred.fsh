@@ -58,6 +58,8 @@ vec4 lightCol = vec4(lightSourceColor, float(sunElevation > 1e-5)*2-1.);
 #include "/lib/astral_twilight.glsl"
 #include "/lib/glacio_atmosphere.glsl"
 #include "/lib/sky_gradient.glsl"
+#include "/lib/auram_sky_up.glsl"
+#include "/lib/auram_cube_history.glsl"
 #include "/lib/Shadow_Params.glsl"
 
 vec3 WsunVec = mat3(gbufferModelViewInverse)*sunVec;
@@ -271,7 +273,7 @@ if (gl_FragCoord.x > pixelPos6.x && gl_FragCoord.x < pixelPos6.x + 1 && gl_FragC
 	vec3 AmbientLightTint = vec3(AmbientLight_R, AmbientLight_G, AmbientLight_B);
 
 	// --- the color of the atmosphere + the average color of the atmosphere.
-	vec3 skyGroundCol = skyFromTex(vec3(0, -1 ,0), colortex4).rgb;// * clamp(WsunVec.y*2.0,0.2,1.0);
+	vec3 skyGroundCol = skyFromTex(-auramSkyUp, colortex4).rgb;// * clamp(WsunVec.y*2.0,0.2,1.0);
 
 
 	/// --- Save light values
@@ -330,17 +332,20 @@ if (gl_FragCoord.x > 18. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257){
 	
 	vec3 mC = vec3(fog_coefficientMieR*1e-6, fog_coefficientMieG*1e-6, fog_coefficientMieB*1e-6);
 	
-	vec3 skyDirection = viewVector;
+	// Build the sky around the eased planet up. The image stays indexed by world direction.
+	vec3 skyView = auramSkyDirection(viewVector);
+	vec3 skySun = auramSkyDirection(WsunVec);
+	vec3 skyDirection = skyView;
 	#ifdef AETHER_SHADER
 		// Continue the upper sky under the islands with a rounded transition at the horizon.
 		skyDirection.y = sqrt(viewVector.y * viewVector.y + 0.0009);
 		skyDirection = normalize(skyDirection);
 	#endif
-	sky = calculateAtmosphere((averageSkyCol*4000./2.0), skyDirection, vec3(0.0,1.0,0.0), WsunVec, -WsunVec, planetSphere, skyAbsorb, 10, blueNoise());
+	sky = calculateAtmosphere((averageSkyCol*4000./2.0), skyDirection, vec3(0.0,1.0,0.0), skySun, -skySun, planetSphere, skyAbsorb, 10, blueNoise());
 
 	// fade atmosphere conditions for rain away when you pass above the cloud plane.
 	float heightRelativeToClouds = clamp(1.0 - max(eyeAltitude - CloudLayer0_height,0.0) / 200.0 ,0.0,1.0);
-	if (cloudRainStrength > 0.0) sky = mix(sky, averageSkyCol*4000 * (skyAbsorb*0.7+0.3), clamp(1.0 - exp(pow(clamp(-viewVector.y+0.9,0.0,1.0),2) * -5.0),0.0,1.0) * heightRelativeToClouds * cloudRainStrength);
+	if (cloudRainStrength > 0.0) sky = mix(sky, averageSkyCol*4000 * (skyAbsorb*0.7+0.3), clamp(1.0 - exp(pow(clamp(-skyView.y+0.9,0.0,1.0),2) * -5.0),0.0,1.0) * heightRelativeToClouds * cloudRainStrength);
 	#ifdef AURAM_WEATHER_BACKEND
 		if (auramAstralDimension) {
 			float weight = astralTwilightWeight(sunElevation);
@@ -371,7 +376,7 @@ if (gl_FragCoord.x > 18.+257. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+
 
 	vec3 sky = texelFetch2D(colortex4,ivec2(gl_FragCoord.xy)-ivec2(257,0),0).rgb/150.0;	
 	#ifndef AETHER_SHADER
-		sky = mix(dot(sky, vec3(0.333)) * vec3(0.5), sky,  pow(clamp(viewVector.y+1.0,0.0,1.0),5));
+		sky = mix(dot(sky, vec3(0.333)) * vec3(0.5), sky,  pow(clamp(dot(viewVector, auramSkyUp)+1.0,0.0,1.0),5));
 	#endif
 	
 	vec3 suncol = lightSourceColor;
@@ -478,7 +483,19 @@ if (gl_FragCoord.x > 18.+257. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+
 
 
 //Temporally accumulate sky and light values
-vec3 temp = texelFetch2D(colortex4,ivec2(gl_FragCoord.xy),0).rgb;
+ivec2 historyTexel = ivec2(gl_FragCoord.xy);
+#ifdef OVERWORLD_SHADER
+// Both sky images are indexed by storage direction, which turns at a planet seam. Read the
+// previous frame at the same physical direction instead of fading out a turned sky.
+if (auramCubeViewFace != 0 && auramCubeHistoryFace != 0 && auramCubeHistoryFace != auramCubeViewFace
+	&& gl_FragCoord.x > 18. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+257.) {
+	vec2 origin = vec2(gl_FragCoord.x > 18.+257. ? 18.+257. : 18., 1.);
+	vec3 direction = cartToSphere(floor(gl_FragCoord.xy - origin) / 256.);
+	vec2 previous = sphereToCarte(previousFaceDirection(cubeFieldDirection(direction)));
+	historyTexel = ivec2(floor(clamp(previous, 0.0, 1.0) * 256. + origin + 0.5));
+}
+#endif
+vec3 temp = texelFetch2D(colortex4,historyTexel,0).rgb;
 vec3 curr = gl_FragData[0].rgb*150.;
 
 if(accumuteSpeed < 1.0) mixhistory = 1.0;

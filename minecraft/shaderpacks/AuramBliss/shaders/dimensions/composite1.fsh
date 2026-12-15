@@ -22,6 +22,7 @@
 #include "/lib/util.glsl"
 #include "/lib/res_params.glsl"
 #include "/lib/auram_cube_axes.glsl"
+#include "/lib/auram_sky_up.glsl"
 #include "/lib/voxy_scattering.glsl"
 #include "/lib/optics_portal_view.glsl"
 
@@ -1294,7 +1295,7 @@ void main() {
 	////////////////////////////////////////////////////////////////////////////////////////////
 	if (swappedDepth >= 1.0) {
 		vec3 Background = vec3(0.0);
-		float atmosphereGround = 1.0 - exp2(-50.0 * pow(clamp(feetPlayerPos_normalized.y+0.025,0.0,1.0),2.0)  ); // darken the ground in the sky.
+		float atmosphereGround = 1.0 - exp2(-50.0 * pow(clamp(dot(feetPlayerPos_normalized, auramSkyUp)+0.025,0.0,1.0),2.0)  ); // darken the ground in the sky.
 		
 		#ifdef OVERWORLD_SHADER	
 			#ifdef TWILIGHT_SHADER
@@ -1332,7 +1333,7 @@ void main() {
 				
 				orbitstar.xy *= rotationMatrix;
 
-				Background += stars(orbitstar) * 10.0 * clamp(-unsigned_WsunVec.y*2.0,0.0,1.0);
+				Background += stars(orbitstar) * 10.0 * clamp(-dot(unsigned_WsunVec, auramSkyUp)*2.0,0.0,1.0);
 
 				#if !defined ambientLight_only && (RESOURCEPACK_SKY == 1 || RESOURCEPACK_SKY == 0)
 					vec3 sunDirection = lightCol.a * WsunVec;
@@ -1358,7 +1359,7 @@ void main() {
 		#endif
 
 		#if !defined TWILIGHT_SHADER && !defined MIDNIGHT_SHADER && !defined MARS_SHADER && !defined MOON_SHADER && (RESOURCEPACK_SKY == 1 || RESOURCEPACK_SKY == 2 || RESOURCEPACK_SKY == 3)
-			vec3 resourcePackskyBox = toLinear(texture2D(colortex10, texcoord).rgb * 5.0) * 15.0 * clamp(unsigned_WsunVec.y*2.0,0.1,1.0);
+			vec3 resourcePackskyBox = toLinear(texture2D(colortex10, texcoord).rgb * 5.0) * 15.0 * clamp(dot(unsigned_WsunVec, auramSkyUp)*2.0,0.1,1.0);
 
 			#ifdef SKY_GROUND
 				resourcePackskyBox *= atmosphereGround;

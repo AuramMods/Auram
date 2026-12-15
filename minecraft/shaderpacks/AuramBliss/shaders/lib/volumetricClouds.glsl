@@ -1,4 +1,5 @@
 #include "/lib/auram_cube_clouds.glsl"
+#include "/lib/auram_sky_up.glsl"
 #include "/lib/auram_tent.glsl"
 #include "/lib/auram_weather.glsl"
 #include "/lib/auram_radiation.glsl"
@@ -347,12 +348,24 @@ float planetCloudStripWeight(vec3 point) {
     return smoothstep(0.0, 16.0, height - max(max(across.x, across.y), across.z));
 }
 
+// The next strip's weather arrives only when the camera crosses. Thin the deck to
+// nothing at the fold and bring it back on the new face as the eased sky up settles,
+// so the storm does not switch sides in one frame.
+float planetCloudStripArrival() {
+    vec3 up = cubeFieldDirection(vec3(0.0, 1.0, 0.0));
+    vec3 camera = cloudCubeCamera();
+    float height = dot(camera, up);
+    vec3 across = abs(camera - up * height);
+    float fold = smoothstep(0.0, 24.0, height - max(max(across.x, across.y), across.z));
+    return min(fold, smoothstep(0.7071, 0.95, auramSkyUp.y));
+}
+
 // Project the rounded deck onto the 32-block rain shell. Only the camera's
 // strip has a local weather texture, so taper its influence at the fold.
 float planetCloudRain(int layer, vec3 point, vec3 normal) {
     #ifdef AURAM_LOCAL_WEATHER
         if (auramWeatherActive && !auramWeatherDry && layer == 0) {
-            float weight = planetCloudStripWeight(point);
+            float weight = planetCloudStripWeight(point) * planetCloudStripArrival();
             if (weight > 0.0) {
                 vec3 offset = point - normal + 32.0 * normalize(normal) - cloudCubeCamera();
                 vec2 column = cameraPosition.xz + vec2(dot(offset, cubeFieldDirection(vec3(1, 0, 0))),
