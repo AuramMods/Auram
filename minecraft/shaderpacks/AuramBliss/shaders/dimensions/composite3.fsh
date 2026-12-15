@@ -515,8 +515,57 @@ vec3 opticsFilteredProjection(ivec2 pixel, int owner) {
 #include "/lib/optics_portal_surface.glsl"
 #include "/lib/optics_portal_effect_history.glsl"
 #include "/lib/optics_portal_projection.glsl"
-#if defined AURAM_OPTICS_PORTALS && !defined AURAM_BLISS_WARP_MIST
-  uniform vec3 fogColor;
+#ifdef AURAM_OPTICS_PORTALS
+vec4 opticsForegroundVolume(ivec2 pixel, float frontDepth, out float bloomTransmission, out vec2 sand) {
+    vec2 grid = vec2(pixel) * VL_RENDER_RESOLUTION;
+    ivec2 base = ivec2(grid);
+    vec2 phase = fract(grid);
+    ivec2 lastCell = ivec2((TAA_VIEWPORT_SIZE(1.0 / texelSize) - 1.0) * VL_RENDER_RESOLUTION);
+    float depthScale = 1.0 / max(0.25, frontDepth * 0.04);
+    const int tapCount = VL_RENDER_RESOLUTION == 1.0 ? 1 : 4;
+    vec4 volume = vec4(0.0);
+    float support = 0.0;
+    bloomTransmission = 0.0;
+    sand = vec2(0.0);
+    for (int tap = 0; tap < tapCount; ++tap) {
+        ivec2 offset = ivec2(tap & 1, tap >> 1);
+        vec2 weights = mix(1.0 - phase, phase, vec2(offset));
+        ivec2 cell = min(base + offset, lastCell);
+        #if defined AURAM_DUST_WEATHER || (defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN)
+            vec4 guide = texelFetch(colortex14, cell, 0);
+            #ifdef BLISS_COMPAT
+                float sampleDepth = -1.0 - guide.g;
+            #else
+                float sampleDepth = guide.g * far;
+            #endif
+        #else
+            ivec2 source = cell * int(1.0 / VL_RENDER_RESOLUTION);
+            float entry = texelFetch(opticsPortalEntryDepth, source, 0).r;
+            float sampleDepth = entry < 1.0 ? -toScreenSpace(vec3(0.5, 0.5, entry)).z : 0.0;
+        #endif
+        float depthError = abs(sampleDepth - frontDepth) * depthScale;
+        float nearerFallback = sampleDepth <= frontDepth ? 0.001 : 0.0;
+        float depthWeight = clamp(2.0 - 2.0 * depthError, nearerFallback, 1.0);
+        float weight = sampleDepth > 0.0 ? weights.x * weights.y * depthWeight : 0.0;
+        vec4 fog = texelFetch(colortex0, cell, 0);
+        bloomTransmission += fog.a * weight;
+        #if defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
+            fog.a *= guide.r;
+        #endif
+        #ifdef AURAM_DUST_WEATHER
+            sand += guide.ba * weight;
+        #endif
+        volume += fog * weight;
+        support += weight;
+    }
+    if (support <= 0.0) {
+        bloomTransmission = 1.0;
+        return vec4(0.0, 0.0, 0.0, 1.0);
+    }
+    bloomTransmission /= support;
+    sand /= support;
+    return volume / support;
+}
 #endif
 
 #ifdef AURAM_OPTICS_DISCONNECTED_SURFACE
@@ -611,6 +660,7 @@ void main() {
       // Portal lighting already supplies the destination sky and surface fog.
       bool cycle = opticsPortalCycle(portalView);
       vec3 destination = vec3(0.0);
+      float frontDepth = 0.0;
       #ifdef AURAM_OPTICS_FRAME_CACHE
         vec4 cacheInfo = opticsCaptureInfo(portalView);
         bool held = cacheInfo.x >= 2.0;
@@ -626,14 +676,18 @@ void main() {
         vec2 uv = (texcoord - TAA_Offset * texelSize * 0.5) / RENDER_SCALE;
         float entryDepth = texelFetch(opticsPortalEntryDepth, portalPixel, 0).r;
         vec3 entry = toScreenSpace(vec3(uv, entryDepth));
+        frontDepth = -entry.z;
+        #if defined AURAM_DUST_WEATHER || (defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN)
+          if (z < entryDepth && z < z2 && texelFetch(colortex7, portalPixel, 0).a > 0.0)
+            frontDepth = -toScreenSpace(vec3(uv, z)).z;
+        #endif
         vec3 ray = normalize(mat3(gbufferModelViewInverse) * entry);
         float distance = length(entry);
-        float zHit = texelFetch(depthtex1, portalPixel, 0).r;
-        float surface = length(toScreenSpace(vec3(uv, zHit)));
+        float surface = length(toScreenSpace(vec3(uv, z2)));
         float lod = opticsPortalLodDistance(portalPixel);
         if (lod > 0.0) surface = lod / (texelFetch(opticsPortalContexts, ivec2(3, portalView), 0).y
             * length(opticsRayCorrection(portalView) * ray));
-        float hit = lod > 0.0 || zHit < 1.0 ? surface : -1.0;
+        float hit = lod > 0.0 || z2 < 1.0 ? surface : -1.0;
         int hitKind = cycle ? OPTICS_CYCLE : lod > 0.0 ? OPTICS_LOD : hit > 0.0 ? OPTICS_NEAR : OPTICS_SKY;
         uvec4 deepestKey = uvec4(0u);
 #ifdef AURAM_OPTICS_HISTORY_FX
@@ -720,21 +774,6 @@ void main() {
           if (!cycle) destination = opticsCoatedSurface(destination, path, ray, first, volumeNormal);
           surface = first;
         }
-        #if defined NETHER_SHADER
-          const float homeFogStart = 10.0;
-          const float homeFogEnd = 96.0;
-        #elif defined OVERWORLD_SHADER
-          const float homeFogStart = 0.0;
-          const float homeFogEnd = 640.0;
-        #else
-          const float homeFogStart = 0.0;
-          float homeFogEnd = farPlane;
-        #endif
-        vec3 homeScatter = toLinear(fogColor);
-        #ifdef OVERWORLD_SHADER
-          if (opticsPortalSharesSky(portalView)) homeScatter = opticsSharedSky(ray);
-        #endif
-        if (!cycle) destination = mix(destination, homeScatter, opticsPortalFogAmount(distance, homeFogStart, homeFogEnd));
       }
       #ifdef AURAM_OPTICS_DISCONNECTED_SURFACE
         destination = opticsShimmer(destination, shimmer, 0);
@@ -744,8 +783,15 @@ void main() {
           destination *= normalize(albedo.rgb + 0.0001) * 0.9 + 0.1;
         }
       #endif
-      gl_FragData[0] = vec4(cycle ? 0.0 : 1.0, 1.0, 0.0, 0.0);
-      gl_FragData[1].rgb = destination * (1.0 - TranslucentShader.a) + TranslucentShader.rgb * 10.0;
+      vec3 composite = destination * (1.0 - TranslucentShader.a) + TranslucentShader.rgb * 10.0;
+      float bloomTransmission = 1.0;
+      vec2 sand = vec2(0.0);
+      vec4 foreground = vec4(0.0, 0.0, 0.0, 1.0);
+      if (!cycle && frontDepth > 0.0)
+        foreground = opticsForegroundVolume(portalPixel, frontDepth, bloomTransmission, sand);
+      float bloom = cycle ? 0.0 : mix(bloomTransmission, bloomTransmission * 0.5 + 0.5, rainStrength);
+      gl_FragData[0] = vec4(bloom, foreground.a, sand);
+      gl_FragData[1].rgb = composite * foreground.a + foreground.rgb;
       return;
     }
   #endif

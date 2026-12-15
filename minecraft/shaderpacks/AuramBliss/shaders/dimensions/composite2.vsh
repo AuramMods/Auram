@@ -48,7 +48,9 @@ uniform float frameTimeCounter;
 void main() {
 	gl_Position = ftransform();
 
-	gl_Position.xy = (gl_Position.xy*0.5+0.5)*(0.01+VL_RENDER_RESOLUTION)*2.0-1.0;
+	vec2 bilateralPadding = 3.0 * texelSize;
+	vec2 fogScale = RENDER_SCALE * VL_RENDER_RESOLUTION + bilateralPadding;
+	gl_Position.xy = (gl_Position.xy*0.5+0.5)*fogScale*2.0-1.0;
 	
 	#ifdef OVERWORLD_SHADER
 		lightCol.rgb = texelFetch2D(colortex4,ivec2(6,37),0).rgb;

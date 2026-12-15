@@ -1,5 +1,6 @@
 #include "/lib/settings.glsl"
 #include "/lib/auram_lod_depth.glsl"
+#include "/lib/optics_portal_view.glsl"
 
 #define EXCLUDE_WRITE_TO_LUT
 
@@ -397,7 +398,8 @@ void main() {
 	float noise_1 = max(1.0 - R2_dither(),0.0015);
 	float noise_2 = blueNoise();
 	
-	vec2 tc = floor(gl_FragCoord.xy)/VL_RENDER_RESOLUTION*texelSize + texelSize*0.5;
+	vec2 sourceCoord = floor(gl_FragCoord.xy) / VL_RENDER_RESOLUTION;
+	vec2 tc = sourceCoord * texelSize + texelSize * 0.5;
 
 	float translucentMaterial = texture2D(colortex7, tc).a;
 	bool iswater = translucentMaterial > 0.99;
@@ -411,23 +413,38 @@ void main() {
 	#endif
 	
 	vec2 uv = tc / RENDER_SCALE;
+    #ifdef AURAM_OPTICS_PORTALS
+        ivec2 sourcePixel = ivec2(sourceCoord);
+        float entryDepth = opticsPortalDataReady && opticsPortalInBounds(sourcePixel, opticsPortalBounds, 0.0)
+            ? opticsPortalSourceDepth(sourcePixel) : 1.0;
+        bool portalRay = entryDepth < 1.0;
+        if (portalRay) {
+            bool frontSurface = translucentMaterial > 0.0 && z0 < texture2D(depthtex1, tc).r;
+            z0 = frontSurface ? min(z0, entryDepth) : entryDepth;
+            DH_z0 = 0.0;
+        }
+    #else
+        const bool portalRay = false;
+    #endif
     #ifdef AURAM_DUST_WEATHER
-        if (isEyeInWater == 0 && auramWeatherActive && !auramWeatherDry) {
+        if (!portalRay && isEyeInWater == 0 && auramWeatherActive && !auramWeatherDry) {
             z0 = auramDustFogNearDepth(z0, texture2D(depthtex1, tc).r, translucentMaterial, texture2D(colortex2, tc).a);
         }
     #endif
 	#ifdef AURAM_VOXY_DEPTH
-		float lodOpaque = sampleLodOpaqueDepth(dhDepthTex1, tc);
-		float nearOpaque = texture2D(depthtex1, tc).r;
-		vec2 frontDepths = auramVoxyFogSurface(uv, z0, nearOpaque, DH_z0, lodOpaque);
-		z0 = frontDepths.x;
-		DH_z0 = frontDepths.y;
+		if (!portalRay) {
+			float lodOpaque = sampleLodOpaqueDepth(dhDepthTex1, tc);
+			float nearOpaque = texture2D(depthtex1, tc).r;
+			vec2 frontDepths = auramVoxyFogSurface(uv, z0, nearOpaque, DH_z0, lodOpaque);
+			z0 = frontDepths.x;
+			DH_z0 = frontDepths.y;
+		}
 	#endif
 	vec4 volumeRay = volumeViewRay(uv, z0, DH_z0);
     #ifdef AURAM_RENDER_VAPOR
         // Particle sprites have blended color but no translucent surface material.
         // Keep their depth from punching holes in the local vapor behind them.
-        if (vaporActive() && translucentMaterial <= 0.0 && texture2D(colortex2, tc).a > 0.0) {
+        if (!portalRay && vaporActive() && translucentMaterial <= 0.0 && texture2D(colortex2, tc).a > 0.0) {
             float opaqueDepth = texture2D(depthtex1, tc).r;
             if (z0 < opaqueDepth) {
                 #ifdef AURAM_LOD_DEPTH
@@ -532,9 +549,18 @@ void main() {
         #if defined AURAM_VOXY_DEPTH && defined BLISS_COMPAT
             // Publish the actual ray endpoint with the low-resolution fog sample.
             float guideDepth = volumeRay.w >= 0.0 ? -viewPos0.z : -1.0;
-            gl_FragData[1] = vec4(cloudTransmittance, guideDepth, sandColor);
         #else
-            gl_FragData[1] = vec4(cloudTransmittance, 0.0, sandColor);
+            float guideDepth = 0.0;
         #endif
+        #ifdef AURAM_OPTICS_PORTALS
+            if (portalRay) {
+                #ifdef BLISS_COMPAT
+                    guideDepth = viewPos0.z - 1.0;
+                #else
+                    guideDepth = -viewPos0.z / far;
+                #endif
+            }
+        #endif
+        gl_FragData[1] = vec4(cloudTransmittance, guideDepth, sandColor);
 	#endif
 }
