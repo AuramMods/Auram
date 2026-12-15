@@ -17,6 +17,8 @@ int opticsPortalPreviousViewAt(ivec2 pixel) {
 
 bool opticsPortalSamePath(int current, int previous) {
     if (current == 0 || previous == 0) return current == previous;
+    if (texelFetch(opticsPortalContexts, ivec2(13, current), 0).w > 0.5
+        || texelFetch(opticsPortalPreviousContexts, ivec2(13, previous), 0).w > 0.5) return false;
     if (opticsPortalCycle(current) || texelFetch(opticsPortalPreviousContexts, ivec2(3, previous), 0).a > 1.0) return false;
     return all(equal(texelFetch(opticsPortalContexts, ivec2(5, current), 0),
         texelFetch(opticsPortalPreviousContexts, ivec2(5, previous), 0)))
