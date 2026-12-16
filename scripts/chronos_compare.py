@@ -35,9 +35,9 @@ def compare(reference, candidate):
             fields = expected.strip().split(',')
             for column, (before, after) in enumerate(zip_longest(fields, actual.strip().split(','))):
                 if before != after:
-                    raise ValueError(f'step {fields[0]}, base X={fields[1]}, column {column}: {before} != {after}')
+                    raise ValueError(f'{candidate.name} row {count}, {fields[:2]}, column {column}: {before} != {after}')
         if not count:
-            raise ValueError('empty observations: run with -Dlab.parity=true')
+            raise ValueError('empty observations: run with --jvm=-Dlab.parity=true')
         return count
 
 
@@ -53,6 +53,19 @@ def summary(path):
         result[f'over_{threshold}'] = sum(value > threshold for value in times)
     for field in ('ownerCpu', 'processCpu', 'ownerBytes', 'gcMillis'):
         result[field] = mean(row[field] for row in rows) / (1e6 if field.endswith('Cpu') else 1)
+    if len(rows) > 1 and 'wallNanos' in rows[1]:
+        intervals = rows[1:]
+        result['tps'] = 1e9 / mean(row['wallNanos'] for row in intervals)
+        result['process_interval_ms'] = mean(row['intervalCpu'] for row in intervals) / 1e6
+        probes = sorted(row['interactionNanos'] for row in rows)
+        result['lookup_p95_us'] = probes[ceil(len(rows) * .95) - 1] / 1000
+    work = path.with_name(path.name.replace('-ticks.json', '-work.json'))
+    if work.exists():
+        counts = json.loads(work.read_text())
+        result['work'] = counts
+        result['calls_per_tick'] = counts['sensorCalls'] / len(rows)
+        if 'tps' in result:
+            result['calls_per_second'] = result['calls_per_tick'] * result['tps']
     trace = path.with_name(path.name.replace('-ticks.json', '-trace.json'))
     if trace.exists():
         data = json.loads(trace.read_text())
@@ -60,6 +73,7 @@ def summary(path):
         result['operations'] = sorted(data['stats'].items(), key=lambda pair: -pair[1]['nanos'])
         result['captured'] = Counter(span['reason'] for span in data['spans'])
         result['lane'] = data.get('lane')
+        result['forecasts'] = data.get('forecasts')
         pairs = [duration for _, _, duration in overlaps(data['spans'])]
         result['accepted_overlaps'] = len(pairs)
         result['max_overlap_us'] = max(pairs, default=0) / 1000
@@ -86,12 +100,59 @@ def summary(path):
     return result
 
 
+def verify(directory):
+    reference = next(directory.glob('*-off.csv'))
+    checked = pairs = 0
+    for path in sorted(directory.glob('*-trace.json')):
+        count = compare(reference, path.with_name(path.name.replace('-trace.json', '.csv')))
+        capture = json.loads(path.read_text())
+        for site, totals in capture['stats'].items():
+            if any('mismatch' in reason for reason in totals['outcomes']):
+                raise ValueError(f'{path.name}: {site} {totals["outcomes"]}')
+        accepted = [span for span in capture['spans'] if span['reason'] == 'accepted']
+        seen = set()
+        for span in accepted:
+            job = span['prediction']
+            identity = job['worker'], job['start']
+            if (identity in seen or span['mode'] != 'APPLY' or span['tick'] != job['deadline']
+                    or not job['queued'] <= job['start'] <= job['end'] <= span['start']):
+                raise ValueError(f'{path.name}: invalid acceptance {span}')
+            seen.add(identity)
+        concurrent = sum(1 for _ in overlaps(capture['spans']))
+        print(f'{path.name}: {count} matched rows, {len(accepted)} worker orders used, {concurrent} overlapping pairs')
+        pairs += concurrent
+        checked += 1
+    if not checked or not pairs:
+        raise ValueError('No accepted cross-chunk overlap in this capture')
+
+
+def table(directory):
+    print('| Window | Ticks | p50 | p95 | p99 | Max | >100 | TPS | Owner CPU | Process CPU | Owner KiB | GC ms | Lookup µs p95 | Sensor calls/s | Item sort µs/call |')
+    print('|---|' + '---:|' * 14)
+    for path in sorted(directory.glob('*-ticks.json'), key=lambda entry: int(entry.name.split('-')[0])):
+        row = summary(path)
+        item = dict(row.get('operations', [])).get('ITEMS')
+        values = [row['ticks'], row['p50_ms'], row['p95_ms'], row['p99_ms'], row['max_ms'], row['over_100'],
+                  row.get('tps'), row['ownerCpu'], row.get('process_interval_ms'), row['ownerBytes'] / 1024,
+                  row['gcMillis'], row.get('lookup_p95_us'), row.get('calls_per_second'),
+                  item['nanos'] / item['calls'] / 1000 if item and item['calls'] else None]
+        print('|', path.stem.removesuffix('-ticks'), '|', ' | '.join(
+            '—' if value is None else str(value) if isinstance(value, int) else f'{value:.2f}' for value in values), '|')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
     parser.add_argument('--compare', nargs=2, type=Path, metavar=('REFERENCE', 'CANDIDATE'))
+    parser.add_argument('--verify', action='store_true', help='Check parity and accepted overlap in a paired lab run')
+    parser.add_argument('--table', action='store_true', help='Print Markdown timing windows in ms/tick unless noted')
     args = parser.parse_args()
+    if args.verify:
+        verify(args.directory)
+    if args.table:
+        table(args.directory)
     if args.compare:
         print('Matched observations:', compare(*(args.directory / path for path in args.compare)))
-    for capture in sorted(args.directory.glob('*-ticks.json')):
-        print(capture.name, json.dumps(summary(capture)))
+    if not args.verify and not args.table:
+        for capture in sorted(args.directory.glob('*-ticks.json')):
+            print(capture.name, json.dumps(summary(capture)))

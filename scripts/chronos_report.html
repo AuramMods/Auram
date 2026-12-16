@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chronos · Tick inspector</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0f171c;
+        color: #e3eef1;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+        color-scheme: dark;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 24px;
+      }
+      header,
+      .tools,
+      .metrics,
+      .lane {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      h2 {
+        font-size: 16px;
+      }
+      small,
+      .muted,
+      label,
+      footer {
+        color: #adc0c8;
+      }
+      button,
+      select {
+        font: inherit;
+        border: 1px solid #40535d;
+        border-radius: 6px;
+        padding: 5px 9px;
+        background: #19272f;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:hover,
+      button[aria-pressed="true"],
+      :focus-visible {
+        border-color: #8de7e2;
+        outline: 1px solid #8de7e2;
+      }
+      section {
+        padding: 18px 0;
+        border-top: 1px solid #33434c;
+        margin-top: 16px;
+      }
+      .metrics {
+        gap: 30px;
+        margin: 16px 0;
+      }
+      .metrics b {
+        display: block;
+        font:
+          600 24px ui-monospace,
+          monospace;
+      }
+      .tools {
+        margin: 12px 0;
+      }
+      .tools select {
+        margin-left: 6px;
+      }
+      .mono,
+      td,
+      .lane {
+        font:
+          13px/1.5 ui-monospace,
+          monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(230px, 1fr) 2fr;
+        gap: 24px;
+      }
+      #map {
+        display: grid;
+        height: 170px;
+        margin-top: 10px;
+        position: relative;
+        background:
+          linear-gradient(#293944 1px, transparent 1px), linear-gradient(90deg, #293944 1px, transparent 1px);
+        background-size: 22px 22px;
+        border: 1px solid #354752;
+        border-radius: 8px;
+        overflow: auto;
+      }
+      #map button {
+        place-self: center;
+        padding: 2px 5px;
+        font: 12px monospace;
+        color: #9ff0da;
+        background: #153f3b;
+      }
+      #map button[aria-pressed="true"] {
+        background: #205958;
+      }
+      .lane {
+        flex-wrap: nowrap;
+        margin: 8px 0;
+      }
+      .lane > span {
+        width: 88px;
+        flex: none;
+      }
+      .track {
+        position: relative;
+        background: #1e2e37;
+        height: 28px;
+        flex: 1;
+        border-radius: 4px;
+      }
+      .bar {
+        position: absolute;
+        top: 2px;
+        height: 24px;
+        border: 0;
+        min-width: 2px;
+        padding: 0;
+        border-radius: 3px;
+      }
+      .bar:hover,
+      .bar[aria-pressed="true"] {
+        outline: 2px solid white;
+        z-index: 2;
+      }
+      .bar.pair {
+        box-shadow: inset 0 0 0 2px #f6f8fd;
+      }
+      .accepted {
+        background: #45d5ae;
+      }
+      .fallback {
+        background: #ffae74;
+      }
+      .native {
+        background: #85baff;
+      }
+      .shadow {
+        background: #c6a3ff;
+      }
+      .wake {
+        background: #ffe07e;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        margin-right: 5px;
+      }
+      #detail {
+        background: #192831;
+        border-left: 3px solid #70d9cb;
+        padding: 12px;
+        overflow-wrap: anywhere;
+        min-height: 110px;
+        margin-top: 10px;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 320px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 7px 10px;
+        border-bottom: 1px solid #32424b;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #142129;
+        z-index: 3;
+      }
+      tr:hover {
+        background: #1b323a;
+      }
+      td button {
+        padding: 1px 6px;
+      }
+      footer {
+        padding: 12px 0;
+      }
+      #compare {
+        margin-top: 8px;
+      }
+      #axis {
+        margin-left: 100px;
+      }
+      @media (max-width: 680px) {
+        main {
+          padding: 14px;
+        }
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .metrics {
+          gap: 14px;
+        }
+        .metrics b {
+          font-size: 20px;
+        }
+        .tools label {
+          max-width: 100%;
+        }
+        select {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Chronos <span class="muted">/ Tick inspector</span></h1>
+        <span id="file" class="mono"></span>
+      </header>
+      <div class="metrics" id="metrics"></div>
+      <p id="scope" class="muted"></p>
+      <section>
+        <div class="tools">
+          <label>Dimension<select id="dimension"></select></label
+          ><label>Tick<select id="tick"></select></label><button id="best">Largest overlap</button
+          ><button id="stale">Stale</button><button id="wake">Wake</button
+          ><button id="zoom">Full tick</button>
+        </div>
+        <div id="timeline"></div>
+        <p id="axis" class="muted mono"></p>
+        <div class="legend">
+          <span><i class="accepted"></i>Applied</span><span><i class="fallback"></i>Fallback</span
+          ><span><i class="native"></i>Native / observed</span><span><i class="shadow"></i>Shadow</span
+          ><span><i class="wake"></i>Wake</span>
+        </div>
+      </section>
+      <section class="split">
+        <div>
+          <h2>Chunks <small>+X east · +Z south · gaps compressed</small></h2>
+          <div id="map"></div>
+          <p class="muted" id="proximity"></p>
+        </div>
+        <div>
+          <h2>Call details</h2>
+          <div class="mono" id="detail"></div>
+          <p class="muted" id="compare"></p>
+        </div>
+      </section>
+      <section>
+        <div class="tools">
+          <h2>Calls</h2>
+          <select aria-label="Filter calls" id="filter"></select
+          ><button id="clear">All chunks</button><span id="total" class="muted"></span>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Site / subject</th>
+                <th>Chunk</th>
+                <th>Owner tick</th>
+                <th>Mode</th>
+                <th>Outcome</th>
+                <th>Owner µs</th>
+                <th>Worker µs</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>
+        Each row is one eligible native call. Worker bars appear at submission, colored by the later owner
+        decision. The white inset marks the strongest overlapping pair. Times are monotonic within this capture. Widths below two pixels are enlarged. A dash means
+        unavailable, not zero.
+      </footer>
+    </main>
+    <script>
+      const data = "CHRONOS_TRACE_PAYLOAD";
+      const byId = (id) => document.getElementById(id),
+        text = (id, value) => (byId(id).textContent = value);
+      const make = (tag, parent, value) => {
+        const node = document.createElement(tag);
+        parent.append(node);
+        if (value != null) node.textContent = value;
+        return node;
+      };
+      const options = (id, values) => {
+        byId(id).replaceChildren();
+        for (const value of new Set(values)) make("option", byId(id), value);
+      };
+      const us = (nanos) => (nanos == null ? "—" : (nanos / 1000).toFixed(2)),
+        chunk = (span) => `${span.chunkX},${span.chunkZ}`;
+      const kind = (span) =>
+        span.mode === "SHADOW"
+          ? "shadow"
+          : span.reason === "wake"
+            ? "wake"
+            : ["accepted", "eager", "sync", "sleep", "cached"].includes(span.reason)
+              ? "accepted"
+              : span.mode === "OBSERVE" || ["native", "idle-native-callback"].includes(span.reason)
+                ? "native"
+                : "fallback";
+      let zoom = true,
+        area = null;
+      text("file", data.name + " · " + (data.lane?.workers ?? "—") + " workers");
+      for (const [label, value] of [
+        ["Worker orders used", data.counts.accepted ?? 0],
+        ["Overlapping pairs", data.pairs],
+        ["Longest overlap", us(data.overlap) + (data.overlap ? " µs" : "")],
+        ["Stale", data.counts.stale ?? 0],
+        ["Wakes", data.counts.wake ?? 0],
+      ]) {
+        const metric = make("div", byId("metrics"));
+        make("small", metric, label);
+        make("b", metric, value);
+      }
+      text(
+        "scope",
+        `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks only" : "all recorded calls"} · overlaps count only applied orders from different workers and chunks.`,
+      );
+      text(
+        "compare",
+        data.comparison
+          .map(
+            ([name, count, p95, cpu]) =>
+              `${name} (${count} ticks): p95 ${p95.toFixed(2)} ms · owner CPU ${cpu.toFixed(2)} ms/tick`,
+          )
+          .join("  /  "),
+      );
+      options(
+        "dimension",
+        data.spans.map((span) => span.dimension),
+      );
+      options("filter", ["All outcomes", ...data.spans.map((span) => span.reason)]);
+      function select(span) {
+        const job = span.prediction;
+        text(
+          "detail",
+          `${span.site} #${span.lifetime} · ${span.mode} / ${span.reason} · chunk ${chunk(span)} · owner tick ${span.tick} · eligible slot ${span.slot}, settled through ${span.slot} · ${span.size} units · ${us(span.end - span.start)} µs on owner. ` +
+            (job
+              ? `${job.worker} submitted ${job.submitted} → deadline ${job.deadline} · queued ${us(job.start - job.queued)} µs · computed ${us(job.end - job.start)} µs. `
+              : "") +
+            `Input ${span.input ?? "—"} → ${span.output ?? "—"}.`,
+        );
+        text(
+          "proximity",
+          `Chunk ${chunk(span)} · nearest player: ${span.distance == null ? "—" : span.distance.toFixed(1) + " blocks"}`,
+        );
+        document
+          .querySelectorAll(".bar")
+          .forEach((bar) => bar.setAttribute("aria-pressed", bar.span === span));
+      }
+      function draw() {
+        const tick = Number(byId("tick").value),
+          dimension = byId("dimension").value;
+        const all = data.spans.filter(
+          (span) =>
+            span.dimension === dimension && (span.tick === tick || span.prediction?.submitted === tick),
+        );
+        const calls = all.filter(
+          (span) =>
+            (area === null || area === chunk(span)) &&
+            (byId("filter").selectedIndex === 0 || span.reason === byId("filter").value),
+        );
+        const jobs = calls.filter((span) => span.prediction?.submitted === tick),
+          lanes = new Map([["Owner", []]]);
+        for (const span of calls) {
+          if (span.tick === tick) lanes.get("Owner").push([span, span]);
+          if (span.prediction?.submitted === tick) {
+            const job = span.prediction;
+            if (!lanes.has(job.worker)) lanes.set(job.worker, []);
+            lanes.get(job.worker).push([span, job]);
+          }
+        }
+        const domain =
+          zoom && jobs.length
+            ? jobs.map((span) => span.prediction)
+            : [...lanes.values()].flat().map((pair) => pair[1]);
+        const start = Math.min(...domain.map((item) => item.start)),
+          end = Math.max(...domain.map((item) => item.end)),
+          width = Math.max(1, end - start);
+        byId("timeline").replaceChildren();
+        text("zoom", zoom ? "Full tick" : "Zoom workers");
+        for (const [name, entries] of lanes) {
+          const lane = make("div", byId("timeline"));
+          lane.className = "lane";
+          make("span", lane, name);
+          const track = make("div", lane);
+          track.className = "track";
+          for (const [span, event] of entries) {
+            if (event.end < start || event.start > end) continue;
+            const bar = make("button", track);
+            bar.className = "bar " + kind(span) + (span.highlight && event === span.prediction ? " pair" : "");
+            bar.span = span;
+            bar.title = `${span.site} ${chunk(span)} · ${span.reason} · ${us(event.end - event.start)} µs`;
+            bar.setAttribute("aria-label", bar.title);
+            bar.style.left = ((Math.max(start, event.start) - start) / width) * 100 + "%";
+            bar.style.width = ((Math.min(end, event.end) - Math.max(start, event.start)) / width) * 100 + "%";
+            bar.onclick = () => select(span);
+          }
+        }
+        text(
+          "axis",
+          domain.length
+            ? `0 → ${us(width)} µs · ${zoom && jobs.length ? "worker window" : "recorded spans"} · tick ${tick}`
+            : "No spans for this filter",
+        );
+        const map = byId("map");
+        map.replaceChildren();
+        const unique = [...new Map(all.map((span) => [chunk(span), span])).values()];
+        const ranks = (axis) =>
+          new Map(
+            [...new Set(unique.map((span) => span[axis]))]
+              .sort((left, right) => left - right)
+              .map((value, index) => [value, index + 1]),
+          );
+        const columns = ranks("chunkX"),
+          rows = ranks("chunkZ");
+        map.style.gridTemplateColumns = `repeat(${columns.size},minmax(54px,1fr))`;
+        map.style.gridTemplateRows = `repeat(${rows.size},minmax(28px,1fr))`;
+        for (const span of unique) {
+          const mark = make("button", map, chunk(span));
+          mark.style.gridColumn = columns.get(span.chunkX);
+          mark.style.gridRow = rows.get(span.chunkZ);
+          mark.setAttribute("aria-pressed", area === chunk(span));
+          mark.onclick = () => {
+            area = area === chunk(span) ? null : chunk(span);
+            draw();
+          };
+        }
+        byId("rows").replaceChildren();
+        text("total", `${calls.length} calls${area ? " · chunk " + area : ""}`);
+        for (const span of calls) {
+          const row = make("tr", byId("rows")),
+            button = make("button", make("td", row), `${span.site} #${span.lifetime}`);
+          button.onclick = () => select(span);
+          const job = span.prediction;
+          for (const value of [
+            chunk(span),
+            span.tick,
+            span.mode,
+            span.reason,
+            us(span.end - span.start),
+            job ? us(job.end - job.start) : "—",
+          ])
+            make("td", row, value);
+        }
+        if (calls.length) select(jobs.find((span) => span.reason === "accepted") ?? calls[0]);
+        else {
+          text("detail", "No matching calls.");
+          text("proximity", "");
+        }
+      }
+      function refresh(tick) {
+        area = null;
+        const list = data.spans.filter((span) => span.dimension === byId("dimension").value);
+        options(
+          "tick",
+          list
+            .flatMap((span) => (span.prediction ? [span.tick, span.prediction.submitted] : [span.tick]))
+            .sort((first, second) => first - second),
+        );
+        if (tick != null) byId("tick").value = tick;
+        draw();
+      }
+      function jump(reason) {
+        const span = data.spans.find((entry) =>
+          reason === "best"
+            ? entry.prediction?.submitted === data.focus && entry.highlight
+            : entry.reason === reason,
+        );
+        if (!span) return;
+        byId("dimension").value = span.dimension;
+        byId("filter").selectedIndex = 0;
+        zoom = !!span.prediction;
+        refresh(span.prediction?.submitted ?? span.tick);
+        select(span);
+      }
+      for (const reason of ["best", "stale", "wake"]) {
+        byId(reason).disabled = reason === "best" ? !data.pairs : !data.counts[reason];
+        byId(reason).onclick = () => jump(reason);
+      }
+      byId("dimension").onchange = () => refresh();
+      byId("tick").onchange = () => {
+        area = null;
+        draw();
+      };
+      byId("filter").onchange = draw;
+      byId("clear").onclick = () => {
+        area = null;
+        draw();
+      };
+      byId("zoom").onclick = () => {
+        zoom = !zoom;
+        draw();
+      };
+      if (data.pairs) jump("best");
+      else refresh();
+    </script>
+  </body>
+</html>
