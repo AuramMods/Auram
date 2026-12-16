@@ -118,6 +118,10 @@ Ideas of that kind are filed as phase 2 proposals: labels `performance` and
 issues that would use them. The user reviews them once phase 1 has shown
 which patterns repeat often enough to justify one mechanism.
 
+[Auram Chronos](../docs/CHRONOS.md) is a phase 2 proposal for server tick
+work. Its [first implementation pass](../docs/CHRONOS_FIRST_PASS.md) covers
+vanilla operations through bounded parallel workers in the full pack.
+
 ## Targets
 
 ### Client
