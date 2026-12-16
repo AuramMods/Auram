@@ -16,8 +16,10 @@ to the nearest player in that dimension. A dash means unavailable.
 
 ## Run a paired replay
 
-Use a separate checkout of this pack and AuramCore. Build the source candidate,
-not the identically versioned launcher jar. Use the project's Gradle JDK and a
+Use a separate checkout of this pack and AuramCore. For the paired replay,
+build the matching runtime and smoke jars from the same Core source. For manual
+experiments, the published AuramCore 1.0.421 jar works without the smoke jar.
+Use the project's Gradle JDK and a
 Java 17 executable for Forge. The Python runner requires 3.11+, the pack's
 `server/libraries` and, for dedicated Auram, the local `text2speech-1.17.9.jar`
 from Prism (override with `--narrator /path/to/text2speech-1.17.9.jar`).
@@ -46,8 +48,9 @@ python3 scripts/chronos_report.py "$lab/5-apply4-trace.json" "$lab/report.html" 
 ```
 
 Expect 495 matching rows per candidate with the settings above. These include
-the seeded wheat sequence and RNG cursor, a scheduled lamp transition, and a
-nested smoker call during a denied fuel event. `--verify` also requires two
+100 seeded greenhouse wheat trials starting at age zero, the next RNG value,
+a scheduled lamp transition and a nested smoker call during a denied fuel
+event. `--verify` also requires two
 overlapping worker intervals in different chunks with **both orders used**.
 The exact number of overlaps depends on thread scheduling. A single worker
 can pass parity but cannot prove overlap. Use `--csv` for a spreadsheet with
