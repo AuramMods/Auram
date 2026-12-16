@@ -1,0 +1,19 @@
+snapshot pack=AuramBliss dimension=minecraft:overworld
+server gamemode spectator @p
+server gamerule doDaylightCycle false
+server time set 6000
+server execute as @p in atum:atum run tp @s 8 120 8 0 5
+wait 12
+snapshot pack=AuramBliss dimension=atum:atum
+server execute as @p at @s run fill 5 118 14 11 118 20 minecraft:stone
+server execute as @p at @s run setblock 8 119 16 minecraft:campfire
+wait 10
+capture atum-on
+option VOLUMETRIC_VAPOR=false
+wait 12
+snapshot pack=AuramBliss dimension=atum:atum
+capture atum-off
+option VOLUMETRIC_VAPOR=true
+wait 15
+snapshot pack=AuramBliss dimension=atum:atum
+capture atum-again

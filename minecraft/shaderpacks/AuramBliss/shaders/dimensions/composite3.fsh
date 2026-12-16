@@ -242,7 +242,7 @@ vec4 BilateralUpscale(sampler2D tex, sampler2D tex2, sampler2D depth, vec2 coord
         #if defined AURAM_VOXY_DEPTH && defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN
             ivec2 lastPixel = ivec2(TAA_VIEWPORT_SIZE(1.0 / texelSize)) - 1;
             if (any(lessThan(depthPixel, ivec2(0))) || any(greaterThan(depthPixel, lastPixel))) continue;
-            #ifdef BLISS_COMPAT
+            #ifdef BLISS_PACKED_GBUFFER
                 float offsetDepth = fogGuide.g;
             #else
                 float offsetDepth = frontViewDepth(depthPixel);
@@ -533,11 +533,7 @@ vec4 opticsForegroundVolume(ivec2 pixel, float frontDepth, out float bloomTransm
         ivec2 cell = min(base + offset, lastCell);
         #if defined AURAM_DUST_WEATHER || (defined OVERWORLD_SHADER && defined CLOUDS_INTERSECT_TERRAIN)
             vec4 guide = texelFetch(colortex14, cell, 0);
-            #ifdef BLISS_COMPAT
-                float sampleDepth = -1.0 - guide.g;
-            #else
-                float sampleDepth = guide.g * far;
-            #endif
+            float sampleDepth = -1.0 - guide.g;
         #else
             ivec2 source = cell * int(1.0 / VL_RENDER_RESOLUTION);
             float entry = texelFetch(opticsPortalEntryDepth, source, 0).r;

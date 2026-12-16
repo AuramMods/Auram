@@ -15,7 +15,7 @@ const int colortex9Format = RGBA8;					// rain in alpha
 const int colortex10Format = RGBA16;				// resourcepack Skies
 const int colortex11Format = RGBA16; 				// unchanged translucents albedo, alpha and tangent normals
 */
-#ifdef BLISS_COMPAT
+#ifdef BLISS_PACKED_GBUFFER
 /*
 const int colortex12Format = RGBA32F;              // Visible near opaque, LoD opaque, LoD translucent and mixed depth.
 */
@@ -28,7 +28,7 @@ const int colortex12Format = RGBA16F;              // Distant Horizons + vanilla
 
 const int colortex13Format = RGBA16F;				// low res VL (composite5->composite15)
 */
-#ifdef BLISS_COMPAT
+#ifdef BLISS_PACKED_GBUFFER
 /*
 const int colortex14Format = RGBA32F;             // SSAO and SS-SSS in RG, signed front depth in B, translucent skylight in A.
 const int colortex15Format = RGBA16;              // Packed 8-bit normals, AO and specular data.

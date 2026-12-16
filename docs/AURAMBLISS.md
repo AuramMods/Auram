@@ -10,6 +10,8 @@ If the log reports an undefined `blissShadowClipPosition` followed by `Failed to
 
 Close Minecraft. In the Auram Launcher, choose **Repair installation**. On older launchers, first move the `client/minecraft/shaderpacks/AuramBliss` folder outside the instance so repair downloads the complete pack. Leave `AuramBliss.txt` in place to keep your settings. Re-enable AuramBliss in the shader menu, enter the Overworld and check the log for `Voxy bound IrisVoxyRenderPipeline`.
 
+If Oculus instead reports `No more available texture units` when entering Atum, reinstalling the same build won’t help. Update to a pack with [Optics depth packing](#depth-packing-and-optics-portals), then re-enable AuramBliss if Oculus disabled it.
+
 ## Find a frame-time spike in game
 
 Hold **F3** and tap **Y** during gameplay. Repeat the chord to close the overlay and clear its history. On a Mac configured to use media keys, hold **Fn** as well.
@@ -36,9 +38,11 @@ A disposable Overworld save ran with Minecraft 1.20.1, Forge 47.4.10, Oculus 1.8
 | Default, with DH 3.3.3 | Oculus fell back while building Overworld `composite2`, whose fragment body is `dimensions/composite1.fsh`. Apple OpenGL linked the exported program with 16 active samplers. Oculus reserves units 1 and 2 in composite programs and uses `GL_MAX_TEXTURE_IMAGE_UNITS` as its allocation ceiling. The bind of `depthtex0` threw `No more available texture units`. |
 | LPV enabled at 64³, without DH | Oculus fell back in `GlImage.setup` when LWJGL called the unavailable `glClearTexImage` entry point. This happens before compiling a compute program or performing voxel writes. |
 
-## Depth packing on Apple OpenGL
+## Depth packing and Optics portals
 
-The compatibility path stores vanilla opaque, DH opaque, and DH translucent depth in the three unused color channels of colortex12. Its alpha channel keeps the upstream mixed-depth encoding at binary16 precision. The main opaque lighting pass reads the packed depths for screen-space rays and water reconstruction. The Windows default path uses the original depth samplers. The **Force compatibility rendering** option selects the packed path on Windows.
+Compatibility rendering and Optics portals both enable `BLISS_PACKED_GBUFFER`. The preparation pass stores visible near opaque, distant opaque and distant front depth in the RGB channels of `colortex12`. Alpha keeps the upstream mixed-depth encoding at binary16 precision. Opaque lighting reads those depths for screen-space rays and water reconstruction. Windows without Optics uses the original depth samplers unless compatibility rendering is enabled.
+
+With Optics and Voxy, packing reduces Atum and Overworld `composite2` from 31 to 26 active samplers with the pack settings. Oculus uses one more slot for the default color target, for 27 of 29 available slots in the full client. Packing does not select raster lighting: native compute still uses `texBlockData`, `texLpv1` and `texLpv2`.
 
 The Apple OpenGL linker reflected 13 samplers for the patched Overworld lighting pass, down from 16. A hidden client with active DH and a depth readback at 854 × 480 found all 409,920 pixels matched the three source textures exactly in the current RGBA32F target. The readback saw one DH-only opaque pixel, no nearer translucent pixels and GL error 0. The shoreline, underwater, and full-client counts are recorded below.
 

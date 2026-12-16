@@ -1,4 +1,3 @@
-// Colortex12 contains three raw depth channels in the compatibility path.
 // Preserve Bliss's binary16 mixed-depth encoding in the fourth channel.
 float blissEncodeMixedDepth(float depth) {
     float encoded = depth < 1.0 ? depth * depth * 65000.0 : 65000.0;

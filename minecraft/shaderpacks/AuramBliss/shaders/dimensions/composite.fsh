@@ -25,7 +25,7 @@ uniform sampler2D colortex1;
 uniform sampler2D colortex3; // Noise
 uniform sampler2D colortex6; // Noise
 uniform sampler2D colortex8; // Specular
-#ifdef BLISS_COMPAT
+#ifdef BLISS_PACKED_GBUFFER
     uniform sampler2D colortex7;
 #endif
 uniform sampler2D colortex14; // Noise
@@ -385,7 +385,7 @@ float sampleDepth(sampler2D depthTex, vec2 texcoord, bool hand){
     #include "/lib/packed_dh_depth.glsl"
 #endif
 
-#ifdef BLISS_COMPAT
+#ifdef BLISS_PACKED_GBUFFER
     /* RENDERTARGETS:3,14,12,15 */
 #else
     /* RENDERTARGETS:3,14,12 */
@@ -398,13 +398,12 @@ void main() {
 	vec2 texcoord = gl_FragCoord.xy*texelSize;
 
 	float z = texture2D(depthtex1,texcoord).x;
-    #if defined BLISS_COMPAT || defined AURAM_OPTICS_PORTALS
+    #ifdef BLISS_PACKED_GBUFFER
         float frontDepth = texture2D(depthtex0, texcoord).x;
     #endif
     #ifdef AURAM_OPTICS_PORTALS
-        float encodedParticleDepth = 0.0;
         if (frontDepth < z) {
-            encodedParticleDepth = texelFetch2D(colortex14, ivec2(gl_FragCoord.xy), 0).b;
+            float encodedParticleDepth = texelFetch2D(colortex14, ivec2(gl_FragCoord.xy), 0).b;
             z = min(z, 1.0 - encodedParticleDepth * encodedParticleDepth);
         }
     #endif
@@ -418,7 +417,7 @@ void main() {
 		float DH_depth1 = 1.0;
 		float swappedDepth = z;
 	#endif
-    #ifdef BLISS_COMPAT
+    #ifdef BLISS_PACKED_GBUFFER
         float visibleNearOpaqueDepth = z;
     #endif
 	
@@ -434,7 +433,7 @@ void main() {
 
 	gl_FragData[1] = vec4(0.0,0.0,0.0, texture2D(colortex14,floor(gl_FragCoord.xy)/VL_RENDER_RESOLUTION*texelSize+0.5*texelSize).a);
 
-    #ifdef BLISS_COMPAT
+    #ifdef BLISS_PACKED_GBUFFER
         float translucentMask = texture2D(colortex7, texcoord).a;
         bool isWater = translucentMask > 0.99;
         if (translucentMask > 0.0) gl_FragData[1].a += 2.0;
@@ -445,8 +444,6 @@ void main() {
         vec4 normalsAndAO = texture2D(colortex15, texcoord);
         vec4 specular = texture2D(colortex8, texcoord);
         gl_FragData[3] = (round(normalsAndAO * 255.0) * 256.0 + round(specular * 255.0)) / 65535.0;
-    #elif defined AURAM_OPTICS_PORTALS
-        gl_FragData[1].b = encodedParticleDepth;
     #endif
 
 
@@ -488,7 +485,7 @@ void main() {
                 lodFront = auramVoxyFrontDepth(lodFront, DH_depth1);
             #endif
             gl_FragData[2] = vec4(visibleNearOpaqueDepth, DH_depth1, lodFront, blissEncodeMixedDepth(depth));
-        #elif !defined BLISS_COMPAT
+        #elif !defined BLISS_PACKED_GBUFFER
             gl_FragData[2] = vec4(0.0, 0.0, 0.0, depth < 1.0 ? depth * depth * 65000.0 : 65000.0);
         #endif
     #endif
@@ -500,7 +497,7 @@ void main() {
 			SSAO_SSS = SSAO(viewPos, FlatNormals, hand, isLeaf, noise);
 		}
 
-        #ifdef BLISS_COMPAT
+        #ifdef BLISS_PACKED_GBUFFER
             SSAO_SSS = roundEven(clamp(SSAO_SSS, 0.0, 1.0) * 65535.0) / 65535.0;
         #endif
 		gl_FragData[1].xy = SSAO_SSS;

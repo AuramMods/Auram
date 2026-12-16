@@ -102,7 +102,7 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
     // This channel carries vanilla AO only for regular-depth pixels.
     float grassDiffuseWeight = voxyGrassDiffuseWeight(parameters);
     NORMAL_AND_AO = vec4(normal * 0.5 + 0.5, grassDiffuseWeight);
-#ifdef BLISS_COMPAT
+#ifdef BLISS_PACKED_GBUFFER
     NORMAL_AND_AO = roundEven(NORMAL_AND_AO * 255.0) / 255.0;
 #endif
 

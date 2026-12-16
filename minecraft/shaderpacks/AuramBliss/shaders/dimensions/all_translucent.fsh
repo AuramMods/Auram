@@ -926,7 +926,7 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 	#endif
 
     float translucentSkylight = clamp(lightmap.y, 0.0, 1.0);
-    #ifdef BLISS_COMPAT
+    #ifdef BLISS_PACKED_GBUFFER
         translucentSkylight = roundEven(translucentSkylight * 65535.0) / 65535.0;
     #endif
     gl_FragData[3].a = translucentSkylight;

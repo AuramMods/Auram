@@ -407,7 +407,7 @@ vec2 voxyContactShadows(vec3 viewPos, float clipDepth, vec3 rayStep, int steps) 
     for (int i = 0; i < steps; ++i, ray += rayStep) {
         if (any(lessThan(ray.xy, minUV)) || any(greaterThan(ray.xy, maxUV)) || ray.z <= 0.0 || ray.z >= 1.0) break;
 
-        #ifdef BLISS_COMPAT
+        #ifdef BLISS_PACKED_GBUFFER
             float depth = texelFetch2D(colortex12, ivec2(ray.xy / texelSize), 0).g;
         #else
             float depth = sampleLodOpaqueDepth(dhDepthTex1, ray.xy);
@@ -476,7 +476,7 @@ vec2 SSRT_Shadows(vec3 viewPos, bool depthCheck, vec3 lightDir, float noise, boo
             continue;
         }
 
-        #ifdef BLISS_COMPAT
+        #ifdef BLISS_PACKED_GBUFFER
             vec2 opaqueDepths = texture2D(colortex12, screenPos.xy).rg;
             float samplePos = depthCheck ? opaqueDepths.g : convertHandDepth_2(opaqueDepths.r, hand);
         #else
@@ -604,7 +604,7 @@ vec4 BilateralUpscale_DH(sampler2D tex, sampler2D depth, vec2 coord, float refer
 #if defined AURAM_VOXY_DEPTH && defined LIGHTING_EFFECTS_BLUR_FILTER
 float voxyOpaqueViewDepth(ivec2 pixel, bool hand) {
     vec2 uv = (vec2(pixel) + 0.5) * texelSize;
-    #ifdef BLISS_COMPAT
+    #ifdef BLISS_PACKED_GBUFFER
         vec2 opaqueDepths = texelFetch2D(colortex12, pixel, 0).rg;
     #else
         vec2 opaqueDepths = vec2(texelFetch2D(depthtex1, pixel, 0).x, sampleLodOpaqueDepth(dhDepthTex1, uv));
@@ -656,7 +656,7 @@ void BilateralUpscale_REUSE_Z(sampler2D tex1, sampler2D tex2, sampler2D depth, v
                 ivec2 viewport = ivec2(TAA_VIEWPORT_SIZE(vec2(viewWidth, viewHeight)));
                 if (any(lessThan(samplePixel, ivec2(0))) || any(greaterThanEqual(samplePixel, viewport))) continue;
                 float offsetDepth = voxyOpaqueViewDepth(samplePixel, hand);
-            #elif defined BLISS_COMPAT && !(defined DISTANT_HORIZONS && defined DH_AMBIENT_OCCLUSION)
+            #elif defined BLISS_PACKED_GBUFFER && !(defined DISTANT_HORIZONS && defined DH_AMBIENT_OCCLUSION)
                 float offsetDepth = ld(abs(texelFetch2D(depth, posDepth + radius * scaling + pos * scaling, 0).b));
             #elif defined DISTANT_HORIZONS
                 float offsetDepth = sqrt(texelFetch2D(depth, posDepth + radius * scaling + pos * scaling, 0).a / 65000.0);
@@ -982,15 +982,9 @@ vec3 opticsPortalLighting(int view, ivec2 pixel, vec2 uv, vec3 albedo, vec3 norm
     float incidence = max(dot(normal, sun.xyz), 0.0);
     vec2 sunAndShadow = opticsPortalSunAndShadow(view, sun.y);
     vec3 direct = vec3(1.0, 0.94, 0.82) * (midnight ? 0.0 : incidence * max(sunAndShadow.x, 0.0) * skyExposure * sky.a);
-    // The lighting preparation pass packs both material attachments together in compatibility mode.
-    #ifdef BLISS_COMPAT
-        float packedMaterial = round(texelFetch(colortex15, pixel, 0).a * 65535.0);
-        float emission = mod(packedMaterial, 256.0) / 255.0;
-        float vanillaAo = floor(packedMaterial / 256.0) / 255.0;
-    #else
-        float emission = texelFetch(colortex8, pixel, 0).a;
-        float vanillaAo = texelFetch(colortex15, pixel, 0).a;
-    #endif
+    float packedMaterial = round(texelFetch(colortex15, pixel, 0).a * 65535.0);
+    float emission = mod(packedMaterial, 256.0) / 255.0;
+    float vanillaAo = floor(packedMaterial / 256.0) / 255.0;
     float indirectVisibility = 1.0;
     #ifdef OVERWORLD_SHADER
         if (!midnight && opticsPortalSharesSky(view)) {
@@ -1070,7 +1064,7 @@ void main() {
 		float noise = fract(R2_samples(seed).y + bnoise.y);
 		float noise_2 = R2_dither();
 
-        #ifdef BLISS_COMPAT
+        #ifdef BLISS_PACKED_GBUFFER
             vec4 packedDepth = texelFetch2D(colortex12, ivec2(gl_FragCoord.xy), 0);
             vec2 frontData = texelFetch2D(colortex14, ivec2(gl_FragCoord.xy), 0).ba;
             float frontDepth = frontData.x;
@@ -1079,12 +1073,6 @@ void main() {
         #else
             float z0 = texture2D(depthtex0, texcoord).x;
             float z = texture2D(depthtex1, texcoord).x;
-            #ifdef AURAM_OPTICS_PORTALS
-                if (z0 < z) {
-                    float encodedParticleDepth = texelFetch2D(colortex14, ivec2(gl_FragCoord.xy), 0).b;
-                    z = min(z, 1.0 - encodedParticleDepth * encodedParticleDepth);
-                }
-            #endif
         #endif
 		float swappedDepth = z;
 
@@ -1173,7 +1161,7 @@ void main() {
 
 	////// --------------- UNPACK MISC --------------- //////
 	
-        #ifdef BLISS_COMPAT
+        #ifdef BLISS_PACKED_GBUFFER
             vec4 material = round(texture2D(colortex15, texcoord) * 65535.0);
             vec4 SpecularTex = mod(material, 256.0) / 255.0;
             vec4 normalAndAO = floor(material / 256.0) / 255.0;
@@ -1213,7 +1201,7 @@ void main() {
 		// 0.9 = entity mask
 		// 0.8 = reflective entities
 		// 0.7 = reflective blocks
-        #ifdef BLISS_COMPAT
+        #ifdef BLISS_PACKED_GBUFFER
             bool isWater = (floatBitsToUint(frontDepth) & 0x80000000u) != 0u;
             bool hasTranslucency = frontData.y >= 2.0;
         #else
@@ -1401,7 +1389,7 @@ void main() {
 			BilateralUpscale_REUSE_Z(colortex3, colortex14, colortex12, gl_FragCoord.xy - 1.5, -viewPos.z, SSAO_SSS, filteredShadow, hand);
 		#elif defined DISTANT_HORIZONS && defined DH_AMBIENT_OCCLUSION
 			BilateralUpscale_REUSE_Z(colortex3,	colortex14, colortex12, gl_FragCoord.xy-1.5, DH_mixedLinearZ, SSAO_SSS, filteredShadow, hand);
-        #elif defined BLISS_COMPAT
+        #elif defined BLISS_PACKED_GBUFFER
             BilateralUpscale_REUSE_Z(colortex3, colortex14, colortex14, gl_FragCoord.xy - 1.5, ld(z0), SSAO_SSS, filteredShadow, hand);
 		#else
 			BilateralUpscale_REUSE_Z(colortex3,	colortex14, depthtex0, gl_FragCoord.xy-1.5, ld(z0), SSAO_SSS, filteredShadow, hand);
@@ -1801,7 +1789,7 @@ void main() {
 		#ifdef AURAM_LOD_DEPTH
 			vec4 vlBehingTranslucents = BilateralUpscale_VLFOG(colortex13, colortex12, gl_FragCoord.xy - 1.5, sqrt(texture2D(colortex12,texcoord).a/65000.0));
     	#else
-            #ifdef BLISS_COMPAT
+            #ifdef BLISS_PACKED_GBUFFER
                 vec4 vlBehingTranslucents = BilateralUpscale_VLFOG(colortex13, colortex12, gl_FragCoord.xy - 1.5, ld(z));
             #else
                 vec4 vlBehingTranslucents = BilateralUpscale_VLFOG(colortex13, depthtex1, gl_FragCoord.xy - 1.5, ld(z));

@@ -88,8 +88,6 @@ vec4 decodeLight(vec4 encoded) {
 }
 
 #ifdef AURAM_BLISS_COMPUTE_TRANSPORT
-    const ivec3 tileStride = ivec3(1, 10, 100);
-
     int tileIndex(ivec3 position) {
         return position.x + 10 * position.y + 100 * position.z;
     }
@@ -97,7 +95,8 @@ vec4 decodeLight(vec4 encoded) {
     void loadTile(ivec3 movement) {
         ivec3 origin = ivec3(gl_WorkGroupID * gl_WorkGroupSize) - 1;
         for (uint index = gl_LocalInvocationIndex; index < 600u; index += 256u) {
-            ivec3 local = (ivec3(index) / tileStride) % ivec3(10, 10, 6);
+            uint row = index / 10u;
+            ivec3 local = ivec3(index % 10u, row % 10u, row / 10u);
             bvec3 face = equal(local, clamp(local, ivec3(1), ivec3(gl_WorkGroupSize)));
             int interiorAxes = int(face.x) + int(face.y) + int(face.z);
             // The six-neighbor stencil never addresses a tile edge or corner.

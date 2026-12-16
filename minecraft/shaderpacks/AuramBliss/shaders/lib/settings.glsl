@@ -863,7 +863,10 @@ const vec3 aerochrome_color = mix(vec3(1.0, 0.0, 0.0), vec3(0.715, 0.303, 0.631)
 #elif defined MC_OS_MAC || defined AURAM_BLISS_AUTO_COMPAT
     #define BLISS_COMPAT
 #endif
-#if defined BLISS_COMPAT && (defined DISTANT_HORIZONS || defined VOXY)
+#if defined BLISS_COMPAT || defined AURAM_OPTICS_PORTALS
+    #define BLISS_PACKED_GBUFFER
+#endif
+#if defined BLISS_PACKED_GBUFFER && (defined DISTANT_HORIZONS || defined VOXY)
     #define BLISS_PACKED_DH_DEPTH
 #endif
 

@@ -543,23 +543,17 @@ void main() {
             // The underwater fog pass replaces the air volume for this ray.
             if (isEyeInWater == 1) cloudTransmittance = 1.0;
         #endif
-        #ifdef BLISS_COMPAT
+        #ifdef BLISS_PACKED_GBUFFER
             cloudTransmittance = roundEven(clamp(cloudTransmittance, 0.0, 1.0) * 65535.0) / 65535.0;
         #endif
-        #if defined AURAM_VOXY_DEPTH && defined BLISS_COMPAT
+        #if defined AURAM_VOXY_DEPTH && defined BLISS_PACKED_GBUFFER
             // Publish the actual ray endpoint with the low-resolution fog sample.
             float guideDepth = volumeRay.w >= 0.0 ? -viewPos0.z : -1.0;
         #else
             float guideDepth = 0.0;
         #endif
         #ifdef AURAM_OPTICS_PORTALS
-            if (portalRay) {
-                #ifdef BLISS_COMPAT
-                    guideDepth = viewPos0.z - 1.0;
-                #else
-                    guideDepth = -viewPos0.z / far;
-                #endif
-            }
+            if (portalRay) guideDepth = viewPos0.z - 1.0;
         #endif
         gl_FragData[1] = vec4(cloudTransmittance, guideDepth, sandColor);
 	#endif
