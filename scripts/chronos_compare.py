@@ -7,6 +7,7 @@ import json
 from math import ceil
 from pathlib import Path
 from statistics import mean
+import sys
 
 
 def overlaps(spans):
@@ -43,8 +44,13 @@ def compare(reference, candidate):
 
 def summary(path):
     rows = json.loads(path.read_text())
-    times = sorted(row['nanos'] / 1e6 for row in rows)
-    result = {'ticks': len(rows), 'mean_ms': mean(times), 'max_ms': max(times)}
+    clock = 'vanillaTickNanos' if 'vanillaTickNanos' in rows[0] else 'nanos'
+    times = sorted(row[clock] / 1e6 for row in rows)
+    result = {'clock': clock, 'ticks': len(rows), 'mean_ms': mean(times), 'max_ms': max(times)}
+    if 'sensorNanos' in rows[0]:
+        sensors = sorted(row['sensorNanos'] / 1e6 for row in rows)
+        result['sensors_ms'] = mean(sensors)
+        result['sensors_p95_ms'] = sensors[ceil(.95 * len(sensors)) - 1]
     result['heap_end_mib'] = rows[-1]['usedHeap'] / (1 << 20)
     result['heap_peak_mib'] = max(row['usedHeap'] for row in rows) / (1 << 20)
     for percentile in (50, 95, 99, 99.9):
@@ -66,6 +72,8 @@ def summary(path):
         result['calls_per_tick'] = counts['sensorCalls'] / len(rows)
         if 'tps' in result:
             result['calls_per_second'] = result['calls_per_tick'] * result['tps']
+            if 'smelts' in counts:
+                result['smelts_per_second'] = counts['smelts'] / len(rows) * result['tps']
     trace = path.with_name(path.name.replace('-ticks.json', '-trace.json'))
     if trace.exists():
         data = json.loads(trace.read_text())
@@ -127,15 +135,26 @@ def verify(directory):
 
 
 def table(directory):
-    print('| Window | Ticks | p50 | p95 | p99 | Max | >100 | TPS | Owner CPU | Process CPU | Owner KiB | GC ms | Lookup µs p95 | Sensor calls/s | Item sort µs/call |')
-    print('|---|' + '---:|' * 14)
+    print('| Window | Ticks | p50 | p95 | p99 | Max | >100 | TPS | Owner CPU | Process CPU | Owner KiB | GC ms | Lookup µs p95 | Sensor calls/s | Item sort µs/call | Sensor ms/tick | Candidates | Smelts |')
+    print('|---|' + '---:|' * 17)
+    reference = {}
     for path in sorted(directory.glob('*-ticks.json'), key=lambda entry: int(entry.name.split('-')[0])):
         row = summary(path)
         item = dict(row.get('operations', [])).get('ITEMS')
+        work = row.get('work', {})
+        counts = {key: work[key] for key in ('areas', 'sensorCalls', 'smelts', 'combats', 'journeys') if key in work}
+        counts.update(clock=row['clock'], ticks=row['ticks'])
+        if item:
+            counts.update(itemCalls=item['calls'], candidates=item['units'])
+        for key, value in counts.items():
+            expected = reference.setdefault(key, value)
+            if value != expected:
+                print(f'Unmatched {path.name}: {key}={value}, first measured {expected}', file=sys.stderr)
         values = [row['ticks'], row['p50_ms'], row['p95_ms'], row['p99_ms'], row['max_ms'], row['over_100'],
                   row.get('tps'), row['ownerCpu'], row.get('process_interval_ms'), row['ownerBytes'] / 1024,
                   row['gcMillis'], row.get('lookup_p95_us'), row.get('calls_per_second'),
-                  item['nanos'] / item['calls'] / 1000 if item and item['calls'] else None]
+                  item['nanos'] / item['calls'] / 1000 if item and item['calls'] else None,
+                  row.get('sensors_ms'), counts.get('candidates'), counts.get('smelts')]
         print('|', path.stem.removesuffix('-ticks'), '|', ' | '.join(
             '—' if value is None else str(value) if isinstance(value, int) else f'{value:.2f}' for value in values), '|')
 

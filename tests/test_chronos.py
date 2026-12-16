@@ -1,11 +1,13 @@
 import json
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 import sys
 import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos_compare import compare, overlaps, verify
+from chronos_compare import compare, overlaps, summary, table, verify
 from chronos_report import render
 
 
@@ -16,6 +18,21 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_native_clock_and_lost_work(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sample = dict(nanos=1, vanillaTickNanos=3000000, sensorNanos=1000000,
+                          usedHeap=0, ownerCpu=0, processCpu=0, ownerBytes=0, gcMillis=0)
+            for phase, count in enumerate((42, 0)):
+                ticks = root / f'{phase}-apply4-ticks.json'
+                ticks.write_text(json.dumps([sample]))
+                (root / f'{phase}-apply4-work.json').write_text(json.dumps(dict(sensorCalls=10, smelts=count)))
+            self.assertEqual(3, summary(ticks)['p95_ms'])
+            self.assertEqual(1, summary(ticks)['sensors_ms'])
+            with redirect_stdout(StringIO()), redirect_stderr(StringIO()) as errors:
+                table(root)
+            self.assertIn('smelts=0, first measured 42', errors.getvalue())
+
     def test_applied_overlap_requires_distinct_areas_and_threads(self):
         first = sample('one', 1, 10, 30)
         for other in [sample('one', 2, 20, 40), sample('two', 1, 20, 40), sample('two', 2, 30, 40),
