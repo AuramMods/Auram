@@ -1,6 +1,9 @@
 # Chronos first pass: vanilla through parallel workers
 
-**Implementation plan, not a shipped feature.** Read the [simulation contract](CHRONOS.md)
+**Implementation checklist.** The opt-in vanilla experiment now reaches parallel
+worker consumption. See [tested coverage, commands and limitations](CHRONOS_LAB.md)
+and the [offline inspector example](chronos-example.html). A checklist item is
+not proof of coverage. Read the [simulation contract](CHRONOS.md)
 first. Build the runtime and its tests in AuramCore. Use this pack for copied
 saves, interference tests, benchmarks and the eventual rollout. This is a
 [phase 2 performance proposal](../performance/README.md#scope). The stages

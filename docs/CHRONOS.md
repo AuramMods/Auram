@@ -1,9 +1,10 @@
 # Auram Chronos: parallel simulation without changing tick order
 
-**Proposal, December 16, 2026.** Chronos is a proposed AuramCore subsystem.
-This document describes the design. The [first implementation pass](CHRONOS_FIRST_PASS.md)
-ends with parallel workers for selected vanilla operations in the full pack.
-It does not enable a scheduler, change a save or ship a mod.
+**Design contract, December 16, 2026.** The first experimental AuramCore implementation
+is off by default. [Run the lab and inspect the real trace](CHRONOS_LAB.md) or
+review the [first-pass checklist](CHRONOS_FIRST_PASS.md). The examples here
+describe the intended model, not a configuration loader. The live pack jar
+has not been replaced as part of this experiment.
 
 The goal is to keep player interactions responsive as more bases stay loaded.
 Two distant bases can use different cores. A base with thousands of idle

@@ -1,0 +1,140 @@
+# Port one operation to Chronos
+
+Start with the smallest piece of work you can replace at its original call site.
+For example, `NearestItemSensor` still asks the world for items and the villager
+still decides what it wants. Chronos can supply an order for that one list.
+It cannot pick up an item. If the answer is wrong or missing, the same list
+goes through the original sort exactly once.
+
+This is an **internal Java API in AuramCore**, not an external ABI, data pack
+format or automatic thread-safety check. No third-party machine is registered.
+Use [the lab](CHRONOS_LAB.md) on a disposable world before widening any match.
+
+## Find the working examples
+
+Paths below are relative to `src/main/java/art/arcane/auram/` in AuramCore.
+
+| File | What to copy |
+|---|---|
+| `chronos/api/Operations.java` | Schema 1 keys, family minimums, typed behaviors, owner bindings, progress and rejection reasons. |
+| `chronos/api/Quiet.java`, `chronos/BlockBindings.java` | One cooking family with different furnace and smoker recipes, slot guards and durations. Detector sleep and hopper countdown use the same registration contract. |
+| `chronos/api/DistanceOrder.java`, `chronos/SensorBinding.java` | A detached input, stable permutation with private storage and validation against the actual comparator. |
+| `chronos/Chronos.java`, `mixin/minecraft/ChronosSensors.java` | Owner entry, fallback and one commit. Look at `ChronosFurnace` for reentrant frame handling. |
+| `chronos/api/PredictionLane.java`, `chronos/CookingForecast.java` | Admission, result lifetime, area priority and a shadow-only machine batch. |
+| `chronos/api/Topology.java` | Owner-side dependency graph. The graph is tested independently; the current vanilla operations need no network. |
+
+From the Core root, run the executable example and its conformance checks:
+
+```sh
+./gradlew -x deployToModpack :test --tests 'art.arcane.auram.chronos.*'
+```
+
+Copy `src/test/java/art/arcane/auram/chronos/OperationsTest.java` first. Its
+`Buffer` implements `Binding<Buffer, Integer, Integer>`. The owner checks that
+at least 10 units remain, captures the amount, checks that it has not changed
+and writes the result. Only the integer and the subtraction go to the kernel.
+The registration in `additiveVariantAndInterruptibleBuffer` has this shape:
+
+```java
+var base = new Traits(Clock.ELIGIBLE_CALL,
+        Set.of(new Port("FE", Direction.BOTH, Scope.LOCAL)), Set.of("handler"),
+        Set.of(Effect.WRITE_COUNTER), Set.of(Wake.INPUT), Set.of(Stop.FUEL));
+var family = new Family<>("consume-ten", Integer.class, Integer.class, base, current -> current - 10);
+var extra = new Traits(Clock.ELIGIBLE_CALL, Set.of(), Set.of("screen"),
+        Set.of(), Set.of(Wake.OBSERVE), Set.of());
+var key = new Key(Kind.MACHINE, "fixture:example", "consume");
+var operation = catalog.register(1, key, family, extra, buffer, traits -> traits.stops().contains(Stop.FUEL));
+```
+
+After three calls the buffer has 70. A simulated offer of 40 accepts 30 without
+changing it. The fourth call leaves 60, so a real offer now accepts 40. A result
+calculated against 70 is invalid. The machine cannot borrow from a cable, count
+wall time or assume the supplier will run next. This fixture has no real FE API.
+
+## Add a variant
+
+1. **Inspect the installed method.** Include redirects, early returns, field reads,
+   events and callbacks. Pick a slot where the original is still callable. Record
+   its actual eligibility, cost and downstream observations with no mutation.
+2. **Register a key, family and binding.** Use `Kind`, target and operation for the
+   key. Put limits, recipe duration or other family parameters in the typed input
+   or an immutable behavior. Use `Sleep`, `Advance` or `Kernel`. `Traits.plus`
+   takes unions; a variant can add an observer but cannot erase the handler or
+   change clocks. The coverage predicate must audit the effective requirements,
+   not just the new fields. Uncovered effects mean `missing-hooks`. A duplicate
+   key disables both claims. Check `catalog.active(entry)` at dispatch, not just
+   that an old handle is non-null. Inspect `catalog.rejection(key)` on failure.
+3. **Prove the owner contract.** `inspect` checks the exact live view class and
+   invokes `reject`. Check the wrapped subject, registry identities, stack data,
+   capability semantics and removal state there. A `minecraft` namespace alone
+   proves nothing. A view may hold live references. A snapshot may not. Even a
+   Java record is unsafe if it holds a mutable array, list, handler or closure.
+4. **Define time and interruption.** Call `Progress.enter()` once per eligible
+   operation, `commit(n)` only for settled calls and `invalidate()` after settling
+   the old input. The guard rejects future progress and invalidation with debt.
+   In eager bindings the slot is settled immediately, so there is no persistent
+   ledger. `GAME_TIME_AT_CALL` tests a cadence only when actually invoked.
+   For cooking, advance at most `min(burn - 1, duration - progress - 1)` steps,
+   capped by authorized steps and segment size. The next boundary is native.
+   Direct fields, menus, cached handlers, saves, reloads, unloads, bonus ticks
+   and nested calls must all see current values. Without complete interception,
+   use eager updates or stay native. There is no generic lazy catch-up path yet.
+5. **Validate before any write.** Recheck current authorization, session, lifetime,
+   resources, topology, actual slot, exact inputs and result invariants. `Stamp`
+   represents those versions for a future binding; it does not check itself.
+   Vanilla sensors instead compare the ordered lifetime/coordinate vector and
+   area directly within the session. They also verify adjacent pairs with the
+   installed comparator, including encounter order on ties. Apply once, or run
+   the original once. Never catch an exception after mutation and replay effects.
+6. **Connect the owner hook and controls.** Add the site to `Chronos.Site`, the
+   binding to the session catalog, and the narrow interception to the common
+   mixin list. Commands enumerate sites. Do not add target IDs to the lane.
+   A variant sharing an existing hook only needs its registration and audited
+   matching rules. A new live access pattern still needs code and review.
+
+## Connect remote endpoints without loading them
+
+Follow `aliasesAndBridgesAreOneConflictGroupNotTransferPermission` in the same
+test. Give each observed endpoint a session, dimension, address and new lifetime
+on replacement. Give every alias of one store the **same** `Resource(provider,
+identity, generation)`. Publish a `Node` with its priority and outgoing `Link`s.
+Use `ALIAS` for a proxy, `SERVICE` for a shared grid and `BRIDGE` for a remote
+connection. A hypothetical quantum link describes connectivity, not an AE2 port.
+
+`publish` settles old inputs before changing links. Relinking multiple ports to
+the same target maintains one reverse edge and preserves the revision of an
+unchanged resource. Publish `null` for the old lifetime before publishing a
+replacement at the same address. `resolve` follows incoming, outgoing and alias connections with a visited
+set and a traversal budget. It returns one conservative conflict group and the
+highest inherited priority. This does **not** grant reverse access: check
+`permits` for each directed edge and operation. `changed` advances the canonical
+resource revision. Record every dependency revision, check `current(group)`
+**and** compare the revisions again on the owner. The graph generation is global,
+so an unrelated relink can invalidate a prediction. Missing endpoints, replaced
+lifetimes and exhausted traversal budgets mean native, never a lookup that loads
+a chunk. The graph only knows about nodes supplied by the owner.
+
+## Submit a prediction
+
+Reserve by operation/subject before copying. `offer` runs its supplier on the
+owner and retains only the result and the detached behavior. Supply a conservative
+size for input, scratch **and** answer, not just the output array. Defaults are
+256 held tickets, 16 MiB estimated, 64 per area and 64 captures per tick with a
+2 ms soft copy limit (the last copy can overshoot). Machine shadow collection is
+separately capped at 32 areas × 64 samples. These are admission estimates, not
+heap guarantees. The existing `ServerSnapshotWorker` keeps its own FIFO and
+limits; there is no global CPU reservation shared by all mods.
+
+The owner dispatches staged tickets at tick end. The queue uses the earlier of
+deadline and submission + 4 for age, then area round, inherited priority,
+distance and submission order. `ready()` is a poll. A miss costs a prediction,
+never a simulation tick. Keep a validated cached answer only with a new slot
+and full revalidation on every use. Retire on failure, pressure or expiry. Close
+on session change. Owner retirement cannot release the worker's share of the
+reservation while computation is still running. A zero-worker lane calculates
+inline for comparison. Do not submit a live binding method as a kernel.
+
+Require paired native observations, interruption and negative cases, overlap of
+**consumed** answers, equal completed work and a measured win over the cheapest
+correct synchronous version. A shadow mismatch disables that site. Leave losing
+or untested operations off. [Results and exceptions](CHRONOS_RESULTS.md).

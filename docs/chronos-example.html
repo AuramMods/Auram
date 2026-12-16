@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chronos · Tick inspector</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0f171c;
+        color: #e3eef1;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+        color-scheme: dark;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 24px;
+      }
+      header,
+      .tools,
+      .metrics,
+      .lane {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      h2 {
+        font-size: 16px;
+      }
+      small,
+      .muted,
+      label,
+      footer {
+        color: #adc0c8;
+      }
+      button,
+      select {
+        font: inherit;
+        border: 1px solid #40535d;
+        border-radius: 6px;
+        padding: 5px 9px;
+        background: #19272f;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:hover,
+      button[aria-pressed="true"],
+      :focus-visible {
+        border-color: #8de7e2;
+        outline: 1px solid #8de7e2;
+      }
+      section {
+        padding: 18px 0;
+        border-top: 1px solid #33434c;
+        margin-top: 16px;
+      }
+      .metrics {
+        gap: 30px;
+        margin: 16px 0;
+      }
+      .metrics b {
+        display: block;
+        font:
+          600 24px ui-monospace,
+          monospace;
+      }
+      .tools {
+        margin: 12px 0;
+      }
+      .tools select {
+        margin-left: 6px;
+      }
+      .mono,
+      td,
+      .lane {
+        font:
+          13px/1.5 ui-monospace,
+          monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(230px, 1fr) 2fr;
+        gap: 24px;
+      }
+      #map {
+        display: grid;
+        height: 170px;
+        margin-top: 10px;
+        position: relative;
+        background:
+          linear-gradient(#293944 1px, transparent 1px), linear-gradient(90deg, #293944 1px, transparent 1px);
+        background-size: 22px 22px;
+        border: 1px solid #354752;
+        border-radius: 8px;
+        overflow: auto;
+      }
+      #map button {
+        place-self: center;
+        padding: 2px 5px;
+        font: 12px monospace;
+        color: #9ff0da;
+        background: #153f3b;
+      }
+      #map button[aria-pressed="true"] {
+        background: #205958;
+      }
+      .lane {
+        flex-wrap: nowrap;
+        margin: 8px 0;
+      }
+      .lane > span {
+        width: 88px;
+        flex: none;
+      }
+      .track {
+        position: relative;
+        background: #1e2e37;
+        height: 28px;
+        flex: 1;
+        border-radius: 4px;
+      }
+      .bar {
+        position: absolute;
+        top: 2px;
+        height: 24px;
+        border: 0;
+        min-width: 2px;
+        padding: 0;
+        border-radius: 3px;
+      }
+      .bar:hover,
+      .bar[aria-pressed="true"] {
+        outline: 2px solid white;
+        z-index: 2;
+      }
+      .bar.pair {
+        box-shadow: inset 0 0 0 2px #f6f8fd;
+      }
+      .accepted {
+        background: #45d5ae;
+      }
+      .fallback {
+        background: #ffae74;
+      }
+      .native {
+        background: #85baff;
+      }
+      .shadow {
+        background: #c6a3ff;
+      }
+      .wake {
+        background: #ffe07e;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        margin-right: 5px;
+      }
+      #detail {
+        background: #192831;
+        border-left: 3px solid #70d9cb;
+        padding: 12px;
+        overflow-wrap: anywhere;
+        min-height: 110px;
+        margin-top: 10px;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 320px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 7px 10px;
+        border-bottom: 1px solid #32424b;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #142129;
+        z-index: 3;
+      }
+      tr:hover {
+        background: #1b323a;
+      }
+      td button {
+        padding: 1px 6px;
+      }
+      footer {
+        padding: 12px 0;
+      }
+      #compare {
+        margin-top: 8px;
+      }
+      #axis {
+        margin-left: 100px;
+      }
+      @media (max-width: 680px) {
+        main {
+          padding: 14px;
+        }
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .metrics {
+          gap: 14px;
+        }
+        .metrics b {
+          font-size: 20px;
+        }
+        .tools label {
+          max-width: 100%;
+        }
+        select {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Chronos <span class="muted">/ Tick inspector</span></h1>
+        <span id="file" class="mono"></span>
+      </header>
+      <div class="metrics" id="metrics"></div>
+      <p id="scope" class="muted"></p>
+      <section>
+        <div class="tools">
+          <label>Dimension<select id="dimension"></select></label
+          ><label>Tick<select id="tick"></select></label><button id="best">Largest overlap</button
+          ><button id="stale">Stale</button><button id="wake">Wake</button
+          ><button id="zoom">Full tick</button>
+        </div>
+        <div id="timeline"></div>
+        <p id="axis" class="muted mono"></p>
+        <div class="legend">
+          <span><i class="accepted"></i>Applied</span><span><i class="fallback"></i>Fallback</span
+          ><span><i class="native"></i>Native / observed</span><span><i class="shadow"></i>Shadow</span
+          ><span><i class="wake"></i>Wake</span>
+        </div>
+      </section>
+      <section class="split">
+        <div>
+          <h2>Chunks <small>+X east · +Z south · gaps compressed</small></h2>
+          <div id="map"></div>
+          <p class="muted" id="proximity"></p>
+        </div>
+        <div>
+          <h2>Call details</h2>
+          <div class="mono" id="detail"></div>
+          <p class="muted" id="compare"></p>
+        </div>
+      </section>
+      <section>
+        <div class="tools">
+          <h2>Calls</h2>
+          <select aria-label="Filter calls" id="filter"></select
+          ><button id="clear">All chunks</button><span id="total" class="muted"></span>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Site / subject</th>
+                <th>Chunk</th>
+                <th>Owner tick</th>
+                <th>Mode</th>
+                <th>Outcome</th>
+                <th>Owner µs</th>
+                <th>Worker µs</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>
+        Each row is one eligible native call. Worker bars appear at submission, colored by the later owner
+        decision. The white inset marks the strongest overlapping pair. Times are monotonic within this capture. Widths below two pixels are enlarged. A dash means
+        unavailable, not zero.
+      </footer>
+    </main>
+    <script>
+      const data = {"name":"2-apply4","spans":[{"tick":2240,"start":0,"end":10709,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":1,"slot":1,"site":"LIVING","mode":"APPLY","size":11,"input":"398d84122e5badc","output":"39f551487562a32","reason":"native","distance":106.34025578302885},{"tick":2240,"start":529375,"end":878625,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":2,"slot":1,"site":"ITEMS","mode":"APPLY","size":256,"input":"5631fcacdd4f48e5","output":"2d5ef7a576530717","reason":"cold","distance":102.37309216781527},{"tick":2240,"start":939625,"end":944209,"dimension":"minecraft:overworld","chunkX":27,"chunkZ":0,"lifetime":3,"slot":1,"site":"LIVING","mode":"APPLY","size":11,"input":"398d8341c794a12","output":"3b06ccc353e6034","reason":"native","distance":108.35243421354224},{"tick":2240,"start":954042,"end":956167,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":4,"slot":1,"site":"LIVING","mode":"APPLY","size":11,"input":"398d8341c794cff","output":"3a85aeed712c405","reason":"native","distance":100.44028076424318},{"tick":2240,"start":977292,"end":979417,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":5,"slot":1,"site":"LIVING","mode":"APPLY","size":11,"input":"6bf3f7d20676aaa","output":"6bfbde1c061539e","reason":"native","distance":196.1944188808642},{"tick":2240,"start":986292,"end":987917,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":6,"slot":1,"site":"LIVING","mode":"APPLY","size":11,"input":"6bf3f7ceb812f69","output":"6c28d3264fefe15","reason":"native","distance":198.19245697049118},{"tick":2241,"start":81537709,"end":81545750,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":7,"slot":1,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2241","reason":"sleep","distance":5.315072906367325},{"tick":2241,"start":81574834,"end":81580000,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":8,"slot":1,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":5.678908345800274},{"tick":2241,"start":81583000,"end":81583584,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":9,"slot":1,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2241","reason":"sleep","distance":100.06123125366787},{"tick":2241,"start":81586125,"end":81586625,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":10,"slot":1,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":100.08121701897915},{"tick":2241,"start":81588334,"end":81588750,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":11,"slot":1,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2241","reason":"sleep","distance":196.03124750916626},{"tick":2241,"start":81590000,"end":81590500,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":12,"slot":1,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":196.0414496987818},{"tick":2241,"start":81603417,"end":82129417,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":13,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:200:17:26:0","output":"1600:1:200:17:25:0","reason":"interrupted","distance":0.5},{"tick":2241,"start":82137500,"end":82337792,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":14,"slot":1,"site":"SMOKER","mode":"APPLY","size":1,"input":"0:0:100:17:26:0","output":"800:1:100:17:25:0","reason":"interrupted","distance":1.118033988749895},{"tick":2241,"start":82341834,"end":82342042,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":15,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":2.0615528128088303},{"tick":2241,"start":82344125,"end":82513209,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":16,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:200:17:26:0","output":"1600:1:200:17:25:0","reason":"interrupted","distance":3.0413812651491097},{"tick":2241,"start":82516209,"end":82725750,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":17,"slot":1,"site":"SMOKER","mode":"APPLY","size":1,"input":"0:0:100:17:26:0","output":"800:1:100:17:25:0","reason":"interrupted","distance":4.031128874149275},{"tick":2241,"start":82729000,"end":82729042,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":18,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":5.024937810560445},{"tick":2241,"start":82730375,"end":82901459,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":19,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:200:17:26:0","output":"1600:1:200:17:25:0","reason":"interrupted","distance":6.020797289396148},{"tick":2241,"start":82904250,"end":83065750,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":20,"slot":1,"site":"SMOKER","mode":"APPLY","size":1,"input":"0:0:100:17:26:0","output":"800:1:100:17:25:0","reason":"interrupted","distance":7.0178344238090995},{"tick":2241,"start":83068542,"end":83068584,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":21,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":1.118033988749895},{"tick":2241,"start":83069750,"end":83407375,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":22,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:200:17:26:0","output":"1600:1:200:17:25:0","reason":"interrupted","distance":1.5},{"tick":2241,"start":83410584,"end":83601959,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":23,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:200:17:26:0","output":"1600:1:200:17:25:0","reason":"interrupted","distance":96.00130207450313},{"tick":2241,"start":83604875,"end":83768667,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":24,"slot":1,"site":"SMOKER","mode":"APPLY","size":1,"input":"0:0:100:17:26:0","output":"800:1:100:17:25:0","reason":"interrupted","distance":97.0012886512339},{"tick":2241,"start":83771375,"end":83771459,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":25,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":98.00127550190355},{"tick":2241,"start":83772750,"end":83927125,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":26,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:200:17:26:0","output":"1600:1:200:17:25:0","reason":"interrupted","distance":99.00126261821109},{"tick":2241,"start":83930042,"end":84098625,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":27,"slot":1,"site":"SMOKER","mode":"APPLY","size":1,"input":"0:0:100:17:26:0","output":"800:1:100:17:25:0","reason":"interrupted","distance":100.0012499921876},{"tick":2241,"start":84101334,"end":84101417,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":28,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":101.00123761617974},{"tick":2241,"start":84102750,"end":84263709,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":29,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:200:17:26:0","output":"1600:1:200:17:25:0","reason":"interrupted","distance":102.00122548283427},{"tick":2241,"start":84266125,"end":84428500,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":30,"slot":1,"site":"SMOKER","mode":"APPLY","size":1,"input":"0:0:100:17:26:0","output":"800:1:100:17:25:0","reason":"interrupted","distance":103.00121358508355},{"tick":2241,"start":84431000,"end":84431084,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":31,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":96.0065101959237},{"tick":2241,"start":84432417,"end":84587417,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":32,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:200:17:26:0","output":"1600:1:200:17:25:0","reason":"interrupted","distance":97.00644308498276},{"tick":2241,"start":84590000,"end":84751542,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":33,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:200:17:26:0","output":"1600:1:200:17:25:0","reason":"interrupted","distance":192.00065104056287},{"tick":2241,"start":84753917,"end":84918917,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":34,"slot":1,"site":"SMOKER","mode":"APPLY","size":1,"input":"0:0:100:17:26:0","output":"800:1:100:17:25:0","reason":"interrupted","distance":193.00064766730708},{"tick":2241,"start":84921584,"end":84921667,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":35,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":194.0006443288269},{"tick":2241,"start":84922917,"end":85149292,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":36,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:200:17:26:0","output":"1600:1:200:17:25:0","reason":"interrupted","distance":195.0006410245874},{"tick":2241,"start":85151959,"end":85316125,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":37,"slot":1,"site":"SMOKER","mode":"APPLY","size":1,"input":"0:0:100:17:26:0","output":"800:1:100:17:25:0","reason":"interrupted","distance":196.00063775406446},{"tick":2241,"start":85318417,"end":85318500,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":38,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":197.00063451674464},{"tick":2241,"start":85319750,"end":85483459,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":39,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:200:17:26:0","output":"1600:1:200:17:25:0","reason":"interrupted","distance":198.00063131212485},{"tick":2241,"start":85486250,"end":85640917,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":40,"slot":1,"site":"SMOKER","mode":"APPLY","size":1,"input":"0:0:100:17:26:0","output":"800:1:100:17:25:0","reason":"interrupted","distance":199.00062813971215},{"tick":2241,"start":85643459,"end":85643584,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":41,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":192.00325518073905},{"tick":2241,"start":85644792,"end":85808959,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":42,"slot":1,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:200:17:26:0","output":"1600:1:200:17:25:0","reason":"interrupted","distance":193.00323831480134},{"tick":2241,"start":101036250,"end":101042500,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":43,"slot":1,"site":"LIVING","mode":"APPLY","size":12,"input":"d24206c643081e2","output":"10b6aae997507e5e","reason":"native","distance":14.84082207965583},{"tick":2241,"start":101180917,"end":101373959,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":44,"slot":1,"site":"ITEMS","mode":"APPLY","size":256,"input":"5631fcacdd4f48e5","output":"6c1318281d470319","reason":"cold","distance":100.38052599981731},{"tick":2241,"start":101446500,"end":101547875,"dimension":"minecraft:overworld","chunkX":27,"chunkZ":0,"lifetime":3,"slot":1,"site":"ITEMS","mode":"APPLY","size":256,"input":"5631fcacdd4f48e5","output":"e8e589a0170621c5","reason":"cold","distance":108.35243421354224},{"tick":2241,"start":101569584,"end":101572417,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":45,"slot":1,"site":"LIVING","mode":"APPLY","size":11,"input":"398d8341c79493e","output":"3ab2bbbae9fe466","reason":"native","distance":102.43168455121686},{"tick":2241,"start":101588292,"end":101590292,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":46,"slot":1,"site":"LIVING","mode":"APPLY","size":11,"input":"6bf3f7ce9cc56ca","output":"6c58f38216e1350","reason":"native","distance":200.1905342417568},{"tick":2241,"start":101596750,"end":101598292,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":47,"slot":1,"site":"LIVING","mode":"APPLY","size":11,"input":"6bf3f7ce9bd568b","output":"6cec237a456cd91","reason":"native","distance":196.22499840744044},{"tick":2242,"start":158899084,"end":158907000,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":7,"slot":2,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2242","reason":"sleep","distance":5.315072906367325},{"tick":2242,"start":158912584,"end":158917334,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":8,"slot":2,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":5.678908345800274},{"tick":2242,"start":158920209,"end":158920750,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":9,"slot":2,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2242","reason":"sleep","distance":100.06123125366787},{"tick":2242,"start":158921584,"end":158922125,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":10,"slot":2,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":100.08121701897915},{"tick":2242,"start":158923292,"end":158923667,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":11,"slot":2,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2242","reason":"sleep","distance":196.03124750916626},{"tick":2242,"start":158924250,"end":158924667,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":12,"slot":2,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":196.0414496987818},{"tick":2242,"start":158927959,"end":158958459,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":13,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"1600:1:200:17:25:0","output":"1599:2:200:17:25:0","reason":"recipe","distance":0.5},{"tick":2242,"start":158960167,"end":158967542,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":14,"slot":2,"site":"SMOKER","mode":"APPLY","size":1,"input":"800:1:100:17:25:0","output":"799:2:100:17:25:0","reason":"eager","distance":1.118033988749895},{"tick":2242,"start":158968834,"end":158969375,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":15,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":2.0615528128088303},{"tick":2242,"start":158970459,"end":158972542,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":16,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"1600:1:200:17:25:0","output":"1599:2:200:17:25:0","reason":"recipe","distance":3.0413812651491097},{"tick":2242,"start":158973167,"end":158974792,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":17,"slot":2,"site":"SMOKER","mode":"APPLY","size":1,"input":"800:1:100:17:25:0","output":"799:2:100:17:25:0","reason":"eager","distance":4.031128874149275},{"tick":2242,"start":158975375,"end":158975417,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":18,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":5.024937810560445},{"tick":2242,"start":158976125,"end":158977750,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":19,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"1600:1:200:17:25:0","output":"1599:2:200:17:25:0","reason":"recipe","distance":6.020797289396148},{"tick":2242,"start":158978459,"end":158980042,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":20,"slot":2,"site":"SMOKER","mode":"APPLY","size":1,"input":"800:1:100:17:25:0","output":"799:2:100:17:25:0","reason":"eager","distance":7.0178344238090995},{"tick":2242,"start":158980542,"end":158980834,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":21,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":1.118033988749895},{"tick":2242,"start":158981417,"end":158982792,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":22,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"1600:1:200:17:25:0","output":"1599:2:200:17:25:0","reason":"recipe","distance":1.5},{"tick":2242,"start":158983625,"end":158985500,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":23,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"1600:1:200:17:25:0","output":"1599:2:200:17:25:0","reason":"recipe","distance":96.00130207450313},{"tick":2242,"start":158986084,"end":158987375,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":24,"slot":2,"site":"SMOKER","mode":"APPLY","size":1,"input":"800:1:100:17:25:0","output":"799:2:100:17:25:0","reason":"eager","distance":97.0012886512339},{"tick":2242,"start":158987875,"end":158987917,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":25,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":98.00127550190355},{"tick":2242,"start":158988542,"end":158989834,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":26,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"1600:1:200:17:25:0","output":"1599:2:200:17:25:0","reason":"recipe","distance":99.00126261821109},{"tick":2242,"start":158990375,"end":158991834,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":27,"slot":2,"site":"SMOKER","mode":"APPLY","size":1,"input":"800:1:100:17:25:0","output":"799:2:100:17:25:0","reason":"eager","distance":100.0012499921876},{"tick":2242,"start":158992375,"end":158992417,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":28,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":101.00123761617974},{"tick":2242,"start":158993042,"end":158994500,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":29,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"1600:1:200:17:25:0","output":"1599:2:200:17:25:0","reason":"recipe","distance":102.00122548283427},{"tick":2242,"start":158995209,"end":158996667,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":30,"slot":2,"site":"SMOKER","mode":"APPLY","size":1,"input":"800:1:100:17:25:0","output":"799:2:100:17:25:0","reason":"eager","distance":103.00121358508355},{"tick":2242,"start":158997125,"end":158997167,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":31,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":96.0065101959237},{"tick":2242,"start":158997917,"end":158999125,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":32,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"1600:1:200:17:25:0","output":"1599:2:200:17:25:0","reason":"recipe","distance":97.00644308498276},{"tick":2242,"start":159000084,"end":159001542,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":33,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"1600:1:200:17:25:0","output":"1599:2:200:17:25:0","reason":"recipe","distance":192.00065104056287},{"tick":2242,"start":159002250,"end":159003417,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":34,"slot":2,"site":"SMOKER","mode":"APPLY","size":1,"input":"800:1:100:17:25:0","output":"799:2:100:17:25:0","reason":"eager","distance":193.00064766730708},{"tick":2242,"start":159003959,"end":159004000,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":35,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":194.0006443288269},{"tick":2242,"start":159004834,"end":159006292,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":36,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"1600:1:200:17:25:0","output":"1599:2:200:17:25:0","reason":"recipe","distance":195.0006410245874},{"tick":2242,"start":159006875,"end":159008167,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":37,"slot":2,"site":"SMOKER","mode":"APPLY","size":1,"input":"800:1:100:17:25:0","output":"799:2:100:17:25:0","reason":"eager","distance":196.00063775406446},{"tick":2242,"start":159008834,"end":159008875,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":38,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":197.00063451674464},{"tick":2242,"start":159009709,"end":159011125,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":39,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"1600:1:200:17:25:0","output":"1599:2:200:17:25:0","reason":"recipe","distance":198.00063131212485},{"tick":2242,"start":159011875,"end":159013334,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":40,"slot":2,"site":"SMOKER","mode":"APPLY","size":1,"input":"800:1:100:17:25:0","output":"799:2:100:17:25:0","reason":"eager","distance":199.00062813971215},{"tick":2242,"start":159013875,"end":159013917,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":41,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":192.00325518073905},{"tick":2242,"start":159014709,"end":159015959,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":42,"slot":2,"site":"FURNACE","mode":"APPLY","size":1,"input":"1600:1:200:17:25:0","output":"1599:2:200:17:25:0","reason":"recipe","distance":193.00323831480134},{"tick":2242,"start":200347417,"end":200515959,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":48,"slot":1,"site":"ITEMS","mode":"APPLY","size":256,"input":"3cc6cd7504a688e5","output":"536b013d71be217f","reason":"cold","distance":13.275918047351754},{"tick":2242,"start":200680792,"end":200818459,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":1,"slot":1,"site":"ITEMS","mode":"APPLY","size":256,"input":"5631fcacdd4f48e5","output":"840740409a8dc5b7","reason":"cold","distance":106.34025578302885},{"tick":2242,"start":200848542,"end":200853250,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":49,"slot":1,"site":"LIVING","mode":"APPLY","size":11,"input":"6bf3f89f029c468","output":"6c5bc5d549a33be","reason":"native","distance":202.178757538966},{"tick":2250,"start":684546750,"end":684551875,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":7,"slot":10,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2250","reason":"sleep","distance":5.315072906367325},{"tick":2250,"start":684555959,"end":684560292,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":8,"slot":10,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":5.678908345800274},{"tick":2250,"start":684562000,"end":684562459,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":9,"slot":10,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2250","reason":"sleep","distance":100.06123125366787},{"tick":2250,"start":684563167,"end":684563584,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":10,"slot":10,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":100.08121701897915},{"tick":2250,"start":684564917,"end":684565292,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":11,"slot":10,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2250","reason":"sleep","distance":196.03124750916626},{"tick":2250,"start":684565875,"end":684566334,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":12,"slot":10,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":196.0414496987818},{"tick":2250,"start":684568917,"end":684589750,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":13,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"1592:9:200:17:25:0","output":"1591:10:200:17:25:0","reason":"recipe","distance":0.5},{"tick":2250,"start":684591292,"end":684597084,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":14,"slot":10,"site":"SMOKER","mode":"APPLY","size":1,"input":"792:9:100:17:25:0","output":"791:10:100:17:25:0","reason":"eager","distance":1.118033988749895},{"tick":2250,"start":684598417,"end":684599042,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":15,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":2.0615528128088303},{"tick":2250,"start":684600334,"end":684602084,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":16,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"1592:9:200:17:25:0","output":"1591:10:200:17:25:0","reason":"recipe","distance":3.0413812651491097},{"tick":2250,"start":684602875,"end":684604500,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":17,"slot":10,"site":"SMOKER","mode":"APPLY","size":1,"input":"792:9:100:17:25:0","output":"791:10:100:17:25:0","reason":"eager","distance":4.031128874149275},{"tick":2250,"start":684605167,"end":684605209,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":18,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":5.024937810560445},{"tick":2250,"start":684606167,"end":684607584,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":19,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"1592:9:200:17:25:0","output":"1591:10:200:17:25:0","reason":"recipe","distance":6.020797289396148},{"tick":2250,"start":684608209,"end":684609584,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":20,"slot":10,"site":"SMOKER","mode":"APPLY","size":1,"input":"792:9:100:17:25:0","output":"791:10:100:17:25:0","reason":"eager","distance":7.0178344238090995},{"tick":2250,"start":684610167,"end":684610459,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":21,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":1.118033988749895},{"tick":2250,"start":684611417,"end":684612750,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":22,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"1592:9:200:17:25:0","output":"1591:10:200:17:25:0","reason":"recipe","distance":1.5},{"tick":2250,"start":684613459,"end":684615500,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":23,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"1592:9:200:17:25:0","output":"1591:10:200:17:25:0","reason":"recipe","distance":96.00130207450313},{"tick":2250,"start":684616209,"end":684617500,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":24,"slot":10,"site":"SMOKER","mode":"APPLY","size":1,"input":"792:9:100:17:25:0","output":"791:10:100:17:25:0","reason":"eager","distance":97.0012886512339},{"tick":2250,"start":684618292,"end":684618334,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":25,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":98.00127550190355},{"tick":2250,"start":684619250,"end":684620667,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":26,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"1592:9:200:17:25:0","output":"1591:10:200:17:25:0","reason":"recipe","distance":99.00126261821109},{"tick":2250,"start":684621459,"end":684623042,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":27,"slot":10,"site":"SMOKER","mode":"APPLY","size":1,"input":"792:9:100:17:25:0","output":"791:10:100:17:25:0","reason":"eager","distance":100.0012499921876},{"tick":2250,"start":684623750,"end":684623792,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":28,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":101.00123761617974},{"tick":2250,"start":684624667,"end":684627750,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":29,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"1592:9:200:17:25:0","output":"1591:10:200:17:25:0","reason":"recipe","distance":102.00122548283427},{"tick":2250,"start":684628875,"end":684630375,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":30,"slot":10,"site":"SMOKER","mode":"APPLY","size":1,"input":"792:9:100:17:25:0","output":"791:10:100:17:25:0","reason":"eager","distance":103.00121358508355},{"tick":2250,"start":684631250,"end":684631292,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":31,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":96.0065101959237},{"tick":2250,"start":684632459,"end":684634000,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":32,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"1592:9:200:17:25:0","output":"1591:10:200:17:25:0","reason":"recipe","distance":97.00644308498276},{"tick":2250,"start":684634917,"end":684636459,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":33,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"1592:9:200:17:25:0","output":"1591:10:200:17:25:0","reason":"recipe","distance":192.00065104056287},{"tick":2250,"start":684637209,"end":684638375,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":34,"slot":10,"site":"SMOKER","mode":"APPLY","size":1,"input":"792:9:100:17:25:0","output":"791:10:100:17:25:0","reason":"eager","distance":193.00064766730708},{"tick":2250,"start":684639167,"end":684639250,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":35,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":194.0006443288269},{"tick":2250,"start":684640167,"end":684641792,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":36,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"1592:9:200:17:25:0","output":"1591:10:200:17:25:0","reason":"recipe","distance":195.0006410245874},{"tick":2250,"start":684642709,"end":684644167,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":37,"slot":10,"site":"SMOKER","mode":"APPLY","size":1,"input":"792:9:100:17:25:0","output":"791:10:100:17:25:0","reason":"eager","distance":196.00063775406446},{"tick":2250,"start":684645000,"end":684645042,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":38,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":197.00063451674464},{"tick":2250,"start":684645917,"end":684647334,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":39,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"1592:9:200:17:25:0","output":"1591:10:200:17:25:0","reason":"recipe","distance":198.00063131212485},{"tick":2250,"start":684648250,"end":684649667,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":40,"slot":10,"site":"SMOKER","mode":"APPLY","size":1,"input":"792:9:100:17:25:0","output":"791:10:100:17:25:0","reason":"eager","distance":199.00062813971215},{"tick":2250,"start":684650500,"end":684650542,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":41,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":192.00325518073905},{"tick":2250,"start":684651417,"end":684652959,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":42,"slot":10,"site":"FURNACE","mode":"APPLY","size":1,"input":"1592:9:200:17:25:0","output":"1591:10:200:17:25:0","reason":"recipe","distance":193.00323831480134},{"tick":2250,"start":689065750,"end":689190959,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":51,"slot":1,"site":"ITEMS","mode":"APPLY","size":256,"input":"3cc6cd7504a688e5","output":"52a7e8f0449e4319","reason":"cold","distance":9.604686356149273},{"tick":2250,"start":689232875,"end":689237459,"dimension":"minecraft:overworld","chunkX":27,"chunkZ":0,"lifetime":68,"slot":1,"site":"LIVING","mode":"APPLY","size":11,"input":"398d8341c794a17","output":"3a2598cf063b339","reason":"native","distance":108.33397435707785},{"tick":2250,"start":689347875,"end":689450917,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":69,"slot":1,"site":"ITEMS","mode":"APPLY","size":256,"input":"5631fcacdd4f48e5","output":"b51c7ec65c2eb147","reason":"cold","distance":104.36594272079374},{"tick":2250,"start":689498250,"end":689590292,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":4,"slot":1,"site":"ITEMS","mode":"APPLY","size":256,"input":"5631fcacdd4f48e5","output":"51227d395877424b","reason":"cold","distance":100.44028076424318},{"tick":2254,"start":838410042,"end":838416584,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":7,"slot":14,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2254","reason":"sleep","distance":5.315072906367325},{"tick":2254,"start":838423375,"end":838429042,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":8,"slot":14,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":5.678908345800274},{"tick":2254,"start":838431459,"end":838431917,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":9,"slot":14,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2254","reason":"sleep","distance":100.06123125366787},{"tick":2254,"start":838432584,"end":838433084,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":10,"slot":14,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":100.08121701897915},{"tick":2254,"start":838434625,"end":838434959,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":11,"slot":14,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2254","reason":"sleep","distance":196.03124750916626},{"tick":2254,"start":838435625,"end":838436084,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":12,"slot":14,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":196.0414496987818},{"tick":2254,"start":838439875,"end":838471084,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":13,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"1588:13:200:17:25:0","output":"1587:14:200:17:25:0","reason":"recipe","distance":0.5},{"tick":2254,"start":838472917,"end":838480750,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":14,"slot":14,"site":"SMOKER","mode":"APPLY","size":1,"input":"788:13:100:17:25:0","output":"787:14:100:17:25:0","reason":"eager","distance":1.118033988749895},{"tick":2254,"start":838482334,"end":838483125,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":15,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":2.0615528128088303},{"tick":2254,"start":838484542,"end":838486542,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":16,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"1588:13:200:17:25:0","output":"1587:14:200:17:25:0","reason":"recipe","distance":3.0413812651491097},{"tick":2254,"start":838487375,"end":838489209,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":17,"slot":14,"site":"SMOKER","mode":"APPLY","size":1,"input":"788:13:100:17:25:0","output":"787:14:100:17:25:0","reason":"eager","distance":4.031128874149275},{"tick":2254,"start":838489875,"end":838489917,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":18,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":5.024937810560445},{"tick":2254,"start":838491000,"end":838492542,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":19,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"1588:13:200:17:25:0","output":"1587:14:200:17:25:0","reason":"recipe","distance":6.020797289396148},{"tick":2254,"start":838493292,"end":838494875,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":20,"slot":14,"site":"SMOKER","mode":"APPLY","size":1,"input":"788:13:100:17:25:0","output":"787:14:100:17:25:0","reason":"eager","distance":7.0178344238090995},{"tick":2254,"start":838495500,"end":838495834,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":21,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":1.118033988749895},{"tick":2254,"start":838496750,"end":838498084,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":22,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"1588:13:200:17:25:0","output":"1587:14:200:17:25:0","reason":"recipe","distance":1.5},{"tick":2254,"start":838499000,"end":838501125,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":23,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"1588:13:200:17:25:0","output":"1587:14:200:17:25:0","reason":"recipe","distance":96.00130207450313},{"tick":2254,"start":838501917,"end":838503334,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":24,"slot":14,"site":"SMOKER","mode":"APPLY","size":1,"input":"788:13:100:17:25:0","output":"787:14:100:17:25:0","reason":"eager","distance":97.0012886512339},{"tick":2254,"start":838504125,"end":838504167,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":25,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":98.00127550190355},{"tick":2254,"start":838505042,"end":838506500,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":26,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"1588:13:200:17:25:0","output":"1587:14:200:17:25:0","reason":"recipe","distance":99.00126261821109},{"tick":2254,"start":838507250,"end":838508792,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":27,"slot":14,"site":"SMOKER","mode":"APPLY","size":1,"input":"788:13:100:17:25:0","output":"787:14:100:17:25:0","reason":"eager","distance":100.0012499921876},{"tick":2254,"start":838509500,"end":838509542,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":28,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":101.00123761617974},{"tick":2254,"start":838510417,"end":838511959,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":29,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"1588:13:200:17:25:0","output":"1587:14:200:17:25:0","reason":"recipe","distance":102.00122548283427},{"tick":2254,"start":838512959,"end":838514459,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":30,"slot":14,"site":"SMOKER","mode":"APPLY","size":1,"input":"788:13:100:17:25:0","output":"787:14:100:17:25:0","reason":"eager","distance":103.00121358508355},{"tick":2254,"start":838515209,"end":838515250,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":31,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":96.0065101959237},{"tick":2254,"start":838516542,"end":838518000,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":32,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"1588:13:200:17:25:0","output":"1587:14:200:17:25:0","reason":"recipe","distance":97.00644308498276},{"tick":2254,"start":838519042,"end":838520875,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":33,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"1588:13:200:17:25:0","output":"1587:14:200:17:25:0","reason":"recipe","distance":192.00065104056287},{"tick":2254,"start":838521709,"end":838523000,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":34,"slot":14,"site":"SMOKER","mode":"APPLY","size":1,"input":"788:13:100:17:25:0","output":"787:14:100:17:25:0","reason":"eager","distance":193.00064766730708},{"tick":2254,"start":838524334,"end":838524375,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":35,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":194.0006443288269},{"tick":2254,"start":838525417,"end":838527084,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":36,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"1588:13:200:17:25:0","output":"1587:14:200:17:25:0","reason":"recipe","distance":195.0006410245874},{"tick":2254,"start":838528084,"end":838529542,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":37,"slot":14,"site":"SMOKER","mode":"APPLY","size":1,"input":"788:13:100:17:25:0","output":"787:14:100:17:25:0","reason":"eager","distance":196.00063775406446},{"tick":2254,"start":838530375,"end":838530417,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":38,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":197.00063451674464},{"tick":2254,"start":838533959,"end":838535542,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":39,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"1588:13:200:17:25:0","output":"1587:14:200:17:25:0","reason":"recipe","distance":198.00063131212485},{"tick":2254,"start":838536417,"end":838537834,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":40,"slot":14,"site":"SMOKER","mode":"APPLY","size":1,"input":"788:13:100:17:25:0","output":"787:14:100:17:25:0","reason":"eager","distance":199.00062813971215},{"tick":2254,"start":838538792,"end":838538792,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":41,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":192.00325518073905},{"tick":2254,"start":838539792,"end":838541167,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":42,"slot":14,"site":"FURNACE","mode":"APPLY","size":1,"input":"1588:13:200:17:25:0","output":"1587:14:200:17:25:0","reason":"recipe","distance":193.00323831480134},{"tick":2254,"start":844308167,"end":844458084,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":70,"slot":1,"site":"ITEMS","mode":"APPLY","size":256,"input":"3cc6cd7504a688e5","output":"6a9c1108c1e505b7","reason":"cold","distance":13.124404748406688},{"tick":2254,"start":844503084,"end":844507625,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":70,"slot":1,"site":"LIVING","mode":"APPLY","size":12,"input":"d2420796a9cf2ac","output":"ea4cbab8831f420","reason":"native","distance":13.124404748406688},{"tick":2254,"start":844527125,"end":844529125,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":62,"slot":1,"site":"LIVING","mode":"APPLY","size":11,"input":"6c241cf0d9c5749","output":"6c28c3443626ab7","reason":"native","distance":196.18422464612183},{"tick":2254,"start":844691542,"end":844812417,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":5,"slot":1,"site":"ITEMS","mode":"APPLY","size":256,"input":"6f9d2be4b5f808e5","output":"857e475ff5efc319","reason":"cold","distance":196.1944188808642},{"tick":2260,"start":1256872375,"end":1256883542,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":7,"slot":20,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2260","reason":"wake","distance":5.315072906367325},{"tick":2260,"start":1256888000,"end":1256892125,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":8,"slot":20,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":5.678908345800274},{"tick":2260,"start":1256894167,"end":1256895209,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":9,"slot":20,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2260","reason":"wake","distance":100.06123125366787},{"tick":2260,"start":1256895834,"end":1256896334,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":10,"slot":20,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":100.08121701897915},{"tick":2260,"start":1256897625,"end":1256898625,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":11,"slot":20,"site":"DETECTOR","mode":"APPLY","size":1,"input":"2260","reason":"wake","distance":196.03124750916626},{"tick":2260,"start":1256899459,"end":1256899917,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":12,"slot":20,"site":"HOPPER","mode":"APPLY","size":1,"input":"0","output":"0","reason":"sleep","distance":196.0414496987818},{"tick":2260,"start":1256902709,"end":1256923792,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":13,"slot":38,"site":"FURNACE","mode":"APPLY","size":1,"input":"1564:37:200:17:25:0","output":"1563:38:200:17:25:0","reason":"recipe","distance":0.5},{"tick":2260,"start":1256925417,"end":1256931084,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":14,"slot":20,"site":"SMOKER","mode":"APPLY","size":1,"input":"782:19:100:17:25:0","output":"781:20:100:17:25:0","reason":"eager","distance":1.118033988749895},{"tick":2260,"start":1256932459,"end":1256933125,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":15,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":2.0615528128088303},{"tick":2260,"start":1256934584,"end":1256936417,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":16,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"1582:19:200:17:25:0","output":"1581:20:200:17:25:0","reason":"recipe","distance":3.0413812651491097},{"tick":2260,"start":1256937375,"end":1256940542,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":17,"slot":20,"site":"SMOKER","mode":"APPLY","size":1,"input":"782:19:100:17:25:0","output":"781:20:100:17:25:0","reason":"eager","distance":4.031128874149275},{"tick":2260,"start":1256941167,"end":1256941250,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":18,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":5.024937810560445},{"tick":2260,"start":1256942209,"end":1256943667,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":19,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"1582:19:200:17:25:0","output":"1581:20:200:17:25:0","reason":"recipe","distance":6.020797289396148},{"tick":2260,"start":1256944417,"end":1256945667,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":20,"slot":20,"site":"SMOKER","mode":"APPLY","size":1,"input":"782:19:100:17:25:0","output":"781:20:100:17:25:0","reason":"eager","distance":7.0178344238090995},{"tick":2260,"start":1256946750,"end":1256947042,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":21,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":1.118033988749895},{"tick":2260,"start":1256948042,"end":1256949417,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":22,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"1582:19:200:17:25:0","output":"1581:20:200:17:25:0","reason":"recipe","distance":1.5},{"tick":2260,"start":1256950209,"end":1256952167,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":23,"slot":38,"site":"FURNACE","mode":"APPLY","size":1,"input":"1564:37:200:17:25:0","output":"1563:38:200:17:25:0","reason":"recipe","distance":96.00130207450313},{"tick":2260,"start":1256953000,"end":1256954334,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":24,"slot":20,"site":"SMOKER","mode":"APPLY","size":1,"input":"782:19:100:17:25:0","output":"781:20:100:17:25:0","reason":"eager","distance":97.0012886512339},{"tick":2260,"start":1256955667,"end":1256955750,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":25,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":98.00127550190355},{"tick":2260,"start":1256956625,"end":1256958084,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":26,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"1582:19:200:17:25:0","output":"1581:20:200:17:25:0","reason":"recipe","distance":99.00126261821109},{"tick":2260,"start":1256958834,"end":1256960334,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":27,"slot":20,"site":"SMOKER","mode":"APPLY","size":1,"input":"782:19:100:17:25:0","output":"781:20:100:17:25:0","reason":"eager","distance":100.0012499921876},{"tick":2260,"start":1256961042,"end":1256961084,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":28,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":101.00123761617974},{"tick":2260,"start":1256961875,"end":1256963334,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":29,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"1582:19:200:17:25:0","output":"1581:20:200:17:25:0","reason":"recipe","distance":102.00122548283427},{"tick":2260,"start":1256964292,"end":1256965750,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":30,"slot":20,"site":"SMOKER","mode":"APPLY","size":1,"input":"782:19:100:17:25:0","output":"781:20:100:17:25:0","reason":"eager","distance":103.00121358508355},{"tick":2260,"start":1256966250,"end":1256966292,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":31,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":96.0065101959237},{"tick":2260,"start":1256967292,"end":1256968667,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":32,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"1582:19:200:17:25:0","output":"1581:20:200:17:25:0","reason":"recipe","distance":97.00644308498276},{"tick":2260,"start":1256969459,"end":1256971042,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":33,"slot":38,"site":"FURNACE","mode":"APPLY","size":1,"input":"1564:37:200:17:25:0","output":"1563:38:200:17:25:0","reason":"recipe","distance":192.00065104056287},{"tick":2260,"start":1256971750,"end":1256972959,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":34,"slot":20,"site":"SMOKER","mode":"APPLY","size":1,"input":"782:19:100:17:25:0","output":"781:20:100:17:25:0","reason":"eager","distance":193.00064766730708},{"tick":2260,"start":1256973584,"end":1256973625,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":35,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":194.0006443288269},{"tick":2260,"start":1256974459,"end":1256976084,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":36,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"1582:19:200:17:25:0","output":"1581:20:200:17:25:0","reason":"recipe","distance":195.0006410245874},{"tick":2260,"start":1256976750,"end":1256978000,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":37,"slot":20,"site":"SMOKER","mode":"APPLY","size":1,"input":"782:19:100:17:25:0","output":"781:20:100:17:25:0","reason":"eager","distance":196.00063775406446},{"tick":2260,"start":1256978667,"end":1256978667,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":38,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":197.00063451674464},{"tick":2260,"start":1256979667,"end":1256981084,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":39,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"1582:19:200:17:25:0","output":"1581:20:200:17:25:0","reason":"recipe","distance":198.00063131212485},{"tick":2260,"start":1256981917,"end":1256983334,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":40,"slot":20,"site":"SMOKER","mode":"APPLY","size":1,"input":"782:19:100:17:25:0","output":"781:20:100:17:25:0","reason":"eager","distance":199.00062813971215},{"tick":2260,"start":1256983917,"end":1256983959,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":41,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"0:0:0:0:0:0","output":"0:0:0:0:0:0","reason":"idle-native-callback","distance":192.00325518073905},{"tick":2260,"start":1256984750,"end":1256986584,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":42,"slot":20,"site":"FURNACE","mode":"APPLY","size":1,"input":"1582:19:200:17:25:0","output":"1581:20:200:17:25:0","reason":"recipe","distance":193.00323831480134},{"tick":2260,"start":1263266667,"end":1263272792,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":1,"slot":2,"site":"LIVING","mode":"APPLY","size":11,"input":"398d84122e5badc","output":"39f551487562a32","reason":"native","distance":106.34025578302885},{"tick":2260,"start":1263398459,"end":1263452625,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":2,"slot":2,"site":"ITEMS","mode":"APPLY","size":256,"input":"5631fcacdd4f48e5","output":"2d5ef7a576530717","reason":"accepted","distance":102.37309216781527,"prediction":{"submitted":2240,"deadline":2260,"queued":771250,"start":95267584,"end":95292167,"worker":"Chronos-1"}},{"tick":2260,"start":1263481417,"end":1263483834,"dimension":"minecraft:overworld","chunkX":27,"chunkZ":0,"lifetime":3,"slot":2,"site":"LIVING","mode":"APPLY","size":11,"input":"398d8341c794a12","output":"3b06ccc353e6034","reason":"native","distance":108.35243421354224},{"tick":2260,"start":1263489792,"end":1263491500,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":4,"slot":2,"site":"LIVING","mode":"APPLY","size":11,"input":"398d8341c794cff","output":"3a85aeed712c405","reason":"native","distance":100.44028076424318},{"tick":2260,"start":1263504750,"end":1263506250,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":5,"slot":2,"site":"LIVING","mode":"APPLY","size":11,"input":"6bf3f7d20676aaa","output":"6bfbde1c061539e","reason":"native","distance":196.1944188808642},{"tick":2260,"start":1263511792,"end":1263513167,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":6,"slot":2,"site":"LIVING","mode":"APPLY","size":11,"input":"6bf3f7ceb812f69","output":"6c28d3264fefe15","reason":"native","distance":198.19245697049118},{"tick":2261,"start":1294384875,"end":1294430334,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":44,"slot":2,"site":"ITEMS","mode":"APPLY","size":256,"input":"5631fcacdd4f48e5","output":"6c1318281d470319","reason":"accepted","distance":100.38052599981731,"prediction":{"submitted":2241,"deadline":2261,"queued":101301625,"start":195208084,"end":195230292,"worker":"Chronos-3"}},{"tick":2261,"start":1294491167,"end":1294516084,"dimension":"minecraft:overworld","chunkX":27,"chunkZ":0,"lifetime":3,"slot":2,"site":"ITEMS","mode":"APPLY","size":256,"input":"5631fcacdd4f48e5","output":"e8e589a0170621c5","reason":"accepted","distance":108.35243421354224,"prediction":{"submitted":2241,"deadline":2261,"queued":101486917,"start":183673125,"end":183691792,"worker":"Chronos-2"}},{"tick":2262,"start":1324589459,"end":1324640417,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":48,"slot":2,"site":"ITEMS","mode":"APPLY","size":256,"input":"3cc6cd7504a688e5","output":"536b013d71be217f","reason":"accepted","distance":13.275918047351754,"prediction":{"submitted":2242,"deadline":2262,"queued":200448375,"start":276548417,"end":276568834,"worker":"Chronos-4"}},{"tick":2262,"start":1324784875,"end":1324823000,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":1,"slot":2,"site":"ITEMS","mode":"APPLY","size":256,"input":"5631fcacdd4f48e5","output":"840740409a8dc5b7","reason":"accepted","distance":106.34025578302885,"prediction":{"submitted":2242,"deadline":2262,"queued":200756917,"start":276453125,"end":276472459,"worker":"Chronos-1"}},{"tick":2270,"start":1798285042,"end":1798332625,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":51,"slot":2,"site":"ITEMS","mode":"APPLY","size":256,"input":"3cc6cd7504a688e5","output":"52a7e8f0449e4319","reason":"accepted","distance":9.604686356149273,"prediction":{"submitted":2250,"deadline":2270,"queued":689125375,"start":719170625,"end":719189917,"worker":"Chronos-2"},"highlight":true},{"tick":2270,"start":1798465542,"end":1798499125,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":69,"slot":2,"site":"ITEMS","mode":"APPLY","size":256,"input":"5631fcacdd4f48e5","output":"b51c7ec65c2eb147","reason":"accepted","distance":104.36594272079374,"prediction":{"submitted":2250,"deadline":2270,"queued":689396625,"start":719170625,"end":719189125,"worker":"Chronos-1"},"highlight":true},{"tick":2270,"start":1798541709,"end":1798565292,"dimension":"minecraft:overworld","chunkX":26,"chunkZ":0,"lifetime":4,"slot":2,"site":"ITEMS","mode":"APPLY","size":256,"input":"5631fcacdd4f48e5","output":"51227d395877424b","reason":"accepted","distance":100.44028076424318,"prediction":{"submitted":2250,"deadline":2270,"queued":689534459,"start":719180167,"end":719197584,"worker":"Chronos-3"}},{"tick":2274,"start":2056247375,"end":2056395750,"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"lifetime":70,"slot":2,"site":"ITEMS","mode":"APPLY","size":256,"input":"3cc6cd7504a688e5","output":"6a9c1108c1e505b7","reason":"stale","distance":13.124404748406688,"prediction":{"submitted":2254,"deadline":2274,"queued":844387750,"start":875289500,"end":875308084,"worker":"Chronos-2"}},{"tick":2274,"start":2056533292,"end":2056647584,"dimension":"minecraft:overworld","chunkX":32,"chunkZ":0,"lifetime":5,"slot":2,"site":"ITEMS","mode":"APPLY","size":256,"input":"6f9d2be4b5f808e5","output":"857e475ff5efc319","reason":"stale","distance":196.1944188808642,"prediction":{"submitted":2254,"deadline":2274,"queued":844751209,"start":875297417,"end":875314834,"worker":"Chronos-3"}}],"counts":{"native":249,"cold":36,"sleep":537,"interrupted":21,"idle-native-callback":917,"recipe":1265,"eager":900,"wake":15,"accepted":75,"stale":72,"COMPLETE":9},"dropped":27638,"lane":{"workers":4,"held":36,"bytes":921600,"queue":0,"running":0,"copiedNanos":6770050,"highWater":36,"submitted":108,"expired":0,"cancelled":0,"declined":{},"completed":108,"queueNanos":5743152374,"kernelNanos":2222670,"kernelCpu":2890000,"unusedCpu":771000},"focus":2250,"pairs":24,"overlap":18500,"excerpt":true,"comparison":[["3-off",800,68.506167,35.57477375],["2-apply4",800,80.211541,35.5094725]]};
+      const byId = (id) => document.getElementById(id),
+        text = (id, value) => (byId(id).textContent = value);
+      const make = (tag, parent, value) => {
+        const node = document.createElement(tag);
+        parent.append(node);
+        if (value != null) node.textContent = value;
+        return node;
+      };
+      const options = (id, values) => {
+        byId(id).replaceChildren();
+        for (const value of new Set(values)) make("option", byId(id), value);
+      };
+      const us = (nanos) => (nanos == null ? "—" : (nanos / 1000).toFixed(2)),
+        chunk = (span) => `${span.chunkX},${span.chunkZ}`;
+      const kind = (span) =>
+        span.mode === "SHADOW"
+          ? "shadow"
+          : span.reason === "wake"
+            ? "wake"
+            : ["accepted", "eager", "sync", "sleep", "cached"].includes(span.reason)
+              ? "accepted"
+              : span.mode === "OBSERVE" || ["native", "idle-native-callback"].includes(span.reason)
+                ? "native"
+                : "fallback";
+      let zoom = true,
+        area = null;
+      text("file", data.name + " · " + (data.lane?.workers ?? "—") + " workers");
+      for (const [label, value] of [
+        ["Worker orders used", data.counts.accepted ?? 0],
+        ["Overlapping pairs", data.pairs],
+        ["Longest overlap", us(data.overlap) + (data.overlap ? " µs" : "")],
+        ["Stale", data.counts.stale ?? 0],
+        ["Wakes", data.counts.wake ?? 0],
+      ]) {
+        const metric = make("div", byId("metrics"));
+        make("small", metric, label);
+        make("b", metric, value);
+      }
+      text(
+        "scope",
+        `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks only" : "all recorded calls"} · overlaps count only applied orders from different workers and chunks.`,
+      );
+      text(
+        "compare",
+        data.comparison
+          .map(
+            ([name, count, p95, cpu]) =>
+              `${name} (${count} ticks): p95 ${p95.toFixed(2)} ms · owner CPU ${cpu.toFixed(2)} ms/tick`,
+          )
+          .join("  /  "),
+      );
+      options(
+        "dimension",
+        data.spans.map((span) => span.dimension),
+      );
+      options("filter", ["All outcomes", ...data.spans.map((span) => span.reason)]);
+      function select(span) {
+        const job = span.prediction;
+        text(
+          "detail",
+          `${span.site} #${span.lifetime} · ${span.mode} / ${span.reason} · chunk ${chunk(span)} · owner tick ${span.tick} · eligible slot ${span.slot}, settled through ${span.slot} · ${span.size} units · ${us(span.end - span.start)} µs on owner. ` +
+            (job
+              ? `${job.worker} submitted ${job.submitted} → deadline ${job.deadline} · queued ${us(job.start - job.queued)} µs · computed ${us(job.end - job.start)} µs. `
+              : "") +
+            `Input ${span.input ?? "—"} → ${span.output ?? "—"}.`,
+        );
+        text(
+          "proximity",
+          `Chunk ${chunk(span)} · nearest player: ${span.distance == null ? "—" : span.distance.toFixed(1) + " blocks"}`,
+        );
+        document
+          .querySelectorAll(".bar")
+          .forEach((bar) => bar.setAttribute("aria-pressed", bar.span === span));
+      }
+      function draw() {
+        const tick = Number(byId("tick").value),
+          dimension = byId("dimension").value;
+        const all = data.spans.filter(
+          (span) =>
+            span.dimension === dimension && (span.tick === tick || span.prediction?.submitted === tick),
+        );
+        const calls = all.filter(
+          (span) =>
+            (area === null || area === chunk(span)) &&
+            (byId("filter").selectedIndex === 0 || span.reason === byId("filter").value),
+        );
+        const jobs = calls.filter((span) => span.prediction?.submitted === tick),
+          lanes = new Map([["Owner", []]]);
+        for (const span of calls) {
+          if (span.tick === tick) lanes.get("Owner").push([span, span]);
+          if (span.prediction?.submitted === tick) {
+            const job = span.prediction;
+            if (!lanes.has(job.worker)) lanes.set(job.worker, []);
+            lanes.get(job.worker).push([span, job]);
+          }
+        }
+        const domain =
+          zoom && jobs.length
+            ? jobs.map((span) => span.prediction)
+            : [...lanes.values()].flat().map((pair) => pair[1]);
+        const start = Math.min(...domain.map((item) => item.start)),
+          end = Math.max(...domain.map((item) => item.end)),
+          width = Math.max(1, end - start);
+        byId("timeline").replaceChildren();
+        text("zoom", zoom ? "Full tick" : "Zoom workers");
+        for (const [name, entries] of lanes) {
+          const lane = make("div", byId("timeline"));
+          lane.className = "lane";
+          make("span", lane, name);
+          const track = make("div", lane);
+          track.className = "track";
+          for (const [span, event] of entries) {
+            if (event.end < start || event.start > end) continue;
+            const bar = make("button", track);
+            bar.className = "bar " + kind(span) + (span.highlight && event === span.prediction ? " pair" : "");
+            bar.span = span;
+            bar.title = `${span.site} ${chunk(span)} · ${span.reason} · ${us(event.end - event.start)} µs`;
+            bar.setAttribute("aria-label", bar.title);
+            bar.style.left = ((Math.max(start, event.start) - start) / width) * 100 + "%";
+            bar.style.width = ((Math.min(end, event.end) - Math.max(start, event.start)) / width) * 100 + "%";
+            bar.onclick = () => select(span);
+          }
+        }
+        text(
+          "axis",
+          domain.length
+            ? `0 → ${us(width)} µs · ${zoom && jobs.length ? "worker window" : "recorded spans"} · tick ${tick}`
+            : "No spans for this filter",
+        );
+        const map = byId("map");
+        map.replaceChildren();
+        const unique = [...new Map(all.map((span) => [chunk(span), span])).values()];
+        const ranks = (axis) =>
+          new Map(
+            [...new Set(unique.map((span) => span[axis]))]
+              .sort((left, right) => left - right)
+              .map((value, index) => [value, index + 1]),
+          );
+        const columns = ranks("chunkX"),
+          rows = ranks("chunkZ");
+        map.style.gridTemplateColumns = `repeat(${columns.size},minmax(54px,1fr))`;
+        map.style.gridTemplateRows = `repeat(${rows.size},minmax(28px,1fr))`;
+        for (const span of unique) {
+          const mark = make("button", map, chunk(span));
+          mark.style.gridColumn = columns.get(span.chunkX);
+          mark.style.gridRow = rows.get(span.chunkZ);
+          mark.setAttribute("aria-pressed", area === chunk(span));
+          mark.onclick = () => {
+            area = area === chunk(span) ? null : chunk(span);
+            draw();
+          };
+        }
+        byId("rows").replaceChildren();
+        text("total", `${calls.length} calls${area ? " · chunk " + area : ""}`);
+        for (const span of calls) {
+          const row = make("tr", byId("rows")),
+            button = make("button", make("td", row), `${span.site} #${span.lifetime}`);
+          button.onclick = () => select(span);
+          const job = span.prediction;
+          for (const value of [
+            chunk(span),
+            span.tick,
+            span.mode,
+            span.reason,
+            us(span.end - span.start),
+            job ? us(job.end - job.start) : "—",
+          ])
+            make("td", row, value);
+        }
+        if (calls.length) select(jobs.find((span) => span.reason === "accepted") ?? calls[0]);
+        else {
+          text("detail", "No matching calls.");
+          text("proximity", "");
+        }
+      }
+      function refresh(tick) {
+        area = null;
+        const list = data.spans.filter((span) => span.dimension === byId("dimension").value);
+        options(
+          "tick",
+          list
+            .flatMap((span) => (span.prediction ? [span.tick, span.prediction.submitted] : [span.tick]))
+            .sort((first, second) => first - second),
+        );
+        if (tick != null) byId("tick").value = tick;
+        draw();
+      }
+      function jump(reason) {
+        const span = data.spans.find((entry) =>
+          reason === "best"
+            ? entry.prediction?.submitted === data.focus && entry.highlight
+            : entry.reason === reason,
+        );
+        if (!span) return;
+        byId("dimension").value = span.dimension;
+        byId("filter").selectedIndex = 0;
+        zoom = !!span.prediction;
+        refresh(span.prediction?.submitted ?? span.tick);
+        select(span);
+      }
+      for (const reason of ["best", "stale", "wake"]) {
+        byId(reason).disabled = reason === "best" ? !data.pairs : !data.counts[reason];
+        byId(reason).onclick = () => jump(reason);
+      }
+      byId("dimension").onchange = () => refresh();
+      byId("tick").onchange = () => {
+        area = null;
+        draw();
+      };
+      byId("filter").onchange = draw;
+      byId("clear").onclick = () => {
+        area = null;
+        draw();
+      };
+      byId("zoom").onclick = () => {
+        zoom = !zoom;
+        draw();
+      };
+      if (data.pairs) jump("best");
+      else refresh();
+    </script>
+  </body>
+</html>
