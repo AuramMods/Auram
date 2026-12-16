@@ -27,11 +27,15 @@ class ChronosTest(unittest.TestCase):
                     nanos=1, sensorCpu=2300000, usedHeap=0, ownerCpu=0, processCpu=0, ownerBytes=0, gcMillis=0)]))
             (root / '1-apply4-trace.json').write_text(json.dumps(dict(dropped=0, spans=[],
                 stats={'ITEMS': dict(calls=2, units=100, nanos=3000, outcomes={'accepted': 1, 'cached': 1})},
+                orderValidation=dict(calls=2, nanos=1200),
                 lane=dict(completed=2, queueNanos=6000000, kernelCpu=1000000, unusedCpu=0))))
             output = StringIO()
             export_csv(root, output, 'test')
             off, applied = csv.DictReader(output.getvalue().splitlines())
             self.assertEqual('', off['accepted'])
+            self.assertEqual('', off['Order checks'])
+            self.assertEqual('2', applied['Order checks'])
+            self.assertEqual('0.0012', applied['Order checks ms/window'])
             self.assertEqual('0', applied['late'])
             self.assertEqual('3.0', applied['Mean queue ms'])
             self.assertEqual('2.3', applied['Sensor CPU ms/tick'])

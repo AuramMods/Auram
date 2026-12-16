@@ -93,6 +93,7 @@ def summary(path):
         result['operations'] = sorted(data['stats'].items(), key=lambda pair: -pair[1]['nanos'])
         result['captured'] = Counter(span['reason'] for span in data['spans'])
         result['lane'] = data.get('lane')
+        result['order_validation'] = data.get('orderValidation')
         result['forecasts'] = data.get('forecasts')
         pairs = [duration for _, _, duration in overlaps(data['spans'])]
         result['accepted_overlaps'] = len(pairs)
@@ -196,6 +197,7 @@ def export_csv(directory, output, label):
     writer = csv.writer(output, lineterminator='\n')
     for index, (name, row, item) in enumerate(windows(directory)):
         work, lane = row.get('work', {}), row.get('lane') or {}
+        validation = row.get('order_validation') or {}
         values = {'Run': label, **metrics(name, row, item), 'Areas': work.get('areas'),
                   'Sensor calls': work.get('sensorCalls'), 'Smelts/s': row.get('smelts_per_second'),
                   'Item sorts': item and item['calls'], 'Visits': work.get('journeys'), 'Attacks': work.get('combats'),
@@ -203,7 +205,9 @@ def export_csv(directory, output, label):
                   'Post-GC request MiB': work['afterBytes'] / (1 << 20) if work.get('requestedGc') else None,
                   'Submitted': lane.get('submitted'), 'Completed': lane.get('completed'),
                   'Mean queue ms': lane['queueNanos'] / lane['completed'] / 1e6 if lane.get('completed') else None,
-                  'Held bytes': lane.get('bytes'), 'Peak jobs': lane.get('highWater')}
+                  'Held bytes': lane.get('bytes'), 'Peak jobs': lane.get('highWater'),
+                  'Order checks': validation.get('calls'),
+                  'Order checks ms/window': validation['nanos'] / 1e6 if validation else None}
         for field in ('accepted', 'cached', 'sync', 'stale', 'late', 'budget'):
             values[field] = item['outcomes'].get(field, 0) if item else None
         for field in ('copiedNanos', 'kernelCpu', 'unusedCpu'):
