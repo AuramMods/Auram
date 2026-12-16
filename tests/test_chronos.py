@@ -19,6 +19,19 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_navigation_reports_changed_routes_and_owner_microseconds(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ticks = root / '0-off-ticks.json'
+            ticks.write_text(json.dumps([dict(nanos=1, usedHeap=0, ownerCpu=0, processCpu=0, ownerBytes=0, gcMillis=0)]))
+            (root / '0-off-navigation.json').write_text(json.dumps([
+                dict(nodes=13, cells=1445, terrainHash=1, routeHash=route, searchCpu=route * 1000, copyCpu=500)
+                for route in (2, 1, 2)]))
+            costs = summary(ticks)['navigation']
+            self.assertEqual([1, 2], costs['routeHash'])
+            self.assertEqual(2, costs['searchCpu_us']['median'])
+            self.assertEqual(0.5, costs['copyCpu_us']['mean'])
+
     def test_diagnostic_csv_distinguishes_absent_and_zero(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

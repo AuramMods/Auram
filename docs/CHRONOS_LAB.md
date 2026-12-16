@@ -187,6 +187,7 @@ This deliberately favors stable lists. It does not measure ordinary village AI.
 | `mixedInterval` | 0 | Every N measured steps visit an Overworld or Nether chunk and exercise a zombie attack. Includes intentional synchronous generation in the fixture, not in Chronos. |
 | `interact` | false | Integrated only. Select the Kitchen Sink origin, visit bases every 200 ticks, request furnace menus and make a Nether trip. Requires at least one machine. Keep separate from parity and switch tests. |
 | `local` | false | Pair with `interact=true` and `areas=1` for a soak. Keep the player at the first base. Just logging in to the origin lobby does not keep a distant base loaded. |
+| `navigation` | false | Dedicated cost probe. Use one villager per base, no drops or machines and `modes=off,off`. Every five ticks compare the native ground search with copying block state IDs on the server. Run `python3 scripts/chronos_compare.py DIR` without flags for CPU µs/query and route and terrain hashes. No worker touches a path evaluator. |
 | `capture`, `retained` | 32768, false | Use zero spans for timings. Request collection between phases for a post-GC heap proxy. |
 
 Use [the port guide](CHRONOS_PORTING.md) before extending coverage and

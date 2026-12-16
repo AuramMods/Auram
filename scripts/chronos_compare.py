@@ -7,7 +7,7 @@ from itertools import zip_longest
 import json
 from math import ceil
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 import sys
 
 
@@ -86,6 +86,16 @@ def summary(path):
             result['calls_per_second'] = result['calls_per_tick'] * result['tps']
             if 'smelts' in counts:
                 result['smelts_per_second'] = counts['smelts'] / len(rows) * result['tps']
+    navigation = path.with_name(path.name.replace('-ticks.json', '-navigation.json'))
+    if navigation.exists():
+        routes = json.loads(navigation.read_text())
+        result['navigation'] = costs = {'queries': len(routes)}
+        for field in ('cells', 'nodes', 'terrainHash', 'routeHash'):
+            costs[field] = sorted({route[field] for route in routes})
+        for field in ('searchCpu', 'copyCpu'):
+            values = [route[field] / 1000 for route in routes]
+            if values:
+                costs[field + '_us'] = {'mean': mean(values), 'median': median(values)}
     trace = path.with_name(path.name.replace('-ticks.json', '-trace.json'))
     if trace.exists():
         data = json.loads(trace.read_text())
