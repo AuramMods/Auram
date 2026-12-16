@@ -98,6 +98,20 @@ uvec2 blissLpvMaterial(int blockId) {
         if (plant) mixWeight = 1.0;
     }
 
+    // Regions Unexplored Nether plants were unmapped and fell back to white BLOCK_LIGHT_15/14.
+    // Tuned in the Nether to roughly a third to a half of the old added brightness when placed, and a quarter when held.
+    if (blockId == BLOCK_GLISTERING_IVY || blockId == ITEM_GLISTERING_IVY) {
+        lightColor = vec3(0.95, 0.42, 0.90);
+        lightRange = blockId == ITEM_GLISTERING_IVY ? 4.0 : 12.0;
+        mixWeight = 1.0;
+    }
+
+    if (blockId == BLOCK_HANGING_EARLIGHT || blockId == ITEM_HANGING_EARLIGHT_FRUIT) {
+        lightColor = vec3(1.0, 0.76, 0.30);
+        lightRange = blockId == ITEM_HANGING_EARLIGHT_FRUIT ? 4.0 : 11.0;
+        mixWeight = 1.0;
+    }
+
     if (blockId == BLOCK_AMETHYST_BUD_LARGE || blockId == ITEM_AMETHYST_BUD_LARGE) {
         lightColor = LightColor_Amethyst;
         lightRange = 4.0;
