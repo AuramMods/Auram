@@ -9,6 +9,21 @@ from pathlib import Path
 from statistics import mean
 
 
+def overlaps(spans):
+    jobs = sorted((span for span in spans if span.get('prediction') and span['reason'] == 'accepted'
+                   and span['mode'] == 'APPLY'), key=lambda span: span['prediction']['start'])
+    active = []
+    for current in jobs:
+        job = current['prediction']
+        active = [entry for entry in active if entry['prediction']['end'] > job['start']]
+        for other in active:
+            prior = other['prediction']
+            if job['worker'] == prior['worker'] or all(current[key] == other[key] for key in ('dimension', 'chunkX', 'chunkZ')):
+                continue
+            yield other, current, min(prior['end'], job['end']) - job['start']
+        active.append(current)
+
+
 def compare(reference, candidate):
     with reference.open() as left, candidate.open() as right:
         count = 0
@@ -30,6 +45,8 @@ def summary(path):
     rows = json.loads(path.read_text())
     times = sorted(row['nanos'] / 1e6 for row in rows)
     result = {'ticks': len(rows), 'mean_ms': mean(times), 'max_ms': max(times)}
+    result['heap_end_mib'] = rows[-1]['usedHeap'] / (1 << 20)
+    result['heap_peak_mib'] = max(row['usedHeap'] for row in rows) / (1 << 20)
     for percentile in (50, 95, 99, 99.9):
         result[f'p{percentile}_ms'] = times[ceil(len(times) * percentile / 100) - 1]
     for threshold in (50, 100):
@@ -42,6 +59,10 @@ def summary(path):
         result['dropped'] = data['dropped']
         result['operations'] = sorted(data['stats'].items(), key=lambda pair: -pair[1]['nanos'])
         result['captured'] = Counter(span['reason'] for span in data['spans'])
+        result['lane'] = data.get('lane')
+        pairs = [duration for _, _, duration in overlaps(data['spans'])]
+        result['accepted_overlaps'] = len(pairs)
+        result['max_overlap_us'] = max(pairs, default=0) / 1000
         previous, runs, intervals = {}, Counter(), []
         for span in data['spans']:
             key = span['site'], span['lifetime']
