@@ -1,0 +1,53 @@
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from chronos_compare import compare, overlaps, verify
+from chronos_report import render
+
+
+def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
+    return dict(tick=21, mode=mode, dimension='minecraft:overworld', chunkX=chunk, chunkZ=0,
+                start=1000, end=1010, reason=reason, site='ITEMS', lifetime=chunk, slot=2,
+                prediction=dict(worker=worker, submitted=1, deadline=21, start=start, end=end, queued=2))
+
+
+class ChronosTest(unittest.TestCase):
+    def test_applied_overlap_requires_distinct_areas_and_threads(self):
+        first = sample('one', 1, 10, 30)
+        for other in [sample('one', 2, 20, 40), sample('two', 1, 20, 40), sample('two', 2, 30, 40),
+                      sample('two', 2, 20, 40, 'stale'), sample('two', 2, 20, 40, mode='SHADOW')]:
+            self.assertEqual([], list(overlaps([first, other])))
+        other = sample('two', 2, 20, 40)
+        self.assertEqual([(first, other, 10)], list(overlaps([other, first])))
+
+    def test_duplicate_and_late_results_are_not_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / '0-off.csv').write_text('20,328,1\n')
+            (root / '1-apply4.csv').write_text('20,328,1\n')
+            trace = root / '1-apply4-trace.json'
+            spans = [sample('one', 1, 10, 30), sample('two', 2, 20, 40)]
+            for invalid in [spans[0], sample('three', 3, 25, 1011)]:
+                trace.write_text(json.dumps(dict(stats={}, spans=[*spans, invalid])))
+                with self.assertRaisesRegex(ValueError, 'invalid acceptance'):
+                    verify(root)
+            trace.write_text(json.dumps(dict(stats={}, spans=spans, dropped=0)))
+            report = root / 'report.html'
+            render(trace, None, report, True)
+            self.assertNotIn('CHRONOS_TRACE_PAYLOAD', report.read_text())
+            self.assertEqual(2, report.read_text().count('"highlight":true'))
+
+    def test_first_difference_including_a_missing_tail(self):
+        with tempfile.TemporaryDirectory() as directory:
+            reference, candidate = Path(directory) / 'reference', Path(directory) / 'candidate'
+            reference.write_text('20,328,0\n21,328,1\n')
+            candidate.write_text('20,328,0\n21,328,0\n')
+            with self.assertRaisesRegex(ValueError, 'row 2.*column 2'):
+                compare(reference, candidate)
+            candidate.write_text('20,328,0\n')
+            with self.assertRaisesRegex(ValueError, 'row 2: missing observation'):
+                compare(reference, candidate)
