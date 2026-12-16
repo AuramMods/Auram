@@ -2,6 +2,7 @@
 """Compare paired Chronos lab observations and summarize independent timing windows."""
 import argparse
 from collections import Counter
+import csv
 from itertools import zip_longest
 import json
 from math import ceil
@@ -51,6 +52,8 @@ def summary(path):
         sensors = sorted(row['sensorNanos'] / 1e6 for row in rows)
         result['sensors_ms'] = mean(sensors)
         result['sensors_p95_ms'] = sensors[ceil(.95 * len(sensors)) - 1]
+    if 'sensorCpu' in rows[0]:
+        result['sensor_cpu_ms'] = mean(row['sensorCpu'] for row in rows) / 1e6
     result['heap_end_mib'] = rows[-1]['usedHeap'] / (1 << 20)
     result['heap_peak_mib'] = max(row['usedHeap'] for row in rows) / (1 << 20)
     interactions = path.parent / 'interactions.json'
@@ -146,9 +149,7 @@ def verify(directory):
         raise ValueError('No accepted cross-chunk overlap in this capture')
 
 
-def table(directory):
-    print('| Window | Ticks | p50 | p95 | p99 | p99.9 | Max | >50 | >100 | TPS | Owner CPU | Process CPU | Owner KiB | GC ms | Lookup µs p95 | Menu ms p95 | Sensor calls/s | Item sort µs/call | Sensor ms/tick | Candidates | Smelts |')
-    print('|---|' + '---:|' * 20)
+def windows(directory):
     reference = {}
     for path in sorted(directory.glob('*-ticks.json'), key=lambda entry: int(entry.name.split('-')[0])):
         row = summary(path)
@@ -164,13 +165,52 @@ def table(directory):
                 print(f'Unmatched {path.name}: {key}={value}, first measured {expected}', file=sys.stderr)
         if 'menus' in row and (not row['menus'] or set(row['menus']) != {'opened'}):
             print(f"Incomplete menu probes {path.name}: {dict(row['menus'])}", file=sys.stderr)
-        values = [row['ticks'], row['p50_ms'], row['p95_ms'], row['p99_ms'], row['p99.9_ms'], row['max_ms'], row['over_50'], row['over_100'],
-                  row.get('tps'), row['ownerCpu'], row.get('process_interval_ms'), row['ownerBytes'] / 1024,
-                  row['gcMillis'], row.get('lookup_p95_us'), row.get('menu_p95_ms'), row.get('calls_per_second'),
-                  item['nanos'] / item['calls'] / 1000 if item and item['calls'] else None,
-                  row.get('sensors_ms'), counts.get('candidates'), counts.get('smelts')]
-        print('|', path.stem.removesuffix('-ticks'), '|', ' | '.join(
-            '—' if value is None else str(value) if isinstance(value, int) else f'{value:.2f}' for value in values), '|')
+        yield path.stem.removesuffix('-ticks'), row, item
+
+
+def metrics(name, row, item):
+    work = row.get('work', {})
+    return {'Window': name, 'Ticks': row['ticks'], 'p50': row['p50_ms'], 'p95': row['p95_ms'],
+            'p99': row['p99_ms'], 'p99.9': row['p99.9_ms'], 'Max': row['max_ms'],
+            '>50': row['over_50'], '>100': row['over_100'], 'TPS': row.get('tps'),
+            'Owner CPU': row['ownerCpu'], 'Process CPU': row.get('process_interval_ms'),
+            'Owner KiB': row['ownerBytes'] / 1024, 'GC ms': row['gcMillis'],
+            'Lookup µs p95': row.get('lookup_p95_us'), 'Menu ms p95': row.get('menu_p95_ms'),
+            'Sensor calls/s': row.get('calls_per_second'),
+            'Item sort µs/call': item['nanos'] / item['calls'] / 1000 if item and item['calls'] else None,
+            'Sensor ms/tick': row.get('sensors_ms'), 'Sensor CPU ms/tick': row.get('sensor_cpu_ms'),
+            'Candidates': item and item['units'], 'Smelts': work.get('smelts')}
+
+
+def table(directory):
+    for index, window in enumerate(windows(directory)):
+        values = metrics(*window)
+        if not index:
+            print('| ' + ' | '.join(values) + ' |')
+            print('|---|' + '---:|' * (len(values) - 1))
+        print('| ' + ' | '.join('—' if value is None else f'{value:.2f}' if isinstance(value, float) else str(value)
+                              for value in values.values()) + ' |')
+
+
+def export_csv(directory, output, label):
+    writer = csv.writer(output, lineterminator='\n')
+    for index, (name, row, item) in enumerate(windows(directory)):
+        work, lane = row.get('work', {}), row.get('lane') or {}
+        values = {'Run': label, **metrics(name, row, item), 'Areas': work.get('areas'),
+                  'Sensor calls': work.get('sensorCalls'), 'Smelts/s': row.get('smelts_per_second'),
+                  'Item sorts': item and item['calls'], 'Visits': work.get('journeys'), 'Attacks': work.get('combats'),
+                  'Menus opened': row['menus']['opened'] if 'menus' in row else None,
+                  'Post-GC request MiB': work['afterBytes'] / (1 << 20) if work.get('requestedGc') else None,
+                  'Submitted': lane.get('submitted'), 'Completed': lane.get('completed'),
+                  'Mean queue ms': lane['queueNanos'] / lane['completed'] / 1e6 if lane.get('completed') else None,
+                  'Held bytes': lane.get('bytes'), 'Peak jobs': lane.get('highWater')}
+        for field in ('accepted', 'cached', 'sync', 'stale', 'late', 'budget'):
+            values[field] = item['outcomes'].get(field, 0) if item else None
+        for field in ('copiedNanos', 'kernelCpu', 'unusedCpu'):
+            values[field + ' ms/window'] = lane[field] / 1e6 if lane.get(field) is not None else None
+        if not index:
+            writer.writerow(values)
+        writer.writerow(round(value, 4) if isinstance(value, float) else value for value in values.values())
 
 
 if __name__ == '__main__':
@@ -179,13 +219,16 @@ if __name__ == '__main__':
     parser.add_argument('--compare', nargs=2, type=Path, metavar=('REFERENCE', 'CANDIDATE'))
     parser.add_argument('--verify', action='store_true', help='Check parity and accepted overlap in a paired lab run')
     parser.add_argument('--table', action='store_true', help='Print Markdown timing windows in ms/tick unless noted')
+    parser.add_argument('--csv', metavar='RUN', help='Print timing windows plus work and worker totals as CSV with this run label')
     args = parser.parse_args()
     if args.verify:
         verify(args.directory)
     if args.table:
         table(args.directory)
+    if args.csv:
+        export_csv(args.directory, sys.stdout, args.csv)
     if args.compare:
         print('Matched observations:', compare(*(args.directory / path for path in args.compare)))
-    if not args.verify and not args.table:
+    if not args.verify and not args.table and not args.csv:
         for capture in sorted(args.directory.glob('*-ticks.json')):
             print(capture.name, json.dumps(summary(capture)))

@@ -1,3 +1,4 @@
+import csv
 import json
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
@@ -7,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos_compare import compare, overlaps, summary, table, verify
+from chronos_compare import compare, export_csv, overlaps, summary, table, verify
 from chronos_report import render
 
 
@@ -18,6 +19,24 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_diagnostic_csv_distinguishes_absent_and_zero(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ('0-off', '1-apply4'):
+                (root / f'{name}-ticks.json').write_text(json.dumps([dict(
+                    nanos=1, sensorCpu=2300000, usedHeap=0, ownerCpu=0, processCpu=0, ownerBytes=0, gcMillis=0)]))
+            (root / '1-apply4-trace.json').write_text(json.dumps(dict(dropped=0, spans=[],
+                stats={'ITEMS': dict(calls=2, units=100, nanos=3000, outcomes={'accepted': 1, 'cached': 1})},
+                lane=dict(completed=2, queueNanos=6000000, kernelCpu=1000000, unusedCpu=0))))
+            output = StringIO()
+            export_csv(root, output, 'test')
+            off, applied = csv.DictReader(output.getvalue().splitlines())
+            self.assertEqual('', off['accepted'])
+            self.assertEqual('0', applied['late'])
+            self.assertEqual('3.0', applied['Mean queue ms'])
+            self.assertEqual('2.3', applied['Sensor CPU ms/tick'])
+            self.assertEqual('1.5', applied['Item sort µs/call'])
+
     def test_native_clock_and_lost_work(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
