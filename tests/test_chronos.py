@@ -29,9 +29,16 @@ class ChronosTest(unittest.TestCase):
                 (root / f'{phase}-apply4-work.json').write_text(json.dumps(dict(sensorCalls=10, smelts=count)))
             self.assertEqual(3, summary(ticks)['p95_ms'])
             self.assertEqual(1, summary(ticks)['sensors_ms'])
+            (root / 'interactions.json').write_text(json.dumps([
+                dict(phase=0, mode='apply4', nanos=80000000, result='opened'),
+                dict(phase=1, mode='apply4', nanos=20000000, result='opened'),
+                dict(phase=1, mode='apply4', nanos=2000000000, result='timeout')]))
+            self.assertEqual(20, summary(ticks)['menu_p95_ms'])
+            self.assertEqual({'opened': 1, 'timeout': 1}, summary(ticks)['menus'])
             with redirect_stdout(StringIO()), redirect_stderr(StringIO()) as errors:
                 table(root)
             self.assertIn('smelts=0, first measured 42', errors.getvalue())
+            self.assertIn('Incomplete menu probes', errors.getvalue())
 
     def test_applied_overlap_requires_distinct_areas_and_threads(self):
         first = sample('one', 1, 10, 30)
@@ -47,6 +54,8 @@ class ChronosTest(unittest.TestCase):
             (root / '0-off.csv').write_text('20,328,1\n')
             (root / '1-apply4.csv').write_text('20,328,1\n')
             trace = root / '1-apply4-trace.json'
+            with self.assertRaisesRegex(ValueError, 'missing trace'):
+                verify(root)
             spans = [sample('one', 1, 10, 30), sample('two', 2, 20, 40)]
             for invalid in [spans[0], sample('three', 3, 25, 1011)]:
                 trace.write_text(json.dumps(dict(stats={}, spans=[*spans, invalid])))

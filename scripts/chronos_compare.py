@@ -53,6 +53,15 @@ def summary(path):
         result['sensors_p95_ms'] = sensors[ceil(.95 * len(sensors)) - 1]
     result['heap_end_mib'] = rows[-1]['usedHeap'] / (1 << 20)
     result['heap_peak_mib'] = max(row['usedHeap'] for row in rows) / (1 << 20)
+    interactions = path.parent / 'interactions.json'
+    if interactions.exists():
+        window = path.name.removesuffix('-ticks.json')
+        requests = [request for request in json.loads(interactions.read_text())
+                    if f"{request['phase']}-{request['mode']}" == window]
+        result['menus'] = Counter(request['result'] for request in requests)
+        opened = sorted(request['nanos'] for request in requests if request['result'] == 'opened')
+        if opened:
+            result['menu_p95_ms'] = opened[ceil(.95 * len(opened)) - 1] / 1e6
     for percentile in (50, 95, 99, 99.9):
         result[f'p{percentile}_ms'] = times[ceil(len(times) * percentile / 100) - 1]
     for threshold in (50, 100):
@@ -111,6 +120,9 @@ def summary(path):
 def verify(directory):
     reference = next(directory.glob('*-off.csv'))
     checked = pairs = 0
+    for candidate in directory.glob('[0-9]*-*.csv'):
+        if not candidate.name.endswith('-off.csv') and not candidate.with_name(candidate.stem + '-trace.json').is_file():
+            raise ValueError(f'{candidate.name}: missing trace')
     for path in sorted(directory.glob('*-trace.json')):
         count = compare(reference, path.with_name(path.name.replace('-trace.json', '.csv')))
         capture = json.loads(path.read_text())
@@ -135,8 +147,8 @@ def verify(directory):
 
 
 def table(directory):
-    print('| Window | Ticks | p50 | p95 | p99 | Max | >100 | TPS | Owner CPU | Process CPU | Owner KiB | GC ms | Lookup µs p95 | Sensor calls/s | Item sort µs/call | Sensor ms/tick | Candidates | Smelts |')
-    print('|---|' + '---:|' * 17)
+    print('| Window | Ticks | p50 | p95 | p99 | p99.9 | Max | >50 | >100 | TPS | Owner CPU | Process CPU | Owner KiB | GC ms | Lookup µs p95 | Menu ms p95 | Sensor calls/s | Item sort µs/call | Sensor ms/tick | Candidates | Smelts |')
+    print('|---|' + '---:|' * 20)
     reference = {}
     for path in sorted(directory.glob('*-ticks.json'), key=lambda entry: int(entry.name.split('-')[0])):
         row = summary(path)
@@ -150,9 +162,11 @@ def table(directory):
             expected = reference.setdefault(key, value)
             if value != expected:
                 print(f'Unmatched {path.name}: {key}={value}, first measured {expected}', file=sys.stderr)
-        values = [row['ticks'], row['p50_ms'], row['p95_ms'], row['p99_ms'], row['max_ms'], row['over_100'],
+        if 'menus' in row and (not row['menus'] or set(row['menus']) != {'opened'}):
+            print(f"Incomplete menu probes {path.name}: {dict(row['menus'])}", file=sys.stderr)
+        values = [row['ticks'], row['p50_ms'], row['p95_ms'], row['p99_ms'], row['p99.9_ms'], row['max_ms'], row['over_50'], row['over_100'],
                   row.get('tps'), row['ownerCpu'], row.get('process_interval_ms'), row['ownerBytes'] / 1024,
-                  row['gcMillis'], row.get('lookup_p95_us'), row.get('calls_per_second'),
+                  row['gcMillis'], row.get('lookup_p95_us'), row.get('menu_p95_ms'), row.get('calls_per_second'),
                   item['nanos'] / item['calls'] / 1000 if item and item['calls'] else None,
                   row.get('sensors_ms'), counts.get('candidates'), counts.get('smelts')]
         print('|', path.stem.removesuffix('-ticks'), '|', ' | '.join(
