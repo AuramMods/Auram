@@ -23,3 +23,7 @@
 #define ITEM_SOUL_LANTERN 1022
 #define ITEM_SOUL_TORCH 1023
 #define ITEM_TORCH 1024
+
+// Held-only palette entries, dimmer than the placed blocks.
+#define ITEM_GLISTERING_IVY 658
+#define ITEM_HANGING_EARLIGHT_FRUIT 659
