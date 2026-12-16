@@ -20,7 +20,8 @@ GAME_VERSION = "1.20.1"
 CLIENT_REVISION = "1.20.1-20230612.114412"
 ASM_EXPORT = "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED"
 RENDER_ERROR = re.compile(
-    r"Failed to create shader rendering pipeline|A fatal error has been detected|"
+    r"Failed to create shader rendering pipeline|Failed to bind the Voxy shader pipeline|"
+    r"A fatal error has been detected|"
     r"MixinTransformerError|Mod Loading has failed|QA_COMMAND_ERROR"
 )
 READBACK_ACTIONS = {

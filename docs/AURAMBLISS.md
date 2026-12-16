@@ -4,6 +4,12 @@ AuramBliss is Auram's port of Bliss v2.1.2 by X0nk, based on Chocapic13's shader
 
 Auram commit `bdd9d03` imported 344 runtime files. All 344 match upstream release `a0e48db09cdd1f2a7a39dd9eec5d54700486cbda` after normalizing CRLF line endings. The six omitted upstream files are in `shaders/template/` and generate block, item and entity properties. The tracking branch began from Auram build 327 plus the two existing pack commits through `4a8fa22`.
 
+## Recover from a Voxy shader fallback
+
+If the log reports an undefined `blissShadowClipPosition` followed by `Failed to bind the Voxy shader pipeline`, check for a mixed AuramBliss install. Oculus can select the pack at startup and then disable it when Voxy compiles the Overworld shadows. `NormalRenderPipeline` draws terrain without the AuramBliss passes that display Vapor.
+
+Close Minecraft. In the Auram Launcher, choose **Repair installation**. On older launchers, first move the `client/minecraft/shaderpacks/AuramBliss` folder outside the instance so repair downloads the complete pack. Leave `AuramBliss.txt` in place to keep your settings. Re-enable AuramBliss in the shader menu, enter the Overworld and check the log for `Voxy bound IrisVoxyRenderPipeline`.
+
 ## Find a frame-time spike in game
 
 Hold **F3** and tap **Y** during gameplay. Repeat the chord to close the overlay and clear its history. On a Mac configured to use media keys, hold **Fn** as well.
