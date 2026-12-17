@@ -99,6 +99,22 @@ class ChronosTest(unittest.TestCase):
         trace['modes']['GROUND'] = 'SHADOW'
         self.assertIsNone(ground_proof(trace))
 
+    def test_same_tick_proof_needs_completed_prior_request_and_explicit_strategy(self):
+        trace = self.ground_trace()
+        trace['spans'][3]['tick'] = 1
+        for use in trace['terrain']['uses']:
+            if use['search']['request'] == 2:
+                use['search']['tick'] = 1
+        with self.assertRaisesRegex(ValueError, 'invalid ground use'):
+            ground_proof(trace)
+        trace['terrain']['burst'] = True
+        self.assertEqual(2, ground_proof(trace)['sameTickCalls'])
+        trace['spans'][2]['end'] = 201
+        with self.assertRaisesRegex(ValueError, 'invalid ground use'):
+            ground_proof(trace)
+        trace['terrain']['droppedUses'] = 1
+        self.assertIsNone(ground_proof(trace))
+
     def test_failed_capture_remains_inspectable_but_never_proves_overlap(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

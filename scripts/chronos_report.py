@@ -39,7 +39,7 @@ def ground_data(trace, excerpt):
         area = use['tile']['area']
         counts = coverage.setdefault(area_key(area), dict(**area, requested=0, covered=0))
         counts['requested'] += use['calls']
-        if use['reason'] in ('applied', 'matched', 'lazy'):
+        if use['reason'] in ('applied', 'matched', 'lazy', 'seam'):
             counts['covered'] += use['calls']
         if recovered:
             continue

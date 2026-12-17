@@ -63,6 +63,7 @@ def ground_proof(trace):
             executions.add(execution)
     consumers, all_requests = defaultdict(set), defaultdict(set)
     subjects, calls, last = {}, Counter(), Counter()
+    same_tick = Counter()
     for use in terrain['uses']:
         if use['reason'] != 'applied':
             continue
@@ -79,7 +80,9 @@ def ground_proof(trace):
                 or job['tile'] != use['tile'] or job['source'] != use['source']
                 or span['dimension'] != job['tile']['area']['dimension']
                 or not submitted[0]['start'] <= timing['queued'] <= submitted[0]['end']
-                or not submitted[0]['tick'] == job['tick'] == timing['submitted'] < tick <= timing['deadline']
+                or not submitted[0]['tick'] == job['tick'] == timing['submitted'] <= tick <= timing['deadline']
+                or job['tick'] == tick and (not terrain.get('burst') or job['request'] >= request
+                                              or submitted[0]['end'] > span['start'])
                 or not timing['queued'] <= timing['start'] < timing['end'] <= use['time']
                 or job['retired'] >= 0 and (job['retired'] < tick or job.get('retiredAt', -1) <= use['time'])
                 or span['mode'] != 'APPLY' or span['tick'] != tick or not span['start'] <= use['time'] <= span['end']
@@ -92,39 +95,49 @@ def ground_proof(trace):
         all_requests[identity].add(request)
         if search['caller'] == SINK:
             consumers[identity].add(request)
+            if job['tick'] == tick:
+                same_tick[identity] += use['calls']
     if (len(jobs) != terrain['submitted'] or sum(calls.values()) != terrain['outcomes'].get('applied', 0)
             or any(job['uses'] != calls[key] or job['requests'] != len(all_requests[key]) for key, job in jobs.items())):
         raise ValueError('inconsistent ground use totals')
     spans = [dict(**jobs[key]['tile']['area'], prediction=jobs[key]['timing'], job=key,
                   reason='accepted', mode='APPLY') for key in consumers]
     pairs = [(left['job'], right['job'], duration) for left, right, duration in overlaps(spans)]
-    return dict(distinct=len(consumers), reused=sum(len(ids) > 1 for ids in consumers.values()),
+    proof = dict(distinct=len(consumers), reused=sum(len(ids) > 1 for ids in consumers.values()),
                 searches=len(set().union(*consumers.values())), pairs=len(pairs),
                 best=max(pairs, key=lambda pair: pair[2], default=None))
+    if terrain.get('burst'):
+        proof.update(sameTickJobs=len(same_tick), sameTickCalls=sum(same_tick.values()))
+    return proof
 
 
-def verify_ground(directory):
+def verify_ground(directory, burst=False):
     proved = False
     for path in sorted(directory.glob('*-trace.json')):
         result = ground_proof(json.loads(path.read_text()))
         print(path.name, result if result is not None else 'no complete ground worker apply capture')
-        if result and result['pairs'] and result['reused']:
+        if result and result['pairs'] and result['reused'] and (not burst or result.get('sameTickCalls')):
             proved = True
     if not proved:
         raise ValueError('No accepted cross-chunk ground overlap and cross-search reuse')
 
 
-def verify_routes(directory):
+def verify_routes(directory, burst=False):
     reference = directory / 'routes-off.csv'
-    for mode, required in [('shadow', ('matched', 'changed')), ('lazy', ('lazy', 'unsupported')),
-                           ('memo', ('applied', 'changed')), ('workers', ('applied', 'changed', 'pending'))]:
+    modes = [('shadow', ('matched', 'changed')), ('lazy', ('lazy', 'unsupported')),
+             ('memo', ('applied', 'changed')), ('workers', ('applied', 'changed', 'pending'))]
+    if burst or any(directory.glob('routes-burst*')):
+        modes.extend([('burstshadow', ('matched',)), ('burst', ('seam', 'lazy', 'unsupported')),
+                      ('burstworkers', ('applied', 'lazy', 'seam'))])
+    for mode, required in modes:
         count = compare(reference, directory / f'routes-{mode}.csv')
         trace = json.loads((directory / f'routes-{mode}.json').read_text())
         terrain = trace['terrain']
         outcomes = terrain['outcomes']
         if (terrain.get('mismatch') or outcomes.get('mismatch') or not all(outcomes.get(key) for key in required)
-                or (trace['modes']['GROUND'] != ('SHADOW' if mode == 'shadow' else 'APPLY'))
-                or bool(trace['lane']['workers']) != (mode in ('workers', 'shadow'))):
+                or bool(terrain.get('burst')) != mode.startswith('burst')
+                or (trace['modes']['GROUND'] != ('SHADOW' if mode.endswith('shadow') else 'APPLY'))
+                or bool(trace['lane']['workers']) != (mode in ('workers', 'shadow', 'burstworkers'))):
             raise ValueError(f'{mode}: incomplete route exercise or mismatch: {outcomes}')
         print(f'{mode}: {count} matching route rows, {outcomes}')
 
@@ -424,7 +437,7 @@ def export_csv(directory, output, label):
             values[field] = (row.get('ground') or {}).get(field)
         for field in ('distinct', 'reused', 'validations', 'validationNanos', 'heldBytes', 'peakBytes', 'droppedUses'):
             values[field] = terrain.get(field)
-        for field in ('applied', 'matched', 'lazy', 'pending', 'unsupported', 'border', 'changed', 'budget', 'late', 'failed'):
+        for field in ('applied', 'matched', 'lazy', 'pending', 'unsupported', 'border', 'seam', 'changed', 'budget', 'late', 'failed'):
             values['Ground ' + field] = terrain['outcomes'].get(field, 0) if terrain else None
         values['Retired'] = sum(terrain['retired'].values()) if terrain else None
         values['Edit invalidations'] = terrain['retired'].get('edit', 0) if terrain else None
@@ -461,6 +474,7 @@ if __name__ == '__main__':
     parser.add_argument('--compare', nargs=2, type=Path, metavar=('REFERENCE', 'CANDIDATE'))
     parser.add_argument('--verify', action='store_true', help='Check parity and accepted overlap in a paired lab run')
     parser.add_argument('--verify-ground', action='store_true', help='Require AI-consumed ground jobs, overlap and reuse')
+    parser.add_argument('--verify-burst', action='store_true', help='Require same-tick AI use, overlap, reuse and burst routes')
     parser.add_argument('--verify-routes', action='store_true', help='Compare ordered routes, memory and RNG against native')
     parser.add_argument('--verify-goals', action='store_true', help='Require identical assignments, outcomes and arrival ticks')
     parser.add_argument('--table', action='store_true', help='Print Markdown timing windows in ms/tick unless noted')
@@ -468,10 +482,10 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.verify:
         verify(args.directory)
-    if args.verify_ground:
-        verify_ground(args.directory)
-    if args.verify_routes:
-        verify_routes(args.directory)
+    if args.verify_ground or args.verify_burst:
+        verify_ground(args.directory, args.verify_burst)
+    if args.verify_routes or args.verify_burst:
+        verify_routes(args.directory, args.verify_burst)
     if args.verify_goals:
         verify_goals(args.directory)
     if args.table:
@@ -480,6 +494,6 @@ if __name__ == '__main__':
         export_csv(args.directory, sys.stdout, args.csv)
     if args.compare:
         print('Matched observations:', compare(*(args.directory / path for path in args.compare)))
-    if not any((args.verify, args.verify_ground, args.verify_routes, args.verify_goals, args.table, args.csv)):
+    if not any((args.verify, args.verify_ground, args.verify_burst, args.verify_routes, args.verify_goals, args.table, args.csv)):
         for capture in sorted(args.directory.glob('*-ticks.json')):
             print(capture.name, json.dumps(summary(capture)))

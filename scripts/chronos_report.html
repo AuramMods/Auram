@@ -416,9 +416,10 @@
         byId("terrain").hidden = false;
         const { jobs, uses, coverage, recovery } = terrain;
         const product = byId("product"), pair = proof?.best;
-        text("ground-mode", terrain.mode + (terrain.lazy ? " · lazy scan" : data.lane.workers ? " · worker table" : " · owner table"));
+        text("ground-mode", terrain.mode + (terrain.burst ? " · burst" : "") + (terrain.lazy ? " · lazy scan" : data.lane.workers ? " · worker table" : " · owner table"));
         text("ground-totals", `${terrain.submitted} submitted · ${terrain.distinct} consulted · ${terrain.reused} reused · ${terrain.heldBytes} B held / ${terrain.peakBytes} B peak · ${terrain.droppedJobs} jobs and ${terrain.droppedUses} decisions dropped`);
         text("ground-outcomes", Object.entries(terrain.outcomes).map(([reason, count]) => `${reason}: ${count}`).join(" · ") +
+          (terrain.proof?.sameTickJobs != null ? ` · AI used ${terrain.proof.sameTickJobs} products for ${terrain.proof.sameTickCalls} scans in the submission tick` : "") +
           (terrain.proofError ? ` · Unverified: ${terrain.proofError}` : "") + (terrain.mismatch ? ` · ${terrain.mismatch}` : "") +
           (terrain.mode === "SHADOW" ? " · Shadow retained native results." : ""));
         const axis = key => [...new Set(coverage.map(area => area[key]))].sort((left, right) => left - right);
