@@ -45,7 +45,7 @@ Every command takes `--help`.
 | `spark` | `*.sparkprofile` (CPU or allocation mode) | metadata (platform, JVM args, GC, TPS/MSPT, heap), per-thread totals, the full call tree with per-minute values, per-frame totals, per-minute window stats (TPS, MSPT, CPU, entities, chunks), spark's class → mod attribution |
 | `spark-heap` | `*.sparkheap` | heap summary rows |
 | `jprofiler` | HTML exports of any JProfiler view | Hot Spots and Allocation Hot Spots → frames; Call Tree, Allocation Call Tree and Heap Walker Allocations → call trees; All Objects, Recorded Objects and Heap Walker Classes → heap rows; Biggest Objects → heap rows (retained); Monitor History → monitor waits; Thread Dumps → stacks per thread; Thread History → seconds runnable, waiting, blocked and in network I/O per thread. Any other view → raw rows. |
-| `jfr` | `*.jfr` | execution or allocation samples → call trees, GC events, monitor-enter events |
+| `jfr` | `*.jfr` | execution or allocation samples → call trees, GC events, monitor-enter events; allocation samples also → `alloc-sites` heap rows (allocated class per allocating frame and thread) |
 | `gc-log` | unified JVM GC logs (`-Xlog:gc*:file=...`) | one row per collection: kind, cause, heap before and after, pause |
 | `forge-log` | `latest.log`, `debug.log`, vanilla server logs, `.log.gz` | one row per record: time, thread, level, logger, owning mod, tag, normalized message, attached stack trace |
 | `csv` | `*.csv`, `*.tsv` | rows, plus per-column min, p50, p95, p99, max and mean. Frame-time CSVs therefore give percentiles directly. A first line containing a number is treated as data or a version stamp, not as headers. |
@@ -108,6 +108,11 @@ their values are totals since the recording started.
   self times are partial.
 - **Heap views.** Classes and packages views are a snapshot of what is on the
   heap. Biggest Objects shows retained sizes, which overlap, so never sum them.
+- **JFR `alloc-sites` rows.** `perf heap SOURCE --view alloc-sites` lists the
+  allocated class for each allocating frame and thread, named
+  `class <- frame (thread)`. `instances` is the number of allocation samples and
+  `bytes` is their summed weight, JFR's estimate of the bytes allocated. They are
+  totals for the recording, not object counts, and not a heap snapshot.
 - **Monitor History.** `Waiting` is usually an idle worker waiting for work.
   `Blocked` is lock contention.
 - **Log timestamps** are the capturing machine's local time. spark times are
@@ -136,7 +141,7 @@ path, or by a unique part of its relative path (`client_sp`).
 | `top SOURCE [--thread RX] [--by self\|total] [--group frame\|class\|package\|mod\|thread] [--grep RX] [--exclude RX] [--mod RX]` | Hottest frames or groups. Self is exclusive cost. Total is inclusive, with recursion deduplicated. |
 | `tree SOURCE [--thread RX] [--focus RX] [--depth N] [--min-pct P]` | Call tree. `--focus` merges every occurrence of a frame into one subtree, answering "what does this method spend its cost on, wherever it is called from". Single-child chains collapse to `…N frames…` unless `--no-collapse` is given. |
 | `callers SOURCE --frame RX [--thread RX] [--depth N]` | Inverted tree: every path that leads to the frame, with cost. Use it to find which mod or tick handler drives a hot JDK or Minecraft method. |
-| `heap SOURCE [--view RX] [--by bytes\|instances] [--group name\|package\|mod]` | Heap rows with mod attribution |
+| `heap SOURCE [--view RX] [--grep RX] [--by bytes\|instances] [--group name\|package\|mod]` | Heap rows with mod attribution |
 | `monitors SOURCE [--group class\|waiting\|owning\|pair\|mod]` | Lock waits: events, total, average and max duration |
 | `dumps SOURCE [--thread RX] [--state RX] [--group stack\|top\|thread]` | Identical thread-dump stacks grouped and counted |
 | `log SOURCE` | Records per level, most repeated messages (numbers normalized), loggers by WARN/ERROR, tagged events (`cant-keep-up`, `exception`, `oom`, `slow`, `watchdog`) |
