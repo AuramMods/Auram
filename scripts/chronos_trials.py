@@ -1,0 +1,169 @@
+"""Score mirrored Chronos workshop and moving-sensor launches from their original windows."""
+import argparse
+from collections import Counter, defaultdict
+import hashlib
+import json
+from math import ceil
+from pathlib import Path
+from statistics import mean, median
+
+from chronos_compare import measured_work
+
+
+def mirrored(modes):
+    if modes[:1] != ['off']:
+        raise ValueError('Expected a cold off window')
+    start = 1
+    if 'legacy0' in modes:
+        baseline, center = 'apply0', ['off', 'apply0', 'apply0']
+        arms = {'legacy0', 'apply0', 'apply1', 'apply2', 'apply4'}
+    elif 'prior' in modes:
+        if modes[:3] != ['off', 'prior', 'apply0']:
+            raise ValueError('Expected warm-up for each machine arm')
+        start = 3
+        baseline, center = 'off', ['off', 'off']
+        arms = {'off', 'prior', 'apply0'}
+    else:
+        baseline, center = 'off', ['off', 'off']
+        arms = {'off', 'apply0', 'pickup', 'bottles'}
+    first = modes[start:start + len(arms)]
+    if set(first) != arms or modes[start:] != first + center + first[::-1]:
+        raise ValueError(f'Incomplete or unbalanced trial: {modes}')
+    return baseline, range(start, start + len(first)), start + len(first) + len(center) - 1
+
+
+def pooled(windows):
+    rows = [row for window in windows for row in window]
+    intervals = [row for window in windows for row in window[1:]]
+    millis = sorted(row['vanillaTickNanos'] / 1e6 for row in rows)
+    probes = sorted(row['interactionNanos'] / 1000 for row in rows)
+    return dict(ticks=len(rows), owner=mean(row['ownerCpu'] for row in rows) / 1e6,
+                elapsed=mean(row['nanos'] for row in rows) / 1e6,
+                process=mean(row['intervalCpu'] for row in intervals) / 1e6,
+                ownerKiB=mean(row['ownerBytes'] for row in rows) / 1024,
+                peakMiB=max(row['usedHeap'] for row in rows) / 2**20, gcMs=sum(row['gcMillis'] for row in rows),
+                fullMs=[mean(millis)] + [millis[ceil(len(rows) * quantile) - 1] for quantile in (.5, .95, .99, .999, 1)],
+                over50=sum(value > 50 for value in millis), over100=sum(value > 100 for value in millis),
+                tps=1e9 / mean(row['wallNanos'] for row in intervals), readP95us=probes[ceil(len(rows) * .95) - 1])
+
+
+def environment(directory, modes):
+    loaded = json.loads((directory / 'chronos-loaded.json').read_text())
+    manifest = directory / 'lab.json'
+    if manifest.exists():
+        lab = json.loads(manifest.read_text())
+        installed = lab['minimal'], lab['seed'], lab['jars']
+        arguments = lab['command']
+    else:
+        installed = {}
+        for jar in (directory / 'mods').glob('*.jar'):
+            with jar.open('rb') as stream:
+                installed[jar.name] = hashlib.file_digest(stream, 'sha256').hexdigest()
+        arguments = (directory.parent / 'client.args').read_text().splitlines()
+    options = {}
+    for arg in arguments:
+        key, _, value = arg.strip('"').partition('=')
+        if key.startswith('-Dlab.'):
+            options[key[6:]] = value
+    if options.pop('modes').split(',') != modes:
+        raise ValueError(f'{directory}: windows do not match launch arguments')
+    return loaded, installed, options
+
+
+def trials(directories):
+    if len({path.resolve() for path in directories}) != len(directories):
+        raise ValueError('Repeated launch directory')
+    by_mode, savings, activity = defaultdict(list), defaultdict(list), defaultdict(Counter)
+    launches, noise = [], []
+    expected = None
+    for directory in directories:
+        paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
+        labels = [path.name.split('-') for path in paths]
+        if [int(label[0]) for label in labels] != list(range(len(paths))):
+            raise ValueError(f'{directory}: missing or duplicate window')
+        modes = [label[1] for label in labels]
+        baseline, first, control = mirrored(modes)
+        loaded, installed, options = environment(directory, modes)
+        owner = {}
+        for index, path in enumerate(paths):
+            if index < first.start:
+                continue
+            prefix = path.name.removesuffix('-ticks.json')
+            rows = json.loads(path.read_text())
+            work = json.loads((directory / f'{prefix}-work.json').read_text())
+            mode = modes[index]
+            if len(rows) < 2 or len(rows) != int(options['ticks']) or any(
+                    row['step'] != int(options['warmup']) + offset or row['serverTick'] != rows[0]['serverTick'] + offset
+                    for offset, row in enumerate(rows)):
+                raise ValueError(f'{prefix}: incomplete tick sequence')
+            if mode == 'off' and (directory / f'{prefix}-trace.json').exists():
+                raise ValueError(f'{prefix}: unexpected active session')
+            if work['sensorCalls'] or work['requestedGc'] or any(row['generation'] or row['travel'] for row in rows):
+                raise ValueError(f'{prefix}: unexpected probes, GC requests or travel')
+            if baseline == 'off':
+                shop = json.loads((directory / f'{prefix}-workshop.json').read_text())
+                if shop['costs'] or shop['events']:
+                    raise ValueError(f'{prefix}: instrumented workshop')
+                fixture = shop['stations'], shop['completed'], shop.get('initial')
+                if not fixture[0] or not any((measured_work(shop) or shop['completed']).values()):
+                    raise ValueError(f'{prefix}: inactive workshop')
+            else:
+                villages = json.loads((directory / f'{prefix}-village.json').read_text())
+                if not work['stationary'] or not all(row['nearbyPlayers'] for row in rows) or not villages:
+                    raise ValueError(f'{prefix}: missing active-player fixture')
+                fixture = [tuple(area[key] for key in ('walkers', 'ticks', 'assigned', 'edits')) for area in villages]
+            signature = loaded, installed, options, baseline, work['processors'], work['areas'], fixture
+            if expected is None:
+                expected = signature
+            if signature != expected:
+                raise ValueError(f'{directory}/{prefix}: loaded artifacts, conditions or completed work differ')
+            owner[index] = mean(row['ownerCpu'] for row in rows) / 1e6
+            if first.stop <= index <= control:
+                if baseline != 'off' and mode == 'off':
+                    by_mode[mode].append(rows)
+                    for area in villages:
+                        activity[mode].update(area)
+                continue
+            by_mode[mode].append(rows)
+            if baseline != 'off':
+                for area in villages:
+                    activity[mode].update(area)
+            if mode != 'off':
+                trace = json.loads((directory / f'{prefix}-trace.json').read_text())
+                if trace['spans'] or trace['dropped']:
+                    raise ValueError(f'{prefix}: tracing enabled')
+                if baseline != 'off':
+                    site = 'ITEMS' if mode == 'legacy0' else 'FORAGE'
+                    active = {key: value for key, value in trace['modes'].items() if value != 'OFF'}
+                    if active != {site: 'APPLY'} or trace['lane']['workers'] != int(mode[-1]):
+                        raise ValueError(f'{prefix}: wrong sensor mode')
+                    stats = trace['stats'][site]
+                    if not stats['calls'] or not stats['units'] or stats['outcomes'].get('mismatch'):
+                        raise ValueError(f'{prefix}: invalid sensor activity')
+                    activity[mode].update(stats['outcomes'])
+                    activity[mode].update(calls=stats['calls'], units=stats['units'], sortNanos=stats['nanos'])
+                    activity[mode].update({key: value for key, value in (trace.get('forage') or {}).items()
+                                           if key not in ('observers', 'points')})
+                    activity[mode].update({key: trace['lane'][key] for key in ('completed', 'kernelCpu', 'unusedCpu', 'queueNanos', 'copiedNanos')})
+                else:
+                    enabled = {'prior': {'HOPPER'}, 'apply0': {'PICKUP', 'BOTTLES'}}.get(mode, {mode.upper()})
+                    if {key for key, value in trace['modes'].items() if value != 'OFF'} != enabled or any(
+                            trace['modes'][site] != 'APPLY' for site in enabled) or trace['lane']['workers']:
+                        raise ValueError(f'{prefix}: wrong machine site')
+        noise.append(abs(owner[control] - owner[control - 1]))
+        means = {modes[index]: (owner[index] + owner[len(paths) - 1 - (index - first.start)]) / 2 for index in first}
+        for mode, value in means.items():
+            if mode != baseline:
+                savings[mode].append(means[baseline] - value)
+        launches.append(dict(path=str(directory), owner=means, drift=noise[-1],
+                             controls=[owner[index] for index in range(first.stop, control + 1)]))
+    return dict(launches=launches, drift=median(noise), threshold=max(.1, median(noise)),
+                consistent={key: len(values) >= 3 and min(values) > 0 for key, values in savings.items()},
+                saved={key: median(values) for key, values in savings.items()},
+                modes={key: pooled(rows) for key, rows in by_mode.items()}, activity=activity)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directories', nargs='+', type=Path)
+    print(json.dumps(trials(parser.parse_args().directories), indent=2))

@@ -411,7 +411,10 @@
       ] : data.forage ? [
         ["Worker orders used", data.counts.accepted ?? 0],
         ["Shadow orders matched", data.counts["worker-matched"] ?? 0],
+        ["Shared snapshots", data.forage.shared ?? "—"],
+        ["Multi-order batches", data.forage.batches ?? "—"],
         ["Overlapping pairs", data.pairs],
+        ["Preparation (µs)", us(data.forage.dispatchNanos)],
         ["Owner sort (µs)", us(data.forage.inlineNanos)],
         ["Owner validation (µs)", us(data.forage.validationNanos)],
         ["Unused worker CPU (µs)", us(data.lane?.unusedCpu)],

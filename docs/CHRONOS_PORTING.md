@@ -31,13 +31,27 @@ Paths below are relative to `src/main/java/art/arcane/auram/` in AuramCore.
 The optional `forage` path takes precedence over `items` at the same call.
 Only exact vanilla villagers with 256–2,048 exact untagged carrot drops in an
 `ArrayList` qualify. The owner keeps weak observer references and at most 96
-scans or 131,072 points. A previous demand suggests a slot 20 ticks later;
+scans totaling at most 131,072 candidate slots. A previous demand suggests a slot 20 ticks later;
 it never authorizes an effect. At the original call, check dimension, owner,
 slot, input order, lifetimes, coordinates and stable comparator ties. A moved
 observer or changed list invalidates the prediction. Compute an exact order
 inline on a miss. Unsupported inputs and failed comparator checks use the
 original sort. Shadow applies only the original and disables on divergence.
 See [the real-AI replay](CHRONOS_LAB.md#moving-item-sensors).
+
+For overlapping scans, the owner can share one immutable position list. Check
+every lifetime in order before refreshing the shared coordinates. A scan can
+hold both its original list and one equally sized refresh, so the point bound
+is twice the slot bound, plus admitted tickets. The last-group hint is weak.
+Never send that mutable group or the observer to the pool. A ticket captures
+one list and one origin. Only the live scan can confirm that they still match.
+The trace input hash covers order, not coordinates. It is not validation.
+
+`PredictionLane.dispatchGrouped` batches up to four already admitted orders
+with the same kernel, area, deadline and inherited priority. Each keeps its
+own receipt, cancellation flag and memory charge. A retired member of a
+queued batch stays charged until the worker discards it. Batch counts exclude
+singletons. Consume only a ready answer at the original use, not a whole batch.
 
 From the Core root, run the executable example and its conformance checks:
 

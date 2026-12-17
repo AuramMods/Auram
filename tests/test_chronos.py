@@ -9,8 +9,9 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
-                             machine_proof, paired_owner, poi_proof, verify_goals, verify_ground, verify_routes, verify_workshop)
+                             machine_proof, measured_work, paired_owner, poi_proof, verify_goals, verify_ground, verify_routes, verify_workshop)
 from chronos_report import burst_data, paired_data, render
+from chronos_trials import mirrored, trials
 
 
 def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
@@ -20,6 +21,81 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_mirrored_trials_separate_control_noise_from_warmed_savings(self):
+        modes = 'off off pickup bottles apply0 off off apply0 bottles pickup off'.split()
+        self.assertEqual(mirrored(modes), ('off', range(1, 5), 6))
+        warmed = 'off prior apply0 off apply0 prior off off prior apply0 off'.split()
+        self.assertEqual(mirrored(warmed), ('off', range(3, 6), 7))
+        arms = 'apply0 apply1 apply2 apply4 legacy0'.split()
+        self.assertEqual(mirrored(['off', *arms, 'off', 'apply0', 'apply0', *reversed(arms)]),
+                         ('apply0', range(1, 6), 8))
+        for invalid in (modes[:-1], modes[:7] + modes[7:][::-1], modes[:6] + ['pickup'] + modes[7:]):
+            with self.assertRaises(ValueError):
+                mirrored(invalid)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'chronos-loaded.json').write_text('{"loaded":625}')
+            command = ['-Dlab.ticks=2', '-Dlab.warmup=100', '-Dlab.modes=' + ','.join(modes)]
+            (root / 'lab.json').write_text(json.dumps(dict(minimal=False, seed=7, jars={}, command=command)))
+            for index, mode in enumerate(modes):
+                prefix = f'{index}-{mode}'
+                cpu = {0: 900, 5: 10, 6: 11}.get(index, 4 if mode == 'off' else 3)
+                tick = dict(generation=False, travel=False, step=100, ownerCpu=cpu * 1e6, nanos=5e6, intervalCpu=8e6,
+                            ownerBytes=120, usedHeap=150, gcMillis=0, vanillaTickNanos=6e6, wallNanos=5e7, interactionNanos=50)
+                (root / f'{prefix}-ticks.json').write_text(json.dumps([dict(tick, serverTick=1), dict(tick, step=101, serverTick=2)]))
+                (root / f'{prefix}-work.json').write_text(json.dumps(dict(sensorCalls=0, requestedGc=False, processors=16, areas=2)))
+                shop = dict(stations=2, costs={}, events=[], completed={'OPEN': 4})
+                (root / f'{prefix}-workshop.json').write_text(json.dumps(shop))
+                if mode != 'off':
+                    sites = {site: 'APPLY' if mode in ('apply0', site.lower()) else 'OFF' for site in ('PICKUP', 'BOTTLES')}
+                    sites['HOPPER'] = 'OFF'
+                    (root / f'{prefix}-trace.json').write_text(json.dumps(dict(spans=[], dropped=0, modes=sites, lane={'workers': 0})))
+            score = trials([root])
+            self.assertEqual(score['saved']['pickup'], 1)
+            self.assertFalse(score['consistent']['pickup'])
+            self.assertEqual(score['drift'], 1)
+            self.assertEqual(score['modes']['off']['ticks'], 4)
+            self.assertEqual(score['modes']['off']['owner'], 4)
+            with self.assertRaisesRegex(ValueError, 'Repeated launch'):
+                trials([root, root])
+            (root / '3-bottles-workshop.json').write_text(json.dumps(dict(shop, completed={'OPEN': 3})))
+            with self.assertRaisesRegex(ValueError, 'completed work differ'):
+                trials([root])
+
+    def test_sensor_trials_keep_real_demand_and_reject_wrong_workers(self):
+        arms = 'apply0 apply1 apply2 apply4 legacy0'.split()
+        modes = ['off', *arms, 'off', 'apply0', 'apply0', *reversed(arms)]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / 'minecraft'
+            root.mkdir()
+            (root / 'chronos-loaded.json').write_text('{"loaded":712}')
+            (root.parent / 'client.args').write_text('"-Dlab.ticks=2"\n"-Dlab.warmup=0"\n"-Dlab.modes=' + ','.join(modes) + '"')
+            for index, mode in enumerate(modes):
+                prefix = f'{index}-{mode}'
+                tick = dict(generation=False, travel=False, nearbyPlayers=1, ownerCpu=1000, nanos=1500, intervalCpu=8000,
+                            ownerBytes=120, usedHeap=150, gcMillis=0, vanillaTickNanos=1500, wallNanos=5e7, interactionNanos=50)
+                (root / f'{prefix}-ticks.json').write_text(json.dumps([dict(tick, step=step, serverTick=step) for step in range(2)]))
+                work = dict(sensorCalls=0, requestedGc=False, processors=16, areas=1, stationary=True)
+                (root / f'{prefix}-work.json').write_text(json.dumps(work))
+                village = dict(walkers=1, ticks=2, assigned=1, edits=0, arrivals=index)
+                (root / f'{prefix}-village.json').write_text(json.dumps([village]))
+                if mode != 'off':
+                    site = 'ITEMS' if mode == 'legacy0' else 'FORAGE'
+                    lane = dict(workers=int(mode[-1]), completed=0, kernelCpu=0, unusedCpu=0, queueNanos=0, copiedNanos=0)
+                    stats = dict(calls=index, units=index * 512, nanos=10, outcomes={'cold': index})
+                    trace = dict(spans=[], dropped=0, modes={site: 'APPLY'}, lane=lane, stats={site: stats})
+                    (root / f'{prefix}-trace.json').write_text(json.dumps(trace))
+            result = trials([root])
+            self.assertEqual(result['activity']['apply1']['calls'], 14)
+            self.assertEqual(result['activity']['apply0']['arrivals'], 14)
+            self.assertEqual(result['modes']['off']['ticks'], 2)
+            path = root / '2-apply1-trace.json'
+            trace = json.loads(path.read_text())
+            trace['lane']['workers'] = 0
+            path.write_text(json.dumps(trace))
+            with self.assertRaisesRegex(ValueError, 'wrong sensor mode'):
+                trials([root])
+
     def test_forage_requires_actual_use_after_the_prior_scan(self):
         use = dict(sample('Chronos-1', 1, 100, 200), site='FORAGE', size=512, input='ordered')
         use['prediction'].update(submitted=20, queued=80)
@@ -33,6 +109,15 @@ class ChronosTest(unittest.TestCase):
                        dict(prediction=dict(use['prediction'], submitted=1))):
             with self.assertRaises(ValueError):
                 forage_proof(dict(trace, spans=[initial, dict(use, **change)]), {1, 21})
+
+    def test_settled_rates_exclude_warmup(self):
+        final = {'FEEDING': 64, 'SMOKE': 5}
+        self.assertIsNone(measured_work(dict(completed=final)))
+        self.assertEqual(measured_work(dict(completed=final, initial={'FEEDING': 13, 'SMOKE': 0})),
+                         {'FEEDING': 51, 'SMOKE': 5})
+        for invalid in ({}, {'FEEDING': 65, 'SMOKE': 0}):
+            with self.assertRaises(ValueError):
+                measured_work(dict(completed=final, initial=invalid))
 
     def test_workshop_requires_every_due_observation_and_ticker(self):
         with tempfile.TemporaryDirectory() as temp:

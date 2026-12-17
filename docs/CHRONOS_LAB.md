@@ -640,7 +640,10 @@ To check the two machine sites together, reuse the command above with
 `--world "$shop/world"` after the first server stops. Replace the modes and
 capture arguments with `--jvm=-Dlab.modes=off,shadow,apply0,off` and
 `--jvm=-Dlab.capture=32768`. Add `--jvm=-Dlab.site=workshop` and
-`--jvm=-Dlab.machineReplay=true`. On the new output directory run:
+`--jvm=-Dlab.machineReplay=true`. For the restart test, also replace
+`--jvm=-Dlab.machines=0` with `--jvm=-Dlab.machines=2` so the dedicated
+server writes both checkpoints. Leave `settled` false for state comparisons.
+On the new output directory run:
 
 ```sh
 python3 scripts/chronos_compare.py "$trial" --verify-machines
@@ -654,15 +657,31 @@ move a drop into the pickup volume, repeat suction, mutate bottle slots through
 a cached handler and a live stack, check the menu and comparator, cancel a brew
 with a nested suction call, and reload the saved inventory into a replacement.
 The verifier compares these CSV observations as well as the workshop states.
+For a restart check, keep the stopped replay directory and launch a fresh copy:
+
+```sh
+python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
+  --world "$trial/world" --jvm="-Dlab.verify=$trial/checkpoint.txt" \
+  --jvm="-Dlab.verifyWorkshop=$trial/checkpoint-workshop.json"
+```
+
+Check `chronos-pass.txt` for the saved block count. The startup check compares
+block state and saved NBT for every station and receiving barrel before the
+first simulation tick. Use the same mod set on both sides of the restart.
 
 For timings disable `machineReplay`, `workshopReplay`, `census` and capture.
 Use `site=pickup` or `site=bottles` to isolate a family. `settled=true` keeps
 the workshop built at warm-up instead of rebuilding it on the first measured
-tick. Its contents and timers therefore include warm-up. `stagger=true` spreads
+tick. Its contents and timers therefore include warm-up. Newly forced chunks
+may start ticking later in the first window. Warm each arm before timing and
+check both initial and completed counts. `stagger=true` spreads
 each change burst over 32 ticks. Do not compare different fixture settings as
 if they were the same workload. Neither setting changes production scheduling.
 For interleaved windows in one JVM use `site=workshop` and the modes `off`,
-`pickup`, `bottles`, `apply0` (both). Each window starts from a new session.
+`prior` (only the older hopper countdown), `pickup`, `bottles`, `apply0`
+(both new reads). Each window starts from a new session. The CSV shows final
+counts and computes rates from the difference between `initial` and `completed`.
+Older reports lack `initial`, so the exporter leaves their rates blank.
 
 ## Moving item sensors
 
@@ -690,6 +709,54 @@ apply windows. Never compare this combined run with an async-only baseline.
 On a disposable world use `/chronos off`, `/chronos apply forage` and
 `/chronos workers 0` or `/chronos workers 1`. A worker hit replaces one sort,
 not the sensor scan or pickup. `/chronos off` clears all work.
+
+## Mirrored timing trials
+
+Use a fresh JVM per line. The first off window is cold. The middle two
+identical windows measure absolute control drift within each JVM. The scorer
+compares the mean of each arm and its mirror, then takes the median saving
+across JVMs. It keeps the first full tick but excludes the first cross-window
+interval from TPS and process CPU. Do not pool a proof with a timing run.
+
+Use the dedicated workshop command with the same stopped `--world`, two
+areas, `workshop=128`, `site=workshop`, `settled=true`, `stagger=true` and
+**without** census or replay. Pass one of these `lab.modes` per launch:
+
+```text
+off,off,apply0,pickup,bottles,off,off,bottles,pickup,apply0,off
+off,apply0,off,bottles,pickup,off,off,pickup,bottles,off,apply0
+off,pickup,bottles,apply0,off,off,off,off,apply0,bottles,pickup
+```
+
+For the preconditioned comparison use `workshop=192`, `warmup=100`, `ticks=380`
+and the following orders instead. Discard one warm-up window per arm. Keep
+the middle off/off pair separate from the matched off arm.
+
+```text
+off,prior,apply0,off,apply0,prior,off,off,prior,apply0,off
+off,prior,apply0,prior,off,apply0,off,off,apply0,off,prior
+off,prior,apply0,apply0,prior,off,off,off,off,prior,apply0
+```
+
+For the integrated comparison run these in order from the pack root:
+
+```bash
+test_ai=(site=forage stationary=true scatter=true areas=1 machines=0 villagers=0
+  drops=512 walkers=32 change=50 edits=50 shuttle=true workstations=true
+  ticks=320 warmup=120 capture=0)
+client_run A "${test_ai[@]}" modes=off,legacy0,apply0,apply1,apply2,apply4,off,apply0,apply0,apply4,apply2,apply1,apply0,legacy0
+client_run B "${test_ai[@]}" modes=off,apply1,apply0,apply4,apply2,legacy0,off,apply0,apply0,legacy0,apply2,apply4,apply0,apply1
+client_run C "${test_ai[@]}" modes=off,apply2,apply4,apply0,apply1,legacy0,off,apply0,apply0,legacy0,apply1,apply0,apply4,apply2
+python3 scripts/chronos_trials.py "$series"/{A,B,C}/minecraft
+```
+
+For dedicated runs pass the three server directories instead. `fullMs` gives
+mean, p50, p95, p99, p99.9 and max. `saved` is owner ms/tick versus off for
+machines and versus inline for AI. The single warm off window per AI launch is
+context, not a paired arm. `consistent` checks direction only. Check the noise
+threshold, `activity` (including actual candidates, arrivals and navigation),
+resource usage and tails before interpreting it. Matching assignments alone
+does not establish equal AI work. See [results](CHRONOS_WORKSHOP.md).
 
 ## Workload controls
 

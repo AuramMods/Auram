@@ -347,6 +347,7 @@ def summary(path, *, include_trace=True):
     if workshop.exists():
         report = json.loads(workshop.read_text())
         result['workshop'] = {key: report[key] for key in ('stations', 'completed', 'costs')}
+        result['workshop']['measured'] = measured_work(report)
     navigation = path.with_name(path.name.replace('-ticks.json', '-navigation.json'))
     if navigation.exists():
         routes = json.loads(navigation.read_text())
@@ -433,15 +434,19 @@ def forage_proof(trace, ticks):
 
 def verify_forage(directory):
     results = {}
-    for path in sorted(directory.glob('*-trace.json')):
+    for ticks_path in sorted(directory.glob('*-ticks.json')):
+        prefix = ticks_path.name.removesuffix('-ticks.json')
+        requested = re.fullmatch(r'\d+-(apply|shadow)(\d+)', prefix)
+        if not requested:
+            continue
+        path = directory / f'{prefix}-trace.json'
         trace = json.loads(path.read_text())
         mode = trace['modes'].get('FORAGE')
-        if mode not in ('APPLY', 'SHADOW'):
-            continue
-        prefix = path.name.removesuffix('-trace.json')
+        if mode != requested[1].upper() or trace['lane']['workers'] != int(requested[2]):
+            raise ValueError(f'{prefix}: inactive or misconfigured forage site')
         work = json.loads((directory / f'{prefix}-work.json').read_text())
         villages = json.loads((directory / f'{prefix}-village.json').read_text())
-        ticks = json.loads((directory / f'{prefix}-ticks.json').read_text())
+        ticks = json.loads(ticks_path.read_text())
         if work['sensorCalls'] or not villages or not all(row['navigating'] and row['assigned'] for row in villages):
             raise ValueError('Expected active AI without scripted sensor calls')
         proof = forage_proof(trace, {row['serverTick'] for row in ticks})
@@ -522,6 +527,15 @@ def machine_proof(trace, stations, ticks):
     return dict(outcomes)
 
 
+def measured_work(shop):
+    if 'initial' not in shop:
+        return None
+    initial, final = shop['initial'], shop['completed']
+    if initial.keys() != final.keys() or any(initial[key] > final[key] for key in final):
+        raise ValueError('Missing or decreasing workshop counters')
+    return {key: final[key] - initial[key] for key in final}
+
+
 def verify_workshop(directory, require_proof=False):
     paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
     if len(paths) < 2 or not paths[0].name.endswith('-off-ticks.json'):
@@ -565,12 +579,12 @@ def verify_workshop(directory, require_proof=False):
             if path != paths[0] and (index >= len(reference) or event != reference[index]):
                 raise ValueError(f'{path.name}: diverged at {row} {position}, tick {tick}')
         if path == paths[0]:
-            reference, completed = events, workshop['completed']
-        elif len(events) != len(reference) or workshop['completed'] != completed:
+            reference, completed, measured = events, workshop['completed'], measured_work(workshop)
+        elif len(events) != len(reference) or workshop['completed'] != completed or measured_work(workshop) != measured:
             raise ValueError(f'{path.name}: different duration or completions')
     if require_proof and not any(proofs.values()):
         raise ValueError('No machine comparison')
-    result = dict(windows=len(paths), observations=len(reference), completed=completed, proofs=proofs)
+    result = dict(windows=len(paths), observations=len(reference), completed=completed, measured=measured, proofs=proofs)
     replay = paths[0].with_name(paths[0].name.replace('-ticks.json', '.csv'))
     if replay.exists() and replay.stat().st_size:
         for path in paths[1:]:
@@ -588,7 +602,7 @@ def windows(directory):
         counts = {key: work[key] for key in ('areas', 'sensorCalls', 'smelts', 'combats', 'journeys') if key in work}
         counts.update(clock=row['clock'], ticks=row['ticks'])
         if shop := row.get('workshop'):
-            counts.update(stations=shop['stations'], completed=shop['completed'])
+            counts.update(stations=shop['stations'], completed=shop['completed'], measured=shop['measured'])
         if item:
             counts.update(itemCalls=item['calls'], candidates=item['units'])
         for key, value in counts.items():
@@ -647,6 +661,8 @@ def export_csv(directory, output, label):
             values[field] = item['outcomes'].get(field, 0) if item else None
         for field in ('captureNanos', 'dispatchNanos', 'validationNanos', 'inlineNanos', 'installNanos'):
             values['Forage ' + field + ' ms/window'] = row['forage'][field] / 1e6 if row.get('forage') else None
+        for field in ('prepared', 'shared', 'batches'):
+            values['Forage ' + field] = (row.get('forage') or {}).get(field)
         for field in ('copiedNanos', 'kernelCpu', 'unusedCpu'):
             values[field + ' ms/window'] = lane[field] / 1e6 if lane.get(field) is not None else None
         for field in ('walkers', 'ticks', 'assigned', 'removed', 'edits', 'navigating', 'arrivals'):
@@ -707,7 +723,7 @@ def export_csv(directory, output, label):
             values['Stations'] = shop['stations']
             values['Completions'] = json.dumps(shop['completed'], sort_keys=True, separators=(',', ':'))
             values['Census'] = bool(shop['costs'])
-            for field, count in sorted(shop['completed'].items()):
+            for field, count in sorted((shop['measured'] or {}).items()):
                 values[field + '/tick'] = count / row['ticks']
                 values[field + '/s'] = count * row['tps'] / row['ticks'] if 'tps' in row else None
         if not index:

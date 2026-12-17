@@ -40,7 +40,8 @@ capture, census or replay. Fresh dedicated JVM per launch, same stopped
 `native4` world. Each launch began with a discarded cold off window. Remaining
 pairs, N = off, A = apply0: `NA AN NA`, `AN NA AN`, `NA AN AN`. All windows
 delivered 512 open, 1,024 unlocked, 512 unblocked and 13,568 feeding transfers,
-256 brews and 1,024 smelts. Use `--csv RUN` for per-window rates and timers.
+256 brews and 1,024 smelts. `--csv RUN` shows counts and timers. Only newer
+captures include a separate warm-up baseline for calculating measured rates.
 
 | 3,780 ticks each | Owner CPU ms/t | Interval process CPU ms/t | Owner KiB/t | Peak heap MiB | GC ms | Full tick mean / p50 / p95 / p99 / p99.9 / max ms | >50 / >100 | TPS | Read p95 µs |
 |---|---:|---:|---:|---:|---:|---|---:|---:|---:|
@@ -73,6 +74,41 @@ local helpers and transformed code. Rebuild as in the lab; check loaded hashes.
 | flags A/B/C pilot before shadow shutoff and interruption fixture | `91bd2f95458981c71e8f1cf007629fb973a3029ac1cd6f7dba2ac75df5c7eba5` | `10c8caf98e576f94f1ee700cc066262d30de9aff22dda16c67df007bc6a33a25` |
 | `772eddf760b2411bd5cda004e16384204b86db19` proof-parity | `1753959a5c2e384d37a912795c96b48a14e8a74c7e61b1f7c4db8df20d3da7f9` | `95d98d73b7b9bdf1ce88a7b716507a60a6d957d914d2d51611782caed37aa81f` |
 
+## Isolated family timings
+
+The [matrix](chronos-workshop-matrix.csv) keeps all four dedicated launches.
+Compare A, B and D using the [mirrored orders](CHRONOS_LAB.md#mirrored-timing-trials).
+C had a misplaced control. The scorer rejected its order, so D repeated the
+intended order. Each started with the same stopped `native4` world. Core
+`24bc7d0cdabc38eafc2f0a76f791a2a5fc1d2b69`, production SHA-256
+`37bde44cabfae3aadd6c5cbe55e294550afe5a27efcd3524a2dd69ffc8543755`, smoke
+`9098489144e6ea8e43bc1e17b452de0b1219767e5b300e226f5ebeaf085e2204`.
+Pack A/B `a324825effd930ef27e86b7afaedca9ab5cf077e`, exploratory C
+`176e9da6c2eabf4042e26ae8c24e3f601c55531a`, D
+`2ec2c59336501ef8ebbc2c5658d18d6d6dd97fca`. The dedicated jar maps matched
+exactly. See `matrix-{A,B,C,D}.path`, `matrix.sh` and `matrix-final.json`.
+
+The same 2,304 stations stayed in place across the warm-up boundary, with
+changes staggered over 32 ticks. Each window delivered 512 open, 960 unlocked,
+512 unblocked and 16,384 feeding transfers, 256 brews and 1,280 smelts,
+**including** 100 warm-up ticks. These launches took 5,720 fixture ticks each,
+above the lab's recommended margin for LimitedChunks. The last windows still
+matched. Use the shorter preconditioned protocol for new tests.
+
+| 2,520 ticks each | Owner / elapsed / process ms/t | KiB/t | Peak MiB | GC ms | Full mean / p50 / p95 / p99 / p99.9 / max ms | >50 / >100 | TPS | Read p95 µs |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| Off | 3.903 / 3.914 / 8.636 | 4,078 | 10,354 | 16 | 3.69 / 3.04 / 7.56 / 9.35 / 12.60 / 14.04 | 0 / 0 | 20.00 | 8.63 |
+| Pickup | 3.816 / 3.829 / 10.213 | 3,431 | 9,973 | 24 | 3.61 / 2.91 / 7.40 / 9.43 / 15.34 / 17.08 | 0 / 0 | 20.00 | 8.42 |
+| Bottles | 3.885 / 3.899 / 8.446 | 4,075 | 9,553 | 34 | 3.68 / 3.02 / 7.13 / 9.01 / 11.90 / 19.46 | 0 / 0 | 20.00 | 8.63 |
+| Both | 4.065 / 4.079 / 9.155 | 3,433 | 9,543 | 12 | 3.85 / 3.15 / 7.70 / 9.53 / 12.88 / 15.04 | 0 / 0 | 20.00 | 9.38 |
+
+Pickup saved +0.183, +0.426 and −0.348 owner ms/tick. Bottles saved +0.274,
+−0.094 and −0.126. Both together cost 0.153, 0.243 and 0.090 extra. Median
+control drift was 0.377. Pickup removed about 646 KiB/tick of allocation
+but process CPU rose from 8.75 to 12.38 ms/t in B and 7.94 to 10.21 in D.
+Neither family met the CPU criterion. Do not count spreading out fixture
+edits as a production improvement.
+
 ## First offload: moving item sensors
 
 The expensive machine branches still invoked live hooks. Instead, the first
@@ -102,3 +138,98 @@ elapsed time was 158 µs/call in both modes. Owner CPU moved from 33.18 to
 Both missed the tail targets. Arrivals differed (5 vs 4 of 240 assignments),
 and startup and other JVM activity overlapped parts of the run. This proves
 consumption, not a speedup or equivalent village progress across runs.
+
+## Second offload: shared coordinates and grouped dispatch
+
+`cloud-proof/minecraft` used the same 60-walker, 768-drop fixture with refreshed
+coordinates and groups of up to four orders. [The porting guide](CHRONOS_PORTING.md#find-the-working-examples)
+describes the validation. All 600 shadow calls matched, including 344 worker
+answers. One worker supplied 327 of 601 live orders (332 prepared, 81 multi-order
+batches, six stale). Two and four supplied 361 and 362 orders, with 134 and 158
+cross-chunk overlapping pairs. The world reopened with all sites off. This is a
+traced correctness run, not a timing comparison: arrivals varied from 2 to 25.
+The one-worker kernels cost 13.509 ms over 200 ticks, including 0.219 ms unused.
+Preparation cost 6.760 ms on the owner. Even eliminating the entire worker
+kernel cost would amount to only 0.068 ms/tick on this input at worker speed.
+
+Pack `2ec2c59336501ef8ebbc2c5658d18d6d6dd97fca`, Core
+`4089c1cfcac42189b71bc80e2d46d98625537840`, 712 loaded entries, production
+`a6f627f7a776b107752cedd2edb28d71368734c57092eedb32ea17e90f9e0331`, smoke
+`fd53893d5aba2767a57af9cf123d8aa39d7295a43979dc5a3a2e62cf0474d278`.
+The isolated client copies the stopped `auram-world-startup-smoke` seed from
+`/tmp/chronos2/client-seed/minecraft/saves`. See [timed trials](CHRONOS_LAB.md#mirrored-timing-trials).
+
+### Moving sensor decision
+
+**Leave forage off.** The worker replaced real sorts but did not buy tick
+headroom. Against the same algorithm inline, one worker cost an extra 0.050,
+0.100 and 0.011 ms/tick in three independent integrated JVMs. Median absolute
+inline/inline drift was 0.197 ms/tick. Two workers saved −0.494, +0.982 and
+−0.782 ms/tick. Four saved +0.510, +0.546 and −0.278. Neither result repeated.
+The small pooled p95 differences do not establish a tail win.
+
+The [42 original windows](chronos-forage.csv) include cold starts, mirrors and
+middle controls. Times are milliseconds except `readP95us`. `owner` is server
+thread CPU, `elapsed` is elapsed time between the smoke probes, `process` is
+whole JVM CPU between tick starts including the client. Allocation is owner
+KiB/tick, peak is used heap MiB, GC is cumulative JVM pause-counter time, and
+operation costs are totals per window. The full tick is Minecraft's timer.
+Use the [integrated orders](CHRONOS_LAB.md#mirrored-timing-trials) with 32
+walkers, 512 drops, 120 warm-up and 320 measured ticks. `cloud-A/B/C` used
+the same hashes as `cloud-proof`, build 2083, save `level.dat` SHA-256
+`9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`.
+`confirm.sh`, `cloud-series.log`, `cloud-final.json`, `compact.py`, and the
+`cloud-*/minecraft` directories are under the local root in Provenance.
+The follow-up build ran during B startup, not measurement. A perfkit ingest
+ran during C startup. No competing client was observed at launch.
+
+| Arm | Owner / elapsed / process ms/t | KiB/t | Peak MiB | GC ms | Full mean / p50 / p95 / p99 / p99.9 / max ms | >50 / >100 | TPS | Read p95 µs |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| Off, 960 ticks, unpaired | 16.400 / 16.555 / 104.060 | 6,047 | 10,938 | 120 | 15.81 / 15.12 / 18.09 / 41.24 / 52.85 / 52.85 | 1 / 0 | 20.02 | 0.17 |
+| Prior items, 1,920 ticks | 17.265 / 17.482 / 120.180 | 6,155 | 10,977 | 178 | 16.79 / 15.59 / 24.15 / 42.73 / 84.13 / 122.34 | 10 / 1 | 20.02 | 0.21 |
+| Inline, 1,920 ticks | 16.940 / 17.122 / 117.519 | 6,065 | 10,977 | 176 | 16.49 / 15.47 / 21.00 / 41.65 / 57.15 / 60.97 | 7 / 0 | 20.02 | 0.17 |
+| 1 worker, 1,920 ticks | 16.993 / 17.166 / 119.277 | 6,118 | 10,975 | 143 | 16.50 / 15.60 / 20.55 / 41.26 / 59.65 / 124.35 | 7 / 1 | 20.02 | 0.17 |
+| 2 workers, 1,920 ticks | 17.037 / 17.261 / 116.466 | 6,096 | 10,977 | 221 | 16.58 / 15.62 / 20.95 / 43.16 / 80.38 / 133.42 | 12 / 1 | 20.02 | 0.17 |
+| 4 workers, 1,920 ticks | 16.680 / 16.824 / 113.215 | 6,054 | 10,985 | 179 | 16.15 / 15.42 / 19.26 / 41.57 / 59.44 / 70.93 | 8 / 0 | 20.02 | 0.21 |
+
+All three warm >100 ms ticks were tick 6,000 in the final window, the
+`MinecraftServer` autosave slot. Each allocated 85–86 MB with zero reported
+GC milliseconds. This is consistent with saving, not proof of exclusive
+cause. Cold off had four more spikes (A: 140.5, 154.8 and 100.4 ms, C:
+128.9 ms), two at scheduled closures. No generation was scheduled. The
+integrated process includes rendering. TPS near 20 reflects the cap.
+
+Each paired arm delivered 61,248 active walker ticks, 1,344 assignments and
+36 edits with no lost walkers. In table order excluding off, arrivals were
+71, 72, 109, 96 and 106; navigating ticks were 12,431, 12,460, 13,620,
+13,069 and 13,884. Sorts were 3,073, 3,076, 3,075, 3,074 and 3,075 at 512
+candidates each (about 1.60 calls/tick or 32/s). These are live AI runs,
+not identical trajectories. The shadow comparison checks the native order at
+the same call. The timings cannot establish equivalent end-to-end AI outcomes.
+
+One worker supplied 1,886 orders, 940 came from cache, 207 were cold, 27
+stale and 15 off schedule. Two and four supplied 1,876 and 1,913. Across all
+1,920 one-worker ticks, owner kernel time fell from 48.38 to 5.74 ms, but
+preparation rose from 6.55 to 45.43 ms, capture from 19.86 to 24.43 ms,
+validation from 28.44 to 31.97 ms and installation from 9.60 to 14.90 ms.
+These timers are elapsed, not additive CPU. Queue delay totaled 123.13 ms
+across 1,930 completed jobs, copy 1.78 ms and kernel CPU 56.03 ms (1.29
+unused). Even the entire inline kernel averaged only 0.025 ms/tick.
+
+The larger nearby cost is not a detached sort. In perfkit source #1
+`forage/walk.jfr` (one 15.7 s CPU sample capture, `Server thread`), 223 of
+405 samples included Pehkui's `EntitySection` bounding-box redirect, 180
+self. These are counts, not milliseconds. The installed Pehkui 3.7.12 reads
+both live interaction scales via `ScaleType.getScaleData` and `getScale` on
+each visited entity. A snapshot of ordinary boxes cannot exclude a hit or
+preserve those calls. Keep this path native, even on an apparently stationary
+drop. No generic collision index or async autosave change follows from this run.
+
+```sh
+export AURAM_BENCHMARKS=/private/tmp/chronos4.0CLObWOx/phase4-jfr
+performance/perf inventory
+performance/perf ingest
+performance/perf report forage --out "$AURAM_BENCHMARKS/../forage-analysis.md"
+performance/perf info walk.jfr
+performance/perf top walk.jfr --thread '^Server thread$' --by total --grep 'Collision|EntitySection|getEntities|ItemEntity|shape|Voxel'
+```
