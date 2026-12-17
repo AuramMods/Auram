@@ -8,7 +8,8 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos_compare import SINK, WALK, compare, export_csv, ground_proof, overlaps, summary, table, verify, verify_ground, verify_routes
+from chronos_compare import (SINK, WALK, compare, export_csv, ground_proof, overlaps, summary, table, verify,
+                             verify_goals, verify_ground, verify_routes)
 from chronos_report import render
 
 
@@ -19,6 +20,40 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_scheduled_and_nested_costs_are_not_added_to_extrema(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            path = directory / '0-off-ticks.json'
+            path.write_text(json.dumps([dict(nanos=duration, usedHeap=1, travel=False, generation=index == 1,
+                                             ownerCpu=10, processCpu=20, ownerBytes=100, gcMillis=0)
+                                        for index, duration in enumerate((2000000, 120000000))]))
+            (directory / '0-off-requests.json').write_text(json.dumps([
+                dict(calls=2, reached=1, partial=1, missing=0, nanos=20, longest=13, cpu=18),
+                dict(calls=1, reached=0, partial=1, missing=0, nanos=17, longest=17, cpu=10)]))
+            row = summary(path)
+            self.assertEqual((17, 20, 18, 28), tuple(row['walks'][key] for key in ('longest', 'burst', 'burstCpu', 'cpu')))
+            self.assertEqual((1, 1, 2), (row['over_100'], row['scheduled'], row['normal']['maximum']))
+
+    def test_equal_work_detects_delayed_and_missing_goals(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            goals = [dict(walker=0, assigned=0, ended=2, result='arrived'),
+                     dict(walker=0, assigned=4, ended=8, result='timeout'),
+                     dict(walker=0, assigned=8, ended=10, result='unfinished')]
+            for mode in ('0-off', '1-apply0'):
+                (directory / f'{mode}-ticks.json').write_text(json.dumps([{}] * 10))
+                (directory / f'{mode}-village.json').write_text(json.dumps([dict(walkers=1, assigned=3, arrivals=1)]))
+                path = directory / f'{mode}-goals.json'
+                path.write_text(json.dumps([goals]))
+            verify_goals(directory)
+            goals[0]['ended'] += 1
+            path.write_text(json.dumps([goals]))
+            with self.assertRaisesRegex(ValueError, 'changed'):
+                verify_goals(directory)
+            path.write_text(json.dumps([goals[1:]]))
+            with self.assertRaisesRegex(ValueError, 'missing goal'):
+                verify_goals(directory)
+
     def ground_trace(self):
         spans = [sample('one', 1, 10, 30), sample('two', 2, 20, 40)]
         for request in (1, 2, 3):

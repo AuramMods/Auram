@@ -146,6 +146,46 @@ def compare(reference, candidate):
         return count
 
 
+def goal_records(path, villages, ticks):
+    bases = json.loads(path.read_text())
+    if len(bases) != len(villages):
+        raise ValueError(f'{path.name}: missing base')
+    records = {}
+    for area, (goals, totals) in enumerate(zip(bases, villages)):
+        if len(goals) != totals['assigned'] or sum(goal['result'] == 'arrived' for goal in goals) != totals['arrivals']:
+            raise ValueError(f'{path.name}: missing goal or arrival in area {area}')
+        upcoming = {}
+        for goal in sorted(goals, key=lambda entry: -entry['assigned']):
+            walker, begin, end, result = (goal[key] for key in ('walker', 'assigned', 'ended', 'result'))
+            deadline = upcoming.get(walker, ticks)
+            if not (0 <= walker < totals['walkers'] and 0 <= begin < end <= deadline and (
+                    result == 'arrived' and end < ticks or
+                    result == 'timeout' and end == deadline < ticks or
+                    result == 'unfinished' and end == deadline == ticks)):
+                raise ValueError(f'{path.name}: invalid goal {goal}')
+            records[area, walker, begin] = result, end - begin
+            upcoming[walker] = begin
+    return records
+
+
+def verify_goals(directory):
+    reference = None
+    for path in sorted(directory.glob('*-ticks.json')):
+        prefix = path.name.removesuffix('-ticks.json')
+        villages = json.loads((directory / f'{prefix}-village.json').read_text())
+        records = goal_records(directory / f'{prefix}-goals.json', villages, len(json.loads(path.read_text())))
+        if not any(result == 'arrived' for result, _ in records.values()):
+            raise ValueError(f'{prefix}: no completed goals')
+        if reference is None:
+            reference = records
+        else:
+            for key in sorted(reference.keys() | records.keys()):
+                if reference.get(key) != records.get(key):
+                    raise ValueError(f'{prefix}: goal {key} changed {reference.get(key)} -> {records.get(key)}')
+    if not reference:
+        raise ValueError('No goal windows')
+
+
 def summary(path, *, include_trace=True):
     rows = json.loads(path.read_text())
     clock = 'vanillaTickNanos' if 'vanillaTickNanos' in rows[0] else 'nanos'
@@ -174,6 +214,12 @@ def summary(path, *, include_trace=True):
         result[f'p{percentile}_ms'] = times[ceil(len(times) * percentile / 100) - 1]
     for threshold in (50, 100):
         result[f'over_{threshold}'] = sum(value > threshold for value in times)
+    if 'generation' in rows[0]:
+        normal = sorted(row[clock] / 1e6 for row in rows if not row['travel'] and not row['generation'])
+        result['scheduled'] = len(rows) - len(normal)
+        if normal:
+            result['normal'] = dict(p95=normal[ceil(.95 * len(normal)) - 1], maximum=max(normal),
+                                    over100=sum(value > 100 for value in normal))
     for field in ('ownerCpu', 'processCpu', 'ownerBytes', 'gcMillis'):
         result[field] = mean(row[field] for row in rows) / (1e6 if field.endswith('Cpu') else 1)
     if len(rows) > 1 and 'wallNanos' in rows[1]:
@@ -194,8 +240,17 @@ def summary(path, *, include_trace=True):
     village = path.with_name(path.name.replace('-ticks.json', '-village.json'))
     if village.exists():
         result['village'] = totals = Counter()
-        for base in json.loads(village.read_text()):
+        villages = json.loads(village.read_text())
+        for base in villages:
             totals.update(base)
+        goals = village.with_name(village.name.replace('-village.json', '-goals.json'))
+        if goals.exists():
+            records = goal_records(goals, villages, len(rows))
+            result['goals'] = Counter(status for status, _ in records.values())
+            arrivals = sorted(latency for status, latency in records.values() if status == 'arrived')
+            if arrivals:
+                result['arrival_p95_ticks'] = arrivals[ceil(.95 * len(arrivals)) - 1]
+                result['arrival_median_ticks'] = median(arrivals)
     requests = path.with_name(path.name.replace('-ticks.json', '-requests.json'))
     if requests.exists():
         samples = json.loads(requests.read_text())
@@ -205,7 +260,11 @@ def summary(path, *, include_trace=True):
         for sample in samples:
             if sample['calls'] != sample['reached'] + sample['partial'] + sample['missing']:
                 raise ValueError(f'{requests.name}: missing result')
-            walks.update(sample)
+            walks.update({key: value for key, value in sample.items() if key != 'longest'})
+        if all('longest' in sample for sample in samples):
+            walks['longest'] = max(sample['longest'] for sample in samples)
+            walks['burst'] = max(sample['nanos'] for sample in samples)
+            walks['burstCpu'] = max(sample['cpu'] for sample in samples)
         for part, subset in [('cold', rows[:100]), ('steady', rows[100:])]:
             if not subset:
                 continue
@@ -357,6 +416,10 @@ def export_csv(directory, output, label):
             values[field + ' ms/window'] = lane[field] / 1e6 if lane.get(field) is not None else None
         for field in ('walkers', 'ticks', 'assigned', 'removed', 'edits', 'navigating', 'arrivals'):
             values['Village ' + field] = village.get(field) if village else None
+        for field in ('timeout', 'unfinished'):
+            values['Village ' + field] = row['goals'][field] if 'goals' in row else None
+        values['Arrival ticks p50'] = row.get('arrival_median_ticks')
+        values['Arrival ticks p95'] = row.get('arrival_p95_ticks')
         for field in ('searches', 'visits', 'hazards', 'searchNanos'):
             values[field] = (row.get('ground') or {}).get(field)
         for field in ('distinct', 'reused', 'validations', 'validationNanos', 'heldBytes', 'peakBytes', 'droppedUses'):
@@ -367,11 +430,19 @@ def export_csv(directory, output, label):
         values['Edit invalidations'] = terrain['retired'].get('edit', 0) if terrain else None
         values['Ground ms/tick'] = ground['nanos'] / row['ticks'] / 1e6 if ground else None
         values['Probe ms'] = row.get('probe_ms')
+        values['Scheduled ticks'] = row.get('scheduled')
+        for field in ('p95', 'maximum', 'over100'):
+            values['Without scheduled travel/generation ' + field] = row.get('normal', {}).get(field)
         walks = row.get('walks')
         for field in ('calls', 'reached', 'partial', 'missing'):
             values['Walker ' + field] = walks[field] if walks else None
         values['Walker ms/tick'] = walks['nanos'] / row['ticks'] / 1e6 if walks else None
         values['Walker µs/call'] = walks['nanos'] / walks['calls'] / 1000 if walks and walks['calls'] else None
+        values['Walker CPU ms/tick'] = walks['cpu'] / row['ticks'] / 1e6 if walks and 'cpu' in walks else None
+        for field in ('longest', 'burst', 'burstCpu'):
+            values['Walker ' + field + ' ms'] = walks[field] / 1e6 if walks and field in walks else None
+        values['Walker CPU ms/arrival'] = (walks['cpu'] / village['arrivals'] / 1e6
+                                           if walks and 'cpu' in walks and village and village['arrivals'] else None)
         for part in ('cold', 'steady'):
             for field in ('ms', 'p95', 'cpu'):
                 values[part + ' ' + field] = row.get(part, {}).get(field)
@@ -391,6 +462,7 @@ if __name__ == '__main__':
     parser.add_argument('--verify', action='store_true', help='Check parity and accepted overlap in a paired lab run')
     parser.add_argument('--verify-ground', action='store_true', help='Require AI-consumed ground jobs, overlap and reuse')
     parser.add_argument('--verify-routes', action='store_true', help='Compare ordered routes, memory and RNG against native')
+    parser.add_argument('--verify-goals', action='store_true', help='Require identical assignments, outcomes and arrival ticks')
     parser.add_argument('--table', action='store_true', help='Print Markdown timing windows in ms/tick unless noted')
     parser.add_argument('--csv', metavar='RUN', help='Print timing windows plus work and worker totals as CSV with this run label')
     args = parser.parse_args()
@@ -400,12 +472,14 @@ if __name__ == '__main__':
         verify_ground(args.directory)
     if args.verify_routes:
         verify_routes(args.directory)
+    if args.verify_goals:
+        verify_goals(args.directory)
     if args.table:
         table(args.directory)
     if args.csv:
         export_csv(args.directory, sys.stdout, args.csv)
     if args.compare:
         print('Matched observations:', compare(*(args.directory / path for path in args.compare)))
-    if not args.verify and not args.verify_ground and not args.verify_routes and not args.table and not args.csv:
+    if not any((args.verify, args.verify_ground, args.verify_routes, args.verify_goals, args.table, args.csv)):
         for capture in sorted(args.directory.glob('*-ticks.json')):
             print(capture.name, json.dumps(summary(capture)))
