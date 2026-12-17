@@ -1,7 +1,10 @@
 """Java Flight Recorder files, read through the JDK's `jfr` tool.
 
 Imports execution samples and allocation samples as call trees, plus GC and
-monitor-contention events. The JDK `jfr` binary is located from PATH,
+monitor-contention events. Allocation samples also become `alloc-sites` heap
+rows that keep the allocated class, which call trees drop: one row per thread,
+allocating frame and class, with the sample count as instances and the summed
+sample weight as bytes. The JDK `jfr` binary is located from PATH,
 $JAVA_HOME or /usr/libexec/java_home.
 """
 
@@ -68,6 +71,19 @@ def _frames(ev):
     return out
 
 
+_PRIMITIVES = {"Z": "boolean", "B": "byte", "C": "char", "S": "short", "I": "int", "J": "long", "F": "float",
+               "D": "double"}
+
+
+def _class_name(name):
+    """JVM internal names ("[D", "[Ljava/lang/String;", "java/lang/Double") as Java source names."""
+    dims = len(name) - len(name.lstrip("["))
+    base = name[dims:]
+    if dims:
+        base = _PRIMITIVES.get(base) or (base[1:-1] if base.startswith("L") and base.endswith(";") else base)
+    return base.replace("/", ".") + "[]" * dims
+
+
 def _thread(ev, key):
     t = (ev.get("values") or {}).get(key) or {}
     return t.get("javaName") or t.get("osName") or "?"
@@ -89,7 +105,7 @@ class _Tree:
 
 class Jfr:
     name = "jfr"
-    version = 3
+    version = 4
 
     def sniff(self, path, head):
         return head[:4] == b"FLR\x00" or path.suffix.lower() == ".jfr"
@@ -108,6 +124,7 @@ class Jfr:
         events = (json.loads(out.stdout).get("recording") or {}).get("events") or []
         cpu = {}
         alloc = {}
+        sites = {}
         gc_rows = []
         mon_rows = []
         times = []
@@ -121,7 +138,13 @@ class Jfr:
                 cpu.setdefault(_thread(ev, "sampledThread"), _Tree()).add([ctx.deobf(f) for f in _frames(ev)], 1.0)
             elif typ == "jdk.ObjectAllocationSample":
                 w = vals.get("weight") or 0
-                alloc.setdefault(_thread(ev, "eventThread"), _Tree()).add([ctx.deobf(f) for f in _frames(ev)], float(w))
+                thread = _thread(ev, "eventThread")
+                frames = [ctx.deobf(f) for f in _frames(ev)]
+                alloc.setdefault(thread, _Tree()).add(frames, float(w))
+                cls = _class_name((vals.get("objectClass") or {}).get("name") or "?")
+                site = sites.setdefault((thread, frames[-1] if frames else "?", cls), [0, 0.0])
+                site[0] += 1
+                site[1] += float(w)
             elif typ == "jdk.GarbageCollection":
                 gc_rows.append((sid, t, None, vals.get("gcId"), vals.get("name"), vals.get("cause"), None, None, None,
                                 _duration_ms(vals.get("sumOfPauses"))))
@@ -133,7 +156,11 @@ class Jfr:
         kind, unit, trees = ("cpu", SAMPLES, cpu) if cpu else ("alloc", BYTES, alloc)
         self._write_trees(con, sid, trees, unit, res)
         if cpu and alloc:
-            store.put_meta(con, sid, {"note": "allocation samples also present; re-export separately to index them"})
+            store.put_meta(con, sid, {"note": "allocation samples also present: their allocated classes are in heap view "
+                                              "alloc-sites; record them separately for an allocation call tree"})
+        con.executemany("INSERT INTO heap VALUES(?,?,?,?,?,?,?,?)",
+                        [(sid, "alloc-sites", f"{cls} <- {top} ({thread})", res.mod(modmap.split_frame(top)[0]), n, w,
+                          None, None) for (thread, top, cls), (n, w) in sites.items()])
         con.executemany("INSERT INTO gc VALUES(?,?,?,?,?,?,?,?,?,?)", gc_rows)
         con.executemany("INSERT INTO monitors VALUES(?,?,?,?,?,?,?,?,?,?)", mon_rows)
         store.put_meta(con, sid, {"profiler": "jfr", "mode": kind, "unit": unit,
