@@ -665,9 +665,30 @@ python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
   --jvm="-Dlab.verifyWorkshop=$trial/checkpoint-workshop.json"
 ```
 
-Check `chronos-pass.txt` for the saved block count. The startup check compares
-block state and saved NBT for every station and receiving barrel before the
-first simulation tick. Use the same mod set on both sides of the restart.
+This strict check expects saved NBT to survive a restart verbatim. Use it on
+the minimal fixture. The full pack's Polymorph capability can lose its
+`SelectedRecipe` on a native smoker reload. Compare like with like instead:
+run the same replay twice from the same stopped seed, once with `off,off`
+(`native`) and once with `off,shadow,apply0` (`live`). Use `machines=2`,
+`stagger=true` and the same jars for both. Run the replay checks above, then:
+
+```sh
+cmp "$native/checkpoint-workshop.json" "$live/checkpoint-workshop.json"
+reference=$(python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
+  --world "$native/world" --jvm="-Dlab.verify=$native/checkpoint.txt" \
+  --jvm="-Dlab.recordWorkshop=$native/checkpoint-workshop.json")
+verified=$(python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
+  --world "$live/world" --jvm="-Dlab.verify=$live/checkpoint.txt" \
+  --jvm="-Dlab.verifyWorkshop=$reference/restarted-workshop.json")
+cat "$reference/chronos-pass.txt" "$verified/chronos-pass.txt"
+```
+
+`recordWorkshop` records the native post-load state and reports how many NBT
+records changed. It does **not** verify those changes. `verifyWorkshop`
+compares every block state and complete NBT record, including capabilities,
+against the supplied reference before the first simulation tick. Both check
+the original smoker counters, inventory and recipe uses and require all
+Chronos sites to start off. Use the same mod set on both sides of the restart.
 
 For timings disable `machineReplay`, `workshopReplay`, `census` and capture.
 Use `site=pickup` or `site=bottles` to isolate a family. `settled=true` keeps

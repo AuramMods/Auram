@@ -233,3 +233,44 @@ performance/perf report forage --out "$AURAM_BENCHMARKS/../forage-analysis.md"
 performance/perf info walk.jfr
 performance/perf top walk.jfr --thread '^Server thread$' --by total --grep 'Collision|EntitySection|getEntities|ItemEntity|shape|Voxel'
 ```
+
+## Startup, reload and production checks
+
+Core `f324cbbb472301008095b909bf5377bc01723dae`, pack
+`3be5586e6249d1ff1af15561c329d967111d4ed1`. See the [replay and restart
+commands](CHRONOS_LAB.md#mixed-workshop-replay). The local `pair.sh` runs
+two areas, two copies per row, 100 warm-up and 420 measured ticks, staggered
+edits and a rebuild at measurement start. `paired-{off,reference,live,verify}.path`
+locate the full dedicated runs. `paired-{mini,reboot}.path` use nine loaded
+entries, `controls=true` and a resource reload halfway through each window
+of the first process. Production SHA-256
+`89d60d3045ee78b8f827bc3a21bfe4a1ef7d95d83a8abb445add4827b4ce4a7f`, smoke
+`f64cfab795c24894fbe68de5d0a1ef376e44926fa3804fca0021b27eda5e1194`.
+
+- `steady-parity` exposed different **initial** states: before the first
+  measured tick, cold off had 44 feeding transfers and no smelts versus 52
+  and four for shadow, apply and the second off. Final totals alone hid this.
+  `steady-checked` rebuilt after activation and matched all 15,120 station
+  observations and 411 interruption rows per comparison. Use settled runs
+  for timings only, after conditioning each arm.
+- `steady-restart` failed strict NBT equality even after **off**. In the new
+  native pair, all four smokers lost only Polymorph's `SelectedRecipe` for
+  cooked beef on load. No other record changed. The native and applied saves
+  matched byte for byte in the 52-record checkpoint before shutdown, and the
+  restarted checkpoints matched each other byte for byte before ticking.
+  All sites restarted off. The minimal fixture matched all 52 records even
+  against its own pre-shutdown state. Both live replays passed the full
+  station and interruption comparisons, including the three minimal reloads.
+- `production2.path` used the `steady` runtime **without** the smoke jar.
+  `production.py` waited for the `forceload` and block placement acknowledgments
+  before changing inputs. The first attempt queued the entire test at startup
+  and yielded no spans. With capture 4,096 and both sites explicitly applied,
+  the hopper at (335,240,0) reused 136 empty and one occupied search shape.
+  The barrel at (336,240,0) received one carrot. At (335,240,2) the stand
+  reported two changes and 149 stable checks, and held the inserted potion.
+  Status was off before activation and after `/chronos off`.
+
+The `steady` build predates the smoke-only native reference option. Its
+production jar differed only in `META-INF/MANIFEST.MF`: SHA-256
+`9138ded16883059fc2a20c07df8de89fcc25dacd2a9df074a4782e332ac04587`, smoke
+`874e869f8b1a126ac0f63449d38790100116b88d486a0eaa191271a662418f2f`.
