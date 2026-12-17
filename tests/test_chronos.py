@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos_compare import compare, export_csv, overlaps, summary, table, verify
+from chronos_compare import SINK, WALK, compare, export_csv, ground_proof, overlaps, summary, table, verify, verify_ground, verify_routes
 from chronos_report import render
 
 
@@ -19,6 +19,88 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def ground_trace(self):
+        spans = [sample('one', 1, 10, 30), sample('two', 2, 20, 40)]
+        for request in (1, 2, 3):
+            spans.append(dict(site='GROUND', mode='APPLY', input=SINK + WALK, tick=request, slot=1,
+                              dimension='minecraft:overworld', lifetime=request, start=request * 100, end=request * 100 + 80,
+                              output=f'request={request},searches=1,hazards=2', reason='reached'))
+        jobs, uses = [], []
+        for identity in (1, 2):
+            tile = dict(area=dict(dimension='minecraft:overworld', chunkX=identity, chunkZ=0), height=96)
+            source = dict(chunk=identity, lower=3, upper=4, resources=0)
+            timing = dict(worker=f'Chronos-{identity}', submitted=1, deadline=10, queued=110, start=180+identity, end=190)
+            jobs.append(dict(job=identity, tile=tile, source=source, timing=timing, tick=1, request=1,
+                             uses=2, requests=2, retired=-1, reason='held'))
+            for request in (2, 3):
+                search = dict(request=request, tick=request, caller=SINK, subject=request)
+                uses.append(dict(search=search, time=request * 100 + identity, slot=identity, job=identity,
+                                 calls=1, tile=tile, source=source.copy(), reason='applied'))
+        terrain = dict(jobs=jobs, uses=uses, droppedUses=0, droppedJobs=0, submitted=2, outcomes=dict(applied=4))
+        return dict(spans=spans, modes=dict(GROUND='APPLY'), lane=dict(workers=2), terrain=terrain, dropped=0)
+
+    def test_ground_proof_counts_executions_not_consumer_slots(self):
+        trace = self.ground_trace()
+        self.assertEqual(dict(distinct=2, reused=2, searches=2, pairs=1, best=(1, 2, 8)), ground_proof(trace))
+        trace['terrain']['droppedJobs'] = 1
+        self.assertIsNone(ground_proof(trace))
+        trace['terrain']['droppedJobs'] = 0
+        trace['modes']['GROUND'] = 'SHADOW'
+        self.assertIsNone(ground_proof(trace))
+
+    def test_other_site_unused_duplicate_or_stale_ground_job_cannot_prove_overlap(self):
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(StringIO()):
+            root = Path(directory)
+            for case in ('items', 'unused', 'duplicate', 'same-execution', 'expired', 'edited', 'retired',
+                         'wrong-slot', 'late', 'wrong-caller', 'shadow', 'truncated', 'mismatch', 'missing-time', 'reuse'):
+                trace = self.ground_trace()
+                terrain = trace['terrain']
+                first, second = terrain['jobs']
+                use = terrain['uses'][0]
+                if case == 'items': trace.pop('terrain')
+                if case == 'unused':
+                    terrain['uses'] = terrain['uses'][:2]
+                    terrain['outcomes']['applied'] = 2
+                    second.update(uses=0, requests=0)
+                if case == 'duplicate': second['job'] = first['job']
+                if case == 'same-execution': second['timing'] = first['timing']
+                if case == 'expired': first['timing']['deadline'] = 1
+                if case == 'edited': use['source']['lower'] += 1
+                if case == 'retired': first.update(retired=2, retiredAt=200)
+                if case == 'missing-time': first.update(retired=3)
+                if case == 'reuse': first.update(requests=3)
+                if case == 'wrong-slot': use['slot'] = 2
+                if case == 'late': first['timing']['end'] = use['time'] + 1
+                if case == 'wrong-caller': use['search']['caller'] = 'other'
+                if case == 'shadow': trace['modes']['GROUND'] = 'SHADOW'
+                if case == 'truncated': terrain['droppedUses'] = 1
+                if case == 'mismatch': terrain['mismatch'] = 'wrong cursor'
+                (root / '4-apply2-trace.json').write_text(json.dumps(trace))
+                with self.subTest(case=case), self.assertRaises(ValueError):
+                    verify_ground(root)
+
+    def test_route_proof_requires_live_exercise_and_exact_ordered_fields(self):
+        with tempfile.TemporaryDirectory() as directory, redirect_stdout(StringIO()):
+            root = Path(directory)
+            rows = 'open,seed,42\nnode,walkable,1,2\n'
+            (root / 'routes-off.csv').write_text(rows)
+            for mode in ('shadow', 'lazy', 'memo', 'workers'):
+                trace = self.ground_trace()
+                trace['lane']['workers'] = 4 if mode in ('shadow', 'workers') else 0
+                trace['modes']['GROUND'] = 'SHADOW' if mode == 'shadow' else 'APPLY'
+                trace['terrain']['outcomes'] = dict(matched=1, applied=1, pending=1, unsupported=1, lazy=1, changed=1)
+                (root / f'routes-{mode}.json').write_text(json.dumps(trace))
+                (root / f'routes-{mode}.csv').write_text(rows)
+            verify_routes(root)
+            (root / 'routes-workers.csv').write_text(rows.replace('1,2', '2,1'))
+            with self.assertRaisesRegex(ValueError, 'row 2'):
+                verify_routes(root)
+            (root / 'routes-workers.csv').write_text(rows)
+            trace['terrain']['outcomes'].pop('changed')
+            (root / 'routes-workers.json').write_text(json.dumps(trace))
+            with self.assertRaisesRegex(ValueError, 'incomplete'):
+                verify_routes(root)
+
     def test_navigation_reports_changed_routes_and_owner_microseconds(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -53,6 +135,28 @@ class ChronosTest(unittest.TestCase):
             self.assertEqual('3.0', applied['Mean queue ms'])
             self.assertEqual('2.3', applied['Sensor CPU ms/tick'])
             self.assertEqual('1.5', applied['Item sort µs/call'])
+
+    def test_walker_costs_include_off_and_reject_missing_outcomes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ticks = root / '0-off-ticks.json'
+            requests = root / '0-off-requests.json'
+            sample = dict(nanos=2000000, usedHeap=0, ownerCpu=1000000, processCpu=0, ownerBytes=0, gcMillis=0)
+            ticks.write_text(json.dumps([sample] * 100 + [dict(sample, nanos=3000000)]))
+            completed = dict(calls=2, reached=1, partial=0, missing=1, nanos=12000)
+            requests.write_text(json.dumps([completed] * 101))
+            output = StringIO()
+            export_csv(root, output, 'test')
+            row = next(csv.DictReader(output.getvalue().splitlines()))
+            self.assertEqual('6.0', row['Walker µs/call'])
+            self.assertEqual('2.0', row['cold p95'])
+            self.assertEqual('3.0', row['steady ms'])
+            requests.write_text(json.dumps([completed]))
+            with self.assertRaisesRegex(ValueError, 'misaligned'):
+                summary(ticks)
+            requests.write_text(json.dumps([dict(completed, reached=0)] * 101))
+            with self.assertRaisesRegex(ValueError, 'missing result'):
+                summary(ticks)
 
     def test_native_clock_and_lost_work(self):
         with tempfile.TemporaryDirectory() as directory:

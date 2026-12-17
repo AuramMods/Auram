@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chronos · Tick inspector</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0f171c;
+        color: #e3eef1;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+        color-scheme: dark;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 24px;
+      }
+      header,
+      .tools,
+      .metrics,
+      .lane {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      h2 {
+        font-size: 16px;
+      }
+      small,
+      .muted,
+      label,
+      footer {
+        color: #adc0c8;
+      }
+      button,
+      select {
+        font: inherit;
+        border: 1px solid #40535d;
+        border-radius: 6px;
+        padding: 5px 9px;
+        background: #19272f;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:hover,
+      button[aria-pressed="true"],
+      :focus-visible {
+        border-color: #8de7e2;
+        outline: 1px solid #8de7e2;
+      }
+      section {
+        padding: 18px 0;
+        border-top: 1px solid #33434c;
+        margin-top: 16px;
+      }
+      .metrics {
+        gap: 30px;
+        margin: 16px 0;
+      }
+      .metrics b {
+        display: block;
+        font:
+          600 24px ui-monospace,
+          monospace;
+      }
+      .tools {
+        margin: 12px 0;
+      }
+      .tools select {
+        margin-left: 6px;
+      }
+      .mono,
+      td,
+      .lane {
+        font:
+          13px/1.5 ui-monospace,
+          monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(230px, 1fr) 2fr;
+        gap: 24px;
+      }
+      .split > div { min-width: 0; }
+      #map, #coverage {
+        display: grid;
+        height: 170px;
+        margin-top: 10px;
+        position: relative;
+        background:
+          linear-gradient(#293944 1px, transparent 1px), linear-gradient(90deg, #293944 1px, transparent 1px);
+        background-size: 22px 22px;
+        border: 1px solid #354752;
+        border-radius: 8px;
+        overflow: auto;
+      }
+      #map button, #coverage button {
+        place-self: center;
+        padding: 2px 5px;
+        font: 12px monospace;
+        color: #9ff0da;
+        background: #153f3b;
+      }
+      #map button[aria-pressed="true"], #coverage button[aria-pressed="true"] {
+        background: #205958;
+        outline: 1px solid #70d9cb;
+      }
+      #coverage button.empty { color: #ffae74; background: #412d24; }
+      #product { max-width: 100%; }
+      #terrain p { margin: 8px 0; overflow-wrap: anywhere; }
+      .lane {
+        flex-wrap: nowrap;
+        margin: 8px 0;
+      }
+      .lane > span {
+        width: 88px;
+        flex: none;
+      }
+      .track {
+        position: relative;
+        background: #1e2e37;
+        height: 28px;
+        flex: 1;
+        border-radius: 4px;
+      }
+      .bar {
+        position: absolute;
+        top: 2px;
+        height: 24px;
+        border: 0;
+        min-width: 2px;
+        padding: 0;
+        border-radius: 3px;
+      }
+      .bar:hover,
+      .bar[aria-pressed="true"] {
+        outline: 2px solid white;
+        z-index: 2;
+      }
+      .bar.pair {
+        box-shadow: inset 0 0 0 2px #f6f8fd;
+      }
+      .accepted {
+        background: #45d5ae;
+      }
+      .fallback {
+        background: #ffae74;
+      }
+      .native {
+        background: #85baff;
+      }
+      .shadow {
+        background: #c6a3ff;
+      }
+      .wake {
+        background: #ffe07e;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        margin-right: 5px;
+      }
+      #detail {
+        background: #192831;
+        border-left: 3px solid #70d9cb;
+        padding: 12px;
+        overflow-wrap: anywhere;
+        min-height: 110px;
+        margin-top: 10px;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 320px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+      }
+      td,
+      th {
+        text-align: left;
+        padding: 7px 10px;
+        border-bottom: 1px solid #32424b;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #142129;
+        z-index: 3;
+      }
+      tr:hover {
+        background: #1b323a;
+      }
+      td button {
+        padding: 1px 6px;
+      }
+      footer {
+        padding: 12px 0;
+      }
+      #compare {
+        margin-top: 8px;
+      }
+      #axis {
+        margin-left: 100px;
+      }
+      @media (max-width: 680px) {
+        main {
+          padding: 14px;
+        }
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .metrics {
+          gap: 14px;
+        }
+        .metrics b {
+          font-size: 20px;
+        }
+        .tools label {
+          max-width: 100%;
+        }
+        select {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Chronos <span class="muted">/ Tick inspector</span></h1>
+        <span id="file" class="mono"></span>
+      </header>
+      <div class="metrics" id="metrics"></div>
+      <p id="scope" class="muted"></p>
+      <section id="terrain" hidden>
+        <h2>Ground navigation · <span id="ground-mode"></span></h2>
+        <p id="ground-totals"></p>
+        <p id="ground-outcomes" class="muted"></p>
+        <div class="split">
+          <div>
+            <h2>Terrain chunks <small>covered / requested</small></h2>
+            <div id="coverage"></div>
+            <p id="ground-area" class="muted"></p>
+          </div>
+          <div>
+            <div class="tools"><select id="product" aria-label="Ground computation"></select>
+              <button id="ground-pair">Used pair</button><button id="recovery">After edit</button></div>
+            <p id="job-info" class="mono"></p>
+            <div class="scroll"><table><thead><tr><th>Tick / age</th><th>Request · mob</th><th>Slot × calls</th><th>Decision</th></tr></thead>
+              <tbody id="consumers"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="tools">
+          <label>Dimension<select id="dimension"></select></label
+          ><label>Tick<select id="tick"></select></label><button id="best">Largest overlap</button
+          ><button id="stale">Stale</button><button id="wake">Wake</button
+          ><button id="zoom">Full tick</button>
+        </div>
+        <div id="timeline"></div>
+        <p id="axis" class="muted mono"></p>
+        <div class="legend">
+          <span><i class="accepted"></i>Applied</span><span><i class="fallback"></i>Fallback</span
+          ><span><i class="native"></i>Native / observed</span><span><i class="shadow"></i>Shadow</span
+          ><span><i class="wake"></i>Wake</span>
+        </div>
+      </section>
+      <section class="split">
+        <div>
+          <h2>Chunks <small>+X east · +Z south · gaps compressed</small></h2>
+          <div id="map"></div>
+          <p class="muted" id="proximity"></p>
+        </div>
+        <div>
+          <h2>Call details</h2>
+          <div class="mono" id="detail"></div>
+          <p class="muted" id="compare"></p>
+        </div>
+      </section>
+      <section>
+        <div class="tools">
+          <h2>Calls</h2>
+          <select aria-label="Filter calls" id="filter"></select
+          ><button id="clear">All chunks</button><span id="total" class="muted"></span>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Site / subject</th>
+                <th>Chunk</th>
+                <th>Owner tick</th>
+                <th>Mode</th>
+                <th>Outcome</th>
+                <th>Owner µs</th>
+                <th>Worker µs</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>
+        Each row is one eligible native call. Worker bars appear at submission, colored by the later owner
+        decision. The white inset marks the strongest overlapping pair. Times are monotonic within this capture. Widths below two pixels are enlarged. A dash means
+        unavailable, not zero.
+      </footer>
+    </main>
+    <script>
+      const data = {"name":"1-apply4","spans":[{"tick":701,"start":0,"end":5666,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":1,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=1,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.60575078554537},{"tick":701,"start":241250,"end":244166,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":2,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=2,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":23.13547060251855},{"tick":701,"start":289458,"end":291708,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":2,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=3,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":23.13547060251855},{"tick":701,"start":404625,"end":406666,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":3,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=4,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.32316150761897},{"tick":701,"start":511125,"end":513083,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":4,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=5,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.610838109190027},{"tick":701,"start":542416,"end":543958,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":4,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=6,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.610838109190027},{"tick":701,"start":644916,"end":647166,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":5,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=7,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.13371571556442},{"tick":701,"start":678208,"end":679916,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":5,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=8,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.13371571556442},{"tick":701,"start":783375,"end":785500,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":6,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=9,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.254213084267885},{"tick":701,"start":818250,"end":819833,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":6,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=10,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.254213084267885},{"tick":701,"start":923458,"end":925208,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":7,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=11,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.03867267171979},{"tick":701,"start":953333,"end":954708,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":7,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=12,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.03867267171979},{"tick":701,"start":1065500,"end":1067041,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":8,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=13,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.073740054644116},{"tick":701,"start":1232083,"end":1234333,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":9,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=14,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.03867267171979},{"tick":701,"start":1265541,"end":1267125,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":9,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=15,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.03867267171979},{"tick":701,"start":1363500,"end":1365416,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":10,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=16,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.073740054644116},{"tick":701,"start":1463708,"end":1465583,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":11,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=17,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.13371571556442},{"tick":701,"start":1491541,"end":1493000,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":11,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=18,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.13371571556442},{"tick":701,"start":1598125,"end":1600416,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":12,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=19,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.254213084267885},{"tick":701,"start":1626000,"end":1627583,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":12,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=20,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.254213084267885},{"tick":701,"start":1731500,"end":1733750,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":13,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=21,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.32316150761897},{"tick":701,"start":1856791,"end":1858833,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":14,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=22,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.610838109190027},{"tick":701,"start":1885625,"end":1887166,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":14,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=23,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.610838109190027},{"tick":701,"start":1976791,"end":1979041,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":15,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=24,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.60575078554537},{"tick":701,"start":2084375,"end":2086250,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":16,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=25,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":23.13547060251855},{"tick":701,"start":2180041,"end":2181916,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":17,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=26,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":43.591857037754195},{"tick":701,"start":2288166,"end":2290041,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":18,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=27,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.18670773233379},{"tick":701,"start":2386708,"end":2388666,"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"lifetime":19,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=28,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":43.31570154112709},{"tick":701,"start":2482791,"end":2484583,"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"lifetime":20,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=29,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":21.639085008382402},{"tick":701,"start":2611791,"end":2614041,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":21,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=30,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":23.13547060251855},{"tick":701,"start":2737958,"end":2740083,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":22,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=31,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.60575078554537},{"tick":701,"start":2766416,"end":2768083,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":22,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=32,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.60575078554537},{"tick":701,"start":2857666,"end":2859916,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":23,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=33,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.610838109190027},{"tick":701,"start":2963041,"end":2965041,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":24,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=34,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.32316150761897},{"tick":701,"start":2995333,"end":2997000,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":24,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=35,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.32316150761897},{"tick":701,"start":3139166,"end":3140958,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":25,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=36,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.254213084267885},{"tick":701,"start":3170875,"end":3173125,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":25,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=37,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.254213084267885},{"tick":701,"start":3297000,"end":3299375,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":26,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=38,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.13371571556442},{"tick":701,"start":3332791,"end":3334625,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":26,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=39,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.13371571556442},{"tick":701,"start":3445458,"end":3447416,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":27,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=40,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.073740054644116},{"tick":701,"start":3476291,"end":3477750,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":27,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=41,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.073740054644116},{"tick":701,"start":3579291,"end":3581250,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":28,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=42,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.03867267171979},{"tick":701,"start":3684416,"end":3686375,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":29,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=43,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.073740054644116},{"tick":701,"start":3712791,"end":3714083,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":29,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=44,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.073740054644116},{"tick":701,"start":3808041,"end":3810125,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":30,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=45,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.03867267171979},{"tick":701,"start":3907166,"end":3909291,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":31,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=46,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.254213084267885},{"tick":701,"start":3936083,"end":3937708,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":31,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=47,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.254213084267885},{"tick":701,"start":4035375,"end":4037500,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":32,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=48,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.13371571556442},{"tick":701,"start":4064458,"end":4066125,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":32,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=49,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.13371571556442},{"tick":701,"start":4182166,"end":4184375,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":33,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=50,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.610838109190027},{"tick":701,"start":4291458,"end":4293625,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":34,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=51,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.32316150761897},{"tick":701,"start":4320875,"end":4322250,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":34,"slot":2,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=52,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.32316150761897},{"tick":701,"start":4423333,"end":4425625,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":35,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=53,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":23.13547060251855},{"tick":701,"start":4541500,"end":4543708,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":36,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=54,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":42.60575078554537},{"tick":701,"start":4635416,"end":4637541,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":37,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=55,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":22.18670773233379},{"tick":701,"start":4744375,"end":4746666,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":38,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=56,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":43.591857037754195},{"tick":701,"start":4843125,"end":4845208,"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"lifetime":39,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=57,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":21.639085008382402},{"tick":701,"start":4943291,"end":4945375,"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"lifetime":40,"slot":1,"site":"GROUND","mode":"APPLY","size":0,"input":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink:net.minecraft.world.entity.npc.Villager:none","output":"request=58,searches=0,hazards=0,neighbors=0","reason":"withheld","distance":43.31570154112709}],"counts":{"withheld":77,"reached":131,"partial":61},"dropped":0,"lane":{"workers":4,"held":14,"bytes":43008,"queue":0,"running":0,"copiedNanos":1180080,"highWater":33,"submitted":66,"expired":0,"cancelled":0,"declined":{},"completed":66,"queueNanos":1434875997,"kernelNanos":961961,"kernelCpu":1169000,"unusedCpu":306000},"focus":701,"pairs":0,"overlap":null,"excerpt":true,"terrain":{"droppedUses":0,"retired":{"edit":27,"expired":25},"droppedJobs":0,"outcomes":{"pending":9557,"budget":1506,"applied":10623,"border":7581},"peakBytes":101376,"validations":10623,"validationNanos":1694769,"uses":[{"search":{"request":78,"subject":174,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4976711875,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":25},{"search":{"request":78,"subject":174,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4976884916,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":79,"subject":175,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":4979700000,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":7},{"search":{"request":79,"subject":175,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4979802500,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":80,"subject":176,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4980393208,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":25},{"search":{"request":80,"subject":176,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4980536125,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":3},{"search":{"request":81,"subject":177,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":4981239875,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":7},{"search":{"request":81,"subject":177,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4981336416,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":3},{"search":{"request":82,"subject":178,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4981970041,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":25},{"search":{"request":82,"subject":178,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4982074583,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":3},{"search":{"request":83,"subject":179,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":4982716541,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":7},{"search":{"request":83,"subject":179,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4982810208,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":3},{"search":{"request":84,"subject":180,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4983491333,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":25},{"search":{"request":84,"subject":180,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4983634666,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":3},{"search":{"request":85,"subject":181,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":4984271250,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":7},{"search":{"request":85,"subject":181,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4984366708,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":3},{"search":{"request":86,"subject":182,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4984907833,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":25},{"search":{"request":86,"subject":182,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4985016333,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":2},{"search":{"request":87,"subject":183,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":4985392416,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":7},{"search":{"request":87,"subject":183,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4985490125,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":2},{"search":{"request":88,"subject":184,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4985821916,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":88,"subject":184,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":48,"time":4985950833,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":89,"subject":185,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":20,"time":4986292500,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":89,"subject":185,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":48,"time":4986400416,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":90,"subject":186,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4986731666,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":90,"subject":186,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":48,"time":4986856583,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":3},{"search":{"request":91,"subject":187,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":20,"time":4987273750,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":91,"subject":187,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":48,"time":4987384416,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":3},{"search":{"request":92,"subject":188,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4987796708,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":92,"subject":188,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":48,"time":4987929958,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":3},{"search":{"request":93,"subject":189,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":20,"time":4988587541,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":93,"subject":189,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":48,"time":4988700125,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":3},{"search":{"request":94,"subject":190,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":4989380625,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":25},{"search":{"request":94,"subject":190,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":43,"time":4989484791,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":95,"subject":191,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":21,"time":4989955500,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":2,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":22},{"search":{"request":95,"subject":191,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":43,"time":4990103291,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"job":3,"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":96,"subject":194,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4991081416,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":25},{"search":{"request":96,"subject":194,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4991210375,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":1},{"search":{"request":97,"subject":195,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":4991651416,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":7},{"search":{"request":97,"subject":195,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4991746458,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":1},{"search":{"request":98,"subject":196,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4992151500,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":25},{"search":{"request":98,"subject":196,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4992253125,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":3},{"search":{"request":99,"subject":197,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":4992810916,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":7},{"search":{"request":99,"subject":197,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4992900458,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":3},{"search":{"request":100,"subject":198,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4993514541,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":25},{"search":{"request":100,"subject":198,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4993620333,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":3},{"search":{"request":101,"subject":199,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":4994223541,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":7},{"search":{"request":101,"subject":199,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4994316208,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":3},{"search":{"request":102,"subject":200,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4995117166,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":25},{"search":{"request":102,"subject":200,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4995219583,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":3},{"search":{"request":103,"subject":201,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":4995646375,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":7},{"search":{"request":103,"subject":201,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4995738125,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":3},{"search":{"request":104,"subject":202,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4996311375,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":25},{"search":{"request":104,"subject":202,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4996414750,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":2},{"search":{"request":105,"subject":203,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":4996749083,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":7},{"search":{"request":105,"subject":203,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":40,"time":4996841333,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":2},{"search":{"request":106,"subject":204,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4997165750,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":1},{"search":{"request":106,"subject":204,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":48,"time":4997295250,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":1},{"search":{"request":107,"subject":205,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":20,"time":4997646416,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":1},{"search":{"request":107,"subject":205,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":48,"time":4997757541,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":1},{"search":{"request":108,"subject":206,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4998136666,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":1},{"search":{"request":108,"subject":206,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":48,"time":4998264333,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":3},{"search":{"request":109,"subject":207,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":20,"time":4998700000,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":1},{"search":{"request":109,"subject":207,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":48,"time":4998805458,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":3},{"search":{"request":110,"subject":208,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":15,"time":4999186625,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":1},{"search":{"request":110,"subject":208,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":48,"time":4999312541,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":3},{"search":{"request":111,"subject":209,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":20,"time":5000582625,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":1},{"search":{"request":111,"subject":209,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":48,"time":5000692750,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":3},{"search":{"request":112,"subject":210,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":5001443958,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":25},{"search":{"request":112,"subject":210,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":43,"time":5001547250,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":1},{"search":{"request":113,"subject":212,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":18,"time":5002008125,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":25},{"search":{"request":113,"subject":212,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":43,"time":5002106750,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":3},{"search":{"request":114,"subject":213,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":21,"time":5002796208,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"job":6,"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"reason":"pending","calls":22},{"search":{"request":114,"subject":213,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":801},"slot":43,"time":5002881208,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"job":7,"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"reason":"pending","calls":3},{"search":{"request":138,"subject":187,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":863},"slot":20,"time":8071531916,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"pending","calls":1},{"search":{"request":143,"subject":174,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":15,"time":9971135541,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":7},{"search":{"request":143,"subject":174,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":258,"time":9972104666,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":144,"subject":175,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":11,"time":9972863791,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":2},{"search":{"request":144,"subject":175,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":259,"time":9973642750,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":144,"subject":175,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":286,"time":9973752291,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":1},"height":98},"job":21,"source":{"chunk":118,"lower":120,"upper":120,"resources":0},"reason":"pending","calls":1},{"search":{"request":145,"subject":176,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":16,"time":9974330583,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":2},{"search":{"request":145,"subject":176,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":262,"time":9975185166,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":145,"subject":176,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":327,"time":9975432625,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":1},"height":98},"job":21,"source":{"chunk":118,"lower":120,"upper":120,"resources":0},"reason":"pending","calls":1},{"search":{"request":146,"subject":177,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":21,"time":9975787708,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":3},{"search":{"request":146,"subject":177,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":262,"time":9976546125,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":147,"subject":178,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":13,"time":9977391875,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":25},{"search":{"request":147,"subject":178,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":80,"time":9977553708,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":147,"subject":178,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":356,"time":9978541125,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":1},"height":98},"job":21,"source":{"chunk":118,"lower":120,"upper":120,"resources":0},"reason":"pending","calls":1},{"search":{"request":148,"subject":179,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":16,"time":9978761416,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":6},{"search":{"request":148,"subject":179,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":79,"time":9978916500,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":149,"subject":180,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":15,"time":9980224000,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":1},{"search":{"request":149,"subject":180,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":174,"time":9980680791,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":150,"subject":181,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":16,"time":9981585375,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":6},{"search":{"request":150,"subject":181,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":118,"time":9981859291,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":151,"subject":182,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":15,"time":9983066791,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":1},{"search":{"request":151,"subject":182,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":234,"time":9983825375,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":152,"subject":183,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":13,"time":9984589500,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":6},{"search":{"request":152,"subject":183,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":175,"time":9985012958,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":153,"subject":184,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":10,"time":9985868041,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":23},{"search":{"request":153,"subject":184,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":228,"time":9986476416,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":153,"subject":184,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":290,"time":9986679083,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":1},"height":98},"job":21,"source":{"chunk":118,"lower":120,"upper":120,"resources":0},"reason":"pending","calls":1},{"search":{"request":154,"subject":185,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":13,"time":9987081541,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":20},{"search":{"request":154,"subject":185,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":227,"time":9987698500,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":155,"subject":192,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":21,"time":9988971291,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":2},{"search":{"request":155,"subject":192,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":272,"time":9989695041,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":155,"subject":192,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":334,"time":9989927333,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":1},"height":98},"job":21,"source":{"chunk":118,"lower":120,"upper":120,"resources":0},"reason":"pending","calls":1},{"search":{"request":156,"subject":193,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":26,"time":9990211791,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":3},{"search":{"request":156,"subject":193,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":901},"slot":272,"time":9990927000,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"pending","calls":1},{"search":{"request":176,"subject":175,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":903},"slot":4,"time":10067737750,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":1},{"search":{"request":180,"subject":174,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":10,"time":14972879208,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":20},{"search":{"request":180,"subject":174,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":101,"time":14973200500,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":181,"subject":175,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":10,"time":14974512333,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":23},{"search":{"request":181,"subject":175,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":111,"time":14974753791,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":181,"subject":175,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":352,"time":14975611916,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":1},"height":98},"job":21,"source":{"chunk":118,"lower":120,"upper":120,"resources":0},"reason":"applied","calls":1},{"search":{"request":182,"subject":176,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":10,"time":14975999333,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":2},{"search":{"request":182,"subject":176,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":160,"time":14976343750,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":182,"subject":176,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":246,"time":14976644333,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":1},"height":98},"job":21,"source":{"chunk":118,"lower":120,"upper":120,"resources":0},"reason":"applied","calls":1},{"search":{"request":183,"subject":177,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":13,"time":14977379041,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":18},{"search":{"request":183,"subject":177,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":102,"time":14977598500,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":184,"subject":178,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":10,"time":14978578666,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":21},{"search":{"request":184,"subject":178,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":158,"time":14978955083,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":184,"subject":178,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":344,"time":14979597375,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":1},"height":98},"job":21,"source":{"chunk":118,"lower":120,"upper":120,"resources":0},"reason":"applied","calls":1},{"search":{"request":185,"subject":179,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":13,"time":14980189958,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":18},{"search":{"request":185,"subject":179,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":157,"time":14980581250,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":186,"subject":180,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":16,"time":14981678083,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":20},{"search":{"request":186,"subject":180,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":276,"time":14982524666,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":187,"subject":182,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":14,"time":14983680625,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":1},{"search":{"request":187,"subject":182,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":297,"time":14984577333,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":188,"subject":183,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":13,"time":14985204291,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":18},{"search":{"request":188,"subject":183,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":269,"time":14985914166,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":189,"subject":184,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":10,"time":14986431500,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":21},{"search":{"request":189,"subject":184,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":218,"time":14987023541,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":1},"height":98},"job":21,"source":{"chunk":118,"lower":120,"upper":120,"resources":0},"reason":"applied","calls":1},{"search":{"request":189,"subject":184,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":298,"time":14987283000,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":190,"subject":185,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":13,"time":14987774166,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":18},{"search":{"request":190,"subject":185,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":297,"time":14988630750,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":191,"subject":188,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":16,"time":14989422750,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":18},{"search":{"request":191,"subject":188,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":68,"time":14989525375,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":192,"subject":193,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":16,"time":14991044250,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":18},{"search":{"request":192,"subject":193,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1001},"slot":111,"time":14991267125,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"job":15,"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"reason":"applied","calls":1},{"search":{"request":207,"subject":186,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1004},"slot":10,"time":15123227583,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":1},{"search":{"request":209,"subject":184,"caller":"net.minecraft.world.entity.ai.behavior.MoveToTargetSink","tick":1005},"slot":4,"time":15168437166,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"job":9,"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"reason":"applied","calls":1}],"submitted":66,"heldBytes":43008,"distinct":46,"lazy":false,"reused":33,"jobs":[{"job":2,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"tick":801,"request":78,"timing":{"submitted":801,"deadline":961,"queued":4976710416,"start":5006624916,"end":5006633000,"worker":"Chronos-4"},"uses":0,"requests":0,"retired":860,"retiredAt":7970107541,"reason":"edit"},{"job":3,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":98},"source":{"chunk":82,"lower":84,"upper":84,"resources":0},"tick":801,"request":78,"timing":{"submitted":801,"deadline":961,"queued":4976883083,"start":5006659833,"end":5006666625,"worker":"Chronos-4"},"uses":0,"requests":0,"retired":860,"retiredAt":7970209166,"reason":"edit"},{"job":6,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":96},"source":{"chunk":88,"lower":89,"upper":90,"resources":0},"tick":801,"request":96,"timing":{"submitted":801,"deadline":961,"queued":4991080208,"start":5006557666,"end":5006567000,"worker":"Chronos-3"},"uses":0,"requests":0,"retired":860,"retiredAt":7970963416,"reason":"edit"},{"job":7,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0},"height":98},"source":{"chunk":88,"lower":90,"upper":90,"resources":0},"tick":801,"request":96,"timing":{"submitted":801,"deadline":961,"queued":4991208625,"start":5006668750,"end":5006675166,"worker":"Chronos-4"},"uses":0,"requests":0,"retired":860,"retiredAt":7971005416,"reason":"edit"},{"job":15,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1},"height":98},"source":{"chunk":112,"lower":114,"upper":114,"resources":0},"tick":901,"request":143,"timing":{"submitted":901,"deadline":1061,"queued":9972103791,"start":10016325083,"end":10016366791,"worker":"Chronos-3"},"uses":108,"requests":13,"retired":1020,"retiredAt":15968178333,"reason":"edit"},{"job":9,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0},"height":96},"source":{"chunk":82,"lower":83,"upper":84,"resources":0},"tick":863,"request":138,"timing":{"submitted":863,"deadline":1023,"queued":8071529083,"start":8075770875,"end":8075782583,"worker":"Chronos-4"},"uses":2403,"requests":30,"retired":1020,"retiredAt":15968310708,"reason":"edit"},{"job":21,"tile":{"area":{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":1},"height":98},"source":{"chunk":118,"lower":120,"upper":120,"resources":0},"tick":901,"request":144,"timing":{"submitted":901,"deadline":1061,"queued":9973750916,"start":10016325541,"end":10016361416,"worker":"Chronos-4"},"uses":22,"requests":4,"retired":1062,"retiredAt":18025877583,"reason":"expired"}],"mode":"APPLY","proof":{"distinct":46,"reused":33,"searches":153,"pairs":27,"best":[15,21,35875]},"coverage":[{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":0,"requested":1681,"covered":623},{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":0,"requested":6903,"covered":3765},{"dimension":"minecraft:overworld","chunkX":21,"chunkZ":0,"requested":2954,"covered":1210},{"dimension":"minecraft:overworld","chunkX":21,"chunkZ":1,"requested":547,"covered":157},{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":1,"requested":1076,"covered":315},{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":1,"requested":317,"covered":97},{"dimension":"minecraft:overworld","chunkX":23,"chunkZ":0,"requested":1865,"covered":663},{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":0,"requested":7016,"covered":2579},{"dimension":"minecraft:overworld","chunkX":25,"chunkZ":0,"requested":2494,"covered":847},{"dimension":"minecraft:overworld","chunkX":25,"chunkZ":1,"requested":404,"covered":0},{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":1,"requested":995,"covered":3},{"dimension":"minecraft:overworld","chunkX":23,"chunkZ":1,"requested":285,"covered":0},{"dimension":"minecraft:overworld","chunkX":20,"chunkZ":-1,"requested":766,"covered":203},{"dimension":"minecraft:overworld","chunkX":21,"chunkZ":-1,"requested":372,"covered":102},{"dimension":"minecraft:overworld","chunkX":19,"chunkZ":-1,"requested":190,"covered":39},{"dimension":"minecraft:overworld","chunkX":24,"chunkZ":-1,"requested":783,"covered":0},{"dimension":"minecraft:overworld","chunkX":23,"chunkZ":-1,"requested":274,"covered":12},{"dimension":"minecraft:overworld","chunkX":25,"chunkZ":-1,"requested":345,"covered":8}],"recovery":{"old":2,"edit":860,"new":9,"miss":863,"hit":901}},"comparison":[["1-apply4",500,8.765458,7.370794]]};
+      const byId = (id) => document.getElementById(id),
+        text = (id, value) => (byId(id).textContent = value);
+      const make = (tag, parent, value) => {
+        const node = document.createElement(tag);
+        parent.append(node);
+        if (value != null) node.textContent = value;
+        return node;
+      };
+      const options = (id, values) => {
+        byId(id).replaceChildren();
+        for (const value of new Set(values)) make("option", byId(id), value);
+      };
+      const us = (nanos) => (nanos == null ? "—" : (nanos / 1000).toFixed(2)),
+        chunk = (span) => `${span.chunkX},${span.chunkZ}`;
+      const kind = (span) =>
+        span.mode === "SHADOW"
+          ? "shadow"
+          : span.site === "GROUND" ? "native"
+          : span.reason === "wake"
+            ? "wake"
+            : ["accepted", "eager", "sync", "sleep", "cached"].includes(span.reason)
+              ? "accepted"
+              : span.mode === "OBSERVE" || ["native", "idle-native-callback"].includes(span.reason)
+                ? "native"
+                : "fallback";
+      let zoom = true,
+        area = null;
+      text("file", data.name + " · " + (data.lane?.workers ?? "—") + " workers");
+      const terrain = data.terrain, proof = terrain?.proof;
+      for (const [label, value] of terrain ? [
+        ["AI worker jobs used", proof?.distinct ?? "—"], ["Reused across searches", proof?.reused ?? "—"],
+        ["Used pairs", proof?.pairs ?? "—"], ["Longest overlap (µs)", us(proof?.best?.[2])],
+        ["Lane unused CPU (µs)", us(data.lane?.unusedCpu)],
+      ] : [
+        ["Worker orders used", data.counts.accepted ?? 0],
+        ["Overlapping pairs", data.pairs],
+        ["Longest overlap", us(data.overlap) + (data.overlap ? " µs" : "")],
+        ["Stale", data.counts.stale ?? 0],
+        ["Wakes", data.counts.wake ?? 0],
+      ]) {
+        const metric = make("div", byId("metrics"));
+        make("small", metric, label);
+        make("b", metric, value);
+      }
+      text(
+        "scope",
+        `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks and slots only" : "all recorded calls"} · ${terrain ? "Ground pairs require real villager AI consumers. Owner rows show whole searches, not replacements." : "Overlaps count only applied orders from different workers and chunks."}`,
+      );
+      if (terrain) {
+        byId("terrain").hidden = false;
+        const { jobs, uses, coverage, recovery } = terrain;
+        const product = byId("product"), pair = proof?.best;
+        text("ground-mode", terrain.mode + (terrain.lazy ? " · lazy scan" : data.lane.workers ? " · worker table" : " · owner table"));
+        text("ground-totals", `${terrain.submitted} submitted · ${terrain.distinct} consulted · ${terrain.reused} reused · ${terrain.heldBytes} B held / ${terrain.peakBytes} B peak · ${terrain.droppedJobs} jobs and ${terrain.droppedUses} decisions dropped`);
+        text("ground-outcomes", Object.entries(terrain.outcomes).map(([reason, count]) => `${reason}: ${count}`).join(" · ") +
+          (terrain.mismatch ? ` · ${terrain.mismatch}` : "") + (terrain.mode === "SHADOW" ? " · Matches kept native results." : ""));
+        const axis = key => [...new Set(coverage.map(area => area[key]))].sort((left, right) => left - right);
+        const east = axis("chunkX"), south = axis("chunkZ"), grid = byId("coverage");
+        grid.style.gridTemplateColumns = `repeat(${east.length}, minmax(90px,1fr))`;
+        const marks = new Map(), dimensions = [...new Set(coverage.map(area => area.dimension))];
+        const location = area => dimensions.length > 1 ? `${area.dimension} ${chunk(area)}` : chunk(area);
+        function showJob(id) {
+          const job = jobs.find(entry => entry.job === id);
+          byId("consumers").replaceChildren();
+          for (const [key, mark] of marks) mark.setAttribute("aria-pressed", !!job && key === location(job.tile.area));
+          if (!job) {
+            text("job-info", "No computation recorded here.");
+            product.selectedIndex = -1;
+            return;
+          }
+          product.value = id;
+          const timing = job.timing, source = job.source;
+          text("job-info", `#${id} · ${chunk(job.tile.area)} Y${job.tile.height} · chunk/sections/reload ${source.chunk}/${source.lower}/${source.upper}/${source.resources} · submitted by request ${job.request} at ${job.tick} · ` +
+            (timing ? `${timing.worker} · queued ${us(timing.start - timing.queued)} µs · ${us(timing.start)}–${us(timing.end)} µs · deadline ${timing.deadline}` : "no recorded completion") +
+            ` · ${job.reason}${job.retired >= 0 ? " at " + job.retired : ""} · ${job.uses} decisions in ${job.requests} requests`);
+          for (const use of uses.filter(entry => entry.job === id)) {
+            const row = make("tr", byId("consumers")), search = use.search;
+            row.title = search.caller;
+            for (const value of [`${search.tick} / +${search.tick - job.tick}`, `${search.request} · ${search.subject}`, `${use.slot} × ${use.calls}`, use.reason]) make("td", row, value);
+          }
+        }
+        for (const job of jobs) make("option", product, `#${job.job} · ${job.timing?.worker ?? "—"} · ${chunk(job.tile.area)} · ${job.reason}`).value = job.job;
+        for (const area of coverage) {
+          const key = location(area), mark = make("button", grid, `${key} · ${area.covered}/${area.requested}`);
+          marks.set(key, mark);
+          mark.style.gridColumn = east.indexOf(area.chunkX) + 1;
+          mark.style.gridRow = dimensions.indexOf(area.dimension) * south.length + south.indexOf(area.chunkZ) + 1;
+          if (!area.covered) mark.className = "empty";
+          mark.onclick = () => showJob(jobs.find(job => location(job.tile.area) === key && job.uses)?.job ?? jobs.find(job => location(job.tile.area) === key)?.job);
+        }
+        product.onchange = () => showJob(Number(product.value));
+        byId("ground-pair").disabled = !pair;
+        byId("ground-pair").onclick = () => showJob(Number(product.value) === pair[0] ? pair[1] : pair[0]);
+        byId("recovery").disabled = !recovery;
+        byId("recovery").onclick = () => showJob(Number(product.value) === recovery.new ? recovery.old : recovery.new);
+        text("ground-area", (pair ? `Overlap #${pair[0]} + #${pair[1]}. ` : "") + (recovery ? `Edit ${recovery.edit} retired #${recovery.old}. Native at ${recovery.miss}, #${recovery.new} applied at ${recovery.hit}.` : ""));
+        showJob(pair?.[0] ?? jobs[0]?.job);
+      }
+      text(
+        "compare",
+        data.comparison
+          .map(
+            ([name, count, p95, cpu]) =>
+              `${name} (${count} ticks): p95 ${p95.toFixed(2)} ms · owner CPU ${cpu.toFixed(2)} ms/tick`,
+          )
+          .join("  /  "),
+      );
+      options(
+        "dimension",
+        data.spans.map((span) => span.dimension),
+      );
+      options("filter", ["All outcomes", ...data.spans.map((span) => span.reason)]);
+      function select(span) {
+        const job = span.prediction;
+        text(
+          "detail",
+          `${span.site} #${span.lifetime} · ${span.mode} / ${span.reason} · chunk ${chunk(span)} · owner tick ${span.tick} · eligible slot ${span.slot}, settled through ${span.slot} · ${span.size} units · ${us(span.end - span.start)} µs on owner. ` +
+            (job
+              ? `${job.worker} submitted ${job.submitted} → deadline ${job.deadline} · queued ${us(job.start - job.queued)} µs · computed ${us(job.end - job.start)} µs. `
+              : "") +
+            `Input ${span.input ?? "—"} → ${span.output ?? "—"}.`,
+        );
+        text(
+          "proximity",
+          `Chunk ${chunk(span)} · nearest player: ${span.distance == null ? "—" : span.distance.toFixed(1) + " blocks"}`,
+        );
+        document
+          .querySelectorAll(".bar")
+          .forEach((bar) => bar.setAttribute("aria-pressed", bar.span === span));
+      }
+      function draw() {
+        const tick = Number(byId("tick").value),
+          dimension = byId("dimension").value;
+        const all = data.spans.filter(
+          (span) =>
+            span.dimension === dimension && (span.tick === tick || span.prediction?.submitted === tick),
+        );
+        const calls = all.filter(
+          (span) =>
+            (area === null || area === chunk(span)) &&
+            (byId("filter").selectedIndex === 0 || span.reason === byId("filter").value),
+        );
+        const jobs = calls.filter((span) => span.prediction?.submitted === tick),
+          lanes = new Map([["Owner", []]]);
+        for (const span of calls) {
+          if (span.tick === tick) lanes.get("Owner").push([span, span]);
+          if (span.prediction?.submitted === tick) {
+            const job = span.prediction;
+            if (!lanes.has(job.worker)) lanes.set(job.worker, []);
+            lanes.get(job.worker).push([span, job]);
+          }
+        }
+        const domain =
+          zoom && jobs.length
+            ? jobs.map((span) => span.prediction)
+            : [...lanes.values()].flat().map((pair) => pair[1]);
+        const start = Math.min(...domain.map((item) => item.start)),
+          end = Math.max(...domain.map((item) => item.end)),
+          width = Math.max(1, end - start);
+        byId("timeline").replaceChildren();
+        text("zoom", zoom ? "Full tick" : "Zoom workers");
+        for (const [name, entries] of lanes) {
+          const lane = make("div", byId("timeline"));
+          lane.className = "lane";
+          make("span", lane, name);
+          const track = make("div", lane);
+          track.className = "track";
+          for (const [span, event] of entries) {
+            if (event.end < start || event.start > end) continue;
+            const bar = make("button", track);
+            bar.className = "bar " + kind(span) + (span.highlight && event === span.prediction ? " pair" : "");
+            bar.span = span;
+            bar.title = `${span.site} ${chunk(span)} · ${span.reason} · ${us(event.end - event.start)} µs`;
+            bar.setAttribute("aria-label", bar.title);
+            bar.style.left = ((Math.max(start, event.start) - start) / width) * 100 + "%";
+            bar.style.width = ((Math.min(end, event.end) - Math.max(start, event.start)) / width) * 100 + "%";
+            bar.onclick = () => select(span);
+          }
+        }
+        text(
+          "axis",
+          domain.length
+            ? `0 → ${us(width)} µs · ${zoom && jobs.length ? "worker window" : "recorded spans"} · tick ${tick}`
+            : "No spans for this filter",
+        );
+        const map = byId("map");
+        map.replaceChildren();
+        const unique = [...new Map(all.map((span) => [chunk(span), span])).values()];
+        const ranks = (axis) =>
+          new Map(
+            [...new Set(unique.map((span) => span[axis]))]
+              .sort((left, right) => left - right)
+              .map((value, index) => [value, index + 1]),
+          );
+        const columns = ranks("chunkX"),
+          rows = ranks("chunkZ");
+        map.style.gridTemplateColumns = `repeat(${columns.size},minmax(54px,1fr))`;
+        map.style.gridTemplateRows = `repeat(${rows.size},minmax(28px,1fr))`;
+        for (const span of unique) {
+          const mark = make("button", map, chunk(span));
+          mark.style.gridColumn = columns.get(span.chunkX);
+          mark.style.gridRow = rows.get(span.chunkZ);
+          mark.setAttribute("aria-pressed", area === chunk(span));
+          mark.onclick = () => {
+            area = area === chunk(span) ? null : chunk(span);
+            draw();
+          };
+        }
+        byId("rows").replaceChildren();
+        text("total", `${calls.length} calls${area ? " · chunk " + area : ""}`);
+        for (const span of calls) {
+          const row = make("tr", byId("rows")),
+            button = make("button", make("td", row), `${span.site} #${span.lifetime}`);
+          button.onclick = () => select(span);
+          const job = span.prediction;
+          for (const value of [
+            chunk(span),
+            span.tick,
+            span.mode,
+            span.reason,
+            us(span.end - span.start),
+            job ? us(job.end - job.start) : "—",
+          ])
+            make("td", row, value);
+        }
+        if (calls.length) select(jobs.find((span) => span.reason === "accepted") ?? calls[0]);
+        else {
+          text("detail", "No matching calls.");
+          text("proximity", "");
+        }
+      }
+      function refresh(tick) {
+        area = null;
+        const list = data.spans.filter((span) => span.dimension === byId("dimension").value);
+        options(
+          "tick",
+          list
+            .flatMap((span) => (span.prediction ? [span.tick, span.prediction.submitted] : [span.tick]))
+            .sort((first, second) => first - second),
+        );
+        if (tick != null) byId("tick").value = tick;
+        draw();
+      }
+      function jump(reason) {
+        const span = data.spans.find((entry) =>
+          reason === "best"
+            ? entry.prediction?.submitted === data.focus && entry.highlight
+            : entry.reason === reason,
+        );
+        if (!span) return;
+        byId("dimension").value = span.dimension;
+        byId("filter").selectedIndex = 0;
+        zoom = !!span.prediction;
+        refresh(span.prediction?.submitted ?? span.tick);
+        select(span);
+      }
+      for (const reason of ["best", "stale", "wake"]) {
+        byId(reason).disabled = reason === "best" ? !data.pairs : !data.counts[reason];
+        byId(reason).onclick = () => jump(reason);
+      }
+      byId("dimension").onchange = () => refresh();
+      byId("tick").onchange = () => {
+        area = null;
+        draw();
+      };
+      byId("filter").onchange = draw;
+      byId("clear").onclick = () => {
+        area = null;
+        draw();
+      };
+      byId("zoom").onclick = () => {
+        zoom = !zoom;
+        draw();
+      };
+      if (data.pairs) jump("best");
+      else refresh();
+    </script>
+  </body>
+</html>

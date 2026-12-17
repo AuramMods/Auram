@@ -5,11 +5,67 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from chronos_compare import overlaps, summary
+from chronos_compare import ground_proof, overlaps, summary
+
+
+def area_key(area):
+    return area['dimension'], area['chunkX'], area['chunkZ']
+
+
+def tile_key(tile):
+    return area_key(tile['area']), tile['height']
+
+
+def ground_data(trace, excerpt):
+    terrain = trace.get('terrain')
+    if not terrain:
+        return None
+    proof = ground_proof(trace)
+    jobs, uses = terrain['jobs'], terrain['uses']
+    terrain['mode'] = trace['modes']['GROUND']
+    terrain['proof'] = proof
+    coverage = {}
+    pending, recovered = {}, None
+    for job in jobs:
+        if job['reason'] == 'edit':
+            pending.setdefault(tile_key(job['tile']), []).append(job)
+    misses = {}
+    for use in uses:
+        area = use['tile']['area']
+        counts = coverage.setdefault(area_key(area), dict(**area, requested=0, covered=0))
+        counts['requested'] += use['calls']
+        if use['reason'] in ('applied', 'matched', 'lazy'):
+            counts['covered'] += use['calls']
+        if recovered:
+            continue
+        key = tile_key(use['tile'])
+        if use['reason'] == 'pending' and key in pending:
+            for job in pending[key]:
+                if job['retired'] <= use['search']['tick'] and job['retiredAt'] < use['time'] and job['job'] < use['job']:
+                    misses.setdefault(use['job'], (job, use))
+        if use['reason'] == 'applied' and use['job'] in misses:
+            prior, miss = misses[use['job']]
+            recovered = dict(old=prior['job'], edit=prior['retired'], new=use['job'],
+                             miss=miss['search']['tick'], hit=use['search']['tick'])
+    terrain['coverage'] = list(coverage.values())
+    terrain['recovery'] = recovered
+    if excerpt:
+        keep = set(proof['best'][:2] if proof and proof['best'] else [])
+        if recovered:
+            keep.update((recovered['old'], recovered['new']))
+        keep.update(job['job'] for job in jobs[:4])
+        terrain['jobs'] = [job for job in jobs if job['job'] in keep]
+        selected = {}
+        for use in uses:
+            if use['job'] in keep:
+                selected.setdefault((use['job'], use['search']['request'], use['reason']), use)
+        terrain['uses'] = list(selected.values())
+    return terrain
 
 
 def load(path, excerpt):
     trace = json.loads(path.read_text())
+    terrain = ground_data(trace, excerpt)
     spans = trace.pop('spans')
     if not spans:
         raise ValueError(f'{path.name}: no spans. Start a capture before exporting.')
@@ -31,6 +87,15 @@ def load(path, excerpt):
                 selected.add(event.get('prediction', {}).get('submitted', event['tick']))
         spans = [span for span in spans if span['tick'] in selected or span.get('prediction', {}).get('submitted') in selected]
     base = min(span.get('prediction', {}).get('queued', span['start']) for span in spans)
+    if terrain:
+        for job in terrain['jobs']:
+            if timing := job.get('timing'):
+                for stamp in ('start', 'end', 'queued'):
+                    timing[stamp] -= base
+            if job.get('retiredAt', -1) >= 0:
+                job['retiredAt'] -= base
+        for use in terrain['uses']:
+            use['time'] -= base
     for span in spans:
         span.pop('position', None)
         for stamp in ('start', 'end'):
@@ -39,7 +104,8 @@ def load(path, excerpt):
             for stamp in ('start', 'end', 'queued'):
                 job[stamp] -= base
     return dict(name=path.stem.removesuffix('-trace'), spans=spans, counts=counts, dropped=trace['dropped'],
-                lane=trace.get('lane'), focus=focus, pairs=pairs, overlap=best[2] if best else None, excerpt=excerpt)
+                lane=trace.get('lane'), focus=focus, pairs=pairs, overlap=best[2] if best else None, excerpt=excerpt,
+                terrain=terrain)
 
 
 def render(trace, baseline, output, excerpt):

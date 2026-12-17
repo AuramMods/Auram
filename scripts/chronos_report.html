@@ -101,7 +101,8 @@
         grid-template-columns: minmax(230px, 1fr) 2fr;
         gap: 24px;
       }
-      #map {
+      .split > div { min-width: 0; }
+      #map, #coverage {
         display: grid;
         height: 170px;
         margin-top: 10px;
@@ -113,16 +114,20 @@
         border-radius: 8px;
         overflow: auto;
       }
-      #map button {
+      #map button, #coverage button {
         place-self: center;
         padding: 2px 5px;
         font: 12px monospace;
         color: #9ff0da;
         background: #153f3b;
       }
-      #map button[aria-pressed="true"] {
+      #map button[aria-pressed="true"], #coverage button[aria-pressed="true"] {
         background: #205958;
+        outline: 1px solid #70d9cb;
       }
+      #coverage button.empty { color: #ffae74; background: #412d24; }
+      #product { max-width: 100%; }
+      #terrain p { margin: 8px 0; overflow-wrap: anywhere; }
       .lane {
         flex-wrap: nowrap;
         margin: 8px 0;
@@ -257,6 +262,25 @@
       </header>
       <div class="metrics" id="metrics"></div>
       <p id="scope" class="muted"></p>
+      <section id="terrain" hidden>
+        <h2>Ground navigation · <span id="ground-mode"></span></h2>
+        <p id="ground-totals"></p>
+        <p id="ground-outcomes" class="muted"></p>
+        <div class="split">
+          <div>
+            <h2>Terrain chunks <small>covered / requested</small></h2>
+            <div id="coverage"></div>
+            <p id="ground-area" class="muted"></p>
+          </div>
+          <div>
+            <div class="tools"><select id="product" aria-label="Ground computation"></select>
+              <button id="ground-pair">Used pair</button><button id="recovery">After edit</button></div>
+            <p id="job-info" class="mono"></p>
+            <div class="scroll"><table><thead><tr><th>Tick / age</th><th>Request · mob</th><th>Slot × calls</th><th>Decision</th></tr></thead>
+              <tbody id="consumers"></tbody></table></div>
+          </div>
+        </div>
+      </section>
       <section>
         <div class="tools">
           <label>Dimension<select id="dimension"></select></label
@@ -332,6 +356,7 @@
       const kind = (span) =>
         span.mode === "SHADOW"
           ? "shadow"
+          : span.site === "GROUND" ? "native"
           : span.reason === "wake"
             ? "wake"
             : ["accepted", "eager", "sync", "sleep", "cached"].includes(span.reason)
@@ -342,7 +367,12 @@
       let zoom = true,
         area = null;
       text("file", data.name + " · " + (data.lane?.workers ?? "—") + " workers");
-      for (const [label, value] of [
+      const terrain = data.terrain, proof = terrain?.proof;
+      for (const [label, value] of terrain ? [
+        ["AI worker jobs used", proof?.distinct ?? "—"], ["Reused across searches", proof?.reused ?? "—"],
+        ["Used pairs", proof?.pairs ?? "—"], ["Longest overlap (µs)", us(proof?.best?.[2])],
+        ["Lane unused CPU (µs)", us(data.lane?.unusedCpu)],
+      ] : [
         ["Worker orders used", data.counts.accepted ?? 0],
         ["Overlapping pairs", data.pairs],
         ["Longest overlap", us(data.overlap) + (data.overlap ? " µs" : "")],
@@ -355,8 +385,58 @@
       }
       text(
         "scope",
-        `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks only" : "all recorded calls"} · overlaps count only applied orders from different workers and chunks.`,
+        `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks and slots only" : "all recorded calls"} · ${terrain ? "Ground pairs require real villager AI consumers. Owner rows show whole searches, not replacements." : "Overlaps count only applied orders from different workers and chunks."}`,
       );
+      if (terrain) {
+        byId("terrain").hidden = false;
+        const { jobs, uses, coverage, recovery } = terrain;
+        const product = byId("product"), pair = proof?.best;
+        text("ground-mode", terrain.mode + (terrain.lazy ? " · lazy scan" : data.lane.workers ? " · worker table" : " · owner table"));
+        text("ground-totals", `${terrain.submitted} submitted · ${terrain.distinct} consulted · ${terrain.reused} reused · ${terrain.heldBytes} B held / ${terrain.peakBytes} B peak · ${terrain.droppedJobs} jobs and ${terrain.droppedUses} decisions dropped`);
+        text("ground-outcomes", Object.entries(terrain.outcomes).map(([reason, count]) => `${reason}: ${count}`).join(" · ") +
+          (terrain.mismatch ? ` · ${terrain.mismatch}` : "") + (terrain.mode === "SHADOW" ? " · Matches kept native results." : ""));
+        const axis = key => [...new Set(coverage.map(area => area[key]))].sort((left, right) => left - right);
+        const east = axis("chunkX"), south = axis("chunkZ"), grid = byId("coverage");
+        grid.style.gridTemplateColumns = `repeat(${east.length}, minmax(90px,1fr))`;
+        const marks = new Map(), dimensions = [...new Set(coverage.map(area => area.dimension))];
+        const location = area => dimensions.length > 1 ? `${area.dimension} ${chunk(area)}` : chunk(area);
+        function showJob(id) {
+          const job = jobs.find(entry => entry.job === id);
+          byId("consumers").replaceChildren();
+          for (const [key, mark] of marks) mark.setAttribute("aria-pressed", !!job && key === location(job.tile.area));
+          if (!job) {
+            text("job-info", "No computation recorded here.");
+            product.selectedIndex = -1;
+            return;
+          }
+          product.value = id;
+          const timing = job.timing, source = job.source;
+          text("job-info", `#${id} · ${chunk(job.tile.area)} Y${job.tile.height} · chunk/sections/reload ${source.chunk}/${source.lower}/${source.upper}/${source.resources} · submitted by request ${job.request} at ${job.tick} · ` +
+            (timing ? `${timing.worker} · queued ${us(timing.start - timing.queued)} µs · ${us(timing.start)}–${us(timing.end)} µs · deadline ${timing.deadline}` : "no recorded completion") +
+            ` · ${job.reason}${job.retired >= 0 ? " at " + job.retired : ""} · ${job.uses} decisions in ${job.requests} requests`);
+          for (const use of uses.filter(entry => entry.job === id)) {
+            const row = make("tr", byId("consumers")), search = use.search;
+            row.title = search.caller;
+            for (const value of [`${search.tick} / +${search.tick - job.tick}`, `${search.request} · ${search.subject}`, `${use.slot} × ${use.calls}`, use.reason]) make("td", row, value);
+          }
+        }
+        for (const job of jobs) make("option", product, `#${job.job} · ${job.timing?.worker ?? "—"} · ${chunk(job.tile.area)} · ${job.reason}`).value = job.job;
+        for (const area of coverage) {
+          const key = location(area), mark = make("button", grid, `${key} · ${area.covered}/${area.requested}`);
+          marks.set(key, mark);
+          mark.style.gridColumn = east.indexOf(area.chunkX) + 1;
+          mark.style.gridRow = dimensions.indexOf(area.dimension) * south.length + south.indexOf(area.chunkZ) + 1;
+          if (!area.covered) mark.className = "empty";
+          mark.onclick = () => showJob(jobs.find(job => location(job.tile.area) === key && job.uses)?.job ?? jobs.find(job => location(job.tile.area) === key)?.job);
+        }
+        product.onchange = () => showJob(Number(product.value));
+        byId("ground-pair").disabled = !pair;
+        byId("ground-pair").onclick = () => showJob(Number(product.value) === pair[0] ? pair[1] : pair[0]);
+        byId("recovery").disabled = !recovery;
+        byId("recovery").onclick = () => showJob(Number(product.value) === recovery.new ? recovery.old : recovery.new);
+        text("ground-area", (pair ? `Overlap #${pair[0]} + #${pair[1]}. ` : "") + (recovery ? `Edit ${recovery.edit} retired #${recovery.old}. Native at ${recovery.miss}, #${recovery.new} applied at ${recovery.hit}.` : ""));
+        showJob(pair?.[0] ?? jobs[0]?.job);
+      }
       text(
         "compare",
         data.comparison

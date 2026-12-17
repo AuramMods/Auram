@@ -83,6 +83,13 @@ def stage(args):
                            stdin=subprocess.DEVNULL, check=True, timeout=args.timeout)
         if args.smoke and not (root / 'chronos-pass.txt').exists():
             raise SystemExit(f'Fixture did not finish. Inspect {root}/console.log')
+        loaded = root / 'chronos-loaded.json'
+        if loaded.exists():
+            manifest['runtime'] = runtime = json.loads(loaded.read_text())
+            (root / 'lab.json').write_text(json.dumps(manifest, indent=2))
+            for mod, jar in [('auram', 'Auram.jar'), ('auram_patch_smoke', 'chronos-lab.jar')]:
+                if runtime[mod]['sha256'] != manifest['jars'][jar]:
+                    raise SystemExit(f'Loaded {mod} differs from staged {jar}. Inspect {root}/lab.json')
 
 
 if __name__ == '__main__':

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Compare paired Chronos lab observations and summarize independent timing windows."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import csv
 from itertools import zip_longest
 import json
+import re
 from math import ceil
 from pathlib import Path
 from statistics import mean, median
@@ -24,6 +25,108 @@ def overlaps(spans):
                 continue
             yield other, current, min(prior['end'], job['end']) - job['start']
         active.append(current)
+
+
+SINK = 'net.minecraft.world.entity.ai.behavior.MoveToTargetSink'
+WALK = ':net.minecraft.world.entity.npc.Villager:net.minecraft.world.level.pathfinder.WalkNodeEvaluator'
+
+
+def ground_proof(trace):
+    """Join jobs to real use slots, then intersect distinct execution intervals, never use counts."""
+    terrain = trace.get('terrain', {})
+    if terrain.get('mismatch') or terrain.get('outcomes', {}).get('mismatch'):
+        raise ValueError('ground shadow mismatch')
+    if not terrain or trace.get('modes', {}).get('GROUND') != 'APPLY' or not trace['lane']['workers']:
+        return None
+    if trace['dropped'] or terrain['droppedUses'] or terrain['droppedJobs'] or not trace['spans']:
+        return None
+    requests = {}
+    for span in trace['spans']:
+        if span['site'] != 'GROUND':
+            continue
+        values = dict(part.split('=', 1) for part in span['output'].split(','))
+        request = int(values['request'])
+        if request in requests:
+            raise ValueError('duplicate request')
+        requests[request] = span, int(values['hazards']), int(values['searches'])
+    jobs, executions = {}, set()
+    for job in terrain['jobs']:
+        identity = job['job']
+        if identity <= 0 or identity in jobs:
+            raise ValueError('duplicate ground job')
+        jobs[identity] = job
+        timing = job.get('timing')
+        if timing:
+            execution = timing['worker'], timing['start']
+            if execution in executions:
+                raise ValueError('duplicate ground execution')
+            executions.add(execution)
+    consumers, all_requests = defaultdict(set), defaultdict(set)
+    subjects, calls, last = {}, Counter(), Counter()
+    for use in terrain['uses']:
+        if use['reason'] != 'applied':
+            continue
+        search, identity = use['search'], use['job']
+        request, tick = search['request'], search['tick']
+        if identity not in jobs or request not in requests:
+            raise ValueError('orphan ground use')
+        job = jobs[identity]
+        span, hazards, searches = requests[request]
+        timing = job.get('timing')
+        submitted = requests.get(job['request'])
+        end_slot = use['slot'] + use['calls'] - 1
+        if (not timing or not submitted or not re.fullmatch(r'Chronos-\d+', timing['worker'])
+                or job['tile'] != use['tile'] or job['source'] != use['source']
+                or span['dimension'] != job['tile']['area']['dimension']
+                or not submitted[0]['start'] <= timing['queued'] <= submitted[0]['end']
+                or not submitted[0]['tick'] == job['tick'] == timing['submitted'] < tick <= timing['deadline']
+                or not timing['queued'] <= timing['start'] < timing['end'] <= use['time']
+                or job['retired'] >= 0 and (job['retired'] < tick or job.get('retiredAt', -1) <= use['time'])
+                or span['mode'] != 'APPLY' or span['tick'] != tick or not span['start'] <= use['time'] <= span['end']
+                or span['input'] != search['caller'] + WALK or searches != 1
+                or subjects.setdefault(search['subject'], span['lifetime']) != span['lifetime']
+                or not last[request] < use['slot'] <= end_slot <= hazards):
+            raise ValueError(f'invalid ground use job={identity} request={request}')
+        last[request] = end_slot
+        calls[identity] += use['calls']
+        all_requests[identity].add(request)
+        if search['caller'] == SINK:
+            consumers[identity].add(request)
+    if (len(jobs) != terrain['submitted'] or sum(calls.values()) != terrain['outcomes'].get('applied', 0)
+            or any(job['uses'] != calls[key] or job['requests'] != len(all_requests[key]) for key, job in jobs.items())):
+        raise ValueError('inconsistent ground use totals')
+    spans = [dict(**jobs[key]['tile']['area'], prediction=jobs[key]['timing'], job=key,
+                  reason='accepted', mode='APPLY') for key in consumers]
+    pairs = [(left['job'], right['job'], duration) for left, right, duration in overlaps(spans)]
+    return dict(distinct=len(consumers), reused=sum(len(ids) > 1 for ids in consumers.values()),
+                searches=len(set().union(*consumers.values())), pairs=len(pairs),
+                best=max(pairs, key=lambda pair: pair[2], default=None))
+
+
+def verify_ground(directory):
+    proved = False
+    for path in sorted(directory.glob('*-trace.json')):
+        result = ground_proof(json.loads(path.read_text()))
+        print(path.name, result if result is not None else 'no complete ground worker apply capture')
+        if result and result['pairs'] and result['reused']:
+            proved = True
+    if not proved:
+        raise ValueError('No accepted cross-chunk ground overlap and cross-search reuse')
+
+
+def verify_routes(directory):
+    reference = directory / 'routes-off.csv'
+    for mode, required in [('shadow', ('matched', 'changed')), ('lazy', ('lazy', 'unsupported')),
+                           ('memo', ('applied', 'changed')), ('workers', ('applied', 'changed', 'pending'))]:
+        count = compare(reference, directory / f'routes-{mode}.csv')
+        trace = json.loads((directory / f'routes-{mode}.json').read_text())
+        terrain = trace['terrain']
+        outcomes = terrain['outcomes']
+        if (terrain.get('mismatch') or outcomes.get('mismatch') or not all(outcomes.get(key) for key in required)
+                or (trace['modes']['GROUND'] != ('SHADOW' if mode == 'shadow' else 'APPLY'))
+                or bool(trace['lane']['workers']) != (mode in ('workers', 'shadow'))):
+            raise ValueError(f'{mode}: incomplete route exercise or mismatch: {outcomes}')
+        print(f'{mode}: {count} matching route rows, {outcomes}')
 
 
 def compare(reference, candidate):
@@ -86,6 +189,27 @@ def summary(path):
             result['calls_per_second'] = result['calls_per_tick'] * result['tps']
             if 'smelts' in counts:
                 result['smelts_per_second'] = counts['smelts'] / len(rows) * result['tps']
+    village = path.with_name(path.name.replace('-ticks.json', '-village.json'))
+    if village.exists():
+        result['village'] = totals = Counter()
+        for base in json.loads(village.read_text()):
+            totals.update(base)
+    requests = path.with_name(path.name.replace('-ticks.json', '-requests.json'))
+    if requests.exists():
+        samples = json.loads(requests.read_text())
+        if len(samples) != len(rows):
+            raise ValueError(f'{requests.name}: misaligned request samples')
+        result['walks'] = walks = Counter()
+        for sample in samples:
+            if sample['calls'] != sample['reached'] + sample['partial'] + sample['missing']:
+                raise ValueError(f'{requests.name}: missing result')
+            walks.update(sample)
+        for part, subset in [('cold', rows[:100]), ('steady', rows[100:])]:
+            if not subset:
+                continue
+            durations = sorted(row[clock] / 1e6 for row in subset)
+            result[part] = dict(ms=mean(durations), p95=durations[ceil(len(subset) * .95) - 1],
+                                cpu=mean(row['ownerCpu'] for row in subset) / 1e6)
     navigation = path.with_name(path.name.replace('-ticks.json', '-navigation.json'))
     if navigation.exists():
         routes = json.loads(navigation.read_text())
@@ -103,6 +227,9 @@ def summary(path):
         result['operations'] = sorted(data['stats'].items(), key=lambda pair: -pair[1]['nanos'])
         result['captured'] = Counter(span['reason'] for span in data['spans'])
         result['lane'] = data.get('lane')
+        result['ground'] = data.get('ground', {}).get('counts')
+        result['terrain'] = {key: value for key, value in data.get('terrain', {}).items() if key not in ('jobs', 'uses')}
+        result['ground_proof'] = ground_proof(data)
         result['order_validation'] = data.get('orderValidation')
         result['forecasts'] = data.get('forecasts')
         pairs = [duration for _, _, duration in overlaps(data['spans'])]
@@ -132,7 +259,7 @@ def summary(path):
 
 
 def verify(directory):
-    reference = next(directory.glob('*-off.csv'))
+    reference = next(directory.glob('[0-9]*-off.csv'))
     checked = pairs = 0
     for candidate in directory.glob('[0-9]*-*.csv'):
         if not candidate.name.endswith('-off.csv') and not candidate.with_name(candidate.stem + '-trace.json').is_file():
@@ -208,7 +335,11 @@ def export_csv(directory, output, label):
     for index, (name, row, item) in enumerate(windows(directory)):
         work, lane = row.get('work', {}), row.get('lane') or {}
         validation = row.get('order_validation') or {}
+        village, terrain = row.get('village'), row.get('terrain') or {}
+        ground = dict(row.get('operations', [])).get('GROUND')
         values = {'Run': label, **metrics(name, row, item), 'Areas': work.get('areas'),
+                  'Mean ms': row['mean_ms'], 'Clock': row['clock'], 'Peak heap MiB': row['heap_peak_mib'],
+                  'Processors': work.get('processors'), 'Workers': lane.get('workers'),
                   'Sensor calls': work.get('sensorCalls'), 'Smelts/s': row.get('smelts_per_second'),
                   'Item sorts': item and item['calls'], 'Visits': work.get('journeys'), 'Attacks': work.get('combats'),
                   'Menus opened': row['menus']['opened'] if 'menus' in row else None,
@@ -222,6 +353,29 @@ def export_csv(directory, output, label):
             values[field] = item['outcomes'].get(field, 0) if item else None
         for field in ('copiedNanos', 'kernelCpu', 'unusedCpu'):
             values[field + ' ms/window'] = lane[field] / 1e6 if lane.get(field) is not None else None
+        for field in ('walkers', 'ticks', 'assigned', 'removed', 'edits', 'navigating', 'arrivals'):
+            values['Village ' + field] = village.get(field) if village else None
+        for field in ('searches', 'visits', 'hazards', 'searchNanos'):
+            values[field] = (row.get('ground') or {}).get(field)
+        for field in ('distinct', 'reused', 'validations', 'validationNanos', 'heldBytes', 'peakBytes', 'droppedUses'):
+            values[field] = terrain.get(field)
+        for field in ('applied', 'matched', 'lazy', 'pending', 'unsupported', 'border', 'changed', 'budget'):
+            values['Ground ' + field] = terrain['outcomes'].get(field, 0) if terrain else None
+        values['Retired'] = sum(terrain['retired'].values()) if terrain else None
+        values['Edit invalidations'] = terrain['retired'].get('edit', 0) if terrain else None
+        values['Ground ms/tick'] = ground['nanos'] / row['ticks'] / 1e6 if ground else None
+        walks = row.get('walks')
+        for field in ('calls', 'reached', 'partial', 'missing'):
+            values['Walker ' + field] = walks[field] if walks else None
+        values['Walker ms/tick'] = walks['nanos'] / row['ticks'] / 1e6 if walks else None
+        values['Walker µs/call'] = walks['nanos'] / walks['calls'] / 1000 if walks and walks['calls'] else None
+        for part in ('cold', 'steady'):
+            for field in ('ms', 'p95', 'cpu'):
+                values[part + ' ' + field] = row.get(part, {}).get(field)
+        for name, count in [('Requests', ground and ground['calls']), ('Walker requests', walks and walks['calls']),
+                            ('Arrivals', village and village['arrivals'])]:
+            values[name + '/tick'] = count / row['ticks'] if count is not None else None
+            values[name + '/s'] = count * row['tps'] / row['ticks'] if count is not None and 'tps' in row else None
         if not index:
             writer.writerow(values)
         writer.writerow(round(value, 4) if isinstance(value, float) else value for value in values.values())
@@ -232,17 +386,23 @@ if __name__ == '__main__':
     parser.add_argument('directory', type=Path)
     parser.add_argument('--compare', nargs=2, type=Path, metavar=('REFERENCE', 'CANDIDATE'))
     parser.add_argument('--verify', action='store_true', help='Check parity and accepted overlap in a paired lab run')
+    parser.add_argument('--verify-ground', action='store_true', help='Require AI-consumed ground jobs, overlap and reuse')
+    parser.add_argument('--verify-routes', action='store_true', help='Compare ordered routes, memory and RNG against native')
     parser.add_argument('--table', action='store_true', help='Print Markdown timing windows in ms/tick unless noted')
     parser.add_argument('--csv', metavar='RUN', help='Print timing windows plus work and worker totals as CSV with this run label')
     args = parser.parse_args()
     if args.verify:
         verify(args.directory)
+    if args.verify_ground:
+        verify_ground(args.directory)
+    if args.verify_routes:
+        verify_routes(args.directory)
     if args.table:
         table(args.directory)
     if args.csv:
         export_csv(args.directory, sys.stdout, args.csv)
     if args.compare:
         print('Matched observations:', compare(*(args.directory / path for path in args.compare)))
-    if not args.verify and not args.table and not args.csv:
+    if not args.verify and not args.verify_ground and not args.verify_routes and not args.table and not args.csv:
         for capture in sorted(args.directory.glob('*-ticks.json')):
             print(capture.name, json.dumps(summary(capture)))
