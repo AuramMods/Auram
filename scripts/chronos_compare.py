@@ -146,11 +146,13 @@ def compare(reference, candidate):
         return count
 
 
-def summary(path):
+def summary(path, *, include_trace=True):
     rows = json.loads(path.read_text())
     clock = 'vanillaTickNanos' if 'vanillaTickNanos' in rows[0] else 'nanos'
     times = sorted(row[clock] / 1e6 for row in rows)
     result = {'clock': clock, 'ticks': len(rows), 'mean_ms': mean(times), 'max_ms': max(times)}
+    if 'nanos' in rows[0]:
+        result['probe_ms'] = mean(row['nanos'] for row in rows) / 1e6
     if 'sensorNanos' in rows[0]:
         sensors = sorted(row['sensorNanos'] / 1e6 for row in rows)
         result['sensors_ms'] = mean(sensors)
@@ -221,7 +223,7 @@ def summary(path):
             if values:
                 costs[field + '_us'] = {'mean': mean(values), 'median': median(values)}
     trace = path.with_name(path.name.replace('-ticks.json', '-trace.json'))
-    if trace.exists():
+    if include_trace and trace.exists():
         data = json.loads(trace.read_text())
         result['dropped'] = data['dropped']
         result['operations'] = sorted(data['stats'].items(), key=lambda pair: -pair[1]['nanos'])
@@ -359,11 +361,12 @@ def export_csv(directory, output, label):
             values[field] = (row.get('ground') or {}).get(field)
         for field in ('distinct', 'reused', 'validations', 'validationNanos', 'heldBytes', 'peakBytes', 'droppedUses'):
             values[field] = terrain.get(field)
-        for field in ('applied', 'matched', 'lazy', 'pending', 'unsupported', 'border', 'changed', 'budget'):
+        for field in ('applied', 'matched', 'lazy', 'pending', 'unsupported', 'border', 'changed', 'budget', 'late', 'failed'):
             values['Ground ' + field] = terrain['outcomes'].get(field, 0) if terrain else None
         values['Retired'] = sum(terrain['retired'].values()) if terrain else None
         values['Edit invalidations'] = terrain['retired'].get('edit', 0) if terrain else None
         values['Ground ms/tick'] = ground['nanos'] / row['ticks'] / 1e6 if ground else None
+        values['Probe ms'] = row.get('probe_ms')
         walks = row.get('walks')
         for field in ('calls', 'reached', 'partial', 'missing'):
             values['Walker ' + field] = walks[field] if walks else None

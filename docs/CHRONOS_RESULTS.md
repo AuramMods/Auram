@@ -1,4 +1,7 @@
-# Chronos vanilla acceptance record
+# Chronos first-pass vanilla acceptance record
+
+Build 2057 shipped Core 1.0.421 with Chronos off. The measurements here are
+historical. For the subsequent AI operation see [ground navigation](CHRONOS_GROUND.md).
 
 **Decision: keep it off.** The server used overlapping worker answers in Auram.
 That proves the call path works. It does not show that adding workers improves

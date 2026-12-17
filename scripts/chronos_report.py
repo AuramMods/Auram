@@ -20,7 +20,11 @@ def ground_data(trace, excerpt):
     terrain = trace.get('terrain')
     if not terrain:
         return None
-    proof = ground_proof(trace)
+    try:
+        proof = ground_proof(trace)
+    except ValueError as error:
+        terrain['proofError'] = str(error)
+        proof = None
     jobs, uses = terrain['jobs'], terrain['uses']
     terrain['mode'] = trace['modes']['GROUND']
     terrain['proof'] = proof
@@ -113,7 +117,7 @@ def render(trace, baseline, output, excerpt):
     data['comparison'] = []
     for path in (baseline, trace.with_name(trace.name.replace('-trace.json', '-ticks.json'))):
         if path and path != trace and path.exists():
-            metrics = summary(path)
+            metrics = summary(path, include_trace=False)
             data['comparison'].append([path.stem.removesuffix('-ticks'), metrics['ticks'], metrics['p95_ms'], metrics['ownerCpu']])
     template = Path(__file__).with_name('chronos_report.html').read_text()
     encoded = json.dumps(data, separators=(',', ':'), allow_nan=False).replace('<', '\\u003c')

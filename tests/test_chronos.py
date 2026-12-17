@@ -48,6 +48,23 @@ class ChronosTest(unittest.TestCase):
         trace['modes']['GROUND'] = 'SHADOW'
         self.assertIsNone(ground_proof(trace))
 
+    def test_failed_capture_remains_inspectable_but_never_proves_overlap(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            trace = self.ground_trace()
+            trace['terrain']['mismatch'] = 'expected FIRE'
+            trace['stats'] = {}
+            source = root / '0-apply2-trace.json'
+            source.write_text(json.dumps(trace))
+            ticks = root / '0-apply2-ticks.json'
+            ticks.write_text(json.dumps([dict(nanos=1, usedHeap=0, ownerCpu=0, processCpu=0, ownerBytes=0, gcMillis=0)]))
+            with self.assertRaisesRegex(ValueError, 'ground shadow mismatch'):
+                summary(ticks)
+            report = root / 'report.html'
+            render(source, None, report, False)
+            self.assertIn('"proofError":"ground shadow mismatch"', report.read_text())
+            self.assertIn('"proof":null', report.read_text())
+
     def test_other_site_unused_duplicate_or_stale_ground_job_cannot_prove_overlap(self):
         with tempfile.TemporaryDirectory() as directory, redirect_stdout(StringIO()):
             root = Path(directory)
@@ -149,6 +166,7 @@ class ChronosTest(unittest.TestCase):
             export_csv(root, output, 'test')
             row = next(csv.DictReader(output.getvalue().splitlines()))
             self.assertEqual('6.0', row['Walker µs/call'])
+            self.assertEqual('2.0099', row['Probe ms'])
             self.assertEqual('2.0', row['cold p95'])
             self.assertEqual('3.0', row['steady ms'])
             requests.write_text(json.dumps([completed]))

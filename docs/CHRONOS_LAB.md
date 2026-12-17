@@ -159,7 +159,8 @@ does not measure speedup. Exports contain chunk locations, dimensions, counters
 and session-local IDs, not player names or inventory NBT. Treat locations as private.
 
 `off`, `observe`, `shadow` and `apply` accept an optional `items`, `living`,
-`detector`, `hopper`, `furnace` or `smoker`. Without a site they affect all sites.
+`detector`, `hopper`, `furnace`, `smoker` or `ground`. Without a site the
+active modes leave `ground` unchanged. Bare `off` clears every site.
 `workers 0` selects synchronous computation, `1` through `32` set pool size.
 `capture 0` means counters only; maximum 65,536. Select a mode before changing
 workers or capture. Each configuration change or `reset` clears statistics,
@@ -167,6 +168,166 @@ invalidates predictions and begins a fresh session. Export first. `/chronos off`
 retires all work without waiting. There is no outstanding machine debt or new
 save format. Restart also defaults to off. For complete rollback, stop the copy
 and restore the original jar. No launcher update or public release is needed.
+
+## Ground navigation
+
+Read the [coverage and performance decision](CHRONOS_GROUND.md) before experimenting.
+
+Build both jars from the new Core source using the paired replay instructions.
+The published first-pass jar does not include `ground`. In a **disposable**
+Overworld, use adult AI villagers walking on smooth stone through a simple
+detour. The pack replaces ordinary stone with a modded block. Closed gates,
+other materials and chunk borders help show what stays native. No paths run
+on workers. The only replacement is an ordered neighbor hazard scan inside
+an already requested search.
+
+```text
+/chronos observe ground
+/chronos capture 8192
+/chronos status
+/chronos export
+/chronos shadow ground
+/chronos workers 4
+/chronos capture 8192
+/chronos apply ground
+/chronos workers 0
+/chronos ground-memo false
+/chronos ground-memo true
+/chronos workers 4
+/chronos capture 32768
+/chronos inspect 20 0
+/chronos export
+/chronos status
+/chronos off ground
+/chronos off
+```
+
+Pause between configurations to let villagers walk. Export **before** each
+change and wait for `Saved`. Use the actual chunk for `inspect`. Observe runs
+the native census. Shadow compares but never replaces. In apply, zero workers
+with memo false scans just the requested prefix; memo true builds the whole
+table inline. Positive workers always use the lane. The worker count is shared
+across active sites. Use a fresh session with no other sites for timings.
+
+Open [the small offline example](chronos-ground-example.html). **Used pair**
+alternates between two jobs. The selector shows submit request, revisions,
+worker times, retirement and consumer slots. **After edit** follows an edited
+tile through a native miss and later replacement. The map counts covered
+decisions over requested decisions, not unique cells. The excerpt keeps a
+sample of slots; use the original JSON for proof. A dash means unproven,
+including incomplete captures. A shadow match is never an applied pair.
+
+For a repeatable integrated run, use the shell variables from the paired
+recipe. The following Bash helper takes a fresh output name and JVM property
+values. The hidden macOS harness copies a stopped save, not a live instance.
+
+```bash
+series=$(mktemp -d)
+client_run() {
+  local name=$1; shift
+  local args=()
+  if [[ -n ${world:-} ]]; then args+=(--world "$world"); fi
+  if [[ -n ${cores:-} ]]; then args+=(--processors "$cores"); fi
+  for setting in "$@"; do args+=(--property "lab.$setting"); done
+  (cd "$core" && python3 tools/memory_client_smoke.py --mode chronos --pack "$pack" \
+    --java "$java17" --jar "$jar" --smoke-jar "$smoke" --output "$series/$name" \
+    --timeout 1200 "${args[@]}")
+}
+unset world cores
+client_run seed areas=0 villagers=0 drops=0 machines=0 ticks=80 modes=off
+world="$series/seed/minecraft/saves/auram-world-startup-smoke"
+base=(areas=2 walkers=20 change=100 edits=160 villagers=0 drops=0 machines=0 \
+  ticks=400 warmup=160 site=ground)
+client_run proof "${base[@]}" modes=shadow4,apply4,apply2 capture=32768 \
+  groundReplay=true routes=true switch=true
+lab="$series/proof/minecraft"
+python3 scripts/chronos_compare.py "$lab" --verify-ground --verify-routes
+python3 scripts/chronos_report.py "$lab/1-apply4-trace.json" "$series/ground.html"
+client_run blockA "${base[@]}" capture=0 modes=off,apply0,memo,apply4,off
+client_run blockB "${base[@]}" capture=0 modes=apply4,memo,apply0,off,apply4
+client_run blockC "${base[@]}" capture=0 modes=memo,off,apply4,apply0,memo
+for name in blockA blockB blockC; do
+  python3 scripts/chronos_compare.py "$series/$name/minecraft" --csv "$name" > "$series/$name.csv"
+done
+```
+
+Inspect `run.json`, `minecraft/chronos-loaded.json` and the final save lines in
+`console.log`. `--processors 4` sets the JVM processor count, not CPU affinity.
+`walkers` is per base. `change` assigns a walk memory every N ticks (zero
+leaves the brain alone). `edits` toggles the gate; zero leaves it open.
+`spacing` defaults to 64 blocks for walkers. `routes` uses separate scripted
+probes before the natural windows. `groundReplay` compares 3,136 native
+decisions. Do not combine route setup with `controls`. A dedicated server
+without a nearby player can suppress AI. Use the integrated player for demand.
+
+`--verify-routes` compares ordered path fields, memory observations and RNG,
+and checks that direct edits and unsupported cells really fell back.
+`--verify-ground` requires attributable applications from `MoveToTargetSink`,
+not merely completed jobs. It rejects missing slots, stale revisions, reused
+execution IDs, unconsumed pairs and truncated proof. `capture=0` is for costs,
+not overlap. The smoke-only `-requests.json` follows the same walkers in stock
+and off. The first 100 measured ticks are cold, the rest steady. Both include
+any scheduled edits. A request may be withheld or return a partial path;
+only `arrivals` counts walking to the assigned target.
+
+### Ground controls
+
+Run these serially after the Bash recipe, with the same `world`. The stock
+control needs an independently built **pre-ground** Core jar (see the
+[artifact record](CHRONOS_GROUND.md#artifacts)), not the candidate renamed.
+Use the same smoke jar for both. `stock` bypasses the Chronos control API.
+
+```bash
+jar=${stock_jar:?set stock_jar to the original all jar} client_run stock-client \
+  "${base[@]}" capture=0 modes=stock,stock,stock,stock
+cores=4 client_run limited areas=1 walkers=32 change=100 edits=0 villagers=0 \
+  drops=0 machines=0 ticks=400 warmup=160 site=ground capture=0 \
+  modes=off,observe,shadow4,apply0,memo,apply1,apply2,apply4,off
+client_run travel areas=2 walkers=12 change=100 edits=80 villagers=0 drops=0 \
+  machines=10 ticks=680 warmup=160 site=ground capture=0 modes=off,apply4,apply0,off \
+  interact=true mixedInterval=200
+client_run soak areas=1 walkers=4 change=0 edits=0 villagers=0 drops=0 machines=0 \
+  ticks=1000 warmup=120 site=ground capture=0 modes=off,apply4,off,apply4 retained=true switch=true
+client_run legacy modes=off,observe,shadow4,apply0,apply1,apply4 parity=true \
+  controls=true ticks=160 drops=512 villagers=16 disturb=true switch=true
+python3 scripts/chronos_compare.py "$series/legacy/minecraft" --verify
+client_run callbacks areas=2 walkers=20 change=100 edits=0 villagers=0 drops=0 \
+  machines=0 ticks=400 warmup=160 site=ground capture=0 routes=true callbacks=true \
+  modes=off,off,apply0,apply4,memo,apply0,memo,off,apply4,memo,apply4,apply0,off,apply4,off,memo,apply0
+python3 scripts/chronos_compare.py "$series/callbacks/minecraft" --verify-routes
+```
+
+Use `--property lab.callbacks=true` only with `routes=true` and Adapt
+installed. The scripted test cancels one outer request and runs another
+villager's request inside the event. The subsequent no-edit windows discard
+the first off window for analysis, then rotate each mode through each slot
+once. Do not treat four groups in one JVM as independent launches.
+
+For dedicated checks, omit `--minimal` only on the short server replay.
+Use a fresh minimal seed, **not** an integrated save. `lab.reload` requests
+a real resource reload at the midpoint. Keep it out of timing comparisons.
+
+```bash
+server_run() {
+  python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run --timeout 540 "$@"
+}
+seed=$(server_run --minimal --jvm=-Dlab.areas=0 --jvm=-Dlab.villagers=0 \
+  --jvm=-Dlab.drops=0 --jvm=-Dlab.machines=0 --jvm=-Dlab.ticks=40 --jvm=-Dlab.modes=off)
+reload=$(server_run --minimal --world "$seed/world" --jvm=-Dlab.areas=2 \
+  --jvm=-Dlab.walkers=20 --jvm=-Dlab.change=60 --jvm=-Dlab.edits=0 --jvm=-Dlab.villagers=0 \
+  --jvm=-Dlab.drops=0 --jvm=-Dlab.machines=0 --jvm=-Dlab.ticks=320 --jvm=-Dlab.warmup=100 \
+  --jvm=-Dlab.modes=apply4 --jvm=-Dlab.site=ground --jvm=-Dlab.capture=32768 --jvm=-Dlab.reload=true)
+python3 scripts/chronos_compare.py "$reload" --verify-ground
+short=$(server_run --jvm=-Dlab.areas=1 --jvm=-Dlab.villagers=0 --jvm=-Dlab.drops=0 \
+  --jvm=-Dlab.machines=0 --jvm=-Dlab.ticks=80 --jvm=-Dlab.modes=off \
+  --jvm=-Dlab.groundReplay=true --jvm=-Dlab.routes=true)
+python3 scripts/chronos_compare.py "$short" --verify-routes
+```
+
+For the disturbed minimal regression, add `--minimal --jvm=-Dlab.disturb=true`
+to the paired replay and `--minimal` to its checkpoint restart. For every
+server run, check `lab.json`, `chronos-loaded.json`, the pass file, the final
+save message and process exit. A pass file alone does not prove shutdown.
 
 ## Workload controls
 
@@ -183,7 +344,7 @@ This deliberately favors stable lists. It does not measure ordinary village AI.
 | `warmup`, `ticks` | 80, 240 | Per phase. Use multiples of 20 and the same warm-up for each comparison. Reverse phase order in another process. Allow enough `--timeout` for all phases. |
 | `sensorCalls` | 1 | Increase for repeated eligibility and saturation. A whole cadence is withheld during warm-up. |
 | `modes` | `off,observe` | Ordered windows. `trace` observes up to 65,536 spans. `shadow4` includes cooking batches. `apply0` uses the same cache validation without workers. `stock` skips the Chronos API for a dedicated run with the original jar; do not mix stock with Chronos controls. |
-| `site` | all | Use `items` to isolate the sensor in enabled windows. |
+| `site` | original sites | Use `items` to isolate the sensor or `ground` to opt into navigation. In the ground lab `apply0` is lazy and `memo` builds a table on the owner. |
 | `jobs` | 256 | Override the held job limit in all-site runs. Try 12 to force overload. |
 | `parity`, `controls` | false | Record owner observations and cooking boundaries, or exercise permissions, command changes, export and disable. Keep both out of timed runs. |
 | `disturb`, `switch` | false | With 160+ ticks replace and tag a stack, cross a chunk and repeat detector calls. `switch` closes and reopens the integrated save with the last mode active. |
@@ -193,5 +354,6 @@ This deliberately favors stable lists. It does not measure ordinary village AI.
 | `navigation` | false | Dedicated cost probe. Use one villager per base, no drops or machines and `modes=off,off`. Every five ticks compare the native ground search with copying block state IDs on the server. Run `python3 scripts/chronos_compare.py DIR` without flags for CPU µs/query and route and terrain hashes. No worker touches a path evaluator. |
 | `capture`, `retained` | 32768, false | Use zero spans for timings. Request collection between phases for a post-GC heap proxy. |
 
-Use [the port guide](CHRONOS_PORTING.md) before extending coverage and
-[the evidence log](CHRONOS_RESULTS.md) before judging performance.
+Use [the port guide](CHRONOS_PORTING.md) before extending coverage. Compare
+[first-pass results](CHRONOS_RESULTS.md) and [ground navigation](CHRONOS_GROUND.md)
+before judging performance.

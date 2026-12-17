@@ -19,6 +19,8 @@ Paths below are relative to `src/main/java/art/arcane/auram/` in AuramCore.
 | `chronos/api/Operations.java` | Schema 1 keys, family minimums, typed behaviors, owner bindings, progress and rejection reasons. |
 | `chronos/api/Quiet.java`, `chronos/BlockBindings.java` | One cooking family with different furnace and smoker recipes, slot guards and durations. Detector sleep and hopper countdown use the same registration contract. |
 | `chronos/api/DistanceOrder.java`, `chronos/SensorBinding.java` | A detached input, stable permutation with private storage and validation against the actual comparator. |
+| `chronos/api/GroundHazards.java`, `chronos/GroundBinding.java` | A many-use product. A worker derives one table from an immutable patch. The owner checks each requested answer against the live region. |
+| `chronos/GroundProducts.java`, `chronos/GroundEngine.java`, `mixin/minecraft/ChronosWalk.java` | Demand admission, retirement, per-use checks, cursor effect, native fallback and trace receipts. |
 | `chronos/Chronos.java`, `mixin/minecraft/ChronosSensors.java` | Owner entry, fallback and one commit. Look at `ChronosFurnace` for reentrant frame handling. |
 | `chronos/api/PredictionLane.java`, `chronos/CookingForecast.java` | Admission, result lifetime, area priority and a shadow-only machine batch. |
 | `chronos/api/Topology.java` | Owner-side dependency graph. The graph is tested independently; the current vanilla operations need no network. |
@@ -50,6 +52,44 @@ After three calls the buffer has 70. A simulated offer of 40 accepts 30 without
 changing it. The fourth call leaves 60, so a real offer now accepts 40. A result
 calculated against 70 is invalid. The machine cannot borrow from a cable, count
 wall time or assume the supplier will run next. This fixture has no real FE API.
+
+## Reuse one result at different calls
+
+`GroundBinding.register` declares an eligible-call clock, a read-only neighbor
+port, the walk evaluator, `MOVE_CURSOR`, and explicit wakes and stops. A port
+does not make callbacks safe. `reject` checks the actual receiver, coordinate
+frame, loaded region and current providers on the owner. Everything not proved
+plain goes to the original operation. No worker receives a `View`.
+
+The server offers a `(dimension, chunk X, chunk Z, center Y)` tile on demand.
+The lane reserves space before invoking the copy supplier **on the owner**.
+`Patch` packs three 16×16 layers with a private byte array. The kernel receives
+only that patch, and creates a private table of short answers. Indexing a
+14×14 interior leaves a one-cell halo. A border request can read another
+chunk, so it stays native. Never silently pad a missing neighbor.
+
+At the next request, distinguish three things:
+
+1. **Execution.** One lane job computes one immutable table. `consume` accounts
+   its CPU once. A hit on another center is not another execution.
+2. **Source.** The session owns the cache. Check the chunk and both bounding
+   section lifetimes, resource generation, deadline and current policy. An edit
+   retires all three affected center heights. An unload or reload retires a
+   wider set. These notifications alone do not cover direct section writes.
+3. **Use.** The current mob and request own this particular decision slot.
+   `Table.current` rechecks the ordered prefix through the first fire hit, or
+   all 24 neighbors for a clear answer. Unknown cells before the stop fail.
+   A match authorizes only this result and its exact final mutable cursor.
+   Recheck other centers independently, even within the same search.
+
+For a new family, first write a differential test like `GroundReplay` against
+the transformed native result **and** side effects. Then exercise real callers
+like `ChronosVillage`. `GroundRoutes` is an exact scripted regression, not
+evidence of natural demand. Test an independent area surviving edits, and
+late completion after area replacement, as in `GroundProductsTest`. Compare
+against a demand-only owner calculation before adding speculative workers.
+If a read can call external code, an equal value does not prove equal effects.
+Keep it native. See the [lab commands](CHRONOS_LAB.md#ground-navigation).
 
 ## Add a variant
 

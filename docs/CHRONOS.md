@@ -3,8 +3,9 @@
 **Design contract, December 16, 2026.** The first experimental AuramCore implementation
 is off by default. [Run the lab and inspect the real trace](CHRONOS_LAB.md) or
 review the [first-pass checklist](CHRONOS_FIRST_PASS.md). The examples here
-describe the intended model, not a configuration loader. The live pack jar
-has not been replaced as part of this experiment.
+describe the intended model, not a configuration loader. Pack build 2057
+shipped the first pass in Core 1.0.421. The [ground navigation experiment](CHRONOS_GROUND.md)
+requires a new build from source. It did not replace the distributed jar.
 
 The goal is to keep player interactions responsive as more bases stay loaded.
 Two distant bases can use different cores. A base with thousands of idle

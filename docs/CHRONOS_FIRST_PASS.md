@@ -1,5 +1,8 @@
 # Chronos first pass: vanilla through parallel workers
 
+Build 2057 shipped this first experiment off by default in Core 1.0.421.
+The [second pass](CHRONOS_GROUND.md) measures a separate ground-navigation operation.
+
 **Implementation checklist.** The opt-in vanilla experiment now reaches parallel
 worker consumption. See [tested coverage, commands and limitations](CHRONOS_LAB.md)
 and the [offline inspector example](chronos-example.html). A checklist item is
