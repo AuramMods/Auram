@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from chronos_compare import ground_proof, overlaps, paired_closures, summary
+from chronos_compare import ground_proof, overlaps, paired_closures, paired_owner, summary
 
 
 def area_key(area):
@@ -142,10 +142,11 @@ def load(path, excerpt):
                 terrain=terrain, bursts=bursts)
 
 
-def paired_data(rows, reference, candidate):
-    result = dict(reference=reference, candidate=candidate)
+def paired_data(rows, reference, candidate, *, whole_tick=False):
+    result = dict(reference=reference, candidate=candidate, wholeTick=whole_tick)
+    compare = paired_owner if whole_tick else paired_closures
     try:
-        blocks = list(paired_closures(rows, reference, candidate))
+        blocks = list(compare(rows, reference, candidate))
     except (ValueError, KeyError, TypeError) as error:
         return dict(result, error=str(error))
     drift = [block['modes'][reference]['drift'] for block in blocks]
@@ -153,7 +154,7 @@ def paired_data(rows, reference, candidate):
                 drift=median(drift) if None not in drift else None)
 
 
-def render(trace, baseline, output, excerpt, series=(), paired=()):
+def render(trace, baseline, output, excerpt, series=(), paired=(), paired_owner_modes=()):
     data = load(trace, excerpt)
     data['windows'] = []
     data['paired'] = []
@@ -162,6 +163,8 @@ def render(trace, baseline, output, excerpt, series=(), paired=()):
             rows = list(csv.DictReader(stream))
         if index == 0:
             data['paired'] = [paired_data(rows, *pair) for pair in paired]
+        if index == len(series) - 1:
+            data['paired'].extend(paired_data(rows, *pair, whole_tick=True) for pair in paired_owner_modes)
         data['windows'].extend(rows)
     data['comparison'] = []
     for path in (baseline, trace.with_name(trace.name.replace('-trace.json', '-ticks.json'))):
@@ -182,7 +185,9 @@ if __name__ == '__main__':
     parser.add_argument('--series', type=Path, action='append', default=[], help='Add chronos_compare --csv windows (repeatable)')
     parser.add_argument('--paired', nargs=2, metavar=('BASE', 'CANDIDATE'), action='append', default=[],
                         help='Pair warmed closures in the first --series CSV (repeatable); keep controls separate')
+    parser.add_argument('--paired-owner', nargs=2, metavar=('BASE', 'CANDIDATE'), action='append', default=[],
+                        help='Pair whole-tick owner CPU in the last --series CSV (POI launches; repeatable)')
     args = parser.parse_args()
-    if args.paired and not args.series:
-        parser.error('--paired requires a --series CSV')
-    render(args.trace, args.baseline, args.output, args.excerpt, args.series, args.paired)
+    if (args.paired or args.paired_owner) and not args.series:
+        parser.error('Pairing requires a --series CSV')
+    render(args.trace, args.baseline, args.output, args.excerpt, args.series, args.paired, args.paired_owner)

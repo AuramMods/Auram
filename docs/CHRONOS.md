@@ -4,8 +4,14 @@
 is off by default. [Run the lab and inspect the real trace](CHRONOS_LAB.md) or
 review the [first-pass checklist](CHRONOS_FIRST_PASS.md). The examples here
 describe the intended model, not a configuration loader. Pack build 2057
-shipped the first pass in Core 1.0.421. The [ground navigation experiment](CHRONOS_GROUND.md)
-requires a new build from source. It did not replace the distributed jar.
+shipped the first pass in Core 1.0.421. Pack build 2077 includes the
+[ground navigation experiment](CHRONOS_GROUND.md) and POI index in Core
+1.0.424. The lab measured earlier, separately built jars, not that release.
+The [Phase 3 measurements](CHRONOS_BURSTS.md) compare the cost of real
+villager searches with and without workers. [Inspect a slow tick](chronos-burst-example.html)
+offline or [repeat the trials](CHRONOS_LAB.md#same-tick-demand).
+The [villager job search experiment](CHRONOS_LAB.md#villager-points-of-interest)
+skips known-empty columns on the server thread. It requires explicit opt-in.
 
 The goal is to keep player interactions responsive as more bases stay loaded.
 Two distant bases can use different cores. A base with thousands of idle

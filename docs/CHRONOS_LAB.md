@@ -18,7 +18,8 @@ to the nearest player in that dimension. A dash means unavailable.
 
 Use a separate checkout of this pack and AuramCore. For the paired replay,
 build the matching runtime and smoke jars from the same Core source. For manual
-experiments, the published AuramCore 1.0.421 jar works without the smoke jar.
+experiments, no smoke jar is needed. Core 1.0.421 supports the first pass;
+1.0.424 also includes the ground and POI experiments.
 Use the project's Gradle JDK and a
 Java 17 executable for Forge. The Python runner requires 3.11+, the pack's
 `server/libraries` and, for dedicated Auram, the local `text2speech-1.17.9.jar`
@@ -159,8 +160,8 @@ does not measure speedup. Exports contain chunk locations, dimensions, counters
 and session-local IDs, not player names or inventory NBT. Treat locations as private.
 
 `off`, `observe`, `shadow` and `apply` accept an optional `items`, `living`,
-`detector`, `hopper`, `furnace`, `smoker` or `ground`. Without a site the
-active modes leave `ground` unchanged. Bare `off` clears every site.
+`detector`, `hopper`, `furnace`, `smoker`, `ground` or `poi`. Without a site
+the active modes leave `ground` and `poi` unchanged. Bare `off` clears every site.
 `workers 0` selects synchronous computation, `1` through `32` set pool size.
 `capture 0` means counters only; maximum 65,536. Select a mode before changing
 workers or capture. Each configuration change or `reset` clears statistics,
@@ -228,12 +229,13 @@ client_run() {
   local args=()
   if [[ -n ${world:-} ]]; then args+=(--world "$world"); fi
   if [[ -n ${cores:-} ]]; then args+=(--processors "$cores"); fi
+  if [[ -n ${heap:-} ]]; then args+=(--xmx "$heap"); fi
   for setting in "$@"; do args+=(--property "lab.$setting"); done
   (cd "$core" && python3 tools/memory_client_smoke.py --mode chronos --pack "$pack" \
     --java "$java17" --jar "$jar" --smoke-jar "$smoke" --output "$series/$name" \
     --timeout 1200 "${args[@]}")
 }
-unset world cores
+unset world cores heap
 client_run seed areas=0 villagers=0 drops=0 machines=0 ticks=80 modes=off
 world="$series/seed/minecraft/saves/auram-world-startup-smoke"
 base=(areas=2 walkers=20 change=100 edits=160 villagers=0 drops=0 machines=0 \
@@ -307,6 +309,11 @@ when the player leaves the dimension.
 
 ### Same-tick demand
 
+Open the [recorded run](chronos-burst-example.html) locally. Select a slow
+tick, then a request and a linked job. Compare its queue delay and consumed
+slots with the total owner cost in **Whole windows**. The [decision record](CHRONOS_BURSTS.md)
+explains why a successful prediction is not necessarily a faster tick.
+
 Use the same `client_run` function and stopped `world` as in the ground
 recipe. Run these commands **serially**. Each launch copies the same seed.
 The scripted suite and live proof run together, separately from timings.
@@ -335,6 +342,13 @@ python3 scripts/chronos_report.py "$lab/2-burst4-trace.json" "$series/burst.html
 
 `burst0` extends `apply0` to eligible seams. `burst4` also stages hot
 interiors for later requests. `burstshadow4` always uses the game's decision.
+For a manual run, start with `/chronos off`, then `/chronos shadow ground`,
+`/chronos workers 4`, `/chronos ground-burst true` and `/chronos capture 65536`.
+Let villagers walk. Export before switching to `/chronos apply ground`.
+Set `/chronos workers 0` for inline. `/chronos ground-burst false` restores
+the Phase 2 strategy; `/chronos off` retires the entire session. `reset`
+alone clears history but preserves enabled sites and strategies.
+
 `--verify-burst` checks ordered routes and requires real AI to consume work
 submitted that tick, plus reuse and overlapping accepted cross-chunk work.
 Inspect shadow outcomes too. Do not use a truncated capture as proof.
@@ -356,11 +370,184 @@ triples in nanoseconds. Drift is the range of window medians within one JVM.
 It does not decide equivalence or declare a winner.
 
 Try either `--paired` comparison on the [recorded launches](chronos-burst-blocks.csv)
-without running the game. The report pairs the **first** `--series` file only.
+without running the game. The report uses the **first** `--series` file for `--paired`.
 Give every launch a unique `Run` label. Add independent controls as later
 files so they remain visible without implying a match. Select a run in
-**Gate closures** to inspect its full windows, including window 0. A missing
+**Paired runs** to inspect its full windows, including window 0. A missing
 repeat in any launch leaves the overall drift unavailable.
+
+### Phase 3 navigation controls
+
+Use the same shell and build as **Same-tick demand**. The one-area sweep
+changes the JVM processor count, not CPU affinity. `capture=0` disables
+span recording, not the smoke harness or operation counters. Use different
+output names for retries. Keep a failed run's log.
+
+```bash
+common=(villagers=0 drops=0 site=ground capture=0)
+cores=4 client_run fast-limited "${common[@]}" areas=1 walkers=32 change=100 edits=0 \
+  machines=0 ticks=400 warmup=160 modes=off,apply0,burst4,burst2,burst1,burst0,memo,off
+client_run fast-edited "${common[@]}" areas=2 walkers=20 change=100 edits=160 \
+  machines=0 ticks=400 warmup=160 modes=off,off,burst0,apply0,burst4,apply4,burst0,off
+client_run fast-overhead "${shuttle[@]}" capture=0 ticks=400 warmup=120 \
+  modes=off,off,observe,burstshadow4,burst4,burstshadow4,observe,off
+client_run fast-mixed "${common[@]}" areas=2 walkers=12 change=100 edits=80 \
+  machines=10 ticks=680 warmup=160 interact=true mixedInterval=200 modes=off,apply0,burst4,burst0,off
+client_run fast-soak "${common[@]}" areas=1 walkers=4 change=0 edits=0 machines=0 \
+  ticks=1000 warmup=120 modes=off,burst4,burst0,apply0,off,burst4 retained=true switch=true
+```
+
+Follow the legacy and dedicated recipes below. For the Phase 3 minimal
+reload use `--jvm=-Dlab.modes=apply4,burst4`. Inspect the accompanying
+`*-work.json`, `*-goals.json`, `interactions.json` when present, and the
+`Without scheduled travel/generation` columns. The latter remove **only**
+explicitly scheduled ticks. Loading and GC can continue on later ticks.
+
+### Villager points of interest
+
+Use a fresh Core and smoke build. This site does **not** need workers. On a
+disposable world with active villagers, use `/chronos off`, `/chronos shadow poi`,
+then `/chronos capture 65536`. Let villagers search for jobs. Check
+`/chronos status`, run `/chronos export` and wait for `Saved` before
+changing modes. If `unsafe=true`, stop and keep the capture. Repeat with
+`/chronos apply poi` to skip proven empty columns. `/chronos off poi` removes
+the index, `/chronos off` clears all sites. Reconfiguration discards history.
+No save conversion or catch-up is necessary. See the [read contract](CHRONOS_PORTING.md#skip-proven-empty-poi-columns).
+
+Use `client_run`, `series` and the same stopped `world` from the ground recipe.
+Start with real composters and the separate ordered callback replay. Keep
+both out of the original timed shuttle. Do not pool proof with timing rows.
+
+```bash
+poi=(villagers=0 drops=0 site=poi areas=2 walkers=20 change=50 edits=50 shuttle=true machines=0 warmup=120)
+heap=20G client_run known-live "${poi[@]}" ticks=360 capture=65536 modes=off,observe,shadow,apply,lazy,indexed \
+  poiReplay=true workstations=true switch=true
+python3 scripts/chronos_compare.py "$series/known-live/minecraft" --verify-poi
+timed=("${poi[@]}" ticks=300 capture=0)
+client_run known-A "${timed[@]}" modes=off,off,ground,indexed,off,off,indexed,ground,off,ground,indexed,indexed,ground,off
+client_run known-B "${timed[@]}" modes=off,off,indexed,off,ground,ground,off,indexed,ground,indexed,off,off,indexed,ground
+client_run known-C "${timed[@]}" modes=off,off,off,indexed,ground,ground,indexed,off,indexed,ground,off,off,ground,indexed
+client_run known-D "${timed[@]}" modes=off,off,off,ground,indexed,indexed,ground,off,ground,indexed,off,off,indexed,ground
+client_run known-E "${timed[@]}" modes=off,off,ground,indexed,off,off,indexed,ground,indexed,off,ground,ground,off,indexed
+client_run known-F "${timed[@]}" modes=off,off,indexed,ground,off,off,ground,indexed,off,indexed,ground,ground,indexed,off
+for block in known-{A..F}; do
+  python3 scripts/chronos_compare.py "$series/$block/minecraft" --csv "$block" > "$series/$block.csv"
+done
+{ head -n 1 "$series/known-A.csv"; for block in known-{A..F}; do tail -n +2 "$series/$block.csv"; done; } > "$series/poi.csv"
+python3 scripts/chronos_compare.py "$series/poi.csv" --paired-owner ground indexed
+python3 scripts/chronos_compare.py "$series/poi.csv" --paired-owner off indexed
+```
+
+With `site=poi`, `ground` is Phase 2 lazy navigation alone. `lazy` adds POI
+observation, `indexed` adds POI apply instead. `observe`, `shadow` and `apply`
+alone leave ground off. Use `lazy` in place of `ground` in the orders above
+to measure native terminal collection cost. A blank counter is not a zero.
+`Walker POI` columns come from a separate smoke probe wrapping collection for
+the assigned villagers even with Chronos off. `POI` columns cover all eligible
+villagers while the site is active. These intervals overlap. Do not add them.
+`--verify-poi` needs the two replay files and complete live shadow and apply
+traces. It checks slots, 81 columns per query, skip counts, invalidations,
+span times and absence of worker claims. The smoke mod itself compares ordered
+results and callbacks. Check `results` in the live traces for populated demand.
+
+For the 300-tick run `--paired-owner` excludes two initial cold off windows per launch. It checks
+the reversed orders and exposure, averages four equal windows per mode, then
+reports baseline minus candidate in owner ms/tick. Drift is the absolute
+difference between the first and second pair of repeats. Inspect interval
+CPU, completed work and tails too. This command does not decide profitability.
+
+For the longer populated trial, repeat the six orders with `ticks=400`
+and `workstations=true stationary=true`, inserting the same six priming windows after the
+two cold off windows. The comparison requires that exact prefix and excludes
+all eight windows. Keep all 20 rows in the CSV for each launch. The smoke
+fixture builds a glass booth midway between the villages before warm-up.
+It checks the player's block every step and records `stationary` in each
+work receipt. This option is for stationary runs only, not travel.
+
+```bash
+for block in {A..F}; do
+  order=$(python3 - "$series/known-$block.csv" <<'PY'
+import csv, sys
+with open(sys.argv[1], newline='') as stream:
+    windows = [row['Window'].split('-', 1) for row in csv.DictReader(stream)]
+print(','.join(mode for index, mode in sorted(windows, key=lambda pair: int(pair[0])) if int(index) >= 2))
+PY
+  )
+  name=known-stand$block
+  client_run "$name" "${poi[@]}" ticks=400 capture=0 workstations=true stationary=true \
+    modes="off,off,off,ground,indexed,indexed,ground,off,$order"
+  python3 scripts/chronos_compare.py "$series/$name/minecraft" --csv "$name" > "$series/$name.csv"
+done
+{ head -n 1 "$series/known-standA.csv"; for block in known-stand{A..F}; do tail -n +2 "$series/$block.csv"; done; } > "$series/jobs.csv"
+python3 scripts/chronos_compare.py "$series/jobs.csv" --paired-owner ground indexed
+python3 scripts/chronos_compare.py "$series/jobs.csv" --paired-owner off indexed
+```
+
+Use the [empty](chronos-poi-blocks.csv) or [populated](chronos-poi-jobs.csv)
+CSV with `--paired-owner` to inspect the comparison without a new launch.
+The CSV has per-window tails. To reproduce the pooled tails after your own
+populated run, use the raw samples, not averages of window percentiles:
+
+```bash
+python3 - "$series" <<'PY'
+import csv, json, math, sys
+from collections import defaultdict
+from pathlib import Path
+
+root = Path(sys.argv[1])
+times, arrivals = defaultdict(list), defaultdict(list)
+with (root / 'jobs.csv').open(newline='') as stream:
+    for row in csv.DictReader(stream):
+        index, mode = row['Window'].split('-', 1)
+        if int(index) < 8:
+            continue
+        prefix = root / row['Run'] / 'minecraft' / row['Window']
+        ticks = json.loads(Path(f'{prefix}-ticks.json').read_text())
+        groups = json.loads(Path(f'{prefix}-goals.json').read_text())
+        times[mode].extend(tick['vanillaTickNanos'] / 1e6 for tick in ticks)
+        arrivals[mode].extend(goal['ended'] - goal['assigned'] for group in groups
+                              for goal in group if goal['result'] == 'arrived')
+for mode, samples in times.items():
+    samples.sort()
+    latencies = sorted(arrivals[mode])
+    print(mode, len(samples), 'ticks; p50/95/99/99.9/max ms:',
+          *(samples[math.ceil(len(samples) * rank / 100) - 1] for rank in (50, 95, 99, 99.9, 100)),
+          'arrivals:', len(latencies), 'p95 ticks:',
+          latencies[math.ceil(.95 * len(latencies)) - 1] if latencies else None)
+PY
+```
+
+For an offline report, put the POI blocks **last**. `--paired-owner` reads
+that file, not the controls. `lab` here is the burst proof's `minecraft` directory.
+
+```bash
+python3 scripts/chronos_report.py "$lab/2-burst4-trace.json" "$series/example.html" \
+  --baseline "$lab/0-off-ticks.json" --excerpt --series docs/chronos-burst-blocks.csv \
+  --series docs/chronos-burst-controls.csv --series docs/chronos-poi-pilot.csv \
+  --series docs/chronos-poi-blocks.csv --series docs/chronos-poi-jobs.csv \
+  --paired apply0 burst0 --paired burst0 burst4 \
+  --paired-owner ground indexed --paired-owner off indexed
+```
+
+Run the controls separately. Give the client extra heap only on switch tests
+to accommodate a second renderer. Use the `server_run` function from the
+next section for the small dedicated replay with a live resource reload.
+
+```bash
+common=(villagers=0 drops=0 site=poi capture=0)
+cores=4 heap=20G client_run known-limited "${common[@]}" areas=1 walkers=32 change=100 edits=0 \
+  machines=0 warmup=160 ticks=400 modes=off,lazy,indexed,indexed,lazy,apply switch=true retained=true
+client_run known-idle "${common[@]}" areas=1 walkers=0 machines=0 warmup=100 ticks=300 \
+  modes=off,off,apply,apply,off,apply,off,off,apply
+client_run known-mixed "${common[@]}" areas=2 walkers=12 change=100 edits=80 machines=10 \
+  warmup=160 ticks=680 interact=true mixedInterval=200 modes=off,ground,indexed,apply,off
+flags=()
+for setting in "${poi[@]}" ticks=320 capture=65536 modes=off,shadow,apply poiReplay=true reload=true workstations=true; do
+  flags+=(--jvm="-Dlab.$setting")
+done
+mini=$(server_run --minimal "${flags[@]}")
+python3 scripts/chronos_compare.py "$mini" --verify-poi
+```
 
 ### Ground controls
 
@@ -436,7 +623,8 @@ This deliberately favors stable lists. It does not measure ordinary village AI.
 | `warmup`, `ticks` | 80, 240 | Per phase. Use multiples of 20 and the same warm-up for each comparison. Reverse phase order in another process. Allow enough `--timeout` for all phases. |
 | `sensorCalls` | 1 | Increase for repeated eligibility and saturation. A whole cadence is withheld during warm-up. |
 | `modes` | `off,observe` | Ordered windows. `trace` observes up to 65,536 spans. `shadow4` includes cooking batches. `apply0` uses the same cache validation without workers. `stock` skips the Chronos API for a dedicated run with the original jar; do not mix stock with Chronos controls. |
-| `site` | original sites | Use `items` to isolate the sensor or `ground` to opt into navigation. In the ground lab `apply0` is lazy and `memo` builds a table on the owner. |
+| `site` | original sites | Use `items` to isolate the sensor, `ground` for navigation, or `poi` for villager searches. In the ground lab `apply0` is lazy and `memo` builds a table on the owner. |
+| `poiReplay`, `workstations` | false | Check ordered native POI behavior before measurement, or place six composters per village for real positive queries. |
 | `jobs` | 256 | Override the held job limit in all-site runs. Try 12 to force overload. |
 | `parity`, `controls` | false | Record owner observations and cooking boundaries, or exercise permissions, command changes, export and disable. Keep both out of timed runs. |
 | `disturb`, `switch` | false | With 160+ ticks replace and tag a stack, cross a chunk and repeat detector calls. `switch` closes and reopens the integrated save with the last mode active. |

@@ -21,6 +21,7 @@ Paths below are relative to `src/main/java/art/arcane/auram/` in AuramCore.
 | `chronos/api/DistanceOrder.java`, `chronos/SensorBinding.java` | A detached input, stable permutation with private storage and validation against the actual comparator. |
 | `chronos/api/GroundHazards.java`, `chronos/GroundBinding.java` | A many-use product. A worker derives one table from an immutable patch. The owner checks each requested answer against the live region. |
 | `chronos/GroundProducts.java`, `chronos/GroundEngine.java`, `mixin/minecraft/ChronosWalk.java` | Demand admission, retirement, per-use checks, cursor effect, native fallback and trace receipts. |
+| `chronos/PoiColumns.java`, `mixin/minecraft/ChronosAcquirePoi.java`, `ChronosPoiQuery.java`, `ChronosPoiStorage.java` | Owner-only negative index. Prove absence before skipping a read, not after a callback. |
 | `chronos/Chronos.java`, `mixin/minecraft/ChronosSensors.java` | Owner entry, fallback and one commit. Look at `ChronosFurnace` for reentrant frame handling. |
 | `chronos/api/PredictionLane.java`, `chronos/CookingForecast.java` | Admission, result lifetime, area priority and a shadow-only machine batch. |
 | `chronos/api/Topology.java` | Owner-side dependency graph. The graph is tested independently; the current vanilla operations need no network. |
@@ -100,6 +101,35 @@ late completion after area replacement, as in `GroundProductsTest`. Compare
 against a demand-only owner calculation before adding speculative workers.
 If a read can call external code, an equal value does not prove equal effects.
 Keep it native. See the [lab commands](CHRONOS_LAB.md#ground-navigation).
+
+## Skip proven empty POI columns
+
+`AcquirePoi` needs the nearest five qualifying points of interest. It does
+not need a cached list of jobs. Such a list would depend on tickets, dynamic
+predicates and retry state. Instead the owner remembers only a fact that
+cannot invoke a predicate: every section in a column is already resident
+and explicitly `Optional.empty()`. A missing map entry means **unknown**,
+not empty. Even an allocated section with no current records stays native.
+
+`ChronosPoiQuery` wraps the square's existing `flatMap` function only in
+shadow or apply. `ChronosAcquirePoi` scopes the optimization to terminal
+collection on the server owner for the exact vanilla villager, overworld,
+manager, height, `HAS_SPACE` and predicate identity. Other consumers and
+nested queries keep their original functions. The first miss still calls
+the original function. Only a later hit in apply returns an empty stream.
+Order, ties, retry predicates, ticket mutation, targeting and RNG remain
+native. An exception unwinds the scope in `finally`; never replay a callback.
+
+The session owns 1,024 packed column keys (8 KiB payload). Slots can alias,
+keys must match exactly. `ChronosPoiStorage` invalidates **before** all three
+resident-map puts in this build, including column reads and section creation.
+An off-owner write or failed shadow recheck disables skipping for that index.
+Closing the session detaches it. Shadow rechecks hits against every section
+and calls native regardless. This is not a lock or a snapshot of live storage.
+Do not port it to a manager with other mutation paths, observable reads or
+concurrent writers. Recheck the installed transformations and run the
+[populated replay](CHRONOS_LAB.md#villager-points-of-interest) after changing them.
+There is no detached job here: the map lookup is already the cheap answer.
 
 ## Add a variant
 
@@ -188,3 +218,10 @@ Require paired native observations, interruption and negative cases, overlap of
 **consumed** answers, equal completed work and a measured win over the cheapest
 correct synchronous version. A shadow mismatch disables that site. Leave losing
 or untested operations off. [Results and exceptions](CHRONOS_RESULTS.md).
+
+When the kernel is tiny, measure the owner work needed to use one answer.
+The [same-tick ground trial](CHRONOS_BURSTS.md#matched-navigation-trials)
+spent 72 ms validating answers across 3,000 ticks. The workers spent only
+16 ms computing them. Compare with deleting work on demand before adding
+a larger queue. Check real completions and repeat the unchanged control
+in the same launch to see how much its cost moves on its own.

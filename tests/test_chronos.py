@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos_compare import (SINK, WALK, compare, export_csv, ground_proof, overlaps, paired_closures, summary, table, verify,
-                             verify_goals, verify_ground, verify_routes)
+                             paired_owner, poi_proof, verify_goals, verify_ground, verify_routes)
 from chronos_report import burst_data, paired_data, render
 
 
@@ -20,6 +20,55 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_poi_rejects_wrong_mode_stale_missing_and_false_worker(self):
+        call = dict(site='POI', dimension='minecraft:overworld', input='acquire', mode='APPLY', reason='applied',
+                    size=1, start=1, end=3, output='closest-five', lifetime=1, slot=1)
+        counters = dict(queries=7, columns=567, hits=7, results=8, unsafe=False, invalidations=1, nanos=14)
+        spans = [dict(call, slot=slot) for slot in range(1, 8)]
+        trace = dict(modes=dict(POI='APPLY'), poi=counters, spans=spans, dropped=0)
+        self.assertEqual(('APPLY', counters), poi_proof(trace, replay=True))
+        for invalid in [dict(trace, dropped=1), dict(trace, spans=[call] * 6), dict(trace, poi=dict(counters, unsafe=True)),
+                        dict(trace, poi=dict(counters, invalidations=0)), dict(trace, modes=dict(POI='SHADOW')),
+                        dict(trace, poi=dict(counters, results=36)), dict(trace, poi=dict(counters, columns=566)),
+                        dict(trace, spans=[call] * 7), dict(trace, spans=[dict(call, output='wrong')] + spans[1:]),
+                        dict(trace, spans=[dict(call, prediction=dict(worker=1))] + spans[1:])]:
+            with self.assertRaises(ValueError):
+                poi_proof(invalid, replay=True)
+
+    def test_whole_tick_pairs_exclude_cold_and_reject_unbalanced_launches(self):
+        order = ['off'] * 2 + ['off', 'ground', 'indexed', 'indexed', 'ground', 'off'] * 2
+        rows = [{'Run': 'A', 'Window': f'{index}-{mode}', 'Ticks': '300', 'Nearby ticks': '300',
+                 'Clock': 'vanillaTickNanos', 'Processors': '16', 'Areas': '2', 'Village walkers': '40',
+                 'Village ticks': '11960', 'Village assigned': '240', 'Village edits': '10', 'Closure count': '3',
+                 'Village removed': '0', 'Scheduled ticks': '0', 'Walker calls': '200', 'Village arrivals': '14',
+                 'POI unsafe': 'False', 'POI queries': '1', 'POI hits': '80', 'POI columns': '81',
+                 'Owner CPU': str(99 if index < 2 else 5 + (mode != 'indexed') + (index >= 8)), 'Interval owner ms': '8'}
+                for index, mode in enumerate(order)]
+        block, = paired_owner(reversed(rows), 'off', 'indexed')
+        self.assertEqual(1, block['ownerSaved'])
+        self.assertEqual(1, block['modes']['off']['drift'])
+        self.assertEqual(56, block['modes']['indexed']['arrivals'])
+        report = paired_data(rows, 'off', 'indexed', whole_tick=True)
+        self.assertEqual((True, 1, 1, [block]), (report['wholeTick'], report['saved'], report['drift'], report['blocks']))
+        long_run = [dict(row, **{'Window': f"{index}-{row['Window'].split('-')[1]}", 'Ticks': '400', 'Nearby ticks': '400',
+                                 'Village ticks': '15960', 'Village assigned': '320', 'Village edits': '14', 'Closure count': '4',
+                                 'Walker POI queries': '70', 'Walker POI results': '12', 'Stationary observer': 'True'})
+                    for index, row in enumerate(rows[:8] + rows[2:])]
+        primed, = paired_owner(long_run, 'ground', 'indexed')
+        self.assertEqual((8, 280, 48), (primed['excluded'], primed['modes']['ground']['queries'], primed['modes']['indexed']['results']))
+        with self.assertRaisesRegex(ValueError, 'tracked demand'):
+            list(paired_owner(long_run[:-1] + [dict(long_run[-1], **{'Walker POI results': '0'})], 'off', 'indexed'))
+        with self.assertRaisesRegex(ValueError, 'stationary observer'):
+            list(paired_owner([dict(long_run[0], **{'Stationary observer': 'False'})] + long_run[1:], 'off', 'indexed'))
+        with self.assertRaisesRegex(ValueError, 'interrupted shuttle'):
+            list(paired_owner([dict(row, **{'Village ticks': '11959'}) for row in rows], 'off', 'indexed'))
+        altered = [rows[:4] + [dict(rows[4], **{key: value})] + rows[5:] for key, value in
+                   [('POI unsafe', 'True'), ('Nearby ticks', '0'), ('Owner CPU', 'nan'), ('Interval owner ms', 'nan'), ('POI hits', '0')]]
+        for invalid in [rows[1:], rows + rows, long_run[:14], rows[:-1] + [dict(rows[-1], Window='13-ground')], *altered]:
+            with self.assertRaises(ValueError):
+                list(paired_owner(invalid, 'ground', 'indexed'))
+            self.assertIn('error', paired_data(invalid, 'ground', 'indexed', whole_tick=True))
+
     def test_pair_events_within_launch_not_window_medians(self):
         def window(name, times):
             return {'Run': 'A', 'Window': name, 'Ticks': '500', 'Clock': 'native', 'Processors': '16',
@@ -64,12 +113,20 @@ class ChronosTest(unittest.TestCase):
             path.write_text(json.dumps([dict(nanos=duration, usedHeap=1, travel=False, generation=index == 1,
                                              ownerCpu=10, processCpu=20, ownerBytes=100, gcMillis=0)
                                         for index, duration in enumerate((2000000, 120000000))]))
-            (directory / '0-off-requests.json').write_text(json.dumps([
-                dict(calls=2, reached=1, partial=1, missing=0, nanos=20, longest=13, cpu=18),
-                dict(calls=1, reached=0, partial=1, missing=0, nanos=17, longest=17, cpu=10)]))
+            requests = directory / '0-off-requests.json'
+            samples = [dict(calls=2, reached=1, partial=1, missing=0, nanos=20, longest=13, cpu=18,
+                            poiQueries=3, poiResults=6, poiCpu=1000),
+                       dict(calls=1, reached=0, partial=1, missing=0, nanos=17, longest=17, cpu=10,
+                            poiQueries=1, poiResults=2, poiCpu=3000)]
+            requests.write_text(json.dumps(samples))
             row = summary(path)
             self.assertEqual((17, 20, 18, 28), tuple(row['walks'][key] for key in ('longest', 'burst', 'burstCpu', 'cpu')))
             self.assertEqual((1, 1, 2), (row['over_100'], row['scheduled'], row['normal']['maximum']))
+            self.assertEqual((4, 8, 4000), tuple(row['walks'][key] for key in ('poiQueries', 'poiResults', 'poiCpu')))
+            samples[1]['poiResults'] = 6
+            requests.write_text(json.dumps(samples))
+            with self.assertRaisesRegex(ValueError, 'POI result'):
+                summary(path)
 
     def test_closure_statistics_keep_zero_demand_and_discard_initial_interval(self):
         with tempfile.TemporaryDirectory() as root:

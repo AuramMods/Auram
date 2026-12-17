@@ -6,7 +6,7 @@ import csv
 from itertools import zip_longest
 import json
 import re
-from math import ceil
+from math import ceil, isfinite
 from pathlib import Path
 from statistics import mean, median
 import sys
@@ -109,6 +109,46 @@ def ground_proof(trace):
     if terrain.get('burst'):
         proof.update(sameTickJobs=len(same_tick), sameTickCalls=sum(same_tick.values()))
     return proof
+
+
+def poi_proof(trace, replay=False):
+    mode = trace['modes']['POI']
+    counters = trace['poi']
+    calls = [span for span in trace['spans'] if span['site'] == 'POI']
+    expected = {'APPLY': 'applied', 'SHADOW': 'matched'}[mode]
+    if (trace['dropped'] or counters['unsafe'] or not calls or not 0 < counters['hits'] <= counters['columns']
+            or len(calls) != counters['queries'] or counters['columns'] != 81 * len(calls)
+            or not 0 <= counters['results'] <= 5 * len(calls) or sum(call['size'] for call in calls) != counters['hits']
+            or sum(call['end'] - call['start'] for call in calls) != counters['nanos']
+            or (replay and (len(calls) != 7 or not counters['invalidations'] or counters['results'] < 7))):
+        raise ValueError('Incomplete or unsafe POI capture')
+    slots = Counter()
+    for call in calls:
+        slots[call['lifetime']] += 1
+        if (call['mode'] != mode or call['reason'] != (expected if call['size'] else 'miss')
+                or not 0 <= call['size'] <= 81 or call.get('prediction') or call['input'] != 'acquire'
+                or call['output'] != 'closest-five' or call['slot'] != slots[call['lifetime']]
+                or call['dimension'] != 'minecraft:overworld' or call['end'] < call['start']):
+            raise ValueError('Incorrect POI attribution')
+    return mode, counters
+
+
+def verify_poi(directory):
+    for mode in ('shadow', 'apply'):
+        path = directory / f'poi-{mode}.json'
+        observed, counters = poi_proof(json.loads(path.read_text()), replay=True)
+        if observed != mode.upper():
+            raise ValueError('Incorrect POI replay mode')
+        print(path.name, counters)
+    observed = set()
+    for path in sorted(directory.glob('*-trace.json')):
+        trace = json.loads(path.read_text())
+        if trace['modes'].get('POI') in ('APPLY', 'SHADOW'):
+            mode, counters = poi_proof(trace)
+            observed.add(mode)
+            print(path.name, counters)
+    if observed != {'APPLY', 'SHADOW'}:
+        raise ValueError('Missing live POI shadow or apply')
 
 
 def verify_ground(directory, burst=False):
@@ -276,6 +316,9 @@ def summary(path, *, include_trace=True):
         for sample in samples:
             if sample['calls'] != sample['reached'] + sample['partial'] + sample['missing']:
                 raise ValueError(f'{requests.name}: missing result')
+            if 'poiQueries' in samples[0] and (not 0 <= sample.get('poiResults', -1) <= 5 * sample.get('poiQueries', -1)
+                                                or sample.get('poiCpu', -1) < 0):
+                raise ValueError(f'{requests.name}: missing or invalid villager POI result')
             walks.update({key: value for key, value in sample.items() if key != 'longest'})
         if all('longest' in sample for sample in samples):
             walks['longest'] = max(sample['longest'] for sample in samples)
@@ -314,6 +357,7 @@ def summary(path, *, include_trace=True):
     if include_trace and trace.exists():
         data = json.loads(trace.read_text())
         result['dropped'] = data['dropped']
+        result['poi'] = data.get('poi')
         result['operations'] = sorted(data['stats'].items(), key=lambda pair: -pair[1]['nanos'])
         result['captured'] = Counter(span['reason'] for span in data['spans'])
         result['lane'] = data.get('lane')
@@ -461,6 +505,7 @@ def export_csv(directory, output, label):
         values['Probe ms'] = row.get('probe_ms')
         values['Interval owner ms'] = row.get('interval_owner_ms')
         values['Nearby ticks'] = row.get('nearby_ticks')
+        values['Stationary observer'] = work.get('stationary')
         for field in ('count', 'calls', 'partial', 'ms', 'owner', 'mean', 'walker', 'perCall', 'over50'):
             values['Closure ' + field] = row.get('closures', {}).get(field)
         values['Closure samples ns'] = json.dumps(row['closure_samples'], separators=(',', ':')) if 'closure_samples' in row else None
@@ -484,9 +529,104 @@ def export_csv(directory, output, label):
                             ('Arrivals', village and village['arrivals'])]:
             values[name + '/tick'] = count / row['ticks'] if count is not None else None
             values[name + '/s'] = count * row['tps'] / row['ticks'] if count is not None and 'tps' in row else None
+        poi = row.get('poi') or {}
+        for field in ('queries', 'results', 'columns', 'hits', 'invalidations', 'unsafe'):
+            values['POI ' + field] = poi.get(field)
+        for key, field in [('CPU', 'cpu'), ('elapsed', 'nanos')]:
+            cost = poi.get(field, -1)
+            values['POI ' + key + ' ms/tick'] = cost / row['ticks'] / 1e6 if cost >= 0 else None
+            values['POI ' + key + ' µs/query'] = cost / poi['queries'] / 1000 if cost >= 0 and poi['queries'] else None
+        queries = walks.get('poiQueries') if walks else None
+        values['Walker POI queries'] = queries
+        values['Walker POI results'] = walks.get('poiResults') if walks else None
+        values['Walker POI CPU ms/tick'] = walks['poiCpu'] / row['ticks'] / 1e6 if queries is not None else None
+        values['Walker POI CPU µs/query'] = walks['poiCpu'] / queries / 1000 if queries else None
         if not index:
             writer.writerow(values)
         writer.writerow(round(value, 4) if isinstance(value, float) else value for value in values.values())
+
+
+def matched_fixture(row, prior):
+    settings = tuple(row[key] for key in ('Ticks', 'Clock', 'Processors', 'Areas', 'Village walkers',
+                                          'Village ticks', 'Village assigned', 'Village edits', 'Closure count'))
+    if (not all(settings) or row['Nearby ticks'] != row['Ticks'] or row['Scheduled ticks'] != '0'
+            or prior is not None and settings != prior):
+        raise ValueError(f"{row['Run']} {row['Window']}: unmatched fixture or player presence")
+    return settings
+
+
+def paired_owner(rows, reference, candidate):
+    """Pair the two mirrored halves of the short or preconditioned POI protocol."""
+    launches = defaultdict(dict)
+    fixture = None
+    for row in rows:
+        run = row['Run']
+        index, mode = row['Window'].split('-', 1)
+        index = int(index)
+        if index in launches[run]:
+            raise ValueError(f'{run}: duplicate window {index}')
+        launches[run][index] = mode, row
+    if not launches or reference == candidate:
+        raise ValueError('Need two distinct modes and at least one launch')
+    for run, windows in launches.items():
+        durations = {row['Ticks'] for _, row in windows.values()}
+        prefix = ['off', 'off']
+        populated = durations == {'400'}
+        if populated:
+            prefix += ['off', 'ground', 'indexed', 'indexed', 'ground', 'off']
+        elif durations != {'300'}:
+            raise ValueError(f'{run}: unexpected POI window lengths')
+        first_timed = len(prefix)
+        if set(windows) != set(range(first_timed + 12)) or [windows[index][0] for index in range(first_timed)] != prefix:
+            raise ValueError(f'{run}: incomplete launch or cold controls')
+        if populated and any(row.get('Stationary observer') != 'True' for _, row in windows.values()):
+            raise ValueError(f'{run}: missing stationary observer')
+        order = [windows[index][0] for index in range(first_timed, first_timed + 12)]
+        expected = {'off', 'ground', 'indexed'}
+        if not populated and 'lazy' in order:
+            expected = {'off', 'lazy', 'indexed'}
+        for start in (0, 6):
+            first = order[start:start + 3]
+            if set(first) != expected or first[::-1] != order[start + 3:start + 6]:
+                raise ValueError(f'{run}: unmatched reversed controls')
+        if not {reference, candidate, 'off'} <= set(order):
+            raise ValueError(f'{run}: missing comparison mode')
+        samples = defaultdict(list)
+        tracked = any(row.get('Walker POI queries') for _, row in windows.values())
+        for index in range(first_timed, first_timed + 12):
+            mode, row = windows[index]
+            fixture = matched_fixture(row, fixture)
+            ticks = int(row['Ticks'])
+            walkers = int(row['Village walkers'])
+            if (row['Village removed'] != '0' or walkers <= 0 or row['Clock'] != 'vanillaTickNanos'
+                    or int(row['Village ticks']) != walkers * (ticks - 1)
+                    or int(row['Village assigned']) != walkers * (ticks // 50)
+                    or int(row['Village edits']) != int(row['Areas']) * (ticks // 50 - 1)
+                    or int(row['Closure count']) != ticks // 100):
+                raise ValueError(f'{run} {index}: interrupted shuttle')
+            if mode in ('indexed', 'lazy') and (row['POI unsafe'] != 'False' or int(row['POI queries']) <= 0):
+                raise ValueError(f'{run} {index}: missing or unsafe POI measurements')
+            if mode == 'indexed' and not 0 < int(row['POI hits']) <= int(row['POI columns']) == 81 * int(row['POI queries']):
+                raise ValueError(f'{run} {index}: incomplete indexed columns')
+            if tracked or populated:
+                queries, results = int(row['Walker POI queries']), int(row['Walker POI results'])
+                if queries <= 0 or not 0 <= results <= 5 * queries or populated and not results:
+                    raise ValueError(f'{run} {index}: incomplete tracked demand')
+            samples[mode].append(row)
+        block = {}
+        for mode in (reference, candidate):
+            costs = [float(row['Owner CPU']) for row in samples[mode]]
+            intervals = [float(row['Interval owner ms']) for row in samples[mode]]
+            if not all(isfinite(cost) and cost > 0 for cost in costs + intervals):
+                raise ValueError(f'{run}: invalid owner clock')
+            block[mode] = dict(owner=mean(costs), drift=abs(mean(costs[:2]) - mean(costs[2:])),
+                               interval=mean(intervals),
+                               arrivals=sum(int(row['Village arrivals']) for row in samples[mode]),
+                               calls=sum(int(row['Walker calls']) for row in samples[mode]))
+            if tracked:
+                block[mode]['queries'] = sum(int(row['Walker POI queries']) for row in samples[mode])
+                block[mode]['results'] = sum(int(row['Walker POI results']) for row in samples[mode])
+        yield dict(run=run, modes=block, excluded=first_timed, ownerSaved=block[reference]['owner'] - block[candidate]['owner'])
 
 
 def paired_closures(rows, reference, candidate):
@@ -503,12 +643,7 @@ def paired_closures(rows, reference, candidate):
         modes = blocks.setdefault(run, defaultdict(list))
         if index == '0' or mode not in (reference, candidate):
             continue
-        settings = tuple(row[field] for field in ('Ticks', 'Clock', 'Processors', 'Areas', 'Village walkers',
-                                                   'Village ticks', 'Village assigned', 'Village edits', 'Closure count'))
-        if (not all(settings) or row['Nearby ticks'] != row['Ticks'] or row['Scheduled ticks'] != '0'
-                or fixture is not None and settings != fixture):
-            raise ValueError(f'{run} {index}: unmatched fixture or player presence')
-        fixture = settings
+        fixture = matched_fixture(row, fixture)
         samples = json.loads(row['Closure samples ns'] or '[]')
         if not samples or len(samples) != int(row['Closure count']) or any(len(sample) != 3 for sample in samples):
             raise ValueError(f'{run} {index}: incomplete closure samples')
@@ -535,24 +670,34 @@ def paired_closures(rows, reference, candidate):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
-    parser.add_argument('--paired', nargs=2, metavar=('BASE', 'CANDIDATE'),
+    pairs = parser.add_mutually_exclusive_group()
+    pairs.add_argument('--paired', nargs=2, metavar=('BASE', 'CANDIDATE'),
                         help='Read a timing CSV instead of a directory; pair warmed closure samples by Run')
+    pairs.add_argument('--paired-owner', nargs=2, metavar=('BASE', 'CANDIDATE'),
+                       help='Pair whole-tick owner CPU in 14- or 20-window reversed POI launches')
     parser.add_argument('--compare', nargs=2, type=Path, metavar=('REFERENCE', 'CANDIDATE'))
     parser.add_argument('--verify', action='store_true', help='Check parity and accepted overlap in a paired lab run')
     parser.add_argument('--verify-ground', action='store_true', help='Require AI-consumed ground jobs, overlap and reuse')
+    parser.add_argument('--verify-poi', action='store_true', help='Require complete replay plus real villager shadow and apply')
     parser.add_argument('--verify-burst', action='store_true', help='Require same-tick AI use, overlap, reuse and burst routes')
     parser.add_argument('--verify-routes', action='store_true', help='Compare ordered routes, memory and RNG against native')
     parser.add_argument('--verify-goals', action='store_true', help='Require identical assignments, outcomes and arrival ticks')
     parser.add_argument('--table', action='store_true', help='Print Markdown timing windows in ms/tick unless noted')
     parser.add_argument('--csv', metavar='RUN', help='Print timing windows plus work and worker totals as CSV with this run label')
     args = parser.parse_args()
-    if args.paired:
+    if args.paired or args.paired_owner:
+        compare_blocks = paired_owner if args.paired_owner else paired_closures
+        reference, candidate = args.paired_owner or args.paired
         with args.directory.open(newline='') as stream:
-            blocks = list(paired_closures(csv.DictReader(stream), *args.paired))
-        print(json.dumps(dict(blocks=blocks, medianOwnerSaved=median(block['ownerSaved'] for block in blocks)), indent=2))
+            blocks = list(compare_blocks(csv.DictReader(stream), reference, candidate))
+        drift = [block['modes'][reference]['drift'] for block in blocks]
+        print(json.dumps(dict(blocks=blocks, medianOwnerSaved=median(block['ownerSaved'] for block in blocks),
+                              medianBaseDrift=median(drift) if None not in drift else None), indent=2))
         sys.exit(0)
     if args.verify:
         verify(args.directory)
+    if args.verify_poi:
+        verify_poi(args.directory)
     if args.verify_ground or args.verify_burst:
         verify_ground(args.directory, args.verify_burst)
     if args.verify_routes or args.verify_burst:
@@ -565,6 +710,6 @@ if __name__ == '__main__':
         export_csv(args.directory, sys.stdout, args.csv)
     if args.compare:
         print('Matched observations:', compare(*(args.directory / path for path in args.compare)))
-    if not any((args.verify, args.verify_ground, args.verify_burst, args.verify_routes, args.verify_goals, args.table, args.csv)):
+    if not any((args.verify, args.verify_poi, args.verify_ground, args.verify_burst, args.verify_routes, args.verify_goals, args.table, args.csv)):
         for capture in sorted(args.directory.glob('*-ticks.json')):
             print(capture.name, json.dumps(summary(capture)))
