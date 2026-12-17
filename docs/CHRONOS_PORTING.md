@@ -65,8 +65,18 @@ The server offers a `(dimension, chunk X, chunk Z, center Y)` tile on demand.
 The lane reserves space before invoking the copy supplier **on the owner**.
 `Patch` packs three 16×16 layers with a private byte array. The kernel receives
 only that patch, and creates a private table of short answers. Indexing a
-14×14 interior leaves a one-cell halo. A border request can read another
-chunk, so it stays native. Never silently pad a missing neighbor.
+14×14 interior leaves a one-cell halo. A border request stays native in the
+original strategy. The opt-in burst strategy resolves up to four exact loaded
+chunks from the existing reader and scans the seam **on the owner**. It never
+uses a one-chunk product there. Never silently pad a missing neighbor.
+
+For bursts, accumulate demand per tick. On the eighth eligible touch, try
+one capture, then dispatch only this operation's staged jobs at search exit.
+Do not flush unrelated predictions or change the triggering search to wait
+for its own answer. A tile that never qualified for speculation can still use
+the exact inline algorithm. Once a prediction fails, use the original at that
+slot. Count useful work by submission tick, use tick, request and product,
+not by queue submissions. [Run the same-tick comparison](CHRONOS_LAB.md#same-tick-demand).
 
 At the next request, distinguish three things:
 

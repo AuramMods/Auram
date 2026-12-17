@@ -241,6 +241,9 @@ def summary(path, *, include_trace=True):
         result['process_interval_ms'] = mean(row['intervalCpu'] for row in intervals) / 1e6
         probes = sorted(row['interactionNanos'] for row in rows)
         result['lookup_p95_us'] = probes[ceil(len(rows) * .95) - 1] / 1000
+    if len(rows) > 1 and 'intervalOwner' in rows[0]:
+        result['interval_owner_ms'] = mean(row['intervalOwner'] for row in rows[1:]) / 1e6
+        result['nearby_ticks'] = sum(row['nearbyPlayers'] > 0 for row in rows)
     work = path.with_name(path.name.replace('-ticks.json', '-work.json'))
     if work.exists():
         counts = json.loads(work.read_text())
@@ -278,6 +281,19 @@ def summary(path, *, include_trace=True):
             walks['longest'] = max(sample['longest'] for sample in samples)
             walks['burst'] = max(sample['nanos'] for sample in samples)
             walks['burstCpu'] = max(sample['cpu'] for sample in samples)
+        closures = [index for index, row in enumerate(rows) if row.get('closing')]
+        if closures:
+            calls = sum(samples[index]['calls'] for index in closures)
+            cpu = sum(samples[index]['cpu'] for index in closures) / 1e6
+            result['closure_samples'] = [[rows[index]['ownerCpu'], rows[index][clock], samples[index]['cpu']]
+                                         for index in closures]
+            result['closures'] = dict(count=len(closures), calls=calls,
+                                      partial=sum(samples[index]['partial'] for index in closures),
+                                      ms=median(rows[index][clock] for index in closures) / 1e6,
+                                      owner=median(rows[index]['ownerCpu'] for index in closures) / 1e6,
+                                      mean=mean(rows[index]['ownerCpu'] for index in closures) / 1e6,
+                                      walker=cpu / len(closures), perCall=cpu / calls if calls else None,
+                                      over50=sum(rows[index][clock] > 50_000_000 for index in closures))
         for part, subset in [('cold', rows[:100]), ('steady', rows[100:])]:
             if not subset:
                 continue
@@ -443,6 +459,11 @@ def export_csv(directory, output, label):
         values['Edit invalidations'] = terrain['retired'].get('edit', 0) if terrain else None
         values['Ground ms/tick'] = ground['nanos'] / row['ticks'] / 1e6 if ground else None
         values['Probe ms'] = row.get('probe_ms')
+        values['Interval owner ms'] = row.get('interval_owner_ms')
+        values['Nearby ticks'] = row.get('nearby_ticks')
+        for field in ('count', 'calls', 'partial', 'ms', 'owner', 'mean', 'walker', 'perCall', 'over50'):
+            values['Closure ' + field] = row.get('closures', {}).get(field)
+        values['Closure samples ns'] = json.dumps(row['closure_samples'], separators=(',', ':')) if 'closure_samples' in row else None
         values['Scheduled ticks'] = row.get('scheduled')
         for field in ('p95', 'maximum', 'over100'):
             values['Without scheduled travel/generation ' + field] = row.get('normal', {}).get(field)
@@ -468,9 +489,54 @@ def export_csv(directory, output, label):
         writer.writerow(round(value, 4) if isinstance(value, float) else value for value in values.values())
 
 
+def paired_closures(rows, reference, candidate):
+    """Pair launches, not individual ticks. Each launch starts with a cold window."""
+    blocks = {}
+    seen = set()
+    fixture = None
+    for row in rows:
+        run = row['Run']
+        index, mode = row['Window'].split('-', 1)
+        if (run, index) in seen:
+            raise ValueError(f'{run}: duplicate window {index}')
+        seen.add((run, index))
+        modes = blocks.setdefault(run, defaultdict(list))
+        if index == '0' or mode not in (reference, candidate):
+            continue
+        settings = tuple(row[field] for field in ('Ticks', 'Clock', 'Processors', 'Areas', 'Village walkers',
+                                                   'Village ticks', 'Village assigned', 'Village edits', 'Closure count'))
+        if (not all(settings) or row['Nearby ticks'] != row['Ticks'] or row['Scheduled ticks'] != '0'
+                or fixture is not None and settings != fixture):
+            raise ValueError(f'{run} {index}: unmatched fixture or player presence')
+        fixture = settings
+        samples = json.loads(row['Closure samples ns'] or '[]')
+        if not samples or len(samples) != int(row['Closure count']) or any(len(sample) != 3 for sample in samples):
+            raise ValueError(f'{run} {index}: incomplete closure samples')
+        modes[mode].append((row, samples))
+    if not blocks or reference == candidate:
+        raise ValueError('Need two distinct modes and at least one launch')
+    for run, modes in blocks.items():
+        block = {}
+        for mode in (reference, candidate):
+            windows = modes[mode]
+            if not windows or (run, '0') not in seen:
+                raise ValueError(f'{run}: missing cold or warmed {mode} window')
+            samples = [sample for _, events in windows for sample in events]
+            medians = [median(sample[0] for sample in events) for _, events in windows]
+            calls = sum(int(row['Closure calls']) for row, _ in windows)
+            block[mode] = dict(windows=len(windows), events=len(samples), calls=calls,
+                               owner=median(sample[0] for sample in samples) / 1e6,
+                               elapsed=median(sample[1] for sample in samples) / 1e6,
+                               perCall=sum(sample[2] for sample in samples) / calls / 1e6 if calls else None,
+                               drift=(max(medians) - min(medians)) / 1e6 if len(medians) > 1 else None)
+        yield dict(run=run, modes=block, ownerSaved=block[reference]['owner'] - block[candidate]['owner'])
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
+    parser.add_argument('--paired', nargs=2, metavar=('BASE', 'CANDIDATE'),
+                        help='Read a timing CSV instead of a directory; pair warmed closure samples by Run')
     parser.add_argument('--compare', nargs=2, type=Path, metavar=('REFERENCE', 'CANDIDATE'))
     parser.add_argument('--verify', action='store_true', help='Check parity and accepted overlap in a paired lab run')
     parser.add_argument('--verify-ground', action='store_true', help='Require AI-consumed ground jobs, overlap and reuse')
@@ -480,6 +546,11 @@ if __name__ == '__main__':
     parser.add_argument('--table', action='store_true', help='Print Markdown timing windows in ms/tick unless noted')
     parser.add_argument('--csv', metavar='RUN', help='Print timing windows plus work and worker totals as CSV with this run label')
     args = parser.parse_args()
+    if args.paired:
+        with args.directory.open(newline='') as stream:
+            blocks = list(paired_closures(csv.DictReader(stream), *args.paired))
+        print(json.dumps(dict(blocks=blocks, medianOwnerSaved=median(block['ownerSaved'] for block in blocks)), indent=2))
+        sys.exit(0)
     if args.verify:
         verify(args.directory)
     if args.verify_ground or args.verify_burst:

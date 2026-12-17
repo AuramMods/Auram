@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos_compare import (SINK, WALK, compare, export_csv, ground_proof, overlaps, summary, table, verify,
+from chronos_compare import (SINK, WALK, compare, export_csv, ground_proof, overlaps, paired_closures, summary, table, verify,
                              verify_goals, verify_ground, verify_routes)
 from chronos_report import burst_data, render
 
@@ -20,6 +20,22 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_pair_events_within_launch_not_window_medians(self):
+        def window(name, times):
+            return {'Run': 'A', 'Window': name, 'Ticks': '500', 'Clock': 'native', 'Processors': '16',
+                    'Areas': '2', 'Village walkers': '40', 'Village ticks': '19960', 'Village assigned': '400',
+                    'Village edits': '9', 'Closure count': '3', 'Nearby ticks': '500', 'Scheduled ticks': '0',
+                    'Closure calls': '3', 'Closure samples ns': json.dumps([[time * 1000000, 10, 20] for time in times])}
+        rows = [window('0-off', [900] * 3), window('1-off', [1, 2, 50]), window('2-burst0', [8] * 3),
+                window('3-off', [20, 80, 90])]
+        result, = paired_closures(rows, 'off', 'burst0')
+        self.assertEqual((27, 78), (result['ownerSaved'], result['modes']['off']['drift']))
+        for invalid in [rows[:-2], rows + rows, rows + [dict(rows[-1], Run='B')],
+                        rows[:3] + [dict(rows[-1], **{'Nearby ticks': '0'})],
+                        rows[:3] + [dict(rows[-1], **{'Closure samples ns': '[]'})]]:
+            with self.assertRaises(ValueError):
+                list(paired_closures(invalid, 'off', 'burst0'))
+
     def test_bursts_join_server_tick_not_relative_step(self):
         with tempfile.TemporaryDirectory() as root:
             path = Path(root) / '1-observe-trace.json'
@@ -49,6 +65,21 @@ class ChronosTest(unittest.TestCase):
             row = summary(path)
             self.assertEqual((17, 20, 18, 28), tuple(row['walks'][key] for key in ('longest', 'burst', 'burstCpu', 'cpu')))
             self.assertEqual((1, 1, 2), (row['over_100'], row['scheduled'], row['normal']['maximum']))
+
+    def test_closure_statistics_keep_zero_demand_and_discard_initial_interval(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / '0-off-ticks.json'
+            path.write_text(json.dumps([dict(nanos=duration * 1000000, ownerCpu=duration * 500000,
+                                              intervalOwner=duration * 1000000, nearbyPlayers=int(index != 0),
+                                              closing=index > 0, usedHeap=1, processCpu=20, ownerBytes=1, gcMillis=0)
+                                        for index, duration in enumerate((600, 60, 10))]))
+            path.with_name('0-off-requests.json').write_text(json.dumps([
+                dict(calls=count, partial=count, missing=0, reached=0, nanos=0, cpu=count * 2000000)
+                for count in (9, 3, 0)]))
+            row = summary(path)
+            self.assertEqual((35, 2), (row['interval_owner_ms'], row['nearby_ticks']))
+            self.assertEqual(dict(count=2, calls=3, partial=3, ms=35, owner=17.5, mean=17.5,
+                                  walker=3, perCall=2, over50=1), row['closures'])
 
     def test_equal_work_detects_delayed_and_missing_goals(self):
         with tempfile.TemporaryDirectory() as root:

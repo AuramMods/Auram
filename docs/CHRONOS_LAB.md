@@ -305,6 +305,56 @@ across windows. Use this strict check for identical schedules, not to discard
 unfavorable natural AI windows. Compare active walker ticks too, especially
 when the player leaves the dimension.
 
+### Same-tick demand
+
+Use the same `client_run` function and stopped `world` as in the ground
+recipe. Run these commands **serially**. Each launch copies the same seed.
+The scripted suite and live proof run together, separately from timings.
+
+```bash
+shuttle=(areas=2 walkers=20 change=50 edits=50 shuttle=true villagers=0 drops=0 machines=0 site=ground)
+client_run burst-proof "${shuttle[@]}" ticks=320 warmup=120 capture=65536 \
+  modes=off,burstshadow4,burst4,burst0 routes=true callbacks=true groundReplay=true
+lab="$series/burst-proof/minecraft"
+python3 scripts/chronos_compare.py "$lab" --verify-burst
+timed=("${shuttle[@]}" ticks=500 warmup=120 capture=0)
+client_run A "${timed[@]}" modes=off,apply0,burst0,burst4,off,memo,burst4,burst0,apply0
+client_run B "${timed[@]}" modes=off,burst4,apply0,burst0,memo,off,burst0,apply0,burst4
+client_run C "${timed[@]}" modes=off,burst0,burst4,apply0,off,memo,apply0,burst4,burst0
+jar=${stock_jar:?original pre-ground all jar} client_run native "${timed[@]}" modes=stock,stock,stock,stock
+for block in A B C native; do
+  python3 scripts/chronos_compare.py "$series/$block/minecraft" --csv "$block" > "$series/$block.csv"
+done
+{ head -n 1 "$series/A.csv"; for block in A B C; do tail -n +2 "$series/$block.csv"; done; } > "$series/blocks.csv"
+python3 scripts/chronos_compare.py "$series/blocks.csv" --paired apply0 burst0
+python3 scripts/chronos_compare.py "$series/blocks.csv" --paired burst0 burst4
+python3 scripts/chronos_report.py "$lab/2-burst4-trace.json" "$series/burst.html" \
+  --baseline "$lab/0-off-ticks.json" --excerpt --series "$series/native.csv" \
+  --series "$series/A.csv" --series "$series/B.csv" --series "$series/C.csv"
+```
+
+`burst0` extends `apply0` to eligible seams. `burst4` also stages hot
+interiors for later requests. `burstshadow4` always uses the game's decision.
+`--verify-burst` checks ordered routes and requires real AI to consume work
+submitted that tick, plus reuse and overlapping accepted cross-chunk work.
+Inspect shadow outcomes too. Do not use a truncated capture as proof.
+
+The first window of each timed JVM measures cold behavior. Keep it in the
+CSV but out of warmed comparisons. Each other window resets walkers, gate,
+goals and runtime after warm-up. `closing` marks the actual close operation,
+not an outlier selected by duration. Pool those rows within each mode **per
+launch** before taking medians. `Closure owner` is median owner CPU in the
+probe, `Closure ms` median server elapsed time, `Closure perCall` aggregate
+walker CPU divided by requests, all in milliseconds. `Interval owner ms`
+uses consecutive starts (excludes the first sample); it includes work outside
+the probe. `Nearby ticks` counts samples with a player within 80 blocks of at
+least one village. Compare calls, partial paths, active ticks, arrivals and
+latency before interpreting any difference. `--paired` reads just the matched
+launch CSV, not mixed control scenarios. It reports baseline minus candidate
+in ms (positive favors the candidate), pooling `[owner, elapsed, walker CPU]`
+triples in nanoseconds. Drift is the range of window medians within one JVM.
+It does not decide equivalence or declare a winner.
+
 ### Ground controls
 
 Run these serially after the Bash recipe, with the same `world`. The stock
