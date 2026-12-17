@@ -343,6 +343,10 @@ def summary(path, *, include_trace=True):
             durations = sorted(row[clock] / 1e6 for row in subset)
             result[part] = dict(ms=mean(durations), p95=durations[ceil(len(subset) * .95) - 1],
                                 cpu=mean(row['ownerCpu'] for row in subset) / 1e6)
+    workshop = path.with_name(path.name.replace('-ticks.json', '-workshop.json'))
+    if workshop.exists():
+        report = json.loads(workshop.read_text())
+        result['workshop'] = {key: report[key] for key in ('stations', 'completed', 'costs')}
     navigation = path.with_name(path.name.replace('-ticks.json', '-navigation.json'))
     if navigation.exists():
         routes = json.loads(navigation.read_text())
@@ -421,12 +425,55 @@ def verify(directory):
         raise ValueError('No accepted cross-chunk overlap in this capture')
 
 
-def verify_workshop(directory):
+def machine_proof(trace, stations, ticks):
+    sites = {'PICKUP', 'BOTTLES'}
+    active = {site for site in sites if trace['modes'].get(site) in ('SHADOW', 'APPLY')}
+    if not active:
+        return {}
+    if trace['dropped']:
+        raise ValueError('Incomplete machine trace')
+    for site in active:
+        if sum(span['site'] == site for span in trace['spans']) != trace['stats'][site]['calls']:
+            raise ValueError(f'Incomplete {site} observations')
+    calls = Counter()
+    outcomes = defaultdict(Counter)
+    for span in trace['spans']:
+        site, reason = span['site'], span['reason']
+        position = str(span['position'])
+        if site not in active or position not in stations or span['dimension'] != 'minecraft:overworld':
+            continue
+        applying = trace['modes'][site] == 'APPLY'
+        if site == 'PICKUP':
+            allowed = ('reused-empty', 'reused-occupied') if applying else ('matched',)
+        else:
+            allowed = ('reused' if applying else 'native', 'changed')
+        if span['mode'] != trace['modes'][site] or span['tick'] not in ticks or reason not in allowed:
+            raise ValueError(f'Invalid {site} observation at {position}')
+        calls[site, position, span['tick']] += 1
+        outcomes[site][reason] += 1
+    for position, row in stations.items():
+        if row in ('EMPTY_STAND', 'BREW', 'BOTTLES') and 'BOTTLES' in active:
+            if any(calls['BOTTLES', position, tick] != 1 for tick in ticks):
+                raise ValueError(f'Missing or repeated bottle check at {position}')
+    if 'BOTTLES' in active and 'BOTTLES' in stations.values() and len(ticks) > 65:
+        expected = 'reused' if trace['modes']['BOTTLES'] == 'APPLY' else 'native'
+        if not outcomes['BOTTLES'][expected] or not outcomes['BOTTLES']['changed']:
+            raise ValueError('No stable or changed bottles')
+    if 'PICKUP' in active and 'OPEN' in stations.values() and len(ticks) > 65:
+        expected = ('reused-empty', 'reused-occupied') if trace['modes']['PICKUP'] == 'APPLY' else ('matched',)
+        if not all(outcomes['PICKUP'][reason] for reason in expected):
+            raise ValueError('Missing pickup proof')
+    return dict(outcomes)
+
+
+def verify_workshop(directory, require_proof=False):
     paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
     if len(paths) < 2 or not paths[0].name.endswith('-off-ticks.json'):
         raise ValueError('Need a native workshop replay followed by at least one comparison')
+    proofs = {}
     for path in paths:
-        ticks = len(json.loads(path.read_text()))
+        samples = json.loads(path.read_text())
+        ticks = len(samples)
         workshop = json.loads(path.with_name(path.name.replace('-ticks', '-workshop')).read_text())
         events, stations = workshop['events'], workshop['stations']
         if not ticks or stations <= 0 or len(events) != ticks * stations:
@@ -434,6 +481,20 @@ def verify_workshop(directory):
         identities = [event.split(':', 3)[1:3] for event in events[:stations]]
         if len({position for row, position in identities}) != stations:
             raise ValueError(f'{path.name}: duplicate station')
+        trace = path.with_name(path.name.replace('-ticks', '-trace'))
+        if trace.exists():
+            observed = {sample['serverTick'] for sample in samples}
+            if len(observed) != ticks:
+                raise ValueError(f'{path.name}: duplicate server tick')
+            capture = json.loads(trace.read_text())
+            proofs[trace.name] = machine_proof(capture, {pos: row for row, pos in identities}, observed)
+            if require_proof:
+                expected = re.sub(r'\d+$', '', path.name.split('-')[1]).upper()
+                if any(capture['modes'].get(site) != expected for site in ('PICKUP', 'BOTTLES')):
+                    raise ValueError(f'{path.name}: wrong machine mode')
+        if require_proof and not path.name.endswith('-off-ticks.json'):
+            if set(proofs.get(trace.name, {})) != {'PICKUP', 'BOTTLES'}:
+                raise ValueError(f'{path.name}: missing mixed machine proof')
         counts = Counter(row for row, position in identities)
         if counts.keys() != workshop['completed'].keys():
             raise ValueError(f'{path.name}: missing completion rows')
@@ -451,7 +512,14 @@ def verify_workshop(directory):
             reference, completed = events, workshop['completed']
         elif len(events) != len(reference) or workshop['completed'] != completed:
             raise ValueError(f'{path.name}: different duration or completions')
-    return dict(windows=len(paths), observations=len(reference), completed=completed)
+    if require_proof and not any(proofs.values()):
+        raise ValueError('No machine comparison')
+    result = dict(windows=len(paths), observations=len(reference), completed=completed, proofs=proofs)
+    replay = paths[0].with_name(paths[0].name.replace('-ticks.json', '.csv'))
+    if replay.exists() and replay.stat().st_size:
+        for path in paths[1:]:
+            result['controlRows'] = compare(replay, path.with_name(path.name.replace('-ticks.json', '.csv')))
+    return result
 
 
 def windows(directory):
@@ -462,6 +530,8 @@ def windows(directory):
         work = row.get('work', {})
         counts = {key: work[key] for key in ('areas', 'sensorCalls', 'smelts', 'combats', 'journeys') if key in work}
         counts.update(clock=row['clock'], ticks=row['ticks'])
+        if shop := row.get('workshop'):
+            counts.update(stations=shop['stations'], completed=shop['completed'])
         if item:
             counts.update(itemCalls=item['calls'], candidates=item['units'])
         for key, value in counts.items():
@@ -574,6 +644,13 @@ def export_csv(directory, output, label):
         values['Walker POI results'] = walks.get('poiResults') if walks else None
         values['Walker POI CPU ms/tick'] = walks['poiCpu'] / row['ticks'] / 1e6 if queries is not None else None
         values['Walker POI CPU µs/query'] = walks['poiCpu'] / queries / 1000 if queries else None
+        if shop := row.get('workshop'):
+            values['Stations'] = shop['stations']
+            values['Completions'] = json.dumps(shop['completed'], sort_keys=True, separators=(',', ':'))
+            values['Census'] = bool(shop['costs'])
+            for field, count in sorted(shop['completed'].items()):
+                values[field + '/tick'] = count / row['ticks']
+                values[field + '/s'] = count * row['tps'] / row['ticks'] if 'tps' in row else None
         if not index:
             writer.writerow(values)
         writer.writerow(round(value, 4) if isinstance(value, float) else value for value in values.values())
@@ -716,6 +793,7 @@ if __name__ == '__main__':
     parser.add_argument('--verify-routes', action='store_true', help='Compare ordered routes, memory and RNG against native')
     parser.add_argument('--verify-goals', action='store_true', help='Require identical assignments, outcomes and arrival ticks')
     parser.add_argument('--verify-workshop', action='store_true', help='Compare every station after each tick against off')
+    parser.add_argument('--verify-machines', action='store_true', help='Require mixed pickup and bottle proof as well as workshop parity')
     parser.add_argument('--table', action='store_true', help='Print Markdown timing windows in ms/tick unless noted')
     parser.add_argument('--csv', metavar='RUN', help='Print timing windows plus work and worker totals as CSV with this run label')
     args = parser.parse_args()
@@ -738,8 +816,8 @@ if __name__ == '__main__':
         verify_routes(args.directory, args.verify_burst)
     if args.verify_goals:
         verify_goals(args.directory)
-    if args.verify_workshop:
-        print(json.dumps(verify_workshop(args.directory)))
+    if args.verify_workshop or args.verify_machines:
+        print(json.dumps(verify_workshop(args.directory, args.verify_machines)))
     if args.table:
         table(args.directory)
     if args.csv:
@@ -747,6 +825,6 @@ if __name__ == '__main__':
     if args.compare:
         print('Matched observations:', compare(*(args.directory / path for path in args.compare)))
     if not any((args.verify, args.verify_poi, args.verify_ground, args.verify_burst, args.verify_routes, args.verify_goals,
-                args.verify_workshop, args.table, args.csv)):
+                args.verify_workshop, args.verify_machines, args.table, args.csv)):
         for capture in sorted(args.directory.glob('*-ticks.json')):
             print(capture.name, json.dumps(summary(capture)))

@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos_compare import (SINK, WALK, compare, export_csv, ground_proof, overlaps, paired_closures, summary, table, verify,
-                             paired_owner, poi_proof, verify_goals, verify_ground, verify_routes, verify_workshop)
+                             machine_proof, paired_owner, poi_proof, verify_goals, verify_ground, verify_routes, verify_workshop)
 from chronos_report import burst_data, paired_data, render
 
 
@@ -29,11 +29,31 @@ class ChronosTest(unittest.TestCase):
                 (directory / f'{name}-ticks.json').write_text('[{},{}]')
                 (directory / f'{name}-workshop.json').write_text(json.dumps(replay))
             self.assertEqual(verify_workshop(directory)['observations'], 2)
+            with self.assertRaisesRegex(ValueError, 'missing mixed machine proof'):
+                verify_workshop(directory, require_proof=True)
             for bad in (dict(events=[]), dict(events=['0:BLOCKED:44:moved', replay['events'][1]]),
                         dict(costs={'BLOCKED': {'calls': 1}}), dict(completed={'BLOCKED': 0})):
                 (directory / '1-apply-workshop.json').write_text(json.dumps(replay | bad))
                 with self.assertRaises(ValueError):
                     verify_workshop(directory)
+
+    def test_machine_proof_requires_actual_calls_in_the_right_world_and_slot(self):
+        stand = dict(site='BOTTLES', dimension='minecraft:overworld', mode='APPLY', position=1, reason='reused')
+        hopper = dict(stand, site='PICKUP', position=2, reason='reused-empty')
+        ticks = set(range(66))
+        stations = {'1': 'BOTTLES', '2': 'OPEN'}
+        spans = [dict(stand, tick=tick, reason='changed' if tick == 24 else 'reused') for tick in sorted(ticks)]
+        spans.extend([dict(hopper, tick=0), dict(hopper, tick=24, reason='reused-occupied')])
+        trace = dict(modes=dict(BOTTLES='APPLY', PICKUP='APPLY'), dropped=0, spans=spans,
+                     stats=dict(BOTTLES=dict(calls=66), PICKUP=dict(calls=2)))
+        self.assertEqual(machine_proof(trace, stations, ticks)['BOTTLES']['reused'], 65)
+        for change in (dict(tick=1), dict(reason='native'), dict(mode='SHADOW'), dict(position=4),
+                       dict(dimension='minecraft:the_nether'), dict(reason='mismatch')):
+            with self.assertRaises(ValueError):
+                machine_proof(dict(trace, spans=[spans[0] | change, *spans[1:]]), stations, ticks)
+        for bad in (dict(dropped=1), dict(spans=spans[:-1]), dict(spans=spans[:-1] + [spans[-2]])):
+            with self.assertRaises(ValueError):
+                machine_proof(trace | bad, stations, ticks)
 
     def test_poi_rejects_wrong_mode_stale_missing_and_false_worker(self):
         call = dict(site='POI', dimension='minecraft:overworld', input='acquire', mode='APPLY', reason='applied',

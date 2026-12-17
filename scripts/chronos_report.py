@@ -115,7 +115,8 @@ def load(path, excerpt):
         selected = {focus, *(spans[index]['prediction']['submitted'] for index in highlights)}
         if bursts:
             selected.update(entry['tick'] for entry in bursts['worst'])
-        for reason in ('wake', 'stale', 'sleep', 'eager', 'cold', 'matched'):
+        for reason in ('wake', 'stale', 'sleep', 'eager', 'cold', 'matched', 'reused-empty', 'reused-occupied',
+                       'changed', 'reused', 'mismatch'):
             event = next((span for span in spans if span['reason'] == reason), None)
             if event:
                 selected.add(event.get('prediction', {}).get('submitted', event['tick']))

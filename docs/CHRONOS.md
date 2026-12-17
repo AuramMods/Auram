@@ -12,6 +12,8 @@ villager searches with and without workers. [Inspect a slow tick](chronos-burst-
 offline or [repeat the trials](CHRONOS_LAB.md#same-tick-demand).
 The [villager job search experiment](CHRONOS_LAB.md#villager-points-of-interest)
 skips known-empty columns on the server thread. It requires explicit opt-in.
+The [Phase 4 workshop](CHRONOS_WORKSHOP.md) measures hopper and brewing
+stand work separately from whole tickers. These source experiments are off.
 
 The goal is to keep player interactions responsive as more bases stay loaded.
 Two distant bases can use different cores. A base with thousands of idle

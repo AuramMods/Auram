@@ -636,6 +636,32 @@ that an optimization might remove. Disable both census and replay for timing.
 Large replays serialize every station on every tick. Fixture reconstruction at
 the start of a window also affects the first full tick, outside the owner probe.
 
+To check the two machine sites together, reuse the command above with
+`--world "$shop/world"` after the first server stops. Replace the modes and
+capture arguments with `--jvm=-Dlab.modes=off,shadow,apply0,off` and
+`--jvm=-Dlab.capture=32768`. Add `--jvm=-Dlab.site=workshop` and
+`--jvm=-Dlab.machineReplay=true`. On the new output directory run:
+
+```sh
+python3 scripts/chronos_compare.py "$trial" --verify-machines
+python3 scripts/chronos_report.py "$trial/2-apply0-trace.json" /tmp/workshop.html --excerpt
+```
+
+The mixed verifier also requires captured shadow/apply calls, checks every
+stand slot and rejects a missing trace, overflow, or missing pickup transitions.
+`machineReplay` adds a separate same-tick sequence before the measured window:
+move a drop into the pickup volume, repeat suction, mutate bottle slots through
+a cached handler and a live stack, check the menu and comparator, cancel a brew
+with a nested suction call, and reload the saved inventory into a replacement.
+The verifier compares these CSV observations as well as the workshop states.
+
+For timings disable `machineReplay`, `workshopReplay`, `census` and capture.
+Use `site=pickup` or `site=bottles` to isolate a family. `settled=true` keeps
+the workshop built at warm-up instead of rebuilding it on the first measured
+tick. Its contents and timers therefore include warm-up. `stagger=true` spreads
+each change burst over 32 ticks. Do not compare different fixture settings as
+if they were the same workload. Neither setting changes production scheduling.
+
 ## Workload controls
 
 Pass `--jvm=-Dlab.NAME=VALUE` to the server or `--property lab.NAME=VALUE` to

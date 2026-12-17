@@ -18,6 +18,7 @@ Paths below are relative to `src/main/java/art/arcane/auram/` in AuramCore.
 |---|---|
 | `chronos/api/Operations.java` | Schema 1 keys, family minimums, typed behaviors, owner bindings, progress and rejection reasons. |
 | `chronos/api/Quiet.java`, `chronos/BlockBindings.java` | One cooking family with different furnace and smoker recipes, slot guards and durations. Detector sleep and hopper countdown use the same registration contract. |
+| `chronos/MachineReads.java`, `mixin/minecraft/ChronosHopper.java`, `ChronosBottles.java` | Two local read checks at different native call sites. Neither schedules a job or owns a future tick. |
 | `chronos/api/DistanceOrder.java`, `chronos/SensorBinding.java` | A detached input, stable permutation with private storage and validation against the actual comparator. |
 | `chronos/api/GroundHazards.java`, `chronos/GroundBinding.java` | A many-use product. A worker derives one table from an immutable patch. The owner checks each requested answer against the live region. |
 | `chronos/GroundProducts.java`, `chronos/GroundEngine.java`, `mixin/minecraft/ChronosWalk.java` | Demand admission, retirement, per-use checks, cursor effect, native fallback and trace receipts. |
@@ -53,6 +54,30 @@ After three calls the buffer has 70. A simulated offer of 40 accepts 30 without
 changing it. The fourth call leaves 60, so a real offer now accepts 40. A result
 calculated against 70 is invalid. The machine cannot borrow from a cable, count
 wall time or assume the supplier will run next. This fixture has no real FE API.
+
+## Remove a repeated read first
+
+Use `MachineReads.register` for a read that can prove equivalence **at the
+call**. Supply the exact receiver and block, a typed projection and a pure match
+test. The shared binding checks registration and removal. Keep the fallback and
+the actual use in the site adapter. A conflict or unknown shape calls the
+original. A mutable or engine-owned projection stays on the owner, even when
+the test itself is pure. This is not a worker contract.
+
+`pickup` checks the actual hopper shape against `Hopper.SUCK`. Only its ordered
+local boxes are shared. Each box still issues the original live entity query
+in order, including repeated hits. Do not replace it with a union, an occupancy
+bit, a previous result list or a cached capability. Forge extraction, the
+source search, Adapt pickup and cooldown updates still run. In this pack
+Bewitchment also intercepts slot selection and Cubism intercepts container
+resolution. Do not assume these are vanilla loops.
+
+`bottles` reads all three current emptiness bits, including in-place changes.
+If they equal the stand's last flags, the native comparison can use the same
+private array. A cold or changed stand builds a new array normally. No recipe,
+fuel, cancellation, menu, comparator or block update is moved. An unchanged
+bottle mask says nothing about the ingredient or contents. See the
+[mixed replay](CHRONOS_LAB.md#mixed-workshop-replay) for the interruption cases.
 
 ## Reuse one result at different calls
 

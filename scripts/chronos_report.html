@@ -390,9 +390,9 @@
         span.mode === "SHADOW"
           ? "shadow"
           : span.site === "GROUND" ? "native"
-          : span.reason === "wake"
+          : span.reason === "wake" || (span.site === "BOTTLES" && span.reason === "changed")
             ? "wake"
-            : ["accepted", "eager", "sync", "sleep", "cached"].includes(span.reason)
+            : ["accepted", "eager", "sync", "sleep", "cached", "reused", "reused-empty", "reused-occupied"].includes(span.reason)
               ? "accepted"
               : span.mode === "OBSERVE" || ["native", "idle-native-callback"].includes(span.reason)
                 ? "native"
@@ -401,7 +401,14 @@
         area = null;
       text("file", data.name + " · " + (data.lane?.workers ?? "—") + " workers");
       const terrain = data.terrain, proof = terrain?.proof;
-      for (const [label, value] of terrain ? [
+      const machineOnly = data.spans.length > 0 && data.spans.every((span) => ["PICKUP", "BOTTLES"].includes(span.site));
+      for (const [label, value] of machineOnly ? [
+        ["Shape reuses, empty", data.counts["reused-empty"] ?? 0],
+        ["Shape reuses, items found", data.counts["reused-occupied"] ?? 0],
+        ["Bottle arrays reused", data.counts.reused ?? 0],
+        ["Bottle checks changed", data.counts.changed ?? 0],
+        ["Mismatches", data.counts.mismatch ?? 0],
+      ] : terrain ? [
         ["AI worker jobs used", proof?.distinct ?? "—"], ["Reused across searches", proof?.reused ?? "—"],
         ["Used pairs", proof?.pairs ?? "—"], ["Longest overlap (µs)", us(proof?.best?.[2])],
         ["Lane unused CPU (µs)", us(data.lane?.unusedCpu)],
@@ -418,7 +425,7 @@
       }
       text(
         "scope",
-        `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks and slots only" : "all recorded calls"} · ${terrain ? "Ground pairs require real villager AI consumers. Owner rows show whole searches, not replacements." : "Overlaps count only applied orders from different workers and chunks."}`,
+        `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks and slots only" : "all recorded calls"} · ${machineOnly ? "Inner operations only. Native tickers still run. Pickup reuse includes live queries, not transfers." : terrain ? "Ground pairs require real villager AI consumers. Owner rows show whole searches, not replacements." : "Overlaps count only applied orders from different workers and chunks."}`,
       );
       if (terrain) {
         byId("terrain").hidden = false;
