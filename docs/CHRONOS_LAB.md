@@ -608,6 +608,34 @@ to the paired replay and `--minimal` to its checkpoint restart. For every
 server run, check `lab.json`, `chronos-loaded.json`, the pass file, the final
 save message and process exit. A pass file alone does not prove shutdown.
 
+## Mixed workshop replay
+
+Use the paired replay's jar variables. First check that two native windows
+agree. Use a stopped copy of the same seed world for subsequent launches.
+
+```sh
+shop=$(python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
+  --jvm=-Dlab.modes=off,off --jvm=-Dlab.areas=2 --jvm=-Dlab.workshop=2 \
+  --jvm=-Dlab.machines=0 --jvm=-Dlab.villagers=0 --jvm=-Dlab.drops=0 \
+  --jvm=-Dlab.ticks=420 --jvm=-Dlab.warmup=100 --jvm=-Dlab.capture=0 \
+  --jvm=-Dlab.census=true --jvm=-Dlab.workshopReplay=true)
+python3 scripts/chronos_compare.py "$shop" --verify-workshop
+```
+
+`workshop` sets copies per row per area (1–256). `rows` selects a comma-separated
+subset of `OPEN,LOCKED,BLOCKED,FEEDING,EMPTY_STAND,BOTTLES,BREW,SMOKE,CAMPFIRE`.
+The first barrel on each line sits across a chunk boundary. At measured ticks
+24 and 64 the fixture drops carrots, toggles power, changes a bottle and opens
+one space in each blocked barrel by shrinking a stack in place. Check transfers,
+brews and smelts in `*-workshop.json`. Replay compares block state, saved machine
+data and the receiving slot after each tick, not transient callbacks within it.
+The interaction sample reads a rotating station, not a client round trip.
+
+`census` times the complete ticker including installed hooks, not just the work
+that an optimization might remove. Disable both census and replay for timing.
+Large replays serialize every station on every tick. Fixture reconstruction at
+the start of a window also affects the first full tick, outside the owner probe.
+
 ## Workload controls
 
 Pass `--jvm=-Dlab.NAME=VALUE` to the server or `--property lab.NAME=VALUE` to

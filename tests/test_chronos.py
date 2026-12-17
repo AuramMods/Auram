@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos_compare import (SINK, WALK, compare, export_csv, ground_proof, overlaps, paired_closures, summary, table, verify,
-                             paired_owner, poi_proof, verify_goals, verify_ground, verify_routes)
+                             paired_owner, poi_proof, verify_goals, verify_ground, verify_routes, verify_workshop)
 from chronos_report import burst_data, paired_data, render
 
 
@@ -20,6 +20,21 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_workshop_requires_every_due_observation_and_ticker(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            replay = dict(stations=1, completed={'BLOCKED': 1}, costs={'BLOCKED': {'calls': 2}},
+                          events=['0:BLOCKED:44:full', '1:BLOCKED:44:moved'])
+            for name in ('0-off', '1-apply'):
+                (directory / f'{name}-ticks.json').write_text('[{},{}]')
+                (directory / f'{name}-workshop.json').write_text(json.dumps(replay))
+            self.assertEqual(verify_workshop(directory)['observations'], 2)
+            for bad in (dict(events=[]), dict(events=['0:BLOCKED:44:moved', replay['events'][1]]),
+                        dict(costs={'BLOCKED': {'calls': 1}}), dict(completed={'BLOCKED': 0})):
+                (directory / '1-apply-workshop.json').write_text(json.dumps(replay | bad))
+                with self.assertRaises(ValueError):
+                    verify_workshop(directory)
+
     def test_poi_rejects_wrong_mode_stale_missing_and_false_worker(self):
         call = dict(site='POI', dimension='minecraft:overworld', input='acquire', mode='APPLY', reason='applied',
                     size=1, start=1, end=3, output='closest-five', lifetime=1, slot=1)

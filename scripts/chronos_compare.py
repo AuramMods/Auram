@@ -421,6 +421,39 @@ def verify(directory):
         raise ValueError('No accepted cross-chunk overlap in this capture')
 
 
+def verify_workshop(directory):
+    paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
+    if len(paths) < 2 or not paths[0].name.endswith('-off-ticks.json'):
+        raise ValueError('Need a native workshop replay followed by at least one comparison')
+    for path in paths:
+        ticks = len(json.loads(path.read_text()))
+        workshop = json.loads(path.with_name(path.name.replace('-ticks', '-workshop')).read_text())
+        events, stations = workshop['events'], workshop['stations']
+        if not ticks or stations <= 0 or len(events) != ticks * stations:
+            raise ValueError(f'{path.name}: incomplete workshop replay')
+        identities = [event.split(':', 3)[1:3] for event in events[:stations]]
+        if len({position for row, position in identities}) != stations:
+            raise ValueError(f'{path.name}: duplicate station')
+        counts = Counter(row for row, position in identities)
+        if counts.keys() != workshop['completed'].keys():
+            raise ValueError(f'{path.name}: missing completion rows')
+        if workshop['costs'] and {row: cost['calls'] for row, cost in workshop['costs'].items()} != {
+                row: count * ticks for row, count in counts.items()}:
+            raise ValueError(f'{path.name}: ticker count mismatch')
+        for index, event in enumerate(events):
+            tick, station = divmod(index, stations)
+            row, position = identities[station]
+            if not event.startswith(f'{tick}:{row}:{position}:'):
+                raise ValueError(f'{path.name}: missing {row} at {position}, tick {tick}')
+            if path != paths[0] and (index >= len(reference) or event != reference[index]):
+                raise ValueError(f'{path.name}: diverged at {row} {position}, tick {tick}')
+        if path == paths[0]:
+            reference, completed = events, workshop['completed']
+        elif len(events) != len(reference) or workshop['completed'] != completed:
+            raise ValueError(f'{path.name}: different duration or completions')
+    return dict(windows=len(paths), observations=len(reference), completed=completed)
+
+
 def windows(directory):
     reference = {}
     for path in sorted(directory.glob('*-ticks.json'), key=lambda entry: int(entry.name.split('-')[0])):
@@ -682,6 +715,7 @@ if __name__ == '__main__':
     parser.add_argument('--verify-burst', action='store_true', help='Require same-tick AI use, overlap, reuse and burst routes')
     parser.add_argument('--verify-routes', action='store_true', help='Compare ordered routes, memory and RNG against native')
     parser.add_argument('--verify-goals', action='store_true', help='Require identical assignments, outcomes and arrival ticks')
+    parser.add_argument('--verify-workshop', action='store_true', help='Compare every station after each tick against off')
     parser.add_argument('--table', action='store_true', help='Print Markdown timing windows in ms/tick unless noted')
     parser.add_argument('--csv', metavar='RUN', help='Print timing windows plus work and worker totals as CSV with this run label')
     args = parser.parse_args()
@@ -704,12 +738,15 @@ if __name__ == '__main__':
         verify_routes(args.directory, args.verify_burst)
     if args.verify_goals:
         verify_goals(args.directory)
+    if args.verify_workshop:
+        print(json.dumps(verify_workshop(args.directory)))
     if args.table:
         table(args.directory)
     if args.csv:
         export_csv(args.directory, sys.stdout, args.csv)
     if args.compare:
         print('Matched observations:', compare(*(args.directory / path for path in args.compare)))
-    if not any((args.verify, args.verify_poi, args.verify_ground, args.verify_burst, args.verify_routes, args.verify_goals, args.table, args.csv)):
+    if not any((args.verify, args.verify_poi, args.verify_ground, args.verify_burst, args.verify_routes, args.verify_goals,
+                args.verify_workshop, args.table, args.csv)):
         for capture in sorted(args.directory.glob('*-ticks.json')):
             print(capture.name, json.dumps(summary(capture)))
