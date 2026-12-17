@@ -103,18 +103,22 @@ abstract class DepthProbe {
                 float[] pixels = read(texture, width, height, true);
                 long opaque = 0, front = 0;
                 var depth = new CRC32();
+                var lodDepth = new CRC32();
                 for (int i = 0; i < pixels.length; i += 4) {
                     if (pixels[i + 1] > 0 && pixels[i + 1] < 1) opaque++;
                     if (pixels[i + 2] > 0 && pixels[i + 2] < 1) front++;
                     for (int channel = 0; channel < 3; channel++) {
                         int bits = Float.floatToRawIntBits(pixels[i + channel]);
-                        for (int shift = 0; shift < 32; shift += 8) depth.update(bits >>> shift);
+                        for (int shift = 0; shift < 32; shift += 8) {
+                            depth.update(bits >>> shift);
+                            if (channel != 0) lodDepth.update(bits >>> shift);
+                        }
                     }
                 }
                 if (!targets.isEmpty()) targets.append(',');
                 targets.append(String.format(java.util.Locale.ROOT,
-                        "{\"width\":%d,\"height\":%d,\"format\":%d,\"lodOpaque\":%d,\"lodFront\":%d,\"depthCrc32\":%d}",
-                        width, height, format, opaque, front, depth.getValue()));
+                        "{\"width\":%d,\"height\":%d,\"format\":%d,\"lodOpaque\":%d,\"lodFront\":%d,\"depthCrc32\":%d,\"lodCrc32\":%d}",
+                        width, height, format, opaque, front, depth.getValue(), lodDepth.getValue()));
             }
             System.out.printf("QA_EVT {\"event\":\"packed_depth_readback\",\"status\":\"info\",\"context\":{\"targets\":[%s],\"gl\":%d}}%n",
                     targets, glGetError());

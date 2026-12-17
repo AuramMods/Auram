@@ -6,11 +6,13 @@ Auram commit `bdd9d03` imported 344 runtime files. All 344 match upstream releas
 
 ## Recover from a Voxy shader fallback
 
-If the log reports an undefined `blissShadowClipPosition` followed by `Failed to bind the Voxy shader pipeline`, check for a mixed AuramBliss install. Oculus can select the pack at startup and then disable it when Voxy compiles the Overworld shadows. `NormalRenderPipeline` draws terrain without the AuramBliss passes that display Vapor.
+AuramBliss can stay selected in the menu after Oculus disables shaders. If lighting and Vapor disappear with Voxy enabled, check `logs/latest.log` for `No more available texture units while activating sampler depthtex1` (or `depthtex0`) and `Voxy bound NormalRenderPipeline`. Older shader files can also cause an undefined `blissShadowClipPosition` followed by `Failed to bind the Voxy shader pipeline`.
 
-Close Minecraft. In the Auram Launcher, choose **Repair installation**. On older launchers, first move the `client/minecraft/shaderpacks/AuramBliss` folder outside the instance so repair downloads the complete pack. Leave `AuramBliss.txt` in place to keep your settings. Re-enable AuramBliss in the shader menu, enter the Overworld and check the log for `Voxy bound IrisVoxyRenderPipeline`.
+Pack **2057** includes the [Optics depth packing fix](#depth-packing-and-optics-portals). Launcher **97** could update the mods from pack 2034 to 2057 while keeping all 17 changed shader files at their old versions, even after a repair.
 
-If Oculus instead reports `No more available texture units` when entering Atum, reinstalling the same build won’t help. Update to a pack with [Optics depth packing](#depth-packing-and-optics-portals), then re-enable AuramBliss if Oculus disabled it.
+1. Close Minecraft. In Auram Launcher, open **Settings → Launcher updates** and update to build **99** or later. Make sure the installed pack is **2057** or later. Repair restores the installed pack version, not a newer one.
+2. Choose **Settings → Files & diagnostics → Repair installation**. If you must use launcher 97, first move `client/minecraft/shaderpacks/AuramBliss` outside the instance. Leave the sibling `AuramBliss.txt` in place to keep your settings.
+3. Start Minecraft with Voxy and AuramBliss enabled. Enter the Overworld and check the log for `Voxy bound IrisVoxyRenderPipeline`. If it still falls back, check that `AuramBliss/shaders/lib/settings.glsl` contains `#define BLISS_PACKED_GBUFFER` and save the new log.
 
 ## Find a frame-time spike in game
 
@@ -42,7 +44,7 @@ A disposable Overworld save ran with Minecraft 1.20.1, Forge 47.4.10, Oculus 1.8
 
 Compatibility rendering and Optics portals both enable `BLISS_PACKED_GBUFFER`. The preparation pass stores visible near opaque, distant opaque and distant front depth in the RGB channels of `colortex12`. Alpha keeps the upstream mixed-depth encoding at binary16 precision. Opaque lighting reads those depths for screen-space rays and water reconstruction. Windows without Optics uses the original depth samplers unless compatibility rendering is enabled.
 
-With Optics and Voxy, packing reduces Atum and Overworld `composite2` from 31 to 26 active samplers with the pack settings. Oculus uses one more slot for the default color target, for 27 of 29 available slots in the full client. Packing does not select raster lighting: native compute still uses `texBlockData`, `texLpv1` and `texLpv2`.
+With the pack settings and Optics, the old Atum and Overworld `composite2` used 31 active samplers with Voxy and 28 without it. Oculus needs one more slot for the default color target. Only the Voxy-off case fit the full client's 29 available slots. Packing brings both cases down to 26 samplers plus the default target. Native compute still uses `texBlockData`, `texLpv1` and `texLpv2`.
 
 The Apple OpenGL linker reflected 13 samplers for the patched Overworld lighting pass, down from 16. A hidden client with active DH and a depth readback at 854 × 480 found all 409,920 pixels matched the three source textures exactly in the current RGBA32F target. The readback saw one DH-only opaque pixel, no nearer translucent pixels and GL error 0. The shoreline, underwater, and full-client counts are recorded below.
 

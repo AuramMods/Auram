@@ -16,6 +16,8 @@ import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.pipeline.IrisRenderingPipeline;
 import net.irisshaders.iris.texture.format.TextureFormatLoader;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL11C;
 import org.spongepowered.asm.mixin.Mixin;
@@ -141,6 +143,7 @@ abstract class LifecycleProbe {
                     guiScale.getClass().getMethod("m_231514_", Object.class).invoke(guiScale, Integer.parseInt(argument));
                     client.getClass().getMethod("m_5741_").invoke(client);
                 }
+                case "voxy" -> toggleVoxy(argument);
                 case "dh" -> {
                     Class<?> delayed = Class.forName("com.seibel.distanthorizons.api.DhApi$Delayed");
                     var config = delayed.getField("configs");
@@ -175,12 +178,18 @@ abstract class LifecycleProbe {
                     } catch (ClassNotFoundException ignored) {
                         // The upstream pack can be tested without the companion.
                     }
-                    System.out.printf("QA_STATE pack=%s pipeline=%d lod=%d light=%d size=%dx%d dimension=%s fluid=%s pbr=%s solar=%d lunar=%d fullscreen=%d visible=%d focused=%d gl=%d%n",
+                    String voxy = "";
+                    if (argument.contains("voxy=")) {
+                        Object renderer = Class.forName("me.cortex.voxy.client.core.IGetVoxyRenderSystem")
+                                .getMethod("getNullable").invoke(null);
+                        voxy = " voxy=" + (renderer != null);
+                    }
+                    System.out.printf("QA_STATE pack=%s pipeline=%d lod=%d light=%d size=%dx%d dimension=%s fluid=%s pbr=%s solar=%d lunar=%d fullscreen=%d visible=%d focused=%d gl=%d iris=%b%s%n",
                             Iris.getCurrentPackName(), System.identityHashCode(renderPipeline), depth, light, width[0], height[0],
                             SceneChecks.dimension(), fluid, format == null ? "off" : "on", solar, lunar,
                             GLFW.glfwGetWindowMonitor(window) == 0 ? 0 : 1,
                             GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_VISIBLE), GLFW.glfwGetWindowAttrib(window, GLFW.GLFW_FOCUSED),
-                            GL11C.glGetError());
+                            GL11C.glGetError(), renderPipeline instanceof IrisRenderingPipeline, voxy);
                 }
                 default -> throw new IllegalArgumentException("Unknown lifecycle action " + action);
             }
@@ -188,6 +197,26 @@ abstract class LifecycleProbe {
         } catch (Exception error) {
             completeLifecycle(command, start, error);
         }
+    }
+
+    private static void toggleVoxy(String argument) throws Exception {
+        if (!argument.equals("true") && !argument.equals("false")) throw new IllegalArgumentException("Expected voxy true or false");
+        var pages = (Iterable<?>) Class.forName("me.cortex.voxy.client.config.VoxyConfigScreenPages")
+                .getMethod("pages").invoke(null);
+        var optionType = Class.forName("me.jellysquid.mods.sodium.client.gui.options.Option");
+        for (Object page : pages) {
+            var options = (Iterable<?>) page.getClass().getMethod("getOptions").invoke(page);
+            for (Object option : options) {
+                var name = (Component) optionType.getMethod("getName").invoke(option);
+                if (name.m_214077_() instanceof TranslatableContents title && title.m_237508_().equals("voxy.config.general.enabled")) {
+                    optionType.getMethod("setValue", Object.class).invoke(option, Boolean.valueOf(argument));
+                    optionType.getMethod("applyChanges").invoke(option);
+                    Minecraft.m_91087_().f_91060_.m_109818_();
+                    return;
+                }
+            }
+        }
+        throw new IllegalStateException("Missing Voxy enabled option");
     }
 
     private static Object getMinecraft() throws Exception {

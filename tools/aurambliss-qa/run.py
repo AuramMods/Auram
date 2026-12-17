@@ -21,12 +21,13 @@ CLIENT_REVISION = "1.20.1-20230612.114412"
 ASM_EXPORT = "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED"
 RENDER_ERROR = re.compile(
     r"Failed to create shader rendering pipeline|Failed to bind the Voxy shader pipeline|"
-    r"A fatal error has been detected|"
+    r"Could not prepare Bliss destination lighting|A fatal error has been detected|"
     r"MixinTransformerError|Mod Loading has failed|QA_COMMAND_ERROR"
 )
 READBACK_ACTIONS = {
     "light-volume": ("bliss-read-light", "light_readback"),
     "packed-depth": ("bliss-read-packed-depth", "packed_depth_readback"),
+    "voxy-depth": ("bliss-read-packed-depth", "packed_depth_readback"),
     "rf-volume": ("bliss-read-rf-volume", "rf_volume_readback"),
     "rf-prepared-cache": ("bliss-read-rf-prepared", "rf_prepared_readback"),
 }
@@ -292,6 +293,15 @@ def request_readback(game, kind, passes=False, motion=None):
     (game / f"bliss-read-{kind}").touch()
 
 
+def voxy_depth(events, label):
+    sample = next(event["context"] for event in events if event["event"] == "packed_depth_readback")
+    checksums = {target["lodCrc32"] for target in sample["targets"]
+                 if target["lodOpaque"] > 0 and target["lodFront"] > 0}
+    if sample["gl"] != 0 or not checksums:
+        raise RuntimeError(f"No valid Voxy depth for {label}: {sample}")
+    return checksums
+
+
 def observe(args, command, work, game):
     (work / "launch-arguments.json").write_text(json.dumps(command, indent=2) + "\n")
     argfile = work / "java-arguments.txt"
@@ -364,7 +374,7 @@ def observe(args, command, work, game):
                         readback = READBACK_ACTIONS.get(action)
                         timed = action in ("frames", "measure", "profile")
                         if readback or timed:
-                            label, _, motion = label.partition(" ")
+                            label, _, argument = label.partition(" ")
                             events = read_events(trace)
                             if not step_started and time.monotonic() >= next_step_at:
                                 event_count = len(events)
@@ -377,7 +387,7 @@ def observe(args, command, work, game):
                                     if not re.fullmatch(r"[A-Za-z0-9_.-]+", label) or any(row["label"] == label for row in profiles):
                                         raise ValueError(f"Expected a unique measurement label, got {label!r}")
                                     profile_start = datetime.now(timezone.utc).isoformat()
-                                    request_readback(game, "perf", action == "profile", motion or args.camera_motion)
+                                    request_readback(game, "perf", action == "profile", argument or args.camera_motion)
                                 step_started = True
                             elif step_started:
                                 expected = {readback[1]} if readback else {"frame_timing"}
@@ -385,6 +395,10 @@ def observe(args, command, work, game):
                                     expected.add("render_pass_timing")
                                 results = events[event_count:]
                                 if expected <= {event["event"] for event in results}:
+                                    if action == "voxy-depth":
+                                        current = voxy_depth(results, label)
+                                        if argument and current == voxy_depth(benchmarks[argument], argument):
+                                            raise RuntimeError(f"Voxy depth unchanged between {argument} and {label} in {log}")
                                     benchmarks[label] = results
                                     (work / "benchmarks.json").write_text(json.dumps(benchmarks, indent=2) + "\n")
                                     if timed:

@@ -1,0 +1,24 @@
+server gamemode spectator @p
+server gamerule doDaylightCycle false
+server time set 6000
+server execute in minecraft:overworld run tp @p 3.5 124 -22.5 0 12
+server fill 0 122 -16 6 122 -10 minecraft:stone
+server fill 1 123 -15 5 123 -11 minecraft:campfire
+wait 12
+snapshot pack=AuramBliss dimension=minecraft:overworld iris=true voxy=true
+capture voxy-on
+voxy-depth voxy-on
+voxy false
+wait 8
+snapshot pack=AuramBliss dimension=minecraft:overworld iris=true voxy=false
+capture voxy-off
+voxy true
+wait 12
+snapshot pack=AuramBliss dimension=minecraft:overworld iris=true voxy=true
+capture voxy-restored
+voxy-depth voxy-restored
+server tp @p 3.5 124 -22.5 90 24
+wait 5
+snapshot iris=true voxy=true
+capture voxy-turned
+voxy-depth voxy-turned voxy-restored
