@@ -72,3 +72,33 @@ local helpers and transformed code. Rebuild as in the lab; check loaded hashes.
 | `c13bad2c6b745511db84956dbf4a6c32cdde18ab` native4 / noise | `e85bc4a607150d14e092885147fd61a931daf47990836adc5455814d0d8b74c9` | `f7cb633a07fc86926a56104167038e1a73e8a92cae716fb2ed1a1b627ae72425` |
 | flags A/B/C pilot before shadow shutoff and interruption fixture | `91bd2f95458981c71e8f1cf007629fb973a3029ac1cd6f7dba2ac75df5c7eba5` | `10c8caf98e576f94f1ee700cc066262d30de9aff22dda16c67df007bc6a33a25` |
 | `772eddf760b2411bd5cda004e16384204b86db19` proof-parity | `1753959a5c2e384d37a912795c96b48a14e8a74c7e61b1f7c4db8df20d3da7f9` | `95d98d73b7b9bdf1ce88a7b716507a60a6d957d914d2d51611782caed37aa81f` |
+
+## First offload: moving item sensors
+
+The expensive machine branches still invoked live hooks. Instead, the first
+worker trial used a real villager's next item sort. Follow the [lab command](CHRONOS_LAB.md#moving-item-sensors).
+The no-player dedicated pilot failed the active-walker assertion. The first
+integrated pilot spent 304 of 405 sampled server stacks inside `ItemEntity.tick`
+(`walk.jfr`), including collision queries. A denser launch was stopped before
+measurement. Spreading drops reduced that interference but did not remove it.
+
+The integrated `scatter-proof/minecraft` run (712 loaded entries) used the same
+Mac and Java, pack `a324825effd930ef27e86b7afaedca9ab5cf077e`, Core
+`24bc7d0cdabc38eafc2f0a76f791a2a5fc1d2b69` before adding the workshop-only
+mode selector. Loaded production SHA-256 `29c9c8015926ad566d361476cb9ffd4ad83a20f3566699bda3754931fe08fa48`,
+smoke `54d4f6a70f82338beea1c883a2c74468a12ef47b560e9cd0f95fe206094585f9`.
+Raw files and `scatter.csv` are under the same local root as the workshop runs.
+Reopening the world ran 60 ticks with Chronos off.
+
+All 600 shadow calls matched, including 208 worker proposals. With one worker,
+192 of 601 calls used a ready sort, 227 reused an unchanged order, 120 had
+stale lists, 61 were cold and one was off schedule. Two and four workers
+supplied 220 and 236 orders with 64 and 107 overlapping cross-chunk pairs.
+No scripted sensor calls contributed. One worker spent 11.83 ms of CPU in
+kernels over 200 ticks, 2.72 ms unused. Inline kernel time fell from 15.15 to
+7.06 ms per window, but preparation rose from 1.84 to 4.38 ms. Traced sort
+elapsed time was 158 µs/call in both modes. Owner CPU moved from 33.18 to
+33.98 ms/t, full p95 from 46.51 to 40.64 ms and max from 146.2 to 152.6 ms.
+Both missed the tail targets. Arrivals differed (5 vs 4 of 240 assignments),
+and startup and other JVM activity overlapped parts of the run. This proves
+consumption, not a speedup or equivalent village progress across runs.

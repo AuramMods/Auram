@@ -116,7 +116,7 @@ def load(path, excerpt):
         if bursts:
             selected.update(entry['tick'] for entry in bursts['worst'])
         for reason in ('wake', 'stale', 'sleep', 'eager', 'cold', 'matched', 'reused-empty', 'reused-occupied',
-                       'changed', 'reused', 'mismatch'):
+                       'changed', 'reused', 'mismatch', 'accepted', 'worker-matched', 'late', 'unexpected-slot', 'moved', 'budget'):
             event = next((span for span in spans if span['reason'] == reason), None)
             if event:
                 selected.add(event.get('prediction', {}).get('submitted', event['tick']))
@@ -140,7 +140,7 @@ def load(path, excerpt):
                 job[stamp] -= base
     return dict(name=path.stem.removesuffix('-trace'), spans=spans, counts=counts, dropped=trace['dropped'],
                 lane=trace.get('lane'), focus=focus, pairs=pairs, overlap=best[2] if best else None, excerpt=excerpt,
-                terrain=terrain, bursts=bursts)
+                terrain=terrain, bursts=bursts, forage=trace.get('forage'))
 
 
 def paired_data(rows, reference, candidate, *, whole_tick=False):

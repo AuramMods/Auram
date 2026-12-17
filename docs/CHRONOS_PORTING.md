@@ -20,12 +20,24 @@ Paths below are relative to `src/main/java/art/arcane/auram/` in AuramCore.
 | `chronos/api/Quiet.java`, `chronos/BlockBindings.java` | One cooking family with different furnace and smoker recipes, slot guards and durations. Detector sleep and hopper countdown use the same registration contract. |
 | `chronos/MachineReads.java`, `mixin/minecraft/ChronosHopper.java`, `ChronosBottles.java` | Two local read checks at different native call sites. Neither schedules a job or owns a future tick. |
 | `chronos/api/DistanceOrder.java`, `chronos/SensorBinding.java` | A detached input, stable permutation with private storage and validation against the actual comparator. |
+| `chronos/ForageOrders.java` | Refresh the moving observer one tick before expected use. Reuse an unchanged order before considering a worker. |
 | `chronos/api/GroundHazards.java`, `chronos/GroundBinding.java` | A many-use product. A worker derives one table from an immutable patch. The owner checks each requested answer against the live region. |
 | `chronos/GroundProducts.java`, `chronos/GroundEngine.java`, `mixin/minecraft/ChronosWalk.java` | Demand admission, retirement, per-use checks, cursor effect, native fallback and trace receipts. |
 | `chronos/PoiColumns.java`, `mixin/minecraft/ChronosAcquirePoi.java`, `ChronosPoiQuery.java`, `ChronosPoiStorage.java` | Owner-only negative index. Prove absence before skipping a read, not after a callback. |
 | `chronos/Chronos.java`, `mixin/minecraft/ChronosSensors.java` | Owner entry, fallback and one commit. Look at `ChronosFurnace` for reentrant frame handling. |
 | `chronos/api/PredictionLane.java`, `chronos/CookingForecast.java` | Admission, result lifetime, area priority and a shadow-only machine batch. |
 | `chronos/api/Topology.java` | Owner-side dependency graph. The graph is tested independently; the current vanilla operations need no network. |
+
+The optional `forage` path takes precedence over `items` at the same call.
+Only exact vanilla villagers with 256–2,048 exact untagged carrot drops in an
+`ArrayList` qualify. The owner keeps weak observer references and at most 96
+scans or 131,072 points. A previous demand suggests a slot 20 ticks later;
+it never authorizes an effect. At the original call, check dimension, owner,
+slot, input order, lifetimes, coordinates and stable comparator ties. A moved
+observer or changed list invalidates the prediction. Compute an exact order
+inline on a miss. Unsupported inputs and failed comparator checks use the
+original sort. Shadow applies only the original and disables on divergence.
+See [the real-AI replay](CHRONOS_LAB.md#moving-item-sensors).
 
 From the Core root, run the executable example and its conformance checks:
 

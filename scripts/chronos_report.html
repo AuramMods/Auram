@@ -408,6 +408,13 @@
         ["Bottle arrays reused", data.counts.reused ?? 0],
         ["Bottle checks changed", data.counts.changed ?? 0],
         ["Mismatches", data.counts.mismatch ?? 0],
+      ] : data.forage ? [
+        ["Worker orders used", data.counts.accepted ?? 0],
+        ["Shadow orders matched", data.counts["worker-matched"] ?? 0],
+        ["Overlapping pairs", data.pairs],
+        ["Owner sort (µs)", us(data.forage.inlineNanos)],
+        ["Owner validation (µs)", us(data.forage.validationNanos)],
+        ["Unused worker CPU (µs)", us(data.lane?.unusedCpu)],
       ] : terrain ? [
         ["AI worker jobs used", proof?.distinct ?? "—"], ["Reused across searches", proof?.reused ?? "—"],
         ["Used pairs", proof?.pairs ?? "—"], ["Longest overlap (µs)", us(proof?.best?.[2])],

@@ -661,6 +661,35 @@ the workshop built at warm-up instead of rebuilding it on the first measured
 tick. Its contents and timers therefore include warm-up. `stagger=true` spreads
 each change burst over 32 ticks. Do not compare different fixture settings as
 if they were the same workload. Neither setting changes production scheduling.
+For interleaved windows in one JVM use `site=workshop` and the modes `off`,
+`pickup`, `bottles`, `apply0` (both). Each window starts from a new session.
+
+## Moving item sensors
+
+Use `client_run` and the stopped `world` from the integrated run recipe. A
+dedicated server with no player nearby may not run these brains in Auram.
+
+```bash
+forage=(site=forage stationary=true scatter=true areas=1 machines=0 villagers=0
+  drops=768 walkers=60 change=50 edits=50 shuttle=true workstations=true
+  ticks=200 warmup=100)
+client_run orders "${forage[@]}" capture=8192 switch=true modes=off,observe,shadow1,apply0,apply1,apply2,apply4
+trial="$series/orders/minecraft"
+python3 scripts/chronos_compare.py "$trial" --verify-forage
+python3 scripts/chronos_report.py "$trial/6-apply4-trace.json" /tmp/orders.html --excerpt
+```
+
+`stationary` parks the player, not the villagers. `scatter` spreads the drops
+over two heights. The verifier rejects scripted sensor probes, missing workers,
+bad use slots, dropped spans and a missing cross-chunk overlap. It does not
+prove profitability. Time separately with `capture=0`, using `legacy0` for
+the earlier `items` path, `apply0` for exact inline reuse and `apply1` for
+one worker. Add `combined=true workshop=2` for machine sites in the forage
+apply windows. Never compare this combined run with an async-only baseline.
+
+On a disposable world use `/chronos off`, `/chronos apply forage` and
+`/chronos workers 0` or `/chronos workers 1`. A worker hit replaces one sort,
+not the sensor scan or pickup. `/chronos off` clears all work.
 
 ## Workload controls
 

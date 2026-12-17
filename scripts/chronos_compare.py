@@ -362,6 +362,7 @@ def summary(path, *, include_trace=True):
         data = json.loads(trace.read_text())
         result['dropped'] = data['dropped']
         result['poi'] = data.get('poi')
+        result['forage'] = data.get('forage')
         result['operations'] = sorted(data['stats'].items(), key=lambda pair: -pair[1]['nanos'])
         result['captured'] = Counter(span['reason'] for span in data['spans'])
         result['lane'] = data.get('lane')
@@ -380,7 +381,7 @@ def summary(path, *, include_trace=True):
             previous[key] = span
             if not last:
                 continue
-            if span['site'] in ('ITEMS', 'LIVING'):
+            if span['site'] in ('ITEMS', 'LIVING', 'FORAGE'):
                 intervals.append(span['tick'] - last['tick'])
             elif span['site'] in ('FURNACE', 'SMOKER') and last['output'] == span['input']:
                 before = list(map(int, span['input'].split(':')))
@@ -394,6 +395,61 @@ def summary(path, *, include_trace=True):
                 runs[key] = 0
         result['sensor_interval_ticks'] = Counter(intervals)
     return result
+
+
+def forage_proof(trace, ticks):
+    spans = [span for span in trace['spans'] if span['site'] == 'FORAGE']
+    stats = trace['stats']['FORAGE']
+    mode, lane = trace['modes']['FORAGE'], trace['lane']
+    if (trace['dropped'] or not spans or len(spans) != stats['calls'] or mode not in ('SHADOW', 'APPLY')
+            or Counter(span['reason'] for span in spans) != stats['outcomes'] or 'mismatch' in stats['outcomes']
+            or sum(span['size'] for span in spans) != stats['units']):
+        raise ValueError('Incomplete or divergent forage capture')
+    seen, previous = set(), {}
+    for span in spans:
+        prior = previous.get(span['lifetime'])
+        previous[span['lifetime']] = span
+        if span['tick'] not in ticks or span['mode'] != mode or span['slot'] != (prior['slot'] + 1 if prior else 1):
+            raise ValueError('Invalid forage use slot')
+        job = span.get('prediction')
+        if span['reason'] not in ('accepted', 'worker-matched'):
+            if job:
+                raise ValueError('Worker attributed to synchronous order')
+            continue
+        if (not job or not prior or span['tick'] - prior['tick'] != 20 or prior['dimension'] != span['dimension']
+                or not 256 <= span['size'] <= 2048 or prior['size'] != span['size'] or prior['input'] != span['input']
+                or (mode == 'APPLY') != (span['reason'] == 'accepted') or not re.fullmatch(r'Chronos-[1-9]\d*', job['worker'])
+                or job['submitted'] != span['tick'] - 1 or job['deadline'] != span['tick']
+                or not prior['end'] <= job['queued'] <= job['start'] < job['end'] <= span['start']
+                or (job['worker'], job['start']) in seen):
+            raise ValueError('Invalid forage prediction')
+        seen.add((job['worker'], job['start']))
+    if lane['workers'] and (not seen or len(seen) > lane['completed'] or not lane.get('kernelCpu')):
+        raise ValueError('No measured worker result')
+    if not lane['workers'] and (seen or lane['submitted'] or not trace['forage']['inlineNanos']):
+        raise ValueError('Invalid inline baseline')
+    return dict(orders=len(seen), pairs=sum(1 for _ in overlaps(spans)))
+
+
+def verify_forage(directory):
+    results = {}
+    for path in sorted(directory.glob('*-trace.json')):
+        trace = json.loads(path.read_text())
+        mode = trace['modes'].get('FORAGE')
+        if mode not in ('APPLY', 'SHADOW'):
+            continue
+        prefix = path.name.removesuffix('-trace.json')
+        work = json.loads((directory / f'{prefix}-work.json').read_text())
+        villages = json.loads((directory / f'{prefix}-village.json').read_text())
+        ticks = json.loads((directory / f'{prefix}-ticks.json').read_text())
+        if work['sensorCalls'] or not villages or not all(row['navigating'] and row['assigned'] for row in villages):
+            raise ValueError('Expected active AI without scripted sensor calls')
+        proof = forage_proof(trace, {row['serverTick'] for row in ticks})
+        results[mode + str(trace['lane']['workers'])] = proof
+    if not {'SHADOW1', 'APPLY0', 'APPLY1', 'APPLY2', 'APPLY4'} <= results.keys() or not any(
+            results[key]['pairs'] for key in ('APPLY2', 'APPLY4')):
+        raise ValueError('Missing forage controls or accepted cross-chunk overlap')
+    return results
 
 
 def verify(directory):
@@ -526,7 +582,8 @@ def windows(directory):
     reference = {}
     for path in sorted(directory.glob('*-ticks.json'), key=lambda entry: int(entry.name.split('-')[0])):
         row = summary(path)
-        item = dict(row.get('operations', [])).get('ITEMS')
+        operations = dict(row.get('operations', []))
+        item = operations.get('FORAGE') if operations.get('FORAGE', {}).get('calls') else operations.get('ITEMS')
         work = row.get('work', {})
         counts = {key: work[key] for key in ('areas', 'sensorCalls', 'smelts', 'combats', 'journeys') if key in work}
         counts.update(clock=row['clock'], ticks=row['ticks'])
@@ -586,8 +643,10 @@ def export_csv(directory, output, label):
                   'Held bytes': lane.get('bytes'), 'Peak jobs': lane.get('highWater'),
                   'Order checks': validation.get('calls'),
                   'Order checks ms/window': validation['nanos'] / 1e6 if validation else None}
-        for field in ('accepted', 'cached', 'sync', 'stale', 'late', 'budget'):
+        for field in ('accepted', 'cached', 'sync', 'stale', 'late', 'budget', 'cold', 'unexpected-slot', 'moved', 'comparator'):
             values[field] = item['outcomes'].get(field, 0) if item else None
+        for field in ('captureNanos', 'dispatchNanos', 'validationNanos', 'inlineNanos', 'installNanos'):
+            values['Forage ' + field + ' ms/window'] = row['forage'][field] / 1e6 if row.get('forage') else None
         for field in ('copiedNanos', 'kernelCpu', 'unusedCpu'):
             values[field + ' ms/window'] = lane[field] / 1e6 if lane.get(field) is not None else None
         for field in ('walkers', 'ticks', 'assigned', 'removed', 'edits', 'navigating', 'arrivals'):
@@ -787,6 +846,7 @@ if __name__ == '__main__':
                        help='Pair whole-tick owner CPU in 14- or 20-window reversed POI launches')
     parser.add_argument('--compare', nargs=2, type=Path, metavar=('REFERENCE', 'CANDIDATE'))
     parser.add_argument('--verify', action='store_true', help='Check parity and accepted overlap in a paired lab run')
+    parser.add_argument('--verify-forage', action='store_true', help='Verify moving AI orders against prior scans and worker timings')
     parser.add_argument('--verify-ground', action='store_true', help='Require AI-consumed ground jobs, overlap and reuse')
     parser.add_argument('--verify-poi', action='store_true', help='Require complete replay plus real villager shadow and apply')
     parser.add_argument('--verify-burst', action='store_true', help='Require same-tick AI use, overlap, reuse and burst routes')
@@ -808,6 +868,8 @@ if __name__ == '__main__':
         sys.exit(0)
     if args.verify:
         verify(args.directory)
+    if args.verify_forage:
+        print(json.dumps(verify_forage(args.directory)))
     if args.verify_poi:
         verify_poi(args.directory)
     if args.verify_ground or args.verify_burst:
@@ -825,6 +887,6 @@ if __name__ == '__main__':
     if args.compare:
         print('Matched observations:', compare(*(args.directory / path for path in args.compare)))
     if not any((args.verify, args.verify_poi, args.verify_ground, args.verify_burst, args.verify_routes, args.verify_goals,
-                args.verify_workshop, args.verify_machines, args.table, args.csv)):
+                args.verify_workshop, args.verify_machines, args.verify_forage, args.table, args.csv)):
         for capture in sorted(args.directory.glob('*-ticks.json')):
             print(capture.name, json.dumps(summary(capture)))

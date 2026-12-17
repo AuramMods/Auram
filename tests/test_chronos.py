@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos_compare import (SINK, WALK, compare, export_csv, ground_proof, overlaps, paired_closures, summary, table, verify,
+from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              machine_proof, paired_owner, poi_proof, verify_goals, verify_ground, verify_routes, verify_workshop)
 from chronos_report import burst_data, paired_data, render
 
@@ -20,6 +20,20 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_forage_requires_actual_use_after_the_prior_scan(self):
+        use = dict(sample('Chronos-1', 1, 100, 200), site='FORAGE', size=512, input='ordered')
+        use['prediction'].update(submitted=20, queued=80)
+        initial = dict(use, tick=1, slot=1, reason='cold', start=1, end=50, prediction=None)
+        trace = dict(modes={'FORAGE': 'APPLY'}, lane=dict(workers=1, completed=1, kernelCpu=100),
+                     stats={'FORAGE': dict(calls=2, units=1024, outcomes={'cold': 1, 'accepted': 1})},
+                     spans=[initial, use], dropped=0)
+        self.assertEqual(forage_proof(trace, {1, 21}), dict(orders=1, pairs=0))
+        for change in (dict(slot=3), dict(input='changed'), dict(lifetime=2), dict(start=199),
+                       dict(prediction=dict(use['prediction'], worker='Server thread')),
+                       dict(prediction=dict(use['prediction'], submitted=1))):
+            with self.assertRaises(ValueError):
+                forage_proof(dict(trace, spans=[initial, dict(use, **change)]), {1, 21})
+
     def test_workshop_requires_every_due_observation_and_ticker(self):
         with tempfile.TemporaryDirectory() as temp:
             directory = Path(temp)
