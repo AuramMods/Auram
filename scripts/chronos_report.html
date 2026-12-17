@@ -188,7 +188,7 @@
         border-radius: 2px;
         margin-right: 5px;
       }
-      #detail {
+      #detail, #search-info {
         background: #192831;
         border-left: 3px solid #70d9cb;
         padding: 12px;
@@ -229,6 +229,9 @@
       #compare {
         margin-top: 8px;
       }
+      #bursts p, #series p { margin: 8px 0; overflow-wrap: anywhere; }
+      #bursts select { max-width: 100%; }
+      #windows tr[data-match="false"] { color: #ffba85; }
       #axis {
         margin-left: 100px;
       }
@@ -262,6 +265,28 @@
       </header>
       <div class="metrics" id="metrics"></div>
       <p id="scope" class="muted"></p>
+      <section id="bursts" hidden>
+        <div class="tools">
+          <h2>Slow navigation ticks</h2>
+          <select id="burst" aria-label="Navigation time by tick"></select>
+          <span id="history" class="muted"></span>
+        </div>
+        <p id="tick-cost"></p>
+        <p id="burst-cost" class="muted"></p>
+        <div class="scroll">
+          <table><thead><tr><th>Request / mob</th><th>Chunk</th><th>Outcome</th><th>Wall ms</th><th>CPU ms</th><th>KiB</th><th>Searches</th><th>Longest ms</th><th>Hazards</th></tr></thead>
+            <tbody id="requests"></tbody></table>
+        </div>
+        <div id="search-info" class="mono" aria-live="polite"></div>
+        <div id="related" class="tools"></div>
+      </section>
+      <section id="series" hidden>
+        <div class="tools"><h2>Whole windows</h2><label>Run<select id="run"></select></label></div>
+        <p class="muted">Measured ms per tick, including scheduled work. Orange rows differ from the first window in exposure, requests or completions. Matching counts alone do not prove parity.</p>
+        <div class="scroll"><table><thead><tr><th>Window</th><th>Ticks</th><th>Owner CPU</th><th>Walker CPU</th><th>p95</th><th>p99</th><th>Max</th><th>&gt;50 / 100</th><th>Calls</th><th>Arrived / assigned</th><th>Arrivals/s</th><th>Process CPU</th><th>Unused CPU¹</th></tr></thead>
+          <tbody id="windows"></tbody></table></div>
+        <p class="muted">¹ Unused kernel CPU in ms per window. Integrated process CPU includes the client. A dash means unavailable.</p>
+      </section>
       <section id="terrain" hidden>
         <h2>Ground navigation · <span id="ground-mode"></span></h2>
         <p id="ground-totals"></p>
@@ -616,6 +641,73 @@
       };
       if (data.pairs) jump("best");
       else refresh();
+      const milliseconds = value => value == null || value < 0 ? "—" : (value / 1e6).toFixed(3);
+      if (data.bursts) {
+        const { worst, observed, profile } = data.bursts;
+        byId("bursts").hidden = false;
+        text("history", `${worst.length} of ${observed} ticks with requests · ranked by outer wall time`);
+        for (const item of worst) make("option", byId("burst"), `Tick ${item.tick} · ${milliseconds(item.elapsed)} ms`).value = item.tick;
+        function inspectSearch(call, tick) {
+          const details = [call.dimension, call.caller, `#${call.request}` + (call.parent ? ` nested in #${call.parent}` : ""),
+            `search ${milliseconds(call.searchNanos)} ms`, `Adapt ${milliseconds(call.eventNanos)} ms`,
+            `validation ${milliseconds(call.validationNanos)} ms`, `${call.visits} visits`, `${call.expansions} expansions`];
+          if (profile) details.push(`neighbors ${milliseconds(call.neighborNanos)} ms`, `${call.types} classifications / ${call.lookups} lookups (${milliseconds(call.typeNanos)} ms)`,
+            `${call.repeatedCells} repeated / ${call.cells} cells`, `hazards ${milliseconds(call.hazardNanos)} ms`, `${call.collisions} collision tests (${milliseconds(call.collisionNanos)} ms)`);
+          else details.push("Inner timings require observe mode");
+          text("search-info", details.concat(Object.entries(call.decisions).map(([reason, count]) => `${reason}: ${count}`)).join(" · "));
+          const related = byId("related");
+          related.replaceChildren();
+          const span = data.spans.find(entry => entry.site === "GROUND" && entry.tick === tick && entry.output.startsWith(`request=${call.request},`));
+          if (span) {
+            byId("dimension").value = span.dimension;
+            byId("filter").selectedIndex = 0;
+            refresh(tick);
+            select(span);
+          } else make("span", related, "Timeline entry not retained");
+          const ids = new Set(terrain?.uses.filter(use => use.search.request === call.request && use.job).map(use => use.job));
+          for (const job of terrain?.jobs ?? []) {
+            if (!ids.has(job.job)) continue;
+            make("button", related, `Job #${job.job} · ${chunk(job.tile.area)}`).onclick = () => {
+              byId("product").value = job.job;
+              byId("product").onchange();
+              byId("product").focus();
+            };
+          }
+        }
+        function showBurst() {
+          const item = worst.find(entry => entry.tick === Number(byId("burst").value)), sample = item.sample;
+          const phase = sample?.generation == null ? "schedule unknown" : sample.generation ? "scheduled chunk request" : sample.travel ? "travel" : "no scheduled travel or generation";
+          text("tick-cost", sample ? `Tick ${item.tick} · ${phase} · ${milliseconds(sample.vanillaTickNanos ?? sample.nanos)} ms wall · ${milliseconds(sample.ownerCpu)} ms owner CPU · ${sample.gcMillis} ms GC` : "No matching server tick sample");
+          text("burst-cost", `${item.calls.length} requests shown · ${item.omitted} omitted · ${milliseconds(item.elapsed)} ms in outer requests. Timings include nested work. Do not add them.`);
+          byId("requests").replaceChildren();
+          for (const call of item.calls) {
+            const row = make("tr", byId("requests")), button = make("button", make("td", row), `#${call.request} / ${call.subject}`);
+            button.onclick = () => {
+              for (const control of byId("requests").querySelectorAll("button")) control.setAttribute("aria-pressed", control === button);
+              inspectSearch(call, item.tick);
+            };
+            for (const value of [chunk(call), call.outcome, milliseconds(call.elapsed), milliseconds(call.cpu), call.allocated < 0 ? "—" : (call.allocated / 1024).toFixed(1), call.searches, milliseconds(call.longestSearch), call.hazards]) make("td", row, value);
+          }
+          byId("requests").querySelector("button")?.click();
+        }
+        byId("burst").onchange = showBurst;
+        showBurst();
+      }
+      if (data.windows.length) {
+        byId("series").hidden = false;
+        options("run", data.windows.map(row => row.Run));
+        byId("run").onchange = () => {
+          const windows = data.windows.filter(row => row.Run === byId("run").value);
+          byId("windows").replaceChildren();
+          for (const entry of windows) {
+            const row = make("tr", byId("windows")), get = key => entry[key] || "—";
+            row.dataset.match = ["Ticks", "Areas", "Village ticks", "Village assigned", "Village arrivals", "Walker calls", "Visits", "Smelts", "Attacks"].every(key => entry[key] === windows[0][key]);
+            for (const value of [get("Window"), get("Ticks"), get("Owner CPU"), get("Walker CPU ms/tick"), get("p95"), get("p99"), get("Max"),
+              `${get(">50")} / ${get(">100")}`, get("Walker calls"), `${get("Village arrivals")} / ${get("Village assigned")}`, get("Arrivals/s"), get("Process CPU"), get("unusedCpu ms/window")]) make("td", row, value);
+          }
+        };
+        byId("run").onchange();
+      }
     </script>
   </body>
 </html>

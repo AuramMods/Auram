@@ -270,6 +270,41 @@ and off. The first 100 measured ticks are cold, the rest steady. Both include
 any scheduled edits. A request may be withheld or return a partial path;
 only `arrivals` counts walking to the assigned target.
 
+### Inspect navigation bursts
+
+With `site=ground` and a positive capture size, the inspector keeps the 16 ticks
+with the most wall time inside outer navigation requests, even after the span
+buffer fills. It keeps up to 128 longest requests per tick. These are **not**
+necessarily the slowest whole ticks. In `observe` the inner timers cover
+classification, collisions and adjacent scans. They overlap. For `apply` and
+`shadow`, inspect the validation time, fallback counts and related jobs instead.
+The lab joins server tick IDs to whole-tick elapsed samples and the Forge
+start/end CPU interval. A production export without lab samples still shows
+request costs. A pause with little owner CPU is not evidence of expensive AI.
+
+```bash
+client_run shuttle "${base[@]}" shuttle=true edits=100 ticks=600 warmup=200 \
+  modes=off,observe,apply4,apply0,memo,off capture=32768
+lab="$series/shuttle/minecraft"
+python3 scripts/chronos_compare.py "$lab" --csv shuttle > "$series/shuttle.csv"
+python3 scripts/chronos_report.py "$lab/1-observe-trace.json" "$series/bursts.html" \
+  --series "$series/shuttle.csv"
+```
+
+Choose a tick, then a request to follow its mob and chunk. Repeat `--series`
+with separate CSV files to compare independent runs. Use `capture=0` windows
+for timing conclusions, not the example's observer and proof windows. The
+CSV keeps scheduled chunk requests and teleports in the full totals and also
+shows tails excluding just those scheduled ticks. Follow-on work may remain.
+
+`shuttle=true` assigns shorter opposing walks. The brain still chooses whether
+to pursue them. `-goals.json` records each assignment until arrival within one
+block, replacement (timeout), or window end (unfinished). `--verify-goals`
+requires exact outcomes **and latency** by base, walker and assignment tick
+across windows. Use this strict check for identical schedules, not to discard
+unfavorable natural AI windows. Compare active walker ticks too, especially
+when the player leaves the dimension.
+
 ### Ground controls
 
 Run these serially after the Bash recipe, with the same `world`. The stock

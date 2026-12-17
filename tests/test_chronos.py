@@ -10,7 +10,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos_compare import (SINK, WALK, compare, export_csv, ground_proof, overlaps, summary, table, verify,
                              verify_goals, verify_ground, verify_routes)
-from chronos_report import render
+from chronos_report import burst_data, render
 
 
 def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
@@ -20,6 +20,22 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_bursts_join_server_tick_not_relative_step(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / '1-observe-trace.json'
+            ticks = path.with_name('1-observe-ticks.json')
+            samples = [dict(step=3, serverTick=100), dict(step=4, serverTick=101)]
+            ticks.write_text(json.dumps(samples))
+            calls = [dict(elapsed=index, start=12) for index in range(16)]
+            history = dict(observed=40, worst=[dict(tick=101, calls=calls, omitted=2), dict(tick=3, calls=[], omitted=0)])
+            trace = dict(ground=dict(bursts=history), modes=dict(GROUND='OBSERVE'))
+            first, second = burst_data(path, trace, True)['worst']
+            self.assertEqual((4, 6, 15), (first['sample']['step'], first['omitted'], first['calls'][0]['elapsed']))
+            self.assertIsNone(second['sample'])
+            ticks.write_text(json.dumps(samples * 2))
+            with self.assertRaisesRegex(ValueError, 'Ambiguous server tick'):
+                burst_data(path, trace, False)
+
     def test_scheduled_and_nested_costs_are_not_added_to_extrema(self):
         with tempfile.TemporaryDirectory() as root:
             directory = Path(root)

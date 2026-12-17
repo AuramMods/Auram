@@ -2,6 +2,7 @@
 """Render a standalone Chronos inspector from an operator or lab export."""
 import argparse
 from collections import Counter
+import csv
 import json
 from pathlib import Path
 
@@ -67,8 +68,34 @@ def ground_data(trace, excerpt):
     return terrain
 
 
+def burst_data(path, trace, excerpt):
+    history = trace.get('ground', {}).get('bursts')
+    if not history or not history['worst']:
+        return None
+    ticks = path.with_name(path.name.replace('-trace.json', '-ticks.json'))
+    samples = {}
+    if ticks != path and ticks.exists():
+        for row in json.loads(ticks.read_text()):
+            if 'serverTick' in row:
+                if row['serverTick'] in samples:
+                    raise ValueError('Ambiguous server tick')
+                samples[row['serverTick']] = row
+    for burst in history['worst']:
+        burst['sample'] = samples.get(burst['tick'])
+        calls = burst['calls']
+        calls.sort(key=lambda call: -call['elapsed'])
+        if excerpt and len(calls) > 12:
+            burst['omitted'] += len(calls) - 12
+            del calls[12:]
+        for call in calls:
+            call.pop('start', None)
+    history['profile'] = trace['modes']['GROUND'] == 'OBSERVE'
+    return history
+
+
 def load(path, excerpt):
     trace = json.loads(path.read_text())
+    bursts = burst_data(path, trace, excerpt)
     terrain = ground_data(trace, excerpt)
     spans = trace.pop('spans')
     if not spans:
@@ -85,6 +112,8 @@ def load(path, excerpt):
     counts = Counter(span['reason'] for span in spans)
     if excerpt:
         selected = {focus, *(spans[index]['prediction']['submitted'] for index in highlights)}
+        if bursts:
+            selected.update(entry['tick'] for entry in bursts['worst'])
         for reason in ('wake', 'stale', 'sleep', 'eager', 'cold', 'matched'):
             event = next((span for span in spans if span['reason'] == reason), None)
             if event:
@@ -109,11 +138,15 @@ def load(path, excerpt):
                 job[stamp] -= base
     return dict(name=path.stem.removesuffix('-trace'), spans=spans, counts=counts, dropped=trace['dropped'],
                 lane=trace.get('lane'), focus=focus, pairs=pairs, overlap=best[2] if best else None, excerpt=excerpt,
-                terrain=terrain)
+                terrain=terrain, bursts=bursts)
 
 
-def render(trace, baseline, output, excerpt):
+def render(trace, baseline, output, excerpt, series=()):
     data = load(trace, excerpt)
+    data['windows'] = []
+    for source in series:
+        with source.open(newline='') as stream:
+            data['windows'].extend(csv.DictReader(stream))
     data['comparison'] = []
     for path in (baseline, trace.with_name(trace.name.replace('-trace.json', '-ticks.json'))):
         if path and path != trace and path.exists():
@@ -130,5 +163,6 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--baseline', type=Path, help='Matching reference -ticks.json')
     parser.add_argument('--excerpt', action='store_true', help='Include representative ticks only, with full capture totals')
+    parser.add_argument('--series', type=Path, action='append', default=[], help='Add chronos_compare --csv windows (repeatable)')
     args = parser.parse_args()
-    render(args.trace, args.baseline, args.output, args.excerpt)
+    render(args.trace, args.baseline, args.output, args.excerpt, args.series)
