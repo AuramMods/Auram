@@ -374,6 +374,10 @@ vec4 samplePortalHistory(vec2 uv, vec2 jitter, int previousView, vec3 current) {
 }
 #endif
 
+#if defined AURAM_FLOW_V1 && defined TAA
+    #include "/lib/auram_flow.glsl"
+#endif
+
 vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 
 	vec2 jitter = offsets[framemod8] * texelSize * 0.5;
@@ -439,6 +443,9 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
         if(CriticalDamageTaken > 0.01) previousUV = texcoord;
     #endif
     vec2 velocity = previousUV - texcoord;
+    #if defined AURAM_FLOW_V1 && defined TAA
+        auramFlowSurfaceV1 = auramFlowSample(texcoord, adjTC, velocity, hand, owner);
+    #endif
 
 	//reject history if off-screen and early exit
 	if (any(lessThan(previousUV, vec2(0.0))) || any(greaterThan(previousUV, vec2(1.0)))) return vec4(currentFrame, 1.0);
@@ -526,7 +533,11 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 
 
 void main() {
+#if defined AURAM_FLOW_V1 && defined TAA
+/* DRAWBUFFERS:52 */
+#else
 /* DRAWBUFFERS:5 */
+#endif
 	#ifdef TAA
 		vec2 lastCenter = (TAA_VIEWPORT_SIZE(vec2(viewWidth, viewHeight)) - 0.5) * texelSize;
 		vec2 taauTC = clamp(texcoord * RENDER_SCALE, texelSize * 0.5, lastCenter);
@@ -537,6 +548,9 @@ void main() {
 		// vec4 color = TAA_hq(hand);
 		
 		vec4 color = computeTAA(texcoord, taauTC, lastCenter, hand);
+        #ifdef AURAM_FLOW_V1
+            gl_FragData[1] = auramFlowSurfaceV1;
+        #endif
 
 		// gl_FragData[0] = clamp(color, 0.0, 65000.0);
 
