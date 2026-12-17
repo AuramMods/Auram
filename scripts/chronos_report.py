@@ -5,8 +5,9 @@ from collections import Counter
 import csv
 import json
 from pathlib import Path
+from statistics import median
 
-from chronos_compare import ground_proof, overlaps, summary
+from chronos_compare import ground_proof, overlaps, paired_closures, summary
 
 
 def area_key(area):
@@ -141,12 +142,27 @@ def load(path, excerpt):
                 terrain=terrain, bursts=bursts)
 
 
-def render(trace, baseline, output, excerpt, series=()):
+def paired_data(rows, reference, candidate):
+    result = dict(reference=reference, candidate=candidate)
+    try:
+        blocks = list(paired_closures(rows, reference, candidate))
+    except (ValueError, KeyError, TypeError) as error:
+        return dict(result, error=str(error))
+    drift = [block['modes'][reference]['drift'] for block in blocks]
+    return dict(result, blocks=blocks, saved=median(block['ownerSaved'] for block in blocks),
+                drift=median(drift) if None not in drift else None)
+
+
+def render(trace, baseline, output, excerpt, series=(), paired=()):
     data = load(trace, excerpt)
     data['windows'] = []
-    for source in series:
+    data['paired'] = []
+    for index, source in enumerate(series):
         with source.open(newline='') as stream:
-            data['windows'].extend(csv.DictReader(stream))
+            rows = list(csv.DictReader(stream))
+        if index == 0:
+            data['paired'] = [paired_data(rows, *pair) for pair in paired]
+        data['windows'].extend(rows)
     data['comparison'] = []
     for path in (baseline, trace.with_name(trace.name.replace('-trace.json', '-ticks.json'))):
         if path and path != trace and path.exists():
@@ -164,5 +180,9 @@ if __name__ == '__main__':
     parser.add_argument('--baseline', type=Path, help='Matching reference -ticks.json')
     parser.add_argument('--excerpt', action='store_true', help='Include representative ticks only, with full capture totals')
     parser.add_argument('--series', type=Path, action='append', default=[], help='Add chronos_compare --csv windows (repeatable)')
+    parser.add_argument('--paired', nargs=2, metavar=('BASE', 'CANDIDATE'), action='append', default=[],
+                        help='Pair warmed closures in the first --series CSV (repeatable); keep controls separate')
     args = parser.parse_args()
-    render(args.trace, args.baseline, args.output, args.excerpt, args.series)
+    if args.paired and not args.series:
+        parser.error('--paired requires a --series CSV')
+    render(args.trace, args.baseline, args.output, args.excerpt, args.series, args.paired)

@@ -10,7 +10,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos_compare import (SINK, WALK, compare, export_csv, ground_proof, overlaps, paired_closures, summary, table, verify,
                              verify_goals, verify_ground, verify_routes)
-from chronos_report import burst_data, render
+from chronos_report import burst_data, paired_data, render
 
 
 def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
@@ -30,11 +30,16 @@ class ChronosTest(unittest.TestCase):
                 window('3-off', [20, 80, 90])]
         result, = paired_closures(rows, 'off', 'burst0')
         self.assertEqual((27, 78), (result['ownerSaved'], result['modes']['off']['drift']))
+        report = paired_data(rows + [dict(row, Run='B') for row in rows[:3]], 'off', 'burst0')
+        self.assertEqual(10.5, report['saved'])
+        self.assertIsNone(report['drift'])
+        self.assertEqual(78, paired_data(rows, 'off', 'burst0')['drift'])
         for invalid in [rows[:-2], rows + rows, rows + [dict(rows[-1], Run='B')],
                         rows[:3] + [dict(rows[-1], **{'Nearby ticks': '0'})],
                         rows[:3] + [dict(rows[-1], **{'Closure samples ns': '[]'})]]:
             with self.assertRaises(ValueError):
                 list(paired_closures(invalid, 'off', 'burst0'))
+            self.assertIn('error', paired_data(invalid, 'off', 'burst0'))
 
     def test_bursts_join_server_tick_not_relative_step(self):
         with tempfile.TemporaryDirectory() as root:

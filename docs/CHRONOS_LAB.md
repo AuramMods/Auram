@@ -329,8 +329,8 @@ done
 python3 scripts/chronos_compare.py "$series/blocks.csv" --paired apply0 burst0
 python3 scripts/chronos_compare.py "$series/blocks.csv" --paired burst0 burst4
 python3 scripts/chronos_report.py "$lab/2-burst4-trace.json" "$series/burst.html" \
-  --baseline "$lab/0-off-ticks.json" --excerpt --series "$series/native.csv" \
-  --series "$series/A.csv" --series "$series/B.csv" --series "$series/C.csv"
+  --baseline "$lab/0-off-ticks.json" --excerpt --series "$series/blocks.csv" \
+  --series "$series/native.csv" --paired apply0 burst0 --paired burst0 burst4
 ```
 
 `burst0` extends `apply0` to eligible seams. `burst4` also stages hot
@@ -354,6 +354,13 @@ launch CSV, not mixed control scenarios. It reports baseline minus candidate
 in ms (positive favors the candidate), pooling `[owner, elapsed, walker CPU]`
 triples in nanoseconds. Drift is the range of window medians within one JVM.
 It does not decide equivalence or declare a winner.
+
+Try either `--paired` comparison on the [recorded launches](chronos-burst-blocks.csv)
+without running the game. The report pairs the **first** `--series` file only.
+Give every launch a unique `Run` label. Add independent controls as later
+files so they remain visible without implying a match. Select a run in
+**Gate closures** to inspect its full windows, including window 0. A missing
+repeat in any launch leaves the overall drift unavailable.
 
 ### Ground controls
 

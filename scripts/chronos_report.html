@@ -281,11 +281,18 @@
         <div id="related" class="tools"></div>
       </section>
       <section id="series" hidden>
+        <div id="paired" hidden>
+          <div class="tools"><h2>Gate closures</h2><select id="pair" aria-label="Compare warmed modes"></select></div>
+          <p id="paired-summary" aria-live="polite"></p>
+          <div class="scroll"><table><thead><tr><th>Run</th><th>Owner difference</th><th>Base drift</th><th>Owner ms</th><th>Wall ms</th><th>Calls</th><th>Closures</th></tr></thead>
+            <tbody id="pairs"></tbody></table></div>
+          <p class="muted">Base → candidate. Positive differences favor the candidate. Each run pools closure ticks after window 0. Drift is the range of base window medians. Select a run to check completions and tails.</p>
+        </div>
         <div class="tools"><h2>Whole windows</h2><label>Run<select id="run"></select></label></div>
         <p class="muted">Measured ms per tick, including scheduled work. Orange rows differ from the first window in exposure, requests or completions. Matching counts alone do not prove parity.</p>
-        <div class="scroll"><table><thead><tr><th>Window</th><th>Ticks</th><th>Owner CPU</th><th>Walker CPU</th><th>p95</th><th>p99</th><th>Max</th><th>&gt;50 / 100</th><th>Calls</th><th>Arrived / assigned</th><th>Arrivals/s</th><th>Process CPU</th><th>Unused CPU¹</th></tr></thead>
+        <div class="scroll"><table><thead><tr><th>Window</th><th>Ticks</th><th>Owner CPU</th><th>Interval CPU</th><th>Walker CPU</th><th>p95</th><th>p99</th><th>Max</th><th>&gt;50 / 100</th><th>Calls</th><th>Arrived / assigned</th><th>Arrivals/s</th><th>Arrival p95 ticks</th><th>Process CPU</th><th>Unused CPU¹</th></tr></thead>
           <tbody id="windows"></tbody></table></div>
-        <p class="muted">¹ Unused kernel CPU in ms per window. Integrated process CPU includes the client. A dash means unavailable.</p>
+        <p class="muted">Interval CPU follows the owner between tick starts. Integrated process CPU includes the client. ¹ Unused kernel CPU in ms per window. A dash means unavailable.</p>
       </section>
       <section id="terrain" hidden>
         <h2>Ground navigation · <span id="ground-mode"></span></h2>
@@ -703,11 +710,33 @@
           for (const entry of windows) {
             const row = make("tr", byId("windows")), get = key => entry[key] || "—";
             row.dataset.match = ["Ticks", "Areas", "Village ticks", "Village assigned", "Village arrivals", "Walker calls", "Visits", "Smelts", "Attacks"].every(key => entry[key] === windows[0][key]);
-            for (const value of [get("Window"), get("Ticks"), get("Owner CPU"), get("Walker CPU ms/tick"), get("p95"), get("p99"), get("Max"),
-              `${get(">50")} / ${get(">100")}`, get("Walker calls"), `${get("Village arrivals")} / ${get("Village assigned")}`, get("Arrivals/s"), get("Process CPU"), get("unusedCpu ms/window")]) make("td", row, value);
+            for (const value of [get("Window"), get("Ticks"), get("Owner CPU"), get("Interval owner ms"), get("Walker CPU ms/tick"), get("p95"), get("p99"), get("Max"),
+              `${get(">50")} / ${get(">100")}`, get("Walker calls"), `${get("Village arrivals")} / ${get("Village assigned")}`, get("Arrivals/s"), get("Arrival ticks p95"), get("Process CPU"), get("unusedCpu ms/window")]) make("td", row, value);
           }
         };
         byId("run").onchange();
+        if (data.paired.length) {
+          byId("paired").hidden = false;
+          for (const pair of data.paired) make("option", byId("pair"), `${pair.reference} → ${pair.candidate}`);
+          const ms = value => value == null ? "—" : `${value.toFixed(3)} ms`;
+          byId("pair").onchange = () => {
+            const pair = data.paired[byId("pair").selectedIndex];
+            byId("pairs").replaceChildren();
+            if (pair.error) return text("paired-summary", `Unmatched: ${pair.error}`);
+            text("paired-summary", `Median owner CPU difference: ${ms(pair.saved)} · median base drift: ${ms(pair.drift)}`);
+            for (const block of pair.blocks) {
+              const row = make("tr", byId("pairs"));
+              make("button", make("td", row), block.run).onclick = () => {
+                byId("run").value = block.run;
+                byId("run").onchange();
+                byId("run").focus();
+              };
+              const both = key => [pair.reference, pair.candidate].map(mode => block.modes[mode][key].toFixed(key === "owner" || key === "elapsed" ? 3 : 0)).join(" → ");
+              for (const value of [ms(block.ownerSaved), ms(block.modes[pair.reference].drift), both("owner"), both("elapsed"), both("calls"), both("events")]) make("td", row, value);
+            }
+          };
+          byId("pair").onchange();
+        }
       }
     </script>
   </body>
