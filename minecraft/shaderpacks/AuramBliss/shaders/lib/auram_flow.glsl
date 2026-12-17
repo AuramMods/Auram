@@ -3,7 +3,17 @@ uniform sampler2D colortex11;
 vec4 auramFlowSurfaceV1 = vec4(0.0);
 
 vec4 auramFlowSample(vec2 screen, vec2 scaled, vec2 backward, bool hand, int owner) {
-    if (owner > 0) return vec4(0.0, 0.0, 0.0, 9.0);
+    #ifdef AURAM_OPTICS_PORTALS
+        if (owner > 0) {
+            vec2 prior = screen + backward;
+            if (all(lessThan(abs(prior - 0.5), vec2(0.5))) && all(lessThan(abs(backward), vec2(0.5)))) {
+                vec2 jitter = offsets[(framemod8 + 7) & 7] * texelSize * 0.5;
+                int previous = opticsPortalPreviousViewAt(opticsPortalPixel(prior, jitter));
+                if (opticsPortalSamePath(owner, previous)) return vec4(backward, float(owner), 9.0);
+            }
+            return vec4(0.0, 0.0, 0.0, 9.0);
+        }
+    #endif
     if (hand) return vec4(0.0, 0.0, 0.0, 8.0);
     if (!all(lessThan(abs(backward), vec2(0.5)))) return vec4(0.0);
 
