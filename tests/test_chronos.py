@@ -339,6 +339,78 @@ class ChronosTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'sparse control activity'):
                 trials([root], sparse_control=True)
 
+    def test_moving_trials_pool_requests_not_window_percentiles(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            modes = 'off prior apply0 off apply0 prior off off prior apply0 off'.split()
+            options = ('site=workshop interact=true areas=2 machines=2 villagers=0 drops=0 warmup=100 '
+                       'ticks=420 capture=0 stagger=true settled=true workshop=8 modes=' + ','.join(modes))
+            command = ['-Dlab.' + option for option in options.split()]
+            self.dedicated(root, command)
+            output = dict(OPEN=32, LOCKED=64, BLOCKED=32, FEEDING=1024, BREW=16, SMOKE=80,
+                          EMPTY_STAND=0, BOTTLES=0, CAMPFIRE=0)
+            initial = dict(dict.fromkeys(output, 0), FEEDING=208, SMOKE=16)
+            shop = dict(stations=144, events=[], costs={}, initial=initial, completed=output)
+            work = dict(processors=16, areas=2, stationary=False, smelts=12, combats=0, journeys=0,
+                        sensorCalls=0, requestedGc=False)
+            requests = []
+            for index, mode in enumerate(modes):
+                prefix = f'{index}-{mode}'
+                ticks = [dict(step=step + 100, serverTick=index * 520 + step + 141, nearbyPlayers=1,
+                              generation=False, travel=step in (0, 200, 400), ownerCpu=index * 1e6, nanos=8e6,
+                              intervalCpu=8e6, ownerBytes=100, usedHeap=200, gcMillis=0,
+                              vanillaTickNanos=9e6, wallNanos=5e7, interactionNanos=30) for step in range(420)]
+                (root / f'{prefix}-ticks.json').write_text(json.dumps(ticks))
+                (root / f'{prefix}-work.json').write_text(json.dumps(work))
+                (root / f'{prefix}-workshop.json').write_text(json.dumps(shop))
+                if mode != 'off':
+                    sites = ['HOPPER'] if mode == 'prior' else ['PICKUP', 'BOTTLES']
+                    trace = dict(spans=[], dropped=0, modes=dict.fromkeys(sites, 'APPLY'), lane=dict(workers=0))
+                    (root / f'{prefix}-trace.json').write_text(json.dumps(trace))
+                requests.extend(dict(phase=index, mode=mode, elapsed=step, result='opened',
+                                     nanos=(index * 100 + step) * 1_000_000)
+                                for step in (40, 80, 120, 160, 240, 280, 320, 360))
+            (root / 'interactions.json').write_text(json.dumps(requests))
+            with self.assertRaisesRegex(ValueError, 'travel'):
+                trials([root])
+            result = trials([root], moving_player=True)
+            self.assertEqual(result['modes']['apply0']['menus'], dict(opened=16, medianMs=850, p95Ms=1260, maxMs=1260))
+            self.assertEqual(result['modes']['off']['menus']['maxMs'], 1360)
+            self.assertEqual(result['modes']['control']['menus']['maxMs'], 1060)
+            self.assertEqual(result['modes']['control']['ticks'], 840)
+            self.assertEqual(result['launches'][0]['windows']['0-off']['menus']['maxMs'], 360)
+            self.assertEqual(result['launches'][0]['actionsPerWindow'],
+                             dict(output, FEEDING=816, SMOKE=64, baseSmelts=12, travel=3, menus=8))
+            warm = root / '1-prior-trace.json'
+            original = warm.read_text()
+            warm.write_text((root / '2-apply0-trace.json').read_text())
+            with self.assertRaisesRegex(ValueError, '1-prior: wrong machine site'):
+                trials([root], moving_player=True)
+            warm.write_text(original)
+            interrupted = root / '10-off-ticks.json'
+            interrupted.write_text(json.dumps([dict(row, serverTick=row['serverTick'] + 1) for row in ticks]))
+            with self.assertRaisesRegex(ValueError, 'discontinuous'):
+                trials([root], moving_player=True)
+            interrupted.write_text(json.dumps(ticks))
+            blocked = root / '4-apply0-workshop.json'
+            blocked.write_text(json.dumps(dict(shop, initial=dict(shop['initial'], BLOCKED=32))))
+            with self.assertRaisesRegex(ValueError, 'missing moving'):
+                trials([root], moving_player=True)
+            blocked.write_text(json.dumps(shop))
+            receipt = root / '6-off-work.json'
+            for smelts, message in [(0, 'missing moving'), (5, 'completed work differ')]:
+                receipt.write_text(json.dumps(dict(work, smelts=smelts)))
+                with self.assertRaisesRegex(ValueError, message):
+                    trials([root], moving_player=True)
+            receipt.write_text(json.dumps(work))
+            self.dedicated(root, [*command, '-Dlab.local=true'])
+            with self.assertRaisesRegex(ValueError, 'two bases'):
+                trials([root], moving_player=True)
+            self.dedicated(root, command)
+            (root / 'interactions.json').write_text(json.dumps(requests[1:]))
+            with self.assertRaisesRegex(ValueError, 'opened menu'):
+                trials([root], moving_player=True)
+
     def test_sensor_trials_keep_real_demand_and_reject_wrong_workers(self):
         arms = 'apply0 apply1 apply2 apply4 legacy0'.split()
         modes = ['off', *arms, 'off', 'apply0', 'apply0', *reversed(arms)]

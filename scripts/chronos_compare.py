@@ -619,7 +619,7 @@ def lab_options(directory, modes):
     return options
 
 
-def verify_visits(directory):
+def visit_samples(directory):
     paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
     modes = [path.name.split('-')[1] for path in paths]
     options = lab_options(directory, modes)
@@ -650,12 +650,21 @@ def verify_visits(directory):
                     or response['result'] != 'opened' or response['nanos'] <= 0):
                 raise ValueError(f'{prefix}: expected an opened menu at {step}, got {response}')
             opened.append(response['nanos'] / 1e6)
-        opened.sort()
-        report[prefix] = dict(travel=len(travel), opened=len(opened), medianMs=median(opened),
-                              p95Ms=opened[ceil(.95 * len(opened)) - 1], maxMs=opened[-1])
+        report[prefix] = len(travel), opened
     if list(responses):
         raise ValueError('Unexpected extra menu response')
     return report
+
+
+def menu_timings(opened):
+    ordered = sorted(opened)
+    return dict(opened=len(ordered), medianMs=median(ordered), p95Ms=ordered[ceil(.95 * len(ordered)) - 1],
+                maxMs=ordered[-1])
+
+
+def verify_visits(directory):
+    return {prefix: dict(travel=travel, **menu_timings(opened))
+            for prefix, (travel, opened) in visit_samples(directory).items()}
 
 
 def trapped_schedule(options, identities, samples, capture):

@@ -8,6 +8,9 @@ saved CPU in two launches but lost in the third. The [larger storage trial](#sto
 cut allocation by 2 MiB/t but lost owner CPU in two of three launches.
 With [one nearby player](#nearby-player-switchbacks), the ordinary workshop
 saved a median .063 ms/t, below the .10 ms/t threshold, and lost in one JVM.
+[Moving between bases](#moving-player-and-furnace-menus) and opening furnace
+menus with no competing client gave a median loss of .127 ms/t, within
+the .177 ms/t control drift. All 264 requests opened the expected menu.
 [One worker](#moving-sensor-decision)
 replaced real villager sorts without waiting and saved no measurable CPU.
 The [explorer map trial](#explorer-map-previews) measures a different cost:
@@ -1231,6 +1234,72 @@ owner CPU. The remaining delay is unattributed. No later window exceeded
 short windows ran in fixed order during startup, with process CPU falling
 from 183.62 ms/t in apply0 to 16.44 in apply1.
 
+### Moving player and furnace menus
+
+**Keep pickup and bottles opt-in.** On December 18 the [mirrored player
+trial](CHRONOS_LAB.md#moving-player-and-furnace-menus) repeated the two-base
+route without tracing. The new reads won in only one of three JVMs. The
+median saving was .025 ms/t versus off and .101 versus prior. Against the
+faster existing path in each JVM it was **−.127 ms/t**. Neither direction
+nor magnitude cleared the original test: three positive results and a median
+above both .10 ms/t and .177 ms/t of off/off drift. The second off control
+was faster in all three launches. A small loss is not established either.
+
+| JVM | Owner ms/t off / prior / apply0 | Middle off pair ms/t | Drift | Saved vs best ms/t |
+|---|---|---|---:|---:|
+| A | 3.192 / 3.040 / 3.167 | 3.004 / 2.876 | .128 | −.127 |
+| B | 3.345 / 3.536 / 3.238 | 3.316 / 3.068 | .248 | +.107 |
+| C | 3.185 / 3.452 / 3.351 | 3.122 / 2.945 | .177 | −.166 |
+
+Each launch ran three warm windows, three comparison windows, two off
+controls and the three comparisons in reverse. The first comparison was
+off in A, prior in B and apply0 in C. Prior ran only the existing hopper
+cooldown optimization. Apply0 ran only pickup shapes and bottle flags.
+No workers ran. All 33 windows matched on starting and ending counts for
+144 stations. After 100 settling ticks each window ran 420 measured ticks
+with one nearby player, three teleports and eight furnace opens. That made
+99 teleports and 264 opens including warm windows.
+
+Each window transferred 32 items in open hoppers, 64 after unlocking,
+32 after unblocking and 816 in feeding chains. It completed 16 brews and
+64 workshop smelts, plus 12 outputs from the separate base furnaces and
+smokers. At 20 TPS that is 2.248 transfers/t or 44.95/s, .038 brews/t or
+.76/s, .152 workshop smelts/t or 3.05/s and .029 base outputs/t or .57/s.
+The counts exclude 208 feeding transfers and 16 workshop smelts before
+measurement. The [traced run](#standalone-replay) checks individual states
+and wake timing. These timing windows check totals, not intermediate order.
+
+| 2,520 ticks each | Owner / elapsed / process ms/t | Owner KiB/t | Peak MiB | GC ms | Full mean / p50 / p95 / p99 / p99.9 / max ms | Probe p95 µs | Menu median / p95 / max ms |
+|---|---|---:|---:|---:|---|---:|---|
+| Off | 3.241 / 3.279 / 62.529 | 963 | 10,967 | 65 | 2.92 / 2.73 / 4.80 / 5.75 / 15.48 / 30.90 | 13.83 | 52.19 / 56.08 / 256.64 |
+| Prior | 3.343 / 3.373 / 65.209 | 969 | 10,985 | 48 | 3.00 / 2.75 / 4.96 / 6.25 / 9.99 / 25.65 | 14.58 | 52.07 / 55.34 / 56.79 |
+| Apply0 | 3.252 / 3.270 / 63.986 | 935 | 10,992 | 45 | 2.92 / 2.72 / 4.83 / 5.85 / 15.06 / 23.03 | 13.79 | 51.83 / 55.82 / 55.93 |
+| Middle off | 3.055 / 3.100 / 69.837 | 958 | 10,985 | 90 | 2.71 / 2.46 / 4.44 / 5.14 / 15.76 / 19.61 | 14.21 | 51.73 / 84.50 / 142.51 |
+
+All four arms held 20.00 TPS to two decimals. No comparison or drift tick
+exceeded 50 ms. The only tick over 50 ms was C's first warm window, tick
+165 at 53.18 ms with 39.89 ms owner CPU. It recorded no travel, scheduled
+generation or GC. No tick exceeded 100 ms. The worst window p95 was 13.51
+ms. Process CPU and heap include the client. Apply0 allocated 28 KiB/t less
+than off overall but 4 KiB/t more in C. There was no consistent tail gain.
+
+Each menu column pools 48 requests, not window percentiles. The first off
+windows had maxima of 617.21, 563.59 and 557.91 ms. After warm-up, two off
+requests in A took 104.67 and 256.64 ms. One middle off request in each of
+A and B took 105.89 and 142.51 ms respectively. No matching long server
+tick explains those waits. The samples do not isolate a client cause or
+establish a menu speedup.
+
+[Per-launch results](chronos-workshop-moving.csv) use the [standalone
+jars, client seed and hardware](#standalone-replay) on pack build 2083,
+`42daafe3f48bbb6e0831791767a50c9e672b8089`. All three launches loaded 713
+entries. Debug logs show `ChronosHopper` and `ChronosBottles` from the
+production mixin config. The 15-second samples showed no other game JVM.
+One-minute load ranged from 3.02 to 7.99, 3.89 to 9.92 and 5.09 to 15.46.
+Raw output in `/private/tmp/chronos-4b.GFE7TsMf`: `moving.sh`,
+`moving-{A,B,C}/minecraft`, corresponding `.load` and `.visits` files,
+`moving-ABC.json` and `moving-ABC.log`.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduce work
@@ -1249,10 +1318,10 @@ The [storage repeats](#storage-repeats) did not justify raising the machine
 count again. Keep [locked contacts](#locked-hopper-contacts) native too.
 The [switchbacks](#workshop-switchbacks) cleared the primary CPU threshold
 on the dense mix, but not with a stationary player in the ordinary workshop.
-The [standalone replay](#standalone-replay) checks movement and menu
-correctness. Before promotion, repeat those actions without tracing or
-competing clients in counterbalanced timing runs. Check interaction latency and tails,
-not just the allocation reduction or the faster dense mean.
+The [moving player trial](#moving-player-and-furnace-menus) also failed to
+show a repeatable gain without competing clients. Before another machine
+port, measure an expensive operation that can actually be removed without
+skipping the [installed recipe and inventory hooks](#census-calibration-and-remaining-costs).
 
 To test the narrow async win, run `/chronos apply explorer` and compare
 `/chronos workers 0` with `/chronos workers 1` on **new** scale-2 previews.

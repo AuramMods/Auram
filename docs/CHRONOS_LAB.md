@@ -920,6 +920,38 @@ threshold, `activity` (including actual candidates, arrivals and navigation),
 resource usage and tails before interpreting it. Matching assignments alone
 does not establish equal AI work. See [results](CHRONOS_WORKSHOP.md).
 
+### Moving player and furnace menus
+
+Use the [integrated helper](#ground-navigation) and the same stopped `world`
+for each launch. Run one JVM at a time. Keep each mode active for the entire
+window so a menu request and its response stay in the same comparison. Use
+the [traced replay](#machine-parity-and-restart) separately for correctness.
+
+```bash
+moving=(site=workshop interact=true areas=2 machines=2 villagers=0 drops=0
+        ticks=420 warmup=100 capture=0 stagger=true settled=true workshop=8)
+client_run moving-A "${moving[@]}" modes=off,prior,apply0,off,apply0,prior,off,off,prior,apply0,off
+client_run moving-B "${moving[@]}" modes=off,prior,apply0,prior,off,apply0,off,off,apply0,off,prior
+client_run moving-C "${moving[@]}" modes=off,prior,apply0,apply0,prior,off,off,off,off,prior,apply0
+python3 scripts/chronos_trials.py --moving-player "$series"/moving-{A,B,C}/minecraft > "$series/moving.json"
+```
+
+`prior` enables only the earlier hopper cooldown path. `apply0` enables
+only pickup shapes and brewing bottle flags. The scorer checks the active
+sites, zero workers, consecutive windows, player presence, teleports and
+each menu response. It compares initial and final workshop counters and
+separate base smelts, including during the first three warm windows. Those
+windows appear in `launches[].windows` but never in the scored results.
+`actionsPerWindow` subtracts work completed during the 100 settling ticks.
+
+`modes` reports each arm across launches. `launches[].modes` gives the
+same breakdown per JVM. `control` holds the middle off/off pair, separate
+from scored `off`. Menu times pool individual requests from client use to
+the first client tick that sees the furnace menu. `readP95us` measures a
+different operation, the server's local probe. Neither measures rendering
+time. Process CPU and heap include the client. See the [moving player
+results](CHRONOS_WORKSHOP.md#moving-player-and-furnace-menus).
+
 ### Workshop switchbacks
 
 Use this comparison when a pair of identical windows drifts by as much as

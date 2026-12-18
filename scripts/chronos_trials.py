@@ -1,4 +1,4 @@
-"""Score mirrored Chronos workshop and moving-sensor launches from their original windows."""
+"""Score mirrored Chronos workshop, player visit and sensor trials from their original windows."""
 import argparse
 from collections import Counter, defaultdict
 import hashlib
@@ -7,7 +7,7 @@ from math import ceil
 from pathlib import Path
 from statistics import mean, median
 
-from chronos_compare import lab_options, measured_work
+from chronos_compare import lab_options, measured_work, menu_timings, visit_samples
 from chronos import ARTIFACTS, verify_loaded
 
 
@@ -90,10 +90,44 @@ def reliability(rows):
                 withGeneration=sum(row['generation'] for row in spikes))
 
 
-def trials(directories, *, sparse_control=False):
+def moving_visits(directory, options, modes):
+    required = dict(site='workshop', interact='true', stagger='true', settled='true', capture='0',
+                    areas='2', machines='2', villagers='0', drops='0')
+    if ('prior' not in modes or any(options.get(key) != value for key, value in required.items())
+            or int(options['ticks']) <= 240 or int(options.get('workshop', 0)) < 1
+            or options.get('rows', 'all') != 'all' or any(options.get(key, '0') != '0' for key in ('walkers', 'mapInterval'))
+            or any(options.get(key, 'false') != 'false' for key in
+                   ('local', 'stationary', 'parity', 'machineReplay', 'workshopReplay', 'census', 'controls', 'reload'))):
+        raise ValueError(f'{directory}: expected a moving workshop with two bases and warmed machine arms')
+    return visit_samples(directory)
+
+
+def moving_metrics(windows, menus):
+    return {arm: dict(pooled(rows), menus=menu_timings(menus[arm])) for arm, rows in windows.items()}
+
+
+def moving_actions(prefix, work, shop, travel, opened):
+    actions = measured_work(shop)
+    productive = {'OPEN', 'LOCKED', 'BLOCKED', 'FEEDING', 'BREW', 'SMOKE'}
+    if (work['areas'] != 2 or work['stationary'] or work['combats'] or work['journeys'] or work['smelts'] <= 0
+            or not actions or actions.keys() != productive | {'CAMPFIRE', 'EMPTY_STAND', 'BOTTLES'}
+            or not all(actions[row] > 0 for row in productive)):
+        raise ValueError(f'{prefix}: missing moving workshop activity')
+    return dict(actions, baseSmelts=work['smelts'], travel=travel, menus=len(opened))
+
+
+def check_machine_mode(prefix, mode, trace):
+    enabled = {'prior': {'HOPPER'}, 'apply0': {'PICKUP', 'BOTTLES'}}.get(mode, {mode.upper()})
+    active = {key: value for key, value in trace['modes'].items() if value != 'OFF'}
+    if active != dict.fromkeys(enabled, 'APPLY') or trace['lane']['workers']:
+        raise ValueError(f'{prefix}: wrong machine site')
+
+
+def trials(directories, *, sparse_control=False, moving_player=False):
     if len({path.resolve() for path in directories}) != len(directories):
         raise ValueError('Repeated launch directory')
     by_mode, savings, activity = defaultdict(list), defaultdict(list), defaultdict(Counter)
+    menus = defaultdict(list)
     launches, noise = [], []
     expected = None
     for directory in directories:
@@ -104,29 +138,45 @@ def trials(directories, *, sparse_control=False):
         modes = [label[1] for label in labels]
         baseline, first, control = mirrored(modes)
         loaded, installed, options = environment(directory, modes)
+        visits = moving_visits(directory, options, modes) if moving_player else None
+        local_ticks, local_menus = defaultdict(list), defaultdict(list)
         if sparse_control and (baseline != 'off' or options.get('site') != 'workshop'
                 or any(options.get(key) != '0' for key in ('workshop', 'machines', 'drops', 'villagers'))
                 or options.get('walkers', '0') != '0' or options.get('mapInterval', '0') != '0'
                 or any(directory.glob('*-workshop.json'))):
             raise ValueError(f'{directory}: expected a sparse workshop control')
-        owner, windows = {}, {}
+        owner, windows, last_tick = {}, {}, None
+        actions = None
         for index, path in enumerate(paths):
             prefix = path.name.removesuffix('-ticks.json')
             rows = json.loads(path.read_text())
             if not rows:
                 raise ValueError(f'{prefix}: empty tick sequence')
             windows[prefix] = reliability(rows)
-            if index < first.start:
+            if visits:
+                if last_tick is not None and rows[0]['serverTick'] != last_tick + int(options['warmup']) + 1:
+                    raise ValueError(f'{prefix}: discontinuous moving trial')
+                last_tick = rows[-1]['serverTick']
+                travel, opened = visits[prefix]
+                windows[prefix].update(travel=travel, menus=menu_timings(opened))
+            elif index < first.start:
                 continue
             work = json.loads((directory / f'{prefix}-work.json').read_text())
             mode = modes[index]
-            if len(rows) < 2 or len(rows) != int(options['ticks']) or any(
+            if not visits and (len(rows) < 2 or len(rows) != int(options['ticks']) or any(
                     row['step'] != int(options['warmup']) + offset or row['serverTick'] != rows[0]['serverTick'] + offset
-                    for offset, row in enumerate(rows)):
+                    for offset, row in enumerate(rows))):
                 raise ValueError(f'{prefix}: incomplete tick sequence')
             if mode == 'off' and (directory / f'{prefix}-trace.json').exists():
                 raise ValueError(f'{prefix}: unexpected active session')
-            if work['sensorCalls'] or work['requestedGc'] or any(row['generation'] or row['travel'] for row in rows):
+            if mode != 'off':
+                trace = json.loads((directory / f'{prefix}-trace.json').read_text())
+                if trace['spans'] or trace['dropped']:
+                    raise ValueError(f'{prefix}: tracing enabled')
+                if baseline == 'off':
+                    check_machine_mode(prefix, mode, trace)
+            if (work['sensorCalls'] or work['requestedGc'] or any(row['generation'] for row in rows)
+                    or (not visits and any(row['travel'] for row in rows))):
                 raise ValueError(f'{prefix}: unexpected probes, GC requests or travel')
             if sparse_control:
                 if work['smelts'] or work['combats'] or work['journeys'] or any(row['nearbyPlayers'] for row in rows):
@@ -141,6 +191,9 @@ def trials(directories, *, sparse_control=False):
                     raise ValueError(f'{prefix}: inactive workshop')
                 if 'workshop' in options and fixture[0] != int(options['workshop']) * work['areas'] * len(fixture[1]):
                     raise ValueError(f'{prefix}: wrong station count')
+                if visits:
+                    actions = moving_actions(prefix, work, shop, travel, opened)
+                    fixture += (actions,)
             else:
                 villages = json.loads((directory / f'{prefix}-village.json').read_text())
                 if not work['stationary'] or not all(row['nearbyPlayers'] for row in rows) or not villages:
@@ -151,22 +204,22 @@ def trials(directories, *, sparse_control=False):
                 expected = signature
             if signature != expected:
                 raise ValueError(f'{directory}/{prefix}: loaded artifacts, conditions or completed work differ')
-            owner[index] = mean(row['ownerCpu'] for row in rows) / 1e6
-            if first.stop <= index <= control:
-                if baseline != 'off' and mode == 'off':
-                    by_mode[mode].append(rows)
-                    for area in villages:
-                        activity[mode].update(area)
+            if index < first.start:
                 continue
-            by_mode[mode].append(rows)
+            owner[index] = mean(row['ownerCpu'] for row in rows) / 1e6
+            center = first.stop <= index <= control
+            if center and not visits and (baseline == 'off' or mode != 'off'):
+                continue
+            arm = 'control' if center and visits else mode
+            by_mode[arm].append(rows)
+            if visits:
+                local_ticks[arm].append(rows)
+                local_menus[arm].extend(opened)
+                menus[arm].extend(opened)
             if baseline != 'off':
                 for area in villages:
                     activity[mode].update(area)
-            if mode != 'off':
-                trace = json.loads((directory / f'{prefix}-trace.json').read_text())
-                if trace['spans'] or trace['dropped']:
-                    raise ValueError(f'{prefix}: tracing enabled')
-                if baseline != 'off':
+                if mode != 'off':
                     site = 'ITEMS' if mode == 'legacy0' else 'FORAGE'
                     active = {key: value for key, value in trace['modes'].items() if value != 'OFF'}
                     if active != {site: 'APPLY'} or trace['lane']['workers'] != int(mode[-1]):
@@ -179,21 +232,18 @@ def trials(directories, *, sparse_control=False):
                     activity[mode].update({key: value for key, value in (trace.get('forage') or {}).items()
                                            if key not in ('observers', 'points')})
                     activity[mode].update({key: trace['lane'][key] for key in ('completed', 'kernelCpu', 'unusedCpu', 'queueNanos', 'copiedNanos')})
-                else:
-                    enabled = {'prior': {'HOPPER'}, 'apply0': {'PICKUP', 'BOTTLES'}}.get(mode, {mode.upper()})
-                    if {key for key, value in trace['modes'].items() if value != 'OFF'} != enabled or any(
-                            trace['modes'][site] != 'APPLY' for site in enabled) or trace['lane']['workers']:
-                        raise ValueError(f'{prefix}: wrong machine site')
         noise.append(abs(owner[control] - owner[control - 1]))
         means = {modes[index]: (owner[index] + owner[len(paths) - 1 - (index - first.start)]) / 2 for index in first}
         launch = dict(path=str(directory), owner=means, drift=noise[-1], windows=windows,
                       controls=[owner[index] for index in range(first.stop, control + 1)])
+        if visits:
+            launch.update(modes=moving_metrics(local_ticks, local_menus), actionsPerWindow=actions)
         if not sparse_control:
             launch['saved'] = owner_savings(means, baseline)
             for mode, value in launch['saved'].items():
                 savings[mode].append(value)
         launches.append(launch)
-    pooled_modes = {key: pooled(rows) for key, rows in by_mode.items()}
+    pooled_modes = moving_metrics(by_mode, menus) if moving_player else {key: pooled(rows) for key, rows in by_mode.items()}
     if sparse_control:
         return dict(control='sparse', launches=launches, drift=median(noise), modes=pooled_modes)
     return dict(launches=launches, drift=median(noise), threshold=max(.1, median(noise)),
@@ -205,6 +255,8 @@ def trials(directories, *, sparse_control=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directories', nargs='+', type=Path)
-    parser.add_argument('--sparse-control', action='store_true', help='Score base fixtures without workshop stations, not savings')
+    fixture = parser.add_mutually_exclusive_group()
+    fixture.add_argument('--sparse-control', action='store_true', help='Score base fixtures without workshop stations, not savings')
+    fixture.add_argument('--moving-player', action='store_true', help='Check travel, furnace menus and completions in mirrored workshop windows')
     args = parser.parse_args()
-    print(json.dumps(trials(args.directories, sparse_control=args.sparse_control), indent=2))
+    print(json.dumps(trials(args.directories, sparse_control=args.sparse_control, moving_player=args.moving_player), indent=2))
