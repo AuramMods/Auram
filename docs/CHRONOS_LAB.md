@@ -633,6 +633,16 @@ The interaction sample reads a rotating station, not a client round trip.
 
 `census` times the complete ticker including installed hooks, not just the work
 that an optimization might remove. Disable both census and replay for timing.
+
+To measure the census overhead itself, use the preconditioned dedicated setup
+below with `--jvm=-Dlab.modes=off,off,off,off,off,off,off,off` and
+`--jvm=-Dlab.censusWindows=1,3,6` **instead of** `lab.census=true`. These are
+zero-based window numbers. Leave capture and replay off. Warm both paths in
+windows 0–1, compare 3 minus 2 and 6 minus 7, and check drift between 4 and 5.
+Verify `costs` is empty outside the selected windows and check every row's
+visit count and `initial` / `completed` before comparing. This measures the
+extra per-station lookup, clocks and accounting, not removal of the smoke
+mixin itself. Do not include these windows in the performance scorer.
 Large replays serialize every station on every tick. Fixture reconstruction at
 the start of a window also affects the first full tick, outside the owner probe.
 
@@ -773,7 +783,10 @@ python3 scripts/chronos_trials.py "$series"/{A,B,C}/minecraft
 
 For dedicated runs pass the three server directories instead. `fullMs` gives
 mean, p50, p95, p99, p99.9 and max. `saved` is owner ms/tick versus off for
-machines and versus inline for AI. The single warm off window per AI launch is
+machines and versus inline for AI. For preconditioned trials, `apply0VsPrior`
+compares against the earlier hopper path. `apply0VsBest` compares against
+the faster of off and prior **within each launch**, before taking the median.
+The single warm off window per AI launch is
 context, not a paired arm. `consistent` checks direction only. Check the noise
 threshold, `activity` (including actual candidates, arrivals and navigation),
 resource usage and tails before interpreting it. Matching assignments alone

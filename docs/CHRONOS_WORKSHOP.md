@@ -1,5 +1,12 @@
 # Chronos Phase 4: machine reads and async computation
 
+**Decision: keep all three Phase 4 sites opt-in.** The [warmed workshop](#preconditioned-workshop)
+allocated about 1 MiB less per server tick, but did not beat the faster
+existing path by more than noise. [One worker](#moving-sensor-decision)
+replaced real villager sorts without waiting and saved no measurable CPU.
+Use `/chronos off` to turn everything off. No existing Phase 3 site needs
+these experiments enabled.
+
 ## First machine trial, December 17, 2026
 
 **Keep both sites off by default.** On the first mixed stress test they
@@ -274,3 +281,202 @@ The `steady` build predates the smoke-only native reference option. Its
 production jar differed only in `META-INF/MANIFEST.MF`: SHA-256
 `9138ded16883059fc2a20c07df8de89fcc25dacd2a9df074a4782e332ac04587`, smoke
 `874e869f8b1a126ac0f63449d38790100116b88d486a0eaa191271a662418f2f`.
+
+## Preconditioned workshop
+
+The [three dedicated orders](CHRONOS_LAB.md#mirrored-timing-trials) used the
+`steady` jars above, the same stopped world, and 3,456 machines (two areas,
+192 copies of each of nine rows). No players, replay, census, spans, travel or
+forced GC. In each JVM, discard the first off, prior and apply0 windows, then
+compare each arm and its mirror. Use windows 6 and 7 only for off/off drift.
+`prior` applies the earlier hopper cooldown path. `apply0` applies only the two
+new reads. It does not stack the prior guard on top. Each arm has 2,280 ticks.
+
+| Arm | Owner / elapsed / process ms/t | KiB/t | Peak MiB | GC ms | Full mean / p50 / p95 / p99 / p99.9 / max ms | >50 / >100 | TPS | Read p95 µs |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| Off | 6.185 / 6.413 / 11.586 | 5,690 | 10,303 | 55 | 6.14 / 4.63 / 12.64 / 18.55 / 51.27 / 139.71 | 3 / 1 | 20.00 | 10.42 |
+| Prior | 6.098 / 6.294 / 11.357 | 5,712 | 9,970 | 67 | 6.01 / 4.64 / 11.64 / 18.64 / 35.46 / 52.02 | 1 / 0 | 20.00 | 10.50 |
+| Apply0 | 5.785 / 5.943 / 11.332 | 4,703 | 10,441 | 15 | 5.67 / 4.46 / 11.13 / 15.84 / 37.20 / 45.01 | 0 / 0 | 20.00 | 10.50 |
+
+After 100 warm-up ticks, all scored windows started with 4,992 feeding
+transfers and 384 smelts. Each subsequent 380 ticks produced 768 open,
+1,440 unlocked, 768 unblocked and 18,048 feeding transfers, 384 brews and
+1,152 smelts. That is 55.33 transfers, 1.01 brews and 3.03 smelts per tick,
+or about 1,107, 20 and 61 per second at the cap. Cold B and C completed 1,536
+smelts instead. No scored window included those extra completions.
+
+| Launch | Off / prior / apply0 owner ms/t | Saved vs off | Saved vs faster existing arm | Absolute control drift |
+|---|---|---:|---:|---:|
+| A | 5.790 / 5.456 / 5.371 | 0.419 | 0.086 | 0.310 |
+| B | 5.378 / 6.092 / 5.288 | 0.090 | 0.090 | 0.210 |
+| C | 7.387 / 6.746 / 6.695 | 0.692 | 0.051 | 1.373 |
+
+The median saving against off alone (0.419 ms/t) looks promising. Against
+the better existing arm it is **0.086**, below both the 0.10 floor and 0.310
+drift. A had no competing Java client visible at launch. B started quiet but
+may overlap other clients. C started with two other clients and ended under
+heavy load. C's off tick 4,021 took 139.71 ms with 16.04 ms owner CPU and
+no reported GC. Prior tick 4,544 included 21 ms GC. Neither the missing
+spikes in apply0 nor its pooled p95 establishes repeatable tail improvement.
+
+See [all windows including cold and controls](chronos-workshop-steady.csv),
+`steady-{A,B,C}.path`, `steady-series.log`, `steady-final.json` and
+`contenders.log` under the local root in Provenance. A used pack `3be5586e6249d1ff1af15561c329d967111d4ed1`;
+B, C and the controls used `44f1920cead8fea39fb1f8a68c47dc4dc87cb4f1`.
+The three installed jar maps matched. CSV units follow the moving sensor
+table. `*_ms` on machine rows is total ticker elapsed per window, `*_calls`
+is the visit count. Uninstrumented cells are blank, not zero. The nine row
+counts subtract warm-up. `smelts` counts the separate base fixture. The raw
+`walk_poiCpu`, `poi_cpu` and `poi_nanos` columns are totals in nanoseconds.
+
+### Controls under contention
+
+These are individual JVMs, not additional independent confirmations. Several
+external clients repeatedly used hundreds of percent CPU during these runs.
+The one-minute load average reached 98.73 on the 16-core host at the next
+launch after `steady-poi`. Keep these runs for coverage and failure evidence,
+not for claims of speed, safety under load or non-regression. The first off
+window in each is cold. See `confirm.sh`, `extra.log`, `steady-{empty,census}.path`
+and `steady-{near,poi,both,mixed}/minecraft`. Dedicated runs used 625 loaded
+entries, integrated runs 712. The controls used the same `steady` jars.
+
+- `empty` and `near`: `off,off,apply0,apply0,off,off,apply0`, 100 warm-up
+  and 420 measured ticks. With no workshop, owner CPU was 3.52 vs 2.93 ms/t,
+  p95 5.01 vs 4.01 and neither arm exceeded 50 ms. The apparent saving with
+  no eligible fixture cautions against interpreting this ordering. With a
+  stationary nearby player and 144 stations, each window transferred
+  32/64/32/816 items in row order, brewed 16 and smoked 64. Owner CPU was
+  6.42 vs 6.07 ms/t, p95 14.36 vs 13.71. Three warm off spikes above 100 ms
+  in window 4 had no recorded GC or scheduled travel. Apply0 had none.
+- `census`: dense setup, `off,off,apply0,apply0,off`, 145,920 visits per row
+  per window. Warm work matched. Cold off had 18,240 feeding transfers and
+  1,536 smelts. Warm full p95 was 47.27 vs 74.46 ms with 6 vs 22 ticks above
+  100 ms. None of those spikes reported GC or scheduled travel. The different
+  load makes a comparison with the earlier uninstrumented launches invalid.
+- `poi`: two groups of 20 real walkers, 120 warm-up and 400 measured ticks,
+  `off,off,ground,indexed,indexed,ground,off`. Each warm arm delivered 31,920
+  active walker ticks, 640 assignments, 28 edits and no removals. Ground vs
+  indexed used 1,077.55 vs 109.93 ms walker POI CPU over 2,984 vs 3,034
+  queries. Both indexed windows reported safe (236,262 column hits). Arrivals
+  differed, 66 vs 70. Full p95 was 40.58 vs 50.43 ms; 7 vs 9 spikes exceeded
+  100 ms. Off had 96, including a scheduled closure at tick 931 (2,827 ms,
+  870 ms owner CPU, 17 ms GC). No Phase 4 site was enabled here.
+- `both`: the 32-walker timing setup with `combined=true`, 16 copies per
+  row, `stagger=true`, `settled=true`, `off,off,apply0,apply1,apply1,apply0,off`.
+  Both apply modes enabled pickup, bottles and forage. Every warm 320-tick
+  window had a nearby player for all ticks, transferred 32/64/32/640 items,
+  brewed 16 and smoked 48. Off / inline / one worker each had 448 assignments,
+  20,416 active walker ticks and no removals, but 25 / 36 / 41 arrivals.
+  Inline vs one worker saw 1,023 vs 1,024 sorts, 523,875 vs 524,387 candidates.
+  The worker supplied 503 orders with 26.00 ms total kernel CPU. Owner CPU
+  was 28.30 / 27.53 / 27.93 ms/t and full p95 63.91 / 72.55 / 64.31 ms.
+  Of 7 / 9 / 7 warm spikes above 100 ms, 1 / 2 / 1 coincided with closures,
+  none with GC or scheduled travel. This does not overturn the isolated result.
+- `mixed`: two areas, four copies per row, `machines=10`, `interact=true`,
+  `off,off,apply0,apply0,off`, 100 warm-up and 680 measured ticks. Each warm
+  window had 640 nearby ticks, five scheduled travel ticks, 16/32/16/408
+  transfers, eight brews, 48 workshop smelts and 60 base smelts. All 24 warm
+  menu requests per arm opened (off / apply0 p95 54.32 / 67.12 ms). Cold
+  recorded only 11 opens. Full p95 was 11.80 / 8.71 ms but TPS fell below
+  cap (18.08 / 17.84). Four spikes per arm coincided with dimension travel
+  and GC. The longest applied tick, 2,261, lasted 3,441 ms with 3,371 ms
+  reported GC. Two more off spikes, ticks 946 and 1,268, had neither GC nor
+  travel. This run failed the reliability target. No generation was scripted.
+
+## Census calibration and remaining costs
+
+`owner-profile.path` points to `chronos-kxyoy77s` under the local root. This
+dedicated run used pack `44f1920cead8fea39fb1f8a68c47dc4dc87cb4f1`, Core
+`6e931ed8141b2ea34ebfb3fa3e96ddc7738b9b5e`, production SHA-256
+`0fd300840edc65aae29186b3a66657d0c9c7f143b9b413fc9d885778939d89b4` and smoke
+`8d0d62340bdf19adfe47a13dc1e5d7bd1c300ed24d97f6091964c69982a4cde6`.
+`profile-shop.sh` repeated the 3,456-station preconditioned setup with 11 off
+windows, no spans and `lab.censusWindows=1,3,6`. Windows 0 and 1 warmed both
+paths. All subsequent windows matched the measured transfers and completions
+in A/B/C. Each instrumented row had 145,920 visits per window. All other
+windows had empty cost maps. Other clients were busy throughout (`profile-load.log`).
+
+| Comparison | Owner CPU ms/t in window order | Full p95 ms | Ticks >100 ms |
+|---|---|---:|---:|
+| No census (2, 7) | 9.719, 9.795 | 21.85 | 2 |
+| Census (3, 6) | 9.193, 11.718 | 30.94 | 0 |
+| No census control (4, 5) | 10.204, 11.853 | 23.38 | 1 |
+| JFR only (8, 9, 10) | 10.628, 8.509, 9.007 | 35.24 | 7 |
+
+With the census on, owner CPU changed by −0.526 and +1.923 ms/t. The mean
+increase of 0.699 ms/t is smaller than the 1.649 ms/t control drift. Leave
+the census off for timing. Six of the seven JFR spikes occurred in window 8.
+None of the ten warm spikes reported GC. These results miss the reliability
+targets and do not isolate a cause.
+
+Elapsed ms/t inside each row's tickers in windows 3 and 6, including live
+hooks, were: blocked hoppers 1.037/1.735, feeding 0.659/0.983, open
+0.600/0.872, locked 0.079/0.111, smokers 0.687/1.343, active brewing
+0.344/0.521, bottles 0.105/0.149, empty stands 0.061/0.086 and campfires
+0.032/0.069. Those times rank operations to investigate. They are neither
+exclusive CPU nor time a worker could save.
+
+One CPU capture, perfkit #2 `workshop/owner.jfr`, lasted 61.994 seconds.
+Counts below are inclusive stacks out of 2,348 `Server thread` samples.
+Nested counts overlap. Do not convert the sampling period to owner time.
+
+- Of 663 hopper stacks, 248 included pickup and 92 of those included voxel
+  box decomposition, the operation `pickup` already removes. Of 266 ejection
+  stacks, 204 entered Forge's `insertHook`. Copying a stack there reached
+  Relics' `IRelicItem.randomizeStats` in 110. Skipping a blocked insertion
+  would also skip live callbacks.
+- All 114 section enumeration stacks passed through Sable's sublevel getter,
+  including 83 pickup and 22 source inventory searches. A cached answer at
+  the hopper would bypass live sublevel and entity checks.
+- Of 188 brewing stacks, 136 checked `isBrewable`, 135 entered Forge's
+  `VanillaBrewingRecipe.getOutput` and only nine included the bottle flag
+  wrapper. `PotionBrewing.isIngredient` (74) and `mix` (61) depend on live
+  recipe, tag and stack behavior. The three slot bits cannot replace them.
+- Of 169 furnace stacks, 117 included recipe lookup, 103 RecipeEssentials
+  and 86 its Polymorph integration, including capability and listener work.
+  Another observed path was Vapor's furnace hook (22). Keep these on the
+  owner. The 544 command dispatcher stacks came from server functions, not
+  Chronos worker tasks.
+
+Start the recording on the isolated server PID after window 7 exports. Run
+the analysis after the server exits:
+
+```sh
+export AURAM_BENCHMARKS=/private/tmp/chronos4.0CLObWOx/phase4-jfr
+jcmd "$pid" JFR.start settings=profile duration=62s filename="$AURAM_BENCHMARKS/workshop/owner.jfr" 'jdk.ExecutionSample#period=2ms'
+performance/perf inventory
+performance/perf ingest
+performance/perf report workshop --out "$AURAM_BENCHMARKS/workshop/analysis/report.md"
+performance/perf info owner.jfr
+performance/perf top owner.jfr --thread '^Server thread$' --by total --grep 'Hopper|EntitySection|Brewing|Furnace|Container|Recipe|BlockEntity'
+for focus in HopperBlockEntity.ejectItems HopperBlockEntity.getItemsAtAndAbove BrewingStandBlockEntity.serverTick 'AbstractFurnaceBlockEntity.serverTick\$mixinextras'; do
+  performance/perf tree owner.jfr --thread '^Server thread$' --focus "$focus" --depth 8 --min-pct 4
+done
+for frame in EntitySectionStorage.forEachAccessibleNonEmptySection CommandDispatcher.execute IRelicItem.randomizeStats; do
+  performance/perf callers owner.jfr --thread '^Server thread$' --frame "$frame" --depth 16
+done
+```
+
+## Recommendation
+
+Keep the existing Phase 3 settings. The two new machine reads reduce work
+but do not establish a repeatable net win. One worker replaced real sorts
+without improving owner CPU. More workers did not consistently help. The
+contention, variable AI progress and observed spikes also rule out a claim
+of control non-regression. Keep the three experiments behind independent
+commands and repeat the mirrored trials on a quiet host before promotion.
+
+For hoppers, next measure how often **no section exists** in a narrow query
+at `EntitySectionStorage.forEachAccessibleNonEmptySection`, below Sable.
+Compare live map probes with the native sorted-set scan using the exact
+padded bounds, including Forge's entity radius. Fall through on any possible
+hit. Prove parity for negative coordinates, visibility, iteration order and
+same-tick changes. Do not cache absence across calls or bypass Pehkui. This
+would touch a shared path for only part of 114 samples, so measure it in
+the lab before adding a production hook.
+
+For async work, profile larger vanilla spatial queries that already share
+immutable inputs across consumers. Measure the pure inline cost, lead time
+and invalidation rate first. A worker needs enough repeated computation to
+pay for capture and validation without suppressing a single live predicate.
+The measured item sort and the workshop callbacks do not meet that condition.

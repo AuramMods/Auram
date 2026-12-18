@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              machine_proof, measured_work, paired_owner, poi_proof, verify_goals, verify_ground, verify_routes, verify_workshop)
 from chronos_report import burst_data, paired_data, render
-from chronos_trials import mirrored, trials
+from chronos_trials import mirrored, owner_savings, trials
 
 
 def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
@@ -21,6 +21,12 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_machine_savings_use_the_faster_existing_path_per_launch(self):
+        self.assertEqual(owner_savings(dict(off=5, prior=3, apply0=4), 'off'),
+                         dict(prior=2, apply0=1, apply0VsPrior=-1, apply0VsBest=-1))
+        self.assertEqual(owner_savings(dict(off=3, prior=5, apply0=2), 'off')['apply0VsBest'], 1)
+        self.assertEqual(owner_savings(dict(apply0=3, apply1=4), 'apply0'), dict(apply1=-1))
+
     def test_mirrored_trials_separate_control_noise_from_warmed_savings(self):
         modes = 'off off pickup bottles apply0 off off apply0 bottles pickup off'.split()
         self.assertEqual(mirrored(modes), ('off', range(1, 5), 6))

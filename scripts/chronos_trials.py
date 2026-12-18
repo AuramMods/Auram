@@ -70,6 +70,14 @@ def environment(directory, modes):
     return loaded, installed, options
 
 
+def owner_savings(means, baseline):
+    saved = {mode: means[baseline] - value for mode, value in means.items() if mode != baseline}
+    if 'prior' in means:
+        saved['apply0VsPrior'] = means['prior'] - means['apply0']
+        saved['apply0VsBest'] = min(saved['apply0'], saved['apply0VsPrior'])
+    return saved
+
+
 def trials(directories):
     if len({path.resolve() for path in directories}) != len(directories):
         raise ValueError('Repeated launch directory')
@@ -152,10 +160,10 @@ def trials(directories):
                         raise ValueError(f'{prefix}: wrong machine site')
         noise.append(abs(owner[control] - owner[control - 1]))
         means = {modes[index]: (owner[index] + owner[len(paths) - 1 - (index - first.start)]) / 2 for index in first}
-        for mode, value in means.items():
-            if mode != baseline:
-                savings[mode].append(means[baseline] - value)
-        launches.append(dict(path=str(directory), owner=means, drift=noise[-1],
+        saved = owner_savings(means, baseline)
+        for mode, value in saved.items():
+            savings[mode].append(value)
+        launches.append(dict(path=str(directory), owner=means, saved=saved, drift=noise[-1],
                              controls=[owner[index] for index in range(first.stop, control + 1)]))
     return dict(launches=launches, drift=median(noise), threshold=max(.1, median(noise)),
                 consistent={key: len(values) >= 3 and min(values) > 0 for key, values in savings.items()},
