@@ -1773,6 +1773,87 @@ Both stayed near 20 TPS with six milliseconds of GC and zero ticks over
 50 or 100 ms. These windows give no evidence about a busy player, a stalled
 server or the cost of removing machines from the active list.
 
+## Sleep and wake replay
+
+**The level really skipped visits. The server did not get measurably faster.**
+Only an exact, lit, regular campfire with four canonical empty slots can
+park. The first quiet call establishes the inventory proof. A subsequent
+quiet dispatch marks the current slot. `TickOrder` jumps to the next awake
+slot in the level's normal pass. It never removes the wrapper from the
+public list. Other readers, direct calls and pending additions still use
+Minecraft's order. No worker runs a live ticker or advances a timer.
+
+The transformed loop drains Forge's fresh and pending lists, checks removal
+and position, then checks block and Sable plot eligibility before dispatch.
+This experiment relies on those eligibility checks having no required
+effect for a sleeping fire. Recheck them on pack changes. Inventory writes
+and lifecycle hooks clear the sleep bit. A shifted list, invalidated session
+or active timing observer restores visits. Unlit fires and brewing stands
+have externally writable state and cannot park on this proof.
+
+The [four-window replay](CHRONOS_LAB.md#sleep-and-wake-replay) compared off,
+shadow, apply with zero workers, then off. Each window matched 13,440
+station observations, 444 control rows and eight completed brews. The
+independent iterator probe saw 3,360 campfire visits in each control and
+2,492 in apply. The missing 868 slots matched quiet calls in shadow. Of
+the remaining visits, 14 skipped bound dispatch, 2,358 avoided only the
+body and 120 ran native code. Stands kept all 10,080 visits, skipped 6,688
+bound calls and ran all 3,360 active brewing calls. Server-wide totals
+include other fires: 9,175 visits skipped, 98 parks, four write wakes,
+two lifecycle wakes and three list resets. Parks overlap dispatch skips.
+
+Two live tickers bracketed a separate fire. Food inserted before its turn
+cooked on step 4. Food inserted after its turn on step 9 first cooked on
+step 10. Extinguishing before its turn cooled progress from 8 to 6 on step
+14. Replacement on step 20 left the new fire at zero until step 21. The
+scorer requires the parks and intervening gaps as well as these outcomes.
+The first off-control fixture omitted the cooling total and vanilla clamped
+progress to zero. The corrected fixture sets the total to 200 in all modes.
+
+Without smoke, a fire went 37 intervening ticks without dispatch before
+food woke it. Disabling sleep restored 30 consecutive decisions. Enabling
+it again produced one guard, one park and one dispatch decision. On a
+separate production-only server, save and removal of the force-load ticket
+made `execute unless loaded` succeed. The old fire parked at tick 13 with
+lifetime 27. The reloaded fire got lifetime 28 at tick 96, parked at 97 and
+ran native cooking at 155 after insertion. Its saved progress went from 0 to
+51. This checks one unload and reload, not arbitrary mod lifecycle hooks.
+
+### Cost of skipping visits
+
+One launch with 3,456 stations, no nearby players or competing game JVMs,
+zero workers and no tracing, census or iterator probes. Each window warmed
+for 100 ticks and measured 380. Warm off, bound and sleep, then score bound,
+sleep, sleep, bound. Owner CPU was 5.060, 5.086, 5.053 and 4.878 ms/t.
+Sleep used **0.100 ms/t more** than bound dispatch, within the 0.182 ms/t
+control difference. Both sleep windows recorded 47,208 skipped server visits,
+308 parks and 192 write wakes. Each scored window finished 384 brews, 1,152
+smelts, 768 open, 1,440 unlocked, 768 unblocked and 18,048 feeding transfers.
+
+| 760 ticks each | Owner CPU / elapsed ms/t | Process CPU ms/t | Full tick p50 / p95 / p99 / p99.9 / max ms | Owner KiB/t | Peak heap MiB | Read p95 µs |
+|---|---:|---:|---|---:|---:|---:|
+| Bound dispatch | 4.969 / 4.979 | 10.036 | 3.64 / 8.52 / 11.65 / 24.25 / 24.25 | 6,075 | 9,062 | 9.08 |
+| Bound plus sleep | 5.070 / 5.098 | 10.421 | 3.64 / 9.19 / 12.12 / 23.57 / 23.57 | 6,058 | 8,972 | 8.92 |
+
+Both stayed near 20 TPS with zero ticks over 50 or 100 ms. GC took 0 ms
+in bound and 7 ms in sleep. Neither the mean nor p95 supports enabling the
+experiment. This compares the two runtime modes in one JVM, not the cost of
+installing the mixins or an async speedup. There was no integrated run here.
+
+December 18, 2026. Auram build 2083 `8dcb2b237f89ab0dcb001f97ba9a04fc572a15b0`,
+same [hardware, JVM and stopped dedicated seed](#standalone-replay), 627
+loaded entries with smoke. Core 1.0.427 SHA-256
+`0e288547bd3bf43edd8a7fdbd70521b835b4c79a63e3054c0209f46014f10603`.
+AuramChronos `2088debfc9088f806a8ed79065b10425d2ff8a08`, production SHA-256
+`e5bdff9c38275019a62acbb15d9ac4295f2208f0760cc59af7b69b7949d23fb0`,
+smoke `7fad495519a0ce41d465e17382b5ff312558aa46b42166c84f8d8fd9d90ec49a`.
+The first smoke-free check used a build with identical uncompressed entries,
+SHA-256 `48d3d3a955e7c8eef2263a12b1354cb07c7285af1cdcd3708e5befcf7b264844`.
+Local root `/private/tmp/chronos-sleep.88za5KQ2` contains `run.sh`, the failed
+`chronos-j_01skfi`, replay `chronos-5h_k1gwz`, timing `chronos-zxmq4vk1`,
+`proof3.json`, `timing.json`, `timing.load`, `sleep.html`, the transformed
+class dumps and production runs `live/chronos-2l0azaq_` and `reload/chronos-q1wfcoyw`.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced
@@ -1802,13 +1883,13 @@ Use `/chronos off` to stop. A repeated grid can reuse the previous answer
 without a worker. One worker saved owner time under lower load, not reliably
 under contention. More map trials would not address steady workshop latency.
 
-**Next scheduling milestone: remove visits.** Stop tuning individual guards.
-Use a loaded factory where the [outer loop](#census-calibration-and-remaining-costs)
-costs enough to matter. For one audited family, prove that a write can
-return a sleeper to its original ordering slot before the next eligible
-call, including a write by an earlier machine in the same tick. Test the
-reverse order, replacement, unload and disable. A poll at every slot does
-not qualify. If the installed hooks cannot be preserved, keep that family
-native. Compare actual list visits, wake cost and whole-tick tails with
-the best existing guard. Only prioritize optional preparation by distance.
-A due transfer must not wait for a worker or a player to approach.
+**Next scheduling milestone: cover expensive idle work.** The fire proved
+ordering, but only about 124 visits per tick disappeared in the dense mix.
+Do not tune the fire guard further. Use a real factory profile to find a
+second family with enough dormant time and observable wake events to pay
+for the level pass. Measure the fraction of owner time removed, including
+writes, resets and active traversal. If an input can change silently, keep
+that family native. Separately, batch costly detached work with genuine
+lead time and compare one worker with the best inline algorithm. Only
+optional preparation may lose priority with distance. A due transfer must
+not wait for a worker or a player to approach.

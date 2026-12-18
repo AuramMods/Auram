@@ -392,7 +392,7 @@
           : span.site === "GROUND" ? "native"
           : span.reason === "wake" || (span.site === "BOTTLES" && span.reason === "changed")
             ? "wake"
-            : ["accepted", "eager", "sync", "sleep", "cached", "reused", "reused-empty", "reused-occupied", "body-avoided", "dispatch-skipped"].includes(span.reason)
+            : ["accepted", "eager", "sync", "sleep", "cached", "reused", "reused-empty", "reused-occupied", "body-avoided", "dispatch-skipped", "parked"].includes(span.reason)
               ? "accepted"
               : span.mode === "OBSERVE" || ["native", "inline", "idle-native-callback"].includes(span.reason)
                 ? "native"
@@ -402,7 +402,7 @@
       text("file", data.name + " · " + (data.lane?.workers ?? "—") + " workers");
       const terrain = data.terrain, proof = terrain?.proof;
       const machineOnly = data.spans.length > 0 && data.spans.every((span) => ["PICKUP", "BOTTLES"].includes(span.site));
-      const idleGuard = (span) => ["CAMPFIRE", "STANDBY", "DISPATCH"].includes(span.site);
+      const idleGuard = (span) => ["CAMPFIRE", "STANDBY", "DISPATCH", "SLEEP"].includes(span.site);
       const mapsOnly = data.spans.length > 0 && data.spans.every((span) => span.site === "EXPLORER");
       const survey = data.survey;
       for (const [label, value] of survey ? [
@@ -422,6 +422,13 @@
         ["Overlapping pairs", data.pairs],
         ["Unused worker CPU (µs)", us(data.lane?.unusedCpu)],
       ] : data.idleOnly ? [
+        ...(data.sleep ? [
+          ["List visits skipped · server", data.sleep.skipped],
+          ["Parks · server", data.sleep.parked],
+          ["Slot writes waking fires", data.sleep.writes],
+          ["Lifecycle wakes", data.sleep.lifecycle],
+          ["List resets", data.sleep.resets],
+        ] : []),
         ["Bound calls skipped", data.counts["dispatch-skipped"] ?? 0],
         ["Body only avoided", data.counts["body-avoided"] ?? 0],
         ["Native bodies run", (data.counts.native ?? 0) + (data.counts["would-avoid"] ?? 0)],
@@ -462,7 +469,9 @@
       if (survey) scope = "Survey strips cover 4,096 coordinates each. Update totals have no duration. The owner still reads biomes and paints the map.";
       else if (mapsOnly) scope = "Each band selects 2,048 biome coordinates. Owner bars exclude live biome reads and painting. Chunks mark the first pixel.";
       else if (machineOnly) scope = "Inner operations only. Native tickers still run. Pickup reuse includes live queries, not transfers.";
-      else if (data.idleOnly) scope = "Wrapper visits still run. A skipped bound call bypasses the body too. Predictions overlap and save no work. Bars time checks only.";
+      else if (data.idleOnly) scope = data.sleep
+        ? "Sleep totals cover the whole server. A park overlaps a bound skip. Later skipped visits have no bar. Bars time checks only."
+        : "Wrapper visits still run. A skipped bound call bypasses the body too. Predictions overlap and save no work. Bars time checks only.";
       else if (terrain) scope = "Ground pairs require real villager AI consumers. Owner rows show whole searches, not replacements.";
       text("scope", `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks and slots only" : "all recorded calls"} · ${scope}`);
       if (terrain) {
@@ -536,6 +545,7 @@
         const summary = span.start == null;
         const operation = summary
           ? span.reason === "mismatch" ? "Shadow mismatch. Survey disabled." : `${span.size} of ${span.input} biome reads selected a cached corner. Update duration not recorded.`
+          : span.site === "SLEEP" ? "Parked at this visit. Timing overlaps the dispatch check. "
           : idleGuard(span) ? `Guard only · ${us(span.end - span.start)} µs on owner. `
           : `${span.size} units · ${us(span.end - span.start)} µs on owner. `;
         text(

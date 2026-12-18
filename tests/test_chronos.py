@@ -16,7 +16,7 @@ from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, grou
                              contact_screen, lab_options, machine_proof, measured_work, paired_owner, poi_proof, save_screen, section_screen,
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, load, paired_data, render
-from chronos_idle import decisions, sleep_proof
+from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, score as map_score, timing_csv
 
@@ -612,6 +612,44 @@ class ChronosTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 decisions(dict(trace, spans=bad), 'APPLY', stations, ticks, dict(CAMPFIRE=cost), True)
 
+    def test_sleep_requires_matching_park_outer_probe_and_unbroken_quiet_interval(self):
+        stations, ticks = {'42': 'CAMPFIRE'}, {17: 0, 18: 1, 19: 2, 20: 3}
+        quiet = dict(site='CAMPFIRE', dimension='minecraft:overworld', position=42, slot=1, tick=17,
+                     input='cook', output='QUIET', mode='APPLY', reason='body-avoided')
+        park = dict(quiet, site='SLEEP', tick=18, reason='parked')
+        skip = dict(park, site='DISPATCH', reason='dispatch-skipped')
+        trace = dict(modes=dict.fromkeys(('CAMPFIRE', 'STANDBY', 'DISPATCH', 'SLEEP'), 'APPLY'), dropped=0,
+                     spans=[quiet, park, skip], sleep=dict(parked=1, skipped=2))
+        cost = dict(visits=2, bound=1, calls=1, bodies=0, outer={'42': [17, 18]})
+
+        def score(window=trace, counts=cost):
+            return decisions(window, 'APPLY', stations, ticks, dict(CAMPFIRE=counts), True, True)
+
+        calls, counts = score()
+        self.assertEqual(calls['42', 3], ('cook', 'QUIET'))
+        self.assertEqual(counts['CAMPFIRE'], {'body-avoided': 1, 'dispatch-skipped': 1, 'visits-removed': 2})
+        for outer in ({}, {'43': [17, 18]}, {'42': [18, 17]}, {'42': [17, 17]}, {'42': [17, 19]}, {'42': [17, 18, 19]}):
+            with self.assertRaises(ValueError):
+                score(counts=dict(cost, outer=outer))
+        for bad in (dict(trace, spans=[quiet, skip], sleep=dict(parked=0, skipped=2)),
+                    dict(trace, sleep=dict(parked=1, skipped=1)), dict(trace, sleep=dict(parked=0, skipped=2)),
+                    dict(trace, spans=[quiet, dict(park, output='INPUT'), skip]),
+                    dict(trace, spans=[quiet, park, skip, dict(quiet, tick=19, slot=2)])):
+            with self.assertRaises(ValueError):
+                score(bad)
+
+    def test_marker_writes_must_wake_a_real_sleeper_at_its_original_turn(self):
+        parks = [dict(site='SLEEP', lifetime=1, tick=100 + step, reason='parked') for step in (1, 6, 13, 17)]
+        native = [dict(site='CAMPFIRE', lifetime=1 if step < 20 else 2, tick=100 + step, reason='native',
+                       output='COOLING' if step == 14 else 'INPUT') for step in (4, 10, 14, 21, 22)]
+        spans = sorted(parks + native, key=lambda span: span['tick'])
+        order_wakes(spans, 100)
+        for bad in (spans[1:], spans[:-1], [dict(span, lifetime=1) for span in spans],
+                    [dict(span, tick=109) if span['tick'] == 110 else span for span in spans],
+                    [*spans[:1], dict(parks[0], tick=102, site='DISPATCH'), *spans[1:]]):
+            with self.assertRaises(ValueError):
+                order_wakes(bad, 100)
+
     def test_idle_excerpt_keeps_bound_skips_separate_from_body_avoids(self):
         guard = dict(site='CAMPFIRE', tick=12, start=11, end=12, input='cook', output='QUIET', reason='body-avoided')
         skip = dict(guard, site='DISPATCH', tick=13, reason='dispatch-skipped')
@@ -619,6 +657,13 @@ class ChronosTest(unittest.TestCase):
             path = Path(temp) / 'fire-trace.json'
             path.write_text(json.dumps(dict(dropped=0, spans=[guard, skip, dict(skip, tick=14)])))
             report = load(path, True)
+            sleep = dict(parked=1, skipped=31, lifecycle=0, writes=1, resets=0)
+            path.write_text(json.dumps(dict(dropped=0, sleep=sleep, spans=[guard, dict(skip, site='SLEEP', reason='parked'), skip])))
+            sleeping = load(path, True)
+        self.assertTrue(sleeping['idleOnly'])
+        self.assertEqual(sleeping['sleep'], sleep)
+        self.assertEqual(sleeping['counts']['parked'], 1)
+        self.assertIsNone(report['sleep'])
         self.assertTrue(report['idleOnly'])
         self.assertEqual([span['tick'] for span in report['spans']], [12, 13])
         self.assertEqual(report['counts'], {'body-avoided': 1, 'dispatch-skipped': 2})

@@ -127,7 +127,7 @@ def load(path, excerpt):
     for index in highlights:
         spans[index]['highlight'] = True
     counts = Counter(span['reason'] for span in spans)
-    idle_only = all(span['site'] in ('CAMPFIRE', 'STANDBY', 'DISPATCH') for span in spans)
+    idle_only = all(span['site'] in ('CAMPFIRE', 'STANDBY', 'DISPATCH', 'SLEEP') for span in spans)
     survey = survey_data(spans)
     if excerpt:
         selected = {focus, *(spans[index]['prediction']['submitted'] for index in highlights)}
@@ -166,7 +166,8 @@ def load(path, excerpt):
                 job[stamp] -= base
     return dict(name=path.stem.removesuffix('-trace'), spans=spans, counts=counts, dropped=trace['dropped'],
                 lane=trace.get('lane'), focus=focus, pairs=pairs, overlap=best[2] if best else None, excerpt=excerpt,
-                terrain=terrain, bursts=bursts, forage=trace.get('forage'), survey=survey, idleOnly=idle_only)
+                terrain=terrain, bursts=bursts, forage=trace.get('forage'), survey=survey, idleOnly=idle_only,
+                sleep=trace.get('sleep'))
 
 
 def paired_data(rows, reference, candidate, *, whole_tick=False):

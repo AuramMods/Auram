@@ -734,6 +734,27 @@ def barrel_wake(event, tick, station, stagger):
         raise ValueError(f'Wrong barrel refill or cooldown at station {station}, tick {tick}')
 
 
+def outer_visits(costs, stations, ticks, capture):
+    active = capture and capture['modes'].get('SLEEP') == 'APPLY'
+    missing = set()
+    for row, cost in costs.items():
+        outer = cost.get('outer', {})
+        expected = {pos for pos, family in stations.items() if family == row}
+        if set(outer) != expected or sum(map(len, outer.values())) != cost['visits']:
+            raise ValueError(f'{row}: missing outer visits or wrong wrapper count')
+        for pos, visits in outer.items():
+            visited = set(visits)
+            if visits != [tick for tick in ticks if tick in visited]:
+                raise ValueError(f'{row}: invalid outer visit sequence')
+            absent = ticks.keys() - visited
+            if absent and (not active or row != 'CAMPFIRE'):
+                raise ValueError(f'{row}: unexpected list omission')
+            missing.update((pos, ticks[tick]) for tick in absent)
+    if active and (not missing or capture['sleep']['skipped'] < len(missing)):
+        raise ValueError('Missing independent evidence of sleep')
+    return missing
+
+
 def verify_workshop(directory, require_proof=False):
     paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
     if len(paths) < 2 or not paths[0].name.endswith('-off-ticks.json'):
@@ -778,6 +799,11 @@ def verify_workshop(directory, require_proof=False):
             raise ValueError(f'{path.name}: missing completion rows')
         if workshop['costs']:
             skipped = Counter()
+            omitted = set()
+            if (capture and capture['modes'].get('SLEEP') == 'APPLY'
+                    or any('outer' in cost for cost in workshop['costs'].values())):
+                timeline = {sample['serverTick']: step for step, sample in enumerate(samples)}
+                omitted = outer_visits(workshop['costs'], {pos: row for row, pos in identities}, timeline, capture)
             if capture and capture['modes'].get('DISPATCH') == 'APPLY':
                 rows = {pos: row for row, pos in identities}
                 bypassed = set()
@@ -795,7 +821,7 @@ def verify_workshop(directory, require_proof=False):
             if set(workshop['costs']) != set(counts):
                 raise ValueError(f'{path.name}: ticker count mismatch')
             for row, cost in workshop['costs'].items():
-                expected = counts[row] * ticks
+                expected = counts[row] * ticks - (len(omitted) if row == 'CAMPFIRE' else 0)
                 if cost['calls'] + skipped[row] != expected:
                     raise ValueError(f'{path.name}: ticker count mismatch')
                 if skipped[row] or cost.get('visits'):

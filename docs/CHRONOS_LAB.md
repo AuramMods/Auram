@@ -733,6 +733,42 @@ and completed work. It drops the first three warmup windows and compares
 the existing guards (`inline`) with the same guards plus dispatch (`apply0`).
 Both use zero workers and the same instrumented jar with capture off.
 
+### Sleep and wake replay
+
+Add these arguments to the [idle body replay](#idle-body-replay) before
+the closing parenthesis. Keep `off,shadow,apply0,off` and the same scorer.
+
+```sh
+  --jvm=-Dauramchronos.dispatch=true --jvm=-Dauramchronos.sleep=true \
+  --jvm=-Dlab.dispatch=true --jvm=-Dlab.park=true --jvm=-Dlab.orderReplay=true
+```
+
+`orderReplay` samples the actual level iterator, not the scheduler's own
+counter. Compare `costs.CAMPFIRE.outer` by position and server tick. A
+missing visit must follow a park or another verified omission, with no
+call at that position and a matching quiet decision in shadow. `order:`
+rows come from tickers before and after a separate fire. The earlier write
+must advance cooking on step 4. The later write on step 9 must leave zero
+progress until the fire's turn on step 10. Rebinding to an unlit fire must
+cool on step 14. A replacement on step 20 first cooks on step 21.
+
+The HTML report shows server totals, including naturally occurring fires.
+Filter `parked` to see where sleep started. A park overlaps a dispatch
+check, not a skipped list visit. No span is generated on a skipped visit.
+For the [timing screen](CHRONOS_WORKSHOP.md#sleep-and-wake-replay), use the
+[idle body timing](#idle-body-timing) command with the first four flags
+above, **omit** `lab.orderReplay`, and replace the modes with
+`--jvm=-Dlab.modes=off,bound,apply0,bound,apply0,apply0,bound`. `bound`
+keeps dispatch on and sleep off. Run `python3 scripts/chronos_idle.py "$idle" --timing`.
+
+Without smoke, start a disposable server with both `auramchronos` flags.
+Run `/chronos apply campfire`, `/chronos apply dispatch`, `/chronos apply sleep`
+and `/chronos capture 8192`. Place an empty lit regular campfire. Wait two
+seconds, add raw beef, then `/chronos export`. Expect a `parked` span, a gap
+and a native `INPUT` call. `/chronos off sleep` restores visits without
+disabling dispatch. `/chronos off` disables all sites. Restart without
+both startup flags to restore the original list classes.
+
 ### Idle body timing
 
 To reproduce the [timing screen](CHRONOS_WORKSHOP.md#idle-body-replay), run

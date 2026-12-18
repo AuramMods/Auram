@@ -39,8 +39,13 @@ The newer [bound dispatch experiment](CHRONOS_WORKSHOP.md#bound-dispatch-replay)
 skipped 7,570 of 13,440 bound calls in a separate replay. Minecraft still
 visited all 13,440 wrappers. A slot write wakes a lit campfire immediately.
 A brewing stand still needs a live check. Neither machine runs on a worker.
-The next milestone is to remove visits and restore the original ordering
-on a wake without polling every sleeper.
+
+The opt-in [sleep replay](CHRONOS_WORKSHOP.md#sleep-and-wake-replay) removed
+868 of 3,360 actual campfire list visits. A write from an earlier ticker
+woke the fire in time for its normal turn. A later write did not rewind the
+loop. Only empty lit regular campfires can sleep. The priority queue still
+orders optional calculations, never due machine ticks. This is not general
+chunk scheduling, time compression or a demonstrated server speedup.
 
 The goal is to keep player interactions responsive as more bases stay loaded.
 Independent calculations for distant bases can use different cores. A base with thousands of idle
