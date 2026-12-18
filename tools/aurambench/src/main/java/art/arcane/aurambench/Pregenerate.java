@@ -23,7 +23,8 @@ final class Pregenerate {
     private final ArrayDeque<Request> pending = new ArrayDeque<>();
     private ServerChunkCache chunks;
     private long nextUpdate, started;
-    private int cursor, done, reused;
+    private int cursor, done, reused, checkpoint;
+    private long generationStart;
     private boolean verifying, stopping;
 
     Pregenerate(Bench bench, Bench.Terrain terrain) {
@@ -81,16 +82,26 @@ final class Pregenerate {
                                 && chunk.getStatus().isOrAfter(ChunkStatus.FULL)).isPresent()), true));
             }
         }
-        while (cursor < positions.size() && pending.size() < 64) {
+        boolean save = !verifying && done - reused - checkpoint >= 2048;
+        if (save && pending.isEmpty()) {
+            event.getServer().saveEverything(false, true, true);
+            chunks.chunkMap.flushWorker();
+            checkpoint = done - reused;
+            save = false;
+        }
+        int limit = Runtime.getRuntime().maxMemory() < 10L << 30 ? 24 : 64;
+        while (!save && cursor < positions.size() && pending.size() < limit) {
             ChunkPos pos = positions.get(cursor++);
             pending.addLast(new Request(pos, chunks.chunkMap.read(pos).thenApply(data -> data.filter(tag ->
                     tag.getString("Status").equals("minecraft:full") && tag.getInt("xPos") == pos.x
                             && tag.getInt("zPos") == pos.z).isPresent()), false));
         }
         long time = bench.now();
+        if (generationStart == 0 && done > reused) generationStart = time;
         if (time >= nextUpdate || done == positions.size()) {
             nextUpdate = time + 2_000_000_000L;
-            double rate = done * 1e9 / Math.max(1, time - started);
+            double rate = verifying ? done * 1e9 / Math.max(1, time - started)
+                    : generationStart == 0 || time == generationStart ? 0 : (done - reused) * 1e9 / (time - generationStart);
             bench.write("terrain-progress", Map.of("timeNs", time, "chunks", done, "total", positions.size(),
                     "verifying", verifying, "reused", reused, "chunksPerSecond", rate,
                     "etaSeconds", rate > 0 ? Math.round((positions.size() - done) / rate) : -1));

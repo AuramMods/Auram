@@ -18,9 +18,14 @@ import java.util.Map;
 final class Flight {
     private final Bench bench;
     private Window window;
+    private Window warm;
     private Window.Trace frames;
     private long joined, ready, begin, nextCheck, confirmAfter;
-    private boolean finished, warmed;
+    private boolean finished, warmed, announced;
+    private int defaultFov, warmFrames, moving;
+    private Pose last;
+    private long portalViews, nestedViews, geometryViews, destinationNs;
+    private boolean measuring;
 
     Flight(Bench bench) {
         this.bench = bench;
@@ -29,7 +34,7 @@ final class Flight {
 
     private void display(Minecraft game) {
         var window = game.getWindow();
-        bench.write("display", Map.ofEntries(
+        bench.write(bench.local("display"), Map.ofEntries(
                 Map.entry("renderer", GL11.glGetString(GL11.GL_RENDERER)),
                 Map.entry("vendor", GL11.glGetString(GL11.GL_VENDOR)),
                 Map.entry("driver", GL11.glGetString(GL11.GL_VERSION)),
@@ -37,6 +42,7 @@ final class Flight {
                 Map.entry("shaderActive", Iris.isPackInUseQuick()),
                 Map.entry("pipeline", Iris.getPipelineManager().getPipeline().map(value -> value.getClass().getName()).orElse("none")),
                 Map.entry("refreshHz", window.getRefreshRate()),
+                Map.entry("focused", GLFW.glfwGetWindowAttrib(window.getWindow(), GLFW.GLFW_FOCUSED) != 0),
                 Map.entry("visible", GLFW.glfwGetWindowAttrib(window.getWindow(), GLFW.GLFW_VISIBLE) != 0),
                 Map.entry("fullscreen", window.isFullscreen()),
                 Map.entry("renderDistance", game.options.renderDistance().get()),
@@ -50,7 +56,15 @@ final class Flight {
         if (finished) return;
         long time = bench.now();
         if (event.phase == TickEvent.Phase.END) {
-            if (window != null && window.contains(begin)) frames.add(begin, time);
+            if (window != null && window.contains(begin)) {
+                frames.add(begin, time);
+                if (bench.scene().crossing() && destinationNs == 0) {
+                    var game = Minecraft.getInstance();
+                    if (game.level != null && game.level.dimension() == Level.NETHER && game.player != null
+                            && game.screen == null && game.getOverlay() == null && game.level.hasChunkAt(game.player.blockPosition())
+                            && game.levelRenderer.countRenderedChunks() > 0) destinationNs = time;
+                }
+            }
             return;
         }
         begin = time;
@@ -62,8 +76,9 @@ final class Flight {
             return;
         }
         var player = game.player;
+        Scene scene = bench.scene();
         if (window == null) {
-            if (time < nextCheck) return;
+            if (time < nextCheck && warm == null) return;
             nextCheck = time + 100_000_000;
             if (game.screen instanceof DisconnectedScreen || game.screen instanceof net.minecraftforge.client.gui.ModMismatchDisconnectedScreen) {
                 bench.stage("Join failed: " + game.screen.getClass().getSimpleName());
@@ -88,11 +103,29 @@ final class Flight {
                 }
                 return;
             }
-            if (player == null || game.level == null || game.level.dimension() != Level.OVERWORLD || !player.isSpectator()) {
+            if (player == null || game.level == null || !game.level.dimension().location().toString().equals(scene.dimension())
+                    || !player.isSpectator() || !announced && !bench.exists(bench.local("prepared"))) {
                 bench.stage("Connecting" + (game.screen == null ? "" : ": " + game.screen.getClass().getSimpleName()));
                 return;
             }
-            if (joined == 0) joined = time;
+            if (joined == 0) {
+                joined = time;
+                defaultFov = game.options.fov().get();
+            }
+            if (!announced) {
+                Pose start = scene.at(0);
+                if (player.distanceToSqr(start.posX(), start.posY(), start.posZ()) > 4) {
+                    bench.stage("Waiting for start pose");
+                    return;
+                }
+                game.options.fov().set(scene.fov() == null ? defaultFov : scene.fov());
+            }
+            if (warm != null && warm.contains(time)) {
+                position(game, scene.warmPose(time - warm.startNs()));
+                warmFrames++;
+                return;
+            }
+            if (warm != null && time >= warm.endNs()) position(game, scene.at(0));
             if (game.screen != null || game.getOverlay() != null || !game.level.hasChunkAt(player.blockPosition())
                     || game.levelRenderer.countRenderedChunks() == 0) {
                 ready = 0;
@@ -110,38 +143,82 @@ final class Flight {
                 bench.stage("Waiting for shader pipeline");
                 return;
             }
+            if (scene.requires().contains("portalViews") && PortalDraws.views == portalViews) {
+                bench.stage("Waiting for Optics portal draws");
+                return;
+            }
             if (ready == 0) ready = time;
             if (time - joined < bench.plan.warmupMs() * 1_000_000 || time - ready < 2_000_000_000L) {
                 bench.stage("Warming up");
                 return;
             }
+            if (!announced) {
+                bench.write(bench.local("ready"), Map.of("timeNs", time));
+                announced = true;
+            }
+            if (warm == null) {
+                if (!bench.exists(bench.local("warm"))) return;
+                warm = bench.read(bench.local("warm"), Window.class);
+                bench.stage("Warming route");
+            }
+            if (time < warm.endNs()) return;
+            if (warmFrames == 0) throw new IllegalStateException("No frames during warm pass");
             if (!warmed) {
                 display(game);
-                frames = new Window.Trace(bench.file("frames.csv"));
-                bench.write("warmed", Map.of("joinedNs", joined, "readyNs", ready, "timeNs", time,
+                frames = new Window.Trace(bench.file(bench.local("frames.csv")));
+                bench.write(bench.local("warmed"), Map.of("joinedNs", joined, "readyNs", ready, "timeNs", time, "warmFrames", warmFrames,
                         "width", game.getWindow().getWidth(), "height", game.getWindow().getHeight(),
                         "focused", game.isWindowActive(), "vsync", game.options.enableVsync().get(),
                         "cap", game.options.framerateLimit().get(), "meshes", game.levelRenderer.countRenderedChunks()));
                 warmed = true;
             }
-            if (!bench.exists("window")) return;
-            window = bench.read("window", Window.class);
+            if (!bench.exists(bench.local("window"))) return;
+            window = bench.read(bench.local("window"), Window.class);
             bench.stage("Measuring");
         }
         if (time < window.startNs()) return;
         if (time >= window.endNs()) {
-            finished = true;
-            bench.write("client-done", Map.of("lost", frames.finish()));
-            game.stop();
+            bench.write(bench.local("client-done"), Map.of("lost", frames.finish(), "timeNs", time,
+                    "counters", Map.of("motion", moving, "views", PortalDraws.views - portalViews,
+                            "nested", PortalDraws.nested - nestedViews, "geometry", PortalDraws.geometry - geometryViews,
+                            "destinationns", destinationNs)));
+            if (bench.advance()) {
+                ready = warmFrames = moving = 0;
+                window = warm = null;
+                frames = null;
+                last = null;
+                announced = warmed = measuring = false;
+                destinationNs = 0;
+                portalViews = PortalDraws.views;
+                bench.stage("Preparing next scene");
+            } else {
+                finished = true;
+                bench.write("client-done", Map.of("timeNs", time));
+                game.stop();
+            }
             return;
         }
-        if (player == null || game.level == null || !JeiReady.ready()) {
+        if (!measuring) {
+            measuring = true;
+            portalViews = PortalDraws.views;
+            nestedViews = PortalDraws.nested;
+            geometryViews = PortalDraws.geometry;
+        }
+        if (scene.crossing() && (player == null || game.level == null || game.level.dimension() != Level.OVERWORLD)) return;
+        if (player == null || game.level == null || game.getOverlay() != null || !JeiReady.ready()) {
             bench.stage("Lost world or JEI during capture");
             finished = true;
             game.stop();
             return;
         }
-        Pose pose = Pose.flyby(time - window.startNs());
+        Pose pose = scene.at(time - window.startNs());
+        if (last != null && !last.equals(pose)) moving++;
+        last = pose;
+        position(game, pose);
+    }
+
+    private void position(Minecraft game, Pose pose) {
+        var player = game.player;
         player.setPos(pose.posX(), pose.posY(), pose.posZ());
         player.setYRot(pose.yaw());
         player.setXRot(pose.pitch());

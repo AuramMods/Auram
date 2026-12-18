@@ -12,12 +12,14 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 
 @Mod("aurambench")
 public final class Bench {
     record Terrain(String dimension, int radius) {}
-    record Plan(int schema, long owner, long durationMs, long warmupMs, Terrain terrain) {}
+    record Plan(int schema, long owner, long durationMs, long warmupMs, Terrain terrain,
+                boolean headless, List<Scene.Take> takes) {}
     private final Path root;
     final Plan plan;
     private final long offset;
@@ -25,11 +27,13 @@ public final class Bench {
     private long nextPoll;
     private String lastStage = "";
     private static final Gson JSON = new Gson();
+    private int index;
 
     public Bench() {
         root = Path.of(System.getProperty("aurambench.dir"));
         plan = read("plan", Plan.class);
-        if (plan.schema != 1 || plan.durationMs <= 0 || plan.warmupMs < 0) {
+        if (plan.schema != 2 || plan.durationMs <= 0 || plan.warmupMs < 0
+                || plan.terrain == null && (plan.takes == null || plan.takes.isEmpty())) {
             throw new IllegalArgumentException("Invalid benchmark plan");
         }
         side = FMLEnvironment.dist == Dist.CLIENT ? "client" : "server";
@@ -53,6 +57,15 @@ public final class Bench {
 
     long now() { return System.nanoTime() + offset; }
 
+    Scene.Take take() { return plan.takes.get(index); }
+    Scene scene() { return take().scene(); }
+    String local(String name) { return "take-" + (index + 1) + "/" + name; }
+    boolean advance() {
+        if (index + 1 >= plan.takes.size()) return false;
+        index++;
+        return true;
+    }
+
     boolean cancelled() {
         long time = now();
         if (time < nextPoll) return false;
@@ -61,6 +74,7 @@ public final class Bench {
     }
 
     void stage(String value) {
+        if (plan.terrain() == null) value = (index + 1) + "/" + plan.takes().size() + " " + scene().id() + ": " + value;
         if (lastStage.equals(value)) return;
         lastStage = value;
         var entry = Map.of("timeNs", now(), "phase", value);

@@ -1,0 +1,18 @@
+{
+  "schema": 1, "id": "overworld.flyby", "revision": 1, "title": "Overworld flyby",
+  "fixture": "terrain", "dimension": "minecraft:overworld", "seed": 104729,
+  "seconds": 120, "warmMs": 5000, "sampleMs": 1000, "margin": 7,
+  "time": 6000, "weather": "clear", "reset": "rebuild", "looping": true,
+  "requires": ["terrain", "meshes"], "assertions": {"moving": 1},
+  "route": [
+    {"atMs": 0, "pose": [0.5,172,0.5,0,24], "ease": "linear"},
+    {"atMs": 4000, "pose": [-16,165,58,45,21], "ease": "linear"},
+    {"atMs": 8000, "pose": [-65,148,84,97,18], "ease": "linear"},
+    {"atMs": 12000, "pose": [-118,144,48,152,14], "ease": "linear"},
+    {"atMs": 16000, "pose": [-128,151,-16,199,27], "ease": "linear"},
+    {"atMs": 20000, "pose": [-94,164,-68,253,33], "ease": "linear"},
+    {"atMs": 24000, "pose": [-30,168,-75,305,27], "ease": "linear"},
+    {"atMs": 28000, "pose": [0.5,172,0.5,360,24], "ease": "linear"}
+  ],
+  "actions": [], "captures": [{"atMs": 3200,"label":"approach"},{"atMs": 11500,"label":"valley"}]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1, "id": "factory.megabase", "revision": 1, "title": "Foundry: 96 production lines",
+  "fixture": "factory", "dimension": "minecraft:overworld", "seed": 104729,
+  "seconds": 90, "warmMs": 5000, "sampleMs": 1000, "margin": 5,
+  "time": 12800, "weather": "clear", "reset": "rebuild", "looping": true,
+  "requires": ["terrain", "meshes", "productive"], "assertions": {"products": 1, "shafts": 1},
+  "route": [
+    {"atMs": 0, "pose": [0.5,249,-38,0,19], "ease": "linear"},
+    {"atMs": 4500, "pose": [32,245,-23,55,16], "ease": "linear"},
+    {"atMs": 9000, "pose": [35,242,12,109,12], "ease": "linear"},
+    {"atMs": 13500, "pose": [17,240,35,154,7], "ease": "linear"},
+    {"atMs": 16500, "pose": [0.5,234,20,180,5], "ease": "smooth"},
+    {"atMs": 22000, "pose": [0.5,233,0,242,1], "ease": "smooth"},
+    {"atMs": 26000, "pose": [0.5,233,-15,150,0], "ease": "smooth"},
+    {"atMs": 30000, "pose": [0.5,242,-31,180,12], "ease": "hold"},
+    {"atMs": 33500, "pose": [0.5,242,-31,180,12], "ease": "smooth"},
+    {"atMs": 36000, "pose": [0.5,249,-38,360,19], "ease": "linear"}
+  ],
+  "actions": [], "captures": [{"atMs": 1500,"label":"outside"},{"atMs": 21800,"label":"aisle"},{"atMs": 31000,"label":"away"}]
+}

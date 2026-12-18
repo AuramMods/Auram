@@ -10,15 +10,6 @@ import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.*;
 
 class WindowTest {
-    @Test void spectatorUsesElapsedTimeAndWrapsWithoutDrifting() {
-        assertEquals(Pose.flyby(0), Pose.flyby(24_000_000_000L));
-        assertEquals(-95.5, Pose.flyby(12_000_000_000L).posX(), 1e-6);
-        for (int fps : new int[]{3, 24, 120, 360}) {
-            long frame = 6L * fps;
-            assertEquals(48.5, Pose.flyby(frame * 1_000_000_000 / fps).posZ(), 1e-6);
-        }
-    }
-
     @Test void windowsAreHalfOpenAndDetectClockOverflow() {
         Window window = Window.starting(8, 2);
         assertFalse(window.contains(7));

@@ -1,0 +1,15 @@
+{
+  "schema": 1, "id": "portals.recursion", "revision": 1, "title": "Nether mirror gallery",
+  "fixture": "mirrors", "dimension": "minecraft:the_nether", "seed": 104729,
+  "seconds": 60, "warmMs": 8000, "sampleMs": 500, "margin": 7,
+  "time": 6000, "weather": "clear", "reset": "rebuild", "looping": true,
+  "requires": ["terrain", "meshes", "portalViews"], "assertions": {"views": 1,"nested": 1,"motion": 1},
+  "route": [
+    {"atMs": 0, "pose": [0.5,146,-2,0,2], "ease": "smooth"},
+    {"atMs": 4500, "pose": [-1.2,145,3,-6,0], "ease": "smooth"},
+    {"atMs": 7300, "pose": [1.5,146,4,176,-2], "ease": "smooth"},
+    {"atMs": 12500, "pose": [0.5,147,-4,180,4], "ease": "smooth"},
+    {"atMs": 16000, "pose": [0.5,146,-2,360,2], "ease": "linear"}
+  ],
+  "actions": [], "captures": [{"atMs": 1800,"label":"reflections"},{"atMs": 10000,"label":"reverse"}]
+}

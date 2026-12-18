@@ -1,0 +1,14 @@
+{
+  "schema": 1, "id": "portals.crossing", "revision": 1, "title": "Overworld to Nether: first usable frame",
+  "fixture": "crossing", "dimension": "minecraft:overworld", "seed": 104729,
+  "seconds": 30, "warmMs": 5000, "sampleMs": 500, "margin": 7,
+  "time": 6000, "weather": "clear", "reset": "rebuild", "looping": false,
+  "requires": ["terrain", "meshes", "destination", "portalViews"],
+  "assertions": {"crossings": 1, "destinationns": 1, "views": 1},
+  "route": [
+    {"atMs": 0, "pose": [0.5,234,-9,0,0], "ease": "linear"},
+    {"atMs": 6500, "pose": [0.5,234,3,0,0], "ease": "hold"},
+    {"atMs": 120000, "pose": [0.5,234,3,0,0], "ease": "linear"}
+  ],
+  "actions": [], "captures": [{"atMs": 2500,"label":"aperture"},{"atMs": 12000,"label":"arrival"}]
+}
