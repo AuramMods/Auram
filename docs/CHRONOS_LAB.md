@@ -881,6 +881,45 @@ threshold, `activity` (including actual candidates, arrivals and navigation),
 resource usage and tails before interpreting it. Matching assignments alone
 does not establish equal AI work. See [results](CHRONOS_WORKSHOP.md).
 
+## Chunk save screening
+
+`--terrain` generates a disposable normal world instead of the flat workshop.
+For a repeat, use `--world` with a stopped copy instead. `lab.saveCensus=true`
+observes actual owner-thread `ChunkSerializer.write` calls. It does not force a
+save, change the codec, retain chunks or send any work to a worker.
+
+```sh
+saves=$(python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" \
+  --terrain --run --timeout 1800 --jvm=-Dlab.saveCensus=true \
+  --jvm=-Dlab.areas=2 --jvm=-Dlab.machines=0 --jvm=-Dlab.villagers=0 \
+  --jvm=-Dlab.drops=0 --jvm=-Dlab.workshop=0 --jvm=-Dlab.capture=0 \
+  --jvm=-Dlab.warmup=100 --jvm=-Dlab.ticks=3050 --jvm=-Dlab.modes=off,off \
+  --jvm=-Dmixin.debug.export=true '--jvm=-Dmixin.debug.export.filter=net.minecraft.world.level.chunk.**')
+python3 scripts/chronos_compare.py "$saves" | cut -d' ' -f2- | \
+  jq '{ticks, p95_ms, max_ms, over_100, saveScreen}'
+```
+
+This long diagnostic crosses the first vanilla autosave counter (6,000).
+It also crosses the empty-server ticket limit. Keep LimitedChunks enabled
+and the workshop disabled. A station can unload and fail the workshop's
+identity check even when the new block entity has the same contents.
+Do not use this setup for matched machine timings or assume that a scheduled
+autosave wrote any particular chunk. The first window includes new terrain
+and background origin preparation. Check the actual writes in `*-saves.json`.
+
+`writeCpuMs` includes the whole serializer and instrumentation, not disk I/O
+after it returns. `blockCalls` counts block-state pack calls across all writes.
+`localSections` counts only exact `LevelChunk` writes with 4,096-entry
+`SimpleBitStorage` and a vanilla linear or hash palette. `wordsBytes` counts
+their primitive words, not memory allocated by the probe. `laterSections`
+excludes the first such section in each chunk. `medianLaterLeadUs` is elapsed
+time from write entry to use, including earlier packing and preemption. It is
+not guaranteed dispatch time. `peakCounter` groups by the current server tick
+number, which can include work between ticks. Do not infer the cause of a
+slow tick from a shared counter. Nested writes and writes beyond 8,192 per
+window count as dropped and the scorer rejects the incomplete census.
+Leave this probe and mixin export off when comparing performance.
+
 ## Explorer map previews
 
 On a disposable server, use `/chronos off`, `/chronos apply explorer`, then

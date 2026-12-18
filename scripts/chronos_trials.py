@@ -52,13 +52,16 @@ def environment(directory, modes):
     manifest = directory / 'lab.json'
     if manifest.exists():
         lab = json.loads(manifest.read_text())
-        installed = lab['minimal'], lab['seed'], lab['jars']
+        installed = lab['minimal'], lab['seed'], lab['jars'], lab.get('generator')
     else:
         installed = {}
         for jar in (directory / 'mods').glob('*.jar'):
             with jar.open('rb') as stream:
                 installed[jar.name] = hashlib.file_digest(stream, 'sha256').hexdigest()
-    return loaded, installed, lab_options(directory, modes)
+    options = lab_options(directory, modes)
+    if options.get('saveCensus', 'false').lower() == 'true':
+        raise ValueError(f'{directory}: save census is not a timing trial')
+    return loaded, installed, options
 
 
 def owner_savings(means, baseline):

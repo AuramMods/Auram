@@ -57,11 +57,14 @@ def stage(args):
         shutil.copytree(args.world, root / 'world')
     (root / 'libraries').symlink_to(PACK / 'server/libraries', target_is_directory=True)
     (root / 'eula.txt').write_text('eula=true\n')
-    (root / 'server.properties').write_text(
-        'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-type=minecraft:flat\n'
+    generator = 'normal' if args.terrain else 'flat'
+    settings = '' if args.terrain else (
         'generator-settings={"layers":[{"block":"minecraft:bedrock","height":1},'
         '{"block":"minecraft:stone","height":71},{"block":"minecraft:grass_block","height":1}],'
-        '"biome":"minecraft:plains"}\nlevel-seed=104729\nview-distance=4\nsimulation-distance=4\n'
+        '"biome":"minecraft:plains"}\n')
+    (root / 'server.properties').write_text(
+        'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\n'
+        f'level-type=minecraft:{generator}\n{settings}level-seed=104729\nview-distance=4\nsimulation-distance=4\n'
         'max-tick-time=-1\nspawn-protection=0\n')
     command = [args.java, '-Xms2G', '-Xmx12G', '-Djava.awt.headless=true', *args.jvm]
     if args.smoke:
@@ -75,7 +78,7 @@ def stage(args):
     command.extend(['@lab.args', 'nogui'])
     manifest = dict(pack=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=PACK, text=True).strip(),
                     jars={jar.name: sha(jar) for jar in sorted(mods.glob('*.jar'))}, seed=104729,
-                    minimal=args.minimal, command=command)
+                    minimal=args.minimal, command=command, generator='copy' if args.world else generator)
     (root / 'lab.json').write_text(json.dumps(manifest, indent=2))
     if args.run:
         with (root / 'console.log').open('w') as log:
@@ -101,7 +104,9 @@ if __name__ == '__main__':
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--java', default='java')
     parser.add_argument('--parent', type=Path)
-    parser.add_argument('--world', type=Path, help='Stopped disposable world to copy')
+    world = parser.add_mutually_exclusive_group()
+    world.add_argument('--world', type=Path, help='Stopped disposable world to copy')
+    world.add_argument('--terrain', action='store_true', help='Generate normal terrain instead of the flat fixture')
     parser.add_argument('--jvm', action='append', default=[])
     parser.add_argument('--timeout', type=int, default=1800)
     stage(parser.parse_args())

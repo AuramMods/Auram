@@ -10,10 +10,10 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
-                             contact_screen, lab_options, machine_proof, measured_work, paired_owner, poi_proof, section_screen,
+                             contact_screen, lab_options, machine_proof, measured_work, paired_owner, poi_proof, save_screen, section_screen,
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_workshop)
 from chronos_report import burst_data, paired_data, render
-from chronos_trials import mirrored, owner_savings, trials
+from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, score as map_score
 
 
@@ -24,6 +24,37 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_timing_trials_distinguish_terrain_and_reject_save_census(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'chronos-loaded.json').write_text('{}')
+            lab = dict(minimal=False, seed=104729, jars={}, command=['-Dlab.modes=off'])
+            def fixture(generator):
+                (root / 'lab.json').write_text(json.dumps(dict(lab, generator=generator)))
+                return environment(root, ['off'])
+            self.assertNotEqual(fixture('normal'), fixture('flat'))
+            self.assertNotEqual(fixture('normal'), fixture('copy'))
+            lab['command'].append('-Dlab.saveCensus=true')
+            with self.assertRaisesRegex(ValueError, 'save census'):
+                fixture('normal')
+
+    def test_save_screen_separates_full_chunks_and_later_local_sections(self):
+        rows = [{'serverTick': tick} for tick in range(40, 50)]
+        first = dict(ordinal=3, bits=4, bytes=2048, leadNanos=3000, ownerNanos=10000)
+        second = dict(first, ordinal=7, bits=5, bytes=2736, leadNanos=50000, ownerNanos=20000)
+        write = dict(full=True, tick=41, calls=24, ownerNanos=80000, elapsedNanos=90000, local=[first, second])
+        census = dict(writes=[write, dict(write, local=[first]), dict(write, full=False)], dropped=0)
+        self.assertEqual(save_screen(census, rows), dict(writes=3, fullWrites=2, writeCpuMs=.24, blockCalls=72,
+                         localSections=3, wordsBytes=6832, localCpuMsPerTick=.004, activeCounters=1, peakCounter=41,
+                         peakLocalCpuMs=.04, laterSections=1, laterCpuMsPerTick=.002, medianLaterLeadUs=50))
+        self.assertIsNone(save_screen(dict(writes=[], dropped=0), rows)['peakCounter'])
+        for bad in [dict(census, dropped=1), dict(census, writes=[dict(write, tick=50)]),
+                    dict(census, writes=[dict(write, ownerNanos=20000)]),
+                    dict(census, writes=[dict(write, local=[first, first])]),
+                    dict(census, writes=[dict(write, local=[dict(second, bytes=2048)])])]:
+            with self.assertRaises(ValueError):
+                save_screen(bad, rows)
+
     def test_cold_workshop_cannot_hide_changed_pixels_or_warm_work(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

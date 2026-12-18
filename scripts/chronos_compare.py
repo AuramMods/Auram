@@ -343,6 +343,9 @@ def summary(path, *, include_trace=True):
             durations = sorted(row[clock] / 1e6 for row in subset)
             result[part] = dict(ms=mean(durations), p95=durations[ceil(len(subset) * .95) - 1],
                                 cpu=mean(row['ownerCpu'] for row in subset) / 1e6)
+    saves = path.with_name(path.name.replace('-ticks.json', '-saves.json'))
+    if saves.exists():
+        result['saveScreen'] = save_screen(json.loads(saves.read_text()), rows)
     workshop = path.with_name(path.name.replace('-ticks.json', '-workshop.json'))
     if workshop.exists():
         report = json.loads(workshop.read_text())
@@ -529,6 +532,44 @@ def machine_proof(trace, stations, ticks):
         if not all(outcomes['PICKUP'][reason] for reason in expected):
             raise ValueError('Missing pickup proof')
     return dict(outcomes)
+
+
+def save_screen(census, rows):
+    """Attribute observed packing CPU by server counter, including time between ticks."""
+    writes = census['writes']
+    if census['dropped']:
+        raise ValueError('incomplete chunk save census')
+    by_tick = Counter()
+    sections, later = [], []
+    for write in writes:
+        tick = write['tick']
+        if not rows[0]['serverTick'] - 1 <= tick <= rows[-1]['serverTick'] or write['ownerNanos'] < 0:
+            raise ValueError('invalid save clock')
+        previous = lead = cpu = 0
+        for section in write['local']:
+            bits = section['bits']
+            if not (previous < section['ordinal'] <= write['calls'] and 4 <= bits <= 8
+                    and section['bytes'] == 8 * ceil(4096 / (64 // bits))
+                    and lead <= section['leadNanos'] <= write['elapsedNanos'] and section['ownerNanos'] >= 0):
+                raise ValueError('invalid packed section')
+            previous, lead = section['ordinal'], section['leadNanos']
+            cpu += section['ownerNanos']
+        if cpu > write['ownerNanos']:
+            raise ValueError('packing CPU exceeds write CPU')
+        if write['full'] and write['local']:
+            by_tick[tick] += cpu
+            sections.extend(write['local'])
+            later.extend(write['local'][1:])
+    peak = by_tick.most_common(1)
+    return dict(writes=len(writes), fullWrites=sum(write['full'] for write in writes),
+                writeCpuMs=sum(write['ownerNanos'] for write in writes) / 1e6,
+                blockCalls=sum(write['calls'] for write in writes), localSections=len(sections),
+                wordsBytes=sum(section['bytes'] for section in sections),
+                localCpuMsPerTick=sum(by_tick.values()) / len(rows) / 1e6,
+                activeCounters=len(by_tick), peakCounter=peak[0][0] if peak else None,
+                peakLocalCpuMs=peak[0][1] / 1e6 if peak else 0,
+                laterSections=len(later), laterCpuMsPerTick=sum(section['ownerNanos'] for section in later) / len(rows) / 1e6,
+                medianLaterLeadUs=median(section['leadNanos'] for section in later) / 1000 if later else None)
 
 
 def section_screen(costs, ticks):

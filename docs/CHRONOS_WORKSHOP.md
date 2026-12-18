@@ -784,6 +784,73 @@ the raw windows. See `coast-scored.json`, `maps-final.json`, `maps-series.log`
 and `coast-mixed.json` there. The earlier `grid-proof.path` lacked inline
 boundary-row reuse and is not the timing comparator.
 
+## Chunk save screening
+
+The historical integrated profiles showed one possible source of burst work.
+In spark CPU capture #79 `idle_capture_2/server.sparkprofile` (2,345 ticks),
+`Server thread` sampled 0.1501 ms/t inclusive in `ChunkSerializer.write`,
+including 0.0461 ms/t in `PalettedContainer.pack`. The call path ran through
+SmoothChunk's redirect in `ChunkMap.processUnloads`. Neither method appeared
+on that thread in #99 `idle_capture_3/server.sparkprofile` (2,367 ticks) or
+#104 `idle_capture_3/repeat/server.sparkprofile` (2,413 ticks). None of the
+three sampled `renderBiomePreviewMap`. Sampling can miss short or rare work.
+
+```sh
+performance/perf inventory
+performance/perf ingest
+performance/perf report idle_capture_2 -n 3
+performance/perf report idle_capture_3 -n 3
+for source in 79 99 104; do
+  performance/perf info "$source"
+  performance/perf top "$source" --thread '^Server thread$' --by total --grep 'PalettedContainer.pack|ChunkSerializer.write|renderBiomePreviewMap'
+done
+performance/perf callers 79 --thread '^Server thread$' --frame PalettedContainer.pack --depth 13
+```
+
+The [dedicated census](CHRONOS_LAB.md#chunk-save-screening) observes writes
+without requesting them. The existing production fast path already handles
+single-value storage. For local block palettes, a worker could remap packed
+indices in first-use order, but the owner would still need to copy the words,
+validate them at use and resolve palette values. Count only later eligible
+sections in each chunk for a design that computes the first one inline.
+
+The first attempt (`chronos-cg_8l62q`, pack `1a42e178`) included two copies
+of each workshop row per area. In the second window, a read loaded chunk
+`[20, 0]` and the locked hopper no longer matched the original instance.
+The station identity assertion stopped the run. Discard it. The repeat omits
+stations, keeps LimitedChunks enabled and crosses the same empty-server limit.
+
+| Off window | Full writes / active counters | Serializer CPU ms | Block calls / local sections / later | Raw bytes | Local / later CPU ms/t | Median later lead µs | Peak local CPU ms (counter) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Origin preparation | 1,344 / 40 | 380.833 | 30,224 / 8,618 / 7,276 | 20,905,424 | .03972 / .03238 | 100.2 | 12.767 (1,437) |
+| Following window | 91 / 2 | 44.122 | 6,188 / 899 / 808 | 2,783,536 | .00545 / .00474 | 233.1 | 12.502 (5,794) |
+
+| 3,050 ticks each | Owner / elapsed / process ms/t | Owner KiB/t | Peak MiB / GC ms | Full mean / p50 / p95 / p99 / p99.9 / max ms | >50 / >100 | TPS |
+|---|---|---:|---|---|---|---:|
+| Origin preparation | 3.265 / 3.785 / 83.693 | 1,654 | 10,615 / 103 | 3.01 / 2.03 / 7.20 / 23.65 / 46.87 / 55.18 | 3 / 0 | 20.00 |
+| Following window | 1.787 / 2.255 / 10.380 | 913 | 10,412 / 0 | 1.97 / 1.45 / 2.39 / 15.16 / 43.78 / 379.02 | 2 / 1 | 20.00 |
+
+**Keep serialization native.** Even the entire measured local packing cost
+fell below 0.10 ms/t before copying, validation, dispatch or improving the
+inline remap. The second window missed the 100 ms target at the first
+autosave, tick 6,000 (171.51 ms owner CPU, no reported GC). All 91 observed
+writes were at counters 5,794 and 5,795. No owner-side chunk packing was
+observed at the spike. Profile other save phases before changing the codec.
+The cause of the stall is unresolved. The counters include between-tick
+work, and these instrumented windows are not a speed comparison.
+
+December 17, same hardware, JVM and pack build as [Provenance](#provenance).
+Fresh normal terrain, seed 104729, two areas, no players, two off windows
+with 100 warm-up ticks each. Other benchmark clients ran concurrently.
+Raw: `/private/tmp/chronos4.0CLObWOx/chronos-lpz6lnc0`. Pack
+`76110523be88b533aaad92a3c44312ab1c1cfea9`, Core
+`00f7c29bed08e5c03e930a8f698dad4950689bf1`. The 625 loaded entries included
+Auram 1.0.425 (`4e5234f63ee54eaa94ee8f62a765918f4225bcbae00a2040e787cd9a7fc59e54`)
+and smoke 1.0 (`a796fe4656f4d7e4de05a3e69e7e60996ed12c94efc6ab2457748540bb947890`).
+Both SHA-256 values matched staging. Exported classes showed both probes
+and the existing zero-bit shortcut. Neither window dropped writes. All
+dimensions saved and the process exited normally.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduce work
