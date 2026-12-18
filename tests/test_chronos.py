@@ -18,6 +18,7 @@ from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, grou
 from chronos_report import burst_data, load, paired_data, render
 from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_rack import check_event, check_turns
+from chronos_search import screen as search_screen
 from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, score as map_score, timing_csv
 
@@ -29,6 +30,44 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_search_notice_is_not_cached_path_proof(self):
+        signal = dict(origin=4, walk=7, navigation=7, captured=100, revision=0)
+        search = dict(tick=80, started=2_000_100, elapsed=200, cpu=145, revision=1,
+                      ground=True, onGround=True, origin=4, targets=[7], range=48, tolerance=0,
+                      limit=768, multiplier=1, outcome='partial', nodes=[4, 6], previous=signal,
+                      current=dict(signal, captured=1_000_100, revision=1))
+        capture = dict(startSignals=2, endSignals=2, searches=[search,
+                       dict(search, started=2_000_300, nodes=[4, 5], current=None),
+                       dict(search, started=2_000_500, revision=2, current=dict(signal, revision=2),
+                            previous=dict(signal, walk=6)),
+                       dict(search, started=2_000_700, targets=[7, 8]),
+                       dict(search, started=2_000_900, nodes=[5, 6]),
+                       dict(search, started=2_001_100, previous=dict(signal, revision=1),
+                            current=dict(signal, revision=1, captured=2_001_000), limit=512)])
+        ticks = [dict(serverTick=81, closing=True), dict(serverTick=82, closing=False)]
+        score = search_screen(capture, ticks, [dict(calls=7), dict(calls=0)])
+        self.assertEqual(score['groups']['all']['cpuMsPerTick'], 435 / 1e6)
+        self.assertEqual(score['busiestTick'], 81)
+        self.assertEqual(score['closures'], [dict(serverTick=81, calls=6, cpuMs=870 / 1e6, previousWalk=1,
+                                                  changedWalk=1, changedWalk1ms=1, changedCpuMs=145 / 1e6)])
+        with self.assertRaisesRegex(ValueError, 'More searches'):
+            search_screen(capture, ticks, [dict(calls=5), dict(calls=2)])
+        first = search_screen(dict(capture, searches=[dict(search, previous=None)]), ticks,
+                              [dict(calls=1), dict(calls=0)])
+        self.assertEqual(first['groups']['currentWalk']['calls'], 1)
+        self.assertEqual(first['groups']['changedWalk']['calls'], 0)
+        self.assertEqual({group: value['calls'] for group, value in score['groups'].items()},
+                         dict(all=6, partial=6, duringSetup=1, flatStart=4, previousWalk=1, previousNavigation=1,
+                              invalidatedWalk=2, currentWalk=3, currentWalk1ms=2, changedWalk=1,
+                              changedWalk1ms=1, repeated=1, differentRoute=1))
+
+    def test_search_notice_rejects_future_information(self):
+        for search in (dict(tick=3, started=200, elapsed=20, cpu=1, revision=0, previous=dict(captured=201, revision=0)),
+                       dict(tick=3, started=200, elapsed=20, cpu=1, revision=1, current=dict(captured=100, revision=2)),
+                       dict(tick=4, started=200, elapsed=20, cpu=1)):
+            with self.assertRaises(ValueError):
+                search_screen(dict(searches=[search]), [dict(serverTick=4, closing=False)], [dict(calls=1)])
+
     def test_split_artifacts_replace_by_mod_id_and_preserve_pack_core(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

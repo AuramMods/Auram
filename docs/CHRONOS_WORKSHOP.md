@@ -1944,6 +1944,79 @@ Local root `/private/tmp/chronos-racks.Z2kPdf1Q` contains `run.sh`,
 production `chronos-yzqsbfpu`, A `chronos-gaf43qhy`, B `chronos-g31cj30r`,
 the `.load` logs, `proof3.json`, `timingA.json`, `timingB.json` and `rack.html`.
 
+## Whole path searches
+
+**Keep whole pathfinding native.** At eight gate closures, a changed walk
+target visible after fixture inputs matched 227 of 229 searches. In two
+windows with ordinary villager AI, the same signal matched **zero of 194**.
+The script writes new targets for the entire crowd at the start of the
+tick. Ordinary AI can decide where to go inside the entity tick itself.
+Building a worker around the scripted signal would overstate its reach.
+
+The [notice probe](CHRONOS_LAB.md#whole-path-search-notice) timed the
+whole finder on the owner. Each cell below gives searches and total CPU
+milliseconds. Columns overlap. No worker ran and no call was replaced.
+
+| Window | All | Previous walk | Changed walk | Repeated key |
+|---|---:|---:|---:|---:|
+| Shuttle off | 273 / 189.07 | 7 / 3.89 | 211 / 180.86 | 2 / 0.14 |
+| Shuttle indexed 1 | 255 / 139.52 | 4 / 4.08 | 204 / 127.80 | 1 / 0.06 |
+| Shuttle indexed 2 | 275 / 106.26 | 7 / 3.13 | 206 / 96.91 | 1 / 0.81 |
+| Ordinary off | 105 / 33.19 | 15 / 19.46 | 0 / 0 | 10 / 1.33 |
+| Ordinary indexed | 89 / 29.40 | 7 / 13.32 | 0 / 0 | 3 / 0.46 |
+
+In the two indexed shuttle windows, the finder used 17.71 to 43.13 ms
+of owner CPU per closure. Every changed match had at least 1 ms of lead,
+but removing earlier searches would shorten later leads. The previous
+walk never predicted a closure under the same gate revision. Ordinary
+indexed AI exposed 854 start-of-tick walk signals. Only seven searches
+matched, worth at most 0.0222 ms/t over 600 ticks before capture or
+validation. Four were partial routes to targets two blocks higher. A
+solver for clear, level floors alone would miss the hard cases.
+
+The gate revision covers scripted edits across both villages, not every
+change to blocks, entity state or path costs. Transformed `WalkNodeEvaluator`
+also runs Sable coordinate hooks and Adapt's `climbNodes`. Reusing a result
+requires accounting for those hooks and every explored alternative, not
+just checking the returned path. No production cache or async solver was
+added. A future trial needs a real source of clustered advance demand.
+
+These are instrumented windows, not paired speed comparisons. The two bases
+had 40 scripted walkers or 16 autonomous walkers in total. Shuttle arrivals
+varied from 22 to 35 per window. The table keeps the first tick and all
+outliers. The final two percentiles coincide because each window has fewer
+than 1,000 samples. Both launches ran at approximately 20 TPS.
+
+| Window | Owner CPU / elapsed ms per tick | Full p50 / p95 / p99 / p99.9=max ms | >50 / >100 ms |
+|---|---:|---:|---:|
+| Shuttle off | 10.41 / 10.57 | 7.45 / 22.50 / 46.72 / 197.80 | 3 / 1 |
+| Shuttle indexed 1 | 7.35 / 7.45 | 6.05 / 8.77 / 28.06 / 102.35 | 1 / 1 |
+| Shuttle indexed 2 | 6.32 / 6.36 | 5.35 / 7.27 / 28.83 / 37.46 | 0 / 0 |
+| Ordinary off | 7.27 / 7.35 | 5.89 / 10.64 / 16.24 / 54.05 | 1 / 0 |
+| Ordinary indexed | 5.21 / 5.28 | 4.57 / 6.61 / 10.46 / 33.03 | 0 / 0 |
+
+Both shuttle spikes above 100 ms missed the reliability target. Neither
+reported generation or GC. The first was the initial measured tick, with
+43.22 ms inside the probe and the remainder outside it. Tick 1031 closed
+the gate. Searches accounted for 43.13 of 101.21 ms owner CPU there. The
+probe cannot attribute the remainder. Other Java processes sampled during
+both launches used at most 1.2% CPU. Host load varied.
+
+Auram 2083 at `35d003e5a53a9d38c2bdd77ff1b61c63f0d6ecba`, AuramChronos
+`5500909eedcd4cf359cbe45b1b0694cc4c8ee068`, 715 loaded mods on Forge
+47.4.10, 16-core Apple M4 Max, Temurin 17.0.18, 20 GiB heap. SHA-256:
+
+- Core 1.0.428 `812e31de6b57fd6756ea4492747b509c2238b22827972ee9a9deb0ae256dc6f0`
+- Chronos 1.0.0 `b96c51b2a80d909635db1dfc36f8efb5d7dd204227854fddf87a07dbae7c63c9`
+- Smoke `09165399084f538b23b13144dbb8f9f58967b416990768801e0b3c0331996001`
+- Stopped seed `level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
+
+Local root `/private/tmp/chronos-routes.y0KlnNea` contains `run.sh`,
+`shuttle` then `ordinary`, both `.load` logs, JSON reports and exported
+`PathFinder.asm` and `WalkNodeEvaluator.asm`. Only the shuttle launch
+exported mixins, with `mixin.debug.export=true` and filter `net.minecraft.world.**`.
+The stopped save was `/private/tmp/chronos2/client-seed/minecraft/saves/auram-world-startup-smoke`.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced
@@ -1980,9 +2053,6 @@ identify the events that invalidate it before adding a binding. A blocked
 hopper still invokes live insertion hooks. It cannot sleep on a local slot
 change alone.
 
-For workers, first measure whether the [bursts of incomplete routes](CHRONOS_BURSTS.md#what-caused-the-spikes)
-repeat with enough warning to prepare a whole search. Count only requests
-predictable from earlier demand. Check the full search frontier, not just
-the chosen route. Compare against reusing the same work inline. If hooks,
-copying or validation consume the budget, keep it native. Prioritize optional
-preparation, never delay a due transfer or a mob's decision.
+For workers, the [whole search probe](#whole-path-searches) ruled out using
+the shuttle script as evidence of ordinary advance demand. Prioritize
+optional preparation, never delay a due transfer or a mob's decision.

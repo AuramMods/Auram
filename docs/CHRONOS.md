@@ -50,6 +50,14 @@ bindings require a source build and explicit switches. The priority queue
 orders optional calculations, never due machine ticks. No live machine
 runs on a worker and no chunk has an independent clock.
 
+**What would make the scheduler pay?** Measure server time removed, not
+jobs dispatched. Skipping 242,688 box visits in each rack trial did not
+reliably reduce server CPU. [Whole path searches](CHRONOS_WORKSHOP.md#whole-path-searches)
+cost 18 to 43 ms on a scripted gate closure, but ordinary villager AI did
+not give the same warning. No worker replaces those searches. The next
+useful test is a busy factory where the same expensive work recurs and a
+real input change tells Chronos exactly when to wake it.
+
 The goal is to keep player interactions responsive as more bases stay loaded.
 Independent calculations for distant bases can use different cores. A base with thousands of idle
 machines should need little work in the first place. A hopper must still see

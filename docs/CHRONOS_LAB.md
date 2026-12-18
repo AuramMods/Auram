@@ -381,6 +381,41 @@ files so they remain visible without implying a match. Select a run in
 **Paired runs** to inspect its full windows, including window 0. A missing
 repeat in any launch leaves the overall drift unavailable.
 
+### Whole path search notice
+
+Use `client_run` and the stopped `world` from [ground navigation](#ground-navigation).
+Run the shuttle and ordinary AI separately. Keep `searchDemand` off for
+performance comparisons. It samples each observed walker twice per tick
+and copies every returned path on the server thread.
+
+```bash
+heap=20G
+notice=(site=poi areas=2 machines=0 villagers=0 drops=0 warmup=120 capture=0 searchDemand=true)
+client_run shuttle-notice "${notice[@]}" walkers=20 change=50 edits=50 shuttle=true \
+  ticks=400 modes=off,indexed,indexed
+client_run ordinary-notice "${notice[@]}" walkers=8 change=0 edits=0 workstations=true \
+  ticks=600 modes=off,indexed
+for run in shuttle-notice ordinary-notice; do
+  python3 -B scripts/chronos_search.py "$series/$run/minecraft" > "$series/$run.json"
+done
+```
+
+`*-searches.json` records actual outer `PathFinder.findPath` calls, not
+every navigation request. Forge START precedes the server counter increment.
+The scorer adds one to the recorded START counter to join the END tick and
+checks that searches do not outnumber outer navigation requests there.
+`previousWalk` matches the prior END destination and origin with no scripted
+gate edit. `currentWalk` tests the signal after fixture inputs. `changedWalk`
+also requires a previous observation with a different or absent destination.
+`1ms` counts a measured wall-clock gap, not guaranteed worker time. The
+server can spend much of that gap answering earlier searches.
+
+`flatStart` requires the exact walk evaluator, a grounded mob, a single goal
+and a path starting at the mob's block. It says nothing about the rest of
+the terrain. `repeated` counts earlier matching origin, goal, search limits
+and gate revision within the window, even across villagers. Neither proves
+that a path can be reused. See [results and limits](CHRONOS_WORKSHOP.md#whole-path-searches).
+
 ### Phase 3 navigation controls
 
 Use the same shell and build as **Same-tick demand**. The one-area sweep
