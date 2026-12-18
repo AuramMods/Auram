@@ -1,4 +1,5 @@
 import csv
+import hashlib
 from base64 import b64encode
 import json
 from contextlib import redirect_stderr, redirect_stdout
@@ -24,16 +25,26 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def dedicated(self, root, command):
+        loaded = dict(loaded=625, auram=dict(sha256='a'), auram_patch_smoke=dict(sha256='b'))
+        (root / 'chronos-loaded.json').write_text(json.dumps(loaded))
+        lab = dict(minimal=False, seed=104729, jars={'Auram.jar': 'a', 'chronos-lab.jar': 'b'}, command=command)
+        (root / 'lab.json').write_text(json.dumps(lab))
+        return lab
+
     def test_timing_trials_distinguish_terrain_and_reject_save_census(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            (root / 'chronos-loaded.json').write_text('{}')
-            lab = dict(minimal=False, seed=104729, jars={}, command=['-Dlab.modes=off'])
+            lab = self.dedicated(root, ['-Dlab.modes=off'])
             def fixture(generator):
                 (root / 'lab.json').write_text(json.dumps(dict(lab, generator=generator)))
                 return environment(root, ['off'])
             self.assertNotEqual(fixture('normal'), fixture('flat'))
             self.assertNotEqual(fixture('normal'), fixture('copy'))
+            lab['jars']['chronos-lab.jar'] = 'wrong'
+            with self.assertRaisesRegex(ValueError, 'loaded auram_patch_smoke'):
+                fixture('copy')
+            lab['jars']['chronos-lab.jar'] = 'b'
             lab['command'].append('-Dlab.saveCensus=true')
             with self.assertRaisesRegex(ValueError, 'save census'):
                 fixture('normal')
@@ -58,12 +69,8 @@ class ChronosTest(unittest.TestCase):
     def test_cold_workshop_cannot_hide_changed_pixels_or_warm_work(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            loaded = dict(auram=dict(sha256='a'), auram_patch_smoke=dict(sha256='b'))
             options = 'site=explorer combined=true modes=off,off,off ticks=2 warmup=0 capture=0 mapInterval=2'
-            lab = dict(minimal=False, seed=104729, jars={'Auram.jar': 'a', 'chronos-lab.jar': 'b'},
-                       command=['-Dlab.' + option for option in options.split()])
-            (root / 'chronos-loaded.json').write_text(json.dumps(loaded))
-            (root / 'lab.json').write_text(json.dumps(lab))
+            self.dedicated(root, ['-Dlab.' + option for option in options.split()])
             tick = dict(generation=False, travel=False, ownerCpu=1000, nanos=1500, intervalCpu=8000, ownerBytes=120,
                         usedHeap=150, gcMillis=0, vanillaTickNanos=1500, wallNanos=5e7, interactionNanos=50)
             work = dict(sensorCalls=0, requestedGc=False, processors=16, areas=1)
@@ -165,13 +172,12 @@ class ChronosTest(unittest.TestCase):
                 mirrored(invalid)
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            (root / 'chronos-loaded.json').write_text('{"loaded":625}')
             command = ['-Dlab.ticks=2', '-Dlab.warmup=100', '-Dlab.modes=' + ','.join(modes)]
-            (root / 'lab.json').write_text(json.dumps(dict(minimal=False, seed=7, jars={}, command=command)))
+            self.dedicated(root, command)
             for index, mode in enumerate(modes):
                 prefix = f'{index}-{mode}'
                 cpu = {0: 900, 5: 10, 6: 11}.get(index, 4 if mode == 'off' else 3)
-                tick = dict(generation=False, travel=False, step=100, ownerCpu=cpu * 1e6, nanos=5e6, intervalCpu=8e6,
+                tick = dict(generation=False, travel=False, nearbyPlayers=0, step=100, ownerCpu=cpu * 1e6, nanos=5e6, intervalCpu=8e6,
                             ownerBytes=120, usedHeap=150, gcMillis=0, vanillaTickNanos=6e6, wallNanos=5e7, interactionNanos=50)
                 if index == 0:
                     tick.update(vanillaTickNanos=150e6, gcMillis=12, generation=True)
@@ -201,6 +207,30 @@ class ChronosTest(unittest.TestCase):
             (root / '3-bottles-workshop.json').write_text(json.dumps(dict(shop, completed={'OPEN': 3})))
             with self.assertRaisesRegex(ValueError, 'completed work differ'):
                 trials([root])
+            command.extend('-Dlab.' + option for option in ('site=workshop', 'workshop=2', 'machines=0', 'drops=0', 'villagers=0'))
+            self.dedicated(root, command)
+            with self.assertRaisesRegex(ValueError, 'wrong station count'):
+                trials([root])
+            command[command.index('-Dlab.workshop=2')] = '-Dlab.workshop=0'
+            self.dedicated(root, command)
+            with self.assertRaisesRegex(ValueError, 'sparse workshop control'):
+                trials([root], sparse_control=True)
+            for path in root.glob('*-workshop.json'):
+                path.unlink()
+            for path in root.glob('*-work.json'):
+                path.write_text(json.dumps(dict(json.loads(path.read_text()), smelts=0, combats=0, journeys=0)))
+            with self.assertRaises(FileNotFoundError):
+                trials([root])
+            control = trials([root], sparse_control=True)
+            self.assertEqual(control['control'], 'sparse')
+            self.assertNotIn('consistent', control)
+            self.assertNotIn('saved', control)
+            self.assertNotIn('saved', control['launches'][0])
+            self.assertEqual(control['modes'], score['modes'])
+            path = root / '3-bottles-work.json'
+            path.write_text(json.dumps(dict(json.loads(path.read_text()), smelts=2)))
+            with self.assertRaisesRegex(ValueError, 'sparse control activity'):
+                trials([root], sparse_control=True)
 
     def test_sensor_trials_keep_real_demand_and_reject_wrong_workers(self):
         arms = 'apply0 apply1 apply2 apply4 legacy0'.split()
@@ -208,7 +238,12 @@ class ChronosTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / 'minecraft'
             root.mkdir()
-            (root / 'chronos-loaded.json').write_text('{"loaded":712}')
+            (root / 'mods').mkdir()
+            loaded = {'loaded': 712}
+            for mod, jar in [('auram', 'AuramCore-memory-fixture.jar'), ('auram_patch_smoke', 'auram-memory-smoke.jar')]:
+                (root / 'mods' / jar).write_bytes(mod.encode())
+                loaded[mod] = dict(sha256=hashlib.sha256(mod.encode()).hexdigest())
+            (root / 'chronos-loaded.json').write_text(json.dumps(loaded))
             (root.parent / 'client.args').write_text('"-Dlab.ticks=2"\n"-Dlab.warmup=0"\n"-Dlab.modes=' + ','.join(modes) + '"')
             for index, mode in enumerate(modes):
                 prefix = f'{index}-{mode}'

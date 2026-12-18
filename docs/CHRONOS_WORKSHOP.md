@@ -2,7 +2,8 @@
 
 **Decision: keep all four Phase 4 sites opt-in.** The [warmed workshop](#preconditioned-workshop)
 allocated about 1 MiB less per server tick, but did not beat the faster
-existing path by more than noise. The [larger storage trial](#storage-repeats)
+existing path by more than noise. A [lower-load repeat](#lower-load-repeat)
+saved CPU in two launches but lost in the third. The [larger storage trial](#storage-repeats)
 cut allocation by 2 MiB/t but lost owner CPU in two of three launches.
 [One worker](#moving-sensor-decision)
 replaced real villager sorts without waiting and saved no measurable CPU.
@@ -334,6 +335,69 @@ table. `*_ms` on machine rows is total ticker elapsed per window, `*_calls`
 is the visit count. Uninstrumented cells are blank, not zero. The nine row
 counts subtract warm-up. `smelts` counts the separate base fixture. The raw
 `walk_poiCpu`, `poi_cpu` and `poi_nanos` columns are totals in nanoseconds.
+
+### Lower-load repeat
+
+On December 17 we repeated the [same orders](CHRONOS_LAB.md#mirrored-timing-trials),
+station layout, stopped `native4` world and timing rules. No other active Java
+client appeared in A or B's 20-second process samples. In C a separate AuramFlow
+client appeared at 22:46:51 EST and ran through shutdown. The one-minute load
+ranges were 2.36–5.21, 2.15–4.97 and 2.36–8.09. Keep C in the record, but
+don't treat it as a quiet replication.
+
+| Launch | Off / prior / apply0 owner ms/t | Saved vs faster existing arm | Absolute off/off drift |
+|---|---|---:|---:|
+| A | 4.531 / 4.887 / 4.602 | −.070 | .620 |
+| B | 4.585 / 4.501 / 4.318 | +.183 | .179 |
+| C | 5.102 / 5.096 / 4.720 | +.376 | .157 |
+
+| 2,280 scored ticks each | Owner / elapsed / process ms/t | KiB/t | Peak MiB | GC ms | Full mean / p50 / p95 / p99 / p99.9 / max ms | >50 / >100 | TPS | Read p95 µs |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| Off | 4.739 / 4.790 / 9.660 | 5,605 | 9,553 | 76 | 4.57 / 3.52 / 8.99 / 12.17 / 16.84 / 41.47 | 0 / 0 | 20.01 | 9.00 |
+| Prior | 4.828 / 4.859 / 9.579 | 5,631 | 9,642 | 40 | 4.63 / 3.69 / 8.65 / 11.66 / 18.02 / 21.46 | 0 / 0 | 20.00 | 8.58 |
+| Apply0 | 4.547 / 4.580 / 9.509 | 4,619 | 9,679 | 46 | 4.36 / 3.33 / 8.45 / 11.62 / 16.53 / 27.65 | 0 / 0 | 20.00 | 7.58 |
+
+All scored and drift windows matched the 3,456-station initial and measured
+counts above. In the first cold off windows, the measured smelts were 1,344,
+1,536 and 1,344 respectively. B and C also measured 192 extra feeding transfers
+each. These windows warmed the JVM and do not enter the comparisons. B's cold
+tick 143 took 56.22 ms (56.13 owner, no reported GC). No other dense tick took
+more than 50 ms. No players were near the fixture and no travel or generation
+was scheduled.
+
+The median gain of .183 ms/t barely exceeded the .179 control drift and the
+.10 floor. **A still lost against off**, so this fails the repeatability rule.
+The clearer result is the 986 KiB/t reduction in owner allocation versus off.
+All arms ran at the 20 TPS cap. Capture was off: the site snapshots verify
+mode and worker count, not per-tick hit counts. Use the separate replays for
+that, not the empty counters here.
+
+Two controls repeated order A with the same base edits and 760 scored ticks
+per arm. A separate AuramFlow client overlapped each (one-minute load ranges
+4.79–9.84 and 5.29–11.34). Neither run had a tick over 50 ms, even in warm-up.
+
+| Control | Owner ms/t off / prior / apply0 | Off/off drift | Full p95 ms off / prior / apply0 |
+|---|---|---:|---|
+| 144 stations | 2.061 / 1.817 / 1.873 | .055 | 3.02 / 2.94 / 2.97 |
+| Sparse | 1.832 / 2.005 / 1.893 | .144 | 2.19 / 2.20 / 2.14 |
+
+The small workshop started each scored window at 208 feeding transfers and
+16 smelts. Each added 32 open, 64 unlocked, 32 unblocked and 752 feeding
+transfers, 16 brews and 48 smelts. Apply0 lost .056 ms/t against prior.
+The sparse control had no stations, smelts, journeys, combat or nearby
+players, but still had the two base hoppers. Its .061 ms/t difference
+against off fell inside drift. Neither single launch proves non-regression.
+The sparse read timer measures the empty probe, not an inventory operation.
+
+[All 55 windows](chronos-workshop-repeat.csv) include the cold and drift
+windows. Reproduce with the [mirrored commands](CHRONOS_LAB.md#mirrored-timing-trials)
+and the same seed 104729 and stopped save. Raw directories in order under
+`/private/tmp/chronos4.0CLObWOx/`: `chronos-t2dusf7x`, `chronos-gsv3dt7t`,
+`chronos-mmhm4nma`, `chronos-fedr4x89`, `chronos-ehkgy0mz`. Load samples:
+`quiet-series.log`. Pack A `76110523be88b533aaad92a3c44312ab1c1cfea9`,
+others `e611183811bbdafb2bdec762351b9f5cd8f5a01d`. All five loaded the
+same 625 entries and both [Core and smoke hashes](#chunk-save-screening)
+from `00f7c29bed08e5c03e930a8f698dad4950689bf1`, without save census.
 
 ### Controls under contention
 
@@ -851,6 +915,27 @@ Both SHA-256 values matched staging. Exported classes showed both probes
 and the existing zero-bit shortcut. Neither window dropped writes. All
 dimensions saved and the process exited normally.
 
+### Who writes level.dat?
+
+The pack already moves this write off the server thread. In the exported
+`LevelStorageSource$LevelStorageAccess`, Fabric's registry save runs at entry
+and `ForgeHooks.writeAdditionalLevelSaveData` runs before the temporary file
+is opened. FastAsyncWorldSave cancels the original method at that point for
+the non-null save tag and submits the write to its executor. The call to
+`NbtIo.writeCompressed` in the original method is **not** evidence that the
+owner compressed the file. Moving that call to Chronos would not remove the
+cost of constructing the tag or writing a separate registry file.
+
+```sh
+cd /private/tmp/chronos4.0CLObWOx/chronos-2rhd7pin
+javap -p -c '.mixin.out/class/net/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess.class'
+```
+
+The exported preview pilot, terrain census and repeat A all staged
+`fastasyncworldsave-1.20.1-2.6.jar` with SHA-256
+`31283f2d8ad9462cb9619cc1bd2e61afa24939b91dcf46c87d5495e3c61207f7`.
+No Chronos save or compression hook was added.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduce work
@@ -858,7 +943,7 @@ but do not establish a repeatable net win. One worker replaced real sorts
 without improving owner CPU. More workers did not consistently help. The
 contention, variable AI progress and observed spikes also rule out a claim
 of control non-regression. Keep the four experiments behind independent
-commands and repeat the mirrored trials on a quiet host before promotion.
+commands. Lower host load alone did not make the machine gain repeatable.
 
 For hoppers, keep the real section search. Do not cache absence across
 calls or bypass Pehkui. The section screen measured only a small saving
@@ -866,8 +951,8 @@ even before accounting for the remaining queries and live validation.
 
 The [storage repeats](#storage-repeats) did not justify raising the machine
 count again. Keep [locked contacts](#locked-hopper-contacts) native too.
-On a quiet host repeat the preconditioned comparison and ordinary controls
-before considering promotion. Require matched work, positive savings in
+Next, rotate treatments within each window so slow drift affects all arms,
+including a second off control. Require matched work, positive savings in
 every JVM against the faster of prior and off, and a median above both
 0.10 ms/t and median absolute off/off drift. Recheck tails separately.
 

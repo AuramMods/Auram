@@ -848,6 +848,24 @@ off,prior,apply0,prior,off,apply0,off,off,apply0,off,prior
 off,prior,apply0,apply0,prior,off,off,off,off,prior,apply0
 ```
 
+For ordinary and sparse controls, repeat the first order with two areas,
+`site=workshop`, `stagger=true`, `settled=true`, `capture=0`, `machines=0`,
+`villagers=0` and `drops=0`. Keep `warmup=100` and `ticks=380`. Set
+`workshop=8` for 144 stations or `workshop=0` for the sparse control. The
+latter still has one base hopper per area and the two scheduled power edits.
+
+```sh
+python3 scripts/chronos_trials.py "$ordinary"
+python3 scripts/chronos_trials.py --sparse-control "$sparse"
+```
+
+The sparse report retains drift, timings and reliability, without scoring a
+machine win. It requires explicit zero fixture counts, no workshop reports,
+no map cadence and no measured smelts, combat, journeys or nearby players.
+A missing workshop report in a regular trial is an error, not a zero. Use
+each control as its own run. Both trial scorers compare the loaded production
+and smoke hashes against the staged jars (dedicated manifest or client copy).
+
 For the storage-heavy version use the same orders, `--timeout 1200`,
 `areas=3`, `workshop=256`, `capture=0` and
 `rows=OPEN,LOCKED,BLOCKED,FEEDING,EMPTY_STAND,BOTTLES,BREW`. Keep

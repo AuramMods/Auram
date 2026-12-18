@@ -115,13 +115,6 @@ def score(directories, timing, cold_first=False):
             expected = loaded, installed, options
         if expected != (loaded, installed, options) or options['site'] != 'explorer':
             raise ValueError('Unmatched fixture or installation')
-        if isinstance(installed, dict):
-            jars, production, smoke = installed, 'AuramCore-memory-fixture.jar', 'auram-memory-smoke.jar'
-        else:
-            jars, production, smoke = installed[2], 'Auram.jar', 'chronos-lab.jar'
-        for name, jar in [('auram', production), ('auram_patch_smoke', smoke)]:
-            if loaded[name]['sha256'] != jars.get(jar):
-                raise ValueError('Loaded jar differs from launch manifest')
         replay = options.get('mapReplay') == 'true'
         combined = options.get('combined') == 'true'
         capture = int(options['capture'])

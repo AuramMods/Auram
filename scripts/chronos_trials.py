@@ -52,12 +52,19 @@ def environment(directory, modes):
     manifest = directory / 'lab.json'
     if manifest.exists():
         lab = json.loads(manifest.read_text())
-        installed = lab['minimal'], lab['seed'], lab['jars'], lab.get('generator')
+        jars = lab['jars']
+        installed = lab['minimal'], lab['seed'], jars, lab.get('generator')
+        production, smoke = 'Auram.jar', 'chronos-lab.jar'
     else:
         installed = {}
         for jar in (directory / 'mods').glob('*.jar'):
             with jar.open('rb') as stream:
                 installed[jar.name] = hashlib.file_digest(stream, 'sha256').hexdigest()
+        jars = installed
+        production, smoke = 'AuramCore-memory-fixture.jar', 'auram-memory-smoke.jar'
+    for mod, jar in [('auram', production), ('auram_patch_smoke', smoke)]:
+        if not jars.get(jar) or loaded.get(mod, {}).get('sha256') != jars[jar]:
+            raise ValueError(f'{directory}: loaded {mod} differs from {jar}')
     options = lab_options(directory, modes)
     if options.get('saveCensus', 'false').lower() == 'true':
         raise ValueError(f'{directory}: save census is not a timing trial')
@@ -81,7 +88,7 @@ def reliability(rows):
                 withGeneration=sum(row['generation'] for row in spikes))
 
 
-def trials(directories):
+def trials(directories, *, sparse_control=False):
     if len({path.resolve() for path in directories}) != len(directories):
         raise ValueError('Repeated launch directory')
     by_mode, savings, activity = defaultdict(list), defaultdict(list), defaultdict(Counter)
@@ -95,6 +102,11 @@ def trials(directories):
         modes = [label[1] for label in labels]
         baseline, first, control = mirrored(modes)
         loaded, installed, options = environment(directory, modes)
+        if sparse_control and (baseline != 'off' or options.get('site') != 'workshop'
+                or any(options.get(key) != '0' for key in ('workshop', 'machines', 'drops', 'villagers'))
+                or options.get('walkers', '0') != '0' or options.get('mapInterval', '0') != '0'
+                or any(directory.glob('*-workshop.json'))):
+            raise ValueError(f'{directory}: expected a sparse workshop control')
         owner, windows = {}, {}
         for index, path in enumerate(paths):
             prefix = path.name.removesuffix('-ticks.json')
@@ -114,13 +126,19 @@ def trials(directories):
                 raise ValueError(f'{prefix}: unexpected active session')
             if work['sensorCalls'] or work['requestedGc'] or any(row['generation'] or row['travel'] for row in rows):
                 raise ValueError(f'{prefix}: unexpected probes, GC requests or travel')
-            if baseline == 'off':
+            if sparse_control:
+                if work['smelts'] or work['combats'] or work['journeys'] or any(row['nearbyPlayers'] for row in rows):
+                    raise ValueError(f'{prefix}: unexpected sparse control activity')
+                fixture = None
+            elif baseline == 'off':
                 shop = json.loads((directory / f'{prefix}-workshop.json').read_text())
                 if shop['costs'] or shop['events']:
                     raise ValueError(f'{prefix}: instrumented workshop')
                 fixture = shop['stations'], shop['completed'], shop.get('initial')
                 if not fixture[0] or not any((measured_work(shop) or shop['completed']).values()):
                     raise ValueError(f'{prefix}: inactive workshop')
+                if 'workshop' in options and fixture[0] != int(options['workshop']) * work['areas'] * len(fixture[1]):
+                    raise ValueError(f'{prefix}: wrong station count')
             else:
                 villages = json.loads((directory / f'{prefix}-village.json').read_text())
                 if not work['stationary'] or not all(row['nearbyPlayers'] for row in rows) or not villages:
@@ -166,18 +184,25 @@ def trials(directories):
                         raise ValueError(f'{prefix}: wrong machine site')
         noise.append(abs(owner[control] - owner[control - 1]))
         means = {modes[index]: (owner[index] + owner[len(paths) - 1 - (index - first.start)]) / 2 for index in first}
-        saved = owner_savings(means, baseline)
-        for mode, value in saved.items():
-            savings[mode].append(value)
-        launches.append(dict(path=str(directory), owner=means, saved=saved, drift=noise[-1], windows=windows,
-                             controls=[owner[index] for index in range(first.stop, control + 1)]))
+        launch = dict(path=str(directory), owner=means, drift=noise[-1], windows=windows,
+                      controls=[owner[index] for index in range(first.stop, control + 1)])
+        if not sparse_control:
+            launch['saved'] = owner_savings(means, baseline)
+            for mode, value in launch['saved'].items():
+                savings[mode].append(value)
+        launches.append(launch)
+    pooled_modes = {key: pooled(rows) for key, rows in by_mode.items()}
+    if sparse_control:
+        return dict(control='sparse', launches=launches, drift=median(noise), modes=pooled_modes)
     return dict(launches=launches, drift=median(noise), threshold=max(.1, median(noise)),
                 consistent={key: len(values) >= 3 and min(values) > 0 for key, values in savings.items()},
                 saved={key: median(values) for key, values in savings.items()},
-                modes={key: pooled(rows) for key, rows in by_mode.items()}, activity=activity)
+                modes=pooled_modes, activity=activity)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directories', nargs='+', type=Path)
-    print(json.dumps(trials(parser.parse_args().directories), indent=2))
+    parser.add_argument('--sparse-control', action='store_true', help='Score base fixtures without workshop stations, not savings')
+    args = parser.parse_args()
+    print(json.dumps(trials(args.directories, sparse_control=args.sparse_control), indent=2))
