@@ -32,6 +32,31 @@ Copy `performance/aurambench` and use `--recipes DIR` with `list` or `run` to va
 
 Use `requires` for dependencies and `assertions` for minimum measured counters. Missing evidence invalidates the run. Timed `actions` have a simulation `tick` and `kind` (`swing`, `sparks`, `lightning`); `captures` have a route `atMs` and short `label`. Neither accepts scripts. Add `suites/<id>.json` with `schema: 1`, `id`, `revision` and an ordered array of scene selectors named `scenes`. Suites cannot include suites. See the shipped recipes for examples.
 
+## Terrain and fixtures
+
+Use `--radius 128` for the reference disk or `--radius 256` to expand it. Pass a stopped preparation as `--snapshot` to add a second dimension, e.g. `--dimension minecraft:the_nether --radius 64`. Use the smaller route-only preparation for routine runs. `overworld.frontier` must start without a snapshot. `overworld.lod` separately requests and confirms the remote client's Voxy sections. Ordinary flybys do not claim a warm Voxy cache. Look for the required and received counts in the take's `lod.json`.
+
+```sh
+auram bench package terrain --output terrain.abworld --compare-gzip --json
+auram bench import terrain.abworld --sha256 "$TRUSTED_SHA256" --output restored
+auram bench fetch "$HTTPS_URL" --bytes "$SIZE" --sha256 "$TRUSTED_SHA256" --output restored2
+```
+
+The file contains a versioned stream of whole files compressed with Zstandard, not a rewritten region database. Use the size and SHA-256 from an independently trusted source. Do not distribute personal saves. The cache resumes incomplete transfers and verifies the complete object before extraction. Keep `plan.json`, `summary.json` and the stopped `world` together. Two locally generated worlds with the same seed are not identical snapshots. Compare `inputs.json` world hashes.
+
+`endurance` mixes flying, production, portal transit, mirrors, MiniScaled, a moving Sable vessel, lightning, particles and high-FOV turns. Run individual IDs from `list` for short investigations. The miniature check counts previews on the client; the airship check combines client visibility of the sublevel with server displacement. The whiplash scene requires a first-person hand swing. Do not treat them as pixel verification.
+
+## Record a base
+
+Run `auram bench author my.base --pack "$PACK" --snapshot terrain --output base --accept-eula` from a signed-in launcher environment. Build the machines in the disposable world. Stand at the starting view and enter `/bench pose 0`, then `/bench capture exterior`. Move to the next view and enter `/bench pose 5000` and `/bench action sparks`. End with `/bench pose 10000` and `/bench finish`. Times are milliseconds from the start, not recorder wall time. Use `/bench clear` to reset the path without deleting builds. Stay in one dimension, finish on a whole second and put markers before the end. Wait for both processes to exit before using the snapshot.
+
+```sh
+auram bench list --recipes base/recipes --json
+auram bench run my.base --recipes base/recipes --snapshot base --pack "$PACK" --output tour --hidden --accept-eula
+```
+
+Edit `base/recipes/scenes/my.base.json` to change easing or add poses. Keep an immutable copy of the original stopped world. A tour measures your build as saved; add a fixture-specific output counter before claiming a production rate.
+
 ## Reading a run
 
 Progress goes to stderr. `--json` makes progress line-delimited JSON. Stdout carries the result. A completed run exits 0. Argument syntax errors exit 2, incomplete captures exit 3, and Ctrl+C exits 130. The runner writes `summary.json` as incomplete first. Only the final complete result counts. Keep local logs private.

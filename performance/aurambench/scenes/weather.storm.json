@@ -1,0 +1,12 @@
+{
+  "schema":1,"id":"weather.storm","revision":2,"title":"Thunder and fireworks",
+  "fixture":"storm","dimension":"minecraft:overworld","seed":104729,
+  "seconds":45,"warmMs":12000,"sampleMs":500,"margin":7,"time":17800,"weather":"thunder","reset":"rebuild","looping":true,
+  "requires":["terrain","meshes"],"assertions":{"moving":1,"actions":2,"stormframes":1,"thunder":1},
+  "route":[
+    {"atMs":0,"pose":[38,119,-18,-12,10],"ease":"smooth"},
+    {"atMs":3000,"pose":[58,124,-16,9,5],"ease":"smooth"},
+    {"atMs":6000,"pose":[38,119,-18,-12,10],"ease":"smooth"}
+  ],"actions":[{"tick":0,"kind":"sparks"},{"tick":8,"kind":"sparks"},{"tick":16,"kind":"sparks"},{"tick":23,"kind":"lightning"},{"tick":24,"kind":"sparks"},{"tick":32,"kind":"sparks"},{"tick":40,"kind":"sparks"},{"tick":48,"kind":"sparks"},{"tick":56,"kind":"sparks"},{"tick":64,"kind":"sparks"},{"tick":72,"kind":"sparks"},{"tick":80,"kind":"sparks"},{"tick":87,"kind":"lightning"},{"tick":88,"kind":"sparks"},{"tick":96,"kind":"sparks"},{"tick":104,"kind":"sparks"},{"tick":112,"kind":"sparks"}],
+  "captures":[{"atMs":1250,"label":"flash"}]
+}

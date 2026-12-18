@@ -25,10 +25,12 @@ final class Host {
     private Window window;
     private Window.Trace ticks;
     private long begin, nextUpdate, tickNumber, prepared, deadline;
-    private int movingTicks, actionIndex;
+    private int movingTicks, actionIndex, generated;
     private double lastX, lastZ, distance;
     private Workshop workshop;
     private Gallery gallery;
+    private Miniatures miniatures;
+    private Airship airship;
     private Corridor destination;
     private long traverseNs;
     private Corridor corridor;
@@ -40,6 +42,11 @@ final class Host {
         MinecraftForge.EVENT_BUS.addListener(this::started);
         MinecraftForge.EVENT_BUS.addListener(this::tick);
         MinecraftForge.EVENT_BUS.addListener(this::traversed);
+        MinecraftForge.EVENT_BUS.addListener(this::loaded);
+    }
+
+    private void loaded(net.minecraftforge.event.level.ChunkEvent.Load event) {
+        if (phase == Phase.CAPTURE && event.getLevel() == level && event.isNewChunk() && window.contains(bench.now())) generated++;
     }
 
     private void traversed(art.arcane.portalforge.api.PortalTraverseEvent event) {
@@ -76,7 +83,7 @@ final class Host {
         traverseNs = 0;
         phase = Phase.TERRAIN;
         deadline = bench.now() + 900_000_000_000L;
-        tickNumber = actionIndex = movingTicks = 0;
+        tickNumber = actionIndex = movingTicks = generated = 0;
         distance = 0;
         events.clear();
         bench.stage("Preparing route");
@@ -90,6 +97,12 @@ final class Host {
         if (player != null) {
             player.setGameMode(GameType.SPECTATOR);
             player.teleportTo(level, lastX, start.posY(), lastZ, start.yaw(), start.pitch());
+            if (scene.fixture().equals("whiplash")) {
+                player.setGameMode(GameType.CREATIVE);
+                player.getAbilities().flying = true;
+                player.onUpdateAbilities();
+                player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+            }
         }
         switch (scene.fixture()) {
             case "factory" -> {
@@ -98,7 +111,9 @@ final class Host {
                 }
                 workshop = new Workshop(level);
             }
-            case "terrain", "frontier", "authored" -> {}
+            case "terrain", "frontier", "authored", "storm", "whiplash" -> {}
+            case "miniature" -> miniatures = new Miniatures(level);
+            case "airship" -> airship = new Airship(level);
             case "crossing", "mirrors" -> gallery = new Gallery(level.getServer(), scene.crossing());
             default -> throw new IllegalArgumentException("Unsupported fixture " + scene.fixture());
         }
@@ -149,6 +164,7 @@ final class Host {
             throw new IllegalStateException("Timed out in " + phase + ": " + waiting);
         }
         Scene scene = bench.scene();
+        if (airship != null) airship.update(phase == Phase.CAPTURE ? time - window.startNs() : 0);
         switch (phase) {
             case JOIN -> {
                 if (player != null && player.serverLevel().dimension() == Level.OVERWORLD) beginScene(server);
@@ -215,6 +231,12 @@ final class Host {
                 if (!bench.plan.headless() && !bench.exists(bench.local("client-done"))) return;
                 if (workshop != null) { workshop.close(); workshop = null; }
                 if (gallery != null) { gallery.close(); gallery = null; }
+                if (airship != null) { airship.close(); airship = null; }
+                if (miniatures != null) { miniatures.close(); miniatures = null; }
+                if (player != null && scene.fixture().equals("whiplash")) {
+                    player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+                    player.setGameMode(GameType.SPECTATOR);
+                }
                 for (var pos : forced) level.setChunkForced(pos.getX(), pos.getZ(), false);
                 forced.clear();
                 if (bench.advance()) beginScene(server);
@@ -255,6 +277,9 @@ final class Host {
         counters.put("moving", movingTicks);
         counters.put("maxTravel", distance);
         counters.put("actions", events.size());
+        counters.put("generatedchunks", generated);
+        if (airship != null) counters.put("shipcm", airship.distanceCm());
+        if (bench.scene().fixture().equals("storm")) counters.put("thunder", level.isThundering() ? 1 : 0);
         if (gallery != null) {
             counters.put("crossings", traverseNs > 0 ? 1 : 0);
             counters.put("traversens", traverseNs);

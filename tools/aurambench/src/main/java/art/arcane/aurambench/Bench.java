@@ -19,7 +19,7 @@ import java.util.Map;
 public final class Bench {
     record Terrain(String dimension, int radius) {}
     record Plan(int schema, long owner, long durationMs, long warmupMs, Terrain terrain,
-                boolean headless, List<Scene.Take> takes) {}
+                boolean headless, List<Scene.Take> takes, String author, long seed) {}
     private final Path root;
     final Plan plan;
     private final long offset;
@@ -33,7 +33,7 @@ public final class Bench {
         root = Path.of(System.getProperty("aurambench.dir"));
         plan = read("plan", Plan.class);
         if (plan.schema != 2 || plan.durationMs <= 0 || plan.warmupMs < 0
-                || plan.terrain == null && (plan.takes == null || plan.takes.isEmpty())) {
+                || plan.terrain == null && plan.author == null && (plan.takes == null || plan.takes.isEmpty())) {
             throw new IllegalArgumentException("Invalid benchmark plan");
         }
         side = FMLEnvironment.dist == Dist.CLIENT ? "client" : "server";
@@ -52,6 +52,7 @@ public final class Bench {
         write(side + "-clock", Map.of("offsetNs", offset, "sampleSpanNs", smallest, "pid", ProcessHandle.current().pid()));
         if (FMLEnvironment.dist == Dist.CLIENT) new Flight(this);
         else if (plan.terrain != null) new Pregenerate(this, plan.terrain);
+        else if (plan.author != null) new Author(this);
         else new Host(this);
     }
 
@@ -74,7 +75,7 @@ public final class Bench {
     }
 
     void stage(String value) {
-        if (plan.terrain() == null) value = (index + 1) + "/" + plan.takes().size() + " " + scene().id() + ": " + value;
+        if (plan.terrain() == null && plan.author() == null) value = (index + 1) + "/" + plan.takes().size() + " " + scene().id() + ": " + value;
         if (lastStage.equals(value)) return;
         lastStage = value;
         var entry = Map.of("timeNs", now(), "phase", value);

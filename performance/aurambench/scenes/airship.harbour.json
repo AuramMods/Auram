@@ -1,0 +1,13 @@
+{
+  "schema":1,"id":"airship.harbour","revision":1,"title":"Aeronautics flypast",
+  "fixture":"airship","dimension":"minecraft:overworld","seed":104729,
+  "seconds":48,"warmMs":6000,"sampleMs":1000,"margin":7,"time":11800,"weather":"clear","reset":"rebuild","looping":true,
+  "requires":["terrain","meshes"],"assertions":{"moving":1,"shipcm":100,"shipframes":1},
+  "route":[
+    {"atMs":0,"pose":[0,204,-21,0,0],"ease":"smooth"},
+    {"atMs":4000,"pose":[18,213,-15,18,28],"ease":"smooth"},
+    {"atMs":8000,"pose":[0,205,-14,0,7],"ease":"smooth"},
+    {"atMs":12000,"pose":[-18,200,-16,-18,-12],"ease":"smooth"},
+    {"atMs":16000,"pose":[0,204,-21,0,0],"ease":"smooth"}
+  ],"actions":[],"captures":[{"atMs":3700,"label":"envelope"}]
+}

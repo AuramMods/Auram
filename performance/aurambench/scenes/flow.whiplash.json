@@ -1,0 +1,16 @@
+{
+  "schema":1,"id":"flow.whiplash","revision":2,"title":"Stillness to Quake Pro",
+  "fixture":"whiplash","dimension":"minecraft:overworld","seed":104729,"fov":110,
+  "seconds":48,"warmMs":6000,"sampleMs":250,"margin":7,"time":1000,"weather":"clear","reset":"rebuild","looping":true,
+  "requires":["terrain","meshes"],"assertions":{"moving":1,"actions":1,"handframes":1},
+  "route":[
+    {"atMs":0,"pose":[80,131,0,0,20],"ease":"hold"},
+    {"atMs":3000,"pose":[80,131,0,0,20],"ease":"linear"},
+    {"atMs":3240,"pose":[84,130,5,185,-13],"ease":"linear"},
+    {"atMs":3800,"pose":[72,126,20,-210,35],"ease":"linear"},
+    {"atMs":5000,"pose":[36,123,-34,200,7],"ease":"smooth"},
+    {"atMs":6300,"pose":[105,140,-26,366,22],"ease":"smooth"},
+    {"atMs":8000,"pose":[80,131,0,360,20],"ease":"linear"}
+  ],"actions":[{"tick":44,"kind":"swing"},{"tick":59,"kind":"swing"},{"tick":68,"kind":"swing"},{"tick":82,"kind":"swing"},{"tick":98,"kind":"swing"},{"tick":119,"kind":"swing"}],
+  "captures":[{"atMs":1600,"label":"idle"},{"atMs":3120,"label":"whip"},{"atMs":4200,"label":"sword"}]
+}

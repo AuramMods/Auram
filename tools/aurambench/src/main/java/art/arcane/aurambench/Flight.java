@@ -20,9 +20,10 @@ final class Flight {
     private Window window;
     private Window warm;
     private Window.Trace frames;
+    private LodCoverage coverage;
     private long joined, ready, begin, nextCheck, confirmAfter;
     private boolean finished, warmed, announced;
-    private int defaultFov, warmFrames, moving;
+    private int defaultFov, warmFrames, moving, previews, handFrames, stormFrames, shipFrames;
     private Pose last;
     private long portalViews, nestedViews, geometryViews, destinationNs;
     private boolean measuring;
@@ -76,7 +77,13 @@ final class Flight {
             return;
         }
         var player = game.player;
-        Scene scene = bench.scene();
+        if (bench.plan.author() != null && bench.exists("authored")) {
+            finished = true;
+            bench.write("client-done", Map.of("timeNs", time));
+            game.stop();
+            return;
+        }
+        Scene scene = bench.plan.author() == null ? bench.scene() : null;
         if (window == null) {
             if (time < nextCheck && warm == null) return;
             nextCheck = time + 100_000_000;
@@ -103,8 +110,13 @@ final class Flight {
                 }
                 return;
             }
+            if (scene == null) {
+                bench.stage("Authoring: use /bench pose 0 to begin");
+                return;
+            }
             if (player == null || game.level == null || !game.level.dimension().location().toString().equals(scene.dimension())
-                    || !player.isSpectator() || !announced && !bench.exists(bench.local("prepared"))) {
+                    || (scene.fixture().equals("whiplash") ? !player.isCreative() : !player.isSpectator())
+                    || !announced && !bench.exists(bench.local("prepared"))) {
                 bench.stage("Connecting" + (game.screen == null ? "" : ": " + game.screen.getClass().getSimpleName()));
                 return;
             }
@@ -147,6 +159,23 @@ final class Flight {
                 bench.stage("Waiting for Optics portal draws");
                 return;
             }
+            if (scene.requires().contains("lod")) {
+                if (coverage == null) coverage = new LodCoverage(scene);
+                String reason = coverage.prepare(game.level, time);
+                if (reason != null) { bench.stage(reason); return; }
+            }
+            if (scene.fixture().equals("miniature") && Miniatures.previews(game.level) < 28) {
+                bench.stage("Receiving MiniScaled previews");
+                return;
+            }
+            if (scene.fixture().equals("airship") && !shipPresent(game)) {
+                bench.stage("Receiving airship");
+                return;
+            }
+            if (scene.fixture().equals("whiplash") && (player.getMainHandItem().isEmpty() || !player.getAbilities().flying)) {
+                bench.stage("Equipping benchmark player");
+                return;
+            }
             if (ready == 0) ready = time;
             if (time - joined < bench.plan.warmupMs() * 1_000_000 || time - ready < 2_000_000_000L) {
                 bench.stage("Warming up");
@@ -165,6 +194,10 @@ final class Flight {
             if (warmFrames == 0) throw new IllegalStateException("No frames during warm pass");
             if (!warmed) {
                 display(game);
+                bench.write(bench.local("lod"), coverage != null ? coverage.report() : Map.of(
+                        "cache", bench.local("").equals("take-1/") ? "cold-process" : "shared-process",
+                        "scope", me.cortex.voxy.client.network.ClientLodStream.hasScope(),
+                        "received", me.cortex.voxy.client.network.ClientLodStream.getReceivedSectionCount()));
                 frames = new Window.Trace(bench.file(bench.local("frames.csv")));
                 bench.write(bench.local("warmed"), Map.of("joinedNs", joined, "readyNs", ready, "timeNs", time, "warmFrames", warmFrames,
                         "width", game.getWindow().getWidth(), "height", game.getWindow().getHeight(),
@@ -181,11 +214,14 @@ final class Flight {
             bench.write(bench.local("client-done"), Map.of("lost", frames.finish(), "timeNs", time,
                     "counters", Map.of("motion", moving, "views", PortalDraws.views - portalViews,
                             "nested", PortalDraws.nested - nestedViews, "geometry", PortalDraws.geometry - geometryViews,
-                            "destinationns", destinationNs)));
+                            "destinationns", destinationNs, "previews", previews, "handframes", handFrames,
+                            "stormframes", stormFrames, "shipframes", shipFrames)));
             if (bench.advance()) {
                 ready = warmFrames = moving = 0;
+                previews = handFrames = stormFrames = shipFrames = 0;
                 window = warm = null;
                 frames = null;
+                coverage = null;
                 last = null;
                 announced = warmed = measuring = false;
                 destinationNs = 0;
@@ -212,9 +248,23 @@ final class Flight {
             return;
         }
         Pose pose = scene.at(time - window.startNs());
+        switch (scene.fixture()) {
+            case "miniature" -> { if (previews < 28) previews = Miniatures.previews(game.level); }
+            case "whiplash" -> {
+                if (player.swinging && !player.getMainHandItem().isEmpty() && game.options.getCameraType().isFirstPerson()
+                        && !game.options.hideGui) handFrames++;
+            }
+            case "airship" -> { if (shipPresent(game)) shipFrames++; }
+            case "storm" -> { if (game.level.isRaining()) stormFrames++; }
+        }
         if (last != null && !last.equals(pose)) moving++;
         last = pose;
         position(game, pose);
+    }
+
+    private boolean shipPresent(Minecraft game) {
+        var container = dev.ryanhcode.sable.api.sublevel.SubLevelContainer.getContainer(game.level);
+        return container != null && !container.getAllSubLevels().isEmpty();
     }
 
     private void position(Minecraft game, Pose pose) {
