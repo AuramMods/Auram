@@ -55,10 +55,39 @@ class ChronosTest(unittest.TestCase):
                       ownerBytes=100, usedHeap=200, gcMillis=0, interactionNanos=0, wallNanos=50_000_000)
                  for step in (1, 2)]
         self.assertEqual(range_window(samples, ticks, 16, False)['machineCpuMsPerTick'], .15)
+        active = [row | dict(ticking=9, advanced=9, nativeRuns=0) for row in samples]
+        self.assertEqual(range_window(active, ticks, 16, False, 'apply0', active_control=True,
+                                      totals=dict(denied=0, adjacent=0, skipped=0))['machineCpuMsPerTick'], .15)
+        with self.assertRaises(ValueError):
+            range_window(samples, ticks, 16, False, active_control=True)
         with self.assertRaises(ValueError):
             range_window([samples[0], samples[1] | dict(advanced=1)], ticks, 16, False)
         with self.assertRaises(ValueError):
             range_window(samples, [ticks[0], ticks[1] | dict(stages={})], 16, False)
+
+    def test_range_grouping_checks_independent_runs_and_same_tick_replacement(self):
+        ticks = [dict(serverTick=step + 11) for step in range(120)]
+        samples = []
+        for step in range(120):
+            active = 20 <= step < 50 or 80 <= step < 110
+            samples.append(dict(step=step, installed=144, visits=144 if active else 11, runs=11, nativeRuns=11,
+                                calls=144 if active else 0, retired=2 if step in (10, 35, 65, 90) else 0,
+                                ticking=9 if active else 0, advanced=9 if active else 0))
+        totals = dict(denied=660, adjacent=7980, skipped=7980)
+
+        def score(rows, counts=totals):
+            return range_window(rows, ticks, 16, True, 'apply0', changes=True, totals=counts)
+
+        self.assertEqual(score(samples)['visits'], 9300)
+        for step, change in [(20, dict(visits=11)), (65, dict(retired=1)), (80, dict(calls=143)),
+                             (110, dict(nativeRuns=10)), (119, dict(visits=144))]:
+            with self.assertRaises(ValueError):
+                score(samples[:step] + [samples[step] | change] + samples[step + 1:])
+        with self.assertRaises(ValueError):
+            score(samples, totals | dict(skipped=7979))
+        native = [row | dict(visits=144) for row in samples]
+        self.assertEqual(range_window(native, ticks, 16, True, 'shadow', changes=True,
+                                      totals=totals | dict(skipped=0))['visits'], 17280)
 
     def test_flight_distinguishes_gap_work_from_slow_tick_cost(self):
         ticks = [dict(serverTick=number, vanillaTickNanos=30_000_000, interactionNanos=0, ownerCpu=1_000_000,

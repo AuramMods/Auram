@@ -77,20 +77,31 @@ def screen(capture, ticks, order):
                 timing=pooled([ticks]))
 
 
-def range_window(samples, ticks, per_chunk, probe):
+def range_window(samples, ticks, per_chunk, probe, mode='off', active_control=False, changes=False, totals=None):
     count = 9 * per_chunk
-    if len(samples) != len(ticks) or len(ticks) < 2 or probe and (not count or len(ticks) <= 110):
+    if (len(samples) != len(ticks) or len(ticks) < 2 or probe and (not count or len(ticks) <= 110 or active_control)
+            or changes and not probe or mode not in ('off', 'shadow', 'apply0')):
         raise ValueError('Incomplete range replay')
+    adjacent = 0
     for step, (row, tick) in enumerate(zip(samples, ticks)):
-        active = probe and (20 <= step < 50 or 80 <= step < 110)
-        expected = 9 if active else 0
+        active = active_control or probe and (20 <= step < 50 or 80 <= step < 110)
+        expected = 9 if active and count else 0
         if (row['step'] != step or tick['serverTick'] != ticks[0]['serverTick'] + step or row['installed'] != count
+                or row.get('retired', 0) != (2 if changes and step in (10, 35, 65, 90) else 0)
                 or row['ticking'] != expected or row['advanced'] != expected):
             raise ValueError(f'Range or hopper clock mismatch at step {step}')
-        valid_runs = 9 <= row['runs'] <= count if probe else row['runs'] == 0
-        if (not valid_runs or row['visits'] != (count if probe else 0)
-                or row['calls'] != (count if active else 0)):
+        runs = row['nativeRuns'] if mode != 'off' else row.get('nativeRuns', row['runs'])
+        valid_runs = 9 <= runs <= count if probe else runs == 0
+        if probe and not active:
+            adjacent += count - runs
+        visits = runs if mode == 'apply0' and not active else count
+        if (not valid_runs or row['runs'] != runs or row['visits'] != (visits if probe else 0)
+                or row['calls'] != (count if probe and active else 0)):
             raise ValueError(f'Unexpected range visits or dispatch at step {step}')
+    if mode != 'off':
+        if (not totals or totals['adjacent'] < adjacent or totals['skipped'] != (totals['adjacent'] if mode == 'apply0' else 0)
+                or count > 1 and not active_control and not totals['adjacent']):
+            raise ValueError('Missing or inconsistent range decisions')
     if probe:
         return dict(machines=count, visits=sum(row['visits'] for row in samples),
                     calls=sum(row['calls'] for row in samples), maxRuns=max(row['runs'] for row in samples))
@@ -102,26 +113,42 @@ def range_window(samples, ticks, per_chunk, probe):
 
 
 def windows(directory):
-    count = len(list(directory.glob('*-ticks.json')))
-    loaded, _, options = environment(directory, ['off'] * count)
+    paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
+    modes = [path.name.split('-')[1] for path in paths]
+    count = len(modes)
+    loaded, _, options = environment(directory, modes)
     flight = options.get('distanceFlight') == 'true'
     if not count or sum((flight, 'range' in options)) != 1:
         raise ValueError('Choose either lab.distanceFlight or lab.range')
+    if any(mode != 'off' for mode in modes) and (flight or options.get('site') != 'range'):
+        raise ValueError('Only the range replay supports live controls')
     if not flight:
         sizes = [int(size) for size in options['range'].split(',')]
         if len(sizes) != count:
             raise ValueError('Expected one machine count per window')
     scores = []
-    for phase in range(count):
-        ticks = json.loads((directory / f'{phase}-off-ticks.json').read_text())
+    for phase, mode in enumerate(modes):
+        prefix = f'{phase}-{mode}'
+        ticks = json.loads((directory / f'{prefix}-ticks.json').read_text())
         if len(ticks) != int(options.get('ticks', 240)):
             raise ValueError(f'Incomplete window {phase}')
         if flight:
             capture = json.loads((directory / f'{phase}-off-distance.json').read_text())
             scores.append(screen(capture, ticks, options.get('distanceOrder') == 'true'))
         else:
-            samples = json.loads((directory / f'{phase}-off-range.json').read_text())
-            scores.append(range_window(samples, ticks, sizes[phase], options.get('rangeProbe') == 'true'))
+            samples = json.loads((directory / f'{prefix}-range.json').read_text())
+            totals = None
+            if mode != 'off':
+                trace = json.loads((directory / f'{prefix}-trace.json').read_text())
+                enabled = {site: value for site, value in trace['modes'].items() if value != 'OFF'}
+                if enabled != {'RANGE': mode.rstrip('0').upper()}:
+                    raise ValueError('Expected isolated range site')
+                totals = trace['range']
+            score = range_window(samples, ticks, sizes[phase], options.get('rangeProbe') == 'true', mode,
+                                 options.get('rangeActive') == 'true', options.get('rangeChanges') == 'true', totals)
+            if options.get('site') == 'range':
+                score.update(mode=mode, decisions=totals)
+            scores.append(score)
     return dict(loaded=loaded, windows=scores)
 
 

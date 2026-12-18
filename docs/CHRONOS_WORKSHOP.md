@@ -11,7 +11,8 @@ per tick across three dense runs. Control drift was .102 ms/t. The same
 settings saved only .010 ms/t in [one small workshop](#small-workshop-control),
 inside control drift. That comparison changed seven settings at once. The
 [separate sleep trial](#what-does-sleep-alone-save) holds the other six fixed.
-No worker ticked a machine.
+No worker ticked a machine. [Sharing an inactive chunk decision](#sharing-a-chunk-decision)
+removed most repeated checks in the dense replay but did not save CPU.
 
 The earlier [bound dispatch replay](#bound-dispatch-replay)
 removed 7,570 actual calls inside 13,440 wrapper visits. It did not
@@ -2898,6 +2899,74 @@ Both dedicated runs loaded 628 entries. SHA-256:
 Local root `/private/tmp/chronos-range.gDbIUsMq` contains the audit
 `chronos-t5xuxabb`, timing `chronos-wr2sfku6`, `probe2.json`, `A.json`
 and their `.load` samples. The lab commands reproduce both runs.
+
+## Sharing a chunk decision
+
+**Keep `range` off.** We replaced a native range check per machine with one
+check per uninterrupted group, plus a binding check per machine. The latter
+still walks the whole group. Fewer visits to the outer loop did not buy
+time. None of these machines would have done productive work while inactive.
+
+In the [range audit](CHRONOS_LAB.md#share-an-inactive-chunk-decision), each
+size ran off, shadow, apply with zero workers, then off again. All four
+windows had the same 60 active and 80 inactive ticks. Both off windows and
+shadow visited every entry. The smoke probe compared wrapper identities in
+order against the original list on every measured tick. It replaced one
+machine twice at each of four steps per window. Both retired wrappers left
+the list in that pass. All nine hopper clocks advanced exactly when due.
+
+| Machines | Inactive visits off or shadow | Inactive visits apply | Active visits and dispatches in every window |
+|---:|---:|---:|---:|
+| 144 | 11,520 | 880 | 8,640 |
+| 3,456 | 276,480 | 800 | 207,360 |
+
+The production-only check placed 256 furnaces in chunk 28,1 and kept chunk
+26,1 forced. With both chunks forced there were zero omitted checks. Removing
+the furnace chunk's ticket left it loaded but inactive. Shadow counted
+12,750 adjacent followers and skipped none. Apply skipped 12,750 over 50
+passes, including after disabling and re-enabling the site. Forcing that
+chunk again returned the count to zero. Campfire sleep remained active.
+In the transformed `Level.tickBlockEntities` from both launches, the
+Chronos hook saw Sable's return value immediately before the dispatch branch.
+
+Two separate timing launches used no identity probes or replacements. Each
+window had 90 warmup and 180 measured ticks. The comparison keeps the JVM
+flag on and changes only the range command. Machine CPU covers the full
+block entity stage across dimensions. Each pair shows off then apply, in
+ms/tick. The last column is the spread of mean owner CPU across off windows.
+
+| State | Machines | Ticks per arm | Machine CPU | Owner CPU | Full p95 | Off spread |
+|---|---:|---:|---:|---:|---:|---:|
+| Inactive | 0 | 360 | .187 / .153 | 2.106 / 1.845 | 2.979 / 2.061 | 1.076 |
+| Inactive | 144 | 360 | .083 / .098 | 1.574 / 1.535 | 1.756 / 1.737 | .006 |
+| Inactive | 3,456 | 720 | .200 / .214 | 1.598 / 1.604 | 1.752 / 1.833 | .156 |
+| Active | 144 | 360 | .285 / .235 | 2.294 / 1.973 | 3.113 / 2.197 | 1.012 |
+| Active | 3,456 | 360 | 1.350 / 1.533 | 2.800 / 3.041 | 3.285 / 3.607 | .169 |
+
+The dense inactive arm saved no CPU. The active dense control omitted zero
+checks and averaged .241 ms/t **more** owner CPU. Its two apply windows
+differed by .571 ms/t. This is a regression risk, not a repeatable estimate
+of overhead. A separate Prism client ran throughout and exceeded 100% CPU
+in samples from both trials. Each layout has one launch. No arm exceeded
+50 or 100 ms, the worst full tick was 17.50 ms and throughput stayed near
+20 TPS. Do not repeat the same scan to seek a win. A different design would
+need to bypass the binding walk itself and still detect every removal.
+
+December 18, 2026. Auram 2133 `46bc03428f77987330fd27b26a30f3e8bbc9f58d`,
+AuramChronos `6a0cbadf39b2a2bceeb7754a480bc9118a5d63b7`. Same Core,
+JVM, hardware and stopped seed as the native range test. All three smoke
+launches loaded 628 entries. SHA-256:
+
+- Production `bf386d38a430ef6abcaaa2b4790b81099229883ad160b4f8fcb8f661cfcbcb3c`
+- Smoke `a608363a7b3a68028e99daf2549c4301a6fa14422cbb2ce7fd308bb467e76184`
+
+Local root `/private/tmp/chronos-groups.ONyTa3k0` contains `run.sh`, the
+audit `probe1` in `chronos-3ovv9gay`, inactive `A` in `chronos-o4r6ggxv`,
+active `active` in `chronos-j1g_bdfu`, `production.py` and the production
+check in `chronos-2iwusoig`. `A.json` and `active.json` contain each
+window. `score.py` calls the same scorer and pools raw ticks by machine
+count and mode in `A-grouped.json` and `active-grouped.json`, including
+allocation, heap, GC, process CPU, elapsed time and full tick percentiles.
 
 ## Recommendation
 

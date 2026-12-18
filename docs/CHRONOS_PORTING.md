@@ -118,6 +118,23 @@ There is **one** clock rule here, not a per-machine timer service. Do not use
 it for a local countdown, a different period or a recipe that changes fields
 on every call. A jump in game time never authorizes catching up missed work.
 
+[Range grouping](CHRONOS_LAB.md#share-an-inactive-chunk-decision) has no
+ticket. `ChronosTickOrder` reads the result of the transformed range check
+in `Level.tickBlockEntities`. Only a denial can advance `TickOrder.Cursor`.
+`MachineDispatch.group` returns the same live `LevelChunk` object for
+adjacent eligible wrappers or `null` to stop. The next ordinary entry
+always gets the original check. Removed entries go through the original
+iterator removal. Rebinding changes the next inspection, even within a tick.
+
+Before adding a type, inspect the installed wrapper, `isRemoved`, position,
+level and state reads for callbacks. Check the exact class and vanilla block.
+The range predicate itself must depend only on the chunk during that
+uninterrupted run. A per-position exception, an observable side effect in
+the check or a plot override after the Chronos hook invalidates that proof.
+Leave `auramchronos.range` off on an unaudited pack. No rule here permits
+delaying a transfer, sleeping a productive machine or running a ticker on
+a worker.
+
 The optional `forage` path takes precedence over `items` at the same call.
 Only exact vanilla villagers with 256–2,048 exact untagged carrot drops in an
 `ArrayList` qualify. The owner keeps weak observer references and at most 96

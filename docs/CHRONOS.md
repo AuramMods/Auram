@@ -26,7 +26,7 @@ than the 1.0.0 release. All of these experiments require explicit opt-in.
 
 **The pack and the lab are different.** Auram 2133's bundled Chronos 1.0.0
 has the worker pool, but it lacks `TickOrder`, the `sleep` and `dispatch`
-sites, and priority before admission. The table describes newer **source**
+sites, chunk range grouping and priority before admission. The table describes newer **source**
 builds. A local build can still report version 1.0.0. Check the jar hash
 and [run the mixed replay](CHRONOS_LAB.md#mixed-scheduler-trial) before
 attributing a change in server time to the scheduler.
@@ -35,6 +35,7 @@ attributing a change in server time to the scheduler.
 |---|---|---|
 | Can this ticker sleep? | `TickOrder` jumps over quiet runs of empty lit campfires and settled uncolored shulker boxes. A write or lid event wakes the affected slot. | Minecraft visits awake tickers in their original order. A hopper can still insert into a sleeping box. |
 | Can it wake on time? | The same iterator skips [daylight detectors between updates](CHRONOS_WORKSHOP.md#clocked-wakeups). It checks live game time again after intervening work. | On every multiple of 20 the original ticker reads the sky and updates redstone. A changed block loses its ticket immediately. |
+| Does this chunk tick now? | After Minecraft and Sable deny a turn, [range grouping](CHRONOS_WORKSHOP.md#sharing-a-chunk-decision) skips repeated range checks for consecutive vanilla hoppers, furnaces and smokers in the same chunk. | The owner still checks each binding for removal. A positive decision never skips work. No decision survives a callback or a tick. |
 | When does a job need preparation? | `DeadlineQueue` groups villager item scans and experimental route searches by their next use tick. Only the next bucket needs preparation. | A notice schedules a calculation, not a mob tick. The server still runs the original decision on time. |
 | Which work goes first? | `PredictionLane` ranks eligible requests within a due group **before** they spend the copy budget or take the [last job slot](CHRONOS_WORKSHOP.md#who-gets-the-last-slot). Dispatch also accounts for age. | Due gameplay never waits behind a nearby player's work. Distant farms keep their normal turns. |
 | What can run in parallel? | Workers can sort copied item positions or prepare map data. | The server validates the result at the original call or runs the synchronous calculation immediately. No worker ticks a live machine or mob. |

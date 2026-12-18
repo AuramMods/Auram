@@ -1635,6 +1635,61 @@ across dimensions. Compare `machineCpuMsPerTick` with the zero-machine
 windows. This estimates the [available budget](CHRONOS_WORKSHOP.md#inactive-chunk-visits),
 not savings from a new scheduler.
 
+### Share an inactive chunk decision
+
+Use a newer source build of both jars. Start the JVM with
+`-Dauramchronos.range=true` and select `/chronos shadow range` or
+`/chronos apply range`. `/chronos off range` turns grouping off without
+changing sleep or workers. Omit the JVM option on restart to remove the
+range path. The site is independent of `dispatch` and `sleep`.
+
+Use the same `java17`, `world`, `jar` and `smoke` as the native test. The
+audit records the original wrapper list before each pass, then checks the
+actual identities and order. At steps 10, 35, 65 and 90 it replaces one
+smoker with a furnace and back before the pass. Neither retired wrapper
+may remain. The four windows for each size run off, shadow, apply and off.
+
+```bash
+group_args=(--java "$java17" --smoke "$smoke" --run --world "$world"
+  --jvm=-Dlab.areas=1 --jvm=-Dlab.machines=0 --jvm=-Dlab.villagers=0
+  --jvm=-Dlab.drops=0 --jvm=-Dlab.capture=0 --jvm=-Dlab.site=range
+  --jvm=-Dauramchronos.range=true)
+audit=$(python3 -B scripts/chronos.py "$jar" "${group_args[@]}" \
+  --jvm=-Dlab.ticks=140 --jvm=-Dlab.warmup=45 --jvm=-Dlab.rangeProbe=true \
+  --jvm=-Dlab.rangeChanges=true --jvm=-Dlab.range=16,16,16,16,384,384,384,384 \
+  --jvm=-Dlab.modes=off,shadow,apply0,off,off,shadow,apply0,off \
+  --jvm=-Dlab.stageWindows=0,1,2,3,4,5,6,7)
+python3 -B scripts/chronos_distance.py "$audit"
+```
+
+`visits` counts fixture entries returned to Minecraft. `calls` counts
+fixture wrapper dispatches. When inactive, apply must visit exactly the
+first entry of each uninterrupted run. When active, it must visit and
+dispatch every fixture entry. `decisions` covers **all dimensions**.
+`denied` counts eligible negative checks made by Minecraft, `adjacent`
+counts eligible followers and `skipped` counts followers omitted in apply.
+Shadow measures adjacency one pair at a time without moving the cursor.
+Do not equate omitted checks with sleeping or skipped productive ticks.
+
+For [timing](CHRONOS_WORKSHOP.md#sharing-a-chunk-decision) turn off the
+visit probes. Keep the same blocks installed between equal-sized windows.
+Compare like sizes and activity only. The second launch keeps the machines
+eligible throughout, including the 3,456-machine control.
+
+```bash
+timing_args=(--jvm=-Dlab.ticks=180 --jvm=-Dlab.warmup=90 --jvm=-Dlab.rangeProbe=false)
+inactive=$(python3 -B scripts/chronos.py "$jar" "${group_args[@]}" "${timing_args[@]}" \
+  --jvm=-Dlab.range=0,0,0,0,16,16,16,16,384,384,384,384,384,384,384,384 \
+  --jvm=-Dlab.modes=off,apply0,apply0,off,apply0,off,off,apply0,off,apply0,apply0,off,apply0,off,off,apply0 \
+  --jvm=-Dlab.stageWindows=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)
+active=$(python3 -B scripts/chronos.py "$jar" "${group_args[@]}" "${timing_args[@]}" \
+  --jvm=-Dlab.rangeActive=true --jvm=-Dlab.range=16,16,16,16,384,384,384,384 \
+  --jvm=-Dlab.modes=off,apply0,apply0,off,apply0,off,off,apply0 \
+  --jvm=-Dlab.stageWindows=0,1,2,3,4,5,6,7)
+python3 -B scripts/chronos_distance.py "$inactive"
+python3 -B scripts/chronos_distance.py "$active"
+```
+
 ## Player distance during flight
 
 This smoke-only probe asks whether moving a player's chunk tickets gives
