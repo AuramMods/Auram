@@ -3,7 +3,8 @@
 **Decision: keep all Phase 4 sites opt-in.** The scheduler can now skip
 actual list visits for [empty lit campfires](#sleep-and-wake-replay) and
 [settled shulker boxes](#storage-rack-replay). The same scheduler handles
-slot writes and lid events. Neither test establishes a server speedup.
+slot writes and lid events. [Removing a ticker](#removing-a-ticker) no
+longer wakes the whole level. None of these tests establishes a server speedup.
 The earlier [bound dispatch replay](#bound-dispatch-replay)
 removed 7,570 actual calls inside 13,440 wrapper visits. It did not
 remove list visits or schedule live machines on workers. The [idle body replay](#idle-body-replay)
@@ -2045,7 +2046,10 @@ including the pull on each final ejection. No other handler was observed.
 
 All windows averaged 20 TPS. With 240 samples p99.9 equals max. The
 115.99 ms spike at server tick 663 missed the target without reported GC,
-generation or travel. The aggregate probe cannot attribute it. Control
+generation or travel. The narrower owner interval took 101.153 ms of wall
+time but used only 4.412 ms of owner CPU. The two timers cover different
+intervals. The data neither identifies the stall nor supports treating the
+whole spike as machine computation that could move to a worker. Control
 windows 2 and 3 differed by .011 ms/t of owner CPU, but the first and last
 warm controls differed by .299 ms/t. Do not infer probe overhead from that
 drifting baseline. Other Java processes sampled at most 1.5% CPU.
@@ -2063,6 +2067,76 @@ heap. Seed 104729, stopped `native4` copy. SHA-256:
 Local root `/private/tmp/chronos-factory.flfgq0DM` contains `run.sh dense`,
 `chronos-ibol2_xu`, `dense.load`, `dense.report` and `forge-hopper.live`.
 The exported hook invokes the original simulation and extraction calls.
+
+## Removing a ticker
+
+The server used to discard every sleep ticket in the level when its
+iterator removed one ticker. In the [rack replay](CHRONOS_LAB.md#storage-rack-replay),
+three unrelated removals caused 88 visits to boxes that were already quiet.
+`TickOrder` now removes the public entry immediately and keeps the other
+tickets valid. It adjusts shifted tickets once before the next pass. This
+still costs a scan of the affected sleepers after a removal. It is not
+constant time and does not change which machines can park.
+
+| 32 boxes over 126 ticks | List visits | Already quiet revisits | Visits omitted | Native lid calls | Transfers |
+|---|---:|---:|---:|---:|---:|
+| Before, sleep | 216 | 88 | 3,816 | 88 | 64 |
+| After, sleep | 128 | 0 | 3,904 | 88 | 64 |
+
+All 4,032 observations per window matched before and after, including box
+NBT, feeder counts and lid motion, in off, shadow, bound, sleep and off
+again. The independent list probe counted the visits. `--require-local-wakes`
+rejects the old run and passes the new one. The order markers followed the
+rack, so this replay preserved earlier slots but moved no sleeping tickets.
+The [campfire replay](CHRONOS_LAB.md#sleep-and-wake-replay) also passed,
+with 876 visits omitted, 120 native fire calls, eight brews and 444 control
+rows. Neither replay used workers.
+
+To exercise the other direction without smoke, place an uncolored box at
+334 240 2 before the fed box at 335 240 0 and its west-facing hopper at
+336 240 0. Use the manual rack switches, let both boxes park, remove the
+first box, then export. The production run recorded `shifted=1`, `resets=0`
+and one park for the fed box. It went from four to ten carrots. Replacing
+it gave the new box its own lifetime. Turning sleep off restored 36 visits.
+Turning it back on skipped 35. The red box at 335 240 3 never qualified.
+The exported `Level` class uses the Chronos pass before `Iterator.remove`.
+The transformed box handles the open-count event before its callbacks.
+
+December 18, 2026. Same dedicated setup, Core and seed as
+[double-chest unloading](#double-chest-unloading). Auram 2083 at
+`8c66896304fe2822314d61bdfd702361794c8df0`, 628 loaded entries with smoke.
+The baseline used the production and smoke jars from that test at `30d556c`.
+AuramChronos `d35e20d0f9ec5c881f23d30dcd47bab9ce6c34dd` SHA-256:
+
+- Production `0380236aebd38778453b3acff07a72cf13a1a150b82e8d6b64aab8eb5c7d7c6a`
+- Smoke `ffc62ae594b2eaeafd2dcd7aff4f33f74cbed22d83db17a5c5798e5743b84e98`
+
+Local root `/private/tmp/chronos-order.cyx7vqTx` contains `run.sh`, the
+before and after rack runs `chronos-1ppxf87w` and `chronos-vkk85xqj`,
+the idle replay `chronos-a2_srg0g`, `production.py` and its server
+`chronos-hr8s13yt`. Run `bash "$root/run.sh" before-rack after-rack after-fire`
+from the pack or use the linked lab commands with your own build.
+
+### Steady rack control
+
+`bash "$root/run.sh" after-timing` ran the [rack timing](#rack-timing)
+sequence in `chronos-kpd5q_fk` with the new build. No trace, census,
+order markers or workers ran. Each 320-tick window transferred 3,840
+items across 96 feeds. Both measured sleep windows skipped 242,688 visits
+and recorded 192 writes, zero shifts and zero resets. This checks the
+steady path, not the cost of moving tickets during a mass unload.
+
+| 640 ticks each | Owner CPU / elapsed / process ms/t | Full tick p50 / p95 / p99 / p99.9=max ms | Owner KiB/t | Peak heap MiB | Read p95 µs |
+|---|---|---|---:|---:|---:|
+| Off | 1.783 / 1.779 / 5.990 | 1.504 / 2.304 / 2.717 / 3.305 | 888 | 8,045 | 8.63 |
+| Bound | 1.891 / 1.887 / 5.531 | 1.620 / 2.404 / 2.749 / 3.012 | 887 | 8,321 | 8.92 |
+| Sleep | 1.543 / 1.545 / 5.116 | 1.220 / 2.043 / 2.580 / 7.823 | 873 | 8,832 | 7.29 |
+
+All modes held about 20 TPS with zero reported GC time and no ticks over
+50 or 100 ms. The apparent .240 ms/t saving versus off was smaller than
+the .280 ms/t difference between the two off windows. A Gradle child JVM
+also reached 153% CPU in one six-second sample during the first measured
+bound window's warm-up. Do not count this single launch as a CPU or tail win.
 
 ## Recommendation
 

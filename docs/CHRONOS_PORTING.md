@@ -57,13 +57,21 @@ For [sleep across visits](CHRONOS_LAB.md#sleep-and-wake-replay), also audit
 every operation between the level iterator and the wrapper. `TickOrder`
 keeps the public list intact. Only the server pass jumps over runs of
 sleeping slots. A binding can park only its current wrapper. Its `Wake`
-ticket identifies a bit and layout generation, not a world or a machine.
+ticket identifies its slot by object identity and holds no world or machine.
 Clear the bit on **every** relevant write, rebind and lifecycle transition.
 An earlier write makes the original slot eligible now. A later write must
-not rewind the cursor. Removal or reordering invalidates the layout. An
-exposed sublist disables further parking because edits can bypass `set`.
-Session changes and timing observers restore visits. If a mutable field can
-change silently or a skipped hook has effects, keep the visit. A future
+not rewind the cursor.
+
+The server iterator removes a ticker from the public list immediately.
+For the rest of the pass it counts holes so a wake still finds the right
+slot. Before the next pass it shifts each affected sleeping ticket once,
+even after a batch of removals. `sleep.shifted` counts those moves, not
+wakes. A stale ticket cannot clear a new occupant's bit. This rule covers
+only the server's forward iterator. Other removals, replacements and
+reorders discard the layout. An exposed sublist disables further parking
+because edits can bypass `set`. Session changes and timing observers
+restore visits. If a mutable field can change silently or a skipped hook
+has effects, keep the visit. A future
 adapter must prove these rules with real before/after tickers, not just a
 pair of identical final saves. No wake grants a worker access to live state.
 

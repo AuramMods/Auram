@@ -22,8 +22,21 @@ compares a shared-row calculation with one, two and four workers. The
 operation while a player carries a map. It requires a source build newer
 than the 1.0.0 release. All of these experiments require explicit opt-in.
 
-**What runs today?** The priority queue schedules detached calculations, not
-the world's machine or entity ticks. A hopper can reuse its pickup shape and
+## What runs today?
+
+| Decision | What Chronos does in the opt-in source build | What stays on the server thread |
+|---|---|---|
+| Can this ticker sleep? | `TickOrder` jumps over quiet runs of empty lit campfires and settled uncolored shulker boxes. A write or lid event wakes the affected slot. | Minecraft visits awake tickers in their original order. A hopper can still insert into a sleeping box. |
+| Which work goes first? | `PredictionLane` ranks optional calculations by deadline, age, area fairness, inherited priority and player distance where available. | Due gameplay never waits behind a nearby player's work. Distant farms keep their normal turns. |
+| What can run in parallel? | Workers can sort copied item positions or prepare map data. | The server validates the result at the original call or runs the synchronous calculation immediately. No worker ticks a live machine or mob. |
+
+These mechanisms are separate. **A sleeping machine needs no worker.** A
+busy machine does not become parallel just because it has a sleep rule.
+There is no general fast-forward or independent chunk clock.
+
+### What the replays proved
+
+A hopper can reuse its pickup shape and
 a brewing stand can reuse bottle flags. Both still receive their normal calls.
 The [idle body experiment](CHRONOS_WORKSHOP.md#idle-body-replay) checks
 campfires and fully fueled stands at each visit. It avoided 9,808 native
@@ -45,10 +58,10 @@ The opt-in [sleep replay](CHRONOS_WORKSHOP.md#sleep-and-wake-replay) removed
 woke the fire in time for its normal turn. A later write did not rewind the
 loop. The [storage replay](CHRONOS_WORKSHOP.md#storage-rack-replay) uses
 the same scheduler for settled, uncolored vanilla shulker boxes. It removed
-3,816 of 4,032 visits while hoppers made all 64 transfers on time. Both
-bindings require a source build and explicit switches. The priority queue
-orders optional calculations, never due machine ticks. No live machine
-runs on a worker and no chunk has an independent clock.
+3,816 of 4,032 visits while hoppers made all 64 transfers on time. After
+[isolating ticker removals](CHRONOS_WORKSHOP.md#removing-a-ticker), it
+skipped 3,904 with the same transfers. Both bindings require a source
+build and explicit switches.
 
 **What would make the scheduler pay?** Measure server time removed, not
 jobs dispatched. Skipping 242,688 box visits in each rack trial did not

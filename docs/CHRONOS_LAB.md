@@ -823,7 +823,7 @@ proof=$(rack --jvm=-Dlab.areas=2 --jvm=-Dlab.workshop=16 --jvm=-Dlab.ticks=126 \
   --jvm=-Dlab.warmup=40 --jvm=-Dlab.capture=65536 --jvm=-Dlab.settled=false \
   --jvm=-Dlab.dispatch=true --jvm=-Dlab.orderReplay=true --jvm=-Dlab.census=true \
   --jvm=-Dlab.workshopReplay=true --jvm=-Dlab.modes=off,shadow,bound,apply0,off)
-python3 -B scripts/chronos_rack.py "$proof"
+python3 -B scripts/chronos_rack.py "$proof" --require-local-wakes
 python3 -B scripts/chronos_report.py "$proof/3-apply0-trace.json" rack.html --excerpt
 timed=$(rack --jvm=-Dlab.areas=4 --jvm=-Dlab.workshop=192 --jvm=-Dlab.ticks=320 \
   --jvm=-Dlab.warmup=120 --jvm=-Dlab.capture=0 --jvm=-Dlab.settled=true \
@@ -834,7 +834,12 @@ python3 -B scripts/chronos_rack.py "$timed" --timing
 `bound` skips quiet bound calls but still visits each wrapper. `apply0`
 also skips parked wrappers. Compare both with off. The first three timing
 windows warm the JVM. Only the proof uses the iterator probe and enables
-the extra campfire site. See [results](CHRONOS_WORKSHOP.md#storage-rack-replay).
+the extra campfire site. `--require-local-wakes` fails if removing an
+unrelated marker causes a second visit to an unchanged parked rack box.
+Omit it to score older captures. `quietRevisits` counts those visits,
+excluding the first park and the turn after a lid settles. See the
+[removal replay](CHRONOS_WORKSHOP.md#removing-a-ticker) and
+[original rack results](CHRONOS_WORKSHOP.md#storage-rack-replay).
 
 For a manual check without smoke, start with both production JVM flags.
 Run `/chronos apply shulker`, `/chronos apply dispatch`, `/chronos apply sleep`

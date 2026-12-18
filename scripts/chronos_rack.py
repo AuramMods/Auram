@@ -46,7 +46,7 @@ def check_turns(shop, timeline, mode, spans):
             if span['input'] != 'lid' or span['tick'] not in timeline:
                 raise ValueError('Unexpected operation at a box')
             decisions[position, timeline[span['tick']]].append((span['site'], span['output'], span['reason']))
-    native = 0
+    native = quiet_revisits = 0
     parked = set()
     for index, event in enumerate(shop['events']):
         step, station = divmod(index, size)
@@ -67,6 +67,8 @@ def check_turns(shop, timeline, mode, spans):
                 expected = [('DISPATCH', state, 'would-skip'), ('SHULKER', state, 'would-avoid')]
         else:
             if mode == 'apply0':
+                if position in parked:
+                    quiet_revisits += 1
                 parked.add(position)
                 expected.append(('SLEEP', state, 'parked'))
             expected.append(('DISPATCH', state, 'dispatch-skipped'))
@@ -74,10 +76,11 @@ def check_turns(shop, timeline, mode, spans):
             raise ValueError(f'Wrong lid decision: {position} at step {step}')
     if cost['calls'] != native or cost['bodies'] != native:
         raise ValueError('Native animation count disagrees with replay')
-    return dict(visits=len(visited), native=native, skipped=len(shop['events']) - len(visited))
+    return dict(visits=len(visited), native=native, skipped=len(shop['events']) - len(visited),
+                quietRevisits=quiet_revisits)
 
 
-def verify(root, timing=False):
+def verify(root, timing=False, require_local_wakes=False):
     arms = ['off', 'bound', 'apply0']
     modes = arms + arms + arms[::-1] if timing else ['off', 'shadow', 'bound', 'apply0', 'off']
     loaded, installed, options = environment(root, modes)
@@ -140,6 +143,8 @@ def verify(root, timing=False):
         else:
             result[prefix] = check_turns(shop, timeline, mode, spans)
             if mode == 'apply0':
+                if require_local_wakes and result[prefix]['quietRevisits']:
+                    raise ValueError('Unrelated removal revisited a parked rack without a lid change')
                 fire, = {span['position'] for span in spans if span['output'] == 'INPUT'}
                 order_wakes([span for span in spans if span['position'] == fire], min(timeline))
                 box = [span for span in spans if span['position'] == fire + 2]
@@ -157,6 +162,8 @@ def verify(root, timing=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
-    parser.add_argument('--timing', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--timing', action='store_true')
+    mode.add_argument('--require-local-wakes', action='store_true', help='Reject a repeat visit to an unchanged, parked box')
     args = parser.parse_args()
-    print(json.dumps(verify(args.root, args.timing), indent=2))
+    print(json.dumps(verify(args.root, args.timing, args.require_local_wakes), indent=2))

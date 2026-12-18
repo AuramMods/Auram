@@ -725,7 +725,13 @@ class ChronosTest(unittest.TestCase):
         park = dict(position=77, dimension='minecraft:overworld', tick=100, input='lid', site='SLEEP', output='QUIET', reason='parked')
         skip = dict(park, site='DISPATCH', reason='dispatch-skipped')
         wake = dict(park, site='SHULKER', tick=124, output='MOVING', reason='native')
-        self.assertEqual(check_turns(shop, timeline, 'apply0', [park, skip, wake])['skipped'], 23)
+        report = check_turns(shop, timeline, 'apply0', [park, skip, wake])
+        self.assertEqual(report['skipped'], 23)
+        self.assertEqual(report['quietRevisits'], 0)
+        cost['outer']['77'].insert(1, 121)
+        repeated = [park, skip, dict(park, tick=121), dict(skip, tick=121), wake]
+        self.assertEqual(check_turns(shop, timeline, 'apply0', repeated)['quietRevisits'], 1)
+        cost['outer']['77'].remove(121)
         for spans in ([skip, wake], [park, skip], [park, skip, wake, wake]):
             with self.assertRaises(ValueError):
                 check_turns(shop, timeline, 'apply0', spans)
