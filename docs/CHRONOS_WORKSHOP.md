@@ -2382,6 +2382,62 @@ CPU per action. Neither arm beat whole-tick drift. No scored tick exceeded
 No window exceeded 100 ms or a p95 of 25 ms. One launch cannot establish
 a speedup or a regression.
 
+## Mixed village tick costs
+
+**The recurring cost and the worst stalls were different.** Of 2,880 ticks,
+seven exceeded 50 ms. Six were the first measured ticks, when the lab rebuilt
+the fixture. Both misses above 100 ms were among those six. The other stall,
+tick 326, took 88.63 ms with 78 ms of GC. Villager brains took 82.44 ms of
+elapsed time but only 3.86 ms of CPU there. The finder used 1.93 ms. No
+window reported generation or travel. The timers do not establish that
+machine or path work caused a stall.
+
+The [probe](CHRONOS_LAB.md#where-a-slow-tick-went) ran two villages with
+20 autonomous villagers, six composters and 144 workshop stations each.
+No script changed walk targets or gates. All windows counted 19,160 villager
+tick increments, 1,920 feeding transfers, 240 rack transfers, 32 brews and
+128 smelts. Navigation activity varied from 1,051 to 1,830 samples. The
+four instrumented windows each measured 19,200 brain calls. `indexed` used
+the existing ground and POI paths with zero workers. No sleep rule ran.
+
+| Window | Owner CPU / elapsed ms/t | All block entities CPU ms/t | Five-target partial searches / repeated inputs | Partial CPU ms/t | Full p50 / p95 / p99 / p99.9=max ms | >50 / >100 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 off | 10.67 / 10.94 | .484 | 444 / 4 | 1.588 | 9.26 / 17.36 / 25.38 / 166.99 | 2 / 1 |
+| 1 indexed | 8.35 / 8.48 | not timed | 460 / 7 | 1.193 | 7.53 / 11.94 / 16.01 / 106.42 | 1 / 1 |
+| 2 indexed | 8.06 / 8.07 | .398 | 452 / 7 | 1.138 | 6.91 / 11.51 / 15.71 / 77.15 | 1 / 0 |
+| 3 indexed | 7.58 / 7.59 | .397 | 453 / 7 | 1.144 | 6.81 / 10.32 / 12.10 / 69.89 | 1 / 0 |
+| 4 indexed | 6.94 / 6.95 | not timed | 461 / 11 | 1.149 | 6.20 / 9.54 / 11.75 / 63.37 | 1 / 0 |
+| 5 off | 7.96 / 8.00 | .352 | 453 / 2 | 1.662 | 7.13 / 11.68 / 15.19 / 60.66 | 1 / 0 |
+
+Every five-target partial search pointed at workshop barrels at Y 112,
+116 or 120, above the village floor at Y 96. This layout repeatedly sends
+villagers looking for unreachable workstations. Each window also had 12
+successful five-target searches. Even ignoring target order and villager
+identity, fewer than 3% of partial requests repeated. A whole-route cache
+would miss most of the cost. A failed search is not a no-op: transformed
+`PathNavigation` records the chosen target and reach range and resets its
+stuck timer even for a partial path. Keep these searches native. Any shared
+terrain calculation would have to preserve those effects, the search order
+and the [installed evaluator hooks](#whole-path-searches).
+
+All windows held about 20 TPS. Across indexed windows owner CPU fell
+continuously, including when the stage timers switched on and off. That
+drift and the varying AI demand prevent a timer cost or speedup claim.
+These are inclusive costs in one layout, not recoverable savings.
+
+December 18, 2026. Auram 2133 `0a571245238edc0ee2842ffd3ff66270e103daaf`,
+AuramChronos `33932db88db671e54bcab8a4795fb100384275d8`, M4 Max, 16 cores,
+Temurin 17.0.18, 20 GiB G1, Forge 47.4.10, 715 loaded entries. Same stopped
+integrated seed as [the combined run](#scheduling-and-worker-overlap),
+villager seeds 104729 plus spawn index. Six windows, 140 warm-up and 480
+measured ticks each. Local `/private/tmp/chronos-tails.lIHCK8DG` contains
+`run.sh auto`, `auto/minecraft`, `scored.json` and `auto.load`. No competing
+game JVM appeared in six-second samples. Loaded SHA-256:
+
+- Core 1.0.428 `812e31de6b57fd6756ea4492747b509c2238b22827972ee9a9deb0ae256dc6f0`
+- Chronos 1.0.0 `e76dfa3fe6a90a5fd8bda93e15bc94e4d8d38bf11b96b83ce8136dda574b5f8b`
+- Smoke `a05ac92ca8baeab5028d813cbd223f35a56393d9454fc573a699c70b4297ec0e`
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced

@@ -38,6 +38,12 @@ checks sleep and worker answers in the same server ticks. Grouping jobs
 now preserves turns across chunks. Cancelling queued work frees capacity
 before a busy worker returns.
 
+In the [mixed village run](CHRONOS_WORKSHOP.md#mixed-village-tick-costs),
+the server spent about three times as much CPU searching for routes to
+overhead barrels as it spent ticking **all** block entities. The searches
+did not explain the worst stalls. The [stage report](CHRONOS_LAB.md#where-a-slow-tick-went)
+shows both costs on the same tick, alongside elapsed time and GC.
+
 ### What the replays proved
 
 A hopper can reuse its pickup shape and

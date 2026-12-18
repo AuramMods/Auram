@@ -19,7 +19,7 @@ from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, grou
 from chronos_report import burst_data, load, paired_data, render
 from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_rack import check_event, check_turns
-from chronos_search import screen as search_screen
+from chronos_search import multi_target_report, screen as search_screen, stage_report
 from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, scheduled_workshop, score as map_score, timing_csv
 
@@ -31,6 +31,33 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_partial_search_repeats_ignore_target_order_but_respect_limits_and_edits(self):
+        search = dict(targets=[7, 8], revision=0, origin=4, range=48, tolerance=1, multiplier=1,
+                      limit=768, outcome='partial', cpu=500_000)
+        searches = [search, dict(search, targets=[8, 7]), dict(search, limit=512), dict(search, revision=1),
+                    dict(search, targets=[7]), dict(search, outcome='reached'), dict(search, outcome='missing')]
+        self.assertEqual(multi_target_report(searches, 4),
+                         {2: dict(reached=1, missing=1, partial=4, repeatedPartial=1, partialCpuMsPerTick=.5)})
+
+    def test_slow_tick_partition_keeps_nested_brains_and_searches_separate(self):
+        stages = {key: dict(calls=1, nanos=value * 2_000_000, cpu=value * 1_000_000)
+                  for key, value in dict(CHUNKS=2, MACHINES=3, ENTITIES=20, VILLAGER_BRAINS=15).items()}
+        row = dict(stages=stages, ownerCpu=28_000_000, nanos=56_000_000, vanillaTickNanos=57_000_000,
+                   gcMillis=3, travel=False, generation=False, serverTick=22)
+        ticks = [dict(row, serverTick=21, vanillaTickNanos=25_000_000), row]
+        report = stage_report(ticks, [dict(poiCpu=500_000)] * 2, {21: 0, 22: 10_000_000})
+        self.assertEqual(report['all']['cpuMs'], dict(chunks=2, machines=3, villagerBrains=15, otherEntities=5, outside=3))
+        self.assertEqual(report['all']['searchCpuMs'], 5)
+        self.assertEqual(report['over25']['ticks'], 1)
+        self.assertEqual(report['over25']['searchCpuMs'], 10)
+        self.assertEqual(report['slowest'][0]['serverTick'], 22)
+        self.assertEqual(report['slowest'][0]['elapsedMs']['outside'], 6)
+        self.assertFalse(report['slowest'][0]['reset'])
+        for bad in [dict(row, stages={}), dict(row, ownerCpu=24_000_000), dict(row, nanos=0),
+                    dict(row, stages=stages | dict(ENTITIES=stages['CHUNKS']))]:
+            with self.assertRaises(ValueError):
+                stage_report([bad], [dict(poiCpu=0)], {22: 0})
+
     def test_inlet_census_separates_failed_pulls_from_required_transfers(self):
         pulls = dict(moved=2, failed=3, otherHandler=0, movedNanos=500_000, failedNanos=100_000)
         cost = dict(calls=10, nanos=1_000_000, pulls=pulls)

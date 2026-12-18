@@ -416,6 +416,46 @@ the terrain. `repeated` counts earlier matching origin, goal, search limits
 and gate revision within the window, even across villagers. Neither proves
 that a path can be reused. See [results and limits](CHRONOS_WORKSHOP.md#whole-path-searches).
 
+### Where a slow tick went
+
+Run the same [hidden client helper](#ground-navigation) with a stopped seed.
+This puts working machines above two villages. The villagers choose their
+own destinations. No gate closes and no script writes a walk target.
+
+```bash
+heap=20G
+client_run stages site=poi stationary=true areas=2 machines=0 villagers=0 drops=0 \
+  walkers=20 workstations=true change=0 edits=0 workshop=16 \
+  rows=OPEN,LOCKED,BLOCKED,FEEDING,BOTTLES,BREW,SMOKE,CAMPFIRE,RACK \
+  stagger=true capture=0 warmup=140 ticks=480 searchDemand=true \
+  modes=off,indexed,indexed,indexed,indexed,off stageWindows=0,2,3,5
+python3 -B scripts/chronos_search.py "$series/stages/minecraft" > "$series/stages.json"
+```
+
+`stageWindows` selects zero-based windows in the smoke jar. Omit it to
+turn the timers off. Compare windows 2 and 3 with 1 and 4 for a check on
+timer cost. They all use the same search probes and mixins. This is a
+diagnostic run, not a speed comparison.
+
+`stages.slowest` lists the five longest vanilla ticks and every tick over
+50 ms. `all` and `over25` report mean milliseconds per tick in each group.
+The server thread times the chunk cache, entity list and block entity loop
+across dimensions. `otherEntities` excludes the time in `villagerBrains`.
+`outside` is the rest of the lab interval, **not** the difference from
+the vanilla tick timer. Searches and POI collection overlap these categories.
+Do not add them to the total.
+
+The first tick includes the fixture reset in `fullMs`. The lab clock starts
+after reset and runs through the lab's Forge END listener. Minecraft stores
+its elapsed time before Forge END. A gap between those clocks is not proof
+of a slow callback. Compare CPU, elapsed time and GC on the same server tick.
+
+`multiTarget` groups searches by the number of destinations in every window,
+including timer controls. `repeatedPartial` counts partial searches matching
+an earlier partial on origin, unordered destinations, limits and gate revision.
+It ignores the mob and its state. It cannot prove that a route is reusable.
+See [the mixed village results](CHRONOS_WORKSHOP.md#mixed-village-tick-costs).
+
 ### Phase 3 navigation controls
 
 Use the same shell and build as **Same-tick demand**. The one-area sweep

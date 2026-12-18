@@ -4,7 +4,73 @@ from collections import Counter
 import json
 from pathlib import Path
 
+from chronos_compare import measured_work
 from chronos_trials import environment, pooled
+
+
+def multi_target_report(searches, tick_count):
+    """Screen partial searches for repeated inputs, ignoring target order and mob identity."""
+    history = set()
+    groups = {}
+    for search in searches:
+        size = len(search['targets'])
+        if size < 2:
+            continue
+        group = groups.setdefault(size, Counter())
+        group[search['outcome']] += 1
+        if search['outcome'] != 'partial':
+            continue
+        group['cpu'] += search['cpu']
+        key = (search['revision'], search['origin'], tuple(sorted(search['targets'])), search['range'],
+               search['tolerance'], search['multiplier'], search['limit'])
+        if key in history:
+            group['repeated'] += 1
+        history.add(key)
+    return {size: dict(reached=group['reached'], missing=group['missing'], partial=group['partial'],
+                       repeatedPartial=group['repeated'], partialCpuMsPerTick=group['cpu'] / tick_count / 1e6)
+            for size, group in groups.items()}
+
+
+def stage_report(ticks, requests, search_cpu):
+    """Partition the lab interval. POI and search timers overlap the partition."""
+    rows = []
+    for index, (tick, request) in enumerate(zip(ticks, requests, strict=True)):
+        stages = tick.get('stages', {})
+        if not {'CHUNKS', 'ENTITIES', 'MACHINES'} <= stages.keys():
+            raise ValueError(f'Missing server stage at tick {tick["serverTick"]}')
+        if any(cost['calls'] <= 0 or min(cost['nanos'], cost['cpu']) < 0 for cost in stages.values()):
+            raise ValueError('Invalid stage measurement')
+
+        def partition(field, total):
+            chunks = stages['CHUNKS'][field]
+            entities = stages['ENTITIES'][field]
+            machines = stages['MACHINES'][field]
+            brains = stages.get('VILLAGER_BRAINS', {}).get(field, 0)
+            values = dict(chunks=chunks, machines=machines, villagerBrains=brains, otherEntities=entities - brains,
+                          outside=total - chunks - machines - entities)
+            if min(values.values()) < 0:
+                raise ValueError(f'Overlapping {field} stages at tick {tick["serverTick"]}')
+            return {name: value / 1e6 for name, value in values.items()}
+
+        rows.append(dict(serverTick=tick['serverTick'], reset=index == 0, fullMs=tick['vanillaTickNanos'] / 1e6,
+                         gcMs=tick['gcMillis'], travel=tick['travel'], generation=tick['generation'],
+                         cpuMs=partition('cpu', tick['ownerCpu']), elapsedMs=partition('nanos', tick['nanos']),
+                         searchCpuMs=search_cpu[tick['serverTick']] / 1e6, poiCpuMs=request['poiCpu'] / 1e6,
+                         brainCalls=stages.get('VILLAGER_BRAINS', {}).get('calls', 0)))
+
+    def aggregate(group):
+        result = dict(ticks=len(group), brainCalls=sum(row['brainCalls'] for row in group))
+        if not group:
+            return result
+        for field in ('cpuMs', 'elapsedMs'):
+            result[field] = {name: sum(row[field][name] for row in group) / len(group) for name in group[0][field]}
+        for field in ('searchCpuMs', 'poiCpuMs'):
+            result[field] = sum(row[field] for row in group) / len(group)
+        return result
+
+    ranked = sorted(rows, key=lambda row: row['fullMs'], reverse=True)
+    return dict(all=aggregate(rows), over25=aggregate([row for row in rows if row['fullMs'] > 25]),
+                slowest=[row for rank, row in enumerate(ranked) if rank < 5 or row['fullMs'] > 50])
 
 
 def screen(capture, ticks, requests):
@@ -82,14 +148,17 @@ def screen(capture, ticks, requests):
             if lead >= 1_000_000:
                 count('changedWalk1ms')
     busiest = max(by_tick, key=by_tick.get, default=None)
-    return dict(ticks=len(ticks), startSignals=capture['startSignals'], endSignals=capture['endSignals'],
-                busiestTick=busiest, busiestCpuMs=by_tick[busiest] / 1e6,
-                closures=[dict(serverTick=tick, calls=row['all'], cpuMs=row['allCpu'] / 1e6,
-                               previousWalk=row['previousWalk'], changedWalk=row['changedWalk'],
-                               changedWalk1ms=row['changedWalk1ms'], changedCpuMs=row['changedWalkCpu'] / 1e6)
-                          for tick, row in closures.items()],
-                groups={name: dict(calls=calls[name], cpuMs=cpu[name] / 1e6,
-                                   cpuMsPerTick=cpu[name] / len(ticks) / 1e6) for name in groups})
+    result = dict(ticks=len(ticks), startSignals=capture['startSignals'], endSignals=capture['endSignals'],
+                  busiestTick=busiest, busiestCpuMs=by_tick[busiest] / 1e6,
+                  closures=[dict(serverTick=tick, calls=row['all'], cpuMs=row['allCpu'] / 1e6,
+                                 previousWalk=row['previousWalk'], changedWalk=row['changedWalk'],
+                                 changedWalk1ms=row['changedWalk1ms'], changedCpuMs=row['changedWalkCpu'] / 1e6)
+                            for tick, row in closures.items()],
+                  groups={name: dict(calls=calls[name], cpuMs=cpu[name] / 1e6,
+                                     cpuMsPerTick=cpu[name] / len(ticks) / 1e6) for name in groups})
+    if any('stages' in tick for tick in ticks):
+        result['stages'] = stage_report(ticks, requests, by_tick)
+    return result
 
 
 def windows(directory):
@@ -98,6 +167,7 @@ def windows(directory):
     loaded, _, options = environment(directory, modes)
     if not modes or options.get('searchDemand') != 'true':
         raise ValueError('Run a village fixture with lab.searchDemand=true')
+    selected = {int(value) for value in options['stageWindows'].split(',')} if 'stageWindows' in options else set()
     scores = {}
     for phase, (path, mode) in enumerate(zip(paths, modes)):
         prefix = f'{phase}-{mode}'
@@ -106,7 +176,21 @@ def windows(directory):
             raise ValueError(f'Incomplete window {prefix}')
         capture = json.loads((directory / f'{prefix}-searches.json').read_text())
         requests = json.loads((directory / f'{prefix}-requests.json').read_text())
-        scores[prefix] = dict(screen(capture, ticks, requests), timing=pooled([ticks]))
+        score = dict(screen(capture, ticks, requests), timing=pooled([ticks]))
+        if (phase in selected) != ('stages' in score):
+            raise ValueError(f'Unexpected stage coverage for {prefix}')
+        if selected:
+            score['multiTarget'] = multi_target_report(capture['searches'], len(ticks))
+            villages = json.loads((directory / f'{prefix}-village.json').read_text())
+            score['village'] = Counter()
+            for base in villages:
+                score['village'].update(base)
+            if phase in selected and not score['stages']['all']['brainCalls']:
+                raise ValueError(f'No villager brains recorded for {prefix}')
+            if int(options.get('workshop', 0)):
+                shop = json.loads((directory / f'{prefix}-workshop.json').read_text())
+                score['workshop'] = measured_work(shop)
+        scores[prefix] = score
     return dict(loaded=loaded, windows=scores)
 
 
