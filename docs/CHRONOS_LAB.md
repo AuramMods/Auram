@@ -456,6 +456,43 @@ an earlier partial on origin, unordered destinations, limits and gate revision.
 It ignores the mob and its state. It cannot prove that a route is reusable.
 See [the mixed village results](CHRONOS_WORKSHOP.md#mixed-village-tick-costs).
 
+### Predict the next villager search
+
+Can the scheduler see a real search before it is due? Run the mixed village
+with no scripted destinations, then repeat with gates changing every 80 ticks.
+Use the [hidden client helper](#ground-navigation) and a stopped seed.
+
+```bash
+heap=20G
+for edits in 0 80; do
+  client_run "retry$edits" site=poi stationary=true areas=2 machines=0 villagers=0 drops=0 \
+    walkers=20 workstations=true change=0 edits=$edits workshop=16 \
+    rows=OPEN,LOCKED,BLOCKED,FEEDING,BOTTLES,BREW,SMOKE,CAMPFIRE,RACK \
+    stagger=true capture=0 warmup=140 ticks=480 searchDemand=true poiDeadlines=true \
+    modes=off,indexed,indexed,off stageWindows=0,1,2,3
+  python3 -B scripts/chronos_search.py "$series/retry$edits/minecraft" > "$series/retry$edits.json"
+done
+```
+
+The smoke jar observes the positions passed to the original `AcquirePoi`
+retry filter, including rejected positions. It never calls that filter twice:
+it can draw random numbers. After a five-target partial search, the probe
+reads the next scan time and checks each retry marker at that time without
+marking an attempt. It keeps the five closest available positions in stable
+distance order. A scan over 512 candidates produces no forecast.
+
+`deadlines` counts a forecast only against the next scan using that same
+behavior's retry map. `pastWindow` ends after measurement. `unused` had a
+deadline in the window but no corresponding single search. The other reasons
+report the first difference in tick, scripted gate revision, origin, unordered
+targets or search context. A `candidate` also needs the same limits and two
+grounded starts at the recorded origin with the normal walk evaluator.
+
+`candidateCpuMsPerTick` is the **existing** CPU time in those whole searches
+divided by all measured ticks. It is not a speedup. No worker receives a
+world, a retry map or a path. Matching destinations does not validate the
+terrain, the order of tied goals or the effects of mod hooks.
+
 ### Phase 3 navigation controls
 
 Use the same shell and build as **Same-tick demand**. The one-area sweep

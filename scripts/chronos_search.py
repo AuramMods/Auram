@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+from statistics import median
 
 from chronos_compare import measured_work
 from chronos_trials import environment, pooled
@@ -29,6 +30,58 @@ def multi_target_report(searches, tick_count):
     return {size: dict(reached=group['reached'], missing=group['missing'], partial=group['partial'],
                        repeatedPartial=group['repeated'], partialCpuMsPerTick=group['cpu'] / tick_count / 1e6)
             for size, group in groups.items()}
+
+
+def deadline_report(capture, ticks):
+    """Match a forecast once, to the next scan of the same AcquirePoi behavior."""
+    searches, deadlines = capture['searches'], capture['deadlines']
+    notices = deadlines['notices']
+    uses = {}
+    seen = set()
+    for use in deadlines['uses']:
+        index, search = use['notice'], use['search']
+        if not 0 <= index < len(notices) or not 0 <= search < len(searches) or index in uses or search in seen:
+            raise ValueError('Invalid or reused POI notice')
+        uses[index] = search
+        seen.add(search)
+    reasons, leads = Counter(), []
+    matched_cpu = 0
+    last_source = -1
+    for index, notice in enumerate(notices):
+        source = notice['source']
+        if not last_source < source < len(searches):
+            raise ValueError('Missing or reordered POI source')
+        last_source = source
+        before = searches[source]
+        if (before['outcome'] != 'partial' or len(before['targets']) != 5 or len(set(notice['targets'])) != 5
+                or len(notice['targets']) != 5 or notice['captured'] < before['started'] + before['elapsed']
+                or not 20 <= notice['due'] - before['tick'] <= 39):
+            raise ValueError('Invalid POI forecast')
+        if index not in uses:
+            reasons['pastWindow' if notice['due'] + 1 > ticks[-1]['serverTick'] else 'unused'] += 1
+            continue
+        actual = searches[uses[index]]
+        if (uses[index] <= source or actual['subject'] != before['subject']
+                or notice['captured'] >= actual['started']):
+            raise ValueError('POI notice must precede the same villager’s search')
+        if notice['due'] != actual['tick']:
+            reasons['differentTick'] += 1
+        elif before['revision'] != actual['revision']:
+            reasons['gateEdit'] += 1
+        elif before['origin'] != actual['origin']:
+            reasons['moved'] += 1
+        elif sorted(notice['targets']) != sorted(actual['targets']):
+            reasons['differentTargets'] += 1
+        elif (any(before[key] != actual[key] for key in ('range', 'tolerance', 'multiplier', 'limit'))
+              or any(not row['ground'] or not row['onGround'] or row['nodes'][:1] != [row['origin']]
+                     for row in (before, actual))):
+            reasons['differentContext'] += 1
+        else:
+            reasons['candidate'] += 1
+            matched_cpu += actual['cpu']
+            leads.append(actual['tick'] - before['tick'])
+    return dict(scans=deadlines['scans'], overflow=deadlines['overflow'], offered=len(notices), outcomes=reasons,
+                medianLeadTicks=median(leads) if leads else None, candidateCpuMsPerTick=matched_cpu / len(ticks) / 1e6)
 
 
 def stage_report(ticks, requests, search_cpu):
@@ -177,6 +230,10 @@ def windows(directory):
         capture = json.loads((directory / f'{prefix}-searches.json').read_text())
         requests = json.loads((directory / f'{prefix}-requests.json').read_text())
         score = dict(screen(capture, ticks, requests), timing=pooled([ticks]))
+        if (options.get('poiDeadlines') == 'true') != ('deadlines' in capture):
+            raise ValueError(f'Unexpected POI deadline coverage for {prefix}')
+        if 'deadlines' in capture:
+            score['deadlines'] = deadline_report(capture, ticks)
         if (phase in selected) != ('stages' in score):
             raise ValueError(f'Unexpected stage coverage for {prefix}')
         if selected:

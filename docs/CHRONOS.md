@@ -43,6 +43,9 @@ the server spent about three times as much CPU searching for routes to
 overhead barrels as it spent ticking **all** block entities. The searches
 did not explain the worst stalls. The [stage report](CHRONOS_LAB.md#where-a-slow-tick-went)
 shows both costs on the same tick, alongside elapsed time and GC.
+The [retry probe](CHRONOS_WORKSHOP.md#advance-notice-for-villager-searches)
+predicted 747 of 913 requests in the two indexed windows with fixed gates.
+That measures advance notice only. The server still computed every route.
 
 ### What the replays proved
 

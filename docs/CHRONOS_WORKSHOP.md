@@ -2438,6 +2438,57 @@ game JVM appeared in six-second samples. Loaded SHA-256:
 - Chronos 1.0.0 `e76dfa3fe6a90a5fd8bda93e15bc94e4d8d38bf11b96b83ce8136dda574b5f8b`
 - Smoke `a05ac92ca8baeab5028d813cbd223f35a56393d9454fc573a699c70b4297ec0e`
 
+## Advance notice for villager searches
+
+**The retry schedule gives advance notice. It does not give permission to
+reuse a path.** In the two indexed windows with fixed gates, 747 of 913
+forecasts matched the next request, with a median lead of 29 ticks in both
+windows. Changing the gates every 80 ticks reduced that to 496 of 902.
+The probe rejected 280 forecasts on gate changes alone in those two windows.
+The [lab command](CHRONOS_LAB.md#predict-the-next-villager-search) observes
+the retry state after vanilla updates it. No worker ran or replaced a search.
+
+Each five-target partial search produced one forecast. A match needs the same
+behavior, due tick, gate revision, grounded origin, unordered targets and
+search limits. Each window ended with 28 forecasts due after measurement.
+The miss columns count the first difference, excluding those 28. No scan
+overflowed. Candidate CPU is the inclusive cost of matching native searches
+per measured tick, **not time saved**. It includes work that may have to stay
+on the server thread.
+
+| Gates, window | Match / offered | Gate / moved / context / targets | Lead ticks, median | Candidate CPU ms/t | Owner CPU / elapsed ms/t | Full p50 / p95 / p99 / p99.9=max ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed 0 off | 402 / 458 | 0 / 28 / 0 / 0 | 30 | 1.276 | 10.64 / 10.82 | 9.13 / 16.59 / 24.73 / 161.70 |
+| Fixed 1 indexed | 379 / 457 | 0 / 41 / 9 / 0 | 29 | .910 | 8.21 / 8.35 | 7.31 / 11.44 / 13.14 / 111.22 |
+| Fixed 2 indexed | 368 / 456 | 0 / 46 / 14 / 0 | 29 | .832 | 7.76 / 7.77 | 6.98 / 10.54 / 12.83 / 71.49 |
+| Fixed 3 off | 398 / 464 | 0 / 37 / 0 / 1 | 28 | 1.243 | 8.33 / 8.41 | 7.51 / 12.35 / 17.48 / 66.40 |
+| Moving 0 off | 267 / 449 | 140 / 14 / 0 / 0 | 29 | .769 | 10.59 / 10.68 | 9.10 / 17.42 / 21.92 / 168.86 |
+| Moving 1 indexed | 243 / 451 | 140 / 40 / 0 / 0 | 30 | .547 | 8.83 / 8.98 | 7.73 / 12.93 / 22.94 / 90.16 |
+| Moving 2 indexed | 253 / 451 | 140 / 30 / 0 / 0 | 28 | .534 | 7.73 / 7.78 | 6.87 / 10.44 / 12.41 / 77.20 |
+| Moving 3 off | 253 / 462 | 140 / 41 / 0 / 0 | 28 | .726 | 8.55 / 8.68 | 7.71 / 12.35 / 15.69 / 66.03 |
+
+Both launches used the [mixed village](#mixed-village-tick-costs) with
+autonomous villagers. Each window matched the earlier machine totals and
+19,160 villager tick increments, with 12 successful five-target searches.
+Navigation samples varied from 965 to 2,207. Moving gates caused ten edits
+per window. TPS ranged from 20.04 to 20.10. Only the fixture reset exceeded
+50 ms in each window, with no GC on those ticks. Three resets exceeded
+100 ms. This layout does not establish a reliability gain. A real offload
+must also validate terrain, preserve goal tie order and account for the
+[installed evaluator hooks](#whole-path-searches).
+
+December 18, 2026. Auram 2133 `550325bc9c64e2229b4bac1a2fcc5f4cb0235382`,
+AuramChronos `d7ddbc22da6aea1747da9f506a096c1da0e09464`. Same hardware,
+JVM, Core, seed and 715 entries as the mixed village. Both launches used
+four windows of 140 warmup and 480 measured ticks, all with stage timers.
+Local `/private/tmp/chronos-deadlines.5Fh71B3f` contains `run.sh auto 0`,
+`run.sh gates 80`, each trial's `minecraft` directory, `.json` report and
+`.load` samples. No competing game JVM appeared. One sample during the gate
+trial included an offline Java check. Loaded SHA-256:
+
+- Chronos 1.0.0 `e24b62f73f6d14de2e069164a32d23059efba986fb758587057856cd44407b3e`
+- Smoke `bde5dd3c9e4b4662f8fba691ed0005a2421de299bfd83b65c6d0d713057eca5b`
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced

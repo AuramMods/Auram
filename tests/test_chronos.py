@@ -19,7 +19,7 @@ from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, grou
 from chronos_report import burst_data, load, paired_data, render
 from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_rack import check_event, check_turns
-from chronos_search import multi_target_report, screen as search_screen, stage_report
+from chronos_search import deadline_report, multi_target_report, screen as search_screen, stage_report
 from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, scheduled_workshop, score as map_score, timing_csv
 
@@ -31,6 +31,34 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_poi_deadlines_count_only_prospective_matches(self):
+        source = dict(tick=80, subject=1, started=100, elapsed=20, cpu=40_000, ground=True, onGround=True,
+                      origin=4, nodes=[4, 5], targets=[1, 2, 3, 4, 5], range=48, tolerance=1,
+                      multiplier=1, limit=768, revision=0, outcome='partial')
+        notice = dict(source=0, due=100, captured=121, targets=[6, 7, 8, 9, 10])
+        actual = dict(source, tick=100, started=300, targets=[10, 7, 8, 9, 6], cpu=500_000, outcome='reached')
+        use = dict(notice=0, search=1)
+
+        def score(change=None, offer=notice, uses=(use,)):
+            deadlines = dict(scans=2, notices=[offer], uses=uses, overflow=0)
+            return deadline_report(dict(searches=[source, actual | (change or {})], deadlines=deadlines),
+                                   [dict(serverTick=server_tick) for server_tick in range(81, 106)])
+
+        self.assertEqual(score(), dict(scans=2, overflow=0, offered=1, outcomes={'candidate': 1},
+                                       medianLeadTicks=20, candidateCpuMsPerTick=.02))
+        for reason, change in [('differentTick', dict(tick=101)), ('gateEdit', dict(revision=1)),
+                               ('moved', dict(origin=5)), ('differentTargets', dict(targets=source['targets'])),
+                               ('differentContext', dict(tolerance=0)), ('differentContext', dict(onGround=False))]:
+            self.assertEqual(score(change)['outcomes'], {reason: 1})
+            self.assertEqual(score(change)['candidateCpuMsPerTick'], 0)
+        self.assertEqual(score(uses=[])['outcomes'], {'unused': 1})
+        self.assertEqual(score(offer=dict(notice, due=105), uses=[])['outcomes'], {'pastWindow': 1})
+        for invalid in [dict(uses=[use, use]), dict(uses=[dict(use, search=-1)]), dict(change=dict(subject=2)),
+                        dict(offer=dict(notice, captured=301)), dict(offer=dict(notice, captured=90)),
+                        dict(offer=dict(notice, due=99)), dict(offer=dict(notice, source=-1))]:
+            with self.assertRaises(ValueError):
+                score(**invalid)
+
     def test_partial_search_repeats_ignore_target_order_but_respect_limits_and_edits(self):
         search = dict(targets=[7, 8], revision=0, origin=4, range=48, tolerance=1, multiplier=1,
                       limit=768, outcome='partial', cpu=500_000)
