@@ -5,6 +5,12 @@ uniform float sunElevation;
 uniform float blindness;
 uniform float darknessFactor;
 uniform float darknessLightFactor;
+#if defined AURAM_FLOW_WEATHER && defined AURAM_FLOW_V1 && defined TAA
+    #define AURAM_FLOW_PRECIPITATION
+    uniform sampler2D colortex2;
+    vec4 auramFlowWeather;
+    vec3 auramFlowFall;
+#endif
 #include "/lib/auram_weather_particles.glsl"
 #include "/lib/auram_cube_clouds.glsl"
 
@@ -227,6 +233,11 @@ void auramTracePrecipitationPlane(inout AuramRainSample sampleHit, vec3 position
     }
 
     float farFade = smoothstep(10.0, 66.0, along);
+    #ifdef AURAM_FLOW_PRECIPITATION
+        if (sampleHit.distance == 0.0 || along < sampleHit.distance) {
+            auramFlowFall = vec3(windSlope.x, -1.0, windSlope.y) * (snow ? vec3(1.0, 2.1, 1.0) : vec3(25.0));
+        }
+    #endif
     sampleHit.distance = sampleHit.distance == 0.0 ? along : min(sampleHit.distance, along);
     if (snow) {
         alpha *= visibility * 0.56 * (1.0 - 0.62 * farFade);
@@ -437,6 +448,16 @@ vec3 auramResolveRain(vec3 color, vec2 uv, float sceneLod, vec2 rainWind) {
     }
 
     if (rainOpacity <= 0.0 && drops.snow <= 0.0) return color;
+
+    #ifdef AURAM_FLOW_PRECIPITATION
+        if (auramFlowWeather.w >= 1.0 && auramFlowWeather.w <= 3.0 && max(rainOpacity, drops.snow * visibility) > 0.025) {
+            vec3 velocity = transpose(viewToWorld) * auramFlowFall;
+            float distance = max(0.1, -viewRay.z * drops.distance);
+            vec2 rate = vec2(gbufferProjection[0].x, gbufferProjection[1].y) * velocity.xy;
+            vec2 backward = -(rate + (uv * 2.0 - 1.0) * velocity.z) * (0.5 / distance);
+            auramFlowWeather = vec4(backward, distance, auramFlowFall.y < -10.0 ? 10.0 : 11.0);
+        }
+    #endif
 
     float cameraSky = clamp(float(eyeBrightnessSmooth.y) / 240.0, 0.0, 1.0);
     vec3 sky;

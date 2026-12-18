@@ -126,7 +126,12 @@ float bloomWeight(){
 #define linear_to_srgb(x) (pow(x, vec3(1.0/2.2)))
 
 void main() {
+#ifdef AURAM_FLOW_PRECIPITATION
+  /* DRAWBUFFERS:72 */
+    auramFlowWeather = texelFetch2D(colortex2, ivec2(gl_FragCoord.xy), 0);
+#else
   /* DRAWBUFFERS:7 */
+#endif
 	float vignette = (1.5-dot(texcoord-0.5,texcoord-0.5)*2.);
 	vec3 col = texture2D(colortex5,texcoord).rgb;
 
@@ -263,6 +268,9 @@ void main() {
         }
     #endif
 	col = LinearTosRGB(col);
+	#ifdef AURAM_FLOW_PRECIPITATION
+		gl_FragData[1] = auramFlowWeather;
+	#endif
 
 	#ifdef MOON_SHADER
 		gl_FragData[0].rgb = moonUnlit ? vec3(0.0) : clamp(int8Dither(col,texcoord),0.0,1.0);
