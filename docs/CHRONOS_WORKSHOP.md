@@ -11,6 +11,8 @@ saved a median .063 ms/t, below the .10 ms/t threshold, and lost in one JVM.
 [Moving between bases](#moving-player-and-furnace-menus) and opening furnace
 menus with no competing client gave a median loss of .127 ms/t, within
 the .177 ms/t control drift. All 264 requests opened the expected menu.
+The [blocked barrel experiment](#blocked-barrel-scan) stays in the smoke jar.
+It changes how the server walks slots, never whether it checks a barrel.
 [One worker](#moving-sensor-decision)
 replaced real villager sorts without waiting and saved no measurable CPU.
 The [explorer map trial](#explorer-map-previews) measures a different cost:
@@ -1300,6 +1302,113 @@ Raw output in `/private/tmp/chronos-4b.GFE7TsMf`: `moving.sh`,
 `moving-{A,B,C}/minecraft`, corresponding `.load` and `.visits` files,
 `moving-ABC.json` and `moving-ABC.log`.
 
+## Blocked barrel scan
+
+**Keep the native fullness check.** In the workshop JFR, 204 of 266 server
+thread samples under `HopperBlockEntity.ejectItems` went through Forge's
+insertion hook. Another 24 went through destination lookup. Only 38 went
+through stream evaluation, including the live inventory reads. These are
+inclusive samples, not milliseconds or an estimate of removable work.
+
+The [smoke probe](CHRONOS_LAB.md#blocked-barrel-scan) keeps Forge and the
+destination lookup. It changes only the fallback fullness test for exact
+vanilla hopper and unsided barrel pairs registered in the blocked row.
+`slots` uses a loop in slot order instead of `IntStream.range` and
+`allMatch`. Both paths read the current count and stack limit. We checked
+the transformed hopper in the replay. The installed brazier exception
+does not apply to these barrels. No worker or inventory cache participates.
+
+### Replay and controls
+
+The first replay matched station states but lacked site traces. The second
+retained warm-up progress. Its first off window started with 44 feeding
+transfers and no smelts instead of 52 and 4. Even the two off windows
+disagreed on 4,612 observations. Neither run qualified as proof.
+
+Resetting after warm-up gave identical starting states. Each window of
+`off,apply0,slots,off` matched on all 15,120 observations across 36 stations
+and 420 ticks. Each produced 8 open, 16 unlocked, 8 unblocked and 212 feeding
+transfers, 4 brews and 16 smelts. The two enabled windows each reused 3,444
+empty and 8 occupied pickup shapes, reused 5,020 bottle checks and saw 20
+changes. Each window recorded 1,616 full results in 1,680 blocked hopper
+visits. Only `slots` ran the direct loop. Forge handled all eight successful
+transfers, each followed by seven cooldown ticks. This verifies the wakeups
+but does not exercise an early return from the direct loop. The four hoppers
+refilled their barrels on measured ticks 28, 29, 46 and 47, then 68, 69, 86
+and 87. The scorer checks slot 0, the remaining carrots and the cooldown
+on every tick, even if all four modes agree.
+
+For timing, keep the warm-up progress and require identical starts and
+block endpoints in every scored window. Each dedicated JVM warms `off`,
+`apply0` and `slots` before eight [mirrored windows](#workshop-switchbacks).
+Each window has 100 settling ticks and 380 measured ticks. Change arms every
+19 measured ticks. `control` duplicates `apply0`, with pickup and bottles
+enabled and zero workers. `slots` adds only the loop. All arms pay for the
+probe. Count switch ticks in the primary result. Require a saving against
+`apply0` in all three JVMs and a median above both .10 ms/t and the median
+absolute difference between identical arms. A win against off alone cannot
+distinguish the loop from the two production reads.
+
+### Timed results
+
+Each arm in each JVM saw 279,552 full-barrel checks in 760 ticks. The 384
+blocked pairs were part of 3,456 stations across two bases. All 480 scored
+block endpoints matched at corresponding steps, including the scan counts.
+Each arm completed 1,536 open, 2,880 unlocked, 1,536 unblocked and 36,096
+feeding transfers, 768 brews and 2,304 smelts per JVM. At 20 TPS that is
+55.33 transfers/t or 1,106.5/s, 1.01 brews/t or 20.2/s and 3.03 smelts/t
+or 60.6/s. No player, per-site census or per-tick replay ran during timing.
+
+| JVM | Owner ms/t off / apply0 / slots / control | Saved vs apply0 | Baseline drift | Saved vs faster baseline | Saved excluding switches |
+|---|---|---:|---:|---:|---:|
+| A | 5.008 / 4.802 / 4.834 / 4.922 | -.032 | .120 | -.032 | -.030 |
+| B | 4.787 / 4.629 / 4.529 / 4.598 | .100 | .0315 | .069 | .106 |
+| C | 5.167 / 5.009 / 4.973 / 5.010 | .037 | .0004 | .037 | .028 |
+
+The median saving was .037 ms/t against `apply0`, below .10 ms/t and
+close to .0315 ms/t of drift. A lost time. Choosing the faster identical
+baseline gives the same median. Dropping switch ticks gives .028 ms/t.
+The .195 ms/t saving against off includes the existing pickup and bottle
+changes. The loop cut allocation by 74 KiB/t against `apply0`, but the
+native arms also pay for calling the original through the smoke wrapper.
+Do not treat that difference as the cost of streams in the released jar.
+
+| 2,280 ticks each | Owner / elapsed / process ms/t | KiB/t | Peak MiB | GC ms | Full mean / p50 / p95 / p99 / p99.9 / max ms | TPS | Read p95 µs |
+|---|---|---:|---:|---:|---|---:|---:|
+| Off | 4.988 / 5.007 / 9.540 | 5,727 | 10,122 | 5 | 4.79 / 3.69 / 8.94 / 11.93 / 16.39 / 18.47 | 20.02 | 8.25 |
+| Apply0 | 4.813 / 4.835 / 9.677 | 4,722 | 10,105 | 29 | 4.63 / 3.56 / 8.87 / 11.88 / 15.45 / 21.41 | 20.01 | 8.08 |
+| Slots | 4.778 / 4.793 / 9.050 | 4,648 | 9,957 | 10 | 4.59 / 3.54 / 8.73 / 11.37 / 14.92 / 17.19 | 19.98 | 8.25 |
+| Control | 4.843 / 4.855 / 9.428 | 4,728 | 10,041 | 15 | 4.64 / 3.56 / 8.84 / 11.20 / 14.93 / 23.44 | 20.01 | 7.92 |
+
+No scored tick exceeded 50 ms. Three first-off warm ticks did. A tick 147
+took 52.84 ms and C tick 143 took 58.58 ms, both with similar owner CPU.
+C tick 166 took 51.43 ms with 24.03 ms of owner CPU and 25 ms of recorded
+GC. None recorded scheduled generation. No tick exceeded 100 ms. Worst
+window p95 was 14.79 ms. The short intervals fluctuate around the 20 TPS
+cap. There is no evidence of higher throughput.
+
+On December 18, 2026 all launches used the [standalone hardware, JVM,
+Core jar and stopped dedicated seed](#standalone-replay), pack build 2083
+at `6bac7ae70273922a2248d81ca537330d776f5d25`. All loaded 626 entries.
+The logs show `ChronosHopper`, `ChronosBottles` and `ChronosContactProbe`.
+The 12-second samples showed only the lab JVM and an idle Gradle daemon.
+One-minute load ranged from 3.53 to 8.04, 3.20 to 6.03 and 3.51 to 6.94.
+
+AuramChronos `8fc4dfab73d10f67acce13c0005a8d36b9f51f35` produced lab
+SHA-256 `8bd98ae081d7a0b7ee77138e1f136e0ef7b439a7839846a07d50632222abedc0`
+and smoke `e795651cbddc71a2af2515a132a9c84b834964c70366d2e0155da625bebddb75`.
+All 149 production archive entries matched the release byte for byte.
+Only the smoke jar contains the alternate loop.
+
+[Per-launch results](chronos-workshop-barrels.csv) include both samples.
+Raw output under `/private/tmp/chronos-4c.m4JAnkeC`: rejected replays
+`chronos-ohghl7qy` and `chronos-t94dysgi`, reset replay `chronos-tzj0vgry`,
+then A `chronos-90bjidbz`, B `chronos-5bi10a1p`, C `chronos-u60gjmet` in
+[lab order](CHRONOS_LAB.md#blocked-barrel-scan). See `proof3.json`,
+`scored.json`, `run.sh`, `A.load`, `B.load`, `C.load` and `eject-tree.txt`.
+The last is the `workshop/owner.jfr` server thread tree for
+`HopperBlockEntity.ejectItems`, depth 4, minimum .15 percent.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduce work
@@ -1313,6 +1422,8 @@ commands. Lower host load alone did not make the machine gain repeatable.
 For hoppers, keep the real section search. Do not cache absence across
 calls or bypass Pehkui. The section screen measured only a small saving
 even before accounting for the remaining queries and live validation.
+Keep [barrel traversal](#blocked-barrel-scan) native too. The direct loop
+missed the CPU threshold even with 384 blocked hoppers.
 
 The [storage repeats](#storage-repeats) did not justify raising the machine
 count again. Keep [locked contacts](#locked-hopper-contacts) native too.

@@ -15,43 +15,100 @@ class WorkshopSwitchbackTest(unittest.TestCase):
         self.root = Path(directory.name)
         self.modes = 'off prior apply0 switch0 switch1 switch2 switch3 switch3 switch2 switch1 switch0'.split()
         options = 'site=workshop areas=2 machines=0 villagers=0 drops=0 capture=0 stagger=true settled=true warmup=100 ticks=380'
-        self.command = ['-Dlab.' + option for option in options.split()] + ['-Dlab.modes=' + ','.join(self.modes)]
+        self.command = ['-Dlab.' + option for option in options.split()]
         self.write('chronos-loaded', dict(auram=dict(sha256='core'), auram_patch_smoke=dict(sha256='smoke')))
 
     def write(self, filename, value):
         (self.root / f'{filename}.json').write_text(json.dumps(value))
 
-    def fixture(self, copies, player=False):
+    def fixture(self, copies, player=False, barrel_scan=False):
         if player:
             self.command.append('-Dlab.stationary=true')
-        self.write('lab', dict(minimal=False, seed=104729, jars={'Auram.jar': 'core', 'chronos-lab.jar': 'smoke'},
-                               command=self.command + [f'-Dlab.workshop={copies}']))
         arms = ['off', 'prior', 'apply0', 'control']
+        owner_ms = dict(off=6, prior=5, apply0=4, control=6.1)
+        if barrel_scan:
+            arms = ['off', 'apply0', 'slots', 'control']
+            owner_ms.update(slots=3.5, control=3.9)
+            self.modes[:3] = arms[:3]
+            self.command.append('-Dlab.barrelScan=true')
+        self.write('lab', dict(minimal=False, seed=104729, jars={'Auram.jar': 'core', 'chronos-lab.jar': 'smoke'},
+                               command=self.command + [f'-Dlab.workshop={copies}', '-Dlab.modes=' + ','.join(self.modes)]))
         order = [0, 1, 3, 2, 1, 2, 0, 3, 2, 3, 1, 0, 3, 0, 2, 1, 0, 1, 3, 2]
         for index, mode in enumerate(self.modes):
             prefix = f'{index}-{mode}'
             ticks, blocks = [], []
+            calls = direct = 0
             initial = dict.fromkeys(ROWS, 0) if copies else {}
             for block, position in enumerate(order):
                 arm = arms[(position + int(mode[-1])) % 4] if index >= 3 else mode
                 for offset in range(19):
                     step = 19 * block + offset
-                    owner = {'off': 6, 'prior': 5, 'apply0': 4, 'control': 6.1}[arm]
+                    owner = owner_ms[arm]
                     ticks.append(dict(step=step + 100, serverTick=index * 480 + step + 141, generation=False,
                                       travel=False, nearbyPlayers=int(player), ownerCpu=(owner + (offset == 0)) * 1e6,
                                       nanos=8e6, intervalCpu=8e6, ownerBytes=100, usedHeap=200, gcMillis=0,
                                       vanillaTickNanos=9e6, wallNanos=5e7, interactionNanos=30))
                 completed = dict.fromkeys(ROWS, block + 1) if copies else {}
                 blocks.append(dict(lastStep=step, arm=arm, serverTick=ticks[-1]['serverTick'], completed=completed))
+                if barrel_scan:
+                    completed['BLOCKED'] = 2 * copies * ((block >= 1) + (block >= 3))
+                    checks = 2 * copies * (11 if block in (1, 3) else 19)
+                    calls += checks
+                    if arm == 'slots':
+                        direct += checks
+                    blocks[-1]['barrels'] = dict(calls=calls, full=calls, direct=direct)
             self.write(prefix + '-ticks', ticks)
             self.write(prefix + '-work', dict(areas=2, processors=16, requestedGc=False, sensorCalls=0,
                                               smelts=0, journeys=0, combats=0, stationary=player))
-            if index < 3:
-                continue
-            self.write(prefix + '-arms', blocks)
+            if index >= 3:
+                self.write(prefix + '-arms', blocks)
             if copies:
-                self.write(prefix + '-workshop', dict(stations=copies * 18, initial=initial, completed=completed,
-                                                      costs={}, events=[]))
+                shop = dict(stations=copies * 18, initial=initial, completed=completed, costs={}, events=[])
+                if barrel_scan:
+                    shop['barrels'] = blocks[-1]['barrels']
+                self.write(prefix + '-workshop', shop)
+
+    def test_barrel_scan_uses_duplicate_apply0_not_off_as_the_control(self):
+        self.fixture(8, barrel_scan=True)
+        report = score([self.root], barrel_scan=True)
+        self.assertEqual(report['launches'][0]['barrelChecksPerArm'], 11648)
+        self.assertEqual(report['launches'][0]['actionsPerArm']['BLOCKED'], 64)
+        for key in ('allTicks', 'interior'):
+            self.assertAlmostEqual(report[key]['medianVsApply0'], .5)
+            self.assertAlmostEqual(report[key]['medianVsFasterBaseline'], .4)
+            self.assertAlmostEqual(report[key]['medianVsOff'], 2.5)
+            self.assertAlmostEqual(report[key]['drift'], .1)
+            self.assertFalse(report[key]['consistent'])
+        with self.assertRaisesRegex(ValueError, 'mirrored'):
+            score([self.root])
+        with self.assertRaisesRegex(ValueError, 'require a workshop'):
+            score([self.root], barrel_scan=True, sparse_control=True)
+        manifest = json.loads((self.root / 'lab.json').read_text())
+        manifest['command'].remove('-Dlab.barrelScan=true')
+        self.write('lab', manifest)
+        with self.assertRaisesRegex(ValueError, 'wrong switchback fixture'):
+            score([self.root], barrel_scan=True)
+
+    def test_barrel_scan_requires_matching_calls_and_only_direct_in_slots(self):
+        self.fixture(8, barrel_scan=True)
+        blocks = json.loads((self.root / '3-switch0-arms.json').read_text())
+        for index, key, value in [(0, 'direct', 1), (0, 'calls', 0), (1, 'full', 0), (3, 'direct', 0)]:
+            changed = blocks.copy()
+            changed[index] = dict(blocks[index], barrels={**blocks[index]['barrels'], key: value})
+            self.write('3-switch0-arms', changed)
+            with self.assertRaisesRegex(ValueError, 'barrel'):
+                score([self.root], barrel_scan=True)
+        self.write('3-switch0-arms', blocks)
+        for prefix, key in [('2-slots', 'direct'), ('3-switch0', 'calls'), ('3-switch0', 'direct')]:
+            shop = json.loads((self.root / f'{prefix}-workshop.json').read_text())
+            self.write(prefix + '-workshop', dict(shop, barrels={**shop['barrels'], key: 0}))
+            with self.assertRaisesRegex(ValueError, '[Bb]arrel'):
+                score([self.root], barrel_scan=True)
+            self.write(prefix + '-workshop', shop)
+        shop['completed']['BLOCKED'] -= 1
+        self.write('3-switch0-workshop', shop)
+        with self.assertRaisesRegex(ValueError, 'two successful transfers'):
+            score([self.root], barrel_scan=True)
 
     def test_interleaved_arms_match_steps_and_keep_boundary_costs(self):
         self.fixture(8)

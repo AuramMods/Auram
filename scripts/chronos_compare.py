@@ -710,12 +710,41 @@ def measured_work(shop):
     return {key: final[key] - initial[key] for key in final}
 
 
+def barrel_window(shop, ticks, blocked, mode):
+    """Forge handles each transfer, followed by seven cooldown ticks without a fullness test."""
+    measured = measured_work(shop)
+    if not blocked or not measured or measured.get('BLOCKED') != 2 * blocked:
+        raise ValueError('Expected two successful transfers per blocked hopper')
+    calls = blocked * ticks - 8 * measured['BLOCKED']
+    receipt = shop.get('barrels', {})
+    if calls <= 0 or receipt.get('calls') != calls or receipt.get('full') != calls:
+        raise ValueError('Wrong number of full barrel checks after transfers and cooldowns')
+    if not mode.startswith('switch') and receipt.get('direct') != (calls if mode == 'slots' else 0):
+        raise ValueError(f'{mode}: wrong number of direct barrel checks')
+    return receipt
+
+
+def barrel_wake(event, tick, station, stagger):
+    local = tick - (station % 32 if stagger else 0)
+    transfers = [wake for wake in (24, 64) if wake <= local]
+    cooldown = max(0, transfers[-1] + 8 - local) if transfers else 0
+    item = f'{{Count:{64 - len(transfers)}b,Slot:0b,id:"minecraft:carrot"}}'
+    if (f'Items:[{item}]' not in event or not event.endswith(':64')
+            or not re.search(fr'TransferCooldown:{cooldown}([,}}])', event)):
+        raise ValueError(f'Wrong barrel refill or cooldown at station {station}, tick {tick}')
+
+
 def verify_workshop(directory, require_proof=False):
     paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
     if len(paths) < 2 or not paths[0].name.endswith('-off-ticks.json'):
         raise ValueError('Need a native workshop replay followed by at least one comparison')
     proofs = {}
-    options = None
+    barrels = {}
+    modes = [path.name.split('-')[1] for path in paths]
+    scan = 'slots' in modes
+    options = lab_options(directory, modes) if scan else None
+    if scan and options.get('barrelScan') != 'true':
+        raise ValueError('Missing barrel scan fixture')
     for path in paths:
         samples = json.loads(path.read_text())
         ticks = len(samples)
@@ -735,13 +764,16 @@ def verify_workshop(directory, require_proof=False):
             capture = json.loads(trace.read_text())
             proofs[trace.name] = machine_proof(capture, {pos: row for row, pos in identities}, observed)
             if require_proof:
-                expected = re.sub(r'\d+$', '', path.name.split('-')[1]).upper()
+                mode = path.name.split('-')[1]
+                expected = 'APPLY' if mode == 'slots' else re.sub(r'\d+$', '', mode).upper()
                 if any(capture['modes'].get(site) != expected for site in ('PICKUP', 'BOTTLES')):
                     raise ValueError(f'{path.name}: wrong machine mode')
         if require_proof and not path.name.endswith('-off-ticks.json'):
             if set(proofs.get(trace.name, {})) != {'PICKUP', 'BOTTLES'}:
                 raise ValueError(f'{path.name}: missing mixed machine proof')
         counts = Counter(row for row, position in identities)
+        if scan:
+            barrels[path.name] = barrel_window(workshop, ticks, counts['BLOCKED'], path.name.split('-')[1])
         if counts.keys() != workshop['completed'].keys():
             raise ValueError(f'{path.name}: missing completion rows')
         if workshop['costs'] and {row: cost['calls'] for row, cost in workshop['costs'].items()} != {
@@ -760,6 +792,8 @@ def verify_workshop(directory, require_proof=False):
                 raise ValueError(f'{path.name}: missing {row} at {position}, tick {tick}')
             if row == 'TRAPPED':
                 trapped_wake(event, tick, station, wakes[position])
+            if scan and row == 'BLOCKED':
+                barrel_wake(event, tick, station, options.get('stagger') == 'true')
             if path != paths[0] and (index >= len(reference) or event != reference[index]):
                 raise ValueError(f'{path.name}: diverged at {row} {position}, tick {tick}')
         if path == paths[0]:
@@ -769,6 +803,8 @@ def verify_workshop(directory, require_proof=False):
     if require_proof and not any(proofs.values()):
         raise ValueError('No machine comparison')
     result = dict(windows=len(paths), observations=len(reference), completed=completed, measured=measured, proofs=proofs)
+    if barrels:
+        result['barrels'] = barrels
     replay = paths[0].with_name(paths[0].name.replace('-ticks.json', '.csv'))
     if replay.exists() and replay.stat().st_size:
         for path in paths[1:]:

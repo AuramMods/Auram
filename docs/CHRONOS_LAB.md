@@ -1020,6 +1020,51 @@ one nearby player in every recorded tick, including warm windows. Without
 `--nearby-player` it requires no nearby players. Process CPU and heap here
 include the client. The read timer measures a server probe, not a menu trip.
 
+### Blocked barrel scan
+
+This is a smoke-jar experiment, not a `/chronos` setting. Only the workshop's
+registered `BLOCKED` hopper and barrel pairs participate. Forge gets the first
+chance to insert an item. If it declines and vanilla checks whether the barrel
+is full, `slots` walks the slots directly instead of building an `IntStream`.
+It still reads the current stack, count and limit. No answer survives the call.
+
+Use the same Java, jar variables and stopped dedicated `world` as for
+[workshop switchbacks](#workshop-switchbacks). Reset after warmup for replay.
+Retain warmup progress for timing. Run the launches sequentially in Bash:
+
+```bash
+barrels() {
+  python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
+    --world "$world" --timeout 1200 --jvm=-Dlab.site=workshop --jvm=-Dlab.areas=2 \
+    --jvm=-Dlab.machines=0 --jvm=-Dlab.villagers=0 --jvm=-Dlab.drops=0 \
+    --jvm=-Dlab.barrelScan=true --jvm=-Dlab.stagger=true --jvm=-Dlab.warmup=100 "$@"
+}
+proof=$(barrels --jvm=-Dlab.workshop=2 --jvm=-Dlab.ticks=420 --jvm=-Dlab.settled=false \
+  --jvm=-Dlab.capture=32768 --jvm=-Dlab.census=true --jvm=-Dlab.workshopReplay=true \
+  --jvm=-Dlab.modes=off,apply0,slots,off)
+python3 scripts/chronos_compare.py "$proof" --verify-machines
+
+barrel_trial() {
+  barrels --jvm=-Dlab.workshop=192 --jvm=-Dlab.ticks=380 --jvm=-Dlab.settled=true \
+    --jvm=-Dlab.capture=0 --jvm="-Dlab.modes=off,apply0,slots,$1"
+}
+first=$(barrel_trial switch0,switch1,switch2,switch3,switch3,switch2,switch1,switch0)
+second=$(barrel_trial switch2,switch0,switch3,switch1,switch1,switch3,switch0,switch2)
+third=$(barrel_trial switch3,switch2,switch1,switch0,switch0,switch1,switch2,switch3)
+python3 scripts/chronos_switchback.py --barrel-scan "$first" "$second" "$third"
+```
+
+Here the four arms are `off,apply0,slots,control`. Both `apply0` and `control`
+enable pickup and bottles with no workers. Only `slots` also changes the scan.
+The replay checks that each staggered withdrawal refills the barrel on the
+same tick, debits one carrot from that hopper and starts its cooldown at 8. Each
+successful Forge transfer and the next seven cooldown ticks have no fallback
+scan. The scorer checks cumulative calls and completions at every block end,
+the direct count for each arm and the final workshop totals. `medianVsApply0`
+is the primary owner CPU comparison. `drift` compares the two identical
+baselines. `medianVsFasterBaseline` picks the faster one in each launch.
+Do not count a faster scan as a skipped tick or as asynchronous work.
+
 ## Chunk save screening
 
 `--terrain` generates a disposable normal world instead of the flat workshop.

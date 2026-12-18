@@ -537,6 +537,39 @@ class ChronosTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     verify_workshop(directory)
 
+    def test_barrel_replay_does_not_accept_an_unused_shortcut(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            command = ['-Dlab.modes=off,slots', '-Dlab.barrelScan=true']
+            (directory / 'lab.json').write_text(json.dumps(dict(command=command)))
+            events = []
+            count, cooldown = 64, 0
+            for step in range(120):
+                if step in (24, 64):
+                    count -= 1
+                    cooldown = 8
+                events.append(f'{step}:BLOCKED:44:hopper:{{Items:[{{Count:{count}b,Slot:0b,id:"minecraft:carrot"}}],'
+                              f'TransferCooldown:{cooldown}}}:64')
+                cooldown = max(0, cooldown - 1)
+            replay = dict(stations=1, initial={'BLOCKED': 0}, completed={'BLOCKED': 2}, costs={}, events=events)
+            for name, direct in [('0-off', 0), ('1-slots', 104)]:
+                (directory / f'{name}-ticks.json').write_text(json.dumps([{}] * len(events)))
+                replay['barrels'] = dict(calls=104, full=104, direct=direct)
+                (directory / f'{name}-workshop.json').write_text(json.dumps(replay))
+            self.assertEqual(verify_workshop(directory)['barrels']['1-slots-ticks.json']['direct'], 104)
+            replay['barrels']['direct'] = 0
+            (directory / '1-slots-workshop.json').write_text(json.dumps(replay))
+            with self.assertRaisesRegex(ValueError, 'direct barrel checks'):
+                verify_workshop(directory)
+            for step, before, after in ((24, '63b', '64b'), (65, 'Cooldown:7', 'Cooldown:0'), (68, ':64', ':63')):
+                delayed = events.copy()
+                delayed[step] = delayed[step].replace(before, after)
+                for name, direct in [('0-off', 0), ('1-slots', 104)]:
+                    replay['barrels']['direct'] = direct
+                    (directory / f'{name}-workshop.json').write_text(json.dumps(dict(replay, events=delayed)))
+                with self.assertRaisesRegex(ValueError, f'barrel refill or cooldown at station 0, tick {step}'):
+                    verify_workshop(directory)
+
     def test_machine_proof_requires_actual_calls_in_the_right_world_and_slot(self):
         stand = dict(site='BOTTLES', dimension='minecraft:overworld', mode='APPLY', position=1, reason='reused')
         hopper = dict(stand, site='PICKUP', position=2, reason='reused-empty')

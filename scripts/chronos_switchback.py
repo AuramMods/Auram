@@ -5,33 +5,34 @@ import json
 from pathlib import Path
 from statistics import median
 
-from chronos_compare import measured_work
+from chronos_compare import barrel_window, measured_work
 from chronos_trials import environment, owner_savings, pooled, reliability
 
 
 ARMS = ('off', 'prior', 'apply0', 'control')
+BARREL_ARMS = ('off', 'apply0', 'slots', 'control')
 PERIOD = 19
 TICKS = 380
 WARMUP = 100
 ROWS = 'OPEN LOCKED BLOCKED FEEDING EMPTY_STAND BOTTLES BREW SMOKE CAMPFIRE'.split()
 
 
-def schedule(modes):
+def schedule(modes, arms=ARMS):
     first = modes[3:7]
-    if (modes[:3] != ['off', 'prior', 'apply0'] or set(first) != {f'switch{row}' for row in range(4)}
+    if (tuple(modes[:3]) != arms[:3] or set(first) != {f'switch{row}' for row in range(4)}
             or modes[7:] != first[::-1]):
         raise ValueError('Expected three warm windows and four switchback rows mirrored')
     return first
 
 
-def split(mode, ticks, blocks, initial, completed):
+def split(mode, ticks, blocks, initial, completed, arms):
     if len(blocks) != TICKS // PERIOD:
         raise ValueError(f'{mode}: incomplete blocks')
     previous = initial
     for index, block in enumerate(blocks):
         start = index * PERIOD
         rows = ticks[start:start + PERIOD]
-        arm = ARMS[(int(mode[-1]) + (0, 1, 3, 2)[index % 4] + index // 4) % 4]
+        arm = arms[(int(mode[-1]) + (0, 1, 3, 2)[index % 4] + index // 4) % 4]
         if (block['arm'] != arm or block['lastStep'] != start + PERIOD - 1
                 or block['serverTick'] != rows[-1]['serverTick']):
             raise ValueError(f'{mode}: wrong arm or tick at block {index}')
@@ -42,14 +43,38 @@ def split(mode, ticks, blocks, initial, completed):
         raise ValueError(f'{mode}: last block does not match workshop')
 
 
+def barrel_blocks(blocks, receipt, blocked, checks):
+    calls = direct = 0
+    endpoints = []
+    for block in blocks:
+        totals = block.get('barrels', {})
+        delta = totals.get('calls', 0) - calls
+        if not 0 < delta <= PERIOD * blocked:
+            raise ValueError('Missing or impossible barrel demand')
+        calls += delta
+        checks[block['arm']] += delta
+        if block['arm'] == 'slots':
+            direct += delta
+        if totals != dict(calls=calls, full=calls, direct=direct):
+            raise ValueError('Wrong barrel scan arm or full count')
+        endpoints.append(calls)
+    if not blocks or blocks[-1]['barrels'] != receipt:
+        raise ValueError('Barrel checks do not match workshop')
+    return endpoints
+
+
 def metrics(groups, skip):
-    return {arm: pooled([block[skip:] for block in groups[arm]]) for arm in ARMS}
+    return {arm: pooled([block[skip:] for block in blocks]) for arm, blocks in groups.items()}
 
 
 def comparison(groups, skip, sparse):
     modes = metrics(groups, skip)
-    owner = {arm: modes[arm]['owner'] for arm in ('off', 'prior', 'apply0')}
+    owner = {arm: stats['owner'] for arm, stats in modes.items() if arm != 'control'}
     control = modes['control']['owner']
+    if 'slots' in owner:
+        saved = dict(slotsVsApply0=owner['apply0'] - owner['slots'], slotsVsOff=owner['off'] - owner['slots'],
+                     slotsVsFasterBaseline=min(owner['apply0'], control) - owner['slots'])
+        return dict(modes=modes, drift=abs(owner['apply0'] - control), saved=saved)
     result = dict(modes=modes, drift=abs(owner['off'] - control))
     if not sparse:
         saved = owner_savings(owner, 'off')
@@ -59,25 +84,29 @@ def comparison(groups, skip, sparse):
     return result
 
 
-def score(directories, *, sparse_control=False, nearby_player=False):
+def score(directories, *, sparse_control=False, nearby_player=False, barrel_scan=False):
     if not directories or len({root.resolve() for root in directories}) != len(directories):
         raise ValueError('Expected distinct launches')
+    if sparse_control and barrel_scan:
+        raise ValueError('Barrel scans require a workshop')
+    arms = BARREL_ARMS if barrel_scan else ARMS
     expected = None
     launches, groups = [], defaultdict(list)
     for root in directories:
         paths = sorted(root.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
         modes = [path.name.split('-')[1] for path in paths]
-        order = schedule(modes)
+        order = schedule(modes, arms)
         loaded, installed, options = environment(root, modes)
         copies = int(options['workshop'])
         required = dict(site='workshop', settled='true', stagger='true', capture='0', areas='2',
                         ticks=str(TICKS), warmup=str(WARMUP), villagers='0', machines='0', drops='0')
         if (any(options.get(key) != value for key, value in required.items()) or copies < 0
                 or (copies == 0) != sparse_control or options.get('rows', 'all') != 'all'
+                or options.get('barrelScan', 'false') != str(barrel_scan).lower()
                 or options.get('stationary', 'false') != str(nearby_player).lower()
                 or any(options.get(key, '0') != '0' for key in ('walkers', 'mapInterval'))):
             raise ValueError(f'{root}: wrong switchback fixture')
-        windows, local, counts = {}, defaultdict(list), defaultdict(Counter)
+        windows, local, counts, checks = {}, defaultdict(list), defaultdict(Counter), Counter()
         last = None
         for index, (path, mode) in enumerate(zip(paths, modes)):
             prefix = f'{index}-{mode}'
@@ -94,13 +123,15 @@ def score(directories, *, sparse_control=False, nearby_player=False):
             work = json.loads((root / f'{prefix}-work.json').read_text())
             if work.get('stationary', False) is not nearby_player:
                 raise ValueError(f'{prefix}: unexpected observer state')
+            shop_path = root / f'{prefix}-workshop.json'
             if index < 3:
+                if barrel_scan:
+                    barrel_window(json.loads(shop_path.read_text()), TICKS, 2 * copies, mode)
                 continue
             if (work['areas'] != 2 or any(work[key] for key in ('smelts', 'combats', 'journeys', 'requestedGc', 'sensorCalls'))
                     or any(row['generation'] or row['travel'] for row in ticks)
                     or (root / f'{prefix}-trace.json').exists()):
                 raise ValueError(f'{prefix}: unexpected activity or trace')
-            shop_path = root / f'{prefix}-workshop.json'
             if sparse_control:
                 if shop_path.exists():
                     raise ValueError(f'{prefix}: unexpected workshop')
@@ -115,23 +146,35 @@ def score(directories, *, sparse_control=False, nearby_player=False):
                 initial, completed = shop['initial'], shop['completed']
             blocks = json.loads((root / f'{prefix}-arms.json').read_text())
             signature = loaded, installed, options, work['processors'], initial, [block['completed'] for block in blocks]
+            if barrel_scan:
+                receipt = barrel_window(shop, TICKS, 2 * copies, mode)
+                signature += (barrel_blocks(blocks, receipt, 2 * copies, checks),)
             if expected is None:
                 expected = signature
             if signature != expected:
                 raise ValueError(f'{root}/{prefix}: loaded artifacts, conditions or block outputs differ')
-            for arm, rows, actions in split(mode, ticks, blocks, initial, completed):
+            for arm, rows, actions in split(mode, ticks, blocks, initial, completed, arms):
                 local[arm].append(rows)
                 groups[arm].append(rows)
                 counts[arm].update(actions)
-        if any(counts[arm] != counts['off'] for arm in ARMS):
+        if any(counts[arm] != counts['off'] or checks[arm] != checks['off'] for arm in arms):
             raise ValueError(f'{root}: completed work differs by arm')
         launches.append(dict(path=str(root), order=order, windows=windows, actionsPerArm=counts['off'],
                              allTicks=comparison(local, 0, sparse_control), interior=comparison(local, 1, sparse_control)))
+        if barrel_scan:
+            launches[-1]['barrelChecksPerArm'] = checks['off']
     result = dict(launches=launches, sparse=sparse_control, nearbyPlayer=nearby_player)
     for key, skip in [('allTicks', 0), ('interior', 1)]:
         drift = median(launch[key]['drift'] for launch in launches)
         result[key] = dict(modes=metrics(groups, skip), drift=drift)
-        if not sparse_control:
+        if barrel_scan:
+            savings = [launch[key]['saved'] for launch in launches]
+            gains = [saved['slotsVsApply0'] for saved in savings]
+            result[key].update(medianVsApply0=median(gains), threshold=max(.1, drift),
+                               medianVsOff=median(saved['slotsVsOff'] for saved in savings),
+                               medianVsFasterBaseline=median(saved['slotsVsFasterBaseline'] for saved in savings),
+                               consistent=len(gains) >= 3 and min(gains) > 0)
+        elif not sparse_control:
             gains = [launch[key]['saved']['apply0VsBest'] for launch in launches]
             result[key].update(medianVsBest=median(gains), threshold=max(.1, drift),
                                medianVsFasterControlOrPrior=median(launch[key]['saved']['vsFasterControlOrPrior'] for launch in launches),
@@ -145,6 +188,8 @@ if __name__ == '__main__':
     parser.add_argument('directories', nargs='+', type=Path)
     control = parser.add_mutually_exclusive_group()
     control.add_argument('--sparse-control', action='store_true')
+    control.add_argument('--barrel-scan', action='store_true', help='Compare direct full-barrel scans with duplicate apply0 arms')
     control.add_argument('--nearby-player', action='store_true', help='Require one stationary observer throughout the trial')
     args = parser.parse_args()
-    print(json.dumps(score(args.directories, sparse_control=args.sparse_control, nearby_player=args.nearby_player), indent=2))
+    print(json.dumps(score(args.directories, sparse_control=args.sparse_control, nearby_player=args.nearby_player,
+                           barrel_scan=args.barrel_scan), indent=2))
