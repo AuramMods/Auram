@@ -2489,6 +2489,106 @@ trial included an offline Java check. Loaded SHA-256:
 - Chronos 1.0.0 `e24b62f73f6d14de2e069164a32d23059efba986fb758587057856cd44407b3e`
 - Smoke `bde5dd3c9e4b4662f8fba691ed0005a2421de299bfd83b65c6d0d713057eca5b`
 
+## Whole-route comparison
+
+**The scheduler got whole paths ready before the decision. It saved no
+searches.** In four worker windows, 1,584 predictions matched the native
+partial path. Nine more failed the terrain check. The inline prediction
+window added 385 matches and four terrain rejections. No comparison found
+a different path. Vanilla ran every search and chose every result.
+
+The [route replay](CHRONOS_LAB.md#compare-a-whole-route) used the same
+autonomous villagers and workshop as the [retry probe](#advance-notice-for-villager-searches).
+The probe checks for any gate edit since the previous scan. The scheduler
+waits until the tick before the predicted call to copy terrain. An edit
+before that copy can be part of the new input. Those two rejection counts
+measure different intervals.
+
+| Gates, window, workers | Notices | Submitted | Matched | No ticket / terrain | Matches by thread, in order |
+|---|---:|---:|---:|---:|---|
+| Fixed 1, one | 449 | 397 | 395 | 26 / 0 | 395 |
+| Fixed 2, two | 454 | 417 | 415 | 10 / 0 | 209 / 206 |
+| Moving 1, four | 455 | 394 | 388 | 35 / 4 | 97 / 94 / 94 / 103 |
+| Moving 2, one | 459 | 391 | 386 | 40 / 5 | 386 |
+| Moving 3, inline | 458 | 392 | 385 | 41 / 4 | Server thread 385 |
+
+Thread counts start at `Chronos-1`. Each window ended with 28 notices
+pending, some already submitted. There were 40 cold calls per window
+except fixed 2, which had 41. No queue declines, expirations or late
+answers appeared. The lane held at most four tickets at once.
+
+`DeadlineQueue` keeps at most 256 route notices. At the end of each tick
+the server checks the next bucket, reserves 512 KiB per admitted job and
+reads a 63 by 63 grid from already loaded chunks. Workers receive copied
+column types, coordinates and search limits. The grid recognizes flat
+stone or smooth stone, tall walls and a step onto an empty composter. The
+search declines unknown neighbors, grid edges and goals within vertical
+reach. It retains tied partial paths so the server can use the actual
+target iteration order.
+
+At the original call the server checks the request, chunk and section
+lifetimes and classified columns. After vanilla runs, it compares the
+target, reachability, gap, length, node positions, predecessors, types,
+costs, walked distance and heap state. Unit tests also compare the kernel
+with Minecraft's search on 120 generated grids using a controlled neighbor
+evaluator. Neither test proves that skipping the installed evaluator would
+preserve its hooks, collision queries or hazards outside the grid. Keep
+this site in shadow. Do not install the path on the strength of a match.
+
+Times are milliseconds per measured tick. Forecast, preparation, checking
+and the native search on matched calls are elapsed components. Preparation
+includes the kernel for zero workers. Kernel CPU includes all predictions,
+even unused ones. These counters omit some probe overhead and cannot be
+subtracted from each other to estimate a net win.
+
+| Gates, window | Forecast / prepare / check | Kernel CPU | Matched native elapsed | Owner CPU / elapsed | Full p50 / p95 / p99 / p99.9=max |
+|---|---:|---:|---:|---:|---:|
+| Fixed 0 indexed | – | – | – | 9.61 / 9.73 | 7.93 / 16.29 / 21.86 / 185.53 |
+| Fixed 1 one | .016 / .063 / .049 | .056 | 1.021 | 8.28 / 8.41 | 7.38 / 11.49 / 14.25 / 102.01 |
+| Fixed 2 two | .015 / .058 / .041 | .050 | .936 | 7.82 / 7.87 | 6.96 / 10.68 / 15.02 / 73.44 |
+| Fixed 3 indexed | – | – | – | 7.40 / 7.50 | 6.57 / 9.59 / 13.55 / 68.57 |
+| Moving 0 indexed | – | – | – | 9.55 / 9.60 | 7.72 / 16.13 / 20.55 / 160.48 |
+| Moving 1 four | .016 / .063 / .048 | .061 | .778 | 8.10 / 8.14 | 7.06 / 11.20 / 16.01 / 96.78 |
+| Moving 2 one | .015 / .053 / .038 | .042 | .749 | 7.98 / 8.02 | 7.01 / 11.33 / 15.95 / 75.01 |
+| Moving 3 inline | .015 / .091 / .040 | .042 | .766 | 7.32 / 7.37 | 6.40 / 9.97 / 13.81 / 66.27 |
+
+Each window recorded the same workshop totals, 19,160 villager tick
+increments and 12 successful five-target searches. Navigation samples
+varied from 809 to 1,801. Each moving window had ten gate edits. TPS ranged
+from 20.04 to 20.11. Only the eight fixture resets exceeded 50 ms, three
+exceeded 100 ms and none coincided with GC. Even the unchanged indexed
+controls differed by 2.21 ms/tick of owner CPU. Do not interpret window
+order as a speedup.
+
+The native cost includes work the reduced algorithm avoids even inline.
+The moving inline kernel itself used .042 ms/tick. Before trying to offload
+that, establish whether a synchronous search at the actual call can safely
+avoid the native work without predicting, copying twice or validating stale
+answers. Otherwise keep the native path. Adding threads cannot remove the
+cost of collecting and checking those inputs.
+
+The same queue also replaced the per-tick scan of pending item sorts.
+The [moving item sensor replay](CHRONOS_LAB.md#moving-item-sensors) in
+`orders` compared 360 worker answers in shadow. Unlike routes, the server
+**used** 353, 297 and 328 answers with one, two and four workers. Two
+workers had 113 overlapping pairs of accepted jobs from different chunks;
+four had 236. The verifier found no missing spans or wrong use ticks. On
+reopen all sites stayed off for 60 ticks. This checks that real work still
+reaches the server. Different AI demand and tracing rule out a timing claim.
+
+December 18, 2026. Auram 2133 `db3ad9b185bd41504f2aceedb3a459060de31f4d`,
+AuramChronos `06dde95a1ef6d4564e9a9a64133720cd2c96232b`.
+Same M4 Max, Temurin 17.0.18, 20 GiB G1, Forge, Core, stopped seed and
+715 loaded entries as the mixed village. Both route runs used four
+windows of 140 warmup and 480 measured ticks with stage timers. Local
+`/private/tmp/chronos-walk.QzYlHD3I` contains `run.sh`, `auto`, `gates`,
+the scored `auto-scored.json` and `gates.json`, and `.load` samples. No
+competing game JVM appeared. Gradle test processes overlapped startup of
+the fixed run. Loaded SHA-256:
+
+- Chronos 1.0.0 `04d11b62bbbecd451733057e1b7e7c31c969f6b9bfafee179f4fccc664b73471`
+- Smoke `663ee439db366bfc3c24e550daae4af945e8d4cbbb3d86aecd73f0b3d0dfc16b`
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced

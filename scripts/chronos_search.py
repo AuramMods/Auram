@@ -84,6 +84,30 @@ def deadline_report(capture, ticks):
                 medianLeadTicks=median(leads) if leads else None, candidateCpuMsPerTick=matched_cpu / len(ticks) / 1e6)
 
 
+def route_report(trace, workers, tick_count):
+    """Separate a prospective comparison from a replacement of the native search."""
+    lane, routes, stats = trace['lane'], trace['routes'], trace['stats']['ROUTES']
+    if (trace['modes']['ROUTES'] != 'SHADOW' or trace['modes']['POI'] != 'APPLY'
+            or trace['modes']['GROUND'] != 'APPLY' or not trace['terrain']['lazy'] or lane['workers'] != workers):
+        raise ValueError('Expected shadow searches with indexed POI and inline ground')
+    outcomes = stats['outcomes']
+    matched = outcomes.get('matched', 0)
+    names = routes['workers']
+    permitted = {f'Chronos-{index + 1}' for index in range(workers)} if workers else {'Server thread'}
+    if (sum(outcomes.values()) != stats['calls'] or not names.keys() <= permitted or sum(names.values()) != matched
+            or not matched <= lane['completed'] <= lane['submitted'] or lane.get('kernelCpu') != lane.get('unusedCpu')):
+        raise ValueError('Inconsistent shadow route receipts')
+    costs = dict(forecast=routes['forecastNanos'], prepare=routes['prepareNanos'], check=stats['nanos'],
+                 matchedNative=routes['matchedNativeNanos'], kernel=lane['kernelNanos'], queue=lane['queueNanos'])
+    return dict(outcomes=outcomes, workers=names, compared=matched + sum(count for reason, count in outcomes.items()
+                                                                       if reason.startswith('mismatch-')),
+                scheduled=routes['scheduled'], pending=routes['pending'], expired=routes['expired'],
+                invalidated=routes['invalidated'], declined=routes['declined'], submitted=lane['submitted'],
+                completed=lane['completed'], batches=routes['batches'], highWater=lane['highWater'],
+                elapsedMsPerTick={key: value / tick_count / 1e6 for key, value in costs.items()},
+                kernelCpuMsPerTick=None if 'kernelCpu' not in lane else lane['kernelCpu'] / tick_count / 1e6)
+
+
 def stage_report(ticks, requests, search_cpu):
     """Partition the lab interval. POI and search timers overlap the partition."""
     rows = []
@@ -234,6 +258,9 @@ def windows(directory):
             raise ValueError(f'Unexpected POI deadline coverage for {prefix}')
         if 'deadlines' in capture:
             score['deadlines'] = deadline_report(capture, ticks)
+        if mode.startswith('routeshadow'):
+            trace = json.loads((directory / f'{prefix}-trace.json').read_text())
+            score['routeShadow'] = route_report(trace, int(mode.removeprefix('routeshadow') or 0), len(ticks))
         if (phase in selected) != ('stages' in score):
             raise ValueError(f'Unexpected stage coverage for {prefix}')
         if selected:

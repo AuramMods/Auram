@@ -19,7 +19,7 @@ from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, grou
 from chronos_report import burst_data, load, paired_data, render
 from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_rack import check_event, check_turns
-from chronos_search import deadline_report, multi_target_report, screen as search_screen, stage_report
+from chronos_search import deadline_report, multi_target_report, route_report, screen as search_screen, stage_report
 from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, scheduled_workshop, score as map_score, timing_csv
 
@@ -31,6 +31,24 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_route_shadow_separates_worker_matches_from_stale_and_divergent_results(self):
+        outcomes = {'matched': 7, 'terrain': 3, 'mismatch-node': 1, 'cold': 4}
+        routes = dict(scheduled=14, expired=0, invalidated=0, declined=0, pending=3, batches=1,
+                      workers={'Chronos-1': 7}, forecastNanos=100, prepareNanos=200, matchedNativeNanos=30_000_000)
+        lane = dict(workers=1, submitted=11, completed=11, highWater=4, kernelNanos=500_000, queueNanos=500,
+                    kernelCpu=400_000, unusedCpu=400_000)
+        trace = dict(lane=lane, routes=routes, stats={'ROUTES': dict(outcomes=outcomes, calls=15, nanos=300)},
+                     modes=dict(ROUTES='SHADOW', GROUND='APPLY', POI='APPLY'), terrain=dict(lazy=True))
+        report = route_report(trace, 1, 10)
+        self.assertEqual(report['compared'], 8)
+        self.assertEqual(report['outcomes'], outcomes)
+        self.assertEqual(report['elapsedMsPerTick']['matchedNative'], 3)
+        self.assertEqual(report['kernelCpuMsPerTick'], .04)
+        for change in [dict(lane=dict(lane, unusedCpu=0)), dict(terrain=dict(lazy=False)),
+                       dict(routes=dict(routes, workers={'Server thread': 7})), dict(lane=dict(lane, completed=6))]:
+            with self.assertRaises(ValueError):
+                route_report(trace | change, 1, 10)
+
     def test_poi_deadlines_count_only_prospective_matches(self):
         source = dict(tick=80, subject=1, started=100, elapsed=20, cpu=40_000, ground=True, onGround=True,
                       origin=4, nodes=[4, 5], targets=[1, 2, 3, 4, 5], range=48, tolerance=1,

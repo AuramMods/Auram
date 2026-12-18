@@ -311,6 +311,32 @@ so an unrelated relink can invalidate a prediction. Missing endpoints, replaced
 lifetimes and exhausted traversal budgets mean native, never a lookup that loads
 a chunk. The graph only knows about nodes supplied by the owner.
 
+## Schedule work for a future call
+
+Use `DeadlineQueue<Key, Notice>` on the server thread when a real call
+reveals its next use tick. `ForageOrders` uses a sensor period. `RouteTrials`
+uses the next retry time that vanilla has already chosen. Both feed the
+existing `PredictionLane`. Neither schedules or skips the mob's turn.
+
+1. At the normal call, `remove(key)` to claim any previous notice. Verify
+   the live identity, exact use tick and inputs. Poll once. If the notice
+   or answer is missing or stale, run the synchronous path now. Retire
+   the claimed ticket even on failure.
+2. Call `schedule(key, due, notice)` with the next **server tick**. Keep
+   world references out of the kernel. A duplicate key, full queue or
+   already prepared deadline returns `false`. Do not retry in a loop.
+3. At server END, call `endTick(now, prepare, expire)`. The queue expires
+   unclaimed notices through `now`, then prepares the bucket for `now + 1`
+   once, in insertion order. `prepare` checks current eligibility before
+   reserving a ticket. `expire` releases any ticket and retained inputs.
+   Neither callback may modify the same queue.
+4. Call `clear(expire)` on invalidation or session shutdown. A missed
+   deadline never creates a backlog of gameplay to replay.
+
+Keep the two decisions separate. This queue picks **when** to prepare.
+The lane chooses **which admitted jobs run first**. For an example of
+testing this boundary without changing gameplay, [compare a whole route](CHRONOS_LAB.md#compare-a-whole-route).
+
 ## Submit a prediction
 
 Reserve by operation/subject before copying. `offer` runs its supplier on the

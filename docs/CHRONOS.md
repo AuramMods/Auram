@@ -27,6 +27,7 @@ than the 1.0.0 release. All of these experiments require explicit opt-in.
 | Decision | What Chronos does in the opt-in source build | What stays on the server thread |
 |---|---|---|
 | Can this ticker sleep? | `TickOrder` jumps over quiet runs of empty lit campfires and settled uncolored shulker boxes. A write or lid event wakes the affected slot. | Minecraft visits awake tickers in their original order. A hopper can still insert into a sleeping box. |
+| When does a job need preparation? | `DeadlineQueue` groups villager item scans and experimental route searches by their next use tick. Only the next bucket needs preparation. | A notice schedules a calculation, not a mob tick. The server still runs the original decision on time. |
 | Which work goes first? | `PredictionLane` ranks optional calculations by deadline, age, area fairness, inherited priority and player distance where available. | Due gameplay never waits behind a nearby player's work. Distant farms keep their normal turns. |
 | What can run in parallel? | Workers can sort copied item positions or prepare map data. | The server validates the result at the original call or runs the synchronous calculation immediately. No worker ticks a live machine or mob. |
 
@@ -46,6 +47,9 @@ shows both costs on the same tick, alongside elapsed time and GC.
 The [retry probe](CHRONOS_WORKSHOP.md#advance-notice-for-villager-searches)
 predicted 747 of 913 requests in the two indexed windows with fixed gates.
 That measures advance notice only. The server still computed every route.
+In the [whole-route comparison](CHRONOS_WORKSHOP.md#whole-route-comparison),
+workers matched 1,584 native paths and the server rejected nine answers
+after terrain changes. No predicted path controlled a villager.
 
 ### What the replays proved
 

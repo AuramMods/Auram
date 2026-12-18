@@ -493,6 +493,37 @@ divided by all measured ticks. It is not a speedup. No worker receives a
 world, a retry map or a path. Matching destinations does not validate the
 terrain, the order of tied goals or the effects of mod hooks.
 
+### Compare a whole route
+
+Use a source build with `shadow routes`. Run the [retry recipe](#predict-the-next-villager-search)
+with fresh output names and make these substitutions for `modes`:
+
+| Trial | `edits` | `modes` |
+|---|---:|---|
+| `auto` | 0 | `indexed,routeshadow1,routeshadow2,indexed` |
+| `gates` | 80 | `indexed,routeshadow4,routeshadow1,routeshadow0` |
+
+```bash
+for trial in auto gates; do
+  python3 -B scripts/chronos_search.py "$series/$trial/minecraft" > "$series/$trial.json"
+  jq '.windows | map_values(.routeShadow // "indexed control")' "$series/$trial.json"
+done
+```
+
+For an interactive check in a disposable world, run `/chronos off`,
+`/chronos apply ground`, `/chronos apply poi`, `/chronos shadow routes`
+and `/chronos workers 1`. Use `/chronos export` to inspect the counters.
+Use `/chronos off routes` to stop predicting paths or `/chronos off` to
+disable all sites. There is no `apply routes` command.
+
+Check `outcomes` first. `cold` means there was no notice for that use.
+`not-submitted` means the notice had no ticket. `terrain` rejects a change
+since preparation. Investigate every `mismatch-*` before using a prediction.
+`workers` counts matches by thread. Zero workers runs the same prediction
+on the server thread, including the cost of predicting ahead. It is not
+the cheapest synchronous implementation. All answers count as unused CPU
+because vanilla still runs once. See [results and limits](CHRONOS_WORKSHOP.md#whole-route-comparison).
+
 ### Phase 3 navigation controls
 
 Use the same shell and build as **Same-tick demand**. The one-area sweep
