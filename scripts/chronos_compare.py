@@ -510,7 +510,18 @@ def machine_proof(trace, stations, ticks):
     for span in trace['spans']:
         site, reason = span['site'], span['reason']
         position = str(span['position'])
-        if site not in active or position not in stations or span['dimension'] != 'minecraft:overworld':
+        if position not in stations or span['dimension'] != 'minecraft:overworld':
+            continue
+        if (site in ('DISPATCH', 'STANDBY') and reason in ('dispatch-skipped', 'body-avoided')
+                and stations[position] in ('EMPTY_STAND', 'BREW', 'BOTTLES') and 'BOTTLES' in active):
+            if (any(trace['modes'].get(required) != 'APPLY' for required in ('BOTTLES', 'STANDBY', site))
+                    or span['mode'] != 'APPLY' or span['tick'] not in ticks or span['input'] != 'standby'
+                    or span['output'] != 'QUIET' or (site == 'DISPATCH') != (reason == 'dispatch-skipped')):
+                raise ValueError(f'Invalid standby omission at {position}')
+            calls['BOTTLES', position, span['tick']] += 1
+            outcomes['BOTTLES']['standby-omitted'] += 1
+            continue
+        if site not in active:
             continue
         applying = trace['modes'][site] == 'APPLY'
         if site == 'PICKUP':
@@ -772,6 +783,23 @@ def outer_visits(costs, stations, ticks, capture):
     return missing
 
 
+def mixed_sleep(capture, costs, omissions, ticks, counts):
+    mode = capture['modes']['PICKUP']
+    if any(capture['modes'].get(site) != mode for site in ('SLEEP', 'DISPATCH', 'CAMPFIRE', 'SHULKER', 'STANDBY')):
+        raise ValueError('Mixed workshop scheduler modes disagree')
+    results = {}
+    for row in ('CAMPFIRE', 'RACK'):
+        cost = costs[row]
+        due = counts[row] * ticks
+        if mode == 'APPLY':
+            if not 0 < cost['bodies'] <= cost['calls'] <= cost['visits'] < due or not omissions[row]:
+                raise ValueError(f'{row}: need both sleeping and active calls')
+        elif cost['bodies'] != due or omissions[row]:
+            raise ValueError(f'{row}: shadow changed native calls')
+        results[row] = dict(due=due, omitted=omissions[row], native=cost['bodies'])
+    return results
+
+
 def verify_workshop(directory, require_proof=False):
     paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
     if len(paths) < 2 or not paths[0].name.endswith('-off-ticks.json'):
@@ -810,6 +838,9 @@ def verify_workshop(directory, require_proof=False):
             if set(proofs.get(trace.name, {})) != {'PICKUP', 'BOTTLES'}:
                 raise ValueError(f'{path.name}: missing mixed machine proof')
         counts = Counter(row for row, position in identities)
+        mixed = require_proof and 'RACK' in counts and 'CAMPFIRE' in counts and capture is not None
+        if mixed and not workshop['costs']:
+            raise ValueError('Missing mixed scheduler census')
         if scan:
             barrels[path.name] = barrel_window(workshop, ticks, counts['BLOCKED'], path.name.split('-')[1])
         if counts.keys() != workshop['completed'].keys():
@@ -845,6 +876,8 @@ def verify_workshop(directory, require_proof=False):
                 if skipped[row] or cost.get('visits'):
                     if cost.get('visits') != expected or cost.get('bound') != cost['calls']:
                         raise ValueError(f'{path.name}: bound dispatch count mismatch')
+            if mixed:
+                proofs[trace.name]['sleep'] = mixed_sleep(capture, workshop['costs'], omissions, ticks, counts)
         if 'TRAPPED' in counts:
             if options is None:
                 options = lab_options(directory, [window.name.split('-')[1] for window in paths])

@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos_switchback import ROWS, schedule, score
+from chronos_switchback import ROWS, SCHEDULED_ROWS, schedule, score
 
 
 class WorkshopSwitchbackTest(unittest.TestCase):
@@ -21,7 +21,10 @@ class WorkshopSwitchbackTest(unittest.TestCase):
     def write(self, filename, value):
         (self.root / f'{filename}.json').write_text(json.dumps(value))
 
-    def fixture(self, copies, player=False, barrel_scan=False):
+    def fixture(self, copies, player=False, barrel_scan=False, scheduler=False):
+        rows = SCHEDULED_ROWS if scheduler else ROWS
+        if scheduler:
+            self.command.extend(['-Dlab.scheduler=true', '-Dlab.rows=' + ','.join(rows)])
         if player:
             self.command.append('-Dlab.stationary=true')
         arms = ['off', 'prior', 'apply0', 'control']
@@ -38,7 +41,7 @@ class WorkshopSwitchbackTest(unittest.TestCase):
             prefix = f'{index}-{mode}'
             ticks, blocks = [], []
             calls = direct = 0
-            initial = dict.fromkeys(ROWS, 0) if copies else {}
+            initial = dict.fromkeys(rows, 0) if copies else {}
             for block, position in enumerate(order):
                 arm = arms[(position + int(mode[-1])) % 4] if index >= 3 else mode
                 for offset in range(19):
@@ -48,8 +51,10 @@ class WorkshopSwitchbackTest(unittest.TestCase):
                                       travel=False, nearbyPlayers=int(player), ownerCpu=(owner + (offset == 0)) * 1e6,
                                       nanos=8e6, intervalCpu=8e6, ownerBytes=100, usedHeap=200, gcMillis=0,
                                       vanillaTickNanos=9e6, wallNanos=5e7, interactionNanos=30))
-                completed = dict.fromkeys(ROWS, block + 1) if copies else {}
+                completed = dict.fromkeys(rows, block + 1) if copies else {}
                 blocks.append(dict(lastStep=step, arm=arm, serverTick=ticks[-1]['serverTick'], completed=completed))
+                if scheduler and arm == 'apply0':
+                    blocks[-1]['sleep'] = dict(parked=12, skipped=200)
                 if barrel_scan:
                     completed['BLOCKED'] = 2 * copies * ((block >= 1) + (block >= 3))
                     checks = 2 * copies * (11 if block in (1, 3) else 19)
@@ -67,6 +72,27 @@ class WorkshopSwitchbackTest(unittest.TestCase):
                 if barrel_scan:
                     shop['barrels'] = blocks[-1]['barrels']
                 self.write(prefix + '-workshop', shop)
+
+    def test_scheduler_requires_real_skips_exclusively_in_apply_and_live_transfers(self):
+        self.fixture(8, scheduler=True)
+        report = score([self.root], scheduler=True)['launches'][0]
+        self.assertEqual(report['apply0GlobalSleep'], dict(parked=480, skipped=8000))
+        self.assertEqual(report['actionsPerArm']['RACK'], 40)
+        with self.assertRaisesRegex(ValueError, 'wrong switchback fixture'):
+            score([self.root])
+        blocks = json.loads((self.root / '3-switch0-arms.json').read_text())
+        for index, receipt in [(0, dict(parked=1, skipped=1)), (3, {}), (3, dict(parked=2, skipped=37))]:
+            changed = blocks.copy()
+            changed[index] = dict(blocks[index], sleep=receipt)
+            self.write('3-switch0-arms', changed)
+            with self.assertRaisesRegex(ValueError, 'sleep'):
+                score([self.root], scheduler=True)
+        self.write('3-switch0-arms', blocks)
+        shop = json.loads((self.root / '3-switch0-workshop.json').read_text())
+        shop['completed']['RACK'] = 0
+        self.write('3-switch0-workshop', shop)
+        with self.assertRaisesRegex(ValueError, 'wrong workshop'):
+            score([self.root], scheduler=True)
 
     def test_barrel_scan_uses_duplicate_apply0_not_off_as_the_control(self):
         self.fixture(8, barrel_scan=True)

@@ -1238,6 +1238,52 @@ one nearby player in every recorded tick, including warm windows. Without
 `--nearby-player` it requires no nearby players. Process CPU and heap here
 include the client. The read timer measures a server probe, not a menu trip.
 
+### Mixed scheduler trial
+
+Use the stopped dedicated world and Bash variables from [workshop
+switchbacks](#workshop-switchbacks). This profile replaces the empty stands
+with shulker boxes, keeping nine rows. One in eight boxes has a hopper feed
+and lid events. One in eight lit campfires gets food, then goes out 40 ticks
+later. The bottle row starts with fuel. The workload changes in every arm,
+including off. Only `apply0` uses the two sleep rules, standby checks,
+dispatch, pickup geometry and bottle flags together. No workers run.
+
+```bash
+mixed_workshop() {
+  python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
+    --world "$world" --timeout 650 --jvm=-Dauramchronos.dispatch=true \
+    --jvm=-Dauramchronos.sleep=true --jvm=-Dlab.scheduler=true \
+    --jvm=-Dlab.site=workshop --jvm=-Dlab.areas=2 --jvm=-Dlab.machines=0 \
+    --jvm=-Dlab.villagers=0 --jvm=-Dlab.drops=0 --jvm=-Dlab.warmup=100 \
+    --jvm=-Dlab.stagger=true \
+    --jvm=-Dlab.rows=OPEN,LOCKED,BLOCKED,FEEDING,BOTTLES,BREW,SMOKE,CAMPFIRE,RACK "$@"
+}
+proof=$(mixed_workshop --jvm=-Dlab.workshop=8 --jvm=-Dlab.ticks=220 \
+  --jvm=-Dlab.capture=65536 --jvm=-Dlab.settled=false --jvm=-Dlab.dispatch=true \
+  --jvm=-Dlab.orderReplay=true --jvm=-Dlab.workshopReplay=true --jvm=-Dlab.census=true \
+  --jvm=-Dlab.modes=off,shadow,apply0,off)
+python3 scripts/chronos_compare.py "$proof" --verify-machines
+
+mixed_time() {
+  mixed_workshop --jvm="-Dlab.workshop=$1" --jvm=-Dlab.ticks=380 --jvm=-Dlab.capture=0 \
+    --jvm=-Dlab.settled=true --jvm="-Dlab.modes=off,prior,apply0,$2"
+}
+first=$(mixed_time 192 switch0,switch1,switch2,switch3,switch3,switch2,switch1,switch0)
+second=$(mixed_time 192 switch2,switch0,switch3,switch1,switch1,switch3,switch0,switch2)
+third=$(mixed_time 192 switch3,switch2,switch1,switch0,switch0,switch1,switch2,switch3)
+python3 scripts/chronos_switchback.py --scheduler "$first" "$second" "$third"
+```
+
+The replay resets after warmup. Compare every station on every tick. A
+quiet stand can skip its bottle read only when the same slot has a matching
+standby decision. The replay counts actual list visits separately for fires
+and boxes. Timing uses no replay probes. Each switch starts a fresh session,
+so the first calls must earn their sleep tickets again. `apply0GlobalSleep`
+counts the entire server, including machines outside the fixture. It is a
+check that sleep ran, not a measure of CPU saved. Use `/chronos off` to
+disable all sites. Omit both `auramchronos` JVM flags to remove the opt-in
+dispatch and sleep hooks on the next launch.
+
 ### Blocked barrel scan
 
 This is a smoke-jar experiment, not a `/chronos` setting. Only the workshop's

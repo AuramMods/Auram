@@ -15,6 +15,7 @@ PERIOD = 19
 TICKS = 380
 WARMUP = 100
 ROWS = 'OPEN LOCKED BLOCKED FEEDING EMPTY_STAND BOTTLES BREW SMOKE CAMPFIRE'.split()
+SCHEDULED_ROWS = [row for row in ROWS if row != 'EMPTY_STAND'] + ['RACK']
 
 
 def schedule(modes, arms=ARMS):
@@ -84,12 +85,33 @@ def comparison(groups, skip, sparse):
     return result
 
 
-def score(directories, *, sparse_control=False, nearby_player=False, barrel_scan=False):
+def sleep_blocks(blocks):
+    totals = Counter()
+    for block in blocks:
+        receipt = block.get('sleep', {})
+        if block['arm'] != 'apply0':
+            if 'sleep' in block:
+                raise ValueError('Unexpected sleep in control block')
+            continue
+        if (receipt.get('parked', 0) <= 0 or receipt.get('skipped', 0) <= 0
+                or receipt['skipped'] > (PERIOD - 1) * receipt['parked']):
+            raise ValueError('Missing or impossible sleep totals')
+        totals.update(receipt)
+    return totals
+
+
+def score(directories, *, sparse_control=False, nearby_player=False, barrel_scan=False, scheduler=False):
     if not directories or len({root.resolve() for root in directories}) != len(directories):
         raise ValueError('Expected distinct launches')
     if sparse_control and barrel_scan:
         raise ValueError('Barrel scans require a workshop')
+    if scheduler and (sparse_control or barrel_scan):
+        raise ValueError('Scheduler requires a mixed workshop')
     arms = BARREL_ARMS if barrel_scan else ARMS
+    expected_rows = SCHEDULED_ROWS if scheduler else ROWS
+    productive = ['OPEN', 'LOCKED', 'BLOCKED', 'FEEDING', 'BREW', 'SMOKE']
+    if scheduler:
+        productive.append('RACK')
     expected = None
     launches, groups = [], defaultdict(list)
     for root in directories:
@@ -101,12 +123,15 @@ def score(directories, *, sparse_control=False, nearby_player=False, barrel_scan
         required = dict(site='workshop', settled='true', stagger='true', capture='0', areas='2',
                         ticks=str(TICKS), warmup=str(WARMUP), villagers='0', machines='0', drops='0')
         if (any(options.get(key) != value for key, value in required.items()) or copies < 0
-                or (copies == 0) != sparse_control or options.get('rows', 'all') != 'all'
+                or (copies == 0) != sparse_control or options.get('rows', 'all') != (','.join(expected_rows) if scheduler else 'all')
+                or options.get('scheduler', 'false') != str(scheduler).lower()
+                or any(options.get(key, 'false') != 'false' for key in ('dispatch', 'orderReplay', 'workshopReplay', 'census'))
                 or options.get('barrelScan', 'false') != str(barrel_scan).lower()
                 or options.get('stationary', 'false') != str(nearby_player).lower()
                 or any(options.get(key, '0') != '0' for key in ('walkers', 'mapInterval'))):
             raise ValueError(f'{root}: wrong switchback fixture')
         windows, local, counts, checks = {}, defaultdict(list), defaultdict(Counter), Counter()
+        sleep = Counter()
         last = None
         for index, (path, mode) in enumerate(zip(paths, modes)):
             prefix = f'{index}-{mode}'
@@ -139,12 +164,14 @@ def score(directories, *, sparse_control=False, nearby_player=False, barrel_scan
             else:
                 shop = json.loads(shop_path.read_text())
                 measured = measured_work(shop)
-                if (shop['stations'] != copies * 2 * len(ROWS) or set(shop['completed']) != set(ROWS)
+                if (shop['stations'] != copies * 2 * len(expected_rows) or set(shop['completed']) != set(expected_rows)
                         or shop['events'] or shop['costs'] or not measured
-                        or not all(measured[row] for row in ('OPEN', 'LOCKED', 'BLOCKED', 'FEEDING', 'BREW', 'SMOKE'))):
+                        or not all(measured[row] for row in productive)):
                     raise ValueError(f'{prefix}: wrong workshop or instrumentation')
                 initial, completed = shop['initial'], shop['completed']
             blocks = json.loads((root / f'{prefix}-arms.json').read_text())
+            if scheduler:
+                sleep.update(sleep_blocks(blocks))
             signature = loaded, installed, options, work['processors'], initial, [block['completed'] for block in blocks]
             if barrel_scan:
                 receipt = barrel_window(shop, TICKS, 2 * copies, mode)
@@ -163,6 +190,8 @@ def score(directories, *, sparse_control=False, nearby_player=False, barrel_scan
                              allTicks=comparison(local, 0, sparse_control), interior=comparison(local, 1, sparse_control)))
         if barrel_scan:
             launches[-1]['barrelChecksPerArm'] = checks['off']
+        if scheduler:
+            launches[-1]['apply0GlobalSleep'] = sleep
     result = dict(launches=launches, sparse=sparse_control, nearbyPlayer=nearby_player)
     for key, skip in [('allTicks', 0), ('interior', 1)]:
         drift = median(launch[key]['drift'] for launch in launches)
@@ -189,7 +218,8 @@ if __name__ == '__main__':
     control = parser.add_mutually_exclusive_group()
     control.add_argument('--sparse-control', action='store_true')
     control.add_argument('--barrel-scan', action='store_true', help='Compare direct full-barrel scans with duplicate apply0 arms')
+    control.add_argument('--scheduler', action='store_true', help='Require mixed campfire and shulker sleep with active automation')
     control.add_argument('--nearby-player', action='store_true', help='Require one stationary observer throughout the trial')
     args = parser.parse_args()
     print(json.dumps(score(args.directories, sparse_control=args.sparse_control, nearby_player=args.nearby_player,
-                           barrel_scan=args.barrel_scan), indent=2))
+                           barrel_scan=args.barrel_scan, scheduler=args.scheduler), indent=2))

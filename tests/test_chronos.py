@@ -13,7 +13,7 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos import ARTIFACTS, sha, stage_mods
 from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
-                             contact_screen, inlet_screen, lab_options, machine_proof, measured_work, paired_owner, poi_proof, save_screen, section_screen,
+                             contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, paired_owner, poi_proof, save_screen, section_screen,
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, load, paired_data, render
 from chronos_idle import decisions, order_wakes, sleep_proof
@@ -796,6 +796,35 @@ class ChronosTest(unittest.TestCase):
         for bad in (dict(dropped=1), dict(spans=spans[:-1]), dict(spans=spans[:-1] + [spans[-2]])):
             with self.assertRaises(ValueError):
                 machine_proof(trace | bad, stations, ticks)
+
+    def test_mixed_sleep_requires_skips_and_wakes_in_both_families(self):
+        modes = dict.fromkeys(('PICKUP', 'SLEEP', 'DISPATCH', 'CAMPFIRE', 'SHULKER', 'STANDBY'), 'APPLY')
+        counts = dict(CAMPFIRE=1, RACK=1)
+        asleep = dict(bodies=2, calls=2, visits=3)
+        costs = dict.fromkeys(counts, asleep)
+        omitted = dict.fromkeys(counts, 17)
+        report = mixed_sleep(dict(modes=modes), costs, omitted, 20, counts)
+        self.assertEqual(report['CAMPFIRE'], dict(due=20, omitted=17, native=2))
+        for row in counts:
+            for change in (dict(bodies=0), dict(visits=20)):
+                with self.assertRaisesRegex(ValueError, 'sleeping and active'):
+                    mixed_sleep(dict(modes=modes), costs | {row: asleep | change}, omitted, 20, counts)
+        with self.assertRaisesRegex(ValueError, 'modes disagree'):
+            mixed_sleep(dict(modes=dict(modes, SHULKER='OFF')), costs, omitted, 20, counts)
+
+    def test_unchanged_bottles_require_a_read_or_a_verified_standby_skip_not_both(self):
+        skip = dict(site='DISPATCH', dimension='minecraft:overworld', mode='APPLY', position=1, tick=1,
+                    input='standby', output='QUIET', reason='dispatch-skipped')
+        read = dict(skip, site='BOTTLES', reason='reused')
+        modes = dict(BOTTLES='APPLY', STANDBY='APPLY', DISPATCH='APPLY')
+        trace = dict(modes=modes, dropped=0, spans=[skip], stats=dict(BOTTLES=dict(calls=0)))
+        stations = {'1': 'BOTTLES'}
+        self.assertEqual(machine_proof(trace, stations, {1})['BOTTLES'], {'standby-omitted': 1})
+        for invalid in (dict(spans=[]), dict(spans=[skip, read], stats=dict(BOTTLES=dict(calls=1))),
+                        dict(modes=dict(modes, DISPATCH='SHADOW')), dict(spans=[dict(skip, input='lid')]),
+                        dict(spans=[dict(skip, output='BREWING')]), dict(spans=[dict(skip, tick=2)])):
+            with self.assertRaises(ValueError):
+                machine_proof(trace | invalid, stations, {1})
 
     def test_poi_rejects_wrong_mode_stale_missing_and_false_worker(self):
         call = dict(site='POI', dimension='minecraft:overworld', input='acquire', mode='APPLY', reason='applied',

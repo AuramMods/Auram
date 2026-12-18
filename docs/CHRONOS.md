@@ -63,6 +63,15 @@ the same scheduler for settled, uncolored vanilla shulker boxes. It removed
 skipped 3,904 with the same transfers. Both bindings require a source
 build and explicit switches.
 
+The [mixed workshop](CHRONOS_WORKSHOP.md#mixed-scheduler-trial) ran both
+sleep rules alongside active automation. It skipped 6,576 of 7,040 campfire
+and box visits while matching every recorded station state. In [three dense
+runs](CHRONOS_WORKSHOP.md#dense-results), the combined settings saved a
+median .236 ms/tick of server CPU against .102 ms/tick of control drift.
+At [144 stations](CHRONOS_WORKSHOP.md#small-workshop-control), the difference
+was inside the noise. No worker ran. The [factory profiles](CHRONOS_WORKSHOP.md#how-much-of-a-factory-tick-can-this-reach)
+put that workload in context.
+
 **What would make the scheduler pay?** Measure server time removed, not
 jobs dispatched. Skipping 242,688 box visits in each rack trial did not
 reliably reduce server CPU. [Whole path searches](CHRONOS_WORKSHOP.md#whole-path-searches)

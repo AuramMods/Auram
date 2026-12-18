@@ -4,7 +4,12 @@
 actual list visits for [empty lit campfires](#sleep-and-wake-replay) and
 [settled shulker boxes](#storage-rack-replay). The same scheduler handles
 slot writes and lid events. [Removing a ticker](#removing-a-ticker) no
-longer wakes the whole level. None of these tests establishes a server speedup.
+longer wakes the whole level. In the [mixed workshop](#mixed-scheduler-trial),
+the combined zero-worker settings saved a median .236 ms of server CPU
+per tick across three dense runs. Control drift was .102 ms/t. The same
+settings saved only .010 ms/t in [one small workshop](#small-workshop-control),
+inside control drift. No worker ticked a machine.
+
 The earlier [bound dispatch replay](#bound-dispatch-replay)
 removed 7,570 actual calls inside 13,440 wrapper visits. It did not
 remove list visits or schedule live machines on workers. The [idle body replay](#idle-body-replay)
@@ -2137,6 +2142,160 @@ All modes held about 20 TPS with zero reported GC time and no ticks over
 the .280 ms/t difference between the two off windows. A Gradle child JVM
 also reached 153% CPU in one six-second sample during the first measured
 bound window's warm-up. Do not count this single launch as a CPU or tail win.
+
+## Mixed scheduler trial
+
+Can skipping two kinds of ticker together save time while the surrounding
+factory works? [Run the mixed workshop](CHRONOS_LAB.md#mixed-scheduler-trial)
+to compare the combined zero-worker path with off, hopper cooldown alone
+and a second off control. The test keeps the earlier nine rows and 3,456
+stations by replacing empty stands with boxes. It is a dense stress case,
+not an estimate of the machine mix in a player's base.
+
+### State and wake order
+
+At eight copies per row in each of two areas, all 31,680 station observations
+per window and seven order markers matched across off, shadow, apply and off
+again. The server transferred 632 items, including 56 into the shulker boxes,
+and finished 32 smelts. Brewing was still in progress at tick 220. Two fires
+received food and then went out. Two fed boxes opened and closed.
+
+| Apply, 16 machines per row | Due turns | List visits | Bound calls | Native bodies |
+|---|---:|---:|---:|---:|
+| Campfire | 3,520 | 400 | 384 | 120 |
+| Shulker box | 3,520 | 64 | 44 | 44 |
+| Fueled bottle stand | 3,520 | 3,520 | 48 | 48 |
+| Brewing | 3,520 | 3,520 | 3,520 | 3,520 |
+
+The independent list probe counted 6,576 omitted visits. A further 3,472
+bottle reads never occurred because dispatch bypassed the stand, not because
+the stand slept. Server-wide counters included other machines, so their
+10,943 skips are not the fixture count. No spans dropped. The first attempt
+kept warmup progress, started the cold off arm with different inventories
+and dropped 32,519 shadow spans over 420 ticks. Reject that comparison.
+The table uses a fresh reset at the measurement boundary and 220 ticks,
+within the existing 65,536-span limit.
+
+### Timing protocol
+
+Use the [standalone rule](#standalone-workshop-switchbacks): positive
+owner CPU savings against the faster of off and prior in three launches,
+and a median above both .100 ms/t and median absolute off/control drift.
+Score all 760 ticks per arm, including admission after a switch every 19
+ticks. Removing the first tick of each block is a sensitivity check only.
+No player, trace, census, order probes or worker jobs run during timing.
+These are comparisons of live modes with the same mixins installed.
+
+December 18, 2026. Same [dedicated setup, Core and stopped seed](#double-chest-unloading),
+Auram 2083 `9f8d7a5a48c4833a9e9c9bd290dca91ebf07ce63`, 628 entries.
+AuramChronos `5734b425f9be42876265e90db7861ba9cd56d0ef`, SHA-256:
+
+- Production `25b3fb8e4cf4be565dbb4b9f12584faab799572cab8d11c241506068c43078a2`
+- Smoke `e12917442c9b3ab53aa1e93c4ecf982947e0ef443b795cbab308463782379ad4`
+
+Local root `/private/tmp/chronos-scheduler.YhzDjwbS` contains `run.sh`,
+the rejected `proof` (`chronos-gsl98ks9`), `proof2` (`chronos-ru89eb4j`),
+`verified.json`, launch manifests and six-second Java process samples.
+
+### Dense results
+
+The combined path cleared the CPU rule. Even choosing the fastest of both
+off arms and prior in each launch leaves a median .166 ms/t. The first
+launch alone was inside control drift. All figures in this table are
+server-thread CPU in ms/tick. The last column excludes switch ticks.
+
+| JVM, order and local directory | Off | Control | Prior | Apply0 | Saved vs best of off and prior | Drift | Interior saved |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A 0123 `chronos-l5w3882u` | 4.361 | 4.481 | 4.531 | 4.252 | .109 | .120 | .114 |
+| B 2031 `chronos-g7bouzdj` | 4.437 | 4.539 | 4.454 | 4.184 | .253 | .102 | .267 |
+| C 3210 `chronos-pkqms1cj` | 4.709 | 4.639 | 4.802 | 4.473 | .236 | .071 | .254 |
+
+All block endpoints matched. Each arm in each launch made 46,560 transfers,
+including 4,512 into boxes, 768 brews and 2,304 smelts in 760 ticks.
+That is 61.26 transfers, 1.01 brews and 3.03 smelts per tick. At measured
+TPS the arms delivered 1,225 to 1,226 transfers, 20.21 to 20.23 brews and
+60.62 to 60.68 smelts per second. Each apply arm recorded 29,936 parks,
+519,328 skipped visits and 288 write wakes server-wide. No ticket shifted
+or reset. The controls recorded no sleep. These totals cannot separate
+the cost of sleep from dispatch, standby, pickup and bottle reuse.
+
+Pooled `ABC.json`, 2,280 ticks per arm. CPU columns give owner CPU, owner
+elapsed and process CPU in ms/t. Allocation is owner KiB/t. Heap is peak
+sampled MiB and GC is total ms. Full ticks include switches and probes;
+the owner timer excludes command setup and endpoint recording. Reads are
+p95 for the server inventory probe in microseconds, not player menu latency.
+
+| Arm | CPU / elapsed / process | Allocation | Heap / GC | Full ms mean / p50 / p95 / p99 / p99.9 / max | TPS | Read |
+|---|---|---:|---:|---|---:|---:|
+| Off | 4.503 / 4.529 / 9.188 | 5,592 | 10,018 / 43 | 4.32 / 3.32 / 8.58 / 11.47 / 15.14 / 17.24 | 20.02 | 7.42 |
+| Control | 4.553 / 4.594 / 9.618 | 5,586 | 10,065 / 49 | 4.38 / 3.34 / 8.63 / 11.59 / 15.57 / 26.44 | 20.00 | 7.67 |
+| Prior | 4.596 / 4.615 / 9.283 | 5,632 | 9,822 / 29 | 4.42 / 3.37 / 8.84 / 11.87 / 14.52 / 15.98 | 20.00 | 7.38 |
+| Apply0 | 4.303 / 4.342 / 9.376 | 4,595 | 9,846 / 52 | 4.16 / 3.17 / 8.26 / 11.45 / 15.32 / 24.90 | 20.00 | 7.54 |
+
+The gain buys owner headroom. Process CPU sits between the off controls,
+p99 barely changes against off, and no scored tick exceeded 50 or 100 ms.
+Cold off exceeded 50 ms twice, B step 148 at 54.73 ms and C step 100 at
+61.12 ms. Neither recorded GC or generation. No window exceeded p95 of
+25 ms. Other Gradle JVMs were active during A's measured sequence and B's
+warmup. C had no other Java process sampled above 1% CPU. No competing
+Minecraft client appeared in the samples. Do not infer a TPS increase,
+an async gain or lower worst-case latency.
+
+### Small workshop control
+
+For one independent size check, repeat A with `mixed_time 8` instead of
+`mixed_time 192`. Score the directory alone with `--scheduler`. This is
+`Asmall.json` and `chronos-uc0hyn4s` under the same root. No other JVM
+sampled above 1% CPU. All four arms made 1,948 transfers, 32 brews and 96
+smelts in 760 ticks at about 20 TPS. Apply recorded 34,672 server-wide
+skips, 2,014 parks and 12 write wakes. Same units as the dense table.
+
+| Arm | CPU / elapsed / process | Allocation | Heap / GC | Full ms mean / p50 / p95 / p99 / p99.9 / max | TPS | Read |
+|---|---|---:|---:|---|---:|---:|
+| Off | 1.574 / 1.573 / 5.751 | 871 | 8,887 / 0 | 1.39 / 1.24 / 2.57 / 3.18 / 6.16 / 6.16 | 20.01 | 6.08 |
+| Control | 1.590 / 1.588 / 5.329 | 870 | 8,867 / 0 | 1.40 / 1.28 / 2.45 / 3.19 / 4.01 / 4.01 | 19.99 | 5.88 |
+| Prior | 1.601 / 1.597 / 5.105 | 874 | 8,726 / 0 | 1.42 / 1.28 / 2.52 / 3.23 / 3.70 / 3.70 | 20.00 | 6.63 |
+| Apply0 | 1.564 / 1.579 / 5.355 | 824 | 8,707 / 0 | 1.42 / 1.27 / 2.58 / 3.11 / 11.48 / 11.48 | 20.01 | 6.21 |
+
+At 144 stations the .010 ms/t saving was inside .016 ms/t drift and well
+below .100 ms/t. The interior saved .015 ms/t. Apply had the highest
+scored maximum. No tick exceeded 50 or 100 ms, including warmup. This
+single launch establishes neither a repeatable gain nor a tail regression.
+
+### How much of a factory tick can this reach?
+
+Five earlier AuramBench `factory.megabase` captures put the stress test in
+context. These are inclusive CPU samples on `Server thread`, in ms/tick,
+from `take-1/server-cpu.sparkprofile` in each run. They are not paired
+Chronos measurements.
+
+| Run and source | `Level.tickBlockEntities` | `MinecraftServer.tickServer` |
+|---|---:|---:|
+| standalone01 #19 | 0.494 | 7.08 |
+| dual02 #13 | 0.575 | 8.21 |
+| dual04 #13 | 0.819 | 11.70 |
+| dual05 #13 | 0.900 | 11.69 |
+| production02 #3 | 0.220 | 1.80 |
+
+The block-entity column includes **all** vanilla and modded work under that loop,
+including necessary effects. Only a fraction can sleep. It excludes other
+tick handlers and entity AI. These averages cannot tell us what caused a
+particular slow tick. Before porting more machines, find a costly interval
+on those ticks and establish what can interrupt it.
+
+To reproduce from the local captures, set `run` and `id` from the table.
+The per-run indexes and reports are in `/private/tmp/chronos-play.rmjF6Hn7`.
+
+```bash
+export AURAM_BENCHMARKS=/private/tmp/auram-bench.X4tW8Cp8/$run
+db=/private/tmp/chronos-play.rmjF6Hn7/$run.sqlite
+performance/perf inventory
+performance/perf ingest --only take- --db "$db"
+performance/perf report take-1 --db "$db"
+performance/perf info "$id" --db "$db"
+performance/perf top "$id" --db "$db" --thread '^Server thread$' --per tick \
+  --by total --grep 'Level.tickBlockEntities$|MinecraftServer.tickServer$' -n 100
+```
 
 ## Recommendation
 
