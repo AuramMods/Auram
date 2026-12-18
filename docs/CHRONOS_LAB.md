@@ -1042,7 +1042,7 @@ timed=(--jvm=-Dlab.warmup=60 --jvm=-Dlab.ticks=160 --jvm=-Dlab.mapInterval=10 --
 first=$(preview off,apply0,apply1,off,apply0,apply1,apply2,apply4,apply0,apply0,apply4,apply2,apply1,apply0,off "${timed[@]}")
 second=$(preview off,apply0,apply1,apply2,apply1,off,apply4,apply0,apply0,apply0,apply0,apply4,off,apply1,apply2 "${timed[@]}")
 third=$(preview off,apply0,apply1,apply4,apply0,apply2,off,apply1,apply0,apply0,apply1,off,apply2,apply0,apply4 "${timed[@]}")
-python3 scripts/chronos_maps.py --timing "$first" "$second" "$third"
+python3 scripts/chronos_maps.py --timing --csv previews.csv "$first" "$second" "$third"
 ```
 
 The first three windows warm the code. The middle inline pair measures drift.
@@ -1050,6 +1050,20 @@ Each other arm appears twice in opposite order. `savedMs` compares owner CPU
 **per action** against the shared-row inline implementation, not off. Require
 positive savings in all three launches and a median above both 0.10 ms and
 median absolute drift. Check `full` separately for whole-server costs and tails.
+`tickSavedMs` compares the mirrored windows in ms/tick for owner CPU, elapsed
+and process CPU. Positive values favor the tested arm. Compare the owner
+delta to `tickDriftMs` from the same two inline controls. Each launch's
+`full` pools both scored windows per arm before taking percentiles. Compare
+the p95 difference to the control pair's `p95DriftMs`. The two consistency
+flags check signs across at least three launches, not materiality. An action
+can win while the rest of the tick loses. The optional CSV keeps every
+window, including unscored warm and drift windows. `map*` and band costs
+are per preview, band counts are totals, and `owner`, `elapsed`, `process`
+and full-tick percentiles are ms/tick. `over100WithGC` counts coincidences.
+`demandOwnerMs` and `demandP95Ms` use whole ticks with a preview, including
+all unrelated work. `otherOwnerMs` uses ticks without a preview. This split
+helps explain drift, but periodic background work can align with previews.
+
 `bands` reports total outcomes and mean milliseconds **per action**. `unusedCpuMs`
 is part of `kernelCpuMs`. `queueMs` sums overlapping ticket delays, not time
 the server waited. `copiedMs` only times the lane supplier. The action timer

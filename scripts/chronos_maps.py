@@ -2,12 +2,13 @@
 import argparse
 from base64 import b64decode
 from collections import Counter, defaultdict
+import csv
 import json
 from pathlib import Path
 from statistics import mean, median
 
 from chronos_compare import measured_work, overlaps
-from chronos_trials import environment, pooled
+from chronos_trials import environment, pooled, reliability
 
 
 def mirror(modes):
@@ -99,6 +100,50 @@ def band_costs(details, action_count):
     return result
 
 
+def paired_costs(details, local):
+    pairs = list(zip(details[3:8], reversed(details[10:])))
+    action = {left['mode']: (left['ownerMs'] + right['ownerMs']) / 2 for left, right in pairs}
+    ticks = {mode: pooled(windows) for mode, windows in local.items()}
+    return dict(driftMs=abs(details[8]['ownerMs'] - details[9]['ownerMs']),
+                savedMs={mode: action['apply0'] - value for mode, value in action.items()},
+                full=ticks,
+                tickDriftMs=abs(details[8]['full']['owner'] - details[9]['full']['owner']),
+                p95DriftMs=abs(details[8]['full']['fullMs'][2] - details[9]['full']['fullMs'][2]),
+                tickSavedMs={mode: {key: ticks['apply0'][key] - costs[key] for key in ('owner', 'elapsed', 'process')}
+                             for mode, costs in ticks.items()})
+
+
+def demand_costs(windows, interval):
+    demand = [row for window in windows for row in window[::interval]]
+    other = [row['ownerCpu'] for window in windows for offset, row in enumerate(window) if offset % interval]
+    return dict(demandOwnerMs=mean(row['ownerCpu'] for row in demand) / 1e6,
+                demandP95Ms=reliability(demand)['p95'], otherOwnerMs=mean(other) / 1e6 if other else None)
+
+
+def timing_csv(result, output):
+    writer = None
+    for launch in result['launches']:
+        for index, detail in enumerate(launch['windows']):
+            role = 'warm' if index < 3 else 'drift' if index in (8, 9) else 'scored'
+            row = dict(run=Path(launch['directory']).name, window=index, mode=detail['mode'], role=role,
+                       maps=detail['actions'], mapOwnerMs=detail['ownerMs'], mapElapsedMs=detail['elapsedMs'],
+                       mapOwnerKiB=detail['ownerKiB'])
+            row.update(detail['demand'])
+            costs = band_costs([detail], detail['actions']) if detail['mode'] != 'off' else {}
+            for key in ('inline', 'accepted', 'late', 'declined'):
+                row[key] = costs.get('outcomes', {}).get(key, 0)
+            for key in ('selectionMs', 'kernelCpuMs', 'unusedCpuMs', 'queueMs', 'copiedMs'):
+                row[key] = costs.get(key)
+            full = detail['full']
+            row.update({key: value for key, value in full.items() if key != 'fullMs'})
+            row.update(zip(('mean', 'p50', 'p95', 'p99', 'p999', 'max'), full['fullMs']))
+            row['over100WithGC'] = detail['reliability']['withGC']
+            if writer is None:
+                writer = csv.DictWriter(output, fieldnames=list(row), lineterminator='\n')
+                writer.writeheader()
+            writer.writerow({key: round(value, 6) if isinstance(value, float) else value for key, value in row.items()})
+
+
 def score(directories, timing, cold_first=False):
     if len({directory.resolve() for directory in directories}) != len(directories):
         raise ValueError('Repeated launch')
@@ -125,6 +170,8 @@ def score(directories, timing, cold_first=False):
             if capture or replay or options.get('mapCensus') == 'true':
                 raise ValueError('Diagnostic run is not a timing trial')
         details = []
+        local = defaultdict(list)
+        previous_tick = None
         for index, (path, mode) in enumerate(zip(paths, modes)):
             ticks = json.loads(path.read_text())
             prefix = f'{index}-{mode}'
@@ -155,13 +202,25 @@ def score(directories, timing, cold_first=False):
                     row['step'] != int(options['warmup']) + offset or row['serverTick'] != ticks[0]['serverTick'] + offset
                     for offset, row in enumerate(ticks)):
                 raise ValueError(f'{prefix}: incomplete tick window')
+            if timing:
+                if previous_tick is not None and ticks[0]['serverTick'] != previous_tick + int(options['warmup']) + 1:
+                    raise ValueError(f'{prefix}: discontinuous timing windows')
+                previous_tick = ticks[-1]['serverTick']
+                if not combined and (any(row['nearbyPlayers'] for row in ticks) or
+                                     any(work[key] for key in ('smelts', 'combats', 'journeys'))):
+                    raise ValueError(f'{prefix}: unexpected gameplay in isolated preview trial')
             actions = json.loads((directory / f'{prefix}-maps.json').read_text())
-            raster = pixels(actions, range(0, len(ticks), int(options['mapInterval'])), replay)
+            interval = int(options['mapInterval'])
+            raster = pixels(actions, range(0, len(ticks), interval), replay)
             if reference is None:
                 reference = raster
             if reference != raster:
                 raise ValueError(f'{prefix}: changed map coordinates, manager or pixels')
             detail = dict(mode=mode, ownerMs=mean(action['ownerCpu'] for action in actions) / 1e6)
+            if timing:
+                detail.update(actions=len(actions), elapsedMs=mean(action['nanos'] for action in actions) / 1e6,
+                              ownerKiB=mean(action['ownerBytes'] for action in actions) / 1024,
+                              full=pooled([ticks]), reliability=reliability(ticks), demand=demand_costs([ticks], interval))
             if combined:
                 detail.update(initial=shop['initial'], measured=measured_work(shop))
             if cold:
@@ -171,16 +230,14 @@ def score(directories, timing, cold_first=False):
                 detail.update(bands(trace, mode, ticks, actions, replay, capture, combined))
             details.append(detail)
             if not cold and (not timing or 3 <= index < 8 or index >= 10):
+                local[mode].append(ticks)
                 windows[mode].append(ticks)
                 previews[mode].extend(actions)
                 if mode != 'off':
                     selections[mode].append(detail)
         launch = dict(directory=str(directory), windows=details)
         if timing:
-            means = {left['mode']: (left['ownerMs'] + right['ownerMs']) / 2
-                     for left, right in zip(details[3:8], reversed(details[10:]))}
-            launch['driftMs'] = abs(details[8]['ownerMs'] - details[9]['ownerMs'])
-            launch['savedMs'] = {mode: means['apply0'] - value for mode, value in means.items()}
+            launch.update(paired_costs(details, local))
         launches.append(launch)
     summary = {}
     for mode, actions in previews.items():
@@ -193,19 +250,31 @@ def score(directories, timing, cold_first=False):
             summary[mode]['bands'] = band_costs(selections[mode], len(actions))
         if timing:
             deltas = [run['savedMs'][mode] for run in launches]
-            summary[mode].update(medianSavedMs=median(deltas), consistent=len(deltas) >= 3 and min(deltas) > 0)
+            owner = [run['tickSavedMs'][mode]['owner'] for run in launches]
+            summary[mode].update(demand=demand_costs(windows[mode], interval),
+                                 medianSavedMs=median(deltas), consistent=len(deltas) >= 3 and min(deltas) > 0,
+                                 medianTickOwnerSavedMs=median(owner), tickConsistent=len(owner) >= 3 and min(owner) > 0)
     result = dict(launches=launches, summary=summary)
     if timing:
         result['driftMs'] = median(run['driftMs'] for run in launches)
         result['thresholdMs'] = max(.1, result['driftMs'])
+        result['tickDriftMs'] = median(run['tickDriftMs'] for run in launches)
+        result['p95DriftMs'] = median(run['p95DriftMs'] for run in launches)
     return result
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('launches', nargs='+', type=Path)
+    parser.add_argument('--csv', type=Path, help='Write all timing windows, including warm-up and drift controls')
     comparison = parser.add_mutually_exclusive_group()
     comparison.add_argument('--timing', action='store_true')
     comparison.add_argument('--cold-first', action='store_true', help='Report the first off workshop separately; require another off reference')
     args = parser.parse_args()
-    print(json.dumps(score(args.launches, args.timing, args.cold_first), indent=2))
+    if args.csv and not args.timing:
+        parser.error('--csv requires --timing')
+    result = score(args.launches, args.timing, args.cold_first)
+    if args.csv:
+        with args.csv.open('w', newline='') as output:
+            timing_csv(result, output)
+    print(json.dumps(result, indent=2))

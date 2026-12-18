@@ -12,6 +12,9 @@ The [explorer map trial](#explorer-map-previews) measures a different cost:
 creating a new preview, not maintaining an existing map or ticking machines.
 Sharing calculations inline cut owner CPU from 6.13 to 2.60 ms per preview
 in the contended trial. One worker did not consistently improve on that.
+In a [lower-load repeat](#preview-repeat), one worker saved a median
+.470 ms per preview against inline and reduced full-tick p95 by .360 ms.
+That required two new previews per second. It says little about normal play.
 Use `/chronos off` to turn everything off. No existing Phase 3 site needs
 these experiments enabled.
 
@@ -852,6 +855,75 @@ none qualifies as a controlled async win. The largest saving came from using
 each corner's jitter more than once, which needs no worker. For an isolated
 experiment use `/chronos apply explorer` and `/chronos workers 0`.
 
+### Preview repeat
+
+**One worker helped when creating a preview under lower load.** We repeated
+the [same three orders](CHRONOS_LAB.md#explorer-map-previews) without changing
+the algorithm or cadence. Across 45 windows, all 720 previews matched the
+reference pixel for pixel at the same steps and coordinates. Each scored arm
+rendered 96 previews in 960 ticks, about two per second. The other 15 windows
+measure warm-up and drift. No workshop, players, travel, scheduled generation,
+capture or census. Other Java clients overlapped the launches. Sampled
+one-minute load ranges were 4.75–20.88, 4.30–9.50 and 6.77–15.23 on 16 cores.
+
+| JVM | Inline controls ms/map | Absolute drift | Inline saved vs native | 1 vs inline | 2 vs inline | 4 vs inline |
+|---|---|---:|---:|---:|---:|---:|
+| A | 1.425 / 1.441 | .017 | 2.339 | +.495 | +.453 | +.429 |
+| B | 1.632 / 1.575 | .057 | 2.394 | +.470 | +.485 | +.333 |
+| C | 1.634 / 1.500 | .134 | 2.255 | +.466 | +.436 | +.540 |
+
+| Per preview | Owner CPU / elapsed ms | Owner KiB | Accepted / late bands, total | Selection ms | Kernel CPU / unused ms | Summed queue ms | Lane copy µs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Native | 3.839 / 3.837 | 681.7 | — | — | — | — | — |
+| Inline | 1.510 / 1.508 | 701.1 | 0 / 0 | .661 | 0 / 0 | 0 | 0 |
+| 1 | 1.033 / 1.080 | 688.2 | 671 / 1 | .137 | .599 / 0 | 2.309 | .805 |
+| 2 | 1.052 / 1.052 | 688.3 | 664 / 8 | .131 | .603 / 0 | 1.235 | .608 |
+| 4 | 1.076 / 1.088 | 688.5 | 660 / 12 | .138 | .652 / .005 | .875 | 1.083 |
+
+Each worker arm also computed the first 96 bands inline. No jobs remained
+outstanding at export. A late poll need not waste kernel CPU if the job never
+starts. Owner plus measured kernel CPU was 1.632 ms per preview with one
+worker versus 1.510 inline. This trades some extra computation for owner
+headroom. It does not establish a reduction in total work. Allocation varied
+sharply across JVMs (inline 232, 744 and 1,127 KiB/map), but one worker
+allocated about 13 KiB less on the owner in each.
+
+| JVM | 1 worker saved owner ms/t | Owner drift | Process saved ms/t | Full p95 inline / 1 worker ms | p95 drift ms |
+|---|---:|---:|---:|---:|---:|
+| A | +.049 | .065 | +.296 | 2.927 / 2.567 | .014 |
+| B | −.024 | .169 | −.342 | 2.969 / 2.562 | .247 |
+| C | +.088 | .095 | +.749 | 3.127 / 2.925 | .182 |
+
+| Arm | Owner / elapsed / process ms/t | Owner KiB/t | Peak MiB / GC ms | Full mean / p50 / p95 / p99 / p99.9 / max ms | TPS |
+|---|---:|---:|---:|---|---:|
+| Native | 2.120 / 2.121 / 6.760 | 741 | 9,089 / 0 | 1.87 / 1.48 / 5.34 / 5.57 / 6.06 / 6.06 | 20.00 |
+| Inline | 1.911 / 1.918 / 6.791 | 746 | 8,861 / 9 | 1.64 / 1.47 / 2.98 / 3.64 / 10.59 / 10.59 | 20.01 |
+| 1 | 1.874 / 1.887 / 6.557 | 744 | 8,125 / 7 | 1.64 / 1.49 / 2.63 / 3.44 / 8.46 / 8.46 | 20.00 |
+| 2 | 1.857 / 1.864 / 6.528 | 742 | 7,920 / 0 | 1.62 / 1.48 / 2.65 / 3.85 / 7.40 / 7.40 | 20.00 |
+| 4 | 1.871 / 1.871 / 6.300 | 742 | 8,865 / 0 | 1.61 / 1.52 / 2.60 / 3.37 / 7.35 / 7.35 | 20.01 |
+
+No scored or drift window exceeded 50 ms. Cold native maxima were 49.95,
+17.98 and 55.42 ms. Only C tick 113 exceeded 50 ms (54.57 ms owner CPU,
+no reported GC, no preview). No window exceeded 100 ms or p95 of 25 ms.
+There was no inventory or menu probe. Full ticks with a preview used 3.250
+ms owner inline versus 2.793 with one worker. Other ticks used 1.763 versus
+1.771. The median per-preview saving cleared the .100 ms threshold and
+the median p95 reduction (.360 ms) exceeded paired p95 drift (.182 ms).
+The median whole-window owner saving (.049 ms/t) fell inside drift (.095).
+Neither two nor four workers improved the median action saving over one.
+
+Keep this result separate from the [contended trial](#preview-timing):
+there one worker **raised** p95 in every JVM. No general TPS gain, sustained
+machine saving or automatic worker-count choice follows from either trial.
+The CSVs retain [the original](chronos-maps.csv) and [the repeat](chronos-repeat-maps.csv),
+including all controls. Use `--timing --csv` as in the lab guide. Under
+`/private/tmp/chronos4.0CLObWOx/`, repeat A/B/C are `chronos-dblrnr6g`,
+`chronos-odtzd42a`, `chronos-3rjr1nu9`. See `repeat-maps-series.log` and
+`repeat-maps-scored.json`. Same stopped save, seed 104729, build 2083 and
+[switchback Core revision and jar hashes](#workshop-switchbacks), 625 loaded
+entries. Pack A `aeb1d36a492aaa72857ee9bda1704dc3eeffc7fa`, B/C
+`46808bce199cc25d70ea1ccc15c31190a14dc262`. All installed jar hashes matched.
+
 ### Production-only check
 
 `coast-prod.path` (`chronos-pa1ws24o`) used the [KubeJS driver](CHRONOS_LAB.md#production-only-preview-check)
@@ -1069,7 +1141,11 @@ on the dense mix. Before promotion, reproduce on an ordinary active-player
 workshop without competing clients. Check interaction latency and tails,
 not just the allocation reduction or the faster dense mean.
 
-For async work, test one sequential producer of the seven remaining preview
+To test the narrow async win, run `/chronos apply explorer` and compare
+`/chronos workers 0` with `/chronos workers 1` on **new** scale-2 previews.
+Use `/chronos off` to stop. A repeated grid can reuse the previous answer
+without a worker. One worker saved owner time under lower load, not reliably
+under contention. For further work, test one sequential producer of the seven remaining preview
 bands with shared boundary rows and independent ready slots. Compare against
 the existing shared-row inline path. Retain single-poll fallback per band.
 Do this only if a real save shows enough new previews to matter. More

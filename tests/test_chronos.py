@@ -15,7 +15,7 @@ from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, grou
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_workshop)
 from chronos_report import burst_data, paired_data, render
 from chronos_trials import environment, mirrored, owner_savings, trials
-from chronos_maps import band_costs, bands, mirror, pixels, score as map_score
+from chronos_maps import band_costs, bands, mirror, pixels, score as map_score, timing_csv
 
 
 def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
@@ -94,6 +94,63 @@ class ChronosTest(unittest.TestCase):
             (root / '0-off-maps.json').write_text(json.dumps([action]))
             with self.assertRaisesRegex(ValueError, 'changed map'):
                 map_score([root], False, cold_first=True)
+
+    def test_preview_timing_separates_action_tick_and_drift_and_retains_cold_spikes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            modes = ['off', 'apply0', 'apply1', 'apply2', 'apply4']
+            order = modes[:3] + modes + ['apply0', 'apply0'] + modes[::-1]
+            options = 'site=explorer ticks=2 warmup=1 capture=0 mapInterval=2 modes=' + ','.join(order)
+            self.dedicated(root, ['-Dlab.' + option for option in options.split()])
+            work = dict(sensorCalls=0, requestedGc=False, processors=16, areas=1, smelts=0, combats=0, journeys=0)
+            raster = b64encode(bytes(16384)).decode()
+            for index, mode in enumerate(order):
+                action_ms = {8: 10, 9: 12}.get(index, 2 if mode == 'apply1' else 3)
+                tick_ms = {8: 18, 9: 13}.get(index, 7 if mode == 'apply1' else 6)
+                action = dict(step=0, centerX=192, centerZ=192, manager='vanilla', pixels=raster,
+                              ownerCpu=action_ms * 1000000, nanos=4000000, ownerBytes=1024)
+                ticks = [dict(step=step, serverTick=index * 3 + step, generation=False, travel=False, nearbyPlayers=0,
+                              ownerCpu=(tick_ms + (1 if step == 1 else -1)) * 1000000, nanos=8000000,
+                              intervalCpu=9000000, ownerBytes=2048,
+                              usedHeap=5000, gcMillis=0, vanillaTickNanos=120000000 if index == 0 else 8000000,
+                              wallNanos=50000000, interactionNanos=0) for step in (1, 2)]
+                files = dict(work=work, ticks=ticks, maps=[action])
+                if mode != 'off':
+                    workers = int(mode[-1])
+                    jobs = 7 if workers else 0
+                    lane = dict(workers=workers, submitted=jobs, completed=jobs, held=0, queue=0, bytes=0, running=0)
+                    outcomes = dict(inline=1, accepted=7) if workers else dict(inline=8)
+                    stats = dict(EXPLORER=dict(calls=8, units=16384, nanos=80, outcomes=outcomes))
+                    files['trace'] = dict(modes=dict(EXPLORER='APPLY'), lane=lane, dropped=0, spans=[], stats=stats)
+                for kind, value in files.items():
+                    (root / f'{index}-{mode}-{kind}.json').write_text(json.dumps(value))
+            result = map_score([root], True)
+            self.assertEqual(result['driftMs'], 2)
+            self.assertEqual(result['tickDriftMs'], 5)
+            self.assertEqual(result['p95DriftMs'], 0)
+            self.assertEqual(result['launches'][0]['full']['apply0']['ticks'], 4)
+            self.assertEqual(result['summary']['apply1']['medianSavedMs'], 1)
+            self.assertEqual(result['summary']['apply1']['medianTickOwnerSavedMs'], -1)
+            self.assertEqual(result['summary']['apply1']['demand'], dict(demandOwnerMs=8, demandP95Ms=8, otherOwnerMs=6))
+            self.assertEqual(result['summary']['apply0']['actions'], 2)
+            self.assertEqual(result['summary']['off']['full']['over100'], 0)
+            output = StringIO()
+            timing_csv(result, output)
+            rows = list(csv.DictReader(output.getvalue().splitlines()))
+            self.assertEqual([row['role'] for row in rows], ['warm'] * 3 + ['scored'] * 5 + ['drift'] * 2 + ['scored'] * 5)
+            self.assertEqual(rows[0]['over100'], '2')
+            self.assertEqual(rows[5]['accepted'], '7')
+            last = root / '14-off-ticks.json'
+            ticks[1]['nearbyPlayers'] = 1
+            last.write_text(json.dumps(ticks))
+            with self.assertRaisesRegex(ValueError, 'unexpected gameplay'):
+                map_score([root], True)
+            ticks[1]['nearbyPlayers'] = 0
+            for tick in ticks:
+                tick['serverTick'] += 1
+            last.write_text(json.dumps(ticks))
+            with self.assertRaisesRegex(ValueError, 'discontinuous'):
+                map_score([root], True)
 
     def test_preview_costs_are_per_action_and_include_unused_kernel_cpu(self):
         first = dict(outcomes=dict(accepted=6, inline=1, late=1), selectionMs=2,
