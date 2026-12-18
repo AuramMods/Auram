@@ -29,6 +29,8 @@ The [blocked barrel experiment](#blocked-barrel-scan) stays in the smoke jar.
 It changes how the server walks slots, never whether it checks a barrel.
 [One worker](#moving-sensor-decision)
 replaced real villager sorts without waiting and saved no measurable CPU.
+The [one-slot replay](#who-gets-the-last-slot) shows nearby requests getting
+capacity before distant ones. The distant villagers still acted on time.
 The [explorer map trial](#explorer-map-previews) measures a different cost:
 creating a new preview, not maintaining an existing map or ticking machines.
 Sharing calculations inline cut owner CPU from 6.13 to 2.60 ms per preview
@@ -2588,6 +2590,74 @@ the fixed run. Loaded SHA-256:
 
 - Chronos 1.0.0 `04d11b62bbbecd451733057e1b7e7c31c969f6b9bfafee179f4fccc664b73471`
 - Smoke `663ee439db366bfc3c24e550daae4af945e8d4cbbb3d86aecd73f0b3d0dfc16b`
+
+## Who gets the last slot?
+
+The old scheduler sorted jobs **after** reserving space. With one slot left,
+the first request at 144 blocks got a snapshot. A request at 16 blocks with
+the same deadline never reached the sort. The regression now copies only
+the near request. Item orders, route comparisons and cooking forecasts
+rank their own due groups before copying. This does not rank across families
+or change live ticker order.
+
+In the [one-slot replay](CHRONOS_LAB.md#one-slot-replay), tick 1475 had four
+eligible requests. Chunk `21,0` asked first at 13.7 blocks. The third request,
+from `20,0` at 3.9 blocks, got the slot. On tick 1476 the server ran two
+sorts inline, used `Chronos-1`'s answer for villager 48, then ran the fourth
+inline. Open `priority.html`, select **Last slot**, then **Show use 1476**.
+Look at the four rows with owner tick 1476. The timeline also includes work
+submitted on 1476 for the next tick.
+
+| One job slot, one worker | Calls | Contested deadlines | Nearer than first | Winners linked to a call | Linked wins over another chunk | Capacity declines |
+|---|---:|---:|---:|---:|---:|---:|
+| Shadow | 600 | 97 | 42 | 96 | 24 | 233 |
+| Apply | 601 | 93 | 45 | 92 | 21 | 217 |
+
+`--verify-admission` checked that the closest eligible request won every
+contest in this fixture. It joined tickets to the right tick and chunk.
+Shadow compared 122 worker answers, including uncontested requests, with
+no mismatches. It replaced zero sorts. Apply used 139 of 141 submissions
+and reused 177 previous orders. The other calls ran inline: 137 budget,
+86 stale, 60 cold and two unexpected slots. A capacity decline counts a
+request for advance work. The eventual live call can have different inputs
+or reuse a cached order, so not every decline becomes a `budget` fallback.
+
+At the normal 256-slot limit, [the same fixture](CHRONOS_LAB.md#moving-item-sensors)
+had no capacity declines. Shadow matched 322 worker answers. The zero-worker
+control submitted nothing. One, two and four workers supplied 372, 361 and
+352 accepted answers. Two and four workers had 115 and 182 overlapping pairs
+of accepted jobs from different chunks. Both runs reopened for 60 ticks with
+all sites off.
+
+**This tests scheduling, not speed.** Each run had a single 200-tick window
+per mode after 100 warmup ticks, with tracing and unequal AI call counts.
+Inline and one worker took 28.40 and 29.00 ms/t of server CPU with one slot,
+29.94 and 30.04 at normal capacity. Their respective full-tick p95s were
+29.91 and 34.10 ms, 32.01 and 32.37 ms. Every window missed 25 ms p95.
+Ten ticks exceeded 100 ms: six in cold off, three in observe and one in
+normal-capacity two-worker apply at 124.42 ms. Eight coincided with gate
+closures and two with the first measured tick. None reported GC or generation.
+
+The [moving-gate route control](CHRONOS_LAB.md#compare-a-whole-route) ran
+the same queue with 80-tick edits, 140 warmup and 480 measured ticks per
+window. After the indexed baseline, four workers, one worker and inline
+matched 394, 398 and 377 paths. Terrain changes invalidated 5, 6 and 4
+answers respectively. No comparison disagreed. Vanilla still ran every
+search. Full-tick p95 ranged from 9.69 to 17.02 ms. The indexed control's
+first measured tick took 156.47 ms, without recorded GC or generation.
+The Java samples showed no competing game JVM in any of the three runs.
+
+December 18, 2026. Auram 2133 `47959f73ecb463068c3d4edbad2f98f2f2269514`,
+AuramChronos `9cfc74c0ea1f5b2b2d187211b9638fa77747515c`. Integrated Forge
+47.4.10, 715 loaded entries, 16-core M4 Max, Temurin 17.0.18, 20 GiB G1.
+Local `/private/tmp/chronos-priority.ADzdD2Jd` contains `Before.java`,
+`before.log`, `run.sh`, the `pressure`, `orders` and `routes` copies, their
+manifests, scores, six-second Java samples and offline reports. SHA-256:
+
+- Chronos 1.0.0 `2738b8ec46b5368de150b16c1a21744fdfbb99c545f313f4d50e3683fdf9822b`
+- Smoke `f338d36b698c457fcab4cb95b8e98ecae66f022b53bfd0f33631d25ff96f9580`
+- Core 1.0.428 `812e31de6b57fd6756ea4492747b509c2238b22827972ee9a9deb0ae256dc6f0`
+- Stopped `auram-world-startup-smoke/level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
 
 ## Recommendation
 

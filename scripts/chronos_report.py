@@ -110,10 +110,36 @@ def survey_data(spans):
                 late=sum(span['reason'] == 'late' for span in records))
 
 
+def last_slot(trace):
+    if not trace.get('lane') or trace['lane'].get('jobLimit') != 1:
+        return None
+    uses = {span['prediction']['queued']: span for span in trace['spans']
+            if span['site'] == 'FORAGE' and span['reason'] == 'accepted' and span.get('prediction')}
+    selected, choice, largest = None, None, 0
+    for group in trace.get('admissions', {}).get('groups', []):
+        winner = group[0]
+        span = uses.get(winner.get('queued'))
+        first = next(job for job in group if job['arrival'] == 0)
+        if (not span or span['tick'] != winner['deadline'] or first.get('queued') is not None
+                or first.get('distance') is None or winner.get('distance') is None
+                or first['area']['dimension'] != span['dimension'] or first['area'] == winner['area']
+                or any(span[key] != winner['area'][key] for key in ('dimension', 'chunkX', 'chunkZ'))):
+            continue
+        gap = first['distance'] - winner['distance']
+        if gap > largest:
+            largest, selected = gap, span
+            choice = dict(arrived=winner['arrival'] + 1, eligible=len(group), distance=winner['distance'],
+                          first=first['area'], firstDistance=first['distance'])
+    if selected:
+        selected['admission'] = choice
+    return selected
+
+
 def load(path, excerpt):
     trace = json.loads(path.read_text())
     bursts = burst_data(path, trace, excerpt)
     terrain = ground_data(trace, excerpt)
+    priority = last_slot(trace)
     spans = trace.pop('spans')
     if not spans:
         raise ValueError(f'{path.name}: no spans. Start a capture before exporting.')
@@ -131,6 +157,8 @@ def load(path, excerpt):
     survey = survey_data(spans)
     if excerpt:
         selected = {focus, *(spans[index]['prediction']['submitted'] for index in highlights)}
+        if priority:
+            selected.update((priority['tick'], priority['prediction']['submitted']))
         if bursts:
             selected.update(entry['tick'] for entry in bursts['worst'])
         if idle_only:

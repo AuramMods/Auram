@@ -13,10 +13,10 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos import ARTIFACTS, sha, stage_mods
-from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
+from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, paired_owner, poi_proof, save_screen, section_screen,
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
-from chronos_report import burst_data, load, paired_data, render
+from chronos_report import burst_data, last_slot, load, paired_data, render
 from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_rack import check_event, check_turns
 from chronos_search import deadline_report, multi_target_report, route_report, screen as search_screen, stage_report
@@ -621,6 +621,32 @@ class ChronosTest(unittest.TestCase):
                        dict(prediction=dict(use['prediction'], submitted=1))):
             with self.assertRaises(ValueError):
                 forage_proof(dict(trace, spans=[initial, dict(use, **change)]), {1, 21})
+
+    def test_one_slot_checks_capture_order_and_links_the_winning_use(self):
+        use = dict(sample('Chronos-1', 1, 100, 200), site='FORAGE')
+        near = dict(arrival=1, area=dict(dimension=use['dimension'], chunkX=1, chunkZ=0), deadline=21,
+                    round=0, inherited=0, distance=16, queued=2)
+        far = dict(near, arrival=0, area=dict(near['area'], chunkX=9), distance=144, queued=None)
+        trace = dict(modes={'FORAGE': 'APPLY'}, lane=dict(jobLimit=1, highWater=1, declined={'jobs': 1}),
+                     stats={'FORAGE': dict(outcomes={'accepted': 1, 'budget': 1})}, spans=[use],
+                     admissions=dict(groups=[[near, far]], dropped=0))
+        self.assertEqual(admission_proof(trace), dict(contested=1, reordered=1, linked=1, overtookOtherChunkAndLinked=1,
+                                                      declined=1, budgetFallbacks=1))
+        self.assertIsNone(last_slot(dict(trace, lane=None)))
+        self.assertIs(last_slot(trace), use)
+        self.assertEqual(use['admission'], dict(arrived=2, eligible=2, distance=16, first=far['area'], firstDistance=144))
+        self.assertIsNone(last_slot(dict(trace, spans=[dict(use, reason='worker-matched')])))
+        self.assertIsNone(last_slot(dict(trace, spans=[dict(use, tick=22)])))
+        self.assertIsNone(last_slot(dict(trace, spans=[dict(use, chunkX=9)])))
+        for group in ([dict(far, queued=2), dict(near, queued=None)], [near, dict(far, queued=4)],
+                      [near, dict(far, distance=16)], [near, dict(far, distance=None)],
+                      [near, dict(far, deadline=22)], [dict(near, queued=4), far]):
+            with self.assertRaises(ValueError):
+                admission_proof(dict(trace, admissions=dict(groups=[group], dropped=0)))
+        for change in (dict(spans=[dict(use, chunkX=9)]), dict(admissions=dict(groups=[[near, far]], dropped=2)),
+                       dict(lane=dict(trace['lane'], declined={})), dict(stats={'FORAGE': dict(outcomes={})})):
+            with self.assertRaises(ValueError):
+                admission_proof(trace | change)
 
     def test_contact_screen_separates_locked_time_from_all_contacts(self):
         cost = dict(joins=12, lockedJoins=10, lockedHits=9, lockedNanos=30000)

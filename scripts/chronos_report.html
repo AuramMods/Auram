@@ -318,7 +318,7 @@
         <div class="tools">
           <label>Dimension<select id="dimension"></select></label
           ><label>Tick<select id="tick"></select></label><button id="best">Largest overlap</button
-          ><button id="stale">Stale</button><button id="wake">Wake</button
+          ><button id="lastSlot" hidden>Last slot</button><button id="stale">Stale</button><button id="wake">Wake</button
           ><button id="zoom">Full tick</button>
         </div>
         <div id="timeline"></div>
@@ -337,6 +337,7 @@
         </div>
         <div>
           <h2>Call details</h2>
+          <p id="admission" hidden><span id="decision"></span> <button id="otherTick"></button></p>
           <div class="mono" id="detail"></div>
           <p class="muted" id="compare"></p>
         </div>
@@ -399,7 +400,8 @@
                 : "fallback";
       let zoom = true,
         area = null;
-      text("file", data.name + " · " + (data.lane?.workers ?? "—") + " workers");
+      const capacity = data.lane?.jobLimit === 1 ? " · 1 job slot" : "";
+      text("file", `${data.name} · ${data.lane?.workers ?? "—"} ${data.lane?.workers === 1 ? "worker" : "workers"}${capacity}`);
       const terrain = data.terrain, proof = terrain?.proof;
       const machineOnly = data.spans.length > 0 && data.spans.every((span) => ["PICKUP", "BOTTLES"].includes(span.site));
       const idleGuard = (span) => ["CAMPFIRE", "STANDBY", "SHULKER", "DISPATCH", "SLEEP"].includes(span.site);
@@ -542,6 +544,17 @@
       options("filter", ["All outcomes", ...data.spans.map((span) => span.reason)]);
       function select(span) {
         const job = span.prediction;
+        const choice = span.admission;
+        byId("admission").hidden = !choice;
+        if (choice) {
+          text("decision",
+            `Chunk ${chunk(span)} got the only slot. Request ${choice.arrived} of ${choice.eligible} was ` +
+            `${choice.distance.toFixed(1)} blocks from a player. Chunk ${chunk(choice.first)} requested it first at ` +
+            `${choice.firstDistance.toFixed(1)} blocks. The server used ${job.worker}'s answer on tick ${span.tick}.`);
+          const atUse = Number(byId("tick").value) === span.tick;
+          text("otherTick", atUse ? `Show submission ${job.submitted}` : `Show use ${span.tick}`);
+          byId("otherTick").onclick = () => jump("lastSlot", !atUse);
+        }
         const summary = span.start == null;
         const operation = summary
           ? span.reason === "mismatch" ? "Shadow mismatch. Survey disabled." : `${span.size} of ${span.input} biome reads selected a cached corner. Update duration not recorded.`
@@ -662,6 +675,7 @@
         }
         if (calls.length) select(jobs.find((span) => span.reason === "accepted") ?? calls[0]);
         else {
+          byId("admission").hidden = true;
           text("detail", "No matching calls.");
           text("proximity", "");
         }
@@ -678,8 +692,9 @@
         if (tick != null) byId("tick").value = tick;
         draw();
       }
-      function jump(reason) {
-        const span = data.spans.find((entry) =>
+      const lastSlot = data.spans.find((span) => span.admission);
+      function jump(reason, atUse = false) {
+        const span = reason === "lastSlot" ? lastSlot : data.spans.find((entry) =>
           reason === "best"
             ? entry.prediction?.submitted === data.focus && entry.highlight
             : entry.reason === reason,
@@ -687,8 +702,8 @@
         if (!span) return;
         byId("dimension").value = span.dimension;
         byId("filter").selectedIndex = 0;
-        zoom = !!span.prediction;
-        refresh(span.prediction?.submitted ?? span.tick);
+        zoom = !atUse && !!span.prediction;
+        refresh(zoom ? span.prediction.submitted : span.tick);
         select(span);
       }
       for (const reason of ["best", "stale", "wake"]) {
@@ -709,7 +724,10 @@
         zoom = !zoom;
         draw();
       };
+      byId("lastSlot").hidden = !lastSlot;
+      byId("lastSlot").onclick = () => jump("lastSlot");
       if (data.pairs) jump("best");
+      else if (lastSlot) jump("lastSlot");
       else refresh();
       const milliseconds = value => value == null || value < 0 ? "—" : (value / 1e6).toFixed(3);
       if (data.bursts) {

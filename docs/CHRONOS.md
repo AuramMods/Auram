@@ -28,7 +28,7 @@ than the 1.0.0 release. All of these experiments require explicit opt-in.
 |---|---|---|
 | Can this ticker sleep? | `TickOrder` jumps over quiet runs of empty lit campfires and settled uncolored shulker boxes. A write or lid event wakes the affected slot. | Minecraft visits awake tickers in their original order. A hopper can still insert into a sleeping box. |
 | When does a job need preparation? | `DeadlineQueue` groups villager item scans and experimental route searches by their next use tick. Only the next bucket needs preparation. | A notice schedules a calculation, not a mob tick. The server still runs the original decision on time. |
-| Which work goes first? | `PredictionLane` ranks optional calculations by deadline, age, area fairness, inherited priority and player distance where available. | Due gameplay never waits behind a nearby player's work. Distant farms keep their normal turns. |
+| Which work goes first? | `PredictionLane` ranks eligible requests within a due group **before** they spend the copy budget or take the [last job slot](CHRONOS_WORKSHOP.md#who-gets-the-last-slot). Dispatch also accounts for age. | Due gameplay never waits behind a nearby player's work. Distant farms keep their normal turns. |
 | What can run in parallel? | Workers can sort copied item positions or prepare map data. | The server validates the result at the original call or runs the synchronous calculation immediately. No worker ticks a live machine or mob. |
 
 These mechanisms are separate. **A sleeping machine needs no worker.** A
@@ -37,7 +37,10 @@ There is no general fast-forward or independent chunk clock.
 The [combined replay](CHRONOS_WORKSHOP.md#scheduling-and-worker-overlap)
 checks sleep and worker answers in the same server ticks. Grouping jobs
 now preserves turns across chunks. Cancelling queued work frees capacity
-before a busy worker returns.
+before a busy worker returns. The [one-slot replay](CHRONOS_LAB.md#one-slot-replay)
+shows which chunk won, how far each request was from a player and whether
+the server used the answer. This changes who gets optional work, not how
+often Minecraft ticks each chunk.
 
 In the [mixed village run](CHRONOS_WORKSHOP.md#mixed-village-tick-costs),
 the server spent about three times as much CPU searching for routes to

@@ -168,8 +168,12 @@ and session-local IDs, not player names or inventory NBT. Treat locations as pri
 site the active modes leave `ground` through `survey` unchanged. Bare
 `off` clears every site.
 `workers 0` selects synchronous computation, `1` through `32` set pool size.
+`jobs 1` through `jobs 4096` set the maximum number of held predictions
+across the lane, not the thread count. The default is 256. Changing workers,
+capture or resetting statistics keeps this limit. Bare `/chronos off`
+discards it. The byte, copy and per-area limits still apply.
 `capture 0` means counters only; maximum 65,536. Select a mode before changing
-workers or capture. Each configuration change or `reset` clears statistics,
+workers, jobs or capture. Each configuration change or `reset` clears statistics,
 invalidates predictions and begins a fresh session. Export first. `/chronos off`
 retires all work without waiting. There is no outstanding machine debt or new
 save format. Restart also defaults to off. For complete rollback, stop the copy
@@ -1166,6 +1170,34 @@ apply windows. Never compare this combined run with an async-only baseline.
 On a disposable world use `/chronos off`, `/chronos apply forage` and
 `/chronos workers 0` or `/chronos workers 1`. A worker hit replaces one sort,
 not the sensor scan or pickup. `/chronos off` clears all work.
+
+### One-slot replay
+
+Use the `forage` array above and a fresh output directory. Limit the lane
+to one held job so two simultaneous requests cannot both get a ticket.
+
+```bash
+client_run pressure "${forage[@]}" capture=8192 switch=true jobs=1 modes=off,observe,shadow1,apply0,apply1
+trial="$series/pressure/minecraft"
+python3 scripts/chronos_compare.py "$trial" --verify-admission
+python3 scripts/chronos_report.py "$trial/4-apply1-trace.json" /tmp/priority.html --excerpt
+```
+
+Open **Last slot** for the largest distance difference where a nearer
+request overtook the first request from another chunk and the server used
+the result. Select **Show use** to see the calls on the due tick, including
+any `budget` fallbacks. **Show submission** returns to the worker timeline.
+The button stays hidden without a live example, including in shadow mode.
+For a manual run, enable `forage`, then `/chronos jobs 1`, `/chronos workers 1`
+and `/chronos capture 8192`. Export before `/chronos off`.
+
+The verifier expects this single-site fixture, not a general trace. It
+checks the winner at each contested deadline, accounts for every capacity
+decline and requires real synchronous fallbacks. `linked` counts winners
+matched by queue timestamp, chunk and use tick. In shadow this means a
+comparison only. Capture stores whole contested groups up to the smaller
+of 4,096 candidates and the capture limit. The verifier rejects dropped
+groups. See [results and limits](CHRONOS_WORKSHOP.md#who-gets-the-last-slot).
 
 ## Mirrored timing trials
 

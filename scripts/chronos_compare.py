@@ -441,7 +441,46 @@ def forage_proof(trace, ticks):
     return dict(orders=len(seen), pairs=sum(1 for _ in overlaps(spans)))
 
 
-def verify_forage(directory):
+def admission_proof(trace):
+    lane, log = trace['lane'], trace['admissions']
+    if lane['jobLimit'] != 1 or lane['highWater'] != 1 or log['dropped'] or not log['groups']:
+        raise ValueError('Expected a complete one-slot admission trace')
+    uses = {span['prediction']['queued']: span for span in trace['spans']
+            if span['site'] == 'FORAGE' and span['reason'] in ('accepted', 'worker-matched')}
+    deadlines, reservations = set(), set()
+    denied = reordered = linked = cross_chunk = 0
+    for group in log['groups']:
+        if (len(group) < 2 or sorted(job['arrival'] for job in group) != list(range(len(group)))
+                or any(job['inherited'] or job.get('distance') is None or not isfinite(job['distance']) or job['distance'] < 0
+                       or job['deadline'] != group[0]['deadline'] for job in group)):
+            raise ValueError('Invalid competition for a single sensor deadline')
+        winner = group[0]
+        queued, deadline = winner.get('queued'), winner['deadline']
+        if (deadline in deadlines or queued is None or queued in reservations or any(job.get('queued') is not None for job in group[1:])
+                or winner['round'] != 0 or winner != min(group, key=lambda job: (job['distance'], job['arrival']))):
+            raise ValueError('Nearest eligible sensor did not get the only slot')
+        deadlines.add(deadline)
+        reservations.add(queued)
+        denied += len(group) - 1
+        first = next(job for job in group if job['arrival'] == 0)
+        overtook = first['distance'] > winner['distance']
+        reordered += overtook
+        if queued in uses:
+            span = uses[queued]
+            if span['tick'] != deadline or any(span[key] != winner['area'][key] for key in ('dimension', 'chunkX', 'chunkZ')):
+                raise ValueError('Worker use does not match admitted chunk and deadline')
+            linked += 1
+            cross_chunk += overtook and first['area'] != winner['area']
+    if lane['declined'] != {'jobs': denied} or not cross_chunk:
+        raise ValueError('Missing cross-chunk use or unaccounted capacity declines')
+    fallback = trace['stats']['FORAGE']['outcomes'].get('budget', 0)
+    if trace['modes']['FORAGE'] == 'APPLY' and not fallback:
+        raise ValueError('No synchronous fallback after budget exhaustion')
+    return dict(contested=len(deadlines), reordered=reordered, linked=linked, overtookOtherChunkAndLinked=cross_chunk,
+                declined=denied, budgetFallbacks=fallback)
+
+
+def verify_forage(directory, pressure=False):
     results = {}
     for ticks_path in sorted(directory.glob('*-ticks.json')):
         prefix = ticks_path.name.removesuffix('-ticks.json')
@@ -459,7 +498,13 @@ def verify_forage(directory):
         if work['sensorCalls'] or not villages or not all(row['navigating'] and row['assigned'] for row in villages):
             raise ValueError('Expected active AI without scripted sensor calls')
         proof = forage_proof(trace, {row['serverTick'] for row in ticks})
+        if pressure and trace['lane']['workers']:
+            proof.update(admission_proof(trace))
         results[mode + str(trace['lane']['workers'])] = proof
+    if pressure:
+        if not {'SHADOW1', 'APPLY0', 'APPLY1'} <= results.keys():
+            raise ValueError('Missing one-slot shadow, inline or worker control')
+        return results
     if not {'SHADOW1', 'APPLY0', 'APPLY1', 'APPLY2', 'APPLY4'} <= results.keys() or not any(
             results[key]['pairs'] for key in ('APPLY2', 'APPLY4')):
         raise ValueError('Missing forage controls or accepted cross-chunk overlap')
@@ -1186,6 +1231,7 @@ if __name__ == '__main__':
     parser.add_argument('--compare', nargs=2, type=Path, metavar=('REFERENCE', 'CANDIDATE'))
     parser.add_argument('--verify', action='store_true', help='Check parity and accepted overlap in a paired lab run')
     parser.add_argument('--verify-forage', action='store_true', help='Verify moving AI orders against prior scans and worker timings')
+    parser.add_argument('--verify-admission', action='store_true', help='Verify one-slot forage priority, use and synchronous fallback')
     parser.add_argument('--verify-ground', action='store_true', help='Require AI-consumed ground jobs, overlap and reuse')
     parser.add_argument('--verify-poi', action='store_true', help='Require complete replay plus real villager shadow and apply')
     parser.add_argument('--verify-burst', action='store_true', help='Require same-tick AI use, overlap, reuse and burst routes')
@@ -1208,8 +1254,8 @@ if __name__ == '__main__':
         sys.exit(0)
     if args.verify:
         verify(args.directory)
-    if args.verify_forage:
-        print(json.dumps(verify_forage(args.directory)))
+    if args.verify_forage or args.verify_admission:
+        print(json.dumps(verify_forage(args.directory, args.verify_admission)))
     if args.verify_poi:
         verify_poi(args.directory)
     if args.verify_ground or args.verify_burst:
@@ -1229,6 +1275,6 @@ if __name__ == '__main__':
     if args.compare:
         print('Matched observations:', compare(*(args.directory / path for path in args.compare)))
     if not any((args.verify, args.verify_poi, args.verify_ground, args.verify_burst, args.verify_routes, args.verify_goals,
-                args.verify_workshop, args.verify_machines, args.verify_visits, args.verify_forage, args.table, args.csv)):
+                args.verify_workshop, args.verify_machines, args.verify_visits, args.verify_forage, args.verify_admission, args.table, args.csv)):
         for capture in sorted(args.directory.glob('*-ticks.json')):
             print(capture.name, json.dumps(summary(capture)))

@@ -325,17 +325,29 @@ existing `PredictionLane`. Neither schedules or skips the mob's turn.
 2. Call `schedule(key, due, notice)` with the next **server tick**. Keep
    world references out of the kernel. A duplicate key, full queue or
    already prepared deadline returns `false`. Do not retry in a loop.
-3. At server END, call `endTick(now, prepare, expire)`. The queue expires
-   unclaimed notices through `now`, then prepares the bucket for `now + 1`
-   once, in insertion order. `prepare` checks current eligibility before
-   reserving a ticket. `expire` releases any ticket and retained inputs.
-   Neither callback may modify the same queue.
-4. Call `clear(expire)` on invalidation or session shutdown. A missed
+3. At server END, take `due = queue.endTick(now, expire)`. The queue expires
+   unclaimed notices through `now`, then returns the `now + 1` bucket once,
+   in insertion order. `expire` releases the ticket and retained inputs.
+   Do not change the queue inside that callback. Returning a bucket does
+   not claim its notices. The live caller still removes its own key.
+4. Call `lane.admitDue(due, rank, submit)`. On the owner, `rank` returns
+   `null` for ineligible or already cached work, otherwise a `Priority`.
+   Keep it cheap. In `submit`, call `lane.offer` with that priority, copy
+   only inside its supplier and return the ticket or `null`. Keep the
+   ticket with its notice and dispatch the batch. A declined request must
+   still get its normal synchronous turn if it needs the calculation.
+5. Call `clear(expire)` on invalidation or session shutdown. A missed
    deadline never creates a backlog of gameplay to replay.
 
-Keep the two decisions separate. This queue picks **when** to prepare.
-The lane chooses **which admitted jobs run first**. For an example of
-testing this boundary without changing gameplay, [compare a whole route](CHRONOS_LAB.md#compare-a-whole-route).
+`DeadlineQueue` picks **when** to prepare. `PredictionLane` decides **which
+requests get a chance to reserve capacity**. It orders a group by earliest
+deadline, then chunk turn, higher inherited priority, shorter player distance
+and original arrival. A chunk with held tickets starts that many turns later.
+The group is local to one `admitDue` call. It cannot preempt a reservation
+from another family. `CookingForecast` uses the same rule for its collected
+chunk batches without needing a notice queue. Cooking and whole routes
+remain comparisons only. See the [one-slot replay](CHRONOS_LAB.md#one-slot-replay)
+and [whole route comparison](CHRONOS_LAB.md#compare-a-whole-route).
 
 ## Submit a prediction
 
