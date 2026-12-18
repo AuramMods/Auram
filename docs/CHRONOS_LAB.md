@@ -899,6 +899,55 @@ threshold, `activity` (including actual candidates, arrivals and navigation),
 resource usage and tails before interpreting it. Matching assignments alone
 does not establish equal AI work. See [results](CHRONOS_WORKSHOP.md).
 
+### Workshop switchbacks
+
+Use this comparison when a pair of identical windows drifts by as much as
+the expected saving. Use the separate smoke jar and the same **stopped**
+world for every launch. Run one JVM at a time. In Bash:
+
+```bash
+switchback() {
+  python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
+    --world "$world" --timeout 1200 --jvm=-Dlab.site=workshop --jvm=-Dlab.areas=2 \
+    --jvm=-Dlab.machines=0 --jvm=-Dlab.villagers=0 --jvm=-Dlab.drops=0 \
+    --jvm=-Dlab.ticks=380 --jvm=-Dlab.warmup=100 --jvm=-Dlab.capture=0 \
+    --jvm=-Dlab.stagger=true --jvm=-Dlab.settled=true --jvm="-Dlab.workshop=$1" \
+    --jvm="-Dlab.modes=off,prior,apply0,$2"
+}
+order=switch0,switch1,switch2,switch3,switch3,switch2,switch1,switch0
+first=$(switchback 192 "$order")
+second=$(switchback 192 switch2,switch0,switch3,switch1,switch1,switch3,switch0,switch2)
+third=$(switchback 192 switch3,switch2,switch1,switch0,switch0,switch1,switch2,switch3)
+python3 scripts/chronos_switchback.py "$first" "$second" "$third"
+ordinary=$(switchback 8 "$order")
+sparse=$(switchback 0 "$order")
+python3 scripts/chronos_switchback.py "$ordinary"
+python3 scripts/chronos_switchback.py --sparse-control "$sparse"
+```
+
+The first three windows warm each code path. Each subsequent window runs
+100 off ticks, then 20 blocks of 19 ticks. Index `off,prior,apply0,control`
+by `(row + [0,1,3,2][block % 4] + floor(block / 4)) % 4`. Control and off
+both disable Chronos. Prior applies only hopper cooldown, apply0 only pickup
+and bottles. Each arm sees each measured step twice per JVM. The smoke jar
+checks site activation and disabled tracing every tick. `*-arms.json` records
+each block's last step, server tick, arm and cumulative workshop counters.
+The scorer checks the schedule, initial counts and every block endpoint
+against the other rows. These counts do not replace the per-tick replay.
+
+Use `allTicks` (760 ticks per arm per launch) for the decision. `interior`
+omits the first tick of every block (720 ticks per arm) as a sensitivity
+check. Switching uses the normal apply command with output suppressed before
+the owner timer. Endpoint reads happen after it. Keep the measured full-tick
+tails, including boundary ticks. Process CPU and TPS exclude the interval
+crossing each block boundary, and the first remaining interval for the
+shorter series is omitted by the same pooling rule. Do not substitute a
+better-looking series or use `consistent` as a profitability verdict.
+`medianVsBest` uses the faster of off and prior, as in the longer trials.
+`medianVsFasterControlOrPrior` and `medianVsMeanControlOrPrior` replace off
+with the faster or the mean of the two off arms before comparing to prior.
+These are sensitivity checks, not extra independent launches.
+
 ## Chunk save screening
 
 `--terrain` generates a disposable normal world instead of the flat workshop.

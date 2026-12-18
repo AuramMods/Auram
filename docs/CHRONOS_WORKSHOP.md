@@ -1,8 +1,9 @@
 # Chronos Phase 4: machine reads and async computation
 
 **Decision: keep all four Phase 4 sites opt-in.** The [warmed workshop](#preconditioned-workshop)
-allocated about 1 MiB less per server tick, but did not beat the faster
-existing path by more than noise. A [lower-load repeat](#lower-load-repeat)
+allocated about 1 MiB less per server tick. [Short switchbacks](#workshop-switchbacks)
+saved a median .208 ms/t against the faster of off and prior, but the
+margin depends on the control. A [longer repeat](#lower-load-repeat)
 saved CPU in two launches but lost in the third. The [larger storage trial](#storage-repeats)
 cut allocation by 2 MiB/t but lost owner CPU in two of three launches.
 [One worker](#moving-sensor-decision)
@@ -398,6 +399,72 @@ and the same seed 104729 and stopped save. Raw directories in order under
 others `e611183811bbdafb2bdec762351b9f5cd8f5a01d`. All five loaded the
 same 625 entries and both [Core and smoke hashes](#chunk-save-screening)
 from `00f7c29bed08e5c03e930a8f698dad4950689bf1`, without save census.
+
+### Workshop switchbacks
+
+The long comparisons drifted by up to .620 ms/t even under lower load.
+We switched modes every 19 ticks instead, with two identical off arms.
+Each of the four arms saw each step of the 380-tick scenario exactly twice
+per launch. The [smoke harness and scorer](CHRONOS_LAB.md#workshop-switchbacks)
+checked the initial counters and all 20 block endpoints across eight scored
+windows per JVM. All matched. Per arm per JVM: 1,536 open, 2,880 unlocked,
+1,536 unblocked and 36,096 feeding transfers, 768 brews and 2,304 smelts in
+760 ticks. The action rates match the preconditioned workshop. These are
+counter deltas, not proof of every intermediate state or a count of skips.
+
+| JVM | Owner ms/t off / prior / apply0 / control | Saved vs faster of off and prior | Off/control drift | Saved excluding switch ticks |
+|---|---|---:|---:|---:|
+| A | 6.260 / 6.319 / 6.053 / 6.184 | .208 | .076 | .212 |
+| B | 5.836 / 5.843 / 5.626 / 5.706 | .210 | .130 | .208 |
+| C | 5.969 / 6.017 / 5.901 / 5.989 | .067 | .020 | .064 |
+
+The primary comparison passes the original owner CPU screen: all positive,
+median .208 ms/t above both .10 and .076 drift. Dropping switch ticks gives
+.208 with .084 drift. As a sensitivity check, using the average of the two
+identical off arms against prior gives .145. Choosing the faster off arm
+against prior gives only .080. In each case the comparator is chosen per
+JVM before taking the median. **A small gain in this mix is credible. Its
+size is less certain.** Other Java clients ran in all three launches;
+sampled one-minute load ranges were 5.99–9.90, 7.18–16.15 and 5.72–25.62.
+
+| 2,280 ticks each | Owner / elapsed / process ms/t | KiB/t | Peak MiB | GC ms | Full mean / p50 / p95 / p99 / p99.9 / max ms | >50 / >100 | TPS | Read p95 µs |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| Off | 6.022 / 6.181 / 10.919 | 5,718 | 9,999 | 18 | 5.90 / 4.86 / 11.03 / 14.77 / 51.29 / 51.57 | 3 / 0 | 20.02 | 9.96 |
+| Prior | 6.060 / 6.172 / 11.439 | 5,755 | 10,175 | 48 | 5.89 / 4.99 / 10.99 / 14.33 / 33.77 / 62.38 | 1 / 0 | 19.99 | 9.88 |
+| Apply0 | 5.860 / 5.913 / 11.047 | 4,713 | 10,233 | 36 | 5.64 / 4.78 / 10.74 / 13.69 / 18.13 / 19.32 | 0 / 0 | 20.03 | 9.92 |
+| Control | 5.960 / 5.984 / 12.017 | 5,720 | 10,177 | 25 | 5.70 / 4.85 / 10.72 / 13.80 / 17.18 / 22.75 | 0 / 0 | 19.99 | 10.00 |
+
+All four scored ticks over 50 ms came from B at ticks 4056–4058 and 4060.
+Only the first reported GC (9 ms). Owner CPU was 10.8–13.8 ms on those
+ticks. A and B also recorded three and one cold ticks over 50 ms respectively
+(maxima 68.60 and 60.71 ms). None exceeded 100 ms. The second off arm had
+slightly lower p95 than apply0. The most stable difference is allocation:
+apply0 saved 1,005 KiB/t versus off. There was no TPS increase.
+
+| Order A control | Owner ms/t off / prior / apply0 / control | Off/control drift | Full p95 ms off / prior / apply0 / control |
+|---|---|---:|---|
+| 144 stations | 2.072 / 2.129 / 2.114 / 2.118 | .046 | 3.07 / 3.29 / 3.59 / 3.42 |
+| Sparse | 2.021 / 2.043 / 2.028 / 2.079 | .059 | 2.28 / 2.41 / 2.36 / 2.79 |
+
+Each ordinary arm completed 64 open, 128 unlocked, 64 unblocked and 1,504
+feeding transfers, 32 brews and 96 smelts. Its .042 ms/t loss versus off
+fell inside drift. Its p95 was .52 ms higher. The sparse arm had no station
+outputs and a .007 ms/t difference versus off. Neither control recorded a
+tick over 50 ms. Other clients overlapped both launches (load ranges
+3.06–12.70 and 8.01–14.56). With one run of each, do not infer an ordinary
+workshop benefit or rule out a small regression.
+
+[Per-launch results](chronos-workshop-switchbacks.csv) list both series.
+Raw directories A/B/C, ordinary and sparse under `/private/tmp/chronos4.0CLObWOx/`:
+`chronos-7o0qno0l`, `chronos-wfmr8e7u`, `chronos-8gn0lndx`, `chronos-1hef4nee`,
+`chronos-va0u7sqo`. See `switch-A-series.log` and `switch-series.log` for
+order and host load. All used the same stopped `native4` save, seed 104729,
+16 processors, pack `aeb1d36a492aaa72857ee9bda1704dc3eeffc7fa`, Core
+`3c72d7afd94d5f29166bed39070b4503dd94ad43` and 625 loaded entries. Auram
+1.0.425 SHA-256 `27152ae8daa759b085ab6cd0975ee611b716b520a9ad55a6c2603cabfbe09dc4`,
+smoke 1.0 `c27b13f891a0c5d51586aadc3deec94b06cf3d68fa8877dc9f35a2895779b2fb`.
+The production archive differed from the lower-load repeat only in its
+manifest. The switch and endpoint checks live in the smoke jar.
 
 ### Controls under contention
 
@@ -936,10 +1003,56 @@ The exported preview pilot, terrain census and repeat A all staged
 `31283f2d8ad9462cb9619cc1bd2e61afa24939b91dcf46c87d5495e3c61207f7`.
 No Chronos save or compression hook was added.
 
+### Natural autosave profile
+
+The second sparse, two-area `off,off` run from `native4` reached the
+scheduled save at server tick 6000. That tick took **306.55 ms** full,
+294.27 ms owner CPU, with 170,670,304 owner bytes allocated, no reported
+GC and no scheduled generation. A separate spike at tick 5727 took 425.74 ms
+full and 98.76 ms owner CPU near the recording start. Do not charge that
+spike to the save. Another Java workload was active. This is one diagnostic
+run, not a timing comparison.
+
+| 3,050 ticks each | Owner / elapsed / process ms/t | Full mean / p50 / p95 / p99 / p99.9 / max ms | >50 / >100 | GC ms | TPS |
+|---|---|---|---:|---:|---:|
+| First | 2.156 / 2.181 / 8.519 | 1.90 / 1.77 / 2.75 / 4.36 / 6.06 / 9.43 | 0 / 0 | 20 | 20.00 |
+| Second | 2.331 / 2.557 / 16.111 | 2.25 / 1.69 / 2.51 / 11.93 / 67.07 / 425.74 | 6 / 2 | 17 | 20.00 |
+
+Perfkit #3 `autosave/owner-save.jfr` recorded 424 `Server thread` CPU
+samples over 23.995 seconds. Of 124 inclusive `saveEverything` samples,
+72 passed through FTB Quests `worldSaved` → `saveNow` → `writeDataFull`,
+including 59 in FTB Library `SNBT.write`. Another 37 passed through
+`ForgeHooks.writeAdditionalLevelSaveData`, including 34 in registry snapshot
+creation. No server-thread sample matched Deflater, GZIP or compression.
+These are nested sample counts, **not** durations or proof of zero cost.
+Neither a live quest save nor a mutable registry snapshot is a detached
+vanilla kernel. Leave both alone. A separate investigation should compare
+the first and subsequent autosaves before generalizing the quest result.
+
+Raw run `chronos-u7kg7m9w` under `/private/tmp/chronos4.0CLObWOx`, same
+pack, Core, smoke and loaded hashes as the terrain census. `workshop=0`,
+`machines=0`, `villagers=0`, `drops=0`, `capture=0`, `warmup=100`, `ticks=3050`,
+no save census. `profile-autosave.sh` started a 24-second JFR profile on the
+isolated server about 14 seconds before tick 6000, requesting a 1 ms period
+for execution and native samples. Recording SHA-1 from perfkit:
+`8ea0738df2b20e923760bac81f18f152d7bdb6b7`.
+
+```sh
+export AURAM_BENCHMARKS=/private/tmp/chronos4.0CLObWOx/phase4-jfr
+performance/perf inventory
+performance/perf ingest
+performance/perf report autosave
+performance/perf info owner-save.jfr
+performance/perf top 3 --thread '^Server thread$' --by total --grep 'save|write|Compress|Deflater|GZIP|Registry'
+performance/perf tree 3 --thread '^Server thread$' --focus 'MinecraftServer.saveEverything' --depth 5
+performance/perf callers 3 --thread '^Server thread$' --frame 'SNBT.write$|RegistryManager.takeSnapshot$' --depth 12
+```
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduce work
-but do not establish a repeatable net win. One worker replaced real sorts
+and saved owner CPU in the dense switchbacks, not across workloads.
+One worker replaced real sorts
 without improving owner CPU. More workers did not consistently help. The
 contention, variable AI progress and observed spikes also rule out a claim
 of control non-regression. Keep the four experiments behind independent
@@ -951,10 +1064,10 @@ even before accounting for the remaining queries and live validation.
 
 The [storage repeats](#storage-repeats) did not justify raising the machine
 count again. Keep [locked contacts](#locked-hopper-contacts) native too.
-Next, rotate treatments within each window so slow drift affects all arms,
-including a second off control. Require matched work, positive savings in
-every JVM against the faster of prior and off, and a median above both
-0.10 ms/t and median absolute off/off drift. Recheck tails separately.
+The [switchbacks](#workshop-switchbacks) cleared the primary CPU threshold
+on the dense mix. Before promotion, reproduce on an ordinary active-player
+workshop without competing clients. Check interaction latency and tails,
+not just the allocation reduction or the faster dense mean.
 
 For async work, test one sequential producer of the seven remaining preview
 bands with shared boundary rows and independent ready slots. Compare against
