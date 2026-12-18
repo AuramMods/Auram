@@ -7,7 +7,7 @@ from math import ceil
 from pathlib import Path
 from statistics import mean, median
 
-from chronos_compare import measured_work
+from chronos_compare import lab_options, measured_work
 
 
 def mirrored(modes):
@@ -53,21 +53,12 @@ def environment(directory, modes):
     if manifest.exists():
         lab = json.loads(manifest.read_text())
         installed = lab['minimal'], lab['seed'], lab['jars']
-        arguments = lab['command']
     else:
         installed = {}
         for jar in (directory / 'mods').glob('*.jar'):
             with jar.open('rb') as stream:
                 installed[jar.name] = hashlib.file_digest(stream, 'sha256').hexdigest()
-        arguments = (directory.parent / 'client.args').read_text().splitlines()
-    options = {}
-    for arg in arguments:
-        key, _, value = arg.strip('"').partition('=')
-        if key.startswith('-Dlab.'):
-            options[key[6:]] = value
-    if options.pop('modes').split(',') != modes:
-        raise ValueError(f'{directory}: windows do not match launch arguments')
-    return loaded, installed, options
+    return loaded, installed, lab_options(directory, modes)
 
 
 def owner_savings(means, baseline):
@@ -76,6 +67,15 @@ def owner_savings(means, baseline):
         saved['apply0VsPrior'] = means['prior'] - means['apply0']
         saved['apply0VsBest'] = min(saved['apply0'], saved['apply0VsPrior'])
     return saved
+
+
+def reliability(rows):
+    full = sorted(row['vanillaTickNanos'] for row in rows)
+    spikes = [row for row in rows if row['vanillaTickNanos'] > 100_000_000]
+    return dict(p95=full[ceil(len(full) * .95) - 1] / 1e6, maximum=full[-1] / 1e6,
+                over50=sum(value > 50_000_000 for value in full), over100=len(spikes),
+                withGC=sum(row['gcMillis'] > 0 for row in spikes),
+                withGeneration=sum(row['generation'] for row in spikes))
 
 
 def trials(directories):
@@ -92,12 +92,15 @@ def trials(directories):
         modes = [label[1] for label in labels]
         baseline, first, control = mirrored(modes)
         loaded, installed, options = environment(directory, modes)
-        owner = {}
+        owner, windows = {}, {}
         for index, path in enumerate(paths):
-            if index < first.start:
-                continue
             prefix = path.name.removesuffix('-ticks.json')
             rows = json.loads(path.read_text())
+            if not rows:
+                raise ValueError(f'{prefix}: empty tick sequence')
+            windows[prefix] = reliability(rows)
+            if index < first.start:
+                continue
             work = json.loads((directory / f'{prefix}-work.json').read_text())
             mode = modes[index]
             if len(rows) < 2 or len(rows) != int(options['ticks']) or any(
@@ -163,7 +166,7 @@ def trials(directories):
         saved = owner_savings(means, baseline)
         for mode, value in saved.items():
             savings[mode].append(value)
-        launches.append(dict(path=str(directory), owner=means, saved=saved, drift=noise[-1],
+        launches.append(dict(path=str(directory), owner=means, saved=saved, drift=noise[-1], windows=windows,
                              controls=[owner[index] for index in range(first.stop, control + 1)]))
     return dict(launches=launches, drift=median(noise), threshold=max(.1, median(noise)),
                 consistent={key: len(values) >= 3 and min(values) > 0 for key, values in savings.items()},

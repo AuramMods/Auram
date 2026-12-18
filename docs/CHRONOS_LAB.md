@@ -624,7 +624,9 @@ python3 scripts/chronos_compare.py "$shop" --verify-workshop
 ```
 
 `workshop` sets copies per row per area (1–256). `rows` selects a comma-separated
-subset of `OPEN,LOCKED,BLOCKED,FEEDING,EMPTY_STAND,BOTTLES,BREW,SMOKE,CAMPFIRE`.
+list. The default `all` keeps the original nine rows:
+`OPEN,LOCKED,BLOCKED,FEEDING,EMPTY_STAND,BOTTLES,BREW,SMOKE,CAMPFIRE`.
+Select `TRAPPED` explicitly for the locked-drop test.
 The first barrel on each line sits across a chunk boundary. At measured ticks
 24 and 64 the fixture drops carrots, toggles power, changes a bottle and opens
 one space in each blocked barrel by shrinking a stack in place. Check transfers,
@@ -646,6 +648,59 @@ extra per-station lookup, clocks and accounting, not removal of the smoke
 mixin itself. Do not include these windows in the performance scorer.
 Large replays serialize every station on every tick. Fixture reconstruction at
 the start of a window also affects the first full tick, outside the owner probe.
+
+### Locked hopper contacts
+
+Start with the stopped native `shop` above. This test separates a dropped
+item touching a hopper from a hopper actively looking for dropped items.
+
+```sh
+contacts=$(python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
+  --world "$shop/world" --timeout 1200 --jvm=-Dlab.site=workshop \
+  --jvm=-Dlab.areas=2 --jvm=-Dlab.workshop=8 --jvm=-Dlab.rows=TRAPPED,OPEN,BOTTLES \
+  --jvm=-Dlab.machines=0 --jvm=-Dlab.villagers=0 --jvm=-Dlab.drops=0 \
+  --jvm=-Dlab.settled=true --jvm=-Dlab.warmup=100 --jvm=-Dlab.ticks=100 \
+  --jvm=-Dlab.capture=32768 --jvm=-Dlab.census=true --jvm=-Dlab.workshopReplay=true \
+  --jvm=-Dlab.modes=off,shadow,apply0,off)
+python3 scripts/chronos_compare.py "$contacts" --verify-machines
+python3 scripts/chronos_compare.py "$contacts" | cut -d' ' -f2- | \
+  jq '.workshop | {measured, contactScreen, trapped: .costs.TRAPPED}'
+```
+
+Each `TRAPPED` hopper starts powered with a full carrot stack dropped over
+its center. At setup the smoke probe calls `entityInside` once per area and
+requires a locked intersection without pickup. The window resets the counts
+after calibration and warm-up. `contactScreen` times only the shape join,
+outside the hopper ticker. `lockedHits` counts geometric overlaps, not items
+moved. `tickedDrops` and `insideDrops` count original entities with a positive
+tick count and those still in the hopper's block cell just before unlock.
+
+After those counts, the fixture places the same stack back at the original
+height with zero velocity just before removing power. Otherwise a moving
+entity can trigger native pickup before the hopper ticker, advancing the
+first ejection by one tick even between two off windows. This test measures
+natural contact while locked and a controlled ticker pickup at unlock.
+
+The replay checks that the stack stays outside the inventory until power
+is removed at measured tick 64, disappears from the world that tick and
+feeds the barrel starting eight ticks later, one item every eight ticks.
+It checks the hopper inventory and cooldown on each tick, including native.
+In apply and shadow, every trapped station must have a pickup search at
+unlock and none earlier. Apply must report an occupied result.
+With `stagger=true`, add the station index modulo 32 to the unlock tick.
+Use at least 104 measured ticks to see every staggered station eject.
+The native replay also supplies the exact machine state for every comparison.
+
+For a nearby player, use `client_run` from the integrated lab with a stopped
+seed save. Keep two extra native windows to allow the player to join. Check
+`insideDrops` and `lockedHits` before interpreting a zero cost.
+
+```sh
+client_run trapped-near site=workshop areas=1 machines=0 villagers=0 drops=0 \
+  workshop=8 rows=TRAPPED,OPEN,BOTTLES settled=true stationary=true warmup=100 \
+  ticks=100 capture=32768 census=true workshopReplay=true modes=off,off,off,shadow,apply0,off
+python3 scripts/chronos_compare.py "$series/trapped-near/minecraft" --verify-machines
+```
 
 ### Section scan screening
 
@@ -793,6 +848,12 @@ off,prior,apply0,prior,off,apply0,off,off,apply0,off,prior
 off,prior,apply0,apply0,prior,off,off,off,off,prior,apply0
 ```
 
+For the storage-heavy version use the same orders, `--timeout 1200`,
+`areas=3`, `workshop=256`, `capture=0` and
+`rows=OPEN,LOCKED,BLOCKED,FEEDING,EMPTY_STAND,BOTTLES,BREW`. Keep
+`machines=0 villagers=0 drops=0`. Use `python3 scripts/chronos_trials.py`
+with the three dedicated output directories in order.
+
 For the integrated comparison run these in order from the pack root:
 
 ```bash
@@ -806,7 +867,11 @@ python3 scripts/chronos_trials.py "$series"/{A,B,C}/minecraft
 ```
 
 For dedicated runs pass the three server directories instead. `fullMs` gives
-mean, p50, p95, p99, p99.9 and max. `saved` is owner ms/tick versus off for
+mean, p50, p95, p99, p99.9 and max. `launches[].windows` retains each
+window's p95, maximum and counts above 50 and 100 ms, even for discarded
+warm-up and drift windows. `withGC` and `withGeneration` count spikes above
+100 ms with those markers. They can overlap and do not establish causality.
+`saved` is owner ms/tick versus off for
 machines and versus inline for AI. For preconditioned trials, `apply0VsPrior`
 compares against the earlier hopper path. `apply0VsBest` compares against
 the faster of off and prior **within each launch**, before taking the median.

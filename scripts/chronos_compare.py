@@ -350,6 +350,8 @@ def summary(path, *, include_trace=True):
         result['workshop']['measured'] = measured_work(report)
         if screening := section_screen(report['costs'], len(rows)):
             result['workshop']['sectionScreen'] = screening
+        if contacts := contact_screen(report['costs'], len(rows)):
+            result['workshop']['contactScreen'] = contacts
     navigation = path.with_name(path.name.replace('-ticks.json', '-navigation.json'))
     if navigation.exists():
         routes = json.loads(navigation.read_text())
@@ -548,6 +550,68 @@ def section_screen(costs, ticks):
     return estimates
 
 
+def contact_screen(costs, ticks):
+    result = {}
+    for name, cost in costs.items():
+        if 'joins' not in cost:
+            continue
+        locked, hits, nanos = cost['lockedJoins'], cost['lockedHits'], cost['lockedNanos']
+        if not 0 <= hits <= locked <= cost['joins'] or nanos < 0 or (not locked and nanos):
+            raise ValueError(f'{name}: inconsistent contact probe')
+        if name == 'TRAPPED' or cost['joins']:
+            result[name] = dict(joins=cost['joins'], locked=locked, lockedHits=hits,
+                                lockedMsPerTick=nanos / ticks / 1e6, lockedNsPerJoin=nanos / locked if locked else None)
+    return result
+
+
+def lab_options(directory, modes):
+    manifest = directory / 'lab.json'
+    arguments = (json.loads(manifest.read_text())['command'] if manifest.exists()
+                 else (directory.parent / 'client.args').read_text().splitlines())
+    options = {}
+    for arg in arguments:
+        key, _, value = arg.strip('"').partition('=')
+        if key.startswith('-Dlab.'):
+            options[key[6:]] = value
+    if options.pop('modes', '').split(',') != modes:
+        raise ValueError(f'{directory}: windows do not match launch arguments')
+    return options
+
+
+def trapped_schedule(options, identities, samples, capture):
+    stagger = options.get('stagger', 'false').lower() == 'true'
+    wakes = {pos: 64 + (index % 32 if stagger else 0)
+             for index, (row, pos) in enumerate(identities) if row == 'TRAPPED'}
+    if len(samples) <= max(wakes.values()) + 8:
+        raise ValueError('Need a first transfer after every locked hopper wakes')
+    if capture and capture['modes'].get('PICKUP') in ('APPLY', 'SHADOW'):
+        reason = 'reused-occupied' if capture['modes']['PICKUP'] == 'APPLY' else 'matched'
+        expected = Counter((pos, samples[wake]['serverTick'], reason) for pos, wake in wakes.items())
+        actual = Counter()
+        for span in capture['spans']:
+            if span['site'] != 'PICKUP' or span['dimension'] != 'minecraft:overworld':
+                continue
+            pos = str(span['position'])
+            if pos in wakes and span['tick'] <= samples[wakes[pos]]['serverTick']:
+                actual[pos, span['tick'], span['reason']] += 1
+        if actual != expected:
+            raise ValueError('Expected one pickup per trapped hopper at unlock and none before')
+    return wakes
+
+
+def trapped_wake(event, tick, station, wake):
+    enabled = tick >= wake
+    sent = min(64, (tick - wake) // 8) if enabled else 0
+    carried = 64 - sent if enabled else 0
+    cooldown = max(0, 8 - (tick - wake - 8 * sent)) if enabled else 0
+    items = f'{{Count:{carried}b,Slot:0b,id:"minecraft:carrot"}}' if carried else ''
+    state, _, data = event.split(':', 3)[3].partition(']:')
+    if (f'[enabled={str(enabled).lower()},' not in state or f'Items:[{items}]' not in data
+            or not re.search(fr'TransferCooldown:{cooldown}([,}}])', data)
+            or not data.endswith(f':{sent}:drop={0 if enabled else 64}')):
+        raise ValueError(f'Wrong locked drop, wake or transfer at station {station}, tick {tick}')
+
+
 def measured_work(shop):
     if 'initial' not in shop:
         return None
@@ -562,6 +626,7 @@ def verify_workshop(directory, require_proof=False):
     if len(paths) < 2 or not paths[0].name.endswith('-off-ticks.json'):
         raise ValueError('Need a native workshop replay followed by at least one comparison')
     proofs = {}
+    options = None
     for path in paths:
         samples = json.loads(path.read_text())
         ticks = len(samples)
@@ -573,6 +638,7 @@ def verify_workshop(directory, require_proof=False):
         if len({position for row, position in identities}) != stations:
             raise ValueError(f'{path.name}: duplicate station')
         trace = path.with_name(path.name.replace('-ticks', '-trace'))
+        capture = None
         if trace.exists():
             observed = {sample['serverTick'] for sample in samples}
             if len(observed) != ticks:
@@ -592,11 +658,19 @@ def verify_workshop(directory, require_proof=False):
         if workshop['costs'] and {row: cost['calls'] for row, cost in workshop['costs'].items()} != {
                 row: count * ticks for row, count in counts.items()}:
             raise ValueError(f'{path.name}: ticker count mismatch')
+        if 'TRAPPED' in counts:
+            if options is None:
+                options = lab_options(directory, [window.name.split('-')[1] for window in paths])
+            if ticks != int(options.get('ticks', ticks)):
+                raise ValueError(f'{path.name}: incomplete locked hopper trial')
+            wakes = trapped_schedule(options, identities, samples, capture)
         for index, event in enumerate(events):
             tick, station = divmod(index, stations)
             row, position = identities[station]
             if not event.startswith(f'{tick}:{row}:{position}:'):
                 raise ValueError(f'{path.name}: missing {row} at {position}, tick {tick}')
+            if row == 'TRAPPED':
+                trapped_wake(event, tick, station, wakes[position])
             if path != paths[0] and (index >= len(reference) or event != reference[index]):
                 raise ValueError(f'{path.name}: diverged at {row} {position}, tick {tick}')
         if path == paths[0]:

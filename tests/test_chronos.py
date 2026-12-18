@@ -10,7 +10,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
-                             machine_proof, measured_work, paired_owner, poi_proof, section_screen, verify_goals, verify_ground, verify_routes, verify_workshop)
+                             contact_screen, lab_options, machine_proof, measured_work, paired_owner, poi_proof, section_screen,
+                             trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_workshop)
 from chronos_report import burst_data, paired_data, render
 from chronos_trials import mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, score as map_score
@@ -141,6 +142,10 @@ class ChronosTest(unittest.TestCase):
                 cpu = {0: 900, 5: 10, 6: 11}.get(index, 4 if mode == 'off' else 3)
                 tick = dict(generation=False, travel=False, step=100, ownerCpu=cpu * 1e6, nanos=5e6, intervalCpu=8e6,
                             ownerBytes=120, usedHeap=150, gcMillis=0, vanillaTickNanos=6e6, wallNanos=5e7, interactionNanos=50)
+                if index == 0:
+                    tick.update(vanillaTickNanos=150e6, gcMillis=12, generation=True)
+                if index == 5:
+                    tick.update(vanillaTickNanos=100e6)
                 (root / f'{prefix}-ticks.json').write_text(json.dumps([dict(tick, serverTick=1), dict(tick, step=101, serverTick=2)]))
                 (root / f'{prefix}-work.json').write_text(json.dumps(dict(sensorCalls=0, requestedGc=False, processors=16, areas=2)))
                 shop = dict(stations=2, costs={}, events=[], completed={'OPEN': 4})
@@ -155,6 +160,11 @@ class ChronosTest(unittest.TestCase):
             self.assertEqual(score['drift'], 1)
             self.assertEqual(score['modes']['off']['ticks'], 4)
             self.assertEqual(score['modes']['off']['owner'], 4)
+            self.assertEqual(score['modes']['off']['over50'], 0)
+            windows = score['launches'][0]['windows']
+            self.assertEqual(windows['0-off'], dict(p95=150, maximum=150, over50=2, over100=2, withGC=2, withGeneration=2))
+            self.assertEqual(windows['5-off']['over50'], 2)
+            self.assertEqual(windows['5-off']['over100'], 0)
             with self.assertRaisesRegex(ValueError, 'Repeated launch'):
                 trials([root, root])
             (root / '3-bottles-workshop.json').write_text(json.dumps(dict(shop, completed={'OPEN': 3})))
@@ -208,6 +218,53 @@ class ChronosTest(unittest.TestCase):
                        dict(prediction=dict(use['prediction'], submitted=1))):
             with self.assertRaises(ValueError):
                 forage_proof(dict(trace, spans=[initial, dict(use, **change)]), {1, 21})
+
+    def test_contact_screen_separates_locked_time_from_all_contacts(self):
+        cost = dict(joins=12, lockedJoins=10, lockedHits=9, lockedNanos=30000)
+        self.assertEqual(contact_screen({'TRAPPED': cost, 'OPEN': {}}, 100), {
+            'TRAPPED': dict(joins=12, locked=10, lockedHits=9, lockedMsPerTick=.0003, lockedNsPerJoin=3000)})
+        none = dict(joins=0, lockedJoins=0, lockedHits=0, lockedNanos=0)
+        self.assertIsNone(contact_screen({'TRAPPED': none}, 100)['TRAPPED']['lockedNsPerJoin'])
+        for invalid in (cost | dict(joins=9), cost | dict(lockedHits=11), none | dict(lockedNanos=2)):
+            with self.assertRaisesRegex(ValueError, 'inconsistent contact'):
+                contact_screen({'TRAPPED': invalid}, 100)
+
+    def test_trapped_wake_checks_drop_and_transfer_ticks(self):
+        locked = '63:TRAPPED:44:Block{minecraft:hopper}[enabled=false,facing=east]:{Items:[],TransferCooldown:0}:0:drop=64'
+        awake = locked.replace('false', 'true').replace('drop=64', 'drop=0').replace('Cooldown:0', 'Cooldown:8')
+        awake = awake.replace('[]', '[{Count:64b,Slot:0b,id:"minecraft:carrot"}]')
+        moved = awake.replace(':0:drop', ':1:drop').replace('64b', '63b')
+        trapped_wake(locked, 63, 0, 64)
+        trapped_wake(awake, 64, 0, 64)
+        trapped_wake(awake.replace('Cooldown:8', 'Cooldown:1'), 71, 0, 64)
+        trapped_wake(moved, 72, 0, 64)
+        empty = locked.replace('false', 'true').replace(':0:drop=64', ':64:drop=0')
+        trapped_wake(empty.replace('Cooldown:0', 'Cooldown:8'), 576, 0, 64)
+        trapped_wake(empty, 584, 0, 64)
+        trapped_wake(locked, 64, 2, 66)
+        trapped_wake(awake, 66, 2, 66)
+        for event, tick in ((awake, 63), (locked, 64), (moved, 71), (awake, 72), (locked, 73), (awake + '1', 64),
+                            (awake.replace('Cooldown:8', 'Cooldown:7'), 64), (moved.replace('63b', '64b'), 72)):
+            with self.assertRaisesRegex(ValueError, 'Wrong locked drop'):
+                trapped_wake(event, tick, 0, 64)
+
+    def test_trapped_schedule_requires_single_occupied_pickup_at_unlock(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / 'minecraft'
+            (root.parent / 'client.args').write_text('"-Dlab.stagger=true"\n"-Dlab.modes=off,apply0"')
+            options = lab_options(root, ['off', 'apply0'])
+            stations = [('OPEN', '1'), ('TRAPPED', '2')]
+            samples = [dict(serverTick=100 + tick) for tick in range(74)]
+            hit = dict(site='PICKUP', dimension='minecraft:overworld', position=2, tick=165, reason='reused-occupied')
+            capture = dict(modes={'PICKUP': 'APPLY'}, spans=[hit, dict(hit, tick=173, reason='reused-empty')])
+            self.assertEqual(trapped_schedule(options, stations, samples, capture), {'2': 65})
+            for invalid in ([], [hit, hit], [dict(hit, tick=164), hit], [dict(hit, reason='reused-empty')]):
+                with self.assertRaisesRegex(ValueError, 'one pickup'):
+                    trapped_schedule(options, stations, samples, dict(capture, spans=invalid))
+            with self.assertRaisesRegex(ValueError, 'first transfer'):
+                trapped_schedule(options, stations, samples[:-1], None)
+            with self.assertRaisesRegex(ValueError, 'windows do not match'):
+                lab_options(root, ['off'])
 
     def test_settled_rates_exclude_warmup(self):
         final = {'FEEDING': 64, 'SMOKE': 5}

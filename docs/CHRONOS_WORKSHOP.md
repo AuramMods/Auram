@@ -2,7 +2,9 @@
 
 **Decision: keep all four Phase 4 sites opt-in.** The [warmed workshop](#preconditioned-workshop)
 allocated about 1 MiB less per server tick, but did not beat the faster
-existing path by more than noise. [One worker](#moving-sensor-decision)
+existing path by more than noise. The [larger storage trial](#storage-repeats)
+cut allocation by 2 MiB/t but lost owner CPU in two of three launches.
+[One worker](#moving-sensor-decision)
 replaced real villager sorts without waiting and saved no measurable CPU.
 The [explorer map trial](#explorer-map-previews) measures a different cost:
 creating a new preview, not maintaining an existing map or ticking machines.
@@ -505,6 +507,122 @@ of those 154 ticks reported GC. The maximum was 404.81 ms. This missed
 both reliability targets. There is no complete pair or attribution to a
 particular site. Exclude this run from the timing decision.
 
+### Storage repeats
+
+With the timeout raised to 1,200 seconds, three fresh dedicated JVMs
+finished all 11 [preconditioned windows](CHRONOS_LAB.md#mirrored-timing-trials)
+each. These were 5,376 machines across three areas, not the earlier
+3,456-machine mix. No player, census, replay, spans or worker. All 33 windows
+started with 9,984 feeding transfers after warm-up. Each measured 380 ticks
+delivered 1,536 open, 2,880 unlocked, 1,536 unblocked and 36,096 feeding
+transfers plus 768 brews. That is 110.65 transfers and 2.02 brews per tick.
+Off, prior and apply0 averaged 2,213, 2,175 and 2,214 transfers/s and 40.42,
+39.72 and 40.44 brews/s. Small excursions above 20 TPS reflect timing and
+catch-up, not a higher cap.
+
+| Launch | Off / prior / apply0 owner ms/t | Saved vs faster existing arm | Absolute off/off drift |
+|---|---|---:|---:|
+| A | 7.961 / 12.291 / 9.301 | −1.340 | 1.268 |
+| B | 10.022 / 12.483 / 9.564 | +.458 | 1.612 |
+| C | 8.940 / 8.394 / 12.174 | −3.780 | .162 |
+
+| 2,280 scored ticks each | Owner / elapsed / process ms/t | KiB/t | Peak MiB | GC ms | Full mean / p50 / p95 / p99 / p99.9 / max ms | >50 / >100 | TPS | Read p95 µs |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| Off | 8.974 / 9.291 / 18.530 | 9,988 | 10,570 | 60 | 8.98 / 6.48 / 18.94 / 27.35 / 50.12 / 60.60 | 3 / 0 | 20.00 | 12.08 |
+| Prior | 11.056 / 15.924 / 19.142 | 10,085 | 10,573 | 195 | 15.57 / 8.02 / 34.30 / 166.09 / 410.98 / 433.17 | 70 / 46 | 19.65 | 12.67 |
+| Apply0 | 10.346 / 11.867 / 20.169 | 7,934 | 10,547 | 96 | 11.48 / 7.88 / 26.47 / 52.88 / 152.22 / 208.85 | 26 / 12 | 20.01 | 13.33 |
+
+The median saving versus prior alone was +2.919 ms/t. Against the faster
+existing arm it was **−1.340 ms/t**, with median drift of 1.268. The only
+positive comparison was smaller than its own drift. Apply0 allocated 2,054
+KiB/t less than off but missed both reliability targets. Other benchmark
+clients were active during all three launches. Sampled one-minute host load
+varied from 13.29 to 29.96. This is neither a controlled CPU gain nor proof
+that Chronos caused the spikes.
+
+Of 58 scored spikes above 100 ms, 41 were in A's second prior window, one
+in B's second prior, four in C's first prior and 12 across C's apply0 pair.
+Only three coincided with reported GC. A's 433.17 ms maximum used 52.74 ms
+of owner CPU. C's 208.85 ms apply0 maximum used 24.26 ms. Neither reported
+GC. Outside scoring, cold off in A and C each had one spike (126.52 and
+100.003 ms), neither with GC. Three drift windows also missed p95. No
+window included scheduled travel or generation.
+
+See [every window, including the contact replays](chronos-workshop-storage.csv)
+with the same units as the [preconditioned trial](#preconditioned-workshop).
+Build 2083, [same hardware and JVM](#provenance), seed 104729, stopped
+`native4` save. Pack A `8cb32d663398087345c31fc6e78244fd79b0ca6e`, B/C
+`842d804d9f50a51b11e738893a93cea9d9eb222a`. All 568 staged jar hashes
+matched, including Core `60175bcafd7f07c621105d93cda360083f8d6326`'s
+[mixed build](#preview-provenance). All reported 625 loaded entries.
+Raw A/B/C: `chronos-we48s8t8`, `chronos-f9v52dzk`, `chronos-rdmdf9ff`.
+See `storage2-series.log` and `storage2-final.json` under the local root.
+
+### Locked hopper contacts
+
+The [contact replay](CHRONOS_LAB.md#locked-hopper-contacts) distinguishes
+two ways a hopper can take a drop. A moving item can touch the intake during
+its own tick. The hopper can also search for it during the block entity tick.
+`pickup` only changes the second path. The smoke jar times the shape
+intersection in the first path, including wrapper overhead. A known overlap
+per area checks the probe before the counters reset.
+
+The first integrated comparison failed. Each of eight stacks eventually
+sent four carrots to a barrel in every window. But one apply station and
+two final **off** stations already showed cooldown 7 instead of 8 on the
+unlock tick. Their first transfers were at 71 instead of 72. The transformed
+item tick uses entity ID and tick count to decide when to move a settled
+drop. This changed pickup order even between native windows. In the first
+two windows no drops ticked. In the last two, all eight did, with 128
+locked intersections per window and one or two more after unlock. Cold p95
+was 69.09 ms. Tick 201 took 107.46 ms with 61 ms of reported GC. No other
+window exceeded 50 ms. See `contact-near/minecraft` and the dedicated
+`chronos-rl0sptec` under the [local root](#provenance). Their production and
+smoke hashes were `0029104d6540b1b4f7b7abae844d62e98c6721bdb482d1c7d26057dffca75ee0`
+and `09073484eea5b7d70921f69d8673fe30ee05953338c950c118f54a46ef293b53`.
+
+The revised fixture records natural contacts first. It then centers the same
+drop above the intake before removing power. The verifier checks the exact
+pickup slot, carried stack, cooldown, power, barrel count and remaining drop
+on every tick against the expected schedule and compares the full machine
+snapshots with native. It still rejects the earlier integrated capture.
+This proves controlled ticker pickup, not a fixed cadence for moving items.
+
+Dedicated `chronos-9l1vhktf` matched 4,800 observations per window across
+off, shadow, apply0 and off. With no nearby player, none of the 16 drops
+ticked or touched the hopper while locked. All 16 entered the hopper at
+tick 64, with 64 barrel transfers by tick 99. Including the open row, apply
+used the cached intake boxes on 1,184 empty and 48 occupied searches.
+Brewing stands reused 1,568 unchanged arrays and took 32 changed reads.
+The four full p95s were 11.76, 5.91, 5.55 and 4.95 ms. Only the cold window
+exceeded 50 ms, once at 64.03 ms. These instrumented timings are not a
+comparison of server speed.
+
+Integrated `trapped-near/minecraft` matched 2,400 observations in each of
+six windows. Only the cold window lacked ticking drops. All five subsequent
+windows saw all eight stacks inside the hoppers before unlock, 128 locked
+intersections, no unlocked intersections and 32 trapped transfers. The
+joins took .00421, .00427, .00408, .00423 and .00369 ms per server tick
+respectively. Even removing the whole measured call for this build would
+save far less than .10 ms/t. Keep contact handling native. Do not count
+these contacts as avoided work or extrapolate to a large item farm.
+
+Full p95s in order were 86.09, 23.49, 23.48, 31.12, 25.93 and 14.13 ms.
+Ticks over 50 ms were 14, 1, 0, 3, 0 and 0. The five spikes over 100 ms
+all occurred in the cold window at ticks 141, 149, 158, 162 and 165.
+The maximum was 171.02 ms. No spike reported GC, generation or travel.
+Other clients were active. Neither shadow nor apply met the p95 target.
+
+Both revised runs used pack `842d804d9f50a51b11e738893a93cea9d9eb222a`,
+Core `a9ed0529866a2ddbc69a34cc38539a35229f2375`, the stopped `native4`
+and integrated `client-seed` worlds respectively, and the lab commands
+linked above. The dedicated server loaded 625 entries and integrated 712.
+Both reported production `8bf8d70193d5b326439d8120cc817dfe48af5cd33d7eda506b8bc790f2d6570c`
+and smoke `03f92c96db4678bdab46a601b4fc183efb96a3a5f2a9ab100f726d2409619c12`.
+The dedicated export showed both the smoke contact wrapper and production
+pickup wrapper in `HopperBlockEntity`. Only the manifest differed between
+the production jar and the [mixed preview build](#preview-provenance).
+
 ## Explorer map previews
 
 Vanilla cartographer previews have lead time **inside** one call. A scale-2
@@ -679,12 +797,12 @@ For hoppers, keep the real section search. Do not cache absence across
 calls or bypass Pehkui. The section screen measured only a small saving
 even before accounting for the remaining queries and live validation.
 
-Next, repeat the [storage trial](#storage-stress-timeout) on a quiet host.
-Use the three [preconditioned orders](CHRONOS_LAB.md#mirrored-timing-trials)
-with `areas=3`, `workshop=256`, `rows=OPEN,LOCKED,BLOCKED,FEEDING,EMPTY_STAND,BOTTLES,BREW`
-and `--timeout 1200`. Require matched work, positive savings in every JVM
-against the faster of prior and off, and a median above both 0.10 ms/t and
-median absolute off/off drift. Recheck ordinary controls and tails separately.
+The [storage repeats](#storage-repeats) did not justify raising the machine
+count again. Keep [locked contacts](#locked-hopper-contacts) native too.
+On a quiet host repeat the preconditioned comparison and ordinary controls
+before considering promotion. Require matched work, positive savings in
+every JVM against the faster of prior and off, and a median above both
+0.10 ms/t and median absolute off/off drift. Recheck tails separately.
 
 For async work, test one sequential producer of the seven remaining preview
 bands with shared boundary rows and independent ready slots. Compare against
