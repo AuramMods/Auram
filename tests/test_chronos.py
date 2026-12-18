@@ -16,6 +16,7 @@ from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, grou
                              contact_screen, lab_options, machine_proof, measured_work, paired_owner, poi_proof, save_screen, section_screen,
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, load, paired_data, render
+from chronos_idle import decisions
 from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, score as map_score, timing_csv
 
@@ -569,6 +570,28 @@ class ChronosTest(unittest.TestCase):
                     (directory / f'{name}-workshop.json').write_text(json.dumps(dict(replay, events=delayed)))
                 with self.assertRaisesRegex(ValueError, f'barrel refill or cooldown at station 0, tick {step}'):
                     verify_workshop(directory)
+
+    def test_idle_guards_require_independent_native_counts_and_each_slot(self):
+        stations, ticks = {'42': 'CAMPFIRE'}, {17: 0, 18: 1}
+        quiet = dict(site='CAMPFIRE', dimension='minecraft:overworld', position=42, slot=1, tick=17,
+                     input='cook', output='QUIET', mode='APPLY', reason='body-avoided')
+        wake = dict(quiet, slot=2, tick=18, reason='native', output='INPUT')
+        trace = dict(modes=dict(CAMPFIRE='APPLY', STANDBY='APPLY'), dropped=0, spans=[quiet, wake])
+        costs = dict(CAMPFIRE=dict(calls=2, bodies=1))
+        calls, counts = decisions(trace, 'APPLY', stations, ticks, costs)
+        self.assertEqual(calls['42', 1], ('cook', 'INPUT'))
+        self.assertEqual(counts['CAMPFIRE'], {'native': 1, 'body-avoided': 1})
+        for bad in ([quiet], [quiet, quiet], [quiet, dict(wake, slot=1)], [quiet, dict(wake, reason='body-avoided')],
+                    [dict(quiet, dimension='minecraft:the_nether'), wake], [dict(quiet, reason='would-avoid'), wake]):
+            with self.assertRaises(ValueError):
+                decisions(dict(trace, spans=bad), 'APPLY', stations, ticks, costs)
+        for bodies in (0, 2):
+            with self.assertRaisesRegex(ValueError, 'native method entries'):
+                decisions(trace, 'APPLY', stations, ticks, dict(CAMPFIRE=dict(calls=2, bodies=bodies)))
+        shadow = dict(trace, modes=dict(CAMPFIRE='SHADOW', STANDBY='SHADOW'),
+                      spans=[dict(quiet, mode='SHADOW', reason='would-avoid'), dict(wake, mode='SHADOW')])
+        native = dict(CAMPFIRE=dict(calls=2, bodies=2))
+        self.assertEqual(decisions(shadow, 'SHADOW', stations, ticks, native)[0], calls)
 
     def test_machine_proof_requires_actual_calls_in_the_right_world_and_slot(self):
         stand = dict(site='BOTTLES', dimension='minecraft:overworld', mode='APPLY', position=1, reason='reused')

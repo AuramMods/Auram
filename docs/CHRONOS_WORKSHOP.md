@@ -1,6 +1,8 @@
 # Chronos Phase 4: machine reads and async computation
 
-**Decision: keep all five Phase 4 sites opt-in.** The [warmed workshop](#preconditioned-workshop)
+**Decision: keep all Phase 4 sites opt-in.** The [idle body replay](#idle-body-replay)
+avoided 9,808 native bodies but still made all 13,440 visits. It did not
+establish a repeatable speedup. The [warmed workshop](#preconditioned-workshop)
 allocated about 1 MiB less per server tick. [Short switchbacks](#workshop-switchbacks)
 saved a median .208 ms/t against the faster of off and prior, but the
 margin depends on the control. A [longer repeat](#lower-load-repeat)
@@ -1534,6 +1536,87 @@ The raw directories under `/private/tmp/chronos-4h.GHwSAeWG` are
 `chronos-s9qa6dy6`, `chronos-c9p5f137`, `chronos-w28iln0r`,
 `chronos-4ae8w32g` and `chronos-xpl5oyku` in A, B, C, ordinary, sparse order.
 
+## Idle body replay
+
+The [dedicated replay](CHRONOS_LAB.md#idle-body-replay) tested whether a
+machine could omit its entire native body **on the current call**. The
+level still walks the list. Sable's plot check, eligibility, Forge timing
+and the outer ticker still run. Nothing sleeps across ticks. No worker,
+deadline, distance filter or catch-up is involved.
+
+`campfire` accepts only a regular vanilla campfire. Lit fires need four
+canonical empty slots. Unlit fires need four zero progress counters, even
+when no food is visible. `standby` requires zero brew time, exactly 20 fuel,
+the canonical empty ingredient and unchanged bottle flags. At that fuel
+level the installed Deep Aether and Extra Alchemy hooks do not refuel.
+An empty ingredient stops the recipe path. Recheck transformed bodies and
+head hooks if the mod set changes. A soul campfire stays native.
+
+Four windows ran off, shadow, apply with zero workers, then off. Each reset
+32 stations across two bases after 40 warmup ticks and measured 420 ticks.
+Every window matched on 13,440 station observations, eight completed brews
+and 432 scripted control rows. Shadow predicted the same calls that apply
+omitted. Independent method-entry probes counted every body in shadow and
+both off windows. Timings here include tracing and probes, not net savings.
+
+| Row | Visits in apply | Native entries | Bodies avoided | Ticker µs/t, first off / apply / last off |
+|---|---:|---:|---:|---:|
+| Empty stand | 3,360 | 8 | 3,352 | 2.76 / 2.25 / 2.11 |
+| Bottle removal and replacement | 3,360 | 24 | 3,336 | 5.89 / 4.07 / 3.32 |
+| Active brew and partial fuel | 3,360 | 3,360 | 0 | 21.13 / 13.49 / 14.88 |
+| Lit and unlit fires | 3,360 | 240 | 3,120 | 4.04 / 2.57 / 1.97 |
+
+The scripted controls made 429 guard calls at one position in one server
+tick across six machine lifetimes. A bottle change or food insertion ran
+the native body immediately, including after an earlier quiet call. The
+replay checked in-place edits, a cached handler, menu and comparator state,
+brew cancellation, replacement, saved progress and all eight unsupported
+soul fire calls. An earlier run with `settled=true` started the first off
+window at 367 brew ticks instead of 360. Reject its 2,912 differing brew
+observations rather than comparing different ages.
+
+On a separate production-only server the stand and two campfires received
+84 visits each. The trace changed from `body-avoided` to native `BOTTLES`,
+`INPUT` and `COOLING` on the respective edits. The stand and cooling fire
+returned to quiet. Block data showed a water bottle and cooking progress
+of 51 and 0. The exported classes contained the three ticker wrappers.
+Chronos was off before and after the test.
+
+### Cost with tracing off
+
+One diagnostic launch ran all nine rows at 3,456 stations with no player,
+capture or census. Warm off and apply once, then score off, apply, apply,
+off. Each window had 100 settling and 380 measured ticks. Owner CPU in
+order was 6.198, 5.550, 5.394 and 5.778 ms/t. The difference was .516 ms/t,
+but off alone drifted .420 ms/t. A competing JVM exited and another started
+during the scored windows. The sample cannot separate that change from the
+guards. The worst tick was slower with apply. Keep both sites experimental.
+
+| Per arm, 760 ticks | Off | Both guards, zero workers |
+|---|---:|---:|
+| Owner CPU / elapsed / process CPU, ms/t | 5.988 / 6.011 / 12.433 | 5.472 / 5.512 / 11.300 |
+| Full tick p50 / p95 / p99, ms | 4.403 / 10.695 / 13.734 | 4.033 / 9.867 / 13.933 |
+| Full tick p99.9 / max, ms | 18.269 / 18.269 | 25.702 / 25.702 |
+| Ticks over 50 / 100 ms | 0 / 0 | 0 / 0 |
+| Owner KiB/t / peak heap MiB / GC ms | 5,644 / 9,028 / 0 | 5,611 / 9,192 / 0 |
+| Owner read p95, µs / TPS | 9.71 / 20.00 | 8.92 / 20.00 |
+
+Each scored window started with the same counts and recorded 21,024
+transfers, 384 brews and 1,152 smelts. The read probe is not a player
+interaction. This screen compares two settings of the same instrumented
+jar, not the cost of installing the mixins or the best Phase 3 path.
+
+December 18, 2026, Auram build 2083 `bdad919628354d7ac227e16bfd33320536e9917d`,
+[same hardware, JVM, Core and dedicated seed 104729](#standalone-replay),
+626 loaded entries with the fixture. AuramChronos source
+`c212137727afdd01a6becf7bb6ce225e22a51885`, unreleased 1.0.0 production
+SHA-256 `f0a435108056ba548c93ae51a3c7e87c959764f8fa585412f7242e8a4fcdd87d`,
+smoke `bf3238234995826becb831f4e73731be16521b37e3e59132b1098a67e43a81ff`.
+Raw data in `/private/tmp/chronos-idle.mb1Zz0hl`: rejected `chronos-0xki8bcf`,
+reset `chronos-o4_6svk8`, production `chronos-6kd_vmn3`, timing `chronos-2yh4l8y9`.
+`run.sh`, `production.py`, `timing.load`, `verified.json` and `timing.json`
+record the commands, host samples and comparisons.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced
@@ -1541,7 +1624,7 @@ allocation, but the CPU saving in the early dense switchbacks did not hold
 across launches. Neither change skipped a machine tick. One worker replaced
 real sorts without improving owner CPU. More workers did not consistently help. The
 contention, variable AI progress and observed spikes also rule out a claim
-of control non-regression. Keep the five experiments behind independent
+of control non-regression. Keep the experiments behind independent
 commands. Lower host load alone did not make the machine gain repeatable.
 
 For hoppers, keep the real section search. Do not cache absence across

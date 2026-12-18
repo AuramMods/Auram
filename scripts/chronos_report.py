@@ -127,11 +127,17 @@ def load(path, excerpt):
     for index in highlights:
         spans[index]['highlight'] = True
     counts = Counter(span['reason'] for span in spans)
+    idle_only = all(span['site'] in ('CAMPFIRE', 'STANDBY') for span in spans)
     survey = survey_data(spans)
     if excerpt:
         selected = {focus, *(spans[index]['prediction']['submitted'] for index in highlights)}
         if bursts:
             selected.update(entry['tick'] for entry in bursts['worst'])
+        if idle_only:
+            first = {}
+            for span in spans:
+                first.setdefault((span['input'], span['output']), span['tick'])
+            selected.update(first.values())
         for reason in ('wake', 'stale', 'sleep', 'eager', 'cold', 'matched', 'reused-empty', 'reused-occupied',
                        'changed', 'reused', 'mismatch', 'accepted', 'worker-matched', 'late', 'unexpected-slot', 'moved', 'budget'):
             event = next((span for span in spans if span['reason'] == reason), None)
@@ -160,7 +166,7 @@ def load(path, excerpt):
                 job[stamp] -= base
     return dict(name=path.stem.removesuffix('-trace'), spans=spans, counts=counts, dropped=trace['dropped'],
                 lane=trace.get('lane'), focus=focus, pairs=pairs, overlap=best[2] if best else None, excerpt=excerpt,
-                terrain=terrain, bursts=bursts, forage=trace.get('forage'), survey=survey)
+                terrain=terrain, bursts=bursts, forage=trace.get('forage'), survey=survey, idleOnly=idle_only)
 
 
 def paired_data(rows, reference, candidate, *, whole_tick=False):

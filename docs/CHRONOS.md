@@ -25,6 +25,10 @@ than the 1.0.0 release. All of these experiments require explicit opt-in.
 **What runs today?** The priority queue schedules detached calculations, not
 the world's machine or entity ticks. A hopper can reuse its pickup shape and
 a brewing stand can reuse bottle flags. Both still receive their normal calls.
+The [idle body experiment](CHRONOS_WORKSHOP.md#idle-body-replay) checks
+campfires and fully fueled stands at each visit. It avoided 9,808 native
+bodies in 13,440 fixture visits, but removed zero visits. It requires a
+source build and separate opt-in. No worker runs these machines.
 The furnace forecast can calculate a quiet interval, but live cooking advances
 one eligible call at a time. The [standalone workshop](CHRONOS_WORKSHOP.md#standalone-workshop-switchbacks)
 did not show a repeatable server CPU win. The next scheduling milestone is

@@ -654,6 +654,52 @@ mixin itself. Do not include these windows in the performance scorer.
 Large replays serialize every station on every tick. Fixture reconstruction at
 the start of a window also affects the first full tick, outside the owner probe.
 
+### Idle body replay
+
+Build matching production and smoke jars from AuramChronos source. Use the
+stopped `shop` above. This replay resets the stations after warmup so the
+first window and later windows start at the same brew time.
+
+```sh
+idle=$(python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
+  --world "$shop/world" --timeout 1200 --jvm=-Dlab.site=idle --jvm=-Dlab.areas=2 \
+  --jvm=-Dlab.machines=0 --jvm=-Dlab.villagers=0 --jvm=-Dlab.drops=0 \
+  --jvm=-Dlab.ticks=420 --jvm=-Dlab.warmup=40 --jvm=-Dlab.capture=65536 \
+  --jvm=-Dlab.settled=false --jvm=-Dlab.workshop=4 \
+  --jvm=-Dlab.rows=EMPTY_STAND,BOTTLES,BREW,CAMPFIRE --jvm=-Dlab.census=true \
+  --jvm=-Dlab.workshopReplay=true --jvm=-Dlab.idleReplay=true \
+  --jvm=-Dlab.machineReplay=true --jvm=-Dlab.modes=off,shadow,apply0,off)
+python3 scripts/chronos_idle.py "$idle"
+python3 scripts/chronos_report.py "$idle/2-apply0-trace.json" "$idle/idle.html" --excerpt
+```
+
+The scorer compares the saved state at every station, the same-tick replay,
+outer visits and independent native entries. At steps 24 and 64 look for
+`BOTTLES` after removal and replacement, and `INPUT` then `COOLING` on the
+initially lit fires. The HTML totals also include unregistered workshop
+neighbors and the scripted controls. The bars time guards only. Use the
+scorer for fixture counts, not the HTML totals.
+
+To reproduce the [timing screen](CHRONOS_WORKSHOP.md#idle-body-replay), run
+the same command through `--jvm=-Dlab.drops=0` with a fresh copy of the
+stopped world. Replace all subsequent options with these:
+
+```sh
+  --jvm=-Dlab.ticks=380 --jvm=-Dlab.warmup=100 --jvm=-Dlab.capture=0 \
+  --jvm=-Dlab.stagger=true --jvm=-Dlab.settled=true --jvm=-Dlab.workshop=192 \
+  --jvm=-Dlab.modes=off,apply0,off,apply0,apply0,off
+```
+
+Run `python3 scripts/chronos_idle.py "$idle" --timing` on that output.
+Discard the first pair for warmup. One launch cannot prove a speedup.
+
+Without the smoke jar, use `/chronos apply standby`, `/chronos apply campfire`
+and `/chronos capture 8192` on a disposable server. Let a stand consume one
+blaze powder, then insert a water bottle. Add food to a lit campfire and
+extinguish it after cooking starts. Run `/chronos export`, then `/chronos off`.
+Check that bottle changes, cooking and outstanding cooldown run natively.
+Neither guard runs under global apply.
+
 ### Locked hopper contacts
 
 Start with the stopped native `shop` above. This test separates a dropped

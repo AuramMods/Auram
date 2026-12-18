@@ -19,6 +19,7 @@ Paths below are relative to `src/main/java/art/arcane/auramchronos/` in AuramChr
 | `api/Operations.java` | Schema 1 keys, family minimums, typed behaviors, owner bindings, progress and rejection reasons. |
 | `api/Quiet.java`, `BlockBindings.java` | One cooking family with different furnace and smoker recipes, slot guards and durations. Detector sleep and hopper countdown use the same registration contract. |
 | `MachineReads.java`, `mixin/minecraft/ChronosHopper.java`, `ChronosBottles.java` | Two local read checks at different native call sites. Neither schedules a job or owns a future tick. |
+| `IdleTickers.java`, `ChronosCampfireTicker.java`, `ChronosStandTicker.java` | Three `Sleep<State>` bindings that can omit a single native body. The world still visits each machine. |
 | `api/DistanceOrder.java`, `SensorBinding.java` | A detached input, stable permutation with private storage and validation against the actual comparator. |
 | `ForageOrders.java` | Refresh the moving observer one tick before expected use. Reuse an unchanged order before considering a worker. |
 | `ExplorerCorners.java`, `ExplorerBands.java`, `ExplorerPreview.java`, `mixin/minecraft/ChronosExplorer.java` | Split one synchronous request into independent pure bands. Poll at the first use of each band. Never copy a biome source. |
@@ -28,6 +29,16 @@ Paths below are relative to `src/main/java/art/arcane/auramchronos/` in AuramChr
 | `Chronos.java`, `mixin/minecraft/ChronosSensors.java` | Owner entry, fallback and one commit. Look at `ChronosFurnace` for reentrant frame handling. |
 | `api/PredictionLane.java`, `CookingForecast.java` | Admission, result lifetime, area priority and a shadow-only machine batch. |
 | `api/Topology.java` | Owner-side dependency graph. The graph is tested independently; the current vanilla operations need no network. |
+
+For a [single-call idle guard](CHRONOS_LAB.md#idle-body-replay), wrap the
+server ticker argument, not the level's ticker list. Check the live type,
+block, level, position and state before reading fields. Return `QUIET` only
+when the entire transformed body, including other mods' hooks, has no effect.
+For example, a stand with no ingredient still needs to refuel or update
+bottle flags. An unlit campfire can still have progress to clear. Audit the
+installed hooks again after a pack change. If a callback can run, delegate
+to the original once. Count native entries separately from guard decisions.
+`Sleep` here says nothing about the next call. Recheck even in the same tick.
 
 The optional `forage` path takes precedence over `items` at the same call.
 Only exact vanilla villagers with 256–2,048 exact untagged carrot drops in an
