@@ -45,6 +45,17 @@ There is no general fast-forward or independent chunk clock. A daylight
 detector does nothing between deadlines. A furnace, by contrast, can change
 visible counters on every eligible call. Its [interval calculation](#a-furnace-at-170-of-200)
 does not license skipping those calls.
+
+**What would count as the next step?** Take a working furnace at 170/200.
+With enough fuel and no changes, the target is to skip 29 turns and run
+the real completion on turn 30. Open a menu before turn 12 and it must
+already show 181. If a hopper changes the input there, the old prediction
+ends there. This is a [proposed test](#a-furnace-at-170-of-200), not live
+behavior. The current forecast can calculate the answer, but the server
+still visits the furnace and runs recipe and mod hooks on each turn.
+If any reader or callback can bypass the interruption rules, that case
+must stay native. Moving the arithmetic to a worker would not fix that.
+
 The [combined replay](CHRONOS_WORKSHOP.md#scheduling-and-worker-overlap)
 checks sleep and worker answers in the same server ticks. Grouping jobs
 now preserves turns across chunks. Cancelling queued work frees capacity
@@ -66,6 +77,11 @@ workers matched 1,584 native paths and the server rejected nine answers
 after terrain changes. No predicted path controlled a villager.
 
 ### What the replays proved
+
+The [sleep comparison](CHRONOS_WORKSHOP.md#what-does-sleep-alone-save)
+holds machine reads and dispatch fixed. It separates the time saved by
+skipping visits from the time saved by making each visit cheaper. Use
+[per-family controls](CHRONOS_LAB.md#isolate-sleep-by-family) to reproduce it.
 
 A hopper can reuse its pickup shape and
 a brewing stand can reuse bottle flags. Both still receive their normal calls.

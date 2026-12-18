@@ -21,7 +21,8 @@ class WorkshopSwitchbackTest(unittest.TestCase):
     def write(self, filename, value):
         (self.root / f'{filename}.json').write_text(json.dumps(value))
 
-    def fixture(self, copies, player=False, barrel_scan=False, scheduler=False):
+    def fixture(self, copies, player=False, barrel_scan=False, scheduler=False, families=False):
+        scheduler = scheduler or families
         rows = SCHEDULED_ROWS if scheduler else ROWS
         if scheduler:
             self.command.extend(['-Dlab.scheduler=true', '-Dlab.rows=' + ','.join(rows)])
@@ -29,6 +30,11 @@ class WorkshopSwitchbackTest(unittest.TestCase):
             self.command.append('-Dlab.stationary=true')
         arms = ['off', 'prior', 'apply0', 'control']
         owner_ms = dict(off=6, prior=5, apply0=4, control=6.1)
+        if families:
+            self.command.append('-Dlab.sleepFamilies=true')
+            self.modes = 'off apply0 switch0 switch1 switch2 switch3 switch4 switch4 switch3 switch2 switch1 switch0'.split()
+            arms = ['bound', 'campfire', 'shulker', 'both', 'control']
+            owner_ms.update(bound=4.2, control=4.1, campfire=4.05, shulker=3.8, both=3.6)
         if barrel_scan:
             arms = ['off', 'apply0', 'slots', 'control']
             owner_ms.update(slots=3.5, control=3.9)
@@ -37,13 +43,15 @@ class WorkshopSwitchbackTest(unittest.TestCase):
         self.write('lab', dict(minimal=False, seed=104729, jars={'Auram.jar': 'core', 'chronos-lab.jar': 'smoke'},
                                command=self.command + [f'-Dlab.workshop={copies}', '-Dlab.modes=' + ','.join(self.modes)]))
         order = [0, 1, 3, 2, 1, 2, 0, 3, 2, 3, 1, 0, 3, 0, 2, 1, 0, 1, 3, 2]
+        if families:
+            order = [0, 1, 4, 2, 3, 1, 2, 0, 3, 4, 2, 3, 1, 4, 0, 3, 4, 2, 0, 1]
         for index, mode in enumerate(self.modes):
             prefix = f'{index}-{mode}'
             ticks, blocks = [], []
             calls = direct = 0
             initial = dict.fromkeys(rows, 0) if copies else {}
             for block, position in enumerate(order):
-                arm = arms[(position + int(mode[-1])) % 4] if index >= 3 else mode
+                arm = arms[(position + int(mode[-1])) % len(arms)] if mode.startswith('switch') else mode
                 for offset in range(19):
                     step = 19 * block + offset
                     owner = owner_ms[arm]
@@ -55,6 +63,11 @@ class WorkshopSwitchbackTest(unittest.TestCase):
                 blocks.append(dict(lastStep=step, arm=arm, serverTick=ticks[-1]['serverTick'], completed=completed))
                 if scheduler and arm == 'apply0':
                     blocks[-1]['sleep'] = dict(parked=12, skipped=200)
+                if families:
+                    sites = {'campfire': ['CAMPFIRE'], 'shulker': ['SHULKER'], 'both': ['CAMPFIRE', 'SHULKER']}.get(arm, [])
+                    blocks[-1]['sleepSites'] = sites
+                    if sites:
+                        blocks[-1]['sleep'] = dict(parked=12 * len(sites), skipped=200 * len(sites), writes=len(sites), clockParks=0)
                 if barrel_scan:
                     completed['BLOCKED'] = 2 * copies * ((block >= 1) + (block >= 3))
                     checks = 2 * copies * (11 if block in (1, 3) else 19)
@@ -65,13 +78,48 @@ class WorkshopSwitchbackTest(unittest.TestCase):
             self.write(prefix + '-ticks', ticks)
             self.write(prefix + '-work', dict(areas=2, processors=16, requestedGc=False, sensorCalls=0,
                                               smelts=0, journeys=0, combats=0, stationary=player))
-            if index >= 3:
+            if mode.startswith('switch'):
                 self.write(prefix + '-arms', blocks)
             if copies:
                 shop = dict(stations=copies * 18, initial=initial, completed=completed, costs={}, events=[])
                 if barrel_scan:
                     shop['barrels'] = blocks[-1]['barrels']
                 self.write(prefix + '-workshop', shop)
+
+    def test_sleep_families_hold_dispatch_fixed_and_compare_to_faster_duplicate(self):
+        self.fixture(8, families=True)
+        report = score([self.root], sleep_families=True)
+        self.assertEqual(report['launches'][0]['globalSleepByArm']['both']['skipped'], 16000)
+        self.assertEqual(report['launches'][0]['actionsPerArm']['RACK'], 40)
+        for key in ('allTicks', 'interior'):
+            saved = report[key]['medianSaved']
+            self.assertAlmostEqual(saved['campfire'], .05)
+            self.assertAlmostEqual(saved['shulker'], .3)
+            self.assertAlmostEqual(saved['both'], .5)
+            self.assertAlmostEqual(saved['addingCampfires'], .2)
+            self.assertAlmostEqual(saved['addingShulkers'], .45)
+            self.assertAlmostEqual(report[key]['drift'], .1)
+            self.assertFalse(report[key]['consistent']['both'])
+        self.assertEqual(report['allTicks']['modes']['both']['ticks'], 760)
+        with self.assertRaisesRegex(ValueError, 'mirrored'):
+            score([self.root], scheduler=True)
+
+    def test_sleep_families_reject_leakage_and_nonadditive_visit_counts(self):
+        self.fixture(8, families=True)
+        blocks = json.loads((self.root / '2-switch0-arms.json').read_text())
+        fire = blocks[1]['sleep']
+        for index, replacement in [(0, dict(sleep=fire)), (1, dict(sleepSites=['SHULKER'])),
+                                   (1, dict(sleep=dict(fire, skipped=198))), (1, dict(sleep=dict(fire, clockParks=1)))]:
+            changed = blocks.copy()
+            changed[index] = dict(blocks[index], **replacement)
+            self.write('2-switch0-arms', changed)
+            with self.assertRaisesRegex(ValueError, '[Ss]leep'):
+                score([self.root], sleep_families=True)
+        blocks[1]['sleep']['skipped'] += 1
+        blocks[5]['sleep']['skipped'] -= 1
+        self.write('2-switch0-arms', blocks)
+        with self.assertRaisesRegex(ValueError, 'disagree on skipped at step 37'):
+            score([self.root], sleep_families=True)
 
     def test_scheduler_requires_real_skips_exclusively_in_apply_and_live_transfers(self):
         self.fixture(8, scheduler=True)

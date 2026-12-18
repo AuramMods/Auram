@@ -1424,6 +1424,71 @@ check that sleep ran, not a measure of CPU saved. Use `/chronos off` to
 disable all sites. Omit both `auramchronos` JVM flags to remove the opt-in
 dispatch and sleep hooks on the next launch.
 
+### Isolate sleep by family
+
+Use a source build with `-Dauramchronos.dispatch=true` and
+`-Dauramchronos.sleep=true`. In a disposable world, run:
+
+```text
+/chronos apply dispatch
+/chronos apply campfire
+/chronos apply shulker
+/chronos off sleep
+/chronos apply sleep campfire
+/chronos status
+/chronos apply sleep shulker
+/chronos off sleep campfire
+/chronos status
+```
+
+The first `sleepSites` should contain only `CAMPFIRE`, the second only
+`SHULKER`. The two guards and dispatch stay on. Each command that changes
+settings starts a new session. The next pass discards old tickets, even if
+the same machine can immediately park again. `detector` is also selectable
+and requires `/chronos apply detector`. A bare `/chronos apply sleep` selects
+all supported families. `/chronos off sleep` disables parking, not the guards.
+`/chronos off` disables Chronos.
+
+To check without the smoke jar, place an empty lit campfire, an uncolored
+shulker box and a daylight detector in ticking chunks. Enable all three
+guards and dispatch, then run `/chronos capture 4096`. After each selection,
+use `/time query gametime` to confirm at least 36 game ticks pass before
+`/chronos export`. Startup can queue several console commands in one tick.
+Filter the export by position. Only selected families should show `SLEEP`
+with reason `parked`. The detector should still show `wake` on its boundary.
+
+For an owner CPU comparison, reuse [mixed_workshop](#mixed-scheduler-trial).
+Keep the six non-sleep sites identical in every scored block. Use the same
+two sleep commands per block, choosing `apply` or `off` independently for
+each family. `bound` and `control` both visit every wrapper. `campfire`,
+`shulker` and `both` identify the only families allowed to park. The runner
+warms off and combined first. The ten measured windows put each arm at every
+19-tick position twice, once in each direction. Each arm gets 760 ticks.
+
+```bash
+family_time() {
+  local modes=off,apply0 index
+  for index in 0 1 2 3 4 4 3 2 1 0; do modes+=,switch${2:$index:1}; done
+  mixed_workshop --jvm="-Dlab.workshop=$1" --jvm=-Dlab.ticks=380 --jvm=-Dlab.capture=0 \
+    --jvm=-Dlab.settled=true --jvm=-Dlab.sleepFamilies=true --jvm="-Dlab.modes=$modes"
+}
+ordinary=$(family_time 8 01234)
+python3 scripts/chronos_switchback.py --sleep-families "$ordinary"
+first=$(family_time 192 01234)
+second=$(family_time 192 24130)
+third=$(family_time 192 43210)
+python3 scripts/chronos_switchback.py --sleep-families "$first" "$second" "$third"
+```
+
+`globalSleepByArm` reports server-wide parks, skipped visits and wakes.
+The combined counts must equal the two single-family counts added together.
+The scorer also checks that each block finished the same work. `medianSaved`
+uses the faster of the two no-sleep controls within each launch. Positive
+means less owner CPU in ms/tick. `addingCampfires` compares both with boxes
+alone, `addingShulkers` compares both with fires alone. Keep all ticks in the
+primary result. `interior` omits the first tick after each switch. Never pool
+the ordinary and dense layouts or mistake a single launch for a repeatable win.
+
 ### Clocked wakeups
 
 Run the [mixed scheduler helper](#mixed-scheduler-trial) with four shaded

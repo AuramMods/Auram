@@ -9,7 +9,9 @@ longer wakes the whole level. In the [mixed workshop](#mixed-scheduler-trial),
 the combined zero-worker settings saved a median .236 ms of server CPU
 per tick across three dense runs. Control drift was .102 ms/t. The same
 settings saved only .010 ms/t in [one small workshop](#small-workshop-control),
-inside control drift. No worker ticked a machine.
+inside control drift. That comparison changed seven settings at once. The
+[separate sleep trial](#what-does-sleep-alone-save) holds the other six fixed.
+No worker ticked a machine.
 
 The earlier [bound dispatch replay](#bound-dispatch-replay)
 removed 7,570 actual calls inside 13,440 wrapper visits. It did not
@@ -2264,6 +2266,78 @@ At 144 stations the .010 ms/t saving was inside .016 ms/t drift and well
 below .100 ms/t. The interior saved .015 ms/t. Apply had the highest
 scored maximum. No tick exceeded 50 or 100 ms, including warmup. This
 single launch establishes neither a repeatable gain nor a tail regression.
+
+### What does sleep alone save?
+
+The [family switchback](CHRONOS_LAB.md#isolate-sleep-by-family) compares
+visiting every wrapper with parking only fires, only boxes or both. The
+same dispatcher, idle guards, pickup and bottle reads run in every arm.
+`bound` and `control` both visit every wrapper. Use the faster one as the
+baseline. Require three positive launches and a median saving greater than
+both .100 ms/t and median control drift. Neither layout below has three
+launches. These tests check attribution, not a recommendation to enable sleep.
+
+December 18, 2026. Dedicated full pack 2133 at
+`37e9e5d9562aafb00addadd56daeb29092f52bdc`, AuramChronos
+`18e815c35c95ece90173c2f3ff4fb3dd55c4ea39`, 628 loaded entries with smoke,
+M4 Max, 16 cores, Temurin 17.0.18, 2 to 12 GiB heap, Forge 47.4.10.
+Stopped seed 104729. SHA-256:
+
+- `level.dat` `114e3d29bb439a1e7db259cbf4dd8b2f78f86017c9954afeebf2f21aadc2ded7`
+- Core 1.0.429 `fb4e83d95cd50b0921bd66873bb8b8dc6cbc63cab5b43f1667add673d9e267d7`
+- Chronos production `61b78d18094207cc2246beda6d68cccd630e6d5fcc0f74eb261436f27c4e2d95`
+- Chronos smoke `478e4324c7a11f2b746ef1d67349a874f8e09a4245925d6dd74d7448472091e5`
+
+Local files in `/private/tmp/chronos-policy.eqvX9tZN`: `run.sh small A`,
+`small.json`, `A.json`, matching `.load` logs and the two run directories.
+Both used order 01234 then 43210, 760 ticks per arm, no workers or timing
+probes inside machines. Each 19-tick block had the same completed work in
+every arm at that position. Parks, skipped list visits and write wakes
+for both families equaled the sum of the individual arms in each direction.
+These counts cover the entire server, not just the workshop.
+
+At 144 stations, `chronos-y2s7r3e6`, fires skipped 23,244 visits and woke
+on four writes. Boxes skipped 11,428 and woke on eight writes. Together
+they skipped 34,672 visits. All arms made 1,948 transfers including 188
+into boxes, 32 brews and 96 smelts, about 51.3, .84 and 2.53 per second
+respectively at 20 TPS. Another client launched during scoring. The changes
+in owner CPU were smaller than .047 ms/t control drift. Both rules together
+cost .012 ms/t, or .024 ms/t excluding each first tick after a switch.
+
+At 3,456 stations, `chronos-2ohmcjol`, fires skipped 245,056 visits with
+96 write wakes and boxes skipped 274,272 with 192. Together they skipped
+519,328. Each arm made 46,560 transfers including 4,512 into boxes, 768
+brews and 2,304 smelts, about 1,225, 20.2 and 60.6 per second at 20 TPS.
+Fires alone cost .022 ms/t. Boxes alone saved .076. Both saved .112 ms/t
+against .018 drift, or .128 excluding switch ticks. Full-tick p95 was
+10.35 ms with both versus 10.21 for bound. A client launched again during
+scoring. One contended launch cannot establish a speedup. Neither layout
+had a recorded tick above 50 or 100 ms or a window above 25 ms p95.
+
+CPU is owner / elapsed / process ms/t. Allocation is owner KiB/t, heap is
+peak sampled MiB, GC is total ms and read is server probe p95 in µs.
+
+| Stations / arm | CPU | Allocation | Heap / GC | Full ms mean / p50 / p95 / p99 / p99.9 / max | TPS | Read |
+|---|---|---:|---:|---|---:|---:|
+| 144 bound | 2.332 / 2.391 / 8.574 | 895 | 9,851 / 35 | 2.11 / 1.85 / 3.69 / 5.02 / 8.11 / 8.11 | 20.01 | 11.54 |
+| 144 control | 2.379 / 2.385 / 8.588 | 896 | 9,817 / 0 | 2.14 / 1.86 / 3.87 / 4.58 / 7.02 / 7.02 | 20.03 | 11.63 |
+| 144 campfire | 2.337 / 2.364 / 11.556 | 894 | 9,723 / 0 | 2.12 / 1.85 / 3.74 / 5.22 / 8.60 / 8.60 | 20.00 | 11.71 |
+| 144 shulker | 2.317 / 2.355 / 7.890 | 892 | 9,835 / 0 | 2.12 / 1.85 / 3.70 / 4.62 / 14.16 / 14.16 | 20.00 | 11.71 |
+| 144 both | 2.344 / 2.357 / 7.069 | 896 | 9,795 / 0 | 2.11 / 1.85 / 3.70 / 4.31 / 7.30 / 7.30 | 20.02 | 11.63 |
+| 3,456 bound | 5.657 / 5.747 / 11.896 | 4,719 | 8,752 / 0 | 5.51 / 4.34 / 10.21 / 14.35 / 16.24 / 16.24 | 20.06 | 11.42 |
+| 3,456 control | 5.674 / 5.813 / 11.704 | 4,706 | 8,782 / 10 | 5.58 / 4.14 / 10.95 / 15.94 / 29.40 / 29.40 | 20.02 | 11.13 |
+| 3,456 campfire | 5.678 / 5.739 / 11.026 | 4,664 | 8,738 / 4 | 5.50 / 4.17 / 10.62 / 13.85 / 16.96 / 16.96 | 20.01 | 11.04 |
+| 3,456 shulker | 5.581 / 5.637 / 10.885 | 4,703 | 8,701 / 0 | 5.40 / 4.08 / 10.39 / 14.65 / 20.08 / 20.08 | 20.02 | 10.92 |
+| 3,456 both | 5.545 / 5.619 / 11.397 | 4,715 | 8,765 / 6 | 5.39 / 4.02 / 10.35 / 15.68 / 18.46 / 18.46 | 19.98 | 11.42 |
+
+Without the smoke jar, `production.py` checked the three positions across
+chunks 20 and 21 in `chronos-gffkq665`. All ten exports matched the selected
+families with zero dropped spans. Changing worker count retained the detector
+selection. It woke on schedule with parking enabled or disabled. `javap`
+confirmed the level iterator, both chunk wrappers and all three wake tickets
+in the transformed classes. Discard the earlier `chronos-b6kp6l8z` export:
+startup processed placement and export in the same tick. The rerun waited
+for the server's actual game time to advance before each export.
 
 ### How much of a factory tick can this reach?
 

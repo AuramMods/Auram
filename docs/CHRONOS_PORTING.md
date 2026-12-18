@@ -73,6 +73,13 @@ Clear the bit on **every** relevant write, rebind and lifecycle transition.
 An earlier write makes the original slot eligible now. A later write must
 not rewind the cursor.
 
+Keep parking permission separate from the idle guard. `Chronos.SLEEPERS`
+lists the audited sites that the sleep commands can select. `MachineDispatch`
+checks the session's `sleepSites()` at admission. Changing that set creates
+a new session, so a removed family cannot keep an old ticket. Test a new
+rule [with every other guard held fixed](CHRONOS_LAB.md#isolate-sleep-by-family).
+Registration alone cannot supply a wake source or make a ticker safe to skip.
+
 The server iterator removes a ticker from the public list immediately.
 For the rest of the pass it counts holes so a wake still finds the right
 slot. Before the next pass it shifts each affected sleeping ticket once,
