@@ -365,7 +365,7 @@
         </div>
       </section>
       <footer>
-        Each row is one eligible native call. Worker bars appear at submission, colored by the later owner
+        Each row is a recorded operation or update summary. Worker bars appear at submission, colored by the later owner
         decision. The white inset marks the strongest overlapping pair. Times are monotonic within this capture. Widths below two pixels are enlarged. A dash means
         unavailable, not zero.
       </footer>
@@ -403,7 +403,16 @@
       const terrain = data.terrain, proof = terrain?.proof;
       const machineOnly = data.spans.length > 0 && data.spans.every((span) => ["PICKUP", "BOTTLES"].includes(span.site));
       const mapsOnly = data.spans.length > 0 && data.spans.every((span) => span.site === "EXPLORER");
-      for (const [label, value] of mapsOnly ? [
+      const survey = data.survey;
+      for (const [label, value] of survey ? [
+        ["Map updates", survey.updates],
+        ["Corners selected / reads", `${survey.selected} / ${survey.reads}`],
+        ["Worker strips applied", survey.applied],
+        ["Shadow worker strips", survey.shadow],
+        ["Inline strips", survey.inline],
+        ["Late strips", survey.late],
+        ["Lane unused CPU (µs)", us(data.lane?.unusedCpu)],
+      ] : mapsOnly ? [
         ["Worker bands used", data.counts.accepted ?? 0],
         ["Shadow worker bands", data.counts["shadow-worker"] ?? 0],
         ["Inline bands", data.counts.inline ?? 0],
@@ -442,10 +451,12 @@
         make("small", metric, label);
         make("b", metric, value);
       }
-      text(
-        "scope",
-        `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks and slots only" : "all recorded calls"} · ${mapsOnly ? "Each band selects 2,048 biome coordinates. Owner bars exclude live biome reads and painting. Chunks mark the first pixel." : machineOnly ? "Inner operations only. Native tickers still run. Pickup reuse includes live queries, not transfers." : terrain ? "Ground pairs require real villager AI consumers. Owner rows show whole searches, not replacements." : "Overlaps count only applied orders from different workers and chunks."}`,
-      );
+      let scope = "Overlaps count only applied orders from different workers and chunks.";
+      if (survey) scope = "Survey strips cover 4,096 coordinates each. Update totals have no duration. The owner still reads biomes and paints the map.";
+      else if (mapsOnly) scope = "Each band selects 2,048 biome coordinates. Owner bars exclude live biome reads and painting. Chunks mark the first pixel.";
+      else if (machineOnly) scope = "Inner operations only. Native tickers still run. Pickup reuse includes live queries, not transfers.";
+      else if (terrain) scope = "Ground pairs require real villager AI consumers. Owner rows show whole searches, not replacements.";
+      text("scope", `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks and slots only" : "all recorded calls"} · ${scope}`);
       if (terrain) {
         byId("terrain").hidden = false;
         const { jobs, uses, coverage, recovery } = terrain;
@@ -514,13 +525,17 @@
       options("filter", ["All outcomes", ...data.spans.map((span) => span.reason)]);
       function select(span) {
         const job = span.prediction;
+        const summary = span.start == null;
+        const operation = summary
+          ? span.reason === "mismatch" ? "Shadow mismatch. Survey disabled." : `${span.size} of ${span.input} biome reads selected a cached corner. Update duration not recorded.`
+          : `${span.size} units · ${us(span.end - span.start)} µs on owner. `;
         text(
           "detail",
-          `${span.site} #${span.lifetime} · ${span.mode} / ${span.reason} · chunk ${chunk(span)} · owner tick ${span.tick} · eligible slot ${span.slot}, settled through ${span.slot} · ${span.size} units · ${us(span.end - span.start)} µs on owner. ` +
+          `${span.site} #${span.lifetime} · ${span.mode} / ${span.reason} · chunk ${chunk(span)} · owner tick ${span.tick} · slot ${span.slot} · ${operation}` +
             (job
               ? `${job.worker} submitted ${job.submitted} → deadline ${job.deadline} · queued ${us(job.start - job.queued)} µs · computed ${us(job.end - job.start)} µs. `
               : "") +
-            `Input ${span.input ?? "—"} → ${span.output ?? "—"}.`,
+            (summary ? "" : `Input ${span.input ?? "—"} → ${span.output ?? "—"}.`),
         );
         text(
           "proximity",
@@ -545,7 +560,7 @@
         const jobs = calls.filter((span) => span.prediction?.submitted === tick),
           lanes = new Map([["Owner", []]]);
         for (const span of calls) {
-          if (span.tick === tick) lanes.get("Owner").push([span, span]);
+          if (span.tick === tick && span.start != null) lanes.get("Owner").push([span, span]);
           if (span.prediction?.submitted === tick) {
             const job = span.prediction;
             if (!lanes.has(job.worker)) lanes.set(job.worker, []);
@@ -583,7 +598,7 @@
           "axis",
           domain.length
             ? `0 → ${us(width)} µs · ${zoom && jobs.length ? "worker window" : "recorded spans"} · tick ${tick}`
-            : "No spans for this filter",
+            : calls.length ? "No timing recorded for these rows" : "No spans for this filter",
         );
         const map = byId("map");
         map.replaceChildren();
@@ -609,10 +624,11 @@
           };
         }
         byId("rows").replaceChildren();
-        text("total", `${calls.length} calls${area ? " · chunk " + area : ""}`);
+        text("total", `${calls.length} rows${area ? " · chunk " + area : ""}`);
         for (const span of calls) {
+          const strip = span.input === "surface-strip" && span.output != null ? ` · strip ${span.output}` : "";
           const row = make("tr", byId("rows")),
-            button = make("button", make("td", row), `${span.site} #${span.lifetime}`);
+            button = make("button", make("td", row), `${span.site} #${span.lifetime}${strip}`);
           button.onclick = () => select(span);
           const job = span.prediction;
           for (const value of [
@@ -620,7 +636,7 @@
             span.tick,
             span.mode,
             span.reason,
-            us(span.end - span.start),
+            span.start == null ? "—" : us(span.end - span.start),
             job ? us(job.end - job.start) : "—",
           ])
             make("td", row, value);

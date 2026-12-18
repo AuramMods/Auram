@@ -164,8 +164,9 @@ and session-local IDs, not player names or inventory NBT. Treat locations as pri
 
 `off`, `observe`, `shadow` and `apply` accept an optional `items`, `living`,
 `detector`, `hopper`, `furnace`, `smoker`, `ground`, `poi`, `pickup`, `bottles`,
-`forage` or `explorer`. Without a site the active modes leave the last six
-unchanged. Bare `off` clears every site.
+`forage`, `explorer` or `survey` (newer source builds only). Without a
+site the active modes leave `ground` through `survey` unchanged. Bare
+`off` clears every site.
 `workers 0` selects synchronous computation, `1` through `32` set pool size.
 `capture 0` means counters only; maximum 65,536. Select a mode before changing
 workers or capture. Each configuration change or `reset` clears statistics,
@@ -1243,6 +1244,109 @@ Each accepted span needs a `Chronos-1` prediction with the same submission,
 deadline and consumption tick. Late results are allowed. Check `lane.held`,
 `lane.bytes`, `lane.queue` and `lane.running` are zero at export.
 
+## Held map survey
+
+Use an AuramChronos build containing `SURVEY`. The original 1.0.0 release
+does not include it. Start with `/chronos off`, `/chronos apply survey`,
+`/chronos workers 0`, then `/chronos capture 1024`. Equip a fresh scale-0
+map near the center of a loaded flat area. Move with it, then run
+`/chronos export`. Change to `/chronos workers 1` and repeat with a fresh
+copy of the same starting state. Export before changing any setting, then
+use `/chronos off`. Try `/chronos shadow survey` to compare without applying.
+Scale 2 held maps stay native even though scale 2 **previews** have a separate
+site. Small or uneven scans may produce no strips at all.
+
+Run `python3 scripts/chronos_report.py <export.json> survey.html` and open
+the file locally. Each strip row times the owner's work at first use. Select
+an accepted row for its worker, queue time and deadline. Select `reused`
+or `matched` for the count of selected corners versus reads in one update.
+Those rows have no timestamps. A blank timeline for a summary is expected.
+The strip chunk marks the read that triggered selection. The update summary
+uses the map center. Neither indicates ownership of a chunk.
+
+For the [matched replay](https://github.com/AuramMods/AuramChronos/blob/main/tools/README.md#compare-held-map-strips),
+use the integrated `client_run` helper and stopped save from the ground
+recipe. Compare ordered geometry and pixels before measuring. The timings
+omit the geometry probe and span capture. See [Phase 4](CHRONOS_WORKSHOP.md#held-map-survey)
+for what the first equip and subsequent updates measure.
+
+### Production-only survey check
+
+Use the `pack`, `jar` and `java17` variables from the paired replay. Set
+`world` to a stopped, disposable flat dedicated seed with the test area
+already generated. This check replaces blocks, creates maps and summons
+an item. Never run it in a player save. Stage a copy without `--smoke`:
+
+```bash
+lab=$(python3 scripts/chronos.py "$jar" --java "$java17" --world "$world" \
+  --jvm=-Dmixin.debug.export=true \
+  --jvm=-Dmixin.debug.export.filter=net.minecraft.world.level.biome.BiomeManager)
+```
+
+In **that copy only**, put this in `kubejs/server_scripts/chronos_survey.js`.
+The script supplies inputs to the production mod. The `ServerPlayer` never
+joins. This checks the binding without the lab mixins, not network play.
+
+```js
+let surveyStep = 0
+ServerEvents.tick(event => {
+  surveyStep++
+  if (surveyStep < 40 || surveyStep > 100 || surveyStep % 10 !== 0) return
+  const server = event.server
+  if (surveyStep === 100) {
+    server.runCommandSilent('chronos export')
+    server.runCommandSilent('chronos off')
+    console.info('Finished production survey')
+    return
+  }
+  const world = server.getLevel('minecraft:overworld')
+  const maps = Java.loadClass('net.minecraft.world.item.MapItem')
+  const ServerPlayer = Java.loadClass('net.minecraft.server.level.ServerPlayer')
+  const GameProfile = Java.loadClass('com.mojang.authlib.GameProfile')
+  const player = new ServerPlayer(server, world, new GameProfile(UUID.fromString('a2e53921-9186-4d9c-a56f-c67b3101d453'), 'SurveyQA'))
+  const center = surveyStep === 70 || surveyStep === 80 ? 456 : 328
+  player.setPos(center, 80, 8)
+  const stack = maps.create(world, center, 8, 0, true, false)
+  const data = maps.getSavedData(stack, world)
+  if (surveyStep === 50) {
+    server.runCommandSilent('chronos apply pickup')
+    server.runCommandSilent('chronos apply bottles')
+    server.runCommandSilent('chronos apply survey')
+    server.runCommandSilent('chronos workers 1')
+    server.runCommandSilent('chronos capture 4096')
+    server.runCommandSilent('setblock 335 240 0 minecraft:hopper[facing=east]')
+    server.runCommandSilent('setblock 336 240 0 minecraft:barrel')
+    server.runCommandSilent('setblock 335 240 2 minecraft:brewing_stand')
+  }
+  if (surveyStep === 60) {
+    server.runCommandSilent('summon minecraft:item 335.5 241.375 0.5 {NoGravity:1b,Motion:[0.0d,0.0d,0.0d],Item:{id:"minecraft:carrot",Count:1b}}')
+    server.runCommandSilent('item replace block 335 240 2 container.0 with minecraft:potion')
+  }
+  stack.getItem().update(world, player, data)
+  console.info('Production survey ' + surveyStep + ' ' + data.centerX + ' ' + data.centerZ)
+})
+```
+
+Launch the server and queue the commands at startup so both chunks tick:
+
+```bash
+(cd "$lab" && { printf '%s\n' 'chronos status' 'forceload add 335 0 336 0'; cat; } | \
+  "$java17" -Xms2G -Xmx12G -Djava.awt.headless=true -Dmixin.debug.export=true \
+  -Dmixin.debug.export.filter=net.minecraft.world.level.biome.BiomeManager @lab.args nogui)
+```
+
+After `Finished production survey`, enter `data get block 336 240 0 Items`,
+`data get block 335 240 2 Items`, `chronos status` and `stop`. Expect one
+carrot in the barrel, a potion in the stand, and Chronos off. Inspect
+`chronos/*.json` for five update summaries, no dropped records and an empty
+lane. Check that every accepted strip has the same submission, deadline and
+use tick. Native reads at the second origin are valid. Check the actual
+`getBiome` loop and source call in the [porting guide](CHRONOS_PORTING.md#reuse-a-held-map-corner):
+
+```bash
+"${java17%/*}/javap" -c -p "$lab/.mixin.out/class/net/minecraft/world/level/biome/BiomeManager.class"
+```
+
 ## Workload controls
 
 Pass `--jvm=-Dlab.NAME=VALUE` to the server or `--property lab.NAME=VALUE` to
@@ -1258,7 +1362,8 @@ This deliberately favors stable lists. It does not measure ordinary village AI.
 | `warmup`, `ticks` | 80, 240 | Per phase. Use multiples of 20 and the same warm-up for each comparison. Reverse phase order in another process. Allow enough `--timeout` for all phases. |
 | `sensorCalls` | 1 | Increase for repeated eligibility and saturation. A whole cadence is withheld during warm-up. |
 | `modes` | `off,observe` | Ordered windows. `trace` observes up to 65,536 spans. `shadow4` includes cooking batches. `apply0` uses the same cache validation without workers. `stock` skips the Chronos API but leaves the mixins installed. Do not mix stock with Chronos controls. |
-| `site` | original sites | Use `items` to isolate the sensor, `ground` for navigation, `poi` for villager searches, `workshop` for machine reads, `forage` for moving item sorts or `explorer` for map previews. In the ground lab `apply0` is lazy and `memo` builds a table on the owner. |
+| `site` | original sites | Use `items` to isolate the sensor, `ground` for navigation, `poi` for villager searches, `workshop` for machine reads, `forage` for moving item sorts, `explorer` for map previews or `survey` for held map corners. In the ground lab `apply0` is lazy and `memo` builds a table on the owner. |
+| `heldMap` | unset | Integrated interaction replay: one scale (0–4) or `none` per window, comma-separated. Use `mapProof=true` with `mapGeometry=NATIVE` for each window to record ordered positions and pixels. |
 | `mapInterval` | 0 | Generate one new preview every N ticks, including warm-up. Use `site=explorer`. |
 | `mapReplay`, `mapCensus` | false | Change the first two maps' biomes and test scale 1, or measure a second isolated reference calculation. Leave both off for timing. |
 | `poiReplay`, `workstations` | false | Check ordered native POI behavior before measurement, or place six composters per village for real positive queries. |

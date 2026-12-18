@@ -15,7 +15,7 @@ from chronos import ARTIFACTS, sha, stage_mods
 from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              contact_screen, lab_options, machine_proof, measured_work, paired_owner, poi_proof, save_screen, section_screen,
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
-from chronos_report import burst_data, paired_data, render
+from chronos_report import burst_data, load, paired_data, render
 from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, score as map_score, timing_csv
 
@@ -980,6 +980,21 @@ class ChronosTest(unittest.TestCase):
             self.assertEqual([], list(overlaps([first, other])))
         other = sample('two', 2, 20, 40)
         self.assertEqual([(first, other, 10)], list(overlaps([other, first])))
+
+    def test_survey_update_totals_do_not_distort_strip_times(self):
+        strip = dict(sample('Chronos-1', 7, 10, 30), site='SURVEY', tick=1, size=4096, input='surface-strip')
+        update = dict(site='SURVEY', tick=1, mode='APPLY', start=0, end=0, reason='reused', size=100, input='130')
+        shadow = dict(strip, mode='SHADOW', tick=2, prediction=dict(strip['prediction'], submitted=2))
+        with tempfile.TemporaryDirectory() as directory:
+            trace = Path(directory) / 'survey-trace.json'
+            trace.write_text(json.dumps(dict(spans=[strip, update, shadow, dict(update, tick=2)], dropped=0)))
+            result = load(trace, True)
+            self.assertEqual(dict(updates=2, selected=200, reads=260, applied=1, shadow=1, inline=0, late=0),
+                             result['survey'])
+            self.assertEqual(0, result['spans'][0]['prediction']['queued'])
+            self.assertIsNone(result['spans'][1]['start'])
+            trace.write_text(json.dumps(dict(spans=[update], dropped=0)))
+            self.assertIsNone(load(trace, False)['spans'][0]['end'])
 
     def test_duplicate_and_late_results_are_not_evidence(self):
         with tempfile.TemporaryDirectory() as directory:

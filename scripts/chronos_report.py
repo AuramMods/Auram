@@ -94,6 +94,22 @@ def burst_data(path, trace, excerpt):
     return history
 
 
+def survey_data(spans):
+    records = [span for span in spans if span['site'] == 'SURVEY']
+    if not records:
+        return None
+    updates = [span for span in records if span['reason'] in ('reused', 'matched', 'native')]
+    for span in records:
+        if span['start'] == span['end'] == 0:
+            span['start'] = span['end'] = None
+    return dict(updates=len(updates), selected=sum(span['size'] for span in updates),
+                reads=sum(int(span['input']) for span in updates),
+                applied=sum(span['reason'] == 'accepted' and span['mode'] == 'APPLY' for span in records),
+                shadow=sum(span['reason'] == 'accepted' and span['mode'] == 'SHADOW' for span in records),
+                inline=sum(span['reason'] == 'inline' for span in records),
+                late=sum(span['reason'] == 'late' for span in records))
+
+
 def load(path, excerpt):
     trace = json.loads(path.read_text())
     bursts = burst_data(path, trace, excerpt)
@@ -111,6 +127,7 @@ def load(path, excerpt):
     for index in highlights:
         spans[index]['highlight'] = True
     counts = Counter(span['reason'] for span in spans)
+    survey = survey_data(spans)
     if excerpt:
         selected = {focus, *(spans[index]['prediction']['submitted'] for index in highlights)}
         if bursts:
@@ -121,7 +138,8 @@ def load(path, excerpt):
             if event:
                 selected.add(event.get('prediction', {}).get('submitted', event['tick']))
         spans = [span for span in spans if span['tick'] in selected or span.get('prediction', {}).get('submitted') in selected]
-    base = min(span.get('prediction', {}).get('queued', span['start']) for span in spans)
+    base = min((span.get('prediction', {}).get('queued', span['start']) for span in spans
+                if span['start'] is not None), default=0)
     if terrain:
         for job in terrain['jobs']:
             if timing := job.get('timing'):
@@ -133,6 +151,8 @@ def load(path, excerpt):
             use['time'] -= base
     for span in spans:
         span.pop('position', None)
+        if span['start'] is None:
+            continue
         for stamp in ('start', 'end'):
             span[stamp] -= base
         if job := span.get('prediction'):
@@ -140,7 +160,7 @@ def load(path, excerpt):
                 job[stamp] -= base
     return dict(name=path.stem.removesuffix('-trace'), spans=spans, counts=counts, dropped=trace['dropped'],
                 lane=trace.get('lane'), focus=focus, pairs=pairs, overlap=best[2] if best else None, excerpt=excerpt,
-                terrain=terrain, bursts=bursts, forage=trace.get('forage'))
+                terrain=terrain, bursts=bursts, forage=trace.get('forage'), survey=survey)
 
 
 def paired_data(rows, reference, candidate, *, whole_tick=False):

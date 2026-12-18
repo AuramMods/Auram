@@ -17,8 +17,19 @@ The [villager job search experiment](CHRONOS_LAB.md#villager-points-of-interest)
 skips known-empty columns on the server thread. It requires explicit opt-in.
 The [Phase 4 workshop](CHRONOS_WORKSHOP.md) measures hopper and brewing
 stand work separately from whole tickers. The [explorer preview trial](CHRONOS_WORKSHOP.md#explorer-map-previews)
-compares a shared-row calculation with one, two and four workers. These
-source experiments are off.
+compares a shared-row calculation with one, two and four workers. The
+[held map survey](CHRONOS_WORKSHOP.md#held-map-survey) tests a different
+operation while a player carries a map. It requires a source build newer
+than the 1.0.0 release. All of these experiments require explicit opt-in.
+
+**What runs today?** The priority queue schedules detached calculations, not
+the world's machine or entity ticks. A hopper can reuse its pickup shape and
+a brewing stand can reuse bottle flags. Both still receive their normal calls.
+The furnace forecast can calculate a quiet interval, but live cooking advances
+one eligible call at a time. The [standalone workshop](CHRONOS_WORKSHOP.md#standalone-workshop-switchbacks)
+did not show a repeatable server CPU win. The next scheduling milestone is
+one operation that can sleep until a deadline or an earlier change, with a
+trace showing the calls avoided and exactly what woke it.
 
 The goal is to keep player interactions responsive as more bases stay loaded.
 Two distant bases can use different cores. A base with thousands of idle

@@ -1,6 +1,6 @@
 # Chronos Phase 4: machine reads and async computation
 
-**Decision: keep all four Phase 4 sites opt-in.** The [warmed workshop](#preconditioned-workshop)
+**Decision: keep all five Phase 4 sites opt-in.** The [warmed workshop](#preconditioned-workshop)
 allocated about 1 MiB less per server tick. [Short switchbacks](#workshop-switchbacks)
 saved a median .208 ms/t against the faster of off and prior, but the
 margin depends on the control. A [longer repeat](#lower-load-repeat)
@@ -22,6 +22,8 @@ in the contended trial. One worker did not consistently improve on that.
 In a [lower-load repeat](#preview-repeat), one worker saved a median
 .470 ms per preview against inline and reduced full-tick p95 by .360 ms.
 That required two new previews per second. It says little about normal play.
+The [held map survey](#held-map-survey) found a cheaper inline calculation
+while carrying a map, but no repeatable benefit from dispatching it.
 Use `/chronos off` to turn everything off. No existing Phase 3 site needs
 these experiments enabled.
 
@@ -1409,14 +1411,137 @@ then A `chronos-90bjidbz`, B `chronos-5bi10a1p`, C `chronos-u60gjmet` in
 The last is the `workshop/owner.jfr` server thread tree for
 `HopperBlockEntity.ejectItems`, depth 4, minimum .15 percent.
 
+## Held map survey
+
+On December 18, 2026 a player carried a fresh filled map between two
+workshops. This exercises `MapItem.update`, **not** explorer previews.
+Across 420 updates of a scale-0 map, Chronos reused 437,916 of 444,281
+corner choices. The owner still queried the live biome source on every
+read. Every ordered block position, chosen source position and map pixel
+matched a recording made before the new hook. All 59,224 reads on the
+scale-2 control stayed native. This is a flat route, not a test of hills
+or many players carrying maps at once.
+
+The [matched trials](https://github.com/AuramMods/AuramChronos/blob/43d457c319c7ac54da4a37e8e668a9d19a07185f/tools/survey.md)
+separate the cost of equipping the map from the next 419 updates. With
+zero workers the map method saved a median .141 ms per later update. One
+worker computed three strips on the equip tick and **nothing** on those
+later ticks. All 18 scored strips arrived in time across three JVMs, but
+first-update CPU savings versus inline were −.104, .110 and 2.040 ms.
+Duplicate inline pairs differed by .089, .091 and 2.066 ms respectively.
+The full equip tick took longer with one worker in every JVM, by a median
+1.957 ms. Whole-window CPU differences were smaller than median control
+drift. Do not count the reuse saving as a worker win.
+
+All 264 menu requests opened without a competing game. Scored ticks stayed
+below 50 ms, but the initial off window exceeded 100 ms on first equip and
+travel in every launch. The worst of those three ticks took 140.517 ms.
+With a competing game one additional launch lost owner CPU with a worker
+and another missed two menu requests. Neither contributes to the medians.
+
+The [production-only check](CHRONOS_LAB.md#production-only-survey-check)
+also consumed three `Chronos-1` strips on the original tick. Two updates
+at another center ran natively. In that same session pickup saw an item
+after empty reads and brewing saw the changed bottle state. The barrel
+received one carrot. No smoke jar, worker debt or dropped spans. This was
+a functional check with a scripted, unconnected player, not a benchmark.
+
+Use the [survey lab](CHRONOS_LAB.md#held-map-survey) and the trace viewer
+to distinguish timed jobs from untimed per-update counts. Use zero workers
+for this experiment. If new eligible maps recur in normal play, measure
+cold and reused pools in the same session before changing dispatch again.
+
+### Standalone inputs
+
+The held map and machine repeats used Auram build 2083 at
+`3230ad11d41f521c95db874ea1d41009a139dadd`, the [standalone machine,
+JVM, Core jar and two stopped seeds](#standalone-replay), and an unreleased
+AuramChronos source build. Both seeds use 104729. View and simulation
+distances were 5 on the hidden client and 4 on the dedicated server. The
+client was capped at 60 FPS. The local jar version still reads 1.0.0.
+Build with `./gradlew clean build --offline --no-daemon` in AuramChronos.
+
+| Input | Revision or SHA-256 |
+|---|---|
+| AuramChronos source | `43d457c319c7ac54da4a37e8e668a9d19a07185f` |
+| Production | `1e4aa8d35a57f0303f6f7f768d2020b0e84106d9723e157892697b926ca90002` |
+| Separate smoke jar | `301bf47ed018b2847758c26199dc650f403bbd4a4269ec80cb5bcb7160e808cd` |
+
+Local root `/private/tmp/chronos-4h.GHwSAeWG`: integrated `proof2`,
+`A`, `B`, `C`, `B2` and `C2` with 713 loaded entries. The matched proof
+is `proof2.final.json`. See `C.driver.log` for the failed interaction
+check. `chronos-dtux1vgs` is the dedicated production-only run.
+
+## Standalone workshop switchbacks
+
+Repeat the [workshop switchbacks](CHRONOS_LAB.md#workshop-switchbacks)
+with the [standalone inputs](#standalone-inputs), one full dedicated server
+at a time. No player, span capture, census or profiler. Each launch loaded
+626 entries, including the smoke fixture. `off` and `control` disable
+Chronos. `prior` applies only hopper cooldown. `apply0` applies only pickup
+geometry and bottle flags. No site dispatches work in this comparison.
+All arms use the same jar, so this does not measure the cost of installing
+the mixins. Use the [individual family trials](#isolated-family-timings)
+and [standalone replay](#standalone-replay) for attribution and state checks.
+
+Each JVM warmed off, prior and apply0. The next four windows used rows
+0123, 2031 or 3210 for A, B or C, followed by the reverse. Each window
+had 100 settling ticks and 20 blocks of 19 measured ticks. Include every
+switch in the primary comparison. Excluding boundary ticks gives 720
+instead of 760 ticks per arm. Require positive savings against the faster
+of off and prior in all three JVMs and a median above both .100 ms/t and
+the absolute off/control drift.
+
+At 3,456 stations all scored initial counts and block endpoints matched.
+Each arm per JVM recorded 1,536 open, 2,880 unlocked, 1,536 unblocked and
+36,096 feeding transfers, plus 768 brews and 2,304 smelts. At 20 TPS that
+is 55.33 transfers/t (1,106.5/s), 1.01 brews/t (20.2/s) and 3.03 smelts/t
+(60.6/s). The probe measures completed actions, not skipped tickers.
+
+| JVM | Owner ms/t: off / prior / apply0 / control | Saved vs best | Drift | Saved excluding switch ticks | One-minute load |
+|---|---:|---:|---:|---:|---:|
+| A | 5.213 / 5.320 / 5.040 / 5.142 | .173 | .072 | .176 | 3.62–17.76 |
+| B | 5.675 / 5.706 / 5.770 / 5.705 | −.095 | .030 | −.097 | 3.27–8.42 |
+| C | 4.944 / 4.952 / 4.721 / 4.847 | .223 | .097 | .221 | 4.42–11.53 |
+
+A, B and C failed the consistent-direction test. All three allocated less
+on the owner, by 964, 943 and 959 KiB/t versus off. No scored tick exceeded
+50 ms. The cold off windows in A and C included ticks 142 and 148 at
+59.64 and 54.25 ms, without recorded GC or generation. No window had p95
+above 14.75 ms. The 15-second samples showed Gradle activity before A's
+scored windows. Another JVM was busy from the first scored window of B
+(09:02:19 EST) through C's startup (09:07:20). A separate, short-lived
+JVM appeared during C's fifth indexed window at 09:10:06. Timing overlap
+does not establish why B lost.
+
+The ordinary and sparse controls used order A. At 144 stations each arm
+completed 64 open, 128 unlocked, 64 unblocked and 1,504 feeding transfers,
+32 brews and 96 smelts. Owner CPU was 2.176 / 2.157 / 2.132 / 2.158 ms/t.
+The .025 ms/t saving was below .100 ms/t, with .018 ms/t drift. One-minute
+load ranged from 5.73 to 14.99. A busy external JVM overlapped the run from
+09:12:36 to 09:17:37. With no stations, the same four arms measured
+1.677 / 1.658 / 1.632 / 1.665 ms/t with .012 ms/t drift. There were no
+machine actions to credit. Load was 4.18–23.17 with a short burst of other
+JVM activity at 09:22:38. Neither control had a tick over 50 ms.
+
+Across the three dense launches, pooled full-tick p95 / p99 / max in ms
+were 9.61 / 12.72 / 28.15 off, 9.33 / 12.63 / 24.87 prior,
+9.78 / 13.42 / 20.97 apply0 and 9.60 / 13.06 / 26.22 control.
+All four averaged about 20 TPS. The [per-launch CSV](chronos-workshop-standalone.csv)
+includes both scoring windows. CPU, elapsed time and owner allocation are
+per tick. GC is total ms, heap is peak MiB and read p95 is in microseconds.
+The raw directories under `/private/tmp/chronos-4h.GHwSAeWG` are
+`chronos-s9qa6dy6`, `chronos-c9p5f137`, `chronos-w28iln0r`,
+`chronos-4ae8w32g` and `chronos-xpl5oyku` in A, B, C, ordinary, sparse order.
+
 ## Recommendation
 
-Keep the existing Phase 3 settings. The two new machine reads reduce work
-and saved owner CPU in the dense switchbacks, not across workloads.
-One worker replaced real sorts
-without improving owner CPU. More workers did not consistently help. The
+Keep the existing Phase 3 settings. The two new machine reads reduced
+allocation, but the CPU saving in the early dense switchbacks did not hold
+across launches. Neither change skipped a machine tick. One worker replaced
+real sorts without improving owner CPU. More workers did not consistently help. The
 contention, variable AI progress and observed spikes also rule out a claim
-of control non-regression. Keep the four experiments behind independent
+of control non-regression. Keep the five experiments behind independent
 commands. Lower host load alone did not make the machine gain repeatable.
 
 For hoppers, keep the real section search. Do not cache absence across
@@ -1430,16 +1555,20 @@ count again. Keep [locked contacts](#locked-hopper-contacts) native too.
 The [switchbacks](#workshop-switchbacks) cleared the primary CPU threshold
 on the dense mix, but not with a stationary player in the ordinary workshop.
 The [moving player trial](#moving-player-and-furnace-menus) also failed to
-show a repeatable gain without competing clients. Before another machine
-port, measure an expensive operation that can actually be removed without
-skipping the [installed recipe and inventory hooks](#census-calibration-and-remaining-costs).
+show a repeatable gain without competing clients.
 
 To test the narrow async win, run `/chronos apply explorer` and compare
 `/chronos workers 0` with `/chronos workers 1` on **new** scale-2 previews.
 Use `/chronos off` to stop. A repeated grid can reuse the previous answer
 without a worker. One worker saved owner time under lower load, not reliably
-under contention. For further work, test one sequential producer of the seven remaining preview
-bands with shared boundary rows and independent ready slots. Compare against
-the existing shared-row inline path. Retain single-poll fallback per band.
-Do this only if a real save shows enough new previews to matter. More
-workers on these maps would not address steady workshop latency.
+under contention. More map trials would not address steady workshop latency.
+
+**Next scheduling milestone, not implemented here:** pick one vanilla
+machine operation and predict its next due call in shadow while native ticks
+continue. Compare every earlier read, write and callback against the predicted
+interval. A hopper changing input twice in one tick must invalidate the old
+prediction even though the game time is unchanged. If the [installed hooks](#census-calibration-and-remaining-costs)
+cannot be accounted for, keep that operation native. Only then try suppressing
+the proven quiet work. Count whole bodies avoided separately from cheaper
+visits, record wake causes and compare gameplay and full-tick tails. Player
+distance can prioritize optional preparation, never delay a due transfer.

@@ -308,3 +308,43 @@ revision. **Do not generalize that rule to biome values.** Recheck transformed
 `MapItem`, `LevelReader.getBiome`, overrides and `BiomeManager.getBiome` on
 pack changes. If a hook adds behavior before the source read, leave the site
 off. [Replay and timing commands](CHRONOS_LAB.md#explorer-map-previews).
+
+## Reuse a held map corner
+
+`SURVEY` runs inside `MapItem.update`, not `renderBiomePreviewMap`.
+`ChronosExplorer` opens `MapSurvey` only for the vanilla filled map, exact
+`ServerLevel`, `ServerPlayer`, `MapItemSavedData` and `BiomeManager`, the
+player's current world, matching dimension and scale zero. It restores the
+previous manager scope in `close`, including nested calls and exceptions.
+`ChronosSurface` checks that the position is an exact vanilla position or
+mutable position. The scope checks the owner thread, active session and
+server tick before touching the plan. Off-thread reads stay native.
+
+The only reusable answer is **which of eight corners wins**. The pack's
+color hook can offset a position, so use the actual `getBiome` coordinates,
+not an assumed map pixel. Inside this scope the same arithmetic also applies
+to other qualifying reads on that manager. A cold plan requires 128 in-bounds
+reads at one height in columns 0–5, spanning at least 120 rows by difference.
+If that pattern breaks, abandon the cold plan for this update. A warm plan
+checks every position against the exact height and footprint. One session
+retains at most one sheet keyed by zoom seed, minimum block X/Z and height.
+It holds only computed corner bytes, never a biome, world, stack or pixel.
+Resource and block changes need no invalidation of that arithmetic. They
+still affect the original live read at the original point.
+
+`SurfacePlan` fills four 32 × 128 strips on demand. When strip zero is first
+needed, it can submit the other three to `PredictionLane` with the same tick
+as deadline and 8 KiB reserved per job. The owner does strip zero and keeps
+painting. For each missing strip it polls once, checks the ticket, area,
+deadline and immutable input, and otherwise uses the same `SurfaceCorners`
+kernel inline. Close retires unclaimed tickets. A later update may fill a
+missing strip inline. No job installs an answer or reads a biome.
+
+On this pack build `BiomeManager.getBiome` stores the winner in local 14 and
+the loop index in 17. Apply marks a known winner with bit 8 and starts the
+loop at 8. The final X/Y/Z tests use only masks 4/2/1. The original noise
+source call still executes once. Shadow checks an independent vanilla manager
+with a recording source and leaves the live loop alone. A mismatch disables
+the site. Reinspect the transformed method after any pack change: if those
+locals, masks, arithmetic or loop effects change, keep the site off and
+repeat the [ordered coordinate and pixel proof](CHRONOS_LAB.md#held-map-survey).
