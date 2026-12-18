@@ -1,7 +1,10 @@
 # Auram Chronos: parallel simulation without changing tick order
 
-**Design contract, December 16, 2026.** The first experimental AuramCore implementation
-is off by default. [Run the lab and inspect the real trace](CHRONOS_LAB.md) or
+**Runtime as of December 18, 2026.** [AuramChronos](https://github.com/AuramMods/AuramChronos)
+owns the runtime, operation API, mixins, `/chronos` commands, tests and replay
+fixtures. Install 1.0.0 with AuramCore 1.0.426 or newer. Earlier Core releases
+already contain Chronos hooks. Keep the smoke jar out of player instances.
+Chronos remains off by default. [Run the lab and inspect the real trace](CHRONOS_LAB.md) or
 review the [first-pass checklist](CHRONOS_FIRST_PASS.md). The examples here
 describe the intended model, not a configuration loader. Pack build 2057
 shipped the first pass in Core 1.0.421. Pack build 2077 includes the
@@ -124,7 +127,7 @@ candidate binding. Neither declaration names a queue, a thread or a priority.
 | `Topology` | Owner-thread resolver for local neighbors, aliases, shared networks, bridges or global services. Returns versioned resource keys, never remote objects. |
 | `Runtime` | Chooses a legal execution mode, accounts for elapsed steps, schedules work, retires stale results and records why a site stayed native. Only this layer knows the pool. |
 
-Use typed Java registrations inside AuramCore first. Treat the examples as
+Use typed Java registrations inside AuramChronos first. Treat the examples as
 the data shape for a future loader, not a reason to build a scripting language.
 Expose the same registration contract to other mods only after two vanilla
 bindings use it. A sketch of the calls at the boundary:

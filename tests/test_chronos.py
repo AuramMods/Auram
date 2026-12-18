@@ -8,8 +8,10 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from chronos import ARTIFACTS, sha, stage_mods
 from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              contact_screen, lab_options, machine_proof, measured_work, paired_owner, poi_proof, save_screen, section_screen,
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_workshop)
@@ -25,6 +27,54 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_split_artifacts_replace_by_mod_id_and_preserve_pack_core(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / 'source'
+            source.mkdir()
+
+            def make_jar(path, mod):
+                with zipfile.ZipFile(path, 'w') as archive:
+                    archive.writestr('META-INF/mods.toml', f'[[mods]]\nmodId="{mod}"\nversion="{path.stem}"')
+                return path
+
+            for mod in [*ARTIFACTS, 'auram_patch_smoke', 'other']:
+                make_jar(source / f'old-{mod}.jar', mod)
+            candidate = make_jar(root / 'candidate.jar', 'auramchronos')
+            smoke = make_jar(root / 'fixture.jar', 'auramchronos_smoke')
+            mods = root / 'mods'
+            stage_mods(source, mods, candidate, smoke)
+            jars = {jar.name: sha(jar) for jar in mods.iterdir()}
+            self.assertEqual(set(jars), {*ARTIFACTS.values(), 'old-other.jar'})
+            self.assertEqual(jars['Auram.jar'], sha(source / 'old-auram.jar'))
+            self.assertEqual(jars['AuramChronos.jar'], sha(candidate))
+            self.assertEqual(jars['chronos-lab.jar'], sha(smoke))
+            minimal = root / 'minimal'
+            stage_mods(source, minimal, candidate, None, include=lambda name: False)
+            self.assertEqual({jar.name for jar in minimal.iterdir()}, {'Auram.jar', 'AuramChronos.jar'})
+
+            loaded = {mod: dict(sha256=jars[name]) for mod, name in ARTIFACTS.items()}
+            command = ['-Dlab.modes=off']
+            (root / 'client.args').write_text(command[0])
+            game = root / 'minecraft'
+            game.mkdir()
+            mods.rename(game / 'mods')
+            receipt = game / 'chronos-loaded.json'
+            receipt.write_text(json.dumps(loaded))
+            self.assertEqual(environment(game, ['off'])[0], loaded)
+            (game / 'lab.json').write_text(json.dumps(dict(minimal=False, seed=104729, jars=jars, command=command)))
+            self.assertEqual(environment(game, ['off'])[0], loaded)
+            for mod in ARTIFACTS:
+                for change in (None, {'sha256': 'wrong'}):
+                    altered = loaded.copy()
+                    if change is None:
+                        del altered[mod]
+                    else:
+                        altered[mod] = change
+                    receipt.write_text(json.dumps(altered))
+                    with self.assertRaisesRegex(ValueError, f'loaded {mod} differs'):
+                        environment(game, ['off'])
+
     def dedicated(self, root, command):
         loaded = dict(loaded=625, auram=dict(sha256='a'), auram_patch_smoke=dict(sha256='b'))
         (root / 'chronos-loaded.json').write_text(json.dumps(loaded))

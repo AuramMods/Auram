@@ -6,28 +6,28 @@ still decides what it wants. Chronos can supply an order for that one list.
 It cannot pick up an item. If the answer is wrong or missing, the same list
 goes through the original sort exactly once.
 
-This is an **internal Java API in AuramCore**, not an external ABI, data pack
+This is an **internal Java API in AuramChronos**, not an external ABI, data pack
 format or automatic thread-safety check. No third-party machine is registered.
 Use [the lab](CHRONOS_LAB.md) on a disposable world before widening any match.
 
 ## Find the working examples
 
-Paths below are relative to `src/main/java/art/arcane/auram/` in AuramCore.
+Paths below are relative to `src/main/java/art/arcane/auramchronos/` in AuramChronos.
 
 | File | What to copy |
 |---|---|
-| `chronos/api/Operations.java` | Schema 1 keys, family minimums, typed behaviors, owner bindings, progress and rejection reasons. |
-| `chronos/api/Quiet.java`, `chronos/BlockBindings.java` | One cooking family with different furnace and smoker recipes, slot guards and durations. Detector sleep and hopper countdown use the same registration contract. |
-| `chronos/MachineReads.java`, `mixin/minecraft/ChronosHopper.java`, `ChronosBottles.java` | Two local read checks at different native call sites. Neither schedules a job or owns a future tick. |
-| `chronos/api/DistanceOrder.java`, `chronos/SensorBinding.java` | A detached input, stable permutation with private storage and validation against the actual comparator. |
-| `chronos/ForageOrders.java` | Refresh the moving observer one tick before expected use. Reuse an unchanged order before considering a worker. |
-| `chronos/ExplorerCorners.java`, `chronos/ExplorerBands.java`, `chronos/ExplorerPreview.java`, `mixin/minecraft/ChronosExplorer.java` | Split one synchronous request into independent pure bands. Poll at the first use of each band. Never copy a biome source. |
-| `chronos/api/GroundHazards.java`, `chronos/GroundBinding.java` | A many-use product. A worker derives one table from an immutable patch. The owner checks each requested answer against the live region. |
-| `chronos/GroundProducts.java`, `chronos/GroundEngine.java`, `mixin/minecraft/ChronosWalk.java` | Demand admission, retirement, per-use checks, cursor effect, native fallback and trace receipts. |
-| `chronos/PoiColumns.java`, `mixin/minecraft/ChronosAcquirePoi.java`, `ChronosPoiQuery.java`, `ChronosPoiStorage.java` | Owner-only negative index. Prove absence before skipping a read, not after a callback. |
-| `chronos/Chronos.java`, `mixin/minecraft/ChronosSensors.java` | Owner entry, fallback and one commit. Look at `ChronosFurnace` for reentrant frame handling. |
-| `chronos/api/PredictionLane.java`, `chronos/CookingForecast.java` | Admission, result lifetime, area priority and a shadow-only machine batch. |
-| `chronos/api/Topology.java` | Owner-side dependency graph. The graph is tested independently; the current vanilla operations need no network. |
+| `api/Operations.java` | Schema 1 keys, family minimums, typed behaviors, owner bindings, progress and rejection reasons. |
+| `api/Quiet.java`, `BlockBindings.java` | One cooking family with different furnace and smoker recipes, slot guards and durations. Detector sleep and hopper countdown use the same registration contract. |
+| `MachineReads.java`, `mixin/minecraft/ChronosHopper.java`, `ChronosBottles.java` | Two local read checks at different native call sites. Neither schedules a job or owns a future tick. |
+| `api/DistanceOrder.java`, `SensorBinding.java` | A detached input, stable permutation with private storage and validation against the actual comparator. |
+| `ForageOrders.java` | Refresh the moving observer one tick before expected use. Reuse an unchanged order before considering a worker. |
+| `ExplorerCorners.java`, `ExplorerBands.java`, `ExplorerPreview.java`, `mixin/minecraft/ChronosExplorer.java` | Split one synchronous request into independent pure bands. Poll at the first use of each band. Never copy a biome source. |
+| `api/GroundHazards.java`, `GroundBinding.java` | A many-use product. A worker derives one table from an immutable patch. The owner checks each requested answer against the live region. |
+| `GroundProducts.java`, `GroundEngine.java`, `mixin/minecraft/ChronosWalk.java` | Demand admission, retirement, per-use checks, cursor effect, native fallback and trace receipts. |
+| `PoiColumns.java`, `mixin/minecraft/ChronosAcquirePoi.java`, `ChronosPoiQuery.java`, `ChronosPoiStorage.java` | Owner-only negative index. Prove absence before skipping a read, not after a callback. |
+| `Chronos.java`, `mixin/minecraft/ChronosSensors.java` | Owner entry, fallback and one commit. Look at `ChronosFurnace` for reentrant frame handling. |
+| `api/PredictionLane.java`, `CookingForecast.java` | Admission, result lifetime, area priority and a shadow-only machine batch. |
+| `api/Topology.java` | Owner-side dependency graph. The graph is tested independently; the current vanilla operations need no network. |
 
 The optional `forage` path takes precedence over `items` at the same call.
 Only exact vanilla villagers with 256–2,048 exact untagged carrot drops in an
@@ -54,13 +54,13 @@ own receipt, cancellation flag and memory charge. A retired member of a
 queued batch stays charged until the worker discards it. Batch counts exclude
 singletons. Consume only a ready answer at the original use, not a whole batch.
 
-From the Core root, run the executable example and its conformance checks:
+From the AuramChronos root, run the executable example and its conformance checks:
 
 ```sh
-./gradlew -x deployToModpack :test --tests 'art.arcane.auram.chronos.*'
+./gradlew test --tests 'art.arcane.auramchronos.*'
 ```
 
-Copy `src/test/java/art/arcane/auram/chronos/OperationsTest.java` first. Its
+Copy `src/test/java/art/arcane/auramchronos/OperationsTest.java` first. Its
 `Buffer` implements `Binding<Buffer, Integer, Integer>`. The owner checks that
 at least 10 units remain, captures the amount, checks that it has not changed
 and writes the result. Only the integer and the subtraction go to the kernel.

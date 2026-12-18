@@ -13,6 +13,7 @@ import zipfile
 PACK = Path(__file__).resolve().parents[1]
 MC = PACK / 'minecraft'
 DIST_FAILURES = ('holdmyitems-', 'softimprints-', 'portalix-', 'mc2_interactivefoliage-')
+ARTIFACTS = {'auram': 'Auram.jar', 'auramchronos': 'AuramChronos.jar', 'auramchronos_smoke': 'chronos-lab.jar'}
 
 
 def sha(path):
@@ -20,20 +21,40 @@ def sha(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def core(jar):
+def mod_ids(jar):
     with zipfile.ZipFile(jar) as archive:
         try:
             metadata = tomllib.loads(archive.read('META-INF/mods.toml').decode())
         except (KeyError, tomllib.TOMLDecodeError):
-            return False
-        return any(mod['modId'] == 'auram' for mod in metadata.get('mods', []))
+            return set()
+        return {mod['modId'] for mod in metadata.get('mods', [])}
+
+
+def stage_mods(source, mods, candidate, smoke, *, include=None, copy=shutil.copy2):
+    mods.mkdir()
+    for jar in sorted(source.glob('*.jar')):
+        ids = mod_ids(jar)
+        if ids.intersection(('auramchronos', 'auramchronos_smoke', 'auram_patch_smoke')):
+            continue
+        if 'auram' in ids:
+            copy(jar, mods / ARTIFACTS['auram'])
+        elif include is None or include(jar.name.lower()):
+            copy(jar, mods / jar.name)
+    copy(candidate, mods / ARTIFACTS['auramchronos'])
+    if smoke:
+        copy(smoke, mods / ARTIFACTS['auramchronos_smoke'])
+
+
+def verify_loaded(directory, loaded, jars, artifacts=ARTIFACTS):
+    for mod, jar in artifacts.items():
+        if not jars.get(jar) or loaded.get(mod, {}).get('sha256') != jars[jar]:
+            raise ValueError(f'{directory}: loaded {mod} differs from {jar}')
 
 
 def stage(args):
     root = Path(tempfile.mkdtemp(prefix='chronos-', dir=args.parent)).resolve()
     print(root, flush=True)
     mods = root / 'mods'
-    mods.mkdir()
     config = tomllib.loads((PACK / 'server_config.conf').read_text())
     clients, keep = (tuple(entry.lower() for entry in config[key]) for key in ('clientMods', 'whitelist'))
     if not args.minimal:
@@ -41,18 +62,12 @@ def stage(args):
             source = MC / include['source']
             if source.name != 'mods' and source.is_dir():
                 shutil.copytree(source, root / source.name)
-    for jar in sorted((MC / 'mods').glob('*.jar')):
-        name = jar.name.lower()
+    def include_mod(name):
         if args.minimal:
-            if not name.startswith(('projecte-1.', 'ftb-essentials-', 'ftb-library-', 'architectury-')):
-                continue
-        elif name.startswith((*clients, *DIST_FAILURES)) and not name.startswith((*keep, 'guideme-')):
-            continue
-        if not core(jar):
-            shutil.copy2(jar, mods / jar.name)
-    shutil.copy2(args.jar, mods / 'Auram.jar')
-    if args.smoke:
-        shutil.copy2(args.smoke, mods / 'chronos-lab.jar')
+            return name.startswith(('projecte-1.', 'ftb-essentials-', 'ftb-library-', 'architectury-'))
+        return not name.startswith((*clients, *DIST_FAILURES)) or name.startswith((*keep, 'guideme-'))
+
+    stage_mods(MC / 'mods', mods, args.jar, args.smoke, include=include_mod)
     if args.world:
         shutil.copytree(args.world, root / 'world')
     (root / 'libraries').symlink_to(PACK / 'server/libraries', target_is_directory=True)
@@ -87,17 +102,15 @@ def stage(args):
         if args.smoke and not (root / 'chronos-pass.txt').exists():
             raise SystemExit(f'Fixture did not finish. Inspect {root}/console.log')
         loaded = root / 'chronos-loaded.json'
-        if loaded.exists():
+        if args.smoke:
             manifest['runtime'] = runtime = json.loads(loaded.read_text())
             (root / 'lab.json').write_text(json.dumps(manifest, indent=2))
-            for mod, jar in [('auram', 'Auram.jar'), ('auram_patch_smoke', 'chronos-lab.jar')]:
-                if runtime[mod]['sha256'] != manifest['jars'][jar]:
-                    raise SystemExit(f'Loaded {mod} differs from staged {jar}. Inspect {root}/lab.json')
+            verify_loaded(root, runtime, manifest['jars'])
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('jar', type=Path)
+    parser.add_argument('jar', type=Path, help='Reobfuscated AuramChronos runtime jar')
     parser.add_argument('--smoke', type=Path)
     parser.add_argument('--minimal', action='store_true')
     parser.add_argument('--narrator', type=Path, default=Path.home() / 'Library/Application Support/PrismLauncher/libraries/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar')

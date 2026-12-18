@@ -16,10 +16,10 @@ to the nearest player in that dimension. A dash means unavailable.
 
 ## Run a paired replay
 
-Use a separate checkout of this pack and AuramCore. For the paired replay,
-build the matching runtime and smoke jars from the same Core source. For manual
-experiments, no smoke jar is needed. Core 1.0.421 supports the first pass;
-1.0.424 also includes the ground and POI experiments.
+Use a separate checkout of this pack with AuramCore 1.0.426 or newer. Build
+the matching runtime and smoke jars from the same [AuramChronos](https://github.com/AuramMods/AuramChronos)
+checkout. For manual experiments, no smoke jar is needed. Do not combine
+the standalone mod with an older Core that already contains the mixins.
 Use the project's Gradle JDK and a
 Java 17 executable for Forge. The Python runner requires 3.11+, the pack's
 `server/libraries` and, for dedicated Auram, the local `text2speech-1.17.9.jar`
@@ -28,13 +28,12 @@ Commands below start in the pack root. Do not use a live instance as the lab.
 
 ```sh
 pack=$PWD
-core="$HOME/development/workspace/AuramMods/AuramCore"
+chrono="$HOME/development/workspace/AuramMods/AuramChronos"
 java17=$(find "$HOME/.gradle/jdks" -path '*/Contents/Home/bin/java' -path '*jdk17*' -print -quit)
-(cd "$core" && ./gradlew -x deployToModpack reobfJarJar reobfSmokeTestJar \
-  :test --tests 'art.arcane.auram.chronos.*')
-version=$(sed -n 's/^mod_version=//p' "$core/gradle.properties")
-jar="$core/build/libs/auram-$version-all.jar"
-smoke="$core/build/libs/auram-$version-smoke-test.jar"
+(cd "$chrono" && ./gradlew clean build --no-daemon)
+version=$(sed -n 's/^mod_version=//p' "$chrono/gradle.properties")
+jar="$chrono/build/libs/AuramChronos-$version.jar"
+smoke="$chrono/build/libs/AuramChronos-$version-smoke-test.jar"
 shasum -a 256 "$jar" "$smoke"
 lab=$(python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
   --jvm=-Dlab.modes=off,observe,shadow4,apply0,apply1,apply4 \
@@ -60,8 +59,10 @@ per-window counts, cost and throughput. Empty cells mean unavailable.
 Set `java17` directly if you use a different JDK location. `--minimal` runs the smaller Forge
 isolation case with required dependencies. Each invocation makes a new temporary
 directory. `lab.json` records the pack commit, seed, exact command and SHA-256 of
-every staged mod. `mods/Auram.jar` replaces every jar declaring mod ID `auram`.
-The fixture is `mods/chronos-lab.jar`. The dedicated filter follows the pack's
+every staged mod. Both runners retain the pack's Core as `mods/Auram.jar`,
+replace the installed Chronos by mod ID with `mods/AuramChronos.jar` and stage
+the matching fixture as `mods/chronos-lab.jar`. The smoke run verifies all
+three loaded hashes. Omit `--run` to stage only. The dedicated filter follows the pack's
 server list, keeps GuideME for AE2, adds the narrator library for Wet Sand and
 excludes four mods that failed dedicated loading: Hold My Items, Soft Imprints,
 Portalix and MC2 Interactive Foliage. This is why we also test the full client.
@@ -99,7 +100,7 @@ offline with a hidden client. Do not pass a multiplayer address.
 
 ```sh
 client=$(mktemp -d)/client
-(cd "$core" && python3 tools/memory_client_smoke.py --mode chronos --pack "$pack" \
+(cd "$pack" && python3 scripts/chronos_client.py --run \
   --java "$java17" --jar "$jar" --smoke-jar "$smoke" --output "$client" --timeout 1200 \
   --property lab.modes=off,observe,shadow4,apply0,apply1,apply4 \
   --property lab.parity=true --property lab.controls=true --property lab.ticks=160 \
@@ -175,7 +176,7 @@ and restore the original jar. No launcher update or public release is needed.
 
 Read the [coverage and performance decision](CHRONOS_GROUND.md) before experimenting.
 
-Build both jars from the new Core source using the paired replay instructions.
+Build both jars from AuramChronos using the paired replay instructions.
 The published first-pass jar does not include `ground`. In a **disposable**
 Overworld, use adult AI villagers walking on smooth stone through a simple
 detour. The pack replaces ordinary stone with a modded block. Closed gates,
@@ -232,7 +233,7 @@ client_run() {
   if [[ -n ${cores:-} ]]; then args+=(--processors "$cores"); fi
   if [[ -n ${heap:-} ]]; then args+=(--xmx "$heap"); fi
   for setting in "$@"; do args+=(--property "lab.$setting"); done
-  (cd "$core" && python3 tools/memory_client_smoke.py --mode chronos --pack "$pack" \
+  (cd "$pack" && python3 scripts/chronos_client.py --run \
     --java "$java17" --jar "$jar" --smoke-jar "$smoke" --output "$series/$name" \
     --timeout 1200 "${args[@]}")
 }
@@ -329,7 +330,7 @@ timed=("${shuttle[@]}" ticks=500 warmup=120 capture=0)
 client_run A "${timed[@]}" modes=off,apply0,burst0,burst4,off,memo,burst4,burst0,apply0
 client_run B "${timed[@]}" modes=off,burst4,apply0,burst0,memo,off,burst0,apply0,burst4
 client_run C "${timed[@]}" modes=off,burst0,burst4,apply0,off,memo,apply0,burst4,burst0
-jar=${stock_jar:?original pre-ground all jar} client_run native "${timed[@]}" modes=stock,stock,stock,stock
+client_run native "${timed[@]}" modes=stock,stock,stock,stock
 for block in A B C native; do
   python3 scripts/chronos_compare.py "$series/$block/minecraft" --csv "$block" > "$series/$block.csv"
 done
@@ -406,7 +407,7 @@ explicitly scheduled ticks. Loading and GC can continue on later ticks.
 
 ### Villager points of interest
 
-Use a fresh Core and smoke build. This site does **not** need workers. On a
+Use a fresh AuramChronos and smoke build. This site does **not** need workers. On a
 disposable world with active villagers, use `/chronos off`, `/chronos shadow poi`,
 then `/chronos capture 65536`. Let villagers search for jobs. Check
 `/chronos status`, run `/chronos export` and wait for `Saved` before
@@ -552,13 +553,14 @@ python3 scripts/chronos_compare.py "$mini" --verify-poi
 
 ### Ground controls
 
-Run these serially after the Bash recipe, with the same `world`. The stock
-control needs an independently built **pre-ground** Core jar (see the
-[artifact record](CHRONOS_GROUND.md#artifacts)), not the candidate renamed.
-Use the same smoke jar for both. `stock` bypasses the Chronos control API.
+Run these serially after the Bash recipe, with the same `world`. In the split
+lab `stock` bypasses the Chronos control API but still loads its mixins. It
+cannot measure the cost of installing them. To reproduce the historical
+[pre-ground control](CHRONOS_GROUND.md#artifacts), use the original pack
+runner and Core artifacts together, not the new smoke jar.
 
 ```bash
-jar=${stock_jar:?set stock_jar to the original all jar} client_run stock-client \
+client_run stock-client \
   "${base[@]}" capture=0 modes=stock,stock,stock,stock
 cores=4 client_run limited areas=1 walkers=32 change=100 edits=0 villagers=0 \
   drops=0 machines=0 ticks=400 warmup=160 site=ground capture=0 \
@@ -1159,7 +1161,7 @@ This deliberately favors stable lists. It does not measure ordinary village AI.
 | `areas`, `villagers`, `drops`, `machines` | 3, 10, 160, 16 | Use one area for a dense base or several for spread. Set villagers and drops to zero for machine-only testing. |
 | `warmup`, `ticks` | 80, 240 | Per phase. Use multiples of 20 and the same warm-up for each comparison. Reverse phase order in another process. Allow enough `--timeout` for all phases. |
 | `sensorCalls` | 1 | Increase for repeated eligibility and saturation. A whole cadence is withheld during warm-up. |
-| `modes` | `off,observe` | Ordered windows. `trace` observes up to 65,536 spans. `shadow4` includes cooking batches. `apply0` uses the same cache validation without workers. `stock` skips the Chronos API for a dedicated run with the original jar; do not mix stock with Chronos controls. |
+| `modes` | `off,observe` | Ordered windows. `trace` observes up to 65,536 spans. `shadow4` includes cooking batches. `apply0` uses the same cache validation without workers. `stock` skips the Chronos API but leaves the mixins installed. Do not mix stock with Chronos controls. |
 | `site` | original sites | Use `items` to isolate the sensor, `ground` for navigation, `poi` for villager searches, `workshop` for machine reads, `forage` for moving item sorts or `explorer` for map previews. In the ground lab `apply0` is lazy and `memo` builds a table on the owner. |
 | `mapInterval` | 0 | Generate one new preview every N ticks, including warm-up. Use `site=explorer`. |
 | `mapReplay`, `mapCensus` | false | Change the first two maps' biomes and test scale 1, or measure a second isolated reference calculation. Leave both off for timing. |

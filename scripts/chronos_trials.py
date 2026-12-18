@@ -8,6 +8,7 @@ from pathlib import Path
 from statistics import mean, median
 
 from chronos_compare import lab_options, measured_work
+from chronos import ARTIFACTS, verify_loaded
 
 
 def mirrored(modes):
@@ -62,9 +63,10 @@ def environment(directory, modes):
                 installed[jar.name] = hashlib.file_digest(stream, 'sha256').hexdigest()
         jars = installed
         production, smoke = 'AuramCore-memory-fixture.jar', 'auram-memory-smoke.jar'
-    for mod, jar in [('auram', production), ('auram_patch_smoke', smoke)]:
-        if not jars.get(jar) or loaded.get(mod, {}).get('sha256') != jars[jar]:
-            raise ValueError(f'{directory}: loaded {mod} differs from {jar}')
+    if ARTIFACTS['auramchronos'] in jars or 'auramchronos' in loaded or 'auramchronos_smoke' in loaded:
+        verify_loaded(directory, loaded, jars)
+    else:
+        verify_loaded(directory, loaded, jars, {'auram': production, 'auram_patch_smoke': smoke})
     options = lab_options(directory, modes)
     if options.get('saveCensus', 'false').lower() == 'true':
         raise ValueError(f'{directory}: save census is not a timing trial')
