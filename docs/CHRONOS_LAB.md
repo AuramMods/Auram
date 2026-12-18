@@ -680,8 +680,29 @@ initially lit fires. The HTML totals also include unregistered workshop
 neighbors and the scripted controls. The bars time guards only. Use the
 scorer for fixture counts, not the HTML totals.
 
+### Bound campfire replay
+
+Add `--jvm=-Dlab.sleepReplay=true` to the four-window [idle body replay](#idle-body-replay)
+and run the same `python3 scripts/chronos_idle.py "$idle"` command. Keep four
+copies per row, synchronized changes and the reset after warmup. This is a
+correctness test, not a timing mode. The two off windows use the original
+inventory list. The middle windows record predictions but **never cancel a
+visit**. Both pairs get the same edits.
+
+Inspect `costs.CAMPFIRE.predictions` in `1-shadow-workshop.json` and
+`2-apply0-workshop.json`. Each list starts at step 0 for one position. The
+first lit fire gets food at 24 and goes out at 64. The second stays lit.
+At 64 it gets food and loses it before the same call. Look for `WRITE` on
+both insertions, even though the second inventory looks unchanged, and
+`DUE` at 164, 264 and 364 on the second fire. Unlit controls must always
+say `CHECK`. `SLEEP` means the probe predicted a quiet call. The scorer
+checks it against the actual cook guard, the native method counts and the
+saved states, not against elapsed world time.
+
+### Idle body timing
+
 To reproduce the [timing screen](CHRONOS_WORKSHOP.md#idle-body-replay), run
-the same command through `--jvm=-Dlab.drops=0` with a fresh copy of the
+the [original command](#idle-body-replay) through `--jvm=-Dlab.drops=0` with a fresh copy of the
 stopped world. Replace all subsequent options with these:
 
 ```sh

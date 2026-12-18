@@ -608,6 +608,12 @@ One CPU capture, perfkit #2 `workshop/owner.jfr`, lasted 61.994 seconds.
 Counts below are inclusive stacks out of 2,348 `Server thread` samples.
 Nested counts overlap. Do not convert the sampling period to owner time.
 
+- `Level.tickBlockEntities` accounted for 1,389 samples. Of those, 1,339
+  reached the rebindable wrapper, 1,326 the bound ticker and 1,049 the
+  inner smoke wrapper around the installed ticker chain. The 340 outside
+  that last wrapper span all families and include eligibility and validation.
+  They are not 340 samples of removable work. A guard inside the ticker
+  cannot remove the walk or those checks.
 - Of 663 hopper stacks, 248 included pickup and 92 of those included voxel
   box decomposition, the operation `pickup` already removes. Of 266 ejection
   stacks, 204 entered Forge's `insertHook`. Copying a stack there reached
@@ -636,6 +642,7 @@ performance/perf inventory
 performance/perf ingest
 performance/perf report workshop --out "$AURAM_BENCHMARKS/workshop/analysis/report.md"
 performance/perf info owner.jfr
+performance/perf tree owner.jfr --thread '^Server thread$' --focus 'Level.tickBlockEntities$' --depth 7 --min-pct 0.6
 performance/perf top owner.jfr --thread '^Server thread$' --by total --grep 'Hopper|EntitySection|Brewing|Furnace|Container|Recipe|BlockEntity'
 for focus in HopperBlockEntity.ejectItems HopperBlockEntity.getItemsAtAndAbove BrewingStandBlockEntity.serverTick 'AbstractFurnaceBlockEntity.serverTick\$mixinextras'; do
   performance/perf tree owner.jfr --thread '^Server thread$' --focus "$focus" --depth 8 --min-pct 4
@@ -1617,6 +1624,65 @@ reset `chronos-o4_6svk8`, production `chronos-6kd_vmn3`, timing `chronos-2yh4l8y
 `run.sh`, `production.py`, `timing.load`, `verified.json` and `timing.json`
 record the commands, host samples and comparisons.
 
+## Bound campfire replay
+
+**The probe predicted 876 quiet calls and removed zero visits.** It tests
+one question: can an empty lit campfire tell when it needs attention again
+without reading all four slots on every call? It does not yet answer how to
+remove the machine from the level's tick list or whether that would pay.
+
+The [replay](CHRONOS_LAB.md#bound-campfire-replay) used the same two bases,
+32 stations and 420 measured ticks as the idle body test. Off, shadow,
+apply with zero workers and off agreed on all 13,440 station observations
+per window, 432 scripted rows and eight brews. The off windows kept the
+normal slot list. Only the middle windows instrumented the fixture's
+regular campfires. Each recorded 3,360 bound visits and 3,360 eligible
+calls. Shadow entered all 3,360 native bodies. Apply entered 120 because
+the existing guard omitted 3,240, **not** because of the probe. This
+fixture feeds only two fires instead of four. Don't add these counts to
+the earlier trial or compare their timings.
+
+| Prediction in each middle window | Calls | What happened |
+|---|---:|---|
+| `CHECK` | 2,474 | Cold binding, occupied fire or unlit control. Inspect normally. |
+| `SLEEP` | 876 | The earlier proof still held. All 876 live guards saw a quiet cook call. |
+| `WRITE` | 4 | Two food insertions at step 24 and two insert/remove pairs at 64. |
+| `DUE` | 6 | The two still-lit fires reached their next checks at 164, 264 and 364. |
+
+At bound ticker entry the probe compares a slot-list write stamp with
+the last verified stamp. Every successful `set` changes the stamp, even
+when a second write restores the original value. The prediction belongs
+to one binding. Only a verified call with four canonical empty slots on
+a lit regular fire can authorize the next 99 eligible calls. Before the
+installed ticker runs, the lab checks each prediction against the actual
+block and inventory. It never cancels dispatch. Separate in-memory checks
+exercise retained views, in-place stack changes, clear, load and a fresh
+binding. These checks do not count as gameplay calls.
+
+The first attempt failed in warmup with an unmatched bound entry. A visit
+can return before calling the ticker. The corrected probe disarms on that
+return, starts observing after reset and counts bound entries separately.
+The scorer rejects mismatched counts in this controlled replay. It also
+rejected a missed double write, a missed deadline and a probe in an off
+window when tested against altered copies of the records.
+
+This is still a check at every visit, not a wake notification. The changed
+list class is test instrumentation, not a guarantee that every installed
+mod reports its writes. The trial does not establish that Sable, Forge
+timing, TT20 extra calls, eligibility changes or other callbacks can be
+bypassed. Do not install this observer in production.
+
+December 18, 2026, build 2083, pack `ea91b253f0e684e1a13b3bb1b6091a32ace6bab3`,
+[same hardware, Java and stopped dedicated seed](#standalone-replay), 627
+loaded entries. Core 1.0.427 SHA-256
+`0e288547bd3bf43edd8a7fdbd70521b835b4c79a63e3054c0209f46014f10603`.
+AuramChronos `0c3b7ea815a3504c92275942bfba0f1d65859194`, production
+`95ca6a4d497667b262817429f101c8a91504ddc00794cebe712d96e585332f18`,
+smoke `0f5bd0ff6b85c075e20799de31f59e38ec2ad703cb2e197e198d69696205ccb2`.
+`/private/tmp/chronos-dispatch.TIEZnxqt` holds `run.sh`, failed `chronos-utt12tdt`
+on the previous pack, `chronos-sfy51imw`, `proof2.load` and `proof2.json`.
+These runs establish no performance gain.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced
@@ -1646,12 +1712,13 @@ Use `/chronos off` to stop. A repeated grid can reuse the previous answer
 without a worker. One worker saved owner time under lower load, not reliably
 under contention. More map trials would not address steady workshop latency.
 
-**Next scheduling milestone, not implemented here:** pick one vanilla
-machine operation and predict its next due call in shadow while native ticks
-continue. Compare every earlier read, write and callback against the predicted
-interval. A hopper changing input twice in one tick must invalidate the old
-prediction even though the game time is unchanged. If the [installed hooks](#census-calibration-and-remaining-costs)
-cannot be accounted for, keep that operation native. Only then try suppressing
-the proven quiet work. Count whole bodies avoided separately from cheaper
-visits, record wake causes and compare gameplay and full-tick tails. Player
-distance can prioritize optional preparation, never delay a due transfer.
+**Next scheduling milestone: remove visits.** Stop tuning individual guards.
+Use a loaded factory where the [outer loop](#census-calibration-and-remaining-costs)
+costs enough to matter. For one audited family, prove that a write can
+return a sleeper to its original ordering slot before the next eligible
+call, including a write by an earlier machine in the same tick. Test the
+reverse order, replacement, unload and disable. A poll at every slot does
+not qualify. If the installed hooks cannot be preserved, keep that family
+native. Compare actual list visits, wake cost and whole-tick tails with
+the best existing guard. Only prioritize optional preparation by distance.
+A due transfer must not wait for a worker or a player to approach.

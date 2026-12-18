@@ -70,6 +70,35 @@ def decisions(trace, mode, stations, ticks, costs):
     return calls, dict(results)
 
 
+def sleep_proof(stations, predictions, ticks, calls=None):
+    fires = [pos for pos, row in stations.items() if row == 'CAMPFIRE']
+    if not fires or len(fires) % 4 or set(predictions) != set(fires) or ticks < 365:
+        raise ValueError('Missing campfire dispatch histories or deadline controls')
+    totals = Counter()
+    for index, position in enumerate(fires):
+        expected = ['CHECK'] * ticks
+        if index % 4 == 0:
+            expected[1:24] = ['SLEEP'] * 23
+            expected[24] = 'WRITE'
+            if calls is not None and (calls[position, 24] != ('cook', 'INPUT')
+                                      or calls[position, 64] != ('cooldown', 'COOLING')):
+                raise ValueError('Missing insertion or extinguish at the expected slot')
+        elif index % 4 == 2:
+            expected[1:] = ['SLEEP'] * (ticks - 1)
+            expected[64] = 'WRITE'
+            for step in range(164, ticks, 100):
+                expected[step] = 'DUE'
+            if calls is not None and calls[position, 64] != ('cook', 'QUIET'):
+                raise ValueError('Expected a restored empty slot after two writes')
+        if predictions[position] != expected:
+            raise ValueError(f'Wrong sleep, write or deadline at campfire {position}')
+        if calls is not None and any(calls[position, step] != ('cook', 'QUIET')
+                                     for step, decision in enumerate(expected) if decision == 'SLEEP'):
+            raise ValueError(f'False campfire sleep at {position}')
+        totals.update(expected)
+    return dict(totals)
+
+
 def verify(root):
     modes = ['off', 'shadow', 'apply0', 'off']
     loaded, installed, options = environment(root, modes)
@@ -80,12 +109,23 @@ def verify(root):
         raise ValueError('Incomplete replay or no completed brews')
     result['loaded'] = loaded
     result.pop('proofs')
+    sleep = options.get('sleepReplay', 'false').lower() == 'true'
+    if sleep and (options.get('workshop') != '4' or options.get('stagger', 'false').lower() != 'false'):
+        raise ValueError('Use four copies per row and synchronized writes for the sleep replay')
     for index, mode in enumerate(modes):
         prefix = f'{index}-{mode}'
         shop = json.loads((root / f'{prefix}-workshop.json').read_text())
         costs = shop['costs']
         if set(costs) != {'CAMPFIRE', 'EMPTY_STAND', 'BOTTLES', 'BREW'}:
             raise ValueError('Need a census of all four idle rows')
+        stations = {event.split(':', 3)[2]: event.split(':', 3)[1] for event in shop['events'][:shop['stations']]}
+        fires = costs['CAMPFIRE']
+        predictions = fires.get('predictions', {})
+        if sleep and mode != 'off':
+            if fires.get('attempts') != fires['calls']:
+                raise ValueError('Bound visits and eligible campfire calls disagree')
+        elif predictions or fires.get('attempts'):
+            raise ValueError('Unexpected sleep probe in control')
         if mode == 'off':
             if any(cost['calls'] != cost['bodies'] for cost in costs.values()):
                 raise ValueError('Missing native method entries with Chronos off')
@@ -94,10 +134,11 @@ def verify(root):
         ticks = {sample['serverTick']: step for step, sample in enumerate(samples)}
         if len(ticks) < 401 or len(ticks) != int(options['ticks']):
             raise ValueError('Need a full brewing cycle')
-        stations = {event.split(':', 3)[2]: event.split(':', 3)[1] for event in shop['events'][:shop['stations']]}
         trace = json.loads((root / f'{prefix}-trace.json').read_text())
         guard_mode = 'SHADOW' if mode == 'shadow' else 'APPLY'
         calls, counts = decisions(trace, guard_mode, stations, ticks, costs)
+        if sleep:
+            result['dispatchPredictionsPerWindow'] = sleep_proof(stations, predictions, len(ticks), calls)
         result['sameTickCalls'] = interruptions(trace, guard_mode, samples[0]['serverTick'] - 1)
         result[mode] = counts
         if mode == 'shadow':
@@ -119,7 +160,8 @@ def verify(root):
 def timing(root):
     modes = ['off', 'apply0', 'off', 'apply0', 'apply0', 'off']
     loaded, installed, options = environment(root, modes)
-    if installed[0] or options['site'] != 'idle' or options['capture'] != '0':
+    if (installed[0] or options['site'] != 'idle' or options['capture'] != '0'
+            or options.get('sleepReplay', 'false').lower() == 'true'):
         raise ValueError('Use the full idle fixture without tracing')
     windows = defaultdict(list)
     for index, mode in enumerate(modes):

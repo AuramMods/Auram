@@ -31,9 +31,11 @@ bodies in 13,440 fixture visits, but removed zero visits. It requires a
 source build and separate opt-in. No worker runs these machines.
 The furnace forecast can calculate a quiet interval, but live cooking advances
 one eligible call at a time. The [standalone workshop](CHRONOS_WORKSHOP.md#standalone-workshop-switchbacks)
-did not show a repeatable server CPU win. The next scheduling milestone is
-one operation that can sleep until a deadline or an earlier change, with a
-trace showing the calls avoided and exactly what woke it.
+did not show a repeatable server CPU win. The smoke-only [campfire replay](CHRONOS_WORKSHOP.md#bound-campfire-replay)
+predicted 876 quiet calls and caught four early wakes, including writes
+that undid each other within one tick. It still checked every visit. The
+next milestone is to remove visits and restore the original ordering on a
+wake without polling every sleeper.
 
 The goal is to keep player interactions responsive as more bases stay loaded.
 Two distant bases can use different cores. A base with thousands of idle

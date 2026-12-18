@@ -16,7 +16,7 @@ from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, grou
                              contact_screen, lab_options, machine_proof, measured_work, paired_owner, poi_proof, save_screen, section_screen,
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, load, paired_data, render
-from chronos_idle import decisions
+from chronos_idle import decisions, sleep_proof
 from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, score as map_score, timing_csv
 
@@ -592,6 +592,28 @@ class ChronosTest(unittest.TestCase):
                       spans=[dict(quiet, mode='SHADOW', reason='would-avoid'), dict(wake, mode='SHADOW')])
         native = dict(CAMPFIRE=dict(calls=2, bodies=2))
         self.assertEqual(decisions(shadow, 'SHADOW', stations, ticks, native)[0], calls)
+
+    def test_campfire_predictions_need_exact_wakes_even_after_a_write_is_undone(self):
+        stations = dict.fromkeys('1234', 'CAMPFIRE')
+        cold = ['CHECK'] * 420
+        fed = ['CHECK'] + ['SLEEP'] * 23 + ['WRITE'] + ['CHECK'] * 395
+        restored = ['CHECK'] + ['SLEEP'] * 63 + ['WRITE'] + (['SLEEP'] * 99 + ['DUE']) * 3 + ['SLEEP'] * 55
+        predictions = dict(zip(stations, [fed, cold, restored, cold]))
+        calls = {(pos, step): ('cook', 'QUIET') for pos in stations for step in range(420)}
+        calls['1', 24] = ('cook', 'INPUT')
+        calls['1', 64] = ('cooldown', 'COOLING')
+        self.assertEqual(sleep_proof(stations, predictions, 420, calls),
+                         dict(CHECK=1237, SLEEP=438, WRITE=2, DUE=3))
+        for position, step in [('1', 24), ('2', 0), ('3', 64), ('3', 164)]:
+            changed = predictions[position].copy()
+            changed[step] = 'SLEEP'
+            with self.assertRaisesRegex(ValueError, 'Wrong sleep'):
+                sleep_proof(stations, predictions | {position: changed}, 420, calls)
+        with self.assertRaisesRegex(ValueError, 'Missing campfire'):
+            sleep_proof(stations, {}, 420)
+        calls['3', 65] = ('cook', 'INPUT')
+        with self.assertRaisesRegex(ValueError, 'False campfire sleep'):
+            sleep_proof(stations, predictions, 420, calls)
 
     def test_machine_proof_requires_actual_calls_in_the_right_world_and_slot(self):
         stand = dict(site='BOTTLES', dimension='minecraft:overworld', mode='APPLY', position=1, reason='reused')
