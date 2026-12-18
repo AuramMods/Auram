@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
@@ -20,7 +21,7 @@ from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_rack import check_event, check_turns
 from chronos_search import screen as search_screen
 from chronos_trials import environment, mirrored, owner_savings, trials
-from chronos_maps import band_costs, bands, mirror, pixels, score as map_score, timing_csv
+from chronos_maps import band_costs, bands, mirror, pixels, scheduled_workshop, score as map_score, timing_csv
 
 
 def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
@@ -300,6 +301,38 @@ class ChronosTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 bands(*args)
             target[key] = original
+
+    def test_preview_scheduler_requires_real_skips_wakes_and_the_same_machine_modes(self):
+        sites = 'EXPLORER PICKUP BOTTLES CAMPFIRE SHULKER STANDBY DISPATCH SLEEP'.split()
+        stats = {site: dict(calls=0) for site in sites}
+        stats['EXPLORER'] = dict(calls=8, units=16384, nanos=80, outcomes=dict(inline=1, accepted=7))
+        lane = dict(workers=1, submitted=7, completed=7, held=0, queue=0, bytes=0, running=0)
+        sleep = dict(parked=2, skipped=3, writes=1)
+        trace = dict(modes=dict.fromkeys(sites, 'APPLY'), stats=stats, dropped=0, spans=[], lane=lane, sleep=sleep)
+        args = trace, 'apply1', [{}, {}, {}], [{}], False, 0
+        self.assertEqual(bands(*args, combined=True, scheduler=True)['globalSleep'], sleep)
+        with self.assertRaises(ValueError):
+            bands(*args, combined=True)
+        for target, key, value in [(sleep, 'parked', 0), (sleep, 'writes', 0), (sleep, 'skipped', 0),
+                                   (sleep, 'skipped', 5), (stats['SHULKER'], 'calls', 1), (trace['modes'], 'SLEEP', 'OFF')]:
+            with self.subTest(key=key), patch.dict(target, {key: value}), self.assertRaises(ValueError):
+                bands(*args, combined=True, scheduler=True)
+
+    def test_preview_scheduler_rejects_inactive_rows_and_instrumented_timings(self):
+        rows = 'OPEN,LOCKED,BLOCKED,FEEDING,BOTTLES,BREW,SMOKE,CAMPFIRE,RACK'
+        options = dict(rows=rows, workshop='8', stagger='true', settled='false')
+        work = dict(areas=2, smelts=0, combats=0, journeys=0)
+        initial = dict.fromkeys(rows.split(','), 0)
+        completed = dict(initial, OPEN=32, LOCKED=64, BLOCKED=32, FEEDING=448, SMOKE=32, RACK=56)
+        shop = dict(stations=144, costs={}, events=[], initial=initial, completed=completed)
+        ticks = [dict(nearbyPlayers=0)] * 220
+        scheduled_workshop(options, shop, work, ticks, False)
+        for target, key, value in [(shop, 'stations', 143), (completed, 'RACK', 0), (completed, 'SMOKE', 0),
+                                   (options, 'census', 'true'), (ticks[0], 'nearbyPlayers', 1), (shop, 'events', ['event'])]:
+            with self.subTest(key=key), patch.dict(target, {key: value}), self.assertRaises(ValueError):
+                scheduled_workshop(options, shop, work, ticks, False)
+        with self.assertRaises(ValueError):
+            scheduled_workshop(options, shop, work, ticks * 2, False)
 
     def test_section_screen_scales_only_sampled_empty_stripes(self):
         probe = dict(stripes=200, wide=30, samples=10, misses=5, empty=150, nativeNanos=200, directNanos=300)

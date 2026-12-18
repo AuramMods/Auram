@@ -832,6 +832,10 @@ def verify_workshop(directory, require_proof=False):
             if require_proof:
                 mode = path.name.split('-')[1]
                 expected = 'APPLY' if mode == 'slots' else re.sub(r'\d+$', '', mode).upper()
+                if expected == 'SHADOW' and capture['modes'].get('EXPLORER') == 'SHADOW':
+                    options = lab_options(directory, modes)
+                    if options.get('site') == 'explorer' and options.get('combined') == 'true':
+                        expected = 'APPLY'
                 if any(capture['modes'].get(site) != expected for site in ('PICKUP', 'BOTTLES')):
                     raise ValueError(f'{path.name}: wrong machine mode')
         if require_proof and not path.name.endswith('-off-ticks.json'):

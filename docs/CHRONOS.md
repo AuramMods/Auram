@@ -33,6 +33,10 @@ than the 1.0.0 release. All of these experiments require explicit opt-in.
 These mechanisms are separate. **A sleeping machine needs no worker.** A
 busy machine does not become parallel just because it has a sleep rule.
 There is no general fast-forward or independent chunk clock.
+The [combined replay](CHRONOS_WORKSHOP.md#scheduling-and-worker-overlap)
+checks sleep and worker answers in the same server ticks. Grouping jobs
+now preserves turns across chunks. Cancelling queued work frees capacity
+before a busy worker returns.
 
 ### What the replays proved
 

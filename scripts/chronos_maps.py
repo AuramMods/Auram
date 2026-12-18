@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 from statistics import mean, median
 
-from chronos_compare import measured_work, overlaps
+from chronos_compare import measured_work, overlaps, verify_workshop
+from chronos_switchback import SCHEDULED_ROWS
 from chronos_trials import environment, pooled, reliability
 
 
@@ -30,7 +31,7 @@ def pixels(actions, steps, replay):
     return result
 
 
-def bands(trace, mode, ticks, actions, replay, capture, combined=False):
+def bands(trace, mode, ticks, actions, replay, capture, combined=False, scheduler=False):
     workers = int(mode[-1])
     state = mode[:-1].upper()
     lane, stats = trace['lane'], trace['stats']['EXPLORER']
@@ -42,6 +43,14 @@ def bands(trace, mode, ticks, actions, replay, capture, combined=False):
     expected = {'EXPLORER': state}
     if combined:
         expected.update(PICKUP='APPLY', BOTTLES='APPLY')
+    if scheduler:
+        expected.update(CAMPFIRE='APPLY', SHULKER='APPLY', STANDBY='APPLY', DISPATCH='APPLY', SLEEP='APPLY')
+        sleep = trace.get('sleep', {})
+        machine_sites = expected.keys() - {'EXPLORER'}
+        if (not combined or any(bool(trace['stats'][site]['calls']) != bool(capture) for site in machine_sites)
+                or any(sleep.get(key, 0) <= 0 for key in ('parked', 'skipped', 'writes'))
+                or sleep['skipped'] > (len(ticks) - 1) * sleep['parked']):
+            raise ValueError('Missing scheduler activity, skips or write wakes')
     if (active != expected or lane['workers'] != workers or trace['dropped'] or
             (not capture and trace['spans']) or outcomes.get(used, 0) > lane['completed'] or
             any(lane[field] for field in ('held', 'bytes', 'queue', 'running')) or
@@ -85,8 +94,28 @@ def bands(trace, mode, ticks, actions, replay, capture, combined=False):
                     raise ValueError('Invalid worker provenance')
                 if job and job['end'] > first and job['start'] < span['start']:
                     concurrent += 1
-    return dict(outcomes=outcomes, pairs=sum(1 for _ in overlaps(spans)), concurrent=concurrent,
-                selectionMs=stats['nanos'] / 1e6, lane=lane)
+    result = dict(outcomes=outcomes, pairs=sum(1 for _ in overlaps(spans)), concurrent=concurrent,
+                  selectionMs=stats['nanos'] / 1e6, lane=lane)
+    if scheduler:
+        result['globalSleep'] = sleep
+    return result
+
+
+def scheduled_workshop(options, shop, work, ticks, replay):
+    copies = int(options.get('workshop', 0))
+    measured = measured_work(shop)
+    if (copies < 1 or options.get('rows') != ','.join(SCHEDULED_ROWS) or options.get('stagger') != 'true'
+            or options.get('settled') != 'false' or work['areas'] != 2
+            or shop['stations'] != copies * work['areas'] * len(SCHEDULED_ROWS)
+            or any(row['nearbyPlayers'] for row in ticks) or any(work[key] for key in ('smelts', 'combats', 'journeys'))
+            or any(options.get(key, 'false') != str(replay).lower() for key in ('census', 'workshopReplay', 'dispatch', 'orderReplay'))
+            or bool(shop['events']) != replay or bool(shop['costs']) != replay):
+        raise ValueError('Wrong scheduler fixture or instrumentation')
+    productive = {'OPEN', 'LOCKED', 'BLOCKED', 'FEEDING', 'SMOKE', 'RACK'}
+    if len(ticks) > 400:
+        productive.add('BREW')
+    if not measured or set(measured) != set(SCHEDULED_ROWS) or not all(measured[row] for row in productive):
+        raise ValueError('Missing scheduler transfers or recipe completions')
 
 
 def band_costs(details, action_count):
@@ -129,6 +158,10 @@ def timing_csv(result, output):
                        maps=detail['actions'], mapOwnerMs=detail['ownerMs'], mapElapsedMs=detail['elapsedMs'],
                        mapOwnerKiB=detail['ownerKiB'])
             row.update(detail['demand'])
+            if 'scheduledStations' in launch:
+                row.update(detail['measured'])
+                for key in ('parked', 'skipped', 'writes'):
+                    row['global_' + key] = detail.get('globalSleep', {}).get(key, 0)
             costs = band_costs([detail], detail['actions']) if detail['mode'] != 'off' else {}
             for key in ('inline', 'accepted', 'late', 'declined'):
                 row[key] = costs.get('outcomes', {}).get(key, 0)
@@ -162,7 +195,10 @@ def score(directories, timing, cold_first=False):
             raise ValueError('Unmatched fixture or installation')
         replay = options.get('mapReplay') == 'true'
         combined = options.get('combined') == 'true'
+        scheduler = options.get('scheduler') == 'true'
         capture = int(options['capture'])
+        if scheduler and (not combined or cold_first or replay != bool(capture) or not (timing or replay)):
+            raise ValueError('Scheduler requires a matched combined timing or captured replay')
         if cold_first and (timing or not combined or modes[:2] != ['off', 'off']):
             raise ValueError('A cold workshop needs a second native window before comparison')
         if timing:
@@ -185,7 +221,9 @@ def score(directories, timing, cold_first=False):
             cold = cold_first and index == 0
             if combined:
                 shop = json.loads((directory / f'{prefix}-workshop.json').read_text())
-                if shop['costs'] or shop['events'] or not any(measured_work(shop).values()):
+                if scheduler:
+                    scheduled_workshop(options, shop, work, ticks, replay)
+                elif shop['costs'] or shop['events'] or not any(measured_work(shop).values()):
                     raise ValueError(f'{prefix}: missing or instrumented workshop activity')
                 signature.append(shop['stations'])
             if index == 0:
@@ -227,7 +265,7 @@ def score(directories, timing, cold_first=False):
                 detail['cold'] = pooled([ticks])
             if mode != 'off':
                 trace = json.loads(trace_path.read_text())
-                detail.update(bands(trace, mode, ticks, actions, replay, capture, combined))
+                detail.update(bands(trace, mode, ticks, actions, replay, capture, combined, scheduler))
             details.append(detail)
             if not cold and (not timing or 3 <= index < 8 or index >= 10):
                 local[mode].append(ticks)
@@ -236,6 +274,16 @@ def score(directories, timing, cold_first=False):
                 if mode != 'off':
                     selections[mode].append(detail)
         launch = dict(directory=str(directory), windows=details)
+        if scheduler:
+            launch['scheduledStations'] = shop['stations']
+            if replay:
+                if (modes != ['off', 'shadow1', 'apply0', 'apply1', 'apply2', 'apply4', 'off']
+                        or not all(details[index]['concurrent'] for index in (1, 3, 4, 5))
+                        or not any(details[index]['pairs'] for index in (4, 5))):
+                    raise ValueError('Missing replay modes or overlapping worker answers')
+                launch['schedulerProof'] = verify_workshop(directory, require_proof=True)
+                if not launch['schedulerProof'].get('controlRows'):
+                    raise ValueError('Missing scheduler order markers')
         if timing:
             launch.update(paired_costs(details, local))
         launches.append(launch)

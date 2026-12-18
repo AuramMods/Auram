@@ -1494,6 +1494,52 @@ python3 scripts/chronos_compare.py "$mixed" --csv mixed
 
 See [Phase 4 evidence](CHRONOS_WORKSHOP.md#explorer-map-previews).
 
+### Sleeping machines with worker jobs
+
+This checks that optional computation can run beside machine scheduling.
+Workers prepare map bands, not machine ticks. Use `preview` above with the
+same stopped world. The two production flags install the hooks. The `lab`
+options select the nine-row workshop and turn on the independent probes
+only during replay. Every non-off window applies the same machine settings.
+`shadow1` compares the worker's map answers with native results while the
+machines stay in apply. `apply0` computes all map work inline.
+
+```bash
+scheduled=(--jvm=-Dauramchronos.sleep=true --jvm=-Dauramchronos.dispatch=true
+  --jvm=-Dlab.combined=true --jvm=-Dlab.scheduler=true --jvm=-Dlab.areas=2
+  --jvm=-Dlab.rows=OPEN,LOCKED,BLOCKED,FEEDING,BOTTLES,BREW,SMOKE,CAMPFIRE,RACK
+  --jvm=-Dlab.stagger=true --jvm=-Dlab.settled=false --jvm=-Dlab.mapInterval=20)
+proof=$(preview off,shadow1,apply0,apply1,apply2,apply4,off "${scheduled[@]}" \
+  --jvm=-Dlab.workshop=8 --jvm=-Dlab.warmup=100 --jvm=-Dlab.ticks=220 \
+  --jvm=-Dlab.capture=65536 --jvm=-Dlab.dispatch=true --jvm=-Dlab.orderReplay=true \
+  --jvm=-Dlab.workshopReplay=true --jvm=-Dlab.census=true --jvm=-Dlab.mapReplay=true)
+python3 scripts/chronos_maps.py "$proof"
+python3 scripts/chronos_report.py "$proof/5-apply4-trace.json" /tmp/combined.html \
+  --baseline "$proof/0-off-ticks.json"
+```
+
+`schedulerProof` compares every station after each turn and checks the order
+markers against off. Its `sleep` entries count omitted visits **in the fixture**.
+`globalSleep` includes the rest of the server. The scorer also checks every
+map pixel, worker receipt, fallback and overlap. For separate coverage of
+grouped queue cancellation, run `PredictionLaneTest` in AuramChronos. The
+[moving item sensors](#moving-item-sensors) exercise grouped dispatch in game.
+
+For a capture-free check, keep the same switches and use the first mirrored
+order. Each of the 15 windows uses 320 ticks including warmup. The two middle
+inline windows measure drift. One launch cannot establish a speedup.
+
+```bash
+order=off,apply0,apply1,off,apply0,apply1,apply2,apply4,apply0,apply0,apply4,apply2,apply1,apply0,off
+trial=$(preview "$order" "${scheduled[@]}" --jvm=-Dlab.workshop=32 \
+  --jvm=-Dlab.warmup=60 --jvm=-Dlab.ticks=260 --jvm=-Dlab.capture=0)
+python3 scripts/chronos_maps.py --timing --csv combined.csv "$trial"
+```
+
+The CSV includes row completions and server-wide park, skip and write counts.
+Compare `apply1` to `apply0` for the worker cost. Off changes the machine
+settings as well. See [the combined replay](CHRONOS_WORKSHOP.md#scheduling-and-worker-overlap).
+
 ### Production-only preview check
 
 Stage a [private dedicated copy](#drive-it-manually) without `--run` or

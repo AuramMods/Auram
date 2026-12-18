@@ -2297,6 +2297,91 @@ performance/perf top "$id" --db "$db" --thread '^Server thread$' --per tick \
   --by total --grep 'Level.tickBlockEntities$|MinecraftServer.tickServer$' -n 100
 ```
 
+## Scheduling and worker overlap
+
+Two scheduler bugs reproduced on AuramChronos `5734b42`. Grouping jobs by
+chunk after sorting gave one chunk four turns before its neighbor got one.
+With a worker held inside the first job, expiring eight tickets left all
+eight slots occupied. The [new grouping rule](CHRONOS_PORTING.md) gives
+the two chunks turns A1, B1, A2, B2, A3, A4. Expiry frees seven slots and
+700 of 800 bytes immediately. The eighth remains charged until the worker
+returns. `PredictionLaneTest` also checks cancellation of the queued head,
+shutdown during a batch and admission of fresh demand behind a busy worker.
+
+The [combined replay](CHRONOS_LAB.md#sleeping-machines-with-worker-jobs)
+used the same nine rows and 144 stations as the mixed correctness test.
+All seven windows matched native on 31,680 observations, seven order markers,
+632 transfers, 32 smelts and the pixels of 11 map actions each. Every active
+window skipped 3,120 campfire and 3,456 box visits. No worker ran a machine.
+One worker supplied 55 of 63 eligible map bands. Eight late answers fell
+back to inline. Two and four workers supplied all 63 each, with 44 and 128
+overlapping pairs on distinct workers and starting chunks. Shadow matched
+63 bands. No active window dropped spans or retained a map job.
+
+The [integrated villager replay](CHRONOS_LAB.md#moving-item-sensors)
+exercised grouped dispatch with real AI, not map jobs. One, two and four
+workers formed 45, 50 and 39 batches. The server used 343, 386 and 346
+worker answers at their original calls. The multi-worker windows had 110
+and 197 overlapping cross-chunk pairs. Shadow matched 335 worker answers.
+The world reopened with every site off. AI demand varied. These are
+correctness checks, not scaling measurements.
+
+December 18, 2026. Auram 2083 `1b8f2d806ce312634fdae442f1a4a994edba43ed`,
+AuramChronos `8e0d81f5d3d092d65338b1f625cac0fe237f64db`. Same [hardware,
+JVM, Core and stopped dedicated seed](#double-chest-unloading), 12 GiB
+heap, 628 dedicated and 715 integrated entries. SHA-256:
+
+- Production `187127107ee80b581101771e738b88b8e250dd88d21ee890d2c5b45ba50a2374`
+- Smoke `551a24f5f9d7333c18528992fe72f443abd172bb6e78910f789993012b2e7574`
+- Integrated `level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
+
+Local root `/private/tmp/chronos-combined.nbxjsNgQ` contains `repro.log`,
+`run.sh proof` output `chronos-4_oft7tj`, `verified.json`, `machines.json`,
+`combined.html`, `forage.sh`, `forage/minecraft`, `forage.json` and
+six-second Java process samples. No competing game JVM appeared in either
+replay.
+
+### How much time could the worker save?
+
+**At this frequency, even free previews could save only .060 ms/tick.**
+The inline action took 1.201 ms once every 20 ticks. One worker reduced
+that to .833 ms, or .018 ms/tick of direct savings. Whole-tick owner CPU
+differed by .078 ms/tick, inside .174 ms/tick of inline control drift.
+The p95 difference was .021 ms against .603 ms of drift. The map operation
+cannot explain a large sustained change. Stop here rather than increase
+demand or repeat the launch to seek a positive result.
+
+One mirrored launch, `run.sh A`, `chronos-t1p_sha2`, `A.csv` and `A.json`
+in the same root. No other JVM sampled above 1% CPU. All 15 windows had
+576 stations, 60 warmup ticks and 260 scored or control ticks. Each made
+2,888 transfers, 128 smelts and 13 identical previews across modes. Brewing
+was still in progress. Each active window counted 164 parks, 36,264 skipped
+visits and 24 write wakes server-wide. Per-site machine spans and call
+timers were off. The replay above, not the timing totals, verifies which
+fixture tickers slept. Compare workers against inline, not off.
+
+Each scored arm covers 520 ticks, about 222 transfers and 9.9 smelts per
+second. CPU is owner / elapsed / process ms per tick. Allocation is owner
+KiB/tick, heap is peak sampled MiB, GC is total ms, read is p95 probe µs.
+
+| Arm | CPU | Allocation | Heap / GC | Full ms mean / p50 / p95 / p99 / p99.9 / max | TPS | Read |
+|---|---|---:|---:|---|---:|---:|
+| Off | 2.587 / 2.587 / 7.858 | 1,617 | 8,184 / 0 | 2.45 / 1.81 / 5.07 / 7.60 / 34.48 / 34.48 | 20.03 | 8.17 |
+| Inline | 2.426 / 2.426 / 6.877 | 1,449 | 7,604 / 0 | 2.32 / 1.80 / 3.97 / 4.98 / 32.61 / 32.61 | 20.04 | 7.29 |
+| One | 2.348 / 2.381 / 6.649 | 1,456 | 8,480 / 4 | 2.28 / 1.74 / 3.95 / 5.91 / 32.82 / 32.82 | 20.05 | 7.46 |
+| Two | 2.292 / 2.288 / 6.344 | 1,453 | 8,176 / 0 | 2.22 / 1.77 / 3.73 / 4.57 / 34.69 / 34.69 | 20.04 | 7.25 |
+| Four | 2.359 / 2.358 / 6.864 | 1,451 | 7,638 / 0 | 2.27 / 1.80 / 3.94 / 4.96 / 29.55 / 29.55 | 20.05 | 7.54 |
+
+One worker supplied 139 bands and missed 43. Per action, worker CPU was
+.564 ms including .123 ms unused. Summed queue delays were 2.178 ms,
+not owner waits. The input supplier took .00055 ms. The action timer also
+includes setup, validation, fallback and painting. Two and four workers
+supplied all 182 eligible bands each and spent .594 and .620 ms of worker
+CPU per action. Neither arm beat whole-tick drift. No scored tick exceeded
+50 ms. The first cold off step took 62.10 ms without GC or generation.
+No window exceeded 100 ms or a p95 of 25 ms. One launch cannot establish
+a speedup or a regression.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced

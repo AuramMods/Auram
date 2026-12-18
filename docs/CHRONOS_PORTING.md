@@ -105,11 +105,19 @@ Never send that mutable group or the observer to the pool. A ticket captures
 one list and one origin. Only the live scan can confirm that they still match.
 The trace input hash covers order, not coordinates. It is not validation.
 
-`PredictionLane.dispatchGrouped` batches up to four already admitted orders
-with the same kernel, area, deadline and inherited priority. Each keeps its
-own receipt, cancellation flag and memory charge. A retired member of a
-queued batch stays charged until the worker discards it. Batch counts exclude
-singletons. Consume only a ready answer at the original use, not a whole batch.
+`PredictionLane.dispatchGrouped` ranks the selected kernel's admitted jobs
+before batching. Combine at most four **adjacent** jobs with the same area,
+deadline and inherited priority. Never pull later jobs forward to fill a batch.
+At equal urgency, two chunks with four and two jobs get turns A1, B1, A2,
+B2, A3, A4. The last two can share a batch. This orders dispatch, not
+completion. A running batch does not preempt itself for a later arrival.
+
+Each job keeps its own receipt and memory charge. Retiring an unclaimed job
+frees its slot and bytes immediately, even behind a running batch member.
+If the head of a queued batch retires, the next member supplies its priority.
+A worker that already claimed a job keeps its reservation until it returns,
+but the owner cannot use the retired result. Batch counts exclude singletons.
+Consume only a ready answer at the original use, not a whole batch.
 
 From the AuramChronos root, run the executable example and its conformance checks:
 
