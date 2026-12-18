@@ -17,6 +17,7 @@ from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, f
                              cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, paired_owner, poi_proof, save_screen, section_screen,
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, last_slot, load, paired_data, render
+from chronos_distance import screen as distance_screen
 from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_rack import check_event, check_turns
 from chronos_search import deadline_report, multi_target_report, route_report, screen as search_screen, stage_report
@@ -31,6 +32,44 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_flight_distinguishes_gap_work_from_slow_tick_cost(self):
+        ticks = [dict(serverTick=number, vanillaTickNanos=30_000_000, interactionNanos=0, ownerCpu=1_000_000,
+                      nanos=30_000_000, intervalCpu=12_000_000, ownerBytes=100, usedHeap=110, gcMillis=0,
+                      wallNanos=50_000_000) for number in (81, 82)]
+        positions = [dict(tick=80, nanos=0, east=15), dict(tick=81, nanos=50_000_000, east=17)]
+        wave = dict(tick=80, inside=False, changes=[dict(nanos=38_000_000)], startNanos=40_000_000,
+                    wallNanos=1_100_000, cpuNanos=1_000_000, remaining=0, comparison='unobserved', writes=0)
+        capture = dict(order=False, dropped=0, waves=[wave], positions=positions)
+        gap = distance_screen(capture, ticks, False)
+        self.assertEqual((gap['allCpuMsPerTick'], gap['insideTicksOver25'], gap['insideCpuMsPerTick']), (.5, 0, 0))
+        self.assertEqual((gap['medianLeadMs'], gap['leadAtLeastCpu']), (2, 1))
+        active = dict(wave, inside=True, startNanos=9_000_000, changes=[dict(nanos=8_800_000)])
+        result = distance_screen(dict(capture, waves=[active]), ticks, False)
+        self.assertEqual((result['insideCpuMsPerTick'], result['insideTicksOver25'], result['leadAtLeastCpu']), (.5, 1, 0))
+        for bad in [dict(dropped=1), dict(waves=[]), dict(waves=[dict(wave, tick=81)]),
+                    dict(waves=[dict(wave, changes=[dict(nanos=40_000_001)])]), dict(waves=[dict(wave, writes=3)]),
+                    dict(positions=[positions[0], dict(positions[1], tick=82)])]:
+            with self.assertRaises(ValueError):
+                distance_screen(capture | bad, ticks, False)
+
+    def test_flight_order_needs_a_real_prior_move_in_the_same_direction(self):
+        ticks = [dict(serverTick=100), dict(serverTick=101)]
+        positions = [dict(tick=99, nanos=0, east=-1), dict(tick=100, nanos=50, east=15)]
+        remove = dict(nanos=10, adding=False, level=2147483647, chunkX=-1, chunkZ=0)
+        add = dict(nanos=11, adding=True, level=0, chunkX=0, chunkZ=0)
+        first = dict(tick=99, inside=True, changes=[remove, add], queued=2, remaining=0, startNanos=12,
+                     wallNanos=5, cpuNanos=4, writes=3202, comparison='cold')
+        repeat = dict(first, tick=100, comparison='exact', startNanos=62,
+                      changes=[dict(remove, chunkX=0, nanos=60), dict(add, chunkX=1, nanos=61)])
+        capture = dict(order=True, dropped=0, waves=[first, repeat], positions=positions)
+        score = distance_screen(capture, ticks, True)
+        self.assertEqual(score['comparisons'], {'cold': 1, 'exact': 1})
+        self.assertNotIn('medianLeadMs', score)
+        for bad in [dict(first, writes=0), dict(repeat, writes=10), dict(repeat, remaining=1),
+                    dict(repeat, changes=[repeat['changes'][0], dict(add, chunkX=-1, nanos=61)])]:
+            with self.assertRaises(ValueError):
+                distance_screen(dict(capture, waves=[first, bad]), ticks, True)
+
     def test_route_shadow_separates_worker_matches_from_stale_and_divergent_results(self):
         outcomes = {'matched': 7, 'terrain': 3, 'mismatch-node': 1, 'cold': 4}
         routes = dict(scheduled=14, expired=0, invalidated=0, declined=0, pending=3, batches=1,

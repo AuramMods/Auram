@@ -1539,6 +1539,36 @@ Compare `workshop.inletScreen` in windows 1 and 4 to the
 and successful times are part of the hopper time. Do not add them to it.
 Windows 2, 3 and 5 have no census. This does not change scheduling.
 
+## Player distance during flight
+
+This smoke-only probe asks whether moving a player's chunk tickets gives
+a worker enough notice to help a slow tick. It never replaces a ticket or
+distance update. Use the [integrated helper](#ground-navigation), its
+stopped `world` and a fresh `series`. The hidden client flies back and forth
+in creative mode. After one initial teleport, normal movement packets drive
+the crossings. Do not use a player save.
+
+```bash
+heap=20G
+flight=(machines=0 villagers=0 drops=0 areas=1 warmup=140 capture=0 switch=true distanceFlight=true)
+client_run cost "${flight[@]}" ticks=760 distanceOrder=false modes=off,off,off
+client_run order "${flight[@]}" ticks=480 distanceOrder=true modes=off,off
+python3 -B scripts/chronos_distance.py "$series/cost/minecraft"
+python3 -B scripts/chronos_distance.py "$series/order/minecraft"
+```
+
+`allCpuMsPerTick` divides all observed propagation CPU by the tick count,
+including work **between** ticks. `insideCpuMsPerTick` counts only sweeps
+inside Forge START to END. `leadAtLeastCpu` compares elapsed time after the
+last source change with the CPU cost of that native sweep. It does not
+measure a queued job or include the cost of copying and applying an answer.
+
+The second launch checks complete before and after distance maps and compares
+the sequence of relative positions and levels with the first move in the
+same direction. `other` means the move did not fit that comparison. The
+map scans themselves add delay, so the scorer reports no timings for that
+launch. See the [flight results](CHRONOS_WORKSHOP.md#player-distance-during-flight).
+
 ## Chunk save screening
 
 `--terrain` generates a disposable normal world instead of the flat workshop.

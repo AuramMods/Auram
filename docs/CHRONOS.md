@@ -24,6 +24,13 @@ than the 1.0.0 release. All of these experiments require explicit opt-in.
 
 ## What runs today?
 
+**The pack and the lab are different.** Auram 2133's bundled Chronos 1.0.0
+has the worker pool, but it lacks `TickOrder`, the `sleep` and `dispatch`
+sites, and priority before admission. The table describes newer **source**
+builds. A local build can still report version 1.0.0. Check the jar hash
+and [run the mixed replay](CHRONOS_LAB.md#mixed-scheduler-trial) before
+attributing a change in server time to the scheduler.
+
 | Decision | What Chronos does in the opt-in source build | What stays on the server thread |
 |---|---|---|
 | Can this ticker sleep? | `TickOrder` jumps over quiet runs of empty lit campfires and settled uncolored shulker boxes. A write or lid event wakes the affected slot. | Minecraft visits awake tickers in their original order. A hopper can still insert into a sleeping box. |

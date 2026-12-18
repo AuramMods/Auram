@@ -2715,6 +2715,68 @@ manifests and identical `proof.json` and `client.json` scores. Build with
 - Dedicated seed `level.dat` `114e3d29bb439a1e7db259cbf4dd8b2f78f86017c9954afeebf2f21aadc2ded7`
 - Integrated seed `level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
 
+## Player distance during flight
+
+**Keep player distance propagation native.** The integrated server processed
+all 123 measured sweeps between Forge END and the next START. The elapsed
+time from the last source update to propagation was shorter than the native
+CPU cost in every case, before paying for a snapshot or applying an answer.
+Even deleting propagation entirely would recover only .069 ms of server CPU
+per tick on average in this flight. That is not a measured MSPT saving.
+
+This was worth checking because the earlier `flow.whiplash` profile put
+.194 ms/tick under the player ticket tracker's graph update. That is an
+inclusive CPU sample on `Server thread` across 640 ticks in `standalone01`,
+`take-2/server-cpu.sparkprofile` #46, not a claim about when the work ran.
+Use the [factory profile commands](#how-much-of-a-factory-tick-can-this-reach)
+with `take-2`, `run=standalone01`, `id=46`, then run:
+
+```bash
+performance/perf tree 46 --db "$db" --thread '^Server thread$' --per tick \
+  --focus 'DistanceManager.runAllUpdates' --depth 9 --max-lines 40 --min-pct 2
+```
+
+The [flight probe](CHRONOS_LAB.md#player-distance-during-flight) followed a
+single player across the same loaded corridor, not the benchmark route.
+Each window had 140 warmup and 760 measured ticks. CPU and lead are medians
+per sweep in ms. The last column reports vanilla tick elapsed time in ms.
+
+| Window | Sweeps | CPU | Lead | Full p50 / p95 / p99 / p99.9=max |
+|---|---:|---:|---:|---:|
+| 0 | 41 | 1.283 | .780 | 3.75 / 5.61 / 7.76 / 23.47 |
+| 1 | 41 | 1.270 | .682 | 3.21 / 4.59 / 6.30 / 45.62 |
+| 2 | 41 | 1.273 | .643 | 2.83 / 3.79 / 4.81 / 30.35 |
+
+Both ticks above 25 ms coincided with GC, 42 and 26 ms respectively. None
+exceeded 50 ms. All windows held about 20 TPS. Work between ticks can still
+delay a busy server, but these results do not implicate it in either stall.
+The probe excludes later ticket notifications, including Voxy's player
+demand hook. It does not justify skipping them, changing simulation
+distance or predicting moves from the flight script.
+
+In a separate launch, two 480-tick windows recorded 28 and 26 crossings.
+Each direction's first move in each window wrote 3,202 levels. All 50
+subsequent sequences matched their direction's first sequence after
+translation. This makes reuse on the server thread a relevant comparison
+if larger workloads ever justify another look. It proves nothing about
+overlapping players or other directions. No worker ran and no writes were
+replayed.
+
+December 18, 2026. Auram 2133 `d45683d71f9126d890640efbed92584dcba0c576`,
+AuramChronos `d9d00adc16c2408e954946f23f3ed2dc5f9c0f62`, 16-core M4 Max,
+Temurin 17.0.18, 20 GiB G1, Forge 47.4.10, 715 loaded entries. Local
+`/private/tmp/chronos-owner.0yfpWFgg` contains `run.sh cost1 order2`, the
+two run directories, `.load` samples and scored JSON. Both reopened with
+all sites off. No other JVM appeared in six-second samples during timing.
+Other Java processes appeared on the final sample of the order run, after
+recording. Mixin export was enabled for `net.minecraft.server.level.**`.
+SHA-256:
+
+- Stopped seed `level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
+- Core 1.0.429 `fb4e83d95cd50b0921bd66873bb8b8dc6cbc63cab5b43f1667add673d9e267d7`
+- Chronos 1.0.0 `947ea16f2786c0fc9aee14830cd4a701a7bae7aa720bf1af651f658bc832dd98`
+- Smoke `e1e4fce20c7452f96e8e60b3e4b6a8e1ef353210eac83149735845ba121dcddd`
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced

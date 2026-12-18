@@ -1,10 +1,21 @@
 # Port one operation to Chronos
 
-Start with the smallest piece of work you can replace at its original call site.
-For example, `NearestItemSensor` still asks the world for items and the villager
-still decides what it wants. Chronos can supply an order for that one list.
-It cannot pick up an item. If the answer is wrong or missing, the same list
-goes through the original sort exactly once.
+Start with a slow tick or a recurring cost in the target workload. How much
+of it could disappear if the proposed operation took **zero** time? Count
+only the work the server could actually avoid. If the entire saving would
+fit inside control drift and the operation does not explain a slow tick,
+choose a different target. A high call count is not a reason to port it.
+
+For example, `NearestItemSensor` still asks the world for items and the
+villager still decides what it wants. Chronos can supply an order for that
+one list. Only the sort belongs in the estimate. If the answer is wrong
+or missing, the original sort runs exactly once.
+
+First try skipping quiet visits or sharing the result inline. For remaining
+work, measure the gap from the last required input to first use. Separate
+work inside the tick from [work between ticks](CHRONOS_WORKSHOP.md#player-distance-during-flight).
+Compare a worker with the best reduced inline version, including the cost
+of late answers. A faster algorithm is not evidence that dispatch helped.
 
 This is an **internal Java API in AuramChronos**, not an external ABI, data pack
 format or automatic thread-safety check. No third-party machine is registered.
