@@ -593,6 +593,36 @@ class ChronosTest(unittest.TestCase):
         native = dict(CAMPFIRE=dict(calls=2, bodies=2))
         self.assertEqual(decisions(shadow, 'SHADOW', stations, ticks, native)[0], calls)
 
+    def test_dispatch_reconciles_wrapper_visits_bound_calls_and_live_slots(self):
+        stations, ticks = {'42': 'CAMPFIRE'}, {17: 0, 18: 1}
+        quiet = dict(site='CAMPFIRE', dimension='minecraft:overworld', position=42, slot=1, tick=17,
+                     input='cook', output='QUIET', mode='APPLY', reason='body-avoided')
+        skip = dict(quiet, site='DISPATCH', tick=18, reason='dispatch-skipped')
+        trace = dict(modes=dict(CAMPFIRE='APPLY', STANDBY='APPLY', DISPATCH='APPLY'), dropped=0, spans=[quiet, skip])
+        cost = dict(visits=2, bound=1, calls=1, bodies=0)
+        calls, counts = decisions(trace, 'APPLY', stations, ticks, dict(CAMPFIRE=cost), True)
+        self.assertEqual(calls['42', 1], ('cook', 'QUIET'))
+        self.assertEqual(counts['CAMPFIRE'], {'body-avoided': 1, 'dispatch-skipped': 1})
+        for bad in (dict(cost, bound=2), dict(cost, visits=1), dict(cost, calls=2), dict(cost, bodies=1)):
+            with self.assertRaises(ValueError):
+                decisions(trace, 'APPLY', stations, ticks, dict(CAMPFIRE=bad), True)
+        for bad in ([quiet], [quiet, skip, skip], [quiet, dict(skip, input='cooldown')],
+                    [quiet, dict(skip, output='INPUT')], [quiet, dict(skip, slot=2)],
+                    [quiet, skip, dict(quiet, tick=18, slot=2)]):
+            with self.assertRaises(ValueError):
+                decisions(dict(trace, spans=bad), 'APPLY', stations, ticks, dict(CAMPFIRE=cost), True)
+
+    def test_idle_excerpt_keeps_bound_skips_separate_from_body_avoids(self):
+        guard = dict(site='CAMPFIRE', tick=12, start=11, end=12, input='cook', output='QUIET', reason='body-avoided')
+        skip = dict(guard, site='DISPATCH', tick=13, reason='dispatch-skipped')
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'fire-trace.json'
+            path.write_text(json.dumps(dict(dropped=0, spans=[guard, skip, dict(skip, tick=14)])))
+            report = load(path, True)
+        self.assertTrue(report['idleOnly'])
+        self.assertEqual([span['tick'] for span in report['spans']], [12, 13])
+        self.assertEqual(report['counts'], {'body-avoided': 1, 'dispatch-skipped': 2})
+
     def test_campfire_predictions_need_exact_wakes_even_after_a_write_is_undone(self):
         stations = dict.fromkeys('1234', 'CAMPFIRE')
         cold = ['CHECK'] * 420

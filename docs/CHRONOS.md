@@ -33,12 +33,17 @@ The furnace forecast can calculate a quiet interval, but live cooking advances
 one eligible call at a time. The [standalone workshop](CHRONOS_WORKSHOP.md#standalone-workshop-switchbacks)
 did not show a repeatable server CPU win. The smoke-only [campfire replay](CHRONOS_WORKSHOP.md#bound-campfire-replay)
 predicted 876 quiet calls and caught four early wakes, including writes
-that undid each other within one tick. It still checked every visit. The
-next milestone is to remove visits and restore the original ordering on a
-wake without polling every sleeper.
+that undid each other within one tick. It still checked every visit.
+
+The newer [bound dispatch experiment](CHRONOS_WORKSHOP.md#bound-dispatch-replay)
+skipped 7,570 of 13,440 bound calls in a separate replay. Minecraft still
+visited all 13,440 wrappers. A slot write wakes a lit campfire immediately.
+A brewing stand still needs a live check. Neither machine runs on a worker.
+The next milestone is to remove visits and restore the original ordering
+on a wake without polling every sleeper.
 
 The goal is to keep player interactions responsive as more bases stay loaded.
-Two distant bases can use different cores. A base with thousands of idle
+Independent calculations for distant bases can use different cores. A base with thousands of idle
 machines should need little work in the first place. A hopper must still see
 the same item, on the same tick, whether its owner is standing beside it or
 exploring another dimension.

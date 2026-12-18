@@ -9,11 +9,39 @@ from chronos_compare import measured_work, verify_workshop
 from chronos_trials import environment, pooled
 
 
-def interruptions(trace, mode, tick):
+def wrapper_interruptions(spans, mode):
+    groups = [list(group) for _, group in groupby(spans, key=lambda span: span['lifetime'])]
+    if len(groups) != 2:
+        raise ValueError('Missing wrapper replacement')
+    quiet = 'body-avoided' if mode == 'APPLY' else 'would-avoid'
+    skip = 'dispatch-skipped' if mode == 'APPLY' else 'would-skip'
+    expected = []
+    for wake in ('INPUT', 'INPUT', 'INPUT', 'COOLING'):
+        expected.append(('CAMPFIRE', 'cook', 'QUIET', quiet))
+        expected.append(('DISPATCH', 'cook', 'QUIET', skip))
+        if mode == 'SHADOW':
+            expected.append(('CAMPFIRE', 'cook', 'QUIET', quiet))
+        expected.append(('CAMPFIRE', 'cooldown' if wake == 'COOLING' else 'cook', wake, 'native'))
+    for group, sequence in zip(groups, [expected, [('CAMPFIRE', 'cook', 'INPUT', 'native')]]):
+        slots = Counter()
+        if len(group) != len(sequence):
+            raise ValueError('Missing or duplicated wrapper call')
+        for span, event in zip(group, sequence):
+            site = span['site']
+            slots[site] += 1
+            if (span['mode'] != mode or span['slot'] != slots[site]
+                    or (site, span['input'], span['output'], span['reason']) != event):
+                raise ValueError('Wrong same-tick wrapper decision')
+
+
+def interruptions(trace, mode, tick, dispatch=False):
     spans = [span for span in trace['spans'] if span['tick'] == tick and span['dimension'] == 'minecraft:overworld']
     positions = {span['position'] for span in spans if span['input'] == 'standby' and span['slot'] == 412}
     if len(positions) != 1:
         raise ValueError('Missing or ambiguous same-tick brewing replay')
+    if dispatch:
+        wrapper = next(iter(positions)) + 1
+        wrapper_interruptions([span for span in spans if span['position'] == wrapper], mode)
     controls = [span for span in spans if span['position'] in positions]
     expected = [
         ('standby', 'FUEL FUEL QUIET BOTTLES QUIET BOTTLES BOTTLES QUIET BOTTLES BOTTLES QUIET INPUT'.split()
@@ -37,14 +65,18 @@ def interruptions(trace, mode, tick):
     return len(controls)
 
 
-def decisions(trace, mode, stations, ticks, costs):
+def decisions(trace, mode, stations, ticks, costs, dispatch=False):
     sites = {'CAMPFIRE', 'STANDBY'}
+    if dispatch:
+        sites.add('DISPATCH')
     if trace['dropped'] or {key for key, value in trace['modes'].items() if value != 'OFF'} != sites:
         raise ValueError('Need complete campfire and standby traces only')
     if any(trace['modes'][site] != mode for site in sites):
         raise ValueError('Wrong idle mode')
     calls = {}
     results = defaultdict(Counter)
+    slots = Counter()
+    gates = {}
     for span in trace['spans']:
         position = str(span['position'])
         if span['dimension'] != 'minecraft:overworld' or position not in stations:
@@ -53,19 +85,44 @@ def decisions(trace, mode, stations, ticks, costs):
         site = 'CAMPFIRE' if row == 'CAMPFIRE' else 'STANDBY'
         step = ticks.get(span['tick'])
         state = span['output']
+        slots[position, span['site']] += 1
+        if (step is None or span['slot'] != slots[position, span['site']] or span['mode'] != mode):
+            raise ValueError(f'Bad decision at {position}, step {step}')
+        if dispatch and span['site'] == 'DISPATCH':
+            reason = 'dispatch-skipped' if mode == 'APPLY' else 'would-skip'
+            operation = 'cook' if row == 'CAMPFIRE' else 'standby'
+            if ((position, step) in gates or state != 'QUIET' or span['reason'] != reason
+                    or span['input'] != operation or (position, step) in calls):
+                raise ValueError(f'Bad dispatch at {position}, step {step}')
+            gates[position, step] = operation, state
+            if mode == 'APPLY':
+                calls[position, step] = operation, state
+            results[row][reason] += 1
+            continue
         reason = 'native'
         if state == 'QUIET':
             reason = 'body-avoided' if mode == 'APPLY' else 'would-avoid'
-        if (step is None or (position, step) in calls or span['slot'] != step + 1
-                or span['site'] != site or span['mode'] != mode or span['reason'] != reason):
+        if ((position, step) in calls or span['site'] != site or span['reason'] != reason
+                or not dispatch and span['slot'] != step + 1):
             raise ValueError(f'Bad decision at {position}, step {step}')
         calls[position, step] = span['input'], state
         results[row][reason] += 1
     if len(calls) != len(stations) * len(ticks):
         raise ValueError('Missing idle decisions')
+    if dispatch:
+        fires = [pos for pos, row in stations.items() if row == 'CAMPFIRE']
+        expected = {(pos, step): ('cook', 'QUIET') for index, pos in enumerate(fires)
+                    for step in range(1, len(ticks))
+                    if index % 4 == 0 and step < 24 or index % 4 == 2 and step != 64}
+        expected.update({key: value for key, value in calls.items() if value == ('standby', 'QUIET')})
+        if not expected or gates != expected or any(calls[key] != value for key, value in gates.items()):
+            raise ValueError('Dispatch missed a wake or disagreed with the live guard')
     for row, counts in results.items():
         cost = costs[row]
-        if cost['calls'] != sum(counts.values()) or cost['bodies'] != cost['calls'] - counts['body-avoided']:
+        entered = counts['native'] + counts['would-avoid'] + counts['body-avoided']
+        if dispatch and (cost['bound'] != entered or cost['visits'] != entered + counts['dispatch-skipped']):
+            raise ValueError(f'{row}: bound dispatch count mismatch')
+        if cost['calls'] != entered or cost['bodies'] != cost['calls'] - counts['body-avoided']:
             raise ValueError(f'{row}: native method entries disagree with guards')
     return calls, dict(results)
 
@@ -110,7 +167,10 @@ def verify(root):
     result['loaded'] = loaded
     result.pop('proofs')
     sleep = options.get('sleepReplay', 'false').lower() == 'true'
-    if sleep and (options.get('workshop') != '4' or options.get('stagger', 'false').lower() != 'false'):
+    dispatch = options.get('dispatch', 'false').lower() == 'true'
+    if sleep and dispatch:
+        raise ValueError('Run sleep prediction and live dispatch separately')
+    if (sleep or dispatch) and (options.get('workshop') != '4' or options.get('stagger', 'false').lower() != 'false'):
         raise ValueError('Use four copies per row and synchronized writes for the sleep replay')
     for index, mode in enumerate(modes):
         prefix = f'{index}-{mode}'
@@ -127,6 +187,8 @@ def verify(root):
         elif predictions or fires.get('attempts'):
             raise ValueError('Unexpected sleep probe in control')
         if mode == 'off':
+            if dispatch and any(cost['visits'] != cost['calls'] or cost['bound'] != cost['calls'] for cost in costs.values()):
+                raise ValueError('Skipped bound dispatch with Chronos off')
             if any(cost['calls'] != cost['bodies'] for cost in costs.values()):
                 raise ValueError('Missing native method entries with Chronos off')
             continue
@@ -136,10 +198,10 @@ def verify(root):
             raise ValueError('Need a full brewing cycle')
         trace = json.loads((root / f'{prefix}-trace.json').read_text())
         guard_mode = 'SHADOW' if mode == 'shadow' else 'APPLY'
-        calls, counts = decisions(trace, guard_mode, stations, ticks, costs)
+        calls, counts = decisions(trace, guard_mode, stations, ticks, costs, dispatch)
         if sleep:
             result['dispatchPredictionsPerWindow'] = sleep_proof(stations, predictions, len(ticks), calls)
-        result['sameTickCalls'] = interruptions(trace, guard_mode, samples[0]['serverTick'] - 1)
+        result['sameTickCalls'] = interruptions(trace, guard_mode, samples[0]['serverTick'] - 1, dispatch)
         result[mode] = counts
         if mode == 'shadow':
             predicted = calls
@@ -158,8 +220,15 @@ def verify(root):
 
 
 def timing(root):
-    modes = ['off', 'apply0', 'off', 'apply0', 'apply0', 'off']
+    modes = [path.name.split('-')[1] for path in sorted(root.glob('*-ticks.json'))]
     loaded, installed, options = environment(root, modes)
+    dispatch = options.get('dispatch') == 'true'
+    baseline = 'inline' if dispatch else 'off'
+    warmup = ['off', 'inline', 'apply0'] if dispatch else ['off', 'apply0']
+    if modes != warmup + [baseline, 'apply0', 'apply0', baseline]:
+        raise ValueError('Need warmup and mirrored idle windows')
+    if dispatch and '-Dauramchronos.dispatch=true' not in json.loads((root / 'lab.json').read_text())['command']:
+        raise ValueError('Missing production dispatch switch')
     if (installed[0] or options['site'] != 'idle' or options['capture'] != '0'
             or options.get('sleepReplay', 'false').lower() == 'true'):
         raise ValueError('Use the full idle fixture without tracing')
@@ -170,10 +239,18 @@ def timing(root):
         samples = json.loads((root / f'{prefix}-ticks.json').read_text())
         if shop['events'] or shop['costs'] or len(samples) != int(options['ticks']):
             raise ValueError('Incomplete or instrumented timing window')
-        if index < 2:
+        if index < len(warmup):
             continue
+        if dispatch:
+            trace = json.loads((root / f'{prefix}-trace.json').read_text())
+            active = {site: value for site, value in trace['modes'].items() if value != 'OFF'}
+            expected = {'CAMPFIRE': 'APPLY', 'STANDBY': 'APPLY'}
+            if mode == 'apply0':
+                expected['DISPATCH'] = 'APPLY'
+            if active != expected or trace['spans'] or trace['lane']['workers'] != 0:
+                raise ValueError(f'Unexpected runtime settings for {prefix}')
         conditions = shop['stations'], shop['initial'], measured_work(shop)
-        if index == 2:
+        if index == len(warmup):
             reference = conditions
         if conditions != reference or not conditions[2]['BREW']:
             raise ValueError('Mismatched workload or no completed brews')
@@ -181,8 +258,8 @@ def timing(root):
     metrics = {mode: pooled(rows) for mode, rows in windows.items()}
     owner = {mode: [pooled([window])['owner'] for window in rows] for mode, rows in windows.items()}
     return dict(loaded=loaded, workload=reference, metrics=metrics, owner=owner,
-                saved=metrics['off']['owner'] - metrics['apply0']['owner'],
-                drift=abs(owner['off'][0] - owner['off'][1]))
+                saved=metrics[baseline]['owner'] - metrics['apply0']['owner'],
+                drift=abs(owner[baseline][0] - owner[baseline][1]))
 
 
 if __name__ == '__main__':

@@ -127,7 +127,7 @@ def load(path, excerpt):
     for index in highlights:
         spans[index]['highlight'] = True
     counts = Counter(span['reason'] for span in spans)
-    idle_only = all(span['site'] in ('CAMPFIRE', 'STANDBY') for span in spans)
+    idle_only = all(span['site'] in ('CAMPFIRE', 'STANDBY', 'DISPATCH') for span in spans)
     survey = survey_data(spans)
     if excerpt:
         selected = {focus, *(spans[index]['prediction']['submitted'] for index in highlights)}
@@ -136,7 +136,7 @@ def load(path, excerpt):
         if idle_only:
             first = {}
             for span in spans:
-                first.setdefault((span['input'], span['output']), span['tick'])
+                first.setdefault((span['input'], span['output'], span['reason']), span['tick'])
             selected.update(first.values())
         for reason in ('wake', 'stale', 'sleep', 'eager', 'cold', 'matched', 'reused-empty', 'reused-occupied',
                        'changed', 'reused', 'mismatch', 'accepted', 'worker-matched', 'late', 'unexpected-slot', 'moved', 'budget'):

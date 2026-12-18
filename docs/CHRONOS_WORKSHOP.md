@@ -1,6 +1,8 @@
 # Chronos Phase 4: machine reads and async computation
 
-**Decision: keep all Phase 4 sites opt-in.** The [idle body replay](#idle-body-replay)
+**Decision: keep all Phase 4 sites opt-in.** The [bound dispatch replay](#bound-dispatch-replay)
+removed 7,570 actual calls inside 13,440 wrapper visits. It did not
+remove list visits or schedule live machines on workers. The [idle body replay](#idle-body-replay)
 avoided 9,808 native bodies but still made all 13,440 visits. It did not
 establish a repeatable speedup. The [warmed workshop](#preconditioned-workshop)
 allocated about 1 MiB less per server tick. [Short switchbacks](#workshop-switchbacks)
@@ -1682,6 +1684,94 @@ smoke `0f5bd0ff6b85c075e20799de31f59e38ec2ad703cb2e197e198d69696205ccb2`.
 `/private/tmp/chronos-dispatch.TIEZnxqt` holds `run.sh`, failed `chronos-utt12tdt`
 on the previous pack, `chronos-sfy51imw`, `proof2.load` and `proof2.json`.
 These runs establish no performance gain.
+
+## Bound dispatch replay
+
+This [source-only experiment](CHRONOS_LAB.md#bound-dispatch-replay) moves
+the decision one call earlier. The level still visits every wrapper in
+order. A quiet machine can now bypass the bound ticker rather than just
+returning early inside the machine body. No clock advances, no work queues
+up and no worker participates.
+
+Off, shadow, apply with zero workers and off matched at every one of 13,440
+observations per window. Each completed eight brews and matched all 437
+scripted rows. The lab counted wrapper visits, bound entries, calls into the
+machine ticker and native body entries independently. In this replay each
+bound entry led to one machine call. Shadow ran every body and predicted
+exactly the bound skips recorded in apply.
+
+| Apply, 32 stations over 420 ticks | Wrapper visits | Bound calls skipped | Body only avoided | Native bodies run |
+|---|---:|---:|---:|---:|
+| Empty stand | 3,360 | 3,352 | 0 | 8 |
+| Bottle removal and replacement | 3,360 | 3,336 | 0 | 24 |
+| Active brew and partial fuel | 3,360 | 0 | 0 | 3,360 |
+| Lit and unlit fires | 3,360 | 882 | 2,358 | 120 |
+
+An empty lit regular fire arms its proof at the normal guard. Every write
+through its fixed list revokes that proof, even insertion and removal before
+the next call. The changed fire runs the guard again. A new binding or
+session cannot reuse the proof. Unlit fires still get bound calls. Stands
+check live counters, ingredient and bottle flags at each visit. These are
+the [same quiet conditions](#idle-body-replay) with different input edits
+on half the lit fires, so do not subtract totals across the two replays.
+
+Alongside the 429 direct same-tick controls, the wrapper script skipped
+four calls, then woke on food insertion, a retained sublist write, loading
+food and extinguishing. A replacement cooked on its first call. The first
+attempt failed in the off control because saved progress arrays still
+aliased the live fire. Copying both test snapshots fixed that fixture.
+
+The exported production wrapper branches around its current bound call.
+Level iteration, Sable checks, removal and rebinding stay intact. The gate
+requires the installed guard, matching modes, a matching valid block state,
+no pending invalid-state warning, inactive profiler and disabled Forge
+timings. The bound method normally checks chunk eligibility and may return
+without ticking. A bypass counts a bound call, **not** proof of an eligible
+gameplay tick saved. TT20 can repeat the same ticker inside the bound call.
+Only an effect-free operation may bypass those repeats. Audit these hooks
+again if the pack changes.
+
+With no smoke jar, each of three test positions recorded 87 decisions.
+The stand skipped 85 calls and updated bottle flags twice. The lit fire
+skipped 36 calls and cooked for 50 after insertion. The unlit fire took
+six native cooling steps to reach zero. The operator exported the trace
+and disabled Chronos. No smoke mixin supplied the production behavior.
+
+December 18, 2026, build 2083, pack `cbfbbe5973783527e3954e2c5cfd2de7f3e9153f`,
+[same hardware, Java and dedicated seed](#standalone-replay), 627 entries
+with smoke. Core 1.0.427 SHA-256
+`0e288547bd3bf43edd8a7fdbd70521b835b4c79a63e3054c0209f46014f10603`.
+AuramChronos `589b975cedd9cbc693f58859e8b09fe2d505fa73`, production
+`98efea3159aa318f5d081de3684bf19c73ded79e19a5c4ffc5d3d8100a18ac23`,
+smoke `d72b69eb6c55d175c0c2b9702e3881881d07bb644f5e56d603abb7714a07b92b`.
+Local root `/private/tmp/chronos-gate.LszyUoVY` contains `run.sh`, failed
+`chronos-a7g6w1pw`, replay `chronos-xu_ns_a2`, `proof2.json`, production
+`chronos-jn_25dyk`, `production.py`, `prod.log` and the two HTML excerpts.
+
+### Dispatch cost with tracing off
+
+**No demonstrated speedup.** On the same stopped seed, a single launch
+at 3,456 stations saved .144 ms/t of owner CPU, less than the .224 ms/t
+difference between the inline controls. The worst tick was 1.03 ms longer.
+The prior guards already omitted the quiet bodies. The comparison measures
+the additional dispatch change, not a worker or the cost of installing the
+mixins. No player or active competing Java client appeared in the samples.
+
+`chronos-c9ua89cg`, `timing.load` and `timing.json` record the seven windows.
+Each had 100 warmup and 380 measured ticks. Warm off, inline and apply once,
+then score inline, apply, apply, inline. Owner CPU in that order was 5.365,
+5.342, 5.324 and 5.589 ms/t. Each scored window finished 384 brews, 1,152
+smelts and 768 open, 1,440 unlocked, 768 unblocked and 18,048 feeding
+transfers. No census, span capture or per-tick state replay ran during timing.
+
+| 760 ticks each | Owner CPU / elapsed ms/t | Process CPU ms/t | Full tick p50 / p95 / p99 / p99.9 / max ms | Owner KiB/t | Peak heap MiB | Read p95 µs |
+|---|---:|---:|---:|---:|---:|---:|
+| Body guards | 5.477 / 5.498 | 10.901 | 4.40 / 10.10 / 12.90 / 14.53 / 14.53 | 5,500 | 9,587 | 7.42 |
+| Guards plus dispatch | 5.333 / 5.344 | 10.639 | 4.38 / 9.35 / 12.47 / 15.55 / 15.55 | 5,496 | 9,523 | 7.63 |
+
+Both stayed near 20 TPS with six milliseconds of GC and zero ticks over
+50 or 100 ms. These windows give no evidence about a busy player, a stalled
+server or the cost of removing machines from the active list.
 
 ## Recommendation
 

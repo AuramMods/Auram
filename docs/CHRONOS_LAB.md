@@ -699,6 +699,40 @@ say `CHECK`. `SLEEP` means the probe predicted a quiet call. The scorer
 checks it against the actual cook guard, the native method counts and the
 saved states, not against elapsed world time.
 
+### Bound dispatch replay
+
+Use the [idle body replay](#idle-body-replay) with two extra arguments:
+`--jvm=-Dauramchronos.dispatch=true --jvm=-Dlab.dispatch=true`. Do not add
+`lab.sleepReplay`. The first flag installs the production slot watcher and
+enables the dispatch experiment. The second selects the fixture edits,
+commands and independent counters. Run the same scorer and HTML commands.
+
+Check `visits`, `bound`, `calls` and `bodies` under each workshop cost row.
+In this fixture `visits - bound` must match `dispatch-skipped`, `bound`
+must equal `calls`, and `calls - bodies` must match `body-avoided`.
+Shadow records `would-skip` and still calls the guard and native body.
+Do not sum its predictions. The scorer checks actual changes and a write
+undone before the next call. The extra same-tick script exercises the
+installed wrapper, retained lists, load, extinguishing and replacement.
+
+For a production-only check, start a disposable server with just the
+production flag. Use `/chronos apply campfire`, `/chronos apply standby`,
+`/chronos apply dispatch`, then `/chronos capture 8192`. Add food to an
+empty lit regular campfire and a water bottle to an idle stand with 20
+fuel. Run `/chronos export` before changing modes. Look for `dispatch-skipped`
+before the edits, then `INPUT` and `BOTTLES` on the native calls. A stand
+with stable flags should skip again. `/chronos off dispatch` restores bound
+calls without disabling the body guards. `/chronos off` disables all sites.
+Restart without the production flag to restore the original list class.
+
+For the [timing screen](CHRONOS_WORKSHOP.md#bound-dispatch-replay), use
+the idle body timing command below, add both flags and **replace** the mode
+list with `--jvm=-Dlab.modes=off,inline,apply0,inline,apply0,apply0,inline`.
+`python3 scripts/chronos_idle.py "$idle" --timing` checks the exported modes
+and completed work. It drops the first three warmup windows and compares
+the existing guards (`inline`) with the same guards plus dispatch (`apply0`).
+Both use zero workers and the same instrumented jar with capture off.
+
 ### Idle body timing
 
 To reproduce the [timing screen](CHRONOS_WORKSHOP.md#idle-body-replay), run

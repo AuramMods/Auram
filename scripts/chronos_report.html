@@ -392,7 +392,7 @@
           : span.site === "GROUND" ? "native"
           : span.reason === "wake" || (span.site === "BOTTLES" && span.reason === "changed")
             ? "wake"
-            : ["accepted", "eager", "sync", "sleep", "cached", "reused", "reused-empty", "reused-occupied", "body-avoided"].includes(span.reason)
+            : ["accepted", "eager", "sync", "sleep", "cached", "reused", "reused-empty", "reused-occupied", "body-avoided", "dispatch-skipped"].includes(span.reason)
               ? "accepted"
               : span.mode === "OBSERVE" || ["native", "inline", "idle-native-callback"].includes(span.reason)
                 ? "native"
@@ -402,7 +402,7 @@
       text("file", data.name + " · " + (data.lane?.workers ?? "—") + " workers");
       const terrain = data.terrain, proof = terrain?.proof;
       const machineOnly = data.spans.length > 0 && data.spans.every((span) => ["PICKUP", "BOTTLES"].includes(span.site));
-      const idleGuard = (span) => ["CAMPFIRE", "STANDBY"].includes(span.site);
+      const idleGuard = (span) => ["CAMPFIRE", "STANDBY", "DISPATCH"].includes(span.site);
       const mapsOnly = data.spans.length > 0 && data.spans.every((span) => span.site === "EXPLORER");
       const survey = data.survey;
       for (const [label, value] of survey ? [
@@ -422,10 +422,11 @@
         ["Overlapping pairs", data.pairs],
         ["Unused worker CPU (µs)", us(data.lane?.unusedCpu)],
       ] : data.idleOnly ? [
-        ["Guard calls", Object.values(data.counts).reduce((total, count) => total + count, 0)],
-        ["Native bodies avoided", data.counts["body-avoided"] ?? 0],
-        ["Would avoid", data.counts["would-avoid"] ?? 0],
+        ["Bound calls skipped", data.counts["dispatch-skipped"] ?? 0],
+        ["Body only avoided", data.counts["body-avoided"] ?? 0],
         ["Native bodies run", (data.counts.native ?? 0) + (data.counts["would-avoid"] ?? 0)],
+        ["Predicted bound skips", data.counts["would-skip"] ?? 0],
+        ["Predicted body avoids", data.counts["would-avoid"] ?? 0],
       ] : machineOnly ? [
         ["Shape reuses, empty", data.counts["reused-empty"] ?? 0],
         ["Shape reuses, items found", data.counts["reused-occupied"] ?? 0],
@@ -461,7 +462,7 @@
       if (survey) scope = "Survey strips cover 4,096 coordinates each. Update totals have no duration. The owner still reads biomes and paints the map.";
       else if (mapsOnly) scope = "Each band selects 2,048 biome coordinates. Owner bars exclude live biome reads and painting. Chunks mark the first pixel.";
       else if (machineOnly) scope = "Inner operations only. Native tickers still run. Pickup reuse includes live queries, not transfers.";
-      else if (data.idleOnly) scope = "Every machine still gets a visit. Bars time the guard only. Observe and shadow run the native body.";
+      else if (data.idleOnly) scope = "Wrapper visits still run. A skipped bound call bypasses the body too. Predictions overlap and save no work. Bars time checks only.";
       else if (terrain) scope = "Ground pairs require real villager AI consumers. Owner rows show whole searches, not replacements.";
       text("scope", `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks and slots only" : "all recorded calls"} · ${scope}`);
       if (terrain) {

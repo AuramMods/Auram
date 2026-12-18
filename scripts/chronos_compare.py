@@ -776,9 +776,31 @@ def verify_workshop(directory, require_proof=False):
             barrels[path.name] = barrel_window(workshop, ticks, counts['BLOCKED'], path.name.split('-')[1])
         if counts.keys() != workshop['completed'].keys():
             raise ValueError(f'{path.name}: missing completion rows')
-        if workshop['costs'] and {row: cost['calls'] for row, cost in workshop['costs'].items()} != {
-                row: count * ticks for row, count in counts.items()}:
-            raise ValueError(f'{path.name}: ticker count mismatch')
+        if workshop['costs']:
+            skipped = Counter()
+            if capture and capture['modes'].get('DISPATCH') == 'APPLY':
+                rows = {pos: row for row, pos in identities}
+                bypassed = set()
+                for span in capture['spans']:
+                    position = str(span['position'])
+                    if span['site'] != 'DISPATCH' or span['dimension'] != 'minecraft:overworld' or position not in rows:
+                        continue
+                    key = position, span['tick']
+                    if (key in bypassed or span['tick'] not in observed or span['mode'] != 'APPLY'
+                            or span['reason'] != 'dispatch-skipped' or span['output'] != 'QUIET'
+                            or rows[position] not in ('CAMPFIRE', 'EMPTY_STAND', 'BOTTLES', 'BREW')):
+                        raise ValueError(f'{path.name}: invalid bound skip at {key}')
+                    bypassed.add(key)
+                    skipped[rows[position]] += 1
+            if set(workshop['costs']) != set(counts):
+                raise ValueError(f'{path.name}: ticker count mismatch')
+            for row, cost in workshop['costs'].items():
+                expected = counts[row] * ticks
+                if cost['calls'] + skipped[row] != expected:
+                    raise ValueError(f'{path.name}: ticker count mismatch')
+                if skipped[row] or cost.get('visits'):
+                    if cost.get('visits') != expected or cost.get('bound') != cost['calls']:
+                        raise ValueError(f'{path.name}: bound dispatch count mismatch')
         if 'TRAPPED' in counts:
             if options is None:
                 options = lab_options(directory, [window.name.split('-')[1] for window in paths])

@@ -40,6 +40,18 @@ installed hooks again after a pack change. If a callback can run, delegate
 to the original once. Count native entries separately from guard decisions.
 `Sleep` here says nothing about the next call. Recheck even in the same tick.
 
+For [bound dispatch](CHRONOS_LAB.md#bound-dispatch-replay), first audit
+the installed wrapper and everything between the wrapper and the guard.
+`MachineDispatch` accepts only an installed `IdleTickers.Guard` with matching
+site modes, a valid current block and inactive timing observers. Keep the
+wrapper in its original slot. The regular lit campfire can reuse an empty
+proof because each slot contains the canonical empty stack and every list
+write revokes the proof, even a write that restores the old value. A new
+session or binding needs a new proof. Exposed mutable progress arrays and
+in-place bottle changes cannot use that rule. Unlit fires retain the bound
+call and stands recheck live fields. Do not infer these guarantees from a
+type registration, a dirty flag or a chunk timestamp.
+
 The optional `forage` path takes precedence over `items` at the same call.
 Only exact vanilla villagers with 256–2,048 exact untagged carrot drops in an
 `ArrayList` qualify. The owner keeps weak observer references and at most 96
