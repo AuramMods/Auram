@@ -1604,6 +1604,37 @@ Compare `workshop.inletScreen` in windows 1 and 4 to the
 and successful times are part of the hopper time. Do not add them to it.
 Windows 2, 3 and 5 have no census. This does not change scheduling.
 
+## Loaded chunks outside ticking range
+
+Use the [dedicated setup](#run-a-paired-replay) and a stopped, disposable
+flat `world`. The smoke fixture holds nine chunks at full status around
+chunk 26,1. Each gets the requested number of vanilla hoppers, smokers and
+furnaces in rotation, starting at height 180. Chronos stays off. The first
+run changes the center ticket and counts actual list visits and wrapper
+calls. The second leaves all nine chunks inactive with no per-entry probes.
+
+```bash
+range_args=(--java "$java17" --smoke "$smoke" --run --world "$world"
+  --jvm=-Dlab.areas=1 --jvm=-Dlab.machines=0 --jvm=-Dlab.villagers=0
+  --jvm=-Dlab.drops=0 --jvm=-Dlab.warmup=90 --jvm=-Dlab.capture=0)
+audit=$(python3 -B scripts/chronos.py "$jar" "${range_args[@]}" \
+  --jvm=-Dlab.ticks=140 --jvm=-Dlab.rangeProbe=true --jvm=-Dlab.range=16,384 \
+  --jvm=-Dlab.modes=off,off --jvm=-Dlab.stageWindows=0,1)
+cost=$(python3 -B scripts/chronos.py "$jar" "${range_args[@]}" \
+  --jvm=-Dlab.ticks=180 --jvm=-Dlab.rangeProbe=false --jvm=-Dlab.range=0,16,384,0,0,384,16,0 \
+  --jvm=-Dlab.modes=off,off,off,off,off,off,off,off --jvm=-Dlab.stageWindows=0,1,2,3,4,5,6,7)
+python3 -B scripts/chronos_distance.py "$audit"
+python3 -B scripts/chronos_distance.py "$cost"
+```
+
+In each audit window all nine hopper clocks must advance at steps 20–49
+and 80–109 only. `maxRuns` counts contiguous groups in Minecraft's list.
+Unrelated entries can split one chunk into multiple runs. The timing report
+checks the clocks remain idle and measures the entire block entity phase
+across dimensions. Compare `machineCpuMsPerTick` with the zero-machine
+windows. This estimates the [available budget](CHRONOS_WORKSHOP.md#inactive-chunk-visits),
+not savings from a new scheduler.
+
 ## Player distance during flight
 
 This smoke-only probe asks whether moving a player's chunk tickets gives

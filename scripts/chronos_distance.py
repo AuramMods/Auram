@@ -1,10 +1,10 @@
-"""Measure native player-distance propagation, not a worker speedup."""
+"""Measure native player-distance propagation or loaded machines outside ticking range."""
 import argparse
 from collections import Counter
 import json
 from math import floor
 from pathlib import Path
-from statistics import median
+from statistics import mean, median
 
 from chronos_trials import environment, pooled
 
@@ -77,18 +77,51 @@ def screen(capture, ticks, order):
                 timing=pooled([ticks]))
 
 
+def range_window(samples, ticks, per_chunk, probe):
+    count = 9 * per_chunk
+    if len(samples) != len(ticks) or len(ticks) < 2 or probe and (not count or len(ticks) <= 110):
+        raise ValueError('Incomplete range replay')
+    for step, (row, tick) in enumerate(zip(samples, ticks)):
+        active = probe and (20 <= step < 50 or 80 <= step < 110)
+        expected = 9 if active else 0
+        if (row['step'] != step or tick['serverTick'] != ticks[0]['serverTick'] + step or row['installed'] != count
+                or row['ticking'] != expected or row['advanced'] != expected):
+            raise ValueError(f'Range or hopper clock mismatch at step {step}')
+        valid_runs = 9 <= row['runs'] <= count if probe else row['runs'] == 0
+        if (not valid_runs or row['visits'] != (count if probe else 0)
+                or row['calls'] != (count if active else 0)):
+            raise ValueError(f'Unexpected range visits or dispatch at step {step}')
+    if probe:
+        return dict(machines=count, visits=sum(row['visits'] for row in samples),
+                    calls=sum(row['calls'] for row in samples), maxRuns=max(row['runs'] for row in samples))
+    costs = [tick.get('stages', {}).get('MACHINES', {}) for tick in ticks]
+    if any(cost.get('calls', 0) <= 0 or cost['cpu'] < 0 for cost in costs):
+        raise ValueError('Missing machine stage timing')
+    return dict(machines=count, machineCpuMsPerTick=mean(cost['cpu'] for cost in costs) / 1e6,
+                timing=pooled([ticks]))
+
+
 def windows(directory):
     count = len(list(directory.glob('*-ticks.json')))
     loaded, _, options = environment(directory, ['off'] * count)
-    if not count or options.get('distanceFlight') != 'true':
-        raise ValueError('Expected native flight with lab.distanceFlight=true')
+    flight = options.get('distanceFlight') == 'true'
+    if not count or sum((flight, 'range' in options)) != 1:
+        raise ValueError('Choose either lab.distanceFlight or lab.range')
+    if not flight:
+        sizes = [int(size) for size in options['range'].split(',')]
+        if len(sizes) != count:
+            raise ValueError('Expected one machine count per window')
     scores = []
     for phase in range(count):
         ticks = json.loads((directory / f'{phase}-off-ticks.json').read_text())
         if len(ticks) != int(options.get('ticks', 240)):
             raise ValueError(f'Incomplete window {phase}')
-        capture = json.loads((directory / f'{phase}-off-distance.json').read_text())
-        scores.append(screen(capture, ticks, options.get('distanceOrder') == 'true'))
+        if flight:
+            capture = json.loads((directory / f'{phase}-off-distance.json').read_text())
+            scores.append(screen(capture, ticks, options.get('distanceOrder') == 'true'))
+        else:
+            samples = json.loads((directory / f'{phase}-off-range.json').read_text())
+            scores.append(range_window(samples, ticks, sizes[phase], options.get('rangeProbe') == 'true'))
     return dict(loaded=loaded, windows=scores)
 
 

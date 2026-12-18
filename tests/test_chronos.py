@@ -17,7 +17,7 @@ from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, f
                              cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, paired_owner, poi_proof, save_screen, section_screen,
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, last_slot, load, paired_data, render
-from chronos_distance import screen as distance_screen
+from chronos_distance import range_window, screen as distance_screen
 from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_rack import check_event, check_turns
 from chronos_search import deadline_report, multi_target_report, route_report, screen as search_screen, stage_report
@@ -32,6 +32,34 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_range_checks_native_dispatch_and_hopper_clocks_at_each_transition(self):
+        ticks = [dict(serverTick=step + 11) for step in range(120)]
+        samples = []
+        for step in range(120):
+            active = 20 <= step < 50 or 80 <= step < 110
+            samples.append(dict(step=step, installed=144, visits=144, runs=11, calls=144 if active else 0,
+                                ticking=9 if active else 0, advanced=9 if active else 0))
+        self.assertEqual(range_window(samples, ticks, 16, True),
+                         dict(machines=144, visits=17280, calls=8640, maxRuns=11))
+        for step, change in [(20, dict(advanced=8)), (50, dict(calls=1)), (80, dict(visits=143)),
+                             (110, dict(ticking=1)), (119, dict(runs=8))]:
+            with self.assertRaises(ValueError):
+                range_window(samples[:step] + [samples[step] | change] + samples[step + 1:], ticks, 16, True)
+        with self.assertRaises(ValueError):
+            range_window(samples, ticks, 16, False)
+
+    def test_range_timing_requires_inactive_clocks_and_measures_whole_machine_stage(self):
+        samples = [dict(step=step, installed=144, visits=0, runs=0, calls=0, ticking=0, advanced=0) for step in (0, 1)]
+        ticks = [dict(serverTick=step, stages={'MACHINES': dict(calls=2, cpu=step * 100_000)},
+                      vanillaTickNanos=1_000_000, ownerCpu=500_000, nanos=800_000, intervalCpu=1_000_000,
+                      ownerBytes=100, usedHeap=200, gcMillis=0, interactionNanos=0, wallNanos=50_000_000)
+                 for step in (1, 2)]
+        self.assertEqual(range_window(samples, ticks, 16, False)['machineCpuMsPerTick'], .15)
+        with self.assertRaises(ValueError):
+            range_window([samples[0], samples[1] | dict(advanced=1)], ticks, 16, False)
+        with self.assertRaises(ValueError):
+            range_window(samples, [ticks[0], ticks[1] | dict(stages={})], 16, False)
+
     def test_flight_distinguishes_gap_work_from_slow_tick_cost(self):
         ticks = [dict(serverTick=number, vanillaTickNanos=30_000_000, interactionNanos=0, ownerCpu=1_000_000,
                       nanos=30_000_000, intervalCpu=12_000_000, ownerBytes=100, usedHeap=110, gcMillis=0,

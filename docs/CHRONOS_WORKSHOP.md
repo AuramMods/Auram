@@ -2851,6 +2851,54 @@ SHA-256:
 - Chronos 1.0.0 `947ea16f2786c0fc9aee14830cd4a701a7bae7aa720bf1af651f658bc832dd98`
 - Smoke `e1e4fce20c7452f96e8e60b3e4b6a8e1ef353210eac83149735845ba121dcddd`
 
+## Inactive chunk visits
+
+**A loaded machine can cost a list visit even when Minecraft won't tick
+it.** The [native range replay](CHRONOS_LAB.md#loaded-chunks-outside-ticking-range)
+held nine chunks loaded, enabled ticking twice for 30 ticks at a time and
+disabled it again. All nine sampled hopper clocks advanced on exactly
+those 60 ticks. The other 80 ticks had no fixture wrapper calls. Minecraft
+still visited every fixture entry on every tick. Chronos was off.
+
+| Machines | List visits | Wrapper calls | Inactive visits | Most contiguous runs per pass |
+|---:|---:|---:|---:|---:|
+| 144 | 20,160 | 8,640 | 11,520 | 11 |
+| 3,456 | 483,840 | 207,360 | 276,480 | 9 |
+
+One chunk can occur in several runs. A ticker in between can change the
+answer. The installed Sable redirect can also allow a plot to tick when
+vanilla distance would deny it. A future grouping rule must honor removal
+and the actual range decision in list order. Distance from a player alone
+is not a sleep rule.
+
+A separate launch kept the nine chunks inactive. No per-entry recording
+ran. Each window had 90 warm-up ticks and 180 measured ticks. In order,
+mean server CPU in `tickBlockEntities` across all dimensions was:
+
+| Added machines | 0 | 144 | 3,456 | 0 | 0 | 3,456 | 144 | 0 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ms/t | .322 | .221 | .399 | .151 | .126 | .360 | .107 | .066 |
+
+The dense windows cost .248 and .234 ms/t more than their adjacent empty
+controls. Against **all** empty windows, the dense difference was .213 ms/t
+and the small difference was −.002 ms/t. Empty windows varied by .257 ms/t.
+A Prism client restarted during the run. The largest full tick was 16.56 ms,
+with no ticks over 50 or 100 ms. This estimates the cost available to remove
+in one launch, not a speedup. It does not justify a persistent wake index.
+No production tick policy changed.
+
+December 18, 2026. Auram `8c87ddf6fd1895f974aca4a01c1833b91fd094c8`,
+AuramChronos `f5db539f02b007d15c70b3fe7dfa09479b260cf9`. Same hardware,
+JVM, Core and stopped seed as [the sleep trial](#what-does-sleep-alone-save).
+Both dedicated runs loaded 628 entries. SHA-256:
+
+- Production `58967a8e7be4a3a44a20b966625684eeb7822468f63db8c103ed05877780e8d4`
+- Smoke `fdb31a5a0d8893e8d696057b78c6e65ecf60fe9cc77e2e58cfc352e8f379a227`
+
+Local root `/private/tmp/chronos-range.gDbIUsMq` contains the audit
+`chronos-t5xuxabb`, timing `chronos-wr2sfku6`, `probe2.json`, `A.json`
+and their `.load` samples. The lab commands reproduce both runs.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced
