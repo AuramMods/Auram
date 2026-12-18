@@ -348,6 +348,8 @@ def summary(path, *, include_trace=True):
         report = json.loads(workshop.read_text())
         result['workshop'] = {key: report[key] for key in ('stations', 'completed', 'costs')}
         result['workshop']['measured'] = measured_work(report)
+        if screening := section_screen(report['costs'], len(rows)):
+            result['workshop']['sectionScreen'] = screening
     navigation = path.with_name(path.name.replace('-ticks.json', '-navigation.json'))
     if navigation.exists():
         routes = json.loads(navigation.read_text())
@@ -525,6 +527,25 @@ def machine_proof(trace, stations, ticks):
         if not all(outcomes['PICKUP'][reason] for reason in expected):
             raise ValueError('Missing pickup proof')
     return dict(outcomes)
+
+
+def section_screen(costs, ticks):
+    estimates = {}
+    for name, cost in costs.items():
+        probe = cost.get('sections')
+        if not probe or not probe['stripes']:
+            continue
+        narrow = probe['stripes'] - probe['wide']
+        misses = probe['misses']
+        if not (0 <= misses <= probe['samples'] <= narrow <= probe['stripes']
+                and misses <= probe['empty'] <= narrow - (probe['samples'] - misses)):
+            raise ValueError(f'{name}: inconsistent section sample counts')
+        row = estimates[name] = dict(narrow=narrow, empty=probe['empty'], sampledEmpty=misses)
+        if misses:
+            row['scanNs'] = probe['nativeNanos'] / misses
+            row['probeNs'] = probe['directNanos'] / misses
+            row['emptyOnlyMsPerTick'] = (row['scanNs'] - row['probeNs']) * probe['empty'] / ticks / 1e6
+    return estimates
 
 
 def measured_work(shop):

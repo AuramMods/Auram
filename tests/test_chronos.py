@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
-                             machine_proof, measured_work, paired_owner, poi_proof, verify_goals, verify_ground, verify_routes, verify_workshop)
+                             machine_proof, measured_work, paired_owner, poi_proof, section_screen, verify_goals, verify_ground, verify_routes, verify_workshop)
 from chronos_report import burst_data, paired_data, render
 from chronos_trials import mirrored, owner_savings, trials
 
@@ -21,6 +21,17 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_section_screen_scales_only_sampled_empty_stripes(self):
+        probe = dict(stripes=200, wide=30, samples=10, misses=5, empty=150, nativeNanos=200, directNanos=300)
+        costs = dict(OPEN=dict(sections=probe), BREW=dict(calls=10))
+        self.assertEqual(section_screen(costs, 10), dict(OPEN=dict(narrow=170, empty=150, sampledEmpty=5,
+                         scanNs=40, probeNs=60, emptyOnlyMsPerTick=-0.0003)))
+        probe.update(misses=0, empty=0, nativeNanos=0, directNanos=0)
+        self.assertNotIn('emptyOnlyMsPerTick', section_screen(costs, 10)['OPEN'])
+        probe.update(empty=165)
+        with self.assertRaisesRegex(ValueError, 'OPEN'):
+            section_screen(costs, 10)
+
     def test_machine_savings_use_the_faster_existing_path_per_launch(self):
         self.assertEqual(owner_savings(dict(off=5, prior=3, apply0=4), 'off'),
                          dict(prior=2, apply0=1, apply0VsPrior=-1, apply0VsBest=-1))

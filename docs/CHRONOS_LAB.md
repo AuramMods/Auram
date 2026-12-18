@@ -646,7 +646,30 @@ mixin itself. Do not include these windows in the performance scorer.
 Large replays serialize every station on every tick. Fixture reconstruction at
 the start of a window also affects the first full tick, outside the owner probe.
 
-To check the two machine sites together, reuse the command above with
+### Section scan screening
+
+Use the preconditioned dedicated workshop (`areas=2 workshop=192 machines=0
+villagers=0 drops=0 site=workshop warmup=100 ticks=380 settled=true stagger=true
+capture=0 modes=off,off,apply0,off`). Pass each as `--jvm=-Dlab.name=value`.
+Add `--jvm=-Dlab.census=true --jvm=-Dlab.sectionProbe=true`. After shutdown:
+
+```sh
+python3 scripts/chronos_compare.py "$shop" | cut -d' ' -f2- | jq '.workshop.sectionScreen'
+```
+
+The smoke mixin observes the X stripes the native section store actually
+enumerates, using its own padded Y/Z bounds. It checks the current map for
+at most four keys per narrow stripe. Every seventeenth stripe starting at
+the first in each row also compares a sorted scan, alternating which runs
+first. Disagreement fails the run. Native enumeration still happens in full.
+`emptyOnlyMsPerTick` scales the sampled time difference by **all empty**
+stripes, not all visits. It omits costs on hits and scoping overhead, and
+includes clock noise and a visited-key count. This screens opportunities,
+not production speedups. Leave both probes off in timing runs.
+
+### Machine parity and restart
+
+To check the two machine sites together, reuse the mixed workshop replay command with
 `--world "$shop/world"` after the first server stops. Replace the modes and
 capture arguments with `--jvm=-Dlab.modes=off,shadow,apply0,off` and
 `--jvm=-Dlab.capture=32768`. Add `--jvm=-Dlab.site=workshop` and

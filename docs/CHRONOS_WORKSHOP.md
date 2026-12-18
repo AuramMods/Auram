@@ -457,6 +457,38 @@ for frame in EntitySectionStorage.forEachAccessibleNonEmptySection CommandDispat
 done
 ```
 
+## Section scan screening
+
+The [smoke-only probe](CHRONOS_LAB.md#section-scan-screening) measured live
+section searches below Sable. In each warmed window, 2,302,320 of 2,364,672
+stripes had no section in range. None were wide. The direct and sorted checks
+agreed on all 139,101 samples, including 135,469 empty stripes. The sorted
+scan visited only 80,591 keys on those misses. Even a high absence rate
+does not imply a large amount of recoverable work.
+
+| Window | Open | Locked | Blocked | Feeding | Total projected empty-only difference, ms/t |
+|---|---:|---:|---:|---:|---:|
+| 0 off (cold) | .0372 | .0005 | .0292 | .0070 | +.0739 |
+| 1 off | .0390 | .0002 | .0354 | .0037 | +.0782 |
+| 2 apply0 | .0243 | .0002 | .0225 | .0039 | +.0509 |
+| 3 off | .0277 | .0001 | −.0755 | −.0087 | −.0563 |
+
+No substitution ran. Even the largest projected difference fell short of
+0.10 ms/t before paying for misses in the predictor or its scope check.
+Six other Java benchmark processes were active during startup. This is a
+contended diagnostic, not a controlled comparison. Warm off and apply0 p95
+were 27.20 and 27.60 ms, with two and one ticks over 100 ms respectively.
+None coincided with reported GC, travel, closure or generation. Cause unknown.
+All warmed windows matched the preconditioned transfer, brew and smelt counts
+and recorded 145,920 visits per row. Do not add a production storage hook.
+
+December 17, same dedicated hardware and stopped `native4` setup. Pack
+`b9b111c33e87e98802858542a238c5adfda32e90`, Core
+`15d43075e7edc6485b90d3e11a5a64361d0fe40b`, loaded 625 entries. Production
+SHA-256 `aa57ab12d2c9f4384096f3a583530071a8058dbe807c9a96c9665f343b85aa26`,
+smoke `28045a2bce7d21e123e8002659458fecdf70a9f4a9e7320d3c8761fe1ef01d26`.
+Raw files: `/private/tmp/chronos4.0CLObWOx/chronos-xcdezagd` (`stripe-proof.path`).
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduce work
@@ -466,14 +498,9 @@ contention, variable AI progress and observed spikes also rule out a claim
 of control non-regression. Keep the three experiments behind independent
 commands and repeat the mirrored trials on a quiet host before promotion.
 
-For hoppers, next measure how often **no section exists** in a narrow query
-at `EntitySectionStorage.forEachAccessibleNonEmptySection`, below Sable.
-Compare live map probes with the native sorted-set scan using the exact
-padded bounds, including Forge's entity radius. Fall through on any possible
-hit. Prove parity for negative coordinates, visibility, iteration order and
-same-tick changes. Do not cache absence across calls or bypass Pehkui. This
-would touch a shared path for only part of 114 samples, so measure it in
-the lab before adding a production hook.
+For hoppers, keep the real section search. Do not cache absence across
+calls or bypass Pehkui. The section screen measured only a small saving
+even before accounting for the remaining queries and live validation.
 
 For async work, profile larger vanilla spatial queries that already share
 immutable inputs across consumers. Measure the pure inline cost, lead time
