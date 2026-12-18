@@ -2,6 +2,8 @@
 
 This is a Forge module for disposable benchmarks. Do not put it in `minecraft/mods` or a server distribution. The launcher installs it into private copies of both sides. It needs the run directory assigned by the launcher, not a chat command or a public listener.
 
+During a cold join, shader compilation and recipe sync can delay the client's first tick. The disposable server allows 3,600 ticks instead of 600 for Adapt to receive its normal hello. The route waits for Adapt's negotiated session before warm-up. This does not change authentication, normal Play or the headless simulation.
+
 ## Local development
 
 1. In this directory, use JDK 17 and run `./gradlew build` (`gradlew.bat build` on Windows). The compile-only dependencies come from this checkout's `minecraft/mods`. The reobfuscated mod and the hidden-window agent land in `build/libs`. The macOS build also compiles the background application helper with the Command Line Tools.

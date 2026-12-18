@@ -22,11 +22,13 @@ final class Corridor {
         this.chunks = chunks;
         var positions = new LinkedHashSet<ChunkPos>();
         var keys = scene.route();
+        boolean startOnly = scene.fixture().equals("frontier");
         for (int index = 1; index < keys.size(); index++) {
             var from = keys.get(index - 1).pose();
             var to = keys.get(index).pose();
             int steps = Math.max(1, (int) Math.ceil(Math.hypot(to[0] - from[0], to[2] - from[2]) / 8));
-            for (int step = 0; step <= steps; step++) {
+            int lastStep = startOnly ? 0 : steps;
+            for (int step = 0; step <= lastStep; step++) {
                 double fraction = (double) step / steps;
                 int centerX = (int) Math.floor((from[0] + (to[0] - from[0]) * fraction) / 16);
                 int centerZ = (int) Math.floor((from[2] + (to[2] - from[2]) * fraction) / 16);
@@ -37,6 +39,7 @@ final class Corridor {
                     }
                 }
             }
+            if (startOnly) break;
         }
         remaining = new ArrayDeque<>(positions);
         total = remaining.size();

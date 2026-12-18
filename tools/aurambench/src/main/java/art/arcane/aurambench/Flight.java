@@ -24,7 +24,7 @@ final class Flight {
     private LodCoverage coverage;
     private long joined, ready, begin, nextCheck, confirmAfter;
     private long missedWarmEnd;
-    private boolean finished, warmed, announced;
+    private boolean finished, warmed, announced, closing;
     private int defaultFov, warmFrames, moving, previews, handFrames, stormFrames, shipFrames;
     private Pose last;
     private long portalViews, nestedViews, geometryViews, destinationNs;
@@ -82,7 +82,8 @@ final class Flight {
             return;
         }
         var player = game.player;
-        if (bench.plan.author() != null && bench.exists("authored")) {
+        if (closing && !bench.exists(bench.local("server-done"))) return;
+        if (closing || bench.plan.author() != null && bench.exists("authored")) {
             finished = true;
             bench.write("client-done", Map.of("timeNs", time));
             game.stop();
@@ -143,6 +144,7 @@ final class Flight {
                 return;
             }
             if (warm != null && time >= warm.endNs()) position(game, scene.at(0));
+            String startup = JeiReady.prepare();
             if (game.screen != null || game.getOverlay() != null || !game.level.hasChunkAt(player.blockPosition())
                     || game.levelRenderer.countRenderedChunks() == 0) {
                 ready = 0;
@@ -151,7 +153,6 @@ final class Flight {
                         : !game.level.hasChunkAt(player.blockPosition()) ? "Waiting for start chunk" : "Waiting for visible meshes");
                 return;
             }
-            String startup = JeiReady.prepare();
             if (startup != null) {
                 ready = 0;
                 bench.stage(startup);
@@ -255,9 +256,10 @@ final class Flight {
                 portalViews = PortalDraws.views;
                 bench.stage("Preparing next scene");
             } else {
-                finished = true;
-                bench.write("client-done", Map.of("timeNs", time));
-                game.stop();
+                closing = true;
+                frames = null;
+                window = null;
+                bench.stage("Waiting for final server tick");
             }
             return;
         }

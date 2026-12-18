@@ -1,5 +1,6 @@
 package art.arcane.aurambench;
 
+import art.arcane.adapt.client.server.ClientUiService;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.MinecraftServer;
@@ -79,7 +80,7 @@ final class Host {
         boolean rain = !scene.weather().equals("clear");
         level.setWeatherParameters(rain ? 0 : 2400000, 2400000, rain, scene.weather().equals("thunder"));
         int margin = Math.max(scene.margin(), server.getPlayerList().getViewDistance() + 1);
-        corridor = scene.fixture().equals("frontier") ? null : new Corridor(scene, level.getChunkSource(), margin);
+        corridor = new Corridor(scene, level.getChunkSource(), margin);
         destination = scene.crossing() ? new Corridor(scene, java.util.Objects.requireNonNull(server.getLevel(Level.NETHER)).getChunkSource(), margin) : null;
         traverseNs = 0;
         phase = Phase.TERRAIN;
@@ -172,7 +173,7 @@ final class Host {
                 if (player != null && player.serverLevel().dimension() == Level.OVERWORLD) beginScene(server);
             }
             case TERRAIN -> {
-                if (corridor == null || corridor.ready() && (destination == null || destination.ready())) install(player);
+                if (corridor.ready() && (destination == null || destination.ready())) install(player);
                 else if (time >= nextUpdate) {
                     bench.stage("Preparing route " + (corridor.completed() + (destination == null ? 0 : destination.completed())) + "/" + (corridor.total + (destination == null ? 0 : destination.total)));
                     nextUpdate = time + 2_000_000_000L;
@@ -187,13 +188,21 @@ final class Host {
                 prepared = time;
                 sampling = new Sampling(bench);
                 deadline = time + (bench.plan.warmupMs() + scene.warmMs() + 600_000) * 1_000_000;
-                bench.write(bench.local("prepared"), Map.of("timeNs", time, "chunks", corridor == null ? 0 : corridor.total,
+                bench.write(bench.local("prepared"), Map.of("timeNs", time, "chunks", corridor.total,
                         "products", workshop == null ? 0 : workshop.count(), "shafts", workshop == null ? 0 : workshop.turning()));
                 bench.stage(bench.plan.headless() ? "Warming up simulation" : "Waiting for renderer and JEI");
                 phase = Phase.READY;
             }
             case READY -> {
                 if (!sampling.ready()) return;
+                if (player != null && ClientUiService.modded()) {
+                    var sessions = ClientUiService.activeSessions();
+                    if (sessions == null || !sessions.ready(player.getUUID())) {
+                        bench.stage("Waiting for Adapt handshake");
+                        return;
+                    }
+                    bench.stage("Waiting for renderer and JEI");
+                }
                 if (bench.plan.headless() ? time - prepared >= bench.plan.warmupMs() * 1_000_000 : bench.exists(bench.local("ready"))) {
                     window = Window.starting(time + 1_000_000_000L, scene.warmMs());
                     bench.write(bench.local("warm"), window);
