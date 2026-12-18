@@ -6,6 +6,8 @@ saved a median .208 ms/t against the faster of off and prior, but the
 margin depends on the control. A [longer repeat](#lower-load-repeat)
 saved CPU in two launches but lost in the third. The [larger storage trial](#storage-repeats)
 cut allocation by 2 MiB/t but lost owner CPU in two of three launches.
+With [one nearby player](#nearby-player-switchbacks), the ordinary workshop
+saved a median .063 ms/t, below the .10 ms/t threshold, and lost in one JVM.
 [One worker](#moving-sensor-decision)
 replaced real villager sorts without waiting and saved no measurable CPU.
 The [explorer map trial](#explorer-map-previews) measures a different cost:
@@ -468,6 +470,43 @@ order and host load. All used the same stopped `native4` save, seed 104729,
 smoke 1.0 `c27b13f891a0c5d51586aadc3deec94b06cf3d68fa8877dc9f35a2895779b2fb`.
 The production archive differed from the lower-load repeat only in its
 manifest. The switch and endpoint checks live in the smoke jar.
+
+### Nearby player switchbacks
+
+Three integrated launches repeated the short switchbacks with 144 stations
+and one stationary player on every tick, including warm-up. The player did
+not travel or open menus. Each arm saw 760 scored ticks per launch, with
+64 open, 128 unlocked, 64 unblocked and 1,504 feeding transfers, 32 brews
+and 96 smelts. The initial counters and all block endpoints matched.
+
+| JVM | Owner ms/t off / prior / apply0 / control | Saved vs faster of off and prior | Off/control drift | Saved excluding switch ticks |
+|---|---|---:|---:|---:|
+| A | 3.481 / 3.565 / 3.608 / 3.473 | −.126 | .008 | −.137 |
+| B | 5.278 / 5.274 / 5.102 / 5.243 | .172 | .036 | .160 |
+| C | 3.767 / 3.792 / 3.704 / 3.853 | .063 | .087 | .067 |
+
+Across 2,280 ticks per arm, apply0 allocated 34 KiB/t less than off.
+Full-tick p95 barely changed (6.903 to 6.889 ms). Median CPU savings were
+.063 ms/t, .067 without switch ticks and .088 using the mean of both off
+controls. None cleared .10 ms/t. There was no demonstrated TPS gain.
+Three scored ticks exceeded 50 ms: B control 54.16, B apply0 64.07 and C
+control 60.35. Their respective owner CPU times were 7.41, 6.23 and 59.45 ms.
+Four more exceeded 50 ms during B warm-up. None of the seven reported GC
+and none exceeded 100 ms. Other Java clients overlapped all three runs;
+sampled load ranged from 6.37–15.63, 9.23–26.51 and 6.81–15.10. Process CPU
+and heap include the integrated client. The read probe is not menu latency.
+
+[Per-launch timing and tails](chronos-workshop-players.csv) include both
+series. See [the reproduction commands](CHRONOS_LAB.md#workshop-switchbacks).
+Raw runs: `/private/tmp/chronos4.0CLObWOx/switch-player-{A,B,C}/minecraft`,
+`switch-player.sh`, `switch-player-A-series.log`, `switch-player-series.log`
+and `switch-player-ABC.json`. All loaded 712 entries with the same Core and
+smoke hashes as the dedicated switchbacks. Pack build 2083, checkout
+`46808bce199cc25d70ea1ccc15c31190a14dc262` for A and
+`15d33ec942df6f2f55504d23907df77bdc3c1e22` for B/C, M4 Max (16 cores,
+128 GiB), Minecraft 1.20.1, Forge 47.4.10, Temurin 17.0.18, G1 2–12 GiB.
+Each cloned `/tmp/chronos2/client-seed/minecraft/saves/auram-world-startup-smoke`
+with `level.dat` SHA-256 `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`.
 
 ### Controls under contention
 
@@ -1137,8 +1176,9 @@ even before accounting for the remaining queries and live validation.
 The [storage repeats](#storage-repeats) did not justify raising the machine
 count again. Keep [locked contacts](#locked-hopper-contacts) native too.
 The [switchbacks](#workshop-switchbacks) cleared the primary CPU threshold
-on the dense mix. Before promotion, reproduce on an ordinary active-player
-workshop without competing clients. Check interaction latency and tails,
+on the dense mix, but not with a stationary player in the ordinary workshop.
+Before promotion, repeat with movement and menus and no competing clients.
+Check interaction latency and tails,
 not just the allocation reduction or the faster dense mean.
 
 To test the narrow async win, run `/chronos apply explorer` and compare

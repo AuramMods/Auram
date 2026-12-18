@@ -948,6 +948,25 @@ better-looking series or use `consistent` as a profitability verdict.
 with the faster or the mean of the two off arms before comparing to prior.
 These are sensitivity checks, not extra independent launches.
 
+For an ordinary workshop with a nearby player, use `client_run` and the
+stopped integrated `world` from [Ground navigation](#ground-navigation).
+Keep the dedicated trials separate. Use a fresh output name for each JVM:
+
+```bash
+observer=(site=workshop stationary=true areas=2 machines=0 villagers=0 drops=0
+          ticks=380 warmup=100 capture=0 stagger=true settled=true workshop=8)
+client_run nearA "${observer[@]}" modes=off,prior,apply0,switch0,switch1,switch2,switch3,switch3,switch2,switch1,switch0
+client_run nearB "${observer[@]}" modes=off,prior,apply0,switch2,switch0,switch3,switch1,switch1,switch3,switch0,switch2
+client_run nearC "${observer[@]}" modes=off,prior,apply0,switch3,switch2,switch1,switch0,switch0,switch1,switch2,switch3
+python3 scripts/chronos_switchback.py --nearby-player "$series"/near{A,B,C}/minecraft
+```
+
+The harness checks the player's dimension and block position. The scorer
+requires `stationary=true` in the launch and each work receipt, and exactly
+one nearby player in every recorded tick, including warm windows. Without
+`--nearby-player` it requires no nearby players. Process CPU and heap here
+include the client. The read timer measures a server probe, not a menu trip.
+
 ## Chunk save screening
 
 `--terrain` generates a disposable normal world instead of the flat workshop.

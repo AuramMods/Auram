@@ -59,7 +59,7 @@ def comparison(groups, skip, sparse):
     return result
 
 
-def score(directories, *, sparse_control=False):
+def score(directories, *, sparse_control=False, nearby_player=False):
     if not directories or len({root.resolve() for root in directories}) != len(directories):
         raise ValueError('Expected distinct launches')
     expected = None
@@ -74,6 +74,7 @@ def score(directories, *, sparse_control=False):
                         ticks=str(TICKS), warmup=str(WARMUP), villagers='0', machines='0', drops='0')
         if (any(options.get(key) != value for key, value in required.items()) or copies < 0
                 or (copies == 0) != sparse_control or options.get('rows', 'all') != 'all'
+                or options.get('stationary', 'false') != str(nearby_player).lower()
                 or any(options.get(key, '0') != '0' for key in ('walkers', 'mapInterval'))):
             raise ValueError(f'{root}: wrong switchback fixture')
         windows, local, counts = {}, defaultdict(list), defaultdict(Counter)
@@ -88,11 +89,15 @@ def score(directories, *, sparse_control=False):
                 raise ValueError(f'{prefix}: incomplete tick sequence')
             last = ticks[-1]['serverTick']
             windows[prefix] = reliability(ticks)
+            if any(row['nearbyPlayers'] != int(nearby_player) for row in ticks):
+                raise ValueError(f'{prefix}: unexpected nearby player count')
+            work = json.loads((root / f'{prefix}-work.json').read_text())
+            if work.get('stationary', False) is not nearby_player:
+                raise ValueError(f'{prefix}: unexpected observer state')
             if index < 3:
                 continue
-            work = json.loads((root / f'{prefix}-work.json').read_text())
             if (work['areas'] != 2 or any(work[key] for key in ('smelts', 'combats', 'journeys', 'requestedGc', 'sensorCalls'))
-                    or any(row['generation'] or row['travel'] or row['nearbyPlayers'] for row in ticks)
+                    or any(row['generation'] or row['travel'] for row in ticks)
                     or (root / f'{prefix}-trace.json').exists()):
                 raise ValueError(f'{prefix}: unexpected activity or trace')
             shop_path = root / f'{prefix}-workshop.json'
@@ -122,7 +127,7 @@ def score(directories, *, sparse_control=False):
             raise ValueError(f'{root}: completed work differs by arm')
         launches.append(dict(path=str(root), order=order, windows=windows, actionsPerArm=counts['off'],
                              allTicks=comparison(local, 0, sparse_control), interior=comparison(local, 1, sparse_control)))
-    result = dict(launches=launches, sparse=sparse_control)
+    result = dict(launches=launches, sparse=sparse_control, nearbyPlayer=nearby_player)
     for key, skip in [('allTicks', 0), ('interior', 1)]:
         drift = median(launch[key]['drift'] for launch in launches)
         result[key] = dict(modes=metrics(groups, skip), drift=drift)
@@ -138,6 +143,8 @@ def score(directories, *, sparse_control=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directories', nargs='+', type=Path)
-    parser.add_argument('--sparse-control', action='store_true')
+    control = parser.add_mutually_exclusive_group()
+    control.add_argument('--sparse-control', action='store_true')
+    control.add_argument('--nearby-player', action='store_true', help='Require one stationary observer throughout the trial')
     args = parser.parse_args()
-    print(json.dumps(score(args.directories, sparse_control=args.sparse_control), indent=2))
+    print(json.dumps(score(args.directories, sparse_control=args.sparse_control, nearby_player=args.nearby_player), indent=2))
