@@ -1,6 +1,7 @@
 """Shared lookups: resolving sources, normalization and call-tree loading."""
 
 from array import array
+from pathlib import Path
 
 from . import store
 from .util import BYTES, MS, fmt
@@ -16,6 +17,21 @@ class Src:
         self.kind = row["kind"]
         self.unit = row["unit"]
         self.meta = store.get_meta(con, self.id)
+        if self.meta.get("creator") == "AuramBench":
+            self.meta.pop("ticks", None)
+            self.meta.pop("frames", None)
+            side = self.meta.get("platform")
+            if side not in ("client", "server"):
+                return
+            trace = "frames" if side == "client" else "ticks"
+            other = con.execute("SELECT id FROM sources WHERE path=? AND reader='aurambench' AND status='ok'",
+                                (str(Path(row["path"]).with_name(trace + ".csv")),)).fetchone()
+            if other:
+                meta = store.get_meta(con, other[0])
+                suffix = f" {side} {meta['start_ns']}..{meta['end_ns']}"
+                if meta["side"] == side and int(meta["events"]) > 0 and self.meta.get("comment", "").endswith(suffix):
+                    self.meta[trace] = meta["events"]
+                    self.meta["normalizer_source"] = f"#{other[0]} {trace}.csv"
 
     @property
     def ticks(self):
@@ -90,7 +106,12 @@ def factor(src, per):
     """Return (multiplier, suffix) to express a source's totals per tick/second/minute."""
     per = per or "auto"
     if per == "auto":
-        per = "tick" if src.ticks else "total"
+        per = "frame" if src.meta.get("frames") else "tick" if src.ticks else "total"
+    if per == "frame":
+        frames = int(src.meta.get("frames", 0))
+        if not frames:
+            raise SystemExit(f"{src.label()} needs its matching AuramBench frames.csv for --per frame")
+        return 1.0 / frames, "/frame"
     if per == "tick":
         if not src.ticks:
             raise SystemExit(f"{src.label()} has no tick count; use --per total or --per sec")

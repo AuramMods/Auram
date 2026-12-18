@@ -18,19 +18,27 @@ record Window(long startNs, long endNs) {
     static final class Trace {
         private final ArrayBlockingQueue<long[]> queue = new ArrayBlockingQueue<>(16);
         private final CompletableFuture<Void> writer;
-        private long[] batch = new long[512];
+        private final int columns;
+        private long[] batch;
         private int used;
         private long lost;
 
         Trace(Path file) {
+            this(file, "start_ns,end_ns");
+        }
+
+        Trace(Path file, String header) {
+            columns = header.split(",").length;
+            batch = new long[columns * 256];
             writer = CompletableFuture.runAsync(() -> {
                 try (BufferedWriter output = Files.newBufferedWriter(file)) {
-                    output.write("start_ns,end_ns\n");
+                    output.write(header + "\n");
                     while (true) {
                         long[] times = queue.take();
                         if (times.length == 0) return;
-                        for (int index = 0; index < times.length; index += 2) {
-                            output.write(times[index] + "," + times[index + 1] + "\n");
+                        for (int index = 0; index < times.length; index++) {
+                            output.write(Long.toString(times[index]));
+                            output.write((index + 1) % columns == 0 ? '\n' : ',');
                         }
                         output.flush();
                     }
@@ -50,9 +58,20 @@ record Window(long startNs, long endNs) {
         void add(long start, long end) {
             batch[used++] = start;
             batch[used++] = end;
+            submit();
+        }
+
+        void row(long... values) {
+            if (values.length != columns) throw new IllegalArgumentException("Trace width");
+            System.arraycopy(values, 0, batch, used, columns);
+            used += columns;
+            submit();
+        }
+
+        private void submit() {
             if (used == batch.length) {
-                if (!queue.offer(batch)) lost += used / 2;
-                else batch = new long[512];
+                if (!queue.offer(batch)) lost += used / columns;
+                else batch = new long[columns * 256];
                 used = 0;
             }
         }

@@ -19,11 +19,11 @@ import java.util.Map;
 public final class Bench {
     record Terrain(String dimension, int radius) {}
     record Plan(int schema, long owner, long durationMs, long warmupMs, Terrain terrain,
-                boolean headless, List<Scene.Take> takes, String author, long seed) {}
+                boolean headless, List<Scene.Take> takes, String author, long seed, String profile, boolean jfr, boolean screenshots) {}
     private final Path root;
     final Plan plan;
     private final long offset;
-    private final String side;
+    final String side;
     private long nextPoll;
     private String lastStage = "";
     private static final Gson JSON = new Gson();
@@ -57,6 +57,7 @@ public final class Bench {
     }
 
     long now() { return System.nanoTime() + offset; }
+    long align(long time) { return time != 0 ? time + offset : 0; }
 
     Scene.Take take() { return plan.takes.get(index); }
     Scene scene() { return take().scene(); }

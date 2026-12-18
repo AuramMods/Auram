@@ -6,7 +6,7 @@ sniff(path, head) -> bool and ingest(ctx, source_id, path) -> dict(kind, unit),
 then list it in READERS before the generic fallbacks.
 """
 
-from . import spark, jprofiler, forgelog, gclog, jfr, generic
+from . import spark, jprofiler, forgelog, gclog, jfr, generic, aurambench
 
 READERS = [
     spark.SparkSampler(),
@@ -15,6 +15,7 @@ READERS = [
     jfr.Jfr(),
     gclog.GcLog(),
     forgelog.ForgeLog(),
+    aurambench.Trace(),
     generic.Csv(),
     generic.Json(),
     generic.Ignore(),

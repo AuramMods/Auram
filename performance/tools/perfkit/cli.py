@@ -58,7 +58,7 @@ def headline(src):
 
 
 def per_args(p):
-    p.add_argument("--per", default="auto", choices=["auto", "tick", "sec", "min", "total"],
+    p.add_argument("--per", default="auto", choices=["auto", "frame", "tick", "sec", "min", "total"],
                    help="normalize totals (auto = per tick when the source has a tick count)")
 
 
@@ -482,7 +482,7 @@ def cmd_compare(args):
         raise SystemExit(f"units differ: {a.label()} is {a.unit}, {b.label()} is {b.unit}")
     per = args.per
     if per == "auto":
-        per = "tick" if (a.ticks and b.ticks) else "sec" if (a.duration_ms and b.duration_ms) else "share"
+        per = "frame" if a.meta.get("frames") and b.meta.get("frames") else "tick" if (a.ticks and b.ticks) else "sec" if (a.duration_ms and b.duration_ms) else "share"
 
     def values(src):
         expr = GROUP_EXPR[args.group]
@@ -603,6 +603,15 @@ def cmd_timeline(args):
 
     thread_pat = args.thread
     for s in srcs:
+        if s.reader == "aurambench":
+            for record in con.execute("SELECT data FROM table_rows WHERE source_id=?", (s.id,)):
+                values = json.loads(record[0])
+                stamp = values.pop("ts_ms") // bucket * bucket
+                for key, value in values.items():
+                    name = f"#{s.id}.{key}"
+                    col(name)
+                    old = grid[stamp].get(name, 0)
+                    grid[stamp][name] = max(old, value) if key.startswith("max_") else old + value
         for r in con.execute("SELECT * FROM windows WHERE source_id=?", (s.id,)):
             b = r["start_ms"] // bucket * bucket
             for k, label in (("tps", "tps"), ("mspt_median", "mspt_med"), ("mspt_max", "mspt_max"),
@@ -988,7 +997,7 @@ def cmd_report(args):
         elif s.kind == "log":
             for title, rows, cols in rows_log_summary(con, s, lim):
                 emit(rows, cols, fmt_name, title=title, out=buf)
-        elif s.reader in ("csv", "json"):
+        elif s.reader in ("csv", "json", "aurambench"):
             cols = con.execute("SELECT * FROM table_columns WHERE source_id=? AND numeric=1", (s.id,)).fetchall()
             emit([dict(r) for r in cols], [("col", "column"), ("n", "n"), ("p50", "p50"), ("p95", "p95"),
                                            ("p99", "p99"), ("max", "max"), ("mean", "mean")], fmt_name,
@@ -1075,7 +1084,7 @@ def build_parser():
     sp.add_argument("--thread")
     sp.add_argument("--group", default="frame", choices=list(GROUP_EXPR))
     sp.add_argument("--by", default="self", choices=["self", "total"])
-    sp.add_argument("--per", default="auto", choices=["auto", "tick", "sec", "min", "share"])
+    sp.add_argument("--per", default="auto", choices=["auto", "frame", "tick", "sec", "min", "share"])
     sp.add_argument("--min", type=float, help="hide rows whose |B-A| is below this")
     sp = add("find", cmd_find, "search every table for a class, method, mod, thread or message")
     sp.add_argument("pattern")

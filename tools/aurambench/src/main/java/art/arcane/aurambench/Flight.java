@@ -20,8 +20,10 @@ final class Flight {
     private Window window;
     private Window warm;
     private Window.Trace frames;
+    private Sampling sampling;
     private LodCoverage coverage;
     private long joined, ready, begin, nextCheck, confirmAfter;
+    private long missedWarmEnd;
     private boolean finished, warmed, announced;
     private int defaultFov, warmFrames, moving, previews, handFrames, stormFrames, shipFrames;
     private Pose last;
@@ -73,6 +75,9 @@ final class Flight {
         if (bench.cancelled()) {
             finished = true;
             if (frames != null) frames.finish();
+            if (sampling != null) sampling.cancel();
+            Captures.close();
+            FlowEvents.close();
             game.stop();
             return;
         }
@@ -141,7 +146,9 @@ final class Flight {
             if (game.screen != null || game.getOverlay() != null || !game.level.hasChunkAt(player.blockPosition())
                     || game.levelRenderer.countRenderedChunks() == 0) {
                 ready = 0;
-                bench.stage("Waiting for terrain" + (game.screen == null ? "" : ": " + game.screen.getClass().getSimpleName()));
+                bench.stage(game.screen != null ? "Waiting for terrain: " + game.screen.getClass().getSimpleName()
+                        : game.getOverlay() != null ? "Waiting for resource overlay"
+                        : !game.level.hasChunkAt(player.blockPosition()) ? "Waiting for start chunk" : "Waiting for visible meshes");
                 return;
             }
             String startup = JeiReady.prepare();
@@ -176,6 +183,8 @@ final class Flight {
                 bench.stage("Equipping benchmark player");
                 return;
             }
+            if (sampling == null) sampling = new Sampling(bench);
+            if (!sampling.ready()) { bench.stage("Preparing sampler"); return; }
             if (ready == 0) ready = time;
             if (time - joined < bench.plan.warmupMs() * 1_000_000 || time - ready < 2_000_000_000L) {
                 bench.stage("Warming up");
@@ -188,10 +197,21 @@ final class Flight {
             if (warm == null) {
                 if (!bench.exists(bench.local("warm"))) return;
                 warm = bench.read(bench.local("warm"), Window.class);
+                if (warm.endNs() == missedWarmEnd) { warm = null; return; }
                 bench.stage("Warming route");
+                if (warm.contains(time)) {
+                    position(game, scene.warmPose(time - warm.startNs()));
+                    warmFrames++;
+                }
             }
             if (time < warm.endNs()) return;
-            if (warmFrames == 0) throw new IllegalStateException("No frames during warm pass");
+            if (warmFrames == 0) {
+                missedWarmEnd = warm.endNs();
+                bench.stage("Repeating missed route warm-up");
+                bench.write(bench.local("missed-" + missedWarmEnd), warm);
+                warm = null;
+                return;
+            }
             if (!warmed) {
                 display(game);
                 bench.write(bench.local("lod"), coverage != null ? coverage.report() : Map.of(
@@ -207,11 +227,18 @@ final class Flight {
             }
             if (!bench.exists(bench.local("window"))) return;
             window = bench.read(bench.local("window"), Window.class);
+            sampling.schedule(window);
+            FlowEvents.open(bench, window);
+            if (bench.plan.screenshots()) Captures.open(bench, window, game.getWindow().getWidth(), game.getWindow().getHeight());
             bench.stage("Measuring");
         }
         if (time < window.startNs()) return;
         if (time >= window.endNs()) {
-            bench.write(bench.local("client-done"), Map.of("lost", frames.finish(), "timeNs", time,
+            if (!sampling.finished()) { bench.stage("Flushing profiler"); return; }
+            long flowLost = FlowEvents.close();
+            Captures.close();
+            sampling = null;
+            bench.write(bench.local("client-done"), Map.of("lost", frames.finish(), "flowLost", flowLost, "timeNs", time,
                     "counters", Map.of("motion", moving, "views", PortalDraws.views - portalViews,
                             "nested", PortalDraws.nested - nestedViews, "geometry", PortalDraws.geometry - geometryViews,
                             "destinationns", destinationNs, "previews", previews, "handframes", handFrames,
@@ -248,6 +275,12 @@ final class Flight {
             return;
         }
         Pose pose = scene.at(time - window.startNs());
+        if (time >= nextCheck) {
+            sampling.chunks = game.level.getChunkSource().getLoadedChunksCount();
+            sampling.entities = game.level.getEntityCount();
+            sampling.meshes = game.levelRenderer.countRenderedChunks();
+            nextCheck = time + scene.sampleMs() * 1_000_000;
+        }
         switch (scene.fixture()) {
             case "miniature" -> { if (previews < 28) previews = Miniatures.previews(game.level); }
             case "whiplash" -> {

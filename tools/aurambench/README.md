@@ -64,3 +64,28 @@ Progress goes to stderr. `--json` makes progress line-delimited JSON. Stdout car
 The client chooses the Kitchen Sink origin. The server places the spectator and waits for terrain, meshes, the shader pipeline, JEI runtime publication and deferred startup to finish. The normal warm-up is at least 60 seconds after joining. `--warmup 3` is for smoke tests only. The client and server record a monotonic clock offset against the same machine's wall clock. `window.json` specifies the shared half-open interval in nanoseconds. Each trace records start and end for work **starting** inside it, even when the work finishes late.
 
 Look in `take-1`, `take-2`, etc. `frames.csv` measures render events. Frame time is the interval between consecutive starts, including stalls. It is not generated FPS. `ticks.csv` measures server tick execution time, not the wait for the next tick. Rates use the whole window. Percentiles use nearest ranks; lows invert the mean of the slowest 1% or 0.1% of intervals (rounded up), with at least 100 or 1,000 intervals respectively. A missing low is not zero. Stage files and event journals show where startup stopped. A trace overflow, missing side, failed exit or missing required movement invalidates the run.
+
+## Investigate a regression
+
+Use the same immutable snapshot, same hardware and an otherwise idle machine. Don't run the two builds concurrently. Keep the game foregrounded for visible runs. Hidden runs deliberately use a small window and are a separate throughput test. A zero refresh reading means unavailable, not a zero-Hz display.
+
+```sh
+auram bench run factory.megabase:90s --repeat 3 --hidden --pack "$PACK" --snapshot terrain --accept-eula --output baseline --json
+manifest=baseline/condition-1-r1/manifest.json
+auram bench replay "$manifest" --candidate replacements --repeat 3 --pack "$PACK" --snapshot terrain --accept-eula --output candidate --json
+auram bench compare baseline candidate --max-frame-ms-regression 1 --max-tick-ms-regression 0.5 --json
+auram bench replay "$manifest" --profile both --pack "$PACK" --snapshot terrain --accept-eula --output cpu --json
+auram bench replay "$manifest" --profile alloc --jfr --pack "$PACK" --snapshot terrain --accept-eula --output allocation --json
+auram bench replay "$manifest" --profile clean --screenshots --pack "$PACK" --snapshot terrain --accept-eula --output visuals --json
+auram bench compare matrix matrix --baseline-condition 1 --candidate-condition 2 --json
+```
+
+Use `report.html` for an offline summary and links to the largest stalls, actions and evidence. `analyze RUN` rebuilds it and `analysis.json` from the traces without changing the saved verdict. `status RUN` checks the lease and stages. After a crash run `recover RUN` on the individual run, not the series. It requires the same data root, exclusive ownership and stopped processes. Use `replay RUN/manifest.json --only 2` with a new output to retry just the second take. Keep partial runs separate.
+
+Comparisons give candidate minus baseline in the original units, with each side's median, range and count. Check `matched`, `mismatches`, `notes`, changed files and per-metric `evidence` before interpreting deltas. Profiling, capture, topology and recipe changes are not interchangeable. A single exploratory run is the CLI default. Use at least three fresh repetitions per condition for a decision. With thresholds a separated regression exits 4, missing or incompatible evidence or an ambiguous crossing exits 3. Without thresholds exit 0 means the comparison ran, not that a change won.
+
+`--profile both` uses the installed Spark sampler directly on both platforms, all threads grouped by name, 4 ms CPU sampling. `client` and `server` select one side. `alloc` records allocations instead of CPU. Never compare the two units. Sampling is primed outside the measured window. `*-profile.json` records thread presence and the stop boundary before Spark aggregates samples. Spark's embedded end time is export time (`exportMs`), not the stop boundary. The runner rejects late starts or stops beyond 5% of a take, bounded to 50–500 ms. GC logs cover the process lifetime. `*-jvm.csv` and `rss.csv` are sampled, so peaks are observed lower bounds. CPU and GC deltas cover the recorded sample span. Missing values are not zeros.
+
+`flow.csv` comes from AuramFlow events. Codes 0/1/2 are real/generated/held swaps, 3 rendered output, 4 drop, 5 failure, 6 late, 7 fresh GPU timer. R + G excludes H. Coverage counts at most one R or G in each slot from the start of the window at the specified rate; a burst cannot repair missed slots. Source age and swap intervals are not input latency or physical scanout. A presentation is not proof the image changed. Inspect `captures.json` and paired PNGs for matching frame IDs, phases, distinct buffers, missing shots and duplicate pairs. Screenshot readback and CPU/alloc/JFR profiles belong in diagnostic replays, not scores.
+
+`auram bench export RUN --output qa.zip` creates only a reviewed JSON subset, never uploads it and never includes raw logs, profiles, recordings, paths or images. Treat the original folder and world as private.

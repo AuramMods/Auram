@@ -11,6 +11,23 @@ or writing a one-off parser.
 It needs Python 3.10 or newer and nothing else. JFR files additionally need the
 JDK's `jfr` tool.
 
+## AuramBench runs
+
+Point `--root` at one run (for a matrix, one `condition-N-rM` directory). Each `take-N` is a capture. Use the actual source numbers from the report in place of `CLIENT` and `SERVER`:
+
+```sh
+performance/perf inventory --root "$RUN"
+performance/perf ingest --root "$RUN"
+performance/perf report take-1 --root "$RUN"
+performance/perf info "$CLIENT" --root "$RUN"
+performance/perf info "$SERVER" --root "$RUN"
+performance/perf top "$CLIENT" --thread 'Render thread' --per frame --root "$RUN"
+performance/perf top "$SERVER" --thread 'Server thread' --per tick --root "$RUN"
+performance/perf timeline --capture take-1 --bucket 1 --root "$RUN"
+```
+
+The `aurambench` reader indexes one-second buckets for `frames.csv`, `ticks.csv` and `flow.csv` next to `window.json`. Frame costs use renderer starts, never generated swaps. A Spark profile gets the trace denominator only when its creator, side and exact window comment match. Check `normalizer_source` in `info`. CPU and allocation captures have different units. See the [runner guide](../../tools/aurambench/README.md) for timing, profiles and comparison rules.
+
 ## Quick start
 
 ```sh

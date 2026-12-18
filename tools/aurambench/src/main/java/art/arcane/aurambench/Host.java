@@ -24,6 +24,7 @@ final class Host {
     private ServerLevel level;
     private Window window;
     private Window.Trace ticks;
+    private Sampling sampling;
     private long begin, nextUpdate, tickNumber, prepared, deadline;
     private int movingTicks, actionIndex, generated;
     private double lastX, lastZ, distance;
@@ -142,6 +143,7 @@ final class Host {
         if (bench.cancelled()) {
             phase = Phase.DONE;
             if (ticks != null) ticks.finish();
+            if (sampling != null) sampling.cancel();
             server.halt(false);
             return;
         }
@@ -183,6 +185,7 @@ final class Host {
                     return;
                 }
                 prepared = time;
+                sampling = new Sampling(bench);
                 deadline = time + (bench.plan.warmupMs() + scene.warmMs() + 600_000) * 1_000_000;
                 bench.write(bench.local("prepared"), Map.of("timeNs", time, "chunks", corridor == null ? 0 : corridor.total,
                         "products", workshop == null ? 0 : workshop.count(), "shafts", workshop == null ? 0 : workshop.turning()));
@@ -190,6 +193,7 @@ final class Host {
                 phase = Phase.READY;
             }
             case READY -> {
+                if (!sampling.ready()) return;
                 if (bench.plan.headless() ? time - prepared >= bench.plan.warmupMs() * 1_000_000 : bench.exists(bench.local("ready"))) {
                     window = Window.starting(time + 1_000_000_000L, scene.warmMs());
                     bench.write(bench.local("warm"), window);
@@ -201,15 +205,26 @@ final class Host {
                 if (window.contains(time)) position(player, scene.warmPose(time - window.startNs()));
                 if (time < window.endNs()) return;
                 position(player, scene.at(0));
+                if (bench.exists(bench.local("missed-" + window.endNs()))) {
+                    window = Window.starting(time + 1_000_000_000L, scene.warmMs());
+                    bench.write(bench.local("warm"), window);
+                    return;
+                }
                 if (!bench.plan.headless() && !bench.exists(bench.local("warmed"))) return;
                 ticks = new Window.Trace(bench.file(bench.local("ticks.csv")));
                 window = Window.starting(time + 3_000_000_000L, bench.take().durationMs());
+                sampling.schedule(window);
                 bench.write(bench.local("window"), window);
                 phase = Phase.CAPTURE;
                 bench.stage("Measuring");
             }
             case CAPTURE -> {
                 if (window.contains(begin)) {
+                    if (time >= nextUpdate) {
+                        sampling.chunks = level.getChunkSource().getLoadedChunksCount();
+                        sampling.entities = com.google.common.collect.Iterables.size(level.getAllEntities());
+                        nextUpdate = time + scene.sampleMs() * 1_000_000;
+                    }
                     if (tickNumber == 0 && workshop != null) workshop.begin();
                     if (player != null) {
                         double posX = player.getX(), posZ = player.getZ();
@@ -228,7 +243,9 @@ final class Host {
                 if (time >= window.endNs()) finish(time);
             }
             case FLUSH -> {
+                if (!sampling.finished()) return;
                 if (!bench.plan.headless() && !bench.exists(bench.local("client-done"))) return;
+                sampling = null;
                 if (workshop != null) { workshop.close(); workshop = null; }
                 if (gallery != null) { gallery.close(); gallery = null; }
                 if (airship != null) { airship.close(); airship = null; }
