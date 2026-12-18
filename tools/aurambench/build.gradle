@@ -1,0 +1,56 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.54'
+        classpath 'org.spongepowered:mixingradle:0.7.38'
+    }
+}
+
+apply plugin: 'java'
+apply plugin: 'net.minecraftforge.gradle'
+
+group = 'art.arcane.aurambench'
+version = '1.0.0'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft.mappings channel: 'official', version: '1.20.1'
+
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.10'
+    compileOnly fileTree('../../minecraft/mods') { include 'jei-1.20.1-forge-*.jar', 'AuramCore-*.jar', 'oculus-mc*.jar' }
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+test { useJUnitPlatform() }
+jar {
+    manifest.attributes 'Implementation-Version': project.version
+    finalizedBy 'reobfJar'
+}
+
+sourceSets {
+    hidden {
+        java.srcDir '../aurambliss-qa'
+        java.include 'HiddenWindow.java'
+    }
+}
+compileHiddenJava.options.compilerArgs += ['--add-exports', 'java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED']
+tasks.register('windowAgent', Jar) {
+    archiveFileName = 'hidden.jar'
+    manifest.attributes 'Premain-Class': 'HiddenWindow'
+    from sourceSets.hidden.output
+}
+tasks.register('backgroundAgent', Exec) {
+    onlyIf { System.getProperty('os.name').startsWith('Mac') }
+    inputs.file '../aurambliss-qa/BackgroundApplication.m'
+    def dylib = layout.buildDirectory.file('libs/background.dylib').get().asFile
+    outputs.file dylib
+    doFirst { dylib.parentFile.mkdirs() }
+    commandLine 'xcrun', 'clang', '-dynamiclib', '-fobjc-arc', '-framework', 'AppKit', '-o', dylib, '../aurambliss-qa/BackgroundApplication.m'
+}
+assemble.dependsOn windowAgent, backgroundAgent
