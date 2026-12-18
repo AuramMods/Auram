@@ -1278,6 +1278,32 @@ is the primary owner CPU comparison. `drift` compares the two identical
 baselines. `medianVsFasterBaseline` picks the faster one in each launch.
 Do not count a faster scan as a skipped tick or as asynchronous work.
 
+### Double-chest unloading
+
+Use the stopped dedicated world and jar variables from the workshop runs.
+This native-only census measures the whole search after Forge resolves the
+inventory. One in four lines drains a stack continuously. The others get
+four carrots in the last slot on one side at tick 24, then four on the
+other side at tick 64, staggered by up to 31 ticks. Some chests cross a
+chunk boundary. `INLET` is separate from `rows=all`.
+
+```bash
+run=$(python3 -B scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
+  --world "$world" --timeout 650 --jvm=-Dmixin.debug.export=true \
+  '--jvm=-Dmixin.debug.export.filter=net.minecraftforge.items.**' \
+  --jvm=-Dlab.site=workshop --jvm=-Dlab.machines=0 --jvm=-Dlab.villagers=0 \
+  --jvm=-Dlab.drops=0 --jvm=-Dlab.rows=INLET --jvm=-Dlab.capture=0 \
+  --jvm=-Dlab.settled=true --jvm=-Dlab.stagger=true --jvm=-Dlab.ticks=240 \
+  --jvm=-Dlab.warmup=80 --jvm=-Dlab.areas=4 --jvm=-Dlab.workshop=96 \
+  --jvm=-Dlab.censusWindows=0,1,4 --jvm=-Dlab.modes=off,off,off,off,off,off)
+python3 -B scripts/chronos_compare.py "$run"
+```
+
+Compare `workshop.inletScreen` in windows 1 and 4 to the
+[native counts](CHRONOS_WORKSHOP.md#double-chest-unloading). The failed
+and successful times are part of the hopper time. Do not add them to it.
+Windows 2, 3 and 5 have no census. This does not change scheduling.
+
 ## Chunk save screening
 
 `--terrain` generates a disposable normal world instead of the flat workshop.

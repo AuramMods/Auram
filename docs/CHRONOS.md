@@ -54,9 +54,11 @@ runs on a worker and no chunk has an independent clock.
 jobs dispatched. Skipping 242,688 box visits in each rack trial did not
 reliably reduce server CPU. [Whole path searches](CHRONOS_WORKSHOP.md#whole-path-searches)
 cost 18 to 43 ms on a scripted gate closure, but ordinary villager AI did
-not give the same warning. No worker replaces those searches. The next
-useful test is a busy factory where the same expensive work recurs and a
-real input change tells Chronos exactly when to wake it.
+not give the same warning. No worker replaces those searches. Across 384
+[working unloading lines](CHRONOS_WORKSHOP.md#double-chest-unloading),
+all failed pulls together took less than 0.09 ms/tick after Forge resolved
+the handler. Removing that scan alone would not justify a wake index.
+Start with the largest costs on actual slow ticks before adding a binding.
 
 The goal is to keep player interactions responsive as more bases stay loaded.
 Independent calculations for distant bases can use different cores. A base with thousands of idle

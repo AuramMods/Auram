@@ -355,6 +355,8 @@ def summary(path, *, include_trace=True):
             result['workshop']['sectionScreen'] = screening
         if contacts := contact_screen(report['costs'], len(rows)):
             result['workshop']['contactScreen'] = contacts
+        if inlet := inlet_screen(report['costs'], len(rows)):
+            result['workshop']['inletScreen'] = inlet
     navigation = path.with_name(path.name.replace('-ticks.json', '-navigation.json'))
     if navigation.exists():
         routes = json.loads(navigation.read_text())
@@ -603,6 +605,21 @@ def contact_screen(costs, ticks):
             result[name] = dict(joins=cost['joins'], locked=locked, lockedHits=hits,
                                 lockedMsPerTick=nanos / ticks / 1e6, lockedNsPerJoin=nanos / locked if locked else None)
     return result
+
+
+def inlet_screen(costs, ticks):
+    if 'INLET' not in costs:
+        return None
+    hopper = costs['INLET']
+    pulls = hopper['pulls']
+    failed, moved = pulls['failed'], pulls['moved']
+    missed_time, moved_time = pulls['failedNanos'], pulls['movedNanos']
+    if pulls['otherHandler'] or min(failed, moved, missed_time, moved_time) < 0 or not 0 < failed + moved <= hopper['calls']:
+        raise ValueError('Incomplete double-chest pull census or unexpected handler')
+    if (not failed and missed_time) or (not moved and moved_time) or missed_time + moved_time > hopper['nanos']:
+        raise ValueError('Inconsistent double-chest pull timing')
+    return dict(failed=failed, moved=moved, failedMsPerTick=missed_time / ticks / 1e6,
+                movedMsPerTick=moved_time / ticks / 1e6, hopperMsPerTick=hopper['nanos'] / ticks / 1e6)
 
 
 def lab_options(directory, modes):

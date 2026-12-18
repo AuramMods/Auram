@@ -2017,6 +2017,53 @@ Local root `/private/tmp/chronos-routes.y0KlnNea` contains `run.sh`,
 exported mixins, with `mixin.debug.export=true` and filter `net.minecraft.world.**`.
 The stopped save was `/private/tmp/chronos2/client-seed/minecraft/saves/auram-world-startup-smoke`.
 
+## Double-chest unloading
+
+**Leave the scan native.** In the [unloading lab](CHRONOS_LAB.md#double-chest-unloading),
+even removing every failed 54-slot search for free would target only
+0.080 and 0.089 ms/t of measured elapsed time in the two warm windows.
+Both are below the 0.10 ms/t screen before paying for invalidation.
+The smoke mixin timed Forge's resolved handler loop. It did not skip work,
+time capability lookup, run a worker or establish a server CPU saving.
+
+All six windows delivered 5,184 carrots in 240 ticks. The 96 continuously
+fed lines delivered 30 each and 288 intermittent lines delivered eight each.
+Each census saw 92,160 hopper calls, 5,184 successful pulls and 46,656 failed
+pulls on exact double-chest wrappers. Each four-item burst used four pull
+turns with seven cooldown ticks each, then seven more cooldown ticks after
+the final ejection. That leaves `288 × (240 − 2 × 39)` failed pulls,
+including the pull on each final ejection. No other handler was observed.
+
+| Native window | All hopper bodies, ms/t | Failed / successful pulls, ms/t | Owner CPU / elapsed, ms/t | Full p50 / p95 / p99 / max, ms | Over 50 / 100 ms |
+|---|---:|---:|---:|---:|---:|
+| 0 cold census | .451 | .072 / .035 | 3.594 / 3.633 | 2.95 / 4.61 / 7.22 / 18.65 | 0 / 0 |
+| 1 census | .448 | .080 / .030 | 3.216 / 5.095 | 2.58 / 9.38 / 55.39 / 115.99 | 3 / 1 |
+| 2 control | | | 2.726 / 2.759 | 2.35 / 3.30 / 3.50 / 3.56 | 0 / 0 |
+| 3 control | | | 2.737 / 2.767 | 2.30 / 3.26 / 3.64 / 4.12 | 0 / 0 |
+| 4 census | .439 | .089 / .031 | 2.541 / 2.601 | 2.17 / 3.08 / 3.44 / 11.77 | 0 / 0 |
+| 5 control | | | 2.428 / 2.426 | 2.08 / 2.93 / 3.32 / 3.53 | 0 / 0 |
+
+All windows averaged 20 TPS. With 240 samples p99.9 equals max. The
+115.99 ms spike at server tick 663 missed the target without reported GC,
+generation or travel. The aggregate probe cannot attribute it. Control
+windows 2 and 3 differed by .011 ms/t of owner CPU, but the first and last
+warm controls differed by .299 ms/t. Do not infer probe overhead from that
+drifting baseline. Other Java processes sampled at most 1.5% CPU.
+
+December 18, 2026. Auram 2083 `0c7475bde8d5124577fc03ffb0fdd5fca7eb94ed`,
+AuramChronos `30d556c91ecfa6b7976b498889bc9fcd08597d4b`, 628 loaded entries
+on dedicated Forge 47.4.10, 16-core Apple M4 Max, Temurin 17.0.18, 12 GiB
+heap. Seed 104729, stopped `native4` copy. SHA-256:
+
+- Core 1.0.428 `812e31de6b57fd6756ea4492747b509c2238b22827972ee9a9deb0ae256dc6f0`
+- Chronos 1.0.0 `f26f2736ad8ee213c8c5dc53d2c8b157131c414a301c3db6675e8ae1fa7e66b0`
+- Smoke `b51722df6e29cb5a849408f40868f318f43c1678f7d0fd5974ee42a513d1c53a`
+- Seed `level.dat` `114e3d29bb439a1e7db259cbf4dd8b2f78f86017c9954afeebf2f21aadc2ded7`
+
+Local root `/private/tmp/chronos-factory.flfgq0DM` contains `run.sh dense`,
+`chronos-ibol2_xu`, `dense.load`, `dense.report` and `forge-hopper.live`.
+The exported hook invokes the original simulation and extraction calls.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced
@@ -2048,8 +2095,10 @@ under contention. More map trials would not address steady workshop latency.
 
 **Stop expanding by visit count.** A second event source proves the scheduler
 can be reused. It does not justify chasing cheaper and cheaper tickers.
-For machines, look for expensive repeated work in an active factory and
-identify the events that invalidate it before adding a binding. A blocked
+The [unloading lines](#double-chest-unloading) rule out a wake index for
+empty chest scans alone. Start the next investigation with the largest
+contributors to real slow ticks, then identify which can sleep or be
+prepared independently before adding a binding. A blocked
 hopper still invokes live insertion hooks. It cannot sleep on a local slot
 change alone.
 

@@ -13,7 +13,7 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos import ARTIFACTS, sha, stage_mods
 from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
-                             contact_screen, lab_options, machine_proof, measured_work, paired_owner, poi_proof, save_screen, section_screen,
+                             contact_screen, inlet_screen, lab_options, machine_proof, measured_work, paired_owner, poi_proof, save_screen, section_screen,
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, load, paired_data, render
 from chronos_idle import decisions, order_wakes, sleep_proof
@@ -30,6 +30,17 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_inlet_census_separates_failed_pulls_from_required_transfers(self):
+        pulls = dict(moved=2, failed=3, otherHandler=0, movedNanos=500_000, failedNanos=100_000)
+        cost = dict(calls=10, nanos=1_000_000, pulls=pulls)
+        self.assertIsNone(inlet_screen({}, 10))
+        self.assertEqual(inlet_screen({'INLET': cost}, 10), dict(failed=3, moved=2, failedMsPerTick=.01,
+                                                                 movedMsPerTick=.05, hopperMsPerTick=.1))
+        for invalid in [dict(otherHandler=1), dict(moved=8), dict(failed=0), dict(failedNanos=500_001),
+                        dict(movedNanos=-1), dict(failed=0, moved=0)]:
+            with self.assertRaises(ValueError):
+                inlet_screen({'INLET': dict(cost, pulls=pulls | invalid)}, 10)
+
     def test_search_notice_is_not_cached_path_proof(self):
         signal = dict(origin=4, walk=7, navigation=7, captured=100, revision=0)
         search = dict(tick=80, started=2_000_100, elapsed=200, cpu=145, revision=1,
