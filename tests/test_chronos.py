@@ -14,7 +14,7 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos import ARTIFACTS, sha, stage_mods
 from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
-                             contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, paired_owner, poi_proof, save_screen, section_screen,
+                             cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, paired_owner, poi_proof, save_screen, section_screen,
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, last_slot, load, paired_data, render
 from chronos_idle import decisions, order_wakes, sleep_proof
@@ -703,6 +703,43 @@ class ChronosTest(unittest.TestCase):
         for invalid in ({}, {'FEEDING': 65, 'SMOKE': 0}):
             with self.assertRaises(ValueError):
                 measured_work(dict(completed=final, initial=invalid))
+
+    def test_clock_tickets_need_real_updates_and_same_tick_wakes(self):
+        samples = [dict(serverTick=step + 140) for step in range(120)]
+        rows, spans = [], []
+        for step, sample_tick in enumerate(samples):
+            time = 801 + step
+            due = time % 20 == 0
+            for position in (44, 47):
+                visit = due or step == 0 or position == 44 and step in (31, 67, 104)
+                power = 15 if position == 44 and 39 <= step < 67 else 0
+                rows.append(dict(step=step, time=time, tick=sample_tick['serverTick'], position=position,
+                                 visits=int(visit), updates=int(due), power=power, signal=power,
+                                 inverted=position == 44 and 31 <= step < 67))
+                if visit:
+                    spans.append(dict(tick=sample_tick['serverTick'], position=position, mode='APPLY',
+                                      dimension='minecraft:overworld', site='DETECTOR' if due else 'SLEEP',
+                                      lifetime=55 if position == 44 and step >= 67 else position,
+                                      reason='wake' if due else 'parked', input=str(time) if due else 'cadence',
+                                      output=None if due else 'GAME_TIME_AT_CALL'))
+        capture = dict(modes=dict.fromkeys(('SLEEP', 'DETECTOR', 'DISPATCH'), 'APPLY'), dropped=0,
+                       spans=spans, sleep=dict(clockParks=5, skipped=223))
+        states, counts = cadence_window(rows, samples, 2, 'APPLY', capture)
+        self.assertEqual(counts, dict(visits=17, omitted=223, updates=12, parks=5))
+        native = [dict(row, visits=1) for row in rows]
+        self.assertEqual(cadence_window(native, samples, 2, 'OFF', None)[0], states)
+        for step, change in [(19, dict(updates=0)), (19, dict(visits=0)), (31, dict(inverted=False)),
+                             (67, dict(visits=0)), (104, dict(visits=0)), (50, dict(signal=0)),
+                             (10, dict(time=850)), (40, dict(position=47))]:
+            invalid = rows.copy()
+            invalid[2 * step] = invalid[2 * step] | change
+            with self.subTest(step=step, change=change), self.assertRaises(ValueError):
+                cadence_window(invalid, samples, 2, 'APPLY', capture)
+        for change in (dict(dropped=1), dict(spans=spans[1:]), dict(spans=spans + spans[:1]),
+                       dict(spans=[dict(span, lifetime=span['position']) for span in spans]),
+                       dict(sleep=dict(clockParks=4, skipped=223))):
+            with self.assertRaises(ValueError):
+                cadence_window(rows, samples, 2, 'APPLY', capture | change)
 
     def test_workshop_requires_every_due_observation_and_ticker(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -27,13 +27,17 @@ than the 1.0.0 release. All of these experiments require explicit opt-in.
 | Decision | What Chronos does in the opt-in source build | What stays on the server thread |
 |---|---|---|
 | Can this ticker sleep? | `TickOrder` jumps over quiet runs of empty lit campfires and settled uncolored shulker boxes. A write or lid event wakes the affected slot. | Minecraft visits awake tickers in their original order. A hopper can still insert into a sleeping box. |
+| Can it wake on time? | The same iterator skips [daylight detectors between updates](CHRONOS_WORKSHOP.md#clocked-wakeups). It checks live game time again after intervening work. | On every multiple of 20 the original ticker reads the sky and updates redstone. A changed block loses its ticket immediately. |
 | When does a job need preparation? | `DeadlineQueue` groups villager item scans and experimental route searches by their next use tick. Only the next bucket needs preparation. | A notice schedules a calculation, not a mob tick. The server still runs the original decision on time. |
 | Which work goes first? | `PredictionLane` ranks eligible requests within a due group **before** they spend the copy budget or take the [last job slot](CHRONOS_WORKSHOP.md#who-gets-the-last-slot). Dispatch also accounts for age. | Due gameplay never waits behind a nearby player's work. Distant farms keep their normal turns. |
 | What can run in parallel? | Workers can sort copied item positions or prepare map data. | The server validates the result at the original call or runs the synchronous calculation immediately. No worker ticks a live machine or mob. |
 
 These mechanisms are separate. **A sleeping machine needs no worker.** A
 busy machine does not become parallel just because it has a sleep rule.
-There is no general fast-forward or independent chunk clock.
+There is no general fast-forward or independent chunk clock. A daylight
+detector does nothing between deadlines. A furnace, by contrast, can change
+visible counters on every eligible call. Its [interval calculation](#a-furnace-at-170-of-200)
+does not license skipping those calls.
 The [combined replay](CHRONOS_WORKSHOP.md#scheduling-and-worker-overlap)
 checks sleep and worker answers in the same server ticks. Grouping jobs
 now preserves turns across chunks. Cancelling queued work frees capacity

@@ -2,8 +2,9 @@
 
 **Decision: keep all Phase 4 sites opt-in.** The scheduler can now skip
 actual list visits for [empty lit campfires](#sleep-and-wake-replay) and
-[settled shulker boxes](#storage-rack-replay). The same scheduler handles
-slot writes and lid events. [Removing a ticker](#removing-a-ticker) no
+[settled shulker boxes](#storage-rack-replay). It also skips [daylight
+detectors between clock boundaries](#clocked-wakeups). The same scheduler
+handles slot writes and lid events. [Removing a ticker](#removing-a-ticker) no
 longer wakes the whole level. In the [mixed workshop](#mixed-scheduler-trial),
 the combined zero-worker settings saved a median .236 ms of server CPU
 per tick across three dense runs. Control drift was .102 ms/t. The same
@@ -2658,6 +2659,61 @@ manifests, scores, six-second Java samples and offline reports. SHA-256:
 - Smoke `f338d36b698c457fcab4cb95b8e98ecae66f022b53bfd0f33631d25ff96f9580`
 - Core 1.0.428 `812e31de6b57fd6756ea4492747b509c2238b22827972ee9a9deb0ae256dc6f0`
 - Stopped `auram-world-startup-smoke/level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
+
+## Clocked wakeups
+
+The original detector guard still visited every ticker. The new iterator
+can pass a whole run of sensors without entering their wrappers. At a game
+time divisible by 20 it lets the sensors through in their original order
+while event sleepers stay parked. The time comes from the level, not a
+prediction made at the start of the server tick. A unit test changes the
+clock between two groups in one pass. Another skips 2,048 consecutive
+clock tickets with one decision.
+
+The [replay](CHRONOS_LAB.md#clocked-wakeups) put four shaded detectors
+beside the mixed workshop. The dedicated and integrated runs started at
+different clock phases, respectively 1 and 2 modulo 20. Both produced
+the following counts in each 220-tick window after 100 warmup ticks.
+
+| Mode in order | Actual detector visits | Omitted visits | Clock tickets issued | Native signal updates |
+|---|---:|---:|---:|---:|
+| Off | 880 | 0 | 0 | 44 |
+| Shadow | 880 | 0 | 0 | 44 |
+| Apply, zero workers | 57 | 823 | 13 | 44 |
+| Off again | 880 | 0 | 0 | 44 |
+
+The 57 visits include 13 quiet turns to park or rearm a sensor. The other
+44 ran the original signal calculation. On the first detector inversion at
+step 31 led to power 15 on the next boundary. Replacement at step 67
+produced a new trace lifetime and power 7, then 0 on the next boundary.
+Two opposite writes at step 104 woke the slot despite restoring its old
+state. Power, redstone output and update timing matched native on every
+turn. The independent probes also matched all 31,680 workshop observations
+and seven order markers per window. The fires and boxes still skipped
+6,576 visits. Neither run dropped a span. The client reopened with all
+sites off for 60 ticks.
+
+This proves timed sleep, not a speedup. No worker ran. The detector has no
+intermediate work to reconstruct, unlike an active furnace. These counts
+do not qualify as a new machine family or as a live fast-forward result.
+The dedicated export shows `MachineDispatch.Detector` at ticker creation,
+the block entity's clock ticket and the original game-time test ahead of
+`updateSignalStrength`. The smoke hook counts entry into that method.
+
+December 18, 2026. Auram 2133 `b0bc0a90e0a430d519ab0b7526a9fcccd1c42cc1`,
+AuramChronos `ccb1190c89a487aec92fd74b8841b4bed8b94760`. Forge 47.4.10,
+16-core M4 Max, Temurin 17.0.18. Dedicated server: 628 loaded entries,
+12 GiB heap. Integrated: 715 entries, 20 GiB G1. Other Java processes
+were active during the integrated run. Local `/private/tmp/chronos-cadence.vov9UQ3R`
+contains `run.sh`, `chronos-0nnynsps`, `client`, six-second load samples,
+manifests and identical `proof.json` and `client.json` scores. Build with
+`./gradlew --offline --no-daemon clean build`. SHA-256:
+
+- Chronos 1.0.0 `8074bc5c977d2ee06c92decfbf42364e3e4364b865c122ece34fa52dece30f13`
+- Smoke `2cee40a9dd3874e736e4e10734fd951cf8d7bd351d13f88a2c18b309f0e77ebc`
+- Core 1.0.428 `812e31de6b57fd6756ea4492747b509c2238b22827972ee9a9deb0ae256dc6f0`
+- Dedicated seed `level.dat` `114e3d29bb439a1e7db259cbf4dd8b2f78f86017c9954afeebf2f21aadc2ded7`
+- Integrated seed `level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
 
 ## Recommendation
 

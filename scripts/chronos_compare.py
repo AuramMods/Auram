@@ -845,6 +845,68 @@ def mixed_sleep(capture, costs, omissions, ticks, counts):
     return results
 
 
+def cadence_window(rows, samples, sensors, mode, capture):
+    if sensors < 2 or len(samples) <= 104 or len(rows) != sensors * len(samples):
+        raise ValueError('Incomplete detector replay')
+    positions = [row['position'] for row in rows[:sensors]]
+    if len(set(positions)) != sensors:
+        raise ValueError('Repeated detector position')
+    active = mode == 'APPLY'
+    spans = {}
+    if mode != 'OFF':
+        if (not capture or capture['dropped'] or any(capture['modes'].get(site) != mode
+                                                    for site in ('DETECTOR', 'SLEEP', 'DISPATCH'))):
+            raise ValueError('Incomplete detector trace or wrong mode')
+        for span in capture['spans']:
+            if (span['dimension'] != 'minecraft:overworld' or span['position'] not in positions
+                    or span['site'] not in ('DETECTOR', 'SLEEP')):
+                continue
+            key = span['tick'], span['position']
+            if key in spans or span['mode'] != mode:
+                raise ValueError(f'Duplicate or wrong-mode detector decision at {key}')
+            spans[key] = span
+    states = []
+    lifetimes = {}
+    updates = omitted = parks = 0
+    for index, row in enumerate(rows):
+        step, sensor = divmod(index, sensors)
+        time = rows[0]['time'] + step
+        key = samples[step]['serverTick'], positions[sensor]
+        due = time % 20 == 0
+        if (row['step'] != step or row['time'] != time or (row['tick'], row['position']) != key
+                or row['updates'] != int(due) or row['visits'] not in (0, 1)):
+            raise ValueError(f'Wrong detector time, slot or update at {key}')
+        if row['inverted'] != (sensor == 0 and 31 <= step < 67) or row['power'] != row['signal']:
+            raise ValueError(f'Wrong detector state or signal at {key}')
+        states.append((row['position'], time % 20, row['inverted'], row['power']))
+        updates += row['updates']
+        if not row['visits']:
+            if not active or due or step == 0 or sensor == 0 and step in (31, 67, 104):
+                raise ValueError(f'Missed detector visit at {key}')
+            omitted += 1
+        elif mode != 'OFF':
+            span = spans.pop(key, {})
+            if active and not due:
+                expected = ('SLEEP', 'parked', 'cadence')
+                if span.get('output') != 'GAME_TIME_AT_CALL':
+                    raise ValueError(f'Missing detector clock ticket at {key}')
+                parks += 1
+            else:
+                expected = ('DETECTOR', 'wake' if due else 'native', str(time))
+            if (span.get('site'), span.get('reason'), span.get('input')) != expected:
+                raise ValueError(f'Wrong detector decision at {key}')
+            replacement_due = sensor == 0 and step == 67
+            replaced = sensor in lifetimes and span['lifetime'] != lifetimes[sensor]
+            if replaced != replacement_due:
+                raise ValueError(f'Wrong detector lifetime at {key}')
+            lifetimes[sensor] = span['lifetime']
+    if spans or len({row['power'] for row in rows[::sensors]}) < 2:
+        raise ValueError('Extra detector decisions or no signal transition')
+    if active and (not omitted or parks > capture['sleep']['clockParks'] or omitted > capture['sleep']['skipped']):
+        raise ValueError('Missing detector sleep evidence')
+    return states, dict(visits=len(rows) - omitted, omitted=omitted, updates=updates, parks=parks)
+
+
 def verify_workshop(directory, require_proof=False):
     paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
     if len(paths) < 2 or not paths[0].name.endswith('-off-ticks.json'):
@@ -853,7 +915,12 @@ def verify_workshop(directory, require_proof=False):
     barrels = {}
     modes = [path.name.split('-')[1] for path in paths]
     scan = 'slots' in modes
-    options = lab_options(directory, modes) if scan else None
+    manifest = (directory / 'lab.json').exists() or (directory.parent / 'client.args').exists()
+    options = lab_options(directory, modes) if scan or (require_proof and manifest) else None
+    cadence = {}
+    timed = require_proof and (any(directory.glob('*-cadence.json')) or (options or {}).get('cadenceReplay') == 'true')
+    if timed and (not options or options.get('cadenceReplay') != 'true' or 'apply0' not in modes):
+        raise ValueError('Expected a clocked detector replay with apply0')
     if scan and options.get('barrelScan') != 'true':
         raise ValueError('Missing barrel scan fixture')
     for path in paths:
@@ -886,6 +953,17 @@ def verify_workshop(directory, require_proof=False):
         if require_proof and not path.name.endswith('-off-ticks.json'):
             if set(proofs.get(trace.name, {})) != {'PICKUP', 'BOTTLES'}:
                 raise ValueError(f'{path.name}: missing mixed machine proof')
+        if timed:
+            detector_path = path.with_name(path.name.replace('-ticks', '-cadence'))
+            if not detector_path.exists() or ticks != int(options.get('ticks', 240)):
+                raise ValueError(f'{path.name}: missing detector observations')
+            mode = re.sub(r'\d+$', '', path.name.split('-')[1]).upper()
+            states, cadence[path.name] = cadence_window(json.loads(detector_path.read_text()), samples,
+                                                       2 * int(options.get('areas', 3)), mode, capture)
+            if path == paths[0]:
+                native_states = states
+            elif states != native_states:
+                raise ValueError(f'{path.name}: detector timing or power differs from native')
         counts = Counter(row for row, position in identities)
         mixed = require_proof and 'RACK' in counts and 'CAMPFIRE' in counts and capture is not None
         if mixed and not workshop['costs']:
@@ -953,6 +1031,8 @@ def verify_workshop(directory, require_proof=False):
     result = dict(windows=len(paths), observations=len(reference), completed=completed, measured=measured, proofs=proofs)
     if barrels:
         result['barrels'] = barrels
+    if cadence:
+        result['cadence'] = cadence
     replay = paths[0].with_name(paths[0].name.replace('-ticks.json', '.csv'))
     if replay.exists() and replay.stat().st_size:
         for path in paths[1:]:

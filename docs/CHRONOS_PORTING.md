@@ -86,6 +86,20 @@ Inventory changes do not wake the lid because the ticker never reads the
 inventory. If a mod adds inventory work to that ticker, this proof no
 longer holds. Leave the site off until the transformed code is audited.
 
+The [daylight detector](CHRONOS_LAB.md#clocked-wakeups) has a different
+contract. Its first native operation tests game time. With the exact ticker
+installed, `Quiet.DAYLIGHT` can prove a quiet call without reading the sky.
+`TickOrder.Wake.onClock()` marks that slot for the same clock test on later
+passes. Between deadlines the iterator jumps over both kinds of sleepers.
+On a deadline it jumps only over event sleepers. It samples again after an
+awake ticker because that ticker can change the clock. A state write or
+rebind invalidates the ticket even if a second write restores the old value.
+`sleep.clockParks` counts admissions, not omitted visits or signal changes.
+
+There is **one** clock rule here, not a per-machine timer service. Do not use
+it for a local countdown, a different period or a recipe that changes fields
+on every call. A jump in game time never authorizes catching up missed work.
+
 The optional `forage` path takes precedence over `items` at the same call.
 Only exact vanilla villagers with 256–2,048 exact untagged carrot drops in an
 `ArrayList` qualify. The owner keeps weak observer references and at most 96

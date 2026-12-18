@@ -1424,6 +1424,50 @@ check that sleep ran, not a measure of CPU saved. Use `/chronos off` to
 disable all sites. Omit both `auramchronos` JVM flags to remove the opt-in
 dispatch and sleep hooks on the next launch.
 
+### Clocked wakeups
+
+Run the [mixed scheduler helper](#mixed-scheduler-trial) with four shaded
+daylight detectors. Keep the sum of warmup and measurement ticks divisible
+by 20 so the native and test windows start at the same clock phase.
+
+```bash
+timed=$(mixed_workshop --jvm=-Dlab.workshop=8 --jvm=-Dlab.ticks=220 \
+  --jvm=-Dlab.capture=65536 --jvm=-Dlab.settled=false --jvm=-Dlab.dispatch=true \
+  --jvm=-Dlab.orderReplay=true --jvm=-Dlab.workshopReplay=true --jvm=-Dlab.census=true \
+  --jvm=-Dlab.cadenceReplay=true --jvm=-Dlab.modes=off,shadow,apply0,off)
+python3 scripts/chronos_compare.py "$timed" --verify-machines
+```
+
+For the hidden client, set `client_world` to a stopped copy of the integrated
+seed and `series` to a fresh output directory. The client reopens the save.
+
+```bash
+python3 scripts/chronos_client.py --run --jar "$jar" --smoke-jar "$smoke" \
+  --java "$java17" --world "$client_world" --output "$series/client" --xmx 20G --timeout 1200 \
+  --property auramchronos.dispatch=true --property auramchronos.sleep=true \
+  --property lab.site=workshop --property lab.areas=2 --property lab.machines=0 \
+  --property lab.villagers=0 --property lab.drops=0 --property lab.scheduler=true \
+  --property lab.rows=OPEN,LOCKED,BLOCKED,FEEDING,BOTTLES,BREW,SMOKE,CAMPFIRE,RACK \
+  --property lab.stagger=true --property lab.workshop=8 --property lab.warmup=100 \
+  --property lab.ticks=220 --property lab.capture=65536 --property lab.settled=false \
+  --property lab.dispatch=true --property lab.orderReplay=true --property lab.census=true \
+  --property lab.workshopReplay=true --property lab.cadenceReplay=true \
+  --property lab.stationary=true --property lab.switch=true --property lab.modes=off,shadow,apply0,off
+python3 scripts/chronos_compare.py "$series/client/minecraft" --verify-machines
+```
+
+Check `cadence` in the result. The probe counts list visits separately from
+calls to `updateSignalStrength`. Every mode must match the native inversion,
+power and signal at each position on every tick. Watch the first detector
+at steps 31, 67 and 104 for inversion, replacement and two cancelling writes.
+Only apply can omit visits, and never on a due tick or those edits.
+
+Outside the lab, start a source build with `-Dauramchronos.dispatch=true`
+and `-Dauramchronos.sleep=true`, then run `/chronos apply detector`,
+`/chronos apply dispatch` and `/chronos apply sleep`. With just the detector
+site, the older guard runs inside the ticker. `/chronos off` restores native
+visits. No worker is needed.
+
 ### Blocked barrel scan
 
 This is a smoke-jar experiment, not a `/chronos` setting. Only the workshop's
