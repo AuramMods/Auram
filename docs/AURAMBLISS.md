@@ -4,6 +4,8 @@ AuramBliss is Auram's port of Bliss v2.1.2 by X0nk, based on Chocapic13's shader
 
 Auram commit `bdd9d03` imported 344 runtime files. All 344 match upstream release `a0e48db09cdd1f2a7a39dd9eec5d54700486cbda` after normalizing CRLF line endings. The six omitted upstream files are in `shaders/template/` and generate block, item and entity properties. The tracking branch began from Auram build 327 plus the two existing pack commits through `4a8fa22`.
 
+For the proposed Vulkan and OpenGL backends, see the [Auram renderer design and feasibility results](AURAM_RENDERER.md). The tests here describe the OpenGL renderer.
+
 ## Recover from a Voxy shader fallback
 
 AuramBliss can stay selected in the menu after Oculus disables shaders. If lighting and Vapor disappear with Voxy enabled, check `logs/latest.log` for `No more available texture units while activating sampler depthtex1` (or `depthtex0`) and `Voxy bound NormalRenderPipeline`. Older shader files can also cause an undefined `blissShadowClipPosition` followed by `Failed to bind the Voxy shader pipeline`.
