@@ -4,6 +4,11 @@ Use `$QuestOut <mod>` in goal mode from the Auram project to build a Journal
 chapter, its Adapt skill line, and its tiered rewards. See the
 [Quest authoring guide](docs/QUEST_AUTHORING.md).
 
+## Renderer research
+
+The [Auram renderer proposal](docs/AURAM_RENDERER.md) covers a future Vulkan
+and OpenGL renderer, the mod audit and the GPU tests. The pack still runs on OpenGL.
+
 ## Working with game configs
 
 Run this once per clone to keep Java properties timestamps out of Git diffs:
