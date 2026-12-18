@@ -127,7 +127,7 @@ def load(path, excerpt):
     for index in highlights:
         spans[index]['highlight'] = True
     counts = Counter(span['reason'] for span in spans)
-    idle_only = all(span['site'] in ('CAMPFIRE', 'STANDBY', 'DISPATCH', 'SLEEP') for span in spans)
+    idle_only = all(span['site'] in ('CAMPFIRE', 'STANDBY', 'SHULKER', 'DISPATCH', 'SLEEP') for span in spans)
     survey = survey_data(spans)
     if excerpt:
         selected = {focus, *(spans[index]['prediction']['submitted'] for index in highlights)}

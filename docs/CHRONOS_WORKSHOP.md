@@ -1,6 +1,10 @@
 # Chronos Phase 4: machine reads and async computation
 
-**Decision: keep all Phase 4 sites opt-in.** The [bound dispatch replay](#bound-dispatch-replay)
+**Decision: keep all Phase 4 sites opt-in.** The scheduler can now skip
+actual list visits for [empty lit campfires](#sleep-and-wake-replay) and
+[settled shulker boxes](#storage-rack-replay). The same scheduler handles
+slot writes and lid events. Neither test establishes a server speedup.
+The earlier [bound dispatch replay](#bound-dispatch-replay)
 removed 7,570 actual calls inside 13,440 wrapper visits. It did not
 remove list visits or schedule live machines on workers. The [idle body replay](#idle-body-replay)
 avoided 9,808 native bodies but still made all 13,440 visits. It did not
@@ -1854,6 +1858,92 @@ Local root `/private/tmp/chronos-sleep.88za5KQ2` contains `run.sh`, the failed
 `proof3.json`, `timing.json`, `timing.load`, `sleep.html`, the transformed
 class dumps and production runs `live/chronos-2l0azaq_` and `reload/chronos-q1wfcoyw`.
 
+## Storage rack replay
+
+The scheduler skipped **3,816 of 4,032 box visits** in the [two-base
+replay](CHRONOS_LAB.md#storage-rack-replay). All 64 cross-chunk transfers
+arrived on their native ticks. The box can receive items while its lid
+ticker sleeps. The hopper, inventory handlers and insertion hooks still run.
+
+| 32 boxes, 126 ticks per window | List visits | Bound calls skipped | Native animation calls |
+|---|---:|---:|---:|
+| Off, then shadow, each | 4,032 | 0 | 4,032 |
+| Bound dispatch | 4,032 | 3,944 | 88 |
+| Bound plus sleep | 216 | 128 | 88 |
+| Off again | 4,032 | 0 | 4,032 |
+
+After 40 warm-up ticks the replay checked each box's NBT, feeder count
+and both lid positions every turn. Four boxes opened at step 24 and closed
+at 64. Each motion needed ten native turns and one more to settle the old
+position. Only the exact uncolored server box with both fields at the same
+endpoint can park. The transformed open-count hook clears its ticket before
+callbacks. Block movement, pushes and neighbor effects remain native.
+
+All 12 order markers matched. An earlier ticker opened a separate box at
+step 4 and saw 0.1 after its turn. A close after its turn at 16 left it at
+1.0 until its turn at 17, then 0.9. Two events before its turn at 18 left
+it at 1.0. The replay also exercised campfire writes, rebind and replacement.
+The viewer's 6,733 omissions include other tickers on the server. The table
+uses only the rack's independent list probe. A park is also a bound skip,
+never an additional missed visit.
+
+Without the smoke jar or campfire site, a hopper at x=336 fed a box at
+x=335. The first read showed 5 carrots inside and 59 left, with 43 skipped
+visits. Turning sleep off restored 36 visits, then re-enabling it skipped
+36. The counts rose to 14 and 22. A replacement at the same position got
+a new lifetime and five items. A red box never entered the site. The loaded
+classes contained the ticker binding, wake hook and Supplementaries insertion
+hook. This check did not simulate a player opening the box.
+
+### Rack timing
+
+The census timed 245,760 native calls at **4.617 ms total**, about .014 ms/t
+inside the ticker. The timing question was whether skipping traversal as
+well could pay. Four bases held 768 boxes and 96 hopper feeds. Each measured
+window started with 1,440 items and transferred another 3,840 in 320 ticks,
+12 per tick or about 240 per second. Each sleep window reported 242,688
+skipped visits, 960 parks and 192 input wakes. Workers, capture, census and
+order markers were off. Both startup flags were present even in off windows.
+
+Each launch warmed off, bound and sleep, then measured off, bound, sleep,
+sleep, bound, off. Each window had 120 warm-up ticks. Another build JVM
+overlapped both measured sleep windows in A. Keep that launch separate.
+The eight-second process samples in B showed no other active Java job.
+
+| 640 ticks each | Owner CPU / elapsed ms/t | Process CPU ms/t | Full tick p50 / p95 / p99 / p99.9 / max ms | Owner KiB/t | Peak heap MiB | GC ms | Read p95 µs |
+|---|---:|---:|---|---:|---:|---:|---:|
+| A off | 1.712 / 1.708 | 5.809 | 1.453 / 2.291 / 2.585 / 3.399 / 3.399 | 937 | 6987 | 0 | 8.92 |
+| A bound | 1.839 / 1.835 | 5.847 | 1.593 / 2.386 / 2.754 / 3.513 / 3.513 | 937 | 9027 | 4 | 9.79 |
+| A sleep | 2.006 / 2.004 | 5.921 | 1.652 / 2.461 / 3.749 / 5.876 / 5.876 | 940 | 8543 | 0 | 11.29 |
+| B off | 1.978 / 1.974 | 6.045 | 1.676 / 2.671 / 3.088 / 3.777 / 3.777 | 915 | 8234 | 0 | 8.58 |
+| B bound | 1.934 / 1.931 | 5.564 | 1.630 / 2.614 / 3.090 / 3.661 / 3.661 | 884 | 8792 | 0 | 8.58 |
+| B sleep | 1.682 / 1.698 | 5.689 | 1.371 / 2.352 / 2.673 / 3.397 / 3.397 | 887 | 9001 | 12 | 7.50 |
+
+No measured tick exceeded 50 or 100 ms. All arms ran at 19.99 to 20.01 TPS.
+The read probe is a local inventory read, not player round-trip latency.
+Compared with off, sleep cost .294 ms/t in A and saved .296 ms/t in B.
+Compared with bound, it cost .167 and saved .252 respectively. Within-launch
+off/off drift was .001 and .051 ms/t. B cleared the .100 ms/t threshold in
+one launch, not three. The reversal does not establish a cause or repeatable
+savings. This is a dense storage screen, not evidence about typical bases.
+
+December 18, 2026. Auram build 2083 `3c78c60b4c66f1e67caa84697b44e4e5c01e079a`,
+627 loaded entries with smoke. No integrated run. These dedicated runs
+precede the pack update to Core 1.0.428 and AuramInterface. Same
+[host, JVM and stopped save](#standalone-replay), seed 104729, `level.dat`
+SHA-256 `114e3d29bb439a1e7db259cbf4dd8b2f78f86017c9954afeebf2f21aadc2ded7`.
+Core 1.0.427 `0e288547bd3bf43edd8a7fdbd70521b835b4c79a63e3054c0209f46014f10603`.
+AuramChronos `a457ecf1af23968023639830450822ddc24aa2ce`, production
+`38f778d4675b3264c61affd7234746716097816e7c8fbdcf88851542d01e100d`, smoke
+`54c67de00f2ce419027417bfb04cab6ec695a88627d64917243405cdb2c5b3ee`.
+The earlier off-only census used production
+`a15a3aaf5badd159c866df9a004e61dc51dfa38d82a23792edc4b82abfeac5a1` and
+smoke `535630e0c18f8812098e5931fcc76e8deedfb08091bcef8f41c45a6537295679`.
+Local root `/private/tmp/chronos-racks.Z2kPdf1Q` contains `run.sh`,
+`production.py`, census `chronos-7olgkia2`, replay `chronos-lpjjdnou`,
+production `chronos-yzqsbfpu`, A `chronos-gaf43qhy`, B `chronos-g31cj30r`,
+the `.load` logs, `proof3.json`, `timingA.json`, `timingB.json` and `rack.html`.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced
@@ -1883,13 +1973,16 @@ Use `/chronos off` to stop. A repeated grid can reuse the previous answer
 without a worker. One worker saved owner time under lower load, not reliably
 under contention. More map trials would not address steady workshop latency.
 
-**Next scheduling milestone: cover expensive idle work.** The fire proved
-ordering, but only about 124 visits per tick disappeared in the dense mix.
-Do not tune the fire guard further. Use a real factory profile to find a
-second family with enough dormant time and observable wake events to pay
-for the level pass. Measure the fraction of owner time removed, including
-writes, resets and active traversal. If an input can change silently, keep
-that family native. Separately, batch costly detached work with genuine
-lead time and compare one worker with the best inline algorithm. Only
-optional preparation may lose priority with distance. A due transfer must
-not wait for a worker or a player to approach.
+**Stop expanding by visit count.** A second event source proves the scheduler
+can be reused. It does not justify chasing cheaper and cheaper tickers.
+For machines, look for expensive repeated work in an active factory and
+identify the events that invalidate it before adding a binding. A blocked
+hopper still invokes live insertion hooks. It cannot sleep on a local slot
+change alone.
+
+For workers, first measure whether the [bursts of incomplete routes](CHRONOS_BURSTS.md#what-caused-the-spikes)
+repeat with enough warning to prepare a whole search. Count only requests
+predictable from earlier demand. Check the full search frontier, not just
+the chosen route. Compare against reusing the same work inline. If hooks,
+copying or validation consume the budget, keep it native. Prioritize optional
+preparation, never delay a due transfer or a mob's decision.

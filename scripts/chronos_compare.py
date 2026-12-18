@@ -747,7 +747,7 @@ def outer_visits(costs, stations, ticks, capture):
             if visits != [tick for tick in ticks if tick in visited]:
                 raise ValueError(f'{row}: invalid outer visit sequence')
             absent = ticks.keys() - visited
-            if absent and (not active or row != 'CAMPFIRE'):
+            if absent and (not active or row not in ('CAMPFIRE', 'RACK')):
                 raise ValueError(f'{row}: unexpected list omission')
             missing.update((pos, ticks[tick]) for tick in absent)
     if active and (not missing or capture['sleep']['skipped'] < len(missing)):
@@ -799,13 +799,14 @@ def verify_workshop(directory, require_proof=False):
             raise ValueError(f'{path.name}: missing completion rows')
         if workshop['costs']:
             skipped = Counter()
-            omitted = set()
+            omissions = Counter()
+            rows = {pos: row for row, pos in identities}
             if (capture and capture['modes'].get('SLEEP') == 'APPLY'
                     or any('outer' in cost for cost in workshop['costs'].values())):
                 timeline = {sample['serverTick']: step for step, sample in enumerate(samples)}
-                omitted = outer_visits(workshop['costs'], {pos: row for row, pos in identities}, timeline, capture)
+                omitted = outer_visits(workshop['costs'], rows, timeline, capture)
+                omissions.update(rows[pos] for pos, step in omitted)
             if capture and capture['modes'].get('DISPATCH') == 'APPLY':
-                rows = {pos: row for row, pos in identities}
                 bypassed = set()
                 for span in capture['spans']:
                     position = str(span['position'])
@@ -814,14 +815,14 @@ def verify_workshop(directory, require_proof=False):
                     key = position, span['tick']
                     if (key in bypassed or span['tick'] not in observed or span['mode'] != 'APPLY'
                             or span['reason'] != 'dispatch-skipped' or span['output'] != 'QUIET'
-                            or rows[position] not in ('CAMPFIRE', 'EMPTY_STAND', 'BOTTLES', 'BREW')):
+                            or rows[position] not in ('CAMPFIRE', 'EMPTY_STAND', 'BOTTLES', 'BREW', 'RACK')):
                         raise ValueError(f'{path.name}: invalid bound skip at {key}')
                     bypassed.add(key)
                     skipped[rows[position]] += 1
             if set(workshop['costs']) != set(counts):
                 raise ValueError(f'{path.name}: ticker count mismatch')
             for row, cost in workshop['costs'].items():
-                expected = counts[row] * ticks - (len(omitted) if row == 'CAMPFIRE' else 0)
+                expected = counts[row] * ticks - omissions[row]
                 if cost['calls'] + skipped[row] != expected:
                     raise ValueError(f'{path.name}: ticker count mismatch')
                 if skipped[row] or cost.get('visits'):

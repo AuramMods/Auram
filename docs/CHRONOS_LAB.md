@@ -769,6 +769,46 @@ and a native `INPUT` call. `/chronos off sleep` restores visits without
 disabling dispatch. `/chronos off` disables all sites. Restart without
 both startup flags to restore the original list classes.
 
+### Storage rack replay
+
+Use the same stopped `shop` world and matching source builds as the
+[idle body replay](#idle-body-replay). This adds an automated box on every
+eighth station. A hopper across the chunk boundary feeds each one. The
+fixture sends open and close events on measured steps 24 and 64. Two other
+tickers change a separate box and campfire before and after their turns.
+
+```sh
+rack() {
+  python3 -B scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" --run \
+    --world "$shop/world" --timeout 650 --jvm=-Dauramchronos.dispatch=true \
+    --jvm=-Dauramchronos.sleep=true --jvm=-Dlab.site=rack --jvm=-Dlab.rows=RACK \
+    --jvm=-Dlab.machines=0 --jvm=-Dlab.villagers=0 --jvm=-Dlab.drops=0 "$@"
+}
+proof=$(rack --jvm=-Dlab.areas=2 --jvm=-Dlab.workshop=16 --jvm=-Dlab.ticks=126 \
+  --jvm=-Dlab.warmup=40 --jvm=-Dlab.capture=65536 --jvm=-Dlab.settled=false \
+  --jvm=-Dlab.dispatch=true --jvm=-Dlab.orderReplay=true --jvm=-Dlab.census=true \
+  --jvm=-Dlab.workshopReplay=true --jvm=-Dlab.modes=off,shadow,bound,apply0,off)
+python3 -B scripts/chronos_rack.py "$proof"
+python3 -B scripts/chronos_report.py "$proof/3-apply0-trace.json" rack.html --excerpt
+timed=$(rack --jvm=-Dlab.areas=4 --jvm=-Dlab.workshop=192 --jvm=-Dlab.ticks=320 \
+  --jvm=-Dlab.warmup=120 --jvm=-Dlab.capture=0 --jvm=-Dlab.settled=true \
+  --jvm=-Dlab.stagger=true --jvm=-Dlab.modes=off,bound,apply0,off,bound,apply0,apply0,bound,off)
+python3 -B scripts/chronos_rack.py "$timed" --timing
+```
+
+`bound` skips quiet bound calls but still visits each wrapper. `apply0`
+also skips parked wrappers. Compare both with off. The first three timing
+windows warm the JVM. Only the proof uses the iterator probe and enables
+the extra campfire site. See [results](CHRONOS_WORKSHOP.md#storage-rack-replay).
+
+For a manual check without smoke, start with both production JVM flags.
+Run `/chronos apply shulker`, `/chronos apply dispatch`, `/chronos apply sleep`
+and `/chronos capture 8192`. Point a hopper at an uncolored vanilla box.
+Open it, wait, close it, then `/chronos export`. Expect `MOVING`, one
+`SETTLING` turn and a new park per complete motion. Inventory transfers
+continue while parked. `/chronos off sleep` restores visits. `/chronos off`
+disables Chronos. Restart without the flags to remove the opt-in list.
+
 ### Idle body timing
 
 To reproduce the [timing screen](CHRONOS_WORKSHOP.md#idle-body-replay), run

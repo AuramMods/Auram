@@ -402,7 +402,7 @@
       text("file", data.name + " · " + (data.lane?.workers ?? "—") + " workers");
       const terrain = data.terrain, proof = terrain?.proof;
       const machineOnly = data.spans.length > 0 && data.spans.every((span) => ["PICKUP", "BOTTLES"].includes(span.site));
-      const idleGuard = (span) => ["CAMPFIRE", "STANDBY", "DISPATCH", "SLEEP"].includes(span.site);
+      const idleGuard = (span) => ["CAMPFIRE", "STANDBY", "SHULKER", "DISPATCH", "SLEEP"].includes(span.site);
       const mapsOnly = data.spans.length > 0 && data.spans.every((span) => span.site === "EXPLORER");
       const survey = data.survey;
       for (const [label, value] of survey ? [
@@ -425,7 +425,7 @@
         ...(data.sleep ? [
           ["List visits skipped · server", data.sleep.skipped],
           ["Parks · server", data.sleep.parked],
-          ["Slot writes waking fires", data.sleep.writes],
+          ["Input wakes · server", data.sleep.writes],
           ["Lifecycle wakes", data.sleep.lifecycle],
           ["List resets", data.sleep.resets],
         ] : []),

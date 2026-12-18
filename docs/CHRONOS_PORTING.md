@@ -19,7 +19,8 @@ Paths below are relative to `src/main/java/art/arcane/auramchronos/` in AuramChr
 | `api/Operations.java` | Schema 1 keys, family minimums, typed behaviors, owner bindings, progress and rejection reasons. |
 | `api/Quiet.java`, `BlockBindings.java` | One cooking family with different furnace and smoker recipes, slot guards and durations. Detector sleep and hopper countdown use the same registration contract. |
 | `MachineReads.java`, `mixin/minecraft/ChronosHopper.java`, `ChronosBottles.java` | Two local read checks at different native call sites. Neither schedules a job or owns a future tick. |
-| `IdleTickers.java`, `ChronosCampfireTicker.java`, `ChronosStandTicker.java` | Three `Sleep<State>` bindings that can omit a single native body. The world still visits each machine. |
+| `IdleTickers.java`, `ChronosCampfireTicker.java`, `ChronosStandTicker.java`, `ChronosShulkerTicker.java` | `Sleep<State>` guards for cooking, cooldown, standby and lid animation. A quiet body alone does not permit skipping the next visit. |
+| `MachineDispatch.java`, `TickOrder.java`, `ChronosCampfire.java`, `ChronosShulker.java` | Two audited sources of wake events. Both park in the original list and reuse its cursor, invalidation and timing rules. |
 | `api/DistanceOrder.java`, `SensorBinding.java` | A detached input, stable permutation with private storage and validation against the actual comparator. |
 | `ForageOrders.java` | Refresh the moving observer one tick before expected use. Reuse an unchanged order before considering a worker. |
 | `ExplorerCorners.java`, `ExplorerBands.java`, `ExplorerPreview.java`, `mixin/minecraft/ChronosExplorer.java` | Split one synchronous request into independent pure bands. Poll at the first use of each band. Never copy a biome source. |
@@ -65,6 +66,17 @@ Session changes and timing observers restore visits. If a mutable field can
 change silently or a skipped hook has effects, keep the visit. A future
 adapter must prove these rules with real before/after tickers, not just a
 pair of identical final saves. No wake grants a worker access to live state.
+
+For a second example, compare the [storage replay](CHRONOS_LAB.md#storage-rack-replay)
+with the campfire. `MachineDispatch.Sleeper` exposes the same `TickOrder.Wake`
+ticket to dispatch and lifecycle hooks. A campfire stores it on the watched
+list. A box stores it on the block entity and calls `inputChanged()` at the
+start of its open-count event, before neighbor callbacks. The ticket does
+not decide eligibility. The installed guard first checks the exact class,
+block and operation. Both animation fields must already equal the endpoint.
+Inventory changes do not wake the lid because the ticker never reads the
+inventory. If a mod adds inventory work to that ticker, this proof no
+longer holds. Leave the site off until the transformed code is audited.
 
 The optional `forage` path takes precedence over `items` at the same call.
 Only exact vanilla villagers with 256–2,048 exact untagged carrot drops in an

@@ -17,6 +17,7 @@ from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, grou
                              trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, load, paired_data, render
 from chronos_idle import decisions, order_wakes, sleep_proof
+from chronos_rack import check_event, check_turns
 from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, score as map_score, timing_csv
 
@@ -649,6 +650,38 @@ class ChronosTest(unittest.TestCase):
                     [*spans[:1], dict(parks[0], tick=102, site='DISPATCH'), *spans[1:]]):
             with self.assertRaises(ValueError):
                 order_wakes(bad, 100)
+
+    def test_box_animation_and_hopper_keep_independent_clocks(self):
+        opening = 'Count:4b,Slot:0b,id:"minecraft:carrot":60:lid=OPENING,0.0,0.1'
+        self.assertEqual(check_event(opening, 24, True), 'MOVING')
+        endpoint = 'Count:5b,Slot:0b,id:"minecraft:carrot":59:lid=OPENED,1.0,1.0'
+        self.assertEqual(check_event(endpoint, 34, True), 'SETTLING')
+        self.assertEqual(check_event(endpoint, 35, True), 'QUIET')
+        for bad in (opening.replace('60:', '61:'), opening.replace('4b', '3b'), opening.replace('0.1', '0.0')):
+            with self.assertRaises(ValueError):
+                check_event(bad, 24, True)
+        with self.assertRaises(ValueError):
+            check_event(endpoint.replace('1.0,1.0', '0.9,1.0'), 34, True)
+
+    def test_box_omission_must_follow_a_park_and_end_before_movement(self):
+        events = []
+        for step in range(25):
+            count = 1 + step // 8
+            lid = 'CLOSED,0.0,0.0' if step < 24 else 'OPENING,0.0,0.1'
+            events.append(f'{step}:RACK:77:Count:{count}b,Slot:0b,id:"minecraft:carrot":{64 - count}:lid={lid}')
+        cost = dict(outer={'77': [100, 124]}, calls=1, bodies=1)
+        shop = dict(stations=1, costs={'RACK': cost}, events=events)
+        timeline = {100 + step: step for step in range(25)}
+        park = dict(position=77, dimension='minecraft:overworld', tick=100, input='lid', site='SLEEP', output='QUIET', reason='parked')
+        skip = dict(park, site='DISPATCH', reason='dispatch-skipped')
+        wake = dict(park, site='SHULKER', tick=124, output='MOVING', reason='native')
+        self.assertEqual(check_turns(shop, timeline, 'apply0', [park, skip, wake])['skipped'], 23)
+        for spans in ([skip, wake], [park, skip], [park, skip, wake, wake]):
+            with self.assertRaises(ValueError):
+                check_turns(shop, timeline, 'apply0', spans)
+        cost['outer']['77'].pop()
+        with self.assertRaises(ValueError):
+            check_turns(shop, timeline, 'apply0', [park, skip])
 
     def test_idle_excerpt_keeps_bound_skips_separate_from_body_avoids(self):
         guard = dict(site='CAMPFIRE', tick=12, start=11, end=12, input='cook', output='QUIET', reason='body-avoided')

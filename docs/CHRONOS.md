@@ -43,9 +43,12 @@ A brewing stand still needs a live check. Neither machine runs on a worker.
 The opt-in [sleep replay](CHRONOS_WORKSHOP.md#sleep-and-wake-replay) removed
 868 of 3,360 actual campfire list visits. A write from an earlier ticker
 woke the fire in time for its normal turn. A later write did not rewind the
-loop. Only empty lit regular campfires can sleep. The priority queue still
-orders optional calculations, never due machine ticks. This is not general
-chunk scheduling, time compression or a demonstrated server speedup.
+loop. The [storage replay](CHRONOS_WORKSHOP.md#storage-rack-replay) uses
+the same scheduler for settled, uncolored vanilla shulker boxes. It removed
+3,816 of 4,032 visits while hoppers made all 64 transfers on time. Both
+bindings require a source build and explicit switches. The priority queue
+orders optional calculations, never due machine ticks. No live machine
+runs on a worker and no chunk has an independent clock.
 
 The goal is to keep player interactions responsive as more bases stay loaded.
 Independent calculations for distant bases can use different cores. A base with thousands of idle
