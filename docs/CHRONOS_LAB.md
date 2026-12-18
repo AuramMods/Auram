@@ -120,11 +120,13 @@ arguments through `--timeout`, and replace the `--property` lines with:
   --property lab.machines=10
 ```
 
-Run `python3 scripts/chronos_compare.py "$client/minecraft" --table`.
+Run `python3 scripts/chronos_compare.py "$client/minecraft" --verify-visits --table`.
 `interactions.json` records use-to-menu times in nanoseconds on the client,
-including client tick scheduling. Check for `not-ready` and `timeout` before
-comparing. `Lookup` is a separate server-side block entity and output-slot read,
-not the time a player waits for the menu.
+including client tick scheduling. `--verify-visits` checks the travel schedule,
+nearby player count and every scheduled request in order. It rejects missing,
+extra, mislabelled, `not-ready` or `timeout` receipts. `Lookup` measures a
+server-side block entity and output-slot read, not the time a player waits
+for the menu.
 
 ## Drive it manually
 
@@ -748,6 +750,23 @@ move a drop into the pickup volume, repeat suction, mutate bottle slots through
 a cached handler and a live stack, check the menu and comparator, cancel a brew
 with a nested suction call, and reload the saved inventory into a replacement.
 The verifier compares these CSV observations as well as the workshop states.
+
+To check the same machine paths while moving a player between bases, use
+the [integrated helper](#ground-navigation) `client_run` with a stopped
+seed copy. This is a correctness check with tracing, not a speed comparison.
+
+```bash
+client_run visits modes=off,shadow,apply0,off site=workshop capture=32768 \
+  areas=2 workshop=2 machines=2 villagers=0 drops=0 ticks=420 warmup=100 \
+  census=true workshopReplay=true machineReplay=true stagger=true interact=true
+python3 scripts/chronos_compare.py "$series/visits/minecraft" --verify-machines --verify-visits --table
+```
+
+Expect eight furnace opens and three teleports per window. The player starts
+at the first furnace, moves 96 blocks at step 200 and returns at 400. The
+420-tick schedule ends before the first Nether trip. See the
+[standalone results](CHRONOS_WORKSHOP.md#standalone-replay).
+
 For a restart check, keep the stopped replay directory and launch a fresh copy:
 
 ```sh

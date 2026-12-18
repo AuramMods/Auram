@@ -1159,6 +1159,78 @@ performance/perf tree 3 --thread '^Server thread$' --focus 'MinecraftServer.save
 performance/perf callers 3 --thread '^Server thread$' --frame 'SNBT.write$|RegistryManager.takeSnapshot$' --depth 12
 ```
 
+## Standalone replay
+
+On December 18, 2026 the same production jars ran in a full dedicated
+server and a hidden integrated client. Forge registered the command and
+tick subscribers from `art.arcane.auramchronos`. Both debug logs show
+`ChronosHopper` and `ChronosBottles` loading from `mixins.auramchronos.json`.
+The client also loaded the hidden window hook from the separate smoke jar.
+The production mod does not require the fixture.
+
+Both launches ran `off,shadow,apply0,off` on two bases and 36 stations.
+Each window had 100 warm-up and 420 measured ticks. All eight windows
+matched on the 15,120 station observations and 411 interruption rows per
+window. Each produced 8 open, 16 unlocked, 8 unblocked and 212 feeding
+transfers, 4 brews and 16 workshop smelts. In each apply window the hopper
+path reused geometry for 3,444 empty and 8 occupied searches. Stands reused
+5,020 unchanged bottle checks and handled 20 changes. Neither path skipped
+the ticker. No machine trace dropped a span.
+
+The integrated player moved between furnaces 96 blocks apart. All 32
+client menu requests opened, with 12 teleports and one nearby player on
+all 1,680 measured ticks. The first menu took 600.74 ms. Client scheduling
+is part of this measurement. It was not a 600 ms server tick.
+
+| Window | Dedicated p95 / max ms | Integrated p95 / max ms | Client menu median / max ms |
+|---|---:|---:|---:|
+| Off, first | 3.20 / 59.94 | 7.23 / 83.71 | 53.42 / 600.74 |
+| Shadow | 2.21 / 19.57 | 5.47 / 34.93 | 53.90 / 56.52 |
+| Apply, no workers | 2.04 / 13.67 | 5.07 / 27.38 | 51.25 / 51.94 |
+| Off, last | 2.17 / 10.72 | 4.59 / 21.77 | 53.87 / 54.77 |
+
+Both ticks over 50 ms were the first measured tick of the first off window,
+server tick 141. Neither recorded GC. Only the integrated one included a
+teleport. No other active Java client appeared in the 15-second samples.
+These are traced correctness runs, not evidence of cheaper ticks. Off alone
+went from 5.45 to 3.82 ms of owner CPU per integrated tick. Repeat with
+interleaved controls and tracing off before comparing speeds.
+
+Reproduce with the [machine replay and visits](CHRONOS_LAB.md#machine-parity-and-restart).
+Raw output under `/private/tmp/chronos-4b.GFE7TsMf`: `chronos-b6e_a543`
+and `client-proof/minecraft`, 626 and 713 loaded entries respectively.
+`dedicated.compare` and `client-proof.compare` match. `visits.log` includes
+the per-window menu and whole-tick tables. Both used the M4 Max, 16 cores,
+128 GiB, Temurin 17.0.18, 2–12 GiB, Minecraft 1.20.1, Forge 47.4.10,
+pack build 2083 at `636bcffc211d216a2ec12b3bcebe18ce0f21311d`.
+
+| Input | Source revision | SHA-256 |
+|---|---|---|
+| AuramChronos 1.0.0 | `e819ba152cd5db9a1e159762dedb5b69c3935e08` | `821db595089d4cfd5dfedf87e3d845882d4fe2daf132aa6f8d06ada4ed4cc781` |
+| Smoke 1.0.0 | Same Chronos revision | `87d339be88f1cf7f5549f63032c755db8cb2503b9cea0c5df53b88a920fa9774` |
+| AuramCore 1.0.426 | `9afe8f51715f38eded85fe6c47368af9a31ef86e` | `7f19a99df76e5b47cbdad54201aa736154560efa36acf9630e538dd5d8ee85f2` |
+| Dedicated `level.dat` | Stopped `native4`, seed 104729 | `114e3d29bb439a1e7db259cbf4dd8b2f78f86017c9954afeebf2f21aadc2ded7` |
+| Client `level.dat` | Same stopped seed as nearby player trials | `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa` |
+
+### Worker replay after extraction
+
+`chronos-vw2wjk2b` under the same output root ran the [paired dedicated
+replay](CHRONOS_LAB.md#run-a-paired-replay) on a fresh flat world, seed
+104729, with `off,observe,shadow4,apply0,apply1,apply2,apply4`. The seven
+windows each had 80 warm-up and 160 measured ticks. All six comparisons
+matched the 495 native rows. The server used 104 villager item orders in
+each of the one-, two- and four-worker windows. `--verify` found 35 pairs
+of accepted calculations overlapping across chunks with two workers and
+60 with four. No trace dropped a span. See `workers.compare`.
+
+The initial off window missed both reliability targets. Full-tick p95 was
+26.10 ms. Ticks 121, 146 and 198 took 104.78, 52.51 and 67.67 ms. None
+recorded GC or a scheduled generation probe. Tick 121 used 14.71 ms of
+owner CPU. The remaining delay is unattributed. No later window exceeded
+50 ms. This run proves the worker path still works, not a speedup. The
+short windows ran in fixed order during startup, with process CPU falling
+from 183.62 ms/t in apply0 to 16.44 in apply1.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduce work
@@ -1177,8 +1249,9 @@ The [storage repeats](#storage-repeats) did not justify raising the machine
 count again. Keep [locked contacts](#locked-hopper-contacts) native too.
 The [switchbacks](#workshop-switchbacks) cleared the primary CPU threshold
 on the dense mix, but not with a stationary player in the ordinary workshop.
-Before promotion, repeat with movement and menus and no competing clients.
-Check interaction latency and tails,
+The [standalone replay](#standalone-replay) checks movement and menu
+correctness. Before promotion, repeat those actions without tracing or
+competing clients in counterbalanced timing runs. Check interaction latency and tails,
 not just the allocation reduction or the faster dense mean.
 
 To test the narrow async win, run `/chronos apply explorer` and compare

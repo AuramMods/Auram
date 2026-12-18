@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos import ARTIFACTS, sha, stage_mods
 from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              contact_screen, lab_options, machine_proof, measured_work, paired_owner, poi_proof, save_screen, section_screen,
-                             trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_workshop)
+                             trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, paired_data, render
 from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, score as map_score, timing_csv
@@ -798,6 +798,53 @@ class ChronosTest(unittest.TestCase):
             requests.write_text(json.dumps([dict(completed, reached=0)] * 101))
             with self.assertRaisesRegex(ValueError, 'missing result'):
                 summary(ticks)
+
+    def test_visits_require_each_trip_and_client_response_in_order(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'minecraft'
+            root.mkdir()
+            args = ['-Dlab.modes=off,apply0', '-Dlab.interact=true', '-Dlab.ticks=641']
+            (root.parent / 'client.args').write_text('\n'.join(map(json.dumps, args)))
+            responses = []
+            for phase, mode in enumerate(('off', 'apply0')):
+                trips = (0, 200, 400, 560, 600)
+                samples = [dict(step=step + 80, serverTick=phase * 721 + step + 120, travel=step in trips,
+                                nearbyPlayers=int(not 560 <= step < 600)) for step in range(641)]
+                path = root / f'{phase}-{mode}-ticks.json'
+                path.write_text(json.dumps(samples))
+                responses.extend(dict(phase=phase, mode=mode, elapsed=step, result='opened', nanos=step * 1000000)
+                                 for step in range(40, 641, 40) if step not in trips)
+            receipt = root / 'interactions.json'
+            receipt.write_text(json.dumps(responses))
+            report = verify_visits(root)
+            self.assertEqual(report['1-apply0'], dict(travel=5, opened=12, medianMs=300, p95Ms=640, maxMs=640))
+            for change in [dict(result='timeout'), dict(result='not-ready'), dict(nanos=0), dict(phase=1),
+                           dict(mode='apply0'), dict(elapsed=80)]:
+                receipt.write_text(json.dumps([dict(responses[0], **change), *responses[1:]]))
+                with self.assertRaisesRegex(ValueError, 'opened menu at 40'):
+                    verify_visits(root)
+            for bad in [responses[:-1], [*responses, responses[-1]]]:
+                receipt.write_text(json.dumps(bad))
+                with self.assertRaisesRegex(ValueError, 'menu'):
+                    verify_visits(root)
+            receipt.write_text(json.dumps(responses))
+            for change in [dict(travel=False), dict(nearbyPlayers=1), dict(serverTick=1)]:
+                path.write_text(json.dumps([*samples[:560], dict(samples[560], **change), *samples[561:]]))
+                with self.assertRaisesRegex(ValueError, 'presence at 560'):
+                    verify_visits(root)
+
+    def test_local_visits_open_a_menu_instead_of_moving_at_step_200(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            args = ['-Dlab.modes=off', '-Dlab.interact=true', '-Dlab.local=true', '-Dlab.areas=1']
+            (root / 'lab.json').write_text(json.dumps(dict(command=args)))
+            samples = [dict(step=step + 80, serverTick=step + 120, travel=step == 0, nearbyPlayers=1)
+                       for step in range(240)]
+            (root / '0-off-ticks.json').write_text(json.dumps(samples))
+            responses = [dict(phase=0, mode='off', elapsed=step, result='opened', nanos=54000000)
+                         for step in range(40, 240, 40)]
+            (root / 'interactions.json').write_text(json.dumps(responses))
+            self.assertEqual(verify_visits(root)['0-off']['opened'], 5)
 
     def test_native_clock_and_lost_work(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -619,6 +619,45 @@ def lab_options(directory, modes):
     return options
 
 
+def verify_visits(directory):
+    paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
+    modes = [path.name.split('-')[1] for path in paths]
+    options = lab_options(directory, modes)
+    if options.get('interact') != 'true' or int(options.get('machines', 16)) < 1:
+        raise ValueError('Expected an integrated furnace interaction replay')
+    local = options.get('local') == 'true'
+    ticks, warmup = int(options.get('ticks', 240)), int(options.get('warmup', 80))
+    travel = {step for step in range(ticks) if step == 0 or not local and (step % 200 == 0 or step % 600 == 560)}
+    visits = [step for step in range(0, ticks, 40) if step not in travel]
+    if not visits:
+        raise ValueError('No scheduled menu requests')
+    responses = iter(json.loads((directory / 'interactions.json').read_text()))
+    report = {}
+    for phase, (path, mode) in enumerate(zip(paths, modes)):
+        prefix = f'{phase}-{mode}'
+        samples = json.loads(path.read_text())
+        if path.name != f'{prefix}-ticks.json' or len(samples) != ticks:
+            raise ValueError(f'{prefix}: incomplete visit window')
+        for step, sample in enumerate(samples):
+            nearby = local or step % 600 < 560
+            if (sample['step'] != warmup + step or sample['serverTick'] != samples[0]['serverTick'] + step
+                    or sample['travel'] != (step in travel) or sample['nearbyPlayers'] != int(nearby)):
+                raise ValueError(f'{prefix}: unexpected travel or player presence at {step}')
+        opened = []
+        for step in visits:
+            response = next(responses, None)
+            if (not response or (response['phase'], response['mode'], response['elapsed']) != (phase, mode, step)
+                    or response['result'] != 'opened' or response['nanos'] <= 0):
+                raise ValueError(f'{prefix}: expected an opened menu at {step}, got {response}')
+            opened.append(response['nanos'] / 1e6)
+        opened.sort()
+        report[prefix] = dict(travel=len(travel), opened=len(opened), medianMs=median(opened),
+                              p95Ms=opened[ceil(.95 * len(opened)) - 1], maxMs=opened[-1])
+    if list(responses):
+        raise ValueError('Unexpected extra menu response')
+    return report
+
+
 def trapped_schedule(options, identities, samples, capture):
     stagger = options.get('stagger', 'false').lower() == 'true'
     wakes = {pos: 64 + (index % 32 if stagger else 0)
@@ -1006,6 +1045,7 @@ if __name__ == '__main__':
     parser.add_argument('--verify-goals', action='store_true', help='Require identical assignments, outcomes and arrival ticks')
     parser.add_argument('--verify-workshop', action='store_true', help='Compare every station after each tick against off')
     parser.add_argument('--verify-machines', action='store_true', help='Require mixed pickup and bottle proof as well as workshop parity')
+    parser.add_argument('--verify-visits', action='store_true', help='Check every player trip and timed furnace menu request')
     parser.add_argument('--table', action='store_true', help='Print Markdown timing windows in ms/tick unless noted')
     parser.add_argument('--csv', metavar='RUN', help='Print timing windows plus work and worker totals as CSV with this run label')
     args = parser.parse_args()
@@ -1032,6 +1072,8 @@ if __name__ == '__main__':
         verify_goals(args.directory)
     if args.verify_workshop or args.verify_machines:
         print(json.dumps(verify_workshop(args.directory, args.verify_machines)))
+    if args.verify_visits:
+        print(json.dumps(verify_visits(args.directory)))
     if args.table:
         table(args.directory)
     if args.csv:
@@ -1039,6 +1081,6 @@ if __name__ == '__main__':
     if args.compare:
         print('Matched observations:', compare(*(args.directory / path for path in args.compare)))
     if not any((args.verify, args.verify_poi, args.verify_ground, args.verify_burst, args.verify_routes, args.verify_goals,
-                args.verify_workshop, args.verify_machines, args.verify_forage, args.table, args.csv)):
+                args.verify_workshop, args.verify_machines, args.verify_visits, args.verify_forage, args.table, args.csv)):
         for capture in sorted(args.directory.glob('*-ticks.json')):
             print(capture.name, json.dumps(summary(capture)))
