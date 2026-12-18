@@ -1,9 +1,13 @@
 # Chronos Phase 4: machine reads and async computation
 
-**Decision: keep all three Phase 4 sites opt-in.** The [warmed workshop](#preconditioned-workshop)
+**Decision: keep all four Phase 4 sites opt-in.** The [warmed workshop](#preconditioned-workshop)
 allocated about 1 MiB less per server tick, but did not beat the faster
 existing path by more than noise. [One worker](#moving-sensor-decision)
 replaced real villager sorts without waiting and saved no measurable CPU.
+The [explorer map trial](#explorer-map-previews) measures a different cost:
+creating a new preview, not maintaining an existing map or ticking machines.
+Sharing calculations inline cut owner CPU from 6.13 to 2.60 ms per preview
+in the contended trial. One worker did not consistently improve on that.
 Use `/chronos off` to turn everything off. No existing Phase 3 site needs
 these experiments enabled.
 
@@ -489,21 +493,201 @@ SHA-256 `aa57ab12d2c9f4384096f3a583530071a8058dbe807c9a96c9665f343b85aa26`,
 smoke `28045a2bce7d21e123e8002659458fecdf70a9f4a9e7320d3c8761fe1ef01d26`.
 Raw files: `/private/tmp/chronos4.0CLObWOx/chronos-xcdezagd` (`stripe-proof.path`).
 
+### Storage stress timeout
+
+`storage-A.path` (`chronos-wr9kvico`, same jars as the section screen)
+increased the preconditioned workshop to 256 copies of each row in three
+areas, omitting smokers and campfires. With 5,376 stations and concurrent
+clients, the 540-second limit expired after four of eleven windows. Cold
+off, prior, apply0 and off had full p95s of 106.71, 60.22, 162.83 and
+219.11 ms. They recorded 20, 4, 53 and 77 ticks above 100 ms. Only one
+of those 154 ticks reported GC. The maximum was 404.81 ms. This missed
+both reliability targets. There is no complete pair or attribution to a
+particular site. Exclude this run from the timing decision.
+
+## Explorer map previews
+
+Vanilla cartographer previews have lead time **inside** one call. A scale-2
+map needs 16,384 biome lookups in a known order. In two warm native windows
+of six previews each, rendering took 6.94 and 7.45 ms of owner CPU per map.
+Repeating just the vanilla coordinate calculation with a recording source
+took 5.36 and 5.62 ms. These measurements are not additive. The diagnostic
+ran every 20 ticks for 120 ticks after 40 warm-up ticks, `mapCensus=true`,
+`off,off,off`. Full p95 was 69.89, 38.66 and 18.90 ms. Three cold spikes
+exceeded 100 ms (max 338.85, no reported GC).
+
+The transformed `MapItem.renderBiomePreviewMap` calls `ServerLevel.getBiome`.
+`LevelReader` supplies the default implementation. Neither `Level` nor
+`ServerLevel` overrides it here. The installed `BiomeManager` selects a
+quart and calls the live noise source once. Async Locator's `CommonLogic`
+also returns to the server thread for its map update. The new hook replaces
+only the corner calculation. It neither locates structures nor moves world
+access, tags or map writes to workers. See the [invalidation contract](CHRONOS_PORTING.md#use-lead-time-inside-a-single-call).
+
+The [seven-window replay](CHRONOS_LAB.md#explorer-map-previews) matched every
+pixel of eight maps per arm. Changing a column from ocean to plains changed
+41 colored pixels to zero even with all eight bands cached. Scale 1 stayed
+native. Each arm had six fresh scale-2 grids. For those, zero workers computed
+48 bands inline. With workers the first band of each grid stayed inline:
+
+| Mode | Worker results used / offered | Late, computed inline | Overlapping worker pairs |
+|---|---:|---:|---:|
+| Shadow 1 (comparison only) | 37 / 42 | 5 | 0 |
+| Apply 1 | 41 / 42 | 1 | 0 |
+| Apply 2 | 28 / 42 | 14 | 21 |
+| Apply 4 | 42 / 42 | 0 | 37 |
+
+All 41 applied one-worker intervals overlapped owner progress. That replaced
+83,968 coordinate decisions, not a single live biome read. Shadow also checked
+the selected coordinates against vanilla. Cold off tick 81 took 202.71 ms
+without reported GC. All warm maxima were under 33 ms. Differential tests
+checked 327,680 positions against `BiomeManager`, including negative origins
+and extreme seeds. Other tests held a job while later bands finished, filled
+the queue, nested a second preview, failed a band and closed the lane. The
+owner consumed ready bands or computed immediately without awaiting a result.
+
+### Preview timing
+
+Three fresh dedicated JVMs, 15 windows each, 60 warm-up and 160 measured
+ticks per window, one new map every ten ticks. Use the [exact mirrored
+orders and scorer](CHRONOS_LAB.md#explorer-map-previews). No tracing, census,
+workshops, players or travel. Each scored arm contains 96 previews in 960
+ticks. Two maps a second is a stress rate, not a typical world. Every arm
+matched the native coordinates and pixels. The first three windows warmed
+each JVM. The two central inline windows measured drift only.
+
+| Launch | Inline controls, owner ms/map | Absolute drift | Inline saved vs native | 1 worker saved vs inline | 2 vs inline | 4 vs inline |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 2.961 / 3.101 | .140 | 3.142 | +.347 | +.412 | +.428 |
+| B | 2.360 / 3.042 | .683 | 3.884 | +.410 | +.341 | +.329 |
+| C | 3.442 / 3.339 | .103 | 3.555 | −.006 | +.290 | +.866 |
+
+| Per preview | Owner CPU / elapsed ms | Owner KiB | Accepted / late bands, total | Selection ms | Kernel CPU / unused ms | Summed queue ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Native | 6.127 / 6.324 | 658.5 | — | — | — | — |
+| Inline | 2.600 / 2.990 | 677.9 | 0 / 0 | 1.316 | 0 / 0 | 0 |
+| 1 | 2.349 / 2.734 | 666.4 | 607 / 65 | .392 | .965 / .026 | 3.931 |
+| 2 | 2.252 / 2.627 | 666.8 | 593 / 79 | .451 | .926 / .015 | 2.862 |
+| 4 | 2.059 / 2.756 | 666.8 | 593 / 79 | .462 | .953 / .018 | 3.891 |
+
+Selection includes band validation, retirement and inline work, not planning,
+submission or live sampling. The action timer includes them all. Lane capture
+of the already built inputs averaged about 1 µs per map. Ticket delays overlap.
+Unused CPU is included in kernel CPU. One worker removed .924 ms of selection
+elapsed time but saved only .251 ms of pooled owner CPU per map. Do not
+subtract elapsed from CPU or add queue delay to the action timer. Owner plus
+kernel CPU rose to 3.314 ms per map from 2.600 inline, before other pool work.
+
+| Arm | Owner / elapsed / process ms/t | Owner KiB/t | Peak MiB | Full mean / p50 / p95 / p99 / p99.9 / max ms | TPS |
+|---|---:|---:|---:|---|---:|
+| Native | 3.742 / 4.003 / 11.201 | 776 | 7,886 | 3.53 / 2.75 / 9.00 / 10.92 / 15.42 / 15.42 | 20.00 |
+| Inline | 3.228 / 3.574 / 9.735 | 782 | 8,281 | 3.08 / 2.42 / 5.72 / 12.42 / 27.48 / 27.48 | 20.01 |
+| 1 | 3.628 / 4.144 / 10.660 | 777 | 8,261 | 3.58 / 3.34 / 7.03 / 11.01 / 18.31 / 18.31 | 20.01 |
+| 2 | 3.450 / 3.865 / 12.124 | 778 | 8,513 | 3.34 / 3.15 / 6.49 / 11.49 / 26.65 / 26.65 | 20.00 |
+| 4 | 3.272 / 3.558 / 10.375 | 777 | 8,049 | 3.10 / 2.79 / 5.63 / 9.45 / 29.49 / 29.49 | 20.01 |
+
+All scored arms recorded zero GC ms and zero ticks above 50 or 100 ms.
+No machine or menu latency was sampled here. Cold native A/B/C recorded
+2/6/1 ticks over 50 ms. A tick 120 and B tick 121 reached 164.6 and 204.9 ms
+with 76.3 and 99.2 ms owner CPU and no reported GC. B's cold p95 was 42.49.
+No other window exceeded 100 ms. There was no fixture travel or generation.
+Several other benchmark clients ran throughout. Sampled one-minute host load
+ranged from 27.39 to 89.47. Do not attribute a spike or a speedup to a
+particular competing process.
+
+**Decision:** one worker missed the all-positive rule despite a median
+of +.347 ms/map above the .140 threshold. Full-window owner CPU was higher
+than inline in all three launches. Two and four passed the per-map numerical
+screen, but both used more process CPU overall than inline. With this load,
+none qualifies as a controlled async win. The largest saving came from using
+each corner's jitter more than once, which needs no worker. For an isolated
+experiment use `/chronos apply explorer` and `/chronos workers 0`.
+
+### Production-only check
+
+`coast-prod.path` (`chronos-pa1ws24o`) used the [KubeJS driver](CHRONOS_LAB.md#production-only-preview-check)
+on the private dedicated server with the production jar and **no smoke jar**.
+The log listed Auram 1.0.425. `javap -p -c` on the exported `MapItem.class`
+showed plan creation and sampling at bytecode offsets 24 and 154. The export
+`chronos/4745d08d-4974-463d-942e-dba037f9eb96.json` covered all ten lifetimes:
+10 inline, 47 accepted from `Chronos-1` at the requested tick, 23 late and
+recomputed immediately. No dropped spans, held bytes, running or queued jobs
+remained. The console confirmed off and all dimensions saved. The driver
+called the production method, not a simulated trade or a structure search.
+
+### Mixed workshop and preview control
+
+The [mixed command](CHRONOS_LAB.md#explorer-map-previews) ran 448 stations
+and one new preview per second. Both apply arms enabled `pickup`, `bottles`
+and `explorer`. Only the latter used the pool. All seven windows matched all
+19 rasters. The cold native window started with 800 feeding transfers instead
+of 832 and ended at 3,808 instead of 3,840. The strict scorer rejected that
+pair. `--cold-first` reports it separately: 7.273 ms/t owner, 19.75 ms p95,
+42.75 ms max. Every warm window matched both initial and final counts.
+Each 380 ticks added 128 open, 256 unlocked, 128 unblocked and 3,008 feeding
+transfers, plus 64 brews. That is 9.26 transfers and .168 brews per tick,
+about 185 transfers and 3.37 brews per second. No travel or generation.
+
+| 760 ticks per arm | Owner / elapsed / process ms/t | Owner KiB/t | Peak MiB / GC ms | Full mean / p50 / p95 / p99 / p99.9 / max ms | >50 / >100 | TPS | Read p95 µs | Owner ms/map |
+|---|---|---:|---|---|---|---:|---:|---:|
+| Off | 5.487 / 7.015 / 15.322 | 1,391 | 8,235 / 0 | 6.23 / 4.76 / 13.89 / 26.85 / 71.47 / 71.47 | 1 / 0 | 20.00 | 15.29 | 6.081 |
+| Inline | 5.200 / 6.738 / 15.978 | 1,223 | 8,691 / 78 | 6.13 / 4.55 / 14.99 / 26.32 / 49.68 / 49.68 | 0 / 0 | 20.00 | 15.46 | 2.584 |
+| One worker | 4.696 / 5.620 / 12.862 | 1,224 | 8,042 / 0 | 5.14 / 3.94 / 11.46 / 20.07 / 46.53 / 46.53 | 0 / 0 | 20.00 | 14.96 | 1.720 |
+
+Of 266 optional bands, 178 arrived in time and 88 fell back immediately.
+Kernel CPU averaged .897 ms/map including .213 unused. At one map per 20
+ticks, the .864 ms/map owner difference accounts for only .043 ms/t, not
+the .504 ms/t difference across whole windows. This single contended JVM
+had no separate drift pair. Use it for coexistence, not profitability.
+
+### Preview provenance
+
+December 17, 2026. Same [hardware and JVM](#provenance), build 2083 and
+stopped `native4` world, seed 104729. Core `60175bcafd7f07c621105d93cda360083f8d6326`
+includes the final combined smoke option and nested preview test. The pilot
+preceded the implementation. Pack `b2158986445214ffae7d31a26c6a0592b853eb68`
+for the pilot, replay, timing A/B and production check, and
+`ad8a3d940ef9b20f87c7413196be7cbb720c8cf1` for C and the mixed run. The three
+timing launches matched installed jars. Smoke launches reported 625 loaded
+entries, Auram 1.0.425 and smoke 1.0. The production-only launch manifest
+omitted `chronos-lab.jar` and matched the other 567 staged jar hashes.
+
+| Build | Production SHA-256 | Smoke SHA-256 |
+|---|---|---|
+| Native pilot | `77de47e79bed69c4ab415deec4ad887cbf966591c5cde24f9484efc5a892d882` | `6c38dcbeee59c26792d69f66b218fa3efd302922f0f098eee84d957d73b63528` |
+| Replay, timing, production check | `34d586a522d47e981ed0e7e118523777ab095fc502be768d0018033126d1be3a` | `42e98b26eba5a0d48e393e6cfb709105fc68c08c4abbefb8ed42b60678e284d3` (except production check) |
+| Mixed | `9581fe84581bc9cbfe97546fef63c9b668196af16111e777f6b0a0d75d6099e5` | `e68dce89f74dd9a33317165993043680b7983174ce7aec885cfed33b3de423c1` |
+
+The mixed production archive differed only in its manifest. Only `ChronosLab.class`
+changed in the smoke archive. Under `/private/tmp/chronos4.0CLObWOx`, pilot
+`chronos-2rhd7pin`, replay `chronos-9z6x5bhk`, A/B/C `chronos-g_jq8mm2`,
+`chronos-p0z2urpa`, `chronos-i2tf_bal`, and mixed `chronos-xtaozkhv` contain
+the raw windows. See `coast-scored.json`, `maps-final.json`, `maps-series.log`
+and `coast-mixed.json` there. The earlier `grid-proof.path` lacked inline
+boundary-row reuse and is not the timing comparator.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduce work
 but do not establish a repeatable net win. One worker replaced real sorts
 without improving owner CPU. More workers did not consistently help. The
 contention, variable AI progress and observed spikes also rule out a claim
-of control non-regression. Keep the three experiments behind independent
+of control non-regression. Keep the four experiments behind independent
 commands and repeat the mirrored trials on a quiet host before promotion.
 
 For hoppers, keep the real section search. Do not cache absence across
 calls or bypass Pehkui. The section screen measured only a small saving
 even before accounting for the remaining queries and live validation.
 
-For async work, profile larger vanilla spatial queries that already share
-immutable inputs across consumers. Measure the pure inline cost, lead time
-and invalidation rate first. A worker needs enough repeated computation to
-pay for capture and validation without suppressing a single live predicate.
-The measured item sort and the workshop callbacks do not meet that condition.
+Next, repeat the [storage trial](#storage-stress-timeout) on a quiet host.
+Use the three [preconditioned orders](CHRONOS_LAB.md#mirrored-timing-trials)
+with `areas=3`, `workshop=256`, `rows=OPEN,LOCKED,BLOCKED,FEEDING,EMPTY_STAND,BOTTLES,BREW`
+and `--timeout 1200`. Require matched work, positive savings in every JVM
+against the faster of prior and off, and a median above both 0.10 ms/t and
+median absolute off/off drift. Recheck ordinary controls and tails separately.
+
+For async work, test one sequential producer of the seven remaining preview
+bands with shared boundary rows and independent ready slots. Compare against
+the existing shared-row inline path. Retain single-poll fallback per band.
+Do this only if a real save shows enough new previews to matter. More
+workers on these maps would not address steady workshop latency.

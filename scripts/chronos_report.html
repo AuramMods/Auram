@@ -394,7 +394,7 @@
             ? "wake"
             : ["accepted", "eager", "sync", "sleep", "cached", "reused", "reused-empty", "reused-occupied"].includes(span.reason)
               ? "accepted"
-              : span.mode === "OBSERVE" || ["native", "idle-native-callback"].includes(span.reason)
+              : span.mode === "OBSERVE" || ["native", "inline", "idle-native-callback"].includes(span.reason)
                 ? "native"
                 : "fallback";
       let zoom = true,
@@ -402,7 +402,16 @@
       text("file", data.name + " · " + (data.lane?.workers ?? "—") + " workers");
       const terrain = data.terrain, proof = terrain?.proof;
       const machineOnly = data.spans.length > 0 && data.spans.every((span) => ["PICKUP", "BOTTLES"].includes(span.site));
-      for (const [label, value] of machineOnly ? [
+      const mapsOnly = data.spans.length > 0 && data.spans.every((span) => span.site === "EXPLORER");
+      for (const [label, value] of mapsOnly ? [
+        ["Worker bands used", data.counts.accepted ?? 0],
+        ["Shadow worker bands", data.counts["shadow-worker"] ?? 0],
+        ["Inline bands", data.counts.inline ?? 0],
+        ["Cached bands", data.counts.reused ?? 0],
+        ["Late bands", data.counts.late ?? 0],
+        ["Overlapping pairs", data.pairs],
+        ["Unused worker CPU (µs)", us(data.lane?.unusedCpu)],
+      ] : machineOnly ? [
         ["Shape reuses, empty", data.counts["reused-empty"] ?? 0],
         ["Shape reuses, items found", data.counts["reused-occupied"] ?? 0],
         ["Bottle arrays reused", data.counts.reused ?? 0],
@@ -435,7 +444,7 @@
       }
       text(
         "scope",
-        `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks and slots only" : "all recorded calls"} · ${machineOnly ? "Inner operations only. Native tickers still run. Pickup reuse includes live queries, not transfers." : terrain ? "Ground pairs require real villager AI consumers. Owner rows show whole searches, not replacements." : "Overlaps count only applied orders from different workers and chunks."}`,
+        `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks and slots only" : "all recorded calls"} · ${mapsOnly ? "Each band selects 2,048 biome coordinates. Owner bars exclude live biome reads and painting. Chunks mark the first pixel." : machineOnly ? "Inner operations only. Native tickers still run. Pickup reuse includes live queries, not transfers." : terrain ? "Ground pairs require real villager AI consumers. Owner rows show whole searches, not replacements." : "Overlaps count only applied orders from different workers and chunks."}`,
       );
       if (terrain) {
         byId("terrain").hidden = false;

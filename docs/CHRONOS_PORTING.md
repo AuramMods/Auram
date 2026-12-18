@@ -21,6 +21,7 @@ Paths below are relative to `src/main/java/art/arcane/auram/` in AuramCore.
 | `chronos/MachineReads.java`, `mixin/minecraft/ChronosHopper.java`, `ChronosBottles.java` | Two local read checks at different native call sites. Neither schedules a job or owns a future tick. |
 | `chronos/api/DistanceOrder.java`, `chronos/SensorBinding.java` | A detached input, stable permutation with private storage and validation against the actual comparator. |
 | `chronos/ForageOrders.java` | Refresh the moving observer one tick before expected use. Reuse an unchanged order before considering a worker. |
+| `chronos/ExplorerCorners.java`, `chronos/ExplorerBands.java`, `chronos/ExplorerPreview.java`, `mixin/minecraft/ChronosExplorer.java` | Split one synchronous request into independent pure bands. Poll at the first use of each band. Never copy a biome source. |
 | `chronos/api/GroundHazards.java`, `chronos/GroundBinding.java` | A many-use product. A worker derives one table from an immutable patch. The owner checks each requested answer against the live region. |
 | `chronos/GroundProducts.java`, `chronos/GroundEngine.java`, `mixin/minecraft/ChronosWalk.java` | Demand admission, retirement, per-use checks, cursor effect, native fallback and trace receipts. |
 | `chronos/PoiColumns.java`, `mixin/minecraft/ChronosAcquirePoi.java`, `ChronosPoiQuery.java`, `ChronosPoiStorage.java` | Owner-only negative index. Prove absence before skipping a read, not after a callback. |
@@ -256,7 +257,7 @@ separately capped at 32 areas × 64 samples. These are admission estimates, not
 heap guarantees. The existing `ServerSnapshotWorker` keeps its own FIFO and
 limits; there is no global CPU reservation shared by all mods.
 
-The owner dispatches staged tickets at tick end. The queue uses the earlier of
+The owner normally dispatches staged tickets at tick end. The queue uses the earlier of
 deadline and submission + 4 for age, then area round, inherited priority,
 distance and submission order. `ready()` is a poll. A miss costs a prediction,
 never a simulation tick. Keep a validated cached answer only with a new slot
@@ -276,3 +277,34 @@ spent 72 ms validating answers across 3,000 ticks. The workers spent only
 16 ms computing them. Compare with deleting work on demand before adding
 a larger queue. Check real completions and repeat the unchanged control
 in the same launch to see how much its cost moves on its own.
+
+## Use lead time inside a single call
+
+`explorer` is an explicit exception to end-of-tick dispatch. The native scale-2
+map loop asks for a 128 × 128 grid at Y = 0, four blocks apart. Each position
+is exactly halfway between the candidate quart coordinates on each axis. The
+eight jittered corner distances depend only on the manager's zoom seed and
+the coordinates. Their **winner** is reusable. The biome at that coordinate
+is not. Keep the original distance addition order and strict tie comparison.
+The inline path shares offset rows across adjacent bands. Independent workers
+recompute their boundary row rather than sharing mutable scratch.
+
+The call-local owner plan requires the exact vanilla server level, manager,
+map data, matching dimension, filled map and scale. The first 16 rows run
+inline. At most seven more bands enter `PredictionLane` with this tick's
+deadline and an 8 KiB reservation each. Dispatch only this kernel immediately.
+At each band, poll once, consume the matching ticket or calculate inline and
+retire it. A reentrant call cannot retire another call's ticket. A session
+change, changed manager, tick or unexpected sample position abandons the
+remaining plan. Exceptions do not replay effects. Unclaimed detached jobs
+expire through the lane. Shadow compares every selected quart against vanilla
+using a recording source and still executes the original live lookup.
+
+Apply calls the live noise source exactly once per pixel, on the owner in
+the original order. Tags, biome contents, map writes and callbacks stay live.
+The session caches one completed grid (16 KiB of corner bytes plus objects),
+keyed by zoom seed and quart origin. This pure key needs no chunk or resource
+revision. **Do not generalize that rule to biome values.** Recheck transformed
+`MapItem`, `LevelReader.getBiome`, overrides and `BiomeManager.getBiome` on
+pack changes. If a hook adds behavior before the source read, leave the site
+off. [Replay and timing commands](CHRONOS_LAB.md#explorer-map-previews).

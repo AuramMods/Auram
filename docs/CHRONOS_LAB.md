@@ -160,8 +160,9 @@ does not measure speedup. Exports contain chunk locations, dimensions, counters
 and session-local IDs, not player names or inventory NBT. Treat locations as private.
 
 `off`, `observe`, `shadow` and `apply` accept an optional `items`, `living`,
-`detector`, `hopper`, `furnace`, `smoker`, `ground` or `poi`. Without a site
-the active modes leave `ground` and `poi` unchanged. Bare `off` clears every site.
+`detector`, `hopper`, `furnace`, `smoker`, `ground`, `poi`, `pickup`, `bottles`,
+`forage` or `explorer`. Without a site the active modes leave the last six
+unchanged. Bare `off` clears every site.
 `workers 0` selects synchronous computation, `1` through `32` set pool size.
 `capture 0` means counters only; maximum 65,536. Select a mode before changing
 workers or capture. Each configuration change or `reset` clears statistics,
@@ -815,6 +816,131 @@ threshold, `activity` (including actual candidates, arrivals and navigation),
 resource usage and tails before interpreting it. Matching assignments alone
 does not establish equal AI work. See [results](CHRONOS_WORKSHOP.md).
 
+## Explorer map previews
+
+On a disposable server, use `/chronos off`, `/chronos apply explorer`, then
+`/chronos workers 0` or `/chronos workers 1`. Generate a new scale-2 explorer
+preview. Opening an existing map does not render a new biome preview. Use
+`/chronos capture 4096` **before** generating and `/chronos export` afterward
+for a trace. Changing workers or capture size resets the session and its cache.
+`/chronos off` restores the original path. This site does not affect ordinary
+terrain painting, cartographer structure searches or machine ticking.
+
+For a reproducible test, use Bash with the paired replay's jars and Java 17.
+Set `world` to a **stopped, disposable flat plains** fixture (seed 104729).
+The command copies it for each launch. The smoke driver creates a filled map
+and calls the same `MapItem.renderBiomePreviewMap` that gameplay uses. The
+action timer includes planning, dispatch, misses, every biome read and all
+painting. It excludes item creation, edits and encoding. Tick costs include
+those fixture operations. No player or trade is required.
+
+```bash
+preview() {
+  local order=$1; shift
+  python3 scripts/chronos.py "$jar" --java "$java17" --smoke "$smoke" \
+    --world "$world" --run --timeout 1200 --jvm=-Dlab.site=explorer \
+    --jvm=-Dlab.areas=1 --jvm=-Dlab.machines=0 --jvm=-Dlab.villagers=0 \
+    --jvm=-Dlab.drops=0 --jvm="-Dlab.modes=$order" "$@"
+}
+proof=$(preview off,shadow1,apply0,apply1,apply2,apply4,off \
+  --jvm=-Dlab.warmup=40 --jvm=-Dlab.ticks=160 --jvm=-Dlab.mapInterval=20 \
+  --jvm=-Dlab.mapReplay=true --jvm=-Dlab.capture=4096)
+python3 scripts/chronos_maps.py "$proof"
+python3 scripts/chronos_report.py "$proof/5-apply4-trace.json" /tmp/preview.html \
+  --baseline "$proof/0-off-ticks.json"
+```
+
+The first two actions sample the same coordinates. The fixture changes the
+biome in the loaded column at X 320–335, Z 0–15 to ocean and back to plains.
+The pixels must change even though all eight coordinate bands hit the cache.
+Action three uses scale 1 and must emit no band. The scorer compares every
+pixel to the first off window, including blank maps, then checks each band
+against its action, tick, slot, location, mode and worker timing. The server
+increments its tick count between the START handler and the END observation.
+`concurrent` counts jobs whose compute interval intersects the span from the
+first band to that band's selection. It measures wall overlap, not CPU speed.
+`pairs` counts overlapping applied jobs on distinct workers and starting chunks.
+
+For timing, leave replay, spans and `mapCensus` off. The latter runs a second
+vanilla selector against a recording source for attribution only. Run these
+sequentially on a quiet host. The frequency deliberately stresses previews,
+not typical player demand.
+
+```bash
+timed=(--jvm=-Dlab.warmup=60 --jvm=-Dlab.ticks=160 --jvm=-Dlab.mapInterval=10 --jvm=-Dlab.capture=0)
+first=$(preview off,apply0,apply1,off,apply0,apply1,apply2,apply4,apply0,apply0,apply4,apply2,apply1,apply0,off "${timed[@]}")
+second=$(preview off,apply0,apply1,apply2,apply1,off,apply4,apply0,apply0,apply0,apply0,apply4,off,apply1,apply2 "${timed[@]}")
+third=$(preview off,apply0,apply1,apply4,apply0,apply2,off,apply1,apply0,apply0,apply1,off,apply2,apply0,apply4 "${timed[@]}")
+python3 scripts/chronos_maps.py --timing "$first" "$second" "$third"
+```
+
+The first three windows warm the code. The middle inline pair measures drift.
+Each other arm appears twice in opposite order. `savedMs` compares owner CPU
+**per action** against the shared-row inline implementation, not off. Require
+positive savings in all three launches and a median above both 0.10 ms and
+median absolute drift. Check `full` separately for whole-server costs and tails.
+`bands` reports total outcomes and mean milliseconds **per action**. `unusedCpuMs`
+is part of `kernelCpuMs`. `queueMs` sums overlapping ticket delays, not time
+the server waited. `copiedMs` only times the lane supplier. The action timer
+also charges the owner for constructing inputs, submitting and validating.
+
+For a mixed control, add two 224-station workshops. The last `lab.areas`
+argument overrides the helper's one-area default. `--cold-first` reports the
+first native window separately, including its tails and counts. It still checks
+the pixels. The second native window and every subsequent window must match
+both the preconditioned and measured machine counts.
+
+```bash
+mixed=$(preview off,off,apply0,apply1,apply1,apply0,off \
+  --jvm=-Dlab.combined=true --jvm=-Dlab.areas=2 --jvm=-Dlab.workshop=32 \
+  --jvm=-Dlab.rows=OPEN,LOCKED,BLOCKED,FEEDING,EMPTY_STAND,BOTTLES,BREW \
+  --jvm=-Dlab.stagger=true --jvm=-Dlab.settled=true --jvm=-Dlab.warmup=100 \
+  --jvm=-Dlab.ticks=380 --jvm=-Dlab.mapInterval=20 --jvm=-Dlab.capture=0)
+python3 scripts/chronos_maps.py --cold-first "$mixed"
+python3 scripts/chronos_compare.py "$mixed" --csv mixed
+```
+
+See [Phase 4 evidence](CHRONOS_WORKSHOP.md#explorer-map-previews).
+
+### Production-only preview check
+
+Stage a [private dedicated copy](#drive-it-manually) without `--run` or
+`--smoke`. In **that disposable copy only**, add this KubeJS server script
+under `kubejs/server_scripts/chronos_preview.js` before starting the server.
+It creates ten maps, exports the trace and switches Chronos off. This is a
+functional check, not a benchmark. Stop the server after the export finishes.
+
+```js
+let previewTick = 0
+ServerEvents.tick(event => {
+  previewTick++
+  if (previewTick < 40 || previewTick > 140 || previewTick % 10 !== 0) return
+  const server = event.server
+  if (previewTick === 40) {
+    server.runCommandSilent('chronos apply explorer')
+    server.runCommandSilent('chronos workers 1')
+    server.runCommandSilent('chronos capture 4096')
+  }
+  if (previewTick === 140) {
+    server.runCommandSilent('chronos export')
+    server.runCommandSilent('chronos off')
+    console.info('Finished production map run')
+    return
+  }
+  const maps = Java.loadClass('net.minecraft.world.item.MapItem')
+  const world = server.getLevel('minecraft:overworld')
+  const stack = maps.create(world, previewTick * 64, 512, 2, true, true)
+  maps.renderBiomePreviewMap(world, stack)
+  console.info('Rendered production map ' + previewTick + ': ' + stack)
+})
+```
+
+Check `chronos status` for off, the startup log for the loaded Auram version
+and the exported `chronos/*.json` for 80 `EXPLORER` bands in ten lifetimes.
+Each accepted span needs a `Chronos-1` prediction with the same submission,
+deadline and consumption tick. Late results are allowed. Check `lane.held`,
+`lane.bytes`, `lane.queue` and `lane.running` are zero at export.
+
 ## Workload controls
 
 Pass `--jvm=-Dlab.NAME=VALUE` to the server or `--property lab.NAME=VALUE` to
@@ -830,7 +956,9 @@ This deliberately favors stable lists. It does not measure ordinary village AI.
 | `warmup`, `ticks` | 80, 240 | Per phase. Use multiples of 20 and the same warm-up for each comparison. Reverse phase order in another process. Allow enough `--timeout` for all phases. |
 | `sensorCalls` | 1 | Increase for repeated eligibility and saturation. A whole cadence is withheld during warm-up. |
 | `modes` | `off,observe` | Ordered windows. `trace` observes up to 65,536 spans. `shadow4` includes cooking batches. `apply0` uses the same cache validation without workers. `stock` skips the Chronos API for a dedicated run with the original jar; do not mix stock with Chronos controls. |
-| `site` | original sites | Use `items` to isolate the sensor, `ground` for navigation, or `poi` for villager searches. In the ground lab `apply0` is lazy and `memo` builds a table on the owner. |
+| `site` | original sites | Use `items` to isolate the sensor, `ground` for navigation, `poi` for villager searches, `workshop` for machine reads, `forage` for moving item sorts or `explorer` for map previews. In the ground lab `apply0` is lazy and `memo` builds a table on the owner. |
+| `mapInterval` | 0 | Generate one new preview every N ticks, including warm-up. Use `site=explorer`. |
+| `mapReplay`, `mapCensus` | false | Change the first two maps' biomes and test scale 1, or measure a second isolated reference calculation. Leave both off for timing. |
 | `poiReplay`, `workstations` | false | Check ordered native POI behavior before measurement, or place six composters per village for real positive queries. |
 | `jobs` | 256 | Override the held job limit in all-site runs. Try 12 to force overload. |
 | `parity`, `controls` | false | Record owner observations and cooking boundaries, or exercise permissions, command changes, export and disable. Keep both out of timed runs. |

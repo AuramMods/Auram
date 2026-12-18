@@ -1,4 +1,5 @@
 import csv
+from base64 import b64encode
 import json
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
@@ -12,6 +13,7 @@ from chronos_compare import (SINK, WALK, compare, export_csv, forage_proof, grou
                              machine_proof, measured_work, paired_owner, poi_proof, section_screen, verify_goals, verify_ground, verify_routes, verify_workshop)
 from chronos_report import burst_data, paired_data, render
 from chronos_trials import mirrored, owner_savings, trials
+from chronos_maps import band_costs, bands, mirror, pixels, score as map_score
 
 
 def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
@@ -21,6 +23,86 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
 
 
 class ChronosTest(unittest.TestCase):
+    def test_cold_workshop_cannot_hide_changed_pixels_or_warm_work(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            loaded = dict(auram=dict(sha256='a'), auram_patch_smoke=dict(sha256='b'))
+            options = 'site=explorer combined=true modes=off,off,off ticks=2 warmup=0 capture=0 mapInterval=2'
+            lab = dict(minimal=False, seed=104729, jars={'Auram.jar': 'a', 'chronos-lab.jar': 'b'},
+                       command=['-Dlab.' + option for option in options.split()])
+            (root / 'chronos-loaded.json').write_text(json.dumps(loaded))
+            (root / 'lab.json').write_text(json.dumps(lab))
+            tick = dict(generation=False, travel=False, ownerCpu=1000, nanos=1500, intervalCpu=8000, ownerBytes=120,
+                        usedHeap=150, gcMillis=0, vanillaTickNanos=1500, wallNanos=5e7, interactionNanos=50)
+            work = dict(sensorCalls=0, requestedGc=False, processors=16, areas=1)
+            action = dict(step=0, centerX=192, centerZ=192, manager='vanilla', pixels=b64encode(bytes(16384)).decode(),
+                          ownerCpu=100, nanos=200, ownerBytes=120)
+            for index, initial in enumerate([0, 1, 1]):
+                shop = dict(stations=1, costs={}, events=[], initial={'OPEN': initial}, completed={'OPEN': initial + 2})
+                ticks = [dict(tick, step=step, serverTick=step) for step in range(2)]
+                for kind, value in [('ticks', ticks), ('work', work), ('maps', [action]), ('workshop', shop)]:
+                    (root / f'{index}-off-{kind}.json').write_text(json.dumps(value))
+            with self.assertRaisesRegex(ValueError, 'changed fixture or work'):
+                map_score([root], False)
+            result = map_score([root], False, cold_first=True)
+            self.assertEqual(result['summary']['off']['actions'], 2)
+            self.assertEqual(result['launches'][0]['windows'][0]['cold']['ticks'], 2)
+            (root / '2-off-workshop.json').write_text(json.dumps(dict(shop, completed={'OPEN': 4})))
+            with self.assertRaisesRegex(ValueError, 'changed fixture or work'):
+                map_score([root], False, cold_first=True)
+            (root / '2-off-workshop.json').write_text(json.dumps(shop))
+            action['pixels'] = b64encode(bytes([1]) * 16384).decode()
+            (root / '0-off-maps.json').write_text(json.dumps([action]))
+            with self.assertRaisesRegex(ValueError, 'changed map'):
+                map_score([root], False, cold_first=True)
+
+    def test_preview_costs_are_per_action_and_include_unused_kernel_cpu(self):
+        first = dict(outcomes=dict(accepted=6, inline=1, late=1), selectionMs=2,
+                     lane=dict(kernelCpu=1000000, unusedCpu=200000, queueNanos=3000000, copiedNanos=2000))
+        second = dict(outcomes=dict(accepted=7, inline=1), selectionMs=1,
+                      lane=dict(kernelCpu=800000, unusedCpu=0, queueNanos=1000000, copiedNanos=4000))
+        self.assertEqual(band_costs([first, second], 2),
+                         dict(outcomes=dict(accepted=13, inline=2, late=1), selectionMs=1.5, kernelCpuMs=.9,
+                              unusedCpuMs=.1, queueMs=2, copiedMs=.003))
+        del second['lane']['kernelCpu']
+        self.assertIsNone(band_costs([first, second], 2)['kernelCpuMs'])
+
+    def test_preview_requires_complete_changed_coast_and_balanced_controls(self):
+        modes = ['off', 'apply0', 'apply1', 'apply2', 'apply4']
+        order = modes[:3] + modes + ['apply0', 'apply0'] + modes[::-1]
+        mirror(order)
+        with self.assertRaises(ValueError):
+            mirror(order[:-1])
+        rows = [dict(step=index, centerX=192, centerZ=192, manager='vanilla',
+                     pixels=b64encode(bytes([index]) * 16384)) for index in range(4)]
+        self.assertEqual(len(pixels(rows, range(4), True)), 4)
+        rows[1]['pixels'] = rows[0]['pixels']
+        with self.assertRaises(ValueError):
+            pixels(rows, range(4), True)
+        with self.assertRaises(ValueError):
+            pixels(rows[:-1], range(4), False)
+
+    def test_preview_proof_rejects_wrong_slot_late_result_and_backlog(self):
+        spans = [dict(site='EXPLORER', tick=4, mode='APPLY', lifetime=1, slot=slot, size=2048,
+                      dimension='minecraft:overworld', chunkX=0, chunkZ=(slot - 1) * 4,
+                      reason='inline' if slot == 1 else 'accepted', start=slot * 4, end=100 + slot,
+                      prediction=None if slot == 1 else dict(worker='Chronos-1', queued=1, start=slot * 2,
+                                                            end=slot * 2 + 1, submitted=4, deadline=4))
+                 for slot in range(1, 9)]
+        trace = dict(modes=dict(EXPLORER='APPLY'), lane=dict(workers=1, completed=7, held=0, queue=0, bytes=0, running=0),
+                     dropped=0, spans=spans, stats=dict(EXPLORER=dict(calls=8, units=16384, nanos=80,
+                                                                    outcomes=dict(inline=1, accepted=7))))
+        args = trace, 'apply1', [dict(serverTick=5)], [dict(step=0, centerX=256, centerZ=256)], False, 100
+        self.assertEqual(bands(*args)['pairs'], 0)
+        self.assertEqual(bands(*args)['concurrent'], 7)
+        for target, key, value in [(spans[2], 'slot', 1), (spans[1]['prediction'], 'end', 103),
+                                   (trace['lane'], 'held', 1), (spans[2]['prediction'], 'deadline', 5)]:
+            original = target[key]
+            target[key] = value
+            with self.assertRaises(ValueError):
+                bands(*args)
+            target[key] = original
+
     def test_section_screen_scales_only_sampled_empty_stripes(self):
         probe = dict(stripes=200, wide=30, samples=10, misses=5, empty=150, nativeNanos=200, directNanos=300)
         costs = dict(OPEN=dict(sections=probe), BREW=dict(calls=10))
