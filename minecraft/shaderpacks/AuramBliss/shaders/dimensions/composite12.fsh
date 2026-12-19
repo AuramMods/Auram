@@ -34,6 +34,14 @@ uniform int hideGUI;
 #include "/lib/color_dither.glsl"
 #include "/lib/res_params.glsl"
 
+#ifdef AURAM_FLOW_CAMERA_V1
+    #ifdef TAA_UPSCALING
+        const float auramRenderScale = SCALE_FACTOR;
+    #else
+        const float auramRenderScale = 1.0;
+    #endif
+#endif
+
 #include "/lib/auram_grade.glsl"
 
 void main() {
