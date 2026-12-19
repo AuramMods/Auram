@@ -1,0 +1,39 @@
+import importlib.util
+from pathlib import Path
+import unittest
+
+
+spec = importlib.util.spec_from_file_location('entry_report', Path(__file__).resolve().parents[1] / 'tools/entry-qa/report.py')
+report = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(report)
+
+
+class EntryReportTest(unittest.TestCase):
+    def test_tail_survives_fast_frames(self):
+        gaps = [100] * 999 + [30000]
+        self.assertEqual(report.percentile(gaps, .99), 100)
+        self.assertEqual(report.age99(gaps), 28701)
+        self.assertEqual(report.age99([1000, 1000]), 990)
+        self.assertEqual(report.age99([0]), 0)
+
+    def test_both_edges_and_update_coalescing(self):
+        result = report.summarize([(0, 'start', 'open'), (10_000_000, 'publish', '0.1'),
+                                   (20_000_000, 'publish', '0.2'), (1_500_000_000, 'frame', '8 0.2'),
+                                   (1_600_000_000, 'publish', '0.3'), (4_000_000_000, 'play', '10 1')])
+        self.assertEqual(result['intervals'], 2)
+        self.assertEqual(result['over_1s'], 2)
+        self.assertEqual(result['stale_ms'], 2000)
+        self.assertEqual(result['latency_max_ms'], 1490)
+        self.assertEqual(result['updates_presented'], 2)
+        self.assertEqual(result['unpresented_at_exit'], 1)
+
+    def test_missing_and_duplicate_frames(self):
+        start = [(0, 'start', 'join')]
+        self.assertEqual(report.summarize(start)['status'], 'incomplete')
+        self.assertEqual(report.summarize(start + [(2_000_000_000, 'play', '1 1')])['max_ms'], 2000)
+        with self.assertRaises(ValueError):
+            report.summarize(start + [(1, 'frame', '7 0'), (2, 'frame', '7 0')])
+
+    def test_watchdog_handles_native_frames(self):
+        stack = 'TIMED_WAITING java.base@17/jdk.internal.misc.Unsafe.park(Native Method) TRANSFORMER/mod@1/net.minecraft.Loop.wait(Loop.java:2)'
+        self.assertEqual(report.stack_owner(stack), 'net.minecraft.Loop.wait')

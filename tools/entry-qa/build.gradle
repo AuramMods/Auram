@@ -1,0 +1,19 @@
+plugins { id 'net.minecraftforge.gradle' version '6.0.54' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft { mappings channel: 'official', version: '1.20.1' }
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.10'
+    compileOnly fileTree('../../minecraft/mods') { include 'AuramOrigins-*.jar', 'AuramLaunch-*.jar' }
+}
+jar.finalizedBy 'reobfJar'
+
+sourceSets { agent }
+compileAgentJava.options.compilerArgs += ['--add-exports', 'java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED']
+tasks.register('observer', Jar) {
+    from sourceSets.agent.output
+    archiveClassifier = 'agent'
+    manifest.attributes('Premain-Class': 'Observe')
+}
+assemble.dependsOn observer
