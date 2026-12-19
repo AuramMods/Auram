@@ -78,12 +78,13 @@ def screen(capture, ticks, order):
 
 
 def range_window(samples, ticks, per_chunk, probe, mode='off', active_control=False, changes=False, totals=None,
-                 require_runs=False):
+                 require_runs=False, require_bypass=False):
     count = 9 * per_chunk
     if (len(samples) != len(ticks) or len(ticks) < 2 or probe and (not count or len(ticks) <= 110 or active_control)
             or changes and not probe or mode not in ('off', 'shadow', 'apply0')):
         raise ValueError('Incomplete range replay')
-    adjacent = 0
+    adjacent = native_passes = 0
+    previous_active = False
     for step, (row, tick) in enumerate(zip(samples, ticks)):
         active = active_control or probe and (20 <= step < 50 or 80 <= step < 110)
         expected = 9 if active and count else 0
@@ -93,9 +94,20 @@ def range_window(samples, ticks, per_chunk, probe, mode='off', active_control=Fa
             raise ValueError(f'Range or hopper clock mismatch at step {step}')
         runs = row['nativeRuns'] if mode != 'off' else row.get('nativeRuns', row['runs'])
         valid_runs = 9 <= runs <= count if probe else runs == 0
-        if probe and not active:
+        native = row.get('nativeVisits', 0)
+        if require_bypass:
+            expected_native = mode == 'off' or mode == 'apply0' and previous_active
+            if not probe or row.get('nativeVisits') != (count if expected_native else 0):
+                raise ValueError(f'Unexpected iterator at step {step}')
+        if native:
+            if (not probe or native != count or mode == 'shadow'
+                    or mode == 'apply0' and not previous_active):
+                raise ValueError(f'Unexpected native visits at step {step}')
+            native_passes += 1
+        previous_active = active
+        if probe and not active and not native:
             adjacent += count - runs
-        visits = runs if mode == 'apply0' and not active else count
+        visits = runs if mode == 'apply0' and not active and not native else count
         if (not valid_runs or row['runs'] != runs or row['visits'] != (visits if probe else 0)
                 or row['calls'] != (count if probe and active else 0)):
             raise ValueError(f'Unexpected range visits or dispatch at step {step}')
@@ -107,12 +119,17 @@ def range_window(samples, ticks, per_chunk, probe, mode='off', active_control=Fa
         if (not 0 <= reused <= totals['skipped'] or not 0 <= built <= totals['denied']
                 or reused and not built or mode == 'shadow' and built):
             raise ValueError('Inconsistent range membership counters')
-        if require_runs and mode == 'apply0' and (
+        if totals.get('nativePasses', 0) < native_passes:
+            raise ValueError('Missing native range passes')
+        if (require_runs or require_bypass) and mode == 'apply0' and (
                 not probe or not changes or per_chunk < 16 or not adjacent or reused * 2 < adjacent):
             raise ValueError('Expected repeated group jumps during the inactive replacement replay')
     if probe:
-        return dict(machines=count, visits=sum(row['visits'] for row in samples),
-                    calls=sum(row['calls'] for row in samples), maxRuns=max(row['runs'] for row in samples))
+        score = dict(machines=count, visits=sum(row['visits'] for row in samples),
+                     calls=sum(row['calls'] for row in samples), maxRuns=max(row['runs'] for row in samples))
+        if 'nativeVisits' in samples[0]:
+            score['nativePasses'] = native_passes
+        return score
     costs = [tick.get('stages', {}).get('MACHINES', {}) for tick in ticks]
     if any(cost.get('calls', 0) <= 0 or cost['cpu'] < 0 for cost in costs):
         raise ValueError('Missing machine stage timing')
@@ -138,7 +155,7 @@ def range_costs(groups):
     return result
 
 
-def windows(directory, require_runs=False, pool_range=False):
+def windows(directory, require_runs=False, pool_range=False, require_bypass=False):
     paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
     modes = [path.name.split('-')[1] for path in paths]
     count = len(modes)
@@ -148,7 +165,7 @@ def windows(directory, require_runs=False, pool_range=False):
         raise ValueError('Choose either lab.distanceFlight or lab.range')
     if any(mode != 'off' for mode in modes) and (flight or options.get('site') != 'range'):
         raise ValueError('Only the range replay supports live controls')
-    if (require_runs or pool_range) and (flight or options.get('site') != 'range' or 'apply0' not in modes):
+    if (require_runs or require_bypass or pool_range) and (flight or options.get('site') != 'range' or 'apply0' not in modes):
         raise ValueError('Expected a live range replay')
     if pool_range and options.get('rangeProbe') == 'true':
         raise ValueError('Do not pool instrumented range probes as timings')
@@ -177,7 +194,7 @@ def windows(directory, require_runs=False, pool_range=False):
                 totals = trace['range']
             score = range_window(samples, ticks, sizes[phase], options.get('rangeProbe') == 'true', mode,
                                  options.get('rangeActive') == 'true', options.get('rangeChanges') == 'true', totals,
-                                 require_runs)
+                                 require_runs, require_bypass)
             if options.get('site') == 'range':
                 score.update(mode=mode, decisions=totals)
             if pool_range:
@@ -194,6 +211,7 @@ if __name__ == '__main__':
     parser.add_argument('directory', type=Path)
     flags = parser.add_mutually_exclusive_group()
     flags.add_argument('--require-runs', action='store_true', help='Require cached jumps in the range replacement audit')
+    flags.add_argument('--require-bypass', action='store_true', help='Require cached jumps and native passes after active ticks')
     flags.add_argument('--pool-range', action='store_true', help='Compare repeated off/apply timings by machine count')
     args = parser.parse_args()
-    print(json.dumps(windows(args.directory, args.require_runs, args.pool_range), indent=2))
+    print(json.dumps(windows(args.directory, args.require_runs, args.pool_range, args.require_bypass), indent=2))

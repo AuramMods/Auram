@@ -152,6 +152,16 @@ at the same start index, the same list generation and the same session.
 An append can extend a run. Removal, reordering or replacement in the list
 invalidates the generation. Exposing a sublist disables grouping.
 
+When cached grouping runs without sleep, each level starts with the grouping
+cursor. If no eligible machine was denied, the next pass uses the ordinary
+list iterator. A denied wrapper requests the cursor for the **next** pass
+only if it passes the same chunk classifier. This is a hint, not permission to skip.
+The native pass finishes all checks, including removals. The cursor must
+still observe a fresh denial and validate the exact binding. An unrelated
+denial cannot keep a level on the cursor. A `TickOrder.Member` alone does
+not establish eligibility. The list retains no classifier or level reference
+between passes. Shadow and the uncached scan keep their cursor.
+
 The cache needs a stronger proof than the per-entry scan. Every change to
 membership must invalidate the shared token **before** the next inspection.
 `ChronosDispatch` wakes the old binding on rebind. `ChronosWake` covers

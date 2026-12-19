@@ -1802,9 +1802,9 @@ python3 -B scripts/chronos_distance.py "$audit"
 ```
 
 `visits` counts fixture entries returned to Minecraft. `calls` counts
-fixture wrapper dispatches. When inactive, apply must visit exactly the
-first entry of each uninterrupted run. When active, it must visit and
-dispatch every fixture entry. `decisions` covers **all dimensions**.
+fixture wrapper dispatches. On a grouping pass, inactive chunks must return
+exactly the first entry of each uninterrupted run. Active chunks must visit
+and dispatch every fixture entry. `decisions` covers **all dimensions**.
 `denied` counts eligible negative checks made by Minecraft, `adjacent`
 counts eligible followers and `skipped` counts followers omitted in apply.
 Shadow measures adjacency one pair at a time without moving the cursor.
@@ -1823,6 +1823,21 @@ at least half the expected inactive followers. Shadow must never register
 a group. Counters include other dimensions, so the independent fixture
 checks for order, removal, calls and hopper clocks still matter. Drop the
 `runs` option on restart to return to the per-entry scan.
+
+For newer builds with `cache_runs=true`, test the iterator choice too:
+
+```bash
+python3 -B scripts/chronos_distance.py --require-bypass "$audit"
+```
+
+This includes the reuse check. The smoke probe inspects the iterator at
+each fixture visit. With no other eligible denials in the level, apply must
+use the native iterator at steps 21 through 50 and 81 through 110. The
+first inactive passes at 50 and 110 visit every entry but dispatch none.
+At 51 and 111 the cursor must group again. The fixture's `nativePasses`
+counts whole native walks, not machine calls. `decisions.nativePasses`
+counts bypasses across all levels. Sleep needs its own cursor, so do not
+enable it in this isolated comparison.
 
 For [timing](CHRONOS_WORKSHOP.md#sharing-a-chunk-decision) turn off the
 visit probes. Keep the same blocks installed between equal-sized windows.

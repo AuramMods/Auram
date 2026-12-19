@@ -107,6 +107,32 @@ class ChronosTest(unittest.TestCase):
         self.assertEqual(range_window(native, ticks, 16, True, 'shadow', changes=True,
                                       totals=totals | dict(skipped=0))['visits'], 17280)
 
+    def test_range_bypass_requires_a_full_native_pass_exactly_after_active_ticks(self):
+        ticks = [dict(serverTick=step + 11) for step in range(120)]
+        samples = []
+        for step in range(120):
+            active = 20 <= step < 50 or 80 <= step < 110
+            native = 20 < step <= 50 or 80 < step <= 110
+            samples.append(dict(step=step, installed=144, visits=144 if active or native else 11, runs=11,
+                                nativeRuns=11, nativeVisits=144 if native else 0, calls=144 if active else 0,
+                                retired=2 if step in (10, 35, 65, 90) else 0, ticking=9 if active else 0,
+                                advanced=9 if active else 0))
+        totals = dict(denied=638, adjacent=7714, skipped=7714, built=24, reused=7500, nativePasses=60)
+
+        def score(rows, counts=totals):
+            return range_window(rows, ticks, 16, True, 'apply0', changes=True, totals=counts, require_bypass=True)
+
+        self.assertEqual(score(samples), dict(machines=144, visits=9566, calls=8640, maxRuns=11, nativePasses=60))
+        for step, change in [(21, dict(nativeVisits=0)), (35, dict(nativeVisits=143)), (50, dict(visits=11)),
+                             (51, dict(nativeVisits=144, visits=144)), (80, dict(nativeVisits=144)),
+                             (110, dict(nativeVisits=0, visits=11)), (111, dict(visits=144))]:
+            with self.assertRaises(ValueError):
+                score(samples[:step] + [samples[step] | change] + samples[step + 1:])
+        with self.assertRaises(ValueError):
+            score(samples, totals | dict(nativePasses=59))
+        with self.assertRaises(ValueError):
+            score([{key: value for key, value in row.items() if key != 'nativeVisits'} for row in samples])
+
     def test_flight_distinguishes_gap_work_from_slow_tick_cost(self):
         ticks = [dict(serverTick=number, vanillaTickNanos=30_000_000, interactionNanos=0, ownerCpu=1_000_000,
                       nanos=30_000_000, intervalCpu=12_000_000, ownerBytes=100, usedHeap=110, gcMillis=0,

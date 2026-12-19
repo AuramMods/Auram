@@ -21,8 +21,9 @@ No worker ticked a machine. [Sharing an inactive chunk decision](#sharing-a-chun
 removed most repeated checks in the dense replay but did not save CPU.
 The [membership experiment](#remembering-group-membership) also avoids
 walking every binding. With 3,456 machines it saved .515 ms/t in one
-inactive run but cost .214 ms/t in the active control. It never skips a
-productive turn.
+inactive run but cost .214 ms/t in the active control. [Returning to normal
+iteration](#when-to-stop-grouping) on active passes did not resolve that
+risk. Neither experiment skips a productive turn.
 
 The earlier [bound dispatch replay](#bound-dispatch-replay)
 removed 7,570 actual calls inside 13,440 wrapper visits. It did not
@@ -3068,6 +3069,103 @@ Each smoke launch loaded 628 entries. `A.json` and `active.json` contain
 the `--pool-range` reports with raw window means, process CPU, allocation,
 peak heap, elapsed time and full tick percentiles. The `.load` files sample
 JVM load every six seconds.
+
+## When to stop grouping
+
+The previous active control paid for the grouping cursor even when there
+was nothing to group. With the same cache flags, apply now switches back
+to the normal iterator after a pass without eligible denials. This decision
+is per level. Sleep still needs the cursor. Neither path changes a machine's
+eligibility, tick order or worker settings.
+
+The [iterator audit](CHRONOS_LAB.md#share-an-inactive-chunk-decision) caught
+two bad admission rules. Reacting to every denial kept the cursor in use
+for all 140 steps. Reacting to the membership interface alone alternated
+between iterators, returning to the cursor at step 22. Both versions passed
+the earlier call and order checks. The final version uses the same chunk
+classifier on either path. The list remembers one bit of demand, not a
+world reference or a result granting permission to skip.
+
+At both sizes the smoke probe saw the native iterator on 60 of 140 apply
+passes, all 140 off passes and no shadow passes. All four double replacements
+per window, nine hopper clocks and exact wrapper identities matched. The
+two extra full walks at steps 50 and 110 paid for detecting that machines
+had become inactive. No inactive machine got a turn. The next pass grouped
+again. The original cache visited 208,160 entries in the larger replay,
+so this change deliberately visits 6,892 more during those transitions.
+
+| Machines | Off or shadow visits | Apply visits | Active calls in every mode | Visits avoided |
+|---:|---:|---:|---:|---:|
+| 144 | 20,160 | 9,786 | 8,640 | 10,374 |
+| 3,456 | 483,840 | 215,052 | 207,360 | 268,788 |
+
+**Keep grouping off.** Each of the four active apply windows used the
+ordinary iterator on 179 of 180 scored ticks. None skipped a check. Despite
+that, the server spent .392 ms/t more CPU with 3,456 active machines.
+The off windows differed by .364 ms/t. In the dense inactive trial the
+machine stage saved .269 ms/t, but the .288 ms/t owner saving fell inside
+the .344 ms/t off spread. Every dense inactive apply window reused 617,013
+bindings. The zero-machine fixture still had unrelated machines in the
+world. No worker participated. These results don't justify further tuning
+of this iterator or a claim that the admission rule fixed the active cost.
+
+One launch per layout, same flags and [window order](CHRONOS_LAB.md#share-an-inactive-chunk-decision)
+as the previous timing comparison, active first. Probes and replacements
+off, 90 warmup and 180 measured ticks per window. CPU columns are ms/t.
+Full tick percentiles are in ms. Each arm has 360 ticks except the dense
+inactive arms, which have 720 each. The p99.9 equals the maximum here.
+
+| State | Machines | Mode | Machine | Owner CPU / elapsed | Process | Full p50 / p95 / p99 / max | Owner KiB/t | Peak MiB | GC ms |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| Active | 144 | Off | .343 | 2.716 / 2.740 | 18.073 | 2.198 / 3.576 / 4.619 / 21.262 | 905 | 8,126 | 0 |
+| Active | 144 | Apply | .309 | 2.425 / 2.435 | 8.081 | 2.058 / 2.559 / 3.417 / 4.267 | 837 | 8,460 | 0 |
+| Active | 3,456 | Off | 1.658 | 3.451 / 3.503 | 8.551 | 3.155 / 3.921 / 4.798 / 18.107 | 2,910 | 8,640 | 14 |
+| Active | 3,456 | Apply | 1.877 | 3.843 / 3.863 | 9.541 | 3.576 / 4.167 / 4.628 / 8.230 | 2,931 | 8,277 | 0 |
+| Inactive | 0 | Off | .251 | 2.859 / 2.973 | 18.999 | 2.307 / 3.733 / 5.447 / 18.190 | 757 | 8,374 | 0 |
+| Inactive | 0 | Apply | .204 | 2.498 / 2.505 | 9.802 | 2.081 / 2.601 / 3.344 / 4.620 | 695 | 8,187 | 0 |
+| Inactive | 144 | Off | .123 | 2.240 / 2.266 | 8.188 | 1.951 / 2.570 / 3.119 / 3.574 | 636 | 7,288 | 0 |
+| Inactive | 144 | Apply | .146 | 2.351 / 2.389 | 10.657 | 1.921 / 2.879 / 3.447 / 5.155 | 638 | 7,543 | 0 |
+| Inactive | 3,456 | Off | .379 | 2.346 / 2.386 | 7.408 | 2.037 / 2.717 / 3.319 / 4.957 | 635 | 8,000 | 0 |
+| Inactive | 3,456 | Apply | .110 | 2.059 / 2.089 | 7.466 | 1.743 / 2.355 / 3.130 / 5.237 | 635 | 8,423 | 0 |
+
+A Prism client started during the dense active control. It peaked at
+699% CPU in the active launch and 1,420% in the inactive launch. Both
+comparisons are contended. No tick exceeded 50 or 100 ms. All arms held
+19.996 to 20.009 TPS. The timing fixture checks hopper clocks, not recipe
+throughput, client response or productivity.
+
+**One inactive smoker can keep a level on the grouping cursor.** The
+production jar alone skipped 13,005 checks over 51 passes with 256 inactive
+furnaces in chunk `28,1`. Shadow skipped none. Reactivating the chunk
+stopped the skips. With sleep off, the first two controls still failed the
+expectation of sustained native iteration. A smoker at `486 25 30` was
+outside the fixture. Adding a ticket for its chunk gave one native pass
+before other denials appeared.
+
+In a fresh disposable copy, `setblock 486 25 30 minecraft:air` removed
+only that smoker without expanding the tickets. The next two exports
+showed 55 more native passes with no new denials. Removing the furnace
+ticket brought grouping back, with 25,245 checks skipped and 24,990
+memberships reused at the next export. Restoring it gave another 55 native
+passes between settled exports, with no new skips. The hint tracks the
+whole level, even when the only denied machine has no followers. These
+are correctness checks, not evidence of a speedup.
+
+December 18, 2026. Pack 2133 `9f379fc472679ee78163e8c3a14383d7363c7e32`,
+AuramChronos `9796afe1d67e7665566ac03e8ac6ac84473e3aa2`. Same M4 Max,
+JVM, Forge, seed 104729, `level.dat` and Core 1.0.430 hashes as the
+[membership trial](#remembering-group-membership). SHA-256:
+
+- Production `aca758fa1e06de76a2f8b97cc16ba8ff802bdc0cb9142375a2907423fdd2def0`
+- Smoke `6883da087caabe67127ab34dac5b713875593822521ba48e254dab2fd157b9f6`
+
+Local root `/private/tmp/chronos-demand.0tAFZR3T/shared`. `run.sh probe active A`
+produced `chronos-2x1ovsus`, `chronos-apfd1ruq` and `chronos-azo_ai_9`,
+each with 628 loaded entries. `audit.json` records `--require-bypass`.
+`active.json` and `A.json` record `--pool-range`. The production controls
+are `chronos-nmw1hu4p`, `isolated/chronos-ugqr8420` and `clean/chronos-cujme3bu`,
+each beside its `production.py` and `prod.log`. `prod.bytecode` and
+`probe.bytecode` show the range hook following Sable's decision.
 
 ## Live work versus forecasts
 
