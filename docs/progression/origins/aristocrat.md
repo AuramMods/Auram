@@ -4,6 +4,17 @@ The player starts in Adventure at Trek's Wooden Manor with an equipped Portable
 Roh Core. Open manor storage to earn the supplies for a first ambient tap
 and a peyote crop. The workshop and garden branches can run in parallel.
 
+In new terrain, each 32 by 32 chunk region has a 50% chance to try one
+manor site. The site must be in a forest, taiga, plain, savanna or one of
+Trek's original spruce biomes. Trek's six-chunk village buffer still applies.
+Existing chunks and saved starting positions do not change.
+
+AuramOrigins searches the first random-spread placement for the manor.
+The KubeJS overrides move it out of Trek's shared rare set so the search
+always uses `auram:wooden_manors`. When updating Trek, run
+`python3 -m unittest discover -s tests -p test_wooden_manor.py` to check
+the overrides against the bundled ZIP.
+
 | Milestone | What the Journal checks |
 | --- | --- |
 | Search the Estate | Personally interact with a storage block inside a Wooden Manor. |
