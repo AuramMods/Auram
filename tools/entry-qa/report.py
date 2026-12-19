@@ -108,6 +108,8 @@ def summarize(events):
     result.update(pixel_samples=len(samples), pixel_mismatches=len(samples) - len(valid),
                   bar_widths=len(set(valid)), regressions=regressions)
     if result['status'] != 'incomplete':
+        if result['status'] == 'play' and any(kind == 'lost' for _, kind, _ in events):
+            result['status'] = 'lost_after_play'
         result.update(intervals=len(gaps), p50_ms=percentile(gaps, .5), p95_ms=percentile(gaps, .95),
                       p99_ms=percentile(gaps, .99), max_ms=percentile(gaps, 1), age99_ms=age99(gaps),
                       stale_ms=round(sum(max(0, gap - 1000) for gap in gaps), 2),

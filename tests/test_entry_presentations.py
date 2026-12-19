@@ -50,6 +50,13 @@ class EntryReportTest(unittest.TestCase):
         stack = 'TIMED_WAITING java.base@17/jdk.internal.misc.Unsafe.park(Native Method) TRANSFORMER/mod@1/net.minecraft.Loop.wait(Loop.java:2)'
         self.assertEqual(report.stack_owner(stack), 'net.minecraft.Loop.wait')
 
+    def test_disconnect_before_cleanup_preserves_play_timing_not_success(self):
+        result = report.summarize([(0, 'start', 'join'), (100_000_000, 'frame', '1 0.6'),
+                                   (200_000_000, 'play', '2 1'), (4_300_000_000, 'lost', 'level closed')])
+        self.assertEqual(result['status'], 'lost_after_play')
+        self.assertEqual(result['duration_ms'], 200)
+        self.assertEqual(result['intervals'], 2)
+
     def test_pixel_checks_only_count_matching_presentations(self):
         result = report.summarize([(0, 'start', 'join'), (1, 'pixels', '4 60 40 100'),
                                    (2, 'frame', '4 0.6'), (3, 'pixels', '5 0 100 100'),

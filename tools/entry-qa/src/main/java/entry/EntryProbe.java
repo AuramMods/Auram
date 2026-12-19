@@ -206,8 +206,12 @@ public final class EntryProbe {
                 Files.copy(cache, Path.of("../mapping-" + attempt + ".json.gz"));
             }
             finished = 0;
-            game.level.disconnect();
-            game.clearLevel();
+            if (game.level == null) {
+                event("lost", "level closed before driver disconnect");
+            } else {
+                game.level.disconnect();
+                game.clearLevel();
+            }
             game.setScreen(new TitleScreen());
             resume = System.nanoTime() + 3_000_000_000L;
             return;

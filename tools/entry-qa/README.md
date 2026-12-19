@@ -25,6 +25,8 @@ Add `--native` for Flow's single-context path, or `--jar /absolute/path/to/Auram
 
 ## Reading the trace
 
+The driver leaves four seconds after the first playable frame before disconnecting. If the level closes on its own first, `lost_after_play` preserves the original timings but is not a successful connection. Check both logs for the reason. A crash can prevent this check, so verify the last `done true` line too.
+
 `pixel_mismatches` counts sampled, presented rows with unexpected colors or a fill width more than two physical pixels from the drawn progress (rounding at the fixture's GUI scale). `regressions` counts any decrease between presented progress values, including when a queued normal frame trails a newer heartbeat.
 
 `max_step_pp` is the largest forward step in percentage points between presented bars, starting from zero. It excludes the transition to play and is undefined without a bar. `longest_no_publish_ms` measures the longest time without a change to the sampler's displayed value, including both ends of the run. It can be long even when frames arrive regularly. This measures the eased value, not raw server progress. If the origin chooser rejects a hold, the driver logs and retries it up to three times. The measurement clock keeps running.
