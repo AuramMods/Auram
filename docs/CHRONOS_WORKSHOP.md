@@ -20,7 +20,9 @@ server skips in each traced window, including seven outside the workshop and men
 No worker ticked a machine. [Sharing an inactive chunk decision](#sharing-a-chunk-decision)
 removed most repeated checks in the dense replay but did not save CPU.
 The [membership experiment](#remembering-group-membership) also avoids
-walking every binding. It never skips a productive turn.
+walking every binding. With 3,456 machines it saved .515 ms/t in one
+inactive run but cost .214 ms/t in the active control. It never skips a
+productive turn.
 
 The earlier [bound dispatch replay](#bound-dispatch-replay)
 removed 7,570 actual calls inside 13,440 wrapper visits. It did not
@@ -3018,6 +3020,35 @@ position writes for ProjectRed multipart tiles and a position setter call
 for mounted toolboxes, not the three eligible vanilla types. That does
 not exclude reflective writes or changes in another pack.
 
+Two launches turned off visit probes and replacements. Each window used
+90 warmup and 180 measured ticks, zero workers and the same two JVM flags.
+Only the range command changed. The [lab commands](CHRONOS_LAB.md#share-an-inactive-chunk-decision)
+give the complete order. Values are off / apply in ms/t. Spread measures
+the difference between the highest and lowest off window mean owner CPU.
+
+| State | Machines | Ticks per arm | Machine CPU | Owner CPU | Full p95 | Off spread |
+|---|---:|---:|---:|---:|---:|---:|
+| Inactive | 0 | 360 | .349 / .294 | 4.465 / 3.872 | 6.960 / 4.960 | 1.776 |
+| Inactive | 144 | 360 | .171 / .183 | 3.235 / 3.214 | 4.134 / 4.130 | .052 |
+| Inactive | 3,456 | 720 | .686 / .162 | 3.744 / 3.229 | 4.867 / 4.057 | .077 |
+| Active | 144 | 360 | .477 / .500 | 4.119 / 4.369 | 7.657 / 5.602 | 3.805 |
+| Active | 3,456 | 360 | 1.584 / 1.770 | 3.211 / 3.424 | 3.464 / 3.885 | .164 |
+
+With 3,456 inactive machines each apply window reused 617,013 followers.
+The machine stage saved .524 ms/t and the server thread saved .515 ms/t.
+All four apply windows used less owner CPU than any of the four off windows.
+At 144 the difference fell inside drift. In the dense **active** control
+the server reused nothing and spent .214 ms/t more CPU. Its two apply
+windows differed by .712 ms/t. The earlier scan also cost time in the
+active control. These comparisons cannot isolate the cost of membership
+from the cost of the range iterator. Do not enable it by default.
+
+A separate Prism client peaked above 1,200% CPU in both launches. This is
+one contended observation per layout, not a repeatable speedup. No measured
+tick exceeded 50 or 100 ms, the maximum was 35.89 ms, GC reported zero ms
+and all arms held about 20 TPS. The fixture measures dispatch overhead,
+not player latency or faster crafting.
+
 December 18, 2026. Pack 2133 `bbb23cd14f5195833ccfc01d2acdcc9ba2912b4b`,
 AuramChronos `308b697cf01c4719f6d0bb23d03c74fd8c6f9fde`, Core 1.0.430.
 M4 Max, 16 cores, Forge 47.4.10, Temurin 17.0.18, 2 to 12 GiB heap,
@@ -3032,6 +3063,11 @@ Local root `/private/tmp/chronos-runs.rvVUu2pV` contains `run.sh probe`,
 `chronos-puxbwvex`, `audit.json`, `writers.log`, `production.py`,
 `chronos-cdca2ubc` and `prod.log`. The previous scan-only capture fails
 the new `--require-runs` check as expected.
+`run.sh A active` produced `chronos-c1le6z_o` and `chronos-v0vuixh9`.
+Each smoke launch loaded 628 entries. `A.json` and `active.json` contain
+the `--pool-range` reports with raw window means, process CPU, allocation,
+peak heap, elapsed time and full tick percentiles. The `.load` files sample
+JVM load every six seconds.
 
 ## Live work versus forecasts
 
