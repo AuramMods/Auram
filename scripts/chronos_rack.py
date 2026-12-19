@@ -36,7 +36,7 @@ def check_event(event, step, fed):
     return lid_turn(step, age, opening, status, float(previous), float(current))
 
 
-def menu_window(samples, ticks, enabled, spans):
+def menu_window(samples, ticks, enabled, spans, activity=None):
     if not samples or len(samples) != len(ticks):
         raise ValueError('Incomplete box timeline')
     box = samples[0]['box']
@@ -49,6 +49,7 @@ def menu_window(samples, ticks, enabled, spans):
                 raise ValueError('Unexpected box operation')
             decisions[span['tick']].append((span['site'], span['output'], span['reason']))
     opens, closes = [], []
+    intervals = []
     changed = -11
     skipped = {False: 0, True: 0}
     menu = False
@@ -59,6 +60,8 @@ def menu_window(samples, ticks, enabled, spans):
         if row['menu'] != menu:
             if step - changed < (16 if menu else 13):
                 raise ValueError(f'No settled interval before step {step}')
+            if intervals:
+                intervals[-1]['end'] = 'INPUT'
             changed, menu = step, row['menu']
             (opens if menu else closes).append(step)
         delivered = sum(step >= due for due in (5, 13, 21, 91, 99, 107, 115, 123))
@@ -72,14 +75,23 @@ def menu_window(samples, ticks, enabled, spans):
             expected = [('SHULKER', state, 'native')]
         elif enabled and (step == 0 or step - changed == 11):
             expected = [('SLEEP', 'QUIET', 'parked'), ('DISPATCH', 'QUIET', 'dispatch-skipped')]
+            intervals.append(dict(tick=row['tick'], skipped=0, end='PARKED'))
         elif enabled:
             skipped[menu] += 1
+            intervals[-1]['skipped'] += 1
         if row['visits'] != int(not enabled or bool(expected)) or decisions.pop(row['tick'], []) != expected:
             raise ValueError(f'Wrong box visit or decision at step {step}')
     if (decisions or len(opens) != 2 or len(closes) != 2 or not 40 <= opens[0] < closes[0] < 91
             or not 140 <= opens[1] < closes[1] <= len(samples) - 13):
         raise ValueError('Missing or misplaced box interactions')
-    return dict(opens=opens, closes=closes, taken=taken, skippedOpen=skipped[True], skippedClosed=skipped[False])
+    result = dict(opens=opens, closes=closes, taken=taken, skippedOpen=skipped[True], skippedClosed=skipped[False])
+    if activity is not None:
+        reported = [dict(tick=span['tick'], skipped=entry['skipped'], end=entry['end']) for span, entry in activity
+                    if span['position'] == box and span['dimension'] == 'minecraft:overworld']
+        if reported != intervals:
+            raise ValueError('Sleep activity disagrees with observed box intervals')
+        result['intervals'] = intervals
+    return result
 
 
 def check_turns(shop, timeline, mode, spans):

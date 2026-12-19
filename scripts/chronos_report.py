@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from chronos_compare import ground_proof, overlaps, paired_closures, paired_owner, summary
+from chronos_compare import ground_proof, overlaps, paired_closures, paired_owner, sleep_activity, summary
 
 
 def area_key(area):
@@ -140,11 +140,34 @@ def last_slot(trace):
     return selected
 
 
+def sleep_data(trace):
+    entries = sleep_activity(trace)
+    if entries is None or not trace['sleep']['parked']:
+        return None
+    groups = {}
+    for span, entry in entries:
+        key = (*area_key(span), span['input'])
+        if key not in groups:
+            groups[key] = dict(id=len(groups), dimension=span['dimension'], chunkX=span['chunkX'],
+                               chunkZ=span['chunkZ'], operation=span['input'], skipped=0, clockVisits=0, ends=Counter())
+        group = groups[key]
+        group['skipped'] += entry['skipped']
+        group['clockVisits'] += entry['clockVisits']
+        group['ends'][entry['end']] += 1
+        packed = span['position']
+        block = [packed >> 38, (packed + 2048) % 4096 - 2048, ((packed >> 12) + (1 << 25)) % (1 << 26) - (1 << 25)]
+        span['park'] = dict(group=group['id'], block=block, skipped=entry['skipped'],
+                            clockVisits=entry['clockVisits'], end=entry['end'])
+    return dict(groups=sorted(groups.values(), key=lambda group: -group['skipped']),
+                attributed=sum(group['skipped'] for group in groups.values()), recorded=len(entries))
+
+
 def load(path, excerpt):
     trace = json.loads(path.read_text())
     bursts = burst_data(path, trace, excerpt)
     terrain = ground_data(trace, excerpt)
     priority = last_slot(trace)
+    activity = sleep_data(trace)
     spans = trace.pop('spans')
     if not spans:
         raise ValueError(f'{path.name}: no spans. Start a capture before exporting.')
@@ -166,6 +189,12 @@ def load(path, excerpt):
             selected.update((priority['tick'], priority['prediction']['submitted']))
         if bursts:
             selected.update(entry['tick'] for entry in bursts['worst'])
+        if activity:
+            examples = {}
+            for span in spans:
+                if park := span.get('park'):
+                    examples.setdefault((span['input'], park['end']), span['tick'])
+            selected.update(examples.values())
         if idle_only:
             first = {}
             for span in spans:
@@ -200,7 +229,7 @@ def load(path, excerpt):
     return dict(name=path.stem.removesuffix('-trace'), spans=spans, counts=counts, dropped=trace['dropped'],
                 lane=trace.get('lane'), focus=focus, pairs=pairs, overlap=best[2] if best else None, excerpt=excerpt,
                 terrain=terrain, bursts=bursts, forage=trace.get('forage'), survey=survey, idleOnly=idle_only,
-                sleep=trace.get('sleep'))
+                sleep=trace.get('sleep'), activity=activity)
 
 
 def paired_data(rows, reference, candidate, *, whole_tick=False):

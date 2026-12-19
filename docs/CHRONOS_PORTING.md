@@ -73,6 +73,16 @@ Clear the bit on **every** relevant write, rebind and lifecycle transition.
 An earlier write makes the original slot eligible now. A later write must
 not rewind the cursor.
 
+Use `Chronos.recordPark` after a successful park when tracing. Each
+`sleepActivity` entry indexes its `SLEEP` span in the original `spans` array.
+Bind it before filtering by tick or chunk. The span carries dimension,
+position, lifetime and slot. Never merge two intervals by position alone.
+`TickOrder` counts actual cursor jumps, clock visits and how the park ended.
+An `INPUT` can mean a lid event or a slot write. `LIFECYCLE` includes rebinds.
+`RESET` counts affected parks, not reset operations. `PARKED` means still
+armed at export. Check [capture coverage](CHRONOS_LAB.md#sleep-and-wake-replay)
+and compare against an independent wrapper probe before claiming saved visits.
+
 Keep parking permission separate from the idle guard. `Chronos.SLEEPERS`
 lists the audited sites that the sleep commands can select. `MachineDispatch`
 checks the session's `sleepSites()` at admission. Changing that set creates

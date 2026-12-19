@@ -916,6 +916,20 @@ and a native `INPUT` call. `/chronos off sleep` restores visits without
 disabling dispatch. `/chronos off` disables all sites. Restart without
 both startup flags to restore the original list classes.
 
+To check what actually slept, run `python3 -B scripts/chronos_report.py
+<export.json> sleep.html`. In **Machine sleep by chunk**, choose a chunk and
+family. Each row starts with a real park. Select its tick to inspect the
+original call. Skips count later visits the list iterator omitted, not
+elapsed ticks. A detector can have clock visits without losing its ticket.
+An input change ends one interval. A list reset can end many.
+
+Check the coverage line first. The trace can run out of park spans or hit
+the per-capture limit of 1,048,576 skipped slots inspected. In that case
+the counts by chunk are lower bounds. `--excerpt` keeps group totals but
+shows only selected ticks. Older exports have no breakdown. Use capture
+for correctness, not timings. Without capture the iterator jumps over
+sleeping runs without walking each skipped slot.
+
 ### Storage rack replay
 
 Use the same stopped `shop` world and matching source builds as the
@@ -1958,6 +1972,8 @@ scheduled_client menu site=explorer boxMenu=true warmup=240 ticks=220 capture=65
   combined=true mapInterval=20 mapReplay=true dispatch=true orderReplay=true \
   workshopReplay=true census=true modes=off,shadow1,apply0,apply1,apply2,apply4,off switch=true
 python3 -B scripts/chronos_maps.py "$series/menu/minecraft"
+python3 -B scripts/chronos_compare.py "$series/menu/minecraft" --verify-machines
+python3 -B scripts/chronos_report.py "$series/menu/minecraft/3-apply1-trace.json" box.html
 ```
 
 Check `boxMenu` in each window. The client requests the menu at steps 40
@@ -1966,6 +1982,10 @@ ticks. Packet arrival varies, so check the animation against the server's
 actual menu transitions. The scorer checks both progress fields, every list
 visit and each transfer, including the player's inventory. An open menu can
 have a sleeping lid. A changed inventory alone must not wake the animation.
+For a new trace, select the shulker boxes in Overworld chunk `20,0` and
+compare `335 98 8` with `boxMenu.intervals`. The scorer checks each interval
+against actual visits. It also checks the other workshop stations separately
+so an unrelated sleeper cannot cover a discrepancy.
 The latency here runs from the client request to seeing the expected stack.
 Do not treat this instrumented run as a speed test.
 

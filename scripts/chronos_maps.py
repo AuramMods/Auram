@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from statistics import mean, median
 
-from chronos_compare import measured_work, menu_responses, menu_timings, overlaps, verify_workshop
+from chronos_compare import measured_work, menu_responses, menu_timings, overlaps, sleep_activity, verify_workshop
 from chronos_rack import menu_window
 from chronos_switchback import SCHEDULED_ROWS
 from chronos_trials import environment, pooled, reliability
@@ -278,7 +278,10 @@ def score(directories, timing, cold_first=False):
             if box_menu:
                 opened = menu_responses(responses, index, mode, (40, 140))
                 samples = json.loads((directory / f'{prefix}-box.json').read_text())
-                detail['boxMenu'] = menu_window(samples, ticks, mode != 'off', [] if mode == 'off' else trace['spans'])
+                activity = None if mode == 'off' else sleep_activity(trace)
+                if activity is not None and sum(entry['skipped'] for _, entry in activity) != trace['sleep']['skipped']:
+                    raise ValueError(f'{prefix}: incomplete skip attribution in menu replay')
+                detail['boxMenu'] = menu_window(samples, ticks, mode != 'off', [] if mode == 'off' else trace['spans'], activity)
                 detail['boxMenu'].update(menu_timings(opened))
             details.append(detail)
             if not cold and (not timing or 3 <= index < 8 or index >= 10):

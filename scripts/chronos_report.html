@@ -229,8 +229,10 @@
       #compare {
         margin-top: 8px;
       }
-      #bursts p, #series p { margin: 8px 0; overflow-wrap: anywhere; }
-      #bursts select { max-width: 100%; }
+      #bursts p, #series p, #sleep p { margin: 8px 0; overflow-wrap: anywhere; }
+      #bursts select, #sleep select { max-width: 100%; }
+      #sleep-group { margin-left: 0; min-width: 0; }
+      #sleep-parks .input { color: #ffe07e; }
       #windows tr[data-match="false"] { color: #ffba85; }
       #axis {
         margin-left: 100px;
@@ -265,6 +267,18 @@
       </header>
       <div class="metrics" id="metrics"></div>
       <p id="scope" class="muted"></p>
+      <section id="sleep" hidden>
+        <div class="tools">
+          <h2>Machine sleep by chunk</h2>
+          <select id="sleep-group" aria-label="Chunk and machine family, ranked by skipped visits"></select>
+        </div>
+        <p id="sleep-coverage" class="muted"></p>
+        <p id="sleep-summary" aria-live="polite"></p>
+        <div class="scroll">
+          <table><thead><tr><th>Park tick</th><th>Block X Y Z</th><th>Skips</th><th>Ended by</th><th>Clock visits</th><th>Lifetime / slot</th></tr></thead>
+            <tbody id="sleep-parks"></tbody></table>
+        </div>
+      </section>
       <section id="bursts" hidden>
         <div class="tools">
           <h2>Slow navigation ticks</h2>
@@ -473,7 +487,7 @@
       else if (mapsOnly) scope = "Each band selects 2,048 biome coordinates. Owner bars exclude live biome reads and painting. Chunks mark the first pixel.";
       else if (machineOnly) scope = "Inner operations only. Native tickers still run. Pickup reuse includes live queries, not transfers.";
       else if (data.idleOnly) scope = data.sleep
-        ? "Sleep totals cover the whole server. A park overlaps a bound skip. Later skipped visits have no bar. Bars time checks only."
+        ? "Sleep totals cover the whole server. Bars time checks, not saved CPU. The parking visit is not a skipped list visit."
         : "Wrapper visits still run. A skipped bound call bypasses the body too. Predictions overlap and save no work. Bars time checks only.";
       else if (terrain) scope = "Ground pairs require real villager AI consumers. Owner rows show whole searches, not replacements.";
       text("scope", `Capture totals · ${data.dropped} calls outside the buffer · ${data.excerpt ? "representative ticks and slots only" : "all recorded calls"} · ${scope}`);
@@ -543,6 +557,7 @@
         data.spans.map((span) => span.dimension),
       );
       options("filter", ["All outcomes", ...data.spans.map((span) => span.reason)]);
+      const wakeCause = { INPUT: "Input change", LIFECYCLE: "Lifecycle", RESET: "List reset", PARKED: "Still parked" };
       function select(span) {
         const job = span.prediction;
         const choice = span.admission;
@@ -561,7 +576,8 @@
         const summary = span.start == null;
         const operation = summary
           ? span.reason === "mismatch" ? "Shadow mismatch. Survey disabled." : `${span.size} of ${span.input} biome reads selected a cached corner. Update duration not recorded.`
-          : span.site === "SLEEP" ? "Parked at this visit. Timing overlaps the dispatch check. "
+          : span.park ? `Block ${span.park.block.join(" ")} · ${span.park.skipped} recorded skips · ${span.park.clockVisits} clock visits · ${wakeCause[span.park.end]}. `
+          : span.site === "SLEEP" ? "Parked at this visit. "
           : idleGuard(span) ? `Guard only · ${us(span.end - span.start)} µs on owner. `
           : `${span.size} units · ${us(span.end - span.start)} µs on owner. `;
         text(
@@ -683,8 +699,8 @@
           text("proximity", "");
         }
       }
-      function refresh(tick) {
-        area = null;
+      function refresh(tick, selectedArea = null) {
+        area = selectedArea;
         const list = data.spans.filter((span) => span.dimension === byId("dimension").value);
         options(
           "tick",
@@ -732,6 +748,47 @@
       if (data.pairs) jump("best");
       else if (lastSlot) jump("lastSlot");
       else refresh();
+      if (data.activity) {
+        const { groups, attributed, recorded } = data.activity;
+        const groupSelect = byId("sleep-group"), rows = byId("sleep-parks");
+        const families = { lid: "Shulker box", cook: "Campfire", cadence: "Daylight detector" };
+        byId("sleep").hidden = false;
+        text("sleep-coverage", `${attributed} of ${data.sleep.skipped} server skips attributed across ${recorded} of ${data.sleep.parked} parks. ` +
+          (attributed < data.sleep.skipped || recorded < data.sleep.parked ? "Partial capture. Counts by chunk are lower bounds. " : "") +
+          (data.excerpt ? "Group totals cover the capture. Only selected ticks appear in the table." : "Select a park tick to inspect its owner call."));
+        for (const group of groups) {
+          make("option", groupSelect, `${chunk(group)} · ${group.dimension.replace(/^minecraft:/, "")} · ${families[group.operation] ?? group.operation} · ${group.skipped} skips`);
+        }
+        groupSelect.hidden = !groups.length;
+        groupSelect.onchange = () => {
+          const group = groups[groupSelect.selectedIndex], ends = group.ends;
+          text("sleep-summary", `${group.skipped} recorded skips · ${group.clockVisits} clock visits · ${ends.INPUT ?? 0} input wakes · ` +
+            `${ends.LIFECYCLE ?? 0} lifecycle wakes · ${ends.RESET ?? 0} parks cleared by reset · ${ends.PARKED ?? 0} still parked`);
+          rows.replaceChildren();
+          const parks = data.spans.filter(span => span.park?.group === group.id)
+            .sort((first, second) => first.lifetime - second.lifetime || first.slot - second.slot);
+          for (const span of parks) {
+            const row = make("tr", rows);
+            const button = make("button", make("td", row), span.tick);
+            button.setAttribute("aria-label", `Inspect tick ${span.tick} at ${span.park.block.join(" ")}`);
+            button.onclick = () => {
+              byId("dimension").value = span.dimension;
+              byId("filter").value = "parked";
+              zoom = false;
+              refresh(span.tick, chunk(span));
+              select(span);
+              byId("tick").focus();
+            };
+            make("td", row, span.park.block.join(" "));
+            make("td", row, span.park.skipped);
+            make("td", row, wakeCause[span.park.end]).className = span.park.end === "INPUT" ? "input" : "";
+            make("td", row, span.park.clockVisits);
+            make("td", row, `${span.lifetime} / ${span.slot}`);
+          }
+          if (!rows.childElementCount) make("td", make("tr", rows), "No park ticks retained for this group. Use the full report.").colSpan = 6;
+        };
+        if (groups.length) groupSelect.onchange();
+      }
       const milliseconds = value => value == null || value < 0 ? "—" : (value / 1e6).toFixed(3);
       if (data.bursts) {
         const { worst, observed, profile } = data.bursts;

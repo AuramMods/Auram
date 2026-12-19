@@ -877,7 +877,48 @@ def outer_visits(costs, stations, ticks, capture):
             missing.update((pos, ticks[tick]) for tick in absent)
     if active and (not missing or capture['sleep']['skipped'] < len(missing)):
         raise ValueError('Missing independent evidence of sleep')
+    if active and 'sleepActivity' in capture:
+        observed = Counter(pos for pos, _ in missing)
+        reported = Counter()
+        activity = sleep_activity(capture)
+        for span, entry in activity:
+            pos = str(span['position'])
+            if pos not in stations or span['dimension'] != 'minecraft:overworld':
+                continue
+            if {'CAMPFIRE': 'cook', 'RACK': 'lid'}.get(stations[pos]) != span['input']:
+                raise ValueError(f'{pos}: wrong sleeping machine')
+            reported[pos] += entry['skipped']
+        complete = sum(entry['skipped'] for _, entry in activity) == capture['sleep']['skipped']
+        if reported - observed or complete and reported != observed:
+            raise ValueError('Sleep activity disagrees with per-station visits')
     return missing
+
+
+def sleep_activity(trace):
+    if 'sleepActivity' not in trace:
+        return None
+    parks = [(index, span) for index, span in enumerate(trace['spans'])
+             if span['site'] == 'SLEEP' and span['reason'] == 'parked']
+    entries, totals = trace['sleepActivity'], trace['sleep']
+    if len(parks) != len(entries):
+        raise ValueError('Missing or extra sleep activity')
+    events = Counter()
+    for (index, span), entry in zip(parks, entries):
+        if (type(entry.get('span')) is not int or entry['span'] != index or span['mode'] != 'APPLY'
+                or entry.get('end') not in ('INPUT', 'LIFECYCLE', 'RESET', 'PARKED')
+                or any(type(entry.get(key)) is not int or entry[key] < 0 for key in ('skipped', 'clockVisits'))
+                or entry['clockVisits'] and span['input'] != 'cadence'):
+            raise ValueError(f'Invalid sleep activity for span {index}')
+        events[entry['end']] += 1
+    skipped = sum(entry['skipped'] for entry in entries)
+    missing = totals['parked'] - len(entries)
+    writes = totals['writes'] - events['INPUT']
+    lifecycle = totals['lifecycle'] - events['LIFECYCLE']
+    if (not 0 <= missing <= trace['dropped'] or skipped > totals['skipped']
+            or events['RESET'] and not totals['resets']
+            or writes < 0 or lifecycle < 0 or writes + lifecycle > missing):
+        raise ValueError('Sleep activity disagrees with server totals')
+    return [(span, entry) for (_, span), entry in zip(parks, entries)]
 
 
 def mixed_sleep(capture, costs, omissions, ticks, counts):

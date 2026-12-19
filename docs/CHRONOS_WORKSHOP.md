@@ -15,6 +15,8 @@ With [a nearby observer and the scheduler](#nearby-player-and-sleeping-machines)
 the small workshop skipped 21,072 visits per launch without a measurable CPU win.
 In a [real menu replay](#opening-a-sleeping-box), a sleeping box woke on
 each open and close while the hopper across the chunk border kept feeding it.
+The [chunk breakdown](#where-the-skipped-visits-went) accounts for all 6,754
+server skips in each traced window, including seven outside the workshop and menu.
 No worker ticked a machine. [Sharing an inactive chunk decision](#sharing-a-chunk-decision)
 removed most repeated checks in the dense replay but did not save CPU.
 
@@ -3148,6 +3150,51 @@ loaded SHA-256:
 
 - Production `ffbf0d5b9912b1ae0d4195c9e75248f7ad84f2e2472038e9d4249a5b6fb732ca`
 - Smoke `ff7be3c0cf0bd9ae19318faf7ad6035a59f32fbbf99a00ed2c98f16bc15fa3c6`
+
+### Where the skipped visits went
+
+The [menu replay](CHRONOS_LAB.md#open-a-sleeping-box) now checks each
+sleep interval of the player's box against independent visits. Across all
+five enabled windows, the same 45 parks accounted for all 6,754 omitted
+visits per window. Twelve ended on input changes and two on lifecycle
+events. The remaining 31 were still parked at export. No list resets or
+lost spans. No detector was part of this replay.
+
+| Overworld chunk | Family | Skipped visits | Input wakes | Lifecycle wakes | Still parked |
+|---|---|---:|---:|---:|---:|
+| 20,0 | Shulker box | 1,899 | 6 | 0 | 9 |
+| 26,0 | Shulker box | 1,728 | 2 | 0 | 8 |
+| 20,0 | Campfire | 1,579 | 3 | 2 | 7 |
+| 26,0 | Campfire | 1,548 | 1 | 0 | 7 |
+
+The 144 workshop stations accounted for 3,120 campfire and 3,456 shulker
+skips, checked by position against the list probe. The player's box added
+171. The other seven came from the order test fire at `328 104 8`. In
+`apply1`, the player's box skipped 40, 4, 73, 4 and 50 visits. The second
+open arrived one tick later than in `apply0`, which recorded 40, 4, 72,
+4 and 51. The server totals alone would hide that difference.
+
+Each of seven windows matched 31,680 observations. The player took eight
+carrots in each. One, two and four workers supplied 59, 63 and 62 explorer
+map bands respectively. Four, zero and one late bands fell back to the
+owner. The two multi-worker windows had 47 and 123 overlapping pairs.
+Full-tick p95 reached 11.63 ms. The first measured ticks of off and shadow1
+were 142.42 and 58.94 ms at ticks 281 and 741, with no recorded generation
+or GC. Only the first missed the 100 ms target. No competing game JVM
+appeared in the samples. Tests and report inspection overlapped this run.
+This checks attribution, not speed. The world reopened for 60 ticks with
+all sites off.
+
+December 18, 2026. Same host, seed, JVM, Core and commands as the menu
+replay, including mixin export. Pack source `6b3144d59263c86b6a6a5a4619a7c995a5f66930`,
+715 entries. Local root `/private/tmp/chronos-near.UaAUqJ8I` contains
+`sleepProof`, `sleepProof.json`, `sleepProof-proof.json`, `sleepProof.html`
+and the load and bytecode records. The transformed level, wrapper, shulker
+and map item retained the hooks listed in the menu replay. AuramChronos
+`4d0b89ba170e9978014f2eea41a38e95f83c4a04`, loaded SHA-256:
+
+- Production `1706e5cbf1430fcdbebaae1742aa5fb2ef4bf377867049a4cd2993d1fcab48ad`
+- Smoke `5d175c1729a4216fd9a8f7bb17a0159530473edc997d584ba8cfc22e04f3e771`
 
 ## Recommendation
 

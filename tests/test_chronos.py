@@ -14,8 +14,8 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos import ARTIFACTS, sha, stage_mods
 from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
-                             cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, paired_owner, poi_proof, save_screen, section_screen,
-                             shared_control, trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
+                             cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, outer_visits, paired_owner, poi_proof, save_screen, section_screen,
+                             shared_control, sleep_activity, trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, last_slot, load, paired_data, render
 from chronos_distance import range_window, screen as distance_screen
 from chronos_idle import decisions, order_wakes, sleep_proof
@@ -1086,6 +1086,14 @@ class ChronosTest(unittest.TestCase):
                              queued=queued, taken=taken, lid=lid, previous=previous / 10, progress=progress / 10))
         self.assertEqual(menu_window(rows, ticks, True, spans),
                          dict(opens=[41, 141], closes=[62, 162], taken=8, skippedOpen=18, skippedClosed=153))
+        parks = [span for span in spans if span['site'] == 'SLEEP']
+        activity = [(span, dict(skipped=count, end='PARKED' if span is parks[-1] else 'INPUT'))
+                    for span, count in zip(parks, [40, 9, 67, 9, 46])]
+        self.assertEqual(len(menu_window(rows, ticks, True, spans, activity)['intervals']), 5)
+        activity[0][1]['skipped'] -= 1
+        activity[1][1]['skipped'] += 1
+        with self.assertRaisesRegex(ValueError, 'observed box intervals'):
+            menu_window(rows, ticks, True, spans, activity)
         native = [dict(row, visits=1) for row in rows]
         self.assertEqual(menu_window(native, ticks, False, [])['skippedClosed'], 0)
         for step, change in [(5, dict(queued=3)), (13, dict(stored=1)), (41, dict(visits=0)), (42, dict(progress=.1)),
@@ -1108,12 +1116,57 @@ class ChronosTest(unittest.TestCase):
             path.write_text(json.dumps(dict(dropped=0, sleep=sleep, spans=[guard, dict(skip, site='SLEEP', reason='parked'), skip])))
             sleeping = load(path, True)
         self.assertTrue(sleeping['idleOnly'])
+        self.assertIsNone(sleeping['activity'])
         self.assertEqual(sleeping['sleep'], sleep)
         self.assertEqual(sleeping['counts']['parked'], 1)
         self.assertIsNone(report['sleep'])
         self.assertTrue(report['idleOnly'])
         self.assertEqual([span['tick'] for span in report['spans']], [12, 13])
         self.assertEqual(report['counts'], {'body-avoided': 1, 'dispatch-skipped': 2})
+
+    def test_sleep_detail_counts_skipped_visits_before_excerpt_and_preserves_block_identity(self):
+        position = (-20000001 << 38) | ((-65 & 0x3ffffff) << 12) | (-31 & 4095)
+        park = dict(site='SLEEP', tick=12, start=11, end=12, input='lid', output='QUIET', reason='parked',
+                    mode='APPLY', dimension='overworld', chunkX=-1250001, chunkZ=-5, position=position, lifetime=1, slot=1)
+        spans = [park, dict(park, site='DISPATCH', reason='dispatch-skipped'), dict(park, tick=15, lifetime=2),
+                 dict(park, tick=20, dimension='nether'), dict(park, tick=25, input='cadence')]
+        entry = dict(span=0, skipped=1, clockVisits=0, end='INPUT')
+        entries = [entry, dict(entry, span=2, skipped=3), dict(entry, span=3, end='RESET'),
+                   dict(entry, span=4, clockVisits=1, end='PARKED')]
+        totals = dict(skipped=6, parked=4, lifecycle=0, writes=2, resets=1)
+        trace = dict(sleep=totals, spans=spans, sleepActivity=entries, dropped=0)
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / 'sleep-trace.json'
+            source.write_text(json.dumps(trace))
+            report = load(source, True)
+            self.assertEqual(report['activity'], load(source, False)['activity'])
+            self.assertNotIn(15, [span['tick'] for span in report['spans']])
+            self.assertEqual(report['spans'][0]['park']['block'], [-20000001, -31, -65])
+            groups = report['activity']['groups']
+            self.assertEqual([group['skipped'] for group in groups], [4, 1, 1])
+            self.assertEqual(groups[0]['ends'], {'INPUT': 2})
+            self.assertEqual(groups[2]['clockVisits'], 1)
+            source.write_text(json.dumps(dict(trace, dropped=3, sleep=dict(totals, skipped=10, parked=5))))
+            partial = load(source, True)['activity']
+            self.assertEqual((partial['recorded'], partial['attributed']), (4, 6))
+        for change in (dict(span=-1), dict(span=1), dict(span=2), dict(end='LIFECYCLE'), dict(end='bad'),
+                       dict(skipped=-1), dict(skipped=2), dict(clockVisits=1)):
+            with self.subTest(change=change), patch.dict(entry, change), self.assertRaises(ValueError):
+                sleep_activity(trace)
+        with self.assertRaises(ValueError):
+            sleep_activity(dict(trace, sleepActivity=entries[:-1]))
+
+    def test_sleep_detail_cannot_borrow_skips_from_another_station(self):
+        base = dict(site='SLEEP', reason='parked', mode='APPLY', input='cook', dimension='minecraft:overworld')
+        entries = [dict(span=index, skipped=count, clockVisits=0, end='PARKED') for index, count in enumerate([2, 1, 3])]
+        trace = dict(sleep=dict(parked=3, writes=0, lifecycle=0, resets=0, skipped=6), modes=dict(SLEEP='APPLY'),
+                     sleepActivity=entries, spans=[dict(base, position=pos) for pos in (11, 12, 13)], dropped=0)
+        costs = dict(CAMPFIRE=dict(visits=3, outer={'11': [10], '12': [10, 11]}))
+        args = costs, {'11': 'CAMPFIRE', '12': 'CAMPFIRE'}, {10: 0, 11: 1, 12: 2}, trace
+        self.assertEqual(outer_visits(*args), {('11', 1), ('11', 2), ('12', 2)})
+        entries[0]['skipped'], entries[1]['skipped'] = 1, 2
+        with self.assertRaisesRegex(ValueError, 'per-station visits'):
+            outer_visits(*args)
 
     def test_campfire_predictions_need_exact_wakes_even_after_a_write_is_undone(self):
         stations = dict.fromkeys('1234', 'CAMPFIRE')
