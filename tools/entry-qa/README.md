@@ -12,6 +12,8 @@ python3 "$qa/run.py" "$lab/server" --server-log "$lab/local/console.log" --accep
 
 `launch` is the AuramLaunch source directory; `save` is the source save directory. The local sequence opens a copy called ShaderLab twice, then opens world setup and creates a normal world with seed 104729. Check `EMC economy` in `console.log` for actual fingerprints and hits: a warm reopen is **not** necessarily an EMC cache hit. Compare the decompressed `mapping-*.json.gz` values, enchantments, precision and fingerprint for equivalent inputs. Map snapshots are copied after the playable frame.
 
+For a true cache-hit control, repeat with `--steps open --cache "$lab/local/mapping-1.json.gz"` on a fresh copy of the same save and confirm `values from cache` in the log. Use `--pack /absolute/path/to/snapshot` to pin client inputs while the checkout changes.
+
 The server command stays in the foreground. It uses the client's Dimensional Doors registrations, an offline loopback-only flat world and a five-minute first-tick watchdog. Type `stop` to shut it down. In another terminal after startup, with the same variables:
 
 ```sh
@@ -22,6 +24,8 @@ python3 "$qa/report.py" "$lab/local" "$lab/network"
 Add `--native` for Flow's single-context path, or `--jar /absolute/path/to/AuramLaunch-<version>.jar` to substitute a candidate in the copy. Use a new output directory per launch. Both network sides omit Portalix and Touch n Motion, which are not supported by this dedicated fixture. Do not compare multiplayer times to singleplayer times.
 
 ## Reading the trace
+
+`pixel_mismatches` counts sampled, presented rows with unexpected colors or a fill width more than two physical pixels from the drawn progress (rounding at the fixture's GUI scale). `regressions` counts any decrease between presented progress values, including when a queued normal frame trails a newer heartbeat.
 
 The optional Java agent observes the production bar draw and follows its frame ID through Flow's submission sequence to a successful REAL window swap. The native path observes the same thread's draw and swap. A cooperative direct swap has its own freshly drawn bar. The observer samples actual default-backbuffer pixels on the bottom row before swaps, at most twice a second. `pixels` records frame ID, white, gray and total widths. Cross-check them against the corresponding `frame` lines. A hidden window still exercises the window GL context and real swaps, not the OS compositor, scan-out or foreground scheduling. Pixel readback can itself stall; its cost overlaps the measured heartbeat cost. No probe code ships in the mod.
 

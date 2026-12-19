@@ -64,7 +64,11 @@ def server(args):
 
 def client(args):
     game = args.output / 'minecraft'
-    clone(PACK / 'minecraft', game)
+    clone(args.pack / 'minecraft', game)
+    if args.cache:
+        cache = game / 'config/auram/emc/cache/economy.json.gz'
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(args.cache, cache)
     if args.world:
         (game / 'saves').mkdir(exist_ok=True)
         clone(args.world, game / 'saves/ShaderLab')
@@ -85,7 +89,7 @@ def client(args):
                         f'-Dentry.port={args.port}', '-Xlog:gc,safepoint:file=../gc.log:timemillis,uptime,level,tags']
     if args.native:
         args.java_option.append('-Dauramflow.disable=true')
-    args.prism, args.instance, args.forge, args.installer = PRISM, PACK, '47.4.10', None
+    args.prism, args.instance, args.forge, args.installer = PRISM, args.pack, '47.4.10', None
     args.server, args.heap, args.size = None, '20g', '960x600'
     return game, launch_command(args, args.output, game)[:-2]
 
@@ -94,6 +98,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--world', type=Path)
+    parser.add_argument('--pack', type=Path, default=PACK, help='Client pack snapshot to clone')
+    parser.add_argument('--cache', type=Path, help='Seed the client with an unmodified mapping from a matching run')
     parser.add_argument('--jar', type=Path, action='append', default=[])
     parser.add_argument('--steps', default='open,warm,create')
     parser.add_argument('--native', action='store_true')

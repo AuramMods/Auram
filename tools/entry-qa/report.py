@@ -39,7 +39,9 @@ def summarize(events):
         return None
     path = next(data for _, kind, data in events if kind == 'start')
     result = dict(path=path, status='incomplete')
-    frames = set()
+    frames = {}
+    regressions = 0
+    previous = 0
     pixels = {}
     latencies, gaps, stalls, updates = [], [], [], []
     stacks = Counter()
@@ -80,8 +82,11 @@ def summarize(events):
             number = int(number)
             if number in frames:
                 raise ValueError(f'Duplicate presentation {number}')
-            frames.add(number)
-            while updates and updates[0][1] <= float(progress):
+            progress = float(progress)
+            regressions += progress < previous
+            previous = progress
+            frames[number] = progress
+            while updates and updates[0][1] <= progress:
                 latencies.append((instant - updates.pop(0)[0]) / 1e6)
     result.update(frames=len(frames), unpresented_at_exit=len(updates),
                   heartbeat_count=len(heartbeat), heartbeat_misses=misses,
@@ -89,8 +94,11 @@ def summarize(events):
                   readback_ms=round(sum(readback), 2),
                   updates_presented=len(latencies), latency_p99_ms=percentile(latencies, .99),
                   latency_max_ms=percentile(latencies, 1))
-    rows = [row for number, row in pixels.items() if number in frames]
-    result.update(pixel_samples=len(rows), bar_widths=len({white for white, gray, width in rows if white + gray == width}))
+    samples = pixels.keys() & frames.keys()
+    valid = [white for number in samples for white, gray, width in [pixels[number]]
+             if white + gray == width and abs(white - width * frames[number]) <= 2]
+    result.update(pixel_samples=len(samples), pixel_mismatches=len(samples) - len(valid),
+                  bar_widths=len(set(valid)), regressions=regressions)
     if result['status'] != 'incomplete':
         result.update(intervals=len(gaps), p50_ms=percentile(gaps, .5), p95_ms=percentile(gaps, .95),
                       p99_ms=percentile(gaps, .99), max_ms=percentile(gaps, 1), age99_ms=age99(gaps),

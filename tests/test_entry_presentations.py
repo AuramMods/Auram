@@ -37,3 +37,13 @@ class EntryReportTest(unittest.TestCase):
     def test_watchdog_handles_native_frames(self):
         stack = 'TIMED_WAITING java.base@17/jdk.internal.misc.Unsafe.park(Native Method) TRANSFORMER/mod@1/net.minecraft.Loop.wait(Loop.java:2)'
         self.assertEqual(report.stack_owner(stack), 'net.minecraft.Loop.wait')
+
+    def test_pixel_checks_only_count_matching_presentations(self):
+        result = report.summarize([(0, 'start', 'join'), (1, 'pixels', '4 60 40 100'),
+                                   (2, 'frame', '4 0.6'), (3, 'pixels', '5 0 100 100'),
+                                   (4, 'frame', '5 0.4'), (5, 'pixels', '6 50 50 100'),
+                                   (6, 'play', '7 1')])
+        self.assertEqual(result['pixel_samples'], 2)
+        self.assertEqual(result['pixel_mismatches'], 1)
+        self.assertEqual(result['bar_widths'], 1)
+        self.assertEqual(result['regressions'], 1)
