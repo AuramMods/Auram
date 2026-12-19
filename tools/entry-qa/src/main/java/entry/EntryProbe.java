@@ -38,7 +38,7 @@ public final class EntryProbe {
     private static volatile boolean active;
     private static volatile long last, finished;
     private static long frameId, resume, choosing, nextPixels, heartbeatStart;
-    private static int attempt, stepIndex, width;
+    private static int attempt, stepIndex, width, retries;
     private static boolean driving, prepared;
     private static float previous;
     private static Frame pending;
@@ -157,6 +157,7 @@ public final class EntryProbe {
         currentSampler = null;
         previous = 0;
         choosing = 0;
+        retries = 0;
         attempt++;
         last = System.nanoTime();
         event("start", step);
@@ -180,14 +181,20 @@ public final class EntryProbe {
                 event("confirm", screen.getTitle().getString());
                 button(screen).onPress();
             } else if (game.screen != null && game.screen.getClass().getSimpleName().equals("OriginScreen")) {
+                var connection = game.getConnection().getConnection();
+                var state = OriginNetwork.clientState(connection);
+                if (choosing == Long.MAX_VALUE && state != null && state.status() == OriginNetwork.Status.TRY_AGAIN && retries < 3) {
+                    event("origin", "retry " + ++retries);
+                    choosing = 0;
+                }
                 if (choosing == 0) {
                     choosing = now;
                     event("origin", "begin");
-                    OriginNetwork.choose(game.getConnection().getConnection(), OriginNetwork.Action.BEGIN, OriginApi.KITCHEN_SINK);
+                    OriginNetwork.choose(connection, OriginNetwork.Action.BEGIN, OriginApi.KITCHEN_SINK);
                 } else if (now - choosing > 2_400_000_000L) {
                     choosing = Long.MAX_VALUE;
                     event("origin", "confirm");
-                    OriginNetwork.choose(game.getConnection().getConnection(), OriginNetwork.Action.CONFIRM, OriginApi.KITCHEN_SINK);
+                    OriginNetwork.choose(connection, OriginNetwork.Action.CONFIRM, OriginApi.KITCHEN_SINK);
                 }
             }
             return;
