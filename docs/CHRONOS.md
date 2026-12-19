@@ -2,8 +2,10 @@
 
 **December 19, 2026: Phase 4 closed partial.** The source scheduler can
 skip some idle visits. We have no evidence that enabling it improves
-ordinary play. See the [decisions and reopening conditions](CHRONOS_DECISIONS.md)
-before starting another experiment. Earlier next steps are historical.
+ordinary play. The [Phase 5 autosave trial](CHRONOS_TAILS.md#confirmation)
+was inconclusive. We removed the experimental cache. See the
+[decisions and reopening conditions](CHRONOS_DECISIONS.md) before starting
+another experiment. Earlier next steps are historical.
 
 **Runtime as of December 18, 2026.** [AuramChronos](https://github.com/AuramMods/AuramChronos)
 owns the runtime, operation API, mixins, `/chronos` commands, tests and replay

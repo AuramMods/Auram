@@ -60,6 +60,20 @@ records 56, 90, 122, 150, 176 and 188 mismatches. This closeout checked
 the scores and artifact identities, not a new world run. The vacancy,
 selector and cooking notes summarize December 18–19 lab records.
 
+## Phase 5: autosave trial closed, inconclusive
+
+[Natural saves](CHRONOS_TAILS.md) did not rewrite unchanged quests on either
+host. Forge rebuilt ordered ID trees every time. Reusing validated trees
+passed save and restart parity, but the median reduction in the three
+dedicated runs was **63.50 ms per recurring save vs 95.69 ms native
+variation**. The snapshot used 18.62 ms less owner CPU at the median.
+Sixteen of 81,000 measured ticks still exceeded 100 ms. No player-world
+win established. Removed the patch, retained the lab and evidence.
+
+Reopen only if a representative base shows recurring removable save work
+above matched noise **and** a different mechanism reduces the mandatory
+lookup or copy cost. Do not rerun this cache with different settings.
+
 ## Later simulation work, not approved here
 
 [Advance](CHRONOS.md#time-visibility-and-interruption) would settle only
