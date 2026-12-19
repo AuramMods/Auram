@@ -26,6 +26,18 @@ class EntryReportTest(unittest.TestCase):
         self.assertEqual(result['latency_max_ms'], 1490)
         self.assertEqual(result['updates_presented'], 2)
         self.assertEqual(result['unpresented_at_exit'], 1)
+        self.assertEqual(result['max_step_pp'], 20)
+        self.assertEqual(result['longest_no_publish_ms'], 2400)
+
+    def test_quiet_source_is_not_a_missing_frame(self):
+        result = report.summarize([(0, 'start', 'prepare'), (500_000_000, 'frame', '1 0'),
+                                   (1_000_000_000, 'frame', '2 0'), (1_500_000_000, 'prepared', 'ready')])
+        self.assertEqual(result['max_ms'], 500)
+        self.assertEqual(result['longest_no_publish_ms'], 1500)
+        self.assertEqual(result['max_step_pp'], 0)
+        empty = report.summarize([(0, 'start', 'prepare'), (2_000_000_000, 'prepared', 'ready')])
+        self.assertIsNone(empty['max_step_pp'])
+        self.assertEqual(empty['longest_no_publish_ms'], 2000)
 
     def test_missing_and_duplicate_frames(self):
         start = [(0, 'start', 'join')]

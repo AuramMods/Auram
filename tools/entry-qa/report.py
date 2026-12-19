@@ -42,6 +42,9 @@ def summarize(events):
     frames = {}
     regressions = 0
     previous = 0
+    largest_step = 0
+    last_publish = start
+    quiet = 0
     pixels = {}
     latencies, gaps, stalls, updates = [], [], [], []
     stacks = Counter()
@@ -51,6 +54,8 @@ def summarize(events):
     last = start
     for instant, kind, data in sorted(events):
         if kind == 'publish':
+            quiet = max(quiet, instant - last_publish)
+            last_publish = instant
             updates.append((instant, float(data)))
         elif kind == 'phase':
             phase = data
@@ -76,7 +81,8 @@ def summarize(events):
             stacks.clear()
             last = instant
             if kind != 'frame':
-                result.update(status=kind, detail=data, duration_ms=round((instant - start) / 1e6, 2))
+                result.update(status=kind, detail=data, duration_ms=round((instant - start) / 1e6, 2),
+                              longest_no_publish_ms=round(max(quiet, instant - last_publish) / 1e6, 2))
                 break
             number, progress = data.split()
             number = int(number)
@@ -84,11 +90,13 @@ def summarize(events):
                 raise ValueError(f'Duplicate presentation {number}')
             progress = float(progress)
             regressions += progress < previous
+            largest_step = max(largest_step, progress - previous)
             previous = progress
             frames[number] = progress
             while updates and updates[0][1] <= progress:
                 latencies.append((instant - updates.pop(0)[0]) / 1e6)
     result.update(frames=len(frames), unpresented_at_exit=len(updates),
+                  max_step_pp=round(100 * largest_step, 2) if frames else None,
                   heartbeat_count=len(heartbeat), heartbeat_misses=misses,
                   heartbeat_total_ms=round(sum(heartbeat), 2), heartbeat_p99_ms=percentile(heartbeat, .99),
                   readback_ms=round(sum(readback), 2),
