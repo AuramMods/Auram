@@ -84,6 +84,27 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(head, self.git("rev-parse", "refs/heads/main", cwd=self.remote))
         self.assertEqual(head, self.git("rev-parse", f"refs/tags/{version}^{{commit}}", cwd=self.remote))
 
+    def test_jei_build_is_stamped_in_the_release_commit_only(self):
+        self.seed()
+        directory = "minecraft/config/auram/jei/"
+        name = directory + "manifest.json"
+        self.write(name, '{"version": 1, "parts": 2}')
+        self.write(directory + "0.part", b"part one")
+        self.write(directory + "1.part", b"part two")
+        content = self.commit("Install catalog")
+        self.assertIn(b"--confirm-jei", self.release("--dry-run").stdout)
+        self.assertNotEqual(0, self.release(check=False).returncode)
+        self.assertEqual(content, self.git("rev-parse", "HEAD"))
+        for version, marker in [(3, "+"), (4, "*")]:
+            self.release("--confirm-jei")
+            self.assert_published(version)
+            metadata, manifest = self.manifest()
+            self.assertEqual(version, metadata["version"])
+            self.assertIn(marker + name, manifest["changes"])
+            self.assertEqual({"version": version, "parts": 2}, json.loads(self.git("show", f"{version}:{name}")))
+            self.assertEqual("part one", self.git("show", f"{version}:{directory}0.part"))
+        self.assertFalse(any(path.endswith(".part") for path in manifest["changes"]))
+
     def test_net_delta_release_and_next_build(self):
         base = self.seed()
         special_path = "minecraft/new space\t雪\nfile.txt"

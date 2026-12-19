@@ -13,6 +13,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+JEI_MANIFEST = "minecraft/config/auram/jei/manifest.json"
 RELEASE_TAG = re.compile(r"v?\d+(?:\.\d+){0,2}\Z")
 
 
@@ -87,7 +88,13 @@ def plan_release(root: Path) -> dict:
     changes = changed_paths(root, base, head)
     changelist = f"changelist/{version}.json"
     base_paths = set(git(root, "ls-tree", "-r", "--name-only", "-z", base).decode("utf-8").split("\0"))
-    for path in ("auram.json", changelist):
+    release_files = ["auram.json", changelist]
+    catalog = None
+    if git(root, "ls-tree", head, "--", JEI_MANIFEST):
+        catalog = json.loads(git(root, "show", f"{head}:{JEI_MANIFEST}"))
+        catalog["version"] = version
+        release_files.append(JEI_MANIFEST)
+    for path in release_files:
         changes[path] = "*" if path in base_paths else "+"
 
     metadata = read_metadata(root, head)
@@ -100,7 +107,7 @@ def plan_release(root: Path) -> dict:
         "contentCommit": head,
         "changes": [changes[path] + path for path in sorted(changes)],
     }
-    return {"version": version, "changelist": changelist, "metadata": metadata, "manifest": manifest}
+    return {"version": version, "changelist": changelist, "metadata": metadata, "manifest": manifest, "catalog": catalog}
 
 
 def write_json(path: Path, data: dict) -> None:
@@ -109,9 +116,14 @@ def write_json(path: Path, data: dict) -> None:
 
 
 def create_release(root: Path, plan: dict) -> None:
+    paths = ["auram.json", plan["changelist"]]
+    if plan["catalog"] is not None:
+        if git(root, "status", "--porcelain", "--", JEI_MANIFEST):
+            raise ValueError(f"Commit or move local edits to {JEI_MANIFEST} before stamping the release")
+        write_json(root / JEI_MANIFEST, plan["catalog"])
+        paths.append(JEI_MANIFEST)
     write_json(root / "auram.json", plan["metadata"])
     write_json(root / plan["changelist"], plan["manifest"])
-    paths = ("auram.json", plan["changelist"])
     git(root, "add", "--", *paths)
     # --only also leaves unrelated staged changes out of the release commit.
     git(root, "commit", "--only", "-m", f"Release Auram build {plan['version']}", "--", *paths)
@@ -137,6 +149,7 @@ def main() -> int:
     parser.add_argument("--signing-key", type=Path, help="Private pack signing key outside Git")
     parser.add_argument("--previous-catalog", type=Path, help="Verified immediate predecessor catalog for immutable payload reuse")
     parser.add_argument("--notes-file", type=Path, help="Markdown changelog for a new GitHub release")
+    parser.add_argument("--confirm-jei", action="store_true", help="The committed JEI export is current for this pack content")
     parser.add_argument("--git-only", action="store_true", help="Explicit legacy Git tag/changelist publication without distribution assets")
     args = parser.parse_args()
 
@@ -158,6 +171,12 @@ def main() -> int:
             print(f"Auram build {version}; changes since {previous}:", flush=True)
             for entry in plan["manifest"]["changes"]:
                 print(entry, flush=True)
+            if plan["catalog"] is not None and not args.confirm_jei:
+                message = ("Review JEI content. Regenerate and commit the export if it changed "
+                           "(docs/WORLD_STARTUP.md), then use --confirm-jei to stamp this build.")
+                if not args.dry_run:
+                    raise ValueError(message)
+                print(message)
             if args.dry_run:
                 print("Dry run: no release files, commits, tags or pushes created.")
                 return 0

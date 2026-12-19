@@ -48,13 +48,18 @@ using the recovery commands below.
    need to take. Omit reverted work and internal changes with no user impact.
    Save the notes to a temporary file outside the pack and keep it until
    publication is confirmed.
-2. Publish using the normal signed distribution. Let the release script run
+2. Review changes since the last JEI export. For changed recipes, tags,
+   ingredients, plugins or other catalog content, follow the export steps in
+   `docs/WORLD_STARTUP.md` and land the new catalog first. If content is
+   unchanged, reuse the parts. `--confirm-jei` confirms this review; never
+   stamp stale data or guess the next build. Repeat the dry run after updates.
+   Publish using the normal signed distribution. Let the release script run
    its own signing, upload, and verification steps.
 
    ```sh
    GIT_AUTHOR_NAME=cyberpwn GIT_AUTHOR_EMAIL=danielmillst@gmail.com \
    GIT_COMMITTER_NAME=cyberpwn GIT_COMMITTER_EMAIL=danielmillst@gmail.com \
-     python3 scripts/release.py --notes-file "$release_notes"
+     python3 scripts/release.py --confirm-jei --notes-file "$release_notes"
    ```
 
 3. If an attempt created a release commit and tag but the push failed, fix

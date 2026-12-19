@@ -1,4 +1,5 @@
 import base64
+import gzip
 import hashlib
 import json
 import os
@@ -13,6 +14,8 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 from bundle_build import build, digest, verified_envelope, verify_archive
+from install_jei_catalog import install, PART_BYTES
+from release import plan_release, create_release, JEI_MANIFEST
 
 
 class BundleBuildTests(unittest.TestCase):
@@ -61,6 +64,46 @@ class BundleBuildTests(unittest.TestCase):
         self.build(target)
         self.assertEqual(first,{name:(output/name).read_bytes() for name in info["assets"]})
         self.assertEqual((self.root/"minecraft/config/test.toml").read_bytes(),b"dirty not for distribution")
+
+    def test_jei_clean_and_delta_installs_use_stamped_tracked_parts(self):
+        export = self.cache.parent / "export.gz"
+        directory = Path(JEI_MANIFEST).parent
+        installed = self.cache.parent / "installed"
+        previous = None
+        large = b"AJC\x08" + os.urandom(PART_BYTES + 100)
+        for content, count in [(large, 2), (b"AJC\x08small", 1)]:
+            export.write_bytes(gzip.compress(content, mtime=0))
+            install(self.root, export)
+            self.commit("Refresh JEI")
+            install(self.root, export)
+            self.assertEqual("", self.git("status", "--porcelain"))
+            plan = plan_release(self.root)
+            create_release(self.root, plan)
+            name = str(plan["version"])
+            info, doc = self.build({"name": name}, previous)
+            self.assertNotIn("auram.json", doc["files"])
+            changes = doc["history"][0]["changes"]
+            if previous:
+                self.assertIsNone(changes[str(directory / "1.part")]["after"])
+            files = ({path: change["after"] for path, change in changes.items()} if previous else doc["files"])
+            for path, entry in files.items():
+                target = installed / path
+                if entry is None:
+                    target.unlink()
+                    continue
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((self.cache / "objects" / entry["sha"]).read_bytes())
+            manifest = json.loads((installed / JEI_MANIFEST).read_bytes())
+            self.assertEqual({"version": plan["version"], "parts": count}, manifest)
+            self.assertEqual(count, len(list((installed / directory).glob("*.part"))))
+            pieces = [(installed / directory / f"{index}.part").read_bytes() for index in range(count)]
+            self.assertTrue(all(len(piece) < 50_000_000 for piece in pieces))
+            self.assertEqual(content, gzip.decompress(b"".join(pieces)))
+            previous = self.cache / name / "auram-pack.json"
+        export.write_bytes(export.read_bytes()[:-1])
+        with self.assertRaises(EOFError):
+            install(self.root, export)
+        self.assertEqual("", self.git("status", "--porcelain"))
 
     def test_large_objects_are_independent_and_small_objects_grouped_with_bounds(self):
         self.write("minecraft/mods/large.jar",b"J"*(1024*1024+1))
