@@ -2684,6 +2684,70 @@ the fixed run. Loaded SHA-256:
 - Chronos 1.0.0 `04d11b62bbbecd451733057e1b7e7c31c969f6b9bfafee179f4fccc664b73471`
 - Smoke `663ee439db366bfc3c24e550daae4af945e8d4cbbb3d86aecd73f0b3d0dfc16b`
 
+## Mixed terrain within a search
+
+**A whole search is the wrong unit for a flat-floor shortcut.** With the
+workstations in place, 1,390 of 1,393 five-target searches crossed both
+clear and irregular ground. All 795 searches that matched a retry notice
+also visited both. Rejecting an entire route on the first irregular cell
+would discard every one of those opportunities.
+
+The [expansion probe](CHRONOS_LAB.md#check-individual-search-expansions)
+checked 240,533 clear expansions out of 457,548. Of those, 145,232 spanned
+chunk boundaries. It found no differences in neighbor order, cached types
+or node state, including 883,853 closed neighbors omitted from the result.
+The remaining 217,015 expansions failed the terrain screen. No shape or
+cache conflicts occurred. This does **not** test the effect of bypassing
+mod callbacks. Every expansion still ran in Minecraft.
+
+Times are instrumented elapsed ms/tick, not CPU saved. Screen includes
+failed attempts. The last column restricts clear time to calls predicted
+by the retry probe, not the production worker.
+
+| Window | Clear / all | Screen | Native clear / other | Compare | Predicted clear / time |
+|---|---:|---:|---:|---:|---:|
+| 0 indexed | 80,182 / 153,243 | .261 | .892 / .720 | .049 | 46,468 / .418 |
+| 1 shadow, one worker | 80,060 / 152,278 | .155 | .868 / .747 | .029 | 46,799 / .467 |
+| 2 indexed | 80,291 / 152,027 | .159 | .719 / .699 | .029 | 45,995 / .410 |
+
+`Chronos-1` independently matched 396 complete routes. Eight more answers
+failed terrain validation. None replaced a search. The kernel used .079
+ms/tick of worker CPU. Forecast, preparation and validation took .025,
+.089 and .102 ms/tick of server elapsed time. These numbers cannot justify
+dispatching a job per expansion. The next comparison should keep native
+edge handling and measure the best inline clear-ground path before charging
+another terrain copy to a worker.
+
+The other game JVM used 641% to 1,152% CPU in six-second samples. This run
+establishes coverage only. Each window had ten gate edits, 19,160 villager
+tick increments, 12 successful five-target searches, 1,920 feeding transfers,
+240 rack transfers, 32 brews and 128 smelts. Navigation samples varied from
+765 to 1,815. Both the p95 and 100 ms reliability targets failed.
+
+| Window | Owner CPU / elapsed ms/t | Full p50 / p95 / p99 / p99.9=max ms | >50 / >100 | GC ms | TPS |
+|---|---:|---:|---:|---:|---:|
+| 0 | 18.44 / 22.61 | 15.62 / 50.45 / 97.56 / 555.86 | 25 / 4 | 50 | 20.51 |
+| 1 | 13.27 / 14.95 | 12.56 / 26.77 / 49.12 / 161.81 | 4 / 1 | 0 | 20.11 |
+| 2 | 12.23 / 13.15 | 11.73 / 21.82 / 31.29 / 128.31 | 1 / 1 | 40 | 20.08 |
+
+Three of the six ticks over 100 ms were fixture resets without searches.
+The rest were in window 0: ticks 183, 193 and 233. Tick 183 included 26 ms
+of GC. Searches used at most 3.79 ms of CPU on those three ticks. None
+reported generation or travel. The remaining delays are unattributed.
+
+December 19, 2026. Auram 2133 `b3160a0f8a669a4e4604875c48a98e2ea2ade2f9`,
+AuramChronos `ff5d16e2af2c987c5f4516486dfe815ddd0971e8`, M4 Max, 16 cores,
+Temurin 17.0.18, 20 GiB G1, Forge 47.4.10, 715 loaded entries. Two rooms
+with 20 villagers each, seeds 104729 plus spawn index. The local directory
+`/private/tmp/chronos-expansion.cZHv9i0O` holds `run.sh moving 80 true`,
+`moving/minecraft`, `moving.load`, `moving.json` and `verified.json`.
+SHA-256:
+
+- Stopped `level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
+- Core 1.0.430 `ab1258395c679fcf054f88b049a43cf172f39cd9f946bd2757f211d47c6e3103`
+- Chronos 1.0.0 `7469f17ae9c8af15d4aaebd0280a023acfc2a31c76f79d7f6aad14dca727a0d9`
+- Smoke `4f630a9a7be4630616cafb69379ef8df40fb038cd05016deb84078b749698f86`
+
 ## Who gets the last slot?
 
 The old scheduler sorted jobs **after** reserving space. With one slot left,

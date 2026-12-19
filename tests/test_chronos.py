@@ -20,7 +20,7 @@ from chronos_report import burst_data, last_slot, load, paired_data, render
 from chronos_distance import range_costs, range_window, screen as distance_screen
 from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_rack import check_event, check_turns, menu_window
-from chronos_search import deadline_report, multi_target_report, route_report, screen as search_screen, stage_report
+from chronos_search import deadline_report, floor_report, multi_target_report, route_report, screen as search_screen, stage_report
 from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, forecast_pressure, mirror, pixels, scheduled_workshop, score as map_score, timing_csv
 
@@ -191,6 +191,23 @@ class ChronosTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 route_report(trace | change, 1, 10)
 
+    def test_floor_probe_distinguishes_live_edges_and_order_disagreements(self):
+        floor = dict(calls=11, context=1, edge=2, conflict=1, clear=7, mismatch=1, closed=17, crossChunk=4,
+                     screenNanos=200_000, clearNanos=500_000, otherNanos=100_000, compareNanos=40_000,
+                     firstDifference='order at origin')
+        search = dict(ground=True, targets=[1, 2, 3, 4, 5], elapsed=900_000, tick=21, subject=3, floor=floor)
+        score = floor_report([search, dict(ground=False, targets=search['targets'])], 2)
+        self.assertEqual((score['searches'], score['mixed'], score['expansions']['clear']), (1, 1, 7))
+        self.assertEqual(score['elapsedMsPerTick'], dict(screen=.1, clear=.25, other=.05, compare=.02))
+        self.assertEqual(score['firstDifference'], dict(tick=21, subject=3, reason='order at origin'))
+        for change in [dict(calls=10), dict(closed=57), dict(crossChunk=8), dict(mismatch=0), dict(mismatch=8),
+                       dict(screenNanos=-1), dict(clearNanos=600_000), dict(firstDifference='')]:
+            with self.assertRaises(ValueError):
+                floor_report([dict(search, floor=floor | change)], 2)
+        for bad in [dict(search, ground=False), dict(search, targets=[4]), dict(ground=True, targets=search['targets'])]:
+            with self.assertRaises(ValueError):
+                floor_report([bad], 2)
+
     def test_poi_deadlines_count_only_prospective_matches(self):
         source = dict(tick=80, subject=1, started=100, elapsed=20, cpu=40_000, ground=True, onGround=True,
                       origin=4, nodes=[4, 5], targets=[1, 2, 3, 4, 5], range=48, tolerance=1,
@@ -212,6 +229,10 @@ class ChronosTest(unittest.TestCase):
             self.assertEqual(score(change)['outcomes'], {reason: 1})
             self.assertEqual(score(change)['candidateCpuMsPerTick'], 0)
         self.assertEqual(score(uses=[])['outcomes'], {'unused': 1})
+        floor = dict(calls=1, context=0, edge=0, conflict=0, clear=1, mismatch=0, closed=2, crossChunk=0,
+                     screenNanos=4, clearNanos=10, otherNanos=0, compareNanos=2)
+        self.assertEqual(score(dict(floor=floor))['candidateFloor']['expansions']['clear'], 1)
+        self.assertEqual(score(dict(floor=floor, revision=1))['candidateFloor']['expansions']['clear'], 0)
         self.assertEqual(score(offer=dict(notice, due=105), uses=[])['outcomes'], {'pastWindow': 1})
         for invalid in [dict(uses=[use, use]), dict(uses=[dict(use, search=-1)]), dict(change=dict(subject=2)),
                         dict(offer=dict(notice, captured=301)), dict(offer=dict(notice, captured=90)),

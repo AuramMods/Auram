@@ -534,6 +534,45 @@ on the server thread, including the cost of predicting ahead. It is not
 the cheapest synchronous implementation. All answers count as unused CPU
 because vanilla still runs once. See [results and limits](CHRONOS_WORKSHOP.md#whole-route-comparison).
 
+### Check individual search expansions
+
+Can a search use prepared results in open space and still call the native
+evaluator at steps and walls? Use a source-built smoke jar with `floorProbe`.
+Keep the composters. Removing them changes the searches the villagers request.
+
+```bash
+heap=20G
+client_run moving site=poi stationary=true areas=2 machines=0 villagers=0 drops=0 \
+  walkers=20 workstations=true change=0 edits=80 workshop=16 \
+  rows=OPEN,LOCKED,BLOCKED,FEEDING,BOTTLES,BREW,SMOKE,CAMPFIRE,RACK \
+  stagger=true capture=0 warmup=140 ticks=480 searchDemand=true poiDeadlines=true \
+  floorProbe=true modes=indexed,routeshadow1,indexed stageWindows=0,1,2
+python3 -B scripts/chronos_search.py "$series/moving/minecraft" > "$series/moving.json"
+jq '.windows | map_values({floor, candidate: .deadlines.candidateFloor})' "$series/moving.json"
+```
+
+`floor` counts every five-target search using the exact walk evaluator.
+`candidateFloor` counts only the subset that matched a prior retry notice,
+including gate revision. This is not a count of worker answers. `mixed`
+means the same search visited both clear and unsupported neighborhoods.
+`context` rejects the wrong dimensions, center node or region. `edge` includes
+unavailable terrain and anything other than a 5 by 5 smooth stone floor with
+three blocks of air. `conflict` rejects incompatible cached state. The probe
+reads only chunks already present in the search region. It never asks the
+world to load one.
+
+On clear ground the probe predicts which of eight neighbors are already
+closed. It checks the native output count, order, node identity, coordinates,
+cost, closed flags and cached path types, including omitted nodes. A mismatch
+records the first difference. `closed` counts individual nodes. `crossChunk`
+counts clear neighborhoods spanning a chunk boundary.
+
+All times are elapsed milliseconds divided by **all** measured ticks.
+`screen` includes rejected checks. `clear` and `other` time native expansions
+separately. `compare` times the checks after a clear expansion. The probe
+does not measure a speedup or prove that callbacks can be skipped. Set
+`floorProbe=false` in a fresh output directory for a control.
+
 ### Phase 3 navigation controls
 
 Use the same shell and build as **Same-tick demand**. The one-area sweep

@@ -32,6 +32,37 @@ def multi_target_report(searches, tick_count):
             for size, group in groups.items()}
 
 
+def floor_report(searches, tick_count):
+    """Count ordered neighbor comparisons, not paths or ticks avoided."""
+    counts = ('calls', 'context', 'edge', 'conflict', 'clear', 'mismatch', 'closed', 'crossChunk')
+    times = ('screenNanos', 'clearNanos', 'otherNanos', 'compareNanos')
+    totals = Counter()
+    first = None
+    for search in searches:
+        expected = search['ground'] and len(search['targets']) == 5
+        if expected != ('floor' in search):
+            raise ValueError('Incomplete or misplaced floor probe')
+        if not expected:
+            continue
+        row = search['floor']
+        if (any(type(row.get(key)) is not int or row[key] < 0 for key in counts + times)
+                or row['calls'] != row['context'] + row['edge'] + row['conflict'] + row['clear']
+                or max(row['mismatch'], row['crossChunk']) > row['clear'] or row['closed'] > 8 * row['clear']
+                or bool(row['mismatch']) != bool(row.get('firstDifference'))
+                or sum(row[key] for key in times) > search['elapsed']
+                or not row['clear'] and (row['clearNanos'] or row['compareNanos'])
+                or row['calls'] == row['clear'] and row['otherNanos']):
+            raise ValueError('Invalid floor comparison or overlapping expansion timers')
+        if row['mismatch'] and first is None:
+            first = dict(tick=search['tick'], subject=search['subject'], reason=row['firstDifference'])
+        totals.update({key: row[key] for key in counts + times})
+        totals['searches'] += 1
+        totals['mixed'] += int(0 < row['clear'] < row['calls'])
+    return dict(searches=totals['searches'], mixed=totals['mixed'], firstDifference=first,
+                expansions={key: totals[key] for key in counts},
+                elapsedMsPerTick={key.removesuffix('Nanos'): totals[key] / tick_count / 1e6 for key in times})
+
+
 def deadline_report(capture, ticks):
     """Match a forecast once, to the next scan of the same AcquirePoi behavior."""
     searches, deadlines = capture['searches'], capture['deadlines']
@@ -44,7 +75,7 @@ def deadline_report(capture, ticks):
             raise ValueError('Invalid or reused POI notice')
         uses[index] = search
         seen.add(search)
-    reasons, leads = Counter(), []
+    reasons, leads, candidates = Counter(), [], []
     matched_cpu = 0
     last_source = -1
     for index, notice in enumerate(notices):
@@ -80,8 +111,12 @@ def deadline_report(capture, ticks):
             reasons['candidate'] += 1
             matched_cpu += actual['cpu']
             leads.append(actual['tick'] - before['tick'])
-    return dict(scans=deadlines['scans'], overflow=deadlines['overflow'], offered=len(notices), outcomes=reasons,
-                medianLeadTicks=median(leads) if leads else None, candidateCpuMsPerTick=matched_cpu / len(ticks) / 1e6)
+            candidates.append(actual)
+    result = dict(scans=deadlines['scans'], overflow=deadlines['overflow'], offered=len(notices), outcomes=reasons,
+                  medianLeadTicks=median(leads) if leads else None, candidateCpuMsPerTick=matched_cpu / len(ticks) / 1e6)
+    if any('floor' in search for search in searches):
+        result['candidateFloor'] = floor_report(candidates, len(ticks))
+    return result
 
 
 def route_report(trace, workers, tick_count):
@@ -254,6 +289,12 @@ def windows(directory):
         capture = json.loads((directory / f'{prefix}-searches.json').read_text())
         requests = json.loads((directory / f'{prefix}-requests.json').read_text())
         score = dict(screen(capture, ticks, requests), timing=pooled([ticks]))
+        if options.get('floorProbe') == 'true':
+            score['floor'] = floor_report(capture['searches'], len(ticks))
+            if not score['floor']['expansions']['calls']:
+                raise ValueError(f'No five-target walk expansions recorded for {prefix}')
+        elif any('floor' in search for search in capture['searches']):
+            raise ValueError(f'Unexpected floor comparison for {prefix}')
         if (options.get('poiDeadlines') == 'true') != ('deadlines' in capture):
             raise ValueError(f'Unexpected POI deadline coverage for {prefix}')
         if 'deadlines' in capture:

@@ -77,7 +77,10 @@ predicted 747 of 913 requests in the two indexed windows with fixed gates.
 That measures advance notice only. The server still computed every route.
 In the [whole-route comparison](CHRONOS_WORKSHOP.md#whole-route-comparison),
 workers matched 1,584 native paths and the server rejected nine answers
-after terrain changes. No predicted path controlled a villager.
+after terrain changes. No predicted path controlled a villager. In the
+[mixed terrain replay](CHRONOS_WORKSHOP.md#mixed-terrain-within-a-search),
+every search matching a retry notice encountered both clear floor and
+irregular terrain. A flat-only solver would miss them all.
 
 ### What the replays proved
 
