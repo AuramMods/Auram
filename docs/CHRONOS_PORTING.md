@@ -133,6 +133,8 @@ There is **one** clock rule here, not a per-machine timer service. Do not use
 it for a local countdown, a different period or a recipe that changes fields
 on every call. A jump in game time never authorizes catching up missed work.
 
+### Range membership
+
 [Range grouping](CHRONOS_LAB.md#share-an-inactive-chunk-decision) has no
 ticket. `ChronosTickOrder` reads the result of the transformed range check
 in `Level.tickBlockEntities`. Only a denial can advance `TickOrder.Cursor`.
@@ -140,6 +142,24 @@ in `Level.tickBlockEntities`. Only a denial can advance `TickOrder.Cursor`.
 adjacent eligible wrappers or `null` to stop. The next ordinary entry
 always gets the original check. Removed entries go through the original
 iterator removal. Rebinding changes the next inspection, even within a tick.
+
+With `auramchronos.runs` as well as `auramchronos.range`, apply can
+remember **which entries belong together**, never whether a chunk ticks.
+After inspecting at least eight consecutive eligible bindings, the owner
+puts the same `TickOrder.Run` on each machine. It contains list indices and
+an identity token, no world or chunk reference. Reuse needs a fresh denial
+at the same start index, the same list generation and the same session.
+An append can extend a run. Removal, reordering or replacement in the list
+invalidates the generation. Exposing a sublist disables grouping.
+
+The cache needs a stronger proof than the per-entry scan. Every change to
+membership must invalidate the shared token **before** the next inspection.
+`ChronosDispatch` wakes the old binding on rebind. `ChronosWake` covers
+level and state writes, removal, clearing removal and chunk unload. Two
+writes that restore the old value still invalidate the run. A mod that
+moves a machine by writing its position directly can bypass these hooks.
+Do not enable the cache for that pack. A new family without `TickOrder.Member`
+can use the scan but cannot form a cached run.
 
 Before adding a type, inspect the installed wrapper, `isRemoved`, position,
 level and state reads for callbacks. Check the exact class and vanilla block.
@@ -149,6 +169,8 @@ the check or a plot override after the Chronos hook invalidates that proof.
 Leave `auramchronos.range` off on an unaudited pack. No rule here permits
 delaying a transfer, sleeping a productive machine or running a ticker on
 a worker.
+
+### Villager item scans
 
 The optional `forage` path takes precedence over `items` at the same call.
 Only exact vanilla villagers with 256–2,048 exact untagged carrot drops in an

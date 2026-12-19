@@ -17,7 +17,7 @@ from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, f
                              cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, outer_visits, paired_owner, poi_proof, save_screen, section_screen,
                              shared_control, sleep_activity, trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, last_slot, load, paired_data, render
-from chronos_distance import range_window, screen as distance_screen
+from chronos_distance import range_costs, range_window, screen as distance_screen
 from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_rack import check_event, check_turns, menu_window
 from chronos_search import deadline_report, multi_target_report, route_report, screen as search_screen, stage_report
@@ -55,6 +55,15 @@ class ChronosTest(unittest.TestCase):
                       ownerBytes=100, usedHeap=200, gcMillis=0, interactionNanos=0, wallNanos=50_000_000)
                  for step in (1, 2)]
         self.assertEqual(range_window(samples, ticks, 16, False)['machineCpuMsPerTick'], .15)
+        faster = [tick | dict(ownerCpu=300_000) for tick in ticks]
+        slower = [tick | dict(ownerCpu=700_000) for tick in ticks]
+        comparison = range_costs({144: dict(off=[ticks, slower], apply0=[faster, ticks])})[144]
+        self.assertAlmostEqual(comparison['ownerSavedMs'], .2)
+        self.assertAlmostEqual(comparison['ownerControlSpreadMs'], .2)
+        self.assertEqual(comparison['machineSavedMs'], 0)
+        self.assertEqual(comparison['apply0']['ticks'], 4)
+        with self.assertRaises(ValueError):
+            range_costs({144: dict(off=[ticks, slower], apply0=[faster])})
         active = [row | dict(ticking=9, advanced=9, nativeRuns=0) for row in samples]
         self.assertEqual(range_window(active, ticks, 16, False, 'apply0', active_control=True,
                                       totals=dict(denied=0, adjacent=0, skipped=0))['machineCpuMsPerTick'], .15)
@@ -79,6 +88,15 @@ class ChronosTest(unittest.TestCase):
             return range_window(rows, ticks, 16, True, 'apply0', changes=True, totals=counts)
 
         self.assertEqual(score(samples)['visits'], 9300)
+        cached = totals | dict(built=24, reused=7400)
+        self.assertEqual(range_window(samples, ticks, 16, True, 'apply0', changes=True, totals=cached,
+                                      require_runs=True)['visits'], 9300)
+        for invalid in (totals, cached | dict(built=0), cached | dict(reused=7981), cached | dict(reused=1)):
+            with self.assertRaises(ValueError):
+                range_window(samples, ticks, 16, True, 'apply0', changes=True, totals=invalid, require_runs=True)
+        fragmented = [row | dict(visits=144, runs=144, nativeRuns=144) for row in samples]
+        with self.assertRaises(ValueError):
+            range_window(fragmented, ticks, 16, True, 'apply0', changes=True, totals=cached, require_runs=True)
         for step, change in [(20, dict(visits=11)), (65, dict(retired=1)), (80, dict(calls=143)),
                              (110, dict(nativeRuns=10)), (119, dict(visits=144))]:
             with self.assertRaises(ValueError):

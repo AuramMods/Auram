@@ -1784,12 +1784,15 @@ audit records the original wrapper list before each pass, then checks the
 actual identities and order. At steps 10, 35, 65 and 90 it replaces one
 smoker with a furnace and back before the pass. Neither retired wrapper
 may remain. The four windows for each size run off, shadow, apply and off.
+For the [membership cache](CHRONOS_WORKSHOP.md#remembering-group-membership),
+set `cache_runs=true` before this block. Leave it unset or set it to
+`false` for the per-entry scan.
 
 ```bash
 group_args=(--java "$java17" --smoke "$smoke" --run --world "$world"
   --jvm=-Dlab.areas=1 --jvm=-Dlab.machines=0 --jvm=-Dlab.villagers=0
   --jvm=-Dlab.drops=0 --jvm=-Dlab.capture=0 --jvm=-Dlab.site=range
-  --jvm=-Dauramchronos.range=true)
+  --jvm=-Dauramchronos.range=true --jvm=-Dauramchronos.runs="${cache_runs:-false}")
 audit=$(python3 -B scripts/chronos.py "$jar" "${group_args[@]}" \
   --jvm=-Dlab.ticks=140 --jvm=-Dlab.warmup=45 --jvm=-Dlab.rangeProbe=true \
   --jvm=-Dlab.rangeChanges=true --jvm=-Dlab.range=16,16,16,16,384,384,384,384 \
@@ -1807,6 +1810,20 @@ counts eligible followers and `skipped` counts followers omitted in apply.
 Shadow measures adjacency one pair at a time without moving the cursor.
 Do not equate omitted checks with sleeping or skipped productive ticks.
 
+For `cache_runs=true`, also check that the audit exercised reuse:
+
+```bash
+python3 -B scripts/chronos_distance.py --require-runs "$audit"
+```
+
+`built` counts completed group registrations. `reused` counts followers
+skipped without a new binding inspection, a subset of `skipped`. The audit
+requires replacements, at least 16 machines per chunk and reuse covering
+at least half the expected inactive followers. Shadow must never register
+a group. Counters include other dimensions, so the independent fixture
+checks for order, removal, calls and hopper clocks still matter. Drop the
+`runs` option on restart to return to the per-entry scan.
+
 For [timing](CHRONOS_WORKSHOP.md#sharing-a-chunk-decision) turn off the
 visit probes. Keep the same blocks installed between equal-sized windows.
 Compare like sizes and activity only. The second launch keeps the machines
@@ -1822,9 +1839,16 @@ active=$(python3 -B scripts/chronos.py "$jar" "${group_args[@]}" "${timing_args[
   --jvm=-Dlab.rangeActive=true --jvm=-Dlab.range=16,16,16,16,384,384,384,384 \
   --jvm=-Dlab.modes=off,apply0,apply0,off,apply0,off,off,apply0 \
   --jvm=-Dlab.stageWindows=0,1,2,3,4,5,6,7)
-python3 -B scripts/chronos_distance.py "$inactive"
-python3 -B scripts/chronos_distance.py "$active"
+python3 -B scripts/chronos_distance.py --pool-range "$inactive"
+python3 -B scripts/chronos_distance.py --pool-range "$active"
 ```
+
+`--pool-range` rejects instrumented probes and requires at least two windows
+per arm with equal counts at each size. `bySize` reports the whole server
+thread and block entity stage separately. Positive `ownerSavedMs` means
+apply used less CPU. Compare against `ownerControlSpreadMs`, the difference
+between the slowest and fastest off windows, and check `fullMs` for tick
+tails. Keep active and inactive results separate.
 
 ## Player distance during flight
 

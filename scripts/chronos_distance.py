@@ -1,6 +1,6 @@
 """Measure native player-distance propagation or loaded machines outside ticking range."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 from math import floor
 from pathlib import Path
@@ -77,7 +77,8 @@ def screen(capture, ticks, order):
                 timing=pooled([ticks]))
 
 
-def range_window(samples, ticks, per_chunk, probe, mode='off', active_control=False, changes=False, totals=None):
+def range_window(samples, ticks, per_chunk, probe, mode='off', active_control=False, changes=False, totals=None,
+                 require_runs=False):
     count = 9 * per_chunk
     if (len(samples) != len(ticks) or len(ticks) < 2 or probe and (not count or len(ticks) <= 110 or active_control)
             or changes and not probe or mode not in ('off', 'shadow', 'apply0')):
@@ -102,6 +103,13 @@ def range_window(samples, ticks, per_chunk, probe, mode='off', active_control=Fa
         if (not totals or totals['adjacent'] < adjacent or totals['skipped'] != (totals['adjacent'] if mode == 'apply0' else 0)
                 or count > 1 and not active_control and not totals['adjacent']):
             raise ValueError('Missing or inconsistent range decisions')
+        built, reused = totals.get('built', 0), totals.get('reused', 0)
+        if (not 0 <= reused <= totals['skipped'] or not 0 <= built <= totals['denied']
+                or reused and not built or mode == 'shadow' and built):
+            raise ValueError('Inconsistent range membership counters')
+        if require_runs and mode == 'apply0' and (
+                not probe or not changes or per_chunk < 16 or not adjacent or reused * 2 < adjacent):
+            raise ValueError('Expected repeated group jumps during the inactive replacement replay')
     if probe:
         return dict(machines=count, visits=sum(row['visits'] for row in samples),
                     calls=sum(row['calls'] for row in samples), maxRuns=max(row['runs'] for row in samples))
@@ -112,7 +120,25 @@ def range_window(samples, ticks, per_chunk, probe, mode='off', active_control=Fa
                 timing=pooled([ticks]))
 
 
-def windows(directory):
+def range_costs(groups):
+    result = {}
+    for size, arms in sorted(groups.items()):
+        if set(arms) != {'off', 'apply0'} or len(arms['off']) < 2 or len(arms['off']) != len(arms['apply0']):
+            raise ValueError('Range timing needs repeated balanced off and apply windows per size')
+        report = {}
+        for mode, batches in arms.items():
+            owner = [mean(row['ownerCpu'] for row in batch) / 1e6 for batch in batches]
+            machines = [mean(row['stages']['MACHINES']['cpu'] for row in batch) / 1e6 for batch in batches]
+            report[mode] = dict(machine=mean(machines), machineWindows=machines, ownerWindows=owner, **pooled(batches))
+        controls = report['off']['ownerWindows']
+        report['ownerSavedMs'] = report['off']['owner'] - report['apply0']['owner']
+        report['ownerControlSpreadMs'] = max(controls) - min(controls)
+        report['machineSavedMs'] = report['off']['machine'] - report['apply0']['machine']
+        result[size] = report
+    return result
+
+
+def windows(directory, require_runs=False, pool_range=False):
     paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
     modes = [path.name.split('-')[1] for path in paths]
     count = len(modes)
@@ -122,11 +148,16 @@ def windows(directory):
         raise ValueError('Choose either lab.distanceFlight or lab.range')
     if any(mode != 'off' for mode in modes) and (flight or options.get('site') != 'range'):
         raise ValueError('Only the range replay supports live controls')
+    if (require_runs or pool_range) and (flight or options.get('site') != 'range' or 'apply0' not in modes):
+        raise ValueError('Expected a live range replay')
+    if pool_range and options.get('rangeProbe') == 'true':
+        raise ValueError('Do not pool instrumented range probes as timings')
     if not flight:
         sizes = [int(size) for size in options['range'].split(',')]
         if len(sizes) != count:
             raise ValueError('Expected one machine count per window')
     scores = []
+    groups = defaultdict(lambda: defaultdict(list))
     for phase, mode in enumerate(modes):
         prefix = f'{phase}-{mode}'
         ticks = json.loads((directory / f'{prefix}-ticks.json').read_text())
@@ -145,14 +176,24 @@ def windows(directory):
                     raise ValueError('Expected isolated range site')
                 totals = trace['range']
             score = range_window(samples, ticks, sizes[phase], options.get('rangeProbe') == 'true', mode,
-                                 options.get('rangeActive') == 'true', options.get('rangeChanges') == 'true', totals)
+                                 options.get('rangeActive') == 'true', options.get('rangeChanges') == 'true', totals,
+                                 require_runs)
             if options.get('site') == 'range':
                 score.update(mode=mode, decisions=totals)
+            if pool_range:
+                groups[score['machines']][mode].append(ticks)
             scores.append(score)
-    return dict(loaded=loaded, windows=scores)
+    result = dict(loaded=loaded, windows=scores)
+    if pool_range:
+        result.update(active=options.get('rangeActive') == 'true', bySize=range_costs(groups))
+    return result
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
-    print(json.dumps(windows(parser.parse_args().directory), indent=2))
+    flags = parser.add_mutually_exclusive_group()
+    flags.add_argument('--require-runs', action='store_true', help='Require cached jumps in the range replacement audit')
+    flags.add_argument('--pool-range', action='store_true', help='Compare repeated off/apply timings by machine count')
+    args = parser.parse_args()
+    print(json.dumps(windows(args.directory, args.require_runs, args.pool_range), indent=2))

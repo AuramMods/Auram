@@ -19,6 +19,8 @@ The [chunk breakdown](#where-the-skipped-visits-went) accounts for all 6,754
 server skips in each traced window, including seven outside the workshop and menu.
 No worker ticked a machine. [Sharing an inactive chunk decision](#sharing-a-chunk-decision)
 removed most repeated checks in the dense replay but did not save CPU.
+The [membership experiment](#remembering-group-membership) also avoids
+walking every binding. It never skips a productive turn.
 
 The earlier [bound dispatch replay](#bound-dispatch-replay)
 removed 7,570 actual calls inside 13,440 wrapper visits. It did not
@@ -2979,6 +2981,57 @@ check in `chronos-2iwusoig`. `A.json` and `active.json` contain each
 window. `score.py` calls the same scorer and pools raw ticks by machine
 count and mode in `A-grouped.json` and `active-grouped.json`, including
 allocation, heap, GC, process CPU, elapsed time and full tick percentiles.
+
+## Remembering group membership
+
+The earlier scan still inspected each inactive machine. With
+`-Dauramchronos.range=true -Dauramchronos.runs=true` and `/chronos apply range`,
+the server remembers [which bindings form a group](CHRONOS_PORTING.md#range-membership)
+and checks the first member again on every pass. If Minecraft or Sable
+allows the turn, every machine runs. No worker participates. Leave both
+flags off outside the lab. `/chronos off range` stops grouping immediately.
+
+The [replacement audit](CHRONOS_LAB.md#share-an-inactive-chunk-decision)
+ran off, shadow, apply and off at each size. All eight windows included
+four double replacements and 60 active ticks out of 140. All nine sampled
+hopper clocks, wrapper order and removals matched. Both controls and shadow
+visited every entry. Shadow reused nothing. The last column counts all
+dimensions, including warmup, not just the measured fixture.
+
+| Machines | Visits off | Visits apply | Active calls in either | Bindings not rechecked in apply |
+|---:|---:|---:|---:|---:|
+| 144 | 20,160 | 9,520 | 8,640 | 9,975 |
+| 3,456 | 483,840 | 208,160 | 207,360 | 258,450 |
+
+Without the smoke jar, the server loaded 256 furnaces in chunk 28,1 and
+kept 26,1 forced. While 28,1 was active no checks were skipped. With its
+ticket removed, shadow measured 12,750 adjacent entries. Apply built one
+group, skipped 13,005 checks and reused 12,750 bindings over 51 passes.
+Turning the site off and back on rebuilt the group once with the same
+counts. Restoring the ticket returned both counts to zero. Campfires
+continued sleeping in all modes.
+
+The production bytecode showed the range hook, both chunk wrappers, the
+shared token on the furnace base and hopper, and invalidation on block
+entity changes and rebind. A scan of 204,007 staged classes found direct
+position writes for ProjectRed multipart tiles and a position setter call
+for mounted toolboxes, not the three eligible vanilla types. That does
+not exclude reflective writes or changes in another pack.
+
+December 18, 2026. Pack 2133 `bbb23cd14f5195833ccfc01d2acdcc9ba2912b4b`,
+AuramChronos `308b697cf01c4719f6d0bb23d03c74fd8c6f9fde`, Core 1.0.430.
+M4 Max, 16 cores, Forge 47.4.10, Temurin 17.0.18, 2 to 12 GiB heap,
+stopped seed 104729. SHA-256:
+
+- `level.dat` `114e3d29bb439a1e7db259cbf4dd8b2f78f86017c9954afeebf2f21aadc2ded7`
+- Core `ab1258395c679fcf054f88b049a43cf172f39cd9f946bd2757f211d47c6e3103`
+- Production `3172159475ab491c16a38510077611511a923f10ac02535a4aeb635da201fa68`
+- Smoke `a1631234b2941fd8284a8a83711fada8e2543147cff1023a957e1ee8b814dc05`
+
+Local root `/private/tmp/chronos-runs.rvVUu2pV` contains `run.sh probe`,
+`chronos-puxbwvex`, `audit.json`, `writers.log`, `production.py`,
+`chronos-cdca2ubc` and `prod.log`. The previous scan-only capture fails
+the new `--require-runs` check as expected.
 
 ## Live work versus forecasts
 
