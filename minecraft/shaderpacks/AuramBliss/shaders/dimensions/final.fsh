@@ -17,6 +17,7 @@ uniform int hideGUI;
 #include "/lib/color_transforms.glsl"
 #include "/lib/color_dither.glsl"
 #include "/lib/res_params.glsl"
+#include "/lib/auram_motion.glsl"
 
 
 float interleaved_gradientNoise(){
@@ -124,7 +125,7 @@ vec3 doMotionBlur(vec2 texcoord, float depth, float noise){
 	vec2 velocity = texcoord - previousPosition.xy;
   
   // thank you Capt Tatsu for letting me use these
-  velocity = (velocity / (1.0 + length(velocity))) * 0.05 * blurMult * MOTION_BLUR_STRENGTH;
+  velocity = auramShutterStep(velocity) * blurMult;
   vec2 centerUv = texcoord;
   texcoord = texcoord - velocity*(samples*0.5 + noise);
   vec2 screenEdges = texelSize * 0.5;
