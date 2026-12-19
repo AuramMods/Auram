@@ -22,7 +22,7 @@ from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_rack import check_event, check_turns, menu_window
 from chronos_search import deadline_report, floor_report, multi_target_report, route_report, screen as search_screen, stage_report
 from chronos_trials import environment, mirrored, owner_savings, trials
-from chronos_maps import band_costs, bands, forecast_pressure, mirror, pixels, scheduled_workshop, score as map_score, timing_csv
+from chronos_maps import band_costs, bands, forecast_pressure, mirror, pixels, route_pressure, scheduled_workshop, score as map_score, timing_csv
 
 
 def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
@@ -580,6 +580,33 @@ class ChronosTest(unittest.TestCase):
         self.assertEqual(forecast_pressure(trace, spans, 'apply1', 42, baseline=True)['accepted'], 0)
         with self.assertRaises(ValueError):
             forecast_pressure(trace, spans, 'apply1', 42)
+
+    def test_route_pressure_credits_only_the_extra_slot_and_its_actual_answer(self):
+        group = [dict(deadline=41, queued=21, source=dict(site='ROUTES', purpose='SHADOW'))]
+        prior = [dict(deadline=40, queued=11, source=dict(site='ROUTES', purpose='SHADOW'))]
+        match = dict(site='ROUTES', tick=40, start=35, end=37, mode='SHADOW', reason='matched',
+                     prediction=dict(deadline=40, queued=11, end=20))
+        yielded = dict(site='ROUTES', tick=41, mode='SHADOW', reason='yielded')
+        trace = dict(admissions=dict(groups=[prior, group], dropped=0), terrain=dict(lazy=True), routes=dict(invalidated=0),
+                     spans=[match, yielded], stats=dict(ROUTES=dict(outcomes=dict(matched=1, yielded=1))),
+                     lane=dict(workers=1, jobLimit=2, highWater=2, held=0, bytes=0, queue=0, running=0, expired=0,
+                               cancelled=0, forecastHeld=0, forecastBytes=0, forecastYields=1, submitted=4, completed=4,
+                               declined=dict(jobs=5)))
+        spans = [dict(tick=40, start=30, slot=slot, reason='accepted' if slot <= 3 else 'declined') for slot in range(2, 9)]
+        self.assertEqual(route_pressure(trace, spans, 'apply1', 42),
+                         dict(routes=2, contested=1, starved=0, yielded=1, accepted=1, compared=1, observedYields=1))
+        with patch.dict(spans[0], reason='late'), patch.dict(trace['lane'], cancelled=1):
+            self.assertEqual(route_pressure(trace, spans, 'apply1', 42)['accepted'], 1)
+        for target, values in [(group[0], dict(queued=31)), (match['prediction'], dict(queued=21)), (yielded, dict(tick=42)),
+                               (trace['lane'], dict(cancelled=1)), (trace['lane'], dict(completed=3)), (match['prediction'], dict(end=38)),
+                               (trace['lane'], dict(forecastYields=2)), (trace['lane'], dict(held=1)),
+                               (spans[1], dict(reason='late')), (trace['admissions'], dict(dropped=1))]:
+            with self.subTest(change=values), patch.dict(target, values), self.assertRaises(ValueError):
+                route_pressure(trace, spans, 'apply1', 42)
+        with self.assertRaises(ValueError):
+            route_pressure(trace, spans, 'shadow1', 42)
+        with self.assertRaises(ValueError):
+            route_pressure(trace, spans, 'apply1', 42, baseline=True)
 
     def test_preview_scheduler_rejects_inactive_rows_and_instrumented_timings(self):
         rows = 'OPEN,LOCKED,BLOCKED,FEEDING,BOTTLES,BREW,SMOKE,CAMPFIRE,RACK'

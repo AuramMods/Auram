@@ -441,9 +441,10 @@ existing `PredictionLane`. Neither schedules or skips the mob's turn.
    The lane retains the notice until dispatch. Do not reuse or mutate it.
 5. Let `Chronos` call `lane.dispatch()` once after **all** producers have
    retired spent tickets and collected notices. Only then does `submit` run
-   on the owner. Call `lane.offer` with the supplied priority, copy only
-   inside its supplier and return the ticket or `null`. Keep the ticket
-   with its notice. A decline still gets the normal synchronous turn.
+   on the owner. Call `lane.offerForecast` with the supplied priority and
+   copy only inside its supplier. Keep the returned `Forecast` with the
+   notice and return that handle or `null` to the group. A decline still
+   gets the normal synchronous turn.
 6. Call `clear(expire)` on invalidation or session shutdown. A missed
    deadline never creates a backlog of gameplay to replay.
 
@@ -479,13 +480,16 @@ multi-ticket batches, not the number of predictions in a cooking snapshot.
 
 ### Disposable comparisons
 
-Use `offerForecast` instead of `offer` only for a `SHADOW` comparison you
-can forget without changing game state. `CookingForecast` keeps the returned
-`Forecast` handle on the owner, not a second copy of the ticket or its data.
-Return `null` on rejection. Otherwise return `forecast.ticket()` to the
-admission group. Read the handle again at each use. If the ticket is gone,
-skip the comparison. Retirement, expiry and closing the session clear the
-handle. Only the kernel duration survives for accounting.
+Every `collectDue` producer returns the same kind of handle. The request's
+purpose decides whether it can yield. `LIVE` predictions are protected.
+`SHADOW` comparisons can yield because the normal call still runs. Only
+the latter count toward `forecastHeld` and `forecastBytes`.
+
+Read `forecast.ticket()` at use time. Do not keep another reference to the
+ticket or its snapshot. `RouteTrials` checks the copied terrain and section
+lifetimes through the ticket so releasing it also releases the snapshot.
+Retirement, expiry and shutdown clear the handle. If the ticket is gone,
+skip the comparison or use the normal synchronous path for live work.
 
 Tag direct requests with their actual purpose, including shadow map reads.
 A `LIVE` offer due this tick can reclaim **one** finished, unconsumed
@@ -495,7 +499,8 @@ The worker must already have released its share. Queued jobs, running jobs,
 ordinary tickets and consumed results are ineligible. A duplicate, late
 request, invalid size or exhausted capture budget cannot trigger a reclaim.
 If the new capture fails, use the synchronous path. Do not rerun the lost
-comparison. See the [two-slot replay](CHRONOS_LAB.md#competing-forecasts).
+comparison. Test this with [cooking](CHRONOS_LAB.md#competing-forecasts)
+or [villager routes](CHRONOS_LAB.md#route-comparisons-and-live-previews).
 
 ## Submit a prediction
 

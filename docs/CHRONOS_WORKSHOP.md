@@ -3693,6 +3693,60 @@ Local root `/private/tmp/chronos-live.vhITkp1c` holds the launcher `run.sh`,
 `one.html`, `four.html` and six-second process samples. The earlier
 `chronos-kfuni54q` on Core 1.0.429 is not part of the comparison.
 
+### Sharing slots with villager routes
+
+The original rule released finished cooking comparisons but left route
+comparisons holding the same scarce slots. All scheduled predictions now
+use the [same handle](CHRONOS_PORTING.md#disposable-comparisons). A live
+request due now may reclaim a finished comparison. It cannot take a live
+prediction or interrupt a worker. With comparisons off there is nothing
+to reclaim. **This fixes priority, not steady tick time.**
+
+The [integrated replay](CHRONOS_LAB.md#route-comparisons-and-live-previews)
+used two slots. Each window had 20 fresh previews with seven worker requests
+each, one repeat and one unsupported action. At most 40 of 140 requests
+could get a slot. Each cell with two values shows before then after.
+
+| Workers | Contested previews | No slot for the preview | All worker answers used | Used from reclaimed slots after |
+|---:|---:|---:|---:|---:|
+| 1 | 10 → 16 | 6 → 0 | 24 → 39 | 24 of 25 |
+| 2 | 14 → 11 | 7 → 0 | 19 → 40 | 16 of 16 |
+| 4 | 10 → 9 | 5 → 0 | 25 → 40 | 14 of 14 |
+
+One band was late at trace tick 1450. The server computed it immediately
+and retired the ticket. Both multi-worker windows had 20 overlapping pairs
+after the change. Shadow previews and inline controls reclaimed no slots.
+One worker spent 12.107 ms of CPU across 220 ticks, including 8.627 ms
+unused, versus 9.854 and 7.941 ms before. These totals include route work.
+Villager demand differed across runs. The server still computed every path.
+No recorded comparison disagreed. No submission or operation traces dropped,
+but the separate ground-use log dropped up to 3,974 entries per window.
+
+All seven windows in both builds agreed on every map pixel and action step,
+31,680 ordered machine observations, seven order markers, 632 transfers and
+32 smelts per window. The existing sleep rules skipped 3,120 campfire and
+3,456 box visits per active window. Full-tick p95 stayed below 25 ms. The
+first measured tick in **every** window exceeded 50 ms. Both first off
+windows missed the 100 ms target at tick 181, 208.34 and 265.49 ms, with
+no recorded GC, travel or generation. No other tick exceeded 50 ms.
+These are two instrumented launches, not a timing comparison.
+
+December 19, 2026. Integrated Auram 2133 `17a31ba553e9b0509580a7160f6c1356eb941d6f`,
+AuramChronos `ff5d16e2af2c987c5f4516486dfe815ddd0971e8` with the smoke switch
+versus `75d29fd284bf114ddafcdb375974d68a536820a8`. M4 Max, 16 cores, Forge
+47.4.10, Temurin 17.0.18, G1, 20 GiB heap limit, seed 104729. Both loaded
+715 entries. All 612 other jars matched. Six-second samples saw only the
+lab JVM. Local `/private/tmp/chronos-priority.1sldnCHQ` holds `run.sh`,
+`before.patch`, `after.patch`, both `minecraft` directories under `before`
+and `after`, JSON reports and load logs. SHA-256:
+
+- Stopped `level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
+- Core 1.0.430 `ab1258395c679fcf054f88b049a43cf172f39cd9f946bd2757f211d47c6e3103`
+- Before production `65c0916ed6616703cad12b9f71c8f30a6e54c7a0cff351364d38903df7908557`
+- Before smoke `97b6b19580832a0c6611df0a0c658bd1ede1d3fe5cbd4a5f0766e796210b29ec`
+- After production `ca051724f8afe064876f3909703ada0b6416f41778ae72f3088d57d9c782d856`
+- After smoke `69d28ab388f26690b3e096cfd740b035d7419031a7ab5232d29c8b1d12a5072a`
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced

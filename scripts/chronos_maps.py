@@ -66,7 +66,69 @@ def forecast_pressure(trace, spans, mode, last_tick, baseline=False):
     return dict(batches=batches, contested=len(contested), yielded=recovered, accepted=accepted)
 
 
-def bands(trace, mode, ticks, actions, replay, capture, combined=False, scheduler=False, pressure=False, baseline=False):
+def route_pressure(trace, spans, mode, last_tick, baseline=False):
+    """Count only bands beyond the free capacity before each preview."""
+    lane, admissions = trace['lane'], trace['admissions']
+    if lane['jobLimit'] != 2 or lane['highWater'] != 2 or admissions['dropped'] or not trace['terrain']['lazy']:
+        raise ValueError('Expected complete two-slot route admissions and inline ground')
+    reserved = {}
+    denied = 0
+    for group in admissions['groups']:
+        deadline = group[0]['deadline']
+        queued = [job['queued'] for job in group if job.get('queued')]
+        if (deadline in reserved or deadline > last_tick + 1 or len(queued) > 2
+                or any(job['deadline'] != deadline or job['source'] != dict(site='ROUTES', purpose='SHADOW') for job in group)):
+            raise ValueError('Unexpected route forecast group')
+        reserved[deadline] = queued
+        denied += len(group) - len(queued)
+    routes = sum(map(len, reserved.values()))
+    held = len(reserved.get(last_tick + 1, []))
+    if (not routes or lane['held'] != held or lane['bytes'] != held * 512 * 1024
+            or lane['forecastHeld'] != (0 if baseline else held) or lane['forecastBytes'] != (0 if baseline else lane['bytes'])
+            or lane['queue'] or lane['running'] or lane['expired'] or trace['routes']['invalidated']
+            or lane['cancelled'] > sum(span['reason'] == 'late' for span in spans)
+            or not 0 <= lane['submitted'] - lane['completed'] <= lane['cancelled']):
+        raise ValueError('Unaccounted route reservations')
+    attempts = defaultdict(list)
+    for span in spans:
+        if lane['workers'] and span['slot'] > 1 and span['reason'] != 'reused':
+            attempts[span['tick'] + 1].append(span)
+    contested = starved = submitted = accepted = 0
+    recovered = Counter()
+    for deadline, requests in attempts.items():
+        queued = reserved.get(deadline, [])
+        admitted = [span for span in requests if span['reason'] != 'declined']
+        if len(admitted) > 2 or any(time > requests[0]['start'] for time in queued):
+            raise ValueError('Invalid reservation order at preview')
+        contested += bool(queued)
+        starved += len(queued) == 2 and not admitted
+        submitted += len(admitted)
+        denied += len(requests) - len(admitted)
+        extra = admitted[2 - len(queued):]
+        recovered[deadline] = len(extra)
+        accepted += sum(span['reason'] == 'accepted' for span in extra)
+    live = not baseline and mode.startswith('apply') and lane['workers'] > 0
+    if (lane['submitted'] != routes + submitted or sum(lane['declined'].values()) != denied
+            or set(lane['declined']) - {'jobs', 'copy-budget'}
+            or bool(contested) != bool(lane['workers']) or lane['forecastYields'] != recovered.total()
+            or bool(recovered.total()) != live or bool(accepted) != live):
+        raise ValueError('Route yields do not match live preview admissions')
+    checks = [span for span in trace['spans'] if span['site'] == 'ROUTES']
+    for span in checks:
+        job = span.get('prediction')
+        if (span['mode'] != 'SHADOW' or span['reason'].startswith('mismatch') or span['reason'] == 'matched' and not job
+                or span['reason'] == 'yielded' and job or job and (job['deadline'] != span['tick']
+                    or job['queued'] not in reserved.get(span['tick'], []) or job['end'] > span['end'])):
+            raise ValueError('Invalid shadow route receipt')
+    yielded = Counter(span['tick'] for span in checks if span['reason'] == 'yielded')
+    outcomes = Counter(span['reason'] for span in checks)
+    if not outcomes['matched'] or outcomes != trace['stats']['ROUTES']['outcomes'] or yielded - recovered:
+        raise ValueError('Missing or inconsistent route comparisons')
+    return dict(routes=routes, contested=contested, starved=starved, yielded=recovered.total(), accepted=accepted,
+                compared=outcomes['matched'], observedYields=yielded.total())
+
+
+def bands(trace, mode, ticks, actions, replay, capture, combined=False, scheduler=False, pressure=None, baseline=False):
     workers = int(mode[-1])
     state = mode[:-1].upper()
     lane, stats = trace['lane'], trace['stats']['EXPLORER']
@@ -86,8 +148,10 @@ def bands(trace, mode, ticks, actions, replay, capture, combined=False, schedule
                 or any(sleep.get(key, 0) <= 0 for key in ('parked', 'skipped', 'writes'))
                 or sleep['skipped'] > (len(ticks) - 1) * sleep['parked']):
             raise ValueError('Missing scheduler activity, skips or write wakes')
-    if pressure:
+    if pressure == 'cooking':
         expected.update(FURNACE='SHADOW', SMOKER='SHADOW')
+    if pressure == 'routes':
+        expected.update(ROUTES='SHADOW', GROUND='APPLY', POI='APPLY')
     if (active != expected or lane['workers'] != workers or trace['dropped'] or
             (not capture and trace['spans']) or outcomes.get(used, 0) > lane['completed'] or
             (not pressure and any(lane[field] for field in ('held', 'bytes', 'queue', 'running'))) or
@@ -95,7 +159,7 @@ def bands(trace, mode, ticks, actions, replay, capture, combined=False, schedule
             outcomes.get('reused', 0) != 8 * int(replay) or
             outcomes.get('inline', 0) != fresh * (1 if workers else 8) or
             set(outcomes) - {'inline', 'late', 'reused', 'declined', used} or
-            (not workers and (lane['submitted'] or set(outcomes) - {'inline', 'reused'}))):
+            (not workers and (lane['submitted'] and pressure != 'routes' or set(outcomes) - {'inline', 'reused'}))):
         raise ValueError('Unexpected preview coverage, mode, fallback or outstanding jobs')
     spans = [span for span in trace['spans'] if span['site'] == 'EXPLORER']
     concurrent = 0
@@ -135,14 +199,16 @@ def bands(trace, mode, ticks, actions, replay, capture, combined=False, schedule
                   selectionMs=stats['nanos'] / 1e6, lane=lane)
     if scheduler:
         result['globalSleep'] = sleep
-    if pressure:
+    if pressure == 'cooking':
         result['pressure'] = forecast_pressure(trace, spans, mode, ticks[-1]['serverTick'], baseline)
+    if pressure == 'routes':
+        result['routePressure'] = route_pressure(trace, spans, mode, ticks[-1]['serverTick'], baseline)
     return result
 
 
 def scheduled_workshop(options, shop, work, ticks, replay):
     copies = int(options.get('workshop', 0))
-    observer = options.get('boxMenu') == 'true'
+    observer = options.get('boxMenu') == 'true' or options.get('routeForecasts') == 'true'
     measured = measured_work(shop)
     if (copies < 1 or options.get('rows') != ','.join(SCHEDULED_ROWS) or options.get('stagger') != 'true'
             or options.get('settled') != 'false' or work['areas'] != 2
@@ -238,7 +304,11 @@ def score(directories, timing, cold_first=False, pressure_baseline=False):
         replay = options.get('mapReplay') == 'true'
         combined = options.get('combined') == 'true'
         scheduler = options.get('scheduler') == 'true'
-        pressure = options.get('forecasts') == 'true'
+        pressure = 'cooking' if options.get('forecasts') == 'true' else None
+        if options.get('routeForecasts') == 'true':
+            if pressure or options.get('walkers') != '20':
+                raise ValueError('Route pressure requires the 40-villager scheduler replay without cooking forecasts')
+            pressure = 'routes'
         if (pressure_baseline and not pressure or pressure and (not scheduler or not replay or timing
                 or options.get('jobs') != '2' or options.get('workshop') != '8')):
             raise ValueError('Forecast pressure requires a two-slot, eight-copy scheduler replay')
@@ -356,7 +426,7 @@ def score(directories, timing, cold_first=False, pressure_baseline=False):
                              ownerMs=mean(row['ownerCpu'] for row in actions) / 1e6,
                              elapsedMs=mean(row['nanos'] for row in actions) / 1e6,
                              ownerKiB=mean(row['ownerBytes'] for row in actions) / 1024, full=full)
-        if selections[mode]:
+        if selections[mode] and pressure != 'routes':
             summary[mode]['bands'] = band_costs(selections[mode], len(actions))
         if timing:
             deltas = [run['savedMs'][mode] for run in launches]

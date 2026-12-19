@@ -2211,6 +2211,33 @@ python3 -B scripts/chronos_switchback.py --nearby-player --scheduler "$series"/n
 See the [menu results](CHRONOS_WORKSHOP.md#opening-a-sleeping-box) and
 [stationary timings](CHRONOS_WORKSHOP.md#nearby-player-and-sleeping-machines).
 
+### Route comparisons and live previews
+
+Use `scheduled_client` and the stopped integrated world from
+[Open a sleeping box](#open-a-sleeping-box). Leave the player stationary.
+This time 40 villagers request routes while 144 machines run. Limit the
+pool to two reservations to test what happens when a preview needs both.
+
+```bash
+scheduled_client routes site=explorer walkers=20 workstations=true change=0 edits=80 \
+  settled=false capture=65536 warmup=140 ticks=220 searchDemand=true poiDeadlines=true \
+  routeForecasts=true jobs=2 mapInterval=10 mapReplay=true combined=true dispatch=true \
+  orderReplay=true workshopReplay=true census=true modes=off,shadow1,apply0,apply1,apply2,apply4,off
+python3 -B scripts/chronos_maps.py "$series/routes/minecraft"
+python3 -B scripts/chronos_compare.py "$series/routes/minecraft" --verify-machines
+```
+
+Read `routePressure` for each active window. `contested` counts previews
+that found at least one route reservation. `starved` counts those that
+found both slots occupied and got neither. `accepted` counts only worker
+answers used **beyond** the slots already free. If a new job finishes late,
+the reclaimed slot saves no work. `observedYields` counts route calls that
+actually came back for a displaced answer. Some predictions never get a
+second call. Route decisions always stay native. Use `--pressure-baseline`
+only to score [the pre-fix build](CHRONOS_WORKSHOP.md#sharing-slots-with-villager-routes).
+Omit `routeForecasts` and `jobs` for ordinary preview runs. `/chronos off`
+clears the session.
+
 ### Production-only preview check
 
 Stage a [private dedicated copy](#drive-it-manually) without `--run` or
