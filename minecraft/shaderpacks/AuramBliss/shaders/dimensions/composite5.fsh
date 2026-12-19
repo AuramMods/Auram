@@ -374,13 +374,16 @@ vec4 samplePortalHistory(vec2 uv, vec2 jitter, int previousView, vec3 current) {
 }
 #endif
 
-#if defined AURAM_FLOW_V1 && defined TAA
+#if defined AURAM_FLOW_V1 && (defined TAA || defined AURAM_FLOW_CAMERA_V1)
     #include "/lib/auram_flow.glsl"
 #endif
 
 vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 
-	vec2 jitter = offsets[framemod8] * texelSize * 0.5;
+    vec2 jitter = vec2(0.0);
+    #ifdef TAA
+        jitter = offsets[framemod8] * texelSize * 0.5;
+    #endif
 	int owner = -1;
     #ifdef AURAM_OPTICS_PORTALS
         ivec2 portalPixel = opticsPortalPixel(texcoord, jitter);
@@ -388,7 +391,11 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
             owner = opticsPortalViewAt(portalPixel);
         }
     #endif
-    vec3 currentFrame = smoothfilter(colortex3, texcoord * RENDER_SCALE + jitter, lastCenter, owner).rgb;
+    #ifdef TAA
+        vec3 currentFrame = smoothfilter(colortex3, texcoord * RENDER_SCALE + jitter, lastCenter, owner).rgb;
+    #else
+        vec3 currentFrame = texture2D(colortex3, texcoord).rgb;
+    #endif
 
 	bool noNearSurface = texture2D(depthtex0, adjTC).x >= 1.0;
 	bool sky = noNearSurface;
@@ -443,8 +450,11 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
         if(CriticalDamageTaken > 0.01) previousUV = texcoord;
     #endif
     vec2 velocity = previousUV - texcoord;
-    #if defined AURAM_FLOW_V1 && defined TAA
+    #if defined AURAM_FLOW_V1 && (defined TAA || defined AURAM_FLOW_CAMERA_V1)
         auramFlowSurfaceV1 = auramFlowSample(texcoord, adjTC, velocity, hand, owner);
+    #endif
+    #ifndef TAA
+        return vec4(currentFrame, 1.0);
     #endif
 
 	//reject history if off-screen and early exit
@@ -533,12 +543,12 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 
 
 void main() {
-#if defined AURAM_FLOW_V1 && defined TAA
+#if defined AURAM_FLOW_V1 && (defined TAA || defined AURAM_FLOW_CAMERA_V1)
 /* DRAWBUFFERS:52 */
 #else
 /* DRAWBUFFERS:5 */
 #endif
-	#ifdef TAA
+	#if defined TAA || defined AURAM_FLOW_CAMERA_V1
 		vec2 lastCenter = (TAA_VIEWPORT_SIZE(vec2(viewWidth, viewHeight)) - 0.5) * texelSize;
 		vec2 taauTC = clamp(texcoord * RENDER_SCALE, texelSize * 0.5, lastCenter);
 		
@@ -549,6 +559,12 @@ void main() {
 		
 		vec4 color = computeTAA(texcoord, taauTC, lastCenter, hand);
         #ifdef AURAM_FLOW_V1
+            #if defined AURAM_FLOW_CAMERA_V1 && defined AURAM_OPTICS_PORTALS
+                ivec2 portalPixel = ivec2(texcoord * RENDER_SCALE / texelSize);
+                if (opticsPortalCycleAt(portalPixel)
+                    && texelFetch(depthtex0, portalPixel, 0).r >= texelFetch(opticsPortalEntryDepth, portalPixel, 0).r)
+                    auramFlowSurfaceV1 = vec4(0.0, 0.0, -1.0, 9.0);
+            #endif
             gl_FragData[1] = auramFlowSurfaceV1;
         #endif
 
@@ -558,7 +574,7 @@ void main() {
 			color.rgb = texture2D(colortex3, taauTC).rgb;
 		#endif
 
-		#ifdef SCREENSHOT_MODE
+		#if defined SCREENSHOT_MODE && defined TAA
 			gl_FragData[0] = clamp(color, 0.0, 65000.0);
 		#else
 			gl_FragData[0] = clamp(fp10Dither(color, triangularize(interleaved_gradientNoise())), 0.0, 65000.0);

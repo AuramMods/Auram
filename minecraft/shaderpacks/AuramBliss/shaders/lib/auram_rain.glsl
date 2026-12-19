@@ -5,7 +5,7 @@ uniform float sunElevation;
 uniform float blindness;
 uniform float darknessFactor;
 uniform float darknessLightFactor;
-#if defined AURAM_FLOW_WEATHER && defined AURAM_FLOW_V1 && defined TAA
+#if defined AURAM_FLOW_WEATHER && defined AURAM_FLOW_V1 && (defined TAA || defined AURAM_FLOW_CAMERA_V1)
     #define AURAM_FLOW_PRECIPITATION
     uniform sampler2D colortex2;
     vec4 auramFlowWeather;

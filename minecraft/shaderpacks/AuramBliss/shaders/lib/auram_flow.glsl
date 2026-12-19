@@ -7,7 +7,10 @@ vec4 auramFlowSample(vec2 screen, vec2 scaled, vec2 backward, bool hand, int own
         if (owner > 0) {
             vec2 prior = screen + backward;
             if (all(lessThan(abs(prior - 0.5), vec2(0.5))) && all(lessThan(abs(backward), vec2(0.5)))) {
-                vec2 jitter = offsets[(framemod8 + 7) & 7] * texelSize * 0.5;
+                vec2 jitter = vec2(0.0);
+                #ifdef TAA
+                    jitter = offsets[(framemod8 + 7) & 7] * texelSize * 0.5;
+                #endif
                 int previous = opticsPortalPreviousViewAt(opticsPortalPixel(prior, jitter));
                 if (opticsPortalSamePath(owner, previous)) return vec4(backward, float(owner), 9.0);
             }

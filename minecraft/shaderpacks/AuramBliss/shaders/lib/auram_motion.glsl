@@ -8,7 +8,7 @@ bool auramSameSurface(vec4 center, vec4 other) {
 }
 
 vec3 auramMotion(vec2 point, float noise) {
-    vec3 original = texture(mergedWorld, point).rgb;
+    vec3 original = texture(flowGradedWorld, point).rgb;
     if (flowExposure <= 0.0) return original;
     vec4 field = texture(surface, point);
     if (field.w < 1.0 || field.w > 3.0) return original;
@@ -25,7 +25,7 @@ vec3 auramMotion(vec2 point, float noise) {
     for (int tap = 0; tap < 4; ++tap) {
         vec2 delta = stepUV * (float(tap) - 1.0 - noise);
         if (!auramSameSurface(sourceField, texture(surface, sourcePoint + delta))) return original;
-        sum += texture(mergedWorld, point + delta).rgb;
+        sum += texture(flowGradedWorld, point + delta).rgb;
     }
     return sum * 0.25;
 }
