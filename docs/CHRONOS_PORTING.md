@@ -243,7 +243,15 @@ does not make callbacks safe. `reject` checks the actual receiver, coordinate
 frame, loaded region and current providers on the owner. Everything not proved
 plain goes to the original operation. No worker receives a `View`.
 
-The server offers a `(dimension, chunk X, chunk Z, center Y)` tile on demand.
+Keep the choice of algorithm separate from pool size. A worker for an item
+scan should not make navigation build a terrain table. Ordinary ground
+navigation in source builds uses the prefix scan at every pool size.
+The table experiments require `ground-memo` or `ground-burst`. Each retained
+table charges a job and 3,072 bytes until retirement, even after its first
+use. Ranking new work cannot reclaim that slot. Test each new binding with
+[other sites at the smallest budget](CHRONOS_LAB.md#share-workers-with-indexed-navigation).
+
+In table mode the server offers a `(dimension, chunk X, chunk Z, center Y)` tile on demand.
 The lane reserves space before invoking the copy supplier **on the owner**.
 `Patch` packs three 16×16 layers with a private byte array. The kernel receives
 only that patch, and creates a private table of short answers. Indexing a

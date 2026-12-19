@@ -197,6 +197,7 @@ an already requested search.
 /chronos status
 /chronos export
 /chronos shadow ground
+/chronos ground-memo true
 /chronos workers 4
 /chronos capture 8192
 /chronos apply ground
@@ -214,10 +215,15 @@ an already requested search.
 
 Pause between configurations to let villagers walk. Export **before** each
 change and wait for `Saved`. Use the actual chunk for `inspect`. Observe runs
-the native census. Shadow compares but never replaces. In apply, zero workers
-with memo false scans just the requested prefix; memo true builds the whole
-table inline. Positive workers always use the lane. The worker count is shared
-across active sites. Use a fresh session with no other sites for timings.
+the native census. Shadow compares but never replaces. In current source,
+ground scans the requested prefix on the server thread at **any** worker
+count unless you select a table experiment. `ground-memo true` builds whole
+tables inline at zero workers and on the shared pool at positive counts.
+`ground-burst true` is a separate [hot tile experiment](#same-tick-demand).
+Use `/chronos off` to clear both. In the bundled 1.0.0 release, a positive
+worker count alone could select tables. The `site=ground` lab still explicitly
+selects them for `shadow4`, `apply2` and other positive-worker non-burst arms
+so the historical recipes test the same algorithms.
 
 Open [the small offline example](chronos-ground-example.html). **Used pair**
 alternates between two jobs. The selector shows submit request, revisions,
@@ -355,7 +361,7 @@ For a manual run, start with `/chronos off`, then `/chronos shadow ground`,
 `/chronos workers 4`, `/chronos ground-burst true` and `/chronos capture 65536`.
 Let villagers walk. Export before switching to `/chronos apply ground`.
 Set `/chronos workers 0` for inline. `/chronos ground-burst false` restores
-the Phase 2 strategy; `/chronos off` retires the entire session. `reset`
+the prefix scan unless memo is enabled. `/chronos off` retires the entire session. `reset`
 alone clears history but preserves enabled sites and strategies.
 
 `--verify-burst` checks ordered routes and requires real AI to consume work
@@ -1247,6 +1253,40 @@ off. Shadow orders only check the original sort. The default-capacity check
 also requires accepted jobs to overlap across chunks. Both runs include
 tracing and autonomous AI. Use them for [scheduling evidence](CHRONOS_WORKSHOP.md#live-work-versus-forecasts),
 not timing claims. Use `/chronos off` to clear the session.
+
+### Share workers with indexed navigation
+
+Use the same `client_run`, stopped `world` and `series`. `indexed=true`
+adds `apply ground` and `apply poi` to the forage windows without opting
+into tables. The first launch also tests the explicit table and burst
+strategies separately against native routes. The second uses fewer villagers
+so the individual ground decisions fit in the trace.
+
+```bash
+indexed=(site=forage stationary=true scatter=true areas=1 machines=12 parity=true
+  villagers=0 drops=768 change=50 edits=50 shuttle=true workstations=true
+  ticks=200 warmup=100 capture=65536 switch=true forecasts=true indexed=true)
+client_run after-one "${indexed[@]}" walkers=60 jobs=1 routes=true callbacks=true \
+  modes=off,observe,shadow1,apply0,apply1
+client_run after-many "${indexed[@]}" walkers=30 modes=off,observe,shadow1,apply0,apply1,apply2,apply4
+python3 -B scripts/chronos_compare.py "$series/after-one/minecraft" --verify-shared --verify-routes
+python3 -B scripts/chronos_compare.py "$series/after-many/minecraft" --verify-forage --verify
+jq '.admissions.groups | map(select(any(.[]; .source.purpose == "LIVE"))) |
+  {live: length, blocked: map(select(all(.[]; .queued == null))) | length}' \
+  "$series/after-one/minecraft/4-apply1-trace.json"
+for trial in after-one after-many; do
+  jq -se 'all(.[]; .modes.GROUND == "APPLY" and .modes.POI == "APPLY" and
+    .poi.hits > 0 and .poi.unsafe == false and .terrain.lazy and .terrain.outcomes.lazy > 0 and
+    .terrain.submitted == 0 and .terrain.peakBytes == 0 and .dropped == 0)' \
+    "$series/$trial/minecraft/"*-trace.json
+done
+```
+
+`blocked` counts deadlines where a live request competed but **no** job got
+the slot. Other jobs can still lose to the winner and use the inline path.
+Check admission records separately from terrain uses. The 60-villager run
+can fill the independent terrain detail buffer. Do not use it to prove
+per-cell worker attribution. See [worker contention](CHRONOS_WORKSHOP.md#one-table-and-one-slot).
 
 ## Mirrored timing trials
 

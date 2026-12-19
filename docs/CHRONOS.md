@@ -63,7 +63,9 @@ now preserves turns across chunks. Cancelling queued work frees capacity
 before a busy worker returns. The [one-slot replay](CHRONOS_LAB.md#one-slot-replay)
 shows which chunk won, how far each request was from a player and whether
 the server used the answer. This changes who gets optional work, not how
-often Minecraft ticks each chunk.
+often Minecraft ticks each chunk. In new source builds, adding workers
+no longer lets [a navigation cache](CHRONOS_WORKSHOP.md#one-table-and-one-slot)
+reserve the only slot unless you explicitly enable the table experiment.
 
 In the [mixed village run](CHRONOS_WORKSHOP.md#mixed-village-tick-costs),
 the server spent about three times as much CPU searching for routes to

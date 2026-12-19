@@ -45,6 +45,8 @@ The [mixed replay](#live-work-versus-forecasts) shows why completed cooking
 comparisons must give back their slots before the next admission decision.
 Under [repeated budget losses](#repeated-budget-losses), a distant chunk can
 now win a slot even if a nearer chunk keeps asking for it.
+[One cached terrain table](#one-table-and-one-slot) could prevent either
+chunk from getting a slot. Enabling workers no longer selects that cache.
 The [explorer map trial](#explorer-map-previews) measures a different cost:
 creating a new preview, not maintaining an existing map or ticking machines.
 Sharing calculations inline cut owner CPU from 6.13 to 2.60 ms per preview
@@ -3300,6 +3302,72 @@ JVM appeared in the load samples. The save reopened with all sites off.
 - Core 1.0.429 `fb4e83d95cd50b0921bd66873bb8b8dc6cbc63cab5b43f1667add673d9e267d7`
 - Chronos 1.0.0 `ce0478da7dea502948e26748af76804d084bc0dfc8fd17166a499dcd92259205`
 - Smoke `9b89a6d8b43ec8ff6d2cf6de3dc132076bb52ca45cd20c0b6ee28639d55c72eb`
+
+## One table and one slot
+
+**Choosing a worker count used to change the navigation algorithm.** With
+one worker, navigation built a whole terrain table instead of scanning just
+the neighbors it needed. In the [one-slot replay](CHRONOS_LAB.md#share-workers-with-indexed-navigation),
+`Chronos-1` built the table for Overworld chunk 19,0 at Y 96 on tick 1363.
+The server reused it 10,786 times. It still held the only slot and 3,072
+bytes at tick 1540, with an idle worker, an empty queue and a deadline of
+1683. No priority rule could admit a job during those 177 ticks.
+
+Ground now keeps the short scan at every worker count. Explicit `ground-memo`
+and `ground-burst` experiments can still retain slots. This change does not
+evict a table or interrupt a running job. Use `/chronos off` to reset both.
+
+| One worker, one slot, 60 villagers | Before | After |
+|---|---:|---:|
+| Deadlines with no reservation, out of 198 | 177 | 0 |
+| Of those with a live request, blocked / total | 139/141 | 0/145 |
+| Item orders used from `Chronos-1`, out of 601 calls | 2 | 142 |
+| Cooking forecast batches | 19 | 53 |
+
+After the fix the server used all nine promoted orders. The longest losing
+streak was three turns versus ten replaying the same requests by distance.
+Other requests still lost individual contests. There were 145 synchronous
+budget fallbacks. Shadow compared 135 orders instead of four. Neither run
+lost admission records, job records or general spans. The live windows lost
+33,237 and 40,212 terrain details respectively, so they cannot establish
+per-cell attribution. Both runs matched 355 scripted route observations per
+strategy across seven strategies, including explicit tables and bursts.
+
+This is a scheduling result, **not a speed comparison**. Gradle overlapped
+the first launch. Autonomous arrivals differed, 24 versus four in live mode.
+In the second launch one worker spent 6.845 ms of CPU over 200 ticks,
+including .803 ms unused. The owner spent 28.71 ms/t against 28.84 inline.
+Full p50/p95/p99/p99.9/max were 26.78/32.22/73.06/75.90/75.90 ms, with
+three ticks over 50 ms and none over 100 at 20.06 TPS. The inline p95 was
+31.34 ms. Both missed 25 ms. The first live run exceeded 100 ms at steps
+150 and 250, with 11 ms of GC at 150 and no generation at either step.
+
+At normal capacity with 30 villagers, the server used 193, 182 and 175
+orders on one, two and four workers. The two larger pools recorded 28 and
+24 overlapping pairs across chunks, with no lost terrain details. A second
+client ran concurrently. The 0/1/2/4-worker p95s were 26.68/26.19/41.73/29.43
+ms. Inline step 150 measured 109.15 ms elapsed and 110.06 ms on the
+separate owner CPU clock. Two-worker step 298 took 102.96 ms with 35.18 ms owner CPU
+and 25 ms GC. Neither tick generated terrain. The traces do not explain
+the remaining elapsed time. Do not infer scaling from these windows.
+
+All three launches matched 215 cooking observations per window including
+200 consecutive steps and 12 smelts. Each reopened with all sites off for
+60 ticks. On December 18, 2026, run order was `before-one`, `after-one`,
+`after-many` in `/private/tmp/chronos-lead.3IyM3Hqw`. Use the linked recipe
+with `heap=20G` and the same stopped world. The first run used Chronos
+`2367b21ea77485ad6313d14dec71f19eca0e9df0` with the new indexed fixture.
+The other two used `a2d08009153390126972a34b49ed5e257d359b78`. All used
+Auram 2133 `69fa1109fdd5a89f9ca4af3bd70c110efb6b2bf9`, 715 loaded mods,
+16-core M4 Max, Temurin 17.0.18 and G1. The exported `WalkNodeEvaluator`
+contained the Chronos hazard hook in each launch. SHA-256:
+
+- Seed `level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
+- Core 1.0.429 `fb4e83d95cd50b0921bd66873bb8b8dc6cbc63cab5b43f1667add673d9e267d7`
+- Before production `4d7b7965a5627be3d32fb5a2999347501e3651b3b5abbdccf576eef8d705e8f9`
+- Before smoke `c98f4d6f8723c1b3b2d3f2b0136dde2c106e4c59c1971c612cebcbffee85d53f`
+- After production `e69d5e0cfb6028801ff0b4ca5d001deee7f900940458f62b41aa6596c88d0937`
+- After smoke `ced00ebdd886ca5d2daaae97436494f87a05695917877a28aa9abc3b7dcf746d`
 
 ## Recommendation
 
