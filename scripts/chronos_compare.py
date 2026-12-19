@@ -740,6 +740,17 @@ def lab_options(directory, modes):
     return options
 
 
+def menu_responses(responses, phase, mode, visits):
+    opened = []
+    for step in visits:
+        response = next(responses, None)
+        if (not response or (response['phase'], response['mode'], response['elapsed']) != (phase, mode, step)
+                or response['result'] != 'opened' or response['nanos'] <= 0):
+            raise ValueError(f'{phase}-{mode}: expected an opened menu at {step}, got {response}')
+        opened.append(response['nanos'] / 1e6)
+    return opened
+
+
 def visit_samples(directory):
     paths = sorted(directory.glob('*-ticks.json'), key=lambda path: int(path.name.split('-')[0]))
     modes = [path.name.split('-')[1] for path in paths]
@@ -764,14 +775,7 @@ def visit_samples(directory):
             if (sample['step'] != warmup + step or sample['serverTick'] != samples[0]['serverTick'] + step
                     or sample['travel'] != (step in travel) or sample['nearbyPlayers'] != int(nearby)):
                 raise ValueError(f'{prefix}: unexpected travel or player presence at {step}')
-        opened = []
-        for step in visits:
-            response = next(responses, None)
-            if (not response or (response['phase'], response['mode'], response['elapsed']) != (phase, mode, step)
-                    or response['result'] != 'opened' or response['nanos'] <= 0):
-                raise ValueError(f'{prefix}: expected an opened menu at {step}, got {response}')
-            opened.append(response['nanos'] / 1e6)
-        report[prefix] = len(travel), opened
+        report[prefix] = len(travel), menu_responses(responses, phase, mode, visits)
     if list(responses):
         raise ValueError('Unexpected extra menu response')
     return report

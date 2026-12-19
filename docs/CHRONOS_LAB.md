@@ -1931,6 +1931,59 @@ The CSV includes row completions and server-wide park, skip and write counts.
 Compare `apply1` to `apply0` for the worker cost. Off changes the machine
 settings as well. See [the combined replay](CHRONOS_WORKSHOP.md#scheduling-and-worker-overlap).
 
+### Open a sleeping box
+
+Use a stopped **integrated** `world` from [Ground navigation](#ground-navigation),
+the two matched jars and a fresh `series` directory. This hidden client runs
+the same workshop and preview replay with one player. The fixture puts the
+disposable player in creative mode. Spectators can read a menu without
+moving the lid or taking anything. The client opens an extra box
+twice, reads slot zero, shift-clicks the stack and
+closes the menu. A hopper in the next chunk supplies both stacks.
+
+```bash
+scheduled_client() {
+  local name=$1; shift
+  local args=()
+  for setting in "$@"; do args+=(--property "lab.$setting"); done
+  python3 -B scripts/chronos_client.py --run --java "$java17" --jar "$jar" \
+    --smoke-jar "$smoke" --world "$world" --output "$series/$name" --xmx 20G --timeout 1200 \
+    --property auramchronos.sleep=true --property auramchronos.dispatch=true \
+    --property lab.scheduler=true --property lab.stationary=true --property lab.areas=2 \
+    --property lab.machines=0 --property lab.villagers=0 --property lab.drops=0 \
+    --property lab.stagger=true --property lab.workshop=8 \
+    --property lab.rows=OPEN,LOCKED,BLOCKED,FEEDING,BOTTLES,BREW,SMOKE,CAMPFIRE,RACK "${args[@]}"
+}
+scheduled_client menu site=explorer boxMenu=true warmup=240 ticks=220 capture=65536 settled=false \
+  combined=true mapInterval=20 mapReplay=true dispatch=true orderReplay=true \
+  workshopReplay=true census=true modes=off,shadow1,apply0,apply1,apply2,apply4,off switch=true
+python3 -B scripts/chronos_maps.py "$series/menu/minecraft"
+```
+
+Check `boxMenu` in each window. The client requests the menu at steps 40
+and 140. The server signals the client to take the stack after 16 open
+ticks. Packet arrival varies, so check the animation against the server's
+actual menu transitions. The scorer checks both progress fields, every list
+visit and each transfer, including the player's inventory. An open menu can
+have a sleeping lid. A changed inventory alone must not wake the animation.
+The latency here runs from the client request to seeing the expected stack.
+Do not treat this instrumented run as a speed test.
+
+For timing, keep the stationary observer in the saved game mode and remove
+the extra box, interactions, map work and probes. The recorded comparison
+used a spectator. Use the [mixed scheduler](#mixed-scheduler-trial) orders:
+
+```bash
+near=(site=workshop warmup=100 ticks=380 capture=0 settled=true)
+scheduled_client nearA "${near[@]}" modes=off,prior,apply0,switch0,switch1,switch2,switch3,switch3,switch2,switch1,switch0
+scheduled_client nearB "${near[@]}" modes=off,prior,apply0,switch2,switch0,switch3,switch1,switch1,switch3,switch0,switch2
+scheduled_client nearC "${near[@]}" modes=off,prior,apply0,switch3,switch2,switch1,switch0,switch0,switch1,switch2,switch3
+python3 -B scripts/chronos_switchback.py --nearby-player --scheduler "$series"/near{A,B,C}/minecraft
+```
+
+See the [menu results](CHRONOS_WORKSHOP.md#opening-a-sleeping-box) and
+[stationary timings](CHRONOS_WORKSHOP.md#nearby-player-and-sleeping-machines).
+
 ### Production-only preview check
 
 Stage a [private dedicated copy](#drive-it-manually) without `--run` or
@@ -2092,6 +2145,7 @@ This deliberately favors stable lists. It does not measure ordinary village AI.
 | `heldMap` | unset | Integrated interaction replay: one scale (0–4) or `none` per window, comma-separated. Use `mapProof=true` with `mapGeometry=NATIVE` for each window to record ordered positions and pixels. |
 | `mapInterval` | 0 | Generate one new preview every N ticks, including warm-up. Use `site=explorer`. |
 | `mapReplay`, `mapCensus` | false | Change the first two maps' biomes and test scale 1, or measure a second isolated reference calculation. Leave both off for timing. |
+| `boxMenu` | false | [Open a sleeping box](#open-a-sleeping-box) in the integrated scheduler replay. Requires a stationary player and the order probe. |
 | `poiReplay`, `workstations` | false | Check ordered native POI behavior before measurement, or place six composters per village for real positive queries. |
 | `jobs` | 256 | Override the held job limit in all-site runs. Try 12 to force overload. |
 | `parity`, `controls` | false | Record owner observations and cooking boundaries, or exercise permissions, command changes, export and disable. Keep both out of timed runs. |

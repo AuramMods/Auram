@@ -212,6 +212,15 @@ class WorkshopSwitchbackTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'block outputs differ'):
             score([self.root])
 
+    def test_nearby_scheduler_requires_both_player_and_sleep_receipts(self):
+        self.fixture(8, player=True, scheduler=True)
+        report = score([self.root], nearby_player=True, scheduler=True)
+        self.assertTrue(report['nearbyPlayer'])
+        self.assertGreater(report['launches'][0]['apply0GlobalSleep']['skipped'], 0)
+        for options in (dict(nearby_player=True), dict(scheduler=True)):
+            with self.assertRaisesRegex(ValueError, 'wrong switchback fixture'):
+                score([self.root], **options)
+
     def test_nearby_control_requires_stationary_receipt_and_continuous_presence(self):
         self.fixture(8, player=True)
         with self.assertRaisesRegex(ValueError, 'wrong switchback fixture'):

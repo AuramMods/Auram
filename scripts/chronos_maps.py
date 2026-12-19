@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 from statistics import mean, median
 
-from chronos_compare import measured_work, overlaps, verify_workshop
+from chronos_compare import measured_work, menu_responses, menu_timings, overlaps, verify_workshop
+from chronos_rack import menu_window
 from chronos_switchback import SCHEDULED_ROWS
 from chronos_trials import environment, pooled, reliability
 
@@ -103,11 +104,14 @@ def bands(trace, mode, ticks, actions, replay, capture, combined=False, schedule
 
 def scheduled_workshop(options, shop, work, ticks, replay):
     copies = int(options.get('workshop', 0))
+    observer = options.get('boxMenu') == 'true'
     measured = measured_work(shop)
     if (copies < 1 or options.get('rows') != ','.join(SCHEDULED_ROWS) or options.get('stagger') != 'true'
             or options.get('settled') != 'false' or work['areas'] != 2
             or shop['stations'] != copies * work['areas'] * len(SCHEDULED_ROWS)
-            or any(row['nearbyPlayers'] for row in ticks) or any(work[key] for key in ('smelts', 'combats', 'journeys'))
+            or observer and (not replay or options.get('stationary') != 'true' or not work.get('stationary'))
+            or any(row['nearbyPlayers'] != int(observer) for row in ticks)
+            or any(work[key] for key in ('smelts', 'combats', 'journeys'))
             or any(options.get(key, 'false') != str(replay).lower() for key in ('census', 'workshopReplay', 'dispatch', 'orderReplay'))
             or bool(shop['events']) != replay or bool(shop['costs']) != replay):
         raise ValueError('Wrong scheduler fixture or instrumentation')
@@ -196,6 +200,11 @@ def score(directories, timing, cold_first=False):
         replay = options.get('mapReplay') == 'true'
         combined = options.get('combined') == 'true'
         scheduler = options.get('scheduler') == 'true'
+        box_menu = options.get('boxMenu') == 'true'
+        if box_menu and (not scheduler or timing or not replay):
+            raise ValueError('Box interactions require a captured scheduler replay')
+        if box_menu:
+            responses = iter(json.loads((directory / 'interactions.json').read_text()))
         capture = int(options['capture'])
         if scheduler and (not combined or cold_first or replay != bool(capture) or not (timing or replay)):
             raise ValueError('Scheduler requires a matched combined timing or captured replay')
@@ -266,6 +275,11 @@ def score(directories, timing, cold_first=False):
             if mode != 'off':
                 trace = json.loads(trace_path.read_text())
                 detail.update(bands(trace, mode, ticks, actions, replay, capture, combined, scheduler))
+            if box_menu:
+                opened = menu_responses(responses, index, mode, (40, 140))
+                samples = json.loads((directory / f'{prefix}-box.json').read_text())
+                detail['boxMenu'] = menu_window(samples, ticks, mode != 'off', [] if mode == 'off' else trace['spans'])
+                detail['boxMenu'].update(menu_timings(opened))
             details.append(detail)
             if not cold and (not timing or 3 <= index < 8 or index >= 10):
                 local[mode].append(ticks)
@@ -274,6 +288,8 @@ def score(directories, timing, cold_first=False):
                 if mode != 'off':
                     selections[mode].append(detail)
         launch = dict(directory=str(directory), windows=details)
+        if box_menu and list(responses):
+            raise ValueError('Unexpected extra box response')
         if scheduler:
             launch['scheduledStations'] = shop['stations']
             if replay:

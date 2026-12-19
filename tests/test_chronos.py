@@ -19,7 +19,7 @@ from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, f
 from chronos_report import burst_data, last_slot, load, paired_data, render
 from chronos_distance import range_window, screen as distance_screen
 from chronos_idle import decisions, order_wakes, sleep_proof
-from chronos_rack import check_event, check_turns
+from chronos_rack import check_event, check_turns, menu_window
 from chronos_search import deadline_report, multi_target_report, route_report, screen as search_screen, stage_report
 from chronos_trials import environment, mirrored, owner_savings, trials
 from chronos_maps import band_costs, bands, mirror, pixels, scheduled_workshop, score as map_score, timing_csv
@@ -504,6 +504,18 @@ class ChronosTest(unittest.TestCase):
                 scheduled_workshop(options, shop, work, ticks, False)
         with self.assertRaises(ValueError):
             scheduled_workshop(options, shop, work, ticks * 2, False)
+        options.update(boxMenu='true', stationary='true')
+        work['stationary'] = True
+        ticks = [dict(nearbyPlayers=1)] * 220
+        with self.assertRaises(ValueError):
+            scheduled_workshop(options, shop, work, ticks, False)
+        options.update(census='true', workshopReplay='true', dispatch='true', orderReplay='true')
+        shop.update(events=['event'], costs={'RACK': {}})
+        scheduled_workshop(options, shop, work, ticks, True)
+        for target, key, value in [(options, 'stationary', 'false'), (work, 'stationary', False),
+                                   (options, 'boxMenu', 'false'), (ticks[0], 'nearbyPlayers', 0)]:
+            with self.subTest(key=key), patch.dict(target, {key: value}), self.assertRaises(ValueError):
+                scheduled_workshop(options, shop, work, ticks, True)
 
     def test_section_screen_scales_only_sampled_empty_stripes(self):
         probe = dict(stripes=200, wide=30, samples=10, misses=5, empty=150, nativeNanos=200, directNanos=300)
@@ -1041,6 +1053,49 @@ class ChronosTest(unittest.TestCase):
         cost['outer']['77'].pop()
         with self.assertRaises(ValueError):
             check_turns(shop, timeline, 'apply0', [park, skip])
+
+    def test_player_menu_wakes_a_sleeping_lid_without_delaying_the_feeder(self):
+        box = (335 << 38) + (8 << 12) + 98
+        ticks = [dict(serverTick=step + 100) for step in range(220)]
+        rows, spans = [], []
+        progress = stored = queued = taken = 0
+        for step, tick in enumerate(ticks):
+            queued += {5: 3, 91: 5}.get(step, 0)
+            if queued and (step - (5 if step < 91 else 91)) % 8 == 0:
+                queued -= 1
+                stored += 1
+            if step in (62, 162):
+                taken += stored
+                stored = 0
+            menu = 41 <= step < 62 or 141 <= step < 162
+            previous = progress
+            progress = min(progress + 1, 10) if menu else max(progress - 1, 0)
+            lid = 'OPENING' if menu else 'CLOSING'
+            if previous == progress or progress in (0, 10):
+                lid = 'OPENED' if menu else 'CLOSED'
+            base = dict(position=box, dimension='minecraft:overworld', tick=tick['serverTick'], mode='APPLY', input='lid')
+            parked = step in (0, 52, 73, 152, 173)
+            settling = step in (51, 72, 151, 172)
+            if parked:
+                spans.extend([dict(base, site='SLEEP', output='QUIET', reason='parked'),
+                              dict(base, site='DISPATCH', output='QUIET', reason='dispatch-skipped')])
+            if previous != progress or settling:
+                spans.append(dict(base, site='SHULKER', output='SETTLING' if settling else 'MOVING', reason='native'))
+            rows.append(dict(step=step, tick=tick['serverTick'], box=box, hopper=336 << 38 | 8 << 12 | 98,
+                             visits=int(parked or previous != progress or settling), menu=menu, stored=stored,
+                             queued=queued, taken=taken, lid=lid, previous=previous / 10, progress=progress / 10))
+        self.assertEqual(menu_window(rows, ticks, True, spans),
+                         dict(opens=[41, 141], closes=[62, 162], taken=8, skippedOpen=18, skippedClosed=153))
+        native = [dict(row, visits=1) for row in rows]
+        self.assertEqual(menu_window(native, ticks, False, [])['skippedClosed'], 0)
+        for step, change in [(5, dict(queued=3)), (13, dict(stored=1)), (41, dict(visits=0)), (42, dict(progress=.1)),
+                             (51, dict(visits=0)), (62, dict(taken=6)), (91, dict(hopper=box)), (141, dict(menu=False)),
+                             (162, dict(tick=261)), (195, dict(visits=1))]:
+            with self.subTest(step=step), patch.dict(rows[step], change), self.assertRaises(ValueError):
+                menu_window(rows, ticks, True, spans)
+        for bad in (spans[1:], spans[:-1], [*spans, spans[0]]):
+            with self.assertRaises(ValueError):
+                menu_window(rows, ticks, True, bad)
 
     def test_idle_excerpt_keeps_bound_skips_separate_from_body_avoids(self):
         guard = dict(site='CAMPFIRE', tick=12, start=11, end=12, input='cook', output='QUIET', reason='body-avoided')

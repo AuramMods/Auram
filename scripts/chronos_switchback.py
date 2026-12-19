@@ -151,7 +151,7 @@ def score(directories, *, sparse_control=False, nearby_player=False, barrel_scan
                 or (copies == 0) != sparse_control or options.get('rows', 'all') != (','.join(expected_rows) if scheduler else 'all')
                 or options.get('scheduler', 'false') != str(scheduler).lower()
                 or options.get('sleepFamilies', 'false') != str(sleep_families).lower()
-                or any(options.get(key, 'false') != 'false' for key in ('dispatch', 'orderReplay', 'workshopReplay', 'census'))
+                or any(options.get(key, 'false') != 'false' for key in ('dispatch', 'orderReplay', 'workshopReplay', 'census', 'boxMenu'))
                 or options.get('barrelScan', 'false') != str(barrel_scan).lower()
                 or options.get('stationary', 'false') != str(nearby_player).lower()
                 or any(options.get(key, '0') != '0' for key in ('walkers', 'mapInterval'))):
@@ -258,7 +258,7 @@ if __name__ == '__main__':
     control.add_argument('--barrel-scan', action='store_true', help='Compare direct full-barrel scans with duplicate apply0 arms')
     control.add_argument('--scheduler', action='store_true', help='Require mixed campfire and shulker sleep with active automation')
     control.add_argument('--sleep-families', action='store_true', help='Hold dispatch fixed and compare each sleep family and both')
-    control.add_argument('--nearby-player', action='store_true', help='Require one stationary observer throughout the trial')
+    parser.add_argument('--nearby-player', action='store_true', help='Require one stationary observer throughout the trial')
     args = parser.parse_args()
     print(json.dumps(score(args.directories, sparse_control=args.sparse_control, nearby_player=args.nearby_player,
                            barrel_scan=args.barrel_scan, scheduler=args.scheduler, sleep_families=args.sleep_families), indent=2))

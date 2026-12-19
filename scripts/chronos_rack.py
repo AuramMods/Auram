@@ -9,6 +9,19 @@ from chronos_idle import order_wakes
 from chronos_trials import environment, pooled
 
 
+def lid_turn(step, age, opening, status, previous, current):
+    start = min(age, 10) if opening else max(10 - age, 0)
+    end = min(start + 1, 10) if opening else max(start - 1, 0)
+    expected = 'OPENING' if opening else 'CLOSING'
+    if end in (0, 10):
+        expected = 'OPENED' if opening else 'CLOSED'
+    if status != expected or not (abs(previous - start / 10) < 1e-6 and abs(current - end / 10) < 1e-6):
+        raise ValueError(f'Wrong animation at step {step}')
+    if age < 10:
+        return 'MOVING'
+    return 'SETTLING' if age == 10 else 'QUIET'
+
+
 def check_event(event, step, fed):
     if fed:
         count = 1 + step // 8
@@ -17,21 +30,56 @@ def check_event(event, step, fed):
             raise ValueError(f'Wrong transfer at step {step}')
     elif 'minecraft:carrot' in event:
         raise ValueError('Transfer without a feeder')
-    if fed and (24 <= step < 34 or 64 <= step < 74):
-        status, previous, current = event.split(':lid=')[1].split(',')
-        opening = step < 34
-        start = step - 24 if opening else 74 - step
-        end = start + (1 if opening else -1)
-        expected = 'OPENING' if opening else 'CLOSING'
-        if end in (0, 10):
-            expected = 'OPENED' if opening else 'CLOSED'
-        if status != expected or abs(float(previous) - start / 10) > 1e-6 or abs(float(current) - end / 10) > 1e-6:
-            raise ValueError(f'Wrong animation at step {step}')
-        return 'MOVING'
-    lid = 'OPENED,1.0,1.0' if fed and 34 <= step < 64 else 'CLOSED,0.0,0.0'
-    if not event.endswith(':lid=' + lid):
-        raise ValueError(f'Unsettled endpoint at step {step}')
-    return 'SETTLING' if fed and step in (34, 74) else 'QUIET'
+    opening = fed and 24 <= step < 64
+    age = step - (24 if opening else 64) if fed and step >= 24 else 11
+    status, previous, current = event.split(':lid=')[1].split(',')
+    return lid_turn(step, age, opening, status, float(previous), float(current))
+
+
+def menu_window(samples, ticks, enabled, spans):
+    if not samples or len(samples) != len(ticks):
+        raise ValueError('Incomplete box timeline')
+    box = samples[0]['box']
+    if (box >> 38) % 16 != 15:
+        raise ValueError('Box is not on the chunk boundary')
+    decisions = defaultdict(list)
+    for span in spans:
+        if span['position'] == box and span['dimension'] == 'minecraft:overworld':
+            if span['input'] != 'lid' or span['mode'] != 'APPLY':
+                raise ValueError('Unexpected box operation')
+            decisions[span['tick']].append((span['site'], span['output'], span['reason']))
+    opens, closes = [], []
+    changed = -11
+    skipped = {False: 0, True: 0}
+    menu = False
+    for step, (row, tick) in enumerate(zip(samples, ticks)):
+        if (row['step'] != step or row['tick'] != tick['serverTick'] or row['box'] != box
+                or row['hopper'] != box + (1 << 38)):
+            raise ValueError(f'Wrong station or tick at step {step}')
+        if row['menu'] != menu:
+            if step - changed < (16 if menu else 13):
+                raise ValueError(f'No settled interval before step {step}')
+            changed, menu = step, row['menu']
+            (opens if menu else closes).append(step)
+        delivered = sum(step >= due for due in (5, 13, 21, 91, 99, 107, 115, 123))
+        inserted = 3 * (step >= 5) + 5 * (step >= 91)
+        taken = 3 * (len(closes) >= 1) + 5 * (len(closes) >= 2)
+        if (row['stored'], row['queued'], row['taken']) != (delivered - taken, inserted - delivered, taken):
+            raise ValueError(f'Wrong box transfer at step {step}')
+        state = lid_turn(step, step - changed, menu, row['lid'], row['previous'], row['progress'])
+        expected = []
+        if enabled and state != 'QUIET':
+            expected = [('SHULKER', state, 'native')]
+        elif enabled and (step == 0 or step - changed == 11):
+            expected = [('SLEEP', 'QUIET', 'parked'), ('DISPATCH', 'QUIET', 'dispatch-skipped')]
+        elif enabled:
+            skipped[menu] += 1
+        if row['visits'] != int(not enabled or bool(expected)) or decisions.pop(row['tick'], []) != expected:
+            raise ValueError(f'Wrong box visit or decision at step {step}')
+    if (decisions or len(opens) != 2 or len(closes) != 2 or not 40 <= opens[0] < closes[0] < 91
+            or not 140 <= opens[1] < closes[1] <= len(samples) - 13):
+        raise ValueError('Missing or misplaced box interactions')
+    return dict(opens=opens, closes=closes, taken=taken, skippedOpen=skipped[True], skippedClosed=skipped[False])
 
 
 def check_turns(shop, timeline, mode, spans):

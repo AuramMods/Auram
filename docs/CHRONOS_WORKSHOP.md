@@ -11,6 +11,10 @@ per tick across three dense runs. Control drift was .102 ms/t. The same
 settings saved only .010 ms/t in [one small workshop](#small-workshop-control),
 inside control drift. That comparison changed seven settings at once. The
 [separate sleep trial](#what-does-sleep-alone-save) holds the other six fixed.
+With [a nearby observer and the scheduler](#nearby-player-and-sleeping-machines),
+the small workshop skipped 21,072 visits per launch without a measurable CPU win.
+In a [real menu replay](#opening-a-sleeping-box), a sleeping box woke on
+each open and close while the hopper across the chunk border kept feeding it.
 No worker ticked a machine. [Sharing an inactive chunk decision](#sharing-a-chunk-decision)
 removed most repeated checks in the dense replay but did not save CPU.
 
@@ -3049,6 +3053,101 @@ both viewer versions at 390 and 1,280 pixels. Loaded SHA-256:
 - Smoke before `32e50f5cdb0b92a2f958581a946b2021ba7607bf940aaa1b3d468828b5984927`,
   after `2b04499c83ae487da408e6e9dfd03dbcae8b4c8b96d195b46d190b4c10889f32`.
   All uncompressed archive members matched.
+
+## Nearby player and sleeping machines
+
+**Skipping visits worked. It did not make this base faster.** The earlier
+nearby control measured pickup and bottles. This one includes sleeping
+campfires and boxes, dispatch and standby. The [integrated recipe](CHRONOS_LAB.md#open-a-sleeping-box)
+keeps one stationary spectator at a 144-station workshop in two areas for
+all 11 windows. The seed and all three final saves have `playerGameType=3`.
+This measures a nearby client, not an interacting player or survival play.
+Three fresh launches used the [mixed trial rule](#timing-protocol), with
+orders 0123, 2031 and 3210 followed by their reverses. No captures, menu
+requests, extra test box or worker jobs ran in the timing arms.
+
+Each arm made 1,948 transfers, including 188 into boxes, 32 brews and 96
+smelts in 760 ticks per launch. At 19.98 to 20.01 TPS that is about 51.2
+transfers, .84 brews and 2.53 smelts per second. All block endpoints agreed.
+Apply recorded 1,214 parks, 21,072 skipped list visits and 12 write wakes
+per launch across the server. The counters do not isolate the workshop.
+
+Server CPU saved against the faster of off and prior was -.040, +.015 and
++.006 ms/t. Median .006 missed both .025 control drift and the .100 floor.
+Using the faster off control gave -.001. Removing switch ticks gave +.006.
+Pooled results include all 2,280 ticks per arm. Times are ms/t, allocation
+is server KiB/t, heap is peak MiB and GC is total ms. Process CPU, heap and
+GC include the client. The read probe is server p95 in microseconds.
+
+| Arm | Server CPU / elapsed / process | Allocation | Heap / GC | Full ms mean / p50 / p95 / p99 / p99.9 / max | TPS | Read |
+|---|---|---:|---:|---|---:|---:|
+| Off | 3.202 / 3.222 / 46.76 | 1,005 | 13,869 / 39 | 2.84 / 2.65 / 4.76 / 5.58 / 7.27 / 10.07 | 20.00 | 11.38 |
+| Control | 3.232 / 3.262 / 48.09 | 1,011 | 13,813 / 40 | 2.88 / 2.63 / 4.83 / 5.76 / 12.48 / 37.96 | 19.98 | 11.42 |
+| Prior | 3.251 / 3.284 / 46.10 | 1,014 | 13,857 / 66 | 2.92 / 2.68 / 4.77 / 5.76 / 17.66 / 52.74 | 20.01 | 11.17 |
+| Apply0 | 3.208 / 3.223 / 45.17 | 966 | 13,754 / 24 | 2.88 / 2.67 / 4.73 / 5.58 / 8.47 / 37.57 | 20.01 | 11.04 |
+
+No p95 exceeded 8.19 ms, including warm windows. Only B exceeded 50 ms,
+once at server tick 2400 in prior. Neither generation nor GC was recorded.
+No tick exceeded 100 ms. No competing game JVM appeared in six-second
+samples. Gradle ran during B's boot and the Python tests overlapped part
+of B's `4-switch0` window. Treat B as potentially contended. A and C alone
+also disagree on the direction of the change.
+
+December 18, 2026. Integrated Auram 2133 `06b45fdb61a80fee348431c23ad6b4f11a488c8d`,
+715 loaded entries, Forge 47.4.10, M4 Max with 16 cores, Java 17.0.18,
+20 GiB G1. Local root `/private/tmp/chronos-near.UaAUqJ8I` contains
+`run.sh`, `nearA`, `nearB`, `nearC`, `ABC.json`, manifests and load logs.
+Each run copied the stopped `chronos2/client-seed` save. SHA-256:
+
+- `level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
+- Core 1.0.429 `fb4e83d95cd50b0921bd66873bb8b8dc6cbc63cab5b43f1667add673d9e267d7`
+- Chronos `d741cb47578bce565c1a49bfc0d1dc9871480a9f`, production `4d53e21c71ce9ffd4e00dedf213228f4d0b2d4d9a362830b9042921176b5a5bb`
+- Smoke `61288a9301c68fa0e3aa1be9a90bd6c957b78cbd6874730d9bf523e394849b8a`
+
+### Opening a sleeping box
+
+The box at `335 98 8` needed **49 of 220 visits** with sleep enabled.
+The lid moved for ten turns and settled for one on each of four transitions.
+Five more visits parked it. The scheduler omitted 163 visits while closed
+and eight while open. Both off windows made all 220 visits. We checked
+both progress fields every turn against the actual server menu transitions,
+not against when the client sent its request.
+
+The hopper at `336 98 8` delivered carrots on steps 5, 13, 21, 91, 99,
+107, 115 and 123 in every window. The player took three, then five. All
+14 requests showed the right stack. Request to first correct stack took
+51.60 ms at the median and 121.20 ms at worst. The first two attempts,
+`menu` and `menu2`, failed at step 91. The saved player was a spectator:
+the menu showed the carrots but the lid stayed shut and the stack never
+moved. Only this disposable interaction test now switches to creative.
+
+We ran off, shadow1, apply0, apply1, apply2, apply4 and off in that order.
+Each window matched 31,680 workshop observations. Only the map calculation
+ran in shadow during `shadow1`. Machines applied the same sleep settings
+in all five non-off windows. Each live worker window consumed 63 map bands,
+reused eight and computed nine inline. Two and four workers overlapped on
+53 and 115 pairs respectively. No worker owned the box or the hopper.
+The world reopened with all sites off for 60 ticks.
+
+This was a traced correctness run. Full-tick p95 stayed at or below 11.14 ms.
+The first measured turns of off and shadow1 took 136.38 and 62.99 ms at
+server ticks 281 and 741. Neither recorded generation or GC. These were the
+only ticks over 50 ms. The first exceeded the 100 ms target. The replay
+does not establish a latency improvement.
+
+Same integrated pack, seed and host as the stationary comparison. Use the
+[menu recipe](CHRONOS_LAB.md#open-a-sleeping-box) with
+`--property mixin.debug.export=true --property 'mixin.debug.export.filter=net.minecraft.world.**'`.
+Local run `/private/tmp/chronos-near.UaAUqJ8I/menu3`, reports `menu3.json`
+and `menu3-proof.json` alongside it. `javap -c -p` on the loaded transforms
+showed `MachineDispatch.pass` before the independent list probe in `Level`,
+the bound guard and visit probe in the chunk wrapper, `Wake.inputChanged`
+on shulker count changes and `ExplorerPreview.open` in `MapItem`.
+AuramChronos `587df29456b5421ad47bd44a0f86dbc469f5b4f3`, version 1.0.0,
+loaded SHA-256:
+
+- Production `ffbf0d5b9912b1ae0d4195c9e75248f7ad84f2e2472038e9d4249a5b6fb732ca`
+- Smoke `ff7be3c0cf0bd9ae19318faf7ad6035a59f32fbbf99a00ed2c98f16bc15fa3c6`
 
 ## Recommendation
 

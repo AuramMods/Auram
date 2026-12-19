@@ -103,6 +103,11 @@ block and operation. Both animation fields must already equal the endpoint.
 Inventory changes do not wake the lid because the ticker never reads the
 inventory. If a mod adds inventory work to that ticker, this proof no
 longer holds. Leave the site off until the transformed code is audited.
+Use [the player menu replay](CHRONOS_LAB.md#open-a-sleeping-box) to test
+both directions. The lid must wake on open and close. The hopper across
+the chunk boundary must keep feeding the box while the lid sleeps. Count
+visits independently of the scheduler and check the old and new animation
+fields on each turn. Final inventory counts alone miss a late wake.
 
 The [daylight detector](CHRONOS_LAB.md#clocked-wakeups) has a different
 contract. Its first native operation tests game time. With the exact ticker
