@@ -233,8 +233,8 @@ doing work. CPU render fixes do not raise FPS in a scenario limited by the GPU.
 
 ### Capture gotchas
 
-- Dynamic FPS caps a hidden or unfocused window at 5 FPS. Disable it or omit
-  it for background captures.
+- Dynamic FPS targets 15 FPS when unfocused, 28 when hovered and no renders
+  when minimized. Disable it or omit it for background captures.
 - Server view and simulation distance must match the pack default. The
   checked-in `server_files/server.properties` uses view distance 5. The
   November 24 capture used 10.
