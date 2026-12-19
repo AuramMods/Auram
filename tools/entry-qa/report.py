@@ -24,6 +24,13 @@ def age99(gaps):
     return round((elapsed - remaining) / len(gaps), 2)
 
 
+def gap_stats(gaps):
+    return dict(intervals=len(gaps), p50_ms=percentile(gaps, .5), p95_ms=percentile(gaps, .95),
+                p99_ms=percentile(gaps, .99), max_ms=percentile(gaps, 1), age99_ms=age99(gaps),
+                stale_ms=round(sum(max(0, gap - 1000) for gap in gaps), 2),
+                over_1s=sum(gap > 1000 for gap in gaps))
+
+
 def stack_owner(stack):
     frames = [frame.rsplit('/', 1)[-1] for frame in re.findall(r'([^\s(]+)\([^)]*\)', stack)
               if '$$Lambda$' not in frame]
@@ -50,13 +57,18 @@ def summarize(events):
     stacks = Counter()
     phase, screen = 'initial', None
     heartbeat, readback = [], []
-    misses = 0
+    misses = unconfirmed = 0
+    last_frame = None
+    current_gaps = []
+    last_current = start
+    latest_value = 0
     last = start
     for instant, kind, data in sorted(events):
         if kind == 'publish':
             quiet = max(quiet, instant - last_publish)
             last_publish = instant
-            updates.append((instant, float(data)))
+            latest_value = float(data)
+            updates.append((instant, latest_value))
         elif kind == 'phase':
             phase = data
         elif kind == 'screen':
@@ -64,6 +76,8 @@ def summarize(events):
         elif kind == 'heartbeat':
             shown, cost = data.split()
             misses += shown == 'false'
+            if shown == 'true' and (last_frame is None or last_frame < instant - int(cost)):
+                unconfirmed += 1
             heartbeat.append(int(cost) / 1e6)
         elif kind == 'readback':
             readback.append(int(data) / 1e6)
@@ -81,6 +95,7 @@ def summarize(events):
             stacks.clear()
             last = instant
             if kind != 'frame':
+                current_gaps.append((instant - last_current) / 1e6)
                 result.update(status=kind, detail=data, duration_ms=round((instant - start) / 1e6, 2),
                               longest_no_publish_ms=round(max(quiet, instant - last_publish) / 1e6, 2))
                 break
@@ -89,6 +104,10 @@ def summarize(events):
             if number in frames:
                 raise ValueError(f'Duplicate presentation {number}')
             progress = float(progress)
+            last_frame = instant
+            if progress >= latest_value:
+                current_gaps.append((instant - last_current) / 1e6)
+                last_current = instant
             regressions += progress < previous
             largest_step = max(largest_step, progress - previous)
             previous = progress
@@ -97,7 +116,7 @@ def summarize(events):
                 latencies.append((instant - updates.pop(0)[0]) / 1e6)
     result.update(frames=len(frames), unpresented_at_exit=len(updates),
                   max_step_pp=round(100 * largest_step, 2) if frames else None,
-                  heartbeat_count=len(heartbeat), heartbeat_misses=misses,
+                  heartbeat_count=len(heartbeat), heartbeat_misses=misses, heartbeat_unconfirmed=unconfirmed,
                   heartbeat_total_ms=round(sum(heartbeat), 2), heartbeat_p99_ms=percentile(heartbeat, .99),
                   readback_ms=round(sum(readback), 2),
                   updates_presented=len(latencies), latency_p99_ms=percentile(latencies, .99),
@@ -110,10 +129,9 @@ def summarize(events):
     if result['status'] != 'incomplete':
         if result['status'] == 'play' and any(kind == 'lost' for _, kind, _ in events):
             result['status'] = 'lost_after_play'
-        result.update(intervals=len(gaps), p50_ms=percentile(gaps, .5), p95_ms=percentile(gaps, .95),
-                      p99_ms=percentile(gaps, .99), max_ms=percentile(gaps, 1), age99_ms=age99(gaps),
-                      stale_ms=round(sum(max(0, gap - 1000) for gap in gaps), 2),
-                      over_1s=len(stalls), stalls=stalls)
+        result.update(gap_stats(gaps), stalls=stalls)
+        result['current_at_swap'] = dict(gap_stats(current_gaps), frames=len(current_gaps) - 1,
+                                         gaps_over_1s_ms=[round(gap, 2) for gap in current_gaps if gap > 1000])
     return result
 
 

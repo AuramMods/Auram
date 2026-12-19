@@ -39,6 +39,27 @@ class EntryReportTest(unittest.TestCase):
         self.assertIsNone(empty['max_step_pp'])
         self.assertEqual(empty['longest_no_publish_ms'], 2000)
 
+    def test_newer_value_in_flight_does_not_reset_current_age(self):
+        result = report.summarize([(0, 'start', 'open'), (100_000_000, 'frame', '1 0'),
+                                   (200_000_000, 'publish', '0.2'), (900_000_000, 'frame', '2 0.1'),
+                                   (1_500_000_000, 'frame', '3 0.2'), (1_600_000_000, 'frame', '4 0.2'),
+                                   (1_700_000_000, 'publish', '0.3'), (2_000_000_000, 'frame', '5 0.2'),
+                                   (2_800_000_000, 'play', '6 1')])
+        self.assertEqual(result['max_ms'], 800)
+        current = result['current_at_swap']
+        self.assertEqual(current['frames'], 3)
+        self.assertEqual(current['gaps_over_1s_ms'], [1400, 1200])
+        self.assertEqual(current['stale_ms'], 600)
+        self.assertEqual(result['unpresented_at_exit'], 1)
+
+    def test_returning_true_is_not_a_confirmed_swap(self):
+        result = report.summarize([(0, 'start', 'join'), (100, 'heartbeat', 'false 10'),
+                                   (200, 'frame', '1 0'), (205, 'heartbeat', 'true 10'),
+                                   (300, 'heartbeat', 'true 10'), (400, 'play', '3 1')])
+        self.assertEqual(result['heartbeat_misses'], 1)
+        self.assertEqual(result['heartbeat_unconfirmed'], 1)
+        self.assertEqual(result['frames'], 1)
+
     def test_missing_and_duplicate_frames(self):
         start = [(0, 'start', 'join')]
         self.assertEqual(report.summarize(start)['status'], 'incomplete')
