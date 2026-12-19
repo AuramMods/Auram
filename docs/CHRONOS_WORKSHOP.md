@@ -43,6 +43,8 @@ The [one-slot replay](#who-gets-the-last-slot) shows nearby requests getting
 capacity before distant ones. The distant villagers still acted on time.
 The [mixed replay](#live-work-versus-forecasts) shows why completed cooking
 comparisons must give back their slots before the next admission decision.
+Under [repeated budget losses](#repeated-budget-losses), a distant chunk can
+now win a slot even if a nearer chunk keeps asking for it.
 The [explorer map trial](#explorer-map-previews) measures a different cost:
 creating a new preview, not maintaining an existing map or ticking machines.
 Sharing calculations inline cut owner CPU from 6.13 to 2.60 ms per preview
@@ -3195,6 +3197,76 @@ and map item retained the hooks listed in the menu replay. AuramChronos
 
 - Production `1706e5cbf1430fcdbebaae1742aa5fb2ef4bf377867049a4cd2993d1fcab48ad`
 - Smoke `5d175c1729a4216fd9a8f7bb17a0159530473edc997d584ba8cfc22e04f3e771`
+
+## Repeated budget losses
+
+**Distance alone let one chunk win all 12 contests in a regression test.**
+With one free slot and three live chunks, the nearest now wins the first
+three. The other two win the next two. Three requests from the same chunk
+count as one lost opportunity. [The rule](CHRONOS_PORTING.md#schedule-work-for-a-future-call)
+affects optional work only. It never queues a missed tick for later.
+
+In the [one-slot mixed replay](CHRONOS_LAB.md#live-work-versus-forecasts),
+the longest streak fell from 16 denied opportunities in an offline replay
+of distance order to 3 in the actual run. Both use the **same requests**.
+These counts refer to deadlines where a chunk asked for work, not elapsed
+ticks. Three is not a guaranteed maximum. Multiple waiting chunks can
+compete, and the lane remembers only 256 of them.
+
+The live window had 143 contests and 54 solo cooking forecasts. The server
+used 141 of 143 worker orders, including 13 of the 14 that beat a nearer
+live request. At tick 1414, chunk `20,-1` at 12.30 blocks beat `20,0` at
+1.80 blocks after three losses. The server accepted `Chronos-1`'s order.
+At 1416 neither sensor call used the promoted answer. Both ran synchronously
+with stale inputs. The lane declined 335 requests before capture. Of 599
+sensor calls, 111 ran inline due to budget, 84 had stale inputs, 62 were
+cold and 201 reused a prior order. Shadow had zero promotions. All five
+windows matched 215 machine rows and completed 12 smelts each.
+
+**The change did not fix slow ticks.** The one-slot inline and one-worker
+windows used 30.49 and 31.33 ms of server CPU per tick. Their p95s were
+34.68 and 41.61 ms. Both missed the 25 ms target. At step 250 the worker
+window took 101.38 ms. The server spent 43.07 ms of CPU on 39 path
+requests that tick. The JVM also recorded 18 ms of GC. The worker sorted
+items, not paths.
+Across the entire window, admission and dispatch took 5.17 ms on the server.
+Workers spent 6.73 ms of CPU, including .76 ms unused. Off, observe, shadow,
+inline and one worker had 6, 3, 6, 4 and 5 ticks over 50 ms respectively.
+Off had three other spikes over 100 ms and observe had one. None of the
+five spikes had a generation or travel marker. The AI made 601 inline and
+599 one-worker sensor calls. These traced windows cannot establish speed.
+
+With the normal 256 slots, the server accepted results from all configured
+workers. An overlap counts a pair of accepted orders from different chunks
+and threads whose computation intervals intersected. It does not measure
+time saved. The machine observations matched again. Each window completed
+12 smelts. Sensor calls varied from 598 to 601.
+
+| Workers | Accepted orders | Overlapping pairs | Server CPU ms/t | Full p50 / p95 / p99 / max ms | >50 / >100 ms |
+|---|---:|---:|---:|---|---:|
+| Inline | 0 | 0 | 30.54 | 27.77 / 37.12 / 76.66 / 99.13 | 3 / 0 |
+| One | 364 | 0 | 30.72 | 28.38 / 36.59 / 73.97 / 94.87 | 3 / 0 |
+| Two | 341 | 117 | 29.93 | 27.58 / 36.03 / 80.09 / 88.01 | 4 / 0 |
+| Four | 384 | 247 | 29.56 | 27.14 / 34.27 / 69.92 / 98.33 | 3 / 0 |
+
+The off, observe and shadow controls had 9, 6 and 3 ticks over 50 ms.
+One, two and one exceeded 100 ms respectively, without GC, generation or
+travel markers. Both saves reopened with all sites off after 60 ticks.
+
+December 18, 2026. Integrated Auram 2133 `358a20d816d849dc7d0320f97f278040c0474bb7`,
+AuramChronos `80192192d3765357a1fcb041bfb325a2f94c0c1f`. Same stopped world,
+16-core M4 Max, Forge 47.4.10, Temurin 17.0.18 and 20 GiB G1 as the
+[mixed replay](#live-work-versus-forecasts). Run the [two lab commands](CHRONOS_LAB.md#live-work-versus-forecasts)
+in order. Each window has 100 warmup ticks and 200 measured ticks. Both
+launches loaded 715 entries. Six-second samples found no competing JVM.
+Local `/private/tmp/chronos-turns.aFRqFHe6` contains `run.sh`, `turns-shared`,
+`turns-workers`, both CSV exports, `verified-shared.json`, `verify-workers.txt`
+and the transformed `NearestItemSensor` and `AbstractFurnaceBlockEntity`
+disassembly. Loaded SHA-256:
+
+- Core 1.0.429 `fb4e83d95cd50b0921bd66873bb8b8dc6cbc63cab5b43f1667add673d9e267d7`
+- Chronos 1.0.0 `4c1b0d63d8b6502d8429dfe9d1792af3db67469915f6bef3e82d4eadea0c2132`
+- Smoke `a6b1874be62bf86eaf60d22f0cf51e534f4af30dc7edad95e31226ae0b589b3d`
 
 ## Recommendation
 

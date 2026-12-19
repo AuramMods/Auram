@@ -1209,9 +1209,18 @@ The verifier expects this single-site fixture, not a general trace. It
 checks the winner at each contested deadline, accounts for every capacity
 decline and requires real synchronous fallbacks. `linked` counts winners
 matched by queue timestamp, chunk and use tick. In shadow this means a
-comparison only. Capture stores whole contested groups up to the smaller
-of 4,096 candidates and the capture limit. The verifier rejects dropped
-groups. See [results and limits](CHRONOS_WORKSHOP.md#who-gets-the-last-slot).
+comparison only. Capture stores whole groups up to the smaller of 4,096
+candidates and the capture limit. The verifier rejects dropped groups.
+See [results and limits](CHRONOS_WORKSHOP.md#who-gets-the-last-slot).
+
+Captures with `promoteAfter` include uncontested deadlines because a solo
+win clears prior losses. Both one-slot checks reconstruct each live chunk's
+`misses` before ranking the next group. `promoted` counts decisions that
+differ from distance order. `promotedUses` counts those the server used.
+Compare `maxLosses` to `distanceOnlyMaxLosses` for the longest streak of
+denied opportunities on the same requests. These are not elapsed ticks or
+time saved. Older captures omit solo wins, so neither check estimates their
+loss streaks. See [repeated budget losses](CHRONOS_WORKSHOP.md#repeated-budget-losses).
 
 ### Live work versus forecasts
 

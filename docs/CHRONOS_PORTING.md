@@ -411,11 +411,24 @@ existing `PredictionLane`. Neither schedules or skips the mob's turn.
 requests get a chance to reserve capacity**. The shared group contains at
 most 96 villager scans, 256 route notices and 32 cooking batches. Live work
 goes before comparisons. Within each class use earliest deadline, chunk turn,
-higher inherited priority, shorter player distance and original arrival.
+higher inherited priority, repeated losses, shorter player distance and original arrival.
 A chunk with held tickets starts that many turns later. This cannot preempt
 already reserved jobs, including direct submissions during gameplay.
 Running jobs keep their memory charge even if the owner retires them.
 See the [mixed replay](CHRONOS_LAB.md#live-work-versus-forecasts).
+
+The lane counts a loss when a live request in round zero hits the job,
+byte or copy budget. Requests from the same dimension and chunk earn at
+most one loss per deadline. Any successful live reservation in the group
+resets the count, even without competition. After three losses, the chunk
+with more losses wins before distance breaks ties. A gap of more than 20
+ticks between deadlines resets priority. The lane remembers at most 256
+areas and evicts the oldest loss first. Shadow requests neither earn nor
+spend priority. A failed capture earns nothing.
+
+This history belongs to the lane, not the binding. It affects admission
+only. It contains no job, snapshot or promise to run a chunk later.
+Closing the lane clears it. See [repeated budget losses](CHRONOS_WORKSHOP.md#repeated-budget-losses).
 
 Count `lane.arbitrationNanos` once per window. It includes shared sorting,
 reservation, capture and submission. Do not add `copiedNanos` again.

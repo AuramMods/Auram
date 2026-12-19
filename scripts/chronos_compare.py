@@ -441,6 +441,48 @@ def forage_proof(trace, ticks):
     return dict(orders=len(seen), pairs=sum(1 for _ in overlaps(spans)))
 
 
+def replay_turns(group, waiting, distance_only):
+    """Reconstruct a one-slot deadline from arrival order and earlier decisions."""
+    deadline = group[0]['deadline']
+
+    def area(job):
+        return tuple(job['area'][key] for key in ('dimension', 'chunkX', 'chunkZ'))
+
+    def shadow(job):
+        return job['source']['purpose'] == 'SHADOW'
+
+    def prior(history, job):
+        last, losses = history.get(area(job), (deadline, 0))
+        return losses if not shadow(job) and 0 < deadline - last <= 20 else 0
+
+    def rank(job):
+        losses = prior(waiting, job)
+        if type(job.get('misses')) is not int or job['misses'] != losses:
+            raise ValueError('Invalid area loss history')
+        return shadow(job), -losses if losses >= 3 else 0, job['distance'], job['arrival']
+
+    ranked = sorted(group, key=rank)
+    rounds = Counter()
+    for job in ranked:
+        if job['round'] != rounds[area(job)]:
+            raise ValueError('Invalid chunk turn')
+        rounds[area(job)] += 1
+    if sorted(ranked, key=lambda job: (shadow(job), job['round'])) != group:
+        raise ValueError('Invalid priority order for admitted and declined requests')
+    nearest = sorted(group, key=lambda job: (shadow(job), job['round'], job['distance'], job['arrival']))
+    for history, order in ((waiting, group), (distance_only, nearest)):
+        for job in order:
+            if shadow(job) or job['round']:
+                continue
+            count = prior(history, job)
+            history.pop(area(job), None)
+            if job is not order[0]:
+                if len(history) == 256:
+                    history.pop(next(iter(history)))
+                history[area(job)] = deadline, count + 1
+    return nearest[0] is not group[0]
+
+
 def admission_proof(trace, shared=False):
     lane, log = trace['lane'], trace['admissions']
     if lane['jobLimit'] != 1 or lane['highWater'] != 1 or log['dropped'] or not log['groups']:
@@ -448,29 +490,47 @@ def admission_proof(trace, shared=False):
     uses = {span['prediction']['queued']: span for span in trace['spans']
             if span['site'] == 'FORAGE' and span['reason'] in ('accepted', 'worker-matched')}
     deadlines, reservations = set(), set()
-    denied = reordered = linked = cross_chunk = mixed = mixed_used = 0
+    denied = reordered = linked = cross_chunk = mixed = mixed_used = contested = 0
+    aging = 'promoteAfter' in log
+    if aging and (log['promoteAfter'] != 3 or len(log['groups']) != lane['submitted']):
+        raise ValueError('Missing reservations or unexpected promotion threshold')
+    waiting, distance_only, last = {}, {}, None
+    promoted = promoted_uses = max_losses = max_distance_losses = 0
     live = trace['modes']['FORAGE'] == 'APPLY'
     sensor = dict(site='FORAGE', purpose='LIVE' if live else 'SHADOW')
     forecast = dict(site='COOKING', purpose='SHADOW')
     for group in log['groups']:
-        if (len(group) < 2 or sorted(job['arrival'] for job in group) != list(range(len(group)))
+        if (not group or not aging and (len(group) < 2 or any('misses' in job for job in group))
+                or sorted(job['arrival'] for job in group) != list(range(len(group)))
                 or any(job['inherited'] or job.get('distance') is None or not isfinite(job['distance']) or job['distance'] < 0
                        or job['deadline'] != group[0]['deadline'] for job in group)):
             raise ValueError('Invalid competition for a single deadline')
         cooking = [job for job in group if job.get('source') == forecast]
-        if shared and (len(cooking) > 1 or any(job.get('source') not in (sensor, forecast) for job in group)):
+        if (shared or aging) and (len(cooking) > 1 or any(job.get('source') not in (sensor, forecast) for job in group)):
             raise ValueError('Unexpected source or live/shadow classification')
         if not shared and cooking:
             raise ValueError('Use --verify-shared for cooking and sensor competition')
-        mixed += bool(cooking)
         winner = group[0]
         queued, deadline = winner.get('queued'), winner['deadline']
-        expected = min(group, key=lambda job: (live and job.get('source') == forecast, job['distance'], job['arrival']))
+        promotion = False
+        if aging:
+            if last is not None and deadline <= last:
+                raise ValueError('Out-of-order deadlines')
+            last = deadline
+            promotion = replay_turns(group, waiting, distance_only)
+            promoted += promotion
+            max_losses = max(max_losses, max((losses for _, losses in waiting.values()), default=0))
+            max_distance_losses = max(max_distance_losses, max((losses for _, losses in distance_only.values()), default=0))
+        elif winner != min(group, key=lambda job: (live and job.get('source') == forecast, job['distance'], job['arrival'])):
+            raise ValueError('Highest priority request did not get the only slot')
         if (deadline in deadlines or queued is None or queued in reservations or any(job.get('queued') is not None for job in group[1:])
-                or winner['round'] != 0 or winner != expected):
+                or winner['round'] != 0):
             raise ValueError('Highest priority request did not get the only slot')
         deadlines.add(deadline)
         reservations.add(queued)
+        contest = len(group) > 1
+        contested += contest
+        mixed += contest and bool(cooking)
         denied += len(group) - 1
         first = next(job for job in group if job['arrival'] == 0)
         overtook = first != winner
@@ -480,16 +540,21 @@ def admission_proof(trace, shared=False):
             if (shared and winner['source'] != sensor or span['tick'] != deadline
                     or any(span[key] != winner['area'][key] for key in ('dimension', 'chunkX', 'chunkZ'))):
                 raise ValueError('Worker use does not match admitted chunk and deadline')
-            linked += 1
-            mixed_used += bool(cooking)
+            linked += contest
+            promoted_uses += promotion
+            mixed_used += contest and bool(cooking)
             cross_chunk += overtook and first['area'] != winner['area']
     if lane['declined'] != {'jobs': denied} or not shared and not cross_chunk:
         raise ValueError('Missing cross-chunk use or unaccounted capacity declines')
     fallback = trace['stats']['FORAGE']['outcomes'].get('budget', 0)
     if live and not fallback:
         raise ValueError('No synchronous fallback after budget exhaustion')
-    result = dict(contested=len(deadlines), reordered=reordered, linked=linked, overtookOtherChunkAndLinked=cross_chunk,
+    result = dict(contested=contested, reordered=reordered, linked=linked, overtookOtherChunkAndLinked=cross_chunk,
                   declined=denied, budgetFallbacks=fallback)
+    if aging:
+        if not uses.keys() <= reservations:
+            raise ValueError('Worker use without a reservation')
+        result.update(promoted=promoted, promotedUses=promoted_uses, maxLosses=max_losses, distanceOnlyMaxLosses=max_distance_losses)
     if shared:
         forecasts = trace['forecasts']
         if (not mixed or live and not mixed_used or not forecasts['verified']

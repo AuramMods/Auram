@@ -758,6 +758,38 @@ class ChronosTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 admission_proof(trace | change)
 
+    def test_one_slot_replays_losses_instead_of_trusting_priority_claims(self):
+        use = dict(sample('Chronos-1', 9, 100, 200), site='FORAGE')
+        sensor = dict(site='FORAGE', purpose='LIVE')
+        near = dict(area=dict(dimension=use['dimension'], chunkX=1, chunkZ=0), distance=1, arrival=0,
+                    inherited=0, round=0, source=sensor, misses=0)
+        far = dict(near, area=dict(near['area'], chunkX=9), distance=10, arrival=1)
+        groups = [[dict(near, deadline=tick, queued=tick), dict(far, deadline=tick, misses=tick - 18),
+                   dict(far, deadline=tick, misses=tick - 18, round=1, arrival=2)] for tick in range(18, 21)]
+        groups.append([dict(far, deadline=21, misses=3, queued=2), dict(near, deadline=21)])
+        groups.append([dict(near, deadline=22, queued=22, misses=1)])
+        groups.append([dict(near, deadline=23, queued=23), dict(far, deadline=23)])
+        groups.append([dict(near, deadline=44, queued=44), dict(far, deadline=44)])
+        trace = dict(modes={'FORAGE': 'APPLY'}, lane=dict(jobLimit=1, highWater=1, submitted=7, declined={'jobs': 9}),
+                     stats={'FORAGE': dict(outcomes={'budget': 9})}, spans=[use],
+                     admissions=dict(groups=groups, dropped=0, promoteAfter=3))
+        proof = admission_proof(trace)
+        self.assertEqual((6, 1, 1, 3), tuple(proof[key] for key in ('contested', 'promoted', 'promotedUses', 'maxLosses')))
+        self.assertEqual(5, proof['distanceOnlyMaxLosses'])
+        for index, job, changes in [(1, 1, dict(misses=2)), (1, 2, dict(round=0)), (2, 2, dict(misses=-1)),
+                                    (3, 0, dict(misses=4)), (3, 0, dict(source=dict(sensor, purpose='SHADOW'))),
+                                    (4, 0, dict(misses=0)), (5, 0, dict(misses=1)), (6, 1, dict(misses=1))]:
+            broken = [list(group) for group in groups]
+            broken[index][job] = dict(broken[index][job], **changes)
+            with self.assertRaises(ValueError):
+                admission_proof(dict(trace, admissions=dict(trace['admissions'], groups=broken)))
+        for changes in (dict(promoteAfter=1), dict(groups=groups[:-1]), dict(groups=groups[::-1])):
+            with self.assertRaises(ValueError):
+                admission_proof(dict(trace, admissions=dict(trace['admissions'], **changes)))
+        bad = [*groups[:3], [dict(near, deadline=21, queued=2), dict(far, deadline=21, misses=3)], *groups[4:]]
+        with self.assertRaisesRegex(ValueError, 'priority'):
+            admission_proof(dict(trace, admissions=dict(trace['admissions'], groups=bad)))
+
     def test_shared_slot_prefers_live_over_nearer_shadow_and_reconciles_both(self):
         use = dict(sample('Chronos-1', 1, 100, 200), site='FORAGE')
         live = dict(arrival=1, area=dict(dimension=use['dimension'], chunkX=1, chunkZ=0), deadline=21,
