@@ -2041,6 +2041,39 @@ The CSV includes row completions and server-wide park, skip and write counts.
 Compare `apply1` to `apply0` for the worker cost. Off changes the machine
 settings as well. See [the combined replay](CHRONOS_WORKSHOP.md#scheduling-and-worker-overlap).
 
+### Competing forecasts
+
+Use the `preview` function and `scheduled` array above. Keep both bases and
+eight copies. Two diagnostic cooking batches reserve the two available
+slots before most new map previews. This is a pressure test, not a timing
+trial. The first map is cold, the next reuses coordinates and the third
+uses an unsupported scale.
+
+```bash
+pressure=$(preview off,shadow1,apply0,apply1,apply2,apply4,off "${scheduled[@]}" \
+  --jvm=-Dlab.forecasts=true --jvm=-Dlab.jobs=2 --jvm=-Dlab.workshop=8 \
+  --jvm=-Dlab.warmup=100 --jvm=-Dlab.ticks=220 --jvm=-Dlab.capture=65536 \
+  --jvm=-Dlab.dispatch=true --jvm=-Dlab.orderReplay=true --jvm=-Dlab.census=true \
+  --jvm=-Dlab.workshopReplay=true --jvm=-Dlab.mapReplay=true)
+python3 scripts/chronos_maps.py "$pressure"
+python3 scripts/chronos_report.py "$pressure/3-apply1-trace.json" /tmp/pressure.html \
+  --baseline "$pressure/0-off-ticks.json" --excerpt
+```
+
+Check `windows[].pressure` under each launch. The scorer pairs the preview
+at server tick start with the two cooking reservations due at the upcoming
+world tick. It checks actual worker receipts, not just reclaimed slots.
+`shadow1` must reclaim none. The only reservations allowed at export are
+the final two cooking batches, if present. The standard replay still
+requires an empty lane. For the [old production jar](CHRONOS_WORKSHOP.md#when-comparisons-fill-the-pool)
+with the new smoke driver, add `--pressure-baseline` to the scorer to
+require zero recoveries. Do not pass that flag to test a fix.
+
+`/chronos status` reports current forecast reservations and cumulative
+yields. The report separates these from actual list visits skipped. Run
+`/chronos off` to clear the session. Omit `forecasts` and `jobs` for the
+normal workshop and default limits.
+
 ### Open a sleeping box
 
 Use a stopped **integrated** `world` from [Ground navigation](#ground-navigation),

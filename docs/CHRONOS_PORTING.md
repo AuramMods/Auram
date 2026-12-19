@@ -420,9 +420,10 @@ requests get a chance to reserve capacity**. The shared group contains at
 most 96 villager scans, 256 route notices and 32 cooking batches. Live work
 goes before comparisons. Within each class use earliest deadline, chunk turn,
 higher inherited priority, repeated losses, shorter player distance and original arrival.
-A chunk with held tickets starts that many turns later. This cannot preempt
-already reserved jobs, including direct submissions during gameplay.
-Running jobs keep their memory charge even if the owner retires them.
+A chunk with held tickets starts that many turns later. Ranking a group
+does not displace existing reservations. A direct request due now has a
+separate [pressure rule](#disposable-comparisons). Running jobs keep their
+memory charge even if the owner retires them.
 See the [mixed replay](CHRONOS_LAB.md#live-work-versus-forecasts).
 
 The lane counts a loss when a live request in round zero hits the job,
@@ -443,6 +444,26 @@ reservation, capture and submission. Do not add `copiedNanos` again.
 `forage.dispatchNanos` and route `prepareNanos` now measure the separate
 owner preparation before shared dispatch. `lane.batches(source)` counts
 multi-ticket batches, not the number of predictions in a cooking snapshot.
+
+### Disposable comparisons
+
+Use `offerForecast` instead of `offer` only for a `SHADOW` comparison you
+can forget without changing game state. `CookingForecast` keeps the returned
+`Forecast` handle on the owner, not a second copy of the ticket or its data.
+Return `null` on rejection. Otherwise return `forecast.ticket()` to the
+admission group. Read the handle again at each use. If the ticket is gone,
+skip the comparison. Retirement, expiry and closing the session clear the
+handle. Only the kernel duration survives for accounting.
+
+Tag direct requests with their actual purpose, including shadow map reads.
+A `LIVE` offer due this tick can reclaim **one** finished, unconsumed
+forecast if it solves the job, byte and area limits together. The owner
+checks at most 32 handles and prefers the lowest priority eligible ticket.
+The worker must already have released its share. Queued jobs, running jobs,
+ordinary tickets and consumed results are ineligible. A duplicate, late
+request, invalid size or exhausted capture budget cannot trigger a reclaim.
+If the new capture fails, use the synchronous path. Do not rerun the lost
+comparison. See the [two-slot replay](CHRONOS_LAB.md#competing-forecasts).
 
 ## Submit a prediction
 

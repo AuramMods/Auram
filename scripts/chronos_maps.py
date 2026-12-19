@@ -32,7 +32,41 @@ def pixels(actions, steps, replay):
     return result
 
 
-def bands(trace, mode, ticks, actions, replay, capture, combined=False, scheduler=False):
+def forecast_pressure(trace, spans, mode, last_tick, baseline=False):
+    lane, forecasts, admissions = trace['lane'], trace['forecasts'], trace['admissions']
+    groups = admissions['groups']
+    if lane['jobLimit'] != 2 or admissions['dropped'] or lane['highWater'] > 2:
+        raise ValueError('Expected complete two-slot admission history')
+    deadlines = {}
+    for group in groups:
+        if (len(group) != 2 or group[0]['area'] == group[1]['area'] or group[0]['deadline'] in deadlines
+                or any(job['source'] != dict(site='COOKING', purpose='SHADOW') or not job.get('queued')
+                       or job['deadline'] != group[0]['deadline'] for job in group)):
+            raise ValueError('Expected two admitted cooking chunks per forecast round')
+        deadlines[group[0]['deadline']] = max(job['queued'] for job in group)
+    held = 2 if last_tick + 1 in deadlines else 0
+    batches = len(groups) * 2
+    if (lane['held'] != held or lane['bytes'] != held * 4096 or lane['queue'] or lane['running']
+            or not baseline and (lane.get('forecastHeld') != held or lane.get('forecastBytes') != lane['bytes'])
+            or forecasts['batches'] != batches or forecasts['submitted'] != batches * 8
+            or forecasts['declined'] or bool(forecasts['verified']) != bool(lane['workers'])):
+        raise ValueError('Unaccounted reservations or missing smoker comparisons')
+    attempts = [span for span in spans if lane['workers'] and span['slot'] > 1 and span['reason'] != 'reused']
+    contested = [span for span in attempts if deadlines.get(span['tick'] + 1, float('inf')) <= span['start']]
+    by_tick = Counter(span['tick'] for span in attempts if span['reason'] != 'declined')
+    submitted = sum(by_tick.values())
+    recovered = sum(span['reason'] != 'declined' for span in contested)
+    accepted = sum(span['reason'] == 'accepted' for span in contested)
+    declines = len(attempts) - submitted
+    live = not baseline and mode.startswith('apply') and lane['workers'] > 0
+    if (lane['submitted'] != batches + submitted or lane['declined'] != ({'jobs': declines} if declines else {})
+            or max(by_tick.values(), default=0) > 2 or bool(contested) != bool(lane['workers'])
+            or lane.get('forecastYields', 0) != recovered or bool(recovered) != live or bool(accepted) != live):
+        raise ValueError('Forecast yields do not match contested live requests')
+    return dict(batches=batches, contested=len(contested), yielded=recovered, accepted=accepted)
+
+
+def bands(trace, mode, ticks, actions, replay, capture, combined=False, scheduler=False, pressure=False, baseline=False):
     workers = int(mode[-1])
     state = mode[:-1].upper()
     lane, stats = trace['lane'], trace['stats']['EXPLORER']
@@ -52,9 +86,11 @@ def bands(trace, mode, ticks, actions, replay, capture, combined=False, schedule
                 or any(sleep.get(key, 0) <= 0 for key in ('parked', 'skipped', 'writes'))
                 or sleep['skipped'] > (len(ticks) - 1) * sleep['parked']):
             raise ValueError('Missing scheduler activity, skips or write wakes')
+    if pressure:
+        expected.update(FURNACE='SHADOW', SMOKER='SHADOW')
     if (active != expected or lane['workers'] != workers or trace['dropped'] or
             (not capture and trace['spans']) or outcomes.get(used, 0) > lane['completed'] or
-            any(lane[field] for field in ('held', 'bytes', 'queue', 'running')) or
+            (not pressure and any(lane[field] for field in ('held', 'bytes', 'queue', 'running'))) or
             stats['calls'] != count or stats['units'] != count * 2048 or sum(outcomes.values()) != count or
             outcomes.get('reused', 0) != 8 * int(replay) or
             outcomes.get('inline', 0) != fresh * (1 if workers else 8) or
@@ -99,6 +135,8 @@ def bands(trace, mode, ticks, actions, replay, capture, combined=False, schedule
                   selectionMs=stats['nanos'] / 1e6, lane=lane)
     if scheduler:
         result['globalSleep'] = sleep
+    if pressure:
+        result['pressure'] = forecast_pressure(trace, spans, mode, ticks[-1]['serverTick'], baseline)
     return result
 
 
@@ -181,7 +219,7 @@ def timing_csv(result, output):
             writer.writerow({key: round(value, 6) if isinstance(value, float) else value for key, value in row.items()})
 
 
-def score(directories, timing, cold_first=False):
+def score(directories, timing, cold_first=False, pressure_baseline=False):
     if len({directory.resolve() for directory in directories}) != len(directories):
         raise ValueError('Repeated launch')
     expected = reference = workload = None
@@ -200,6 +238,10 @@ def score(directories, timing, cold_first=False):
         replay = options.get('mapReplay') == 'true'
         combined = options.get('combined') == 'true'
         scheduler = options.get('scheduler') == 'true'
+        pressure = options.get('forecasts') == 'true'
+        if (pressure_baseline and not pressure or pressure and (not scheduler or not replay or timing
+                or options.get('jobs') != '2' or options.get('workshop') != '8')):
+            raise ValueError('Forecast pressure requires a two-slot, eight-copy scheduler replay')
         box_menu = options.get('boxMenu') == 'true'
         if box_menu and (not scheduler or timing or not replay):
             raise ValueError('Box interactions require a captured scheduler replay')
@@ -274,7 +316,8 @@ def score(directories, timing, cold_first=False):
                 detail['cold'] = pooled([ticks])
             if mode != 'off':
                 trace = json.loads(trace_path.read_text())
-                detail.update(bands(trace, mode, ticks, actions, replay, capture, combined, scheduler))
+                detail.update(bands(trace, mode, ticks, actions, replay, capture, combined, scheduler,
+                                    pressure, pressure_baseline))
             if box_menu:
                 opened = menu_responses(responses, index, mode, (40, 140))
                 samples = json.loads((directory / f'{prefix}-box.json').read_text())
@@ -337,10 +380,11 @@ if __name__ == '__main__':
     comparison = parser.add_mutually_exclusive_group()
     comparison.add_argument('--timing', action='store_true')
     comparison.add_argument('--cold-first', action='store_true', help='Report the first off workshop separately; require another off reference')
+    comparison.add_argument('--pressure-baseline', action='store_true', help='Require the pre-fix replay with no reclaimed slots')
     args = parser.parse_args()
     if args.csv and not args.timing:
         parser.error('--csv requires --timing')
-    result = score(args.launches, args.timing, args.cold_first)
+    result = score(args.launches, args.timing, args.cold_first, args.pressure_baseline)
     if args.csv:
         with args.csv.open('w', newline='') as output:
             timing_csv(result, output)

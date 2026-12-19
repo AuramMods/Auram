@@ -414,7 +414,7 @@
                 : "fallback";
       let zoom = true,
         area = null;
-      const capacity = data.lane?.jobLimit === 1 ? " · 1 job slot" : "";
+      const capacity = data.lane?.jobLimit ? ` · ${data.lane.jobLimit} job slot${data.lane.jobLimit === 1 ? "" : "s"}` : "";
       text("file", `${data.name} · ${data.lane?.workers ?? "—"} ${data.lane?.workers === 1 ? "worker" : "workers"}${capacity}`);
       const terrain = data.terrain, proof = terrain?.proof;
       const machineOnly = data.spans.length > 0 && data.spans.every((span) => ["PICKUP", "BOTTLES"].includes(span.site));
@@ -429,12 +429,13 @@
         ["Inline strips", survey.inline],
         ["Late strips", survey.late],
         ["Lane unused CPU (µs)", us(data.lane?.unusedCpu)],
-      ] : mapsOnly ? [
-        ["Worker bands used", data.counts.accepted ?? 0],
-        ["Shadow worker bands", data.counts["shadow-worker"] ?? 0],
-        ["Inline bands", data.counts.inline ?? 0],
-        ["Cached bands", data.counts.reused ?? 0],
-        ["Late bands", data.counts.late ?? 0],
+      ] : mapsOnly || data.explorer ? [
+        ...Object.entries({accepted: "Worker bands used", "shadow-worker": "Shadow worker bands", inline: "Inline bands",
+          reused: "Cached bands", late: "Late bands", declined: "Declined bands"})
+          .map(([reason, label]) => [label, (data.explorer ?? data.counts)[reason] ?? 0]),
+        ...(data.sleep?.skipped ? [["List visits skipped · server", data.sleep.skipped]] : []),
+        ...(data.lane?.forecastYields == null ? [] : [["Forecast slots reclaimed", data.lane.forecastYields],
+          ["Forecasts still held", data.lane.forecastHeld]]),
         ["Overlapping pairs", data.pairs],
         ["Unused worker CPU (µs)", us(data.lane?.unusedCpu)],
       ] : data.idleOnly ? [
@@ -484,7 +485,7 @@
       }
       let scope = "Overlaps count only applied orders from different workers and chunks.";
       if (survey) scope = "Survey strips cover 4,096 coordinates each. Update totals have no duration. The owner still reads biomes and paints the map.";
-      else if (mapsOnly) scope = "Each band selects 2,048 biome coordinates. Owner bars exclude live biome reads and painting. Chunks mark the first pixel.";
+      else if (mapsOnly || data.explorer) scope = "Each band selects 2,048 biome coordinates. Band timing excludes live biome reads and painting. Chunks mark the first pixel. A reclaimed slot discards a comparison, not a machine tick.";
       else if (machineOnly) scope = "Inner operations only. Native tickers still run. Pickup reuse includes live queries, not transfers.";
       else if (data.idleOnly) scope = data.sleep
         ? "Sleep totals cover the whole server. Bars time checks, not saved CPU. The parking visit is not a skipped list visit."

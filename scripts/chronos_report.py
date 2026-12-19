@@ -226,7 +226,9 @@ def load(path, excerpt):
         if job := span.get('prediction'):
             for stamp in ('start', 'end', 'queued'):
                 job[stamp] -= base
+    explorer = trace.get('stats', {}).get('EXPLORER', {})
     return dict(name=path.stem.removesuffix('-trace'), spans=spans, counts=counts, dropped=trace['dropped'],
+                explorer=explorer.get('outcomes') if explorer.get('calls') else None,
                 lane=trace.get('lane'), focus=focus, pairs=pairs, overlap=best[2] if best else None, excerpt=excerpt,
                 terrain=terrain, bursts=bursts, forage=trace.get('forage'), survey=survey, idleOnly=idle_only,
                 sleep=trace.get('sleep'), activity=activity)

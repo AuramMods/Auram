@@ -3369,6 +3369,79 @@ contained the Chronos hazard hook in each launch. SHA-256:
 - After production `e69d5e0cfb6028801ff0b4ca5d001deee7f900940458f62b41aa6596c88d0937`
 - After smoke `ced00ebdd886ca5d2daaae97436494f87a05695917877a28aa9abc3b7dcf746d`
 
+## When comparisons fill the pool
+
+**The workers were idle but the scheduler was full.** Two chunks of smokers
+had finished their diagnostic calculations. The owner kept both answers
+until the end of the next tick. A map preview at the start of that tick
+could not submit any work. Sorting the worker queue could not help because
+the request never reached the queue.
+
+The [two-slot replay](CHRONOS_LAB.md#competing-forecasts) ran nine fresh
+scale-2 previews per window. Each has one inline band and seven requests.
+Six previews arrived with both slots occupied by cooking comparisons.
+The other three used both slots even before the fix. Each row below held
+for **each** of one, two and four workers, not the sum across modes.
+
+| Live preview measure | Before | After |
+|---|---:|---:|
+| Worker answers used during contention, out of 42 requests | 0 | 12 |
+| Worker answers used across all 63 requests | 6 | 18 |
+| Immediate inline fallbacks on reservation denial | 57 | 45 |
+| Cooking batches admitted | 434 | 434 |
+| Individual cooking comparisons verified | 3,424 | 3,328 |
+
+The owner gave up 12 finished comparisons of eight smokers each. It did
+not give up any smelting progress. The map shadow control reclaimed zero
+slots and still used six worker answers for comparison. Both parallel live
+windows had nine pairs of overlapping answers after the change. The 45
+remaining denials are expected: seven requests compete for two slots at
+once. No job exceeded the limit, and no pending map result survived export.
+The two final cooking batches accounted for all 8,192 retained bytes.
+
+All seven windows per run matched the native reference and the other build
+on 31,680 ordered station observations, seven order markers, 632 transfers,
+32 smelts and all pixels from 11 actions. In each active window the existing
+scheduler skipped 3,120 campfire and 3,456 box visits in the fixture. Those
+are not new savings. One worker spent 4.225 ms of CPU in 220 ticks after
+the change, including forecasts and 2.679 ms of unused work. This proves
+priority under pressure, **not a tick-time improvement**. Without optional
+forecasts there is no reservation to reclaim. Repeating the [map timing
+trial](#how-much-time-could-the-worker-save) cannot measure this policy.
+
+The first scored off tick (server tick 141) took 148.12 ms before and
+197.87 ms after. Both missed the 100 ms target with no recorded generation,
+travel or GC. All other ticks stayed below 50 ms. These captured runs are
+not paired timing evidence. The baseline overlapped Gradle builds.
+
+December 18, 2026. Auram 2133 `e58b4cb3b73560893780c87e4380702f13dd52fc`,
+AuramChronos `a2d08009153390126972a34b49ed5e257d359b78` with the new smoke
+switches versus `2f7ccd8f569ab57b7925c69852b85cc6d39153c1`. M4 Max, 16 cores,
+Temurin 17.0.18, G1 2–12 GiB, 628 loaded entries, seed 104729. Apart from
+the two lab artifacts all 569 installed jar hashes matched. Exported
+`MapItem`, `Level` and `AbstractFurnaceBlockEntity` bytecode contained
+the preview, dispatch and cooking hooks in both runs. SHA-256:
+
+- Stopped `level.dat` `114e3d29bb439a1e7db259cbf4dd8b2f78f86017c9954afeebf2f21aadc2ded7`
+- Core 1.0.430 `ab1258395c679fcf054f88b049a43cf172f39cd9f946bd2757f211d47c6e3103`
+- Before production `3ec7433656dcee0a00658b69a97d7100552f4005be3c8e4fc7bda633450af2ac`
+- Before smoke `1470ab57a894d942aebf392a261c3dc6feadbc53b33184d5e0898da9ce64b107`
+- After production `f5e6c3f95c9574708e851b873e2c5d93f296f34da16c35e897b497b34a0e7064`
+- After smoke `87cd6af6600f95c919bec91a1efce9463180311ae80e90e34ec9f502a4a0e0f0`
+
+The [normal-limit control](CHRONOS_LAB.md#sleeping-machines-with-worker-jobs)
+had the same gameplay results, no forecasts, no yields and zero retained
+jobs. One worker supplied 49 of 63 requested bands. The other 14 fell back
+immediately. Two and four workers supplied all 63, with 48 and 119
+overlapping pairs. Only the first off tick exceeded 50 ms (145.81 ms, no
+GC, generation or travel). Other JVMs were active during this control.
+
+Local root `/private/tmp/chronos-live.vhITkp1c` holds the launcher `run.sh`,
+`matched-proof` (`chronos-x3zc2eko`), `after-proof` (`chronos-kkq0m516`),
+`after-normal` (`chronos-tg8i8ewh`), `before.json`, `after.json`, `normal.json`,
+`one.html`, `four.html` and six-second process samples. The earlier
+`chronos-kfuni54q` on Core 1.0.429 is not part of the comparison.
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced

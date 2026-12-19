@@ -22,7 +22,7 @@ from chronos_idle import decisions, order_wakes, sleep_proof
 from chronos_rack import check_event, check_turns, menu_window
 from chronos_search import deadline_report, multi_target_report, route_report, screen as search_screen, stage_report
 from chronos_trials import environment, mirrored, owner_savings, trials
-from chronos_maps import band_costs, bands, mirror, pixels, scheduled_workshop, score as map_score, timing_csv
+from chronos_maps import band_costs, bands, forecast_pressure, mirror, pixels, scheduled_workshop, score as map_score, timing_csv
 
 
 def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
@@ -488,6 +488,33 @@ class ChronosTest(unittest.TestCase):
                                    (sleep, 'skipped', 5), (stats['SHULKER'], 'calls', 1), (trace['modes'], 'SLEEP', 'OFF')]:
             with self.subTest(key=key), patch.dict(target, {key: value}), self.assertRaises(ValueError):
                 bands(*args, combined=True, scheduler=True)
+
+    def test_live_preview_must_take_slots_from_real_competing_forecasts(self):
+        group = [dict(deadline=41, area=dict(chunkX=chunk), queued=21,
+                      source=dict(site='COOKING', purpose='SHADOW')) for chunk in (1, 2)]
+        trace = dict(admissions=dict(groups=[group], dropped=0),
+                     forecasts=dict(batches=2, submitted=16, verified=8, declined=0),
+                     lane=dict(workers=1, jobLimit=2, highWater=2, held=0, bytes=0, queue=0, running=0,
+                               forecastHeld=0, forecastBytes=0, forecastYields=2, submitted=4, declined=dict(jobs=5)))
+        spans = [dict(tick=40, start=30, slot=slot, reason='accepted' if slot <= 3 else 'declined') for slot in range(2, 9)]
+        self.assertEqual(forecast_pressure(trace, spans, 'apply1', 42),
+                         dict(batches=2, contested=7, yielded=2, accepted=2))
+        for target, patch_values in [(group[0], dict(queued=31)), (group[0], dict(area=group[1]['area'])),
+                                     (group[1], dict(source=dict(site='FORAGE', purpose='LIVE'))),
+                                     (trace['admissions'], dict(dropped=1)), (trace['forecasts'], dict(verified=0)),
+                                     (trace['lane'], dict(forecastYields=1)), (trace['lane'], dict(forecastBytes=4096)),
+                                     (trace['lane'], dict(held=1)), (trace['lane'], dict(running=1))]:
+            with self.subTest(change=patch_values), patch.dict(target, patch_values), self.assertRaises(ValueError):
+                forecast_pressure(trace, spans, 'apply1', 42)
+        with self.assertRaises(ValueError):
+            forecast_pressure(trace, spans, 'shadow1', 42)
+        for span in spans:
+            span['reason'] = 'declined'
+        trace['lane'].update(submitted=2, forecastYields=0, declined=dict(jobs=7))
+        self.assertEqual(forecast_pressure(trace, spans, 'shadow1', 42)['yielded'], 0)
+        self.assertEqual(forecast_pressure(trace, spans, 'apply1', 42, baseline=True)['accepted'], 0)
+        with self.assertRaises(ValueError):
+            forecast_pressure(trace, spans, 'apply1', 42)
 
     def test_preview_scheduler_rejects_inactive_rows_and_instrumented_timings(self):
         rows = 'OPEN,LOCKED,BLOCKED,FEEDING,BOTTLES,BREW,SMOKE,CAMPFIRE,RACK'
