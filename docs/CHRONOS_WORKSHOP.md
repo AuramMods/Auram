@@ -3554,6 +3554,42 @@ JVM appeared in the load samples. The save reopened with all sites off.
 - Chronos 1.0.0 `ce0478da7dea502948e26748af76804d084bc0dfc8fd17166a499dcd92259205`
 - Smoke `9b89a6d8b43ec8ff6d2cf6de3dc132076bb52ca45cd20c0b6ee28639d55c72eb`
 
+## Water flush replay
+
+**Water routing accounts for much of the slow-tick cost.** In the [eight-deck
+replay](CHRONOS_LAB.md#water-flush-replay), the server spent 13.03 to
+19.59 ms of CPU in water slope searches on all ten ticks over 25 ms.
+Mean search CPU was only .771, .750 and .752 ms/t across the three off
+windows. These are costs, not savings. No worker ran a fluid update.
+
+Each window had 8,576 directional searches on 13 of 160 ticks. All had a
+water tick pending at the origin one turn earlier. 2,496 found an outlet.
+Search order and result fingerprints, bucket counts, water levels and
+pending tick fingerprints matched each step. The decks drained before
+the next cycle. Across 480 measured ticks, full p50/p95/p99/p99.9/max were
+3.60/14.12/28.51/35.65/35.65 ms at 20.00 TPS, none above 50 ms. One
+instrumented launch can't establish a speedup or a production baseline.
+
+**Keep the live search on the server.** The transformed `FlowingFluid`
+consults Cubism's planet layout, Create's water wheel checks and Streams
+Reflowing's flow rules. An earlier spread can also change the next route
+in the same tick. A pending position identifies a chance to prepare work,
+not a snapshot of those dependencies. A future experiment should compare
+detached predictions against the actual directional decisions before
+replacing any call, including when a neighbor changes mid-burst.
+
+December 19, 2026. Auram 2133 `eaae25692bb02761712305215c59109bcb0ee1ca`,
+AuramChronos `a72e9adc699030a5d16fcfb29e8972f76e420a32`, M4 Max, 16 cores,
+Temurin 17.0.18, 20 GiB, Forge 47.4.10, 715 loaded entries. Only the lab JVM
+appeared in load samples. The save reopened with all sites off. See
+`/private/tmp/chronos-flow.fEnKXhbx` for `farm/minecraft`, `farm/run.json`,
+`farm.load`, `scores.txt` and `integrated.asm`. SHA-256:
+
+- Stopped `level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
+- Core 1.0.430 `ab1258395c679fcf054f88b049a43cf172f39cd9f946bd2757f211d47c6e3103`
+- Chronos 1.0.0 `b6acf87d1b4d8420f927014dbe6df45a73726b14c87230d431f550ea5825fa54`
+- Smoke `46ced3f0fa8e1d398491aaae8868f343a2b6286a27d548565746ed11e0bbac3d`
+
 ## One table and one slot
 
 **Choosing a worker count used to change the navigation algorithm.** With

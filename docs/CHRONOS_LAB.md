@@ -1779,6 +1779,55 @@ These [reference counts](CHRONOS_WORKSHOP.md#scheduled-block-ticks) are
 specific to the clean seed and timing above. Extra scheduled blocks change
 the workload. `pulse` labels this lab run, not a production command.
 
+## Water flush replay
+
+Use the [integrated setup](#run-a-paired-replay) with a disposable stopped
+save. The smoke jar places eight stone decks around 320,180,0. Dispensers
+place water, pick it up again and let the decks drain. Use whole 160-tick
+cycles for both warmup and measurement. Chronos stays off. The probe times
+each directional search once, including recursion. After each tick it
+records the water and pending ticks on each deck outside the search timer.
+
+```bash
+client=$(mktemp -d)/client
+python3 -B scripts/chronos_client.py --run --java "$java17" --jar "$jar" \
+  --smoke-jar "$smoke" --world "$world" --output "$client" --timeout 1200 --xmx 20G \
+  --property mixin.debug.export=true --property 'mixin.debug.export.filter=net.minecraft.world.level.material.**' \
+  --property lab.site=flow --property lab.areas=1 --property lab.machines=0 \
+  --property lab.villagers=0 --property lab.walkers=0 --property lab.drops=0 \
+  --property lab.flushDecks=8 --property lab.capture=0 --property lab.warmup=160 \
+  --property lab.ticks=160 --property lab.switch=true --property lab.modes=off,off,off
+PYTHONPATH=scripts python3 -B - "$client/minecraft" <<'PY'
+import json, sys
+from pathlib import Path
+from chronos_trials import environment, pooled
+
+root = Path(sys.argv[1])
+environment(root, ['off'] * 3)
+windows, signatures = [], []
+for phase in range(3):
+    rows = json.loads((root / f'{phase}-off-flow.json').read_text())
+    ticks = json.loads((root / f'{phase}-off-ticks.json').read_text())
+    windows.append(ticks)
+    assert len(rows) == len(ticks) == 160
+    assert all(row['step'] == step and ticks[step]['step'] == step + 160 for step, row in enumerate(rows))
+    assert [(rows[step]['filled'], rows[step]['water']) for step in (0, 3, 59, 63, 159)] == [
+        (8, 0), (0, 8), (0, 808), (8, 800), (8, 0)]
+    assert rows[-1]['pending'] == 0
+    assert [sum(row[key] for row in rows) for key in ('calls', 'announced', 'outlets')] == [8576, 8576, 2496]
+    signatures.append([{key: value for key, value in row.items() if key not in ('cpu', 'nanos')} for row in rows])
+    print(phase, 'search CPU ms/t', sum(row['cpu'] for row in rows) / 160e6)
+    print('step, search CPU, full ms', [(row['step'], row['cpu'] / 1e6, tick['vanillaTickNanos'] / 1e6)
+          for row, tick in zip(rows, ticks) if tick['vanillaTickNanos'] > 25_000_000])
+assert signatures[0] == signatures[1] == signatures[2]
+print(pooled(windows))
+PY
+```
+
+These counts are [reference observations](CHRONOS_WORKSHOP.md#water-flush-replay)
+for this exact setup. `announced` means the origin had a pending water tick
+at the previous turn's end. It does not predict which routes will be needed.
+
 ## Loaded chunks outside ticking range
 
 Use the [dedicated setup](#run-a-paired-replay) and a stopped, disposable
