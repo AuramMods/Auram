@@ -1,5 +1,11 @@
 # Chronos Phase 4: machine reads and async computation
 
+**Closed partial, December 19, 2026.** No new runs or rollout. The
+[decision ledger](CHRONOS_DECISIONS.md#phase-4-closed_partial) separates
+the scheduling proof from the performance result and supersedes trial
+recommendations below. The [autosave sample](#natural-autosave-profile)
+is a lead for attribution, not a recurring cost estimate.
+
 **Decision: keep all Phase 4 sites opt-in.** The scheduler can now skip
 actual list visits for [empty lit campfires](#sleep-and-wake-replay) and
 [settled shulker boxes](#storage-rack-replay). It also skips [daylight
