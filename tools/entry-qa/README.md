@@ -1,5 +1,7 @@
 # World entry presentation probe
 
+See [measured results for AuramLaunch 1.0.0 through 1.0.2](results/README.md) for per-attempt timings, pixel checks and remaining stalls.
+
 Run from a clean Auram worktree on macOS with Java 17 (`JAVA_HOME`), Python 3.11+, the Prism libraries and assets, Forge 47.4.10 server libraries in `server/libraries`, and a local ForgeGradle cache. The launcher uses the background window agent from `tools/aurambliss-qa`. Use an empty output location outside the instance. The test writes only to disposable APFS copies. Never install the probe in a real instance.
 
 ```sh
