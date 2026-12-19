@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos import ARTIFACTS, sha, stage_mods
 from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, paired_owner, poi_proof, save_screen, section_screen,
-                             trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
+                             shared_control, trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
 from chronos_report import burst_data, last_slot, load, paired_data, render
 from chronos_distance import range_window, screen as distance_screen
 from chronos_idle import decisions, order_wakes, sleep_proof
@@ -140,6 +140,8 @@ class ChronosTest(unittest.TestCase):
         self.assertEqual(report['outcomes'], outcomes)
         self.assertEqual(report['elapsedMsPerTick']['matchedNative'], 3)
         self.assertEqual(report['kernelCpuMsPerTick'], .04)
+        shared = route_report(dict(trace, lane=dict(lane, arbitrationNanos=999800)), 1, 10)
+        self.assertEqual(shared['elapsedMsPerTick']['prepare'], .1)
         for change in [dict(lane=dict(lane, unusedCpu=0)), dict(terrain=dict(lazy=False)),
                        dict(routes=dict(routes, workers={'Server thread': 7})), dict(lane=dict(lane, completed=6))]:
             with self.assertRaises(ValueError):
@@ -743,6 +745,42 @@ class ChronosTest(unittest.TestCase):
                        dict(lane=dict(trace['lane'], declined={})), dict(stats={'FORAGE': dict(outcomes={})})):
             with self.assertRaises(ValueError):
                 admission_proof(trace | change)
+
+    def test_shared_slot_prefers_live_over_nearer_shadow_and_reconciles_both(self):
+        use = dict(sample('Chronos-1', 1, 100, 200), site='FORAGE')
+        live = dict(arrival=1, area=dict(dimension=use['dimension'], chunkX=1, chunkZ=0), deadline=21,
+                    round=0, inherited=0, distance=16, queued=2, source=dict(site='FORAGE', purpose='LIVE'))
+        probe = dict(live, source=dict(site='COOKING', purpose='SHADOW'), distance=1, arrival=0, round=1, queued=None)
+        trace = dict(modes={'FORAGE': 'APPLY'}, lane=dict(jobLimit=1, highWater=1, submitted=2, declined={'jobs': 1}),
+                     stats={'FORAGE': dict(outcomes={'accepted': 1, 'budget': 1})}, spans=[use],
+                     forecasts=dict(batches=1, verified=4), forage=dict(prepared=1),
+                     admissions=dict(groups=[[live, probe]], dropped=0))
+        self.assertEqual(admission_proof(trace, shared=True)['mixedSensorUses'], 1)
+        self.assertEqual(last_slot(trace)['admission']['shadow'], 'COOKING')
+        for group in ([dict(probe, queued=2, round=0), dict(live, queued=None, round=1)],
+                      [live, dict(probe, source=dict(site='COOKING', purpose='LIVE'))],
+                      [live, dict(probe, source=live['source'])], [live, dict(probe, source=None)]):
+            with self.assertRaises(ValueError):
+                admission_proof(dict(trace, admissions=dict(groups=[group], dropped=0)), shared=True)
+        for change in (dict(spans=[]), dict(forecasts=dict(batches=1, verified=0)), dict(forage=dict(prepared=2))):
+            with self.assertRaises(ValueError):
+                admission_proof(trace | change, shared=True)
+
+    def test_shared_control_counts_only_measured_turns_and_checks_observe(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for trial in ('0-off', '1-observe'):
+                (root / f'{trial}.csv').write_text('blocked,0\n100,328,true\n101,328,false\n')
+                (root / f'{trial}-ticks.json').write_text('[{"step":100},{"step":101}]')
+                (root / f'{trial}-work.json').write_text('{"smelts":12}')
+            self.assertEqual(shared_control(root), (root / '0-off.csv', [100, 101], 12))
+            (root / '1-observe-work.json').write_text('{"smelts":11}')
+            with self.assertRaisesRegex(ValueError, 'incomplete cooking'):
+                shared_control(root)
+            for trial in ('0-off', '1-observe'):
+                (root / f'{trial}.csv').write_text('blocked,0\n100,328,true\n')
+            with self.assertRaisesRegex(ValueError, '0-off.csv: incomplete cooking'):
+                shared_control(root)
 
     def test_contact_screen_separates_locked_time_from_all_contacts(self):
         cost = dict(joins=12, lockedJoins=10, lockedHits=9, lockedNanos=30000)

@@ -154,8 +154,8 @@ Never send that mutable group or the observer to the pool. A ticket captures
 one list and one origin. Only the live scan can confirm that they still match.
 The trace input hash covers order, not coordinates. It is not validation.
 
-`PredictionLane.dispatchGrouped` ranks the selected kernel's admitted jobs
-before batching. Combine at most four **adjacent** jobs with the same area,
+`PredictionLane.dispatch()` ranks staged jobs across kernels before batching.
+Combine at most four **adjacent** jobs with the same kernel, source, area,
 deadline and inherited priority. Never pull later jobs forward to fill a batch.
 At equal urgency, two chunks with four and two jobs get turns A1, B1, A2,
 B2, A3, A4. The last two can share a batch. This orders dispatch, not
@@ -379,24 +379,34 @@ existing `PredictionLane`. Neither schedules or skips the mob's turn.
    in insertion order. `expire` releases the ticket and retained inputs.
    Do not change the queue inside that callback. Returning a bucket does
    not claim its notices. The live caller still removes its own key.
-4. Call `lane.admitDue(due, rank, submit)`. On the owner, `rank` returns
-   `null` for ineligible or already cached work, otherwise a `Priority`.
-   Keep it cheap. In `submit`, call `lane.offer` with that priority, copy
-   only inside its supplier and return the ticket or `null`. Keep the
-   ticket with its notice and dispatch the batch. A declined request must
-   still get its normal synchronous turn if it needs the calculation.
-5. Call `clear(expire)` on invalidation or session shutdown. A missed
+4. Call `lane.collectDue(due, rank, submit)` once per bounded producer.
+   `rank` runs now on the owner. Return `null` for ineligible or cached work.
+   Otherwise return a `Priority` with a `Source(site, purpose)`. Use `LIVE`
+   only when the answer can replace work. Use `SHADOW` for comparisons.
+   The lane retains the notice until dispatch. Do not reuse or mutate it.
+5. Let `Chronos` call `lane.dispatch()` once after **all** producers have
+   retired spent tickets and collected notices. Only then does `submit` run
+   on the owner. Call `lane.offer` with the supplied priority, copy only
+   inside its supplier and return the ticket or `null`. Keep the ticket
+   with its notice. A decline still gets the normal synchronous turn.
+6. Call `clear(expire)` on invalidation or session shutdown. A missed
    deadline never creates a backlog of gameplay to replay.
 
 `DeadlineQueue` picks **when** to prepare. `PredictionLane` decides **which
-requests get a chance to reserve capacity**. It orders a group by earliest
-deadline, then chunk turn, higher inherited priority, shorter player distance
-and original arrival. A chunk with held tickets starts that many turns later.
-The group is local to one `admitDue` call. It cannot preempt a reservation
-from another family. `CookingForecast` uses the same rule for its collected
-chunk batches without needing a notice queue. Cooking and whole routes
-remain comparisons only. See the [one-slot replay](CHRONOS_LAB.md#one-slot-replay)
-and [whole route comparison](CHRONOS_LAB.md#compare-a-whole-route).
+requests get a chance to reserve capacity**. The shared group contains at
+most 96 villager scans, 256 route notices and 32 cooking batches. Live work
+goes before comparisons. Within each class use earliest deadline, chunk turn,
+higher inherited priority, shorter player distance and original arrival.
+A chunk with held tickets starts that many turns later. This cannot preempt
+already reserved jobs, including direct submissions during gameplay.
+Running jobs keep their memory charge even if the owner retires them.
+See the [mixed replay](CHRONOS_LAB.md#live-work-versus-forecasts).
+
+Count `lane.arbitrationNanos` once per window. It includes shared sorting,
+reservation, capture and submission. Do not add `copiedNanos` again.
+`forage.dispatchNanos` and route `prepareNanos` now measure the separate
+owner preparation before shared dispatch. `lane.batches(source)` counts
+multi-ticket batches, not the number of predictions in a cooking snapshot.
 
 ## Submit a prediction
 

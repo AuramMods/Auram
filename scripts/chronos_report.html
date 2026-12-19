@@ -448,7 +448,8 @@
         ["Shared snapshots", data.forage.shared ?? "—"],
         ["Multi-order batches", data.forage.batches ?? "—"],
         ["Overlapping pairs", data.pairs],
-        ["Preparation (µs)", us(data.forage.dispatchNanos)],
+        [data.lane?.arbitrationNanos == null ? "Preparation (µs)" : "Sensor ranking (µs)", us(data.forage.dispatchNanos)],
+        ...(data.lane?.arbitrationNanos == null ? [] : [["Shared admission and dispatch (µs)", us(data.lane.arbitrationNanos)]]),
         ["Owner sort (µs)", us(data.forage.inlineNanos)],
         ["Owner validation (µs)", us(data.forage.validationNanos)],
         ["Unused worker CPU (µs)", us(data.lane?.unusedCpu)],
@@ -547,10 +548,12 @@
         const choice = span.admission;
         byId("admission").hidden = !choice;
         if (choice) {
+          const first = choice.shadow
+            ? `The ${choice.shadow.toLowerCase()} comparison in chunk ${chunk(choice.first)} arrived first at ${choice.firstDistance.toFixed(1)} blocks. Live work takes priority.`
+            : `Chunk ${chunk(choice.first)} requested it first at ${choice.firstDistance.toFixed(1)} blocks.`;
           text("decision",
             `Chunk ${chunk(span)} got the only slot. Request ${choice.arrived} of ${choice.eligible} was ` +
-            `${choice.distance.toFixed(1)} blocks from a player. Chunk ${chunk(choice.first)} requested it first at ` +
-            `${choice.firstDistance.toFixed(1)} blocks. The server used ${job.worker}'s answer on tick ${span.tick}.`);
+            `${choice.distance.toFixed(1)} blocks from a player. ${first} The server used ${job.worker}'s answer on tick ${span.tick}.`);
           const atUse = Number(byId("tick").value) === span.tick;
           text("otherTick", atUse ? `Show submission ${job.submitted}` : `Show use ${span.tick}`);
           byId("otherTick").onclick = () => jump("lastSlot", !atUse);

@@ -97,7 +97,7 @@ def route_report(trace, workers, tick_count):
     if (sum(outcomes.values()) != stats['calls'] or not names.keys() <= permitted or sum(names.values()) != matched
             or not matched <= lane['completed'] <= lane['submitted'] or lane.get('kernelCpu') != lane.get('unusedCpu')):
         raise ValueError('Inconsistent shadow route receipts')
-    costs = dict(forecast=routes['forecastNanos'], prepare=routes['prepareNanos'], check=stats['nanos'],
+    costs = dict(forecast=routes['forecastNanos'], prepare=routes['prepareNanos'] + lane.get('arbitrationNanos', 0), check=stats['nanos'],
                  matchedNative=routes['matchedNativeNanos'], kernel=lane['kernelNanos'], queue=lane['queueNanos'])
     return dict(outcomes=outcomes, workers=names, compared=matched + sum(count for reason, count in outcomes.items()
                                                                        if reason.startswith('mismatch-')),

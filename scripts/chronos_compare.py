@@ -441,47 +441,88 @@ def forage_proof(trace, ticks):
     return dict(orders=len(seen), pairs=sum(1 for _ in overlaps(spans)))
 
 
-def admission_proof(trace):
+def admission_proof(trace, shared=False):
     lane, log = trace['lane'], trace['admissions']
     if lane['jobLimit'] != 1 or lane['highWater'] != 1 or log['dropped'] or not log['groups']:
         raise ValueError('Expected a complete one-slot admission trace')
     uses = {span['prediction']['queued']: span for span in trace['spans']
             if span['site'] == 'FORAGE' and span['reason'] in ('accepted', 'worker-matched')}
     deadlines, reservations = set(), set()
-    denied = reordered = linked = cross_chunk = 0
+    denied = reordered = linked = cross_chunk = mixed = mixed_used = 0
+    live = trace['modes']['FORAGE'] == 'APPLY'
+    sensor = dict(site='FORAGE', purpose='LIVE' if live else 'SHADOW')
+    forecast = dict(site='COOKING', purpose='SHADOW')
     for group in log['groups']:
         if (len(group) < 2 or sorted(job['arrival'] for job in group) != list(range(len(group)))
                 or any(job['inherited'] or job.get('distance') is None or not isfinite(job['distance']) or job['distance'] < 0
                        or job['deadline'] != group[0]['deadline'] for job in group)):
-            raise ValueError('Invalid competition for a single sensor deadline')
+            raise ValueError('Invalid competition for a single deadline')
+        cooking = [job for job in group if job.get('source') == forecast]
+        if shared and (len(cooking) > 1 or any(job.get('source') not in (sensor, forecast) for job in group)):
+            raise ValueError('Unexpected source or live/shadow classification')
+        if not shared and cooking:
+            raise ValueError('Use --verify-shared for cooking and sensor competition')
+        mixed += bool(cooking)
         winner = group[0]
         queued, deadline = winner.get('queued'), winner['deadline']
+        expected = min(group, key=lambda job: (live and job.get('source') == forecast, job['distance'], job['arrival']))
         if (deadline in deadlines or queued is None or queued in reservations or any(job.get('queued') is not None for job in group[1:])
-                or winner['round'] != 0 or winner != min(group, key=lambda job: (job['distance'], job['arrival']))):
-            raise ValueError('Nearest eligible sensor did not get the only slot')
+                or winner['round'] != 0 or winner != expected):
+            raise ValueError('Highest priority request did not get the only slot')
         deadlines.add(deadline)
         reservations.add(queued)
         denied += len(group) - 1
         first = next(job for job in group if job['arrival'] == 0)
-        overtook = first['distance'] > winner['distance']
+        overtook = first != winner
         reordered += overtook
         if queued in uses:
             span = uses[queued]
-            if span['tick'] != deadline or any(span[key] != winner['area'][key] for key in ('dimension', 'chunkX', 'chunkZ')):
+            if (shared and winner['source'] != sensor or span['tick'] != deadline
+                    or any(span[key] != winner['area'][key] for key in ('dimension', 'chunkX', 'chunkZ'))):
                 raise ValueError('Worker use does not match admitted chunk and deadline')
             linked += 1
+            mixed_used += bool(cooking)
             cross_chunk += overtook and first['area'] != winner['area']
-    if lane['declined'] != {'jobs': denied} or not cross_chunk:
+    if lane['declined'] != {'jobs': denied} or not shared and not cross_chunk:
         raise ValueError('Missing cross-chunk use or unaccounted capacity declines')
     fallback = trace['stats']['FORAGE']['outcomes'].get('budget', 0)
-    if trace['modes']['FORAGE'] == 'APPLY' and not fallback:
+    if live and not fallback:
         raise ValueError('No synchronous fallback after budget exhaustion')
-    return dict(contested=len(deadlines), reordered=reordered, linked=linked, overtookOtherChunkAndLinked=cross_chunk,
-                declined=denied, budgetFallbacks=fallback)
+    result = dict(contested=len(deadlines), reordered=reordered, linked=linked, overtookOtherChunkAndLinked=cross_chunk,
+                  declined=denied, budgetFallbacks=fallback)
+    if shared:
+        forecasts = trace['forecasts']
+        if (not mixed or live and not mixed_used or not forecasts['verified']
+                or forecasts['batches'] + trace['forage']['prepared'] != lane['submitted']):
+            raise ValueError('Missing mixed competition, worker use or forecast accounting')
+        result.update(mixed=mixed, mixedSensorUses=mixed_used, forecastBatches=forecasts['batches'])
+    return result
 
 
-def verify_forage(directory, pressure=False):
+def shared_control(directory):
+    reference = next(directory.glob('[0-9]*-off.csv'))
+    with reference.open() as stream:
+        steps = [int(row[0]) for row in csv.reader(stream) if row and row[0].isdigit()]
+    if not steps or steps != list(range(steps[0], steps[0] + len(steps))):
+        raise ValueError('Expected consecutive machine observations')
+    smelts = json.loads(reference.with_name(reference.stem + '-work.json').read_text())['smelts']
+    if not smelts:
+        raise ValueError('No completed cooking control')
+    observe = next(directory.glob('[0-9]*-observe.csv'))
+    compare(reference, observe)
+    for candidate in (reference, observe):
+        ticks = json.loads(candidate.with_name(candidate.stem + '-ticks.json').read_text())
+        work = json.loads(candidate.with_name(candidate.stem + '-work.json').read_text())
+        if steps != [row['step'] for row in ticks] or work['smelts'] != smelts:
+            raise ValueError(f'{candidate.name}: incomplete cooking control')
+    return reference, steps, smelts
+
+
+def verify_forage(directory, pressure=False, shared=False):
     results = {}
+    if shared:
+        pressure = True
+        reference, steps, smelts = shared_control(directory)
     for ticks_path in sorted(directory.glob('*-ticks.json')):
         prefix = ticks_path.name.removesuffix('-ticks.json')
         requested = re.fullmatch(r'\d+-(apply|shadow)(\d+)', prefix)
@@ -495,11 +536,18 @@ def verify_forage(directory, pressure=False):
         work = json.loads((directory / f'{prefix}-work.json').read_text())
         villages = json.loads((directory / f'{prefix}-village.json').read_text())
         ticks = json.loads(ticks_path.read_text())
+        if shared:
+            compare(reference, directory / f'{prefix}.csv')
+            if (steps != [row['step'] for row in ticks] or work['smelts'] != smelts or trace['lane']['jobLimit'] != 1
+                    or any(trace['modes'][site] != 'SHADOW' for site in ('FURNACE', 'SMOKER'))
+                    or not trace['stats']['SMOKER']['outcomes'].get('matched')
+                    or any('mismatch' in reason for stats in trace['stats'].values() for reason in stats['outcomes'])):
+                raise ValueError(f'{prefix}: missing or divergent shared cooking control')
         if work['sensorCalls'] or not villages or not all(row['navigating'] and row['assigned'] for row in villages):
             raise ValueError('Expected active AI without scripted sensor calls')
         proof = forage_proof(trace, {row['serverTick'] for row in ticks})
         if pressure and trace['lane']['workers']:
-            proof.update(admission_proof(trace))
+            proof.update(admission_proof(trace, shared))
         results[mode + str(trace['lane']['workers'])] = proof
     if pressure:
         if not {'SHADOW1', 'APPLY0', 'APPLY1'} <= results.keys():
@@ -1101,6 +1149,7 @@ def export_csv(directory, output, label):
                   'Menus opened': row['menus']['opened'] if 'menus' in row else None,
                   'Post-GC request MiB': work['afterBytes'] / (1 << 20) if work.get('requestedGc') else None,
                   'Submitted': lane.get('submitted'), 'Completed': lane.get('completed'),
+                  'Lane admission and dispatch ms/window': lane['arbitrationNanos'] / 1e6 if 'arbitrationNanos' in lane else None,
                   'Mean queue ms': lane['queueNanos'] / lane['completed'] / 1e6 if lane.get('completed') else None,
                   'Held bytes': lane.get('bytes'), 'Peak jobs': lane.get('highWater'),
                   'Order checks': validation.get('calls'),
@@ -1312,6 +1361,7 @@ if __name__ == '__main__':
     parser.add_argument('--verify', action='store_true', help='Check parity and accepted overlap in a paired lab run')
     parser.add_argument('--verify-forage', action='store_true', help='Verify moving AI orders against prior scans and worker timings')
     parser.add_argument('--verify-admission', action='store_true', help='Verify one-slot forage priority, use and synchronous fallback')
+    parser.add_argument('--verify-shared', action='store_true', help='Verify one-slot live and shadow competition with cooking parity')
     parser.add_argument('--verify-ground', action='store_true', help='Require AI-consumed ground jobs, overlap and reuse')
     parser.add_argument('--verify-poi', action='store_true', help='Require complete replay plus real villager shadow and apply')
     parser.add_argument('--verify-burst', action='store_true', help='Require same-tick AI use, overlap, reuse and burst routes')
@@ -1334,8 +1384,8 @@ if __name__ == '__main__':
         sys.exit(0)
     if args.verify:
         verify(args.directory)
-    if args.verify_forage or args.verify_admission:
-        print(json.dumps(verify_forage(args.directory, args.verify_admission)))
+    if args.verify_forage or args.verify_admission or args.verify_shared:
+        print(json.dumps(verify_forage(args.directory, args.verify_admission, args.verify_shared)))
     if args.verify_poi:
         verify_poi(args.directory)
     if args.verify_ground or args.verify_burst:
@@ -1355,6 +1405,7 @@ if __name__ == '__main__':
     if args.compare:
         print('Matched observations:', compare(*(args.directory / path for path in args.compare)))
     if not any((args.verify, args.verify_poi, args.verify_ground, args.verify_burst, args.verify_routes, args.verify_goals,
-                args.verify_workshop, args.verify_machines, args.verify_visits, args.verify_forage, args.verify_admission, args.table, args.csv)):
+                args.verify_workshop, args.verify_machines, args.verify_visits, args.verify_forage, args.verify_admission,
+                args.verify_shared, args.table, args.csv)):
         for capture in sorted(args.directory.glob('*-ticks.json')):
             print(capture.name, json.dumps(summary(capture)))

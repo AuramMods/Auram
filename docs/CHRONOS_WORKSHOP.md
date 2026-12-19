@@ -35,6 +35,8 @@ It changes how the server walks slots, never whether it checks a barrel.
 replaced real villager sorts without waiting and saved no measurable CPU.
 The [one-slot replay](#who-gets-the-last-slot) shows nearby requests getting
 capacity before distant ones. The distant villagers still acted on time.
+The [mixed replay](#live-work-versus-forecasts) shows why completed cooking
+comparisons must give back their slots before the next admission decision.
 The [explorer map trial](#explorer-map-previews) measures a different cost:
 creating a new preview, not maintaining an existing map or ticking machines.
 Sharing calculations inline cut owner CPU from 6.13 to 2.60 ms per preview
@@ -2672,9 +2674,9 @@ the fixed run. Loaded SHA-256:
 The old scheduler sorted jobs **after** reserving space. With one slot left,
 the first request at 144 blocks got a snapshot. A request at 16 blocks with
 the same deadline never reached the sort. The regression now copies only
-the near request. Item orders, route comparisons and cooking forecasts
-rank their own due groups before copying. This does not rank across families
-or change live ticker order.
+the near request. At this revision item orders, route comparisons and cooking
+forecasts ranked their own groups before copying. The [shared scheduler](#live-work-versus-forecasts)
+later combined those groups. Neither revision changes live ticker order.
 
 In the [one-slot replay](CHRONOS_LAB.md#one-slot-replay), tick 1475 had four
 eligible requests. Chunk `21,0` asked first at 13.7 blocks. The third request,
@@ -2967,6 +2969,86 @@ check in `chronos-2iwusoig`. `A.json` and `active.json` contain each
 window. `score.py` calls the same scorer and pools raw ticks by machine
 count and mode in `A-grouped.json` and `active-grouped.json`, including
 allocation, heap, GC, process CPU, elapsed time and full tick percentiles.
+
+## Live work versus forecasts
+
+**A finished comparison could keep a live order out of the worker pool.**
+The villager code tried to reserve a slot before cooking released the previous
+tick's forecast. In a one-slot replay 91 of 95 contested villager groups got no
+ticket. The server used only 5 worker orders in 600 calls. The other 192
+jobs were cooking forecasts. In shadow all 197 jobs went to cooking.
+This required shadow cooking to be enabled. It does not explain ordinary
+frame or server stalls with comparisons off.
+
+Chronos now retires spent tickets across families, then ranks their next
+requests together. Optional work the server can **use** precedes comparisons.
+The owner never waits for a running job to release its slot. In that case
+the original call still does the work on time. Running workers only see
+copied inputs. See the [porting rules](CHRONOS_PORTING.md#submit-a-prediction).
+
+With the fix, live orders won all 156 contests. The server used 154 of those
+answers and one uncontested answer in 602 calls. It ran 152 sorts inline
+after capacity declines. Of 198 jobs, 157 were villager orders and 41 cooking
+batches. The latter verified 164 samples. The shadow window compared 136
+worker orders and verified 228 cooking samples. No trace dropped a contest.
+Open `live.html` at tick 1525. A cooking request at 22.7 blocks arrived
+first. The third request at 8.2 blocks won. The server used `Chronos-1`'s
+answer on tick 1526. The villagers were nearer here. `PredictionLaneTest`
+also puts the comparison nearer and proves it still loses to live work.
+
+The [replay](CHRONOS_LAB.md#live-work-versus-forecasts) uses 60 autonomous
+villagers, 768 moving drops, four active smokers, four furnaces with pack
+recipes and four idle machines. All 17 windows produced 12 smelts and the
+same 215 CSV rows, including 200 consecutive steps with all machine counters
+and lamp state. All three saves reopened with sites off for 60 ticks.
+This verifies machine state, not identical AI trajectories. Traced sensor
+demand varied from 599 to 602 calls. One scan saw one fewer candidate.
+
+Each launch ran off, observe, shadow with one worker, inline and one worker
+in order. The last launch added two and four workers. Below, CPU is server
+thread ms/tick. Full tick times use `vanillaTickNanos` in ms. With 200 ticks
+per arm the nearest-rank p99.9 is the maximum. Pairs count accepted jobs
+that overlapped on different workers in different chunks.
+
+| Capacity, build, workers | Used / pairs | CPU | p50 / p95 / p99 / max | >50 / >100 | TPS |
+|---|---:|---:|---|---:|---:|
+| 1 before, 0 | 0 / 0 | 29.93 | 27.68 / 35.25 / 81.15 / 98.91 | 3 / 0 | 20.09 |
+| 1 before, 1 | 5 / 0 | 29.41 | 27.32 / 35.30 / 79.89 / 88.62 | 4 / 0 | 20.08 |
+| 1 after, 0 | 0 / 0 | 29.97 | 27.66 / 36.96 / 76.14 / 89.08 | 4 / 0 | 20.08 |
+| 1 after, 1 | 155 / 0 | 29.54 | 27.34 / 34.49 / 75.64 / 86.98 | 3 / 0 | 20.08 |
+| 256 after, 0 | 0 / 0 | 30.75 | 28.37 / 36.36 / 77.67 / 117.31 | 5 / 1 | 20.08 |
+| 256 after, 1 | 346 / 0 | 31.52 | 28.54 / 41.08 / 75.34 / 90.30 | 5 / 0 | 20.07 |
+| 256 after, 2 | 382 / 131 | 30.33 | 27.91 / 37.08 / 76.11 / 85.49 | 3 / 0 | 20.07 |
+| 256 after, 4 | 302 / 161 | 29.61 | 27.55 / 36.09 / 65.13 / 79.57 | 5 / 0 | 20.06 |
+
+**This fixes priority, not tick cost.** At normal capacity one worker spent
+14.97 ms of CPU in kernels across 200 ticks, including 1.80 ms unused. The
+owner spent 7.20 ms on shared admission and dispatch, 2.22 on sensor
+preparation, 4.44 on sensor capture, 9.42 validating and 2.80 installing.
+One worker lost to inline in that run. Tracing, fixed order, variable AI
+and a single launch per condition prevent a speed or scaling claim.
+Another game JVM peaked at 131% and 1,083% CPU in the first two launches.
+None appeared in the third. All arms missed 25 ms p95. Off, observe and
+shadow had 5/1/1, 4/1/0 and 2/1/0 ticks over 100 ms by launch. The additional
+inline spike was step 150. None of the 16 spikes had a generation, travel
+or GC marker. The cause is unresolved. Keep the sites opt-in.
+
+December 18, 2026. Integrated Auram 2133 `14b4799ed9a16275b548a537ea3cda129730e0cc`,
+715 loaded entries. Same stopped world, Core, 16-core M4 Max, Forge 47.4.10,
+Temurin 17.0.18 and 20 GiB G1 as [the one-slot replay](#who-gets-the-last-slot).
+100 warmup ticks per window. Local `/private/tmp/chronos-shared.BhnwQoDa`
+contains `run.sh`, `before-shared`, `after-shared`, `after-workers`, the
+matched jars, load samples and `--csv` exports including CPU, allocation,
+heap, GC and interaction probes. `browser.py` checked submission and use in
+both viewer versions at 390 and 1,280 pixels. Loaded SHA-256:
+
+- Before `6a0cbadf39b2a2bceeb7754a480bc9118a5d63b7` plus just the smoke option:
+  `1657c912d96f42af477aa8c1de4000c00ab8c44aaf051ec2080621186f5b5c5d`.
+- After `d741cb47578bce565c1a49bfc0d1dc9871480a9f`:
+  `c976dd6ffa2a3819526e0db521bf179f7119364fe15747e3e891a1ebb685f447`.
+- Smoke before `32e50f5cdb0b92a2f958581a946b2021ba7607bf940aaa1b3d468828b5984927`,
+  after `2b04499c83ae487da408e6e9dfd03dbcae8b4c8b96d195b46d190b4c10889f32`.
+  All uncompressed archive members matched.
 
 ## Recommendation
 

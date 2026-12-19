@@ -115,21 +115,26 @@ def last_slot(trace):
         return None
     uses = {span['prediction']['queued']: span for span in trace['spans']
             if span['site'] == 'FORAGE' and span['reason'] == 'accepted' and span.get('prediction')}
-    selected, choice, largest = None, None, 0
+    selected, choice, best = None, None, (False, False, 0)
     for group in trace.get('admissions', {}).get('groups', []):
         winner = group[0]
         span = uses.get(winner.get('queued'))
         first = next(job for job in group if job['arrival'] == 0)
+        shadow = first.get('source', {}).get('purpose') == 'SHADOW'
         if (not span or span['tick'] != winner['deadline'] or first.get('queued') is not None
                 or first.get('distance') is None or winner.get('distance') is None
-                or first['area']['dimension'] != span['dimension'] or first['area'] == winner['area']
+                or first['area']['dimension'] != span['dimension']
                 or any(span[key] != winner['area'][key] for key in ('dimension', 'chunkX', 'chunkZ'))):
             continue
         gap = first['distance'] - winner['distance']
-        if gap > largest:
-            largest, selected = gap, span
+        other_chunk = first['area'] != winner['area']
+        score = shadow, other_chunk, abs(gap)
+        if score > best and (shadow or other_chunk and gap > 0):
+            best, selected = score, span
             choice = dict(arrived=winner['arrival'] + 1, eligible=len(group), distance=winner['distance'],
                           first=first['area'], firstDistance=first['distance'])
+            if shadow:
+                choice['shadow'] = first['source']['site']
     if selected:
         selected['admission'] = choice
     return selected

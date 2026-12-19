@@ -1199,6 +1199,32 @@ comparison only. Capture stores whole contested groups up to the smaller
 of 4,096 candidates and the capture limit. The verifier rejects dropped
 groups. See [results and limits](CHRONOS_WORKSHOP.md#who-gets-the-last-slot).
 
+### Live work versus forecasts
+
+Run on the same stopped world. `forecasts=true` adds shadow cooking to the
+villager trial. It never advances a machine. The first run limits all sites
+to one outstanding job. The second uses the default 256 slots.
+
+```bash
+mixed=(site=forage stationary=true scatter=true areas=1 machines=12 parity=true
+  villagers=0 drops=768 walkers=60 change=50 edits=50 shuttle=true workstations=true
+  ticks=200 warmup=100 capture=8192 switch=true forecasts=true)
+client_run shared "${mixed[@]}" jobs=1 modes=off,observe,shadow1,apply0,apply1
+trial="$series/shared/minecraft"
+python3 scripts/chronos_compare.py "$trial" --verify-shared
+python3 scripts/chronos_report.py "$trial/4-apply1-trace.json" /tmp/shared.html --excerpt
+client_run workers "${mixed[@]}" modes=off,observe,shadow1,apply0,apply1,apply2,apply4
+python3 scripts/chronos_compare.py "$series/workers/minecraft" --verify-forage --verify
+```
+
+Select **Last slot** to follow a live order that overtook a cooking comparison.
+`--verify-shared` checks each contest, matches worker uses to reservations,
+counts declines and compares every machine row and completed smelt count to
+off. Shadow orders only check the original sort. The default-capacity check
+also requires accepted jobs to overlap across chunks. Both runs include
+tracing and autonomous AI. Use them for [scheduling evidence](CHRONOS_WORKSHOP.md#live-work-versus-forecasts),
+not timing claims. Use `/chronos off` to clear the session.
+
 ## Mirrored timing trials
 
 Use a fresh JVM per line. The first off window is cold. The middle two
