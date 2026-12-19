@@ -1653,6 +1653,53 @@ Compare `workshop.inletScreen` in windows 1 and 4 to the
 and successful times are part of the hopper time. Do not add them to it.
 Windows 2, 3 and 5 have no census. This does not change scheduling.
 
+## Scheduled block ticks
+
+How much of an observer clock's cost is choosing the next ticks rather
+than running the blocks? Use the [integrated setup](#run-a-paired-replay)
+with a stopped disposable save in `world`. The smoke jar places a 32 by 32
+array of facing observer pairs once. All three windows keep Chronos off.
+`pulseProof` checks power and pending ticks after each turn. Those reads
+affect full tick times but sit outside the queue timer.
+
+```bash
+client=$(mktemp -d)/client
+python3 -B scripts/chronos_client.py --run --java "$java17" --jar "$jar" \
+  --smoke-jar "$smoke" --world "$world" --output "$client" --timeout 1200 --xmx 20G \
+  --property mixin.debug.export=true --property 'mixin.debug.export.filter=net.minecraft.world.ticks.**' \
+  --property lab.site=pulse --property lab.areas=1 --property lab.machines=0 \
+  --property lab.villagers=0 --property lab.walkers=0 --property lab.drops=0 \
+  --property lab.pulses=32 --property lab.capture=0 --property lab.warmup=80 \
+  --property lab.ticks=160 --property lab.switch=true --property lab.modes=off,off,off \
+  --property lab.pulseProof=true
+PYTHONPATH=scripts python3 -B - "$client/minecraft" <<'PY'
+import json, sys
+from pathlib import Path
+from statistics import mean
+from chronos_trials import environment, pooled
+
+root = Path(sys.argv[1])
+environment(root, ['off'] * 3)
+windows, signatures = [], []
+for phase in range(3):
+    rows = json.loads((root / f'{phase}-off-pulses.json').read_text())
+    windows.append(json.loads((root / f'{phase}-off-ticks.json').read_text()))
+    assert len(rows) == len(windows[-1]) == 160
+    assert all(row['step'] == step and row['total'] == row['ready'] == row['observers']
+               and row['remaining'] == 0 for step, row in enumerate(rows))
+    assert sum(row['chunks'] == 16 for row in rows) == 80
+    assert sum(row['observers'] for row in rows) == 109568
+    signatures.append([(row['order'], row['powered'], row['state']) for row in rows])
+    print(phase, 'drain CPU and elapsed ms/t', *(mean(row[key] for row in rows) / 1e6 for key in ('cpu', 'nanos')))
+assert signatures[0] == signatures[1] == signatures[2]
+print(pooled(windows))
+PY
+```
+
+These [reference counts](CHRONOS_WORKSHOP.md#scheduled-block-ticks) are
+specific to the clean seed and timing above. Extra scheduled blocks change
+the workload. `pulse` labels this lab run, not a production command.
+
 ## Loaded chunks outside ticking range
 
 Use the [dedicated setup](#run-a-paired-replay) and a stopped, disposable

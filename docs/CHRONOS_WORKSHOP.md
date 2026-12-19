@@ -3268,6 +3268,39 @@ disassembly. Loaded SHA-256:
 - Chronos 1.0.0 `4c1b0d63d8b6502d8429dfe9d1792af3db67469915f6bef3e82d4eadea0c2132`
 - Smoke `a6b1874be62bf86eaf60d22f0cf51e534f4af30dc7edad95e31226ae0b589b3d`
 
+## Scheduled block ticks
+
+**Keep the native queue.** In the [observer replay](CHRONOS_LAB.md#scheduled-block-ticks),
+1,024 clocks across 16 chunks gave the scheduler advance notice. But the
+entire `LevelTicks.drainContainers` call cost just .1004, .1015 and .1017 ms
+of server CPU per tick in three consecutive off windows. Elapsed costs were
+.1022, .1032 and .1037 ms/t. Even a free replacement would barely reach
+the .10 ms/t threshold. A worker would still need the owner to check and
+remove entries and publish the original ticks in order. No worker path was
+added. The timer excludes chunk eligibility, block callbacks and neighbor
+updates. This says nothing about the total cost of redstone.
+
+All three windows delivered 109,568 observer entries to the ready queue in
+80 of 160 ticks after 80 warmup ticks. The queue order, power and pending
+tick fingerprints matched at every step. Across 480 ticks the server used
+10.06 ms CPU and 10.31 ms elapsed per tick. Full p50/p95/p99/p99.9/max were
+10.40/20.41/24.80/43.44/43.44 ms, none above 50 ms, at 20.00 TPS. The
+integrated process used 95.55 ms CPU/t, owner allocation was 14,429 KiB/t,
+peak used heap 13,002 MiB and GC 73 ms. This single instrumented launch
+measures the available work, not a speedup or a production baseline.
+
+December 18, 2026. Auram 2133 `f61bc919182c728a71a252470dcb8a4eb6215502`,
+AuramChronos `2367b21ea77485ad6313d14dec71f19eca0e9df0`, M4 Max, 16 cores,
+Temurin 17.0.18, 20 GiB G1, Forge 47.4.10, 715 loaded entries. Only the lab
+JVM appeared in the load samples. The save reopened with all sites off.
+`/private/tmp/chronos-pulse.BCjxSJRp` holds `base-proof/minecraft`,
+`base-proof/run.json`, `base-proof.load` and `LevelTicks.asm`. SHA-256:
+
+- Stopped `level.dat` `9bb0f1b37685d904877e175f0d460f17a10ea2c332ccea36729ca03d98e765fa`
+- Core 1.0.429 `fb4e83d95cd50b0921bd66873bb8b8dc6cbc63cab5b43f1667add673d9e267d7`
+- Chronos 1.0.0 `ce0478da7dea502948e26748af76804d084bc0dfc8fd17166a499dcd92259205`
+- Smoke `9b89a6d8b43ec8ff6d2cf6de3dc132076bb52ca45cd20c0b6ee28639d55c72eb`
+
 ## Recommendation
 
 Keep the existing Phase 3 settings. The two new machine reads reduced
