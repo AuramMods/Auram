@@ -1,5 +1,15 @@
 #include "/lib/settings.glsl"
 
+#ifdef AURAM_FLOW_POST_V1
+const int auramPresentationV1 = 1;
+#ifdef AETHER_SHADER
+const bool auramPresentationAether = true;
+#endif
+#endif
+#if 0
+#include "/lib/auram_present.glsl"
+#endif
+
 varying vec2 texcoord;
 uniform vec2 texelSize;
 
