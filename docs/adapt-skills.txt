@@ -1,0 +1,1618 @@
+Auram Adapt skill review
+========================
+
+55 skills across 47 mods and 8 dimensions. 295 adaptations, 884 ranks.
+This review covers the pack’s auram: skills and excludes the base adapt: skills.
+
+Search for an index code in square brackets to jump to a skill. Each entry gives the
+adaptation ID, its in-game description and its rank effects. Read [10% / 20% / 30%]
+as ranks I, II and III. When the wording changes, each rank gets its own line.
+
+Origins
+-------
+Origins reuse existing skills. The realm column shows where each origin starts.
+The last column lists the mods linked from its Journal chapter, not automatic unlocks.
+
+  Origin             Realm skill        Linked mod skills
+  Arcane             D08 Nightowl       M07 Elven   M15 Thaumaturge
+  Aristocrat         D07 Earthling      A06 Alteration   A09 Drugs
+  Cloud              D01 Heavenly       M02 Archmage   M04 Astrosorcerer
+  Dune               D02 Arid           T02 Creationist   T06 Engineer
+  Hell (Hellscape)   D05 Hellscape      M06 Demonic   A10 Adventuring
+  Umbral             D04 Umbral         T01 Networking   T04 Enderneering
+  Kitchen Sink       D07 Earthling      No separate Origin chapter
+  Random             Follows the selected origin’s route
+
+The Arcane origin links to Twilight Forest, Botania and Thaumcraft. The skill named
+Arcane belongs to Forbidden & Arcanus.
+
+Skill index
+-----------
+
+Adventure  |  10 skills, 55 adaptations
+
+  Code  Journal chapter                Skill             Skill ID                   Adaptations
+  A01   Apotheosis                     Apotheology       auram:apotheology               6
+  A02   Aquaculture                    Fishing           auram:fishing                   6
+  A03   Butchery                       Butcher           auram:butcher                   5
+  A04   Fancy Trinkets                 Trinkster         auram:trinkster                 5
+  A05   Farmer’s Delight               Chef              auram:chef                      5
+  A06   Imperium                       Alteration        auram:alteration                5
+  A07   Mystical Agriculture           Mysticism         auram:mysticism                 6
+  A08   Nomadic Tents                  Nomadic           auram:nomadic                   5
+  A09   Psychedelicraft                Drugs             auram:drugs                     6
+  A10   Terramity                      Adventuring       auram:adventuring               6
+
+Magic  |  17 skills, 101 adaptations
+
+  Code  Journal chapter                Skill             Skill ID                   Adaptations
+  M01   Arcane Archives                Archival          auram:archival                  5
+  M02   Ars Magica                     Archmage          auram:archmage                  6
+  M03   Ars Nouveau                    Nouveoua          auram:nouveoua                  5
+  M04   Astral Sorcery                 Astrosorcerer     auram:astrosorcerer             6
+  M05   Bewitchment                    Wicked            auram:wicked                    7
+  M06   Blood Magic                    Demonic           auram:demonic                   6
+  M07   Botania                        Elven             auram:elven                     6
+  M08   Embers Rekindled               Pyrosmith         auram:pyrosmith                 5
+  M09   Forbidden & Arcanus            Arcane            auram:arcane                    6
+  M10   Hexerei                        Wicken            auram:wicken                    6
+  M11   Malum                          Malyk             auram:malyk                     6
+  M12   Nature’s Aura                  Naturist          auram:naturist                  6
+  M13   Occultism                      Occult            auram:occult                    6
+  M14   Roots Classic                  Druid             auram:druid                     6
+  M15   Thaumcraft                     Thaumaturge       auram:thaumaturge               7
+  M16   Theurgy                        Theurgy           auram:theurgy                   6
+  M17   Witchery                       Witchery          auram:witchery                  6
+
+Tech  |  20 skills, 115 adaptations
+
+  Code  Journal chapter                Skill             Skill ID                   Adaptations
+  T01   Applied Energistics 2          Networking        auram:networking                6
+  T02   Create                         Creationist       auram:creationist               7
+  T03   Draconic Evolution             Draconic          auram:draconic                  5
+  T04   Ender IO                       Enderneering      auram:enderneering              6
+  T05   Extreme Reactors               Extremism         auram:extremism                 5
+  T06   Immersive Engineering          Engineer          auram:engineer                  6
+  T07   Industrial Foregoing           Industrialist     auram:industrialist             7
+  T08   Integrated Dynamics            Integrator        auram:integrator                5
+  T09   Mekanism                       Mekanist          auram:mekanist                  5
+  T10   NuclearCraft · Overhauled      Nuclear           auram:nuclear                   6
+  T11   PneumaticCraft                 Pneumatics        auram:pneumatics                6
+  T12   Project Red                    Electrician       auram:electrician               6
+  T13   ProjectE                       Equivalence       auram:equivalence               6
+  T14   Psi                            Psionic           auram:psionic                   6
+  T15   qCraft Reimagined              Quantum           auram:quantum                   5
+  T16   Refined Storage                Storagous         auram:storagous                 5
+  T17   Satiscraftory                  Optimization      auram:optimization              6
+  T18   Thermal Series                 Thermodynamics    auram:thermodynamics            6
+  T19   Tinkers’ Construct             Forging           auram:forging                   6
+  T20   Tom’s Simple Storage           Accounting        auram:accounting                5
+
+Dimensions  |  8 skills, 24 adaptations
+
+  Code  Journal chapter                Skill             Skill ID                   Adaptations
+  D01   The Aether                     Heavenly          auram:heavenly                  3
+  D02   Atum                           Arid              auram:arid                      3
+  D03   The End                        Alien             auram:alien                     3
+  D04   The Midnight                   Umbral            auram:umbral                    3
+  D05   The Nether                     Hellscape         auram:hellscape                 3
+  D06   The Otherside                  Soul              auram:soul                      3
+  D07   The Overworld                  Earthling         auram:earthling                 3
+  D08   Twilight Forest                Nightowl          auram:nightowl                  3
+
+Shared settings
+---------------
+All skills are enabled. Gameplay XP multiplier: 1.0. XP ticker threshold: 100 XP.
+All adaptations are enabled. None is marked permanent or requires another adaptation in config.
+The descriptions include the gameplay actions that unlock adaptations.
+Knowledge per rank before modifiers: 3 / 3 / 4 (baseCost 2, initialCost 1, costFactor 0.45).
+Only Thaumic Sense stops at rank II. It also has a separate Flux Radar toggle.
+
+Snapshot: Auram 579c85d431. Names, descriptions and rank text come from the shipped
+Auram progression jars. Rank caps and settings come from minecraft/config/adapt.
+Origin links and chapter titles come from minecraft/config/ftbquests/quests/chapters.
+This file records tooltip values, not a gameplay test.
+
+
+Adventure  |  10 skills, 55 adaptations  |  AuramAdventureProgression
+=====================================================================
+
+[A01] Apotheosis  |  Apotheology  |  auram:apotheology
+------------------------------------------------------
+Read the Chronicle of Shadows and put its six arts to work.
+
+  Economical Inscription  |  auram:apotheology/economical_inscription
+    Pay for your first enchant at an Apotheosis table. Later enchants cost fewer XP points.
+    Ranks: [10% / 20% / 30%] fewer XP points spent on a paid enchant
+
+  Reclaimer’s Eye  |  auram:apotheology/reclaimers_eye
+    Recover rarity material at a Salvaging Table. Some damaged gear can yield one more matching
+    material.
+    Ranks: [30% / 60% / 90%] chance for one additional rarity material, up to the intact yield
+
+  Gemcutter’s Hand  |  auram:apotheology/gemcutters_hand
+    Complete a cut in a Gem Cutting Table. Later cuts return some spent Gem Dust.
+    Ranks: Return up to [1 / 2 / 3] Gem Dust per paid cut
+
+  Spawner Handling  |  auram:apotheology/spawner_handling
+    Retrieve a spawner with Silk Touch. Reduce the extra wear when you move another.
+    Ranks: [20% / 40% / 60%] less extra tool damage when retrieving a spawner
+
+  Measured Draught  |  auram:apotheology/measured_draught
+    Receive a real effect from a Potion Charm. Some later refreshes consume no charge.
+    Ranks: [20% / 40% / 60%] chance to save durability on a successful charm refresh
+
+  Fletcher’s Batch  |  auram:apotheology/fletchers_batch
+    Take a paid Fletching result. Make more standard, Broadhead, or Obsidian Arrows from each batch.
+    Ranks: [1 / 2 / 3] extra arrows per matching Fletching recipe
+
+[A02] Aquaculture  |  Fishing  |  auram:fishing
+-----------------------------------------------
+Rig rods, survey fishing waters, and work Neptunium gear.
+
+  Patient Float  |  auram:fishing/patient_float
+    Land a fish with an Aquaculture rod.
+    Ranks: Keep an actual bite active for [4 / 8 / 12] extra ticks
+
+  Bait Keeper  |  auram:fishing/bait_keeper
+    Use a baited rod to land a catch.
+    Ranks: Save a native bait charge [20% / 40% / 60%] of the time
+
+  Sturdy Ferrule  |  auram:fishing/sturdy_ferrule
+    Land a catch with an equipped Hook.
+    Ranks: Avoid [20% / 40% / 60%] of ordinary Aquaculture rod wear charges
+
+  Worm Cultivator  |  auram:fishing/worm_cultivator
+    Take a real Worm from a Worm Farm.
+    Ranks: Get one extra Worm on [20% / 40% / 60%] of manual harvests
+
+  Dockside Cook  |  auram:fishing/dockside_cook
+    Prepare Sushi or Turtle Soup in the crafting grid.
+    Ranks: Gain [0.5 / 1.0 / 1.5] more saturation from a galley meal
+
+  Current Rider  |  auram:fishing/current_rider
+    Dive underwater with Neptunium Boots and a Chestplate supplying Water Breathing.
+    Ranks: Gain [0.1 / 0.2 / 0.3] swim speed in Neptunium Boots while submerged
+
+[A03] Butchery  |  Butcher  |  auram:butcher
+--------------------------------------------
+Process mob drops, cure hides, prepare food, and make workshop trophies.
+
+  Careful Curing  |  auram:butcher/careful_curing
+    Collect leather from a cured hide. Your next salted and wetted hide cures sooner.
+    Ranks: [20% / 36% / 50%] shorter Skin Rack cure
+
+  Steady Crank  |  auram:butcher/steady_crank
+    Take a finished Meat Grinder product. Future batches finish sooner while you work at the
+    grinder.
+    Ranks: [20% / 36% / 50%] shorter active Meat Grinder processing
+
+  Salt Keeper  |  auram:butcher/salt_keeper
+    Collect evaporated salt from a Basin. Basins you fill evaporate in shorter steps.
+    Ranks: [20% / 36% / 50%] shorter Basin evaporation intervals
+
+  Even Heat  |  auram:butcher/even_heat
+    Take cooked cuts from a pig roasting on a spit. Future cooked cuts keep longer before burning.
+    Ranks: [30% / 60% / 90%] longer to collect cooked rotisserie cuts
+
+  Careful Cleanup  |  auram:butcher/careful_cleanup
+    Clean workshop blood with a Rag or Sponge. You sometimes retain its wetness charge.
+    Ranks: [20% / 40% / 60%] chance to retain one wetness charge
+
+[A04] Fancy Trinkets  |  Trinkster  |  auram:trinkster
+------------------------------------------------------
+Gather essence, craft and reforge Fancy Trinkets, and use their Curios abilities.
+
+  Essence Eye  |  auram:trinkster/essence_eye
+    Earn a real Fancy Trinkets essence from your own mob loot.
+    Ranks: [116% / 130% / 144%] of the original Fancy Trinkets essence roll chance
+
+  Reforge Recovery  |  auram:trinkster/reforge_recovery
+    Complete an Experience Crafter reforge that consumed stored experience.
+    Ranks: Retain [14% / 24% / 36%] of the reserve consumed on a real reforge
+
+  Ward Polish  |  auram:trinkster/ward_polish
+    Use an active Fancy Trinkets ward to reduce real damage.
+    Ranks: [84% / 70% / 56%] of the remaining damage after a partial Fancy Trinkets ward
+
+  Warp Attunement  |  auram:trinkster/warp_attunement
+    Successfully move using an equipped Fancy Trinkets Warp Pearl.
+    Ranks: [110% / 120% / 130%] of the native Warp Pearl range
+
+  Growth Tending  |  auram:trinkster/growth_tending
+    Advance a crop through a worn Charm of Growth.
+    Ranks: [1 / 2 / 3] additional samples in the stock Charm of Growth area
+
+[A05] Farmer’s Delight  |  Chef  |  auram:chef
+----------------------------------------------
+Grow ingredients, use Farmer’s Delight cookware, and prepare meals for the table.
+
+  Knife Care  |  auram:chef/knife_care
+    Complete a real knife recipe on a Cutting Board.
+    Ranks: [24% / 40% / 60%] chance to save one knife durability on a manual cut
+
+  Stockpot Rhythm  |  auram:chef/stockpot_rhythm
+    Serve or collect a real Cooking Pot meal.
+    Ranks: Attended Cooking Pot recipes take [16% / 28% / 40%] less time
+
+  Pan Hand  |  auram:chef/pan_hand
+    Finish cooking a real recipe in a handheld Skillet.
+    Ranks: Handheld Skillet recipes take [16% / 28% / 40%] less time
+
+  Kitchen Garden  |  auram:chef/kitchen_garden
+    Pick a ripe tomato or harvest a mature Farmer’s Delight crop.
+    Ranks: [20% / 36% / 52%] chance of one extra harvested crop
+
+  Sustaining Table  |  auram:chef/sustaining_table
+    Eat a Farmer’s Delight dish that gives Comfort or Nourishment.
+    Ranks: Comfort and Nourishment from eligible dishes last [20% / 36% / 52%] longer
+
+[A06] Imperium  |  Alteration  |  auram:alteration
+--------------------------------------------------
+Link a Roh network, lay out a worksite, and bring paid alterations from plan to world.
+
+  Survey Prism  |  auram:alteration/survey_prism
+    Complete a paid Set job. Your new authorized jobs spend less Roh on scanning.
+    Ranks: [16% / 32% / 48%] less Roh spent on scanning
+
+  Paced Form  |  auram:alteration/paced_form
+    Finish a Roh shape. Your authorized edits apply faster within the same server tick ceiling.
+    Ranks: [+10% / +20% / +30%] applying speed
+
+  Field Hand  |  auram:alteration/field_hand
+    Finish a till, sow, reap, or replant job. Field orders grant brief Haste for hands-on follow-up.
+    Ranks: [5 / 10 / 15] seconds of Haste I per completed field job
+
+  Line Runner  |  auram:alteration/line_runner
+    Finish a spline or Connection Wand route. Completed routes grant brief Speed for inspections.
+    Ranks: [3 / 6 / 9] seconds of Speed I per completed route
+
+  Salvage Ledger  |  auram:alteration/salvage_ledger
+    Decompose an unused Matter Pod. Other pod returns incur a smaller fraction of the configured
+    refund tax.
+    Ranks: [20% / 40% / 60%] less of the configured pod refund tax
+
+[A07] Mystical Agriculture  |  Mysticism  |  auram:mysticism
+------------------------------------------------------------
+Grow essence crops, infuse new seeds, and awaken equipment through elemental work.
+
+  Patient Watering  |  auram:mysticism/patient_watering
+    Successfully grow a Mystical crop with a filled Watering Can.
+    Ranks: [4 / 3 / 2] ticks between Mystical crop watering pulses
+
+  Seed Steward  |  auram:mysticism/seed_steward
+    Harvest a mature crop from Essence Farmland that allows extra seeds.
+    Ranks: [+10 / +20 / +30] percentage points on the existing second-seed roll
+
+  Focused Infusion  |  auram:mysticism/focused_infusion
+    Collect a seed from a finished Infusion Altar recipe.
+    Ranks: [90 / 82 / 75] work ticks for your Infusion Altar batch
+
+  Soul Resonance  |  auram:mysticism/soul_resonance
+    Use a Soulium Dagger to add souls to a Soul Jar.
+    Ranks: [+20% / +40% / +60%] soul capture with a native Soulium Dagger
+
+  Reprocessor Calibration  |  auram:mysticism/reprocessor_calibration
+    Take the essence a Seed Reprocessor produced from a seed.
+    Ranks: [20% / 36% / 50%] less energy for your seed reprocessing operation
+
+  Elemental Conservation  |  auram:mysticism/elemental_conservation
+    Collect a finished product from the Awakening Altar.
+    Ranks: Return up to [20% / 40% / 60%] of the elemental essence spent
+
+[A08] Nomadic Tents  |  Nomadic  |  auram:nomadic
+-------------------------------------------------
+Pitch portable homes, furnish pocket rooms, and travel between camps.
+
+  Sure Pegs  |  auram:nomadic/sure_pegs
+    Finish a registered tent frame with a mallet.
+    Ranks: Normal mallet strikes add [1 / 2 / 3] more stages
+
+  Mallet Steward  |  auram:nomadic/mallet_steward
+    Finish the outside shell of a properly pitched tent.
+    Ranks: Save native mallet wear on [24% / 48% / 72%] of finished frames
+
+  Trail Legs  |  auram:nomadic/trail_legs
+    Take a real interior door back to the camp.
+    Ranks: Gain [2 / 4 / 6] seconds of Speed I on later exits (30-second cooldown)
+
+  Braced Joinery  |  auram:nomadic/braced_joinery
+    Take a room upgrade that consumes the native Crossbeams.
+    Ranks: Recover a consumed Crossbeam on [20% / 40% / 60%] of qualified upgrades
+
+  Careful Excavation  |  auram:nomadic/careful_excavation
+    Take a real native Layer Upgrade recipe result.
+    Ranks: Recover [1 / 2 / 3] of the consumed dirt ingredients on later floor upgrades
+
+[A09] Psychedelicraft  |  Drugs  |  auram:drugs
+-----------------------------------------------
+Raise workshop crops, finish native batches, and study Reality Rifts.
+
+  Careful Shearing  |  auram:drugs/careful_shearing
+    Shear a grown Agave and remove a growth stage.
+    Ranks: Recover an extra leaf on [40% / 80% / 100%] of paid Agave harvests
+
+  Dry Bench  |  auram:drugs/dry_bench
+    Take a finished batch from a Drying Table by hand.
+    Ranks: Collect [1 / 2 / 3] more ordinary XP per three hand-dried items
+
+  Open Vat  |  auram:drugs/open_vat
+    Finish a fermentation stage in your supplied Mash Tub.
+    Ranks: Fermentation stages take [20% / 40% / 60%] less time
+
+  Cellar Keeper  |  auram:drugs/cellar_keeper
+    Finish a maturation stage in your supplied Barrel.
+    Ranks: Maturation stages take [20% / 40% / 60%] less time
+
+  Heat Control  |  auram:drugs/heat_control
+    Finish distilling a stage in your supplied Distillery.
+    Ranks: Distillation stages take [16% / 32% / 48%] less time after heat
+
+  Glass Anchor  |  auram:drugs/glass_anchor
+    Operate a Rift Jar that takes reserve from a living Reality Rift.
+    Ranks: Collect living rift reserve [20% / 40% / 60%] faster
+
+[A10] Terramity  |  Adventuring  |  auram:adventuring
+-----------------------------------------------------
+Explore Terramity, master its equipment, and bring down its great encounters.
+
+  Prospector's Edge  |  auram:adventuring/prospectors_edge
+    Harvest a Terramity ore with a suitable tool.
+    Ranks: Save pickaxe wear on [16% / 32% / 48%] of eligible ore breaks
+
+  Short Step  |  auram:adventuring/short_step
+    Complete a Terramity dash with a Curio equipped.
+    Ranks: Reduce the native dash cooldown by [10% / 20% / 30%]
+
+  Steady Mark  |  auram:adventuring/steady_mark
+    Land Terramity ammunition on a hostile mob.
+    Ranks: Increase eligible landed ammunition damage by [8% / 16% / 24%]
+
+  Lasting Encore  |  auram:adventuring/lasting_encore
+    Finish an Ocarina cast that applies a support buff.
+    Ranks: Extend timed Ocarina support buffs by [20% / 40% / 60%]
+
+  Fairy Keeper  |  auram:adventuring/fairy_keeper
+    Restore health by opening a Pink Fairy Bottle.
+    Ranks: Restore [1 / 2 / 3] extra health with a Pink Fairy
+
+  Patient Decay  |  auram:adventuring/patient_decay
+    Decay Bedrock or Black Matter Ore with the Perish Staff.
+    Ranks: Save the Perish Staff charge on [20% / 40% / 60%] of successful casts
+
+
+Magic  |  17 skills, 101 adaptations  |  AuramMagicProgression
+==============================================================
+
+[M01] Arcane Archives  |  Archival  |  auram:archival
+-----------------------------------------------------
+Grow Radiant Quartz, enter the cuttings in your Manifest, and commission a working Archive.
+
+  Resonant Meter  |  auram:archival/resonant_meter
+    Grow a cluster in your Resonator. While you are online, your active Resonators gain extra growth
+    ticks.
+    Ranks: [+2 / +4 / +6] extra growth ticks per 10 ticks of continuous operation
+
+  Splinter Tray  |  auram:archival/splinter_tray
+    Bash Raw Radiant Quartz against a block until you produce a Sliver. Gather extra Slivers when a
+    crystal shatters.
+    Ranks: [+2 / +4 / +6] Slivers of Light per shatter
+
+  Dust Sieve  |  auram:archival/dust_sieve
+    Grind Radiant Dust at a Gem Cutter. Each standard two-dust batch can yield one extra dust.
+    Ranks: [20% / 40% / 60%] chance of one extra dust
+
+  Stacks Runner  |  auram:archival/stacks_runner
+    Feed an item through a working Brazier by hand. Successful manual deposits grant a short burst
+    of Speed.
+    Ranks: [2 / 4 / 6] seconds of Speed I per successful deposit
+
+  Amphora Current  |  auram:archival/amphora_current
+    Transfer a fluid with a linked Amphora. Each successful handheld transfer grants a short breath
+    underwater.
+    Ranks: [5 / 10 / 15] seconds of Water Breathing per successful transfer
+
+[M02] Ars Magica  |  Archmage  |  auram:archmage
+------------------------------------------------
+Design spells, study the affinities, and overcome the Guardians.
+
+  Mana Discipline  |  auram:archmage/mana_discipline
+    Complete a paid spell cast. Your natural mana recovery is quicker.
+    Ranks: [+10% / +20% / +30%] natural mana recovery
+
+  Cool Casting  |  auram:archmage/cool_casting
+    Reach native magic level 10. Your natural Burnout recovery quickens.
+    Ranks: [+16% / +32% / +48%] natural Burnout recovery
+
+  True Aim  |  auram:archmage/true_aim
+    Land a component through a Legacy spell projectile. Your spell projectiles travel faster.
+    Ranks: [+16% / +32% / +48%] spell projectile speed
+
+  Restorative Weave  |  auram:archmage/restorative_weave
+    Restore missing health with Heal. Your Heal spell restores more health.
+    Ranks: [+10% / +20% / +30%] health restored by Heal
+
+  Aegis Layer  |  auram:archmage/aegis_layer
+    Activate the Shield component. While that effect is active on you, incoming damage is reduced.
+    Ranks: [8% / 16% / 24%] less incoming damage while under Legacy's Shield effect
+
+  Elemental Instinct  |  auram:archmage/elemental_instinct
+    Defeat a true Guardian. Your Legacy damage components hit Guardians harder.
+    Ranks: [+10% / +20% / +30%] Legacy damage on Guardians
+
+[M03] Ars Nouveau  |  Nouveoua  |  auram:nouveoua
+-------------------------------------------------
+Write living spells, route Source, and practice the rites of Archwood.
+
+  Economy of Form  |  auram:nouveoua/economy_of_form
+    Spend mana casting from a spellbook. Personal spellbooks then spend less mana per spell.
+    Ranks: [10% / 20% / 30%] lower spellbook mana cost
+
+  Living Margin  |  auram:nouveoua/living_margin
+    Memorize a new glyph to increase the capacity of your personal mana pool.
+    Ranks: [+15 / +30 / +45] maximum mana
+
+  First Light  |  auram:nouveoua/first_light
+    Complete a Ritual of Sunrise. Your mana then replenishes more quickly.
+    Ranks: [+1 / +2 / +3] mana per second
+
+  Quickened Ring  |  auram:nouveoua/quickened_ring
+    Finish an Apparatus recipe you started. Later recipes you start finish sooner.
+    Ranks: [16% / 32% / 48%] fewer Apparatus crafting ticks
+
+  Keen Stroke  |  auram:nouveoua/keen_stroke
+    Land a spellbook hit on a hostile creature. Later spellbook hits deal extra damage to hostile
+    creatures.
+    Ranks: [+10% / +20% / +30%] spellbook damage against hostile creatures
+
+[M04] Astral Sorcery  |  Astrosorcerer  |  auram:astrosorcerer
+--------------------------------------------------------------
+Practice Astrosorcery through starlight, constellations, attunement, and lumen.
+
+  Sky Surveyor  |  auram:astrosorcerer/sky_surveyor
+    Sneak with a Resonating Wand and look at an Astral altar to inspect it. Reach Illumination.
+      I  Structure and sky from 5 blocks
+     II  Adds the focus from 8 blocks
+    III  Adds your active craft progress from 12 blocks
+
+  Night Reader  |  auram:astrosorcerer/night_reader
+    Sneak with an Astrolabe under a clear night sky to read which discovered constellations are
+    active. Trace a constellation.
+      I  Lists up to one constellation
+     II  Lists up to three constellations
+    III  Lists up to five constellations
+
+  Precision Infusion  |  auram:astrosorcerer/precision_infusion
+    Finish your own Starlight Infuser recipes sooner. Complete an infusion.
+    Ranks: [20% / 36% / 50%] shorter infusions
+
+  Facet Keeper  |  auram:astrosorcerer/facet_keeper
+    Reduce durability wear when you use Astral crystal or iridescent tools. Obtain a Rock Crystal
+    and reach Illumination.
+    Ranks: [20% / 40% / 60%] less wear
+
+  Gateway Stride  |  auram:astrosorcerer/gateway_stride
+    Arrive through an Astral Celestial Gateway with a short burst of Speed I. Make a successful
+    gateway trip.
+    Ranks: [3 / 5 / 7] seconds of Speed I
+
+  Astral Momentum  |  auram:astrosorcerer/astral_momentum
+    Earn more native Astral perk XP while attuned under a clear night sky. Attune yourself to a
+    constellation.
+    Ranks: [10% / 20% / 30%] more native perk XP
+
+[M05] Bewitchment  |  Wicked  |  auram:wicked
+---------------------------------------------
+Tend a living altar, bottle useful brews, draw circles, bind familiars and bargain with strange
+powers.
+
+  Bark Reader  |  auram:wicked/bark_reader
+    Strip a suitable log with an Athame. Recover bark more often on future cuts.
+    Ranks: [+16 / +32 / +48] percentage points to bark recovery
+
+  Bottle Keeper  |  auram:wicked/bottle_keeper
+    Bottle a real Witch Cauldron brew. Beneficial timed effects last longer in future bottles.
+    Ranks: [+16% / +32% / +48%] duration for beneficial timed brew effects
+
+  Circle Economy  |  auram:wicked/circle_economy
+    Complete a paid glyph rite. Future rites use less altar energy.
+    Ranks: [16% / 32% / 48%] less ME after the native familiar discount
+
+  Sigil Engraving  |  auram:wicked/sigil_engraving
+    Apply a native Sigil. Your newly placed finite sigils last for more uses.
+    Ranks: [+20% / +40% / +60%] finite uses when applying a Sigil
+
+  Quick Omen  |  auram:wicked/quick_omen
+    Receive an actual Crystal Ball fortune. Future fortunes arrive sooner.
+    Ranks: [20% / 40% / 60%] shorter waiting time for a fortune
+
+  Long Incense  |  auram:wicked/long_incense
+    Wake with a native incense effect. Future incense effects last longer.
+    Ranks: [+16% / +32% / +48%] duration for incense received during sleep
+
+  Lasting Pact  |  auram:wicked/lasting_pact
+    Sign a valid demon contract. Future bargains last longer.
+    Ranks: [+20% / +40% / +60%] duration for both sides of a signed bargain
+
+[M06] Blood Magic  |  Demonic  |  auram:demonic
+-----------------------------------------------
+Practice blood rites, shape Demon Will, and carve a path through the Demon Realm.
+
+  Crimson Yield  |  auram:demonic/crimson_yield
+    Fill an altar with your own Sacrificial Knife to unlock this. Your offerings yield more Life
+    Essence.
+    Ranks: [+20% / +40% / +60%] Life Essence from your own offerings
+
+  Swift Brewing  |  auram:demonic/swift_brewing
+    Finish a recipe using your bound orb. Your funded Alchemy Table recipes and flasks finish
+    faster.
+    Ranks: [16% / 32% / 48%] shorter Alchemy Table crafts
+
+  Sigil Frugality  |  auram:demonic/sigil_frugality
+    Complete an Alchemy Array. Pay less when a sigil uses your own Soul Network.
+    Ranks: [10% / 20% / 30%] lower own-network sigil cost
+
+  Sentient Edge  |  auram:demonic/sentient_edge
+    Defeat a hostile mob with a Sentient Sword. Your Sentient Sword strikes hit hostile mobs harder.
+    Ranks: [+8% / +16% / +24%] Sentient Sword damage against hostile mobs
+
+  Living Study  |  auram:demonic/living_study
+    Train Living Armour firsthand. Its upgrades learn faster from your actions.
+    Ranks: [+20% / +40% / +60%] Living Armour training experience
+
+  Realm Ward  |  auram:demonic/realm_ward
+    Defeat a hostile mob in the Demon Realm. Resist damage from its hostile mobs on later
+    expeditions.
+    Ranks: [10% / 20% / 30%] less damage from hostile mobs in the Demon Realm
+
+[M07] Botania  |  Elven  |  auram:elven
+---------------------------------------
+Tend living flowers, channel mana and deepen your craft in Botania.
+
+  Petal Keeper  |  auram:elven/petal_keeper
+    Finish a Petal Apothecary recipe yourself. Your own wheat-seed finishes occasionally return one
+    seed.
+    Ranks: Return a seed every [4 / 3 / 2] crafts
+
+  Mana Steward  |  auram:elven/mana_steward
+    Obtain a Runic Altar. Sneak with a Wand of the Forest and aim at a Mana Pool to inspect it.
+      I  Mana fill from 6 blocks
+     II  Adds transfer mode from 9 blocks
+    III  Adds exact mana and capacity from 12 blocks
+
+  Runescribe  |  auram:elven/runescribe
+    Finish a Runic Altar recipe yourself. Your own wand finishes occasionally return one Livingrock.
+      I  Return Livingrock every 5 crafts
+     II  Return two Livingrock per 7 crafts
+    III  Return two Livingrock per 5 crafts
+
+  Living Armorer  |  auram:elven/living_armorer
+    Obtain Terrasteel. Manasteel, Elementium and Terrasteel armor take less wear before mana repair.
+    Ranks: [16% / 32% / 48%] less incoming wear
+
+  Canopy Step  |  auram:elven/canopy_step
+    Successfully open the Alfheim portal. Fall damage is reduced further while wearing a Botania
+    travel sash.
+    Ranks: [20% / 40% / 60%] less fall damage
+
+  Gaia Resolve  |  auram:elven/gaia_resolve
+    Defeat a Guardian of Gaia. Take less damage from the Guardian’s own attacks in later rituals.
+    Ranks: [10% / 20% / 30%] less Guardian damage
+
+[M08] Embers Rekindled  |  Pyrosmith  |  auram:pyrosmith
+--------------------------------------------------------
+Refine Ember, solve alchemical transmutations, and temper gear in the Inferno Forge.
+
+  Golem Ward  |  auram:pyrosmith/golem_ward
+    Defeat an Ancient Golem. Reduce damage from later golem strikes and fireballs.
+    Ranks: [10% / 20% / 30%] less Ancient Golem damage
+
+  Clockwork Economy  |  auram:pyrosmith/clockwork_economy
+    Spend Ember using a powered Clockwork tool. Your Clockwork tools consume less Ember per use.
+    Ranks: [14% / 28% / 42%] less Ember spent by Clockwork tools
+
+  Cinder Economy  |  auram:pyrosmith/cinder_economy
+    Charge a Cinder Staff or Blazing Ray from stored Ember. Charging costs less afterward.
+    Ranks: [12% / 24% / 36%] less Ember spent charging a Cinder Staff or Blazing Ray
+
+  Tyrfing Edge  |  auram:pyrosmith/tyrfing_edge
+    Defeat a hostile mob with Tyrfing. Your direct Tyrfing strikes deal more damage to hostiles.
+    Ranks: [+8% / +16% / +24%] Tyrfing melee damage to hostile mobs
+
+  Ashen Insulation  |  auram:pyrosmith/ashen_insulation
+    Retrieve a successful transmutation from an Alchemy Tablet. Wearing an Ashen Cloak then reduces
+    fire damage.
+    Ranks: [10% / 20% / 30%] less fire damage while wearing an Ashen Cloak
+
+[M09] Forbidden & Arcanus  |  Arcane  |  auram:arcane
+-----------------------------------------------------
+Prospect arcane materials, work with essences, and master Forbidden & Arcanus rituals.
+
+  Soulkeeper  |  auram:arcane/soulkeeper
+    Finish extracting a Soul from Soul Sand.
+    Ranks: Completed sand extractions have a [30% / 60% / 90%] chance to spare extractor wear
+
+  Sanguine Collection  |  auram:arcane/sanguine_collection
+    Fill a Test Tube with the Mystical Dagger.
+    Ranks: Your dagger captures [30% / 60% / 100%] more blood in test tubes
+
+  Clibano Keeper  |  auram:arcane/clibano_keeper
+    Complete an owned Clibano batch or take a real Clibano result.
+    Ranks: New fuel charges in your Clibano last [30% / 60% / 100%] longer
+
+  Obelisk Attunement  |  auram:arcane/obelisk_attunement
+    Power an owned Hephaestus Forge with an Arcane Crystal Obelisk.
+    Ranks: Add [2 / 4 / 6] Aureal per four pulses to your Forge
+
+  Ritual Reclamation  |  auram:arcane/ritual_reclamation
+    Start and complete a real Hephaestus Forge ritual.
+    Ranks: Successful rituals refund [20% / 40% / 60%] of Aureal paid
+
+  Aerial Reservoir  |  auram:arcane/aerial_reservoir
+    Use an Orb of Temporary Flight.
+    Ranks: Orbs add [30% / 60% / 90%] more ticks to your native flight timer
+
+[M10] Hexerei  |  Wicken  |  auram:wicken
+-----------------------------------------
+Practice witchcraft, tend familiars, and master Hexerei's workshop and broom flight.
+
+  Stirring Rhythm  |  auram:wicken/stirring_rhythm
+    Finish a personally loaded Mixing Cauldron batch.
+    Ranks: Active cauldrons stir [30% / 50% / 80%] faster
+
+  Airing Rack  |  auram:wicken/airing_rack
+    Finish drying an ingredient you hung on the rack.
+    Ranks: Your rack slots dry [30% / 50% / 80%] sooner
+
+  Steady Pestle  |  auram:wicken/steady_pestle
+    Finish grinding a recipe you loaded into the Pestle and Mortar.
+    Ranks: Your mortar batches grind [30% / 50% / 80%] sooner
+
+  Candlecraft  |  auram:wicken/candlecraft
+    Finish a Candle Dipper recipe you started.
+    Ranks: Your candle dips and repeat drying intervals are [30% / 50% / 80%] shorter
+
+  Brushkeeper  |  auram:wicken/brushkeeper
+    Fly a broom through a brush wear step.
+    Ranks: Your flight brush has a [30% / 50% / 80%] chance to avoid a wear attempt
+
+  Slow-Burning Sage  |  auram:wicken/slow_burning_sage
+    Light a fueled Sage Burning Plate.
+    Ranks: Your lit Sage Bundles last [40% / 70% / 100%] longer
+
+[M11] Malum  |  Malyk  |  auram:malyk
+-------------------------------------
+Harvest spirits, practice arcana, and trace Malum's rites into the Void.
+
+  Scythecraft  |  auram:malyk/scythecraft
+    Slay a hostile with a Malum scythe. Your scythe blows hit hostile mobs harder.
+    Ranks: [+8% / +16% / +24%] Malum scythe damage against hostiles
+
+  Infusion Rhythm  |  auram:malyk/infusion_rhythm
+    Complete a hand-fed Spirit Altar recipe. Your own altar batches finish sooner.
+    Ranks: [16% / 32% / 48%] shorter hand-fed infusions
+
+  Steady Focus  |  auram:malyk/steady_focus
+    Focus an impetus in a Spirit Crucible you supplied. Your focussing takes less time.
+    Ranks: [14% / 28% / 42%] shorter focusing cycles with your impetus
+
+  Wardweaver  |  auram:malyk/wardweaver
+    Let Soul Ward absorb a hit. Your ward recovers more quickly between its pulses.
+    Ranks: [16% / 32% / 48%] shorter Soul Ward recovery intervals
+
+  Careful Etching  |  auram:malyk/careful_etching
+    Complete a Runic Workbench recipe. Your successful workbench crafts can spare one secondary
+    ingredient.
+    Ranks: [12% / 24% / 36%] chance to save one secondary ingredient
+
+  Void Temper  |  auram:malyk/void_temper
+    Complete a Weeping Well exchange. Resist magic while wearing a Malignant Stronghold chestplate.
+    Ranks: [10% / 20% / 30%] less magic damage in a Malignant Stronghold chestplate
+
+[M12] Nature’s Aura  |  Naturist  |  auram:naturist
+---------------------------------------------------
+Tend Aura, perform Forest rituals, and power natural devices.
+
+  Deft Grafting  |  auram:naturist/deft_grafting
+    Harvest fully mature Golden Leaves.
+    Ranks: Save Brilliant Fiber on [20% / 40% / 60%] of real grafts
+
+  Ritual Rhythm  |  auram:naturist/ritual_rhythm
+    Finish an owned Ritual of the Forest.
+    Ranks: Advance the native ritual by [6 / 7 / 8] progress each pulse
+
+  Measured Infusion  |  auram:naturist/measured_infusion
+    Complete a paid recipe in an owned Natural Altar.
+    Ranks: Save [10% / 20% / 30%] of each paid altar recipe debit
+
+  Cache Conduit  |  auram:naturist/cache_conduit
+    Charge a portable container in an owned Altar.
+    Ranks: Transfer up to [1250 / 1500 / 1750] Aura into storage each tick
+
+  Tender Birthing  |  auram:naturist/tender_birthing
+    Complete a paid native Altar of Birthing spawn.
+    Ranks: Save [10% / 20% / 30%] of each birthing debit
+
+  Green Current  |  auram:naturist/green_current
+    Deliver genuine Forge Energy from an owned Energetic Aura Forge.
+    Ranks: Save [10% / 20% / 30%] of the native Aura generation debit
+
+[M13] Occultism  |  Occult  |  auram:occult
+-------------------------------------------
+Open the Otherworld, work pentacles, and bind spirits to useful tasks.
+
+  Ember Reader  |  auram:occult/ember_reader
+    Convert a personally thrown ingredient in Spirit Fire.
+    Ranks: Earn [1 / 2 / 3] ordinary XP from eligible later Spirit Fire conversions
+
+  Chalk Keeper  |  auram:occult/chalk_keeper
+    Draw a new pentacle mark with paid native Chalk.
+    Ranks: Save native chalk wear on [30% / 60% / 90%] of qualified strokes
+
+  Well-Timed Rites  |  auram:occult/well_timed_rites
+    Finish a fully paid native ritual.
+    Ranks: Shorten the casting cadence by [20% / 40% / 60%] on subsequent timed rituals
+
+  Crusher Rapport  |  auram:occult/crusher_rapport
+    A crusher bound to you must pay an input and produce a result.
+    Ranks: Your crusher's existing work cycle is [20% / 40% / 60%] shorter
+
+  Lamp Steward  |  auram:occult/lamp_steward
+    Your placed Dimensional Mineshaft must accept a mined result.
+    Ranks: Save lamp wear on [20% / 40% / 60%] of operations that accepted output
+
+  Spirit Tender  |  auram:occult/spirit_tender
+    Heal a damaged supported spirit using a native reagent.
+    Ranks: A successful native offering restores [1 / 2 / 3] extra health
+
+[M14] Roots Classic  |  Druid  |  auram:druid
+---------------------------------------------
+Practice Roots Classic foraging, spellcraft, and standing-stone rituals.
+
+  Steady Peeling  |  auram:druid/steady_peeling
+    Collect a genuine Bark Knife drop.
+    Ranks: [20% / 40% / 60%] chance to save knife wear on a successful cut
+
+  Staffwright  |  auram:druid/staffwright
+    Imbue a bound wooden staff.
+    Ranks: Add [3 / 6 / 9] uses to future wooden staffs you imbue
+
+  Terra Thrift  |  auram:druid/terra_thrift
+    Pay Terra for a successful spell.
+    Ranks: Recover [10% / 20% / 30%] of the Terra spent on each cast
+
+  Steady Circle  |  auram:druid/steady_circle
+    Complete an initiated Altar ritual.
+    Ranks: Shave [20 / 40 / 60] ticks off the ritual after valid activation
+
+  Herbal Care  |  auram:druid/herbal_care
+    Use a Healing Poultice on a real injury.
+    Ranks: Heal up to [1 / 2 / 3] additional HP with a Poultice
+
+  Long Incense  |  auram:druid/long_incense
+    Complete a tier II ritual.
+    Ranks: Add [480 / 960 / 1440] ticks to freshly lit incense
+
+[M15] Thaumcraft  |  Thaumaturge  |  auram:thaumaturge
+------------------------------------------------------
+Read the aura, distill essentia, and follow arcane research into the Outer Lands.
+
+  Thaumic Sense  |  auram:thaumaturge/thaumic_sense
+    See the aura and hidden details normally shown by Goggles of Revealing. Rank 2 unlocks Flux
+    Radar in the map and minimap.
+    Unlock: Discover your first vis crystal.
+      I  Revealing overlays. Flux Radar on the map and minimap requires rank 2.
+     II  Revealing overlays, discovery scans, a 60% catch-up batch every minute, and Flux Radar on
+         the map and minimap | Unlocks after First Steps.
+
+  Deep Fortitude  |  auram:thaumaturge/deep_fortitude
+    Resist incoming Warp and recover from temporary Warp faster.
+    Unlock: Experience Warp firsthand.
+      I  20% less incoming Warp and 33% faster temporary Warp decay
+     II  40% less incoming Warp and 67% faster temporary Warp decay
+    III  60% less incoming Warp and 100% faster temporary Warp decay
+
+  Steady Hand  |  auram:thaumaturge/steady_hand
+    Steady the Runic Matrix when you personally start an infusion.
+    Unlock: Successfully complete an infusion.
+    Ranks: [+0.75 / +1.25 / +1.75] starting stability
+
+  Essentia Accountant  |  auram:thaumaturge/essentia_accountant
+    Pin one essentia requirement and check how much nearby labelled jars hold.
+    Unlock: Complete Warded Jars and Labels.
+    Ranks: [8 / 12 / 16]-block search radius
+
+  Primal Conservation  |  auram:thaumaturge/primal_conservation
+    Recover a small share of the vis used by a successful non-combat wand cast.
+    Unlock: Build a Recharge Pedestal.
+      I  Up to 10% refund, 10-second cooldown
+     II  Up to 16% refund, 8-second cooldown
+    III  Up to 24% refund, 6-second cooldown
+
+  Golem Foreman  |  auram:thaumaturge/golem_foreman
+    Hold a golem bell and look at your golem to inspect the first blocked step of its route.
+    Unlock: Complete Golem Logistics.
+    Ranks: [8 / 12 / 16]-block inspection range
+
+  Rift Cartographer  |  auram:thaumaturge/rift_cartographer
+    Keep a bearing to the most recent nearby flux rift you scanned.
+    Unlock: Return from the Outer Lands.
+      I  24 blocks for 20 seconds
+     II  32 blocks for 35 seconds
+    III  48 blocks for 50 seconds
+
+[M16] Theurgy  |  Theurgy  |  auram:theurgy
+-------------------------------------------
+Divine materials, separate their three principles, and reform them with Mercury Flux.
+
+  Steady Dowsing  |  auram:theurgy/steady_dowsing
+    Complete a charged survey with a Divination Rod.
+    Ranks: Spare rod wear on [20% / 40% / 60%] of charged surveys
+
+  Banked Embers  |  auram:theurgy/banked_embers
+    Consume valid fuel in a Brazier you placed.
+    Ranks: Get [20% / 40% / 60%] more burn ticks from accepted Brazier fuel
+
+  Solvent Steward  |  auram:theurgy/solvent_steward
+    Complete a paid batch in a Liquefaction Cauldron you placed.
+    Ranks: Spend [20% / 40% / 60%] less solvent per paid Cauldron batch
+
+  Measured Vats  |  auram:theurgy/measured_vats
+    Complete a paid Fermentation or Digestion batch in a Vat you placed.
+    Ranks: Spend [20% / 40% / 60%] less fluid per paid Vat batch
+
+  Flux Economy  |  auram:theurgy/flux_economy
+    Produce an actual result in a Reformation Array you placed.
+    Ranks: Spend [20% / 40% / 60%] less Mercury Flux per paid Array batch
+
+  Patient Recombination  |  auram:theurgy/patient_recombination
+    Complete a paid batch in an Incubator you placed.
+    Ranks: Complete Incubator batches with [20% / 40% / 60%] fewer work ticks
+
+[M17] Witchery  |  Witchery  |  auram:witchery
+----------------------------------------------
+Tend the witchwood groves, brew their reagents, and master the circles, spirits, and curses of
+Witchery.
+
+  Hedge Harvester  |  auram:witchery/hedge_harvester
+    Make a successful harvest with a Boline.
+    Ranks: [20% / 40% / 60%] chance to spare Boline wear when cutting
+
+  Kettle Craft  |  auram:witchery/kettle_craft
+    Bottle a finished recipe from a Kettle.
+    Ranks: [20% / 40% / 60%] chance to draw an extra serving from eligible recipes
+
+  Measured Cauldron  |  auram:witchery/measured_cauldron
+    Bottle a custom Cauldron brew.
+    Ranks: Spend up to [20% / 40% / 60%] less altar power to bottle a custom brew
+
+  Reservoir Hand  |  auram:witchery/reservoir_hand
+    Spend charge on a Witchery infusion power.
+    Ranks: Save up to [20% / 40% / 60%] of infusion charge spent on a power
+
+  Thrifty Night  |  auram:witchery/thrifty_night
+    Reach vampire rank four.
+    Ranks: Spend [20% / 40% / 60%] less blood for Mesmerize and Speed
+
+  Moonkeeper  |  auram:witchery/moonkeeper
+    Change form using a Moon Charm.
+    Ranks: [20% / 40% / 60%] chance to spare wear when a Moon Charm shifts you
+
+
+Tech  |  20 skills, 115 adaptations  |  AuramTechProgression
+============================================================
+
+[T01] Applied Energistics 2  |  Networking  |  auram:networking
+---------------------------------------------------------------
+Build, operate, and extend Applied Energistics ME networks.
+
+  Charge Control  |  auram:networking/charge_control
+    Pay for a charge or complete a conversion through a Charger you placed.
+    Ranks: Owned Chargers charge tools [30% / 60% / 100%] faster
+
+  Inscriber Efficiency  |  auram:networking/inscriber_efficiency
+    Complete a real recipe in an Inscriber you placed.
+    Ranks: Owned Inscribers use [20% / 40% / 60%] less AE per step
+
+  Bus Scheduling  |  auram:networking/bus_scheduling
+    Move real stock through an ME Bus you placed.
+    Ranks: Owned ME Buses can run [1 / 2 / 3] additional operations per work cycle
+
+  Cell Migration  |  auram:networking/cell_migration
+    Move stock between an ME cell and a grid using an IO Port you placed.
+    Ranks: Owned IO Ports have a [30% / 60% / 100%] larger stock transfer budget
+
+  Assembler Tuning  |  auram:networking/assembler_tuning
+    Produce an actual output on a Molecular Assembler you placed.
+    Ranks: Owned Molecular Assemblers can run [40% / 70% / 100%] more powered work per cycle
+
+  Signal Reach  |  auram:networking/signal_reach
+    Open an active linked Wireless Terminal within range.
+    Ranks: Linked wireless points have [40% / 70% / 100%] more range for your terminal
+
+[T02] Create  |  Creationist  |  auram:creationist
+--------------------------------------------------
+Build rotary machines, moving contraptions, working railways, and factories that serve each other.
+
+  Millstone Clock  |  auram:creationist/millstone_clock
+    Produce a genuine Millstone result. Your owned mills spend less time on future recipes.
+    Ranks: [16% / 32% / 48%] less time on paid Millstone recipes
+
+  Mixer Dwell  |  auram:creationist/mixer_dwell
+    Finish a Basin recipe with a powered Mixer. Your Mixer spends less time stirring each later
+    batch.
+    Ranks: [20% / 40% / 60%] shorter Mixer dwell after reaching the Basin
+
+  Spout Metering  |  auram:creationist/spout_metering
+    Fill an item with a supplied Spout. Save some liquid after each later fill.
+    Ranks: Recover [10% / 20% / 30%] of the liquid spent on an item fill
+
+  Dispatch Clock  |  auram:creationist/dispatch_clock
+    Pack real stock in a Packager. Owned standalone redstone dispatches reset more quickly.
+    Ranks: [4 / 8 / 12] fewer cooldown ticks after forming a redstone package
+
+  Air Metering  |  auram:creationist/air_metering
+    Use a charged Backtank underwater or with an air-powered tool. Reduce its future air cost.
+    Ranks: [20% / 40% / 60%] less air spent for a native Backtank charge
+
+  Rail Stoker  |  auram:creationist/rail_stoker
+    Run a train on real fuel from its mounted storage. Future fuel lasts longer in trains you own.
+    Ranks: [16% / 32% / 48%] more powered ticks per consumed train fuel
+
+  Printer Cadence  |  auram:creationist/printer_cadence
+    Build from a deployed schematic using your Schematicannon and real materials. Reduce its delay.
+    Ranks: [20% / 40% / 60%] less shot delay on a paid Schematicannon build
+
+[T03] Draconic Evolution  |  Draconic  |  auram:draconic
+--------------------------------------------------------
+Build powered workshops, fit modular equipment, master fusion, and work safely with Chaos.
+
+  Fusion Timing  |  auram:draconic/fusion_timing
+    Complete a manual fusion. Your subsequent crafts spend less time in the final fusion phase.
+    Ranks: [20% / 36% / 50%] shorter final fusion phase
+
+  Efficient Link  |  auram:draconic/efficient_link
+    Charge equipment through an installed Energy Link. Your personal links then need less OP to stay
+    connected.
+    Ranks: [16% / 30% / 44%] less OP for link maintenance
+
+  Efficient Release  |  auram:draconic/efficient_release
+    Fire a paid shot with a modular bow. Future shots use less OP.
+    Ranks: [16% / 30% / 44%] lower bow OP use
+
+  Shield Recovery  |  auram:draconic/shield_recovery
+    Take a hit to an equipped modular shield and let its charge begin recovering. Future shield
+    recovery starts sooner.
+    Ranks: [16% / 30% / 44%] shorter shield recharge cooldown
+
+  Pearl Reserve  |  auram:draconic/pearl_reserve
+    Blink with a fueled Advanced Dislocator. Future blink pearls give you more jumps.
+    Ranks: [+1 / +2 / +3] blinks per newly spent pearl
+
+[T04] Ender IO  |  Enderneering  |  auram:enderneering
+------------------------------------------------------
+Commission machines, route resources, and build tools powered by Forge Energy and bound souls.
+
+  Furnace Draft  |  auram:enderneering/furnace_draft
+    Burn fuel in your Stirling Generator. Fuel lasts longer in generators you own while you are
+    online.
+    Ranks: [+16% / +32% / +48%] fuel burn duration
+
+  Crucible Control  |  auram:enderneering/crucible_control
+    Finish a batch in your Alloy Smelter. Its recipes cost less FE while you are online.
+    Ranks: [10% / 20% / 30%] less Alloy Smelter energy per job
+
+  Balanced Rotor  |  auram:enderneering/balanced_rotor
+    Finish a batch in your SAG Mill. Your milling jobs cost less FE while you are online.
+    Ranks: [10% / 20% / 30%] less SAG Mill energy per job
+
+  Culture Clock  |  auram:enderneering/culture_clock
+    Finish fermenting a fluid in your VAT. Batches in your VAT finish sooner while you are online.
+    Ranks: [16% / 32% / 48%] shorter VAT batch time
+
+  Soul Impedance  |  auram:enderneering/soul_impedance
+    Complete a Soul Binder recipe in your workshop. Its batches cost less FE while you are online.
+    Ranks: [12% / 24% / 36%] less Soul Binder energy per job
+
+  Storm Timing  |  auram:enderneering/storm_timing
+    Complete a weather change at your Weather Obelisk. It charges the next weather job faster while
+    you are online.
+    Ranks: [20% / 40% / 60%] shorter Weather Obelisk charge time
+
+[T05] Extreme Reactors  |  Extremism  |  auram:extremism
+--------------------------------------------------------
+Build reactors, run turbines, and refine fuels and coil materials.
+
+  Metered Fission  |  auram:extremism/metered_fission
+    Burn fuel and generate Forge Energy in a passively cooled Reactor.
+    Ranks: Reduce the Reactor's fuel charge by [8% / 16% / 24%]
+
+  Generator Winding  |  auram:extremism/generator_winding
+    Generate Forge Energy in a passively cooled Reinforced Reactor.
+    Ranks: Generate [8% / 16% / 24%] more passive Reactor energy
+
+  Induction Trim  |  auram:extremism/induction_trim
+    Use steam to generate Forge Energy in a Turbine.
+    Ranks: Generate [8% / 16% / 24%] more Turbine energy for the same shaft load
+
+  Recovery Circuit  |  auram:extremism/recovery_circuit
+    Reprocess Cyanite and water into Blutonium.
+    Ranks: Save [2 / 4 / 6] FE per Reprocessor processing tick
+
+  Mixer Calibration  |  auram:extremism/mixer_calibration
+    Finish a two-input Fluidizer recipe.
+    Ranks: Save [2 / 4 / 6] base FE per Fluidizer processing tick before the bulk multiplier
+
+[T06] Immersive Engineering  |  Engineer  |  auram:engineer
+-----------------------------------------------------------
+Build power grids, run industrial machinery, and survey deposits with Immersive Engineering.
+
+  Line Surveyor  |  auram:engineer/line_surveyor
+    Connect a real wire between two validated terminals.
+    Ranks: Your maximum wire span is [20% / 40% / 60%] longer
+
+  Coking Practice  |  auram:engineer/coking_practice
+    Complete a batch in your Coke Oven.
+    Ranks: New batches in your Coke Oven take [20% / 40% / 60%] fewer working ticks
+
+  Glasshouse Timing  |  auram:engineer/glasshouse_timing
+    Grow a crop in your Garden Cloche.
+    Ranks: Each paid Cloche growth tick adds [30% / 60% / 90%] more progress
+
+  Survey Drill Economy  |  auram:engineer/survey_drill_economy
+    Retrieve an actual Core Sample.
+    Ranks: Your Core Sample Drill uses [30% / 50% / 80%] less energy each work tick
+
+  Charge Controller  |  auram:engineer/charge_controller
+    Deliver power to equipment at your Charging Station.
+    Ranks: Your Charging Station requests [30% / 60% / 100%] more energy throughput
+
+  Diesel Metering  |  auram:engineer/diesel_metering
+    Run your Diesel Generator under an electrical load.
+    Ranks: Your Diesel Generator uses [20% / 40% / 60%] less fuel per paid draw
+
+[T07] Industrial Foregoing  |  Industrialist  |  auram:industrialist
+--------------------------------------------------------------------
+Build useful machines and keep a working Industrial Foregoing production line.
+
+  Rubber Recovery  |  auram:industrialist/rubber_recovery
+    Make Tiny Dry Rubber in a working Latex Processing Unit. Save latex in batches run by your
+    machine.
+    Ranks: Save [25 / 50 / 75] mB Latex per Tiny Dry Rubber
+
+  Chamber Timing  |  auram:industrialist/chamber_timing
+    Complete a Dissolution Chamber recipe. Your future batches take fewer ticks.
+    Ranks: [10% / 20% / 30%] fewer ticks per Dissolution batch
+
+  Waterwise Beds  |  auram:industrialist/waterwise_beds
+    Run a productive Hydroponic Bed. Your beds use less water or lava.
+    Ranks: Save [1 / 2 / 3] mB water or lava per paid growth cycle
+
+  Laser Economy  |  auram:industrialist/laser_economy
+    Produce ore with a powered Laser Drill and Ore Laser Base. Future drill pulses spend less FE.
+    Ranks: [10% / 20% / 30%] less FE spent per successful Laser Drill pulse
+
+  Diverse Brew  |  auram:industrialist/diverse_brew
+    Make Biofuel with at least three distinct ingredients. Get more Biofuel from diverse recipes.
+    Ranks: [10% / 20% / 30%] extra Biofuel from batches with three or more inputs
+
+  Freight Batching  |  auram:industrialist/freight_batching
+    Deliver items through a configured Item Transporter. It can send a larger batch per pull.
+    Ranks: Up to [1 / 2 / 3] more items per Item Transporter pull
+
+  Charge Recovery  |  auram:industrialist/charge_recovery
+    Pay to break a block with an Infinity Drill or Saw. Recover some of their future FE or Biofuel
+    charges.
+      I  Recover 10% FE or 1 mB Biofuel, leaving at least one unit spent
+     II  Recover 20% FE or 2 mB Biofuel, leaving at least one unit spent
+    III  Recover 30% FE or 3 mB Biofuel, leaving at least one unit spent
+
+[T08] Integrated Dynamics  |  Integrator  |  auram:integrator
+-------------------------------------------------------------
+Process Menril, program logic, and connect readers, machines, and terminals.
+
+  Press Momentum  |  auram:integrator/press_momentum
+    Complete a manual press batch by landing on the Squeezer.
+    Ranks: [+1 / +2 / +3] pressure steps on a valid landing
+
+  Resin Tempering  |  auram:integrator/resin_tempering
+    Cast a resin batch or personally collect the Basin result.
+    Ranks: [80% / 66% / 50%] of normal time on personally poured manual batches
+
+  Frugal Drives  |  auram:integrator/frugal_drives
+    Supply the input of a paid Mechanical Squeezer batch.
+    Ranks: [80% / 64% / 50%] of the configured FE per working tick on your inputs
+
+  Timed Strokes  |  auram:integrator/timed_strokes
+    Supply a valid Mechanical Drying Basin batch or personally extract its completed result.
+    Ranks: [84% / 68% / 52%] of normal duration on personally supplied powered batches
+
+  Circuit Survey  |  auram:integrator/circuit_survey
+    Author an operator card and add a Reader. Sneak and tap a loaded Logic Cable with the Wrench.
+    Ranks: Survey detail [1 / 2 / 3]: parts, update settings, then network size and upkeep
+
+[T09] Mekanism  |  Mekanist  |  auram:mekanist
+----------------------------------------------
+Commission powered machines, separate chemicals, and build an industrial works.
+
+  Low-Loss Winding  |  auram:mekanist/low_loss_winding
+    Complete a paid Metallurgic Infuser batch. Infusers and infusing factories you own use less
+    energy.
+    Ranks: [10% / 20% / 30%] less energy for infusing
+
+  Screened Feed  |  auram:mekanist/screened_feed
+    Complete a powered Enrichment Chamber batch. Your enrichment cycles need fewer powered ticks.
+    Ranks: [12% / 24% / 36%] fewer enrichment ticks
+
+  Parallel Manifold  |  auram:mekanist/parallel_manifold
+    Split a batch in your Electrolytic Separator. It can then process more operations with enough
+    energy and tank room.
+    Ranks: [+1 / +2 / +3] possible separating operations per tick
+
+  Survey Return  |  auram:mekanist/survey_return
+    Collect a real Digital Miner result. Mining grants brief Haste near a Digital Miner you own.
+    Ranks: [3 / 6 / 9] seconds of Haste I within 16 blocks of an active Miner
+
+  Service Lamp  |  auram:mekanist/service_lamp
+    Use the Configurator to inspect a supported side on a machine you own. These inspections grant
+    temporary Night Vision.
+    Ranks: [15 / 30 / 45] seconds of Night Vision after an inspection
+
+[T10] NuclearCraft · Overhauled  |  Nuclear  |  auram:nuclear
+-------------------------------------------------------------
+Control air, heat, electronics, tools, and automated PneumaticCraft work.
+Review note: Nuclear and Pneumatics have the same skill description in the shipped jar.
+
+  Processor Calibration  |  auram:nuclear/processor_calibration
+    Complete a powered processor batch with a locally loaded input.
+    Ranks: [88% / 74% / 60%] of stock FE for your locally loaded processor batches
+
+  Sustained Heat  |  auram:nuclear/sustained_heat
+    Complete or collect a genuine Nuclear Furnace smelt.
+    Ranks: [120% / 140% / 164%] of the usual burn duration on personally loaded fuel
+
+  Shield Fit  |  auram:nuclear/shield_fit
+    Equip effective protection after taking a Geiger reading.
+    Ranks: [116% / 132% / 150%] of positive equipped radiation resistance
+
+  Field Medicine  |  auram:nuclear/field_medicine
+    Use RadAway while carrying a measurable dose.
+    Ranks: [120% / 150% / 190%] of the native dose removal rate from RadAway
+
+  Filter Tuning  |  auram:nuclear/filter_tuning
+    Complete a paid Radiation Scrubber batch using your own media.
+    Ranks: [90% / 80% / 70%] of the usual FE for your Scrubber batch
+
+  Wasteland Surefoot  |  auram:nuclear/wasteland_surefoot
+    Enter NuclearCraft's Wasteland.
+    Ranks: [+8% / +16% / +24%] movement speed in the Wasteland
+
+[T11] PneumaticCraft  |  Pneumatics  |  auram:pneumatics
+--------------------------------------------------------
+Control air, heat, electronics, tools, and automated PneumaticCraft work.
+
+  Pump Technique  |  auram:pneumatics/pump_technique
+    Produce air from your own full Manual Compressor cycle.
+    Ranks: [80% / 60% / 40%] of the usual exhaustion per pump stroke
+
+  Photolithography  |  auram:pneumatics/photolithography
+    Personally prepare or collect an exposed board at a UV Light Box.
+    Ranks: [80% / 64% / 50%] of each exposure interval on personally loaded boards
+
+  Charge Coupler  |  auram:pneumatics/charge_coupler
+    Personally load and charge a tool at a Charging Station.
+    Ranks: [124% / 150% / 180%] of the normal transfer limit for personally slotted tools
+
+  Efficient Drill  |  auram:pneumatics/efficient_drill
+    Complete a paid native Jackhammer block break.
+    Ranks: [84% / 68% / 50%] of native air expenditure per completed Jackhammer action
+
+  Boot Regulation  |  auram:pneumatics/boot_regulation
+    Start paid flight using a charged Jet Boots Upgrade.
+    Ranks: [80% / 64% / 50%] of the native lift air drain
+
+  Propeller Trim  |  auram:pneumatics/propeller_trim
+    Transfer items into a destination with a charged Drone that you own.
+    Ranks: Waive two of every [10 / 5 / 4] one-mL acceleration fees
+
+[T12] Project Red  |  Electrician  |  auram:electrician
+-------------------------------------------------------
+Build circuits, run powered workshops, and design your own integrated gates.
+
+  Tool Service  |  auram:electrician/tool_service
+    Adjust a working gate or orientable machine with a screwdriver.
+    Ranks: [30% / 50% / 70%] chance to save one use of a Project Red screwdriver
+
+  Grid Surveyor  |  auram:electrician/grid_surveyor
+    Install a Project Red wire and use a Multimeter on a real circuit.
+    Ranks: Bundled strengths, plus orientation at II and volts/current at III
+
+  Charger Tuning  |  auram:electrician/charger_tuning
+    Load a battery or electric screwdriver and let the Charging Bench transfer power.
+    Ranks: Up to [18 / 21 / 24] charge units per input attempt
+
+  Plotter Calibration  |  auram:electrician/plotter_calibration
+    Collect a finished photomask from the Plotting Table.
+    Ranks: [90 / 82 / 75] W drawn per powered plotting tick
+
+  Wafer Quality  |  auram:electrician/wafer_quality
+    Collect a working die produced by the Lithography Table.
+    Ranks: [40% / 30% / 20%] defect chance per candidate on a rough wafer
+
+  Packaging Rhythm  |  auram:electrician/packaging_rhythm
+    Collect a tested design packaged as a Fabricated Gate.
+    Ranks: [360 / 328 / 300] powered ticks to package a gate
+
+[T13] ProjectE  |  Equivalence  |  auram:equivalence
+----------------------------------------------------
+Learn matter, move EMC and master working alchemy.
+
+  Ledger Scholar  |  auram:equivalence/ledger_scholar
+    Make a positive paid burn in your own Table or Tablet.
+    Ranks: Earn [1 / 2 / 3] ordinary XP on an eligible distinct paid input
+
+  Deep Divining  |  auram:equivalence/deep_divining
+    Read a genuine result from a Divining Rod.
+    Ranks: Survey [2 / 4 / 6] additional blocks along the selected face
+
+  Klein Calibration  |  auram:equivalence/klein_calibration
+    Charge a Klein Star in a Relay you placed.
+    Ranks: Raise the Relay's Klein Star charging limit by [20% / 40% / 60%]
+
+  Refined Heat  |  auram:equivalence/refined_heat
+    Complete a smelting cycle in a Matter Furnace you placed.
+    Ranks: Get [20% / 40% / 60%] more burning time per solid fuel
+
+  Stepped Condensation  |  auram:equivalence/stepped_condensation
+    Accept a real paid target in an Energy Condenser you placed.
+    Ranks: MK1 can run two extra paid cycles per [4 / 3 / 2] useful cycles
+
+  Careful Repair  |  auram:equivalence/careful_repair
+    Receive a real personal repair from a Repair Talisman.
+    Ranks: Restore [1 / 2 / 3] additional durability to each eligible repaired stack
+
+[T14] Psi  |  Psionic  |  auram:psionic
+---------------------------------------
+Program spells, build CADs, and cast through tools, focal points, and exosuit sensors.
+
+  Efficient Focus  |  auram:psionic/efficient_focus
+    Execute a paid spell directly from a held CAD with a Basic Spell Bullet.
+    Ranks: [10% / 20% / 30%] less Psi for ordinary personal CAD casting
+
+  Reserve Tuning  |  auram:psionic/reserve_tuning
+    Assemble a CAD with a battery and draw on its reserve during a paid cast.
+    Ranks: [+3 / +6 / +9] regen points while your CAD battery is charging
+
+  Lingering Constructs  |  auram:psionic/lingering_constructs
+    Place a temporary native conjured block or light.
+    Ranks: [50% / 100% / 150%] longer temporary constructs, up to 10 additional seconds
+
+  Psimetal Tempering  |  auram:psionic/psimetal_tempering
+    Execute a spell triggered by a native Psimetal tool.
+    Ranks: [135 / 120 / 105] Psi per point of stowed Psimetal tool repair
+
+  Sensor Capacitor  |  auram:psionic/sensor_capacitor
+    Execute a spell through a real native Exosuit trigger.
+    Ranks: [16% / 28% / 40%] less remaining Psi after the sensor's normal reserve credit
+
+  Loop Stabilizer  |  auram:psionic/loop_stabilizer
+    Resolve multiple Loopcast pulses and end the loop normally.
+    Ranks: [10% / 20% / 30%] less Psi per Loopcast pulse after the first two
+
+[T15] qCraft Reimagined  |  Quantum  |  auram:quantum
+-----------------------------------------------------
+Program quantum faces, share observations, and operate paired qCraft stations.
+
+  Luminous Prospecting  |  auram:quantum/luminous_prospecting
+    Mine Quantum Ore with a tool that releases experience.
+    Ranks: Quantum Ore drops [1 / 2 / 3] more ordinary Minecraft experience
+
+  Imprint Recovery  |  auram:quantum/imprint_recovery
+    Craft a programmed observer-dependent or quantum block.
+    Ranks: Recover an essence on [30% / 60% / 90%] of completed face imprints
+
+  Resonant Pairing  |  auram:quantum/resonant_pairing
+    Craft a matched pair of qBlocks or Quantum Computers.
+    Ranks: Recover the essence on [20% / 40% / 60%] of completed pairs
+
+  Ice Salvage  |  auram:quantum/ice_salvage
+    Refill a worn Coolant Cell with Blue Ice.
+    Ranks: Recover Blue Ice on [20% / 40% / 60%] of completed refills
+
+  Cryogenic Recovery  |  auram:quantum/cryogenic_recovery
+    Energize stations and exchange actual cargo blocks.
+    Ranks: Preserve a charge on [20% / 40% / 60%] of completed cargo swaps
+
+[T16] Refined Storage  |  Storagous  |  auram:storagous
+-------------------------------------------------------
+Build, operate, and automate Refined Storage networks.
+
+  Bus Calibration  |  auram:storagous/bus_calibration
+    Complete a real transfer using a Refined Storage bus you placed.
+    Ranks: Standard Importer and Exporter intervals are [30% / 50% / 80%] shorter
+
+  Disk Service  |  auram:storagous/disk_service
+    Move items or fluids through a Disk Manipulator you placed.
+    Ranks: Disk Manipulator intervals are [30% / 50% / 80%] shorter
+
+  Crafter Timing  |  auram:storagous/crafter_timing
+    Run a successful autocrafting step in a Refined Storage Crafter you placed.
+    Ranks: Standard Crafter intervals are [30% / 50% / 80%] shorter
+
+  Signal Tuning  |  auram:storagous/signal_tuning
+    Open a powered and authorized Refined Storage wireless tool.
+    Ranks: The permitted wireless transmitter radius is [40% / 70% / 100%] larger
+
+  Wireless Efficiency  |  auram:storagous/wireless_efficiency
+    Complete a wireless action that consumed charge.
+    Ranks: Refined Storage wireless actions use [20% / 36% / 52%] less FE
+
+[T17] Satiscraftory  |  Optimization  |  auram:optimization
+-----------------------------------------------------------
+Route materials and run efficient working factories.
+
+  Thermal Tuning  |  auram:optimization/thermal_tuning
+    Use a real owned Smelter recipe with accepted output.
+    Ranks: Save [10% / 20% / 30%] of the native RF for a paid smelt
+
+  Efficient Assembly  |  auram:optimization/efficient_assembly
+    Finish a paid recipe in a crafter you placed.
+    Ranks: Save [10% / 20% / 30%] of the native recipe power cost
+
+  Production Staging  |  auram:optimization/production_staging
+    Complete a recipe in your own Assembler or Manufacturer.
+    Ranks: Stage up to [3 / 4 / 5] recipe batches per ingredient type
+
+  Cargo Salvager  |  auram:optimization/cargo_salvager
+    Pick up actual cargo from a live conveyor.
+    Ranks: Recover up to [1 / 2 / 3] cargo units on a clean personal dismantle
+
+  Quick Release  |  auram:optimization/quick_release
+    Dismantle an actual placed conveyor by hand.
+    Ranks: Increase native conveyor dismantle progress by [20% / 40% / 60%]
+
+  Routing Readout  |  auram:optimization/routing_readout
+    Run a paid item transfer through your Smart Splitter.
+    Ranks: Show routing information up to detail level [1 / 2 / 3]
+
+[T18] Thermal Series  |  Thermodynamics  |  auram:thermodynamics
+----------------------------------------------------------------
+Work with Thermal machines, fuels, fluid networks, cultivation, tools and rails.
+
+  Calibrated Process  |  auram:thermodynamics/calibrated_process
+    Finish a paid Thermal machine batch you operate.
+    Ranks: Use [10% / 20% / 30%] less energy on positive-cost Thermal machine batches
+
+  Heat Recovery  |  auram:thermodynamics/heat_recovery
+    Generate power with a Thermal Dynamo you operate.
+    Ranks: Recover [10% / 20% / 30%] more energy from each accepted Dynamo fuel charge
+
+  Lean Drive  |  auram:thermodynamics/lean_drive
+    Spend RF mining an appropriate block with an Innovation tool.
+    Ranks: Spend [10% / 20% / 30%] less RF when mining with the Fluxbore or Fluxsaw
+
+  Water Steward  |  auram:thermodynamics/water_steward
+    Water a plot containing a Thermal crop.
+    Ranks: Use [20% / 40% / 60%] less water on Thermal crops
+
+  Pump Tuning  |  auram:thermodynamics/pump_tuning
+    Transfer fluid through a Servo or Turbo Servo on your Fluiduct.
+    Ranks: Raise the working Servo's transfer budget by [16% / 32% / 48%]
+
+  Submerged Reserve  |  auram:thermodynamics/submerged_reserve
+    Receive a breath while riding a submerged Underwater Minecart.
+    Ranks: Save [20% / 40% / 60%] of the cart's otherwise consumed air
+
+[T19] Tinkers’ Construct  |  Forging  |  auram:forging
+------------------------------------------------------
+Build and maintain your tools, work the molten metals, and explore the slimewilds.
+
+  Hammer Cadence  |  auram:forging/hammer_cadence
+    Harvest a block with a suitable Tinker tool. Later successful harvests give you a short burst of
+    Haste.
+    Ranks: [2 / 4 / 6] seconds of Haste I on a successful harvest
+
+  Heat Treat  |  auram:forging/heat_treat
+    Collect a cooled Iron or Copper tool part. Your use of Tinker equipment consumes less
+    durability.
+    Ranks: [10% / 20% / 30%] less equipment wear on average
+
+  Field Patch  |  auram:forging/field_patch
+    Repair one of your tools. Compatible repair kits applied directly to tools in your inventory
+    repair more durability.
+    Ranks: [20% / 40% / 60%] more effective inventory repair kits
+
+  True Draw  |  auram:forging/true_draw
+    Hit a hostile creature with a Tinker bow or crossbow. Your Tinker launchers shoot with less
+    random spread.
+    Ranks: [20% / 40% / 60%] less random launcher spread
+
+  Plate Temper  |  auram:forging/plate_temper
+    Make or cast Plate armor. Each intact Plate piece you wear takes some force out of melee and
+    projectile hits.
+    Ranks: [4% / 8% / 12%] less impact damage per intact Plate piece
+
+  Slime Tread  |  auram:forging/slime_tread
+    Take a fall in Traveler’s Boots or Slime Boots. These boots soften subsequent falls.
+    Ranks: [20% / 40% / 60%] less fall damage in Traveler’s Boots or Slime Boots
+
+[T20] Tom’s Simple Storage  |  Accounting  |  auram:accounting
+--------------------------------------------------------------
+Build storage networks, move stock, and keep the books from anywhere.
+
+  Posting Slip  |  auram:accounting/posting_slip
+    Make a successful terminal deposit. Your terminal confirms the exact quantity moved and its item
+    name.
+      I  Show postings of 16+ items
+     II  Show postings of 8+ items
+    III  Show postings of any size
+
+  Network Survey  |  auram:accounting/network_survey
+    Read an active Inventory Connector. Subsequent audits show more detail about the connected
+    storage.
+      I  Show the occupied-slot percentage
+     II  Also show live inventory endpoints
+    III  Also show the largest endpoint’s slot count
+
+  Scheduled Dispatch  |  auram:accounting/scheduled_dispatch
+    Operate a Basic Inventory Hopper. Hoppers you operate can transfer their next item sooner while
+    you are in their dimension.
+    Ranks: [8 / 6 / 4]-tick cooldown after a transfer
+
+  Steady Signal  |  auram:accounting/steady_signal
+    Change a Level Emitter's output with real stock. Your active emitters hold their signal briefly
+    across small differences in stock.
+      I  Hold for 1 item past the threshold
+     II  Hold for 2 items past the threshold
+    III  Hold for 3 items past the threshold
+
+  Portable Desk  |  auram:accounting/portable_desk
+    Open a terminal with the aimed Wireless Terminal. Increase your line-of-sight reach and Advanced
+    Wireless operating radius.
+      I  +4 blocks basic, +16 blocks advanced
+     II  +8 blocks basic, +32 blocks advanced
+    III  +12 blocks basic, +48 blocks advanced
+
+
+Dimensions  |  8 skills, 24 adaptations  |  AuramProgression
+============================================================
+
+[D01] The Aether  |  Heavenly  |  auram:heavenly
+------------------------------------------------
+World: aether:the_aether
+Explore floating islands and learn how to survive far above the ground.
+
+  Cloudstep  |  auram:heavenly/cloudstep
+    Gather a Skyroot Log in the Aether.
+    Ranks: Subtract [5 / 9 / 14] blocks from the fall distance used for fall damage
+
+  Crosswind  |  auram:heavenly/crosswind
+    Defeat a Slider in the Aether.
+    Ranks: Take [30% / 50% / 70%] less projectile damage while falling or using an elytra
+
+  Sky Vanguard  |  auram:heavenly/sky_vanguard
+    Defeat a Valkyrie Queen in the Aether.
+    Ranks: Deal [24% / 40% / 58%] more direct melee damage to monsters while falling
+
+[D02] Atum  |  Arid  |  auram:arid
+----------------------------------
+World: atum:atum
+Find shelter and supplies in the sands, and endure the trials beneath them.
+
+  Caravan Rations  |  auram:arid/caravan_rations
+    Find an oasis in Atum.
+    Ranks: Build up [22% / 40% / 58%] less hunger exhaustion
+
+  Sun-Tempered  |  auram:arid/sun_tempered
+    Defeat an Atum bandit in the sands.
+    Ranks: Take [18% / 32% / 46%] less monster melee damage in hot biomes
+
+  Pharaoh's Guard  |  auram:arid/pharaohs_guard
+    Defeat a Pharaoh in Atum.
+    Ranks: [40% / 65% / 90%] chance to prevent shield wear when blocking a hit
+
+[D03] The End  |  Alien  |  auram:alien
+---------------------------------------
+World: minecraft:the_end
+Cross the void, outmaneuver its inhabitants and master its strange terrain.
+
+  Pearl Skin  |  auram:alien/pearl_skin
+    Defeat an Enderman in the End.
+    Ranks: Take [45% / 75% / 100%] less damage from your ender pearl teleport
+
+  Still Air  |  auram:alien/still_air
+    Defeat a Shulker in the End.
+    Ranks: [50% / 75% / 100%] chance to resist a new Levitation effect
+
+  Void Anchor  |  auram:alien/void_anchor
+    Defeat the Ender Dragon in the End.
+    Ranks: Escape the void to your last safe footing in this dimension once every [180 / 120 / 75]
+           seconds
+
+[D04] The Midnight  |  Umbral  |  auram:umbral
+----------------------------------------------
+World: midnight:the_midnight
+Read the gloom and survive the creatures that hunt within it.
+
+  Gloam Sight  |  auram:umbral/gloam_sight
+    Reach a Midnight cavern biome.
+    Ranks: Gain Night Vision at combined light level [4 / 7 / 10] or below
+
+  Night Skin  |  auram:umbral/night_skin
+    Gather Rockshroom in the Midnight.
+    Ranks: Take [22% / 37% / 52%] less monster damage at light level 5 or below
+
+  Shadow Feed  |  auram:umbral/shadow_feed
+    Defeat a Hunter in the Midnight.
+    Ranks: Restore [2 / 3 / 4] health from a hostile kill at light level 5 or below, at most once
+           every 3 seconds
+
+[D05] The Nether  |  Hellscape  |  auram:hellscape
+--------------------------------------------------
+World: minecraft:the_nether
+Learn to withstand heat, hostile strongholds and close-quarters ambushes.
+
+  Cinder Stomach  |  auram:hellscape/cinder_stomach
+    Defeat a blaze in the Nether.
+    Ranks: Absorb a fire hit and snuff its flames for [45 / 32 / 20] hundredths of saturation per
+           point of damage
+
+  Ashen Edge  |  auram:hellscape/ashen_edge
+    Defeat a wither skeleton in the Nether.
+    Ranks: Deal [24% / 40% / 60%] more direct melee damage to hostile undead
+
+  Withering Resolve  |  auram:hellscape/withering_resolve
+    Recover ancient debris in the Nether.
+    Ranks: Take [35% / 60% / 85%] less damage from Wither and wither skulls
+
+[D06] The Otherside  |  Soul  |  auram:soul
+-------------------------------------------
+World: deeperdarker:otherside
+Move carefully through the Otherside and learn to withstand its sculk and darkness.
+
+  Quiet Soles  |  auram:soul/quiet_soles
+    Reach the Echoing Forest in the Otherside.
+    Ranks: [45% / 72% / 95%] chance to muffle your step, swim, and landing vibrations
+
+  Sonic Ward  |  auram:soul/sonic_ward
+    Reach an Ancient Temple in the Otherside.
+    Ranks: Take [55% / 75% / 90%] less damage from sonic booms
+
+  Soul Insulation  |  auram:soul/soul_insulation
+    Recover a Reinforced Echo Shard in the Otherside.
+    Ranks: [45% / 70% / 95%] chance to resist a new Darkness or Blindness effect
+
+[D07] The Overworld  |  Earthling  |  auram:earthling
+-----------------------------------------------------
+World: minecraft:overworld
+Make a home on the surface and learn to thrive underground.
+
+  Trail Rations  |  auram:earthling/trail_rations
+    Reach a village.
+    Ranks: Ordinary food restores up to [2 / 4 / 6] extra saturation points
+
+  Deep Delver  |  auram:earthling/deep_delver
+    Recover a diamond in the Overworld.
+    Ranks: Earn [30% / 60% / 100%] more mining experience from Overworld ores
+
+  Blast Cover  |  auram:earthling/blast_cover
+    Defeat a creeper in the Overworld.
+    Ranks: Take [20% / 35% / 50%] less damage from creeper blasts
+
+[D08] Twilight Forest  |  Nightowl  |  auram:nightowl
+-----------------------------------------------------
+World: twilightforest:twilight_forest
+Follow the forest's paths through dusk and learn from its strongest guardians.
+
+  Dusk Hunter  |  auram:nightowl/dusk_hunter
+    Defeat a Naga in the Twilight Forest.
+    Ranks: Deal [18% / 33% / 48%] more damage to monsters at light level 5 or below
+
+  Winter Hide  |  auram:nightowl/winter_hide
+    Defeat an Alpha Yeti in the Twilight Forest.
+    Ranks: Take [45% / 75% / 100%] less freezing damage
+
+  Twilight Recovery  |  auram:nightowl/twilight_recovery
+    Defeat a Lich in the Twilight Forest.
+    Ranks: Monster damage can restore 4 health when it leaves you below 40% health, once every
+           [75 / 55 / 40] seconds
