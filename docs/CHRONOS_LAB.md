@@ -58,6 +58,13 @@ installed live slots. A decision does not prove a productive run. Keep the
 original `lab.json` with the evidence: `stale` means a recorded file changed or
 disappeared, `unverified` means the original hashes were not recorded.
 
+`engine-witness.json` records paired independent probes by exact type, block
+and operation. A `paired` row includes its fixture, exercised cases, bound
+dispatches, original body entries and named effects. These counts describe
+the fixture window, not every instance in the trace. A shared type or sibling
+operation does not inherit the evidence. The inspector withholds these counts
+if the manifest cannot verify the capture.
+
 ### Vanilla port record
 
 The first state scan (pack `579c85d4`, Chronos `27aa535`, production SHA-256
@@ -73,6 +80,8 @@ including the occupied jukebox. The decorated pot smoke fixture is excluded.
 | Operation | Paired evidence | Remaining scope |
 | --- | --- | --- |
 | Jukebox playback | `EnginePlaybackReplay` on minimal and full (641 mods): 353 → 25 bound calls, 353 → 0 original bodies. All 404 observations matched, including 10 pulses, two stops and saved time while stopped. | Custom disc classes run the host ticker. |
+| Sign editors | `EngineTransientReplay`, Chronos `c0bc089`, pack `fbf7bf6f`: all 44 variants on Forge inline and Auram with four workers. 17,776 → 92 visits, no original bodies in engine mode. | Missing editor on each, range and departure on oak. The server port wraps the Amendments factory, not its client animation. |
+| Bell | Same runs: 404 → 11 visits, no original bodies, 61 → 4 raid searches. Matched re-ring, movement and glow at turn 68. | The owner updates public shake age (101 increments), queries listeners at a strike and delivers sound and glow. |
 
 ### Read the recorded run
 

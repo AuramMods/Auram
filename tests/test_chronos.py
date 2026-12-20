@@ -105,6 +105,37 @@ class EngineReportTest(unittest.TestCase):
         self.path.write_text(self.path.read_text() + '\n')
         self.assertEqual('stale', vanilla_ledger(directory)['evidence'])
 
+    def test_witness_requires_matching_files_type_variant_and_operation(self):
+        target = 'minecraft:bell'
+        directory = self.path.parent
+        inventory = [dict(target=target, type=kind, ticker='server ticker', block='Bell', base='Block')
+                     for kind in (target, 'other:bell')]
+        (directory / 'engine-inventory.json').write_text(json.dumps(inventory))
+        self.engine['bindings'] = [dict(target=target, type=target, registration='host ticker')]
+        self.engine['coverage'] = [dict(key=dict(kind='MACHINE', target=target, operation=operation),
+                                        family='bell', source='ADAPTED', applied=3, fallback=0)
+                                   for operation in ('server', 'other')]
+        source = directory / 'engine-witness.json'
+        source.write_text(json.dumps([dict(key=dict(type=target, target=target, operation='server'),
+                                          fixture='BellReplay', cases=['idle', 'ring'],
+                                          original=dict(bound=40, bodies=40, effects={'search': 5}),
+                                          engine=dict(bound=2, bodies=0, effects={'search': 1}))]))
+        self.report()
+        evidence = {item.name: sha(item) for item in directory.glob('engine-*.json') if item != source}
+        manifest = directory / 'lab.json'
+        manifest.write_text(json.dumps(dict(pack='abc', evidence=evidence)))
+        self.assertEqual('unverified', vanilla_ledger(directory)['evidence'])
+        evidence[source.name] = sha(source)
+        manifest.write_text(json.dumps(dict(pack='abc', evidence=evidence)))
+        rows = vanilla_ledger(directory)['operations']
+        self.assertCountEqual(['paired', 'decision', 'unobserved'], [row['exercise'] for row in rows])
+        paired, = [row for row in rows if 'witness' in row]
+        self.assertEqual((target, 'server', 1), (paired['type'], paired['operation'], paired['witness']['engine']['effects']['search']))
+        source.write_text('broken')
+        stale = vanilla_ledger(directory)
+        self.assertEqual([source.name], stale['changed'])
+        self.assertTrue(all(row['exercise'] == 'unknown' and 'witness' not in row for row in stale['operations']))
+
     def test_excerpt_keeps_productive_lifetime_and_escapes_inline_script(self):
         self.engine['changes'] = [dict(location=dict(dimension='overworld', lifetime=index), start=10, end=11,
                                        target='</script>', family='smelting', state=state, cause=cause)

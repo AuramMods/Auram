@@ -33,6 +33,11 @@ an existing block, use `ADAPTED` and return `Inputs.adapt(original)` from the
 server ticker factory. Keep the original available for handoff. Leave other
 wrappers alone. Registry ID, operation, source and exact live class must match.
 
+For identical variants, pass a stable, nonempty list of exact keys to
+`machines.variants(SCHEMA, keys, source, family, fields)`. The first key is the
+parent. Use a separate group for each live class, as `Editors` does for signs
+and hanging signs. Use `variant` for a child with extra constraints.
+
 1. Put the common rule in `Operations.Family<State, Action>`. Use immutable
    inputs, a deterministic function and typed output. Declare the clock,
    directional ports, observation paths, effects, wake conditions and stops in
@@ -74,6 +79,13 @@ contract: its saved clock keeps advancing, but no sound is due. `Playback`
 settles it before a restart, edit, save or handoff. Use `UNTIL_INPUT` instead
 when there is no clock to save. Do not defer a publicly read field unless all
 read paths can settle it before use.
+
+For a stable set of known entities, `Inputs.watchPosition(entity, handle)`
+wakes the interval on movement, identity or level changes, removal and loss of
+tracking. The handle drops its subscriptions when released. `Editors` watches
+only the assigned player. `Bells` watches the cached raid listeners only while
+they could start resonance. This does not detect a new arrival in a volume.
+Keep a live query or use a spatial notification for that case.
 
 ## Connect a resource or a game event
 

@@ -36,12 +36,26 @@ def paired_visits(path):
     if len(rows) != 2 or not rows[0].startswith('engine=false ') or not rows[1].startswith('engine=true '):
         return []
     keys = [('bound', 'Brewing'), ('idle', 'Idle + refill'), ('lid', 'Shulker'), ('daylight', 'Daylight'),
-            ('jukebox', 'Jukebox'), ('cooking', 'Cooking'), ('transfers', 'Hoppers'), ('thermal', 'Thermal'), ('kitchen', 'Kitchen'),
+            ('jukebox', 'Jukebox'), ('signs', 'Signs'), ('bell', 'Bell'), ('cooking', 'Cooking'),
+            ('transfers', 'Hoppers'), ('thermal', 'Thermal'), ('kitchen', 'Kitchen'),
             ('alias', 'Remote hopper'), ('quantum', 'Quantum rings')]
     def count(row, key):
         match = re.search(rf'\b{key}=(\d+|\[[\d, ]+\])', row)
         return sum(map(int, re.findall(r'\d+', match[1]))) if match else None
     return [[label, *values] for key, label in keys if None not in (values := [count(row, key) for row in rows])]
+
+
+def evidence_status(path):
+    manifest = path.with_name('lab.json')
+    if path.name != 'engine-trace.json' or not manifest.is_file():
+        return 'unverified', []
+    evidence = json.loads(manifest.read_text()).get('evidence', {})
+    changed = [name for name, digest in evidence.items()
+               if not (path.parent / name).is_file() or sha(path.parent / name) != digest]
+    required = {'engine-inventory.json', path.name}
+    if path.with_name('engine-witness.json').is_file():
+        required.add('engine-witness.json')
+    return ('stale' if changed else 'matched' if required <= evidence.keys() else 'unverified'), changed
 
 
 def coverage(path, engine, excerpt):
@@ -110,7 +124,19 @@ def coverage(path, engine, excerpt):
         if identity not in registered and identity not in mapped and target not in fixtures:
             rows.append(dict(target=target, type=item['type'], operation='server', status='Legacy', note=item['registration'],
                              implementation=item['implementation'], base=item['base']))
+    identity, changed = evidence_status(path)
+    source = path.with_name('engine-witness.json')
+    witnesses = {}
+    if identity == 'matched' and source.is_file():
+        for record in json.loads(source.read_text()):
+            key = record.pop('key')
+            witnesses[key['type'], key['target'], key['operation']] = record
     for row in rows:
+        witness = witnesses.get((row.get('type'), row['target'], row['operation']))
+        if witness:
+            row['witness'] = witness
+        row['exercise'] = ('unknown' if identity != 'matched' else 'paired' if witness else
+                           'decision' if row.get('applied') else 'unobserved')
         entry = variants.get(row['target'], {}).get(row.get('type'))
         if entry:
             row.update({field: entry[field] for field in ('states', 'tickingStates', 'tickingExample') if field in entry})
@@ -120,7 +146,8 @@ def coverage(path, engine, excerpt):
     counts = Counter(row['status'] for row in rows)
     if excerpt:
         rows = [row for row in rows if 'applied' in row] + [row for row in rows if 'applied' not in row][:12]
-    return dict(rows=rows, counts=counts, registrations=len(inventory) if sidecar.is_file() and path.name == 'engine-trace.json' else None)
+    return dict(rows=rows, counts=counts, evidence=identity, changed=changed,
+                registrations=len(inventory) if sidecar.is_file() and path.name == 'engine-trace.json' else None)
 
 
 def area(row):
@@ -131,22 +158,18 @@ def vanilla_ledger(root, reference=None):
     path = root / 'engine-trace.json'
     engine = json.loads(path.read_text())['engine']
     manifest = json.loads((root / 'lab.json').read_text())
-    evidence = manifest.get('evidence', {})
-    changed = [name for name, digest in evidence.items()
-               if not (root / name).is_file() or sha(root / name) != digest]
-    identity = 'stale' if changed else 'matched' if {'engine-inventory.json', path.name} <= evidence.keys() else 'unverified'
+    report = coverage(path, engine, False)
     scope = lambda name: name.startswith('minecraft:')
     def read_inventory(directory):
         inventory = json.loads((directory / 'engine-inventory.json').read_text())
         return {(row['type'], row['target']): row for row in inventory if scope(row['target']) or scope(row['type'])}
     inventory = read_inventory(root)
     vanilla = {key: entry for key, entry in inventory.items() if all(map(scope, key))}
-    rows = [row for row in coverage(path, engine, False)['rows'] if (row.get('type'), row['target']) in inventory]
+    rows = [row for row in report['rows'] if (row.get('type'), row['target']) in inventory]
     for row in rows:
         row['scope'] = ('vanilla' if scope(row['target']) and scope(row['type']) else
                         'foreign block' if scope(row['type']) else 'foreign type')
-        row['exercise'] = 'unknown' if identity != 'matched' else 'decision' if row.get('applied') else 'unobserved'
-    result = dict(pack=manifest['pack'], runtime=manifest.get('runtime'), evidence=identity, changed=changed,
+    result = dict(pack=manifest['pack'], runtime=manifest.get('runtime'), evidence=report['evidence'], changed=report['changed'],
                   dropped=engine['dropped'], types=len({key[0] for key in vanilla}), mappings=len(vanilla),
                   tickingTypes=len({key[0] for key, entry in vanilla.items() if entry.get('tickingStates')}),
                   unknownStates=sum('tickingStates' not in entry for entry in vanilla.values()),
