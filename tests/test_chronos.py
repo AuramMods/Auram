@@ -14,6 +14,7 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from chronos import ARTIFACTS, demo, sha, stage_mods
+from chronos_engine import vanilla_ledger
 from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, outer_visits, paired_owner, poi_proof, save_screen, section_screen,
                              shared_control, sleep_activity, trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
@@ -74,6 +75,35 @@ class EngineReportTest(unittest.TestCase):
         self.assertEqual([['Brewing', 404, 0], ['Cooking', 808, 7]], report['visits'])
         self.assertEqual(1, report['coverage']['registrations'])
         self.assertEqual({'Hybrid': 1, 'Legacy': 1, 'Engine': 1, 'Unobserved': 1}, report['coverage']['counts'])
+
+    def test_conditional_ticker_shared_block_and_fixture_are_not_hidden(self):
+        target = 'minecraft:jukebox'
+        pot = 'minecraft:decorated_pot'
+        sample_entry = dict(target=target, type=target, block='Deck', base='Block', ticker='none on default state',
+                            states=2, tickingStates=1, tickingExample='occupied')
+        self.path.with_name('engine-inventory.json').write_text(json.dumps([
+            sample_entry, dict(sample_entry, type='example:extension'),
+            dict(sample_entry, target=pot, type=pot, tickingStates=0)]))
+        self.engine['coverage'] = [dict(key=dict(kind='MACHINE', target=block, operation='server'),
+                                        family=family, source='ADAPTED', applied=3, fallback=0)
+                                   for block, family in [(target, 'playback'), (pot, 'fixture')]]
+        self.engine['bindings'] = [dict(target=block, type=block, registration='AUTHORED') for block in (target, pot)]
+        rows = {row['type']: row for row in self.report()['coverage']['rows']}
+        self.assertEqual('Engine', rows[target]['status'])
+        self.assertIn('occupied', rows[target]['note'])
+        self.assertEqual('Legacy', rows['example:extension']['status'])
+        self.assertEqual('Unobserved', rows[pot]['status'])
+        self.assertNotIn('AUTHORED', rows[pot]['note'])
+        directory = self.path.parent
+        evidence = {item.name: sha(item) for item in directory.glob('engine-*.json')}
+        (directory / 'lab.json').write_text(json.dumps(dict(pack='abc', evidence=evidence)))
+        ledger = vanilla_ledger(directory, directory)
+        self.assertEqual('matched', ledger['evidence'])
+        self.assertEqual(2, ledger['types'])
+        self.assertEqual(1, ledger['tickingTypes'])
+        self.assertEqual([], ledger['comparison']['modified'])
+        self.path.write_text(self.path.read_text() + '\n')
+        self.assertEqual('stale', vanilla_ledger(directory)['evidence'])
 
     def test_excerpt_keeps_productive_lifetime_and_escapes_inline_script(self):
         self.engine['changes'] = [dict(location=dict(dimension='overworld', lifetime=index), start=10, end=11,

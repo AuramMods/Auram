@@ -282,13 +282,14 @@ table('comparison',['Family','Host','Engine','Host / engine visits'],data.visits
 },'No paired visit file supplied. Run the demo to compare the same fixtures.');
 get('comparison').querySelectorAll('td:last-child').forEach(cell=>cell.className='bars');
 facts('counts',data.coverage.counts);
-get('inventory').textContent = `${data.coverage.registrations==null?'No installed registry supplied.':fmt(data.coverage.registrations)+' installed block/type mappings examined.'} Counts are rows, not mods. Engine and hybrid require live activity. Topology alone does not simulate a block. Legacy includes unported default tickers. Unobserved is not proof of inactivity. Applied and host columns count recorded decisions, not all underlying services.`;
+get('inventory').textContent = `${data.coverage.registrations==null?'No installed registry supplied.':fmt(data.coverage.registrations)+' installed block/type mappings examined.'} Ticking states count server factories, not observed execution. Engine and hybrid require live activity. Unobserved does not mean inactive. Services count released intervals only. Worker and inline count recorded projections. Missing observations appear as dashes.`;
 for (const kind of Object.keys(data.coverage.counts)) get('kind').add(new Option(kind,kind));
 function registry() {
     const needle = get('search').value.toLowerCase().trim(), filter = get('kind').value;
     const rows = data.coverage.rows.filter(row=>(!filter || row.status===filter) && Object.values(row).join(' ').toLowerCase().includes(needle));
-    table('registry',['Operation','Family','Status','Applied','Host','Implementation / base','Boundary'],rows,row=>[
+    table('registry',['Operation','Family','Status','Applied','Host','Ticking states','Services','Worker / inline','Implementation / base','Boundary'],rows,row=>[
         described(row.target,row.operation),described(row.family || '—',row.clock),row.status,fmt(row.applied),fmt(row.fallback),
+        row.states==null?'—':`${fmt(row.tickingStates)} / ${fmt(row.states)}`,fmt(row.services),`${fmt(row.worker)} / ${fmt(row.inline)}`,
         described(row.type || '—',[row.implementation,row.base].filter(Boolean).join(' / ')),row.note]);
 }
 get('kind').onchange=get('search').oninput=registry;

@@ -1,8 +1,11 @@
 """Project engine exports and optional paired lab evidence into the offline inspector."""
 from collections import Counter, defaultdict
+import argparse
 import json
+from pathlib import Path
 import re
 
+from chronos import sha
 from chronos_compare import overlaps
 
 
@@ -33,7 +36,7 @@ def paired_visits(path):
     if len(rows) != 2 or not rows[0].startswith('engine=false ') or not rows[1].startswith('engine=true '):
         return []
     keys = [('bound', 'Brewing'), ('idle', 'Idle + refill'), ('lid', 'Shulker'), ('daylight', 'Daylight'),
-            ('cooking', 'Cooking'), ('transfers', 'Hoppers'), ('thermal', 'Thermal'), ('kitchen', 'Kitchen'),
+            ('jukebox', 'Jukebox'), ('cooking', 'Cooking'), ('transfers', 'Hoppers'), ('thermal', 'Thermal'), ('kitchen', 'Kitchen'),
             ('alias', 'Remote hopper'), ('quantum', 'Quantum rings')]
     def count(row, key):
         match = re.search(rf'\b{key}=(\d+|\[[\d, ]+\])', row)
@@ -45,17 +48,31 @@ def coverage(path, engine, excerpt):
     bound = {item['target']: item for item in engine['bindings']}
     sidecar = path.with_name('engine-inventory.json')
     inventory = json.loads(sidecar.read_text()) if path.name == 'engine-trace.json' and sidecar.is_file() else []
+    variants = defaultdict(dict)
+    for entry in inventory:
+        variants[entry['target']][entry['type']] = entry
+    history = defaultdict(Counter)
+    for change in engine['changes']:
+        counts = history[change['target'], change['family']]
+        counts[change['cause']] += 1
+        counts['services'] += change.get('services', 0)
     rows = []
     mapped = set()
+    fixtures = set()
     for item in engine['coverage']:
         key = item['key']
         target = key['target']
         family = item.get('family')
-        if key['kind'] == 'MACHINE':
-            mapped.add(target)
         if family == 'fixture':
+            fixtures.add(target)
             continue
-        binding = bound.get(target, {})
+        machine = key['kind'] == 'MACHINE'
+        binding = bound.get(target, {}) if machine else {}
+        type_id = binding.get('type')
+        if machine and not type_id and len(variants[target]) == 1:
+            type_id = next(iter(variants[target]))
+        if machine:
+            mapped.add((target, type_id))
         if item['source'] == 'REJECTED':
             status, note = 'Legacy', item['reason']
         elif item['source'] == 'TOPOLOGY':
@@ -70,22 +87,35 @@ def coverage(path, engine, excerpt):
         rows.append(dict(target=target, operation=key['operation'], family=family, status=status, note=note,
                          applied=item['applied'], fallback=item['fallback'], clock=item.get('clock'),
                          implementation=binding.get('implementation', item.get('implementation')),
-                         base=binding.get('base'), type=binding.get('type')))
+                         base=binding.get('base'), type=type_id, source=item['source']))
+        counts = history.get((target, family))
+        if machine and counts:
+            rows[-1].update(services=counts['services'], worker=counts['worker'], inline=counts['inline'])
     registered = set()
     for item in inventory:
         target = item['target']
-        registered.add(target)
-        if target in mapped:
+        identity = target, item['type']
+        registered.add(identity)
+        if identity in mapped:
             continue
         binding = bound.get(target, {})
-        legacy = item['ticker'] == 'server ticker' or binding.get('registration') == 'host ticker'
+        if binding.get('type') != item['type'] or target in fixtures:
+            binding = {}
+        legacy = item.get('tickingStates') or item['ticker'] == 'server ticker' or binding.get('registration') == 'host ticker'
         rows.append(dict(target=target, type=item['type'], operation='server', status='Legacy' if legacy else 'Unobserved',
                          implementation=binding.get('implementation', item['block']), base=binding.get('base', item['base']),
                          note='No machine port · ' + (binding.get('registration') or item['ticker'])))
     for target, item in bound.items():
-        if target not in registered and target not in mapped:
+        identity = target, item['type']
+        if identity not in registered and identity not in mapped and target not in fixtures:
             rows.append(dict(target=target, type=item['type'], operation='server', status='Legacy', note=item['registration'],
                              implementation=item['implementation'], base=item['base']))
+    for row in rows:
+        entry = variants.get(row['target'], {}).get(row.get('type'))
+        if entry:
+            row.update({field: entry[field] for field in ('states', 'tickingStates', 'tickingExample') if field in entry})
+            if entry.get('tickingStates') and entry['ticker'] == 'none on default state':
+                row['note'] += ' · Conditional ticker: ' + entry.get('tickingExample', 'non-default state')
     rows.sort(key=lambda row: (not row.get('applied'), row['status'], row['target'], row['operation']))
     counts = Counter(row['status'] for row in rows)
     if excerpt:
@@ -95,6 +125,41 @@ def coverage(path, engine, excerpt):
 
 def area(row):
     return {key: row[key] for key in ('dimension', 'chunkX', 'chunkZ')}
+
+
+def vanilla_ledger(root, reference=None):
+    path = root / 'engine-trace.json'
+    engine = json.loads(path.read_text())['engine']
+    manifest = json.loads((root / 'lab.json').read_text())
+    evidence = manifest.get('evidence', {})
+    changed = [name for name, digest in evidence.items()
+               if not (root / name).is_file() or sha(root / name) != digest]
+    identity = 'stale' if changed else 'matched' if {'engine-inventory.json', path.name} <= evidence.keys() else 'unverified'
+    scope = lambda name: name.startswith('minecraft:')
+    def read_inventory(directory):
+        inventory = json.loads((directory / 'engine-inventory.json').read_text())
+        return {(row['type'], row['target']): row for row in inventory if scope(row['target']) or scope(row['type'])}
+    inventory = read_inventory(root)
+    vanilla = {key: entry for key, entry in inventory.items() if all(map(scope, key))}
+    rows = [row for row in coverage(path, engine, False)['rows'] if (row.get('type'), row['target']) in inventory]
+    for row in rows:
+        row['scope'] = ('vanilla' if scope(row['target']) and scope(row['type']) else
+                        'foreign block' if scope(row['type']) else 'foreign type')
+        row['exercise'] = 'unknown' if identity != 'matched' else 'decision' if row.get('applied') else 'unobserved'
+    result = dict(pack=manifest['pack'], runtime=manifest.get('runtime'), evidence=identity, changed=changed,
+                  dropped=engine['dropped'], types=len({key[0] for key in vanilla}), mappings=len(vanilla),
+                  tickingTypes=len({key[0] for key, entry in vanilla.items() if entry.get('tickingStates')}),
+                  unknownStates=sum('tickingStates' not in entry for entry in vanilla.values()),
+                  visits=paired_visits(path), operations=rows)
+    if reference:
+        baseline = read_inventory(reference)
+        def signature(entry):
+            return [entry.get(field) for field in ('block', 'base', 'states', 'tickingStates', 'ticker')]
+        result['comparison'] = dict(missing=sorted(baseline.keys() - inventory.keys()),
+                                    added=sorted(inventory.keys() - baseline.keys()),
+                                    modified=sorted(key for key in baseline.keys() & inventory.keys()
+                                                    if signature(inventory[key]) != signature(baseline[key])))
+    return result
 
 
 def example_histories(changes):
@@ -187,3 +252,11 @@ def inspect_engine(path, trace, excerpt):
                 owners=owners, visits=paired_visits(path), outcomes=outcomes, production=trace.get('production', {}),
                 terrain=terrain.get('outcomes', {}), dropped=engine['dropped'] + trace['dropped']
                 + terrain.get('droppedJobs', 0) + terrain.get('droppedUses', 0) + trace.get('admissions', {}).get('dropped', 0))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Export the vanilla operation ledger from an isolated lab directory.')
+    parser.add_argument('root', type=Path)
+    parser.add_argument('--reference', type=Path, help='Minimal Forge replay directory for registry comparison')
+    options = parser.parse_args()
+    print(json.dumps(vanilla_ledger(options.root, options.reference), indent=2))

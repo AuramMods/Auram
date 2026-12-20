@@ -108,6 +108,8 @@ def stage(args):
         loaded = root / 'chronos-loaded.json'
         if args.smoke:
             manifest['runtime'] = runtime = json.loads(loaded.read_text())
+            manifest['evidence'] = {source.name: sha(source) for source in root.glob('engine-*')
+                                    if source.suffix in ('.json', '.txt')}
             (root / 'lab.json').write_text(json.dumps(manifest, indent=2))
             verify_loaded(root, runtime, manifest['jars'], STANDALONE if args.minimal else ARTIFACTS)
     return root

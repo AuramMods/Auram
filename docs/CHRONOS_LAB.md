@@ -10,7 +10,7 @@ if it isn't in the standard macOS Prism library. Start at the pack root:
 ```sh
 runtime="$HOME/development/workspace/AuramMods/AuramChronos"
 (cd "$runtime" && ./gradlew clean build --no-daemon)
-jar="$runtime/build/libs/AuramChronos-1.0.0.jar"
+jar="$runtime/build/libs/AuramChronos-1.0.1.jar"
 python3 scripts/chronos.py "$jar" --demo
 ```
 
@@ -43,6 +43,36 @@ see elapsed turns, the next boundary, wake cause and recurring services.
 independently counted bound visits, not all owner work or elapsed server time.
 **Coverage** distinguishes hybrid operations from untouched or unobserved IDs.
 A dash means unavailable. Ordinary exports lack the paired lab sidecars.
+
+For the vanilla ledger, pass the first directory from a full demo and optionally
+the first directory from `--minimal --demo` built from the same jars:
+
+```sh
+python3 scripts/chronos_engine.py "$full" --reference "$minimal" > "$full/vanilla.json"
+```
+
+This compares block/type pairs in both directions and checks the state counts,
+default ticker and block classes. It lists foreign blocks and foreign types
+separately. `tickingStates` counts states with a server ticker factory, not
+installed live slots. A decision does not prove a productive run. Keep the
+original `lab.json` with the evidence: `stale` means a recorded file changed or
+disappeared, `unverified` means the original hashes were not recorded.
+
+### Vanilla port record
+
+The first state scan (pack `579c85d4`, Chronos `27aa535`, production SHA-256
+`eeac61e49a0cdfdcf75059928a691094870401c11f87aa295a70aee90ac6d7b6`) found
+41 vanilla types and 163 vanilla pairs on minimal Forge. In Auram, 164 pairs
+include a barrel listed under beacon as well as barrel. No baseline pair was
+missing. Apotheosis replaces enchanting and spawner blocks, 14 skull blocks
+gain states, five vanilla blocks map to foreign anvil or lantern types, and
+124 foreign blocks map to vanilla types. These are registrations, not proof of
+live behavior. The state scan found 22 vanilla types with a server ticker,
+including the occupied jukebox. The decorated pot smoke fixture is excluded.
+
+| Operation | Paired evidence | Remaining scope |
+| --- | --- | --- |
+| Jukebox playback | `EnginePlaybackReplay` on minimal and full (641 mods): 353 → 25 bound calls, 353 → 0 original bodies. All 404 observations matched, including 10 pulses, two stops and saved time while stopped. | Custom disc classes run the host ticker. |
 
 ### Read the recorded run
 

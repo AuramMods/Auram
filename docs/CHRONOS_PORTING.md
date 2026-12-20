@@ -8,7 +8,7 @@ is the registration version. Start with [Press.java](https://github.com/AuramMod
 Run it from the runtime root with Java 17 after building:
 
 ```sh
-java -cp build/libs/AuramChronos-1.0.0.jar examples/Press.java
+java -cp build/libs/AuramChronos-1.0.1.jar examples/Press.java
 ```
 
 The example registers two variants, consumes local energy and produces one
@@ -66,6 +66,14 @@ wrappers alone. Registry ID, operation, source and exact live class must match.
    `Inputs.Changes` for another event source and `handle.onRelease` for cleanup.
    Wire cached handlers, in-place edits, comparator and packet paths too.
    Save and restore normal fields, never a pending job or an elapsed debt.
+
+For counters with no next deadline use `Interval.untilChange(delta -> age += delta)`.
+Commit the current turn first. The delta counts only later eligible turns since
+the last observation. A stopped jukebox with a disc still installed has this
+contract: its saved clock keeps advancing, but no sound is due. `Playback`
+settles it before a restart, edit, save or handoff. Use `UNTIL_INPUT` instead
+when there is no clock to save. Do not defer a publicly read field unless all
+read paths can settle it before use.
 
 ## Connect a resource or a game event
 
