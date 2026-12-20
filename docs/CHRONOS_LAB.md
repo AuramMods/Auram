@@ -84,6 +84,8 @@ including the occupied jukebox. The decorated pot smoke fixture is excluded.
 | Bell | Same runs: 404 → 11 visits, no original bodies, 61 → 4 raid searches. Matched re-ring, movement and glow at turn 68. | The owner updates public shake age (101 increments), queries listeners at a strike and delivers sound and glow. |
 | Moving piston | `EnginePistonReplay`, Chronos `fb386a5`, pack `76c2c09e`, Forge inline and 641-mod Auram workers. Four lifetimes, 8 → 6 visits, 8 → 2 original bodies, 6 → 2 sticky checks. Cross-chunk contact, honey retraction, short pulse and replacement matched. | Six collision sweeps remain, two as ordered services. The transformed placement step preserves Quark and Moonlight hooks. |
 | Skull storage | `EngineSkullReplay`, same runs. All 14 variants preserved note sound and update data under power and at rest. No server ticker or installed slot. | Native storage. Power drives client animation only. |
+| Shulker lids | `EngineLidReplay`, Chronos `22ee86b`, pack `9134bfd6`, Forge inline and Auram workers: 17 variants, 6,868 → 255 visits, zero engine-mode original bodies. Both reversals, sparse and per-turn interpolation reads, and contact displacement matched. | 391 live sweeps including 306 ordered services, 170 neighbor updates. Closing used 82 indexed projections. |
+| Daylight | Same runs: 404 → 24 visits, zero original bodies. Per-turn power matched across day, night and two inversions. | All 22 signal updates retained Cubism's sky and sun hooks in Auram. |
 
 ### Read the recorded run
 
