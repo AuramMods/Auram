@@ -112,6 +112,13 @@ uvec2 blissLpvMaterial(int blockId) {
         mixWeight = 1.0;
     }
 
+    if (blockId == BLOCK_REACTOR_FUEL_ROD || blockId == ITEM_REACTOR_FUEL_ROD) {
+        bool held = blockId == ITEM_REACTOR_FUEL_ROD;
+        lightColor = held ? vec3(0.35) : LightColor_LightBlock;
+        lightRange = held ? 2.0 : 6.0;
+        mixWeight = 1.0;
+    }
+
     if (blockId == BLOCK_AMETHYST_BUD_LARGE || blockId == ITEM_AMETHYST_BUD_LARGE) {
         lightColor = LightColor_Amethyst;
         lightRange = 4.0;

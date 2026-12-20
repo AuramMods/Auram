@@ -27,3 +27,4 @@
 // Held-only palette entries, dimmer than the placed blocks.
 #define ITEM_GLISTERING_IVY 658
 #define ITEM_HANGING_EARLIGHT_FRUIT 659
+#define ITEM_REACTOR_FUEL_ROD 661

@@ -60,7 +60,8 @@ void PopulateShadowVoxel(const in vec3 playerPos) {
 				// Oculus gives block items their placed block's ID. These drops were unlit
 				// before their blocks were mapped, so keep them unlit.
 				if (entityId != ENTITY_ITEM_FRAME && entityId != ENTITY_PLAYER &&
-					currentRenderedItemId != BLOCK_GLISTERING_IVY && currentRenderedItemId != BLOCK_HANGING_EARLIGHT) {
+					currentRenderedItemId != BLOCK_GLISTERING_IVY && currentRenderedItemId != BLOCK_HANGING_EARLIGHT &&
+					currentRenderedItemId != BLOCK_REACTOR_FUEL_ROD) {
                     #ifdef BLISS_RASTER_LPV
                         uint blockDataR = texelFetch(auram_bliss_palette, ivec2(currentRenderedItemId, 0), 0).r;
                         float lightRange = blissUnpackMaterial(blockDataR).a * 255.0;

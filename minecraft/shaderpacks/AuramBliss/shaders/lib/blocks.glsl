@@ -337,5 +337,6 @@ bool auramPlainGlass(int blockId) {
 #define BLOCK_YELLOW_BIOSHROOM_PLANT 655
 #define BLOCK_GLISTERING_IVY 656
 #define BLOCK_HANGING_EARLIGHT 657
+#define BLOCK_REACTOR_FUEL_ROD 660
 
 #endif
