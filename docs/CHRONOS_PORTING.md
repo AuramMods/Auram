@@ -101,7 +101,25 @@ wakes the interval on movement, identity or level changes, removal and loss of
 tracking. The handle drops its subscriptions when released. `Editors` watches
 only the assigned player. `Bells` watches the cached raid listeners only while
 they could start resonance. This does not detect a new arrival in a volume.
-Keep a live query or use a spatial notification for that case.
+For arrivals, subscribe **after a live query proves absence**:
+
+```java
+Inputs.watch(world, above, handle);
+Inputs.watchArea(world, new AABB(above), Container.class, handle);
+Inputs.watchArea(world, Hopper.SUCK.bounds().move(pos), ItemEntity.class, handle);
+```
+
+`Transfers` uses these three inputs only when the actual pull reached an empty
+intake, the space above is plain air and the output cannot move. The bounds
+are a conservative wake zone, not a selection rule. On arrival, rerun the real
+query at the next eligible slot. Tracking starts and bounding-box changes
+notify only intersecting subscriptions of the right type in that level. They
+do not tell you when a stationary occupant's inventory or cooldown changes.
+Keep live checks or subscribe to those properties while occupied. Release
+removes every section entry. A watch spanning more than 16 sections on any
+axis invalidates the handle instead of allocating a large index. Inspect
+`area.subscriptions`, `area.indexed`, `area.sections`, `area.updates`,
+`area.lookups`, `area.tests` and `area.wakes` alongside saved queries.
 
 ## Connect a resource or a game event
 

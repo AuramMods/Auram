@@ -13,7 +13,7 @@ BOUNDARIES = {
     'brewing': 'Host brew callback, heat pulses and bio crystal consumption; unknown fuel stays native',
     'campfire': 'Host completion, food drops and recurring dirty updates',
     'smelting': 'Host fuel, completion and recipe callbacks; shared services stay ordered',
-    'transfer': 'Unknown endpoints and open pickup space require live checks',
+    'transfer': 'Empty air intake watches item and container entry. Occupied or unknown endpoints use live attempts.',
     'kitchen': 'Host recipe and serving services',
     'thermal-process': 'Host charge and control services; only the local buffer advances',
     'quantum': 'AE2 owns the grid, cluster updates and packet effects',
@@ -37,7 +37,7 @@ def paired_visits(path):
         return []
     keys = [('bound', 'Brewing'), ('idle', 'Idle + refill'), ('heatVisits', 'Heated stand'), ('lid', 'Shulker'), ('daylight', 'Daylight'),
             ('jukebox', 'Jukebox'), ('signs', 'Signs'), ('bell', 'Bell'), ('cooking', 'Cooking'),
-            ('transfers', 'Hoppers'), ('thermal', 'Thermal'), ('kitchen', 'Kitchen'),
+            ('transfers', 'Hoppers'), ('sources', 'Hopper source queries'), ('thermal', 'Thermal'), ('kitchen', 'Kitchen'),
             ('alias', 'Remote hopper'), ('quantum', 'Quantum rings')]
     def count(row, key):
         match = re.search(rf'\b{key}=(\d+|\[[\d, ]+\])', row)
