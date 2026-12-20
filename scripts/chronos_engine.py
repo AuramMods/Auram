@@ -142,10 +142,17 @@ def coverage(path, engine, excerpt):
             row.update({field: entry[field] for field in ('states', 'tickingStates', 'tickingExample') if field in entry})
             if entry.get('tickingStates') and entry['ticker'] == 'none on default state':
                 row['note'] += ' · Conditional ticker: ' + entry.get('tickingExample', 'non-default state')
+        if witness and witness.get('mode') == 'STORAGE' and row.get('tickingStates') == 0 and row['status'] == 'Unobserved':
+            row.update(status='Storage', note='No live server slot in either pass; host retains storage and client behavior')
+        if witness and witness.get('hostEffect'):
+            if row['status'] == 'Engine':
+                row['status'] = 'Hybrid'
+            row['note'] += ' · Original body retained for ' + witness['hostEffect']
     rows.sort(key=lambda row: (not row.get('applied'), row['status'], row['target'], row['operation']))
     counts = Counter(row['status'] for row in rows)
     if excerpt:
-        rows = [row for row in rows if 'applied' in row] + [row for row in rows if 'applied' not in row][:12]
+        observed = [row for row in rows if 'applied' in row or 'witness' in row]
+        rows = observed + [row for row in rows if 'applied' not in row and 'witness' not in row][:12]
     return dict(rows=rows, counts=counts, evidence=identity, changed=changed,
                 registrations=len(inventory) if sidecar.is_file() and path.name == 'engine-trace.json' else None)
 

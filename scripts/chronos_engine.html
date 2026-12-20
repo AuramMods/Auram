@@ -32,7 +32,7 @@ label{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:13px;colo
 <div class="row"><label>Dimension <select id="dimension"></select></label><label>Chunk <select id="chunk"></select></label></div>
 <div class="scroll"><div id="map"></div></div>
 <div class="row"><label>Machine <select id="object"></select></label><button id="connections">Show chunk links</button></div>
-<div id="history"></div><p>Each lifetime starts fresh. Running deadlines count eligible turns from the anchor. Calendar deadlines use game time. Idle waits for input. Services count mandatory recurring effects at release, not avoided visits. Select a tick to locate its event.</p>
+<div id="history"></div><p>Running and ordered deadlines count eligible turns. Ordered runs execute a live effect in each intervening slot, without a projection. Calendar uses game time. Idle waits for input. Waiting also accrues time for the next read. Services count mandatory effects at release. Select a tick to locate its event.</p>
 </section>
 <section id="links"><h2>Resource links</h2><p>Events show the graph as it changed. Select an endpoint to inspect its chunk. Service IDs name shared owners, not chunks. Access is relative to the first endpoint.</p>
 <div class="row"><label>Relation <select id="relation"><option value="">All links</option></select></label><label><input type="checkbox" id="local">Selected chunk only</label></div><div id="edges"></div></section>
@@ -248,7 +248,7 @@ function showObject() {
     const rows = area?.objects.get(get('object').value) || [];
     table('history',['Tick','Cause','State','Revision','Elapsed','Next','Services','Distance / priority'],rows,row=>[
         button(String(row.tick),()=>{selectTrack('changes',row);get('timeline').scrollIntoView()}),row.cause,row.state,fmt(row.revision),
-        ['worker','inline'].includes(row.cause)?fmt(row.elapsed):'—',row.next==null ? row.state==='next-turn'?'+1':row.state==='idle'?'Input':'—' : row.state==='calendar'?`Game ${row.next}`:`+${row.next}`,
+        ['worker','inline'].includes(row.cause)?fmt(row.elapsed):'—',row.next==null ? row.state==='next-turn'?'+1':['idle','waiting'].includes(row.state)?'Input':'—' : row.state==='calendar'?`Game ${row.next}`:`+${row.next}`,
         ['transition','worker','inline'].includes(row.cause)?'—':fmt(row.services),`${fmt(row.distance)} / ${fmt(row.inherited)}`], 'No machine history captured for this chunk.');
 }
 get('dimension').onchange=()=>showDimension();

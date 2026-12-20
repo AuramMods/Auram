@@ -55,8 +55,8 @@ and hanging signs. Use `variant` for a child with extra constraints.
 3. Return `Interval.Rest.UNTIL_INPUT` when blocked, `NEXT_TURN` for the next
    eligible slot, `new Interval.AtTime(gameTime)` for a calendar event or
    `Interval.after(turns, advance)` for a local delta. `advance` covers only
-   quiet turns before the boundary. Use `handle.eachTurn` on a running interval
-   for an unavoidable recurring effect. For a host-only situation return a
+   quiet turns before the boundary. Use `handle.eachTurn` if an interval also
+   has an unavoidable recurring effect. For a host-only situation return a
    reason in `Fields.reject` **before** mutating an adapted target.
 4. For a detached run, return `new Evolution<>(anchor, Fields::advance,
    Result.class, bytes, live::restore).until(turns)`. Bound the combined input
@@ -71,6 +71,13 @@ and hanging signs. Use `variant` for a child with extra constraints.
    `Inputs.Changes` for another event source and `handle.onRelease` for cleanup.
    Wire cached handlers, in-place edits, comparator and packet paths too.
    Save and restore normal fields, never a pending job or an elapsed debt.
+
+Use `new Interval.Ordered(turns, effect)` when only the effect is due between
+decisions. For example, a piston pushes now, pushes again next turn and places
+the block two turns from now. Return `new Interval.Ordered(2, secondPush)`
+after the first push. The effect runs at the original slot, never during a read
+or a frozen turn. Invalidate before an interruption. At the deadline the model
+decides again. Use `NEXT_TURN` if there is no intervening slot.
 
 For counters with no next deadline use `Interval.untilChange(delta -> age += delta)`.
 Commit the current turn first. The delta counts only later eligible turns since

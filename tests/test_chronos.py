@@ -136,6 +136,22 @@ class EngineReportTest(unittest.TestCase):
         self.assertEqual([source.name], stale['changed'])
         self.assertTrue(all(row['exercise'] == 'unknown' and 'witness' not in row for row in stale['operations']))
 
+    def test_zero_factory_count_alone_cannot_classify_storage(self):
+        directory = self.path.parent
+        entries = [dict(target='minecraft:' + block, type='minecraft:skull', ticker='none on default state',
+                        block='Head', base='Block', states=16, tickingStates=count)
+                   for block, count in [('skull', 0), ('wall', 0), ('conditional', 1)]]
+        (directory / 'engine-inventory.json').write_text(json.dumps(entries))
+        witnesses = [dict(key=dict(type=entry['type'], target=entry['target'], operation='server'), mode='STORAGE',
+                          fixture='Skulls', cases=['power'], original=dict(observed=1, bound=0, bodies=0, effects={}),
+                          engine=dict(observed=1, bound=0, bodies=0, effects={})) for entry in entries[::2]]
+        (directory / 'engine-witness.json').write_text(json.dumps(witnesses))
+        self.report()
+        evidence = {item.name: sha(item) for item in directory.glob('engine-*.json')}
+        (directory / 'lab.json').write_text(json.dumps(dict(pack='abc', evidence=evidence)))
+        rows = {row['target']: row['status'] for row in vanilla_ledger(directory)['operations']}
+        self.assertEqual({'minecraft:skull': 'Storage', 'minecraft:wall': 'Unobserved', 'minecraft:conditional': 'Legacy'}, rows)
+
     def test_excerpt_keeps_productive_lifetime_and_escapes_inline_script(self):
         self.engine['changes'] = [dict(location=dict(dimension='overworld', lifetime=index), start=10, end=11,
                                        target='</script>', family='smelting', state=state, cause=cause)

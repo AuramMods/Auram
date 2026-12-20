@@ -82,6 +82,8 @@ including the occupied jukebox. The decorated pot smoke fixture is excluded.
 | Jukebox playback | `EnginePlaybackReplay` on minimal and full (641 mods): 353 → 25 bound calls, 353 → 0 original bodies. All 404 observations matched, including 10 pulses, two stops and saved time while stopped. | Custom disc classes run the host ticker. |
 | Sign editors | `EngineTransientReplay`, Chronos `c0bc089`, pack `fbf7bf6f`: all 44 variants on Forge inline and Auram with four workers. 17,776 → 92 visits, no original bodies in engine mode. | Missing editor on each, range and departure on oak. The server port wraps the Amendments factory, not its client animation. |
 | Bell | Same runs: 404 → 11 visits, no original bodies, 61 → 4 raid searches. Matched re-ring, movement and glow at turn 68. | The owner updates public shake age (101 increments), queries listeners at a strike and delivers sound and glow. |
+| Moving piston | `EnginePistonReplay`, Chronos `fb386a5`, pack `76c2c09e`, Forge inline and 641-mod Auram workers. Four lifetimes, 8 → 6 visits, 8 → 2 original bodies, 6 → 2 sticky checks. Cross-chunk contact, honey retraction, short pulse and replacement matched. | Six collision sweeps remain, two as ordered services. The transformed placement step preserves Quark and Moonlight hooks. |
+| Skull storage | `EngineSkullReplay`, same runs. All 14 variants preserved note sound and update data under power and at rest. No server ticker or installed slot. | Native storage. Power drives client animation only. |
 
 ### Read the recorded run
 
