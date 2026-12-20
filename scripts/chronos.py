@@ -14,6 +14,7 @@ PACK = Path(__file__).resolve().parents[1]
 MC = PACK / 'minecraft'
 DIST_FAILURES = ('holdmyitems-', 'softimprints-', 'portalix-', 'mc2_interactivefoliage-')
 ARTIFACTS = {'auram': 'Auram.jar', 'auramchronos': 'AuramChronos.jar', 'auramchronos_smoke': 'chronos-lab.jar'}
+STANDALONE = {mod: name for mod, name in ARTIFACTS.items() if mod != 'auram'}
 
 
 def sha(path):
@@ -30,14 +31,15 @@ def mod_ids(jar):
         return {mod['modId'] for mod in metadata.get('mods', [])}
 
 
-def stage_mods(source, mods, candidate, smoke, *, include=None, copy=shutil.copy2):
+def stage_mods(source, mods, candidate, smoke, *, include=None, copy=shutil.copy2, standalone=False):
     mods.mkdir()
     for jar in sorted(source.glob('*.jar')):
         ids = mod_ids(jar)
         if ids.intersection(('auramchronos', 'auramchronos_smoke', 'auram_patch_smoke')):
             continue
         if 'auram' in ids:
-            copy(jar, mods / ARTIFACTS['auram'])
+            if not standalone:
+                copy(jar, mods / ARTIFACTS['auram'])
         elif include is None or include(jar.name.lower()):
             copy(jar, mods / jar.name)
     copy(candidate, mods / ARTIFACTS['auramchronos'])
@@ -67,7 +69,7 @@ def stage(args):
             return name.startswith(('projecte-1.', 'ftb-essentials-', 'ftb-library-', 'architectury-'))
         return not name.startswith((*clients, *DIST_FAILURES)) or name.startswith((*keep, 'guideme-'))
 
-    stage_mods(MC / 'mods', mods, args.jar, args.smoke, include=include_mod)
+    stage_mods(MC / 'mods', mods, args.jar, args.smoke, include=include_mod, standalone=args.minimal)
     if args.world:
         shutil.copytree(args.world, root / 'world')
     (root / 'libraries').symlink_to(PACK / 'server/libraries', target_is_directory=True)
@@ -84,6 +86,8 @@ def stage(args):
     command = [args.java, '-Xms2G', '-Xmx12G', '-Djava.awt.headless=true', *args.jvm]
     if args.smoke:
         command.append('-Dauram.smoke=chronos')
+        if args.minimal:
+            command.append('-Dlab.standalone=true')
     forge = root / 'libraries/net/minecraftforge/forge/1.20.1-47.4.10/unix_args.txt'
     arguments = forge.read_text()
     if not args.minimal:
@@ -105,7 +109,7 @@ def stage(args):
         if args.smoke:
             manifest['runtime'] = runtime = json.loads(loaded.read_text())
             (root / 'lab.json').write_text(json.dumps(manifest, indent=2))
-            verify_loaded(root, runtime, manifest['jars'])
+            verify_loaded(root, runtime, manifest['jars'], STANDALONE if args.minimal else ARTIFACTS)
 
 
 if __name__ == '__main__':

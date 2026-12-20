@@ -341,6 +341,9 @@ class ChronosTest(unittest.TestCase):
             minimal = root / 'minimal'
             stage_mods(source, minimal, candidate, None, include=lambda name: False)
             self.assertEqual({jar.name for jar in minimal.iterdir()}, {'Auram.jar', 'AuramChronos.jar'})
+            standalone = root / 'standalone'
+            stage_mods(source, standalone, candidate, smoke, include=lambda name: False, standalone=True)
+            self.assertEqual({jar.name for jar in standalone.iterdir()}, {'chronos-lab.jar', 'AuramChronos.jar'})
 
             loaded = {mod: dict(sha256=jars[name]) for mod, name in ARTIFACTS.items()}
             command = ['-Dlab.modes=off']

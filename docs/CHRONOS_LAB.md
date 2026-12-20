@@ -56,13 +56,14 @@ The exact number of overlaps depends on thread scheduling. A single worker
 can pass parity but cannot prove overlap. Use `--csv` for a spreadsheet with
 per-window counts, cost and throughput. Empty cells mean unavailable.
 
-Set `java17` directly if you use a different JDK location. `--minimal` runs the smaller Forge
-isolation case with required dependencies. Each invocation makes a new temporary
+Set `java17` directly if you use a different JDK location. `--minimal` runs a standalone
+Forge isolation case without AuramCore or its companion mods. Use a matching smoke
+build that supports `lab.standalone`. Each invocation makes a new temporary
 directory. `lab.json` records the pack commit, seed, exact command and SHA-256 of
-every staged mod. Both runners retain the pack's Core as `mods/Auram.jar`,
+every staged mod. Full runs retain the pack's Core as `mods/Auram.jar`,
 replace the installed Chronos by mod ID with `mods/AuramChronos.jar` and stage
 the matching fixture as `mods/chronos-lab.jar`. The smoke run verifies all
-three loaded hashes. Omit `--run` to stage only. The dedicated filter follows the pack's
+three loaded hashes (both Chronos hashes when standalone). Omit `--run` to stage only. The dedicated filter follows the pack's
 server list, keeps GuideME for AE2, adds the narrator library for Wet Sand and
 excludes four mods that failed dedicated loading: Hold My Items, Soft Imprints,
 Portalix and MC2 Interactive Foliage. This is why we also test the full client.

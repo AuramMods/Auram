@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import mean, median
 
 from chronos_compare import lab_options, measured_work, menu_timings, visit_samples
-from chronos import ARTIFACTS, verify_loaded
+from chronos import ARTIFACTS, STANDALONE, verify_loaded
 
 
 def mirrored(modes):
@@ -64,7 +64,8 @@ def environment(directory, modes):
         jars = installed
         production, smoke = 'AuramCore-memory-fixture.jar', 'auram-memory-smoke.jar'
     if ARTIFACTS['auramchronos'] in jars or 'auramchronos' in loaded or 'auramchronos_smoke' in loaded:
-        verify_loaded(directory, loaded, jars)
+        standalone = manifest.exists() and lab['minimal'] and '-Dlab.standalone=true' in lab['command']
+        verify_loaded(directory, loaded, jars, STANDALONE if standalone else ARTIFACTS)
     else:
         verify_loaded(directory, loaded, jars, {'auram': production, 'auram_patch_smoke': smoke})
     options = lab_options(directory, modes)
