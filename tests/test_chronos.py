@@ -7,12 +7,13 @@ from io import StringIO
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos import ARTIFACTS, sha, stage_mods
+from chronos import ARTIFACTS, demo, sha, stage_mods
 from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, outer_visits, paired_owner, poi_proof, save_screen, section_screen,
                              shared_control, sleep_activity, trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
@@ -29,6 +30,83 @@ def sample(worker, chunk, start, end, reason='accepted', mode='APPLY'):
     return dict(tick=21, mode=mode, dimension='minecraft:overworld', chunkX=chunk, chunkZ=0,
                 start=1000, end=1010, reason=reason, site='ITEMS', lifetime=chunk, slot=2,
                 prediction=dict(worker=worker, submitted=1, deadline=21, start=start, end=end, queued=2))
+
+
+class EngineReportTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.path = Path(directory.name) / 'engine-trace.json'
+        self.engine = dict(schema=1, generation=1, changes=[], bindings=[], edges=[], coverage=[], dropped=0)
+        self.trace = dict(engine=self.engine, modes={}, lane=dict(workers=4), dropped=0, spans=[])
+
+    def report(self, excerpt=False):
+        self.path.write_text(json.dumps(self.trace))
+        return load(self.path, excerpt)
+
+    def test_counts_one_job_per_accepted_batch_and_used_terrain_table(self):
+        first = dict(sample('one', 1, 10, 40), site='PRODUCTION')
+        self.trace['spans'] = [first, dict(first, slot=3), sample('two', 2, 15, 25, 'stale'),
+                               sample('three', 3, 18, 29, mode='SHADOW'), sample('four', 4, 50, 50)]
+        terrain = sample('two', 2, 20, 45)
+        self.trace['terrain'] = dict(jobs=[dict(uses=11, tile=dict(area=terrain), timing=terrain['prediction'])])
+        self.assertEqual(0, self.report()['pairs'])
+        self.trace['modes']['GROUND'] = 'APPLY'
+        report = self.report()
+        self.assertEqual([2, 11], [job['units'] for job in report['jobs']])
+        self.assertEqual(1, report['pairs'])
+        self.assertEqual(5, len(report['owners']))
+        self.trace['lane']['workers'] = 0
+        self.assertEqual([], self.report()['jobs'])
+
+    def test_paired_evidence_and_registration_are_optional_not_zero(self):
+        report = self.report()
+        self.assertIsNone(report['coverage']['registrations'])
+        self.assertEqual([], report['visits'])
+        self.path.with_name('engine-visits.txt').write_text(
+            'engine=false bound=404 cooking=[404, 404] thermal=[404]\nengine=true bound=0 cooking=[3, 4]\n')
+        self.path.with_name('engine-inventory.json').write_text(json.dumps([
+            dict(target='a:box', type='a:box', block='Box', base='Storage', ticker='server ticker')]))
+        self.engine['coverage'] = [dict(key=dict(kind='MACHINE', target='a:' + family, operation='run'),
+                                        family=family, source='ADAPTED', applied=count, fallback=0)
+                                   for family, count in [('fixture', 6), ('lid', 1), ('smelting', 2), ('brewing', 0)]]
+        report = self.report()
+        self.assertEqual([['Brewing', 404, 0], ['Cooking', 808, 7]], report['visits'])
+        self.assertEqual(1, report['coverage']['registrations'])
+        self.assertEqual({'Hybrid': 1, 'Legacy': 1, 'Engine': 1, 'Unobserved': 1}, report['coverage']['counts'])
+
+    def test_excerpt_keeps_productive_lifetime_and_escapes_inline_script(self):
+        self.engine['changes'] = [dict(location=dict(dimension='overworld', lifetime=index), start=10, end=11,
+                                       target='</script>', family='smelting', state=state, cause=cause)
+                                  for index, state, cause in [(1, 'idle', 'transition'), (2, 'idle', 'transition'),
+                                                              (3, 'running', 'worker')]]
+        report = self.report(True)
+        self.assertEqual(['worker', 'transition'], [row['cause'] for row in report['changes']])
+        output = self.path.with_suffix('.html')
+        render(self.path, None, output, True)
+        html = output.read_text()
+        self.assertIn('Simulation inspector', html)
+        self.assertNotIn('CHRONOS_TRACE_PAYLOAD', html)
+        self.assertEqual(1, html.count('</script>'))
+        self.assertIn('\\u003c/script>', html)
+
+    def test_demo_reopens_only_the_staged_world_with_engine_absent(self):
+        root = self.path.parent
+        (root / 'chronos-pass.txt').write_text('resumed')
+        options = SimpleNamespace(jar=root / 'runtime.jar', jvm=['-Xcheck:jni'], smoke=None, world=None, minimal=False)
+        runs = []
+        def record(args):
+            runs.append((args.run, args.world, args.smoke, args.jvm))
+            return root
+        with patch('chronos.stage', side_effect=record), patch('chronos_report.render') as renderer, redirect_stdout(StringIO()):
+            demo(options)
+        self.assertEqual(2, len(runs))
+        self.assertEqual((True, None, root / 'runtime-smoke-test.jar'), runs[0][:3])
+        self.assertIn('-Dlab.callbacks=true', runs[0][3])
+        self.assertIn('-Dauramchronos.engine=true', runs[0][3])
+        self.assertEqual(root / 'world', runs[1][1])
+        self.assertEqual(['-Xcheck:jni', '-Dauramchronos.engine=false', f'-Dlab.verifyEngine={root / "engine-checkpoint.nbt"}'], runs[1][3])
+        renderer.assert_called_once_with(self.path, None, root / 'engine.html', False)
 
 
 class ChronosTest(unittest.TestCase):

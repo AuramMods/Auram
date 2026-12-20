@@ -1,5 +1,48 @@
 # Auram Chronos: parallel simulation without changing tick order
 
+## Simulation engine, December 20, 2026
+
+The current [AuramChronos source](https://github.com/AuramMods/AuramChronos)
+owns server block entity dispatch in opt-in games. The bundled jar has not
+changed. Start with the [paired demo](CHRONOS_LAB.md#run-the-engine-demo),
+open the [recorded example](chronos-engine-example.html) locally, or
+[write a machine](CHRONOS_PORTING.md#author-a-machine). The runtime's
+[progress matrix](https://github.com/AuramMods/AuramChronos/blob/main/ENGINE.md)
+lists the checks and limits for each family.
+
+`EventOrder` keeps the order of ordinary tickers but visits only ready entries.
+An empty subscribed machine has no deadline. A producing machine can represent
+an entire run with one anchor and the next boundary. Only chunks with active
+clocks need eligibility checks. Reading the machine before its slot and reading
+it after the slot can give different answers. Input changes settle the old run
+first. Neither a teleport nor the passage of wall time earns simulation turns.
+
+The same API drives ovens, brewing, campfires, hopper chains, daylight signals,
+shulker lids, Thermal processing and Farmer's Delight cooking. Buttons, carried
+inventory and dropped-item merges use host-selected events. Entangled links
+resolve remote inventories. AE2 owns its grid and transactions. Chronos follows
+the actual manager and formed quantum connections across dimensions to route
+demand and invalidate work when links change.
+
+Workers advance detached batches, order candidates for two villager sensors
+and build terrain tables used in pathfinding. Deadlines come first. Inherited
+demand, distance and missed opportunities guide admission. A blocked consumer
+subscribes to the resource. A stale or late result falls back inline. The host
+still performs observable callbacks, energy exchange, movement, path selection
+and changes to the world. A reduction in visits is not a measured TPS gain.
+
+Coverage is per operation. It separates engine, hybrid, topology, legacy and
+unobserved rows. Registration alone does not count as a conversion. The demo
+exercises two productive Thermal machines and twelve other idle siblings, not
+every recipe. Unknown tickers retain host behavior. Keep the engine off in
+normal saves pending separate rollout approval.
+
+## Earlier design and experiments
+
+The remainder records the original design and pre-engine results. Old phase
+gates, Core paths, and idle, range and run dispatch switches do not describe
+the current build. Use runtime revision `1a73b90` for those retired probes.
+
 **December 19, 2026: Phase 4 closed partial.** The source scheduler can
 skip some idle visits. We have no evidence that enabling it improves
 ordinary play. The [Phase 5 autosave trial](CHRONOS_TAILS.md#confirmation)
@@ -30,6 +73,9 @@ operation while a player carries a map. It requires a source build newer
 than the 1.0.0 release. All of these experiments require explicit opt-in.
 
 ## What runs today?
+
+This section describes the December 19 build. For the current engine see
+[the December 20 update](#simulation-engine-december-20-2026).
 
 **The pack and the lab are different.** Auram 2133's bundled Chronos 1.0.0
 has the worker pool, but it lacks `TickOrder`, the `sleep` and `dispatch`

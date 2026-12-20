@@ -1,4 +1,112 @@
-# Port one operation to Chronos
+# Build a Chronos family
+
+## Author a machine
+
+Use the current [AuramChronos](https://github.com/AuramMods/AuramChronos) source
+build. The public package is `art.arcane.auramchronos.api`. `Operations.SCHEMA`
+is the registration version. Start with [Press.java](https://github.com/AuramMods/AuramChronos/blob/main/examples/Press.java).
+Run it from the runtime root with Java 17 after building:
+
+```sh
+java -cp build/libs/AuramChronos-1.0.0.jar examples/Press.java
+```
+
+The example registers two variants, consumes local energy and produces one
+item on step ten. It has no Forge dependency or game tick method. To bind
+the same pattern to a block, make the live type in `Fields` your exact block
+entity class. Subscribe on the Forge event bus, not the mod bus:
+
+```java
+@SubscribeEvent
+public static void register(RegisterMachines event) {
+    var machines = event.machines();
+    var key = Machines.block("example:press");
+    machines.register(Operations.SCHEMA, key, Machines.Source.AUTHORED, PRESS, new Fields());
+    machines.variant(Operations.SCHEMA, Machines.block("example:steel_press"), key,
+            Machines.Source.AUTHORED, PRESS, STEEL_TRAITS, new SteelFields());
+}
+```
+
+Return no server ticker for an authored block. The engine supplies its slot.
+If disabled, the same transition runs inline once per authorized visit. For
+an existing block, use `ADAPTED` and return `Inputs.adapt(original)` from the
+server ticker factory. Keep the original available for handoff. Leave other
+wrappers alone. Registry ID, operation, source and exact live class must match.
+
+1. Put the common rule in `Operations.Family<State, Action>`. Use immutable
+   inputs, a deterministic function and typed output. Declare the clock,
+   directional ports, observation paths, effects, wake conditions and stops in
+   `Operations.Traits`. A child uses the same family object and can only add
+   constraints. `Fields.hooks()` lists what the integration actually covers.
+   Check the server log and Coverage for per-key rejections, including missing
+   hooks, cycles, conflicts and schema mismatches.
+2. Read live fields on the owner in `Fields.read`. Apply this turn once in
+   `commit`. Stop before a visible effect, a callback, a random draw or the
+   first unowned resource. A machine with 100 FE at 10 FE per step can authorize
+   at most ten steps. Its first commit spends 10. Schedule the boundary nine
+   steps ahead. Before step four a simulated offer of 40 fits 30. After step
+   four it fits 40. A real delivery closes that interval before changing the
+   buffer. Never multiply the new rate back across the old interval.
+3. Return `Interval.Rest.UNTIL_INPUT` when blocked, `NEXT_TURN` for the next
+   eligible slot, `new Interval.AtTime(gameTime)` for a calendar event or
+   `Interval.after(turns, advance)` for a local delta. `advance` covers only
+   quiet turns before the boundary. Use `handle.eachTurn` on a running interval
+   for an unavoidable recurring effect. For a host-only situation return a
+   reason in `Fields.reject` **before** mutating an adapted target.
+4. For a detached run, return `new Evolution<>(anchor, Fields::advance,
+   Result.class, bytes, live::restore).until(turns)`. Bound the combined input
+   and result size. Compute from the immutable anchor through `through`, or
+   return a delta for `(from, through]`. Only `restore` may touch live state.
+   The runtime batches eligible jobs, validates each member and uses that
+   same model inline on a miss. Do not enqueue work from the binding.
+5. Call `Inputs.observe(machine)` before reading deferred fields, including
+   menus, simulated transactions and direct access. Call `Inputs.change(machine)`
+   before mutation. Use `Fields.subscribe` with `Inputs.watch` for stacks,
+   fluids, block entities and positions, including an absent neighbor. Use
+   `Inputs.Changes` for another event source and `handle.onRelease` for cleanup.
+   Wire cached handlers, in-place edits, comparator and packet paths too.
+   Save and restore normal fields, never a pending job or an elapsed debt.
+
+## Connect a resource or a game event
+
+`Networks.alias` maps a proxy to a `GlobalPos`, or null when unbound. It must
+not load chunks. `Networks.shared` maps a member to a `Networks.Attachment`
+with its actual manager object and optional bridge peer. Neither adds a second
+clock to the supply. Detach before losing the old identity, `refresh` after a
+change, `watch` affected intervals and send `demand` from the actual use site.
+Unknown, cyclic proxy or incomplete routes cannot prove a transfer safe.
+Use the real transaction at its ordered slot. See `Entangled`, `Quantum`,
+`MachineNetwork` and `Transfers` in the runtime.
+
+Use `Machines.Event` and `Inputs.dispatch` at a host-selected boundary such
+as a scheduled button release. Only run the old path when dispatch returns
+false. `Machines.Product` and `EntityModels` show how typed candidates and
+terrain results integrate with live AI. The host decides whether an entity
+ticks and which scheduled or random event was selected. Do not synthesize a
+second selection, run a live mob on a worker or consume shared RNG there.
+
+## Check a port
+
+Run the [paired lab](CHRONOS_LAB.md#run-the-engine-demo). Add observations
+before and after the boundary, extra and withheld calls, failed transfers,
+replacement, reload and disable. Compare visible state and the order of effects.
+Count visits separately. Test productive and idle variants separately. Search
+Coverage by class or base to find compatible siblings. An idle observation is
+not evidence for every productive recipe.
+
+Compatibility lives at the affected calls. For example, `ChronosFurnaceUsers`
+projects or invalidates direct Foxhound, Malum, Botania and temperature access.
+`FurnaceServices` preserves shared recipe and Vapor work. Direct calls like
+ProjectE and Adapt acceleration must see current fields before the extra turn.
+Does It Tick? can withhold entity work. Sable plots do not use the stationary
+machine path. A newly introduced direct field writer still needs a hook.
+
+## Historical operation examples
+
+The following notes describe the older site experiments, not current authoring
+requirements. Idle, range and run dispatch code was removed. For those files
+use runtime revision `1a73b90`. The shared family API and real mod integrations
+above supersede the original internal-only scope.
 
 Start with a slow tick or a recurring cost in the target workload. How much
 of it could disappear if the proposed operation took **zero** time? Count
@@ -17,9 +125,8 @@ work inside the tick from [work between ticks](CHRONOS_WORKSHOP.md#player-distan
 Compare a worker with the best reduced inline version, including the cost
 of late answers. A faster algorithm is not evidence that dispatch helped.
 
-This is an **internal Java API in AuramChronos**, not an external ABI, data pack
-format or automatic thread-safety check. No third-party machine is registered.
-Use [the lab](CHRONOS_LAB.md) on a disposable world before widening any match.
+These early operations used an internal Java API. They did not register
+third-party machines.
 
 ## Find the working examples
 

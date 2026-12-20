@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chronos · Simulation inspector</title>
+<style>
+:root{color-scheme:light dark;--bg:#f9f9f6;--fg:#17282e;--muted:#53656b;--rule:#d4dcd9;--soft:#e9eeeb;--live:#05735e;--owner:#3764ad;--accent:#a04c16;--highlight:#dbefe7}
+@media(prefers-color-scheme:dark){:root{--bg:#10181d;--fg:#e0eeec;--muted:#a6b8bf;--rule:#34474e;--soft:#1a2a31;--live:#5de0bd;--owner:#8db9ff;--accent:#ffb579;--highlight:#173c35}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1220px;padding:30px 4% 64px;color:var(--fg);background:var(--bg);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,nav,.pager{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}nav{gap:18px;border-bottom:1px solid var(--rule);margin:16px 0 24px}
+h1,h2,h3,p{margin:0}h1{font-size:24px;font-weight:650;letter-spacing:-.7px}h2{font-size:20px;letter-spacing:-.4px}h3{font-size:16px;margin:26px 0 8px}p,.muted,small{color:var(--muted);font-size:13px}p{margin:6px 0 14px}strong{font-weight:650}a{color:var(--live);text-decoration:none}a:hover{text-decoration:underline}nav a{padding:8px 0;font-weight:600}
+section{scroll-margin-top:18px;margin-top:34px;border-top:1px solid var(--rule);padding-top:22px}section:first-of-type{border:0;padding-top:0;margin-top:0}
+button,select,input{border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--fg);padding:7px 10px;font:inherit;font-size:14px;max-width:100%;min-width:0}button,select{cursor:pointer}button:hover:enabled,button[aria-pressed=true]{background:var(--highlight);border-color:var(--live)}:focus-visible{outline:2px solid var(--owner);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+label{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:13px;color:var(--muted);max-width:100%}input[type=search]{min-width:min(300px,75vw)}.row{margin:12px 0}.pager{margin:8px 0 14px;font-size:13px;color:var(--muted)}.pager button{padding:3px 10px}.scroll{overflow:auto;max-height:400px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:12px;color:var(--muted);position:sticky;top:0;background:var(--bg);z-index:1}td small{display:block;overflow-wrap:anywhere}td button,.link{padding:0;color:var(--live);background:transparent;border:0;text-align:left}td button:hover,.link:hover{text-decoration:underline}
+.summary{display:flex;gap:14px 34px;flex-wrap:wrap;margin:12px 0}.summary div{font-size:13px;color:var(--muted)}.summary b{display:block;font-size:24px;letter-spacing:-.6px;color:var(--fg);font-weight:600}.live{color:var(--live)}.owner{color:var(--owner)}.warn{color:var(--accent)}.mono{font:13px ui-monospace,monospace}.lane{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:8px;font-size:13px;margin:5px 0}.track{height:32px;position:relative;background:repeating-linear-gradient(90deg,var(--soft),var(--soft) calc(25% - 1px),var(--rule) calc(25% - 1px),var(--rule) 25%);border-radius:4px}.mark{position:absolute;top:6px;height:20px;min-width:3px;border:0;border-radius:3px;padding:0;background:var(--live)}.mark.host{background:var(--owner)}.mark.fallback{background:var(--accent)}.mark.chosen{outline:2px solid var(--fg);outline-offset:2px;z-index:1}.mark:hover:enabled{background:var(--fg)}.axis{display:flex;justify-content:space-between;margin-left:108px;font-size:12px;color:var(--muted)}#detail{background:var(--soft);border-left:3px solid var(--live);padding:12px 14px;margin-top:12px;overflow-wrap:anywhere}#detail p{margin:4px 0}#map{display:grid;gap:6px;width:max-content;align-items:stretch;padding:4px}#map button{white-space:nowrap;font:13px ui-monospace,monospace;padding:10px;min-width:112px}#map small{display:block;font:12px system-ui;margin-top:4px}.bar{height:8px;border-radius:2px;background:var(--owner);margin:4px 0}.bar.on{background:var(--live)}.bars{width:47%}.nowrap{white-space:nowrap}
+@media(max-width:580px){body{padding:16px}nav{gap:11px;font-size:13px}.lane{grid-template-columns:78px 1fr;font-size:12px}.axis{margin-left:86px}.summary{gap:12px 22px}.summary b{font-size:21px}td{font-size:13px}.bars{width:30%}}
+</style>
+<header><h1><span class="live">Chronos</span> / Simulation inspector</h1><small id="meta"></small></header>
+<nav><a href="#timeline">Timeline</a><a href="#chunks">Chunks</a><a href="#links">Links</a><a href="#visits">Replay</a><a href="#coverage">Coverage</a></nav>
+<section id="timeline">
+<h2>Execution timeline</h2><div class="summary" id="summary"></div>
+<p id="scope"></p>
+<div class="row"><label>Show <select id="track"><option value="jobs">Accepted jobs</option><option value="parallel">Overlapping jobs</option><option value="owners">Owner decisions</option><option value="changes">Machine events</option></select></label><label>Operation <select id="site"></select></label>
+<label>Window <select id="scale"><option value="0">Fit selection</option><option value="1000000">1 ms</option><option value="50000000">50 ms</option><option value="500000000">500 ms</option></select></label></div>
+<div class="row"><button id="prev">Previous</button><span id="position" class="mono"></span><button id="next">Next</button><input type="range" id="cursor" aria-label="Timeline selection" min="0" value="0" style="flex:1"></div>
+<div id="lanes"></div><div id="detail" aria-live="polite"></div>
+<p><span class="live">Teal: accepted worker</span> · <span class="owner">Blue: owner / state</span> · <span class="warn">Amber: other decision</span>. Marks show execution, not queue residence. Narrow marks include point observations. Times are relative to the first retained event. Overlap requires different workers and different chunks or dimensions.</p>
+<details><summary>Owner outcomes and inline fallback</summary><div id="outcomes"></div></details>
+</section>
+<section id="chunks">
+<h2>Chunks and machines</h2><p>East →, south ↓. Empty coordinates compressed. Distance is the nearest recorded player in blocks. Demand is the highest inherited priority seen. A dash means no sample.</p>
+<div class="row"><label>Dimension <select id="dimension"></select></label><label>Chunk <select id="chunk"></select></label></div>
+<div class="scroll"><div id="map"></div></div>
+<div class="row"><label>Machine <select id="object"></select></label><button id="connections">Show chunk links</button></div>
+<div id="history"></div><p>Each lifetime starts fresh. Running deadlines count eligible turns from the anchor. Calendar deadlines use game time. Idle waits for input. Services count mandatory recurring effects at release, not avoided visits. Select a tick to locate its event.</p>
+</section>
+<section id="links"><h2>Resource links</h2><p>Events show the graph as it changed. Select an endpoint to inspect its chunk. Service IDs name shared owners, not chunks. Access is relative to the first endpoint.</p>
+<div class="row"><label>Relation <select id="relation"><option value="">All links</option></select></label><label><input type="checkbox" id="local">Selected chunk only</label></div><div id="edges"></div></section>
+<section id="visits"><h2>Matched replay</h2><p>Independent bound ticker visits for the same fixtures over 404 eligible test turns per pass. Counts include initial and boundary calls, not every owner effect. These are not tick-time estimates.</p><div id="comparison"></div></section>
+<section id="coverage"><h2>Operation coverage</h2><div class="summary" id="counts"></div><p id="inventory"></p>
+<div class="row"><input type="search" id="search" placeholder="Filter by ID, family, class or base" aria-label="Filter coverage"><select id="kind" aria-label="Coverage class"><option value="">All classifications</option></select></div><div id="registry"></div></section>
+<script>
+const data = "CHRONOS_TRACE_PAYLOAD";
+const get = id => document.getElementById(id);
+const fmt = value => value == null ? '—' : value.toLocaleString('en-US', {maximumFractionDigits:2});
+const ms = nanos => (nanos / 1e6).toFixed(3) + ' ms';
+const element = (tag, text, style) => {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (style) node.className = style;
+    return node;
+};
+function button(text, action, style) {
+    const node = element('button', text, style);
+    node.onclick = action;
+    return node;
+}
+function options(select, items) {
+    select.replaceChildren(...items.map(([key, label]) => new Option(label, key)));
+}
+function facts(target, entries) {
+    for (const [name, value] of Object.entries(entries)) {
+        const stat = element('div');
+        stat.append(element('b',fmt(value)), name);
+        get(target).append(stat);
+    }
+}
+function table(target, headings, rows, cells, empty='No matching records.', offset=0) {
+    const root = get(target), size = 30;
+    root.replaceChildren();
+    if (!rows.length) return root.append(element('p',empty));
+    if (rows.length > size) {
+        const pager = element('div',null,'pager');
+        const move = delta => () => table(target,headings,rows,cells,empty,offset+delta);
+        const back = button('Previous',move(-size)), forward = button('Next',move(size));
+        back.disabled = offset === 0;
+        forward.disabled = offset+size >= rows.length;
+        pager.append(back,`${offset+1}–${Math.min(offset+size,rows.length)} of ${fmt(rows.length)}`,forward);
+        root.append(pager);
+    }
+    const pane = element('div',null,'scroll'), grid = element('table');
+    const header = grid.createTHead().insertRow();
+    for (const heading of headings) header.append(element('th',heading));
+    const body = grid.createTBody();
+    for (const row of rows.slice(offset,offset+size)) {
+        const line = body.insertRow();
+        for (const value of cells(row)) line.insertCell().append(value ?? '—');
+    }
+    pane.append(grid);
+    root.append(pane);
+}
+function described(title, note) {
+    const cell = element('div',title);
+    if (note) cell.append(element('small',note));
+    return cell;
+}
+const chunk = location => `${location.chunkX}, ${location.chunkZ}`;
+const key = location => `${location.dimension} [${chunk(location)}]`;
+const address = location => `${location.x}, ${location.y}, ${location.z} #${location.lifetime}`;
+const hub = location => location.dimension.startsWith('service:');
+const timing = row => row.prediction || row;
+const locationOf = row => row.location || row;
+const operation = row => row.site || row.family;
+const label = row => row.prediction ? `${row.site} · ${row.prediction.worker} · ${fmt(row.units)} ${row.site==='GROUND'?'uses':'results'}` :
+    row.location ? `${row.target} · ${row.cause} · ${row.state}` : `${row.site} · ${row.mode} · ${row.reason}`;
+get('meta').textContent = `Generation ${data.generation} · ${data.excerpt?'Excerpt':'Capture'} · ${fmt(data.dropped)} records omitted at source`;
+facts('summary',{'Worker threads used':new Set(data.jobs.map(row=>row.prediction.worker)).size,'Accepted jobs':data.jobs.length,'Overlapping pairs':data.pairs,'Production advances':data.production.accepted,'Stale advances':data.production.stale,'Late advances':data.production.late});
+get('scope').textContent = `Worker limit ${fmt(data.lane.workers)} · Queue high water ${fmt(data.lane.highWater)} jobs. Only applied results with timing count as jobs. Batch members and repeated terrain uses share one bar.${data.excerpt?' Machine history, owner rows, links and registry are sampled. Counts use the original capture.':''}`;
+table('outcomes',['Site · mode · decision','Records'],Object.entries(data.outcomes),([name,total])=>[name,fmt(total)]);
+const chunks = new Map();
+function register(location, row) {
+    if (hub(location)) return;
+    if (!chunks.has(key(location))) chunks.set(key(location),{...location,objects:new Map(),jobs:0,links:0});
+    const area = chunks.get(key(location));
+    if (!row) { area.links++; return; }
+    if (row.distance != null) area.distance = Math.min(area.distance ?? Infinity,row.distance);
+    if (row.inherited != null) area.demand = Math.max(area.demand ?? 0,row.inherited);
+    if (row.prediction) area.jobs++;
+    if (!row.location) return;
+    const id = address(location);
+    if (!area.objects.has(id)) area.objects.set(id,[]);
+    area.objects.get(id).push(row);
+}
+for (const row of [...data.jobs,...data.changes,...data.owners]) register(locationOf(row),row);
+for (const edge of data.edges) { register(edge.from); register(edge.to); }
+const lanes = new Map();
+for (const row of [...data.owners,...data.changes,...data.jobs]) {
+    const name = row.prediction?.worker || (row.location ? 'Machines' : 'Owner');
+    if (!lanes.has(name)) lanes.set(name,[]);
+    lanes.get(name).push(row);
+}
+const tracks = {jobs:data.jobs,parallel:data.jobs.filter(row=>row.parallel),owners:data.owners,changes:data.changes};
+let selection = [];
+function selectTrack(track, focus) {
+    get('track').value = track;
+    options(get('site'),[['','All operations'],...[...new Set(tracks[track].map(operation))].sort().map(name=>[name,name])]);
+    filterTrack(focus);
+}
+function filterTrack(focus) {
+    const site = get('site').value;
+    selection = tracks[get('track').value].filter(row=>!site || operation(row)===site);
+    get('cursor').max = Math.max(0,selection.length-1);
+    get('cursor').value = Math.max(0,selection.indexOf(focus));
+    timeline();
+}
+function timeline() {
+    const index = Number(get('cursor').value), selected = selection[index];
+    get('prev').disabled = !index;
+    get('next').disabled = index+1 >= selection.length;
+    get('cursor').disabled = selection.length < 2;
+    get('position').textContent = `${selected?index+1:0} / ${selection.length}`;
+    const chart = get('lanes'), detail = get('detail');
+    chart.replaceChildren();
+    detail.replaceChildren();
+    if (!selected) return detail.append('No records for this selection.');
+    const span = timing(selected), center = (span.start+span.end)/2;
+    const width = Number(get('scale').value) || Math.max(100000,(span.end-span.start)*4);
+    const low = center-width/2, high = low+width;
+    const axis = element('div',null,'axis');
+    for (const value of [low,center,high]) axis.append(element('span',ms(value)));
+    chart.append(axis);
+    for (const [name,rows] of lanes) {
+        const lane = element('div',name,'lane'), band = element('div',null,'track');
+        const marks = new Map();
+        for (const row of rows) {
+            const interval = timing(row);
+            if (interval.end < low || interval.start > high) continue;
+            const pixel = Math.round((interval.start-low)*900/width);
+            if (row===selected || !marks.has(pixel)) marks.set(pixel,row);
+        }
+        for (const row of marks.values()) {
+            const interval = timing(row);
+            const title = `${label(row)} · ${key(locationOf(row))} · ${fmt((interval.end-interval.start)/1000)} µs`;
+            const style = row.prediction ? '' : row.location || row.reason==='accepted' ? 'host' : 'fallback';
+            const bar = button('',()=>selectTrack(row.prediction?'jobs':row.location?'changes':'owners',row),`mark ${style}${selected===row?' chosen':''}`);
+            bar.title = title;
+            bar.setAttribute('aria-label',title);
+            bar.style.left = Math.min(99.5,Math.max(0,(interval.start-low)*100/width))+'%';
+            bar.style.width = (Math.min(interval.end,high)-Math.max(interval.start,low))*100/width+'%';
+            band.append(bar);
+        }
+        lane.append(band);
+        chart.append(lane);
+    }
+    const location = locationOf(selected);
+    detail.append(element('strong',label(selected)), ' · ',button(key(location),()=>jump(location),'link'));
+    detail.append(element('p',`Tick ${selected.tick ?? span.submitted} · ${ms(span.start)} · ${fmt((span.end-span.start)/1000)} µs${selected.prediction ? ` · deadline ${span.deadline} · queue ${span.queued==null?'—':ms(span.start-span.queued)} · prior misses ${fmt(selected.misses)}`:''}`));
+    if (selected.location) detail.append(element('p',`${address(location)} · revision ${selected.revision} · ${fmt(selected.elapsed)} elapsed turns`));
+    if (selected.prediction) {
+        for (const other of data.jobs) {
+            const peer = timing(other);
+            const duration = Math.min(span.end,peer.end)-Math.max(span.start,peer.start);
+            if (duration>0 && span.worker!==peer.worker && key(selected)!==key(other)) {
+                detail.append(button(`${fmt(duration/1000)} µs overlap with ${peer.worker} · ${other.site} · ${key(other)}`,()=>selectTrack('jobs',other),'link'),element('br'));
+            }
+        }
+    }
+}
+get('track').onchange=()=>selectTrack(get('track').value);
+get('site').onchange=()=>filterTrack();
+get('cursor').oninput=get('scale').onchange=timeline;
+get('prev').onclick=()=>{get('cursor').stepDown();timeline()};
+get('next').onclick=()=>{get('cursor').stepUp();timeline()};
+selectTrack(data.jobs.length?'jobs':data.changes.length?'changes':'owners',data.jobs[data.focus]);
+function jump(location) {
+    showDimension(location);
+    get('chunks').scrollIntoView();
+}
+const areas = [...chunks.values()].sort((left,right)=>left.chunkZ-right.chunkZ || left.chunkX-right.chunkX);
+options(get('dimension'),[...new Set(areas.map(area=>area.dimension))].map(name=>[name,name]));
+function showDimension(location) {
+    if (location) get('dimension').value = location.dimension;
+    const visible = areas.filter(area=>area.dimension===get('dimension').value);
+    options(get('chunk'),visible.map(area=>[key(area),chunk(area)]));
+    if (location) get('chunk').value = key(location);
+    showChunk(location);
+}
+function showChunk(location) {
+    const area = chunks.get(get('chunk').value), map = get('map');
+    map.replaceChildren();
+    const visible = areas.filter(other=>other.dimension===area?.dimension);
+    const nearest = visible.length<=225 ? visible : visible.sort((left,right)=>Math.hypot(left.chunkX-area.chunkX,left.chunkZ-area.chunkZ)-Math.hypot(right.chunkX-area.chunkX,right.chunkZ-area.chunkZ)).slice(0,225);
+    const axis = prop => [...new Set(nearest.map(item=>item[prop]))].sort((left,right)=>left-right);
+    const east = axis('chunkX'), south = axis('chunkZ');
+    for (const item of nearest) {
+        const tile = button(chunk(item),()=>{get('chunk').value=key(item);showChunk()});
+        tile.style.gridColumn = east.indexOf(item.chunkX)+1;
+        tile.style.gridRow = south.indexOf(item.chunkZ)+1;
+        tile.setAttribute('aria-pressed',item===area);
+        tile.append(element('small',`${fmt(item.distance)} blocks · P ${fmt(item.demand)}`),element('small',`${item.jobs} jobs · ${item.objects.size} objects`));
+        map.append(tile);
+    }
+    if (visible.length>nearest.length) map.append(element('small','225 nearest chunks'));
+    const objects = [...(area?.objects || [])].sort((left,right)=>left[1][0].target.localeCompare(right[1][0].target));
+    options(get('object'),objects.map(([id,rows])=>[id,`${rows[0].target} · ${id}`]));
+    if (location?.x != null) {
+        const match = objects.find(([id])=>id===address(location)) || objects.find(([,rows])=>{
+            const block = rows[0].location;
+            return block.x===location.x && block.y===location.y && block.z===location.z;
+        });
+        get('object').value=match?.[0] ?? '';
+    }
+    showObject();
+    if (get('local').checked) showEdges();
+}
+function showObject() {
+    const area = chunks.get(get('chunk').value);
+    const rows = area?.objects.get(get('object').value) || [];
+    table('history',['Tick','Cause','State','Revision','Elapsed','Next','Services','Distance / priority'],rows,row=>[
+        button(String(row.tick),()=>{selectTrack('changes',row);get('timeline').scrollIntoView()}),row.cause,row.state,fmt(row.revision),
+        ['worker','inline'].includes(row.cause)?fmt(row.elapsed):'—',row.next==null ? row.state==='next-turn'?'+1':row.state==='idle'?'Input':'—' : row.state==='calendar'?`Game ${row.next}`:`+${row.next}`,
+        ['transition','worker','inline'].includes(row.cause)?'—':fmt(row.services),`${fmt(row.distance)} / ${fmt(row.inherited)}`], 'No machine history captured for this chunk.');
+}
+get('dimension').onchange=()=>showDimension();
+get('chunk').onchange=()=>showChunk();
+get('object').onchange=showObject;
+showDimension(data.jobs[data.focus] || data.changes[0]?.location || areas[0]);
+function endpoint(location) {
+    if (hub(location)) return `${location.dimension} #${location.lifetime}`;
+    return button(`${key(location)} · ${address(location)}`,()=>jump(location));
+}
+function showEdges() {
+    const relation = get('relation').value, local = get('local').checked, selected = get('chunk').value;
+    const rows = data.edges.filter(edge=>(!relation || relation===edge.relation) && (!local || selected===key(edge.from) || selected===key(edge.to)));
+    table('edges',['Tick','Graph','Change','From','Access','To','Priority'],rows,edge=>[
+        edge.tick,edge.generation,described(edge.action,edge.relation),endpoint(edge.from),edge.direction,endpoint(edge.to),fmt(edge.priority)]);
+}
+for (const relation of [...new Set(data.edges.map(edge=>edge.relation))].sort()) get('relation').add(new Option(relation,relation));
+if (data.edges.some(edge=>edge.relation==='BRIDGE')) get('relation').value='BRIDGE';
+get('local').onchange=get('relation').onchange=showEdges;
+get('connections').onclick=()=>{get('local').checked=true;get('relation').value='';showEdges();get('links').scrollIntoView()};
+showEdges();
+const maxVisits = Math.max(1,...data.visits.flatMap(row=>row.slice(1)));
+table('comparison',['Family','Host','Engine','Host / engine visits'],data.visits,([family,host,engine])=>{
+    const bars = element('div');
+    for (const [value,style] of [[host,'bar'],[engine,'bar on']]) {
+        const bar = element('div',null,style);
+        bar.style.width = value*100/maxVisits+'%';
+        bars.append(bar);
+    }
+    return [family,fmt(host),fmt(engine),bars];
+},'No paired visit file supplied. Run the demo to compare the same fixtures.');
+get('comparison').querySelectorAll('td:last-child').forEach(cell=>cell.className='bars');
+facts('counts',data.coverage.counts);
+get('inventory').textContent = `${data.coverage.registrations==null?'No installed registry supplied.':fmt(data.coverage.registrations)+' installed block/type mappings examined.'} Counts are rows, not mods. Engine and hybrid require live activity. Topology alone does not simulate a block. Legacy includes unported default tickers. Unobserved is not proof of inactivity. Applied and host columns count recorded decisions, not all underlying services.`;
+for (const kind of Object.keys(data.coverage.counts)) get('kind').add(new Option(kind,kind));
+function registry() {
+    const needle = get('search').value.toLowerCase().trim(), filter = get('kind').value;
+    const rows = data.coverage.rows.filter(row=>(!filter || row.status===filter) && Object.values(row).join(' ').toLowerCase().includes(needle));
+    table('registry',['Operation','Family','Status','Applied','Host','Implementation / base','Boundary'],rows,row=>[
+        described(row.target,row.operation),described(row.family || '—',row.clock),row.status,fmt(row.applied),fmt(row.fallback),
+        described(row.type || '—',[row.implementation,row.base].filter(Boolean).join(' / ')),row.note]);
+}
+get('kind').onchange=get('search').oninput=registry;
+registry();
+</script>
+</html>

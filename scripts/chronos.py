@@ -110,6 +110,27 @@ def stage(args):
             manifest['runtime'] = runtime = json.loads(loaded.read_text())
             (root / 'lab.json').write_text(json.dumps(manifest, indent=2))
             verify_loaded(root, runtime, manifest['jars'], STANDALONE if args.minimal else ARTIFACTS)
+    return root
+
+
+def demo(args):
+    args.run = True
+    if not args.smoke:
+        args.smoke = args.jar.with_name(args.jar.stem + '-smoke-test.jar')
+    original = args.jvm
+    args.jvm = [*original, '-Dauramchronos.engine=true', '-Dauramchronos.capture=16384', '-Dlab.engine=true']
+    if not args.minimal:
+        args.jvm.append('-Dlab.callbacks=true')
+    replay = stage(args)
+    args.world = replay / 'world'
+    args.jvm = [*original, '-Dauramchronos.engine=false', f'-Dlab.verifyEngine={replay / "engine-checkpoint.nbt"}']
+    restart = stage(args)
+    print((restart / 'chronos-pass.txt').read_text().strip())
+    from chronos_report import render
+
+    report = replay / 'engine.html'
+    render(replay / 'engine-trace.json', None, report, False)
+    print(f'Inspector: {report}')
 
 
 if __name__ == '__main__':
@@ -124,6 +145,11 @@ if __name__ == '__main__':
     world = parser.add_mutually_exclusive_group()
     world.add_argument('--world', type=Path, help='Stopped disposable world to copy')
     world.add_argument('--terrain', action='store_true', help='Generate normal terrain instead of the flat fixture')
+    world.add_argument('--demo', action='store_true', help='Run the paired engine replay, verify a disabled restart and render the inspector')
     parser.add_argument('--jvm', action='append', default=[])
     parser.add_argument('--timeout', type=int, default=1800)
-    stage(parser.parse_args())
+    options = parser.parse_args()
+    if options.demo:
+        demo(options)
+    else:
+        stage(options)

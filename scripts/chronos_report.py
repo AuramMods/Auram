@@ -164,6 +164,9 @@ def sleep_data(trace):
 
 def load(path, excerpt):
     trace = json.loads(path.read_text())
+    if 'engine' in trace:
+        from chronos_engine import inspect_engine
+        return inspect_engine(path, trace, excerpt)
     bursts = burst_data(path, trace, excerpt)
     terrain = ground_data(trace, excerpt)
     priority = last_slot(trace)
@@ -248,6 +251,11 @@ def paired_data(rows, reference, candidate, *, whole_tick=False):
 
 def render(trace, baseline, output, excerpt, series=(), paired=(), paired_owner_modes=()):
     data = load(trace, excerpt)
+    if data.get('engine'):
+        template = Path(__file__).with_name('chronos_engine.html').read_text()
+        encoded = json.dumps(data, separators=(',', ':'), allow_nan=False).replace('<', '\\u003c')
+        output.write_text(template.replace('"CHRONOS_TRACE_PAYLOAD"', encoded))
+        return
     data['windows'] = []
     data['paired'] = []
     for index, source in enumerate(series):

@@ -1,5 +1,122 @@
 # Chronos lab
 
+## Run the engine demo
+
+Use a disposable checkout of this pack with AuramCore 1.0.426 or later,
+`server/libraries` for Forge 47.4.10, Java 17 and Python 3.11+. The dedicated
+server needs Prism's `text2speech-1.17.9.jar`. Pass `--narrator /path/to/jar`
+if it isn't in the standard macOS Prism library. Start at the pack root:
+
+```sh
+runtime="$HOME/development/workspace/AuramMods/AuramChronos"
+(cd "$runtime" && ./gradlew clean build --no-daemon)
+jar="$runtime/build/libs/AuramChronos-1.0.0.jar"
+python3 scripts/chronos.py "$jar" --demo
+```
+
+The runner copies the pack, substitutes the production and matching smoke
+jars by mod ID and starts a loopback-only server. It prints the temporary
+directory before each launch. `--java /path/to/java` selects a Java 17 binary.
+`--minimal` omits the modded cases. Do not use it as full-pack evidence.
+
+1. The first server runs matched host and engine passes over 404 turns each.
+   The fixture compares observations and effects, including a denied operation,
+   FE stall and refill, remote transfers, AE2 disconnection and reconnection,
+   villager decisions, terrain edits and live worker consumption. It exercises
+   mode and family changes, saves and stops. Look in `chronos-pass.txt`,
+   `engine-visits.txt`, `engine-trace.json` and `engine-inventory.json`.
+2. A second server starts from a copy of that save without the event engine.
+   It checks raw chunk data as well as the host's own load and save behavior.
+   Normal cooking should resume at 41 and an authored machine should still
+   run once per eligible turn. The runner checks the loaded jar hashes against
+   `lab.json` in each directory. On failure inspect that directory's `console.log`.
+3. Open the printed `engine.html` locally. You can also open the smaller
+   [checked-in example](chronos-engine-example.html) without starting Minecraft.
+   It samples machine histories, links and registry rows, not the totals.
+
+Select **Overlapping jobs** and click either worker. Overlap counts only
+accepted jobs on different threads in different chunks or dimensions. A batch
+counts once even if many machines used it. **Owner decisions** includes misses.
+The map compresses coordinate gaps. Choose a dimension, chunk and lifetime to
+see elapsed turns, the next boundary, wake cause and recurring services.
+**Links** follows resource changes and shared owners. **Replay** compares
+independently counted bound visits, not all owner work or elapsed server time.
+**Coverage** distinguishes hybrid operations from untouched or unobserved IDs.
+A dash means unavailable. Ordinary exports lack the paired lab sidecars.
+
+### Read the recorded run
+
+In the [December 20 recording](chronos-engine-example.html) select the
+Overworld, chunk `20, 0`, then furnace `325, 225, 2 #357`. At tick 622 an
+input interrupts its first run. Ticks 898 and 912 show worker results for
+11 and 12 elapsed turns. Choose `BRIDGE` under Links to see the Nether and
+Overworld endpoints disconnect and reconnect. `ALIAS` shows the separate
+Entangled route. This dedicated server had no player nearby, so distance is
+unavailable. Use the client check below for a real player observation.
+
+Four workers delivered 33 production batches, 16 terrain tables and 12 sensor
+orders. Ten pairs of accepted production jobs overlapped across chunks. The
+server used 807 production results and 1,132 terrain answers. Two late and one
+stale production decisions ran inline. No trace records were dropped. Expect
+different job counts on another run. The fixed comparisons are gameplay state,
+effect order and resource balances, not how often workers win.
+
+Across the eight cooking fixtures, the independent probe counted 3,232 host
+visits and 43 engine visits. Both passes paid 7 XP and denied one operation.
+The Thermal fixtures went from 5,656 visits to 32, including twelve idle
+machines. The host still performed 73,544 recurring services across the
+engine pass. Those calls are not reflected in the visit bars.
+
+## Try the engine manually
+
+In a separate game copy replace the Chronos jar with `$jar` only. Do not add
+the smoke jar. Start with `-Dauramchronos.engine=true`. For a quick check,
+run `/chronos capture 8192`, fuel a furnace, inspect it while burning, take
+the output and refill it through a hopper. Leave an empty machine next to it.
+The empty machine should wait for input. The running one should show intervals
+and precisely timed output. A single furnace need not generate a worker job.
+
+| Operator command, permission level 2 | What to check |
+| --- | --- |
+| `/chronos status` | Dimension clocks, worker limits, pressure, dropped records and last export. |
+| `/chronos inspect 20 0` | Captured activity in chunk X 20, Z 0. Substitute your chunk coordinates. |
+| `/chronos workers 0` | Inline. Try `1` or `4` for workers. Limit 32. |
+| `/chronos jobs 128` | Outstanding job limit, 1 to 4096. |
+| `/chronos family` | List exact names. `/chronos family smelting false` hands ovens back. Use `true` to restore. |
+| `/chronos capture 8192` | Start a fresh trace. Use 0 to stop or up to 65536. Default off. |
+| `/chronos reset` | Replace the runtime and clear its counters and capture. |
+| `/chronos export` | Wait for `Saved` in status before quitting. The file is under `chronos/` in the game directory. |
+| `/chronos off` | Settle earned progress and disable across dimensions. `/chronos engine true` resumes. |
+
+Export before changing settings. Reconfiguration discards the previous trace.
+Render with `python3 scripts/chronos_report.py /path/to/export.json report.html`.
+For a full replay, keep the inventory and visits files next to `engine-trace.json`.
+For cold rollback save and stop, remove the JVM flag and restart. Keep the API
+jar for any authored content. No pending job is required to load a save.
+
+To check player interaction and independent server lifetimes on macOS with
+the AuramLauncherDev runtime installed, use the same `jar` variable:
+
+```sh
+python3 scripts/chronos_client.py --output "$(mktemp -d)" --run \
+  --jar "$jar" --smoke-jar "${jar%.jar}-smoke-test.jar" \
+  --property auramchronos.engine=true --property auramchronos.workers=4 \
+  --property auramchronos.capture=2048 --property lab.engineSwitch=true
+```
+
+This hidden client opens a furnace menu, checks synchronized progress, closes
+it and repeats in another world. Inspect `minecraft/chronos-pass.txt` and
+`run.json` in the printed directory. Render `minecraft/engine-world-1.json`
+or `minecraft/engine-world-2.json` with `scripts/chronos_report.py` for the
+player distance and observed projections in each world. Neither runner uses a
+live save.
+
+## Earlier operation labs
+
+The sections below document previous builds. Do not combine the old site
+commands with the engine flag. Idle, range and run probes require a historical
+runtime and matching smoke jar, for example revision `1a73b90`.
+
 **Off by default.** Chronos can replace a vanilla villager's item-distance sort with
 a validated permutation. The game thread still runs the sensor, its world query,
 all predicates and the brain update. This is not parallel entity ticking. Nothing
