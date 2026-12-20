@@ -72,6 +72,15 @@ and hanging signs. Use `variant` for a child with extra constraints.
    Wire cached handlers, in-place edits, comparator and packet paths too.
    Save and restore normal fields, never a pending job or an elapsed debt.
 
+Use `new Interval.Earlier(new Interval.Running(turns, advance), gameTime)`
+when either an eligible deadline or a calendar change can interrupt a run.
+For example, a brew needs 119 eligible turns and the fire below it can add
+fuel at game time 120. The calendar alarm wakes the stand even if its chunk
+missed turns. Only prior eligible turns count toward the brew. The owner
+checks heat again at the actual slot. Either deadline or an input edit removes
+both registrations. If both are due, the owner runs once. With no brew in
+progress use `AtTime` for the fire alone. At fuel capacity drop the alarm.
+
 Use `new Interval.Ordered(turns, effect)` when only the effect is due between
 decisions. For example, a piston pushes now, pushes again next turn and places
 the block two turns from now. Return `new Interval.Ordered(2, secondPush)`
@@ -127,6 +136,15 @@ projects or invalidates direct Foxhound, Malum, Botania and temperature access.
 ProjectE and Adapt acceleration must see current fields before the extra turn.
 Does It Tick? can withhold entity work. Sable plots do not use the stationary
 machine path. A newly introduced direct field writer still needs a hook.
+
+Distinguish a host effect from a rejected operation. `Fields.reject` returns a
+short stable reason, not coordinates or stack contents. The capture records
+counts by operation and reason before mutation. `Port.transition(live, sink)`
+reports the same rejection without a second call to the guard. A planned fuel
+or completion callback is a model decision. In the paired lab, `MIXED` rows
+require fewer bound visits and original bodies **and** the same nonzero count
+of a separately probed effect. That count need not equal the number of bodies:
+a denied fuel attempt does not produce a smelt.
 
 ## Historical operation examples
 

@@ -10,7 +10,7 @@ from chronos_compare import overlaps
 
 
 BOUNDARIES = {
-    'brewing': 'Brewing callback, external heat or custom fuel uses host code',
+    'brewing': 'Host brew callback, heat pulses and bio crystal consumption; unknown fuel stays native',
     'campfire': 'Host completion, food drops and recurring dirty updates',
     'smelting': 'Host fuel, completion and recipe callbacks; shared services stay ordered',
     'transfer': 'Unknown endpoints and open pickup space require live checks',
@@ -35,14 +35,15 @@ def paired_visits(path):
     rows = source.read_text().splitlines()
     if len(rows) != 2 or not rows[0].startswith('engine=false ') or not rows[1].startswith('engine=true '):
         return []
-    keys = [('bound', 'Brewing'), ('idle', 'Idle + refill'), ('lid', 'Shulker'), ('daylight', 'Daylight'),
+    keys = [('bound', 'Brewing'), ('idle', 'Idle + refill'), ('heatVisits', 'Heated stand'), ('lid', 'Shulker'), ('daylight', 'Daylight'),
             ('jukebox', 'Jukebox'), ('signs', 'Signs'), ('bell', 'Bell'), ('cooking', 'Cooking'),
             ('transfers', 'Hoppers'), ('thermal', 'Thermal'), ('kitchen', 'Kitchen'),
             ('alias', 'Remote hopper'), ('quantum', 'Quantum rings')]
     def count(row, key):
         match = re.search(rf'\b{key}=(\d+|\[[\d, ]+\])', row)
         return sum(map(int, re.findall(r'\d+', match[1]))) if match else None
-    return [[label, *values] for key, label in keys if None not in (values := [count(row, key) for row in rows])]
+    return [[label, *values] for key, label in keys if None not in (values := [count(row, key) for row in rows])
+            and (key != 'heatVisits' or values[0])]
 
 
 def evidence_status(path):
@@ -102,6 +103,9 @@ def coverage(path, engine, excerpt):
                          applied=item['applied'], fallback=item['fallback'], clock=item.get('clock'),
                          implementation=binding.get('implementation', item.get('implementation')),
                          base=binding.get('base'), type=type_id, source=item['source']))
+        if item.get('reasons'):
+            rows[-1]['reasons'] = item['reasons']
+            rows[-1]['note'] += ' · ' + ', '.join(f'{reason}: {count}' for reason, count in sorted(item['reasons'].items()))
         counts = history.get((target, family))
         if machine and counts:
             rows[-1].update(services=counts['services'], worker=counts['worker'], inline=counts['inline'])

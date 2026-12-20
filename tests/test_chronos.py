@@ -76,6 +76,15 @@ class EngineReportTest(unittest.TestCase):
         self.assertEqual(1, report['coverage']['registrations'])
         self.assertEqual({'Hybrid': 1, 'Legacy': 1, 'Engine': 1, 'Unobserved': 1}, report['coverage']['counts'])
 
+    def test_local_refusal_counts_stay_on_the_rejected_operation(self):
+        self.engine['coverage'] = [dict(key=dict(kind='MACHINE', target='minecraft:brewing_stand', operation='server'),
+                                        family='brewing', source='ADAPTED', applied=1, fallback=3,
+                                        reasons={'external fuel': 2, 'external heat': 1})]
+        row, = self.report()['coverage']['rows']
+        self.assertEqual('Hybrid', row['status'])
+        self.assertEqual(row['fallback'], sum(row['reasons'].values()))
+        self.assertIn('external fuel: 2, external heat: 1', row['note'])
+
     def test_conditional_ticker_shared_block_and_fixture_are_not_hidden(self):
         target = 'minecraft:jukebox'
         pot = 'minecraft:decorated_pot'
