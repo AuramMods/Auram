@@ -30,7 +30,10 @@ PLAYTESTS = {'fallout': 'FalloutIntegration', 'fieldmedic': 'FieldMedicIntegrati
              'naturist': 'NaturistIntegration', 'magic': 'MagicIntegration', 'demonic': 'DemonicIntegration',
              'fluxlens': 'FluxLensIntegration', 'jetrescue': 'JetRescueIntegration',
              'archival': 'ArchivalIntegration', 'elven': 'ElvenIntegration', 'astral': 'AstralIntegration',
-             'upgrade': 'UpgradeIntegration'}
+             'embers': 'EmbersIntegration', 'pneumatics': 'PneumaticsIntegration',
+             'thaumaturge': 'ThaumaturgeIntegration', 'theurgy': 'TheurgyIntegration',
+             'wicked': 'WickedIntegration', 'archmage': 'ArchmageIntegration', 'nouveau': 'NouveauIntegration',
+             'upgrade': 'UpgradeIntegration', 'economy': 'EconomyIntegration'}
 OWNERS = dict(A='AuramAdventureProgression', M='AuramMagicProgression',
               T='AuramTechProgression', D='AuramProgression')
 LINK = re.compile(r'\[(.+)\]\(adapt-skills.txt#L(\d+) "(auram:[\w/]+)"\)')
@@ -107,6 +110,10 @@ def run_server(overrides, java, playtest=None, fixture=None):
     if playtest == 'upgrade':
         run_upgrade(lab, manifest)
         return lab
+    if playtest == 'economy':
+        (lab / 'economy.tsv').write_text(''.join(
+            f"{key}\t{2 if row['III'] == 'N/A' else 3}\n"
+            for key, row in approved().items() if key.startswith('auram:')))
     with (lab / 'console.log').open('w') as log:
         subprocess.run(command, cwd=lab, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                        check=True, timeout=1800)

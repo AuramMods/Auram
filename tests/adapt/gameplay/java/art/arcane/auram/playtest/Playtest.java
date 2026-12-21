@@ -80,9 +80,17 @@ public final class Playtest {
             case "magic" -> extension("MagicIntegration");
             case "archival" -> extension("ArchivalIntegration");
             case "elven" -> extension("ElvenIntegration");
+            case "wicked" -> extension("WickedIntegration");
+            case "archmage" -> extension("ArchmageIntegration");
+            case "nouveau" -> extension("NouveauIntegration");
+            case "embers" -> extension("EmbersIntegration");
+            case "pneumatics" -> extension("PneumaticsIntegration");
+            case "thaumaturge" -> extension("ThaumaturgeIntegration");
+            case "theurgy" -> extension("TheurgyIntegration");
             case "astral" -> extension("AstralIntegration");
             case "demonic" -> extension("DemonicIntegration");
             case "upgrade" -> extension("UpgradeIntegration");
+            case "economy" -> extension("EconomyIntegration");
             default -> null;
         };
         if (scenario == null) return;
