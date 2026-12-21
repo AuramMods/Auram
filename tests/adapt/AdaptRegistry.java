@@ -41,17 +41,20 @@ public final class AdaptRegistry {
                 loaded.add(String.join("\t", mod.getModId(), path.getFileName().toString(), HexFormat.of().formatHex(hash.digest())));
             }
             Files.write(Path.of("adapt-loaded.tsv"), loaded);
+            if (!ModList.get().isLoaded("adapt")) return;
             var rows = new ArrayList<String>();
             for (var power : AdaptApi.content().adaptations()) {
                 if (!power.getId().namespace().equals("auram")) continue;
                 if (!power.getId().toString().startsWith(power.getSkillId() + "/")) {
                     throw new IllegalStateException("Wrong skill for " + power.getId());
                 }
+                String usage = power.getUsage();
+                String details = power.getDescription() + (usage.isBlank() ? "" : " / Control: " + usage);
                 var fields = new ArrayList<>(List.of(power.getId().toString(), power.getDisplayName(),
-                        power.getDescription(), Boolean.toString(power.isEnabled() && power.getSkill().isEnabled())));
+                        details, Boolean.toString(power.isEnabled() && power.getSkill().isEnabled())));
                 for (int rank = 1; rank <= power.getMaxLevel(); rank++) {
                     StatLines stats = new StatLines();
-                    power.addStats(rank, stats);
+                    power.addLevelStats(rank, stats);
                     fields.add(String.join(" / ", stats.lines()));
                 }
                 fields.replaceAll(value -> value.replaceAll("§.", "").replaceAll("\\s+", " ").trim());

@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import adapt_coverage as coverage
+import adapt_replay as replay
 
 
 class CoverageTest(unittest.TestCase):
@@ -15,6 +16,25 @@ class CoverageTest(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.folder = Path(directory.name)
+
+    def test_startup_requires_the_exact_loaded_jar_once(self):
+        jar = self.folder / 'AuramAtlas-1.0.2.jar'
+        jar.write_bytes(b'production')
+        expected = {'auramatlas': jar}
+        loaded = self.folder / 'adapt-loaded.tsv'
+        entry = f'auramatlas\t{jar.name}\t{coverage.sha(jar)}\n'
+        loaded.write_text(entry + 'auram_adapt_audit\tprobe.jar\tother\n')
+        replay.verify_loaded(self.folder, expected)
+        for invalid in ('', entry * 2, entry.replace('1.0.2', '1.0.1'),
+                        entry.replace(coverage.sha(jar), 'different')):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                loaded.write_text(invalid)
+                replay.verify_loaded(self.folder, expected)
+
+    def test_optional_boot_rejects_loaded_adapt_even_without_a_registry(self):
+        (self.folder / 'adapt-loaded.tsv').write_text('adapt\told.jar\tunexpected\n')
+        with self.assertRaisesRegex(ValueError, 'unexpected providers'):
+            replay.verify_loaded(self.folder, {})
 
     def test_ledger_matches_both_approved_documents(self):
         entries = coverage.read_ledger(coverage.approved())
@@ -65,6 +85,7 @@ class CoverageTest(unittest.TestCase):
         self.assertIn('0 registrations', errors([]))
         self.assertIn('2 registrations', errors([runtime, runtime]))
         self.assertIn('name, description or ranks differ', errors([runtime[:-1]]))
+        self.assertIn('III adds no rank text', errors([runtime[:-1] + [runtime[-2]]]))
         runtime[-1] = 'Retired rank'
         self.assertIn('unreviewed or changed runtime text', errors([runtime]))
         runtime[3] = 'false'

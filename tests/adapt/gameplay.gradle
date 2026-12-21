@@ -6,10 +6,12 @@ allprojects { owner ->
             def bundled = new File(sources, 'java')
             java.srcDir bundled
             if (owner.hasProperty('auramGameplaySources')) {
-                def extra = owner.file(owner.property('auramGameplaySources'))
-                java.srcDir extra
-                java.exclude { file -> file.file.toPath().startsWith(bundled.toPath()) && file.name.endsWith('Integration.java') }
-                if (new File(extra, 'art/arcane/auram/playtest/OriginIntegration.java').isFile()) {
+                def extras = owner.property('auramGameplaySources').split(File.pathSeparator).collect { owner.file(it) }
+                extras.each { java.srcDir it }
+                if (!extras.contains(bundled)) {
+                    java.exclude { file -> file.file.toPath().startsWith(bundled.toPath()) && file.name.endsWith('Integration.java') }
+                }
+                if (extras.any { new File(it, 'art/arcane/auram/playtest/OriginIntegration.java').isFile() }) {
                     def create = owner.fileTree(mods).matching { include 'create-1.20.1-*.jar' }.singleFile
                     def ponder = owner.zipTree(create).matching { include 'META-INF/jarjar/Ponder-*.jar' }
                     compileClasspath += owner.files(create, ponder)

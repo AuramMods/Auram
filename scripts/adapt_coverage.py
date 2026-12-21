@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = 'd6cd1420a75fd84d31a5ce38528997e18dcf175f'
 LEDGER = ROOT / 'docs/adapt-coverage.tsv'
 PLAYTESTS = {'fallout': 'FalloutIntegration', 'fieldmedic': 'FieldMedicIntegration',
-             'hotbrick': 'HotBrickIntegration', 'dimensions': 'DimensionIntegration', 'blueprint': 'BlueprintIntegration',
+             'hotbrick': 'HotBrickIntegration', 'dimensions': 'DimensionIntegration', 'sandsight': 'SandsightIntegration',
+             'blueprint': 'BlueprintIntegration',
              'cleanroom': 'CleanRoomIntegration', 'surveyline': 'SurveyLineIntegration', 'origins': 'OriginIntegration',
              'arcane': 'ArcaneIntegration', 'wicken': 'WickenIntegration', 'witchery': 'WitcheryIntegration',
              'malyk': 'MalykIntegration', 'occult': 'OccultIntegration', 'druid': 'DruidIntegration',
@@ -82,12 +83,18 @@ def approved():
     return {key: dict(zip(FIELDS, map(str, values))) for key, values in rows.items()}
 
 
-def run_server(overrides, java, playtest=None, fixture=None):
+def run_server(overrides, java, playtest=None, fixture=None, *, optional=None):
     chronos, = (ROOT / 'minecraft/mods').glob('AuramChronos-*.jar')
-    output = subprocess.check_output([sys.executable, ROOT / 'scripts/chronos.py', chronos, '--java', java], text=True)
+    stage = [sys.executable, ROOT / 'scripts/chronos.py', chronos, '--java', java]
+    if optional is not None:
+        stage.append('--minimal')
+    output = subprocess.check_output(stage, text=True)
     lab = Path(output.strip())
     print(f'Disposable server: {lab}', flush=True)
     mods = lab / 'mods'
+    if optional is not None:
+        for jar in mods.glob('*.jar'):
+            jar.unlink()
     for jar in overrides:
         name = jar.name.split('-')[0]
         if not name.startswith('Auram') or not jar.name.endswith('.jar'):
@@ -99,6 +106,9 @@ def run_server(overrides, java, playtest=None, fixture=None):
         shutil.copy2(fixture, mods / 'adapt-gameplay-lab.jar')
     else:
         install_probe(lab, mods)
+        if optional == 'without-adapt':
+            adapt, = mods.glob('AuramAdapt-*.jar')
+            adapt.unlink()
     metadata = lab / 'lab.json'
     manifest = json.loads(metadata.read_text())
     manifest['jars'] = {jar.name: sha(jar) for jar in sorted(mods.glob('*.jar'))}
@@ -125,7 +135,7 @@ def run_server(overrides, java, playtest=None, fixture=None):
         mod, filename, digest = line.split('\t')
         if manifest['jars'].get(filename) != digest:
             raise ValueError(f'{mod} loaded different bytes from {filename}')
-    return lab / 'adapt-registry.tsv'
+    return lab if optional is not None else lab / 'adapt-registry.tsv'
 
 
 def run_upgrade(lab, manifest):
@@ -259,6 +269,9 @@ def audit(rows, registrations, configs, passed, loaded):
                 yield identity, 'disabled at runtime'
             if name != row['power'] or not description or len(effects) != len(ranks) or not all(effects):
                 yield identity, 'name, description or ranks differ'
+            for rank, previous, current in zip(ranks[1:], effects, effects[1:]):
+                if current == previous:
+                    yield identity, f'{rank} adds no rank text'
             if row['reviewed_text'] != text_digest(runtime[final]):
                 yield identity, 'unreviewed or changed runtime text'
         config = configs / (final.replace(':', '/') + '.toml')

@@ -12,6 +12,20 @@ Record the owning source commit and the pack commit that installed the jar as fu
 
 ## Run the gameplay checks
 
+For the player controls and upgrade choices, see [Using Auram adaptations](progression/adapt.md).
+
+To build the shared fixtures together, point `projects` at the directory containing the four Progression checkouts. Use Java 17. A candidate `mods` directory must contain only the seven production jars. Omit `--mods` to use the installed pack. Use fresh output directories, not a live instance.
+
+```sh
+python3 scripts/adapt_replay.py "$fixtures" --build "$projects" --mods "$mods"
+python3 scripts/adapt_replay.py "$fixtures" --mods "$mods" --case economy --case upgrade
+python3 scripts/adapt_replay.py "$fixtures" --mods "$mods" --case dimensions --case origins --case sandsight
+python3 scripts/adapt_replay.py "$fixtures" --mods "$mods" --optional
+python3 scripts/adapt_replay.py "$fixtures" --installed
+```
+
+`--case` boots a separate world per scenario. `--help` lists the names. The optional check starts only Interface and the seven mods, then repeats without Adapt. The installed check runs the full dedicated distribution with no jar overrides. It compares the seven files Forge actually opened against the checkout and its Git commit. Neither startup test substitutes for the gameplay assertions. For the other fixtures, see Adventure's `gameplay/README.md` and Tech's `src/techLab/README.md` and `src/integrationTest/T02-T12-T20.md`.
+
 From the AuramTechProgression checkout, run `./gradlew -I /path/to/Auram/tests/adapt/gameplay.gradle reobfAdaptGameplayJar`. Use the same dependency overrides as the candidate Tech build. The task writes a separate test mod to `build/playtest/adapt-gameplay-lab.jar`. Never install it in Prism. It creates players and changes blocks in its test world.
 
 From the pack checkout, run `python3 scripts/adapt_coverage.py --java /path/to/java --playtest fallout --fixture /path/to/adapt-gameplay-lab.jar`. Add the same `--jar` overrides as for the registry run. Repeat with `fieldmedic`, `hotbrick`, `blueprint`, `cleanroom` and `surveyline`. Each run creates a new world, connects server players and writes a JUnit report in the printed directory on success. A missing report means the test did not finish. Check `console.log` for `PLAYTEST FAIL` or a startup error.
@@ -38,6 +52,14 @@ Build the fixture in AuramProgression with `-PauramGameplaySources="/path/to/Aur
 4. Reload and replay the choices. Check XP, Knowledge, Power, the disabled pan setting, retained ranks and both unchanged ranks of Thaumic Sense. Inspect `upgrade-0.log` through `upgrade-3.log` and the four XML reports.
 
 ## Candidate runs
+
+- Adventure passed 477 checks across the 55 powers, including 165 paid rank checks. In the Pan Parry run, a timed block returned the projectile. The Adventure repository has the server runner in `gameplay/` and a per-power list in `docs/adventure-coverage.md`.
+- Crossover 855 passed on a full server. One player drew heat from a ProjectE condenser and dropped the charged reservoir for the next player. Heat Exchange II could not launch the cart. III launched it once. A full reservoir left the burn intact. Neither returning the heat nor drawing twice from that burn worked, and the condenser kept its inventory and EMC.
+- Two clients each completed 32 Sandsight stages in Atum and on Mars. The run recorded 592 frames and 112 shader readings. The guide saw cover 12 blocks west, then shelter 11 blocks west in an east wind. With shaders off in Atum, the guest's near fog distance changed from 3 to 10 blocks on joining the wake, back to 3 on leaving, then 10 on returning and 3 when disabled. Mars has no native sand fog without shaders. The test checked packets and directions there, not a change in vanilla fog.
+
+- Adapt `23ee1f4f9` passed 1,542 Forge tests. The registry probe reads the control and cumulative stats at each rank. Progression `0820fa87` passed 74 tests. Atmos `292e60a2` passed 143, including the Vapor pulse and vent rules. Atlas `eea4ccd` pins the matching Atmos API. Its build passed 42 tests.
+- `ArchivalIntegration`, `ArchmageIntegration`, `WickedIntegration` and `ElvenIntegration` passed on separate full servers at ticks 246, 874, 1263 and 1240. The four runs exercise 24 powers, including the personal unlocks, rank prices and disabled behavior.
+- `ThaumaturgeIntegration` passed at tick 114. A player earned First Steps, learned Thaumic Sense and caught up on six of nine discoveries. The other three stayed pending. The player completed the native vis amulet infusion. The pack's backpack filter used to drop all 65 infusion recipes during iteration. With the filter fixed at `2e90c675`, all 65 survived and the same 16 backpack recipes were removed.
 
 - M04: `AstralIntegration` passed at tick 2891. Build `src/astralTest/java` in AuramMagicProgression. It checks the six powers through purchase, ranks and disable, including a blocked altar, a broken beam and a lens turned from the altar. The player must trace a star, not just find its paper. An actual attunement, Infuser craft and Gateway trip supply the later proofs. The test checks the dropped gem, chalice refill, mounted trip and consenting passenger.
 

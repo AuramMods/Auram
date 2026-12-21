@@ -67,6 +67,7 @@ public final class Playtest {
             case "cleanroom" -> extension("CleanRoomIntegration");
             case "surveyline" -> extension("SurveyLineIntegration");
             case "dimensions" -> extension("DimensionIntegration");
+            case "sandsight" -> extension("SandsightIntegration");
             case "origins" -> extension("OriginIntegration");
             case "arcane" -> extension("ArcaneIntegration");
             case "wicken" -> extension("WickenIntegration");
