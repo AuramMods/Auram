@@ -1,6 +1,8 @@
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.IntConsumer;
 import org.lwjgl.opengl.GL;
+import org.lwjgl.opengl.GLCapabilities;
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL46C.*;
 
@@ -25,7 +27,7 @@ public final class SharedDraw {
             throw new AssertionError(java.util.Arrays.toString(values));
     }
 
-    static void run(long display, long producer, boolean prime, boolean refill) throws Exception {
+    static void run(long display, long producer, String suite, String arm) throws Exception {
         glfwMakeContextCurrent(display);
         var caps = GL.createCapabilities();
         System.err.println(glGetString(GL_RENDERER) + " " + glGetString(GL_VERSION));
@@ -56,11 +58,26 @@ public final class SharedDraw {
         }
         Replay.check("linked");
         System.out.println("stage,program,draw_ns");
-        if (prime)
+        if (arm.endsWith("warm"))
             draws("warm");
         glFinish();
         glfwMakeContextCurrent(producer);
         GL.createCapabilities();
+        int dispatches = suite.equals("volume") ? Volume.run(display, caps, arm)
+                : simple(display, caps, arm.startsWith("refill"));
+        Replay.check("producer close");
+        glfwMakeContextCurrent(display);
+        GL.setCapabilities(caps);
+        glUseProgram(0);
+        for (int pass : passes) glDeleteProgram(pass);
+        glDeleteFramebuffers(target);
+        glDeleteVertexArrays(array);
+        glDeleteTextures(texture);
+        Replay.check("display close");
+        System.err.println("Validated dispatches=" + dispatches + " draws=" + PROGRAMS + " arm=" + arm);
+    }
+
+    private static int simple(long display, GLCapabilities caps, boolean refill) throws Exception {
         int compute = glCreateProgram();
         Replay.attach(compute, GL_COMPUTE_SHADER, """
             #version 430 core
@@ -74,8 +91,33 @@ public final class SharedDraw {
         glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
         glBufferData(GL_SHADER_STORAGE_BUFFER, new int[4096], GL_DYNAMIC_COPY);
         glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, buffer);
-        glDispatchCompute(64, 1, 1);
-        glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT);
+        int[] report = new int[12];
+        int count = race(display, caps, index -> {
+            if (refill && index > 0) {
+                glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
+                java.util.Arrays.fill(report, index);
+                glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+                glBufferSubData(GL_SHADER_STORAGE_BUFFER, 0, report);
+                glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, buffer);
+            }
+            glDispatchCompute(64, 1, 1);
+            glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT);
+        });
+        glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
+        int[] values = new int[4096];
+        glGetBufferSubData(GL_SHADER_STORAGE_BUFFER, 0, values);
+        Replay.check("read");
+        for (int value : values)
+            if (value != count)
+                throw new AssertionError(value + " != " + count);
+        glUseProgram(0);
+        glDeleteProgram(compute);
+        glDeleteBuffers(buffer);
+        return count;
+    }
+
+    static int race(long display, GLCapabilities caps, IntConsumer step) throws Exception {
+        step.accept(0);
         glFinish();
         Replay.check("compute");
         Thread worker = new Thread(() -> {
@@ -96,43 +138,14 @@ public final class SharedDraw {
         worker.start();
         ready.await();
         int count = 1;
-        int[] report = new int[12];
         do {
-            if (refill) {
-                glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
-                java.util.Arrays.fill(report, count);
-                glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
-                glBufferSubData(GL_SHADER_STORAGE_BUFFER, 0, report);
-                glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, buffer);
-            }
-            glDispatchCompute(64, 1, 1);
-            glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT);
+            step.accept(count);
             if ((++count & 255) == 0)
                 glFlush();
         } while (!done && count < 20000);
         worker.join();
         if (error.get() != null)
             throw new AssertionError(error.get());
-        glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
-        int[] values = new int[4096];
-        glGetBufferSubData(GL_SHADER_STORAGE_BUFFER, 0, values);
-        Replay.check("read");
-        for (int value : values)
-            if (value != count)
-                throw new AssertionError(value + " != " + count);
-        glUseProgram(0);
-        glDeleteProgram(compute);
-        glDeleteBuffers(buffer);
-        Replay.check("producer close");
-        glfwMakeContextCurrent(display);
-        GL.setCapabilities(caps);
-        glUseProgram(0);
-        for (int pass : passes) glDeleteProgram(pass);
-        glDeleteFramebuffers(target);
-        glDeleteVertexArrays(array);
-        glDeleteTextures(texture);
-        Replay.check("display close");
-        System.err.println("Validated dispatches=" + count + " draws=" + PROGRAMS + " warm=" + prime
-                + " refill=" + refill);
+        return count;
     }
 }

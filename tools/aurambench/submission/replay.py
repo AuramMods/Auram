@@ -16,7 +16,8 @@ from report import report
 ROOT = Path(__file__).resolve().parent
 MAC = sys.platform == 'darwin'
 WINDOWS = sys.platform == 'win32'
-SUITES = ('shared', 'fence', 'streams', 'transfer', 'uniforms', 'indexed', 'dispatch')
+SUITES = ('shared', 'fence', 'streams', 'transfer', 'uniforms', 'indexed', 'dispatch', 'alias')
+SHARED_ARMS = ['refillcold', 'refillwarm', 'cold', 'warm']
 
 
 def digest(file):
@@ -42,7 +43,7 @@ def parse():
     parser.add_argument(
         '--background', type=Path, required=MAC, help='BackgroundApplication.m from AuramBliss QA'
     )
-    parser.add_argument('--suite', nargs='+', choices=SUITES, default=SUITES)
+    parser.add_argument('--suite', nargs='+', choices=(*SUITES, 'volume'), default=SUITES)
     parser.add_argument('--repeat', type=int, default=3)
     parser.add_argument('--build-only', action='store_true')
     args = parser.parse_args()
@@ -66,7 +67,9 @@ def launches(args):
             offset = iteration % len(args.versions)
             for version in args.versions[offset:] + args.versions[:offset]:
                 label = version.stem if version else 'native'
-                arms = ['refillcold', 'refillwarm', 'cold', 'warm'] if suite == 'shared' else ['']
+                arms = SHARED_ARMS if suite == 'shared' else ['']
+                if suite == 'volume':
+                    arms = [*SHARED_ARMS, 'subdatacold', 'subdatawarm']
                 for arm in arms[::-1] if iteration % 2 else arms:
                     name = '-'.join(filter(None, [suite, label, arm, str(iteration)]))
                     yield name, suite, arm, version
@@ -199,7 +202,7 @@ def trial(args, classes, library, name, suite, arm, version):
     with (folder / 'out.csv').open('w') as out, (folder / 'err.log').open('w') as err:
         with subprocess.Popen(command, cwd=folder, env=environment, stdout=out, stderr=err) as child:
             try:
-                child.wait(timeout=8 if suite == 'shared' else 150)
+                child.wait(timeout=8 if suite in ('shared', 'volume') else 150)
             except subprocess.TimeoutExpired:
                 timeout = True
                 capture_timeout(child, folder, environment, args)

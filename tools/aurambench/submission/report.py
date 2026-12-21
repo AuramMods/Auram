@@ -8,6 +8,8 @@ from pathlib import Path
 
 
 CELLS = {
+    'alias': (('variant', 'binding'), 15, 1),
+    'volume': (('stage',), 1, 48),
     'fence': (('maps', 'flags', 'api', 'order', 'copies'), 360, 12),
     'streams': (('kind', 'pieces', 'api', 'order'), 72, 16),
     'transfer': (('direction', 'path', 'size', 'pieces', 'scatter'), 90, 9),
@@ -25,6 +27,23 @@ def stats(samples):
         yield values[math.ceil(len(values) * quantile) - 1]
 
 
+def check_alias(key, row):
+    variant, binding = key
+    if binding == 'collision' and variant == 'live':
+        return
+    if row['status'] != '1':
+        if binding == 'collision' and variant in ('unused', 'dead'):
+            return
+        raise ValueError(f'{key}: could not link')
+    expected = 'ffffffff' if variant in ('live', 'explicit') else 'ff00ffff'
+    if row['mesh'] != '3' or row['pixel'] != expected:
+        raise ValueError(f'{key}: mesh slot {row["mesh"]}, pixel {row["pixel"]}, expected 3, {expected}')
+    if variant == 'explicit' and row['terrain'] != '7':
+        raise ValueError(f'{key}: explicit location changed')
+    if variant == 'live' and binding == 'free' and row['terrain'] != '8':
+        raise ValueError(f'{key}: requested free location changed')
+
+
 def summarize(folder, suite, arm, outputs):
     dimensions, count, rounds = CELLS[suite]
     groups = defaultdict(list)
@@ -37,16 +56,19 @@ def summarize(folder, suite, arm, outputs):
                 digest = observed.setdefault(key, row['sha256'])
                 if digest != row['sha256'] or digest != outputs.get(key, digest):
                     raise ValueError(f'color/stencil differs for {key} {row["arm"]}')
-    if suite == 'shared':
+    if suite in ('shared', 'volume'):
         stages = {('shared',), ('warm',)} if arm.endswith('warm') else {('shared',)}
         if groups.keys() != stages:
             raise ValueError(f'incomplete stages: {list(groups)}')
+        count = len(stages)
     elif suite == 'dispatch' and not any(key[1] == 'count' for key in groups):
         count -= 3
-    if suite != 'shared' and len(groups) != count:
+    if len(groups) != count:
         raise ValueError(f'{len(groups)} of {count} expected cases')
     result = []
     for key, samples in sorted(groups.items()):
+        if suite == 'alias':
+            check_alias(key, samples[0])
         index = next(field for field in ('round', 'repeat', 'program') if field in samples[0])
         if sorted(int(row[index]) for row in samples) != list(range(rounds)):
             raise ValueError(f'incomplete or duplicate {index} for {key}')

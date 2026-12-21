@@ -36,12 +36,13 @@ public final class Replay {
         System.err.printf("vendor=%s renderer=%s version=%s glsl=%s%n", glGetString(GL_VENDOR),
                 glGetString(GL_RENDERER), glGetString(GL_VERSION), glGetString(GL_SHADING_LANGUAGE_VERSION));
         switch (args[0]) {
-            case "shared" -> {
+            case "alias" -> Alias.run();
+            case "shared", "volume" -> {
                 long producer = glfwCreateWindow(16, 16, "producer", 0, display);
                 if (producer == 0)
                     throw new IllegalStateException("No shared context");
                 try {
-                    SharedDraw.run(display, producer, args[1].endsWith("warm"), args[1].startsWith("refill"));
+                    SharedDraw.run(display, producer, args[0], args[1]);
                 } finally {
                     glfwMakeContextCurrent(0);
                     glfwDestroyWindow(producer);
