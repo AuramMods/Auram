@@ -1,0 +1,54 @@
+# GL submission replay
+
+Run from the Auram root. These hidden GLFW tests isolate GL calls, not game FPS, swap latency or scanout. Each test uses a fresh JVM and a new output directory. Keep runs outside the pack. The script takes an exclusive `auram-fps-qa.lock` in `/tmp` or the Windows temp directory. Coordinate with other GPU users, including tools that don't take that lock. Do not run a game alongside the replay.
+
+Use Python 3.11+, JDK 17 or newer (`JAVA_HOME`), and LWJGL 3.3.1. Supply the `lwjgl`, `lwjgl-glfw` and `lwjgl-opengl` JARs and their three matching native JARs. The runner doesn't fetch or distribute them. Choose `--java` to run another Java 17+ executable. The two draw suites build a small JNI library with the JDK headers; other suites don't need JNI compilation. `--build-only` builds without starting a graphics workload. Use another output directory for the real run.
+
+## Apple silicon
+
+Use the Xcode command line tools, Prism libraries, a working display session and your own Forge GLA jars. Below, `GLA` points to a directory with the two additional jars from Modrinth project `I8Eiesvj` (versions `3y0lo8dU`, `tCtad8jZ`). Verify their SHA-512 against the individual version files before use. Omit unneeded `--gla` pairs. The macOS agent prevents AppKit activation. GLFW requests the macOS 4.1 context and the loader supplies translated GL. Check the renderer and GL string in each `err.log`; the script compares the loaded library file's SHA-256 with that jar's embedded `libgla.dylib`.
+
+```sh
+prism="$HOME/Library/Application Support/PrismLauncher"
+libs="$prism/libraries/org/lwjgl"
+classpath=
+for base in lwjgl lwjgl-glfw lwjgl-opengl; do
+  for module in "$base" "$base-natives-macos-arm64"; do
+    classpath="${classpath:+$classpath:}$libs/$module/3.3.1/$module-3.3.1.jar"
+  done
+done
+python3 -B tools/aurambench/submission/replay.py "$(mktemp -d)/probe" \
+  --classpath "$classpath" --java "$prism/java/java-runtime-gamma/bin/java" \
+  --background tools/aurambliss-qa/BackgroundApplication.m \
+  --gla minecraft/mods/gla-1.0.1.jar --gla "$GLA/gla-1.2.0.jar" --gla "$GLA/gla-1.3.0.jar"
+```
+
+## Native GL 4.6
+
+Run in an interactive display session. `JARS` must contain just the six dependency JARs named above, with native classifiers for the machine (e.g. `natives-linux` or `natives-windows` on x64). Use `cc` on Linux or a matching MSVC Developer PowerShell with `cl` on Windows. Do not supply GLA or the AppKit agent here.
+
+```sh
+classpath=$(printf '%s:' "$JARS"/*.jar)
+python3 -B tools/aurambench/submission/replay.py "$(mktemp -d)/probe" --classpath "${classpath%:}"
+```
+
+```powershell
+$cp = (Get-ChildItem "$env:JARS\*.jar").FullName -join ';'
+$run = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+py -3 -B tools/aurambench/submission/replay.py $run --classpath $cp
+```
+
+## Interpret a run
+
+Add `--suite shared` for just the two-context reproduction, or select multiple suites (e.g. `--suite fence streams transfer`). `--repeat 3` is the default. The runner rotates translator order between repetitions. It does not clear driver caches. In `shared`, cold means no priming draw in this process, not a cold disk cache.
+
+| Suite | Work and validation |
+| --- | --- |
+| `shared` | Link 48 RGBA16F programs. Issue first draws on one thread during independent SSBO atomics on another. Compare pre-drawn vs unprimed, with and without a recurring buffer update. Check a pixel after each sequence and every atomic result. `draw` is host issue time, not retirement. Inspect `stuck.*` for the last call on each thread on timeout. A timeout alone doesn't identify a lock owner. |
+| `fence` | Poll a completed sync before or after unrelated compute and 0/1/16 copies, or a new sync. Sweep map count, access, status vs zero-time waits and flush flag. Check sampled copies, atomic counts and persistent readback. New fences can already be signalled. Read the status histogram. |
+| `streams` | Explicit-flush upload, GPU copies and noncoherent mapped download. Check marker, offset words and atomic count after retirement. Vary fragmentation, fence age and poll order. |
+| `transfer` | Compare named and bound copies against coalescing only contiguous source and destination offsets. Check first and last words of every block, including shuffled destinations. |
+| `uniforms` | Compare copy, direct subdata and aligned range binding for consecutive 1 KiB view revisions. Validate all words written by compute after the fence. |
+| `indexed`, `dispatch` | Submit two ordered geometry revisions with 128/512/2048 draws each, using direct or indirect commands. Compare LWJGL, the same calls from a native loop, and batched alternatives. Validate commands, counters, material IDs, sampled depth predicates and stencil for every pixel on the final revision. Timings are per revision. Counted multi-draw runs only when advertised. |
+
+`replay.json` pins launch order, Java version, platform, commands and file hashes. Inspect each `command.json`, `out.csv` (ns), `err.log`, `timing.json` and `exit.txt`. Regenerate per-launch reports with `python3 -B tools/aurambench/submission/report.py RUN_DIRECTORY`. Reports use microseconds and nearest-rank quantiles. Keep launch spread; don't pool all samples. `total` ends after a GPU drain, not at the last issued call. Readbacks for validation follow the timer. The reporter fails incomplete launches or divergent digests, but still writes valid cases for diagnosis. Do not compare partial cells as winners. Keep paths, device details, dumps and native binaries private.

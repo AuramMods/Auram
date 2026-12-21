@@ -4,6 +4,8 @@ The [AuramBench repository](https://github.com/AuramMods/AuramBench) owns the Fo
 
 During a cold join, shader compilation and recipe sync can delay the client's first tick. The disposable server allows 3,600 ticks instead of 600 for Adapt to receive its normal hello. The route waits for Adapt's negotiated session before warm-up. This does not change authentication, normal Play or the headless simulation.
 
+For GL fence, copy, shared-context and draw-call diagnostics, use the [standalone submission replay](submission/README.md). It checks output and reports per-launch timings without loading Minecraft. It does not measure gameplay FPS.
+
 ## Local development
 
 1. Use the checked-in runtime for a normal benchmark. To change the Forge code, build in the separate AuramBench checkout with JDK 17 and `./gradlew build -PauramPack="$PACK"`. Test from a scratch copy of the pack with the new runtime. For deployment use the verified release assets and point the installer at `--mods-dir "$PACK/tools/aurambench/runtime"`. Rebuild the launcher's embedded bundle with `python3 scripts/package-benchmark.py "$PACK"` after updating the runtime or recipes.
