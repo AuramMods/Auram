@@ -22,6 +22,7 @@ BOUNDARIES = {
     'vibration': 'Listen for selection and chunk readiness. Keep travel, dirty callbacks and particle delivery ordered.',
     'catalyst': 'Watch the cursor list. Retain each live spread, RNG and display effect in order.',
     'sculk-pulse': 'Host selects the scheduled turn. Chronos resolves reset, rearm and response.',
+    'viewers': 'Host selects open-container checks and finds viewers with transformed reach. Chronos reconciles counts and reschedules.',
     'kitchen': 'Host recipe and serving services',
     'thermal-process': 'Host charge and control services; only the local buffer advances',
     'quantum': 'AE2 owns the grid, cluster updates and packet effects',

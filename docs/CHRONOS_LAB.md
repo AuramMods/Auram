@@ -97,6 +97,7 @@ including the occupied jukebox. The decorated pot smoke fixture is excluded.
 | Sculk | `EngineSculkReplay`, Chronos `9ed88c0`, pack `d4688a01`, Forge inline and Auram workers. Both sensor variants, shrieker and blocked arrival: 1,616 → 31 visits, 55 → 4 delivery checks. Four readiness subscriptions and one wake. Catalyst 404 → 13 visits, 15 cursor updates. | Travel callbacks, spread RNG and entity attribution stay ordered. The host selected ten sculk pulses in Auram. |
 | Native storage | `EngineStorageReplay`, Chronos `aa28855`, pack `d4688a01`, Forge inline and Auram workers. Verified no server slot and native NBT for 32 banners, 16 bed colors (both halves), decorated pot, jigsaw, structure block, enchanting table and End portal. | Checked enchanting menu and destination selection on contact. Three anvils and two hanging lanterns added by mods stayed native. |
 | Crafting table | Same fixture: no tile or bound ticker. Two crafts, pickup and quick move, two Forge callbacks and menu invalidation on removal. | Keep recipe selection, menu and progression hooks. This is interaction evidence, not a machine registration. |
+| Openers | `EngineContainerReplay`, Chronos `29eba8c`, pack `d4688a01`, Forge inline and Auram workers. Cross-chunk chest, obstructed menu, capability invalidation, personal Ender storage, trapped power and barrel state. Twelve rechecks without fallback in Auram. | Host reach calculation and scheduling remain. No new rechecks after closure. |
 
 ### Read the recorded run
 
