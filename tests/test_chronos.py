@@ -13,7 +13,7 @@ from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos import ARTIFACTS, demo, sha, stage, stage_mods
+from chronos import ARTIFACTS, demo, launch_slot, sha, stage, stage_mods
 from chronos_engine import vanilla_ledger
 from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, outer_visits, paired_owner, poi_proof, save_screen, section_screen,
@@ -68,6 +68,10 @@ class EngineReportTest(unittest.TestCase):
         self.assertEqual([('PRODUCTION', 1), ('ARRIVALS', 80)], [(job['site'], job['units']) for job in report['jobs']])
         self.assertEqual(1, report['pairs'])
         self.assertEqual(1, len(report['owners']))
+        self.assertEqual({}, report['sameSitePairs'])
+        other = sample('Chronos-3', 22, 35, 50)
+        self.engine['arrivals'].append(dict(area=other, timing=other['prediction'], bounds=64))
+        self.assertEqual({'ARRIVALS': 1}, self.report()['sameSitePairs'])
         self.trace['lane']['workers'] = 0
         self.assertEqual([], self.report()['jobs'])
 
@@ -96,6 +100,28 @@ class EngineReportTest(unittest.TestCase):
         self.assertEqual(row['fallback'], sum(row['reasons'].values()))
         self.assertIn('external fuel: 2, external heat: 1', row['note'])
 
+    def test_owner_work_uses_verified_enabled_counters_not_witness_counts(self):
+        root = self.path.parent
+        self.trace['terrain'] = dict(droppedUses=4587)
+        self.report()
+        (root / 'engine-inventory.json').write_text('[]')
+        visits = root / 'engine-visits.txt'
+        visits.write_text('engine=false bound=404 {services=0}\n'
+                          'engine=true bound=4 {services=127, area.tests=65, event.page-pulse=2}\n')
+        evidence = {item.name: sha(item) for item in root.glob('engine-*')}
+        (root / 'lab.json').write_text(json.dumps(dict(pack='demo', evidence=evidence)))
+        ledger = vanilla_ledger(root)
+        self.assertEqual(4587, ledger['dropped'])
+        self.assertEqual(4587, ledger['droppedBySource']['terrainUses'])
+        self.assertEqual(0, ledger['droppedBySource']['engine'])
+        self.assertEqual({'services': 127, 'area.tests': 65, 'event.page-pulse': 2}, ledger['workload']['owner'])
+        self.assertEqual([['Brewing', 404, 4]], ledger['visits'])
+        self.assertIsNone(ledger['summary']['recurringCounts'])
+        visits.write_text(visits.read_text().replace('127', '0'))
+        stale = vanilla_ledger(root)
+        self.assertIsNone(stale['workload']['owner'])
+        self.assertEqual([], stale['visits'])
+
     def test_conditional_ticker_shared_block_and_fixture_are_not_hidden(self):
         target = 'minecraft:jukebox'
         pot = 'minecraft:decorated_pot'
@@ -121,6 +147,9 @@ class EngineReportTest(unittest.TestCase):
         self.assertEqual('matched', ledger['evidence'])
         self.assertEqual(2, ledger['types'])
         self.assertEqual(1, ledger['tickingTypes'])
+        self.assertEqual(4, ledger['stateMappings'])
+        self.assertEqual('unknown', ledger['comparison']['artifacts']['auramchronos'])
+        self.assertEqual(2, len(ledger['summary']['unresolved']))
         self.assertEqual([], ledger['comparison']['modified'])
         self.path.write_text(self.path.read_text() + '\n')
         self.assertEqual('stale', vanilla_ledger(directory)['evidence'])
@@ -137,7 +166,7 @@ class EngineReportTest(unittest.TestCase):
                                    for operation in ('server', 'other')]
         source = directory / 'engine-witness.json'
         source.write_text(json.dumps([dict(key=dict(type=target, target=target, operation='server'),
-                                          fixture='BellReplay', cases=['idle', 'ring'],
+                                          mode='MODEL', fixture='BellReplay', cases=['idle', 'ring'],
                                           original=dict(bound=40, bodies=40, effects={'search': 5}),
                                           engine=dict(bound=2, bodies=0, effects={'search': 1}))]))
         self.report()
@@ -147,13 +176,18 @@ class EngineReportTest(unittest.TestCase):
         self.assertEqual('unverified', vanilla_ledger(directory)['evidence'])
         evidence[source.name] = sha(source)
         manifest.write_text(json.dumps(dict(pack='abc', evidence=evidence)))
-        rows = vanilla_ledger(directory)['operations']
+        ledger = vanilla_ledger(directory)
+        self.assertEqual(1, ledger['summary']['recurringWitnesses'])
+        self.assertEqual({'original': {'bound': 40, 'bodies': 40}, 'engine': {'bound': 2, 'bodies': 0}},
+                         ledger['summary']['recurringCounts'])
+        rows = ledger['operations']
         self.assertCountEqual(['paired', 'decision', 'unobserved'], [row['exercise'] for row in rows])
         paired, = [row for row in rows if 'witness' in row]
         self.assertEqual((target, 'server', 1), (paired['type'], paired['operation'], paired['witness']['engine']['effects']['search']))
         source.write_text('broken')
         stale = vanilla_ledger(directory)
         self.assertEqual([source.name], stale['changed'])
+        self.assertIsNone(stale['summary']['recurringCounts'])
         self.assertTrue(all(row['exercise'] == 'unknown' and 'witness' not in row for row in stale['operations']))
 
     def test_scheduled_operation_keeps_its_own_witness_and_does_not_cover_the_server_slot(self):
@@ -194,10 +228,55 @@ class EngineReportTest(unittest.TestCase):
         self.assertEqual('Registration only', rows['minecraft:beacon', 'server']['status'])
         self.assertEqual('Unobserved', rows[target, 'server']['status'])
         self.assertEqual('paired', rows[target, 'recheck']['exercise'])
+        self.assertEqual([[target, target, 'server']], ledger['summary']['unresolved'])
+        self.assertEqual({'SCHEDULED': 1}, ledger['summary']['paired'])
         (directory / 'engine-witness.json').unlink()
         stale = vanilla_ledger(directory)
         self.assertFalse(stale['compatibility'])
         self.assertFalse(any(row['status'] == 'Registration only' for row in stale['operations']))
+
+    def test_inventory_comparison_reports_different_loaded_jars_and_stale_reference(self):
+        root = self.path.parent
+        reference = root / 'forge'
+        reference.mkdir()
+        target = 'minecraft:barrel'
+        self.report()
+        for directory in (root, reference):
+            receiver = target if directory == root else 'example:old'
+            entry = dict(target=target, type=target, block='Barrel', base='Block', states=1, tickingStates=0,
+                         ticker='none on default state', factories={receiver: 1})
+            (directory / 'engine-inventory.json').write_text(json.dumps([entry]))
+            (directory / self.path.name).write_text(self.path.read_text())
+            runtime = dict(auramchronos=dict(sha256='same'), auramchronos_smoke=dict(sha256=receiver))
+            evidence = {item.name: sha(item) for item in directory.glob('engine-*.json')}
+            (directory / 'lab.json').write_text(json.dumps(dict(pack='abc', evidence=evidence, runtime=runtime)))
+        (reference / self.path.name).write_text('{}')
+        ledger = vanilla_ledger(root, reference)
+        self.assertEqual('matched', ledger['evidence'])
+        comparison = ledger['comparison']
+        self.assertEqual('stale', comparison['evidence'])
+        self.assertEqual({'auramchronos': 'matched', 'auramchronos_smoke': 'different'}, comparison['artifacts'])
+        self.assertEqual([(target, target)], comparison['modified'])
+
+    def test_reverse_factories_report_missing_registrations_and_empty_types(self):
+        self.report()
+        root = self.path.parent
+        target = 'minecraft:barrel'
+        entry = dict(target=target, type=target, ticker='none on default state', block='Barrel', base='Block', states=1, tickingStates=0)
+        (root / 'engine-inventory.json').write_text(json.dumps([entry]))
+        source = root / 'engine-factories.json'
+        source.write_text(json.dumps(dict(types=[target, 'minecraft:empty'], blocks={
+            target: {'example:replacement': 1}, 'minecraft:new': {'none': 1, 'unresolved: IllegalStateException': 2}})))
+        evidence = {item.name: sha(item) for item in root.glob('engine-*.json')}
+        (root / 'lab.json').write_text(json.dumps(dict(pack='abc', evidence=evidence)))
+        audit = vanilla_ledger(root)['factories']
+        self.assertEqual(['minecraft:empty'], audit['unmappedTypes'])
+        self.assertEqual([('example:replacement', target)], audit['unregistered'])
+        self.assertEqual([(target, target)], audit['notCreated'])
+        self.assertEqual([('minecraft:new', 'unresolved: IllegalStateException', 2)], audit['unresolved'])
+        self.assertEqual({'minecraft:new': 1}, audit['noTileStates'])
+        source.write_text('{}')
+        self.assertIsNone(vanilla_ledger(root)['factories'])
 
     def test_zero_factory_count_alone_cannot_classify_storage(self):
         directory = self.path.parent
@@ -246,8 +325,22 @@ class EngineReportTest(unittest.TestCase):
                 self.assertIn('server-ip=127.0.0.1', properties)
                 self.assertIn('enable-command-block=' + str(enabled).lower(), properties)
 
+    @unittest.skipUnless(sys.platform != 'win32', 'POSIX advisory lock')
+    def test_launch_slot_releases_on_failure_before_next_server(self):
+        import fcntl
+        path = self.path.parent / 'shared.lock'
+        with path.open('a') as other:
+            with self.assertRaisesRegex(RuntimeError, 'launch failed'), launch_slot(path):
+                with self.assertRaises(BlockingIOError):
+                    fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                raise RuntimeError('launch failed')
+            fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
     def test_demo_reopens_only_the_staged_world_with_engine_absent(self):
         root = self.path.parent
+        self.report()
+        (root / 'engine-inventory.json').write_text('[]')
+        (root / 'lab.json').write_text(json.dumps(dict(pack='demo')))
         (root / 'chronos-pass.txt').write_text('resumed')
         options = SimpleNamespace(jar=root / 'runtime.jar', jvm=['-Xcheck:jni'], smoke=None, world=None, minimal=False)
         runs = []
@@ -263,6 +356,10 @@ class EngineReportTest(unittest.TestCase):
         self.assertEqual(root / 'world', runs[1][1])
         self.assertEqual(['-Xcheck:jni', '-Dauramchronos.engine=false', f'-Dlab.verifyEngine={root / "engine-checkpoint.nbt"}'], runs[1][3])
         renderer.assert_called_once_with(self.path, None, root / 'engine.html', False)
+        ledger = json.loads((root / 'vanilla.json').read_text())
+        self.assertEqual('demo', ledger['pack'])
+        self.assertEqual(4, ledger['workload']['workers'])
+        self.assertEqual('unverified', ledger['evidence'])
 
 
 class ChronosTest(unittest.TestCase):

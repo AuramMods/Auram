@@ -9,9 +9,10 @@ Run it from the runtime root with Java 17 after building:
 
 ```sh
 java -cp build/libs/AuramChronos-1.0.1.jar examples/Press.java
+java -cp build/libs/AuramChronos-1.0.1.jar examples/Relay.java
 ```
 
-The example registers two variants, consumes local energy and produces one
+`Press` registers two variants, consumes local energy and produces one
 item on step ten. It has no Forge dependency or game tick method. To bind
 the same pattern to a block, make the live type in `Fields` your exact block
 entity class. Subscribe on the Forge event bus, not the mod bus:
@@ -141,6 +142,16 @@ axis invalidates the handle instead of allocating a large index. Inspect
 `area.subscriptions`, `area.indexed`, `area.sections`, `area.updates`,
 `area.lookups`, `area.tests` and `area.wakes` alongside saved queries.
 
+For dense sections the runtime can index the bounds off-thread. It waits for
+16 movement queries against 64–2,048 unchanged subscriptions. A worker receives
+only six coordinates per entry and a section origin. It returns candidate bits
+for each axis, not a wake decision. The owner checks exact intersections and
+types in insertion order. Adding or removing a watch discards the index and
+any pending result. A missing answer means a normal scan, never a delayed wake.
+`area.maskBounds` counts copied boxes, `area.maskConsumed` counts indexes used
+by a real arrival, and `area.maskPruned` counts exact tests avoided. Include
+missed and interrupted jobs when judging how often this pays off.
+
 Use `Inputs.PlayerRange(center, radius)` for a strict, spherical activation
 range centered on a block. `first(world)` selects a live non-spectator.
 `watch(world, handle)` watches for arrivals when empty or the loss of one
@@ -188,6 +199,24 @@ terrain results integrate with live AI. The host decides whether an entity
 ticks and which scheduled or random event was selected. Do not synthesize a
 second selection, run a live mob on a worker or consume shared RNG there.
 
+[Relay.java](https://github.com/AuramMods/AuramChronos/blob/main/examples/Relay.java)
+shows a typed `Machines.Event.of` with a live input, detached sample and owner
+effect. Two identical notifications in a row produce only one edge. A handled
+no-op still returns true from `Inputs.dispatch`: doing the old work as well
+would publish a second signal. Use a separate key for an independently selected
+operation. For example, a command chain checks its predecessor without granting
+itself permission to execute a command.
+
+## Choose the next port
+
+Start with a Thermal sibling that already binds to `Buffered` but lacks a
+productive witness. Check its real recipe, output stall and refill before
+sharing the existing model. For a linked consumer, follow an AE2 device's
+actual service call across a bridge disconnect instead of ticking the grid a
+second time. For mobs, extend one nearest-item sensor with a known candidate
+order. Keep eligibility, visibility and target changes on the owner and test a
+moving target, a removed target and a cancelled decision.
+
 ## Check a port
 
 Run the [paired lab](CHRONOS_LAB.md#run-the-engine-demo). Add observations
@@ -203,6 +232,18 @@ projects or invalidates direct Foxhound, Malum, Botania and temperature access.
 ProjectE and Adapt acceleration must see current fields before the extra turn.
 Does It Tick? can withhold entity work. Sable plots do not use the stationary
 machine path. A newly introduced direct field writer still needs a hook.
+
+To repeat the transformed-class audit, add `--jvm=-Dmixin.debug.export=true`
+and `--jvm='-Dmixin.debug.export.filter=net.minecraft.world.**'` to the lab
+command. Inspect the actual calls with `javap -c -p` on the relevant class
+under `.mixin.out/class`. On pack `579c85d4`, `AbstractFurnaceBlockEntity`
+called Forge burn time, Adapt fuel and smelt hooks, Psychedelicraft fuel
+consumption and AuramAtmos vapor. Preserve the transformed fuel and completion
+steps. Quiet spans still need the active vapor service. For `CraftingMenu`
+and `ResultSlot`, Polymorph selects recipes, Adapt prepares and reports crafts,
+and Imperium checks removal and changes remainder handling. Leave these calls
+in the host menu. Exercise both pickup and quick move. A vanilla sticks recipe
+proves the ordinary route, not every permission or alternate recipe.
 
 Distinguish a host effect from a rejected operation. `Fields.reject` returns a
 short stable reason, not coordinates or stack contents. The capture records

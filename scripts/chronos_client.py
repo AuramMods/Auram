@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-from chronos import ARTIFACTS, MC, PACK, sha, stage_mods, verify_loaded
+from chronos import ARTIFACTS, MC, PACK, launch_slot, sha, stage_mods, verify_loaded
 
 RUNTIME = Path.home() / 'Library/Application Support/AuramLauncherDev'
 
@@ -81,6 +81,7 @@ def main():
     parser.add_argument('--xms', default='2G')
     parser.add_argument('--property', action='append', default=[])
     parser.add_argument('--timeout', type=int, default=720)
+    parser.add_argument('--qa-lock', type=Path, help='Hold the shared QA lock only while running the client')
     parser.add_argument('--run', action='store_true')
     args = parser.parse_args()
     output = args.output.resolve()
@@ -95,8 +96,8 @@ def main():
     print(output, flush=True)
     if not args.run:
         return
-    start = time.monotonic()
-    with (output / 'console.log').open('w') as log:
+    with launch_slot(args.qa_lock), (output / 'console.log').open('w') as log:
+        start = time.monotonic()
         result = subprocess.run([args.java, '@' + str(argfile)], cwd=game, stdout=log, stderr=subprocess.STDOUT,
                                 stdin=subprocess.DEVNULL, timeout=args.timeout)
     summary.update(exit_code=result.returncode, elapsed_seconds=time.monotonic() - start, passed=False)

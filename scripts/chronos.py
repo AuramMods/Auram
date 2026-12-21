@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stage a private, loopback-only Chronos lab. Requires Python 3.11+."""
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
@@ -15,6 +16,18 @@ MC = PACK / 'minecraft'
 DIST_FAILURES = ('holdmyitems-', 'softimprints-', 'portalix-', 'mc2_interactivefoliage-')
 ARTIFACTS = {'auram': 'Auram.jar', 'auramchronos': 'AuramChronos.jar', 'auramchronos_smoke': 'chronos-lab.jar'}
 STANDALONE = {mod: name for mod, name in ARTIFACTS.items() if mod != 'auram'}
+
+
+@contextmanager
+def launch_slot(path):
+    if path is None:
+        yield
+        return
+    import fcntl
+    with path.open('a') as lock:
+        print(f'Waiting for QA slot: {path}', flush=True)
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 def sha(path):
@@ -102,7 +115,7 @@ def stage(args):
                     minimal=args.minimal, command=command, generator='copy' if args.world else generator)
     (root / 'lab.json').write_text(json.dumps(manifest, indent=2))
     if args.run:
-        with (root / 'console.log').open('w') as log:
+        with launch_slot(args.qa_lock), (root / 'console.log').open('w') as log:
             subprocess.run(command, cwd=root, stdout=log, stderr=subprocess.STDOUT,
                            stdin=subprocess.DEVNULL, check=True, timeout=args.timeout)
         if args.smoke and not (root / 'chronos-pass.txt').exists():
@@ -130,8 +143,12 @@ def demo(args):
     args.jvm = [*original, '-Dauramchronos.engine=false', f'-Dlab.verifyEngine={replay / "engine-checkpoint.nbt"}']
     restart = stage(args)
     print((restart / 'chronos-pass.txt').read_text().strip())
+    from chronos_engine import vanilla_ledger
     from chronos_report import render
 
+    ledger = replay / 'vanilla.json'
+    ledger.write_text(json.dumps(vanilla_ledger(replay), indent=2) + '\n')
+    print(f'Vanilla ledger: {ledger}')
     report = replay / 'engine.html'
     render(replay / 'engine-trace.json', None, report, False)
     print(f'Inspector: {report}')
@@ -145,6 +162,7 @@ if __name__ == '__main__':
     parser.add_argument('--narrator', type=Path, default=Path.home() / 'Library/Application Support/PrismLauncher/libraries/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar')
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--java', default='java')
+    parser.add_argument('--qa-lock', type=Path, help='Share a POSIX lock for each server process, releasing it before restart')
     parser.add_argument('--parent', type=Path)
     world = parser.add_mutually_exclusive_group()
     world.add_argument('--world', type=Path, help='Stopped disposable world to copy')

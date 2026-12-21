@@ -42,15 +42,15 @@ BOUNDARIES = {
 }
 
 
-def paired_visits(path):
+def paired_work(path):
     if path.name != 'engine-trace.json':
-        return []
+        return [], None
     source = path.with_name('engine-visits.txt')
     if not source.is_file():
-        return []
+        return [], None
     rows = source.read_text().splitlines()
     if len(rows) != 2 or not rows[0].startswith('engine=false ') or not rows[1].startswith('engine=true '):
-        return []
+        return [], None
     keys = [('bound', 'Brewing'), ('idle', 'Idle + refill'), ('heatVisits', 'Heated stand'), ('lid', 'Shulker'), ('daylight', 'Daylight'),
             ('jukebox', 'Jukebox'), ('signs', 'Signs'), ('bell', 'Bell'), ('cooking', 'Cooking'),
             ('transfers', 'Hoppers'), ('sources', 'Hopper source queries'), ('intakeGrid', 'Four-chunk intake grid'),
@@ -65,8 +65,11 @@ def paired_visits(path):
     def count(row, key):
         match = re.search(rf'\b{key}=(\d+|\[[\d, ]+\])', row)
         return sum(map(int, re.findall(r'\d+', match[1]))) if match else None
-    return [[label, *values] for key, label in keys if None not in (values := [count(row, key) for row in rows])
-            and (key != 'heatVisits' or values[0])]
+    visits = [[label, *values] for key, label in keys if None not in (values := [count(row, key) for row in rows])
+              and (key != 'heatVisits' or values[0])]
+    status = re.search(r' \{([^{}]+)\}$', rows[1])
+    counters = {key: int(value) for key, value in re.findall(r'([\w.-]+)=(-?\d+)', status[1])} if status else None
+    return visits, counters or None
 
 
 def evidence_status(path):
@@ -77,8 +80,9 @@ def evidence_status(path):
     changed = [name for name, digest in evidence.items()
                if not (path.parent / name).is_file() or sha(path.parent / name) != digest]
     required = {'engine-inventory.json', path.name}
-    if path.with_name('engine-witness.json').is_file():
-        required.add('engine-witness.json')
+    for name in ('engine-witness.json', 'engine-factories.json', 'engine-visits.txt'):
+        if path.with_name(name).is_file():
+            required.add(name)
     return ('stale' if changed else 'matched' if required <= evidence.keys() else 'unverified'), changed
 
 
@@ -201,11 +205,45 @@ def area(row):
     return {key: row[key] for key in ('dimension', 'chunkX', 'chunkZ')}
 
 
+def vanilla_summary(rows):
+    entries = [row for row in rows if row['scope'] == 'vanilla']
+    recurring = [row['witness'] for row in entries if row['operation'] == 'server'
+                 and row.get('witness', {}).get('mode') in ('MODEL', 'MIXED', 'BOUNDARY')]
+    counts = {arm: {key: sum(record[arm][key] for record in recurring) for key in ('bound', 'bodies')}
+              for arm in ('original', 'engine')} if recurring else None
+    def keys(matching):
+        return sorted([row['type'], row['target'], row['operation']] for row in entries if matching(row))
+    return dict(operations=len(entries), status=Counter(row['status'] for row in entries),
+                recurringWitnesses=len(recurring), recurringCounts=counts,
+                paired=Counter(row['witness'].get('mode', 'unspecified') for row in entries if row.get('witness')),
+                unresolved=keys(lambda row: row['exercise'] not in ('paired', 'factory')
+                                or row['status'] in ('Unobserved', 'Legacy')),
+                refusals=keys(lambda row: row.get('fallback', 0) > 0))
+
+
+def factory_audit(root, inventory, evidence):
+    source = root / 'engine-factories.json'
+    if evidence != 'matched' or not source.is_file():
+        return None
+    registry = json.loads(source.read_text())
+    blocks = registry['blocks']
+    pairs = {(receiver, target) for target, counts in blocks.items() for receiver in counts
+             if receiver != 'none' and not receiver.startswith('unresolved:')}
+    expected = {(receiver, target) for receiver, target in inventory if target.startswith('minecraft:')}
+    return dict(types=len(registry['types']), blocks=len(blocks), states=sum(sum(counts.values()) for counts in blocks.values()),
+                unmappedTypes=sorted(set(registry['types']) - {receiver for receiver, target in inventory}),
+                unregistered=sorted(pairs - expected), notCreated=sorted(expected - pairs),
+                unresolved=sorted((target, name, count) for target, counts in blocks.items()
+                                  for name, count in counts.items() if name.startswith('unresolved:')),
+                noTileStates={target: counts['none'] for target, counts in blocks.items() if 'none' in counts})
+
+
 def vanilla_ledger(root, reference=None):
     path = root / 'engine-trace.json'
-    engine = json.loads(path.read_text())['engine']
+    trace = json.loads(path.read_text())
     manifest = json.loads((root / 'lab.json').read_text())
-    report = coverage(path, engine, False)
+    capture = inspect_engine(path, trace, False)
+    report = capture['coverage']
     scope = lambda name: name.startswith('minecraft:')
     def read_inventory(directory):
         inventory = json.loads((directory / 'engine-inventory.json').read_text())
@@ -217,16 +255,31 @@ def vanilla_ledger(root, reference=None):
         row['scope'] = ('vanilla' if scope(row['target']) and scope(row['type']) else
                         'foreign block' if scope(row['type']) else 'foreign type')
     result = dict(pack=manifest['pack'], runtime=manifest.get('runtime'), evidence=report['evidence'], changed=report['changed'],
-                  dropped=engine['dropped'], types=len({key[0] for key in vanilla}), mappings=len(vanilla),
+                  dropped=capture['dropped'], droppedBySource=capture['droppedBySource'],
+                  types=len({key[0] for key in vanilla}), mappings=len(vanilla),
+                  workload=dict(workers=trace['lane']['workers'], jobs=Counter(job['site'] for job in capture['jobs']),
+                                owner=capture['ownerCounters'],
+                                overlappingPairs=capture['pairs'], sameSitePairs=capture['sameSitePairs']),
                   tickingTypes=len({key[0] for key, entry in vanilla.items() if entry.get('tickingStates')}),
                   unknownStates=sum('tickingStates' not in entry for entry in vanilla.values()),
-                  visits=paired_visits(path), operations=rows,
+                  factories=factory_audit(root, inventory, report['evidence']),
+                  visits=capture['visits'], operations=rows, summary=vanilla_summary(rows),
+                  stateMappings=sum(entry['states'] for entry in vanilla.values())
+                  if all('states' in entry for entry in vanilla.values()) else None,
                   compatibility=[row for row in report['rows'] if row['status'] == 'Menu' and scope(row['target'])])
     if reference:
         baseline = read_inventory(reference)
+        previous = json.loads((reference / 'lab.json').read_text())
+        def artifact_identity(name):
+            def digest(run):
+                return (run.get('runtime') or {}).get(name, {}).get('sha256')
+            first, second = digest(previous), digest(manifest)
+            return 'unknown' if not first or not second else 'matched' if first == second else 'different'
         def signature(entry):
-            return [entry.get(field) for field in ('block', 'base', 'states', 'tickingStates', 'ticker')]
-        result['comparison'] = dict(missing=sorted(baseline.keys() - inventory.keys()),
+            return [entry.get(field) for field in ('block', 'base', 'states', 'tickingStates', 'ticker', 'factories')]
+        result['comparison'] = dict(pack=previous['pack'], evidence=evidence_status(reference / 'engine-trace.json')[0],
+                                    artifacts={name: artifact_identity(name) for name in ('auramchronos', 'auramchronos_smoke')},
+                                    missing=sorted(baseline.keys() - inventory.keys()),
                                     added=sorted(inventory.keys() - baseline.keys()),
                                     modified=sorted(key for key in baseline.keys() & inventory.keys()
                                                     if signature(inventory[key]) != signature(baseline[key])))
@@ -292,10 +345,13 @@ def inspect_engine(path, trace, excerpt):
                 add('GROUND', job['tile']['area'], job.get('timing'), job['uses'])
     ordered = sorted(jobs.values(), key=lambda job: job['prediction']['start'])
     best, pairs = None, 0
+    same_site = Counter()
     for left, right, duration in overlaps(ordered):
         if duration <= 0:
             continue
         pairs += 1
+        if left['site'] == right['site']:
+            same_site[left['site']] += 1
         left['parallel'] = right['parallel'] = True
         rank = (left['site'] == right['site'] == 'PRODUCTION', duration)
         if best is None or rank > best[0]:
@@ -320,11 +376,15 @@ def inspect_engine(path, trace, excerpt):
     if excerpt:
         edges = [edge for edge in edges if edge['relation'] != 'LOCAL'][:200] + [edge for edge in edges if edge['relation'] == 'LOCAL'][:10]
         edges.sort(key=lambda edge: (edge['tick'], edge['generation']))
+    report = coverage(path, engine, excerpt)
+    visits, counters = paired_work(path) if report['evidence'] != 'stale' else ([], None)
+    drops = dict(engine=engine['dropped'], spans=trace['dropped'], admissions=trace.get('admissions', {}).get('dropped', 0),
+                 terrainJobs=terrain.get('droppedJobs', 0), terrainUses=terrain.get('droppedUses', 0))
     return dict(engine=True, generation=engine['generation'], excerpt=excerpt, lane=trace['lane'], jobs=ordered,
-                focus=focus, pairs=pairs, coverage=coverage(path, engine, excerpt), edges=edges, changes=changes,
-                owners=owners, visits=paired_visits(path), outcomes=outcomes, production=trace.get('production', {}),
-                terrain=terrain.get('outcomes', {}), dropped=engine['dropped'] + trace['dropped']
-                + terrain.get('droppedJobs', 0) + terrain.get('droppedUses', 0) + trace.get('admissions', {}).get('dropped', 0))
+                focus=focus, pairs=pairs, sameSitePairs=same_site, coverage=report, edges=edges, changes=changes,
+                owners=owners, visits=visits, ownerCounters=counters if report['evidence'] == 'matched' else None,
+                outcomes=outcomes, production=trace.get('production', {}),
+                terrain=terrain.get('outcomes', {}), dropped=sum(drops.values()), droppedBySource=drops)
 
 
 if __name__ == '__main__':

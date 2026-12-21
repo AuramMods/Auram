@@ -18,19 +18,25 @@ The runner copies the pack, substitutes the production and matching smoke
 jars by mod ID and starts a loopback-only server. It prints the temporary
 directory before each launch. `--java /path/to/java` selects a Java 17 binary.
 `--minimal` omits the modded cases. Do not use it as full-pack evidence.
+On shared macOS QA hosts add `--qa-lock /tmp/auram-fps-qa.lock`. Only the
+running server holds the lock. The restart queues separately and time waiting
+for the slot does not count against `--timeout`.
 
 1. The first server runs matched host and engine passes over 404 turns each.
    The fixture compares observations and effects, including a denied operation,
    FE stall and refill, remote transfers, AE2 disconnection and reconnection,
    villager decisions, terrain edits and live worker consumption. It exercises
-   mode and family changes, saves and stops. Look in `chronos-pass.txt`,
+   mode and family changes, unloads and reloads a playing jukebox, saves and
+   stops. Only the fresh flat engine fixture enables command blocks, for local
+   time queries. Copied saves keep them disabled. Look in `chronos-pass.txt`,
    `engine-visits.txt`, `engine-trace.json` and `engine-inventory.json`.
 2. A second server starts from a copy of that save without the event engine.
    It checks raw chunk data as well as the host's own load and save behavior.
    Normal cooking should resume at 41 and an authored machine should still
    run once per eligible turn. The runner checks the loaded jar hashes against
    `lab.json` in each directory. On failure inspect that directory's `console.log`.
-3. Open the printed `engine.html` locally. You can also open the smaller
+3. Open the printed `engine.html` locally. The demo also writes `vanilla.json`
+   next to the report and prints its path. You can also open the smaller
    [checked-in example](chronos-engine-example.html) without starting Minecraft.
    It samples machine histories, links and registry rows, not the totals.
 
@@ -44,16 +50,18 @@ independently counted bound visits, not all owner work or elapsed server time.
 **Coverage** distinguishes hybrid operations from untouched or unobserved IDs.
 A dash means unavailable. Ordinary exports lack the paired lab sidecars.
 
-For the vanilla ledger, pass the first directory from a full demo and optionally
-the first directory from `--minimal --demo` built from the same jars:
+To compare the two registries, set `full` to the first directory from a full
+demo and `minimal` to the first one from `--minimal --demo` with the same jars.
+Use `--jvm=-Dauramchronos.workers=0` on the minimal run to check inline work.
+Adding the reference to the saved ledger does not launch either game again:
 
 ```sh
 python3 scripts/chronos_engine.py "$full" --reference "$minimal" > "$full/vanilla.json"
 ```
 
 This compares block/type pairs in both directions and checks the state counts,
-default ticker and block classes. It lists foreign blocks and foreign types
-separately. `tickingStates` counts states with a server ticker factory, not
+default ticker, factory results and block classes. It lists foreign blocks and
+foreign types separately. `tickingStates` counts states with a server ticker factory, not
 installed live slots. A decision does not prove a productive run. Keep the
 original `lab.json` with the evidence: `stale` means a recorded file changed or
 disappeared, `unverified` means the original hashes were not recorded.
@@ -64,6 +72,83 @@ dispatches, original body entries and named effects. These counts describe
 the fixture window, not every instance in the trace. A shared type or sibling
 operation does not inherit the evidence. The inspector withholds these counts
 if the manifest cannot verify the capture.
+
+Check `comparison.artifacts` before comparing runs. Both the production and
+smoke digests should match. `summary.unresolved` lists missing proof or missing
+ownership, `summary.refusals` lists operations that used an escape hatch, and
+`summary.paired` groups witnesses by kind. One block may have both storage and
+event rows. A `Registration only` row means every state created a different
+registered type, not that the extra pairing ran. `compatibility` includes menu
+checks on blocks without a tile. `stateMappings` counts states per pair, so
+the same block can contribute more than once.
+
+`summary.recurringCounts` totals just the paired server operations. It excludes
+the separate intake grid and production batch, scheduled selections and owner
+services. Compare it with `workload.owner`, the enabled pass's status counters
+from `engine-visits.txt`. These include all the fixtures, not just vanilla.
+Check `services`, `clockChecks`, `area.indexed`, `area.tests` and
+`area.maskBounds` before interpreting a reduction in visits. A missing or
+unverified status map gives `null`, not zero. `workload.jobs` counts distinct
+consumed jobs, not individual machine results. `sameSitePairs` breaks out
+overlaps between jobs doing the same kind of work. Check `droppedBySource`
+before using totals. For example, missing navigation samples limit terrain
+analysis without invalidating independent machine witnesses.
+
+`engine-factories.json` starts from the block registry instead. It creates each
+vanilla `EntityBlock` state at a detached position and records the returned
+type, no tile or the exception. The ledger's `factories` section compares that
+scan with type registrations. Investigate `unmappedTypes`, `unregistered` and
+`unresolved` first. `notCreated` can include an extra valid-block registration.
+`noTileStates` can include variants with conditional factories. A null audit
+means this evidence is missing or no longer matches the manifest.
+
+### Vanilla acceptance, December 20, 2026
+
+Chronos `97f5595` records this test series. The candidate is not the jar
+installed in the pack. The 641-mod Auram run on `450cbebc` and the inline
+Forge run on `06e95ccd` loaded matching production and smoke jars, SHA-256
+`ce1ed3c997c58289a4413649c29c5e31c1109bae17c284e1cace97b5ab9b8766` and
+`f5fa0053d954aa15bdada4196a107b14c16ec6219b2cde21c4900a1d83af4c6c`.
+Each compared 404 host and 404 engine turns. The two packs have different
+callbacks and workloads. Compare each engine pass to its own host pass.
+
+| Check | Minimal Forge, inline | Auram, four workers |
+| --- | --- | --- |
+| Vanilla types / types with a server ticker on any state | 41 / 22 | 41 / 22 |
+| Vanilla block and type pairs / state mappings | 163 / 3,235 | 164 / 3,387 |
+| Reverse scan of vanilla blocks / states | 163 / 3,235 | 168 / 3,395 |
+| Paired operations / registration only | 181 / 0 | 181 / 1 |
+| Recurring bound visits | 37,529 → 684 | 38,741 → 726 |
+| Original body entries | 37,532 → 25 | 38,744 → 36 |
+| Dropped records | 4,587 terrain uses only | 0 |
+
+Both ledgers have 64 engine and 36 hybrid operations, 81 storage rows,
+no unresolved vanilla operations and no recorded refusals. The 100 active
+rows cover 82 recurring, 11 scheduled and seven event operations. No Forge
+pair was lost. There were no unknown factories or unregistered results.
+Movement installed the piston entity. The barrel's extra beacon registration
+never produced a second tile. The five foreign storage mappings were checked
+separately. The 124 foreign blocks reusing vanilla types are not ports.
+
+The separate 160-hopper grid took 178 instead of 64,640 bound calls in Auram.
+Four consumed masks pruned 25,592 candidates. The owner copied 320 bounds
+and performed 5,146 exact area tests across the workload. The production
+grid used 224 furnaces and 32 campfires. Workers supplied 811 advances in
+35 batches across the run. One stale decision ran inline. Of 20 overlapping
+job pairs, 13 paired production jobs and six paired arrival jobs. The enabled
+workload still paid for 75,158 ordered services and 1,614 chunk clock checks.
+These are work counts, not a TPS comparison.
+
+Playback stopped advancing while its chunk was absent for 25 turns. The lab
+marked the chunk dirty before release, checked the reloaded state, then saw
+24 consecutive advances. Resource reload and family handoff passed. With the
+same production jar, the `--demo` cold restart matched four on-disk records
+and resumed the furnace at 41. The 728-mod client verified furnace progress,
+both lectern pulse edges and one four-stick craft in each of two worlds.
+The restart and client used earlier smoke builds `be9913178602` and
+`7dcecf78be43` respectively. See the runtime's
+[evidence matrix](https://github.com/AuramMods/AuramChronos/blob/main/ENGINE.md)
+for the exact scope of each check.
 
 ### Vanilla port record
 
@@ -102,9 +187,10 @@ including the occupied jukebox. The decorated pot smoke fixture is excluded.
 | Commands and archaeology | `EngineSelectedReplay`, Chronos `89d9bb8`, same pair. Two impulse and 15 repeat selections plus conditional chain reset. Sand and gravel each had nine scheduled checks. Stroke rejection, decay, single-item loot, completion and falling matched. | Commands only run local time queries. The host owns permissions, command execution, chain guards, loot and gravity. Copied saves keep command blocks off. |
 | Dense arrivals | `EngineIntakeReplay`, Chronos `1387dda`, same pair. 160 hoppers in four chunks: 64,640 → 178 visits, no original bodies. Inline and workers delivered the same four stacks. Auram used four section masks, 320 queries and 25,592 fewer candidate tests than walking those lists. | Look for `ARRIVALS` in the inspector. The owner copied 320 bounds and kept exact geometry and live transfers. Five accepted arrival pairs and five production pairs overlapped across threads and chunks. |
 
-### Read the recorded run
+### Read the earlier example
 
-In the [December 20 recording](chronos-engine-example.html) select the
+In the [December 20 recording](chronos-engine-example.html) from pack
+`d5c66dcc`, before the full vanilla replay, select the
 Overworld, chunk `20, 0`, then furnace `325, 225, 2 #357`. At tick 622 an
 input interrupts its first run. Ticks 898 and 912 show worker results for
 11 and 12 elapsed turns. Choose `BRIDGE` under Links to see the Nether and
@@ -162,8 +248,9 @@ python3 scripts/chronos_client.py --output "$(mktemp -d)" --run \
   --property auramchronos.capture=2048 --property lab.engineSwitch=true
 ```
 
-This hidden client opens a furnace menu, checks synchronized progress, closes
-it and repeats in another world. Inspect `minecraft/chronos-pass.txt` and
+On shared hosts add `--qa-lock /tmp/auram-fps-qa.lock` to this command too.
+The hidden client checks lit furnace progress, turns a lectern page and
+quick-moves a crafting result in two worlds. Inspect `minecraft/chronos-pass.txt` and
 `run.json` in the printed directory. Render `minecraft/engine-world-1.json`
 or `minecraft/engine-world-2.json` with `scripts/chronos_report.py` for the
 player distance and observed projections in each world. Neither runner uses a
