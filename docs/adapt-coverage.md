@@ -53,6 +53,7 @@ Build the fixture in AuramProgression with `-PauramGameplaySources="/path/to/Aur
 
 ## Candidate runs
 
+- `NouveauIntegration` passed at tick 2638 in a full pack. The five purchases covered mana and health costs, a willing healing target, a familiar swap, a directional burn and a moving light. Pedestal Chorus rejected partial payment and a blocked chest, then waited for Source before finishing the second recipe. The test also switched each power off.
 - A coordinated Forge run loaded all seven versioned jars, one copy each. The registry matched the reviewed names, descriptions, enabled states and cumulative rank text for all 295 powers. The audit checks these separately from gameplay.
 - Three minimal servers started without Core or FTB Essentials: with Adapt, without Adapt and with Adapt plus Witchery. A pig fell through open air on the first tick. That test catches channel registration during collision, even when nobody has joined. The servers shut down without loading the missing teleport manager. These setups test startup, not a playable pack.
 - The full-pack `SandsightIntegration` replay passed the 32 guide and follower packet stages at tick 1225. `ThaumaturgeIntegration` passed at tick 114 and `WitcheryIntegration` at tick 652.
