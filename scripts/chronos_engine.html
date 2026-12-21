@@ -289,8 +289,10 @@ function exercise(row) {
     if (!row.witness) return row.exercise;
     const {fixture,cases,original,engine} = row.witness;
     const effects = new Set([...Object.keys(original.effects),...Object.keys(engine.effects)]);
-    const visits = row.witness.mode === "SCHEDULED" ? "scheduled selections" : "visits";
-    const counts = [`${visits} ${original.bound} → ${engine.bound}`,`bodies ${original.bodies} → ${engine.bodies}`];
+    const {mode} = row.witness;
+    const visits = mode === 'SCHEDULED' || mode === 'EVENT' ? 'scheduled selections' : 'visits';
+    const bodies = mode === 'EVENT' ? 'native decisions' : 'bodies';
+    const counts = mode === 'MENU' ? [] : [`${visits} ${original.bound} → ${engine.bound}`,`${bodies} ${original.bodies} → ${engine.bodies}`];
     for (const name of effects) counts.push(`${name} ${original.effects[name] || 0} → ${engine.effects[name] || 0}`);
     return described(counts.join(' · '),`${fixture}: ${cases.join(', ')}`);
 }
