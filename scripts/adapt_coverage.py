@@ -97,7 +97,7 @@ def run_server(overrides, java, playtest=None, fixture=None, *, optional=None):
             jar.unlink()
     for jar in overrides:
         name = jar.name.split('-')[0]
-        if not name.startswith('Auram') or not jar.name.endswith('.jar'):
+        if not (name.startswith('Auram') or (optional == 'with-witchery' and name == 'witchery')) or jar.suffix != '.jar':
             raise ValueError(f'Expected an Auram runtime jar: {jar}')
         for previous in mods.glob(name + '-*.jar'):
             previous.unlink()

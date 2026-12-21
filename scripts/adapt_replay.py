@@ -40,15 +40,17 @@ def startup(mods, java, optional):
     if optional:
         interface, = (ROOT / 'minecraft/mods').glob('AuramInterface-*.jar')
         jars['auraminterface'] = interface
-        for mode in ('with-adapt', 'without-adapt'):
-            lab = run_server(jars.values(), java, optional=mode)
+        for mode in ('with-adapt', 'without-adapt', 'with-witchery'):
             expected = jars.copy()
+            if mode == 'with-witchery':
+                expected['witchery'], = (ROOT / 'minecraft/mods').glob('witchery-*.jar')
+            lab = run_server(expected.values(), java, optional=mode)
             if mode == 'without-adapt':
                 del expected['adapt']
                 if (lab / 'adapt-registry.tsv').exists():
                     raise ValueError(f'{lab}: unexpected Adapt registrations')
             verify_loaded(lab, expected)
-            if mode == 'with-adapt' and not (lab / 'adapt-registry.tsv').exists():
+            if 'adapt' in expected and not (lab / 'adapt-registry.tsv').exists():
                 raise ValueError(f'{lab}: no Adapt registry')
             print(f'{mode} passed: {lab}', flush=True)
         report(lab, 'optional')

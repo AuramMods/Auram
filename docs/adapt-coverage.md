@@ -24,7 +24,7 @@ python3 scripts/adapt_replay.py "$fixtures" --mods "$mods" --optional
 python3 scripts/adapt_replay.py "$fixtures" --installed
 ```
 
-`--case` boots a separate world per scenario. `--help` lists the names. The optional check starts only Interface and the seven mods, then repeats without Adapt. The installed check runs the full dedicated distribution with no jar overrides. It compares the seven files Forge actually opened against the checkout and its Git commit. Neither startup test substitutes for the gameplay assertions. For the other fixtures, see Adventure's `gameplay/README.md` and Tech's `src/techLab/README.md` and `src/integrationTest/T02-T12-T20.md`.
+`--case` boots a separate world per scenario. `--help` lists the names. The optional check starts Interface and the seven mods without Core. It repeats without Adapt, then with Adapt and Witchery. Each run checks a falling pig's collision after Forge closes network registration. The installed check runs the full dedicated distribution with no jar overrides. It compares the seven files Forge actually opened against the checkout and its Git commit. Neither startup test substitutes for the gameplay assertions. For the other fixtures, see Adventure's `gameplay/README.md` and Tech's `src/techLab/README.md` and `src/integrationTest/T02-T12-T20.md`.
 
 From the AuramTechProgression checkout, run `./gradlew -I /path/to/Auram/tests/adapt/gameplay.gradle reobfAdaptGameplayJar`. Use the same dependency overrides as the candidate Tech build. The task writes a separate test mod to `build/playtest/adapt-gameplay-lab.jar`. Never install it in Prism. It creates players and changes blocks in its test world.
 
@@ -53,6 +53,9 @@ Build the fixture in AuramProgression with `-PauramGameplaySources="/path/to/Aur
 
 ## Candidate runs
 
+- A coordinated Forge run loaded all seven versioned jars, one copy each. The registry matched the reviewed names, descriptions, enabled states and cumulative rank text for all 295 powers. The audit checks these separately from gameplay.
+- Three minimal servers started without Core or FTB Essentials: with Adapt, without Adapt and with Adapt plus Witchery. A pig fell through open air on the first tick. That test catches channel registration during collision, even when nobody has joined. The servers shut down without loading the missing teleport manager. These setups test startup, not a playable pack.
+- The full-pack `SandsightIntegration` replay passed the 32 guide and follower packet stages at tick 1225. `ThaumaturgeIntegration` passed at tick 114 and `WitcheryIntegration` at tick 652.
 - Adventure passed 477 checks across the 55 powers, including 165 paid rank checks. In the Pan Parry run, a timed block returned the projectile. The Adventure repository has the server runner in `gameplay/` and a per-power list in `docs/adventure-coverage.md`.
 - Crossover 855 passed on a full server. One player drew heat from a ProjectE condenser and dropped the charged reservoir for the next player. Heat Exchange II could not launch the cart. III launched it once. A full reservoir left the burn intact. Neither returning the heat nor drawing twice from that burn worked, and the condenser kept its inventory and EMC.
 - Two clients each completed 32 Sandsight stages in Atum and on Mars. The run recorded 592 frames and 112 shader readings. The guide saw cover 12 blocks west, then shelter 11 blocks west in an east wind. With shaders off in Atum, the guest's near fog distance changed from 3 to 10 blocks on joining the wake, back to 3 on leaving, then 10 on returning and 3 when disabled. Mars has no native sand fog without shaders. The test checked packets and directions there, not a change in vanilla fog.

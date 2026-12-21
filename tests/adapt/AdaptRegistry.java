@@ -2,6 +2,11 @@ package art.arcane.auram.audit;
 
 import art.arcane.adapt.api.AdaptApi;
 import art.arcane.adapt.api.content.StatLines;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.ModList;
@@ -30,9 +35,16 @@ public final class AdaptRegistry {
         if (finished || event.phase != TickEvent.Phase.END) return;
         finished = true;
         try {
+            var level = event.getServer().m_129783_();
+            var pig = new Pig(EntityType.f_20510_, level);
+            var fall = new Vec3(0, -0.25, 0);
+            var bounds = new AABB(0, 512, 0, 1, 513, 1);
+            if (!fall.equals(Entity.m_198894_(pig, fall, bounds, level, List.of()))) {
+                throw new IllegalStateException("Unexpected collision in open air");
+            }
             var loaded = new ArrayList<String>();
             for (var mod : ModList.get().getMods()) {
-                if (!mod.getModId().startsWith("auram") && !mod.getModId().equals("adapt")) continue;
+                if (!mod.getModId().startsWith("auram") && !mod.getModId().equals("adapt") && !mod.getModId().equals("witchery")) continue;
                 Path path = mod.getOwningFile().getFile().getFilePath();
                 var hash = MessageDigest.getInstance("SHA-256");
                 try (var stream = new DigestInputStream(Files.newInputStream(path), hash)) {
