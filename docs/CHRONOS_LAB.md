@@ -94,6 +94,7 @@ including the occupied jukebox. The decorated pot smoke fixture is excluded.
 | Hive and nest | `EngineHiveReplay`, same pair: 808 → 26 visits, 808 → 6 scans. Eight releases with overlap, rain, night, obstruction and emergency removal. | Empty hives sleep. Occupied sound draws and release effects stay ordered. |
 | Beacon | `EngineBeaconReplay`, Chronos `5ee8c2f`, pack `d4688a01`, Forge inline and Auram workers. In Auram, 404 → 31 visits and 1,212 → 93 height queries. Matched color, obstruction, base changes and Quark beam redirection. | Five base checks, four effect pulses and live beam increments. |
 | Spawner | `EngineSpawnerReplay`, same pair: Auram 404 → 29 visits, 404 → 8 host steps, 364 → 11 proximity checks. Tested radius, departure, obstruction, spawn cap, Apotheosis redstone, Botania mana and PneumaticCraft agitation. | Ordered delay writes, paid activations and actual attempts remain. Unknown logic stays native. |
+| Sculk | `EngineSculkReplay`, Chronos `9ed88c0`, pack `d4688a01`, Forge inline and Auram workers. Both sensor variants, shrieker and blocked arrival: 1,616 → 31 visits, 55 → 4 delivery checks. Four readiness subscriptions and one wake. Catalyst 404 → 13 visits, 15 cursor updates. | Travel callbacks, spread RNG and entity attribution stay ordered. The host selected ten sculk pulses in Auram. |
 
 ### Read the recorded run
 

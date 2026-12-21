@@ -145,6 +145,23 @@ class EngineReportTest(unittest.TestCase):
         self.assertEqual([source.name], stale['changed'])
         self.assertTrue(all(row['exercise'] == 'unknown' and 'witness' not in row for row in stale['operations']))
 
+    def test_scheduled_operation_keeps_its_own_witness_and_does_not_cover_the_server_slot(self):
+        directory = self.path.parent
+        target = 'minecraft:sculk_sensor'
+        entry = dict(target=target, type=target, block='Sensor', base='Block', ticker='server ticker', tickingStates=96)
+        (directory / 'engine-inventory.json').write_text(json.dumps([entry]))
+        self.engine['coverage'] = [dict(key=dict(kind='BLOCK', target=target, operation='sculk-pulse'),
+                                        family='sculk-pulse', source='ADAPTED', applied=2, fallback=0)]
+        (directory / 'engine-witness.json').write_text(json.dumps([dict(key=dict(type=target, target=target, operation='sculk-pulse'),
+            mode='SCHEDULED', fixture='Pulse', cases=['rearm'], original=dict(bound=2, bodies=2), engine=dict(bound=2, bodies=0))]))
+        self.report()
+        evidence = {item.name: sha(item) for item in directory.glob('engine-*.json')}
+        (directory / 'lab.json').write_text(json.dumps(dict(pack='abc', evidence=evidence)))
+        rows = {row['operation']: row for row in vanilla_ledger(directory)['operations']}
+        self.assertEqual('paired', rows['sculk-pulse']['exercise'])
+        self.assertEqual('Legacy', rows['server']['status'])
+        self.assertNotIn('witness', rows['server'])
+
     def test_zero_factory_count_alone_cannot_classify_storage(self):
         directory = self.path.parent
         entries = [dict(target='minecraft:' + block, type='minecraft:skull', ticker='none on default state',

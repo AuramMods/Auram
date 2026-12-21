@@ -19,6 +19,9 @@ BOUNDARIES = {
     'hive': 'Project residence on reads. While occupied, draw sound RNG in slot order and retain host releases.',
     'beacon': 'Watch stable columns. Keep incremental scans, redirects, base checks and effect callbacks in order.',
     'spawner': 'Watch player range and control inputs. Retain paid activation, spawn hooks, caps and RNG at the attempt.',
+    'vibration': 'Listen for selection and chunk readiness. Keep travel, dirty callbacks and particle delivery ordered.',
+    'catalyst': 'Watch the cursor list. Retain each live spread, RNG and display effect in order.',
+    'sculk-pulse': 'Host selects the scheduled turn. Chronos resolves reset, rearm and response.',
     'kitchen': 'Host recipe and serving services',
     'thermal-process': 'Host charge and control services; only the local buffer advances',
     'quantum': 'AE2 owns the grid, cluster updates and packet effects',
@@ -47,6 +50,8 @@ def paired_visits(path):
             ('frameSearches', 'Frame scans'), ('hives', 'Hives and nests'), ('beeScans', 'Occupant scans'),
             ('beacon', 'Beacon'), ('beamHeights', 'Beam height queries'), ('spawner', 'Spawner'),
             ('spawnHost', 'Host spawner ticks'), ('spawnNear', 'Host activation tests'),
+            ('vibration', 'Vibration listeners'), ('receipts', 'Sensor delivery checks'),
+            ('catalyst', 'Catalyst'), ('cursorUpdates', 'Charge updates'),
             ('alias', 'Remote hopper'), ('quantum', 'Quantum rings')]
     def count(row, key):
         match = re.search(rf'\b{key}=(\d+|\[[\d, ]+\])', row)
@@ -93,7 +98,7 @@ def coverage(path, engine, excerpt):
         machine = key['kind'] == 'MACHINE'
         binding = bound.get(target, {}) if machine else {}
         type_id = binding.get('type')
-        if machine and not type_id and len(variants[target]) == 1:
+        if key['kind'] in ('MACHINE', 'BLOCK') and not type_id and len(variants[target]) == 1:
             type_id = next(iter(variants[target]))
         if machine:
             mapped.add((target, type_id))
@@ -153,7 +158,7 @@ def coverage(path, engine, excerpt):
         entry = variants.get(row['target'], {}).get(row.get('type'))
         if entry:
             row.update({field: entry[field] for field in ('states', 'tickingStates', 'tickingExample') if field in entry})
-            if entry.get('tickingStates') and entry['ticker'] == 'none on default state':
+            if row['operation'] == 'server' and entry.get('tickingStates') and entry['ticker'] == 'none on default state':
                 row['note'] += ' · Conditional ticker: ' + entry.get('tickingExample', 'non-default state')
         if witness and witness.get('mode') == 'STORAGE' and row.get('tickingStates') == 0 and row['status'] == 'Unobserved':
             row.update(status='Storage', note='No live server slot in either pass; host retains storage and client behavior')

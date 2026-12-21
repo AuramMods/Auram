@@ -157,6 +157,19 @@ another column or a dynamic color callback is not a stable vertical beam.
 `columns.live`, `columns.subscriptions` and `columns.wakes` account for the
 index separately from beam height queries.
 
+Use `Inputs.watchChunk(world, chunkKey, handle)` when existing work cannot
+finish until a loaded neighbor starts ticking. Subscribe only while blocked,
+then ask the host again after a ticket or full-chunk status change. Never
+request a chunk to test readiness. `Vibrations` keeps an arrived signal in
+the ordinary save data while waiting. `readiness.live`, `readiness.wakes`
+and `readiness.subscriptions` count this index, not selector activity.
+
+`Inputs.ObservedList` publishes changes through a retained list reference,
+including iterator edits. Wrap before exposing a list, not just when the
+machine parks. `Catalysts` also instruments the host's internal cursor list.
+Retire subscriptions when the list is replaced. This observes structural
+changes and replacements, not mutations inside a list element.
+
 ## Connect a resource or a game event
 
 `Networks.alias` maps a proxy to a `GlobalPos`, or null when unbound. It must
