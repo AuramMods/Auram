@@ -37,6 +37,7 @@ public final class Replay {
                 glGetString(GL_RENDERER), glGetString(GL_VERSION), glGetString(GL_SHADING_LANGUAGE_VERSION));
         switch (args[0]) {
             case "alias" -> Alias.run();
+            case "depth" -> DepthCopy.run(args[1]);
             case "shared", "volume", "flow" -> {
                 long producer = glfwCreateWindow(16, 16, "producer", 0, display);
                 if (producer == 0)

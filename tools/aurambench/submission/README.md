@@ -47,6 +47,7 @@ Add `--suite shared` for just the two-context reproduction, or select multiple s
 | `shared` | Link 48 RGBA16F programs. Issue first draws on one thread during independent SSBO atomics on another. Compare pre-drawn vs unprimed, with and without a recurring buffer update. Check a pixel after each sequence and every atomic result. `draw` is host issue time, not retirement. Inspect `stuck.*` for the last call on each thread on timeout. A timeout alone doesn't identify a lock owner. |
 | `volume` (opt-in) | Race the same draws against three compute phases with seven input SSBOs, an atomic report and an RGBA8 3D image. Check all 4096 report words and voxels. See the hang reproduction below. |
 | `flow` (opt-in) | Repeat the volume storage replacement race with the actual Flow particle program. Check motion, depth and type in every RGBA16F texel, plus the atomic report and 3D image. |
+| `depth` (opt-in) | Compare framebuffer, shader and texture reads of a D24S8 target after each full copy and subsequent draw. See the readback reproduction below. |
 | `alias` | Link five vertex shader variants with three attribute binding policies. Inspect the link status, reflected slots and RGBA8 pixel. Deliberate conflicts can produce diagnostics even in a successful run. |
 | `fence` | Poll a completed sync before or after unrelated compute and 0/1/16 copies, or a new sync. Sweep map count, access, status vs zero-time waits and flush flag. Check sampled copies, atomic counts and persistent readback. New fences can already be signalled. Read the status histogram. |
 | `streams` | Explicit-flush upload, GPU copies and noncoherent mapped download. Check marker, offset words and atomic count after retirement. Vary fragmentation, fence age and poll order. |
@@ -71,6 +72,14 @@ Add the AuramFlow runtime jar that implements `Refinement.prime()` and JOML 1.10
 ```
 
 The probe constructs the production refinement passes and invokes their priming method with an empty scissor only for `refillwarm`. It bypasses the vendor choice on purpose. It never installs a mod or changes settings. Check the loaded jar and priming time in `err.log`. Both arms issue the same unclipped 16x16 particle draw during buffer replacements. All 256 output texels must equal `(0.0625, 0.03125, 0.625, 10)`. A timeout in the cold arm still fails the report. Save both stack traces and the warm result. This tests the first draw, not normal frame pacing or motion quality in a game.
+
+## Check depth and stencil after a copy
+
+Append `--suite depth --repeat 3`. No game or Flow jar is needed. Each JVM alternates six full `glCopyImageSubData` writes with six draws into the same D24S8 target. Source depth alternates between 0.25 and 0.625, draw depth is 0.375 and each write has a distinct stencil reference. Compare `small` (64×64) with `full` (2570×1498). The `sample` suffix runs the shader and bound texture checks before the packed reads. The other order takes the packed reads first, after barriers and `glFinish`.
+
+Inspect every `out.csv`, even on a nonzero report. After `pixels`, columns count errors against the expected value from `glReadPixels` (`attachment`), packed `glGetTextureImage` (`dsa`), two `texelFetch` shaders (`shader`) and float `glGetTexImage` (`bound`). Stencil must match exactly and the normalized depth tolerance is 0.000001. `different` compares the two packed paths bitwise. `previous` counts DSA words identical to the preceding uniform draw on a later copy. `untouched` tests the DSA destination sentinel. Every count must be zero. A stale CPU texture read does not by itself show that water, depth tests or samplers saw stale pixels. This probe uses synchronization and readback for diagnosis only.
+
+On the M4 Max with GLA 1.0.1, 1.2.0 and 1.3.0, all 36 JVMs finished but failed the pixel check. For copies 2 through 6, `dsa`, `bound`, `different` and `previous` each equaled `pixels` in both orders. The packed texture read matched the preceding draw exactly. All other counts were zero, including every count on the first copy and after each draw. Recheck this result before using CPU texture reads as evidence of a rendering regression on another driver.
 
 ## Reproduce an input-slot collision
 

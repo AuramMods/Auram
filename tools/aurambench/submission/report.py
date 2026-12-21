@@ -11,6 +11,7 @@ CELLS = {
     'alias': (('variant', 'binding'), 15, 1),
     'volume': (('stage',), 1, 48),
     'flow': (('stage',), 1, 1),
+    'depth': (('phase',), 2, 6),
     'fence': (('maps', 'flags', 'api', 'order', 'copies'), 360, 12),
     'streams': (('kind', 'pieces', 'api', 'order'), 72, 16),
     'transfer': (('direction', 'path', 'size', 'pieces', 'scatter'), 90, 9),
@@ -73,6 +74,14 @@ def summarize(folder, suite, arm, outputs):
         index = next(field for field in ('round', 'repeat', 'program') if field in samples[0])
         if sorted(int(row[index]) for row in samples) != list(range(rounds)):
             raise ValueError(f'incomplete or duplicate {index} for {key}')
+        if suite == 'depth':
+            if key not in {('copy',), ('draw',)}:
+                raise ValueError(f'unexpected depth phase {key}')
+            for row in samples:
+                size = 2570 * 1498 if arm.startswith('full') else 64 * 64
+                if int(row['pixels']) != size or any(int(row[field]) for field in
+                        ('attachment', 'dsa', 'shader', 'bound', 'different', 'previous', 'untouched')):
+                    raise ValueError(f'depth/stencil mismatch: {row}')
         statuses = Counter(row['status'] for row in samples if 'status' in row)
         for metric in samples[0]:
             if metric.endswith('_ns'):

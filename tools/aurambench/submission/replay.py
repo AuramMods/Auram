@@ -43,7 +43,7 @@ def parse():
     parser.add_argument(
         '--background', type=Path, required=MAC, help='BackgroundApplication.m from AuramBliss QA'
     )
-    parser.add_argument('--suite', nargs='+', choices=(*SUITES, 'volume', 'flow'), default=SUITES)
+    parser.add_argument('--suite', nargs='+', choices=(*SUITES, 'volume', 'flow', 'depth'), default=SUITES)
     parser.add_argument('--repeat', type=int, default=3)
     parser.add_argument('--build-only', action='store_true')
     args = parser.parse_args()
@@ -72,6 +72,8 @@ def launches(args):
                     arms = [*SHARED_ARMS, 'subdatacold', 'subdatawarm']
                 elif suite == 'flow':
                     arms = ['refillcold', 'refillwarm']
+                elif suite == 'depth':
+                    arms = ['small', 'smallsample', 'full', 'fullsample']
                 for arm in arms[::-1] if iteration % 2 else arms:
                     name = '-'.join(filter(None, [suite, label, arm, str(iteration)]))
                     yield name, suite, arm, version
