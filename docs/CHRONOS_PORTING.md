@@ -88,6 +88,19 @@ after the first push. The effect runs at the original slot, never during a read
 or a frozen turn. Invalidate before an interruption. At the deadline the model
 decides again. Use `NEXT_TURN` if there is no intervening slot.
 
+`new Interval.AtTime(gameTime, orderedEffect)` preserves a direct public field
+or another visible side effect between calendar decisions. A conduit increments
+`tickCount` even while inactive. Its service makes one write in the original
+eligible slot. It does not advance when the chunk freezes or on observation.
+The decision at `gameTime` owns that turn's write, not the service.
+
+For geometry that depends only on known block states in one loaded section,
+compare two non-null `Inputs.Section.sample(level, center, radius)` values.
+The stamp includes the section lifetime and write count. Never compare two
+missing stamps as a hit. Confirm the first scan did not cross a write and
+validate any other inputs separately. Conduits reuse only a complete vanilla
+frame with source water. Mixed frames and section edges use Forge's live scan.
+
 For counters with no next deadline use `Interval.untilChange(delta -> age += delta)`.
 Commit the current turn first. The delta counts only later eligible turns since
 the last observation. A stopped jukebox with a disc still installed has this
@@ -95,6 +108,13 @@ contract: its saved clock keeps advancing, but no sound is due. `Playback`
 settles it before a restart, edit, save or handoff. Use `UNTIL_INPUT` instead
 when there is no clock to save. Do not defer a publicly read field unless all
 read paths can settle it before use.
+
+An occupied hive might still need an ordered sound draw while its exit is
+blocked. `handle.eachTurn(effect)` also works with `untilChange`. Subscribe to
+the exit position for a fixed obstruction or `Inputs.watchClearDay(world,
+handle)` while night or rain prevents release. The world shares sky checks
+across waiting objects. A clear sky wakes them before their eligible slots,
+not on the next save. An empty hive needs neither the service nor the clock.
 
 For a stable set of known entities, `Inputs.watchPosition(entity, handle)`
 wakes the interval on movement, identity or level changes, removal and loss of

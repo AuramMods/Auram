@@ -14,6 +14,9 @@ BOUNDARIES = {
     'campfire': 'Host completion, food drops and recurring dirty updates',
     'smelting': 'Host fuel, completion and recipe callbacks; shared services stay ordered',
     'transfer': 'Empty air intake watches item and container entry. Occupied or unknown endpoints use live attempts.',
+    'gateway': 'Watch empty portals for entry. Select passengers and invoke transformed teleportation in slot order.',
+    'conduit': 'Keep the public counter ordered. Sample frames and apply live effects on the world clock.',
+    'hive': 'Project residence on reads. While occupied, draw sound RNG in slot order and retain host releases.',
     'kitchen': 'Host recipe and serving services',
     'thermal-process': 'Host charge and control services; only the local buffer advances',
     'quantum': 'AE2 owns the grid, cluster updates and packet effects',
@@ -38,6 +41,8 @@ def paired_visits(path):
     keys = [('bound', 'Brewing'), ('idle', 'Idle + refill'), ('heatVisits', 'Heated stand'), ('lid', 'Shulker'), ('daylight', 'Daylight'),
             ('jukebox', 'Jukebox'), ('signs', 'Signs'), ('bell', 'Bell'), ('cooking', 'Cooking'),
             ('transfers', 'Hoppers'), ('sources', 'Hopper source queries'), ('thermal', 'Thermal'), ('kitchen', 'Kitchen'),
+            ('gateway', 'End gateway'), ('gateSearches', 'Portal searches'), ('conduit', 'Conduit'),
+            ('frameSearches', 'Frame scans'), ('hives', 'Hives and nests'), ('beeScans', 'Occupant scans'),
             ('alias', 'Remote hopper'), ('quantum', 'Quantum rings')]
     def count(row, key):
         match = re.search(rf'\b{key}=(\d+|\[[\d, ]+\])', row)
