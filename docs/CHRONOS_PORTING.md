@@ -141,6 +141,22 @@ axis invalidates the handle instead of allocating a large index. Inspect
 `area.subscriptions`, `area.indexed`, `area.sections`, `area.updates`,
 `area.lookups`, `area.tests` and `area.wakes` alongside saved queries.
 
+Use `Inputs.PlayerRange(center, radius)` for a strict, spherical activation
+range centered on a block. `first(world)` selects a live non-spectator.
+`watch(world, handle)` watches for arrivals when empty or the loss of one
+qualifying player otherwise. Reevaluate on loss: another player may still
+qualify. This proves presence, not a count or a nearest-player identity.
+`Spawners` also watches redstone and attachments. A paid activation such as
+Botania's life imbuer must run before the power check, even when unpowered.
+Never replace it with a cached boolean or a projected mana debit.
+
+`Inputs.watchColumn(world, pos, handle)` invalidates on a block edit at that
+X/Z, at any height. `Beacons` uses it after completing a short stable scan.
+Keep the 80-tick effect boundary and any in-progress scan. A redirect into
+another column or a dynamic color callback is not a stable vertical beam.
+`columns.live`, `columns.subscriptions` and `columns.wakes` account for the
+index separately from beam height queries.
+
 ## Connect a resource or a game event
 
 `Networks.alias` maps a proxy to a `GlobalPos`, or null when unbound. It must

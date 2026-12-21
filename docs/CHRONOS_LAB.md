@@ -92,6 +92,8 @@ including the occupied jukebox. The decorated pot smoke fixture is excluded.
 | End gateway | `EngineGatewayReplay`, Chronos `592f913`, pack `d4688a01`, Forge inline and Auram workers. 404 → 14 visits, 284 → 7 searches. One exact-exit teleport and two cooldown pulses. | Host selection and transport stay ordered. |
 | Conduit | `EngineConduitReplay`, same pair: 404 → 13 visits in Auram, 10 → 6 frame scans. All eight effect and target calls matched, including damage and interruption. | Public tick age and RNG stay ordered. Reuse requires a stable vanilla frame in one section. |
 | Hive and nest | `EngineHiveReplay`, same pair: 808 → 26 visits, 808 → 6 scans. Eight releases with overlap, rain, night, obstruction and emergency removal. | Empty hives sleep. Occupied sound draws and release effects stay ordered. |
+| Beacon | `EngineBeaconReplay`, Chronos `5ee8c2f`, pack `d4688a01`, Forge inline and Auram workers. In Auram, 404 → 31 visits and 1,212 → 93 height queries. Matched color, obstruction, base changes and Quark beam redirection. | Five base checks, four effect pulses and live beam increments. |
+| Spawner | `EngineSpawnerReplay`, same pair: Auram 404 → 29 visits, 404 → 8 host steps, 364 → 11 proximity checks. Tested radius, departure, obstruction, spawn cap, Apotheosis redstone, Botania mana and PneumaticCraft agitation. | Ordered delay writes, paid activations and actual attempts remain. Unknown logic stays native. |
 
 ### Read the recorded run
 

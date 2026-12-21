@@ -17,6 +17,8 @@ BOUNDARIES = {
     'gateway': 'Watch empty portals for entry. Select passengers and invoke transformed teleportation in slot order.',
     'conduit': 'Keep the public counter ordered. Sample frames and apply live effects on the world clock.',
     'hive': 'Project residence on reads. While occupied, draw sound RNG in slot order and retain host releases.',
+    'beacon': 'Watch stable columns. Keep incremental scans, redirects, base checks and effect callbacks in order.',
+    'spawner': 'Watch player range and control inputs. Retain paid activation, spawn hooks, caps and RNG at the attempt.',
     'kitchen': 'Host recipe and serving services',
     'thermal-process': 'Host charge and control services; only the local buffer advances',
     'quantum': 'AE2 owns the grid, cluster updates and packet effects',
@@ -43,6 +45,8 @@ def paired_visits(path):
             ('transfers', 'Hoppers'), ('sources', 'Hopper source queries'), ('thermal', 'Thermal'), ('kitchen', 'Kitchen'),
             ('gateway', 'End gateway'), ('gateSearches', 'Portal searches'), ('conduit', 'Conduit'),
             ('frameSearches', 'Frame scans'), ('hives', 'Hives and nests'), ('beeScans', 'Occupant scans'),
+            ('beacon', 'Beacon'), ('beamHeights', 'Beam height queries'), ('spawner', 'Spawner'),
+            ('spawnHost', 'Host spawner ticks'), ('spawnNear', 'Host activation tests'),
             ('alias', 'Remote hopper'), ('quantum', 'Quantum rings')]
     def count(row, key):
         match = re.search(rf'\b{key}=(\d+|\[[\d, ]+\])', row)
