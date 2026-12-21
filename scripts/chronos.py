@@ -75,12 +75,14 @@ def stage(args):
     (root / 'libraries').symlink_to(PACK / 'server/libraries', target_is_directory=True)
     (root / 'eula.txt').write_text('eula=true\n')
     generator = 'normal' if args.terrain else 'flat'
+    command_fixture = args.smoke and not args.world and not args.terrain and '-Dlab.engine=true' in args.jvm
     settings = '' if args.terrain else (
         'generator-settings={"layers":[{"block":"minecraft:bedrock","height":1},'
         '{"block":"minecraft:stone","height":71},{"block":"minecraft:grass_block","height":1}],'
         '"biome":"minecraft:plains"}\n')
     (root / 'server.properties').write_text(
         'server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\n'
+        f'enable-command-block={"true" if command_fixture else "false"}\n'
         f'level-type=minecraft:{generator}\n{settings}level-seed=104729\nview-distance=4\nsimulation-distance=4\n'
         'max-tick-time=-1\nspawn-protection=0\n')
     command = [args.java, '-Xms2G', '-Xmx12G', '-Djava.awt.headless=true', *args.jvm]

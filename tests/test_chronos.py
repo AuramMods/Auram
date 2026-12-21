@@ -13,7 +13,7 @@ from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos import ARTIFACTS, demo, sha, stage_mods
+from chronos import ARTIFACTS, demo, sha, stage, stage_mods
 from chronos_engine import vanilla_ledger
 from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, outer_visits, paired_owner, poi_proof, save_screen, section_screen,
@@ -218,6 +218,22 @@ class EngineReportTest(unittest.TestCase):
         self.assertNotIn('CHRONOS_TRACE_PAYLOAD', html)
         self.assertEqual(1, html.count('</script>'))
         self.assertIn('\\u003c/script>', html)
+
+    def test_only_new_flat_engine_smoke_world_enables_local_command_fixture(self):
+        directory = self.path.parent
+        previous = directory / 'previous'
+        previous.mkdir()
+        options = SimpleNamespace(parent=directory, minimal=True, java='java', run=False, terrain=False, world=None,
+                                  jar=directory / 'runtime.jar', smoke=directory / 'smoke.jar', jvm=['-Dlab.engine=true'])
+        with patch('chronos.stage_mods'), redirect_stdout(StringIO()):
+            for world, terrain, smoke, engine, enabled in [(None, False, True, True, True), (previous, False, True, True, False),
+                    (None, True, True, True, False), (None, False, False, True, False), (None, False, True, False, False)]:
+                options.world, options.terrain = world, terrain
+                options.smoke = directory / 'smoke.jar' if smoke else None
+                options.jvm = ['-Dlab.engine=true'] if engine else []
+                properties = (stage(options) / 'server.properties').read_text().splitlines()
+                self.assertIn('server-ip=127.0.0.1', properties)
+                self.assertIn('enable-command-block=' + str(enabled).lower(), properties)
 
     def test_demo_reopens_only_the_staged_world_with_engine_absent(self):
         root = self.path.parent
