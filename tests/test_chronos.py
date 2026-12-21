@@ -60,6 +60,17 @@ class EngineReportTest(unittest.TestCase):
         self.trace['lane']['workers'] = 0
         self.assertEqual([], self.report()['jobs'])
 
+    def test_arrival_mask_receipts_do_not_invent_machine_transitions(self):
+        arrival = sample('Chronos-2', 21, 20, 65)
+        self.engine['arrivals'] = [dict(area=arrival, timing=arrival['prediction'], bounds=80)]
+        self.trace['spans'] = [dict(sample('Chronos-1', 20, 10, 25), site='PRODUCTION')]
+        report = self.report()
+        self.assertEqual([('PRODUCTION', 1), ('ARRIVALS', 80)], [(job['site'], job['units']) for job in report['jobs']])
+        self.assertEqual(1, report['pairs'])
+        self.assertEqual(1, len(report['owners']))
+        self.trace['lane']['workers'] = 0
+        self.assertEqual([], self.report()['jobs'])
+
     def test_paired_evidence_and_registration_are_optional_not_zero(self):
         report = self.report()
         self.assertIsNone(report['coverage']['registrations'])

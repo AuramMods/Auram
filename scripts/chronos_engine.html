@@ -101,7 +101,7 @@ const hub = location => location.dimension.startsWith('service:');
 const timing = row => row.prediction || row;
 const locationOf = row => row.location || row;
 const operation = row => row.site || row.family;
-const label = row => row.prediction ? `${row.site} · ${row.prediction.worker} · ${fmt(row.units)} ${row.site==='GROUND'?'uses':'results'}` :
+const label = row => row.prediction ? `${row.site} · ${row.prediction.worker} · ${fmt(row.units)} ${row.site==='GROUND'?'uses':row.site==='ARRIVALS'?'indexed bounds':'results'}` :
     row.location ? `${row.target} · ${row.cause} · ${row.state}` : `${row.site} · ${row.mode} · ${row.reason}`;
 get('meta').textContent = `Generation ${data.generation} · ${data.excerpt?'Excerpt':'Capture'} · ${fmt(data.dropped)} records omitted at source`;
 facts('summary',{'Worker threads used':new Set(data.jobs.map(row=>row.prediction.worker)).size,'Accepted jobs':data.jobs.length,'Overlapping pairs':data.pairs,'Production advances':data.production.accepted,'Stale advances':data.production.stale,'Late advances':data.production.late});

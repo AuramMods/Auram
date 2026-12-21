@@ -53,7 +53,8 @@ def paired_visits(path):
         return []
     keys = [('bound', 'Brewing'), ('idle', 'Idle + refill'), ('heatVisits', 'Heated stand'), ('lid', 'Shulker'), ('daylight', 'Daylight'),
             ('jukebox', 'Jukebox'), ('signs', 'Signs'), ('bell', 'Bell'), ('cooking', 'Cooking'),
-            ('transfers', 'Hoppers'), ('sources', 'Hopper source queries'), ('thermal', 'Thermal'), ('kitchen', 'Kitchen'),
+            ('transfers', 'Hoppers'), ('sources', 'Hopper source queries'), ('intakeGrid', 'Four-chunk intake grid'),
+            ('thermal', 'Thermal'), ('kitchen', 'Kitchen'),
             ('gateway', 'End gateway'), ('gateSearches', 'Portal searches'), ('conduit', 'Conduit'),
             ('frameSearches', 'Frame scans'), ('hives', 'Hives and nests'), ('beeScans', 'Occupant scans'),
             ('beacon', 'Beacon'), ('beamHeights', 'Beam height queries'), ('spawner', 'Spawner'),
@@ -283,6 +284,8 @@ def inspect_engine(path, trace, excerpt):
             add(span['site'], span, span.get('prediction'), 1)
         owners.append(dict(**area(span), site=span['site'], tick=span['tick'], start=span['start'], end=span['end'],
                            mode=span['mode'], reason=span['reason'], target=span.get('input') if span['site'] == 'PRODUCTION' else None))
+    for receipt in engine.get('arrivals', []):
+        add('ARRIVALS', receipt['area'], receipt['timing'], receipt['bounds'])
     if trace['modes'].get('GROUND') == 'APPLY':
         for job in terrain.get('jobs', []):
             if job['uses'] > 0:
