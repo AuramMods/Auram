@@ -162,6 +162,32 @@ class EngineReportTest(unittest.TestCase):
         self.assertEqual('Legacy', rows['server']['status'])
         self.assertNotIn('witness', rows['server'])
 
+    def test_shared_registration_and_menu_do_not_inflate_live_coverage(self):
+        directory = self.path.parent
+        target = 'minecraft:barrel'
+        entries = [dict(target=target, type=type_id, block='Barrel', base='Block', states=12, tickingStates=0,
+                        ticker='none on default state', factories={target: 12}) for type_id in (target, 'minecraft:beacon')]
+        (directory / 'engine-inventory.json').write_text(json.dumps(entries))
+        self.engine['coverage'] = [dict(key=dict(kind='BLOCK', target=target, operation='recheck'),
+                                        family='viewers', source='ADAPTED', applied=1, fallback=0)]
+        witnesses = [dict(key=dict(type=target, target=target, operation='recheck'), mode='SCHEDULED'),
+                     dict(key=dict(type='', target='minecraft:crafting_table', operation='menu'), mode='MENU')]
+        (directory / 'engine-witness.json').write_text(json.dumps(witnesses))
+        self.report()
+        evidence = {item.name: sha(item) for item in directory.glob('engine-*.json')}
+        (directory / 'lab.json').write_text(json.dumps(dict(pack='abc', evidence=evidence)))
+        ledger = vanilla_ledger(directory)
+        self.assertEqual(2, ledger['mappings'])
+        self.assertEqual(['minecraft:crafting_table'], [row['target'] for row in ledger['compatibility']])
+        rows = {(row['type'], row['operation']): row for row in ledger['operations']}
+        self.assertEqual('Registration only', rows['minecraft:beacon', 'server']['status'])
+        self.assertEqual('Unobserved', rows[target, 'server']['status'])
+        self.assertEqual('paired', rows[target, 'recheck']['exercise'])
+        (directory / 'engine-witness.json').unlink()
+        stale = vanilla_ledger(directory)
+        self.assertFalse(stale['compatibility'])
+        self.assertFalse(any(row['status'] == 'Registration only' for row in stale['operations']))
+
     def test_zero_factory_count_alone_cannot_classify_storage(self):
         directory = self.path.parent
         entries = [dict(target='minecraft:' + block, type='minecraft:skull', ticker='none on default state',

@@ -80,6 +80,13 @@ def coverage(path, engine, excerpt):
     variants = defaultdict(dict)
     for entry in inventory:
         variants[entry['target']][entry['type']] = entry
+    identity, changed = evidence_status(path)
+    source = path.with_name('engine-witness.json')
+    witnesses = {}
+    if identity == 'matched' and source.is_file():
+        for record in json.loads(source.read_text()):
+            key = record.pop('key')
+            witnesses[key['type'], key['target'], key['operation']] = record
     history = defaultdict(Counter)
     for change in engine['changes']:
         counts = history[change['target'], change['family']]
@@ -100,6 +107,10 @@ def coverage(path, engine, excerpt):
         type_id = binding.get('type')
         if key['kind'] in ('MACHINE', 'BLOCK') and not type_id and len(variants[target]) == 1:
             type_id = next(iter(variants[target]))
+        if key['kind'] == 'BLOCK' and not type_id:
+            matches = [candidate for candidate in variants[target] if (candidate, target, key['operation']) in witnesses]
+            if len(matches) == 1:
+                type_id = matches[0]
         if machine:
             mapped.add((target, type_id))
         if item['source'] == 'REJECTED':
@@ -126,9 +137,9 @@ def coverage(path, engine, excerpt):
     registered = set()
     for item in inventory:
         target = item['target']
-        identity = target, item['type']
-        registered.add(identity)
-        if identity in mapped:
+        pair = target, item['type']
+        registered.add(pair)
+        if pair in mapped:
             continue
         binding = bound.get(target, {})
         if binding.get('type') != item['type'] or target in fixtures:
@@ -138,17 +149,14 @@ def coverage(path, engine, excerpt):
                          implementation=binding.get('implementation', item['block']), base=binding.get('base', item['base']),
                          note='No machine port · ' + (binding.get('registration') or item['ticker'])))
     for target, item in bound.items():
-        identity = target, item['type']
-        if identity not in registered and identity not in mapped and target not in fixtures:
+        pair = target, item['type']
+        if pair not in registered and pair not in mapped and target not in fixtures:
             rows.append(dict(target=target, type=item['type'], operation='server', status='Legacy', note=item['registration'],
                              implementation=item['implementation'], base=item['base']))
-    identity, changed = evidence_status(path)
-    source = path.with_name('engine-witness.json')
-    witnesses = {}
-    if identity == 'matched' and source.is_file():
-        for record in json.loads(source.read_text()):
-            key = record.pop('key')
-            witnesses[key['type'], key['target'], key['operation']] = record
+    for (type_id, target, operation), witness in witnesses.items():
+        if not type_id and witness.get('mode') == 'MENU':
+            rows.append(dict(target=target, type=type_id, operation=operation, status='Menu',
+                             note='Host menu and recipe callbacks; no block entity or server slot'))
     for row in rows:
         witness = witnesses.get((row.get('type'), row['target'], row['operation']))
         if witness:
@@ -157,7 +165,12 @@ def coverage(path, engine, excerpt):
                            'decision' if row.get('applied') else 'unobserved')
         entry = variants.get(row['target'], {}).get(row.get('type'))
         if entry:
-            row.update({field: entry[field] for field in ('states', 'tickingStates', 'tickingExample') if field in entry})
+            row.update({field: entry[field] for field in ('states', 'tickingStates', 'tickingExample', 'factories') if field in entry})
+            factories = entry.get('factories', {})
+            if (identity == 'matched' and row['status'] == 'Unobserved' and row['operation'] == 'server' and not witness
+                    and factories and sum(factories.values()) == entry.get('states') and row['type'] not in factories
+                    and all(receiver in variants[row['target']] for receiver in factories)):
+                row.update(status='Registration only', exercise='factory', note='State factories create ' + ', '.join(factories))
             if row['operation'] == 'server' and entry.get('tickingStates') and entry['ticker'] == 'none on default state':
                 row['note'] += ' · Conditional ticker: ' + entry.get('tickingExample', 'non-default state')
         if witness and witness.get('mode') == 'STORAGE' and row.get('tickingStates') == 0 and row['status'] == 'Unobserved':
@@ -198,7 +211,8 @@ def vanilla_ledger(root, reference=None):
                   dropped=engine['dropped'], types=len({key[0] for key in vanilla}), mappings=len(vanilla),
                   tickingTypes=len({key[0] for key, entry in vanilla.items() if entry.get('tickingStates')}),
                   unknownStates=sum('tickingStates' not in entry for entry in vanilla.values()),
-                  visits=paired_visits(path), operations=rows)
+                  visits=paired_visits(path), operations=rows,
+                  compatibility=[row for row in report['rows'] if row['status'] == 'Menu' and scope(row['target'])])
     if reference:
         baseline = read_inventory(reference)
         def signature(entry):
