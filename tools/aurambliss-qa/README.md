@@ -150,6 +150,12 @@ these readbacks to check that the shutters and shader changes leave
 comparable workloads. Inspect the captures through glass and from the
 open view before interpreting timing differences.
 
+Rebuild the probe before using `field-readback`. The old 64³ Vapor
+allocation is too small for the 260³ texture in Atmos 1.0.1 and can
+crash the client. The event reports `vaporBytes` and `rfBytes` for the
+complete transfers, including the extra RF clock slice. Expect 70,304,000
+and 4,259,840 bytes respectively with that version.
+
 For RF, use `--shaders AuramBliss-Baseline AuramBliss-RfBloomOff
 AuramBliss-RfSharpOff` with the same `--diagnostics` source. This reloads
 each variant under the same ZIP name. The field readback counts voxels

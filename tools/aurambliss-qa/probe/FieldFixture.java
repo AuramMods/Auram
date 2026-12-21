@@ -1,5 +1,6 @@
 package dev.auram.bliss.qa;
 
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -130,10 +131,11 @@ public final class FieldFixture {
             packState[i] = glGetInteger(packFields[i]);
             glPixelStorei(packFields[i], i == 0 ? 1 : 0);
         }
-        var data = MemoryUtil.memAlloc(64 * 64 * 64 * 4);
+        ByteBuffer data = null;
         try {
             glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
             glBindTexture(GL_TEXTURE_3D, vaporTexture);
+            data = MemoryUtil.memAlloc(readSize(4).totalBytes());
             glGetTexImage(GL_TEXTURE_3D, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
             int visibleCells = 0;
             long density = 0;
@@ -148,35 +150,49 @@ public final class FieldFixture {
             int gl = glGetError();
             if (gl != 0 || visibleCells == 0) throw new IllegalStateException("Vapor readback " + visibleCells + ", GL " + gl);
             RfSnapshot flow = sampleRf(rfTexture);
-            System.out.printf("QA_EVT {\"event\":\"field_readback\",\"status\":\"pass\",\"context\":{\"label\":\"%s\",\"cells\":%d,\"density\":%d,\"checksum\":%d,\"rfTexture\":%d,\"rfCells\":%d,\"rfChecksum\":%d}}%n",
-                    label, visibleCells, density, checksum.getValue(), rfTexture, flow.cells(), flow.checksum());
+            System.out.printf("QA_EVT {\"event\":\"field_readback\",\"status\":\"pass\",\"context\":{\"label\":\"%s\",\"cells\":%d,\"density\":%d,\"checksum\":%d,\"rfTexture\":%d,\"rfCells\":%d,\"rfChecksum\":%d,\"vaporBytes\":%d,\"rfBytes\":%d}}%n",
+                    label, visibleCells, density, checksum.getValue(), rfTexture, flow.cells(), flow.checksum(), data.capacity(), flow.bytes());
         } finally {
-            MemoryUtil.memFree(data);
+            if (data != null) MemoryUtil.memFree(data);
             glBindTexture(GL_TEXTURE_3D, binding);
             glBindBuffer(GL_PIXEL_PACK_BUFFER, buffer);
             for (int i = 0; i < packFields.length; i++) glPixelStorei(packFields[i], packState[i]);
         }
     }
 
-    private record RfSnapshot(int cells, long checksum) {}
+    private record ReadSize(int sliceBytes, int totalBytes) {}
+
+    private static ReadSize readSize(int stride) {
+        int width = glGetTexLevelParameteri(GL_TEXTURE_3D, 0, GL_TEXTURE_WIDTH);
+        int height = glGetTexLevelParameteri(GL_TEXTURE_3D, 0, GL_TEXTURE_HEIGHT);
+        int depth = glGetTexLevelParameteri(GL_TEXTURE_3D, 0, GL_TEXTURE_DEPTH);
+        if (width <= 0 || height <= 0 || depth <= 0) {
+            throw new IllegalStateException("Invalid field texture size " + width + "x" + height + "x" + depth);
+        }
+        int sliceBytes = Math.multiplyExact(Math.multiplyExact(width, height), stride);
+        return new ReadSize(sliceBytes, Math.multiplyExact(sliceBytes, depth));
+    }
+
+    private record RfSnapshot(int cells, long checksum, int bytes) {}
 
     private static RfSnapshot sampleRf(int texture) {
         glBindTexture(GL_TEXTURE_3D, texture);
-        final int cells = 64 * 64 * 64;
         final int stride = 4 * Integer.BYTES;
-        var data = MemoryUtil.memAlloc((cells + 64 * 64) * stride);
+        ReadSize size = readSize(stride);
+        var data = MemoryUtil.memAlloc(size.totalBytes());
         try {
             glGetTexImage(GL_TEXTURE_3D, 0, GL_RGBA_INTEGER, GL_UNSIGNED_INT, data);
+            // Exclude the extra slice containing the clocks that advance every frame.
+            data.limit(size.totalBytes() - size.sliceBytes());
             int occupied = 0;
-            for (int offset = 0; offset < cells * stride; offset += stride) {
+            for (int offset = 0; offset < data.limit(); offset += stride) {
                 if ((data.getInt(offset) | data.getInt(offset + 4) | data.getInt(offset + 8)) != 0) occupied++;
             }
             int error = glGetError();
             if (error != 0 || occupied == 0) throw new IllegalStateException("RF readback " + occupied + ", GL " + error);
             var checksum = new CRC32();
-            // Exclude the extra slice containing the clocks that advance every frame.
-            checksum.update(data.limit(cells * stride));
-            return new RfSnapshot(occupied, checksum.getValue());
+            checksum.update(data);
+            return new RfSnapshot(occupied, checksum.getValue(), size.totalBytes());
         } finally {
             MemoryUtil.memFree(data);
         }
