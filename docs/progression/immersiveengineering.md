@@ -29,14 +29,56 @@ Register `auram:engineer` as **Engineer** with the Engineer's Manual and brass c
 
 The map branches from the drafting table into fuel and metals, a power grid, works and logistics, chemical farming, surveying, and equipment. Each region uses checked native components and explicit work milestones. The workshop capstone converges on working steel, wiring, mechanical processing and power. The industrial capstone follows the survey, extraction and heavy production routes. Other branches can be completed independently. Supply rolls follow the completion of their own region. Common carries starter materials, Rare carries production supplies, and Epic carries late industrial components. Each capstone grants one personal Adapt Power point.
 
-| Adaptation | Permanent personal proof | Three ranks |
-| --- | --- | --- |
-| Line Surveyor | Attach a real wire successfully | 10%, 20%, 30% higher native wire span, floored to a whole block. Endpoint, voltage, occlusion, clearance and consumption checks still run. |
-| Coking Practice | Complete an owned Coke Oven batch | 10%, 20%, 30% fewer remaining ticks on a newly queued batch. Stock recipe identity, inputs, capacity and outputs stay intact. |
-| Glasshouse Timing | Harvest a crop from an owned Cloche cycle | 15%, 30%, 45% more progress on a paid growth tick. Water, fertilizer, seed, soil and output verification remain native. |
-| Survey Drill Economy | Retrieve an actual finished Core Sample | 15%, 25%, 40% lower FE per future work tick. The drill still needs support and checks redstone. Its elapsed work time is native. |
-| Charge Controller | Deliver actual energy to a device at an owned Charging Station | 15%, 30%, 50% higher work throughput before native accepted/stored device and station limits. |
-| Diesel Metering | Pay for fuel while delivering energy in an owned Diesel Generator | 10%, 20%, 30% less fuel per paid drain, with a minimum of one mB for a positive native cost. The delivery rating and recipes remain native. |
+Earn each unlock yourself. Each power takes one Power slot. Ranks cost 3, 3 and 4 Knowledge before discounts. To tap, sneak and left-click once.
+ Existing saves keep the same IDs. Prior unlocks can carry over through the save upgrade. A party quest alone does not unlock a power.
+
+#### Line Crew (`auram:engineer/line_surveyor`)
+
+Connect two terminals with a wire. Tap relays with the coil. Tap the last again to pull. Tap a wired end with a crate to send it across. Preview sag, obstacles and your coil’s longest span.
+
+At II, connect up to eight spans in one pull. At III, hang a trolley and carry a packed crate over a wire.
+
+One coil per span. Stay within 64 blocks.
+
+#### Creosote Trail (`auram:engineer/coking_practice`)
+
+Make Coal Coke in your Coke Oven. Tap a fence post with a brush and a creosote bucket offhand to light a signal. Tap either end with flint and steel. Hold a compass offhand for a storm trail.
+
+At II, light a fuse along up to 16 posts from either end. At III, chase the lights toward shelter in rain or thunder.
+
+One bucket per post. The smoke signal lasts five minutes while you stay nearby. The torch stays on the post.
+
+#### Seed Library (`auram:engineer/glasshouse_timing`)
+
+Harvest a crop in your Garden Cloche. With a book and empty off hand, tap a planted Cloche to save its seed and soil. Tap a single supply chest with the book, then an empty Cloche with paper to plant.
+
+At II, tap a working Cloche with paper to swap the saved pair in after harvest. At III, tap a pantry chest with the book and a crop offhand. Swap only if it holds fewer than 16 of that crop.
+
+Put one seed in slot one and one soil block in slot two. Stay within 64 blocks.
+
+#### Core Survey (`auram:engineer/survey_drill_economy`)
+
+Collect a finished Core Sample. Tap with the sample and a filled map offhand. Tap the wheel site with the map and a hammer offhand. Pin a Core Sample and its minerals on a map.
+
+At II, mark likely edges between different readings. At III, preview an Excavator at the wheel site and check the reachable deposit.
+
+Up to 32 samples per map. No cost.
+
+#### Storm Railgun (`auram:engineer/charge_controller`)
+
+Charge equipment at your Charging Station. Put a lightning rod on your Charging Station. Tap the station with one iron or steel rod before and after a strike. Shoot a hostile monster for 8 extra damage.
+
+At II, arc the shot to two more armored monsters within six blocks. At III, shoot the ground under open sky to draw the next strike within 16 blocks for five minutes.
+
+One strike per charged round. Normal Railgun costs.
+
+#### Tow Motor (`auram:engineer/diesel_metering`)
+
+Power a load with your Diesel Generator. Tap a rail on a straight track with a biodiesel bucket. Sneak and use a lead on a cart without passengers. Winch a cart toward a higher rail.
+
+At II, tow up to five carts on the same track. At III, tap a solid platform beside the shaft instead of a rail to lift the cart straight up.
+
+One bucket per haul. Use a straight track up to 32 blocks long. For a lift, start directly below the block next to the platform.
 
 A player who forms a multiblock or places a standalone machine can earn work XP for its real operations while online in the machine's dimension. A player can claim an unowned older machine through its supported server-side interaction. An existing owner is retained. The sample drill can also credit a player who personally retrieves a completed sample. Reward the first distinct installed technique heavily enough to discover new processes, with small, capped repeat awards. Separate advancement recovery, formation, craft, wire, sample, charging, diesel and production budgets. Failed actions, mere queue insertion, other players' automation and fake player inputs earn no credit. Existing attributed work survives world saves and death through native advancement or Auram's personal records. Reopen the same save for verification.
 
@@ -75,7 +117,7 @@ Each linked quest awards one manually claimed stack. The quantities and weights 
 | Rare | Iron Mechanical Component 4 / 5, Electrum Plate 4 / 4, Constantan Plate 4 / 4, Insulated LV Wire Coil 6 / 5, Tough Fabric 4 / 4, Fluid Pipe 8 / 3 | Comes from intermediate workshop jobs, growth, survey, or finished routing and wiring gear. The table carries components and expendables within reach of a first factory. |
 | Epic | Heavy Engineering Block 4 / 4, Steel Mechanical Component 6 / 5, Steel Ingot 12 / 5, Steel Plate 8 / 4, Generator Block 3 / 4, Radiator 3 / 4 | Paid on **Commission the Works** after actual steel, wiring and press work, and on **An Industrial Site in Service** after Arc Furnace, Diesel and Excavator operation. Both reward one personal Power point. Components help expand the next plant without crediting a finished machine. |
 
-The 24 Engineer Tips live in `minecraft/kubejs/assets/auram/tips/immersiveengineering`. They cover ordinary player actions from the first handbook through power, automated processing, mineral extraction and equipment.
+The 30 Engineer Tips live in `minecraft/kubejs/assets/auram/tips/immersiveengineering`. They cover ordinary player actions from the first handbook through power, automated processing, mineral extraction and equipment.
 
 ## Quest ledger
 
@@ -155,7 +197,9 @@ The 24 Engineer Tips live in `minecraft/kubejs/assets/auram/tips/immersiveengine
 
 The Journal awards 1383 Engineer XP, 276 Knowledge, and 2 Power across the chapter.
 
-## Release verification
+## Historical verification before the redesign
+
+These measurements describe the retired bonuses. The new powers use normal machine rates and wire limits.
 
 AuramCore 1.0.178 passed all 139 build tests. The Forge 47.4.10 dedicated fixture used the installed Immersive Engineering, Adapt and FTB jars, with Mystical Agriculture, Mystical Agradditions and Auram's Paxi cloche datapack. The player acquired the first wire, formations, crops, survey, charge, fuel, metal and advanced process records through native actions. The fixture paid the actual Engineer villager offer for a marked map. It also supplied materials, power and a test deposit to exercise the industrial machines. Zero work records were seeded. All 71 Journal quests reached completion through their dependency graph, with 24 one-stack random claims and duplicate-claim protection on both Power rewards. Joining the party did not give the teammate the other engineer's XP. A separate restart verified the persisted workshop owner, rank III, task records and capstone claims. The artifact also reached world-ready when Immersive Engineering was absent.
 

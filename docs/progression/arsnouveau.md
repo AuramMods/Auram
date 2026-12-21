@@ -101,17 +101,22 @@ with a temporary player carrying the caster's UUID. AuramCore keeps the
 real player bound to Adapt so eligible casts still award XP and the
 personal proof can unlock adaptation ranks.
 
-| Adaptation | Personal unlock | Rank I / II / III |
-| --- | --- | --- |
-| `auram:nouveoua/economy_of_form` | Pay mana on a real spellbook cast | Lower positive book cost by 5% / 10% / 15%. Rounds reductions down and keeps paid costs at one or more. |
-| `auram:nouveoua/living_margin` | Learn a nonstarting base Ars glyph | +15 / +30 / +45 maximum mana. |
-| `auram:nouveoua/first_light` | Complete your own Ritual of Sunrise | +1 / +2 / +3 mana per second. |
-| `auram:nouveoua/quickened_ring` | Personally finish an accepted Apparatus recipe | Subtract 16 / 33 / 50 ticks from the default 211 on new accepted operations. Source and reagents are unchanged. |
-| `auram:nouveoua/keen_stroke` | Land book spell damage on a hostile | +5% / +10% / +15% native spell damage against hostile mobs from a personal spellbook. |
+Earn the unlock yourself. Ranks I, II and III cost 3, 3 and 4 Knowledge
+before modifiers. One power uses one Power slot, even at rank III.
+Each rank keeps the earlier effects. Use Alt+Adapt to choose an action
+and Ctrl+Adapt to mute prompts. Sneak+Adapt can change the action.
 
-The five adaptations have separate book, gem, dawn, ring, and stroke
-sprites. Each has an initial cost of 1, a base cost of 2, and three ranks.
-The Journal is the main source of Adapt Knowledge.
+Returning players can open Skills, select a power marked **Review** and
+choose **Keep rank** or **Full refund**. The effect waits for your choice.
+The refund uses the recorded payment, not the price of a new purchase.
+
+| Power and saved ID | Personal unlock | Control | Rank I | Rank II adds | Rank III adds |
+| --- | --- | --- | --- | --- | --- |
+| Overdraw `auram:nouveoua/economy_of_form` | Spend mana on a spellbook cast. | Press Adapt with your book to toggle payments. Heart costs round up. At III, bind a jar and stay within 12 blocks. Pay 1 Source per missing mana first. | Pay 1 heart per 50 missing mana. Stop at 1 heart. | Set a health floor that Overdraw cannot cross. | Take the cost out of a prepared Source jar before spending hearts. |
+| Living Margins `auram:nouveoua/living_margin` | Learn a new glyph beyond the starter set. | Save a page with Adapt, then fire a projectile from another page. Pay normal mana. For Touch heals, a friend within 5 blocks must crouch facing you. | Write a second spell that fires when the first misses. | Add a separate spell for a hit. | Let the follow-up pick a different target, such as a hurt ally. |
+| Pocket Sunrise `auram:nouveoua/first_light` | Complete Sunrise. | Press Adapt with the book to toggle the lamp. The 8-block cone burns for 5 seconds. Aim at a block to hang the sun, then stay within 16 blocks. | Carry sunlight from a Sunrise ritual as a floating lamp. | Open the book to burn sun-sensitive mobs in a cone. | Hang the sun over a field to light it and wake daylight sensors. |
+| Pedestal Chorus `auram:nouveoua/quickened_ring` | Finish an Apparatus recipe. | Press Adapt at the Apparatus with an offhand catalyst to copy. Clear the pedestals. Hold the book within 10 blocks. At II, link an Ender Chest. Pay normal item and Source costs. | Set out an Apparatus recipe from the book in one cast. | Have a familiar fetch the missing ingredients from a chest. | Give it a list of recipes to run as Source becomes available. |
+| Familiar Relay `auram:nouveoua/keen_stroke` | Hit a hostile mob with a spell. | Press Adapt with your book within 12 blocks of your familiar. Cast a projectile within 10 seconds. The view ends when you shoot or put the book away. | Cast a spell from your familiar's position. | Send the familiar to a spot and aim through its eyes. | Trade places with it as the spell lands. |
 
 ## Supply tables
 
@@ -198,7 +203,7 @@ a Forge configuration exception during shutdown, after the capture and save.
 - [Apparatus branch at playing zoom](arsnouveau/apparatus.jpg)
 - [Magebloom task, notes, and rewards](arsnouveau/detail.jpg)
 
-## Dedicated Forge verification
+## Dedicated Forge verification before the redesign
 
 In the isolated 4.12.7 and Adapt 3.0.1 fixture, a plain Notebook, a selected
 Akashic copy in the offhand, an early craft, and existing Imbuement Chamber

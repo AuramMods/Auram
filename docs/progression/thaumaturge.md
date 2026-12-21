@@ -1,8 +1,7 @@
 # Thaumcraft progression in Auram
 
-Thaumcraft is the Journal chapter. Thaumaturge 1.1.17 is the installed Forge
-1.20.1 mod, built from [commit 8357b1dbf](https://github.com/AuramMods/Thaumaturge/tree/8357b1dbf).
-The ranked adaptations use Adapt 3.0.1 and AuramCore 1.0.100.
+Thaumcraft is the Journal chapter. These powers use the research and
+apparatus in Thaumaturge 1.1.28 for Forge 1.20.1.
 Auram adds the **Thaumaturge** Adapt line (`auram:thaumaturge`) with a
 Thaumonomicon icon and muted violet (`#9367C8`). The description points
 players toward aura, essentia and the Outer Lands. FTB Quests is 2001.4.17.
@@ -135,23 +134,33 @@ study, plus void metal and one point of permanent Adapt Power.
 
 ## Thaumaturge adaptations
 
-Adapt indexes these IDs below `auram:thaumaturge/`. Each has a 16×16
-sprite in AuramCore and displays its rank effects in Skills. The default
-first rank costs one Knowledge. Later ranks use Adapt’s normal cost curve
-with base cost 2 and cost factor 0.45, and consume normal Ability Power.
-The game reads the player’s own milestone evidence before purchase and
-before applying a learned rank. Disabling the adaptation in Adapt stops
-its effect without clearing the learned rank.
+Tap **Adapt action** (`;` by default) to use the selected power. Hold Alt
+and tap to cycle, or Ctrl and tap to hide or show hints. On Mac, use
+Option and Command. Crouch and tap for the alternate action, not to cycle.
 
-| Adaptation ID suffix | Required milestone | Rank effects |
-| --- | --- | --- |
-| `thaumic_sense` | Crystal discovery for rank 1. Complete First Steps with a Thaumometer for rank 2. | Rank 1 enables Goggles of Revealing overlays through Thaumaturge’s native goggles check. Rank 2 also scans live Adapt discoveries and reconciles 30% of eligible unscanned history every 60 seconds, rounded up. Worn equipment still determines vis discounts and gear bonuses. |
-| `deep_fortitude` | Experience Warp firsthand. Existing Warp research qualifies. | Ranks 1, 2 and 3 prevent 10%, 20% and 30% of incoming Warp in all three buckets. Native temporary decay is about 17%, 33% and 50% faster. Fractional remainders persist across small gains. Permanent Warp retains its permanence. |
-| `steady_hand` | Personally complete an infusion. | Ranks 1, 2 and 3 add 0.75, 1.25 and 1.75 stability once when you start a valid infusion. The normal stability cap applies and a poorly arranged altar remains unstable. |
-| `essentia_accountant` | Complete Warded Jars and Labels. | Ranks 1, 2 and 3 count matching labelled jars within 8, 12 and 16 blocks of the jar or matrix in view. Pin one required aspect with `/auram essentia pin <infusion-recipe-id> <aspect-id>` and remove it with `/auram essentia clear`. The command suggests entries from known research. |
-| `primal_conservation` | Complete Recharge Pedestal and have crafted or placed one. | Ranks 1, 2 and 3 refund 5%, 8% and 12% of vis actually spent on a successful utility cast, capped at 20, 30 and 40 centivis per aspect and at the wand’s capacity. Cooldowns are 10, 8 and 6 seconds. Mining, harvesting, exchanging, warding and blink effects qualify when every part of the spell is a supported utility part. |
-| `golem_foreman` | Complete Golem Logistics. | With a golem bell held, ranks 1, 2 and 3 inspect your golem from up to 8, 12 and 16 blocks. The action bar identifies its blocked approach or failed work step. Seals are checked against the player’s native access before disclosing the failure. Task range and speed use Thaumaturge’s regular rules. |
-| `rift_cartographer` | Return from the Outer Lands. A saved visit qualifies once you are outside. | Tracks one live flux rift examined with the Thaumometer for 20, 35 or 50 seconds. Ranks 1, 2 and 3 show its relative bearing and distance up to 24, 32 and 48 blocks. Only tracked entities in loaded chunks are considered. |
+Earn each unlock yourself. The Journal can stay closed. Ranks cost 3, 3
+and 4 Knowledge before modifiers. Each adaptation takes one Power slot,
+regardless of rank. These powers add no cooldown. Save keys stay under
+`auram:thaumaturge/`. Thaumic Sense has only two ranks.
+
+| Power and save key | Personal unlock | I | II adds | III adds |
+| --- | --- | --- | --- | --- |
+| Thaumic Sense `thaumic_sense` | Discover a vis crystal. | See Revealing overlays without goggles. You still need the gear for its discounts. | Finish First Steps to buy II. Toggle Flux Radar on the map and minimap independently of Fallout Survey. Scan new finds as you discover them and 60% of remaining eligible finds each minute, rounded up. | No third rank. |
+| Warp Vessel `deep_fortitude` | Experience Warp. | Hold one empty, unlabeled Warded Jar in your offhand. It catches up to 10 temporary Warp. Other Warp still reaches you. | Tap to spend 1 stored Warp and stop the next Warp event. You can hold one ward. | Crouch and tap to shatter the charged jar. Nearby monsters in sight flee for 5 seconds within 8 blocks. |
+| Matrix Brake `steady_hand` | Finish an infusion. | Aim at the Matrix and tap to mark unstable positions and unmatched pedestals. | Hold a wand and tap during your infusion to pause for 10 seconds. Pay 0.5 vis of each primal. Tap again to resume early. | Crouch and tap with a matching spare in your offhand. Keep it there to replace one ejected ingredient. Stay within 16 blocks. |
+| Essentia Accountant `essentia_accountant` | Finish Warded Jars and Labels. | Use `/auram essentia pin <recipe> <aspect>` for a known infusion. Look at a jar or Matrix to count labeled jars within 8 blocks. | Omit the aspect to see all shortages. Use `/auram essentia clear` to unpin. | Aim a Golem Bell at storage and tap to send an idle golem for a missing labeled jar. Repeat for another jar. |
+| Flux Siphon `primal_conservation` | Research a Recharge Pedestal and craft or place one. | Hold a wand in your main hand and one empty, unlabeled Warded Jar in your offhand. Tap to draw up to 5 local Flux for 0.5 vis of each primal. The jar holds 40 Flux. | Aim at a Recharge Pedestal and tap to put the jar there and draw from its chunk and eight loaded neighbors. Tap again for another paid draw. | Hold the charged jar in your offhand and the wand in your main hand. Aim at a monster within 16 blocks, crouch and tap. The bolt spends all stored Flux and halves its magic damage for 10 seconds. |
+| Golem Foreman `golem_foreman` | Finish Golem Logistics. | Aim a Golem Bell at your stuck golem and tap to see the reason. | Aim at a walkable detour and tap to retry the route. | Crouch and tap the detour to teach it to your golems on that route for 1 minute. |
+| Rift Cartographer `rift_cartographer` | Return from the Outer Lands. | Scan a flux rift with a Thaumometer. Hold a compass to see its bearing. Tap to cycle through up to 16 surveys. | Scan again to see how its size changed. | Crouch and tap with a compass to toggle an alarm. It rings and marks growth while the rift is loaded in your dimension. |
+
+**Reach a distant chunk with Flux Siphon II.** Put a Mana Prism against
+one side of a single Recharge Pedestal, toward the dirty chunk. Fit a
+Mana Lens in the prism and leave the redstone off. With Mana Steward III
+and a Wand of the Forest, tap Adapt action at a bare Mana Spreader, then
+at the prism. Once the burst hits, you or a friend with Flux Siphon II
+have 20 seconds to draw from the pedestal. One draw reaches two chunks
+in that direction first. Keep the path loaded. The burst buys reach only:
+the wand still pays 0.5 vis of each primal and the jar still holds 40 Flux.
 
 Thaumic Sense uses Adapt’s server-side discovery events, including
 validated pickups, contents of opened chest menus, and blocks and mobs
@@ -160,19 +169,29 @@ scan keys. Old block and entity IDs supply base aspects. Aura nodes and
 variant-dependent research still require a live subject. Thaumaturge’s
 normal component-aspect prerequisites and scan rules apply to both.
 
-## Adaptation playtest
+## Adaptation checks
 
-A muted Forge 1.20.1 client with the relevant Auram mods opened a new
-world in the background. The Thaumcraft welcome stayed hidden until a
-native crystal pickup. The test verified every Adapt texture, the
-First Steps purchase gate, goggles activation and removal, and native
-Warp gain and decay at rank 3. At the workshop it started a native
-infusion, compared essentia counts at two ranks as a regular player,
-cast a utility spell and checked the actual wand refund, and provoked a
-blocked golem route to check owner-only reporting. It also used native
-rift scans to set and clear a bearing and reconciled eligible historical
-discoveries through the native scan API. The Thaumaturge build passed
-its 1,360 port assertions and 72 Forge GameTests.
+The isolated Forge server checked the First Steps gate, Warp capture,
+one-use ward, jar break, and a Flux draw from 12 to 7. An empty wand
+paid nothing and took nothing. The pedestal drew from a neighboring
+chunk, and firing at a zombie consumed the stored Flux. These checks
+used staged research. Two reduced-pack clients showed Flux and Fallout
+together on the map and minimap, with shaders on and off. Refunding
+Thaumic Sense removed Flux without hiding Fallout. Full-pack client
+verification remains separate.
+
+`FluxLensIntegration` checked solo and shared draws on a full-pack Forge
+server. A Mana Spreader paid for a burst and the prism consumed it. A jar
+at 38 Flux drew only 2 more from two chunks away. The wand paid 0.5 vis
+of each primal. An empty wand and a full jar each blocked the draw.
+The extra reach ended after one draw, after 20 seconds or when the
+player broke the prism.
+
+Build the [gameplay fixture](../adapt-coverage.md#run-the-gameplay-checks)
+in AuramMagicProgression with `-PauramGameplaySources="$PWD/src/fluxLensTest/java"`.
+Use `--playtest fluxlens` with matching candidate jars.
+
+The loading tips live in `minecraft/kubejs/assets/auram/tips/thaumaturge/`.
 
 ## Future welcome gates and XP hooks
 

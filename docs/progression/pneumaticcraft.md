@@ -55,14 +55,22 @@ Keep Air, Heat, Electronics, Drones, Tools, and Applied Pneumatics in readable s
 
 ### Adaptations and server evidence
 
-| Adaptation | Unlock evidence | Rank I / II / III |
-| --- | --- | --- |
-| Pump Technique | Produce air with your own full Manual Compressor cycle | Pay 90% / 80% / 70% of the stock exhaustion on each real pump stroke. Preserve its input cooldown, downstroke and return stroke, and pressure cap. |
-| Photolithography | Personally finish or withdraw an exposed PCB from a native UV Light Box | Each native exposure interval rounds up at 90% / 82% / 75% of its stock duration while the board you loaded is running. Existing Speed Upgrades, minimum one tick, redstone mode, air use, and exposure threshold still apply. |
-| Charge Coupler | Personally charge a manually slotted item in a Charging Station | Raise the native air transfer limit to 112% / 125% / 140% for the charged item you supplied. Charge remains bounded by the actual pressure differential, station reserve and item capacity. Discharging and nearby automated targets use native rates. |
-| Efficient Drill | Break a block using a working and paid native Jackhammer | Charge 92% / 84% / 75% of the computed native air cost, rounding the remaining amount up. Preserve the original per-stroke limit on how many blocks can be selected and actual block removal events. |
-| Boot Regulation | Start paid Jet Boots lift in Pneumatic Armor | Pay 90% / 82% / 75% of the native lift drain, with at least 1 mL when the native drain is positive. Preserve hover modes, emergency behavior, collision, and height limit. |
-| Propeller Trim | Export real items at least once using your own charged programmable Drone | Waive every tenth / fifth / fourth native one-mL acceleration charge. Both on-board processing and special-purpose action costs use native behavior. |
+Set **Adapt action** in Controls. The default is `;`. Tap it to use the selected power. Hold Alt and tap to cycle powers, or Ctrl and tap to hide or show hints. On Mac, use Option and Command respectively. Crouching doesn't change the selection. Ordinary item use still works.
+
+Earn each unlock yourself. The Journal can stay closed. Ranks cost 3, 3 and 4 Knowledge before modifiers. Each power uses one Power slot across all ranks. These powers replace the old bonuses and retain the save keys under `auram:pneumatics/`. The equipment still pays its native costs.
+
+| Power and save key | Personal unlock | I | II adds | III adds |
+| --- | --- | --- | --- | --- |
+| Compressed Vent `pump_technique` | Finish a full Manual Compressor cycle that adds air. | Hold a canister or wear pneumatic armor. Aim and tap to spend 50 mL from one tank. The jet clears smoke and blowing sand for 1 second, up to 8 blocks or the first wall. Fire again when it ends. | Sweep loose items and incoming arrows aside. | Hold the key and stay within one block to keep the lane open. After the first second, pay 10 mL every 0.2 seconds. Release to stop bracing. |
+| Pressure Print `photolithography` | Load a board into a UV Light Box and stay nearby until exposure finishes. | Aim an exposed Empty PCB at a tube within 5 blocks and tap. Check up to 64 connected tubes within 32 blocks for leaks. | Aim at a Safety Valve and tap to lay one board down. It vents spikes for 60 seconds or until you pick it up. | Lay boards on two connected valves to vent branches above 90% of their danger pressure. |
+| Buddy Hose `charge_coupler` | Load a tool into a Charging Station and let it take air. Charging a canister alone doesn't count. | Hold a canister in your main hand and tap to send up to 250 mL to your other tool or suit. Aim at a pilot holding a feather within 3 blocks for their main-hand tool or suit. | Tap to clip or release a consenting pilot or your own Drone. The hose sends up to 250 mL per second within 8 blocks and in sight. | Tap with a redstone torch in your other hand to cycle the reserve through 500 mL, 1,000 mL and off. With a reserve, refill a clipped suit below 1 bar from your carried canisters. |
+| Air Chisel `efficient_drill` | Break a block with a Jackhammer that spends air. | Aim the Jackhammer and tap to raise a solid block one space for 100 mL. Tap the raised block within 10 seconds to lower it for free. | Tap with a stick in your other hand to slide it right for 50 mL. | Aim at the left end of a gravel row. Lift up to five blocks for 100 mL each. Place supports before the 10 seconds run out. |
+| Jet Turn `boot_regulation` | Fly using air from your own Jet Boots. | Hold the key in flight with the boots enabled to brake and hover. Cost: 5 mL per tick, or 100 mL per second, on top of native flight. | Hold a stick in your main hand to kick right or your other hand to kick left. | Put the stick away and face downwind under open sky to ride a strong gust. Turn away to brake. |
+| Rescue Drone `propeller_trim` | Export cargo into an inventory with your own Drone. | Set a GPS pin within 32 blocks. Aim the GPS Tool at your Drone within 8 blocks. Hold a charged canister in your other hand and tap to send it. The Drone needs a free slot and spends 40 mL per second plus flight for up to 20 seconds. Tap again to cancel. | A pilot at the pin can hold a feather to dock and refill their suit. | Hold a lead instead of a canister to tow a falling pilot holding a feather to a nearby ledge. |
+
+Compressed Vent opens a sightline for ordinary monsters through [Smoke Screen](embers.md#adaptations) too. It doesn't remove radiation or Flux. With shaders off, follow the pale sparks marking the lane. A hiss marks the jet. The other powers have no extra cooldown.
+
+**Send air back to a ledge.** Pin the ledge with the GPS Tool and leave the block above it clear. A glider with Crosswind III can leave a current for five seconds. Fly within two blocks of the launch point on active Jet Boots to catch the lift. Only the first glider or jet pilot catches it. Face the ledge, use Jet Turn II to sidestep, then switch to the GPS Tool. Aim at your own Drone with a charged canister in your other hand and tap Adapt action. Keep the route loaded and leave a cargo slot free.
 
 Pay gameplay XP for actual material conversion, first true chamber formation and operation, a full manual pump cycle, paid tool and armor actions, real charged items, prepared circuit boards, actual assembly completion by the participating operator, successful paid/programmed Drone uploads, and owner-aware inventory transfers. Use stable receipt categories and short shared repeat windows. Bedrock-blocked mining, a shortfall of puzzle pieces, empty machine previews, and simulated transfers earn no XP. Require current eligible ownership for benefits and record durable successful actions. Use the exact accepted item or paid output when an automated machine cannot reliably identify who performed the work.
 
@@ -77,6 +85,7 @@ The Adapt line and Journal discovery use the same durable player receipt. Existi
 | Discover the workshop | 10 | — |
 | Craft a distinct PneumaticCraft or Applied Pneumatics result after discovery, or craft a starter | 4 | 1 / 16 fabrication |
 | Native chamber formation, charged Wrench criterion, and Jet Boots flight criterion | 13 each | — |
+| Spend air on airborne Jet Boots lift, separate from the flight criterion | 13 | — |
 | Complete a Manual Compressor cycle | 10 | 1 / 20 pumping |
 | Compress an actual dropped Iron Ingot in an explosion | 12 | 1 / 18 compression |
 | Finish an attributed Chamber batch | 15 | 2 / 28 compression |
@@ -88,7 +97,7 @@ The Adapt line and Journal discovery use the same durable player receipt. Existi
 | Commit a program containing a Start piece and at least one other widget | 15 | 2 / 20 programming |
 | Pick up or deliver items with a native owned Drone | 16 each | 2 / 24 drone logistics |
 
-The existing gameplay XP service applies its common rate window. The Compression routes share a category. Picking up an already exposed board from the UV Light Box can establish the first exposure receipt. A program installed through the local Controller menu stays eligible for one completed Assembly export within three minutes of simulated time while the operator is present within 16 blocks. Charging and exposure likewise require the personally loaded stack and an eligible nearby player.
+The gameplay XP service applies its common rate window. The Compression routes share a category. Taking an already exposed board can count for the Journal, but a new player must finish a personally loaded board for Pressure Print. A program installed through the local Controller menu stays eligible for one completed Assembly export within three minutes of simulated time while the operator is present within 16 blocks. Charging and exposure likewise require the personally loaded stack and an eligible nearby player.
 
 ## Reward tables and map
 
@@ -100,7 +109,7 @@ The Journal contains 75 staged quests. Unmet prerequisites hide future nodes. Tw
 | Rare, Manufacturing Stock | Plastic ×8 (6), Pressure Chamber Glass ×8 (5), Compressed Iron ×16 (5), Pressure Tubes ×16 (4), Redstone ×16 (4), Heat Pipes ×4 (3) |
 | Epic, Commissioning Spares | Printed Circuit Boards ×2 (4), Compressed Iron Blocks ×4 (5), Pressure Tubes ×48 (6), Plastic ×24 (5), Pressure Chamber Glass ×24 (4), Heat Pipes ×12 (3) |
 
-The chapter reserves the `7AF4` ID prefix, uses a measured minimum node spacing of 1.818 and has no crossing dependency lines. Auram adds 26 original Tips entries covering pressure safety, real processing inputs, the Drone lifecycle, and the optional Applied route.
+The [chapter](../../minecraft/config/ftbquests/quests/chapters/pneumaticcraft.snbt) reserves the `7AF4` ID prefix, uses a measured minimum node spacing of 1.818 and has no crossing dependency lines. Auram adds [32 PneumaticCraft tips](../../minecraft/kubejs/assets/auram/tips/pneumaticcraft/) covering pressure safety, real processing inputs, the Drone lifecycle, the optional Applied route and all six powers.
 
 ## Quest ledger
 
@@ -185,6 +194,18 @@ The chapter reserves the `7AF4` ID prefix, uses a measured minimum node spacing 
 The Journal awards 1544 Pneumatics XP, 314 Knowledge, and 2 Power across the chapter.
 
 ## Verification
+
+The redesign test ran on a disposable Forge 47.4.10 server. Two test players received matching cloud and jet frames. Compressed Vent opened the zombie's sightline for 20 ticks. Bracing kept it open across renewal. A wall clipped the jet and a locked item stayed put.
+
+A hidden Forge client replayed the jet through ash with AuramBliss on and off. Both views showed the lit center and ash on either side. Oculus received the 8-block endpoint and 1.25-block tip radius. The client loaded all 32 PneumaticCraft tips. FTB Library parsed all 75 quests. Simulated Alt plus Adapt action cycled powers even while crouching. Ctrl toggled hints without firing or changing the selection.
+
+The fixture checked three purchases and a refund per power. A canister alone didn't unlock Buddy Hose. A charged Jackhammer did. A pilot without a feather cost the sender no air. A blocked lift cost nothing and a five-block gravel lift spent 500 mL. Safety Valve tests measured 5, 4.75 and 4.5 bar across the ranks. Jet Boots paid 12 mL on native lift, then 5 mL per hover or kick tick. The Drone dropped one canister, delivered 500 mL to a suit and slowed a fall. This fixture drove the cargo callback and rescue ticks directly.
+
+`JetRescueIntegration` ran a separate flight on a full-pack Forge server. A glider used Crosswind III. The pilot received one lift packet with Jet Boots on and spent 5 mL on a Jet Turn II kick. A real Drone export unlocked Rescue Drone. A blocked landing and a distant pin left the cargo and fuel untouched. The Drone then flew eight blocks to the ledge and dropped one 500 mL canister. Its flight took 45 ticks and used 100 mL. Neither test changed the wind mid-flight.
+
+To repeat the flight, build the [gameplay fixture](../adapt-coverage.md#run-the-gameplay-checks) in AuramTechProgression with `-PauramGameplaySources="$PWD/src/jetRescueTest/java"`. Use `--playtest jetrescue` with matching candidate jars. The glider joins first by default. Pass `-Dauram.playtest.gliderFirst=false` to the server JVM to put the pilot first. Check for exactly one lift packet in both orders.
+
+### Earlier chapter tests, before the redesign
 
 Built the release-shaped AuramCore 1.0.170 jar on Forge 47.4.10. All 138 Java tests passed. Dedicated Forge loaded the exact PneumaticCraft and Applied stack. Separate server runs also reached world-ready with PneumaticCraft alone and with both PneumaticCraft mods absent.
 

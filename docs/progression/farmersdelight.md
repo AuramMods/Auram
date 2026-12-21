@@ -35,13 +35,51 @@ Chef uses `auram:chef` and the Cooking Pot icon. Reveal the chapter after a real
 
 The Journal starts with independent field branches for planting, soil, cutting and materials, cookware, table food, drinks and household tools. Include skinning and compatible cutting tools, wet rice and raised tomato paths, every base pot meal family, water dough and pasta, container return and cookware, shared feasts, and true kitchen training. Use an optional apron for add-on recipes that the pack actually loads, and include the base Master Chef advancement as a late elective goal. The two independent Power capstones will be the established kitchen and the garden service. Ingredient rewards should help build the next workstation or prepare the next meal. Set Common, Rare and Epic supply tables at meaningful progress points and avoid awarding a whole completed feast in an early roll.
 
-| Adaptation | Demonstrated fieldwork | Ranks I, II and III |
-| --- | --- | --- |
-| Knife Care | Complete a real knife recipe on the Cutting Board | 12%, 20%, or 30% chance to spare the knife’s normal one durability on a successful manual cut. |
-| Stockpot Rhythm | Serve a real Cooking Pot recipe by hand or collect it at the pot | Reduce the native time of a valid heated recipe by 8%, 14%, or 20% while an eligible ranked cook is actively viewing that specific pot. The most recently opened valid menu is the operator. |
-| Pan Hand | Finish a handheld Skillet recipe while using its stock heat check | Reduce that handheld use time by 8%, 14%, or 20%. The existing Fire Aspect calculation still applies first. |
-| Kitchen Garden | Personally harvest a mature Farmer’s Delight crop or pick a ripe native tomato | Add a 10%, 18%, or 26% chance of one additional unit of the actual crop produce. Keep the native drop count, native replanting state and independent spoilage chance. |
-| Sustaining Table | Eat a real Farmer’s Delight dish that gives Comfort or Nourishment | Extend the directly applied Comfort or Nourishment from those dishes by 10%, 18%, or 26%, preserving its amplifier and visibility settings. |
+Earn each unlock yourself, even with the Journal closed. A prior personal unlock counts for the same save key. Ranks add to one another and cost 3, 3 and 4 Knowledge before modifiers. Each power uses 1 Power in total. The old bonuses no longer apply.
+
+Press Adapt for the action shown. Alt + Adapt cycles choices. Ctrl + Adapt mutes the prompt. Sneaking changes specific actions. Unless stated otherwise, powers add no cooldown. Tips: `minecraft/kubejs/assets/auram/tips/farmersdelight/`.
+
+#### Mise en Place (`auram:chef/knife_care`)
+
+Cut an ingredient on a Cutting Board. For this power and Seed to Supper, hold **one paper** and press Adapt to cycle Cooking Pot recipes. Hold a finished dish offhand to pick its recipe directly. You keep the sample and can reuse the paper. Move the pinned recipe to your offhand.
+
+- **I:** With a knife, aim at an empty board and press Adapt to cut missing ingredients for one batch. Bring the raw ingredients. Cuts use normal knife durability. Keep the spare pieces.
+- **II:** Use Adapt on a pot first to send the cuts there. Repeat to unlink it.
+- **III:** Link up to four pots, each with its own recipe. Use the board to prepare all four orders, including whole ingredients. Stay within 8 blocks of each pot. A pot holding another dish is skipped.
+
+#### Soup Run (`auram:chef/stockpot_rhythm`)
+
+Serve or collect a Cooking Pot meal. Close the lid menu before lifting a pot.
+
+- **I:** Aim an empty main hand at a pot with food and press Adapt. Place the pot normally to resume cooking. Ingredients, meals and progress travel with it.
+- **II:** Hold the pot and use Adapt with the matching bowl or other container offhand. Each serving takes one container and one portion.
+- **III:** With an empty offhand, aim the pot at a lit campfire and press Adapt. One portion shares the soup’s guaranteed timed benefits with you and nearby guests holding bowls within 6 blocks. If nobody benefits, keep the portion.
+
+#### Seed to Supper (`auram:chef/kitchen_garden`)
+
+Harvest a ripe crop. Put a pinned recipe offhand and empty your main hand.
+
+- **I:** Use Adapt to find ripe ingredients within 8 blocks, up to two blocks higher or lower. Thresh rice panicles before cooking.
+- **II:** Aim at a placed Basket to harvest missing crops for one batch. Spare drops stay in the garden. Replant broken crops as usual.
+- **III:** Place the Basket beside your Harvest Node. Bring your bound Harvester within 4 blocks in Work mode. Aim at the Basket and use Alt + Adapt to choose the Harvester, then press Adapt. It unloads only missing ingredients for one batch when it comes within 4 blocks. Stay within 8 blocks of the Basket. Repeat to cancel, or let the order expire after 5 minutes.
+
+#### Second Course (`auram:chef/sustaining_table`)
+
+Eat a dish with Comfort or Nourishment. Crouch when you finish eating to save an effect instead of using it immediately. Each reserve holds one effect until it triggers or you die.
+
+- **I:** Save Comfort for your next injury.
+- **II:** Save Nourishment separately for your next hunger loss.
+- **III:** Aim an empty hand at a full feast with one of those effects and press Adapt. For 5 minutes each guest can take a serving normally to bank their own reserve. Setting another feast ends the first invitation.
+
+#### Pan Parry (`auram:chef/pan_hand`)
+
+Finish a Farmer’s Delight recipe in a handheld Skillet to earn the personal `kitchen/pan` milestone. A teammate’s quest completion or a borrowed hot skillet won’t unlock it. Pan Parry replaces Pan Hand under the same `auram:chef/pan_hand` save key. Existing ranks and proof carry over. Cooking takes its normal time at every rank. The three ranks cost 3, 3 and 4 Knowledge before modifiers and use 1 Power in total.
+
+Cooking fills that skillet’s 3 heat charges. Once you learn Pan Parry, you can also hold Use for 1 second next to a lit campfire or soul campfire to refill it. Heat stays on the item. To parry, empty your other hand, face the shot and hold Use in the last 5 ticks (0.25 seconds) before impact. Release and raise again for each shot. A successful parry spends 1 heat. Misses are free. There’s no cooldown.
+
+- **I:** Bat an arrow down and away. The skillet isn’t a shield against other attacks.
+- **II:** To return an arrow, aim at the shooter and crouch before impact. Raise in the air to avoid placing the skillet. The return can only hurt the original shooter.
+- **III:** On clear, level ground, parry a fireball into a 4-second ring of fire. The ring stays where you stood, ignites hostile mobs 2 blocks from the center and never sets blocks or players on fire. A new ring replaces your previous one. If the rim is blocked, unloaded or protected, the fireball behaves normally and you keep the charge.
 
 The rank gates check each player's own receipts. Keep automation working at its native rates and preserve live menu validity, ingredient spending, serving containers, and result counts. Test the first rank before learning, all three active ranks, disabled ranks, successful and aborted actions, unsupported ingredients and harvests, and independent teamwork claims. Check the isolated server with and without Farmer’s Delight and capture the read-only Journal and actual kitchen in a muted background client.
 
@@ -61,7 +99,7 @@ The chapter has 62 quests across eight branches. It covers all 27 native Cooking
 | Tasting and benefits | Consuming a Farmer’s Delight food or drink and successful native application of Comfort or Nourishment | 7 per first consumed item and 10 for the first accepted meal effect | 1, up to 20 for tasting |
 | Shared feasts | Native portion reduces the count and spends the required empty container | 14 per first Feast | 1, up to 16 |
 
-All adaptations are checked server-side at their native action. Initial cost is 1, base cost is 2, and the maximum rank is III. The garden bonus follows the actual produce that the stock loot rolled, including Rice from a mature panicle cut with a knife and a whole Rice Panicle by hand. The two manual capstone Power awards use individual FTB reward claims. Chef gameplay XP and advancement receipts remain personal inside a quest team.
+Chef XP and unlocks stay personal in a quest team. Cutting still wears the knife. Cooking times, crop drops and effect durations follow the native rules.
 
 ### Random rewards
 
@@ -140,11 +178,11 @@ All adaptations are checked server-side at their native action. Initial cost is 
 
 The Journal awards 1241 Chef XP, 238 Knowledge, and 2 Power across the chapter.
 
-## Verification
+## Earlier chapter verification
 
-The isolated Forge 47.4.10 dedicated test used the exact production jar for AuramCore 1.0.173. Five real server-player profiles verified crafted discovery, discovery by harvesting a ripe crop, migration from the real crafted item statistic, and denial of loose seeds, a loose knife, and the stock inventory root. The fixture placed a Cooking Pot with the native item placement path. At an actual heated pot the four timings were 100, 92, 86 and 80 ticks for the stock and three ranked cases. Disabling Stockpot Rhythm or closing the menu restored 100 ticks. All three manual pot collection paths preserved the container and recipe rules.
+The isolated Forge 47.4.10 dedicated test used the exact production jar for AuramCore 1.0.173. Five real server-player profiles verified crafted discovery, discovery by harvesting a ripe crop, migration from the real crafted item statistic, and denial of loose seeds, a loose knife, and the stock inventory root. The fixture placed a Cooking Pot with the native item placement path.
 
-Native knife recipes paid real item drops and obeyed active and disabled durability ranks. The wrong tool, an empty board and a dispenser-style cut failed the personal proof checks. The Skillet ran the actual held use timer, returned the ingredient on cancellation, and produced a real Campfire recipe item on completion. The native Garden checks harvested ripe vines and confirmed their age reset, matched exact seeded ranked outcomes, and verified cabbage and both Rice harvests through normal block destruction. The Feast test rejected a wrong container, then produced the portion and lowered the serving count. Actual Player food consumption checked Comfort and Nourishment at all three ranks, with normal container returns.
+Native knife recipes paid real item drops. The wrong tool, an empty board and a dispenser-style cut failed the personal proof checks. The Skillet ran the actual held use timer, returned the ingredient on cancellation, and produced a real Campfire recipe item on completion. The native Garden checks harvested ripe vines and confirmed their age reset, and verified cabbage and both Rice harvests through normal block destruction. The Feast test rejected a wrong container, then produced the portion and lowered the serving count. Actual Player food consumption checked Comfort and Nourishment, with normal container returns.
 
 The Journal fixture supplied hardware and seeded 39 remaining elective work receipts to validate all 62 quests and all 19 weighted reward links. The native tests used representative actions rather than playing every elective in survival. Two players tested one-time individual Power, Knowledge and XP claims with shared completion. The restart preserved the cook’s work, Rank III, both personal Power receipts and the other player's unassignment. Separate dedicated boots reached world-ready both without Farmer’s Delight and with the four listed add-ons and their required libraries. That add-on fixture logged one unrelated advancement for the absent `sob:prickly_pear` item. All 138 Java tests passed.
 

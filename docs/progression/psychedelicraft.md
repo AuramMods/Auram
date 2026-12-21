@@ -2,7 +2,7 @@
 
 ## Installed release and evidence
 
-Auram ships Psychedelicraft 1.20.1-port.5 for Forge 47.4.10. The JAR matches the release asset SHA-256 `91cfc7f9805609a09ee3738adbe66eda1f814de7e64d95d219f0e8b82aa607b7` from source revision `038caf37a9cd81b59a77abf97fb62f3c9e3700d2`. The archive has 95 recipe definitions, 24 native advancements, 67 Patchouli entries and 39 native Tips. The Journal follows the installed mechanics and refers to the game's Field Guide for the full recipe and effect catalog. [Forge port release](https://github.com/AuramMods/Psychedelicraft/releases/tag/v1.20.1-port.5) · [Matching sources](https://github.com/AuramMods/Psychedelicraft/tree/038caf37a9cd81b59a77abf97fb62f3c9e3700d2).
+Auram ships [Psychedelicraft 1.20.1-port.7](https://github.com/AuramMods/Psychedelicraft/releases/tag/v1.20.1-port.7) for Forge 47.4.10. The installed JAR has SHA-256 `51b2205c633c0d8b65ab7588180bacecbae42cc62bbb9b283b216ff4655fc0a6`, 95 recipe definitions, 24 native advancements, 67 Patchouli entries and 39 native Tips. See the Field Guide for the full recipe and effect catalog.
 
 ## Research before authoring
 
@@ -26,16 +26,18 @@ Register `auram:drugs` as **Drugs**, with the Distillery icon and a warm rose ac
 
 Spread the Journal into field supplies, drying and craftwork, cups and display, native fermentation and cellar work, and Reality Rifts. Start branches as their immediate requirements resolve. Inquiry into playable effects and optional content points to the shipped guide. Make independent routes for ancient or traded supplies. Let normal item possession satisfy equipment quests. Tie active production quests to the native success path whenever possible and explain explicitly where the profile recognizes old criteria or ordinary possession. Reserve Power for a functioning cellar and a captured Reality Rift. Use one weighted stack for each manually claimed Common, Rare, or Epic draw. Keep the 39 stock Tips.
 
-| Adaptation | Required personal work | Rank I / II / III |
-| --- | --- | --- |
-| Careful Shearing | Use native shears on Agave and actually remove a growth stage | Recover one extra leaf per accumulated 20% / 40% / 60% of successful harvests. |
-| Dry Bench | Personally remove a native drying-table result | Add 1 / 2 / 3 ordinary Minecraft XP per three hand-collected results, with fractional credit saved across partial takes. |
-| Open Vat | Finish a genuine fermentation stage in a personally supplied or operated tub | 10% / 20% / 30% shorter native fermentation stages. Vinegar and cold storage use native timing. |
-| Cellar Keeper | Finish a genuine barrel maturation stage from a personally supplied batch | 10% / 20% / 30% shorter maturation stages. Native capacity and stage counts remain authoritative. |
-| Heat Control | Complete a native distillation stage with a working outflow on a personally supplied batch | 8% / 16% / 24% shorter already heat-adjusted distillation stages. |
-| Glass Anchor | Gain real reserve from a live rift in a jar the player opened for collection | 10% / 20% / 30% faster collection while the owner operates it. Use the native lid, range and overfill behavior. |
+Earn each unlock yourself, even with the Journal closed. A prior personal unlock counts for the same save key. Ranks add to one another and cost 3, 3 and 4 Knowledge before modifiers. Each power uses 1 Power in total. The old bonuses no longer apply.
 
-Record paid starter craft, recognized crop harvest, hand drying, native mashing, fermentation, barrel maturation, distillation, solid slurry collection, registered serving/trading outcomes and capture as appropriate. Use saved first-time receipts and small per-activity five-minute repeat caps. Give drying XP to the actor taking the output. It is useful to give mash or aged brew work to the personally supplied batch's operator rather than attributing it to the nearest player. Stamp manual accepted fluid input and actual matching mash starts. Clear old ownership on new anonymous fills or a drained tank. Keep UUIDs with saved machine data and resolve only an eligible online player in the same dimension. Direct-hand and GUI vessel intake can both be supported through the native committed transfer. Native stage speed applies while the operator has the adaptation active. Ordinary automation still works at its stock timing. Rift ownership changes on actual use and requires a native live transfer before it yields first XP. Perks and XP require survival players. No fluid, seed or item returns are made for cancelled, previewed, or failed actions.
+Press Adapt for the action shown. Alt + Adapt cycles choices. Ctrl + Adapt mutes the prompt. Sneaking changes specific actions. Unless stated otherwise, powers add no cooldown. Tips: `minecraft/kubejs/assets/auram/tips/psychedelicraft/`.
+
+- **Agave Lens** (`auram:drugs/careful_shearing`): Shear a grown Agave. Hold a spyglass with an Agave Leaf offhand and press Adapt to fit the leaf. Hold the glass to see the edges of up to four Reality Rifts within 24 blocks. II shows which way the nearest one moves. At III, Sneak + Adapt projects its outline on the ground for everyone for 10 seconds.
+- **Survey Flight** (`auram:drugs/dry_bench`): Collect dried Peyote by hand from a drying table and fly with Peyote Flight. Hold a feather and press Adapt to hold your height. At II, aim at a block within reach to circle it. At III, trace up to 30 seconds of flight, return within one block of the start and select Ride. Put the feather away to build with both hands. Press Adapt to stop. Landing or losing Peyote Flight clears the path. Flight still costs saturation.
+- **Sour Switch** (`auram:drugs/open_vat`): Supply a Mash Tub and finish a fermentation stage. Aim a stick at your tub and press Adapt to cycle the remaining stages or release it. The tub stops at the selected stage. At II, press Adapt with one empty Bottle to draw 250 mB and let the rest sour. III adds routing. Set Flasks two blocks from the center: north for up to 250 mB of stage one, east for up to 250 mB of stage two and south for all the vinegar. A missing or blocked Flask pauses that stage. Stay online in the same dimension or the tub runs normally.
+- **Vintage** (`auram:drugs/cellar_keeper`): Supply a barrel and finish an aging stage. Press Adapt at an aged barrel with one empty Psychedelicraft Bottle to sample 250 mB without restarting the timer. At II, sneak to seal 1,000 mB at the current age. At III, hold a different aged brew or vintage in each hand, exactly 1,000 mB per Bottle. Press Adapt to blend both Bottles. Each keeps its litre and alternates effects every sip. Vinegar and blends cannot be blended again.
+- **Second Sight** (`auram:drugs/heat_control`): Supply a Distillery and finish a stage. Drink a distilled spirit to outline creatures within 16 blocks for 30 seconds. It works in campfire smoke, Smoke Screen ash and machine Vapor. A vent clears the outline. Walls still block sight. At II, press Adapt with a spirit Bottle to share sight with teammates in view within five blocks. At III, Sneak + Adapt throws mist up to 12 blocks. Invisible monsters within three blocks of impact glow for 10 seconds. Either mist costs 250 mB.
+- **Bottled Rift** (`auram:drugs/glass_anchor`): Collect reserve from a live Reality Rift in a jar you opened. After 10 seconds of travel, press Adapt with one Rift Jar to replay your path as a ghost. At II, Sneak + Adapt sends it up to 12 blocks ahead to distract monsters. At III, either ghost can trip pressure plates and tripwires. Each costs 5% of a jar. Keep within 32 blocks. Only one ghost can run at a time.
+
+The player who takes a drying result earns the XP. A successful intake by hand or through a vessel slot records the operator on the machine. Emptying the tank or refilling by automation clears the operator. Processing keeps its normal speed, including when the operator is offline. Only an eligible player online in the same dimension gets credit. A Rift Jar records its operator when a player opens it. Only a live transfer earns capture XP.
 
 Test at stock settings or shortened isolated timings that use the same native code paths. Verify actual inputs, denied or blocked stage updates, different operators, hopper support, all six three-rank effects, direct and menu transfers, preserved metadata, exact book/Tome discovery, reload and optional-mod absence. Check the resulting read-only Journal over the blurred map on a muted background client and keep finished camera views in the QA directory.
 
@@ -47,7 +49,7 @@ Test at stock settings or shortened isolated timings that use the same native co
 | Workshop crafting | Craft the Field Guide, named machinery, vessels, equipment or specialist item from a result slot | 7 per named output | 1 XP, 14 maximum across repeat crafts |
 | Fieldwork | Harvest a qualifying crop, reduce a grown lattice crop, or remove a growth stage from Agave with native shears | 5 / 7 / 8 by work type | 1 XP, 12 maximum |
 | Trade | Trade successfully for a Psychedelicraft result | 10 | 1 XP, 12 maximum |
-| Drying | Personally take real dry products from the native output slot | 10 plus 6 per first result species | 2 XP, 16 maximum |
+| Drying and flight | Take dried products from the output slot. After taking dried Peyote, fly with Peyote Flight. | 10 plus 6 per first species, 8 for first flight after drying | Drying: 2 XP, 16 maximum |
 | Mashing | Paid matching basin recipe completes in the native pulse path | 10 plus 6 per first liquid | 2 XP, 16 maximum |
 | Fermentation | Actual native stage under the supplied batch's operator, with separate final-stage receipt | 10 plus 9 for the second stage | 1 XP, 14 maximum |
 | Cellar | Actual maturation and separate final-stage outcome | 12 plus 14 for the final stage | 1 XP, 14 maximum |
@@ -57,7 +59,7 @@ Test at stock settings or shortened isolated timings that use the same native co
 | Serving | Finish a native brew or coffee serving | 8 per liquid | 1 XP, 10 maximum |
 | Rift | Jar accepts liquid reserve from a live non-critical rift. The player accumulates real captures equal to five percent jar capacity. | 14 / 20 | — |
 
-The stage owner follows the committed hand or vessel-slot intake. Continued legitimate processing after a saved reload uses that UUID. Anonymous refills and empty tanks clear the stage owner. The denominator for stage timing rounds upward and each stage lasts at least one tick. A player may use the native automation from any skill level. Automation and offline cycle completion receive stock timings and provide no personal XP. Owner lookup requires an online eligible player in the same dimension. Historical proof of two-stage work can complete the corresponding Journal order. Buying dried produce can complete supply inventories. The Dry Bench unlock checks a witnessed hand take. Knowledge and optional Power from the Journal are separate manual claims. Each adaptation costs one Power initially and two per upgrade, subject to normal Adapt skill eligibility.
+Historical proof of two-stage work can complete the corresponding Journal order. Purchased dried produce can complete supply inventories but does not count as a drying-table take. Journal rewards are separate from personal unlocks.
 
 ## Workshop supply tables
 
@@ -114,11 +116,15 @@ Each linked table pays one manual weighted draw. Fixed quest supplies also use m
 
 The Journal awards 791 Drugs XP, 152 Knowledge, and 2 Power across the chapter.
 
-## Verification
+## Adventure verification
+
+An isolated Forge server with port.7 exercised all six powers with two survival profiles. The checks covered native shearing and rift projections, flight correction and saturation cutoff, a blocked Flask and a 250 / 250 / 1,500 mB split, barrel timing and alternating servings, smoke outlines, shared and thrown mist, and a ghost tripping a pressure plate. Tests staged machine timers and some inputs. Client rendering and the revised Journal still need a full-pack check.
+
+## Earlier chapter verification
 
 AuramCore 1.0.180 passed all 139 clean-build tests. The reobfuscated production JAR reached world-ready on Forge 47.4.10 with the installed Psychedelicraft 1.20.1-port.5 and also with Psychedelicraft absent. The isolated native fixture shortened server batch timers while exercising actual game interactions. It paid the installed crop, crafting, drying, furnace, trade, resolved vat and cellar recipes through the normal native interactions. The stage-zero Grape criterion and stage-two Cane criterion both passed. Native stages kept their amounts and attributes, refused a blocked distillation receiver, and credited the player who made a successful direct or vessel-menu intake. Anonymous intake remained unattributed.
 
-The dry-bench test measured 3 / 4 / 5 / 6 / 3 ordinary XP for the native, ranked and disabled takes. Native fermentation and maturation stages measured 40 / 36 / 32 / 28 / 40 ticks. A Magma-heated distillation stage measured 51 / 47 / 43 / 39 / 51 ticks. Real non-critical rift collection increased from 0.001 reserve units per full-open tick to 0.0011 / 0.0012 / 0.0013, then returned to the native rate with the perk disabled. Agave harvested its real native leaf drop and added precisely one, two or three inventory leaves per five accepted ranked shears. Early purchase attempts were rejected. Production Forge exercised all 39 quests, 28 manual rolls and two personal Power claims without seeding workshop receipts. The restart verified the saved operating player, Rifts capstone receipt, rank III and personal claim state.
+Production Forge exercised all 39 quests, 28 manual rolls and two personal Power claims without seeding workshop receipts. The restart verified the saved operating player, Rifts capstone receipt, rank III and personal claim state.
 
 The muted background client opened the native Field Guide through a real Akashic Tome transformation and held use. The Journal started hidden, revealed the expected first options, and showed the full route and connected cellar capstone in read-only mode. The fieldwork icon and tooltip used the required item and pointed below. Skill rewards read Drugs and used the Distillery icon. The client loaded the 39 native Psychedelicraft Tips alongside 81 other Tips. Its existing Forge NightConfig unload exception happened after screenshots and world saves.
 

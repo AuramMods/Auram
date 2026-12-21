@@ -32,13 +32,48 @@ Organize the map around five separate stations for starter power and controls, s
 
 Attach workshop operation to the UUID of the actual survival placer on the controller part. Persist this identity on the part. Resolve consistent ownership during native assembly validation and invalidate it on structure changes. Mixed owners or unclaimed controllers cannot choose somebody arbitrarily. Credit and perks require the owner online in the same dimension. Previously placed controls can earn operational credit when replaced by the player's own controller. Preserve ordinary operation independently of ownership. Cap repeat XP by distinct activity over five minutes, including continuous native transactions. Distinguish Reactor variants, steam production, condensate return, fuel and waste identities, each Reprocessor product, each Fluidizer mode and result, and the Energizer's actual power delivery and charging. Register compatibility only when Extreme Reactors and ZeroCore are available.
 
-| Adaptation | Personal prerequisite | Three ranks |
-| --- | --- | --- |
-| Metered Fission | Burn reactor fuel and produce passive FE | Reduce the native fractional fuel charge by 4% / 8% / 12%. Track the actual charge in both UI and simulation. Waste still follows the resulting native fuel debit. |
-| Generator Winding | Produce FE with a Reinforced Reactor in passive mode | Increase native passive FE by 4% / 8% / 12% into the existing energy capacity. Preserve coolant conversion rules. |
-| Induction Trim | Spin a Turbine and generate actual FE with steam | Increase Turbine FE generation by 4% / 8% / 12% for the same shaft load. Preserve steam draw, drag, inductor state, and buffer capacity. |
-| Recovery Circuit | Turn Cyanite and water into real Blutonium at a Reprocessor | Save 2 / 4 / 6 FE on each of the 40 paid recipe ticks. Check the same cost before advancing. Preserve item and liquid requirements and all recipe durations. |
-| Mixer Calibration | Complete an actual two-input Fluidizer recipe | Save 2 / 4 / 6 FE per base recipe tick, with the native bulk multiplier applied to the resulting debit. The stored power must cover the whole adjusted debit. Preserve all reactant amounts and processing time. |
+Earn each unlock yourself. Each power takes one Power slot. Ranks cost 3, 3 and 4 Knowledge before discounts. To tap, sneak and left-click once.
+ Existing saves keep the same IDs. Prior unlocks can carry over through the save upgrade. A party quest alone does not unlock a power.
+
+#### Control Room (`auram:extremism/metered_fission`)
+
+Burn fuel and produce passive reactor power. Tap the reactor with a clock. Read fuel and waste levels through the casing. Check again to see the heat trend.
+
+At II, add a bell offhand to set or cancel an alarm at the next 100 °C mark. At III, while the alarm rings, sneak and use the bell in the air with your main hand to stop the reactor and check the rods.
+
+Stay within 64 blocks. No cost.
+
+#### Island Grid (`auram:extremism/generator_winding`)
+
+Generate passive power in a Reinforced Reactor. Tap the active power tap you want to supply first with a redstone torch. Repeat to clear it.
+
+At II, tap with a lever to cut other active taps below 20% charge. They reconnect at 40% or more. At III, mark other taps with redstone dust to restore them in order, one per second at 40% charge or more.
+
+Uses reactor power. Stay within 64 blocks.
+
+#### Freewheel (`auram:extremism/induction_trim`)
+
+Use steam to generate turbine power. Tap with a clock to toggle coasting. Tap with redstone for a burst. Tap two turbines with a bucket to balance their steam. Coast through steam outages and see the spin time left.
+
+At II, trade spin for an emergency burst of up to 10,000 FE. At III, send spare steam to the slower turbine.
+
+Uses stored spin and steam. Stay within 64 blocks.
+
+#### Closed Fuel Cycle (`auram:extremism/recovery_circuit`)
+
+Reprocess Cyanite into Blutonium. Tap both with Cyanite. Tap a chest with the same ingot to catch overflow. Mark fuel ports with Blutonium. Tap with a stick and Cyanite offhand to cancel. Track Cyanite from an output port to a Reprocessor.
+
+At II, send excess Cyanite to your marked chest. At III, send reclaimed fuel to the marked reactor with the least fuel.
+
+Moves your stock once per second within 64 blocks.
+
+#### Coolant Reserve (`auram:extremism/mixer_calibration`)
+
+Mix two ingredients in a Fluidizer. Tap with a bucket and ice in your other hand. Tap a tank the same way to link it. Tap the Fluidizer again to release the reserve. Keep a finished batch out of the output pipes.
+
+At II, open the reserve when a linked tank falls below a quarter full. At III, link a second tank. Isolate a fast leak and supply the intact line first.
+
+Uses real output. Stay within 64 blocks.
 
 Ensure the first XP source is native, independent of the Journal. Use limited repeating XP for personally fabricated assemblies, accepted solid or liquid fuel, conversion outputs, generated FE, steam and return flow. Record actual accepted item FE in the native charger instead of counting a full-item eject. Inspect and exercise the installed ZeroCore path's accepted transfer total, the final steam batch condensation when the chamber empties, and the Fluidizer's bulk-power eligibility. If reproduced, patch the affected transaction narrowly and keep deliberate vent and eject controls.
 
@@ -58,7 +93,7 @@ The first discovery gives 10 raw Extremism XP before Adapt multipliers. The firs
 | Fluidizer | 18 single solid mode, 20 two solids, 22 two liquids, 12 first mix, 12 per native resulting fluid, and 9 per distinct Verderium mode | 2 / 22 |
 | Energizer | 14 first committed FE deposit, 16 actual output, 22 energy accepted by a charging item | 1 / 16 per activity |
 
-Each adaptation costs 1 starting Power and has a 2 base cost and three ranks. The five IDs within `auram:extremism/` are `metered_fission`, `generator_winding`, `induction_trim`, `recovery_circuit`, and `mixer_calibration`. They use original machine-themed sprites, actual native item fallbacks, server-enforced prerequisites and active rank checks.
+Use one controller owner per machine. Links clear when you leave or go out of range. A drop of a quarter tank in one second isolates a reserve branch. Tap the tank again to disconnect it. The old fuel discounts and generation bonuses no longer apply.
 
 | Tier | First award and intended use | Stock as count × weight |
 | --- | --- | --- |
@@ -120,7 +155,7 @@ The steam capstone also pays twelve Reinforced Turbine Housings and two Reinforc
 
 The Journal awards 997 Extremism XP, 192 Knowledge, and 2 Power across the chapter.
 
-## Verification
+## Previous release verification (before the redesign)
 
 The isolated Forge 47.4.10 server used actual block placement by a survival player for the Controller parts. A blank profile, a player with only Raw Yellorium and another Patchouli book, a reader with the exact book, a returning wrench crafter, and a two-owner Reactor exercised independent discovery and attribution. The owner earned gameplay XP from the first working Reactor. A shared Journal member needed Extremism before claiming Knowledge. Shared XP rewards follow AuramCore's general rule that earned XP can discover a skill. Perks still require the member's personal machine receipts.
 

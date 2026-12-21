@@ -35,14 +35,22 @@ Use the line `auram:druid`, the display name **Druid**, the Runic Tablet as its 
 
 Give Natural Arts a foraging and first-aid branch. Fork from the starter plot to Spellcraft and the Altar. Spellcraft introduces the mixin budget, accepts optional base spells by family, and branches into the three dimensional plant mutations. The Altar area teaches living tools and plain rituals with clear burn and activation instructions. A first circle opens animals, farming and weather. An Attuned branch follows separately to armor, specialized stones, monster rites and the two distinct Crystal Staff recipes. A focus and engraving path covers bark modifiers and exact NBT. Two capstones link these systems. The Master of the Three Gardens uses all three native transformations and a real multispell Crystal Staff. The Attuned Keeper finishes a modified blade, a powered stone and advanced circle work. The Journal remains a guide from several possible starting points and hides distant nodes behind uncompleted dependencies.
 
-| Adaptation | Earned prerequisite | Ranks I / II / III |
-| --- | --- | --- |
-| Steady Peeling | Receive a genuine Bark Knife drop | Save the single wear point on 10% / 20% / 30% of accepted drops. Bark quantity and log stripping keep their native behavior. |
-| Staffwright | Successfully imbue a bound wooden staff | Add 3 / 6 / 9 charges to the native maximum and the starting count on future wooden staff outputs, credited to the player who inserted the powder. |
-| Terra Thrift | Successfully pay for and cast a real spell | Refund 5% / 10% / 15% of the paid Terra after a wooden or crystal cast. Native charge time, effect strength and the minimum reserve needed to cast stay in effect. |
-| Steady Circle | Finish a paid native Altar ritual | Complete later initiated rituals in 180 / 160 / 140 ticks of native ritual progress. Preserve the structure, ingredient, incense and accepted result conditions. |
-| Herbal Care | Successfully apply a Healing Poultice to an injury | Heal up to 1 / 2 / 3 additional HP with the actual consumed Poultice. Keep healing clamped to the player's health ceiling. |
-| Long Incense | Finish a ritual inside an Attuned circle | Newly lit player braziers burn for 2,880 / 3,360 / 3,840 ticks. A lit brazier must be extinguished or expire before it benefits again. |
+## Druid powers
+
+Tap **Adapt action** (default `;`) with the named item in your main hand. `Alt` + action cycles available actions. `Ctrl` + action toggles hints. Crouch only for the variants listed here. Ordinary Use still works. Only Hollow Staff has a cast cooldown.
+
+| Power | Unlock it yourself | Rank I | Rank II adds | Rank III adds |
+| --- | --- | --- | --- | --- |
+| Grove Walk | Cut bark with a Bark Knife. | Stand next to leaves and face through them. Tap with one matching bark to cross up to six blocks of leaves. You need clear space and solid footing on the other side. | Stand on leaves to hide from ordinary monsters. Players can still see you. | Move off the exit. For 10 seconds, allies can stand where you started, face the same way and tap empty-handed. Other players can crouch to follow. |
+| Hollow Staff | Imbue a wooden staff. | Tap a bound wooden staff into an empty item frame on a log. Within 16 blocks, aim and tap with a stick. The spell fires from the trunk for one use and its usual Terra cost. Wait one second between casts. | Crouch and tap a connected leaf with the stick. Stand up and aim your next cast from that branch. | Keep three trees. Crouch and tap a trunk with the stick to select it. |
+| Rootbound | Cast a spell that spends Terra. | Tap a cliff face with the Runic Tablet to grow up to 12 blocks of climbing vines for 8 Terra. | Aim straight across a gap at a solid landing at the same height, within 16 blocks. A root bridge costs 16 Terra. | Crouch and tap the ground on a clear, flat 5×5 plot. Spend 32 Terra to grow a hollow shelter with four doors. |
+| Ring of Seasons | Complete an Altar ritual. | During your next ritual, tap the Altar empty-handed to hold its effect. Once ready, ring a bell yourself within 12 blocks. | Tap again to select rain, then nightfall. | Select transfer and tap an empty Altar with the same pillar layout less than 32 blocks away. Once the first ritual is ready, light fresh matching incense at the second circle. The effect happens there once. |
+| Willow Bandage | Treat an injury with a Healing Poultice. | Aim at an injured ally, crouching friend or your wounded pet within 12 blocks. Tap to throw one poultice and restore up to 5 HP. | Hold a shield in your offhand. Crouch and tap with a poultice to dress it. The next injury heals up to 5 HP while the bearer holds it. | Tap leaves with three poultices. For one minute the bundle treats one injured traveler per second, up to three treatments. Stand within two blocks horizontally and six below the leaves. |
+| Walking Grove | Complete a tier II ritual. | Tap a lit, fueled brazier empty-handed to lift it. Hold it to repel vines and thorns. Carrying it uses the remaining burn time. | Place it to raise a seven-block-wide hedge that hurts and pushes ordinary monsters away. Stay within 48 blocks. | Face the direction you want the hedge to travel. Crouch and tap the placed brazier empty-handed to drive the hedge eight blocks. |
+
+Tap the Altar again after the last available choice to release normally. A ritual you put on hold waits while you're offline or in another dimension. Preparations still take 200 ticks. A fresh brazier burns for 2,400 ticks. Grove Walk accepts Oak, Birch, Spruce, Jungle, Acacia and Dark Oak bark. A planted staff stays in its frame until you take it out or use its last charge.
+
+If a friend stops crouching before a throw reaches them and isn't an ally, the poultice drops instead of healing them. Leftover poultices fall when the bundle expires, you leave the dimension, you log out or you refund Willow Bandage.
 
 Credit personal crafting, genuine bark drops, successful growth and mutation, paid meals and medicine, actual Mortar output, bound wood imbuement, true Terra casts and completed Altar effects. Preserve who inserted Spell Powder and who actually activated the altar. Earn distinct ritual proof from accepted item or creature creation. Timed effects are recorded after execution through the normal native dispatch. Use limited raw XP for repeat events. Registered Adapt perks require each player's own achievement, even for FTB parties. Store the Altar’s exact active recipe ID and initiating UUID to resume native unfinished progress on load. Recover existing paused rituals only when the saved central items and saved incenses resolve an unambiguous native recipe. Use the mod's three native mutations with exact listed reagents and the in-game noon interval on every Overworld day.
 
@@ -57,14 +65,14 @@ The first accepted discovery gives 10 Druid XP. The listed XP is raw before gene
 | Guide and crafting | Hold a Runic Tablet or manually craft real Roots Classic equipment. Selected historic craft statistics count when the player joins. | 6 held, 7 per crafted type | 1 / 14 crafting |
 | Foraging and treatment | Receive an actual spawned bark item, change a block with Growth Powder, finish eating Roots food, or know that a consumed Poultice restored health. | 10 bark, 8 growth, 6 per food, 10 treatment | 1 / 12 bark and growth, 1 / 10 food and remedies |
 | Mortar | A personally operated Mortar consumes a valid recipe and the named actual Spell Powder joins the world. | 12 plus 8 per exact formula, 10 for the first modified formula and 14 for three modifiers | 1 / 16 |
-| Wooden staff | A real bound output joins the world. The player who inserted its powder gets credit and their Staffwright effect. | 12 | 1 / 14 |
+| Wooden staff | The Imbuer produces a bound wooden staff. The player who inserted its powder gets credit. | 12 | 1 / 14 |
 | Spellcasting | A charged, registered effect actually runs after Terra is debited. | 10 for first cast, 8 for wood, 14 for crystal, 9 per named spell | 1 / 18 |
 | Mutagen | A real flower changes under the right conditions after the nearby reagents are matched and consumed. | 16 per transformation | 2 / 14 |
 | Altar | Completion is credited to the actual initiator. Item and creature outcomes require an accepted spawn. Timed effects use native completion after dispatch. | 12 for first ritual, 10 per receipt, 10 for tier I, 16 for tier II, 11 passive summon, 14 hostile summon, 12 powered stone, 16 blade inscription and 14 multiple slots | 2 / 20 rituals |
 
-The initiator or powder inserter must be online when the result finishes for personal XP and proof. Rituals continue normally when the player steps away. Auram saves the active recipe ID and initiator, and restores them when the server loads an in-flight Altar. Existing inactive altars are untouched. A saved earlier ritual without that ID can resume if its saved ingredients and incenses yield one unambiguous recipe. When the match is gone or ambiguous, reset the timer and leave the central ingredients available for retrieval.
+The initiator or powder inserter must be online when the result finishes for personal XP and proof. Rituals without a hold continue normally when the player steps away. Auram saves the active recipe ID and initiator, and restores them when the server loads an in-flight Altar. Existing inactive altars are untouched. A saved earlier ritual without that ID can resume if its saved ingredients and incenses yield one unambiguous recipe. When the match is gone or ambiguous, reset the timer and leave the central ingredients available for retrieval.
 
-A party can share its Journal completion. Each player discovers their own skill to claim its skill XP and Knowledge. A teammate's earned work will never unlock another player's Adapt purchase. The six perks have three ranks, initial cost 1 and base cost 2.
+A party can share Journal completion. Discover Druid yourself to claim its XP and Knowledge. Each power costs 3, 3 and 4 Knowledge before modifiers. Rank I holds one Power. Higher ranks use the same Power.
 
 ## Journal rewards and Tips
 
@@ -74,7 +82,7 @@ A party can share its Journal completion. Each player discovers their own skill 
 | Rare Workshop Supplies | Practiced spell routes, prepared mutations, and specialized Altar work | Verdant Sprig 2 × 5, Mundane Standing Stone 2 × 4, Healing Poultice 2 × 4, Glowstone Dust 4 × 4, Redstone 6 × 5, Brazier 1 × 3 |
 | Epic Attuned Stores | Master of the Three Gardens or Attuned Keeper | Infernal Bulb 4 × 5, Dragon's Eye 3 × 4, Attuned Standing Stone 2 × 4, Aesthetic Standing Stone 2 × 5, Mutating Powder 2 × 3, Gold Ingot 6 × 4 |
 
-The Garden capstone guarantees two Mutating Powder and two Dragon's Eyes. The Attuned Keeper guarantees four Infernal Bulbs and four Mundane Standing Stones. Both give one individual Power and one Epic roll. Rewards are all claimed by hand, including the rolls. Use the stable `7B05` chapter prefix. The 26 Tips under `minecraft/kubejs/assets/auram/tips/rootsclassic/` cover the actual recipes, ingredient checks and all three Tablet sections.
+The Garden capstone guarantees two Mutating Powder and two Dragon's Eyes. The Attuned Keeper guarantees four Infernal Bulbs and four Mundane Standing Stones. Both give one individual Power and one Epic roll. Rewards are all claimed by hand, including the rolls. Use the stable `7B05` chapter prefix. The 32 tips under `minecraft/kubejs/assets/auram/tips/rootsclassic/` cover the recipes, ingredient checks, all three Tablet sections and the six Druid powers.
 
 ## Quest ledger
 
@@ -134,7 +142,13 @@ The Garden capstone guarantees two Mutating Powder and two Dragon's Eyes. The At
 
 The Journal awards 1047 Druid XP, 194 Knowledge, and 2 Power across the chapter.
 
-## Verification
+## Test the Druid powers
+
+Build the [gameplay fixture](../adapt-coverage.md#run-the-gameplay-checks) in AuramMagicProgression with `-PauramGameplaySources="$PWD/src/druidTest/java"`. Use `--playtest druid` and the matching candidate jars in a disposable server. `DruidIntegration` uses two server players, checks purchases before and after personal proof, exercises all 18 ranks through the shared action and checks refunds. It steps the native machines and world clock directly for the long waits. The scenario also cancels a bridge placement, reloads a waiting Altar and checks that a transferred ritual produces one item.
+
+On the full-pack Forge server, four loose poultices stayed separate from a hanging bundle of three. Healing spent only the bundle's supplies. Refunding the power dropped the unused poultices as ordinary items. The test also interrupted a throw and reloaded a thrown poultice to check for lost or duplicate items.
+
+## Earlier verification (before the Druid redesign)
 
 The isolated Forge 47.4.10 fixture used a held Runic Tablet, an independent native Bark Knife result, a canceled bark drop, returning native craft evidence, and a visitor with only an Old Root and unrelated guide. It exercised paid Growth Powder, consumed Rooty Stew and Poultices, exact Mortar output and all three modifiers, two different staff types, spent Terra, and all three elemental transformations. Radiant Daisy worked on a later Overworld day and refused an incomplete reagent set.
 

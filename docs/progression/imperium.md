@@ -65,15 +65,14 @@ a small series of ordinary survival worksites.
 
 ## Gameplay XP and adaptations
 
-Imperium 1.0.12 publishes native receipts through its optional server
+Imperium 1.0.20 publishes native receipts through its optional server
 integration in `RohProgress`. The reported actor comes from the captured
 owner. The receipt uses a direct command, Connection Wand route, or
 Matter Plan application and the strictly positive number of committed
 positions. Echo playback and canceled, simulated or empty jobs earn no work
 receipt. Native paid pods report funding, deployment and decomposition.
-AuramCore keeps the receipts, knowledge and rank permissions. The bridge
-uses standard Java functional interfaces and works without sharing a
-compile-time dependency on Imperium's private repository.
+AdventureProgression tracks personal receipts. Adapt handles Knowledge and
+rank purchases. The editing powers use Imperium's native job and cost APIs.
 
 Discovery pays 15 XP. Each crafted native hardware type pays 10 XP once.
 The first complete job of a command pays 10 XP, with one additional 10 XP
@@ -85,18 +84,19 @@ five-minute window. Undo earns the first proof. Native pod operations pay
 The fixture and server exclude creative, spectator, fake-player and offline
 credits. Prior paid work must be repeated once if it predates receipt tracking.
 
-| Adaptation ID | Evidence | Ranks I / II / III |
-| --- | --- | --- |
-| `auram:alteration/survey_prism` | A completed Set job | 8% / 16% / 24% lower scanning fee on new jobs. Native work fees, hardware, and material counts stay authoritative. |
-| `auram:alteration/paced_form` | A completed shape | 5% / 10% / 15% more Applying speed below the same native per-tick ceiling. |
-| `auram:alteration/field_hand` | A committed till, sow, reap or replant operation | 5 / 10 / 15 seconds of Haste I after a qualifying job. |
-| `auram:alteration/line_runner` | A completed spline or Connection Wand route | 3 / 6 / 9 seconds of Speed I after a qualifying route. |
-| `auram:alteration/salvage_ledger` | A committed return of an unused Matter Pod | 10% / 20% / 30% reduction of the configured refund tax. A 5% base tax becomes 4.5%, 4%, or 3.5%. |
+Earn each unlock yourself, even with the Journal closed. A prior personal unlock counts for the same save key. Ranks add to one another and cost 3, 3 and 4 Knowledge before modifiers. Each power uses 1 Power in total. The old bonuses no longer apply.
 
-Every adaptation uses a distinct 16-pixel site glyph. Ranks cost Adapt's
-initial 1 and base 2, with a maximum rank of 3. New jobs quote the current
-scan perk. An active rate perk is checked during application and the
-benefit follows the actor's available rank.
+Press Adapt for the action shown. Alt + Adapt cycles choices. Ctrl + Adapt mutes the prompt. Sneaking changes specific actions. Unless stated otherwise, powers add no cooldown. Tips: `minecraft/kubejs/assets/auram/tips/imperium/`.
+
+Link your tool to a Roh Core. With an active portable core, use your personal Wand selection instead. Stay within 48 blocks and keep the chunks loaded. Jobs use Imperium’s normal Roh, material and tool bills. Use `/roh abort` to stop an order. Project at most 512 blocks at once.
+
+**Aristocrat:** Finish a real `/roh set` job first. Walk the Plan spends scan Roh but adds no work or travel credit. To circle the site, dry Peyote and take flight. Use Survey Flight II with a feather, then switch back to your Wand. Watch your saturation.
+
+- **Walk the Plan** (`auram:alteration/survey_prism`): Finish a Set job. Press Adapt with a linked Matter Plan or a Wand selection and block offhand. Walk through the projection for 30 seconds. Each projection spends scan Roh. II colors removals red, replacements amber, additions green and skips blue. III lets you aim at a teammate and press Adapt. They press Adapt on a block to move your preview once, at your expense.
+- **Restoration Order** (`auram:alteration/paced_form`): Build a Roh shape. Press Adapt with a Matter Plan to repair missing blocks at the saved offset. II repairs cracked masonry and changed states of the same block, leaving additions alone. III lets you aim at a trigger block with redstone dust offhand. The next rising signal orders one repair. Repeat before the pulse to cancel.
+- **Crop Calendar** (`auram:alteration/field_hand`): Complete a field order. Select a flat row of farmland and press Adapt with seeds offhand. Repeat with different rows, up to 128 plots. Press with an empty offhand to sow them together. II lets you add the next crop to a row with Sneak + Adapt before sowing. Harvest ripe crops to leave space. III rotates through up to six seeds per row. Sneak + Adapt with empty offhand clears the calendar.
+- **Road Crew** (`auram:alteration/line_runner`): Finish a spline or wand route. Set 2–16 points on a Spline Wand and hold a road block offhand. Adapt lays a three-wide road with raised edges. II adds center piers across gaps up to 12 blocks deep. III cuts and lines three-high tunnels through obstacles. Use Alt + Adapt to choose a section.
+- **Remnant Yard** (`auram:alteration/salvage_ledger`): Dismantle a spare pod. Use Adapt on another pod to return its bill at normal tax. Press Adapt with a Matter Plan to project a build using returned blocks on empty sites. II replaces the block you hold offhand with the first recovered block type. III lets you sneak to fit a smaller plan to available stock. Projection costs scan Roh. Empty your offhand and press Adapt again to pay for the actual build.
 
 ## Site supply schedules
 
@@ -131,23 +131,21 @@ A final spacing pass separated the plan rotation and accelerator nodes.
 - [First paid pad at playing zoom](imperium/pad.jpg)
 - [Survey order details](imperium/detail.jpg)
 
-## Dedicated server verification
+## Earlier server verification
 
 The release passed 180 Imperium tests and 126 AuramCore tests. A private Forge
 47.4.10 server verified independent discovery by guide, first craft, and
 historical hardware. It canceled an unfunded job and then supplied a linked
-Energy Tap with real Forge Energy. The paid Set jobs proved the scan bill at
-each Survey Prism rank and with the perk inactive. The fixture built a real
-wall and checked all Paced Form multipliers at the scheduler integration.
+Energy Tap with real Forge Energy. The release tested the former rank bonuses.
 
 Actual tilling and replanting, Connection Wand paths, a paid Matter Plan
 paste, six funded pods, an off-site deployment, and five native pod refunds
-exercised the other rank effects. The fixture staged preceding Journal
+exercised the native operations. The fixture staged preceding Journal
 orders and used only live work receipts to complete the charter. It claimed
 each reward tier, rejected an unassigned teammate's XP claim, verified the
 personal claim after that teammate enrolled, and checked for duplicate
 Knowledge payouts. Restarting preserved the claimed Power, purchased
-Survey Prism rank and deliberate unassignment.
+rank and deliberate unassignment.
 
 ## Quest ledger
 

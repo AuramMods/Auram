@@ -48,14 +48,20 @@ Use firsthand placement confirmed by the native multipart operation, post-craft 
 
 ### Ranked adaptations
 
-| Adaptation | Requirement | Ranks I / II / III | Safety boundary |
+Earn each unlock yourself. Buy ranks for 3, 3 and 4 Knowledge before modifiers. Keeping a power active uses one Power, regardless of rank. Keep the tool in your main hand. Offhand items select actions unless the action installs a gate. Normal durability, charge and fabrication costs still apply.
+
+| Power and unlock | I | II | III |
 | --- | --- | --- | --- |
-| Tool Service | Successfully adjust a Project Red gate or orientable device | 15 / 25 / 35% ordinary or electric screwdriver wear savings | Preserve tool validity and accepted native rotation or configuration. Applies to Project Red's two screwdrivers. |
-| Grid Surveyor | Install wire and probe a Project Red circuit | Exact live bundled channel strengths / multipart orientation and connection details / native machine charge and conductor volts and current | Read loaded, clicked Project Red parts or nearby native input only. Multimeter reports a simple observable signal without the adaptation. |
-| Charger Tuning | Personally insert a battery or electric driver and have the Charging Bench transfer power | Up to 18 / 21 / 24 units per input attempt, compared with 15 | Track the contributor on that slot and validate the current item. Keep joint native stored power, round-robin order and stack capacity. |
-| Plotter Calibration | Collect a plotted photomask from the Plotting Table | 90 / 82 / 75 watts per native powered tick, compared with 100 | Apply to a current contributor's batch only. Preserve powered tick count, blueprint validation, power checks and blank-mask payment. |
-| Wafer Quality | Collect one validated die produced by Lithography | 45 / 40 / 35% rough-wafer defect chance, compared with 50% | Native random trials, 16 candidate dies and full wafer cost. Apply to a current contributor's batch only. |
-| Packaging Rhythm | Collect a validated Fabricated Gate from the Packaging Table | 360 / 328 / 300 powered ticks, compared with 400 | Apply when an eligible player supplies a batch input and the machine starts, preserving spend and output validation. |
+| Live Bypass: adjust a gate | Sneak-use a screwdriver with redstone offhand to bridge a simple logic gate. Any high input drives the output. Repeat to release. Each adjustment costs a screwdriver use. | Sneak-use the screwdriver with a Buffer Gate offhand to lift a bridged single-output gate. Stay within 32 blocks to hold its output. | Sneak-use the screwdriver on the Buffer with a simple replacement gate offhand. Hold both until the inputs stay quiet for a tick. |
+| Grid Surveyor: probe a wired circuit | Probe with a Multimeter for directions, bundled signals and conductor load. | Hold dye offhand to trace one channel to its source. The trace checks up to 64 surface wires within 32 blocks. | Sneak while probing to wait up to ten seconds for a pulse. Compare arrival times in chat and watch for flame markers on late branches. |
+| Pocket Remote: charge a battery or screwdriver in a Charging Bench | Sneak-use a battery on a lever. Use it in air within 64 blocks to flip the lever for 10 charge. | Sneak-use the battery on a bundled cable with dye offhand. Use it in air to pulse that color for four ticks. | Use the battery in air with a book offhand to start or stop recording. Link and fire up to 16 actions. Use paper offhand to replay. Pay for each action. |
+| Mask Overlay: plot a photomask | Sneak-use a mask on a Fabricated Gate to compare layouts. Replot older designs that lack layout data. | Check red markers and chat coordinates for crossed traces or missing gates. | Hold paper offhand for a parts list of the matching section. |
+| Test Bench: make a working die | Sneak-use a die on a Fabricated Gate to record 20 ticks. Use it in air to simulate the first pulse from reset. | Hold a clock offhand to advance one tick per use. | Use the die in air with paper offhand to save a passing replay. Check later revisions against it. |
+| Socket Board: package a Fabricated Gate | Sneak-use a spare with matching ports on an installed gate. Hold the spare within 32 blocks to compare live outputs. | Sneak-use the spare on the gate with a lever offhand to switch which circuit drives the wires. | Sneak-use the spare with a comparator offhand. A passing spare takes over if the installed gate fails your saved test. Put away the spare to disconnect. |
+
+For fabrication credit, insert the blank mask, wafer or die through the machine menu. Taking someone else's output does not count. Probes and simulations have no charge cost or cooldown. Links and live tests are session controls, not chunk loaders.
+
+Loading tips: `minecraft/kubejs/assets/auram/tips/projectred/`.
 
 Use difference checks around native menu actions to remember the specific battery slot or paid fabrication inputs. Never grant processing adaptations merely for opening a GUI. Contributors remain distinct when viewing a machine together. Pause or discard attribution when material changes, the owner leaves, the machine unloads or resets, or native work is invalidated. Maintain separate subscriptions for code that talks to optional module classes. A missing add-on should disable only its own hooks. All full-pack quests target the installed seven-module set.
 
@@ -173,7 +179,7 @@ All three tables roll one stack and require a manual claim. Common is available 
 | Compile | Valid compiled blueprint produced through native Workbench retrieval | 23 | One time |
 | Fabrication | Take paid valid mask, die or packaged gate from the correct native output slot | 18 per station | 3, capped at 45 across fabrication |
 
-## Playtest and delivery
+## Playtest and delivery (before the redesign)
 
 - The 4.21.0 Forge fixture passed personal starter discovery and returning-player crafting history. Loose materials and a stored tool left the Journal hidden. All 61 quests and 11 manual random rewards validated. Two players in a real FTB party claimed each Power reward once. A dedicated restart retained rank III, native mission progress and both Power claims. XP and Knowledge required the player's own Electrician line. Gear for elective nodes was supplied per node while testing the complete dependency graph.
 - Native Minecraft 1.20.1 / Forge 47.4.10 tests exercised exploration mining, actual multipart placement, both screwdriver variants, a toggled Bus Input Panel driving a Smart Lamp, a burning Electrotine Generator, Battery Box storage, paid Project Bench and Auto Crafter work, and real tube delivery and frame movement. Plot, etch and packaging spent their native material inputs. The editor compiled an inverter and the finished multipart gate emitted a live signal. The fixture supplied charged conductors for some machine tests so the mechanical checks could run in isolation.

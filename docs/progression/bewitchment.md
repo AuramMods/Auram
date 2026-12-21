@@ -58,17 +58,24 @@ Common random rewards go to the early hedge route and contain plants, bark, salt
 
 ### Ranked adaptations
 
-All seven cost 1/2/3 Adapt Knowledge and enforce their real practice prerequisite on the server. Activation also requires the player’s personal Wicked line and proof. Disabling removes future benefits. Add dedicated sprites for each rank line.
+Earn the unlock yourself. Ranks I, II and III cost 3, 3 and 4 Knowledge
+before modifiers. One power uses one Power slot, even at rank III.
+Each rank keeps the earlier effects. Use Alt+Adapt to choose an action
+and Ctrl+Adapt to mute prompts. Sneak+Adapt can change the action.
 
-| Adaptation | Proof | Rank I / II / III |
-| --- | --- | --- |
-| Bark Reader | Strip a valid log with the Athame | +8 / +16 / +24 percentage points to native bark recovery chance. Uses the accepted recipe’s existing durability charge. |
-| Bottle Keeper | Bottle a true Witch Cauldron brew | +8 / +16 / +24% duration to beneficial timed effects in newly bottled brews. Instant, harmful and indefinite effects keep native behavior. |
-| Circle Economy | Complete a paid glyph rite | −8 / −16 / −24% on genuine paid circle casts, applied after the native Cat discount. Gives no free positive-cost cast. |
-| Sigil Engraving | Place or apply an actual native ward | +10 / +20 / +30% charges on newly applied Sigils with finite use counts. Preserves the snake familiar multiplier and actual item consumption. |
-| Quick Omen | Receive a native fortune | −10 / −20 / −30% on the sampled waiting time for future fortunes. Outcome, ME cost and protections are native. |
-| Long Incense | Wake and receive a native incense effect | +8 / +16 / +24% duration on the native effect, applied after the Extending Sigil multiplier. Sleep, recipe and its proximity requirement stay native. |
-| Lasting Pact | Sign an actual valid demon contract | +10 / +20 / +30% to fresh contract duration, including the entire native bargain and its consequences. Native merchant costs and duplicate checks remain in force. |
+Returning players can open Skills, select a power marked **Review** and
+choose **Keep rank** or **Full refund**. The effect waits for your choice.
+The refund uses the recorded payment, not the price of a new purchase.
+
+| Power and saved ID | Personal unlock | Control | Rank I | Rank II adds | Rank III adds |
+| --- | --- | --- | --- | --- | --- |
+| Witness Tree `auram:wicked/bark_reader` | Strip bark with an Athame. | Strip a tree, then aim at it with your Athame and press Adapt. Sneak to send your familiar. | Ask a stripped tree which creature last passed it. | See the last few seconds through the tree's eyes. | Pass the view to your familiar and follow the trail on foot. |
+| Bitter Bottle `auram:wicked/bottle_keeper` | Bottle a cauldron brew. | Press Adapt with a glass bottle at a Witch Cauldron. Both crouch and aim there to draw from a guest. At III, aim the filled bottle at a monster and press Adapt. | Bottle a harmful effect from yourself in a Witch Cauldron. | Draw it from a willing companion instead. | Break the bottle to inflict the effect on a monster. |
+| Circle of Appeal `auram:wicked/circle_economy` | Complete a glyph rite. | Press Adapt with chalk at a gold glyph. Use it to preview cost, then again to pay within 30 seconds. Aim at a crouching guest facing you to exclude them. Sneak to swap. | Pause a rite before payment and see who it will affect. | Strike a willing guest off the target list. | Name a willing stand-in to take the rite in your place. |
+| Walking Sigil `auram:wicked/sigil_engraving` | Apply a sigil. | Press Adapt with a shield to spend one offhand sigil. Get 32 uses or 64 with a snake familiar. Wait 1 second between triggers. Sneak at a door to guard it. | Wear a finite sigil on a shield and trigger it on a block. | Plant the shield to guard a doorway. | Call the sigil back with its unused charges. |
+| Forked Fortune `auram:wicked/quick_omen` | Receive a fortune. | Stay within 8 blocks of the Crystal Ball. Press Adapt within 30 seconds to accept. Sneak for the second or aim at a crouching friend facing you to give it. | See a fortune before you accept it. Refusal spends the reading. | Pick one of two futures at the same reading. | Give that future to a willing friend instead. |
+| Dream Watch `auram:wicked/long_incense` | Wake with an incense effect. | Bring your familiar to a burning incense brazier. Press Adapt there, then sleep within 10 blocks of it in the next 30 seconds. | Burn incense to let your familiar guard you while you sleep. | Watch the room through its eyes. | Wake on a threat and send the familiar after the intruder. |
+| Fine Print `auram:wicked/lasting_pact` | Sign a demon contract. | Press Adapt with paper to spend a day of the first pact. Sneak to suspend it. Offer a demon heart to a demon to end it. | Trade a day of your contract for an immediate second use. | Suspend the bargain and its benefits until the next sunset. | Buy out the remaining term with a final offering to the demon. |
 
 ### Verification
 
@@ -166,7 +173,7 @@ The oil receipts require bottling, so a reward bottle leaves the relevant native
 
 The isolated macOS client ran in the background with the narrator prompt and sound disabled. It opened the actual [Book of Shadows](bewitchment/wicked-book.png) and checked the [fresh Journal welcome](bewitchment/wicked-welcome.png), [all seven connected routes](bewitchment/wicked-overview.png), [the cauldron cluster at playing zoom](bewitchment/wicked-workshop.png), and [a formatted brewing quest](bewitchment/wicked-detail.png). The two hexagonal capstones each have two visible predecessors. The layout check found no crossed dependency segments or overlaps and a minimum center distance of 1.702 quest units. The 26 new `auram:bewitchment/*` tips loaded beside 81 other tips.
 
-## Native verification
+## Native verification before the redesign
 
 AuramCore 1.0.153 passed 134 unit tests. The Forge dedicated fixture used the production JAR, installed Bewitchment and the pack’s Connector dependencies. Independent players discovered Wicked with the held book, the transformed-book stack, the Forge starter-craft event or recorded historical crafting. Held Mandrake alone kept the Journal hidden. The fixture tested the following behavior.
 

@@ -41,13 +41,17 @@ Recurring XP should come from finished native work, bounded by the normal five-m
 
 ### Adaptations
 
-| Adaptation | Personal prerequisite | Rank I / II / III | Native boundary |
-| --- | --- | --- | --- |
-| Careful Curing | Collect a cured hide from the Skin Rack | 10% / 18% / 25% shorter curing time | Change only the 1,800-tick callback for a valid, salted and wetted hide. Preserve blocked or replaced rack behavior. |
-| Steady Crank | Take a finished Grinder product | 10% / 18% / 25% shorter processing time | Apply while the responsible player is working at the same open grinder. Keep native recipe validation, inputs, output limits and attachment requirements. |
-| Salt Keeper | Collect salt that evaporated in a Basin | 10% / 18% / 25% shorter interval between Basin evaporation steps | Use the active rank of the player who actually filled the Basin. Continue to use the native day, sky, weather, and fluid checks. |
-| Even Heat | Retrieve cooked cuts from the rotisserie | 15% / 30% / 45% longer window to remove cooked meat | Adjust the native delay for the transition from cooked to burnt only. Raw input and time to first doneness stay native. |
-| Careful Cleanup | Clean a blood stain with a Rag or Sponge | 10% / 20% / 30% chance to retain the native wetness charge | Decide only when a genuine clean operation spends wetness. Continue to require a wet cleaning tool and retain all native item and block rules. |
+Earn each unlock yourself, even with the Journal closed. A prior personal unlock counts for the same save key. Ranks add to one another and cost 3, 3 and 4 Knowledge before modifiers. Each power uses 1 Power in total. The old bonuses no longer apply.
+
+Press Adapt for the action shown. Alt + Adapt cycles choices. Ctrl + Adapt mutes the prompt. Sneaking changes specific actions. Unless stated otherwise, powers add no cooldown. Tips: `minecraft/kubejs/assets/auram/tips/butchery/`.
+
+Use the normal workshop recipes. None of these powers changes processing time, extends the roast timer or refunds wetness. Adapt actions have no cooldown.
+
+- **Borrowed Hide** (`auram:butcher/careful_curing`): Take cured leather from a Skin Rack. Use Adapt with the leather and an empty helmet slot. Wild mobs of that species ignore you until you attack. At II, use Adapt empty-handed to call up to 12 matching animals within 16 blocks for 30 seconds. At III, aim at an open gate from the near side to send them through. Give them a clear path. Hides placed before the update have no recorded species.
+- **Bait Grinder** (`auram:butcher/steady_crank`): Collect a grinder product. Use Adapt at the grinder with Meat Scraps and an empty off hand. Lay the bait on the ground with Adapt. It draws predators within 12 blocks away from you for 10 seconds. At II, grind in a Butchery head to attract only that species. At III, use a carcass instead to hold the pack for 30 seconds. Each lure costs one scrap and any added head or carcass. A new lure replaces your last one.
+- **Salt Circle** (`auram:butcher/salt_keeper`): Collect evaporated salt. Aim salt at the floor and use Adapt to lay a 3-block line for one salt. At II, choose a 7 by 7 square for four salt. Stand at the center or aim at it. Keep the border on solid ground and stay within 32 blocks. One ward lasts 5 minutes. At III, use Adapt empty-handed inside to break the ward and drive out undead.
+- **Carving Station** (`auram:butcher/even_heat`): Carve a cooked pig with a cleaver. Lay empty item frames face up within 3 blocks of the spit. Press Adapt with your cleaver and keep aiming at the spit until cooked. Each plate catches one pork cut. Extra drops land normally. At II, stay within 8 blocks so hungry guests can use Adapt empty-handed at the spit to eat. At III, aim a bell at the spit and press Adapt to feed your team and injured meat-eating pets within 8 blocks. Each serving empties one plate.
+- **Bloodhound** (`auram:butcher/careful_cleanup`): Clean blood with a wet Rag or Sponge. Your next wipe identifies the animal if the puddle still has a scent. At II, show the Rag to your own standing wolf with Adapt. It searches for the species within 24 blocks. At III, choose Fetch to retrieve a matching dropped carcass. Stay close and follow the wolf. A new search replaces the previous one and lasts up to 30 seconds.
 
 Verify the exact reobfuscated artifact on a dedicated fixture, a fresh restart, and a muted client that opens the native Patchouli guide and the Journal. Test representative meat, salt, rack and table transactions, any declared optional Farmer's Delight route, party claims, and each adaptation's denials and rank effects. Record fixture-supplied elective steps separately from actions completed in the native world.
 
@@ -121,9 +125,9 @@ The Journal awards 963 Butcher XP, 146 Knowledge, and 2 Power across the chapter
 
 Seven manual random rolls use these tables. Sixteen additional tips cover the guide discrepancies and the kitchen, trophy and hunt routes.
 
-## Verification
+## Earlier chapter verification
 
 - AuramCore 1.0.161 passed the reobfuscated Forge build and 138 unit tests. The dedicated fixture verified the exact Patchouli book, a morphed book in the offhand, crafted entry, existing player catch-up and hidden fresh quests. It verified a real Cow carcass drop, hanging, timed draining, grate filling and bottling, cleaver work and the skinning knife.
-- Tested all three ranks and the unmet prerequisite for each of the five adaptations. The native fixture checked the effect on curing callbacks, Basin intervals and real salt collection, paid Grinder work, the separate roast and burning callbacks, and wetness costs when cleaning. It confirmed a burn callback for an earlier roast cannot burn the next batch. It also exercised paid Taxidermy and Mortar outcomes.
+- The old fixture checked native workshop timers, wetness, salt collection, Grinder work, Taxidermy and Mortar outcomes. Those tests predate the replacement powers.
 - Submitted all 53 quests through their typed FTB tasks in dependency order. The fixture supplied some elective evidence, including the End Dragon hunt and float advancement. Seven table rolls and two separate capstone Power payouts passed for the team. XP and Knowledge claims required the player's own enrollment. The dedicated restart retained rank III, native proof, deliberate unassignment, and redeemed Power rewards.
 - The muted background client opened the actual Patchouli guide, reviewed the hidden and revealed Journal, verified localized reward names and icons, and loaded all 16 field tips. [Butchers Guide](butchery/book.png) · [Welcome](butchery/welcome.png) · [Full chapter](butchery/overview.png) · [Route detail](butchery/workshop.png) · [Styled quest](butchery/detail.png).

@@ -166,21 +166,28 @@ tables. The 25 tips are under [Auram's Theurgy tips](../../minecraft/kubejs/asse
 | 16 × `theurgy:sal_ammoniac_crystal` | 14 | Reusable equipment and inputs or gems the player already handled on the capstone route. |
 | 2 × `minecraft:diamond` | 12 | Reusable equipment and inputs or gems the player already handled on the capstone route. |
 | 1 × `theurgy:mercury_catalyst` | 8 | Reusable equipment and inputs or gems the player already handled on the capstone route. |
-## Ranked adaptation design
 
-Each adaptation has three ranks, with the shared initial Knowledge cost of
-1 and subsequent rank cost starting from base 2 under Adapt's native cost
-scaling. Keep disabled ranks at their stock behavior. Use an original
-16×16 icon for each perk.
+## Theurgy adaptations
 
-| Adaptation | Native proof | Rank I / II / III | Native constraints |
-| --- | --- | --- | --- |
-| Steady Dowsing · `auram:theurgy/steady_dowsing` | Finish a charged survey | 20% / 40% / 60% chance to spare the rod's paid wear | The same charged branch and cooldown apply. Replaying a result gives neither XP nor a roll. |
-| Banked Embers · `auram:theurgy/banked_embers` | Light an owned Brazier with actual fuel | 20% / 40% / 60% more burn ticks per valid fuel | Observe the paid branch. Preserve lava's returned vessel and invalid-fuel behavior. |
-| Solvent Steward · `auram:theurgy/solvent_steward` | Complete a paid owned Cauldron batch | 20% / 40% / 60% less solvent | Retain the full native recipe match and round down the discount. Preserve at least 1 mB paid. |
-| Measured Vats · `auram:theurgy/measured_vats` | Complete a paid owned Fermentation or Digestion batch | 20% / 40% / 60% less vat fluid | Apply only to actual drains. Preserve native matching, sealed state, output quantity and the 1 mB floor. |
-| Flux Economy · `auram:theurgy/flux_economy` | Produce a paid owned Reformation result | 20% / 40% / 60% less Mercury Flux from the array | Require the stock Flux amount and all linked ingredients to start. Target samples remain intact. |
-| Patient Recombination · `auram:theurgy/patient_recombination` | Complete a paid owned Incubator batch | 20% / 40% / 60% fewer work ticks | Adjust the native completion threshold only. Preserve heat, workspace and vessel consumption, with a one-tick minimum. |
+Tap **Adapt action** (`;` by default) to use the selected power. Hold Alt
+and tap to cycle, or Ctrl and tap to hide or show hints. On Mac, use
+Option and Command. Crouch and tap for the alternate action, not to cycle.
+
+Earn each unlock yourself. The Journal can stay closed. Ranks cost 3, 3
+and 4 Knowledge before modifiers. Each adaptation takes one Power slot,
+regardless of rank. These powers add no cooldown. Save keys stay under
+`auram:theurgy/`. Use the apparatus you placed. Stock rod wear, processing
+times and recipe costs still apply. Theurgy’s Mercury Flux is fuel, not
+Thaumcraft pollution.
+
+| Power and save key | Personal unlock | I | II adds | III adds |
+| --- | --- | --- | --- | --- |
+| Assay Map `steady_dowsing` | Finish a charged Divination Rod survey. | Survey with a filled map in your offhand. A red pin marks the nearest match and the map lists the count within 12 blocks on the map. | Survey the same material again. Blue marks estimate the vein between finds. | Tap with the rod and map to mark the shortest clear vertical shaft to a surveyed site below you. Check the ground before digging. |
+| Fire Carrier `banked_embers` | Burn fuel in a Pyromantic Brazier. | Hold one coal. Tap a burning Brazier to lift its remaining burn time. Tap an unlit one to return it. | Tap a heat receiver such as an Incubator to spend the stored heat there. | Crouch and tap to split the same heat across up to eight nearby apparatuses. |
+| Field Separation `solvent_steward` | Liquefy a material in a Cauldron. | Tap the Cauldron with one offhand glass bottle to pack up to 250 mB. Away from the Cauldron, hold raw ore and tap to separate it. One raw iron costs 10 mB and makes three iron sulfur jars. | Keep the charge in your offhand to bottle sulfur as you pick up ore. Each type keeps its source. | Put storage above the Cauldron lid. Crouch and tap the Cauldron with the bottle to link or unlink it. If the receiver is full, unloaded or in another dimension, you keep the output. |
+| Mother Culture `measured_vats` | Ferment or digest a batch. | Tap the open Vat to repeat its last recipe. Empty the input slots, fill the tank and carry the ingredients. | Tap without opening the sealed Vat. | Crouch and tap to pass output into an adjacent Digestion Vat. |
+| Prospector’s Bargain `flux_economy` | Reform sulfur in a Reformation Array. | Tap the Sulfuric Flux Emitter to see affordable swaps for its current pedestals. | Tap to reserve the Array for 5 minutes. Aim a Divination Rod at ore. Tap for a quote and again within 10 seconds to pay. Crouch and tap the Emitter to release it. | Crouch and tap twice for a seam, up to 64 matching blocks joined face to face. The first tap shows the total. The Array pays sulfur and Mercury Flux per swap. You keep the ore and target sample. |
+| Sample Cabinet `patient_recombination` | Finish an Incubator batch. | Leave your offhand empty and tap the Incubator to keep one output sample. | Tap with the sample in your offhand to load the three empty vessels from your inventory. | Tap with a Book and Quill listing up to 16 output IDs, one per line, such as `minecraft:iron_ingot`. Stay within 12 blocks with supplies and heat. It grows items missing from your inventory. Tap again with the book to cancel. |
 
 ## Gameplay XP design
 
@@ -203,22 +210,19 @@ Equipment and fluids stay in their stock inventories. Inspect an exact
 runtime receipt for each native apparatus and verify that invalid or
 simulated actions give no receipt or XP.
 
-## Build and playtest
+## Adaptation checks
 
-AuramCore 1.0.207 was built and tested with Forge 47.4.10, Theurgy 1.26.0,
-the installed Modonomicon, Akashic Tome, the Theurgy KubeJS extension and
-Auram's Almost Unified configuration. All 153 build tests passed.
-[Release artifacts](https://github.com/AuramMods/AuramCore/releases/tag/1.0.207)
+The isolated Forge server checked charged rod wear and map pins, a
+1,600-tick heat transfer and split, the 10 mB raw iron recipe, open and
+sealed Vat refills, and transfer into a Digestion Vat. A one-block order
+and a two-block seam spent 300 Mercury Flux and three source items in
+total. The target stayed in place. Some completion proofs were staged.
+Loading tips live in `minecraft/kubejs/assets/auram/tips/theurgy/`.
 
-The dedicated fixture used survival placement and controlled recipe inputs.
-It exercised the authentic apparatus ticks and verified real withdrawals,
-item outputs, the two-source recipes, retained Array targets, and the
-working crystallized water and lava crafting recipes in both directions.
-A failed solvent match and invalid Brazier fuel produced no output. All six
-adaptations were learned after their native proof and exercised at ranks I–III
-and disabled. Rank III spent 4 mB on the 10 mB Cauldron recipe, 100 mB on the
-250 mB fermentation recipe, 6 mB on the 15 mB digestion recipe, 40 flux on
-the 100-flux Array recipe, and 40 ticks on the stock 100-tick Incubator batch.
+## Earlier Journal playtest
+
+These observations cover the original AuramCore 1.0.207 Journal fixture,
+not the revised powers or their new tips.
 
 A fresh player stayed undiscovered until holding the exact Hermetica. The
 active Akashic form, a prior Iron Rod craft, and actual survival placement

@@ -39,14 +39,18 @@ Give the Journal five areas. The first covers Brilliant Trees and bottled Aura a
 
 Credit a measured, paid action once at the source, and use bounded repeat budgets across similar operations. Register equipment ownership only for known native machines placed by a survival player. Attribute ritual, Altar, offering, animal, and energy output to the relevant recorded owner. Keep player events for use, harvesting and equipment. Persist the owner on the real machine. Follow exact bottled type NBT, accepted actual results, and existing advancement evidence where available. Equipment obtained independently meets gear collection orders. The player's first paid recipes and machine activations have separate tasks.
 
-| Adaptation | Actual prerequisite | Ranks I / II / III |
-| --- | --- | --- |
-| Deft Grafting | Harvest genuinely mature Golden Leaves | Save the Brilliant Fiber on 10% / 20% / 30% of successful leaf conversions. Leave target validity and ordinary growth intact. |
-| Ritual Rhythm | Complete an owned Ritual of the Forest | Advance the real validation pulse by 6 / 7 / 8 progress instead of 5. Preserve structure checking, reagent consumption and result count. |
-| Measured Infusion | Complete an owned paid Natural Altar recipe | Reduce the real per-tick native recipe cost by 5% / 10% / 15%. Continue using the same capacity, input and recipe time. |
-| Cache Conduit | Move real Aura into a portable container through an owned altar | Raise the native transfer limit from 1,000 to 1,250 / 1,500 / 1,750 per tick. Keep simulation and received Aura accounting consistent. |
-| Tender Birthing | Complete a paid native Altar of Birthing spawn | Reduce the Aura debit by 5% / 10% / 15% during the genuine 10-tick ritual pulse. Preserve the structure, exact reagent quantities and resulting entity. |
-| Green Current | Deliver real FE from an owned Energetic Aura Forge | Save 5% / 10% / 15% of the native generation debit. Keep the pack RF ratio as the cost basis, the surplus floor, and actual storage and delivery limits. |
+Use **Adapt action** (`;` by default). Hold Alt and press it to choose another action. Each rank keeps the earlier abilities.
+
+| Power | Unlock | I | II | III |
+| --- | --- | --- | --- | --- |
+| Golden Trail | Harvest mature Golden Leaves. | Graft with Brilliant Fiber to see a gold arrow toward richer Aura within 32 blocks. Tap a Golden Leaf with fiber to check again. | Follow green leaves to the nearest drained patch. Only you see the trail. | Crouch and tap to grow a hedge between the patches for 5,000 Aura. Leave clear soil at the midpoint. |
+| Second Spring | Complete a Ritual of the Forest. | Hold a Gold Leaf and tap bare ground. Restore grass within 3 blocks for 250 Aura per block. | Crouch and tap clear soil to regrow a local tree for 10,000 Aura. | Tap your Wooden Stand to mark or remove a sanctuary. Every 5 seconds it repairs soil within 6 blocks while you're within 48. It leaves at least 1 million Aura. |
+| Aura Atlas | Craft at a Natural Altar. | Tap an altar with a map or Environmental Eye. Read a north-up map for each of the last eight altars you visited in this dimension. Hover over a cell for its reading. | Arrows show changes since the last reading. The map names the biggest drain within 16 blocks over the last 5 seconds. | Crouch and tap your altar to pause nearby devices you placed at 500,000 Aura. Tap again for 1 million, then again to switch off. |
+| Rainy Day Fund | Charge a portable container at your Natural Altar. | Aim at a depleted patch and tap with an Aura Cache or Trove. Pour up to 25,000 Aura. | Tap an empty Wooden Stand you placed to plant the cache. Your last eight stands release up to 5,000 Aura per second below 1 million. Take the cache back to stop. | Crouch with an empty hand and tap two planted caches within 128 blocks. One grove can send the other up to 5,000 surplus Aura per second. Mark the same cache twice to unlink. |
+| Home Range | Summon an animal at your Altar of Birthing. | Hold a lead and tap a newborn you bred or summoned. Your first animal sets the pasture at your feet. The herd walks back at dusk. At 32 animals, crouch and tap a newborn to replace the oldest member. | Tap with the lead during rain to call the herd to you for 30 seconds. | Lead one herd animal to the new pasture, crouch and tap to move the herd's home. |
+| Greenhouse Pact | Generate FE with an Energetic Aura Forge. | Tap your Forge with an empty hand to cycle modes. Reserve 1.2 million Aura before generating FE. | Send the surplus to an adjacent Botania mana pool instead. Each mana costs 10 Aura. | Alternate each second between a pool and a battery. Skip either once it's half full. |
+
+Only your eight most recent planted caches run. Stay within 128 blocks of both stands to share Aura. The Atlas floor pauses your devices within 16 blocks when the reading reaches or falls below your limit. It does not undo a large drain that already happened.
 
 Make early Common supplies support more grafting and setup. Use Rare items for completed infusions, plant controls and specialization. Epic rewards come after practical mastery of both the land and devices. Reserve two personal Power rewards for a Forest and natural-control capstone and a powered-worlds capstone with proven transport or conversion. Avoid early distributions of advanced material and capstones that can be solved by buying or transmuting a machine. Add 10–30 useful loading tips because the mod supplies none.
 
@@ -63,10 +67,10 @@ Successful work gains Naturist XP even with the Journal closed. The first qualif
 | Bottling | Personally bottle one of the three actual Aura types or Vacuum. Completion requires delivery to inventory or a successful dropped bottle. | 10 per Aura type or 12 for Vacuum | 1 / 12 |
 | Forest ritual | The assigned Wooden Stand completes a valid recipe and spawns its result. | 13 for first completed ritual plus 10 per native result group | 2 / 20 |
 | Natural Altar | A placed Altar pays its recipe and produces the result. Paid catalyst effects give separate proof. | 13 for first infusion plus 10 per native result, 11 for Crumbling and 14 for Transmutation | 2 / 20 |
-| Cache and mending | A placed Altar transfers the Aura into a portable container. A player's own cache pays for a real repair. | 11 for charge and 11 for a repair | 1 / 10 charging, 1 / 12 mending |
+| Cache and mending | A placed Altar transfers Aura into a portable container. A player's own cache pays for a repair. | 11 for charge and 11 for a repair | No repeat for charging, 1 / 12 mending |
 | Offering Table | The owned native table consumes the offering and queues the accepted result. Two Sky Ingots come from a single Tainted Gold input. | 13 for first offering, 15 for Sky Ingots, 14 for the double, 10 each for advanced Tokens and Clock Hand | 2 / 20 |
 | Renewable Aura | The owned Flower Generator gains Aura and the matched projectile impact advances the Shooting Mark. The shooter gets credit when individually attributable. The native positive imbalance advancement supplies a distinct durable personal receipt. | 12 for flowers, 11 for the projectile, 14 for surplus | 1 / 16 across generators |
-| Advanced devices | Accepted Constructor output, delivered Forge Energy, a filled Spring bucket, a paid Field break and a completed animal spawn. Credit the owner of the placed device or the player using the bucket. | 14 / 16 / 12 / 15 / 17 | 1 / 15 Constructor, 1 / 15 Forge, 1 / 10 Spring, 1 / 15 Field, 2 / 14 Birthing |
+| Advanced devices | Accepted Constructor output, generated Forge Energy, a filled Spring bucket, a paid Field break and a completed animal spawn. Credit the owner of the placed device or the player using the bucket. | 14 / 16 / 12 / 15 / 17 | 1 / 15 Constructor, no repeat for FE, 1 / 10 Spring, 1 / 15 Field, 2 / 14 Birthing |
 
 An owned machine requires a real eligible player in its dimension for personal credit. For older machines, replace the controller normally to record ownership. Proofs and ownership persist with the player and block entity, respectively. FTB parties share quest completion. Each member needs to discover Naturist before claiming its personal skill rewards. An unlock checks the member's own gameplay proof and then uses the standard Adapt purchase costs. Every perk uses an initial cost of 1, a base cost of 2 and a three-rank cap.
 
@@ -147,7 +151,11 @@ The Grove capstone also gives two Ancient Saplings and a Creational Catalyst. Th
 
 The Journal awards 1257 Naturist XP, 249 Knowledge, and 2 Power across the chapter.
 
-## Verification
+## Redesign verification
+
+`NaturistIntegration` passed on a disposable full-pack server at tick 1632. It checked personal unlocks, prices, all 18 ranks and disabled behavior. The test grew a hedge and a tree, read an altar map, moved Aura between groves, called a herd and switched a Forge between mana and FE. It also checked that removing a planted cache breaks its link and that the Forge charges the low battery when the other battery is full.
+
+## Earlier Journal tests with AuramCore 1.0.186
 
 The dedicated Forge 47.4.10 fixture checked the exact held guide, independent successful graft, returning Brilliant Fiber evidence, and a visitor with only an incidental bloom and unrelated guide. It exercised three dimension-specific Aura bottles, Vacuum, mature leaves and a canceled harvest, full native Forest rituals, paid Altar recipes and both catalysts, actual cache fill and repair, real flower and projectile generation, positive imbalance, all four advanced Tokens, and the double Sky Ingot offering. The advanced branch verified actual Forge Energy transfer to a receiver, a living Cow, a shaped Constructor recipe, a powered Field break, and a filled Spring bucket.
 

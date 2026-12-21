@@ -87,7 +87,8 @@ pays 3 up to 50 per family in each five-minute window. First Enriched Iron
 from the Carbon route adds 12, Steel Dust adds 18, and the Antimatter
 Pellet adds 45. The first working Digital Miner output pays 24, then 5
 per result up to 75 per five minutes. A real Configurator reading on an
-owned machine pays 8 once.
+owned machine pays 8 once. Collecting a mined stack from your own Miner
+with an empty-handed tap pays 8 once and unlocks Miner's Stencil.
 
 The recipe callback follows the native output and energy commit. It covers
 owned base and supported factory recipes across infusion, enrichment,
@@ -97,17 +98,48 @@ Miner receipts occur after the native placement and drops have succeeded.
 A failed output, missing power, anonymous automation, an idle scan and an
 unrelated player's action do not generate XP for the operator.
 
-| Adaptation | Personal evidence | Rank I / II / III |
-| --- | --- | --- |
-| `auram:mekanist/low_loss_winding` | Finish an Infuser recipe | 5% / 10% / 15% less actual process energy per tick on owned Infusers and infusing factories. |
-| `auram:mekanist/screened_feed` | Process a paid Enrichment batch | 6% / 12% / 18% fewer powered ticks on owned Enrichment Chambers and enriching factories, rounding reductions down and keeping at least one tick. |
-| `auram:mekanist/parallel_manifold` | Separate a paid input | +1 / +2 / +3 possible separating operations per tick. Respect native fluid, energy, output, and maximum speed limits. |
-| `auram:mekanist/survey_return` | Finish a Digital Miner extraction | 3 / 6 / 9 seconds of Haste I after a successful extraction within 16 blocks of the owner in the same dimension. Refresh near expiry. |
-| `auram:mekanist/service_lamp` | Read a supported side using a Configurator on an owned machine | 15 / 30 / 45 seconds of Night Vision when performing another such inspection. |
+Earn each unlock yourself. Each power takes one Power slot. Ranks cost 3, 3 and 4 Knowledge before discounts. To tap, sneak and left-click once.
+ Existing saves keep the same IDs. Prior unlocks can carry over through the save upgrade. A party quest alone does not unlock a power.
 
-The five adaptations have their own workshop sprites and a rank cap of
-three. Adapt's initial cost is 1 and base cost is 2. Rank benefits respect
-native work limits. The Journal supplies the main Knowledge budget.
+#### Infusion Tap (`auram:mekanist/low_loss_winding`)
+
+Finish a metal infusion. Tap your Infuser with an empty tank. Swap with a full tank and a spare empty one offhand. Hold sticks offhand to choose a factory lane by count. Save leftover infusion in a Chemical Tank.
+
+At II, swap the buffer for a different infusion without dumping it. At III, feed each factory lane from a separate tank in your pack. Tap again to unlink.
+
+Uses the recipe’s normal charge. Stay within 64 blocks. Turn factory sorting off.
+
+#### Ore Passport (`auram:mekanist/screened_feed`)
+
+Run an Enrichment Chamber. Hold ore offhand and tap your machine with paper. See which recipes turn your ore into ingots.
+
+At II, check your machines within eight blocks for missing gas, blocked slots or power problems. At III, tap with a clock instead to send one recipe batch to the first machine on the longest working route. If blocked, try a shorter route.
+
+Uses normal inputs and power.
+
+#### Gas Bank (`auram:mekanist/parallel_manifold`)
+
+Split fluid in an Electrolytic Separator. Tap your Separator with the tank. Hold a torch offhand for the right outlet. Tap any block with gear offhand to refill it. Dock with a lever offhand. Fill a portable Chemical Tank from a Separator outlet.
+
+At II, refill compatible tools or breathing gear from the tank. At III, return unused gas to the same Separator outlet.
+
+Transfers only what fits. Repeat to move more.
+
+#### Miner's Stencil (`auram:mekanist/survey_return`)
+
+Sneak and left-click your Digital Miner empty-handed to collect mined output. Use a stick to tap your Miner, then two corners to define the mining area. Tap the Miner with paper offhand to erase.
+
+At II, hold shears offhand to cut out a protected area inside the box. At III, hold a solid filler block offhand to queue up to eight boxes. Stock the Miner with the matching fillers.
+
+Uses normal mining power and one filler per replacement. Stay within 64 blocks. Reset and start a new search after edits.
+
+#### Chemical Lock (`auram:mekanist/service_lamp`)
+
+Use a Configurator on the side of your machine without sneaking. Tap a Pressurized Tube with the Configurator to find a blocked connection.
+
+At II, hold iron bars offhand to clamp or reopen just that tube. At III, hold a compatible Chemical Tank offhand to drain the tube. It reopens when empty.
+
+Transfers only what fits. Repeat to finish draining.
 
 ## Supply schedules
 
@@ -119,7 +151,7 @@ native work limits. The Journal supplies the main Knowledge budget.
 
 Each roll requires a separate manual claim. The Industrial Works also
 pays one permanent Power, eight Atomic Alloys and two Ultimate Control
-Circuits. The 18 shop notes live under
+Circuits. The 23 shop notes live under
 `minecraft/kubejs/assets/auram/tips/mekanism/`.
 
 ## Quest ledger
@@ -204,7 +236,7 @@ orders appear.
 - [Steel and ore processing route](mekanism/ore-line.jpg)
 - [Enrichment work order and Mekanist reward icons](mekanism/detail.jpg)
 
-## Forge verification
+## Forge verification before the redesign
 
 A dedicated Forge fixture tested initial discovery from either hand,
 crafting and a returning inventory. It exercised native energy and

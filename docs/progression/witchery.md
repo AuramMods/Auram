@@ -409,19 +409,34 @@ available. Assign the line before an automatic Journal reward pays.
 
 ### Ranked adaptations
 
-All six use 20%, 40% and 60% at ranks I–III. A genuine receipt
-unlocks each perk, and the mod’s ordinary checks still apply. All use the standard three-rank Adapt cost curve with initial cost 1,
-base cost 2 and cost factor 0.45. Adapt charges Witchery Knowledge and
-uses the normal Power equip rules.
+Earn each unlock yourself. The Journal can stay closed. Ranks cost 3, 3
+and 4 Witchery Knowledge before modifiers. Each equipped power takes one
+Power at any rank. The six save IDs stay the same. The new abilities replace
+the old discounts and extra servings. Witchery still charges normal wear,
+altar power, infusion charge and blood.
 
-| ID | Proof | Effect |
-| --- | --- | --- |
-| `auram:witchery/hedge_harvester` | Successful Boline cutting | Chance to save the full durability cost on a successful plant or web operation that would normally wear the Boline. Stock wear-free operations cost nothing. |
-| `auram:witchery/kettle_craft` | Personally bottle a Kettle recipe | Chance to add one extra serving per successful manual draw of a recipe with a native bottling bonus. Preserve native bonus rolls and inventory failure behavior. |
-| `auram:witchery/measured_cauldron` | Personally bottle a custom brew | Save altar power on the real custom-brew bottling debit. Keep the native readiness threshold, paid positive minimum, and fixed rituals. |
-| `auram:witchery/reservoir_hand` | Spend charge on a native infusion power | Save infusion charge on actual successful supported debits, rounded to a positive minimum. Preserve stock eligibility and upfront charge checks, failures and creature-defense spending. |
-| `auram:witchery/thrifty_night` | Vampire rank four | Save blood on Mesmerize and Speed where Witchery pays for those active abilities. Preserve trial thresholds, sunlight drain, the Blood Crucible and the 125-blood offering. |
-| `auram:witchery/moonkeeper` | Make an accepted Moon Charm shift | Chance to save one durability on an accepted Moon Charm shift. Cancelled or rejected attempts retain Witchery's native item handling. |
+Bind **Adapt action** in Controls. If more than one action appears, use
+Alt + action to choose, then press action. Ctrl + action mutes hints.
+Ordinary item use still works.
+
+| Power and save ID | Personal unlock | Rank I | Rank II adds | Rank III adds |
+| --- | --- | --- | --- | --- |
+| Witch's Hedge `auram:witchery/hedge_harvester` | Harvest with a Boline. | Hold the Boline with leaves in your other hand. Aim at the ground and press action. One leaf block grows a private gate three blocks wide and two high for 60 seconds. | Your teammates, coven witches and pets can pass. | Aim at a monster chasing you within 12 blocks and press action. One leaf block closes a cage around it for 10 seconds, replacing your gate. |
+| Coven Supper `auram:witchery/kettle_craft` | Bottle a Kettle recipe. | Hold a drinkable Kettle brew with a bowl in your other hand. Use action on a solid surface. One brew serves up to six guests for 60 seconds. Within three blocks, crouch with a bowl in your main hand and press action for one dose. | Set the table at a linked Mirror. Teammates can take their dose at the other end. | As host, crouch with a bowl and choose the toast. Everyone crouching with a bowl at the table gets their dose together. Nobody gets seconds. |
+| Bottle Trap `auram:witchery/measured_cauldron` | Bottle a custom Cauldron brew. | Aim a custom status brew at the floor and press action. One bottle arms one tile for two minutes. A hostile mob triggers a single splash. Place up to three tiles. | Crouch and press action to cycle between any step, a sprint and a drawn bow. Stand to lay the tile. | Place three matching bottles with the same trigger in a triangle on level ground. Keep each pair within eight blocks and the circle radius at most eight. When a matching mob crosses the ring, the brew hits hostile mobs inside once. |
+| Mirror Reserve `auram:witchery/reservoir_hand` | Spend charge on an infusion power. | Use action with a Witch's Hand at a linked Mirror to bank one strike for 1 to 5 charge. Repeat at a linked Mirror with room in the same infusion to reclaim it. | Stand within four blocks of the other Mirror. Aim at a nearby monster and press action to cast with the stored charge. | After a paid Hand strike, crouch when banking. The reflection stays at this end. Aim at a monster within 12 blocks and press action to repeat the saved strike and stance. |
+| Heartbeat `auram:witchery/thrifty_night` | Reach vampire rank four. | As a vampire of rank four or higher, face prey within 12 blocks out of direct sun. Press action with an empty main hand. A high beat means wounded, a low beat means healthy. | Listen through one block for 10 blood. Only you see the outline for five seconds. | Crouch and press action to slip through a low gap toward the pulse for 20 blood. Leave room to stand on dry ground. A solid wall stops you. Cooldown: five seconds. |
+| Moon Hunt `auram:witchery/moonkeeper` | Shift with a Moon Charm. | Wound a creature. In wolf or wolfman form, follow its scent for up to 60 seconds within 32 blocks. | Press action on the ground to pounce toward the prey's path, up to 10 blocks. Cooldown: three seconds. | Crouch and press action to howl. Up to eight idle wolves and willing teammates within 16 blocks join for 15 seconds. Teammates crouch with a Moon Charm in hand to join and stand to leave. Cooldown: 15 seconds. |
+
+Use a custom brew with mob effects for a trap. Rituals and brews that
+change terrain stay in the bottle. A Mirror strike still needs a suitable
+target, such as a monster carrying metal for an Overworld push. Otherwhere
+recall is not a Mirror strike. A broken link prevents casting but you can
+recover the banked charge at another working pair. The reserve survives a
+reconnect and switching the power off. Temporary gates, meals, traps,
+outlines and hunts end on logout, death or a dimension change. Switching off
+ends temporary effects and prevents new actions. It does not undo a dose
+someone already drank.
 
 Common rewards can provide jars, ash, ordinary seeds and early
 workshop consumables. Rare draws need established power and alchemy
@@ -592,13 +607,30 @@ Draws appear on Meet Death in the Circle, Learn Tormentum, Face Leonard, Turn a 
 
 ### Tips
 
-Twenty-eight original tips live under
+Thirty-four tips live under
 `minecraft/kubejs/assets/auram/tips/witchery`. Their examples cover
 horticulture, Altar capacity, brewing, travel, companions, Dream, and
-the transformation trials.
+the transformation trials. Six explain the ranked powers.
 
 ## Forge verification
 
+Run `--playtest witchery` with a reobfuscated gameplay fixture built from
+`AuramMagicProgression/src/witcheryTest/java` and the matching Magic jar in
+an isolated server. The scenario uses three players. It stages finished
+brews, paired frames and transformation ranks, then uses the real cutting,
+bottling, infusion, shift and Adapt action paths. Check the server log for
+each power and the final `PLAYTEST PASS`. This does not test crafting every
+ingredient, earning every native rank or rendering on a client.
+
+For a client check, walk a second player into the hedge before and after
+joining the team. Listen to the two heartbeat pitches, compare the vampire's
+outline to a bystander's view, and stand up during a howl to check that
+your scent trail stops. Check the action picker with both toast and bowl
+available. Repeat with the relevant adaptation disabled.
+
+### Earlier Journal and field guide checks
+
+These results and screenshots predate the six replacement powers.
 AuramCore 1.0.213 passed 156 automated tests. A Forge 47.4.10 dedicated
 server on Java 17 verified native Witchery operations, including guide and
 Akashic Tome entry, paid rites and brewing, ownership on saved batches, and

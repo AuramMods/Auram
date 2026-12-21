@@ -152,18 +152,33 @@ A player who retrieves their unfilled pattern earns no casting credit.
 
 ## Ranked adaptations
 
-All six use their own 16×16 icon. Each starts at cost 1 with base cost 2
-and has three ranks. Native material compatibility, armor integrity and
-wear hooks still apply.
+Earn each unlock yourself. Ranks cost 3, 3 and 4 Knowledge before modifiers. The first rank also uses one Power. Use Alt + Adapt to pick an action and Ctrl + Adapt to mute its prompt.
 
-| Adaptation path | Required play | Ranks I / II / III |
-| --- | --- | --- |
-| `forging/hammer_cadence` | An effective harvest | 2 / 4 / 6 seconds of Haste I after another effective harvest. Existing stronger Haste wins. |
-| `forging/heat_treat` | Hand-collect a cooled Iron or Copper tool part | 5% / 10% / 15% less native tool and armor wear on average after native modifiers, with unbiased rounding. |
-| `forging/field_patch` | A paid repair | 10% / 20% / 30% more repair from compatible kits applied to an inventory stack. It cannot restore more than missing durability. |
-| `forging/true_draw` | A hostile hit with a native Tinker launcher | 10% / 20% / 30% less random spread on subsequent shots. Native range, speed and projectile costs apply. |
-| `forging/plate_temper` | Acquire, make or cast functional Plate armor | 2% / 4% / 6% per intact Plate piece against melee/projectile impacts after native damage handling, capped at four pieces. |
-| `forging/slime_tread` | Take a real fall hit in Traveler’s Boots or Slimeboots | 10% / 20% / 30% reduction on eligible subsequent fall hits. |
+#### Cut to Shape (`forging/hammer_cadence`)
+
+Mine a block with a suitable Tinker tool. Hold stone stairs offhand, aim at the foot of a wall and press Adapt. Repeat within five seconds to mine the steps for normal wear. At II, use a stone slab for an arch or a stone button for a round shaft. At III, hold a stick offhand and sneak + Adapt on up to 16 blocks of one wall. Mark the first block again to start over. Stand up and press Adapt at a new wall to rotate the saved cut.
+
+#### Molten Edge (`forging/heat_treat`)
+
+Collect a cooled metal part. Aim your tool at a tank and press Adapt to spend 90 mB of molten metal. The next 16 blocks drop their furnace results where a recipe exists. At II, sneak + Adapt when dipping for 16 armor charges instead. Each melee hit on a monster with damageable armor spends one charge on one piece. At III, hold blaze powder offhand and sneak + Adapt at a block to spend the coat on a hot wall. It lasts one second per charge left.
+
+#### Spare Head (`forging/field_patch`)
+
+Repair a Tinker tool. With a compatible head offhand, press Adapt to fit it and recover the old part. Wear stays on the tool. At II, sneak when fitting the head to carry the other one on the tool. Press Adapt with an empty offhand to flip. At III, put a full compatible set in your hotbar and hold paper offhand to change all parts together.
+
+#### Bowyer's Knot (`forging/true_draw`)
+
+Hit a monster with a Tinker bow or crossbow. Press Adapt with the launcher and fire within 20 seconds. Each armed shot costs one string, even on a miss. Hit a wall within 16 blocks to stretch a tripwire from where you fired for 30 seconds. At II, arm another arrow and hit a second wall within 16 blocks of the first. At III, sneak + Adapt with the launcher to snap the cord and fling trapped monsters.
+
+#### Breakaway Plate (`forging/plate_temper`)
+
+Make Plate armor. Wear it and hold an iron nugget. Press Adapt to escape a grab, cobweb or powder snow onto clear ground. At II, aim at a monster with a wall behind it to pin it for five seconds. Either move costs 8 durability. At III, press Adapt again during the pin to recall the plate and knock down monsters in its path.
+
+#### Slime Sling (`forging/slime_tread`)
+
+Land a fall in Traveler's Boots or Slime Boots. Look sideways and press Adapt in the air to aim a bounce on landing within five seconds. At II, face an adjacent solid wall and press Adapt in midair to kick off it. Horizontal speed stays between 0.8 and 2.5 blocks per tick. Wait eight ticks between kicks. At III, sneak + Adapt in midair to launch nearby monsters on landing instead. Each launch or kick costs 2 durability.
+
+Loading tips: `minecraft/kubejs/assets/auram/tips/tconstruct/`.
 
 ## Quest ledger
 
@@ -240,7 +255,7 @@ wear hooks still apply.
 
 The Journal awards 1332 Forging XP, 154 Knowledge, and 1 Power across every quest.
 
-## Journal and playtest
+## Journal and playtest (before the redesign)
 
 AuramCore 1.0.140 passed 128 unit tests. The dedicated Forge fixture used
 the installed Tinkers’ releases to make tool parts, assemble tools, pay

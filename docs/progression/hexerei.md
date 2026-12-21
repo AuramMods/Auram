@@ -42,22 +42,22 @@ Common supplies cover raw workshop costs after starter evidence. Rare rolls give
 
 | Adaptation | Personal unlock | Ranks I, II and III |
 | --- | --- | --- |
-| Stirring Rhythm | Complete a personally loaded Cauldron batch | Advance the active stir by an additional cumulative 15%, 25% or 40% step rate. Keep native recipe tests and result cooldown. |
-| Airing Rack | Finish changing a real input on the Drying Rack | Reduce that player's slot drying time by 15%, 25% or 40%. |
-| Steady Pestle | Finish grinding an actual recipe | Reduce the native committed grind time by 15%, 25% or 40%. |
-| Candlecraft | Finish a plain or infused Dipper run | Reduce repeat drying and immersion timers by 15%, 25% or 40%. Keep the initial warmup, dip count, fluid payments and result data. |
-| Brushkeeper | Pay a real native in-flight brush wear step | Save a base brush wear attempt with 15%, 25% or 40% probability. Preserve enchantment processing when wear proceeds and native attachment callbacks. |
-| Slow-Burning Sage | Personally light a fueled Sage Burning Plate | Increase the interval between native Sage Bundle wear by 20%, 35% or 50%. Keep the spawn radius, smoke modes and maximum durability. |
+| Cloud in a Bottle | Mix a cauldron batch. | Draw 250 mB of potion into a glass bottle. Throw it to cover a 3-block radius for 10 seconds. At II, release the mist from a flying broom to leave a trail. At III, aim at a monster, your pet or a friend holding a feather to make the mist follow them. |
+| Herb Kite | Dry an ingredient. | Fly with a dried herb and mark matching plants below for 30 seconds. At II, point out a ripe plant to your tame crow. At III, mark a rack first to have the crow hang its harvest there or on a nearby free hook. |
+| Witch's Chalk | Grind a mixture. | Grind one dried herb at a mortar. Scatter the powder to outline invisible creatures within 5 blocks for 15 seconds. At II, hold the powder while tracking, then crouch and scatter it to see the last 5 seconds of tracks up to 12 blocks ahead. At III, scatter it from a flying broom to reveal a whole patrol within 12 blocks. |
+| Window Candles | Dip a candle. | Use string to link two Hexerei candles within 32 blocks. Lighting one lights both. At II, blow one out and stay within 5 blocks to hear the other room. At III, use an empty hand at a lit candle to look through its twin. Tap again or put out either flame to leave. |
+| Broom Rescue | Fly a broom with a brush. | Use a bound whistle while falling to call your empty broom from up to 32 blocks away. At II, fly with a Broom Seat and aim at a falling friend within 12 blocks. At III, send an empty broom to fetch a friend within 32 blocks. Friends hold a feather to accept. Keep the flight path clear. |
+| Sagewind | Light a Sage Burning Plate. | Burn one dried sage leaf at the lit plate to carry an 8-block monster ward for 2 minutes. At II, fly a broom to sweep smoke from the ward. At III, use a bound whistle on foot to leave your broom circling camp and deflecting arrows. Use it again to recall the broom. |
 
-Each perk has three ranks, initial cost 1 and base cost 2. The station effects use the exact player attached to a successful input or ignition rather than the closest player. The timed operations verify the committed input or the paid output. Record single-slot work separately on shared drying racks and Dippers. Valid inputs on legacy stations can establish this attribution without rebuilding the block. Unattended automation can process at the native speed and leaves no personal receipt. Preserve active jobs and native item, fluid, fuel, cooldown and ownership rules.
+Tap **Adapt action** (`;` by default) for each step. `Alt` + the key cycles actions. `Ctrl` + the key toggles hints. None of these actions has a cooldown. You can have one active mist and one active sage ward. The crow needs an empty beak and must be free to move. Friends hold a feather to receive helpful mist.
 
-Award XP for evidenced guide use, native personal crafts, returned Woodcutter results, completed Cauldron item or fluid work, grinding, rack and Dipper output, Ward ignition, brush service in flight, confirmed Crow and Owl ownership, and actual paid parcel dispatch. Use exact first-output receipts and bounded repeat credit. Make late broom, familiar and lunar requirements reflect what players actually do. Verify failed heat, moon, tool prerequisites, denied ownership, inactive adaptations, old placement behavior, and native costs before releasing. Render the Journal and the installed book in the muted test client. Verify the release with Hexerei installed and Core's optional boot without Hexerei.
+Ranks cost 3, 3 and 4 Knowledge before modifiers. Each learned power reserves one Power, regardless of rank. The player who supplied a station's inputs earns the unlock and XP, even with the Journal closed. Shared racks and Dippers track each slot separately. Automation earns no personal credit. First flight unlocks Broom Rescue. The flight quest still requires actual brush wear.
 
 ## Chapter, skill and rewards
 
 The Journal chapter is `minecraft/config/ftbquests/quests/chapters/hexerei.snbt`, with IDs reserved under `7AF9000000000000`. It contains 60 quests. Dependency visibility reveals the next available quests. The nearest pair of nodes is 1.942 map units apart and no dependency lines cross. The Power branches are **Commission the Witchwork Atelier** with eight guaranteed Infused Fabric, and **Open the Familiar Post** with three guaranteed Courier Packages. Each also pays one manual Epic roll and one permanent Power. The book, tasks and skill reward use native Hexerei icons and the player sees Wicken named in the reward title.
 
-Personal gameplay receipts live in the player's persistent data. The exact held guide includes a native Hexerei book and a morphed Akashic Tome exposing it. A previously crafted starter or ownership of a familiar can help returning players establish the chapter. Hexerei never recorded a player history for batches completed before this patch. Perform another batch to log the associated adaptation prerequisite. Enrollment persists separately from that work, which also preserves a deliberate administrator unassignment.
+Personal receipts and enrollment persist separately. Returning players keep their unlocks, including brush service for Broom Rescue. Holding the Hexerei book, opening it from an Akashic Tome, having crafted a starter or interacting with a familiar you own can reveal Wicken. An administrator's explicit unassignment still takes precedence.
 
 | Activity | What counts | XP before scaling | Per-player repeat budget |
 | --- | --- | --- | --- |
@@ -70,7 +70,8 @@ Personal gameplay receipts live in the player's persistent data. The exact held 
 | Mortar | The loaded set finishes into the native result slot | 12 for the first grind, 7 per output | 1 per repeat up to 18 for grinding and 20 for products per five minutes |
 | Dipper | The inserted item finishes after the final paid native immersion, retaining its original candle and effect NBT where applicable | 13 for the first finish, 6 per item, 8 per effect | 1 per repeat up to 18 for dipping and 20 for products per five minutes |
 | Sage plate | A player lights a fueled plate and its native state becomes lit | 14 for first ignition | 1 per repeat up to 12 per five minutes |
-| Brush flight | The controlling rider reaches Hexerei's normal brush wear step with a valid brush | 14 for the first wear step, 8 per broom type | 1 per repeat up to 14 per five minutes |
+| First flight | Pilot an airborne broom fitted with a brush | 14 once | — |
+| Brush service | A brush loses durability while you pilot the broom in flight | 14 for the first wear step, 8 per broom type | 1 per repeat up to 14 per five minutes |
 | Familiars | Native completed tame or existing verified personal ownership when interacting | 14 per familiar species | — |
 | Couriers | A valid native Letter or Package is paid and queued on the player's own Owl | 16 for the first dispatch and 6 per parcel type | 1 per repeat up to 14 for dispatch and 20 for parcels per five minutes |
 | Woodcutter | Player selects and collects a Woodcutter result and the original recipe consumes its input | 10 for first cut, 5 per output | 1 per repeat up to 18 for cutting and 20 for products per five minutes |
@@ -152,15 +153,13 @@ All entries use the `hexerei:` namespace. Every roll pays one weighted stack. Co
 
 The Journal awards 1181 Wicken XP, 223 Knowledge, and 2 Power across the chapter.
 
-## Verification and delivery
+## Original chapter verification (before the redesign)
 
 The exact published AuramCore 1.0.175 jar passed all 138 repository tests and the dedicated Forge 47.4.10 Wicken fixture with installed Hexerei 0.4.2.3. Profiles discovered the chapter by holding the offhand Book of Shadows, by exposing that book with the real Akashic Tome morph, by opening the native altar book, from saved starter craft statistics, and from a completed rack job. An ordinary book, Sage Seeds and the Hexerei guide sitting in a backpack left it hidden. All gameplay work ran with the Journal closed before its receipts were submitted.
 
-- The two-person rack paid separate real slots, and a nearby third person earned nothing. Removing an input and inserting an identical stack via the automated inventory path left the new job uncredited. The 2,000-tick recipe finished in 1,700, 1,500 or 1,200 ticks with the three ranks. Disabling restored 2,000.
-- Native Cauldron menu clicks and accepted thrown items supplied real ingredients. The Infused Fabric batch completed in 101, 88, 81 or 73 ticks. It returned to 101 with Stirring Rhythm disabled. Unheated lava and non-full-moon batches stayed blocked. The fixture ran the actual heated mortar, crystal, blood and Warhammer mixes, the full-tank Mushroom Hat and full-moon Moon Dust, and the Tallow and Awkward Potion conversions. A separate native bottling test started with a prepared blood tank.
-- The Wax Blend grind finished in 201, 171, 151 or 121 ticks and returned to 201 with Steady Pestle disabled. Progress came from actual grind outputs for Wax Blend, Seed Mixture and Mindful Trance Blend.
-- The Dipper made the stock candle in 1,060 ticks and in 910, 810 or 660 with ranks. It returned to stock when disabled. It used exactly 150 mB for a plain candle and 300 mB for each tested effect candle, preserving the candle's added item data. The fixture made actual Regeneration, Slow Falling and Sunshine candles and crafted an actual dyed candle.
-- The fueled Sage Plate ignited using Flint and Steel, and the empty attempt did not light. Measured ticks between wear were 21, 25, 28 and 31, and returned to 21 when disabled. The stock brush wear callback on each of the three real broom types credited the controlling rider only. A seeded comparison of 96 callbacks per rank observed the exact 15%, 25% and 40% chance sequences and stock wear when disabled.
+- A shared rack credited two players for separate slots. A bystander and an automated replacement input earned nothing.
+- The cauldron checked heat and lunar phase. The mortar recorded finished blends. The Dipper used 150 mB for a plain candle and 300 mB for a tested effect candle, preserving the effect.
+- Only a fueled Sage Burning Plate lit. Only the controlling broom rider earned credit for brush wear.
 - Real Crow and Owl tames proved ownership. A Letter and a Package were debited from the sender and committed to the owned Owl's payload. The test exercised native dispatch and a paper denial. The Journal's follow-up cue calls for checking arrival in play. A Woodcutter returned an actual connected block and paid its input.
 - All 60 quests completed with prepared item possession and real fieldwork receipts. Each of the 19 linked reward rolls returned one configured stack. Two player profiles claimed each permanent Power once. The fixture checked individual skill assignment for XP, one-time XP and Knowledge rewards, and restored native receipts, Rank III, both Power claims and explicit unassignment after restart. A dedicated Forge instance reached world-ready with the same Core jar and without the optional Hexerei mod.
 

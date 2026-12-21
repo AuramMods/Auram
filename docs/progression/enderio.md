@@ -111,26 +111,60 @@ target or an ineligible Soul Vial target earns no credit.
 
 ## Ranked adaptations
 
-Purchase costs use the Adapt initial cost of 1, base cost of 2, and
-normal rank scaling. Each adaptation has three ranks and an
-Ender IO item fallback plus an original 16×16 workshop icon. Machine
-bonuses apply to the player's own machines while the player is online.
-The job cost is calculated when Ender IO prepares the batch. Its recipe,
-outputs, ingredient rules, access, redstone and capacitor checks remain
-native. Already-started jobs use the cost saved by the native task.
+Earn each unlock yourself. Each power takes one Power slot. Ranks cost 3, 3 and 4 Knowledge before discounts. To tap, sneak and left-click once.
+ Existing saves keep the same IDs. Prior unlocks can carry over through the save upgrade. A party quest alone does not unlock a power.
 
-| Suffix under `auram:enderneering/` | Unlock evidence | Rank I / II / III |
-| --- | --- | --- |
-| `furnace_draft` | Burn fuel in an owned Stirling Generator | 8% / 16% / 24% longer burn, with native fuel efficiency rounding |
-| `crucible_control` | Complete an owned Alloy Smelter job | 5% / 10% / 15% less FE per job |
-| `balanced_rotor` | Complete an owned SAG Mill job | 5% / 10% / 15% less FE per job |
-| `culture_clock` | Complete an owned VAT batch | 8% / 16% / 24% shorter batch time |
-| `soul_impedance` | Complete an owned Soul Binder job | 6% / 12% / 18% less FE per job |
-| `storm_timing` | Change the weather with an owned Weather Obelisk | 10% / 20% / 30% shorter charge time |
+#### Black Start (`auram:enderneering/furnace_draft`)
+
+Burn fuel in a Stirling Generator. Tap your generator with redstone. Add a redstone torch in your other hand to keep a reserve. Tap again to cancel. Send up to 2,000 FE to a dead branch.
+
+At II, save 2,000 FE for the next outage. At III, restart another branch each second as charge returns.
+
+Uses stored charge. Stay within 64 blocks.
+
+#### Alloy Lock (`auram:enderneering/crucible_control`)
+
+Smelt an alloy. Tap your smelter with the finished alloy. Hold a Conduit Probe in your other hand to return strays or a hopper to toggle sorting. Spot the metal that spoils your mix.
+
+At II, send stray inputs back to the chest that supplied them. At III, route mixed deliveries by marking each smelter with its alloy.
+
+Only recent deliveries can go back. Keep the source connected.
+
+#### Conduit Lens (`auram:enderneering/balanced_rotor`)
+
+Mill ore in a SAG Mill. Tap your mill with a Conduit Probe to light the route to storage. Hold an output sample offhand to trace that output instead.
+
+At II, find the first blocked filter, color or full chest. At III, tap with a Yeta Wrench offhand to fix the first nonempty output's route through the facade.
+
+Repairs return blocking filters or turn off insertion into a full chest.
+
+#### Field Distillery (`auram:enderneering/culture_clock`)
+
+Ferment a batch in a VAT. Tap your VAT or a fuel inlet with a fluid container. Hold a hopper in your other hand to leave a reserve. Fill a portable can with the VAT’s output.
+
+At II, pour fuel into a stalled engine or generator. At III, keep the can ready until the tank runs dry.
+
+Stay within 64 blocks. Pick up the can to cancel. An unused reserve returns after four minutes. If you leave or disable it, collect the dropped can.
+
+#### Long Shot (`auram:enderneering/soul_impedance`)
+
+Finish a Soul Binder recipe. Use the vial in the air with a bow in your other hand. Throw a Soul Vial to catch a wild creature.
+
+At II, recall the vial to your hand after a catch. At III, throw a filled vial to release the creature where it lands.
+
+Range: 24 blocks. Misses drop the vial.
+
+#### Obelisk Front (`auram:enderneering/storm_timing`)
+
+Change the weather with an Obelisk. Tap your Obelisk with a firework. Tap again to cancel. Limit the next Overworld weather change to your base.
+
+At II, first tap a spot with a clock and a firework offhand to center rain or clear sky there. At III, mark with a feather instead of a clock to steer wind toward that spot.
+
+Uses the usual rocket and fluid. Lasts five minutes. Stay within 64 blocks until launch.
 
 ## Tips
 
-The installed Ender IO release has 42 Tips resources. Auram adds 12
+The installed Ender IO release has 42 Tips resources. Auram adds 18
 [workshop field notes](../../minecraft/kubejs/assets/auram/tips/enderio)
 on Journal entry, owned machine proofs, live FE, binding, and the levity
 fuel chain.
@@ -154,7 +188,7 @@ Conduit items share `enderio:conduit` and store their actual tier and type
 in `enderio:data` under `enderio:conduit`. The Journal uses matching tags
 for the icons and inventory checks.
 
-## Rendered Journal
+## Earlier release: rendered Journal
 
 The background client ran the installed Ender IO JAR with Forge 47.4.10,
 muted audio, and the narrator prompt disabled. A fresh character used the
@@ -174,7 +208,7 @@ workshop regions fit together in the full overview.
 - [Starter workbench at playing zoom](enderio/workbench.jpg)
 - [Wiring checklist, machine task, and Enderneering rewards](enderio/detail.jpg)
 
-## Dedicated server verification
+## Earlier release: dedicated server verification
 
 The release passed 127 AuramCore tests. An isolated Forge 47.4.10 server
 exercised fresh and returning discovery, all three ranks of six adaptations,

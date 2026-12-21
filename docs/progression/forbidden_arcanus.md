@@ -41,14 +41,16 @@ The early **Arcane Workshop** capstone requires meaningful work on the Forge, Cl
 
 | Adaptation | Personal prerequisite | Ranks I, II and III |
 | --- | --- | --- |
-| Soulkeeper | Extract a Soul from real Soul Sand | 15%, 30% or 45% chance for a completed sand extraction to preserve the Soul Extractor's ordinary wear. The sand still changes and yields one stock Soul. |
-| Sanguine Collection | Actually fill a Test Tube through the native Mystical Dagger path | Increases transferred blood by 15%, 30% or 50%, with the native tube cap. Empty hits and absent or full tubes have no benefit. |
-| Clibano Keeper | Complete an owned batch or take a real Clibano result | New fuel charges in an owned Clibano last 15%, 30% or 50% longer. Keep stock ignition, cook times, Soul consumption and slots. |
-| Obelisk Attunement | Produce Aureal with an Obelisk in a commissioned Forge | Adds one extra Aureal on one, two or three of every four regular pulses to that owned receiving Forge. Preserve physical range and storage cap. |
-| Ritual Reclamation | Finish a native Hephaestus ritual | Return 10%, 20% or 30% of actually debited Aureal only after the player's successfully completed ritual. Preserve the initiation requirements, ingredients, failures, and completed result. |
-| Aerial Reservoir | Use a real Orb of Temporary Flight | Add 15%, 30% or 45% to the new ticks paid by an actual consumed orb. Keep the native cumulative timer and flight permission lifecycle. |
+| Soul Lantern | Extract a Soul from Soul Sand. | I: Hold a lantern with one Soul in your off hand. Spend it to reveal invisible monsters within 12 blocks for 2 minutes. II: Aim at a hanging lantern to share the light. III: Aim at a monster and release the Soul. It chases and binds the target for 5 seconds. |
+| Blood Double | Collect blood with a Mystical Dagger and Test Tube. | I: Aim the filled tube at the ground. Spend all the blood to draw monsters to a decoy of the last donor for 20 seconds. II: Point the empty tube to send the double running. III: The double takes one hit for its donor within 16 blocks. |
+| Forged in Smoke | Smelt in your Clibano. | I: Fill a glass bottle at the Clibano. Throw the exhaust to scatter monsters. II: Crouch to throw a moving wall instead. III: Aim an empty hand at the Clibano to pull the smoke and loose drops back to its mouth. |
+| Crystal Beacon | Supply your Forge with Aureal from an Obelisk. | I: Hold an Arcane Crystal and select an active Obelisk. Aim at a block within 24 blocks to light it for 30 seconds. II: Select an Arcane Crystal Block as a bend first. III: Aim at a monster both crystals can reach to pin it for 5 seconds. |
+| Forge Echo | Finish a Hephaestus Forge ritual. | I: Use a book to save your last successful pattern on your Forge. Crouch to overwrite it. II: View missing offerings above the pedestals for 10 seconds. III: Use an empty hand to offer a complete set from nearby barrels. You still need the Gavel, essences and any required enhancers. |
+| Borrowed Wings | Use an Orb of Temporary Flight. | I: Aim a feather at a falling friend or pet. Spend 5 seconds of flight to catch them. Friends crouch facing you to accept. II: Tap again while flying to carry them. III: Crouch and tap to give them 20 seconds of your flight. |
 
-Ownership is written through native construction, with first actual use able to claim older unowned machines. Other users can still operate shared equipment and earn personal receipts for results they actually take. Record in-progress ritual operator and measured rebate in Forge data, and clear the receipt on either terminal result. Passive Obelisk generation awards a single commissioning receipt, not indefinite farming XP. Actual mining, craft, powder use, Soul Sand, blood collection, modifiers, Clibano, rituals, flight, and earned utility outcomes supply bounded gameplay XP as appropriate.
+Tap **Adapt action** (default `;`) for each step. Use `Alt` with that key to choose an action or `Ctrl` to hide the hint. These powers have no separate cooldown. You can keep one double, cloud, beam and lantern at a time. The Clibano stores up to eight batches of exhaust. Forge Echo checks barrels up to four blocks away on each horizontal axis and two blocks above or below. If the set is incomplete or an offering conflicts, nothing moves.
+
+Building a machine claims it. First use can claim an older unowned machine. Others can still operate shared equipment and earn credit for results they take. The Forge records who started each ritual and keeps the pattern only on success. The first Obelisk deposit pays XP once. Showing a pattern and moving ingredients do not earn XP.
 
 Repair the nine rejected native recipes in Auram data with exact shipped patterns, recipe IDs and outputs. Verify with the real KubeJS data loader on Forge. Test fresh and veteran entry, native block formation and rejected invalid shapes, all six perks at three ranks and disabled, actual work and Power receipts, party boundaries, repeat bounds and save/reload. Use a muted nonactivating background client to inspect the chapter diagrams and native GUIs.
 
@@ -151,7 +153,11 @@ The chapter has ten Common Gathered Materials rolls, ten Rare Workshop Provision
 
 The Journal awards 1389 Arcane XP, 276 Knowledge, and 2 Power across the chapter.
 
-## Verification
+## Redesign checks
+
+Build the `arcane` scenario with the [gameplay fixture](../adapt-coverage.md) in AuramMagicProgression. The test uses two players, real Mundabitur Dust transformations, a Ferrognetic Mixture ritual, a fueled Clibano, an Orb, a dagger and a Soul Extractor. Check private and shared reveals, donor damage, separated flight counters, beam light removal, missing stock, paid ritual restart and drop ownership. Check the donor’s appearance and missing offerings on a graphical client as well.
+
+## Original chapter checks (before the redesign)
 
 On Forge 47.4.10 and Java 17, the production build passed 139 tests. The dedicated fixture loaded the exact installed mod and library and ran the repaired recipes through the pack's KubeJS data loader. Every quest completed with prepared supplies for possession tasks and no fabricated work receipts. Both personal Power claims, Arcane enrollment and an explicitly unassigned player's state survived a dedicated restart.
 

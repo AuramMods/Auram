@@ -64,16 +64,60 @@ Register `auram:networking` as **Networking**, use the AE2 Guide icon and `0x90A
 
 Use exact in-game tools on the chapter cards, short next steps, visible confirmation cues and separate late milestones. Offer the **Network Service Bench** Power for a built-and-operated storage, transfer and autocrafting setup. Offer a second Power at **Spatial Logistics** for an actual first native spatial transition and advanced network preparation. Neither capstone requires an external mod's technology. Give raw materials and ordinary Fluix components in Common, medium-stage circuitry and utility spares in Rare, and larger construction reserves in Epic. Keep finished high-storage cells, linked quantum pairs and specialized add-on breakers out of early rewards.
 
-| Adaptation | A player's prerequisite | Ranks I, II and III |
-| --- | --- | --- |
-| Charge Control | Convert an item or pay a positive device charge through an owned Charger | Increase the operating charge rate for chargeable tools by 15%, 30% or 50%. Native recipe outputs and charge limit still apply. |
-| Inscriber Efficiency | Finish a recipe on an owned Inscriber | Reduce the simulated and paid AE per active processing step by 10%, 20% or 30%. Preserve duration, press rules, slot capacity and final press animation. |
-| Bus Scheduling | Commit a transfer on an owned ME Import or Export Bus | Add one, two or three operations to the selected stock and Acceleration Card budget. Preserve energy, filters, insertion limits and redstone. |
-| Cell Migration | Move stock through an owned ME IO Port | Increase the native work budget after stock speed cards by 15%, 30% or 50%. Keep native direction, fullness, transfer units and actual destination capacity. |
-| Assembler Tuning | An owned Molecular Assembler produces a real crafting result | Increase its native powered work-rate request by 20%, 35% or 50%. The original paid power calculation and upgrade tax determine progress, including when supply is low. |
-| Signal Reach | Open a native bound wireless terminal successfully | Increase the available receiver radius by 20%, 35% or 50%, including the stock booster range. Keep the linked grid, active point, same-dimension and native power requirements. |
+Earn each unlock yourself. Each power takes one Power slot. Ranks cost 3, 3 and 4 Knowledge before discounts. To tap, sneak and left-click once.
+ Existing saves keep the same IDs. Prior unlocks can carry over through the save upgrade. A party quest alone does not unlock a power.
 
-Tuning uses owned, online operators whose perk is active. An old AE2 node still exposes its native owner when it has one. A true terminal user gets their own benefit and receipt. Use committed output for Charger, Inscriber, ME Storage item/fluid transfers and ME bus and IO Port work. Use the native player-linked crafting job completion, actual Assembler production, successful wireless opening, and paid spatial transition. Set a bounded repeat credit per activity. Item possession is appropriate for crafted hardware, optional add-ons and demonstrations for which no durable action is recorded. Pick up non-leading hints for incidental device ownership after the chapter starts.
+#### Impact Survey (`auram:networking/charge_control`)
+
+Put a compass in the Charger by hand and let it charge. Tap with a Meteorite Compass and a filled map offhand to mark a meteorite bearing.
+
+At II, take a second bearing from the side to mark the target chunk. At III, tap sky stone with an empty off hand to skip that crater.
+
+Free. No cooldown.
+
+#### Print Run (`auram:networking/inscriber_efficiency`)
+
+Finish a recipe in your Inscriber. Tap the Inscriber with a Network Tool and a processor or its circuit press offhand to check which prints you need.
+
+At II, feed the matching presses from ME storage. At III, wait up to two minutes to send both prints and redstone to a free Inscriber.
+
+Uses grid stock and power for one set. Tap with a stick in your off hand to cancel.
+
+#### Priority Freight (`auram:networking/bus_scheduling`)
+
+Move stock through your ME Bus. Tap your configured bus with the Network Tool. Tap again to release it. Reserve a stack for one export bus.
+
+At II, hold a redstone torch in your off hand to borrow stock for urgent jobs and queue replacements. At III, reserve mana or Source for a ritual with the matching cell and filter.
+
+Reserves the first filter within 64 blocks. Replacements use normal crafting costs.
+
+#### Cold Storage (`auram:networking/cell_migration`)
+
+Transfer stock in your IO Port. Tap the port with the source cell in hand and a plain spare offhand. You see what will not fit. Nothing moves.
+
+At II, use a partitioned spare offhand at the port to move only the selected types. At III, tap your powered drive with the Network Tool and a spare offhand to move stock immediately. Empty hotbar cells take overflow.
+
+Free. No cooldown.
+
+#### Craft Rescue (`auram:networking/assembler_tuning`)
+
+Finish an ME autocraft. Tap the crafting CPU with the Network Tool. Find the missing part or blocked pattern in your craft.
+
+At II, hold a missing part in your off hand to supply it. At III, tap another Pattern Provider with a stick offhand. Matching jobs reroute until 30 seconds after the CPU tap.
+
+Uses your parts and normal grid power. No cooldown.
+
+#### Work Order (`auram:networking/signal_reach`)
+
+Open a linked Wireless Terminal. Tap a build with the terminal to order missing blocks. Hold a sample stack in your off hand to set the quantity. For a whole plan, hold paper instead and tap a ready Schematicannon before it starts. It orders up to 27 material types from the checklist once, counting what you already have.
+
+At II, tap a chest with your off hand empty to deliver there. For a bridge, mark a station chest and order the plan with paper. Load the train from that chest. Railhead spends the cargo at the other end. Moving the blocks out of the chest won't order them again.
+
+At III, mark a chest beside the cannon. Tap the cannon with your off hand empty to supply each missing item as it works. A stalled shot won't ask twice for the same load.
+
+Uses terminal power and grid stock. Keep holding the terminal in wireless range and stay within 64 blocks of both ends for up to five minutes. Tap with a stick in your off hand to stop and clear the chest mark. Crafts already on the grid keep running.
+
+Machine control requires owned, online operators whose perk is active. An old AE2 node still exposes its native owner when it has one. A true terminal user gets their own benefit and receipt. Use committed output for Charger, Inscriber, ME Storage item/fluid transfers and ME bus and IO Port work. Use the native player-linked crafting job completion, actual Assembler production, successful wireless opening, and paid spatial transition. Set a bounded repeat credit per activity. Item possession is appropriate for crafted hardware, optional add-ons and demonstrations for which no durable action is recorded. Pick up non-leading hints for incidental device ownership after the chapter starts.
 
 Verify fresh and historical discovery, a real powered grid, actual processor outputs, directions and capacity, processing and crafting, successful and denied wireless access, real spatial output, every rank and disabled state, all three manual reward tiers, FTB party and persistence. Test the base pack installation with optional parts removed and the installed integration stack where practical. Use the muted background client to inspect the expanded chapter, working zoom, text and icons, terminal UI and native guide.
 
@@ -96,7 +140,7 @@ Verify fresh and historical discovery, a real powered grid, actual processor out
 
 A result is credited to the acting player or to the online, same-level owner of the machine that performed the work. Core uses AE2's native ownership and leaves ordinary machine operation available without a perk. The Inscriber keeps its original output-capacity checks, the Assembler still pays for powered progress, and simulated storage transfers leave the ledger untouched.
 
-Each weighted table pays one stack. Bench Materials offers Certus, Silicon, Sky Stone, Quartz Glass, Fluix or Quartz Fiber. ME Service Spares advances to mid-tier processors, formation and annihilation cores, cable and patterns. Commissioning Stock offers engineering processors, dense energy and cable, 1k Crafting Storage, patterns or Fluix Pearls. There are 10 Common, 10 Rare and 2 Epic manual rolls. Network Service Bench and Spatial Logistics award one Power each. The Guide icon identifies the separately claimable Networking XP and Knowledge rewards. The chapter also adds 22 in-game Tips.
+Each weighted table pays one stack. Bench Materials offers Certus, Silicon, Sky Stone, Quartz Glass, Fluix or Quartz Fiber. ME Service Spares advances to mid-tier processors, formation and annihilation cores, cable and patterns. Commissioning Stock offers engineering processors, dense energy and cable, 1k Crafting Storage, patterns or Fluix Pearls. There are 10 Common, 10 Rare and 2 Epic manual rolls. Network Service Bench and Spatial Logistics award one Power each. The Guide icon identifies the separately claimable Networking XP and Knowledge rewards. The chapter also adds 28 in-game Tips.
 
 ## Quest ledger
 
@@ -182,12 +226,12 @@ Each weighted table pays one stack. Bench Materials offers Certus, Silicon, Sky 
 
 The Journal awards 1521 Networking XP, 308 Knowledge, and 2 Power across the chapter.
 
-## Verification
+## Earlier release verification
 
 The reobfuscated AuramCore 1.0.176 release passed 139 build tests. The Forge 47.4.10 dedicated fixtures used the exact pack JARs and AE2 config on Java 17. The base configuration completed 54 quests, and the expanded configuration completed all 77. Fixtures supplied required hardware and used native machine actions for every work receipt. The full run checked that all ten installed integration branches could progress. The base run left those 23 quests unavailable.
 
 - Verified fresh discovery through the Guide and its native Akashic Tome morph, old starter craft statistics and actual network work. Stored books, loose quartz and simulated transactions did not qualify. Real item and water transfers paid the acting player.
-- Verified three Charger conversions, four printed circuit and silicon results, all three processors, actual Import and Export destinations and measured IO Port movement. Each rank and the disabled setting changed only the expected charge rate, AE cost or work budget.
-- Verified a bound, charged wireless session and each acceptance radius. The uncharged terminal was denied. Real CPU jobs consumed ingredients and returned the assembled and external processing results. The Assembler's unaccelerated test took 10 ticks at stock speed and 9, 8 and 7 at ranks I through III. A redstone-driven native Spatial IO activation moved a marked block and returned it on the next activation.
+- Verified three Charger conversions, four printed circuit and silicon results, all three processors, actual Import and Export destinations and measured IO Port movement.
+- Verified a bound, charged wireless session and each acceptance radius. The uncharged terminal was denied. Real CPU jobs consumed ingredients and returned the assembled and external processing results. A redstone-driven native Spatial IO activation moved a marked block and returned it on the next activation.
 - Claimed all 22 weighted rolls and both Power capstones manually. Party members claimed Power separately and completed their own Networking enrollment before receiving skill XP. Both Power claims, native receipts, the Inscriber's third rank, and deliberate unassignment persisted across a restart.
 - The background client opened the native GuideME book and rendered the Journal at overview and gameplay zoom with 22 registered Tips. The base view kept unavailable add-on branches hidden. The isolated client saved before it hit the preexisting Forge NightConfig unload exception during shutdown. AuramCore also reached world-ready in a separate optional-mod fixture without AE2 or its chapter.

@@ -142,35 +142,23 @@ processed manual XP and Knowledge claims on a representative quest.
 
 ## Implemented adaptations
 
-IDs begin with `auram:astrosorcerer/`. Each has a custom 16×16 sprite
-named by its ID suffix. With Adapt's default cost formula, ranks I, II
-and III cost 3, 3 and 4 Knowledge. The first rank of each adaptation
-uses one Ability Power. Native milestone checks apply before purchase
-and while the rank is active.
+Earn the unlock yourself. Ranks I, II and III cost 3, 3 and 4 Knowledge
+before modifiers. One power uses one Power slot, even at rank III.
+Each rank keeps the earlier effects. Use Alt+Adapt to choose an action
+and Ctrl+Adapt to mute prompts. Sneak+Adapt can change the action.
 
-| Adaptation and icon | Unlock | Rank I | Rank II | Rank III |
-| --- | --- | --- | --- | --- |
-| Sky Surveyor · `sky_surveyor` | Reach Illumination | Inspect structure and sky from up to 5 blocks | Adds the focus from 8 blocks | Adds your own active craft progress from 12 blocks |
-| Night Reader · `night_reader` | Trace a constellation | List one visible constellation | List up to three | List up to five |
-| Precision Infusion · `precision_infusion` | Complete a Starlight Infuser recipe | 10% shorter | 18% shorter | 25% shorter |
-| Facet Keeper · `facet_keeper` | Obtain a native Rock Crystal and reach Illumination | 10% less wear | 20% less wear | 30% less wear |
-| Gateway Stride · `gateway_stride` | Complete an Astral gateway trip | Speed I for 3 seconds | Speed I for 5 seconds | Speed I for 7 seconds |
-| Astral Momentum · `astral_momentum` | Complete personal attunement | 5% more native perk XP | 10% more native perk XP | 15% more native perk XP |
+Returning players can open Skills, select a power marked **Review** and
+choose **Keep rank** or **Full refund**. The effect waits for your choice.
+The refund uses the recorded payment, not the price of a new purchase.
 
-- Survey with a Resonating Wand while sneaking and looking at a loaded
-  Astral altar. Your own craft progress is read from the native recipe
-  state. Night Reader uses the Astrolabe while sneaking under a clear
-  night sky and only names constellations you have already traced.
-- Precision Infusion changes when an online owner's active recipe can
-  finish. Time saved rounds down to full ticks. The native pool, item,
-  stage and structure checks still run.
-- Facet Keeper applies before ordinary item wear processing on native
-  crystal and iridescent tools. Fractional savings accumulate on the
-  player across uses. The effect applies to Survival and Adventure tool wear.
-- Gateway Stride activates after a successful native trip and follows
-  normal Minecraft status effect behavior. Astral Momentum boosts only
-  positive native perk XP while currently attuned under a clear night
-  sky. The native level cap and additional Adapt XP rules still apply.
+| Power and saved ID | Personal unlock | Control | Rank I | Rank II adds | Rank III adds |
+| --- | --- | --- | --- | --- | --- |
+| Sky Surveyor `auram:astrosorcerer/sky_surveyor` | Reach Illumination. | Aim the Resonating Wand at an altar or lens and press Adapt. At III, mark the lens, then sneak and press Adapt at the new target and again at the altar. | See the exact altar blocks that are missing or block the sky. | Trace a weak beam back to its first bad link. | Turn a marked lens from the altar and watch the beam move. |
+| Star Calendar `auram:astrosorcerer/night_reader` | Trace a constellation. | Use Adapt with an Astrolabe. Sneak to pin a constellation. Hold a Rock Crystal in your offhand to save or use an alignment. | See tonight's known constellations and when each returns. | Pin a ritual to get a reminder on the right night. | Save one alignment in a crystal for a single ritual on a cloudy night. |
+| Moonwell `auram:astrosorcerer/precision_infusion` | Finish an infusion. | Aim a Resonating Wand at a Chalice or Infuser and press Adapt. Sneak to reserve a refill. | Drain a stalled Infuser back into its chalices. | Mark a reserve of liquid starlight for the next craft. | Let a moonrise refill the Infuser from that reserve and start it. |
+| Prism Cut `auram:astrosorcerer/facet_keeper` | Obtain a Rock Crystal. | Aim a crystal tool at a receiver and press Adapt. Sneak for the second receiver. Use Adapt at an empty armor stand to mount the tool. | Cut a crystal tool to catch a beam and point it by hand. | Split the beam between two receivers. | Set the tool in a stand to track a moving receiver. |
+| Star Ferry `auram:astrosorcerer/gateway_stride` | Travel by Gateway. | Sneak and press Adapt inside the destination Gateway. Hold Adapt in another loaded gate in the same dimension. Teammates crouch to join. | Look through a known Gateway before you travel. | Guide your mount through with you. | Hold the passage for your party as long as both gates stay lit. |
+| Second Sky `auram:astrosorcerer/astral_momentum` | Attune to a constellation. | Use Adapt with constellation paper at night to charge. Use it by day to spend the charge or aim at a willing friend to share. | Save 30 seconds of your constellation's power for daylight. | Recharge it under a clear night sky without visiting the altar. | Lend that echo to a friend while you keep your own attunement. |
 
 ## Journal milestones and payouts
 
@@ -283,7 +271,7 @@ The first filament craft supplies a useful extra filament and an Epic roll.
 The pools contain supplies from stages already reached.
 Native completion milestones still require evidence of the actual actions.
 
-## Playtest and delivery
+## Playtest and delivery before the redesign
 
 - [Full chapter fitted in the Journal](astralsorcery/overview.jpg)
 - [Attunement, lumen workshop, and the Radiance branches at playing zoom](astralsorcery/lumen-workshop.jpg)

@@ -31,20 +31,37 @@ Register `auram:optimization` as **Optimization**, with a Mk.1 Conveyor icon and
 
 The Journal fans out into belt placement and maintenance, the six belt tiers, ordinary split and merge layouts, Smart Splitter filters and Overflow, the RF Smelter, and the three selectable crafters. Start with a real item accepted in a chest at the end of a belt. Introduce a blocked endpoint and a successful recovery before larger departments. Include separate straight and spline builds, tier swapping with in-flight cargo, a valid filtered path and a genuine overflow path. Use actual paid output for Smelter, Constructor, Assembler and Manufacturer. Include a real four-type Manufacturer recipe with unstackable remainders. Two late Power orders combine reliable routing and production. The earlier paths remain useful independently.
 
-| Adaptation | Unlock proof | Ranks I / II / III |
-| --- | --- | --- |
-| Thermal Tuning | An owned Smelter reserves and pays for a real smelting result | Save 5% / 10% / 15% of the native RF for later valid smelts. Free pass-through stays free. |
-| Efficient Assembly | An owned Constructor family block completes a funded native recipe | Save 5% / 10% / 15% of the native RF for committed Constructor, Assembler and Manufacturer work. Keep the stock cost basis, input counts and result counts. |
-| Production Staging | An owned Assembler or Manufacturer finishes its native recipe | Raise the multi-item input cap from two recipes' worth to 3 / 4 / 5 per ingredient type. Keep native slot isolation, repeated unstackable support and retained surplus. |
-| Cargo Salvager | Pick up a real cargo item through the native belt interaction | On a successful personal dismantle, recover up to 1 / 2 / 3 cargo units directly into inventory. Unaccepted cargo continues through native drops. |
-| Quick Release | Complete a real native belt dismantle | Increase belt-only dismantle progress by 10% / 20% / 30%. Stock reach, tool and break permissions still apply. |
-| Routing Readout | Achieve a real accepted Smart Splitter delivery | Opening a Smart Splitter reports native lane modes at rank I, filter usage at rank II, and connected destination intake status at rank III. The report leaves the actual rules and routing sequence in the native router. |
+For Adapt actions, hold a redstone torch offhand. Aim at the device with the main-hand item listed here and press Adapt. Alt+Adapt picks an action. Ctrl+Adapt mutes it. Use your own hardware for production and routing. Keep the line within 32 blocks. Ranks cost 3, 3 and 4 Knowledge before modifiers, with one Power for the first rank. RF costs and break speed stay unchanged.
 
-Attribute native machine and router operations to the recorded player who placed the loaded device. Keep existing Forge inventory insertion and energy calculations. A simulated insertion, preview, rejected configuration and blocked output never receives real-work credit. Track manual maintenance by the actor. Commit through the actual result branch and record the tier or selected model from live data. Apply efficiency to the same cost used for both simulation and execution. Preserve native paid-work credit across changes and reloads. Use meaningful first receipts plus small five-minute repeat budgets to prevent constant belts or a stocked furnace from taking over the progression.
+#### Smoke Signals
+
+Smelt an item. When your Smelter refuses an item, two puffs mean a jam and a hiss means low power. Alerts need no torch and repeat at most once every two seconds per Smelter. At II press Adapt with a compass at the Smelter to trace the line. At III hold a Redstone Lamp and press Adapt at a placed Redstone Lamp to link it. Two short flashes mean a jam. One long flash means low power.
+
+#### Line Change
+
+Finish a crafting job. Use a book to save the current recipes on a connected line of up to 24 devices. At II use paper on the same line to return old inputs to your inventory and restore those recipes. Finish partly paid batches first. At III sneak with paper to set the output count by stack size. The selected machine finishes the last whole batch before the line switches back. Leave room for the leftover inputs.
+
+#### Production Staging
+
+Run an Assembler or Manufacturer. Use a hopper to toggle staging on each crafter. Feed a barrel above it instead of filling the machine directly. It draws the exact ingredients for one complete batch. II lets you sneak with a sample output to queue a different recipe. Its ingredients wait in the barrel. At III up to 12 staged machines share barrels. The oldest ready order draws first.
+
+#### Belt Rider and Pit Stop
+
+Pick up moving cargo. Stand beside the belt and press Adapt with a feather to ride. Sneak to stop. At II face an outgoing belt to cross a splitter. Leave headroom. At III while riding, aim a lead at passing cargo and press Adapt to take one item into your inventory. Keep the torch offhand. Repeat at another belt to send the item on.
+
+Dismantle a belt for Pit Stop. Use shears at the start of a loaded span to lift it. Keep the dropped belt and rebuild normally. Use shears again at the empty span to restore its cargo in order. II allows a different route at least as long as the first in the same dimension. At III use a repeater on a matching parallel belt one block away to connect it to the old ports for one minute. Repeat to stop. Lifted cargo survives logout, unlike temporary line settings.
+
+#### Traffic Control
+
+Route an item through a Smart Splitter. Use a compass to trace a queued item. At II use a lever to divert traffic through an existing Overflow lane for a minute. At III press Adapt with redstone dust at two or more output faces. Each stack size sets that face's share for connected splitters for one minute. Two dust on the center face and one on the right give a 2:1 mix. Filters still apply. Press Adapt with a lever to reset the mix.
+
+Loading tips: `minecraft/kubejs/assets/auram/tips/satiscraftory/`.
+
+Attribute native machine and router operations to the recorded player who placed the loaded device. Keep existing Forge inventory insertion and energy calculations. A simulated insertion, preview, rejected configuration and blocked output never receives real-work credit. Track manual maintenance by the actor. Commit through the actual result branch and record the tier or selected model from live data. Preserve native paid-work credit across changes and reloads. Use meaningful first receipts plus small five-minute repeat budgets to prevent constant belts or a stocked furnace from taking over the progression.
 
 Early Common material fits the first belt and ordinary routers. Rare supplies are for electrical and midline fabrication. Epic tables reward operators who already demonstrated a routed department, Mk.6 or Manufacturer work. Preserve the installed 36 Tips. If new behavior needs a hint, add short Optimization-only tips rather than duplicating the original manual.
 
-Test in a muted background Forge client with the exact book and its Tome form and then the read-only Journal. The dedicated fixture should create actual anchors and endpoint shapes, cancel an invalid preview, exercise accepted and blocked transport, change a real live tier, check filtered and overflow results, apply buffer and RF ranks in live blocks, and retain native cargo and machine outputs through save. Verify perk toggles, owner attribution, installed base Tips, manual rewards, optional absence and the matching production artifact.
+Test in a muted background Forge client with the exact book and its Tome form and then the read-only Journal. The dedicated fixture should create actual anchors and endpoint shapes, cancel an invalid preview, exercise accepted and blocked transport, change a real live tier, check filtered and overflow results, test staging and verify native RF costs, and retain native cargo and machine outputs through save. Verify perk toggles, owner attribution, installed base Tips, manual rewards, optional absence and the matching production artifact.
 
 
 ## Gameplay XP and payout rules
@@ -62,7 +79,7 @@ Test in a muted background Forge client with the exact book and its Tome form an
 
 The repeat limits are per activity over five minutes. Player placement ownership, route criteria, and paid-work receipts are saved. A native route changing tier retains the owner and cargo. The tier swap and dismantle award their own acting player. Replace a legacy machine to establish an attributed owner. Disabled or unavailable ranks use native operation rates. Actual skill enrollment remains personal, while quest completion follows FTB team rules. The two Power rewards are manually and individually claimed.
 
-The six adaptation IDs are `auram:optimization/thermal_tuning`, `auram:optimization/efficient_assembly`, `auram:optimization/production_staging`, `auram:optimization/cargo_salvager`, `auram:optimization/quick_release`, and `auram:optimization/routing_readout`. Each has three ranks, an initial cost of 1, and base cost 2. Fractional RF savings round down. Extra staging holds complete native recipe units and existing stored stock remains recoverable. The readout checks connected loaded receivers' item capabilities.
+The six adaptation IDs are `auram:optimization/thermal_tuning`, `auram:optimization/efficient_assembly`, `auram:optimization/production_staging`, `auram:optimization/cargo_salvager`, `auram:optimization/quick_release`, and `auram:optimization/routing_readout`.
 
 | Tier | Earliest route | Entries as stack count × relative weight |
 | --- | --- | --- |
@@ -107,7 +124,7 @@ The Receiving Department also gives two guaranteed Mk.4 belts. A Reliable Works 
 
 The Journal awards 583 Optimization XP, 102 Knowledge, and 2 Power across the chapter.
 
-## Verification and delivery
+## Verification and delivery (before the redesign)
 
 AuramCore 1.0.184 passed all 139 Gradle tests with the reobfuscated release jar. The dedicated Forge 47.4.10 run used Satiscraftory 1.1.5 and real survival placement, recipe results, conveyor cargo, item handlers, RF and menu actions. It verified all 28 quests, 27 weighted draws, both personal Power rewards, and manual XP and Knowledge claims. An unassigned teammate could claim the skill reward only after independent discovery. The scenario exercised all six adaptations at all three ranks with native controls for disabled perks. It checked a jam and recovery, pickup, a tier swap with cargo, handoffs, filtered and overflow delivery, real machine costs, and Cake with three returned Buckets. The restart retained the tuned belt, owner, inventory results and progression. The dedicated server also started with Satiscraftory absent.
 

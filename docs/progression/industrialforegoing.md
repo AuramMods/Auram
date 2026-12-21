@@ -294,18 +294,64 @@ Quest XP and Knowledge remain independent manual rewards.
 
 ### Ranked adaptations
 
-Each adaptation has three ranks, initial cost 1, and base rank cost 2.
-The matching receipt is personal and must precede a purchase.
+Earn each unlock yourself. Each power takes one Power slot. Ranks cost 3, 3 and 4 Knowledge before discounts. To tap, sneak and left-click once.
+ Existing saves keep the same IDs. Prior unlocks can carry over through the save upgrade. A party quest alone does not unlock a power.
 
-| Adaptation | Native unlock | Rank I / II / III |
-| --- | --- | --- |
-| Rubber Recovery | Produce actual Tiny Dry Rubber | Saves 25 / 50 / 75 mB Latex per completed batch. The native readiness check and water cost still apply. |
-| Chamber Timing | Finish a real Dissolution batch | Shortens the native recipe interval by 5 / 10 / 15%, with compatible speed and efficiency augments. The batch still needs its ingredients, fluid and result space. |
-| Waterwise Beds | Complete productive work in a Hydroponic Bed | Saves 1 / 2 / 3 mB of the 10 mB water or lava charge on applicable paid growth or harvest. |
-| Laser Economy | Produce ore from a functioning Laser Base | Saves 5 / 10 / 15% of the charge actually spent by an owned Drill after an accepted pulse. |
-| Diverse Brew | Produce Biofuel from at least three distinct native inputs | Gives 5 / 10 / 15% extra Biofuel on qualifying diverse runs, bounded by its real tank space. |
-| Freight Batching | Deliver items through a real Item Transporter | Increases the source batch by 1 / 2 / 3 items. Delivery still checks filters, regulator limits and the destination's ability to receive. |
-| Charge Recovery | Break at least one block in a paid Infinity Drill or Saw operation | Returns 5 / 10 / 15% of FE or 1 / 2 / 3 mB Biofuel spent per paid block, leaving at least one unit spent and honoring Unbreaking. |
+#### Rubber Patch (`auram:industrialist/rubber_recovery`)
+
+Produce Tiny Dry Rubber. Tap the wall beside a leak with a latex bucket. Tap the lower patch with shears to open or close it. Spray latex into a water leak to plug it.
+
+At II, seal a leaking face up to three blocks square. At III, open a two-block passage that keeps water out.
+
+One bucket per sheet. No cooldown.
+
+#### Rescue Capsule (`auram:industrialist/chamber_timing`)
+
+Capture an animal in a Mob Imprisonment Tool. Sneak and use the tool on an injured animal to put out fire, restore air and heal up to 2 health.
+
+At II, tap a barrel with the empty tool to link or unlink it. Leave slot one free for the next rescue. At III, put wheat in slot two. Leave room in your pack for the tool to return at full health.
+
+Stay within 64 blocks. At rank III, one wheat heals up to 4 health each second.
+
+#### Floating Farm (`auram:industrialist/waterwise_beds`)
+
+Grow a crop in a Hydroponic Bed. Tap the bed with one bowl to pack the crop, water and power. Use the tray on a block to replant. At III, tap a water tank with a bowl, then plant beside a dock. Leave room to your right for the rest of the row.
+
+At II, grow the crop in a moving boat or cart. At III, unfold up to five trays from your pack over water and feed them from one tank.
+
+Stay within 8 blocks of the moving chest boat or chest cart. Each growth step costs 1,000 FE and 10 mB water every five seconds. Stay within 64 blocks of the tank and row to keep watering. Keep the packed bowl out of crafting recipes.
+
+#### Laser Prospectus (`auram:industrialist/laser_economy`)
+
+Produce ore in an Ore Laser Base. Tap the base with a lens. Hold another offhand to compare. To set a switch, hold a stack of the target ore offhand instead. Read which ores a lens favors here at the current depth.
+
+At II, compare two lenses at once. At III, swap the first lens with one in your pack when the base holds the target count.
+
+No charge. Keep the spare lens in your pack and stay within 64 blocks of the base.
+
+#### Field Refinery (`auram:industrialist/diverse_brew`)
+
+Make Biofuel with three different ingredients. Tap a Bioreactor with an empty bucket. Tap any block with the canister and a tool offhand, or tap a machine with the canister alone. Tap a crafting table with an empty bucket for a field batch. Pack Biofuel into a portable tool charger.
+
+At II, clip the charge to a machine for an emergency run. At III, brew a charge at a crafting table with three different crops and water from your pack.
+
+A bucket holds 40,000 FE. A field batch uses one water bucket and yields 15,560 FE. Empty the canister before using the bucket in recipes.
+
+#### House Call (`auram:industrialist/freight_batching`)
+
+Deliver items with an Item Transporter. Tap the Transporter with a feather to link the barrel on its output. Tap elsewhere with the feather to call a packed shulker box. Tap with a packed box to return it.
+
+At II, return a shulker box with your haul. At III, place an empty box with a feather offhand to move the contents into it. The original box stays in the barrel.
+
+Use the first barrel slot. Stay within 64 blocks.
+
+#### Tunnel Stride (`auram:industrialist/charge_recovery`)
+
+Mine a block with an Infinity Drill or Saw. Tap with the drill and a torch offhand to stop one block before a fluid pocket. Tap again to switch it off.
+
+At II, carry cobblestone offhand to lay a floor and bridge gaps. At III, face the slope and tap with the armed drill and cobblestone offhand to cut up to three steps uphill and seal exposed fluid.
+
+Normal drill cost plus one cobblestone per block placed.
 
 ### Reward gates
 
@@ -337,7 +383,7 @@ be specified by the authored quest ledger.
 | Epic | Supreme Black Hole Tank ×1 | 2 | Supreme Frame, Eyes, Ender Pearls, Buckets and Plastic |
 | Epic | Netherite Ingots ×2 | 3 | Required for the Supreme Frame and Reactor recipes |
 
-The 25 Industrial Foregoing Tips are under
+The 32 Industrial Foregoing Tips are under
 `minecraft/kubejs/assets/auram/tips/industrialforegoing`. They
 cover early setup, settings and troubleshooting, freight, late fuel,
 and Infinity controls.
@@ -440,7 +486,7 @@ reward icon. The final layout keeps the main route visible through
 its actual paid milestones, with no visible line crossings.
 The client loaded all 25 new Tips entries alongside 81 existing tips.
 
-## Native verification
+## Native verification before the redesign
 
 AuramCore 1.0.149 passed 132 unit tests. An isolated Forge 47.4.10
 server loaded nine chapters, 509 quests, and 27 reward tables with

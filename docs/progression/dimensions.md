@@ -6,7 +6,9 @@ Each minute of eligible survival play in a realm pays 5 silent Adapt XP. Twenty 
 
 The Journal also credits 12 ordinary gameplay XP once for each personal fieldwork advancement. The proof records the exact realm and qualifying action before a player opens the Journal. Early work is held until its visible dependencies complete. A teammate can share FTB quest completion, but the personal arrival still gates the chapter and all its rewards. Adaptation purchases require the buyer’s own native proof. The fixed Adapt XP, Knowledge and Power rewards are silent, and the player claims items and tier rolls separately.
 
-All 24 adaptations use the standard Adapt rank curve with base Knowledge cost 2, initial Knowledge cost 1, three ranks and the normal Adapt power check. Every adaptation works in any dimension once learned and enabled. The original action listed below is the server-side eligibility proof for the first purchase. Dark conditions use combined local light level. Defensive percentage modifiers stack multiplicatively.
+The 24 adaptations keep their original save IDs. Ranks I, II and III cost 3, 3 and 4 Knowledge before modifiers. Each learned adaptation reserves 1 Power across all ranks. Each rank adds to the last. Personal arrival is mandatory, even for an unlock carried over from an older save. Once learned, powers work in other realms under the same conditions.
+
+Rebind **Adapt action** in Controls. Press **Alt + action** to cycle offers or **Ctrl + action** to mute hints. Crouching changes some powers without changing the selection. Turn individual powers off in Adapt. Actions are free unless a cost is listed.
 
 Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau via the forest boss route each pay 1 permanent Adapt Power. The tables each roll one weighted entry. Fixed supplies and rolls are independent and use stable FTB object IDs. Earlier rolls avoid handing out a later quest’s target item. The ten new tips per chapter live under `minecraft/kubejs/assets/auram/tips/dimensions/<skill>/`. Five are available during general loading and five use the installed Tips dimension-type predicate.
 
@@ -16,9 +18,13 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
-| `auram:earthling/trail_rations` · Trail Rations | Reach a village. `village` | Ordinary food restores up to 2 extra saturation points | Ordinary food restores up to 4 extra saturation points | Ordinary food restores up to 6 extra saturation points |
-| `auram:earthling/deep_delver` · Deep Delver | Recover a diamond in the Overworld. `diamonds` | Earn 30% more mining experience from Overworld ores | Earn 60% more mining experience from Overworld ores | Earn 100% more mining experience from Overworld ores |
-| `auram:earthling/blast_cover` · Blast Cover | Defeat a creeper in the Overworld. `creeper` | Take 20% less damage from creeper blasts | Take 35% less damage from creeper blasts | Take 50% less damage from creeper blasts |
+| `auram:earthling/trail_rations` · Storm Sense | Reach a village. `village` | Hear and see a lightning warning within 32 blocks, 3 seconds before impact | Locate a reachable roof within 8 blocks | Ground the strike in an exposed lightning rod within 16 blocks |
+| `auram:earthling/deep_delver` · Sounding Pick | Recover a diamond in the Overworld. `diamonds` | Sound stone for the nearest opening up to 16 blocks below | Distinguish water, lava and empty caves | Trace the roof and find a shaft away from lava |
+| `auram:earthling/blast_cover` · Hold the Door | Defeat a creeper in the Overworld. `creeper` | Face a creeper with a raised shield to protect blocks behind you | Brace a door against one blast | Protect a 7-block cube from one blast while someone is inside |
+
+For Storm Sense, aim at the rod during the warning and tap **Adapt action**. For Sounding Pick, aim a pick at stone and tap the same key. The pick takes no wear. Cooldown: 2 seconds.
+
+For Hold the Door, tap **Adapt action** on a door or crouch and tap it on a shelter block. One mark lasts 60 seconds or until it stops a blast. Storm Sense and Hold the Door have no cooldown.
 
 | Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
@@ -44,9 +50,13 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
-| `auram:hellscape/cinder_stomach` · Cinder Stomach | Defeat a blaze in the Nether. `blaze` | Absorb a fire hit and snuff its flames for 45 hundredths of saturation per point of damage | Absorb a fire hit and snuff its flames for 32 hundredths of saturation per point of damage | Absorb a fire hit and snuff its flames for 20 hundredths of saturation per point of damage |
-| `auram:hellscape/ashen_edge` · Ashen Edge | Defeat a wither skeleton in the Nether. `wither_skeleton` | Deal 24% more direct melee damage to hostile undead | Deal 40% more direct melee damage to hostile undead | Deal 60% more direct melee damage to hostile undead |
-| `auram:hellscape/withering_resolve` · Withering Resolve | Recover ancient debris in the Nether. `ancient_debris` | Take 35% less damage from Wither and wither skulls | Take 60% less damage from Wither and wither skulls | Take 85% less damage from Wither and wither skulls |
+| `auram:hellscape/cinder_stomach` · Cinder Stomach | Defeat a blaze in the Nether. `blaze` | Spend 1 saturation to absorb a fire hit and put yourself out | Breathe fire in an 8-block cone to clear smoke and ignite monsters | Fuel an idle furnace, smoker or blast furnace for 20 seconds instead |
+| `auram:hellscape/ashen_edge` · Ash Walker | Defeat a wither skeleton in the Nether. `wither_skeleton` | Launch over lava from a magma block | Land on a temporary island of cooled lava | Sprint across lava and leave a path for others |
+| `auram:hellscape/withering_resolve` · Wither Crown | Recover ancient debris in the Nether. `ancient_debris` | Catch a Wither effect before it hurts you | Pass it to a monster with your next melee hit | Spend it to shatter an incoming wither skull and stun nearby monsters for 3 seconds |
+
+Cinder Stomach catches one hit every 3 seconds and stores one flame from rank II. Tap **Adapt action** to breathe fire or aim at an idle furnace with a valid recipe and room for the output. Wither Crown catches once every 10 seconds. Face an incoming skull within 8 blocks and tap **Adapt action** to shatter it.
+
+For Ash Walker, stand on magma and tap **Adapt action**. Cooldown: 8 seconds. Each patch of crust supports you for 3 seconds without replacing the lava.
 
 | Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
@@ -72,9 +82,11 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
-| `auram:heavenly/cloudstep` · Cloudstep | Gather a Skyroot Log in the Aether. `skyroot` | Subtract 5 blocks from the fall distance used for fall damage | Subtract 9 blocks from the fall distance used for fall damage | Subtract 14 blocks from the fall distance used for fall damage |
-| `auram:heavenly/crosswind` · Crosswind | Defeat a Slider in the Aether. `slider` | Take 30% less projectile damage while falling or using an elytra | Take 50% less projectile damage while falling or using an elytra | Take 70% less projectile damage while falling or using an elytra |
-| `auram:heavenly/sky_vanguard` · Sky Vanguard | Defeat a Valkyrie Queen in the Aether. `valkyrie_queen` | Deal 24% more direct melee damage to monsters while falling | Deal 40% more direct melee damage to monsters while falling | Deal 58% more direct melee damage to monsters while falling |
+| `auram:heavenly/cloudstep` · Cloudstep | Gather a Skyroot Log in the Aether. `skyroot` | Jump while falling to plant a cloud underfoot for 3 seconds | Sprint off the edge to lay up to 8 more clouds | Friends and mounts can cross your path |
+| `auram:heavenly/crosswind` · Crosswind | Defeat a Slider in the Aether. `slider` | Ride a gust to the right while gliding or wearing an Aether cape | Turn into the gust within 1.5 seconds to climb | Leave a 5-second current for the next glider or active Jet Boots pilot |
+| `auram:heavenly/sky_vanguard` · Valkyrie Dive | Defeat a Valkyrie Queen in the Aether. `valkyrie_queen` | Dive at a monster within 12 blocks, break its guard and land safely | Kick off for a second dive within 3 seconds | Land with a raised shield to launch nearby monsters |
+
+Press **Jump** during a fall for Cloudstep. Tap **Adapt action** in flight for Crosswind, or aim at a monster below while falling for Valkyrie Dive. Each has its own 8-second cooldown. The second dive uses the first dive’s cooldown.
 
 | Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
@@ -100,9 +112,13 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
-| `auram:umbral/gloam_sight` · Gloam Sight | Reach a Midnight cavern biome. `caverns` | Gain Night Vision at combined light level 4 or below | Gain Night Vision at combined light level 7 or below | Gain Night Vision at combined light level 10 or below |
-| `auram:umbral/night_skin` · Night Skin | Gather Rockshroom in the Midnight. `rockshroom` | Take 22% less monster damage at light level 5 or below | Take 37% less monster damage at light level 5 or below | Take 52% less monster damage at light level 5 or below |
-| `auram:umbral/shadow_feed` · Shadow Feed | Defeat a Hunter in the Midnight. `hunter` | Restore 2 health from a hostile kill at light level 5 or below, at most once every 3 seconds | Restore 3 health from a hostile kill at light level 5 or below, at most once every 3 seconds | Restore 4 health from a hostile kill at light level 5 or below, at most once every 3 seconds |
+| `auram:umbral/gloam_sight` · Gloam Sight | Reach a Midnight cavern biome. `caverns` | See monster silhouettes through smoke and haze within 12 blocks | Raise a lantern to clear a narrow viewing lane | Share the lane at a hanging lantern for 30 seconds |
+| `auram:umbral/night_skin` · Rockshroom Veil | Gather Rockshroom in the Midnight. `rockshroom` | Spend a Rockshroom for 30 seconds of shade that hides you from monsters more than 6 blocks away | Crouch to carry your shade | Join two growing Rockshrooms up to 12 blocks apart to hide everyone crossing for 30 seconds |
+| `auram:umbral/shadow_feed` · Shadow Hunt | Defeat a Hunter in the Midnight. `hunter` | Send a slain monster’s shadow up to 12 blocks into darkness | Lunge to the shadow when it finds a monster | Kill the quarry to send the shadow after another monster |
+
+Tap **Adapt action** with a lantern to raise or lower it, or aim at a hanging lantern to share the view. To grow shade, hold a Rockshroom and tap **Adapt action**. At rank III, aim at each growing mushroom in turn and tap the same key. Only one patch lasts at a time.
+
+Within 10 seconds of a kill, aim into darkness and tap **Adapt action** to send the shadow. Tap again to lunge when it finds a target. None of these abilities has a cooldown.
 
 | Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
@@ -128,9 +144,15 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
-| `auram:alien/pearl_skin` · Pearl Skin | Defeat an Enderman in the End. `enderman` | Take 45% less damage from your ender pearl teleport | Take 75% less damage from your ender pearl teleport | Take 100% less damage from your ender pearl teleport |
-| `auram:alien/still_air` · Still Air | Defeat a Shulker in the End. `shulker` | 50% chance to resist a new Levitation effect | 75% chance to resist a new Levitation effect | 100% chance to resist a new Levitation effect |
-| `auram:alien/void_anchor` · Void Anchor | Defeat the Ender Dragon in the End. `dragon` | Escape the void to your last safe footing in this dimension once every 180 seconds | Escape the void to your last safe footing in this dimension once every 120 seconds | Escape the void to your last safe footing in this dimension once every 75 seconds |
+| `auram:alien/pearl_skin` · Pearl Brake | Defeat an Enderman in the End. `enderman` | Recall a flying Ender Pearl to cancel the jump | Suspend it for up to 10 seconds or release it early | Arm safe landing so an unsafe pearl waits for footing or returns |
+| `auram:alien/still_air` · Levitation Pilot | Defeat a Shulker in the End. `shulker` | Steer Levitation sideways or crouch to hold altitude | Dive and land without fall damage | Store the remaining lift in a Shulker Shell for your next climb |
+| `auram:alien/void_anchor` · Void Anchor | Defeat the Ender Dragon in the End. `dragon` | Return to your last safe footing in this dimension every 180 seconds | Bring your mount and cargo back too, every 120 seconds | Catch one consenting teammate too, every 75 seconds |
+
+Tap **Adapt action** before impact to recall a pearl. Only a pearl you spent comes back as an item. Crouch and tap to suspend or release it. Crouch and look up when you tap to arm safe landing.
+
+While levitating, hold **Adapt action** to steer. Look steeply down to dive. At rank III, hold one Shulker Shell in your main hand and tap to store or release lift. Neither ability adds a cooldown.
+
+Void Anchor acts automatically during a fall into the void. Keep the landing clear and loaded. At rank III, a teammate within 16 blocks can opt in with `/voidanchor follow <player>` or leave with `/voidanchor stop`. Both players must be falling into the void within 16 blocks of each other. A successful save also starts a 30-second cooldown shared with other rescues.
 
 | Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
@@ -155,9 +177,13 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
-| `auram:arid/caravan_rations` · Caravan Rations | Find an oasis in Atum. `oasis` | Build up 22% less hunger exhaustion | Build up 40% less hunger exhaustion | Build up 58% less hunger exhaustion |
-| `auram:arid/sun_tempered` · Sun-Tempered | Defeat an Atum bandit in the sands. `bandits` | Take 18% less monster melee damage in hot biomes | Take 32% less monster melee damage in hot biomes | Take 46% less monster melee damage in hot biomes |
-| `auram:arid/pharaohs_guard` · Pharaoh's Guard | Defeat a Pharaoh in Atum. `pharaoh` | 40% chance to prevent shield wear when blocking a hit | 65% chance to prevent shield wear when blocking a hit | 90% chance to prevent shield wear when blocking a hit |
+| `auram:arid/caravan_rations` · Sandsight | Find an oasis in Atum. `oasis` | See 16 blocks through blowing sand and spot cover | Find shelter downwind of a wall or dune | Raise a moving windbreak up to 16 blocks long and 6 wide for teammates |
+| `auram:arid/sun_tempered` · Dune Surf | Defeat a bandit in Atum. `bandits` | Slide downhill on sand and gravel | Spend a gust from the descent to climb a block | Leave a second of dust that breaks a monster's line of sight |
+| `auram:arid/pharaohs_guard` · Scarab Guard | Defeat a Pharaoh in Atum. `pharaoh` | Blind a monster for 2 seconds with a last-second block | Leave a sand double for 4 seconds to draw the next hit | Break the double to send scarabs around cover for 6 damage |
+
+Sandsight works automatically in blowing sand. Solid terrain stops the view and the windbreak. Hide its directions separately in Adapt. At rank III, tap **Adapt action** or use `/sandsight lead`. Teammates within 16 blocks can use `/sandsight follow <leader>` and stay downwind. Use `/sandsight stop` to leave or lower the windbreak. For Dune Surf, face downhill and hold **Adapt action**. Look to steer and release to stop. Neither ability costs an item or has a cooldown.
+
+For Scarab Guard, raise your shield 5 to 10 ticks before an ordinary monster hits you from within 16 blocks. The shield wears normally. Cooldown: 8 seconds. At rank III, use the double to break it early. The scarabs chase for up to 4 seconds.
 
 | Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
@@ -182,9 +208,13 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
-| `auram:soul/quiet_soles` · Quiet Soles | Reach the Echoing Forest in the Otherside. `echoing_forest` | 45% chance to muffle your step, swim, and landing vibrations | 72% chance to muffle your step, swim, and landing vibrations | 95% chance to muffle your step, swim, and landing vibrations |
-| `auram:soul/sonic_ward` · Sonic Ward | Reach an Ancient Temple in the Otherside. `temple` | Take 55% less damage from sonic booms | Take 75% less damage from sonic booms | Take 90% less damage from sonic booms |
-| `auram:soul/soul_insulation` · Soul Insulation | Recover a Reinforced Echo Shard in the Otherside. `reinforced_echo` | 45% chance to resist a new Darkness or Blindness effect | 70% chance to resist a new Darkness or Blindness effect | 95% chance to resist a new Darkness or Blindness effect |
+| `auram:soul/quiet_soles` · Stolen Sound | Reach the Echoing Forest in the Otherside. `echoing_forest` | Catch the vibration of your next step, splash or landing | Throw the sound up to 12 blocks | Record up to 16 vibrations over 8 seconds and replay them along another passage |
+| `auram:soul/sonic_ward` · Sound Barrier | Reach an Ancient Temple in the Otherside. `temple` | Time a shield block to split a sonic boom | Shelter anyone directly behind you within 5 blocks | Send the waves sideways to knock flanking monsters back |
+| `auram:soul/soul_insulation` · Echo Map | Recover a Reinforced Echo Shard in the Otherside. `reinforced_echo` | Tap an Echo Shard to sketch openings within 12 blocks in the dark | See moving creatures as ripples even during Darkness | Map silently from a noise heard in the last 5 seconds |
+
+Tap **Adapt action** before moving to catch a vibration. At rank II, aim and tap again to throw it. At rank III, crouch when you start to record a crossing. For Sound Barrier, face the source and raise your shield 5 to 10 ticks before impact. Neither ability has a cooldown.
+
+For Echo Map, hold an Echo Shard and tap **Adapt action** in low light or during Darkness. At rank III, crouch when you tap to use a recent sound. You keep the shard. Cooldown: 2 seconds.
 
 | Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
@@ -213,9 +243,13 @@ The Minoshroom quest grants `progress_labyrinth`; the Knight Phantom quest grant
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
-| `auram:nightowl/dusk_hunter` · Dusk Hunter | Defeat a Naga in the Twilight Forest. `naga` | Deal 18% more damage to monsters at light level 5 or below | Deal 33% more damage to monsters at light level 5 or below | Deal 48% more damage to monsters at light level 5 or below |
-| `auram:nightowl/winter_hide` · Winter Hide | Defeat an Alpha Yeti in the Twilight Forest. `alpha_yeti` | Take 45% less freezing damage | Take 75% less freezing damage | Take 100% less freezing damage |
-| `auram:nightowl/twilight_recovery` · Twilight Recovery | Defeat a Lich in the Twilight Forest. `lich` | Monster damage can restore 4 health when it leaves you below 40% health, once every 75 seconds | Monster damage can restore 4 health when it leaves you below 40% health, once every 55 seconds | Monster damage can restore 4 health when it leaves you below 40% health, once every 40 seconds |
+| `auram:nightowl/dusk_hunter` · Serpent's Wake | Defeat a Naga in the Twilight Forest. `naga` | Dash in a curve through forest smoke | Steer around obstacles and clear a trail for friends | Raise a wall of scales against pursuing monsters |
+| `auram:nightowl/winter_hide` · Yeti Mantle | Defeat an Alpha Yeti in the Twilight Forest. `alpha_yeti` | Catch freezing cold before you freeze solid | Spend the cold to slam an ice ridge toward a target | Throw a chilled monster into the ridge to shatter it |
+| `auram:nightowl/twilight_recovery` · Lich's Last Trick | Defeat a Lich in the Twilight Forest. `lich` | At 40% health or less, leave a mirror image to draw the next monster hit | Shatter the struck image to heal for the hit | Raise three images that each fire a bolt back when struck |
+
+Tap **Adapt action** on foot to dash. Look to steer, or crouch at the start to raise scales. Cooldown: 8 seconds. A dash stops at obstacles and respects forest progression.
+
+Yeti Mantle catches cold automatically. Tap **Adapt action** on the ground to slam, then aim at a chilled monster and tap again to throw it. No cooldown. Mirrors last 6 seconds. Tap **Adapt action** near a cracked mirror to heal. The next set can appear after 30 seconds.
 
 | Quest | Prerequisites | Adapt XP / Knowledge / Power | Fixed items | Roll |
 | --- | --- | --- | --- | --- |
@@ -238,7 +272,9 @@ The Minoshroom quest grants `progress_labyrinth`; the Knight Phantom quest grant
 | Rare | lich | `minecraft:golden_carrot` (10, 5), `minecraft:arrow` (32, 5), `twilightforest:torchberries` (16, 4), `minecraft:golden_apple` (2, 4), `minecraft:iron_ingot` (12, 3) |
 | Epic | highlands | `twilightforest:charm_of_life_1` (1, 5), `twilightforest:carminite` (8, 4), `twilightforest:arctic_fur` (16, 4), `minecraft:golden_apple` (5, 3), `minecraft:golden_carrot` (32, 3) |
 
-## Verification
+## Earlier Journal verification
+
+These checks covered the original Journal and reward flow, not the redesigned rank effects.
 
 The isolated Forge 47.4.10 server loaded eight chapters, 72 quests, 64 fieldwork advancements and 24 reward tables. Two connected test players exercised personal arrival and party reward gating. The fixture physically traveled to all eight realms, fired the native Blaze kill criterion both outside and inside the Nether, and staged the remaining fieldwork proofs to check all 72 quests and claim every reward tier. It checked 100 silent residence XP per 24,000 survival ticks, progress after a server restart, and the paid ranks for all 24 adaptations.
 

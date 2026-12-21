@@ -38,13 +38,37 @@
           }
         }
       }
+    },
+    "witness_4": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {"type": "atum:nomad"},
+        "player": {"location": {"dimension": "atum:atum"}}
+      }
+    },
+    "witness_5": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {"type": "atum:sergeant"},
+        "player": {"location": {"dimension": "atum:atum"}}
+      }
+    },
+    "witness_6": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {"type": "atum:bandit_warlord"},
+        "player": {"location": {"dimension": "atum:atum"}}
+      }
     }
   },
   "requirements": [
     [
       "witness_1",
       "witness_2",
-      "witness_3"
+      "witness_3",
+      "witness_4",
+      "witness_5",
+      "witness_6"
     ]
   ],
   "conditions": [

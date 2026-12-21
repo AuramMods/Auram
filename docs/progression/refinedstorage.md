@@ -30,17 +30,31 @@ Register `auram:storagous` with the Controller icon. Open the Journal after a re
 
 Build clusters for materials and bootstrapping, item storage, fluid networks, transfer and redstone, crafting and processing, wireless and security, physical utility, and optional installed add-ons. Reach native hardware through exact shaped recipes and advance decisive tests through functioning devices. Provide manual personal Knowledge and XP rewards, three tiered supply tables, and two separate Power projects for a network operator and an automation workshop. Keep creative-only equipment outside the ordinary chapter.
 
-| Adaptation | Personal fieldwork | Rank I, II and III |
-| --- | --- | --- |
-| Bus Calibration | Complete an actual transfer on an owned Importer or Exporter | Reduce the native base bus transfer interval by 15%, 25% or 40%, rounded up to whole ticks. |
-| Disk Service | Move real item or fluid stock through an owned Disk Manipulator | Reduce the native Disk Manipulator interval by 15%, 25% or 40%, preserving the configured direction, filters, and move amount. |
-| Crafter Timing | Complete an actual native crafting step on a Crafter you own | Reduce the eligible base Crafter interval by 15%, 25% or 40% after its stock upgrades. Keep the native successful-updates limit. |
-| Signal Tuning | Open a linked wireless tool successfully | Increase the permitted transmitter range by 20%, 35% or 50% for that client’s linked tool. Keep active transmitter, dimension, network, battery and permission checks. |
-| Wireless Efficiency | Commit a real paid wireless action | Reduce actual per-action battery charges by 10%, 18% or 26%, rounding up and keeping the native minimum opening charge check and out-of-energy behavior. Include the installed Wireless Crafting Grid owner path. |
+Each power costs 3, 3 and 4 Knowledge before modifiers. Only the first rank uses Power. Use a working, accessible Grid. These powers do not change bus or crafting speed, wireless range or battery costs.
+
+#### Sorting Pouch
+
+Move stock through your own Importer or Exporter. Hold an Improved Processor offhand and sneak-use a sample on an Importer. Repeat to forget it. Open a Grid on the same network to send matching new pickups to the inventory facing the Importer. The items stay in your inventory until they fit and pass its filter. Rank II allows eight routes. At III open a charged Wireless Grid in range to dock, paying the usual insertion cost per stack.
+
+#### Loadout Disk
+
+Move stock through your Disk Manipulator. With an Improved Processor offhand, sneak-use the top of a Grid to save your hotbar. Use a side to exchange it. Leave space for outgoing items. Rank II saves armor, food and energy tools too. Wear and charge must match. At III use the bottom face to request missing supplies from the Crafter. Swap when ready.
+
+#### Rain Check
+
+Complete an autocraft in your Crafter. Hold a Pattern offhand and sneak-use a sample output on the Grid. Your stack size sets the requested count. Stay within eight blocks for up to a minute. Repeat to check or start, or use an empty main hand to cancel. II lists missing parts. III reserves incoming stock and starts automatically. One reservation per network, up to 128 parts.
+
+#### Signal Trail and Network Magnet
+
+Open a Wireless Grid for Signal Trail. Keep it linked and offhand. Sneak-use a compass on a block to read your coverage margin for a minute. At II use a feather for the nearest transmitter’s offset. At III use a Wireless Transmitter to sample its base radius at your feet. White points mark new coverage. The survey checks up to 8,192 nodes and 256 loaded transmitters.
+
+Spend wireless charge to unlock Network Magnet. With that Wireless Grid offhand and in range, sneak-use a sample on its Grid. New matching pickups go to storage unless tagged for an Importer. Repeat to stop or choose a different sample to replace it. At II select a stack of at least two identical items to keep one full stack and send only the excess. At III this mode also tops up the selected food, arrows or blocks from storage. Each transfer spends wireless charge. Only saved loadouts survive logout or dimension changes.
+
+Loading tips: `minecraft/kubejs/assets/auram/tips/refinedstorage/`.
 
 Use personal server-side receipts for wire and grid interactions, actual item and fluid storage changes, committed bus transfers, completed crafting steps, disk migration, and successful wireless work. For native scheduled devices, the persisted owner must be online, eligible, and active on that skill. Absent owners leave their devices at the built-in rate. Use separate bounded repeating budgets. Use the normal job scheduler and transaction paths, which decide capacity, ingredients, redstone gating, and permissions.
 
-Validate in an isolated Forge instance with a real powered network and real player inventories. Use a deliberate native failure to test each critical positive receipt. Cover item and fluid movement, disk identity, actual autocrafting output, a wireless open inside and outside the rated radius, the battery reduction, and the preservation of stock settings when the owner toggles an adaptation off. Boot with add-ons, without add-ons, and without the base mod wherever applicable. Test the Journal and reward claims, saved work, and muted background rendering using the final production jar.
+Validate in an isolated Forge instance with a real powered network and real player inventories. Use a deliberate native failure to test each critical positive receipt. Cover item and fluid movement, disk identity, actual autocrafting output, a wireless open inside and outside the rated radius, normal wireless transfer costs, and the preservation of stock settings when the owner toggles an adaptation off. Boot with add-ons, without add-ons, and without the base mod wherever applicable. Test the Journal and reward claims, saved work, and muted background rendering using the final production jar.
 
 ## Shipped chapter and gameplay XP
 
@@ -132,7 +146,7 @@ All five adaptations have initial cost 1, base cost 2, and three ranks. Ratings 
 
 The Journal awards 1017 Storagous XP, 192 Knowledge, and 2 Power across the chapter.
 
-## Verification
+## Verification (before the redesign)
 
 The dedicated Forge 47.4.10 fixture used the exact AuramCore 1.0.174 production jar and the installed storage releases. Five real server-player profiles verified discovery by crafting, by opening a working Grid, and from a returning player’s recorded craft. A loose Controller, a loose processor, and the stock possession advancement left the Journal hidden. A normal powered Controller found 11 real nodes. The Grid round trips measured actual item balances and one bucket of fluid. Both owned buses moved native items and fluids between distinct inventories or tanks. An empty input earned no receipt. At stock, ranks I through III, and disabled, each measured item bus moved at 9, 8, 7, 6, and 9 ticks.
 

@@ -105,26 +105,30 @@ from the installed Botania jar and its matching [450 source release](https://git
 
 ## Elven adaptations
 
-IDs below use `auram:elven/<id>`. Each line displays a dedicated icon.
-Adapt's default Knowledge costs for ranks one through three are **3, 3 and 4**,
-with **one Ability Power** while the adaptation is active. Native prerequisites
-are validated on purchase and when evaluating an active effect.
+Earn the unlock yourself. Ranks I, II and III cost 3, 3 and 4 Knowledge
+before modifiers. One power uses one Power slot, even at rank III.
+Each rank keeps the earlier effects. Use Alt+Adapt to choose an action
+and Ctrl+Adapt to mute prompts. Sneak+Adapt can change the action.
 
-| Adaptation | Purchase milestone | Rank 1 / 2 / 3 | Scope |
-| --- | --- | --- | --- |
-| Petal Keeper (`petal_keeper`) | Finish an Apothecary recipe credited to the player | One wheat seed back every 8 / 6 / 4 eligible crafts | Counts only wheat seeds actually used as reagents. Preserves the normal craft and consumes seeds before the next recipe. |
-| Mana Steward (`mana_steward`) | Obtain a Runic Altar | Fill at 6 blocks / transfer mode at 9 / exact mana and capacity at 12 | Sneak and point a held Wand of the Forest at a loaded Mana Pool. One reading per second. |
-| Runescribe (`runescribe`) | Finish a Runic Altar recipe with the wand | One Livingrock back every 10 / 7 / 5 crafts | Refunds one consumed catalyst on the recorded count. Native rune handling and mana use remain as Botania defines them. |
-| Living Armorer (`living_armorer`) | Obtain Terrasteel | 8% / 16% / 24% less incoming armor wear | Manasteel, Elementium and Terrasteel armor. Fractional savings use stochastic rounding before Botania's mana-repair routine. |
-| Canopy Step (`canopy_step`) | Open Alfheim or possess an already upgraded Lexica | 10% / 20% / 30% lower remaining fall damage | Requires a worn Botania sash. The normal sash fall-distance buffer still applies. |
-| Gaia Resolve (`gaia_resolve`) | Defeat a Guardian of Gaia | 5% / 10% / 15% less Guardian-attributed damage | Checks the actual damage source entity. Summoned mobs and hazards with another source keep full damage. |
+Returning players can open Skills, select a power marked **Review** and
+choose **Keep rank** or **Full refund**. The effect waits for your choice.
+The refund uses the recorded payment, not the price of a new purchase.
 
-The first two craft signals come from native reagent consumption and the
-successful wand finish. Alfheim records the player only after the Pylons
-pay their opening cost. An already upgraded Lexica also qualifies. These signals cannot assign credit for past anonymous or
-automated crafts. Players who already completed fieldwork can quickly repeat
-one Apothecary craft and one Runic Altar finish. Early item tasks accept
-already-owned equipment and native advancements remain eligible.
+| Power and saved ID | Personal unlock | Control | Rank I | Rank II adds | Rank III adds |
+| --- | --- | --- | --- | --- | --- |
+| Garden Choir `auram:elven/petal_keeper` | Finish your own Apothecary craft. | Aim at a working flower and press Adapt. Sneak to toggle turns for nearby flowers of its kind. | Ask a flower why it stopped working. | See which flowers compete for the same food or space. | Give them turns, so one flower cannot starve the rest. |
+| Mana Steward `auram:elven/mana_steward` | Obtain a Runic Altar. | Adapt with a Wand of the Forest at a pool or spreader. At III select a bare spreader, sneak at a block to route above it, then select a pool or Flux lens. | Read a pool's exact mana and see which bursts reach it. | Trace wasted bursts to the block that stopped them. | Bend a stream around the blockage with the Wand of the Forest. |
+| Rune Circle `auram:elven/runescribe` | Craft a rune. | Adapt with petals at a bare spreader, then at each pool. Spend one petal per pool. Sneak at the spreader to clear. | Draw a rune in petals to tell a spreader where to fire. | Switch destinations when the first pool fills. | Split one burst across a ring of pools according to need. |
+| Petal Guard `auram:elven/living_armorer` | Obtain Terrasteel. | Block a hit with a shield in Botania armor. A wall costs 200 mana and lasts up to 5 seconds. At III, lower your shield to fire. | Spend armor mana to grow a thorn wall where you block. | Root attackers that strike it. | Release the thorns as a volley when you drop your guard. |
+| Bifrost Runner `auram:elven/canopy_step` | Open the Alfheim portal. | Adapt with the Wand of the Forest to start or stop. Sprint to spend 50 mana per step. | Spend mana to run across a rainbow bridge in midair. | Bank into a turn or climb by looking up. | Leave the bridge behind for your companions to cross. |
+| Mirror Garden `auram:elven/gaia_resolve` | Defeat Gaia. | Aim a mystical flower at the ground and press Adapt. Stay within 16 blocks for up to 20 seconds. At II, press again to step through. | Plant a decoy that draws the next volley of Gaia missiles. | Step through the flower to dodge the volley. | Bloom a ring of decoys that can also draw ordinary monsters. |
+
+Mana Steward needs the altar itself. Finding a rune or an Elven Lexicon
+can earn Botania's advancement, but won't unlock the power on a new save.
+For Flux Siphon, aim at an unpowered Mana Prism with a lens beside exactly
+one Recharge Pedestal. One burst buys one draw within 20 seconds, two chunks
+from the pedestal toward the prism. The operator still needs a vessel and
+3 vis in the wand. The gardener and the operator can be different players.
 
 ## Gameplay XP
 
@@ -132,6 +136,7 @@ already-owned equipment and native advancements remain eligible.
 | --- | --- | --- |
 | Craft a Botania item in a crafting grid | 4 plus occupied ingredient slots | Crafter. Two or more occupied slots. Up to 120 XP per five-minute window. |
 | Petal Apothecary | 12 | Player whose successful seed completes the recipe. Up to 240 XP per window. |
+| Obtain a Runic Altar or Terrasteel Ingot | 12 | Once per item type per player. |
 | Runic Altar | 16 plus 1 per 1,000 mana, capped at 36 | Player who finishes the recipe. Up to 240 XP per window. |
 | Mana Pool infusion | 6 plus 1 per 2,000 mana, capped at 24 | Player attributed by Botania on completion. Up to 240 XP per window. |
 | Terrestrial Agglomeration | 45 | Player attributed by Botania on completion. Up to 240 XP per window. |
@@ -258,7 +263,7 @@ The chapter grants 1,205 Skill XP, 72 Knowledge, and 1 permanent Ability Power i
 Each table contains repeat supplies from its own progression bracket.
 The native milestones follow the player and the Journal shares completion with their FTB team.
 
-## Playtest and delivery
+## Playtest and delivery before the redesign
 
 The Forge 47.4.10 production build passed all 101 unit tests. AuramCore
 1.0.110 was tested with the installed Botania, Adapt, FTB Quests and

@@ -59,15 +59,28 @@ Use three reusable reward tiers. Common supplies should be Menril starter stock,
 
 Use bounded per-action XP through AuramCore. Credit personally inserted raw material, a successful manual press stroke followed by a committed recipe, the actual output from a Basin, a paid Mechanical Machine batch, a program written to a real Variable Card, a committed part placement, meaningful native auxiliary card handling and the first completed session at each kind of working terminal. Repeat XP is limited per activity and shared across equivalent batch variants. A simulated output, empty UI preview, failed part attempt, teammate's idle rig or fake player has no XP. Allow limited one-time discovery credit for the actual native recipe or circuit milestones. Record a newly written Var ID by work category so touching the same card with the same expression is not a source of additional XP.
 
-| Adaptation | Unlock evidence | Rank I / II / III |
-| --- | --- | --- |
-| Press Momentum | Complete a native manual press batch | Add one / two / three extra pressure steps to a valid landing on a loaded recipe, capped at the original bottom. Native fall threshold, contact geometry, material and reset stay in force. |
-| Resin Tempering | Personally cast or extract a completed native Basin result | A personally supplied manual Drying Basin batch targets 90% / 83% / 75% of recipe time, rounded up. Native heat hazards, fluid quantity, output and recipe check remain active. |
-| Frugal Drives | Contribute to a paid Mechanical Machine batch | Pay 90% / 82% / 75% of the configured FE rate on paid ticks in an attributed batch, rounded up to at least one FE for a nonzero rate. |
-| Timed Strokes | Complete a Mechanical Drying Basin batch as the identified contributor | A personally fed powered batch targets 92% / 84% / 76% of its usual paid ticks, rounded up to a minimum of one positive tick. The native finalization simulation and item and fluid payment remain required. |
-| Circuit Survey | Author an expression and successfully add a reading part | Sneak and tap a loaded local cable using the native wrench. Rank I reports attached parts and face, rank II adds channel and update settings, and rank III adds network size and upkeep. Uses the existing block interaction and produces a private report. |
+Earn each unlock yourself. Each power takes one Power slot. Ranks cost 3, 3 and 4 Knowledge before discounts. To tap, sneak and left-click once with an Integrated Dynamics Wrench, except when using Menril. No cooldown.
+ Existing saves keep the same IDs. Prior unlocks can carry over through the save upgrade. A party quest alone does not unlock a power.
 
-Both machine speed benefits operate only while the registered adaptation is active and the player still qualifies for the marked batch. Mechanical discounts combine through native tick accounting. Keep any contribution proof bound to the exact block entity instance and the inserted input so automation, replaced materials or unrelated stacks cannot inherit a player's claim. A completed recipe clears the one-batch claim. Explain the supported manual input paths and additional test limits in the delivery record.
+#### Circuit Survey (`auram:integrator/circuit_survey`)
+
+Program an operator card and install a Reader. Tap a Logic Cable to see parts, ticks between updates and energy per update. At II, tap the face with a Writer or Display, or hold an operator card in your off hand. Follow the card numbers to the first failed expression. At III, tap a Writer or Display with a constant card in your off hand. Each trial replaces just one input in a copy. The real card and machine stay untouched. Use a number, true or false, or up to 64 characters of text. The survey stops at unsafe operations, conflicting card numbers, inaccessible parts or unloaded chunks.
+
+#### Foot Switch (`auram:integrator/press_momentum`)
+
+Land on a working Squeezer. Tap it with an empty off hand. Its comparator now sends 5 for a jump or 15 for a fall for half a second. Stay within 64 blocks. At II, tap again, make up to eight landings and tap to lock a short code. Eight landings lock automatically. One person must repeat the code with less than five seconds between steps. At III, try it on a pressure plate connected by a level trail of redstone dust. Tap the Squeezer with a stick in your off hand to clear it.
+
+#### Amber Snapshot (`auram:integrator/resin_tempering`)
+
+Pour Menril resin into a Drying Basin and finish the cast. Tap a cable with **one Crystallized Menril Block** instead of the Wrench and a card in your off hand. Tap again to compare. At II, keep holding both to freeze the inputs when the expression fails. At III, empty your off hand and tap to step through the last ten changes. Use a stick in your off hand to erase the record.
+
+#### Variable Lens (`auram:integrator/frugal_drives`)
+
+Run a Mechanical Squeezer with your own input. Hold a copy of a card on the grid in your off hand and tap a mechanical machine. Only you see the reading. Stay within 32 blocks. Tap again to remove it. At II, check the label for missing ingredients, power or output space. At III, tap with a compass in your off hand to jump to the Reader behind a failed card reading. You need one clear source and a safe place to stand.
+
+#### Batch Promise (`auram:integrator/timed_strokes`)
+
+Finish a Mechanical Drying Basin batch with your own input. Tap a Mechanical Drying Basin with one blank variable card in your off hand. Put the resulting card in a Display or Writer. It turns true once for one second on completion. Stay within 64 blocks. At II, before inserting the card, tap up to seven more machines with it to wait for all of them. At III, after a power cut, restore power and tap with a redstone torch in your off hand. Only unfinished work restarts. Tap with a stick in your off hand to cancel.
 
 ## Runtime receipts and rank details
 
@@ -84,9 +97,9 @@ Both machine speed benefits operate only while the registered adaptation is acti
 | Crafting Interface | Changed supplied card has a slot recipe in the live network recipe index | 18 | Once per player |
 | Terminal use | Opened a valid fixed, portable or Jobs menu, or first use of a battery-backed Energy tab | 10 per menu type, 13 for Energy | Once per personal session milestone |
 
-The adaptations have IDs `auram:integrator/press_momentum`, `auram:integrator/resin_tempering`, `auram:integrator/frugal_drives`, `auram:integrator/timed_strokes`, and `auram:integrator/circuit_survey`. Their Adapt configuration uses initial cost 1, base cost 2 and three ranks. At stock machine settings, Frugal Drives charges 72, 66, and 60 FE per paid tick. Timed Strokes adjusts a 15-tick recipe duration to 14, 13, or 12 ticks. The machine's initial −1 progress step remains part of the stock accounting. Resin Tempering scales the Menril Basin's native 150-tick threshold to 135, 125, or 113 ticks. One extra native update performs the cast after that threshold is reached.
+Machine speed and energy use stay at their normal settings.
 
-A manual press tracks the raw material stack present on the successful stroke. Manually pour fluid into an empty Basin with its native bucket interaction to create a contribution. Manual output collection can also prove a native cast that was produced by direct Squeezer transfer in the current loaded Basin. Hand-load an empty input slot in the Mechanical Squeezer or personally pour the Mechanical Drying Basin. Those benefits apply to the attributed loaded batch while its contributor remains eligible and within 16 blocks in the same level. Ordinary automation retains native behavior. In-flight attribution is tied to the loaded block entity and exact input, while completed recipes and rank purchases survive reconnect. Earlier unsupported machine activity can qualify by repeating the appropriate real action.
+A manual press tracks the raw material stack present on the successful stroke. Manually pour fluid into an empty Basin with its native bucket interaction to create a contribution. Manual output collection can also prove a native cast that was produced by direct Squeezer transfer in the current loaded Basin. Hand-load an empty input slot in the Mechanical Squeezer or personally pour the Mechanical Drying Basin. Credit applies to the attributed loaded batch while its contributor remains eligible and within 16 blocks in the same level. Ordinary automation retains native behavior. In-flight attribution is tied to the loaded block entity and exact input, while completed recipes and rank purchases survive reconnect. Earlier unsupported machine activity can qualify by repeating the appropriate real action.
 
 ## Quest ledger
 
@@ -168,13 +181,13 @@ The tables each pay one weighted stack. Use Common after a player has starter Me
 | Rare Network Stock | Logic Cable ×12 (6), Variable Card ×16 (6), Crystalized Menril Chunk ×18 (5), Menril Log ×24 (5), Redstone ×14 (4), Menril Planks ×32 (4) | Run the Mechanical Squeezer, Crystallize Liquid Chorus, Bring the Operands into Scope, Repeat an Omni Group ID, or Register an Actual Recipe |
 | Epic Commissioning Spares | Crystalized Menril Block ×4 (6), Logic Cable ×32 (6), Variable Card ×48 (5), Menril Log ×48 (5), Redstone Block ×4 (4), Menril Planks ×48 (4) | Commission the Menril Workshop or Commission the Controls Network |
 
-The chapter is under `minecraft/config/ftbquests/quests/chapters/integrateddynamics.snbt`. Its table IDs and live definitions are in `minecraft/config/ftbquests/quests/reward_tables/integrateddynamics_*.snbt`. Twenty-two original Tips cover Menril production, FE, variables, connector groups, job diagnosis and storage. They live under `minecraft/kubejs/assets/auram/tips/integrateddynamics/`.
+The chapter is under `minecraft/config/ftbquests/quests/chapters/integrateddynamics.snbt`. Its table IDs and live definitions are in `minecraft/config/ftbquests/quests/reward_tables/integrateddynamics_*.snbt`. Twenty-seven original Tips cover Menril production, FE, variables, connector groups, job diagnosis and storage. They live under `minecraft/kubejs/assets/auram/tips/integrateddynamics/`.
 
-## Verification and delivery
+## Earlier release verification
 
 Verified AuramCore 1.0.169 on Forge 47.4.10 with the three installed Cyclops modules. All 138 Core tests passed. The dedicated lab used separate real ServerPlayer profiles for the held book, native Book of Holding transformation, early crafting, saved craft stats and a player carrying incidental Menril. The first four discovery paths enrolled their players. Loose Menril, the generic possession advancement and the guide stored outside either hand left the chapter hidden.
 
-The native fixture loaded and landed on the Squeezer, collected cast resin, paid for powered processing, checked FE shortfall and a full output at the native output validation check, and tested machine adaptations through all three ranks. With Rank III Frugal Drives, a 60 FE reserve could pay the first tick. Disabling Frugal Drives and Timed Strokes restored stock energy and duration on the same native entry points. The player wrote real integer, addition, Redstone Value and Oak Planks cards, used a Display Panel, performed a Wrench survey, opened working fixed Storage and Jobs Terminals, and registered a Recipe on an actual Crafting Table interface. A blank Recipe card earned no gameplay receipt. The network had no item storage provider. Both commissioning capstones used those genuine work receipts.
+The earlier fixture verified native batch attribution, Variable Cards, terminals and the Jobs interface. The redesigned ranks use the separate CircuitSurveyFixture in AuramTechProgression.
 
 The FTB fixture traversed all 63 quests and manually rolled all 13 reward links. Two teammates each claimed their own two Power rewards once. The unassigned teammate could claim Integrator XP only after personal discovery. It verified separate XP and Knowledge claims and reload retention of enrollment, machine and crafting receipts, Rank III and claimed Power. Twenty elective proofs were supplied to the FTB graph fixture for layout and reward progression, including portable linking, the advanced card devices, some Reader and Writer roles, and connector placement. Full paid item autocrafting requires an item storage provider. Separate dedicated servers booted with Dynamics alone and with all Cyclops modules absent.
 

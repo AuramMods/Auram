@@ -212,17 +212,16 @@ late infusion. Village and garden paths teach Fletching, merchant
 exchange, tall crops and actual animal transport. A player with an old
 enchanting setup can start the other branches independently.
 
-Perks use native successes as their personal prerequisites and
-have three ranks.
+Earn each unlock yourself, even with the Journal closed. A prior personal unlock counts for the same save key. Ranks add to one another and cost 3, 3 and 4 Knowledge before modifiers. Each power uses 1 Power in total. The old bonuses no longer apply.
 
-| Adaptation | Unlock action | Effect by rank |
-| --- | --- | --- |
-| Economical Inscription | Complete a paid enchant | Spend 5%, 10%, or 15% fewer XP points at Apotheosis’ table. Minimum XP level and lapis use stay at the native values. |
-| Reclaimer’s Eye | Actually reclaim rarity material | Up to one more matching rarity material with a 15%, 30% or 45% chance. The recipe’s intact-item yield sets the ceiling. |
-| Gemcutter’s Hand | Make any accepted cut | Return 1, 2 or 3 Gem Dust from a paid cut, leaving at least one dust spent. Native eligibility and other inputs apply. |
-| Spawner Handling | Silk-harvest an Apotheosis spawner | Cut the extra spawner durability charge by 10%, 20% or 30% of its stock value. |
-| Measured Draught | Get an active effect from a potion charm | 10%, 20% or 30% chance that an accepted refresh spends no charm durability. |
-| Fletcher’s Batch | Take a paid Fletching result | Add one, two or three to the produced standard, Broadhead or Obsidian Arrow batch. |
+Press Adapt for the action shown. Alt + Adapt cycles choices. Ctrl + Adapt mutes the prompt. Sneaking changes specific actions. Unless stated otherwise, powers add no cooldown. Tips: `minecraft/kubejs/assets/auram/tips/apotheosis/`.
+
+- **Held Offer** (`auram:apotheology/economical_inscription`): Enchant at the table. Inspect a new offer, close the table, then aim at it and press Adapt holding 1, 2 or 3 lapis to pin that row. Repeat to clear. Keep the original Eterna or higher and the same enchanting seed. II lists shelves whose removal would break the pin. III accepts another compatible item. Pay the table’s current XP and lapis price.
+- **Heirloom** (`auram:apotheology/reclaimers_eye`): Salvage rarity material. At a Salvaging Table hold an unsocketed donor with matching gear of the same rarity offhand. Sneak + Adapt cycles trades. Adapt consumes the donor to transfer an affix instead of taking scrap. II keeps it through the next paid reforge. III lets you replace a different affix with one from a second donor after that reforge.
+- **Split Setting** (`auram:apotheology/gemcutters_hand`): Cut a gem. At a Gem Cutting Table hold socketed gear with a spare gem offhand. Adapt spends the gem to give one socket a second facet. Press Adapt away from the table to flip it. II lets you use Sneak + Adapt to switch on draw or shield raise. III flips all equipped pairs together.
+- **Keeper's Bell** (`auram:apotheology/spawner_handling`): Silk Touch a spawner. Aim a bell at it and press Adapt to pause or wake it. Stay within 32 blocks. II adds a limit of 3 mobs within 8 blocks. III lets you link up to 6 spawners with Sneak + Adapt. Press Adapt into the air to start a wave from each room in turn. Kill the batch to advance.
+- **Potion Reflex** (`auram:apotheology/measured_draught`): Use a Potion Charm. Press Adapt with a disabled charm to cycle fire, fall, health loss and off. Each trigger costs normal charm wear. II lets you aim at a friend to protect them instead. They press Adapt to accept and stay within 8 blocks. III lets you hold a second disabled charm offhand during setup. It fires when the first effect ends.
+- **Trick Fletching** (`auram:apotheology/fletchers_batch`): Fletch arrows. At a Fletching Table press Adapt with an arrow and string offhand. Shoot it with a bow, then sneak under the embedded arrow to climb for up to a minute. II accepts an iron nugget instead of string to pin a grounded monster for 5 seconds. III lets you sneak at either end of two rope shots up to 32 blocks apart to ride between them. Even Infinity spends the arrow.
 
 Paid work and field discoveries provide the main XP. One-time proofs
 record the work, the Journal opens the next routes, and repeat activity
@@ -280,11 +279,9 @@ a recognized item through gameplay. Earlier versions did not persist the
 player responsible for most paid bench operations, so those specific
 receipts come from work under this release.
 
-The six adaptations have their own 16×16 icons, purchase cost 1 with
-base cost 2, and require the personal work described above. All six
-respect native transaction guards. The small Fletching bonuses apply to
-standard, Broadhead, and Obsidian Arrow outputs. Other arrow recipes keep
-their native output. Per-rank effects are listed in the design table.
+The six powers keep their 16×16 icons and save keys. Fletching recipes
+give their normal output. To make a trick arrow, spend string or an iron
+nugget at the table after crafting the arrow.
 
 ## Quest ledger
 
@@ -382,7 +379,7 @@ personal Apotheology discovery to claim Apotheology XP or Knowledge.
 Each completed capstone offers one separately claimed point of global
 Adapt Power to each party member with a ready Adapt profile.
 
-## Forge verification
+## Earlier chapter verification
 
 The dedicated-server fixture used the production AuramCore 1.0.146 jar,
 the installed Apotheosis build and its pack config, and actual Forge
@@ -398,13 +395,13 @@ Ancient Endersurge cutting, salvage, Rare and Mythic reforging,
 augmentation, socketing and withdrawal, Spawner handling and modifiers,
 Capturing V, live brewing, Fletching and its XP cap, a generated cache,
 a native boss and its trophy, a paid Wanderer trade, and an Ender Lead
-capture and release. All ranks were purchased and observed after their
-personal unlocks. The team verified separate claims, both capstones,
+capture and release. The rank checks covered the former powers.
+The team verified separate claims, both capstones,
 and duplicate prevention.
 
 The combined Forge boot loaded eight chapters, 431 quests, and 24 tables.
 All 131 AuramCore unit tests passed.
 
 A clean restart retained the player's discovery and both capstone claims,
-Economical Inscription rank III, native augmentation and Ender Lead
+the former inscription rank, native augmentation and Ender Lead
 receipts, and a different player's explicit unassignment.

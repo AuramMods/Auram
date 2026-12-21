@@ -59,16 +59,33 @@ The Journal opens into independent work areas. Its cross-module routes teach pre
 
 Award the first meaningful named craft and real tool use, qualifying ore and crop harvests, positive paid batches, generator production, received fluid and underwater breathing. Bulk output counts as one action. Cap repeatable XP by family within the established five-minute gameplay window. Exclude creative, fake players, mere inventory, stalled batches, previews and anonymous machinery. No double credit between discovery and the native event. For machine-bound effects, use the online eligible player who placed the device. Keep that association on the block entity. Existing players can replace a legacy machine to record their ownership, and named saved crafts and existing held gear remain valid evidence where the quest is about obtaining equipment. The recorded operator will earn work XP when their device runs, including legitimate automation.
 
-Each adaptation has three ranks and one Power cost. The qualification is a personal native receipt and remains required for the active effect.
+Learn each power through your own work. Spend 3, 3 and 4 Knowledge, with one Power for the first rank. Use Adapt for the action, Alt + Adapt to choose and Ctrl + Adapt to mute. These powers leave normal tool and machine costs alone.
 
-| Adaptation | First personal work | Ranked effect |
-| --- | --- | --- |
-| Calibrated Process | Finish one eligible machine batch | Spend 5 / 10 / 15 percent less RF on future positive-energy recipes. Round in whole units, preserving a one-unit minimum. |
-| Heat Recovery | Generate power in a Dynamo | Get 5 / 10 / 15 percent more recoverable energy from the next real fuel payment. Transfer and output capacity follow the original generator. |
-| Lean Drive | Spend RF mining with the Fluxbore or Fluxsaw | Reduce the RF charged for a real tool block action by 5 / 10 / 15 percent. Leave eligibility and native range intact. |
-| Water Steward | Spend water on Thermal crops or their farmland | Reduce eligible water use by 10 / 20 / 30 percent. Keep the impact area, growth chance and native fill requirements. |
-| Pump Tuning | Move real fluid through an owned Servo | Increase the Servo's native replenishment and burst cap by 8 / 16 / 24 percent. Preserve redstone, receiver limits, fluid simulation and transfer order. |
-| Submerged Reserve | Receive an air replenishment step while riding the Underwater Minecart | Save 10 / 20 / 30 percent of air consumption rolls after applying the cart's native Respiration calculation. Preserve air bounds, travel, and refill speed. |
+#### Cold Snap
+
+Finish a Blast Chiller batch. Hold **one** snowball and press Adapt at your chiller to collect a charge. Aim at water and press again to freeze it for up to 20 seconds. At II, sneak + Adapt at a waterfall to lay up to eight spiral steps. At III, press Adapt at your ice to shatter it and push nearby monsters downstream.
+
+#### Heat Exchange
+
+Generate power in your Dynamo. Hold a Fluid Reservoir offhand and press Adapt at the Dynamo. Every 40 RF generated leaves one tick of exhaust, up to 1,600 ticks. Hold raw food and sneak + Adapt to pay its furnace time for one serving. At II, press Adapt at a Blaze Burner under a Create boiler tank to feed it 100 ticks. At III, aim at a parked, loaded cart on straight or climbing rails. Adapt spends the whole reserve (at least 20 ticks) to launch it. A friend with Heat Sink II can fill the same reservoir.
+
+#### Flux Arc
+
+Mine with a charged Fluxbore or Fluxsaw. Each use costs 200 RF. Press Adapt at an ore seam to light up to 24 exposed spaces for 20 seconds. At II aim at an armored monster to shock up to four armored targets. At III aim at an empty machine to draw up to 2,000 FE from an adjacent battery. Connect an output face to an input face.
+
+#### Rain Rail
+
+Water a Thermal crop. With a Watering Can, press Adapt at a parked Fluid Tank Minecart. Face down the strip and repeat at farmland near a rail (up to four blocks horizontally and two vertically). Send the cart past that rail. Each pass waters up to eight crops for 100 mB of water each. At II mark up to four strips, each served by its nearest rail. At III skip fully wet soil. Below 800 mB the cart heads home along straight, level track and draws water from an adjacent tank. Stay within 32 blocks. Mark again after reconnecting or changing dimensions.
+
+#### Reversible Flow
+
+Move fluid through your own Servo. With a Crescent Hammer, press Adapt at its face to drain up to a bucket from an attached machine back into the supply. This pauses the Servo for a minute. Press again to resume early. At II mark a drum with Adapt, then sneak + Adapt at the Servo to flush up to eight buckets. At III mark a second source with sneak + Adapt. Flush again to switch fluids once the line empties. Keep the line loaded, with at most 32 nodes. Filters and tank limits still apply.
+
+#### Air Line
+
+Take a breath aboard a submerged Underwater Minecart. Park it, dismount and press Adapt with a lead to attach a hose. Hold the lead within 16 blocks to draw air. Press again to disconnect. At II, sneak + Adapt to reel yourself back along a clear path. At III another diver can attach their own lead and ride back with you.
+
+Loading tips: `minecraft/kubejs/assets/auram/tips/thermal/`.
 
 Test each rank against native outputs and disabled effects, including partial transfers and failed operations. Exercise fresh discovery, historical crafts, held and selected guides, team payout, all seven routes, each tier and saved state. Inspect a background Journal view at fit-to-view and playing zoom with the regular tooltip and icons. Test without Thermal and with only a subset of its add-ons.
 
@@ -188,7 +205,7 @@ The Journal awards 1674 Thermodynamics XP, 295 Knowledge, and 1 Power across the
 
 Thirty original [Thermal Series tips](../../minecraft/kubejs/assets/auram/tips/thermal) cover the workshop, tools, transport, crops and rails. [Thermal Series Journal chapter](../../minecraft/config/ftbquests/quests/chapters/thermal.snbt)
 
-## Build and playtest
+## Build and playtest (before the redesign)
 
 AuramCore 1.0.200 passed all 144 build tests. An isolated Forge 47.4.10 dedicated test loaded the seven Thermal modules and Auram’s nine supported partner mods. It verified that a saved hammer craft and the native held Thermalpedia open the chapter and that an unrelated guide and incidental Tin leave it hidden. Actual survival placement assigned ownership to the tested equipment. The fixture ran Thermal’s native Furnace and Smelter processing, Stirling fuel consumption and Fluxduct delivery, Arboreal Extractor output, paid Fluxbore and Fluxsaw mining, Watering Can and mature crop work, Servo fills, and Underwater Minecart air logic. Empty or unpowered machines, blank plot watering, and a full incompatible fluid receiver stayed ineligible for the respective proofs. The partner checks included actual Thermal Rose Gold and Tinkers’ Slimesteel output, with nine named compatibility recipes loaded.
 

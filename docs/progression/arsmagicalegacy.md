@@ -134,27 +134,23 @@ five-minute window. Adapt's ordinary gameplay modifiers still apply.
 
 ## Archmage adaptations
 
-All six have three ranks, original 16×16 sprites, and a corresponding
-Legacy item as fallback. Adapt charges initial cost 1, base cost 2,
-and its default rank factor 0.45. Effects respect assignment and
-active ranks. Legacy keeps its own spell, target, and permission rules.
+Earn the unlock yourself. Ranks I, II and III cost 3, 3 and 4 Knowledge
+before modifiers. One power uses one Power slot, even at rank III.
+Each rank keeps the earlier effects. Use Alt+Adapt to choose an action
+and Ctrl+Adapt to mute prompts. Sneak+Adapt can change the action.
 
-| Suffix under `auram:archmage/` | Personal unlock | Rank 1 / 2 / 3 |
-| --- | --- | --- |
-| `mana_discipline` | Complete a paid spell cast | 5% / 10% / 15% faster natural mana recovery |
-| `cool_casting` | Reach native magic level 10 | 8% / 16% / 24% faster natural Burnout recovery |
-| `true_aim` | Land a Legacy projectile component | 8% / 16% / 24% faster spell projectiles |
-| `restorative_weave` | Actually restore health with Heal | 5% / 10% / 15% more health restored by Heal |
-| `aegis_layer` | Apply the personal Shield component milestone | 4% / 8% / 12% less incoming damage with the native Shield effect active, for damage that respects effects |
-| `elemental_instinct` | Defeat a true Guardian | 5% / 10% / 15% stronger native damage components against Guardians |
+Returning players can open Skills, select a power marked **Review** and
+choose **Keep rank** or **Full refund**. The effect waits for your choice.
+The refund uses the recorded payment, not the price of a new purchase.
 
-Recovery boosts act inside the existing natural tick. They leave caps and
-other sources of restoring resources in place. Restorative Weave applies
-to the healing path and leaves the undead damage path unchanged. The
-guardian bonus applies to the Legacy damage component, including when its
-damage type comes from Minecraft. It keeps each Guardian's individual
-immunities and vulnerabilities. Historical native-level and cast evidence
-can unlock their corresponding perks after returning to Auram.
+| Power and saved ID | Personal unlock | Control | Rank I | Rank II adds | Rank III adds |
+| --- | --- | --- | --- | --- | --- |
+| Held Spell `auram:archmage/mana_discipline` | Pay for a spell cast. | Press Adapt with a single-cast spell to pay its full cost. Release it with Adapt before death, logout or dimension travel. | Pay for a spell now and release it while your hands are full. | Set it to fire when you land or block. | Hold two spells and pick one to release. The other stays ready. |
+| Burnout Nova `auram:archmage/cool_casting` | Reach magic level 10. | Press Adapt with at least 1 Burnout. Look down to launch. Hold a spell to add your strongest element. | Vent half your Burnout in a blast that knocks enemies away. | Aim the blast down to launch yourself. | Pour it into a spell to give the blast your dominant element. |
+| Bent Light `auram:archmage/true_aim` | Land a projectile spell. | Hold a spell and press Adapt before casting. Aim for up to 8 seconds. Press again to release. | Steer a spell projectile while it flies. | Hold it still in midair until you release it. | Keep three shots circling you and fire them as a volley. |
+| Life Thread `auram:archmage/restorative_weave` | Heal an injury. | Aim at a crouching ally facing you and press Adapt. Cast Heal on yourself while they are hurt and within 48 blocks. | Link your Heal spell to a distant ally before they run into danger. | Keep healing through cover until the thread breaks. | Split each heal between the two most injured allies on the thread. |
+| Spell Catcher `auram:archmage/aegis_layer` | Cast Shield. | Keep Shield active. At II, hit a monster in melee. At III, press Adapt to spend the Shield on a wave instead. | Catch a hostile spell on your Shield to block its damage. | Add the captured element to your next hit. | Crack the Shield to release a wave of the captured element. |
+| Guardian's Lesson `auram:archmage/elemental_instinct` | Defeat a Guardian. | Press Adapt with a Crystal Wrench to choose or cast. Each attack costs 50 mana. Wait 5 seconds between attacks. | Spend mana to cast a signature attack from a Guardian you defeated. | Infuse the attack with your own affinity. | Combine two learned attacks, such as a blizzard inside a whirlwind. |
 
 ## Tiered Journal rewards
 
@@ -181,7 +177,7 @@ for the Tips mod. They cover the Compendium, early runes, altar work,
 Etherium, affinity, and the Guardian hunts. Some also appear in the loading
 rotation before a player discovers the chapter.
 
-## Verification
+## Verification before the redesign
 
 AuramCore 1.0.128 passed 123 automated tests. An isolated Minecraft
 1.20.1 Forge 47.4.10 client ran in the background with audio and the

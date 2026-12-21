@@ -86,18 +86,48 @@ once per gem, and a successful inventory recharge pays 12 once.
 Offline or anonymous automation, simulated insertion, creative mode,
 spectators, and fake players receive no credit.
 
-| Adaptation ID | Unlock proof | Rank I / II / III |
-| --- | --- | --- |
-| `auram:archival/resonant_meter` | Grow a real cluster on your Resonator | Add 1 / 2 / 3 extra growth ticks per ten ticks of continuous operation while you are online. A paused Resonator resumes its saved progress. |
-| `auram:archival/splinter_tray` | Bash quartz and actually produce a Sliver | Add 2 / 4 / 6 Slivers to a successful multi-Sliver shatter. Preserve the original odds and ordinary single-Sliver result. |
-| `auram:archival/dust_sieve` | Take a real Radiant Dust cut from the Gem Cutter | 10% / 20% / 30% chance of one bonus dust after a standard one-quartz, two-dust batch. |
-| `auram:archival/stacks_runner` | Manually route an item through an accepting Brazier | 2 / 4 / 6 seconds of Speed I on successful manual routing. |
-| `auram:archival/amphora_current` | Transfer fluid with a linked Amphora in hand | 5 / 10 / 15 seconds of Water Breathing after a successful handheld transfer. |
+Earn the unlock yourself. Ranks I, II and III cost 3, 3 and 4 Knowledge
+before modifiers. One power uses one Power slot, even at rank III.
+Each rank keeps the earlier effects. Use Alt+Adapt to choose an action
+and Ctrl+Adapt to mute prompts. Sneak+Adapt can change the action.
 
-Each perk uses a separate stained-glass-style pixel icon. All use Adapt's
-initial cost 1, base cost 2, and three ranks. Discoveries and learning checks
-persist per player. Existing players can audit their own upgraded storage and
-qualify for the operational perks by running the corresponding real action once.
+Returning players can open Skills, select a power marked **Review** and
+choose **Keep rank** or **Full refund**. The effect waits for your choice.
+The refund uses the recorded payment, not the price of a new purchase.
+
+| Power and saved ID | Personal unlock | Control | Rank I | Rank II adds | Rank III adds |
+| --- | --- | --- | --- | --- | --- |
+| Crystal Chime `auram:archival/resonant_meter` | Grow a cluster on your Resonator. | Press Adapt at each crystal less than 64 blocks apart. Aim at either and use Alt+Adapt to choose an action. | Tune two crystals and ring one from the other. | Aim a Sliver at your Radiant Chest with a sample offhand. Watch up to eight bins, each with its own empty note. | Choose Replay at a crystal to refill empty bins from your bag, up to each sample count. |
+| Splinter Key `auram:archival/splinter_tray` | Shatter quartz into Slivers. | Aim a Sliver at your Radiant Chest and press Adapt to link for free. Use Alt+Adapt to choose. Each withdrawal or key costs one Sliver. | Take up to one stack from the linked chest. Hold a sample offhand or take the first item type. | With an empty off hand, aim at a crouching visitor facing you to grant deposit access. They crouch and press Adapt within 12 blocks of you. | Hold a sample offhand instead to let the visitor take one matching item once. |
+| Dust Print `auram:archival/dust_sieve` | Grind Radiant Dust. | Move items by hand after learning this. Close the chest, aim Radiant Dust at it and press Adapt. Each check or reversal costs one dust. | See what you last put in or took out of a chest. | Move the same stack to another chest in under a minute. Dust the first chest to see the trail. | Use Alt+Adapt at the first chest to reverse the delivery if the goods are still there. |
+| Requisition Slip `auram:archival/stacks_runner` | Deposit at a Brazier. | Sneak and press Adapt with a Manifest to save your hotbar. Keep holding it and press Adapt at your Radiant Chest, then at your Brazier in range. | Pull a saved kit from your linked chest at a Brazier. | Use Alt+Adapt to fill just the gaps in a half-packed kit. | Aim at a crouching visitor facing you and sign with Adapt. They crouch and press Adapt within 12 blocks of you to borrow or return the kit. |
+| Bucket Brigade `auram:archival/amphora_current` | Move fluid with an Amphora. | Aim a linked Amphora at a solid block and press Adapt. Choose actions with Alt+Adapt. Stay within 48 blocks of your tanks. | Spend one bucket of water from your linked tank to put out nearby fires. | Collect one nearby liquid source if the tank has room for a full bucket. | Spend one water bucket to carry boats uphill for up to 30 seconds. Keep the lower tank's Amphora in hand and the upper one offhand, with a clear path under 24 blocks. |
+
+**Watch a bin.** Aim at your Radiant Chest with a Sliver in your main hand and
+a sample in your offhand. Choose **Watch bin**. The sample count sets the
+refill size. Replay takes up to that many matching items from your bag for
+each empty bin. You can watch eight bins. Adding a ninth replaces the set.
+
+**Unlock Splinter Key.** Hit a solid block with Raw Radiant Quartz until
+the quartz breaks. A single loose Sliver counts for the shard quest and
+first bash XP, but it doesn't unlock the key.
+
+**Lend supplies.** Stay within 64 blocks of your linked chest. Ask the visitor
+to crouch and face you. Aim at them with a Sliver for a deposit key, or at
+rank III add an offhand sample for a one-item loan. To lend a whole kit, aim
+at them with your saved Manifest and choose **Sign**. The visitor crouches
+within 12 blocks of you and presses Adapt to deposit, borrow or return goods.
+They can return a kit in parts. Each new pass replaces your previous one.
+
+**Trace a delivery.** Take a stack, close the chest, then deposit the same
+item and count in another chest in under a minute. Close that chest too. Aim
+at the first chest with Radiant Dust to follow or reverse the transfer.
+
+**Catch a spill or ride uphill.** Aim at a solid block near the source. Choose
+**Collect** with room for a full bucket in your linked Tank. For a stream,
+keep both Amphorae in hand, with the lower Tank's link in your main hand.
+Leave a clear path above the Tanks, less than 24 blocks apart. Board a boat
+at the lower end. You or an ally can steer it.
 
 ## Requisitions
 
@@ -131,7 +161,7 @@ left, the storage audits branch right, and the charter is visible at the bottom.
 - [Cutting room at playing zoom](arcanearchives/cutter.jpg)
 - [Styled work order and native icons](arcanearchives/detail.jpg)
 
-## Dedicated server verification
+## Dedicated server verification before the redesign
 
 The release passed 126 AuramCore tests. An isolated Forge 47.4.10 server
 checked fresh admission, a returning player's hardware advancement, and

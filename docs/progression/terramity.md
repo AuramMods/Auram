@@ -53,16 +53,57 @@ Reserve one Power for finishing the Shadow Wizard progression and one for the th
 
 Pay first-time XP when the actor's recorded milestone commits. Use first craft by item, first ore extraction by block, first attributable hit by ammunition and first qualifying personal participation in each named boss. Native dash, fairy capture and drinking, accepted Ocarina effects, gnome barter, Perish conversion and pipe travel earn XP independently of Journal progression. Use distinct activity keys and a shared five-minute repeat budget per activity family. Bulk outputs count per action. Exclude creative, spectator, fake players, previews, damage prevented by immunity, and item possession as a proxy for gameplay XP. Limit boss evidence to a player with damage in the last 60 seconds to that boss while still alive in the same dimension, or the credited native finishing hit.
 
-Implement six three-rank adaptations. Their effects require a loaded assigned skill, active rank, and the same personal evidence that qualifies the purchase. Each adaptation uses one slot of Adapt Power, with Knowledge costs from the chapter's standard three-rank configuration.
+Earn each unlock yourself, even with the Journal closed. A prior personal unlock counts for the same save key. Ranks add to one another and cost 3, 3 and 4 Knowledge before modifiers. Each power uses 1 Power in total. The old bonuses no longer apply.
 
-| Adaptation | Personal prerequisite | Native effect at ranks I / II / III |
-| --- | --- | --- |
-| Prospector's Edge | Mine any eligible Terramity ore with a suitable tool | Save the stock digging-tool wear on 8 / 16 / 24 percent of eligible breaks. The checked tool must be able to harvest the block. This keeps the pack's ore processing and client break prediction intact. |
-| Short Step | Complete a real Curio dash | Reduce its native cooldown by 5 / 10 / 15 percent after Terramity applies equipment adjustments. Ignore other sources of cooldown or movement. |
-| Steady Mark | Damage a hostile mob with player-owned native rounds | Boost eligible landed ammunition damage against hostile mobs by 4 / 8 / 12 percent. Keep PvP, vanilla arrows and the Trial Guardian's immunity out of scope. |
-| Lasting Encore | Complete an accepted Ocarina support buff | Extend selected personal timed support sheets by 10 / 20 / 30 percent after the chosen song and modifier math. Keep amplifiers, environmental effects and curses stock. |
-| Fairy Keeper | Consume a Pink Fairy while injured | Add 1 / 2 / 3 HP to the native six-heart heal, clamped to max health. The rescue-from-death effect follows Terramity's own rules. |
-| Patient Decay | Change eligible material with the Perish Staff | Save the single native durability charge on 10 / 20 / 30 percent of successful conversions. The native block change, loot and cooldown still apply. |
+Press Adapt for the action shown. Alt + Adapt cycles choices. Ctrl + Adapt mutes the prompt. Sneaking changes specific actions. Unless stated otherwise, powers add no cooldown. Tips: `minecraft/kubejs/assets/auram/tips/terramity/`.
+
+#### Sniffer's Spoils (`auram:adventuring/prospectors_edge`)
+
+Mine Terramity ore with a suitable tool. Aim at a Sniffer within 8 blocks.
+
+- **I:** Use Adapt with an ore block or its raw drop. One sample tracks the nearest matching exposed vein within 12 blocks for 30 seconds. No match costs nothing.
+- **II:** Put a suitable pick in your offhand, empty your main hand and use Adapt on that Sniffer again. It digs one block and returns the drops. Your pick takes normal wear.
+- **III:** A Super Sniffer can find a buried vein under up to 6 blocks of stone or dirt. Digging removes the cover too. Bring enough durability and get permission first. The boss stays hostile.
+
+#### Dash Cancel (`auram:adventuring/short_step`)
+
+Dash with a Terramity Curio. Use its usual dash key and recovery time.
+
+- **I:** Dash during a reload to finish it early. You keep the rounds you paid for.
+- **II:** Hit a wall within half a second of dashing to kick backward and up.
+- **III:** Dodge a hostile hit in the first 4 ticks to reset dash recovery once. The extra dash cannot earn another.
+
+#### Bank Shot (`auram:adventuring/steady_mark`)
+
+Shoot a hostile mob with a Terramity round. Use a loaded gun, not rockets or antimatter. Normal ammunition and firing cooldown apply.
+
+- **I:** Press Adapt to see a bounce off stone or metal for 10 seconds. Keep holding the gun.
+- **II:** Fire to bank the first round once. The return can hit hostiles, not players.
+- **III:** Aim at a hostile mob within 24 blocks when pressing Adapt. Shoot a surface behind its shield. The round turns toward the tag if the path is clear. It cannot pierce a wall or a raised shield head-on.
+
+#### Duet (`auram:adventuring/lasting_encore`)
+
+Play a support song on an Ocarina. The song uses its normal cost, duration and cooldown.
+
+- **I:** Leave a tune where you played it. Players within 4 blocks hear its effect once per second.
+- **II:** A teammate can use Adapt empty-handed near the tune to carry it. Repeat to leave it there. Stay within 64 blocks of the musician.
+- **III:** Overlap two different tunes, yours or a teammate's. Separate them by up to 16 blocks to share both effects along the line.
+
+#### Fairy Medic (`auram:adventuring/fairy_keeper`)
+
+Heal yourself with a Pink Fairy Bottle. Aim a new bottle at a wounded player within 16 blocks and press Adapt. They have 10 seconds to accept with Adapt. One heal or rescue costs one fairy, returns a glass bottle and starts the normal 5-second bottle cooldown.
+
+- **I:** Send the fairy to restore up to 6 hearts.
+- **II:** Post it for 60 seconds instead. Keep holding the same bottle within 16 blocks. The ally can dismiss it. Totems go first, then Fairy Medic, then Blood Debt. Adapt rescues share a 30-second recovery per rescued player.
+- **III:** Offer a return trip with the rescue. Without a safe landing beside you, the ally recovers in place.
+
+#### Fault Line (`auram:adventuring/patient_decay`)
+
+Decay Bedrock or Black Matter Ore with a Perish Staff. Aim at the first block and keep the same staff in hand.
+
+- **I:** Press Adapt for a free 10-second trace of up to 8 connected blocks. The last marker shows the end of the cast.
+- **II:** Aim at the start again and choose Bend to decay just the end, even around a corner.
+- **III:** Choose Peel to cast on the whole seam. Bring one charge per block. Casts use normal staff recovery (5 seconds before modifiers). Trace again if the seam changes.
 
 Verify the exact installed jars using a small background Forge client and dedicated server. Run the named personal actions with active ranks I–III and with each adaptation disabled. Compare genuine successful and denied actions, prove fresh and existing discovery, and verify team member rewards, manual random rolls and restarts. Walk all quest routes and capture Journal overview, busy branch, and representative tooltip details with quest editing off.
 
@@ -181,7 +222,7 @@ its pending item roll.
 
 The Journal awards 1577 Adventuring XP, 275 Knowledge, and 2 Power across the chapter.
 
-## Verification
+## Earlier chapter verification
 
 AuramCore 1.0.199 passed 144 tests. The isolated Forge 47.4.10 server
 used Terramity 0.9.8, the installed Terramity configuration, and Auram's

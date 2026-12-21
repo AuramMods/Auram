@@ -57,16 +57,16 @@ Each quest has independent manual XP and Knowledge. Use Common reserves for earn
 
 Prefer the native APIs for regeneration, established event context and registered pieces. Attribute a CAD to the player who accepted the assembler output after inputs were spent. Attribute conversion to the actual changed item entity or paid imprint operation. Observe the actual compiled spell action after it returns. Launch, preview, recompilation, pre-execution events and new UUIDs earn no practical receipts. Record proof specifically on reversible success for primary work such as conjuring, and on a verified successful tool or sensor cast. Use capped repeats by activity, count once per context and suppress repeated free Debug, loops that do no work and idle equipment. Retain native stack, resource, world and runtime checks.
 
-| Adaptation | Personal prerequisite | Ranks I / II / III | Native behavior to preserve |
-| --- | --- | --- | --- |
-| Efficient Focus | Execute a real ordinary paid CAD spell | 5 / 10 / 15% less final Psi on valid Basic Bullet casts from a held CAD | Use the positive native `PreSpellCastEvent` cost, floored at one. Leave cancellations, weak CAD, infinite reserves and a would-overflow cost under native rules. Exclude device, remote and loop casts. |
-| Reserve Tuning | Assemble a battery-equipped CAD and successfully use its reserve in a paid cast | Add 3 / 6 / 9 regen points per tick when the installed battery is recovering | Use `RegenPsiEvent`. Respect the cooldown, overflow state, battery capacity and native battery-first split. The bonus disappears when the battery is full. |
-| Lingering Constructs | Actually place a temporary native conjured block or light | Extend positive native life by 25 / 50 / 75%, capped at 200 additional ticks | Modify only expiration after the native placement succeeded. Keep replacement, permission and radius checks and the native omitted or zero lifetime. |
-| Psimetal Tempering | Actually execute a successful Psimetal tool-triggered spell | 135 / 120 / 105 Psi for one native point of stowed tool repair, compared with 150 | Same damage, stowing, interval, half-reserve and overflow checks. Exclude spell costs, armor and other repairs. |
-| Sensor Capacitor | Actually execute an Exosuit spell from a live sensor or suit trigger | 8 / 14 / 20% less of the positive remaining Psi bill after the suit's existing reservoir credit | Use the confirmed Exosuit context. Preserve the selected sensor and native radius, overflow, cooldown and damage handling. Never turn a paid cast into a free cast. |
-| Loop Stabilizer | Execute successive meaningful Loopcast pulses and end the loop under normal rules | 5 / 10 / 15% less positive per-pulse Psi after the first two pulses | Keep native five-tick cadence, initial energy, selected hand and slot cancellation, compiled requirements, overflow and player eligibility. Budget repeat XP separately. |
+Keep one CAD in your offhand. Sneak and use the named item in your main hand. Earn each unlock yourself. Ranks add to each other and cost 3, 3 and 4 Knowledge before modifiers. Each power uses one Power. The CAD still limits your spell. Previews cost no Psi.
 
-The adaptation IDs use `auram:psionic/` with `efficient_focus`, `reserve_tuning`, `lingering_constructs`, `psimetal_tempering`, `sensor_capacitor` and `loop_stabilizer`. Each uses Adapt's normal purchase formula with initial cost 1, base cost 2 and a three-rank maximum. Their proof is permanent on a player's profile. Older saves can qualify for the chapter through the native conversion advancement, but each adaptation uses its own successful action.
+- **Ghost Cast** (`efficient_focus`). Cast from your CAD. Use paper to trace the selected spell without firing it. At II freeze it with a book and inspect the pieces with a feather. At III aim a compass to test a ghost target. The trace shows trick inputs and stops at the first error. It does not run tricks or predict their effects.
+- **Emergency Bullet** (`reserve_tuning`). Assemble a CAD with a battery and spend reserve. Use gunpowder to bank the full cost of the selected Basic bullet. Leave it socketed. Use flint to fire or a snowball to refund. If your battery fills up, make room and use the snowball again. At II toggle automatic fire with redstone dust. Falling three blocks or catching fire trips it. At III select a second Basic bullet and use a repeater. Bank the higher price. The second spell fires only if the first has no target.
+- **Moving Geometry** (`lingering_constructs`). Conjure a block or light. Aim a stick at a creature to attach your last light. Stay within 32 blocks. At II point a piston to slide your last platform one block. At III stand on it and use a lead to follow the light. Repeat to unlink. The original expiry still applies.
+- **Tool Memory** (`psimetal_tempering`). Trigger a Psimetal tool spell. Tap a block with the tool. Select a Basic bullet that reads Block Broken. Use an iron nugget to cast at that hit. At II tap another block to define a line up to 16 blocks long. At III use a gold nugget to cast down the line. Pay the full Psi cost per cast.
+- **Event Horizon** (`sensor_capacitor`). Trigger an Exosuit spell. Check the last sensor event with a clock. At II use an armor stand to replay it against a dummy without firing. At III use a torch to cycle between requiring low light, requiring fire and clearing the extra check.
+- **Orbit** (`loop_stabilizer`). Finish a Loopcast with two successful pulses. Sneak-use bamboo aimed at a block up to 24 blocks away. A miss anchors eight blocks ahead. Loopcast a spell that reads Focal Point and stay within 32 blocks of the point. Sneak-use string to clear it. At II mark a second point with bamboo. The loop travels between them. At III sneak-use a rail to mark a minecart. The loop follows it while you ride a minecart within eight blocks. Each pulse costs normal Psi.
+
+Loading tips: `minecraft/kubejs/assets/auram/tips/psi/`.
 
 ### Gameplay XP
 
@@ -77,7 +77,7 @@ The repeat budgets below are separate per player in five-minute windows. The Jou
 | Discover Psi | 10 | — | Held guide, prior qualifying action, starter craft or first paid fieldwork. |
 | Make Psi equipment | 4 per item ID | 1, capped at 20 | Forge's completed craft event, with starter pieces or a discovered profile. |
 | Assemble and take a CAD | 12, plus 10 per Assembly type, 10 for a socketable CAD, 8 for a battery and 5 for a Colorizer | 2, capped at 24 | Take native output after components were paid. |
-| Use a finite reserve | 12 | — | Actual CAD reserve decreases from a paid cast. Requires personal paid battery installation for Reserve Tuning. |
+| Use a finite reserve | 12 | — | Actual CAD reserve decreases from a paid cast. Emergency Bullet also requires personal battery installation. |
 | Convert dropped materials | 7 guide, 10 Psidust, 15 Psimetal or Psimetal Assembly and 20 Psigems or each End substance | 2, capped at 32 except the one-time guide | Actual stack replacement by the native material recipe. |
 | Program and carry | 12 for the first bullet and 8 for the first drive | — | A real accepted program write through the relevant native item. |
 | Complete a study exercise | 4 per registered group | — | A native operator produces a value or a native trick returns successfully. |
@@ -172,7 +172,7 @@ Each reward counts as one weighted stack. The ledger shows all twelve rolls.
 
 The 22 supplemental loading tips are in `minecraft/kubejs/assets/auram/tips/psi`.
 
-## Verification on AuramCore 1.0.168
+## Verification on AuramCore 1.0.168 (before the redesign)
 
 - Six independent dedicated-server profiles exercised the original guide, the native Akashic Tome shift, first-device work, a returning player's prior starter craft and the hidden chapter for loose Psidust and unopened or stored books. A possession-only advancement also left the chapter hidden.
 - The native fixture took paid output from the CAD Assembler, converted Redstone and a Book with a bare CAD, imprinted a working program, ran Debug, copied a Spell Drive, and converted Gold, a Gold Assembly and Diamonds. It checked refusal to convert End materials in the Overworld and converted Coal and Quartz after the player and item entities arrived in the actual End.

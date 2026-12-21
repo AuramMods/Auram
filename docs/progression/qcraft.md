@@ -26,15 +26,19 @@ Register `auram:quantum` as **Quantum**, using the Quantum Computer icon and qCr
 
 Branch the chapter into Dust and Programming, Hidden Machines, Entangled Observation, Redstone Trials, and Quantum Stations. Program the three native directions/behavior examples, handle a real preserved container, pair and personally observe two blocks, run the native Redstone experiment, refill used coolant, then operate paired, correctly aligned stations. Teach the first 3×3 swap and an expanded or taller working cargo frame separately. For the advanced condition inspect actual changed cargo and the transferred dimensions. Reserve permanent Adapt Power for the working laboratory and advanced cargo capstones. Recognize the creative-only cosmetics and inert models in the guide text.
 
-| Adaptation | Required personal work | Rank I / II / III |
-| --- | --- | --- |
-| Luminous Prospecting | Harvest a Quantum Ore block with a correct non-Silk Touch tool | Add 1 / 2 / 3 ordinary Minecraft XP to an eligible ore block's paid experience drop. |
-| Imprint Recovery | Craft a programmed Observer-Dependent or Quantum Block | Recover one paid Observation or Superposition Essence on 15% / 30% / 45% of successful imprints. |
-| Resonant Pairing | Craft a real matched qBlock or Quantum Computer pair | Recover one paid Entanglement Essence on 10% / 20% / 30% of successful pair crafts. |
-| Ice Salvage | Refill a worn Coolant Cell with Blue Ice | Recover one consumed Blue Ice on 10% / 20% / 30% of actual refills. |
-| Cryogenic Recovery | Complete an actual native block exchange | Preserve the Coolant Cell's charge on 10% / 20% / 30% of valid swaps that exchange block states. |
+Keep Observation Essence in your offhand and sneak-use the listed item on a block. Each row takes one Power and costs 3, 3 and 4 Knowledge before modifiers. Earn the unlock yourself. Your marks and orders clear when you leave the dimension or disconnect.
 
-For each resource recovery, keep a separate saved per-player accrual counter. A recovery rate accrues once for each qualifying paid action and refunds one unit each time the counter reaches 100. Repeat XP has an activity budget. Unconfigured qBlocks, compression cycles, creative/fake players, failed pairs, simulated crafts and no-change region moves give no repeat XP or rebate. A real qBlock observation distinguishes native player and machine modes. For a powered observer, resolve its owner from actual placement at the native source position. The mod's stock proximity advancements remain available as historical Journal hints. Current personal XP and redstone lab proof require a valid owner and the actual observer/collapse. Current proof remains after restart.
+| Power | Unlock | I | II adds | III adds |
+| --- | --- | --- | --- | --- |
+| Blind Spot | Mine Quantum Ore with the right tool. | Use a compass to list up to eight free faces within six blocks. Quantum faces show both possibilities. | Use paper on a qBlock to save the angle from your feet. Repeat to remove it. | Use an empty map to light a path through your marks. Face each indicated block as you walk. The path stops at obstacles or a change of face. |
+| Schrödinger's Workshop | Program a block. | Touch a side with a book to read its program without observing it. | Use a clock while watching a face to keep it for ten seconds after you turn away. | Hold up to 16 faces. Sneak-use string on a block to release them together. Other viewers still count. The next observation can change the faces. |
+| Twin Witness | Make an entangled pair. | Touch either end with a glass pane to check both observers. | Use a bell to ring once when both ends clear. | Use a repeater to queue your angle instead. Keep both ends loaded within 32 blocks for up to a minute. |
+| Cold Chain | Refill a worn Coolant Cell. | Use Blue Ice on a paired computer to supply exhausted cells from your inventory. Each refill takes one Blue Ice. | Use a gold nugget to reserve the last charge for incoming freight. | Use a redstone torch to stop departures and warn players at the far end if it has no return charge. Repeat each control to switch it off. |
+| Freight Shadow | Swap different loads at paired computers. | Use a chest on the computer to compare loads. | Use a tripwire hook to seal both loads. A change to either side stops your swap. Repeat to unseal. | Use a hopper to request one incoming shipment when your platform clears. Stay nearby for up to a minute. Repeat to cancel. |
+
+Stay within eight blocks of your computer and keep both stations loaded. Controls follow one station pair at a time. Each successful exchange costs one charge. The platforms move blocks, not people. Leave machines and programmed blocks out of cargo. The preview checks up to 4,096 spaces per side. Automatic returns wait for a clear destination and do not earn swap XP.
+
+Loading tips: `minecraft/kubejs/assets/auram/tips/qcraft/`.
 
 Keep the native 20 Tips and include the new skill mechanics in the relevant Journal field notes. Use Common crafting supplies at entry, Rare laboratory materials, and late Epic coolant and dust stock. Invalid or already configured pairs are unsuitable random rewards. Provide diagrams for the native face grid, lamp experiment, and pylon layout, with stock guide entries linked in the research record.
 
@@ -58,7 +62,7 @@ Quantum tasks use registered qCraft equipment and the Quantum Computer skill ico
 | Inspect a ready station | Open an actual computer menu with a valid paired layout | 8 | — |
 | Swap working cargo | Committed nonempty block exchange and first expanded-volume exchange | 17 and 20 | 2 / 16 for working swaps |
 
-Luminous Prospecting changes the ordinary XP orbs from the native ore. Adapt Quantum XP has its own budget. Rebate perks use saved integer accrual: an eligible 20% action adds twenty to its balance, and every hundred pays one of the actual consumed units. The four reagent/charge balances are independent.
+Mining pays ordinary ore XP. Crafting and swapping use the full native cost. Observation XP goes to the observer or the owner of the active Automated Observer.
 
 ## Manual supply tables
 
@@ -108,7 +112,7 @@ The mod supplies its own 20 native Tips, including ore, programming, goggles, ex
 
 The Journal awards 657 Quantum XP, 123 Knowledge, and 2 Power across the chapter.
 
-## Release verification
+## Release verification (before the redesign)
 
 AuramCore 1.0.179 passed 139 build tests. The dedicated Forge 47.4.10 fixture ran native ore drops, paid crafting results, Curios goggles, two independently populated Chest faces, retrieval of the programmed stack, a shared pair and release, both lamp outcomes, and the native station menu and Energize button. The observer's owner earned the real work while a closer player received no personal proof. A station with missing pylons or unsupported cargo spent no coolant. An accepted exchange with identical regions paid the stock charge and did not award cargo credit. Marked cargo moved in both the initial and taller frames. With a tagged book belonging to another mod and loose dust, the fresh collector remained unassigned.
 

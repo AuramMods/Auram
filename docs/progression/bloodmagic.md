@@ -128,18 +128,23 @@ of Knowledge and its smaller one-time XP bonus.
 
 ## Ranked adaptations
 
-All IDs start with `auram:demonic/`. Each icon has a custom 16-pixel
-sprite. Ranks I, II and III cost 3, 3 and 4 Knowledge with the default
-Adapt settings. Rank I uses one Ability Power.
+Earn the unlock yourself. Ranks I, II and III cost 3, 3 and 4 Knowledge
+before modifiers. One power uses one Power slot, even at rank III.
+Each rank keeps the earlier effects. Use Alt+Adapt to choose an action
+and Ctrl+Adapt to mute prompts. Sneak+Adapt can change the action.
 
-| Adaptation and ID | Personal unlock | Effect at ranks I / II / III |
-| --- | --- | --- |
-| Crimson Yield (`crimson_yield`) | Add LP through your own Sacrificial Knife | 10% / 20% / 30% more LP offered before native tank capacity and runes apply. Health cost follows the normal mod rules. |
-| Swift Brewing (`swift_brewing`) | Power a finished Alchemy Table recipe with your orb | 8% / 16% / 24% shorter recipe and flask timers, rounded down to a whole number of ticks saved. |
-| Sigil Frugality (`sigil_frugality`) | Supply the finisher of a successful Alchemy Array | 5% / 10% / 15% lower charged sigil LP cost when it uses your own Soul Network, rounded down to whole LP saved. |
-| Sentient Edge (`sentient_edge`) | Defeat a hostile mob directly with your Sentient Sword | 4% / 8% / 12% more damage on personal direct hits against hostile mobs with that sword. |
-| Living Study (`living_study`) | Receive positive native Living Armour training | 10% / 20% / 30% more native training experience. Armour caps still apply. |
-| Realm Ward (`realm_ward`) | Defeat a hostile mob in the Demon Realm | 5% / 10% / 15% less incoming damage attributed to hostile mobs while in the Demon Realm. |
+Returning players can open Skills, select a power marked **Review** and
+choose **Keep rank** or **Full refund**. The effect waits for your choice.
+The refund uses the recorded payment, not the price of a new purchase.
+
+| Power and saved ID | Personal unlock | Control | Rank I | Rank II adds | Rank III adds |
+| --- | --- | --- | --- | --- | --- |
+| Blood Debt `auram:demonic/crimson_yield` | Feed the altar with your knife. | Keep 25,000 LP in your Soul Network. Rescues share a 30-second cooldown. | Survive a lethal hit with 1 heart for 25,000 LP. | Press Adapt with your bound orb to keep sigils from spending your last 25,000 LP. | Aim the orb at an ally within 12 blocks who crouches and faces you. Choose Protect to rescue them instead of yourself. Leaving the 32-block range ends the link. |
+| Blood Type `auram:demonic/swift_brewing` | Brew a flask with your bound orb. | Press Adapt with your orb and a filled flask in your offhand. Carry both. All doses share a 10-second cooldown. | Link the flask and drink through the link. | Drink automatically when you take damage or catch fire. | Aim at an ally within 12 blocks who crouches and faces you. Bind them to the orb, then send them a dose. |
+| Reflex Array `auram:demonic/sigil_frugality` | Complete an Alchemy Array. | Press Adapt with your bound Air (50 LP) or Fast Miner (100 LP) sigil. Keep it with you. | Fire the sigil when your shield breaks. | Bind a second sigil to a fall or dive. | Aim at the ground to arm a trigger for the next crouching ally who steps on it. |
+| Will Hunt `auram:demonic/sentient_edge` | Kill with a Sentient Sword. | Aim your Sentient Sword and press Adapt. | Lure a monster within 24 blocks toward you for 15 seconds. | Aim at your altar to pull the prey toward it for 5 Will. | Carry a Dagger of Sacrifice to finish the prey at range once it reaches the altar. |
+| Muscle Memory `auram:demonic/living_study` | Train Living Armour. | Sneak and press Adapt in Living Armour to store or restore training. Aim at an altar to swap. Switching away from the altar costs 1,000 LP. | Save your Living Armour training as a fighting stance. | Swap two trained stances at a Blood Altar. | Switch stances in a fight by spending LP. |
+| Demon Seal `auram:demonic/realm_ward` | Kill a guard from a Demon Realm spawner. | Aim at a cleared doorway and press Adapt. The seal lasts 60 seconds. At III, choose Take one seal home before leaving the realm. | Seal a cleared Demon Realm doorway against reinforcements. | Trigger the seal to trap a pursuing pack between two doors. | Take one seal home to bar a gate against invading monsters. |
 
 ## Reward tables
 
@@ -236,7 +241,7 @@ Knowledge icon.
 - [Alchemy and ritual workshop](bloodmagic/alchemy-wing.jpg)
 - [Alchemy lesson at playing zoom](bloodmagic/alchemy-detail.jpg)
 
-## Forge verification
+## Forge verification before the redesign
 
 AuramCore 1.0.117 passed the production build and 106 unit tests. A dedicated
 Forge fixture exercised native altar use, knife offerings, transfigurations,

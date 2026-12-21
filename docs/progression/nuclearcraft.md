@@ -2,9 +2,9 @@
 
 ## Installed Forge release
 
-Auram ships NuclearCraft: Overhauled `2o.9.7-forge`, mod ID `nuclearcraft`, for Minecraft 1.20.1 and Forge 47.4.10. The installed `nuclearcraft-1.20.1-2o.9.7-forge.jar` matches the published SHA-256 `6720d01351def8b379479ab7b7583b4f8c3c84e8658c72e81b498baaa113833d`. The release tag resolves to `daa419f2090a892b03d20d72cabc9d049d1b711f`. Its Forge implementation sits in `src/forge/java/nc`. Use that code, the corresponding game tests, and the released data for recipe and progression decisions. The port documentation identifies `ef28c65` from the original Overhauled source as the legacy reference. [Auram release](https://github.com/AuramMods/NuclearCraft/releases/tag/v2o.9.7-forge) · [Exact source and verification notes](https://github.com/AuramMods/NuclearCraft/blob/daa419f2090a892b03d20d72cabc9d049d1b711f/docs/forge-port.md).
+Auram ships NuclearCraft: Overhauled `2o.9.8-forge`, mod ID `nuclearcraft`, for Minecraft 1.20.1 and Forge 47.4.10. The installed `nuclearcraft-1.20.1-2o.9.8-forge.jar` matches the published SHA-256 `7044aa7134f77fce13bca66c4ed003ba69e1c8d7587fdf07f01422c6dd4141ee`. The release tag resolves to `d9d459797aae89788731cff358a08b0dbbd3b8cd`. Its Forge implementation sits in `src/forge/java/nc`. Use that code, the corresponding game tests, and the released data for recipe and progression decisions. The port documentation identifies `ef28c65` from the original Overhauled source as the legacy reference. [Auram release](https://github.com/AuramMods/NuclearCraft/releases/tag/v2o.9.8-forge) · [Exact source and verification notes](https://github.com/AuramMods/NuclearCraft/blob/d9d459797aae89788731cff358a08b0dbbd3b8cd/docs/forge-port.md).
 
-The installed jar includes 3,063 recipe definitions, 1,481 item model definitions, 65 advancement definitions, 38 English Tips resources, and 20 native Patchouli entries across six categories. Registry conditions can omit recipes from the live catalog. The port's release-shaped test found all 135 reactor fuels and 2,718 active recipes in its clean Forge fixture. The release notes record 336 passing Forge GameTests on the pre-Tips validation jar. An isolated Forge 47.4.10 server also reached world-ready with the exact installed NuclearCraft and AuramCore 1.0.170 with current pack settings. Those are baseline results for the mod, and the Journal's test results follow separately.
+The earlier 2o.9.7 jar included 3,063 recipe definitions, 1,481 item model definitions, 65 advancement definitions, 38 English Tips resources, and 20 native Patchouli entries across six categories. Registry conditions can omit recipes from the live catalog. The port's release-shaped test found all 135 reactor fuels and 2,718 active recipes in its clean Forge fixture. The release notes record 336 passing Forge GameTests on the pre-Tips validation jar. An isolated Forge 47.4.10 server also reached world-ready with the then-installed NuclearCraft and AuramCore 1.0.170 with current pack settings. Those are baseline results for the mod, and the Journal's test results follow separately.
 
 ### Discovery and pack settings
 
@@ -52,18 +52,32 @@ Offer tiered manual reward rolls. Common pools supply attainable shop stock afte
 
 ### Ranked adaptations
 
-The six perk IDs are under `auram:nuclear/`. Their default Adapt configuration uses an initial cost of 1, a base cost of 2, and a maximum level of 3. The active-rank preference applies to each effect.
+Nuclear powers cost 3, 3 and 4 Knowledge before modifiers. Each uses one Power, regardless of rank. Turn a power off in Adapt without giving up the rank.
 
 | Adaptation | Learn after | Native effect at Ranks I, II, and III |
 | --- | --- | --- |
-| Processor Calibration | Complete a paid compact processor batch with a personally supplied solid input | Pay 94%, 87%, or 80% of stock FE on locally loaded, item-fed batches. Preserve recipe time, outputs, operating modes, upgrade caps, and input/output eligibility. |
-| Sustained Heat | Collect or complete a true Nuclear Furnace smelt | Gain 110%, 120%, or 132% of the native burn duration when the furnace actually starts consuming personally supplied Uranium fuel. Preserve fuel compatibility and item consumption. |
-| Shield Fit | Take a native Geiger reading and equip a stock protective piece | Apply 108%, 116%, or 125% of positive equipped resistance in NuclearCraft's personal exposure calculation. Preserve staged immunity, food, fatal-dose rules, and the stock Radiation Shielding curve. |
-| Field Medicine | Complete an eligible RadAway treatment on nonzero dose | Remove dose at 110%, 125%, or 145% of the regular or slow RadAway treatment rate. Preserve total treatment quantities, normal cooldown, accepted item use, and Rad-X behavior. The default cooldown is zero. |
-| Filter Tuning | Operate a paid Radiation Scrubber that consumes its media and completes a batch | Pay 95%, 90%, or 85% of stock FE while the Scrubber processes your locally loaded medium. Preserve openness, radiation caps, treatment duration, and products. |
-| Wasteland Surefoot | Arrive in NuclearCraft's actual Wasteland dimension | Gain 4%, 8%, or 12% movement speed while in the Wasteland. Use a transient attribute modifier removed on leaving, toggling, unlearning, or losing eligibility. |
+| Reactor Blueprint | Craft a fission controller | I: Mark missing parts. II: Trace neutrons and find cooling gaps. III: Compare two layouts with the same fuel. |
+| Hot Brick | Smelt in a Nuclear Furnace | I: Carry the remaining burn to another furnace. II: Smelt a stack in the field. III: Crack the brick to thaw a path and melt incoming snowballs. |
+| Fallout Survey | Take a Geiger reading, even on clean ground | I: See harmful radiation on both maps. II: See plume movement and hear clicks as you approach. III: Compare a direct crossing with a route through lower readings. |
+| Field Medic | Treat a dose with RadAway | I: Offer treatment to a friend. II: Set your own injector threshold. III: Stock a treatment post. |
+| Clean Room | Run a Radiation Scrubber with your own media | I: See its reach and incoming fallout. II: Move cleaning upwind. III: Link Scrubbers to follow the wind. |
+| Survey Line | Enter the Wasteland | I: Follow a beacon home. II: Chain up to 32 beacons. III: Guide rescuers along your trail. |
 
-Use the native Geiger report and accepted medicine call for direct attribution. For the equipment milestone, measure genuine equipped resistance after the Geiger reading. For compact processors, furnace and Scrubber, observe the normal player menu committing a charge or consumed ingredient and associate bonuses with the exact accepted work in a bounded local session. Pay only after observed native completion, or for a collected native output where the format supports it. A full output, failed insertion, simulation, idle preview, Creative mode, and FakePlayer automation cannot produce personal effects or credit. Work receipts stay durable. Unused local input leases expire after three minutes. Valid native reservations retain their exact material eligibility until completion or cancellation, and effects still require an eligible nearby participant. A Borax batch can run for ten minutes under the stock settings.
+Rebind **Adapt action** in Controls. It defaults to `;`. Use `Alt` with the key to cycle actions or `Ctrl` to mute hints. Crouching still works with the action key.
+
+**Reactor Blueprint:** Aim a controller at the shell, or aim an empty hand at a placed controller. Tap **Adapt action**. Hold test fuel in your off hand to choose it. Scan the second layout within five minutes. Scans cost no fuel and take one second to recharge.
+
+**Hot Brick:** Tap **Adapt action** with a brick at a burning Nuclear Furnace. Repeat at a cold one to transfer the heat. In the field, hold the input in your off hand and tap the key to smelt it for 10 burn ticks per item. At rank III, empty your off hand to crack the brick. This spends the brick and all remaining heat, thaws eight blocks ahead and melts incoming snowballs for ten seconds. No cooldown.
+
+**Field Medic:** Aim RadAway at a friend and tap **Adapt action**. They accept with an empty hand. Use `/fieldmedic load <rads>` to arm a single injection. Aim RadAway at a barrel to stock it. Exposed travelers can take treatment with an empty hand. Each treatment uses one RadAway and follows the usual medicine cooldown.
+
+**Clean Room:** Aim at a running Scrubber and tap **Adapt action**. Use an empty hand to see the blue boundary and orange incoming fallout. Use a Geiger Counter to shift cleaning one chunk upwind, or redstone dust to link up to eight Scrubbers. Repeat to undo. At least two must run to follow the wind. Stay within 64 blocks. Normal FE and media costs apply. No cooldown.
+
+**Survey Line:** Aim a compass at a redstone torch and tap **Adapt action**. Start at your portal. Aim away and tap again to follow the trail in reverse. Use a recovery compass to call your team or `/surveyline call <player>` to call one friend. Accept with `/surveyline rescue <caller>`. Calls last two minutes and take ten seconds to recharge. Use `/surveyline stop` to cancel or `/surveyline clear` to remove your trail.
+
+Click **N** on the map to switch Fallout Survey on or off. It works alongside Flux Radar, including in the Wasteland. Hatching shows the stronger of local and wind-carried radiation. Gray crosses mean missing or stale data. Use a Geiger Counter for the exact rate and your personal dose. The map never changes exposure.
+
+At rank II, arrows appear only when rising readings agree with the wind. Right-click **N** to mute approach clicks. At rank III, Alt-click a destination to compare the direct crossing with a detour. Alt-click it again to clear it. Routes stop at unknown ground and don't account for walls. No fuel or cooldown. The save ID stays `auram:nuclear/shield_fit`.
 
 Reuse ten native assembly advancements as durable assembly evidence. Require a live reactor with positive output and a hot product in the native readout. A Turbine inspection requires actual processing with positive FE output. Credit the player who uses the native qubit readout after a real measurement. Stock dedicated worlds need their own quantum setting enabled for gate operation. Capture native Wasteland travel through the dimension boundary and recovered direct visits. Pay bounded repeat XP for committed processing, radiation surveying, treatment and personal native interactions. Leave independent Journal Knowledge and personal Power to manual claims. Validate preserved operation with all ranked effects disabled and each optional dependency absent as relevant.
 
@@ -71,7 +85,7 @@ The stock mod already includes 38 Tips resources. Supplement the gaps with origi
 
 ## Gameplay XP and reward tables
 
-The native milestones use the shared five-minute repeat-budget service. Journal rewards are separate manual claims. The skill records the real actor for meter use, treatment, machine input and commissioning. A former participant must still qualify and stay within 16 blocks for their attributed machine benefit. Exact item equality, the same machine, and a native committed batch keep idle machines and anonymous automation outside the repeat allowance.
+The native milestones use the shared five-minute repeat-budget service. Journal rewards are separate manual claims. The skill records the real actor for meter use, treatment, machine input and commissioning. Previews, automatic refills and another player’s work earn no gameplay XP.
 
 | Action | First XP | Repeat XP and cap |
 | --- | ---: | --- |
@@ -85,6 +99,7 @@ The native milestones use the shared five-minute repeat-budget service. Journal 
 | Take a native Geiger reading | 10 | 1, up to 8 for survey |
 | Equip positive native resistance after a meter reading | 12 | — |
 | Complete RadAway intake on existing dose | 12 | 1, up to 10 for treatment |
+| Start a powered Scrubber with your own media (`field/running`) | 8 | — |
 | Complete a paid Scrubber batch with your Borax | 16 | 2, up to 20 for scrubbing |
 | Arrive in the Wasteland | 18 | — |
 | Inspect a real measured native qubit | 18 | — |
@@ -183,7 +198,7 @@ The twelve supplemental Tips are in `minecraft/kubejs/assets/auram/tips/nuclearc
 
 The Journal awards 1510 Nuclear XP, 303 Knowledge, and 2 Power across the chapter.
 
-## Verification
+## Historical checks before the Adapt redesign
 
 The release-shaped Forge 47.4.10 test with the exact installed NuclearCraft port and AuramCore 1.0.171 verified that a passive starter-book grant leaves the Journal hidden. It then exercised explicit selection, native Book of Holding transformation, a real starter recipe receipt, returning-player enrollment, and the loose-Uranium and root-advancement negatives. It also verified the branch opens after a guide in either hand.
 

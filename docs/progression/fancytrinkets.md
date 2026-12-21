@@ -37,15 +37,17 @@ The 42 stock global loot modifiers and 20 definitions remain the source of nativ
 
 ### Adaptations
 
-| Adaptation | Unlock | Native effect at Ranks I, II and III |
-| --- | --- | --- |
-| Essence Eye | Directly earn Fancy Trinkets essence from a player-attributed native loot roll | Raise the original base roll chance to 108%, 115%, or 122% for the credited player. Leave existing Looting and the stack amount rule intact. Apply only to the native Fancy Trinkets essence roll. |
-| Reforge Recovery | Commit a genuine native reforge with stored vanilla XP that gets used | Retain 7%, 12%, or 18% of the actually consumed reserve immediately after a funded reforge. The completed output uses the full original quality calculation and supplied ingredients. |
-| Ward Polish | Receive actual damage through a partial active Fancy Trinkets ward | Multiply the ward's already reduced incoming damage by 92%, 85%, or 78%. Preserve full immunity, weaknesses, all unrelated equipment and the native damage source checks. |
-| Warp Attunement | Successfully move using a named Fancy Trinkets Warp Pearl | Multiply the native maximum range by 105%, 110%, or 115% before stock sneak reduction. Keep the same ray trace and destination rules. |
-| Growth Tending | Cause an actual eligible crop state to advance while using a Growth Charm | Add 1, 2, or 3 samples to the standard active charm's normal 15 random samples. Keep the same area and native crop update. |
+Earn each unlock yourself, even with the Journal closed. A prior personal unlock counts for the same save key. Ranks add to one another and cost 3, 3 and 4 Knowledge before modifiers. Each power uses 1 Power in total. The old bonuses no longer apply.
 
-Use bounded native work XP for actual essence results, a paid vanilla XP deposit, a committed craft and reforge, first active use of each named variant, a successful Warp, a real partial ward, and growth credited after the block state advances. Require proof in survival and apply all active levels through Adapt's preference and ownership checks. A preview, an occupied output, an empty or wrong Curios slot, and an unchanged destination pay nothing. The ranked crafting recovery observes the real player sending the native Craft command and the same machine's committed output. The rank must never carry through a different player, a canceled job, or an ordinary zero-XP craft.
+Press Adapt for the action shown. Alt + Adapt cycles choices. Ctrl + Adapt mutes the prompt. Sneaking changes specific actions. Unless stated otherwise, powers add no cooldown. Tips: `minecraft/kubejs/assets/auram/tips/fancytrinkets/`.
+
+- **Essence Hunt** (`auram:trinkster/essence_eye`): Kill a mob that drops essence. Hold the essence to see the species and directions to nearby matches within 24 blocks. At II, press Adapt to mark the nearest for 20 seconds for teammates within 48 blocks of it. At III, Call spends one essence if a matching mob can start a path to you. A blocked route costs nothing.
+- **Second Opinion** (`auram:trinkster/reforge_recovery`): Spend stored XP to reforge a trinket. Hold the result and press Adapt to keep its original bonuses or the new roll. II adds another roll for the same price. Choosing erases the alternatives. At III, hold two matching, settled trinkets and press Adapt to exchange their bonuses.
+- **Ward Reversal** (`auram:trinkster/ward_polish`): Block damage with a Fancy Trinkets ward. The blocked amount knocks back attackers within 16 blocks. At II, crouch to store the force for 30 seconds instead. Press Adapt empty-handed to push enemies within 6 blocks. At III, aim at a teammate to pass the stored block to them for their next hit of the same type. A new block replaces the old one.
+- **Pearl Tether** (`auram:trinkster/warp_attunement`): Jump with a Warp Pearl. Tap its hotkey again within 5 seconds to return, or crouch to jump elsewhere. Keep the same pearl equipped. II extends the window until landing. At III, one passenger within 4 blocks can aim at you and press Adapt empty-handed to join or cancel. They need a safe space beside the destination.
+- **Walking Orchard** (`auram:trinkster/growth_tending`): Grow a crop with a worn Growth Charm. Aim at a crop and press Adapt empty-handed to tend only that crop. Crouch to reset. At II, walk 4 blocks per growth step, up to 16. Use Adapt again to spend one step per plant along a row of up to 8. At III, remove the charm and hold it. Press Adapt at a pumpkin-headed armor stand to leave it tending the selected crop within 4 blocks at foot height. Stay online in that dimension and keep the plot loaded. Press Adapt empty-handed to retrieve it.
+
+Use bounded native work XP for actual essence results, a paid vanilla XP deposit, a committed craft and reforge, first active use of each named variant, a successful Warp, a real partial ward, and growth credited after the block state advances. Require proof in survival and apply all active levels through Adapt's preference and ownership checks. A preview, an occupied output, an empty or wrong Curios slot, and an unchanged destination pay nothing. The Second Opinion check observes the real player sending the native Craft command and the same machine's committed output. The rank must never carry through a different player, a canceled job, or an ordinary zero-XP craft.
 
 Use the pack's existing Curios providers. Botania assigns the needed Ring, Charm, Body, Belt, Head and Necklace slots, with other installed mods contributing overlapping assignments. For minimal testing, use exact slot definitions from the installed stack. Cover real command crafting, effects and a saved variant, three reward tiers and party claims, and muted gameplay or Journal captures from the exact release jar.
 
@@ -66,7 +68,7 @@ The authored graph contains 38 quests across seven branches. Dependency-gated vi
 | Warp | The active Warp Pearl resolves an actual move of at least a block | 14 | 1, up to 12 |
 | Growth | An eligible crop advances after an equipped Charm of Growth samples it | 14 | 1, up to 16 |
 
-Adaptations have three ranks with initial cost 1 and base cost 2. Advancement, learning authorization and repeat limits are server-side. Curios interactions and exact native recipe results establish proof before quest rewards. Skill XP, Knowledge, and the two independent Power rewards are manual personal claims.
+Advancement, learning authorization and repeat limits are server-side. Curios interactions and exact native recipe results establish proof before quest rewards. Skill XP, Knowledge, and the two independent Power rewards are manual personal claims.
 
 ### Random supplies
 
@@ -123,9 +125,9 @@ Each manual roll gives one stack. Worktable Supplies first becomes available wit
 
 The Journal awards 749 Trinkster XP, 129 Knowledge, and 2 Power across the chapter.
 
-## Verification
+## Earlier chapter verification
 
-The Forge 47.4.10 dedicated fixture used the exact Fancy Trinkets and McJtyLib jars and the AuramCore 1.0.172 release build. Fresh player profiles hid the chapter. The fixture exercised the same Forge crafting event used by the starter, a real active Curios equip, and the returning-player crafted statistic. Holding loose essence, unlocking the recipe advancement, and holding a mismatched ring left the chapter hidden. It drove the native Experience Crafter command callbacks, stock zombie loot tables under fixed seeds, an active partial ward through the Forge damage event, the equipped Warp Pearl’s native effect, and actual native CropBlock growth. All five benefits matched their rank tables and returned to stock behavior with the adaptation switched off. Growth consumed the expected 15, 16, 17, 18, and 15 samples across the stock, ranked, and disabled cases.
+The Forge 47.4.10 dedicated fixture used the exact Fancy Trinkets and McJtyLib jars and the AuramCore 1.0.172 release build. Fresh player profiles hid the chapter. The fixture exercised the same Forge crafting event used by the starter, a real active Curios equip, and the returning-player crafted statistic. Holding loose essence, unlocking the recipe advancement, and holding a mismatched ring left the chapter hidden. It drove the native Experience Crafter command callbacks, stock zombie loot tables under fixed seeds, an active partial ward through the Forge damage event, the equipped Warp Pearl’s native effect, and actual native CropBlock growth.
 
 FTB Quests accepted all 38 quests in dependency order. The route fixture supplied the relevant crafted items and seeded 16 accessory equip receipts to traverse elective branches where it did not equip that trinket. A plain copy of the shared gold ring model failed the Night Vision task. The fixture manually claimed each of the 15 linked weighted rolls and verified that each paid exactly one configured stack. Both players received two independent capstone Power claims. XP required a personal assignment and paid once per player, and Knowledge paid once per claim. The restart preserved the crafter’s work, highest reforge rank, and both Power receipts, and preserved an explicit unassignment. A separate Forge boot without Fancy Trinkets also reached world-ready. All 138 Java tests passed.
 

@@ -119,7 +119,7 @@ players, and unattributed automation receive no personal XP.
 | Forge craft or smelt of a curated progression result | 9 once per distinct item |
 | Obtained spirit or first carried spirit reconciled from inventory | 12 once |
 | Native flying spirit collection | 3 per collected entity, capped at 90 per window |
-| Credited hostile kill with Malum scythe damage | 18 once plus 7 per kill, capped at 105 per window |
+| Malum scythe kill | 18 once plus 7 for the first kill and each later hostile kill, capped at 105 repeat XP per window |
 | Native Spirit Altar output from player-supplied input | 22 once plus 13 per craft, capped at 156 per window |
 | Native Spirit Crucible output from a player-supplied impetus | 24 once plus 15 per craft, capped at 150 per window |
 | Successful Runic Workbench craft | 18 once plus 10 per craft, capped at 120 per window |
@@ -130,25 +130,25 @@ players, and unattributed automation receive no personal XP.
 
 ## Malyk adaptations
 
-All six have three ranks, original sprites, and native item fallback icons.
-They are purchased after their personal milestone. Every adaptation uses
-Adapt's initial cost 1, base cost 2 and 0.45 rank factor. Deactivating a
-rank restores the stock behavior.
+Earn each unlock yourself, with or without the Journal open. Ranks cost
+3, 3 and 4 Knowledge before modifiers. Each power uses one Power at any
+rank. Tap **Adapt action** (`;` by default). Alt cycles actions and Ctrl
+toggles the hint when held with that key. Ordinary item use stays separate.
 
-| ID suffix under `auram:malyk/` | Personal unlock | Rank 1 / 2 / 3 effect |
-| --- | --- | --- |
-| `scythecraft` | Kill a hostile with a Malum scythe | 4% / 8% / 12% more scythe damage against hostile mobs |
-| `infusion_rhythm` | Finish a hand-fed Spirit Altar recipe | 8% / 16% / 24% lower timing threshold for own infusions |
-| `steady_focus` | Complete a hand-fed Spirit Crucible recipe | 7% / 14% / 21% shorter own focusing cycles |
-| `wardweaver` | Absorb a hit with Soul Ward | 8% / 16% / 24% less time per native recovery interval |
-| `careful_etching` | Complete a Runic Workbench recipe | 6% / 12% / 18% chance to save one secondary ingredient on an accepted recipe |
-| `void_temper` | Have a thrown offering accepted at the Weeping Well | 5% / 10% / 15% less magic damage while wearing a Malignant Stronghold chestplate |
+| Power and save key | Unlock | I | II | III |
+| --- | --- | --- | --- | --- |
+| Reaper's Hook · `scythecraft` | Kill a mob with a Malum scythe | Throw it 14 blocks to gather loose spirits. Costs 1 durability. | Drag back the first monster you hook. | Crouch with a spirit in your off hand to spend it on a second sweep. Aim again as the blade returns. |
+| Soul Chorus · `infusion_rhythm` | Finish a Spirit Altar recipe | Place the main ingredient yourself. Tap with your Spirit Pouch to supply the missing spirits. Crouch to cycle recipes. | Keep hunting within 64 blocks. The altar takes only what it needs for 5 minutes. | The finished item comes back to you. |
+| Borrowed Impetus · `steady_focus` | Focus an impetus in a Spirit Crucible | Within 30 seconds of a hostile spell hitting you, aim at a monster within 24 blocks and tap with an impetus. Costs 1 durability. | Hold a Malum staff offhand to store the spell instead. Tap with the staff to fire it once. | Crouch and aim at solid ground to set a 1-minute trap. Stay within 16 blocks. The trap answers the next hostile cast within 8 blocks. |
+| Ward Break · `wardweaver` | Let Soul Ward absorb a hit | When the ward breaks, knock attackers within 6 blocks back. | Catch up to 12 incoming shots over 2 seconds. | When your ward returns, fire the shots back at their attackers. |
+| Palimpsest · `careful_etching` | Etch a rune at a Runic Workbench | Tap at the bench with one rune in each hand to pair them. Tap with the pair to flip. Crouch at the bench with an empty off hand to separate them. | The first equipped pair flips when your ward breaks. | Crouch and tap away from the bench to link or unlink a pair. All linked pairs flip when your ward returns. |
+| Well of Tears · `void_temper` | Throw a successful offering into a Weeping Well | Aim at the ground and spend one valid offering to catch up to 12 hostile spells in a 3-block radius for 30 seconds. Stay within 24 blocks. | Stand in the pool and tap with an empty hand to drink it and refill Soul Ward. | Crouch instead to rain captured spells on monsters within 10 blocks. |
 
-Careful Etching leaves the native qualifying input requirement in place.
-Wardweaver shortens the recovery calculation without changing the ward's
-capacity, damage multipliers, or baseline lockout after taking a hit.
-Returning players qualify through recorded personal evidence or their
-next confirmed action.
+Wait for the scythe to return before throwing again. You can keep one altar
+link, one trap and one pool at a time. No other cooldown applies. Spell
+echoes carry damage (up to 40) and effects such as fire, Wither or Levitation.
+They don't copy explosions or terrain damage. Arrows count for Ward Break,
+not Well of Tears.
 
 ## Tiered rewards
 
@@ -235,16 +235,16 @@ display name, and the styled headings and steps. [New player welcome](malum/welc
 
 ## Forge playtest
 
-The isolated dedicated server confirmed native Codex use, a starter
-craft event, accepted altar input, and native spirit pickup revealed
-Malum, while an unread dropped book and raw finds left it hidden. The
-fixture exercised all six adaptations at three paid ranks and with the
-adaptations inactive. Native recipe and effect checks covered scythe
-damage, altar and crucible outputs, the Runic Workbench's spared input,
-Soul Ward, both totem types, and accepted and rejected Well offerings.
-Altar and Crucible timing benefits were checked against their native
-threshold calculations. Anonymous altar output paid no personal credit.
-The spirit test hit its repeat XP cap.
+`MalykIntegration` uses two players on a disposable Forge server. It checks
+personal unlocks, XP, purchases, all three ranks and disabled powers. It
+uses Malum's scythe damage, altar, crucible, ward, workbench, Curios slots
+and Well exchanges. It also checks protected drops, excess spirits, item
+data on both rune faces, saved staff charges and friendly shots.
+
+Earlier chapter checks confirmed that Codex use, a starter craft, accepted
+altar input and native spirit pickup revealed Malum. An unread dropped
+book and raw finds left it hidden. Anonymous altar output paid no personal
+credit. The spirit test hit its repeat XP cap.
 
 The dedicated fixture ran the actual Edge of Deliverance infusion and used
 its receipt for the capstone. It staged the other quests' progress to
@@ -260,7 +260,5 @@ Journal and saved the world.
 
 ## Loading screen tips
 
-Auram adds 22 Malum tips covering first reaps, infusion, wards, focusing,
-totems, and practical advice for using the Weeping Well. These use the
-client's existing Tips pool. The isolated client loaded all 22 IDs through
-Tips along with 81 existing tips. [Tip resources](../../minecraft/kubejs/assets/auram/tips/malum)
+The [Malum tips](../../minecraft/kubejs/assets/auram/tips/malum) cover
+the six powers, reaping, infusion, wards, focusing, totems and Well trades.

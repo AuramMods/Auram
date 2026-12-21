@@ -110,8 +110,8 @@ cannot claim its reward.
 
 Raw XP is passed through Adapt’s normal gameplay XP handling. Repeat
 budgets apply per player and activity over a five-minute window. First-time
-receipts persist. Anonymous automation, failed exchanges and unfunded
-uses do not generate player XP.
+receipts persist. Anonymous automation and unfunded uses earn no XP.
+A failed Tablet test counts as an attempt, not a successful collection.
 
 | Action | Attribution | Raw XP |
 | --- | --- | --- |
@@ -121,7 +121,8 @@ uses do not generate player XP.
 | Fund a Clockwork use | Stock tool’s charge path actually spent stored Ember | 14 once plus 3 per use up to 105 per window |
 | Fund a Staff or Ray charge | The weapon use actually spent stored Ember | 14 once plus 4 per charge up to 80 per window |
 | Deal Ember damage to a hostile | Native Embers damage source with player attribution | 7 per hit up to 105 per window |
-| Slay a hostile with Tyrfing | Direct attack with Tyrfing | 9 per kill up to 120 per window |
+| Slay a hostile with Tyrfing | Direct attack with Tyrfing | 9 once plus 9 per kill up to 120 per window |
+| Finish a Tablet test | Load the center yourself and finish the recipe, even if it makes waste | 12 once plus 6 per failed test up to 100 per window |
 | Collect a successful transmutation | Actual finished output removed from its Tablet by hand | 24 once plus 16 per collection up to 160 per window |
 | Finish an Anvil recipe by hand | Player who lands the blow that completes the recipe | 20 once plus 14 per completion up to 140 per window |
 | Temper gear in the Inferno Forge | Successful native item level increase credited to its player thrower | 30 once plus 19 per success up to 150 per window |
@@ -129,19 +130,32 @@ uses do not generate player XP.
 
 ## Adaptations
 
-All five perks have original 16×16 icons under `adapt-assets/auram` and
-three ranks. Their Adapt cost configuration uses initial cost 1 and base
-cost 2, with Adapt’s 0.45 rank cost factor. The actual purchase checks the corresponding personal milestone.
-Paying the native Ember charge still requires enough stored Ember to pass
-the stock charge gate before the discount applies.
+Set **Adapt action** in Controls. The default is `;`. Tap it to use the
+selected power. Hold Alt and tap to cycle powers, or Ctrl and tap to hide
+or show hints. On Mac, use Option and Command respectively. Crouching
+doesn't change the selection. Ordinary item use still works.
 
-| Adaptation path under `auram:pyrosmith/` | Personal unlock | Ranks 1 / 2 / 3 |
-| --- | --- | --- |
-| `golem_ward` | Defeat an Ancient Golem | 5% / 10% / 15% less damage from Ancient Golems |
-| `clockwork_economy` | Fund a successful powered Clockwork use | 7% / 14% / 21% lower Ember spend for Clockwork tools |
-| `cinder_economy` | Fund a Cinder Staff or Blazing Ray charge | 6% / 12% / 18% lower Ember spend for the two weapons’ charges |
-| `tyrfing_edge` | Defeat a hostile with Tyrfing | 4% / 8% / 12% additional direct Tyrfing damage to hostiles |
-| `ashen_insulation` | Retrieve a successful transmutation by hand | 5% / 10% / 15% less fire damage while wearing an Ashen Cloak |
+Earn each unlock yourself, even in a party. The Journal can stay closed.
+Ranks cost 3, 3 and 4 Knowledge before modifiers. Each power uses one Power
+slot across all three ranks. These powers replace the old bonuses and keep
+their save keys under `auram:pyrosmith/`. Ember costs are before native discounts.
+
+| Power and save key | Personal unlock | I | II adds | III adds |
+| --- | --- | --- | --- | --- |
+| Cinder Catch `golem_ward` | Defeat an Ancient Golem. | Hold a powered tool in your main hand. It catches one golem fireball for 5 Ember. Tap to release it. | Aim at a machine within 5 blocks to feed it 50 Ember. | Aim ahead to roll the shot along the ground for up to 12 blocks. It deals 8 damage and sets monsters on fire for 5 seconds. |
+| Clockwork Claw `clockwork_economy` | Spend Ember using a Clockwork tool. | Aim the tool at a loose item within 12 blocks and tap to pull it for 5 Ember. Cooldown: 1 second. | Aim at a high ledge to climb it for 20 Ember. | Hold a lead in your other hand to winch a dropped block up behind you for 5 more Ember. |
+| Ash Memory `cinder_economy` | Load the center of an Alchemy Tablet and finish a test. Waste counts. | Record ash counts and clues from subsequent tests. Hold a Codebreaking Slate and tap to read the latest notes. | Rule out combinations that contradict your clues. | With one solution left, aim at a loaded Tablet. Hold the Slate in your offhand and leave your main hand empty. Tap to fill empty pedestals from your inventory. |
+| Armor Tax `tyrfing_edge` | Kill a hostile mob with a direct Tyrfing strike. | Strike an armored monster with Tyrfing to remove 2 armor for 5 seconds. | Hit the same side again within 5 seconds. Anyone can attack through its broken guard for 5 seconds. | Tap with Tyrfing within 5 seconds of loosening a plate to lunge. Block one shieldable monster hit in the next second. |
+| Smoke Screen `ashen_insulation` | Collect a successful transmutation by hand. Waste and automated collection don't count. | Hold an Embers item or leave your main hand empty. Tap to spend 25 Ember on a stationary cloud 2.5 blocks in radius. It lasts 3 seconds. Cooldown: 8 seconds. | The radius grows to 3.5 blocks. Allies inside get cover and sparks show you movement in the cloud. | Leave the cloud holding a Cinder Staff to ignite it. Monsters caught inside take 4 damage and burn for 4 seconds. |
+
+Smoke Screen breaks ordinary monsters' line of sight through the ash. It
+doesn't stop incoming attacks, blind other players or hide you from a
+Warden or boss. [Compressed Vent](pneumaticcraft.md#adaptations-and-server-evidence)
+opens the same lane for both sides. Without shaders, look for the ash and
+the pale sparks marking the jet. Cinder Catch, Ash Memory and Armor Tax
+have no added cooldown.
+
+[Journal chapter](../../minecraft/config/ftbquests/quests/chapters/embers_rekindled.snbt) · [Ten Embers tips](../../minecraft/kubejs/assets/auram/tips/embers/)
 
 ## Tiered reward tables
 
@@ -219,6 +233,26 @@ same milestones.
 | Two Ways to Wear the Forge (`7A8A000000003200`) | Thread through Ash, A Work Worth Keeping | `item:inflictor_gem`, `item:ashen_goggles` | 12 / 2 / 0 | Ashen Fabric ×3 | `inflictor` |
 
 ## Playtest evidence
+
+The redesign test used a disposable Forge 47.4.10 server with two connected
+test players. It checked all three purchases and refunds for each power.
+An actual failed Adhesive recipe recorded the wrong Aspectus. With one
+solution left, missing ingredients left both pedestals empty. Supplying them
+produced six Adhesive. A caught shot added 50 Ember to a Copper Cell.
+Clockwork pulls, climbs and cargo moves spent 5, 20 and 25 Ember. Tyrfing
+strikes took a monster from 10 armor to 8, then zero. The shield stopped one hit.
+
+The joined test checked zombie sight, ally cover, a vent through the cloud,
+the return of cover, expiry at 60 ticks and ignition on exit. Warden, boss
+and player sight stayed intact. The fixtures staged equipment and positions.
+
+A hidden Forge client replayed the cloud and jet in front of a lit target.
+With AuramBliss on and off, the jet revealed the center and left ash on
+both sides. The client loaded all 10 Embers tips. FTB Library parsed all
+50 quests. With simulated keys, crouch plus Adapt action sent Smoke Screen
+to the server. Alt selected Compressed Vent without firing. Ctrl hid its hint.
+
+### Earlier chapter tests, before the redesign
 
 The background Forge client ran with game sound muted, the narrator prompt
 disabled, and its GLFW window kept out of focus. A new survival player

@@ -17,6 +17,10 @@
 				""
 				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
 				"{\"text\":\"Discovery opens this Journal chapter and enrolls you as a Pyrosmith. A Codex read from the Book of Holding works too.\",\"color\":\"#decab0\"}"
+				""
+				"{\"text\":\"Pyrosmith in Adapt\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Earn each unlock yourself. Ranks cost 3, 3 and 4 Knowledge before modifiers. Each power uses one Power slot across all ranks.\",\"color\":\"#decab0\"}"
+				"{\"text\":\"Press Adapt action (default ;) to use the selected power. Alt + action cycles powers. Ctrl + action toggles hints. On Mac use Option and Command. Rebind the key in Controls.\",\"color\":\"#decab0\"}"
 			]
 			icon: "embers:ancient_codex"
 			id: "7A8A000000000100"
@@ -42,7 +46,11 @@
 				"{\"text\":\"• Keep the fragments and any Ancient Motive Core it drops for later.\",\"color\":\"#f4e5d2\"}"
 				""
 				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-				"{\"text\":\"This victory qualifies you for Golem Ward in Adapt. A Motive Core can eventually make equipment absorb Heat.\",\"color\":\"#decab0\"}"
+				"{\"text\":\"A Motive Core can make equipment absorb Heat.\",\"color\":\"#decab0\"}"
+				""
+				"{\"text\":\"Cinder Catch\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Your kill unlocks Cinder Catch. Hold a powered tool in your main hand to catch one golem fireball for 5 Ember. Tap Adapt action to release it.\",\"color\":\"#decab0\"}"
+				"{\"text\":\"II: Aim at a machine within 5 blocks to feed it 50 Ember. III: Aim ahead to roll the shot along the ground up to 12 blocks.\",\"color\":\"#decab0\"}"
 			]
 			icon: "embers:ancient_motive_core"
 			id: "7A8A000000000200"
@@ -1201,7 +1209,11 @@
 				"{\"text\":\"• With the tool powered, break an appropriate block or land a hit. Look for the tool’s active effect and a drop in stored Ember.\",\"color\":\"#f4e5d2\"}"
 				""
 				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-				"{\"text\":\"Grandhammer mining destroys the block drops. A funded use qualifies you for Clockwork Economy.\",\"color\":\"#decab0\"}"
+				"{\"text\":\"Grandhammer mining destroys the block drops.\",\"color\":\"#decab0\"}"
+				""
+				"{\"text\":\"Clockwork Claw\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Spend Ember with a Clockwork tool to unlock the Claw. Aim the tool at a loose item within 12 blocks and tap Adapt action to pull it for 5 Ember. Cooldown: 1 second.\",\"color\":\"#decab0\"}"
+				"{\"text\":\"II: Aim at a high ledge to climb for 20 Ember. III: Hold a lead in your other hand to bring a dropped block up behind you for 5 more Ember.\",\"color\":\"#decab0\"}"
 			]
 			icon: "embers:clockwork_pickaxe"
 			id: "7A8A000000001A00"
@@ -1246,7 +1258,7 @@
 				"{\"text\":\"• Try the Staff’s charged fireball or use the Ray for a straight shot.\",\"color\":\"#f4e5d2\"}"
 				""
 				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-				"{\"text\":\"A funded charge qualifies you for Cinder Economy. Point both weapons clear of allies.\",\"color\":\"#decab0\"}"
+				"{\"text\":\"Point both weapons clear of allies. Keep the Staff handy for Smoke Screen III after your first successful Tablet exchange.\",\"color\":\"#decab0\"}"
 			]
 			icon: "embers:cinder_staff"
 			id: "7A8A000000001B00"
@@ -1453,6 +1465,10 @@
 				""
 				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
 				"{\"text\":\"The marks are counts, with no fixed order. Take a break between guesses to restock the consumed ingredients.\",\"color\":\"#decab0\"}"
+				""
+				"{\"text\":\"Ash Memory\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Load the Tablet center yourself and finish a test. Even a failure unlocks Ash Memory. Once learned, it records ash counts and Slate clues. Hold the Slate and tap Adapt action to read them.\",\"color\":\"#decab0\"}"
+				"{\"text\":\"II: Rule out combinations that contradict your tests. III: With one solution left, aim at the loaded Tablet with an empty main hand and the Slate in your other hand. Tap Adapt action to fill empty pedestals from your inventory.\",\"color\":\"#decab0\"}"
 			]
 			icon: "embers:codebreaking_slate"
 			id: "7A8A000000001F00"
@@ -1496,7 +1512,11 @@
 				"{\"text\":\"• Pulse the Tablet. When you hear success, right-click it empty-handed to collect the finished product.\",\"color\":\"#f4e5d2\"}"
 				""
 				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-				"{\"text\":\"A successful hand collection qualifies you for Ashen Insulation. Leave a Bin off this Tablet for the hand-in.\",\"color\":\"#decab0\"}"
+				"{\"text\":\"Leave the Bin off this Tablet. Collect a successful result yourself to unlock Smoke Screen. Waste does not count.\",\"color\":\"#decab0\"}"
+				""
+				"{\"text\":\"Smoke Screen\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"Hold an Embers item or leave your main hand empty. Tap Adapt action for 3 seconds of ash cover against ordinary monsters. Cost: 25 Ember before discounts. Cooldown: 8 seconds.\",\"color\":\"#decab0\"}"
+				"{\"text\":\"II: See movement in the wider cloud and cover allies inside. III: Leave holding a Cinder Staff to ignite the cloud. A Compressed Vent opens a sightline for monsters too.\",\"color\":\"#decab0\"}"
 			]
 			icon: "embers:alchemy_tablet"
 			id: "7A8A000000002000"
@@ -1701,7 +1721,7 @@
 				"{\"text\":\"• Study Inflictor Gems and how their captured damage type can be stitched into an armor piece.\",\"color\":\"#f4e5d2\"}"
 				""
 				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-				"{\"text\":\"An Ashen Cloak activates the benefit of Ashen Insulation once purchased. Inflictor slots vary by armor piece.\",\"color\":\"#decab0\"}"
+				"{\"text\":\"Inflictor slots vary by armor piece. You can use Smoke Screen without wearing an Ashen Cloak.\",\"color\":\"#decab0\"}"
 			]
 			icon: {
 				Count: 1
@@ -1757,7 +1777,11 @@
 				"{\"text\":\"• Defeat a hostile creature with a direct hit. Try it against armour to see the blade’s specialty.\",\"color\":\"#f4e5d2\"}"
 				""
 				"{\"text\":\"Forge notes\",\"color\":\"#ffca70\",\"bold\":true}"
-				"{\"text\":\"Your own kill unlocks Tyrfing Edge. The native armor-dependent bonus still applies.\",\"color\":\"#decab0\"}"
+				"{\"text\":\"Your own Tyrfing kill unlocks Armor Tax. The blade keeps its native bonus against armor.\",\"color\":\"#decab0\"}"
+				""
+				"{\"text\":\"Armor Tax\",\"color\":\"#ffca70\",\"bold\":true}"
+				"{\"text\":\"I: Strike an armored monster to strip 2 armor for 5 seconds. II: Hit the same side again in time to strip all armor for everyone for 5 seconds.\",\"color\":\"#decab0\"}"
+				"{\"text\":\"III: Within 5 seconds of loosening a plate, tap Adapt action with Tyrfing to lunge. The plate blocks one monster hit in the next second.\",\"color\":\"#decab0\"}"
 			]
 			icon: {
 				Count: 1

@@ -43,15 +43,48 @@ Record manual fusion, native module installs, paid mining and ranged work, shiel
 
 ### Adaptations
 
-| Adaptation | Personal prerequisite | Rank I / II / III | Native boundary |
-| --- | --- | --- | --- |
-| Fusion Timing | Finish a manual fusion | 10% / 18% / 25% shorter final crafting phase | Every occupied injector still pays full OP and the native final validation still runs. The server keeps one duration per manual run. |
-| Efficient Link | Charge an item through an installed Energy Link | 8% / 15% / 22% less connection maintenance OP | The native activation charge, transfer limits, linked core, and cross-dimensional restrictions still apply. |
-| Efficient Release | Launch a powered modular bow shot | 8% / 15% / 22% less bow OP | The same reduction applies to the nock threshold and paid release. Native projectiles, ammo and draw behavior are retained. |
-| Shield Recovery | Recover shield points after real combat damage | 8% / 15% / 22% quicker shield recharge cooldown | Only the cooldown period changes. OP per shield point, shield capacity, passive drain and Last Stand remain native. |
-| Pearl Reserve | Complete an Advanced Dislocator blink | +1 / +2 / +3 blinks per newly spent pearl | Range, cooldown, collision tracing, destination rules and normal targeted teleport costs remain native. |
+Earn each unlock yourself. Each power takes one Power slot. Ranks cost 3, 3 and 4 Knowledge before discounts. To tap, sneak and left-click once.
+ Existing saves keep the same IDs. Prior unlocks can carry over through the save upgrade. A party quest alone does not unlock a power.
 
-Offer all three ranks through Adapt with distinct sprites and personal milestone checks. Keep Forge mixins optional when DE is absent. The standalone Forge test should use paid original inputs, record module/energy/transport evidence, check every rank and denial, verify the technical quest branches and party claims, and restart to check persistence. Run a muted background client to check the missing tablet guide behavior and Journal visibility, node placement, descriptions and rewards presentation. Record exactly which optional paths were checked using source or fixture progress.
+#### Fusion Memory (`auram:draconic/fusion_timing`)
+
+Finish a fusion. Tap the core with paper to save or a torch to show. Use a stick to switch. Save two layouts per session. Light the injectors for the selected job.
+
+At II, tap with a hopper to fill from your pack by tier. At III, tap with a clock to queue both jobs for up to 10 minutes. Stay under 16 blocks away and take each result. Tap again to cancel.
+
+Uses your ingredients and normal fusion power. No cooldown.
+
+#### Lifeline (`auram:draconic/efficient_link`)
+
+Charge gear through an Energy Link. Tap the machine with a linked tool. Keep holding it within 12 blocks. Beam OP to a machine for 15 seconds.
+
+At II, hold redstone offhand to follow a nearby player who stays crouched in sight. At III, hold a torch offhand to charge your gear and visible crouching players' gear within six blocks of the spot.
+
+Up to 2,000 OP per tick per player or machine. Tap again to stop.
+
+#### Dragon's Eye (`auram:draconic/efficient_release`)
+
+Fire a modular bow. Shoot while sneaking with string offhand. Hang a shot up to six blocks ahead. It fires at a passing monster.
+
+At II, sneak and hit a monster with the bow to aim the shot. At III, sneak and shoot with a tripwire hook offhand to hang 2 to 6 shots, up to 24 blocks apart. A monster crossing the line fires them all.
+
+Normal shot cost. Shots wait 30 seconds, then fly on.
+
+#### Impact Battery (`auram:draconic/shield_recovery`)
+
+Let your shield recover after a hit. Tap the ground with redstone dust. Save the last blocked hit for a blast within six blocks.
+
+At II, shoot a modular bow while sneaking with dust offhand to add the hit to your shot. At III, tap with a redstone block for a six-block dome. Each point stops one incoming shot for up to 10 seconds.
+
+One worn or held item must supply 1,000 OP per point, up to 40 points. No cooldown.
+
+#### Return Rift (`auram:draconic/pearl_reserve`)
+
+Blink with an Advanced Dislocator. Tap a block with the Dislocator within four blocks of where you landed. Return to your starting point within five seconds.
+
+At II, hold a hopper offhand to fetch a dropped item at the start. At III, tap with a pearl offhand to extend the rift to 15 seconds. Tap again to return. A companion at your landing spot can then tap with a pearl to follow.
+
+Normal blink cost. Extending the rift spends one extra stored pearl. No cooldown.
 
 ## Quest ledger
 
@@ -139,11 +172,11 @@ The Journal awards 1433 Draconic XP, 209 Knowledge, and 2 Power across the chapt
 | Rare | Draconic Evolution · Powered Workshop | Two Draconium Cores, four Basic Relay Crystals, or ten Draconium Ingots. |
 | Epic | Draconic Evolution · Workshop Reserve | Three Wyvern Energy Controllers, eight Draconium Cores, or three Flux Gates. |
 
-The chapter links eight manual single-stack rolls across the three tables. Twenty-six Tips cover the native workshop, power, modules, transport, and the two End encounters.
+The chapter links eight manual single-stack rolls across the three tables. Thirty-one Tips cover the native workshop, power, modules, transport, and the two End encounters.
 
-## Verification
+## Earlier release verification
 
-- AuramCore 1.0.156 passed the reobfuscated Forge production build and 136 unit tests. The dedicated fixture verified fresh personal discovery by holding the tablet or its morphed equivalent, crafting a core, and historical crafting. Picking up dust and storing a tablet left a fresh profile hidden. It then exercised native fusion with real recipes and injector charging (32,032 OP and final phases of 301 / 271 / 247 / 226 ticks at ranks 0–III), area mining and module placement, arrow and OP consumption, shield recovery, pearl-fueled displacement, actual crystal endpoints and Energy Link payments.
+- AuramCore 1.0.156 passed the reobfuscated Forge production build and 136 unit tests. The dedicated fixture verified fresh personal discovery by holding the tablet or its morphed equivalent, crafting a core, and historical crafting. Picking up dust and storing a tablet left a fresh profile hidden. It then exercised native fusion with real recipes and injector charging, area mining and module placement, arrow and OP consumption, shield recovery, pearl-fueled displacement, actual crystal endpoints and Energy Link payments.
 - Constructed and activated all eight Energy Core tiers using the shipped multiblock definitions. Verified 3×3 stabilizers and actual tier-8 storage beyond a signed long. The reactor fixture formed the full structure and charged from Cold, entered Running only after reaching the native thresholds, ran for 650 ticks with containment power, and passed Stopping and Cooling to Cold.
 - All 71 Journal nodes completed in dependency order with their typed tasks. Some elective receipts, including the Chaos Guardian encounter, were supplied by the fixture after checking the installed native conditions and drops. The fixture checked all eight table rolls, all five Adapt prerequisites and ranks, personal XP and Knowledge, and two unique Power payouts per eligible party member. A fresh dedicated restart retained enrollment, native proof, rank III, explicit unassignment, and both Power claims.
 - The muted, no-focus client checked native tablet behavior without Project Intelligence, personal reveal, future-node visibility, reward titles and icons, all 26 Tips, and chapter layout at two scales. The capture shows the fully revealed chapter after supplying fixture progress. [Welcome](draconicevolution/welcome.png) · [Full chapter](draconicevolution/overview.png) · [Route detail](draconicevolution/workshop.png) · [Styled quest](draconicevolution/detail.png).
