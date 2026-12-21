@@ -1,5 +1,6 @@
 const float smokeFloor = float(TWILIGHT_SMOKE_FLOOR);
 #include "/lib/twilight_smoke.glsl"
+#include "/lib/auram_visibility.glsl"
 
 vec2 smokeIntervalInLayer(float originY, float directionY, vec2 cube) {
     if (abs(directionY) < 1e-6) {
@@ -23,7 +24,9 @@ float smokeOpticalDepth(vec3 origin, vec3 direction, vec3 cameraFromCenter, vec2
     for (int i = 0; i < samples; i++) {
         float distance = start + (float(i) + dither) * stride;
         float rangeFade = vaporEdgeFade(cameraFromCenter + direction * distance);
-        density += smokeDensity(origin + direction * distance) * rangeFade;
+        float first = start + float(i) * stride;
+        float weight = auramFogLength(origin - cameraPosition, direction, first, first + stride, false);
+        density += smokeDensity(origin + direction * distance) * rangeFade * weight;
     }
-    return density * stride;
+    return density;
 }

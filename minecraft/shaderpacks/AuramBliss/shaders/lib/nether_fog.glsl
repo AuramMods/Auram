@@ -56,7 +56,8 @@ vec4 GetVolumetricFog(
 		if (smokeLength > 0.0) {
 			sampleDistance = smokeStart + smokeLength * dither;
 			vec3 progressW = origin + cameraPosition + sampleDistance * direction;
-			float smokeWeight = smokeLength * vaporEdgeFade(cameraFromSmokeCenter + sampleDistance * direction);
+			float smokeWeight = auramFogLength(origin, direction, smokeStart, smokeStart + smokeLength, false)
+				* vaporEdgeFade(cameraFromSmokeCenter + sampleDistance * direction);
 
 			float densityVol = netherSmokeField(progressW, 1.0, frameTimeCounter * 10.0);
 			float plumeDepth = netherSmokePlumeDensity(densityVol, progressW.y) * NETHER_PLUME_DENSITY * smokeWeight;

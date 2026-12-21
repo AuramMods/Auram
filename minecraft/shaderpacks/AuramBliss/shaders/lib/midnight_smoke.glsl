@@ -1,4 +1,5 @@
 #include "/lib/nether_smoke.glsl"
+#include "/lib/auram_visibility.glsl"
 
 vec2 midnightSmokeOpticalDepth(vec3 origin, vec3 direction, vec3 cameraFromCenter, vec2 interval, float start, float end, float dither) {
     start = max(start, interval.x);
@@ -21,7 +22,9 @@ vec2 midnightSmokeOpticalDepth(vec3 origin, vec3 direction, vec3 cameraFromCente
         }
         float upper = netherSmokeUpperDensity(samplePos.y) * MIDNIGHT_CEILING_SMOKE_DENSITY;
         sampleDepth += upper * vec2(1.0, 0.45);
-        opticalDepth += sampleDepth * vaporEdgeFade(cameraFromCenter + direction * distance);
+        float first = start + float(i) * stride;
+        float weight = auramFogLength(origin - cameraPosition, direction, first, first + stride, false);
+        opticalDepth += sampleDepth * vaporEdgeFade(cameraFromCenter + direction * distance) * weight;
     }
-    return opticalDepth * stride;
+    return opticalDepth;
 }

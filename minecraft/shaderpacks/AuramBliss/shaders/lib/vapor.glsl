@@ -1,5 +1,6 @@
 #include "/lib/vapor_bounds.glsl"
 #include "/lib/auram_cube_field.glsl"
+#include "/lib/auram_visibility.glsl"
 
 #ifdef VOLUMETRIC_VAPOR
 #ifdef AURAM_VAPOR_BACKEND
@@ -119,6 +120,7 @@ float vaporDensity(vec3 position, vec3 local, vec3 bendPosition, vec3 detailPosi
             density += shipDensity;
         }
     #endif
+    if (density > 0.001 && auramInJet(position)) density = min(density, fluxDensity);
     if (density <= 0.001) return 0.0;
     #ifdef AURAM_FLUX_VAPOR_BACKEND
         fluxFraction = min(1.0, fluxDensity / max(density, 0.001));

@@ -1,5 +1,6 @@
 #include "/lib/auram_haboob_lighting.glsl"
 #include "/lib/auram_haboob_profile.glsl"
+#include "/lib/auram_visibility.glsl"
 
 const float auramHaboobStepSize = 24.0;
 
@@ -55,7 +56,8 @@ vec2 auramHaboobOptics(vec3 origin, vec3 direction, vec2 interval, float start, 
             cellStart < last; cellStart += auramHaboobStepSize) {
         float distanceAlongRay = auramHaboobSampleDistance(interval, cellStart);
         vec2 dust = auramHaboobSample(origin + direction * distanceAlongRay, distanceAlongRay);
-        float depth = dust.x * (min(last, cellStart + auramHaboobStepSize) - max(first, cellStart));
+        float depth = dust.x * auramFogLength(origin - cameraPosition, direction, max(first, cellStart),
+                min(last, cellStart + auramHaboobStepSize), true);
         optics += vec2(depth, depth * dust.y);
     }
     return vec2(optics.x, optics.y / max(optics.x, 1e-6));
@@ -85,7 +87,8 @@ float auramTraceHaboob(vec3 origin, vec4 ray, float daylight, out vec2 sandColor
         vec3 position = origin + ray.xyz * distanceAlongRay;
         vec2 dust = auramHaboobSample(position, distanceAlongRay);
         if (dust.x <= 0.0) continue;
-        float stepLength = min(interval.y, cellStart + auramHaboobStepSize) - max(interval.x, cellStart);
+        float stepLength = auramFogLength(origin - cameraPosition, ray.xyz, max(interval.x, cellStart),
+                min(interval.y, cellStart + auramHaboobStepSize), true);
         float stepTransmission = exp(-dust.x * stepLength);
         float fluxFog = 0.0;
         #ifdef AURAM_FLUX_BACKEND

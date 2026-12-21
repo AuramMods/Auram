@@ -8,6 +8,7 @@ flat varying vec3 auramSandDrift;
 #include "/lib/auram_haboob_lighting.glsl"
 #include "/lib/fog_noise.glsl"
 #include "/lib/auram_haboob_profile.glsl"
+#include "/lib/auram_visibility.glsl"
 
 vec3 auramResolveSand(vec3 color, vec2 uv) {
     mat3 viewToWorld = mat3(gbufferModelViewInverse);
@@ -65,7 +66,7 @@ vec3 auramResolveSand(vec3 color, vec2 uv) {
                 float grain = profile * profile * auramStreakEnvelope(alongFlow);
                 if (grain > 0.0) {
                     vec3 center = origin + transpose(auramSandGridRotation) * delta;
-                    if (center.y > auramHaboobBase && center.y < auramHaboobTop) {
+                    if (center.y > auramHaboobBase && center.y < auramHaboobTop && !auramSandClear(center - cameraPosition)) {
                         AuramWeatherSample local = auramSampleWeather(center.xz, false);
                         float depth = auramHaboobProfile(center, local.field.xy).depth;
 #ifdef MARS_SHADER
