@@ -1,6 +1,6 @@
 ServerEvents.recipes(event => {
   const backpacks = global.auramBannedBackpacks.filter(id => Item.exists(id))
-  event.remove({ output: Ingredient.of(backpacks) })
+  event.forEachRecipe({ output: Ingredient.of(backpacks) }, recipe => recipe.remove())
   // The recoloring recipe selects its output from the input, and the chamber uses a custom serializer.
   event.remove({ id: 'projectred_exploration:backpack_dye' })
   event.remove({ id: 'industrialforegoing:dissolution_chamber/infinity_backpack' })
