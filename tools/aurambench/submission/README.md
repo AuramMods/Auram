@@ -46,6 +46,7 @@ Add `--suite shared` for just the two-context reproduction, or select multiple s
 | --- | --- |
 | `shared` | Link 48 RGBA16F programs. Issue first draws on one thread during independent SSBO atomics on another. Compare pre-drawn vs unprimed, with and without a recurring buffer update. Check a pixel after each sequence and every atomic result. `draw` is host issue time, not retirement. Inspect `stuck.*` for the last call on each thread on timeout. A timeout alone doesn't identify a lock owner. |
 | `volume` (opt-in) | Race the same draws against three compute phases with seven input SSBOs, an atomic report and an RGBA8 3D image. Check all 4096 report words and voxels. See the hang reproduction below. |
+| `flow` (opt-in) | Repeat the volume storage replacement race with the actual Flow particle program. Check motion, depth and type in every RGBA16F texel, plus the atomic report and 3D image. |
 | `alias` | Link five vertex shader variants with three attribute binding policies. Inspect the link status, reflected slots and RGBA8 pixel. Deliberate conflicts can produce diagnostics even in a successful run. |
 | `fence` | Poll a completed sync before or after unrelated compute and 0/1/16 copies, or a new sync. Sweep map count, access, status vs zero-time waits and flush flag. Check sampled copies, atomic counts and persistent readback. New fences can already be signalled. Read the status histogram. |
 | `streams` | Explicit-flush upload, GPU copies and noncoherent mapped download. Check marker, offset words and atomic count after retirement. Vary fragmentation, fence age and poll order. |
@@ -60,6 +61,16 @@ Add `--suite shared` for just the two-context reproduction, or select multiple s
 Append `--suite shared volume --repeat 1` to the platform command. Use a disposable session: `volume` can hang the driver inside the test JVM. Each suite first completes one compute iteration. A second thread then draws with its own context while the first continues independent dispatches. No GPU object under test is written from both contexts. Each `warm` arm draws all programs before starting that race. `cold` skips those draws, not shader linking.
 
 In `volume`, compare no updates (`cold`, `warm`), replacement of one input store per iteration (`refillcold`, `refillwarm`) and writes to the same range (`subdatacold`, `subdatawarm`). The simpler `shared` control updates 12 words in place in its `refill` arms. The runner records an eight-second process timeout, attempts to capture Java and native stacks, kills the child and continues. A timed-out run **must** exit nonzero. Check the last completed program in `out.csv`, both threads in `stuck.threads` and, on macOS, `stuck.sample`. Look for concurrent `glDispatchCompute` / buffer load and `glDrawArrays` / pipeline creation waits. Distinguish that signature from slow startup or an unrelated timeout. Repeat with fresh JVMs before assigning causality.
+
+## Test the Flow workaround
+
+Add the AuramFlow runtime jar that implements `Refinement.prime()` and JOML 1.10.5 to the classpath. Use the same jar for both arms. Run `--suite flow` in a disposable session with the same timeout precautions as `volume`. For example, replace the classpath argument in the Mac command with:
+
+```sh
+--classpath "$classpath:$FLOW_JAR:$prism/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar" --suite flow
+```
+
+The probe constructs the production refinement passes and invokes their priming method with an empty scissor only for `refillwarm`. It bypasses the vendor choice on purpose. It never installs a mod or changes settings. Check the loaded jar and priming time in `err.log`. Both arms issue the same unclipped 16x16 particle draw during buffer replacements. All 256 output texels must equal `(0.0625, 0.03125, 0.625, 10)`. A timeout in the cold arm still fails the report. Save both stack traces and the warm result. This tests the first draw, not normal frame pacing or motion quality in a game.
 
 ## Reproduce an input-slot collision
 

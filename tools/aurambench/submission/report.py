@@ -10,6 +10,7 @@ from pathlib import Path
 CELLS = {
     'alias': (('variant', 'binding'), 15, 1),
     'volume': (('stage',), 1, 48),
+    'flow': (('stage',), 1, 1),
     'fence': (('maps', 'flags', 'api', 'order', 'copies'), 360, 12),
     'streams': (('kind', 'pieces', 'api', 'order'), 72, 16),
     'transfer': (('direction', 'path', 'size', 'pieces', 'scatter'), 90, 9),

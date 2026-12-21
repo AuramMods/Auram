@@ -2,7 +2,7 @@ import org.lwjgl.opengl.GLCapabilities;
 import static org.lwjgl.opengl.GL46C.*;
 
 final class Volume {
-    static int run(long display, GLCapabilities caps, String arm) throws Exception {
+    static int run(long display, GLCapabilities caps, String arm, Runnable draw) throws Exception {
         int compute = glCreateProgram();
         Replay.attach(compute, GL_COMPUTE_SHADER, """
             #version 430 core
@@ -42,7 +42,7 @@ final class Volume {
         glBindImageTexture(0, density, 0, true, 0, GL_WRITE_ONLY, GL_RGBA8);
         boolean replace = arm.startsWith("refill");
         boolean update = arm.startsWith("subdata");
-        int count = SharedDraw.race(display, caps, iteration -> {
+        int count = SharedDraw.race(display, caps, draw, iteration -> {
             if (iteration > 0 && (replace || update)) {
                 int index = iteration % 7;
                 glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffers[index]);

@@ -63,7 +63,7 @@ public final class SharedDraw {
         glFinish();
         glfwMakeContextCurrent(producer);
         GL.createCapabilities();
-        int dispatches = suite.equals("volume") ? Volume.run(display, caps, arm)
+        int dispatches = suite.equals("volume") ? Volume.run(display, caps, arm, () -> draws("shared"))
                 : simple(display, caps, arm.startsWith("refill"));
         Replay.check("producer close");
         glfwMakeContextCurrent(display);
@@ -92,7 +92,7 @@ public final class SharedDraw {
         glBufferData(GL_SHADER_STORAGE_BUFFER, new int[4096], GL_DYNAMIC_COPY);
         glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, buffer);
         int[] report = new int[12];
-        int count = race(display, caps, index -> {
+        int count = race(display, caps, () -> draws("shared"), index -> {
             if (refill && index > 0) {
                 glMemoryBarrier(GL_BUFFER_UPDATE_BARRIER_BIT);
                 java.util.Arrays.fill(report, index);
@@ -116,7 +116,7 @@ public final class SharedDraw {
         return count;
     }
 
-    static int race(long display, GLCapabilities caps, IntConsumer step) throws Exception {
+    static int race(long display, GLCapabilities caps, Runnable draw, IntConsumer step) throws Exception {
         step.accept(0);
         glFinish();
         Replay.check("compute");
@@ -125,7 +125,7 @@ public final class SharedDraw {
                 glfwMakeContextCurrent(display);
                 GL.setCapabilities(caps);
                 ready.countDown();
-                draws("shared");
+                draw.run();
             } catch (Throwable failure) {
                 error.set(failure);
             } finally {
