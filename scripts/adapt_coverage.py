@@ -7,6 +7,7 @@ import json
 import os
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tomllib
@@ -21,6 +22,15 @@ from chronos import sha
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = 'd6cd1420a75fd84d31a5ce38528997e18dcf175f'
 LEDGER = ROOT / 'docs/adapt-coverage.tsv'
+PLAYTESTS = {'fallout': 'FalloutIntegration', 'fieldmedic': 'FieldMedicIntegration',
+             'hotbrick': 'HotBrickIntegration', 'dimensions': 'DimensionIntegration', 'blueprint': 'BlueprintIntegration',
+             'cleanroom': 'CleanRoomIntegration', 'surveyline': 'SurveyLineIntegration', 'origins': 'OriginIntegration',
+             'arcane': 'ArcaneIntegration', 'wicken': 'WickenIntegration', 'witchery': 'WitcheryIntegration',
+             'malyk': 'MalykIntegration', 'occult': 'OccultIntegration', 'druid': 'DruidIntegration',
+             'naturist': 'NaturistIntegration', 'magic': 'MagicIntegration', 'demonic': 'DemonicIntegration',
+             'fluxlens': 'FluxLensIntegration', 'jetrescue': 'JetRescueIntegration',
+             'archival': 'ArchivalIntegration', 'elven': 'ElvenIntegration', 'astral': 'AstralIntegration',
+             'upgrade': 'UpgradeIntegration'}
 OWNERS = dict(A='AuramAdventureProgression', M='AuramMagicProgression',
               T='AuramTechProgression', D='AuramProgression')
 LINK = re.compile(r'\[(.+)\]\(adapt-skills.txt#L(\d+) "(auram:[\w/]+)"\)')
@@ -69,7 +79,7 @@ def approved():
     return {key: dict(zip(FIELDS, map(str, values))) for key, values in rows.items()}
 
 
-def run_server(overrides, java):
+def run_server(overrides, java, playtest=None, fixture=None):
     chronos, = (ROOT / 'minecraft/mods').glob('AuramChronos-*.jar')
     output = subprocess.check_output([sys.executable, ROOT / 'scripts/chronos.py', chronos, '--java', java], text=True)
     lab = Path(output.strip())
@@ -82,6 +92,88 @@ def run_server(overrides, java):
         for previous in mods.glob(name + '-*.jar'):
             previous.unlink()
         shutil.copy2(jar, mods / jar.name)
+    if playtest:
+        shutil.copy2(fixture, mods / 'adapt-gameplay-lab.jar')
+    else:
+        install_probe(lab, mods)
+    metadata = lab / 'lab.json'
+    manifest = json.loads(metadata.read_text())
+    manifest['jars'] = {jar.name: sha(jar) for jar in sorted(mods.glob('*.jar'))}
+    command = manifest['command']
+    if playtest:
+        command.insert(1, '-Dauram.disposable=true')
+    command.insert(1, f'-Dauram.playtest={playtest}' if playtest else '-Dauram.audit=true')
+    metadata.write_text(json.dumps(manifest, indent=2))
+    if playtest == 'upgrade':
+        run_upgrade(lab, manifest)
+        return lab
+    with (lab / 'console.log').open('w') as log:
+        subprocess.run(command, cwd=lab, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                       check=True, timeout=1800)
+    if playtest:
+        verify_playtest(lab, playtest)
+        return lab
+    loaded = (lab / 'adapt-loaded.tsv').read_text().splitlines()
+    for line in loaded:
+        mod, filename, digest = line.split('\t')
+        if manifest['jars'].get(filename) != digest:
+            raise ValueError(f'{mod} loaded different bytes from {filename}')
+    return lab / 'adapt-registry.tsv'
+
+
+def run_upgrade(lab, manifest):
+    mods = lab / 'mods'
+    slots = [key for key, row in approved().items() if row.get('change') in ('replace', 'rework')]
+    (lab / 'redesign.txt').write_text('\n'.join(slots) + '\n')
+    candidates = lab / 'candidates'
+    candidates.mkdir()
+    replaced = set(OWNERS.values()) | {'AuramAdapt', 'AuramAtmos', 'AuramAtlas'}
+    for jar in mods.glob('*.jar'):
+        if jar.name.split('-')[0] in replaced:
+            jar.rename(candidates / jar.name)
+    old = subprocess.check_output(['git', 'ls-tree', '--name-only', BASELINE, 'minecraft/mods/'], cwd=ROOT, text=True)
+    originals = []
+    for path in old.splitlines():
+        jar = mods / Path(path).name
+        if jar.name.split('-')[0] in replaced and jar.suffix == '.jar':
+            jar.write_bytes(subprocess.check_output(['git', 'show', f'{BASELINE}:{path}'], cwd=ROOT))
+            originals.append(jar)
+    (lab / 'legacy-jars.json').write_text(json.dumps({jar.name: sha(jar) for jar in originals}, indent=2))
+    try:
+        upgrade_stage(lab, manifest, 0)
+    finally:
+        for jar in originals:
+            jar.unlink()
+        for jar in candidates.iterdir():
+            jar.rename(mods / jar.name)
+    with sqlite3.connect(lab / 'world/adapt/adapt.db') as database:
+        for snapshot in lab.glob('legacy-player-*.json'):
+            uuid = snapshot.stem.removeprefix('legacy-player-')
+            result = database.execute('UPDATE ADAPT_DATA SET DATA=? WHERE UUID=?', (snapshot.read_text(), uuid))
+            if result.rowcount != 1:
+                raise RuntimeError(f'Old server did not persist {uuid}')
+    for stage in range(1, 4):
+        shutil.copytree(lab / 'world', lab / f'before-upgrade-{stage}')
+        upgrade_stage(lab, manifest, stage)
+
+
+def upgrade_stage(lab, manifest, stage):
+    print(f'Upgrade boot {stage} in {lab}', flush=True)
+    command = manifest['command'].copy()
+    command.insert(1, f'-Dauram.upgrade={stage}')
+    report = lab / 'TEST-art.arcane.auram.playtest.UpgradeIntegration.xml'
+    report.unlink(missing_ok=True)
+    with (lab / f'upgrade-{stage}.log').open('w') as log:
+        subprocess.run(command, cwd=lab, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                       check=True, timeout=1800)
+    if not report.exists():
+        raise RuntimeError(f'No upgrade report. Inspect {lab}/upgrade-{stage}.log')
+    verify_playtest(lab, 'upgrade')
+    if stage < 3:
+        report.rename(lab / f'boot-{stage}.xml')
+
+
+def install_probe(lab, mods):
     classes = lab / 'classes'
     classes.mkdir()
     classpath = os.pathsep.join(map(str, [*mods.glob('AuramAdapt-*.jar'), *(lab / 'libraries').rglob('*.jar')]))
@@ -91,21 +183,6 @@ def run_server(overrides, java):
         jar.write(ROOT / 'tests/adapt/mods.toml', 'META-INF/mods.toml')
         for compiled in classes.rglob('*.class'):
             jar.write(compiled, compiled.relative_to(classes))
-    metadata = lab / 'lab.json'
-    manifest = json.loads(metadata.read_text())
-    manifest['jars'] = {jar.name: sha(jar) for jar in sorted(mods.glob('*.jar'))}
-    command = manifest['command']
-    command.insert(1, '-Dauram.audit=true')
-    metadata.write_text(json.dumps(manifest, indent=2))
-    with (lab / 'console.log').open('w') as log:
-        subprocess.run(command, cwd=lab, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                       check=True, timeout=1800)
-    loaded = (lab / 'adapt-loaded.tsv').read_text().splitlines()
-    for line in loaded:
-        mod, filename, digest = line.split('\t')
-        if manifest['jars'].get(filename) != digest:
-            raise ValueError(f'{mod} loaded different bytes from {filename}')
-    return lab / 'adapt-registry.tsv'
 
 
 def passed_tests(reports):
@@ -116,6 +193,12 @@ def passed_tests(reports):
                 key = f"{case.attrib['classname']}#{case.attrib['name']}"
                 (failed if any(case.find(tag) is not None for tag in ('failure', 'error', 'skipped')) else passed).add(key)
     return passed - failed
+
+
+def verify_playtest(lab, playtest):
+    test = f'art.arcane.auram.playtest.{PLAYTESTS[playtest]}#gameplay'
+    if test not in passed_tests([lab]):
+        raise RuntimeError(f'No successful gameplay report for {playtest}. Inspect {lab}/console.log')
 
 
 def read_ledger(spec, ledger=LEDGER):
@@ -194,10 +277,18 @@ def main():
     parser.add_argument('--registry', type=Path, help='Reuse a prior server dump rather than launching Forge')
     parser.add_argument('--jar', type=Path, action='append', default=[], help='Replace a mod only on the disposable server')
     parser.add_argument('--java', default='java')
+    parser.add_argument('--playtest', choices=PLAYTESTS, help='Exercise gameplay instead of dumping registrations')
+    parser.add_argument('--fixture', type=Path, help='Reobfuscated adapt-gameplay-lab.jar for --playtest')
     parser.add_argument('--reports', type=Path, nargs='*', default=[])
     parser.add_argument('--details', action='store_true')
     parser.add_argument('--review', metavar='ID', help='Print the runtime text and digest for one ID')
     args = parser.parse_args()
+    if bool(args.playtest) != bool(args.fixture) or (args.playtest and (args.registry or args.template or args.review)):
+        parser.error('Use --playtest with --fixture and a fresh server, not a registry or template')
+    if args.playtest:
+        lab = run_server(args.jar, args.java, args.playtest, args.fixture)
+        print(*sorted(passed_tests([lab])), sep='\n')
+        return 0
     spec = approved()
     if args.template:
         writer = csv.DictWriter(sys.stdout, fieldnames=FIELDS, delimiter='\t', lineterminator='\n')

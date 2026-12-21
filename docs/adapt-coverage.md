@@ -9,3 +9,50 @@ Use `--registry /path/to/adapt-registry.tsv` to inspect the same run with its ne
 Pass fresh JUnit XML directories with `--reports dir1 dir2`. Set `checks` to a JSON object mapping `unlock`, `purchase`, `off`, `I`, `II` and, where applicable, `III` to `fully.qualified.Class#test name` from the reports. A test can exercise several steps. Record the migration test in `migration`. For origins, pairs, playtests and shared checks, use `scenario` instead. Skipped, failed and missing tests give no credit. Use reports from the same build as the probe. Inspect the assertions and keep the gameplay evidence. The audit cannot judge whether a test proves what its name claims.
 
 Record the owning source commit and the pack commit that installed the jar as full Git SHAs. `artifact` is `filename.jar@sha256` with the full hex digest. The audit compares the loaded mod with the checkout and that pack commit. Verify release provenance, remote merge and installation in Prism separately. Exit 1 means outstanding work. `--template` prints a blank ledger, not an update to the existing one.
+
+## Run the gameplay checks
+
+From the AuramTechProgression checkout, run `./gradlew -I /path/to/Auram/tests/adapt/gameplay.gradle reobfAdaptGameplayJar`. Use the same dependency overrides as the candidate Tech build. The task writes a separate test mod to `build/playtest/adapt-gameplay-lab.jar`. Never install it in Prism. It creates players and changes blocks in its test world.
+
+From the pack checkout, run `python3 scripts/adapt_coverage.py --java /path/to/java --playtest fallout --fixture /path/to/adapt-gameplay-lab.jar`. Add the same `--jar` overrides as for the registry run. Repeat with `fieldmedic`, `hotbrick`, `blueprint`, `cleanroom` and `surveyline`. Each run creates a new world, connects server players and writes a JUnit report in the printed directory on success. A missing report means the test did not finish. Check `console.log` for `PLAYTEST FAIL` or a startup error.
+
+For `dimensions`, build the fixture in AuramProgression instead. Add `-PauramGameplaySources="$PWD/src/gameplay/java"` to the Gradle command. This replaces the bundled scenarios but keeps the shared player and report code.
+
+For `arcane`, build in AuramMagicProgression with `-PauramGameplaySources="$PWD/src/arcaneTest/java"`. The server needs Forbidden & Arcanus and its dependencies. In full-pack tests the fixture supplies a safe Kitchen Sink landing and expires new-player protection so damage tests run immediately. The `dimensions` and `origins` scenarios supply their own landing sites. These are disposable worlds, not tests of terrain generation.
+
+For `wicken`, use `src/wickenTest/java` in the same mod. The Hexerei scenario brews a batch, dries herbs, grinds chalk, dips candles, rides a broom and burns sage. It checks the powers at each rank and with them turned off. Crow taming can award XP. The check for unattended herb collection starts after taming.
+
+Use `src/malykTest/java` for `malyk` and `src/witcheryTest/java` for `witchery`. Both run in Magic. Malum checks the scythe's return, paid altar links, projectile capture, paired runes and single-use spell echoes. Witchery checks hedge collision, shared meals, bottle traps, mirrored spells, private heartbeat signals and a consenting pack.
+
+For `naturist`, use Magic's `src/naturistTest/java`. The fixture grafts a tree, completes a Forest ritual, runs an altar, plants and removes caches, summons an animal and generates FE. It checks both adjacent batteries and a Botania mana pool.
+
+In Magic, build `demonic`, `occult` and `druid` with `src/demonicTest/java`, `src/occultTest/java` and `src/druidTest/java` respectively. For the two-player crossovers use `fluxlens` with Magic's `src/fluxLensTest/java` and `jetrescue` with Tech's `src/jetRescueTest/java`.
+
+### Upgrade an old save
+
+Build the fixture in AuramProgression with `-PauramGameplaySources="/path/to/Auram/tests/adapt/upgrade/java"`. Run it with `--playtest upgrade`. Keep the baseline commit available locally. The runner uses a disposable world and boots Forge four times:
+
+1. Load the original seven jars from `d6cd1420`. Have the old serializer write two synthetic profiles with mixed ranks across all 295 powers. Put those snapshots in the test database after shutdown so the old server's Power cap cannot trim the test purchases. Two other players test earned milestones without purchases and a guest with no credit.
+2. Load the candidates. Check all 294 changed IDs against the personal unlock records. Keep or refund half the purchases, then disconnect.
+3. Check the saved decisions and resolve the other half. Try each resolved choice again. Check the refund against the actual Knowledge spent and one Power per purchase.
+4. Reload and replay the choices. Check XP, Knowledge, Power, the disabled pan setting, retained ranks and both unchanged ranks of Thaumic Sense. Inspect `upgrade-0.log` through `upgrade-3.log` and the four XML reports.
+
+## Candidate runs
+
+- The coordinated server loaded 295 distinct approved IDs. All 55 lines matched their names, enabled flags and rank counts, including the two ranks of Thaumic Sense. This checks registration, not behavior.
+- `UpgradeIntegration` passed all four full-pack boots at ticks 78, 312, 311 and 312. The old profiles exercised keep and refund for every changed purchase, including a restart halfway through. The unpurchased examples covered Chef, Naturist, Nuclear and Earthling.
+- AuramAtmos `cb23a73c5864b8079c164bfa3385a05210463c09` passed 140 tests. The field and wind changes are in the production jar used for candidate testing.
+- `DemonicIntegration` passed at tick 1095 and `OccultIntegration` at tick 1627. Both covered all 18 ranks and disabled effects. One datura healed a spirit from 16 to 19 HP under the pack's healing rules. The same test rotated eight workers without losing a handoff.
+- `DruidIntegration` passed at tick 220. `FluxLensIntegration` passed at tick 288 with a paid burst, a full jar, an empty wand and a broken prism. `JetRescueIntegration` passed at tick 146. The pilot paid 5 mL for one lift and the drone spent 100 mL to deliver one 500 mL canister.
+- `NaturistIntegration` passed at tick 1632 on a full-pack server. It checked the six personal unlocks, prices, all 18 rank effects and the disabled cases.
+- Two hidden clients shared a reduced Forge server with real Atmos and Atlas fields. Both showed yellow fallout over purple Flux on the map and minimap. The player without Survey saw no fallout. Turning off each layer separately removed just that layer. After a Sense refund the first player saw only fallout. These captures used the rendering API, not physical mouse clicks.
+
+- AuramAdapt `b7b39a4cafefd1c870ea55b16a07a70327599372`: 4,448 core tests and 21 Forge `LearnActionsTest` cases passed. `AURAM-REDESIGN.txt` in that checkout describes the JSON and SQLite replay tests. These cover the choice and saved purchases, not the external providers' unlock evidence.
+- Disposable full-pack servers passed `ArcaneIntegration` at tick 914 and `WickenIntegration` at tick 1176. The candidates include the changed Magic families, not the final combined release.
+- `MalykIntegration` passed at tick 623 and `WitcheryIntegration` at tick 642. Both ran all 18 rank steps and disabled cases per family. Witchery wrote its passing XML and saved all dimensions before the idle test JVM needed termination. These tests check server effects and packets, not client rendering.
+- `DimensionIntegration` passed at tick 2633 across all 24 powers, including each disabled effect. With Twilight progression enforced, the Highlands refused a dash and the forest then allowed it. Atum and Mars both tested Sandsight. On Mars both players started in full dust. The follower received cover only inside the moving wake after opting in. These checks read server state and packets, not rendered pixels.
+- Run `origins` from the Progression gameplay source set. `OriginIntegration` passed at tick 256 with nine survival players, including Random into Aristocrat. It checked 1,000 work for One Thousand, 8,000 work and 25,000 placements or removals for travel. Dune placed stone from a loaded freight car. Aristocrat spent 0.2 Roh on a ghost plan without changing any blocks. Hell took 1,000 damage and survived at 2 HP. Blood Debt spent all 25,000 LP and locked out other rescues for 600 ticks. The fixture supplies the sites, equipment, track graph and progress receipts.
+
+`hotbrick` checks burn transfer, smelting and thawing. `blueprint` scans a reactor shell and compares dry runs. `cleanroom` follows paid Scrubber work and checks the radiation field. `surveyline` checks a private return route and a rescue with a third player who was not invited.
+
+The fallout check uses handheld and placed meters, buys each rank and reads the actual Atmos packets in the Overworld and Wasteland. The Atmos unit tests exercise drift, warnings, routes and unknown cells. Neither test proves the map is legible on a client. The Field Medic check covers consent, swapping a dose before acceptance, the injector threshold, treatment from a barrel, disabled powers and XP from personal treatment only.

@@ -79,6 +79,13 @@ class CoverageTest(unittest.TestCase):
         self.assertTrue(list(coverage.audit(scene, [], self.folder, {'Road#purchase'}, {})))
         self.assertFalse(list(coverage.audit(scene, [], self.folder, {'Road#turnWind'}, {})))
 
+    def test_playtest_requires_the_requested_gameplay_report(self):
+        (self.folder / 'TEST-Fallout.xml').write_text('<testsuite><testcase '
+            'classname="art.arcane.auram.playtest.FalloutIntegration" name="gameplay"/></testsuite>')
+        coverage.verify_playtest(self.folder, 'fallout')
+        with self.assertRaisesRegex(RuntimeError, 'fieldmedic'):
+            coverage.verify_playtest(self.folder, 'fieldmedic')
+
 
 if __name__ == '__main__':
     unittest.main()

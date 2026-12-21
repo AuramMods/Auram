@@ -1,0 +1,29 @@
+def sources = new File(initscript.sourceFile.parentFile, 'gameplay')
+def mods = new File(sources, '../../../minecraft/mods').canonicalFile
+allprojects { owner ->
+    owner.plugins.withId('net.minecraftforge.gradle') {
+        def gameplay = owner.sourceSets.create('adaptGameplay') {
+            def bundled = new File(sources, 'java')
+            java.srcDir bundled
+            if (owner.hasProperty('auramGameplaySources')) {
+                def extra = owner.file(owner.property('auramGameplaySources'))
+                java.srcDir extra
+                java.exclude { file -> file.file.toPath().startsWith(bundled.toPath()) && file.name.endsWith('Integration.java') }
+                if (new File(extra, 'art/arcane/auram/playtest/OriginIntegration.java').isFile()) {
+                    def create = owner.fileTree(mods).matching { include 'create-1.20.1-*.jar' }.singleFile
+                    def ponder = owner.zipTree(create).matching { include 'META-INF/jarjar/Ponder-*.jar' }
+                    compileClasspath += owner.files(create, ponder)
+                }
+            }
+            resources.srcDir new File(sources, 'resources')
+            compileClasspath += owner.sourceSets.main.compileClasspath + owner.sourceSets.main.output
+        }
+        owner.tasks.register('adaptGameplayJar', Jar) {
+            from gameplay.output
+            archiveFileName = 'adapt-gameplay-lab.jar'
+            destinationDirectory = owner.layout.buildDirectory.dir('playtest')
+            doFirst { manifest.attributes.remove('MixinConfigs') }
+        }
+        owner.reobf.create('adaptGameplayJar')
+    }
+}
