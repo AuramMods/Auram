@@ -104,6 +104,9 @@ vec4 GetVolumetricFog(
     #ifdef AURAM_RESOLVE_HABOOB_COLOR
         haboobColor = vec2(0.0);
     #endif
+	#ifdef AURAM_WATER_REPLACES_AIR
+		if (isEyeInWater == 1) return vec4(0.0);
+	#endif
 	if (auramTentInterior) {
 		atmosphereAlpha = 1.0;
 		#ifdef AURAM_RENDER_VAPOR

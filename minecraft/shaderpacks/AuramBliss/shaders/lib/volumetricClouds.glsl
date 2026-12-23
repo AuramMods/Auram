@@ -883,7 +883,11 @@ void planetCloudSpans(vec3 origin, vec3 direction, float core, vec2 radii, float
 vec4 renderClouds(vec3 viewDirection, float surfaceDistance, vec2 dither,
                   vec3 light, vec3 sky, out float cloudDistance) {
     cloudDistance = maxCloudTraceDistance;
-	if (auramTentInterior) return vec4(0.0, 0.0, 0.0, 1.0);
+	#ifdef AURAM_WATER_REPLACES_AIR
+		if (auramTentInterior || isEyeInWater == 1) return vec4(0.0, 0.0, 0.0, 1.0);
+	#else
+		if (auramTentInterior) return vec4(0.0, 0.0, 0.0, 1.0);
+	#endif
 	#ifndef VOLUMETRIC_CLOUDS
 		return vec4(0.0,0.0,0.0,1.0);
 	#endif

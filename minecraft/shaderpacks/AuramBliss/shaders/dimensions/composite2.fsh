@@ -168,6 +168,9 @@ float invLinZ (float lindepth){
 	#define TIMEOFDAYFOG
 	#include "/lib/lightning_stuff.glsl"
 	#define BLISS_STABLE_VIEW_CLOUDS
+	#ifdef AURAM_VOXY_DEPTH
+		#define AURAM_WATER_REPLACES_AIR
+	#endif
 	#include "/lib/volumetricClouds.glsl"
     #ifdef AURAM_DUST_WEATHER
         #define AURAM_RESOLVE_HABOOB_COLOR
