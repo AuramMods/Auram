@@ -181,7 +181,7 @@ vec2 auramPrecipitationAmounts(AuramWeatherSample weather) {
 void auramTracePrecipitationPlane(inout AuramRainSample sampleHit, vec3 position, vec2 windSlope,
                                   float along, float bandRadius, float pixelWidth, float visibility,
                                   vec2 planeSeed, vec2 precipitation, float sceneClearance,
-                                  bool snow, float snowAlpha, float snowOnset,
+                                  bool snow, float snowAlpha, float snowOnset, bool checkRoofEarly,
                                   inout bool otherPhase) {
     #if defined VOLUMETRIC_CLOUDS && defined CloudLayer0
         float height = position.y;
@@ -209,6 +209,7 @@ void auramTracePrecipitationPlane(inout AuramRainSample sampleHit, vec3 position
     } else {
         float spacing = max(0.36, bandRadius * 0.015) * auramPrecipitationColumnScale;
         float pixelRadius = along * pixelWidth / spacing;
+        if (checkRoofEarly && auramRainRoofClearance(position) <= 0.0) return;
         float roofClearance = 3.0;
         alpha = auramRainStreak(position, windSlope, spacing, bandRadius, pixelRadius,
                                 intensity, intensity, planeSeed, sceneClearance, roofClearance, normal);
@@ -300,6 +301,7 @@ bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 
             rainWeather[sampleIndex] = auramPrecipitationAmounts(auramSampleWeather(weatherPosition, true));
         }
     }
+    bool checkRoofEarly = !snow && auramRainRoofClearance(origin) <= 0.0;
     int subdivisions = snow ? 4 : 2;
     for (int axis = 0; axis < (snow ? 3 : 4); ++axis) {
         float axisWeight = axisWeights[axis];
@@ -358,7 +360,7 @@ bool auramTracePrecipitation(inout AuramRainSample sampleHit, vec3 origin, vec3 
                 float sceneClearance = surfaceDistance < 0.0 ? 2.0 : surfaceDistance - along;
                 auramTracePrecipitationPlane(sampleHit, position, windSlope, along, detailRadius[tier],
                                               pixelWidth, visibility, planeSeed, precipitation, sceneClearance,
-                                              snow, snowAlpha, snowOnset, otherPhase);
+                                              snow, snowAlpha, snowOnset, checkRoofEarly, otherPhase);
             }
         }
     }
