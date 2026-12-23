@@ -2,6 +2,8 @@
 
 Run from the Auram root. These hidden GLFW tests isolate GL calls, not game FPS, swap latency or scanout. Each test uses a fresh JVM and a new output directory. Keep runs outside the pack. The script takes an exclusive `auram-fps-qa.lock` in `/tmp` or the Windows temp directory. Coordinate with other GPU users, including tools that don't take that lock. Do not run a game alongside the replay.
 
+See [DECISIONS.md](DECISIONS.md) for the Auram graphics experiments, shipped fixes, rejected alternatives, acceptance limits, and replay evidence.
+
 Use Python 3.11+, JDK 17 or newer (`JAVA_HOME`), and LWJGL 3.3.1. Supply the `lwjgl`, `lwjgl-glfw` and `lwjgl-opengl` JARs and their three matching native JARs. The runner doesn't fetch or distribute them. Choose `--java` to run another Java 17+ executable. The two draw suites build a small JNI library with the JDK headers; other suites don't need JNI compilation. `--build-only` builds without starting a graphics workload. Use another output directory for the real run.
 
 ## Apple silicon
