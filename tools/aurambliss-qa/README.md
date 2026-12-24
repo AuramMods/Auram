@@ -39,6 +39,10 @@ Use `--lifecycle tools/aurambliss-qa/fixtures/atum.txt` instead to check Vapor a
 
 To reproduce the scrolling shoreline benchmark, use the same source save, `--readback perf --camera-motion 22,-8,32 --seconds 12` and `LPV_ENABLED=true`, `LPV_SIZE=7`, `LPV_VL_FOG_ILLUMINATION=true`. The three motion values are the X displacement, Z displacement, and yaw turn in degrees over 90 frames. Repeat with `--cold-dh` and a config with `chunkGeneratorMode = "FEATURES"` to run during new LOD generation. The option skips DH databases when copying the save.
 
+## AuramFlow motion blur
+
+With `moderngl` and `numpy` installed, run `python3 tools/aurambliss-qa/flow_motion.py` from the pack root. It runs the packaged AuramFlow presentation shader and Bliss includes in an offscreen OpenGL context. A synthetic pan checks blur strength across changing depths and materials at real and generated phases. Static pixels, zero exposure, hands, portals, precipitation and the HUD should stay sharp. The test supplies the graded image and motion field directly, so it does not exercise in-game frame synthesis.
+
 ## GPU pass profiling
 
 Add `--profile-passes --max-fps 260 --size 1280x720 --seconds 25` to the replay command with the rebuilt probe JAR. Pass profiling enables the frame timing readback. Use the same cached save and camera for each run. For a rendering-only benchmark, use a DH fixture with `generatorPlan = "DISABLED"`. The runner also accepts the existing `--camera-motion` option for a moving replay.
