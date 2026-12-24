@@ -39,7 +39,7 @@ vec3 doBlockLightLighting(
             // Ship blocks live in Sable plots, outside the world volume. Their own light comes from the
             // lightmap, or from the ship's colored-light volume near the camera.
             if (auramShipCount > 0) {
-                vec3 probe = viewFromFieldRelativePosition(lpvPos - vec3(LpvSize3 / 2u), cameraPosition);
+                vec3 probe = viewFromFieldRelativePosition(lpvPos - lpvCameraBlock(), cameraPosition);
                 vec4 shipLight = auramShipBlockLight(probe, vanillaBlockLight);
                 if (shipLight.a > 0.0) blockLight = max(blockLight, shipLight.rgb);
             }

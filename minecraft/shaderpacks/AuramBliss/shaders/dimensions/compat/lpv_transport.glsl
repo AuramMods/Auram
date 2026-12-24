@@ -4,7 +4,6 @@
 #include "/lib/lpv_unpack.glsl"
 
 uniform vec3 cameraPosition;
-uniform vec3 previousCameraPosition;
 uniform sampler3D previous_light;
 #ifdef OPTICS_DESTINATION_LPV
     uniform usampler3D voxel_sampler;
@@ -117,7 +116,7 @@ void main() {
     #ifdef OPTICS_DESTINATION_LPV
         const ivec3 movement = ivec3(0);
     #else
-        ivec3 movement = fieldMovement(cameraPosition, previousCameraPosition);
+        ivec3 movement = auramLightShift;
     #endif
     #ifdef AURAM_BLISS_COMPUTE_TRANSPORT
         ivec3 voxel = ivec3(gl_GlobalInvocationID);

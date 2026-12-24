@@ -66,6 +66,18 @@ public final class PlanetFieldView {
         }
     }
 
+    /** The camera's block in the grid that light volumes are stored in. True when a planet folds that grid. */
+    static boolean cameraCell(Vector3i destination) {
+        prepare();
+        if (face != 0) {
+            destination.set(cell);
+            return true;
+        }
+        Vector3d eye = CameraUniforms.getUnshiftedCameraPosition();
+        destination.set((int) Math.floor(eye.x), (int) Math.floor(eye.y), (int) Math.floor(eye.z));
+        return false;
+    }
+
     static int project(ClientLevel level, Vector3d point) {
         var frames = layouts.apply(level);
         for (int i = 0; i < frames.size(); i++) {

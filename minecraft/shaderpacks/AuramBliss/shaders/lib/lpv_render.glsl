@@ -53,7 +53,7 @@ vec4 SampleLpvLinear(const in vec3 lpvPos) {
     #ifdef Hand_Held_lights
         int hands = int(blissLocalHand.w);
         if (hands != 0) {
-            float distanceToHand = length(lpvPos - vec3(LpvSize3 / 2u) - blissLocalHand.xyz);
+            float distanceToHand = length(lpvPos - lpvCameraBlock() - blissLocalHand.xyz);
             // Surface diffuse lighting divides this decoded brightness by five.
             lpvSample.rgb += 5.0 * (blissDirectHand(hands & 2047, distanceToHand)
                                   + blissDirectHand(hands >> 11, distanceToHand));
