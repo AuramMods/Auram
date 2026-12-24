@@ -2,131 +2,100 @@
 
 ## Keep gameplay responsive under load
 
-**Give factory simulation more cores while keeping digging and mob decisions
-responsive.** A port can use more total CPU and still succeed. Judge it by
-which expensive decisions workers actually complete, how much work still runs
-on the server thread and what happens to gameplay when demand exceeds capacity.
-Aggregate TPS and CPU efficiency are secondary. This section is the plan.
-[1.0.3 behavior](#current-engine) is documented separately below.
+**Heavy decisions run on workers, so digging and mobs do not wait for
+factories.** The server copies what a decision needs, moves on, and applies the
+answer when it arrives. A port may use more total CPU. It succeeds when workers
+make the expensive decision, gameplay uses it, and the server thread spends
+less time on that family than the original mod did.
 
-### Change the shared execution model first
+### How a decision travels
 
-In 1.0.3 [`Machines.Port.transition`](https://github.com/AuramMods/AuramChronos/blob/v1.0.3/src/main/java/art/arcane/auramchronos/api/Machines.java#L66-L75)
-reads, computes and commits on the caller. For production batches,
-[`EventOrder`](https://github.com/AuramMods/AuramChronos/blob/v1.0.3/src/main/java/art/arcane/auramchronos/EventOrder.java#L276-L298)
-requests the last quiet span one eligible turn before its deadline.
-[A missing answer runs inline](https://github.com/AuramMods/AuramChronos/blob/v1.0.3/src/main/java/art/arcane/auramchronos/EventOrder.java#L162-L173).
-Adding workers alone leaves the main decision synchronous and can return work
-to the server precisely when it is busiest.
+1. **Ask.** A machine, bus or mob reaches a decision and asks
+   [`PredictionLane.request`](https://github.com/AuramMods/AuramChronos/blob/main/src/main/java/art/arcane/auramchronos/api/PredictionLane.java).
+   It then waits. Everything else on the server continues.
+2. **Copy.** The server reads the inputs when a worker has room, within a time
+   limit per turn. Unchanged terrain sections, slots and recipes are shared.
+3. **Compute.** A worker sees only the copy. It never touches a live level,
+   entity, inventory, capability, Forge callback or the world's random numbers.
+4. **Apply.** The server checks that the object and its inputs still match,
+   then applies the answer once. Chance rolls happen here. If the inputs
+   changed, it drops the answer and asks again.
 
-1. **Separate decisions from effects in the existing API.** Let a family
-   declare the data its decision needs, what invalidates it, when the answer
-   is due and whether it may arrive later. Feed workers immutable changes as
-   inputs change. Share terrain, recipe and network indexes across consumers.
-   Avoid scanning a factory or copying a whole chunk every turn.
-2. **Give workers sustained work.** Extend `PredictionLane` to run batches of
-   independent decisions across turns. Partition by the state each job needs.
-   A chunk is useful for locality. A connected network may cross dimensions.
-   Record the last applied input sequence and the eligible time processed per
-   dependency. A missing dependency suspends its consumer without holding a
-   worker. Unrelated tasks continue. Never wait for all chunks to finish.
-3. **Protect interactive work at both ends.** Reserve worker capacity and
-   server time for player requests and nearby AI. Limit factory batch length,
-   input capture and result application per turn. Propagate urgent demand
-   across links. Age queued background work so distant factories progress.
-   Bound outstanding work and combine superseded requests only when doing so
-   preserves every required effect.
-4. **Apply validated results once.** Check object lifetime, input versions,
-   topology, eligibility and order. Reject obsolete results before mutation.
-   The server applies changes to the live world, resolves competing transfers
-   and runs ordered callbacks. A worker never calls arbitrary Forge tickers.
+A question with no answer never falls back to the server. That machine waits.
+`/chronos workers 0` is the only mode that runs heavy work inline.
 
-### Decide what a missed deadline means
-
-| Operation | Behavior under pressure |
+| Under pressure | What happens |
 | --- | --- |
-| Player breaks a machine | Settle only the affected state through the earned turn, invalidate that lifetime and produce drops once. A late result cannot change its replacement. Avoid draining the network or waiting for a worker. |
-| Nearby mob requests a route | Reserve capacity for search. Follow an existing path only while valid, or use a bounded safe action while replanning where the behavior allows it. Recheck collision, target and terrain before applying a route. |
-| Independent factory planning | Keep pending work on workers. Affected consumers see committed output only. A delayed plan cannot spend future deliveries or replay a backlog of effects in one tick. |
-| Exact same-turn interaction | Use an exact bounded projection or a previously validated answer. If neither is possible, keep that operation synchronous and account for it. Never silently change transfer timing, redstone order or recipe outcomes. |
+| Player digs | Packets waiting when a tick ends are handled before the next one, in order. A dig is timed by when its packets arrived. |
+| Nearby mob needs a route | It has a worker that factory work never occupies. Until the answer lands it follows the rest of its old route. |
+| Machine needs a recipe or a plan | It waits and keeps its progress. Missed time is not made up in a burst. |
+| Machine is broken or replaced | Its questions are cancelled. An answer for the old machine cannot reach the new one. |
+| Chronos is switched off | Waiting machines return to their own code. Saves never contain queued work. |
 
-The existing inline fallback remains appropriate for cheap exact work.
-Converting a heavy operation requires defining its overload behavior. Moving
-an expensive search back to the server on every miss defeats isolation.
+### What runs on workers
 
-### First implementation block
+| Work | What workers decide | What stays on the server |
+| --- | --- | --- |
+| Mob routes | The game's own path search over copied terrain, for vanilla navigation and mods that extend it without changing the search | Movement, and checking that the route still fits |
+| Targets and nearest-entity sensors, including target and avoidance goals from other mods | Which entities are near, nearest first | Line of sight and each mob's own rules |
+| Villagers looking for beds, job blocks and bells | Which are in range, nearest first | Whether each is still free |
+| Thermal's 14 processors | Recipe search, room for the output, the plan for a run | Energy, chance rolls, moving items |
+| AE2 import and export buses | Which slots to take from and which can accept | When a bus runs, permissions, power, every transfer |
+| Mekanism item transporters | Every way from an entrance to an inventory, nearest first | Asking inventories for room, moving the items |
+| NuclearCraft and Ender IO machines | The search through a recipe type | Everything after the recipe is known |
+| Natural spawning | Finding places where something could stand | Which mob, every chance roll, every spawn rule |
 
-Use two consumers of the same execution model in one loaded world.
+A mob confirms the target it already has ten times a second, and some mods scan
+everything nearby each time. With Chronos on they are told twice a second.
 
-- **Factory processing and automation.** Start with the shared Thermal
-  processor family and AE2 item and fluid automation. Move compatible recipe
-  candidate search, capacity planning and transfer selection to workers.
-  Preserve the live mod's transaction checks, permissions, energy and RNG.
-  Count the searches displaced, including any search repeated during commit.
-- **Mob navigation.** Run actual route expansion and candidate scoring over
-  shared terrain snapshots for compatible ground mobs. Consume the route
-  in gameplay. Terrain preparation alone leaves the search on the server.
-  Report custom navigation and live mod callbacks separately.
+Some searches stay native because their code reads the live world. Diagnostics
+list them under `route.native` and `recipe.native`: Sable ship paths, routes
+that cross a Cubism edge, Adapt climbers, and mods with their own `PathFinder`
+such as the Warden's. Ordinary mob ticking also stays: movement, collision, pushing,
+fluids, combat and whatever other mods do when something is hurt.
 
-Exercise both together. Saturate the factory queue, deliberately delay a
-worker, cut a network link, break and replace a working machine and obstruct
-a nearby mob's path. Record server receipt to block acknowledgement, time from
-AI request to a valid movement decision, queue depth and oldest job age,
-worker results used, expensive inline retries and server time spent capturing
-and applying changes. Compare the same actions with the factory quiet and
-busy. Include slow responses and missed decisions so averages cannot hide
-stalls. Check progress, item and energy balance, unload and restart.
+### Check it under load
 
-Move on once both families consume real worker decisions, unrelated actions
-continue during the delay, queues remain bounded and the factory recovers
-correctly. Show how adding workers changes completed background work under
-demand. Investigate a failed interaction or a shared bottleneck directly.
-Skip per-block timing contests and worker-count sweeps. A lower average tick
-time is not required. Report any synchronous work that can still stall play.
+`scripts/chronos.py <jar> --load` builds one loaded world and runs it with
+Chronos off, on with the factory quiet, on with it busy, and on with every
+factory job held for 200 ms. Real client connections dig throughout. See the
+[lab guide](CHRONOS_LAB.md#run-the-loaded-world).
 
 ## Current engine
 
-AuramChronos 1.0.3 starts off by default. Run **`/chronos on`** once per
-world or **`/chronos off`** to restore normal ticking. The optional
-`/chronos workers 4` sets the pool size. Both settings persist.
+Chronos starts off by default. Run **`/chronos on`** once per world, or
+**`/chronos off`** to restore normal ticking. `/chronos workers N` sets the
+number of worker threads. The default is half the processors. Settings persist.
 
-The current [AuramChronos source](https://github.com/AuramMods/AuramChronos)
-owns server block entity dispatch in opt-in games. Start with the
-[paired demo](CHRONOS_LAB.md#run-the-engine-demo),
-open the [recorded example](chronos-engine-example.html) locally, or
-[write a machine](CHRONOS_PORTING.md#author-a-machine). The runtime's
+The [AuramChronos source](https://github.com/AuramMods/AuramChronos) owns
+server block entity dispatch in opt-in games. Its
 [progress matrix](https://github.com/AuramMods/AuramChronos/blob/main/ENGINE.md)
-lists the checks and limits for each family.
+lists the checks and limits for each family. To add one,
+[write a machine](CHRONOS_PORTING.md#author-a-machine).
 
 `EventOrder` keeps the order of ordinary tickers but visits only ready entries.
 An empty subscribed machine has no deadline. A producing machine can represent
-an entire run with one anchor and the next boundary. Only chunks with active
-clocks need eligibility checks. Reading the machine before its slot and reading
-it after the slot can give different answers. Input changes settle the old run
-first. Neither a teleport nor the passage of wall time earns simulation turns.
+an entire run with one anchor and the next boundary. Reading the machine before
+its slot and after it can give different answers. Input changes settle the old
+run first. A machine waiting for an answer keeps its place and is visited again
+when the answer lands.
 
-The same API drives ovens, brewing, campfires, hopper chains, daylight signals,
-shulker lids, Thermal processing and Farmer's Delight cooking. Buttons, carried
-inventory and dropped-item merges use host-selected events. Entangled links
-resolve remote inventories. AE2 owns its grid and transactions. Chronos follows
-the actual manager and formed quantum connections across dimensions to route
-demand and invalidate work when links change.
+Workers are split. With two or more, one never starts factory work, so a player
+or a nearby mob is never stuck behind it. With one, urgent work goes first and
+factory batches stay short. Within each group the oldest question goes first.
+Distance adds at most 20 turns, so far factories always come up. The number of
+questions out at once follows how fast workers finish them.
 
-Workers advance detached batches, order candidates for two villager sensors
-and build terrain tables used in pathfinding. Deadlines come first. Inherited
-demand, distance and missed opportunities guide admission. A blocked consumer
-subscribes to the resource. A stale or late result falls back inline. The host
-still performs observable callbacks, energy exchange, movement, path selection
-and changes to the world. A reduction in visits is not a measured TPS gain.
+Cheap exact arithmetic still runs on the server: ovens, brewing, campfires,
+hopper chains, daylight signals, shulker lids and Farmer's Delight cooking.
+Entangled links resolve remote inventories. AE2 owns its grid and transactions.
+Chronos follows the actual manager and quantum links across dimensions.
 
 Coverage is per operation. It separates engine, hybrid, topology, legacy and
 unobserved rows. The [linked factory](CHRONOS_LAB.md#inspect-the-linked-factory)
-exercises all 14 metered Thermal processors, an AE2 charger and item and
-fluid routes in both directions. Chronos reuses the import filter's key types
-and the occupied export slots. AE2 chooses when to act and checks live
-permissions, storage, power and transfer results. Registration alone does not
-count as a conversion. Other machines and unrecognized subclasses retain
-host behavior.
+exercises all 14 metered Thermal processors, an AE2 charger and item and fluid
+routes in both directions. Registration alone does not count as a conversion.
+Other machines and unrecognized subclasses keep their own behavior.
 
 ## Earlier design and experiments
 

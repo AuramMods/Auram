@@ -271,6 +271,46 @@ The Thermal fixtures went from 5,656 visits to 32, including twelve idle
 machines. The host still performed 73,544 recurring services across the
 engine pass. Those calls are not reflected in the visit bars.
 
+## Run the loaded world
+
+```sh
+python3 scripts/chronos.py "$jar" --load
+```
+
+One world holds Thermal machines, machines from other mods, AE2 networks (one
+split across dimensions by a quantum bridge), Mekanism transporters, a crowd of mobs in
+a maze and four players on real client connections who dig without pause. The
+same demand runs in each phase:
+
+| Phase | Chronos | Factory |
+| --- | --- | --- |
+| `off` | off | busy |
+| `quiet` | on | no new work |
+| `busy` | on | busy |
+| `held` | on | busy, and every factory job sits on its worker for 200 ms |
+| `recover` | on | busy, straight after `held` |
+| `held2`, `held8` | on with 2 or 8 workers | as `held` |
+| `trouble` | on | as `held`, while machines are replaced, a link is cut, chunks unload, recipes reload and Chronos is switched off and on |
+
+Two unrecorded phases run first so nothing is measured while Java is still
+compiling. After `trouble` the world is saved and reopened without Chronos, and
+every machine must match its save.
+
+In the full pack, LimitedChunks drops chunks that no player has visited for five
+minutes, which would switch off the distant factories. Leave that limit alone and
+split the phases over several runs, for example `off,quiet,busy`, then
+`quiet,held,quiet,held,recover`, then `held2,held8,trouble`. A phase named twice
+runs twice and its samples are pooled. The report shows how much of the machine
+other programs were using each time. Compare phases that had similar company.
+
+Choose phases with `--jvm=-Dlab.load.phases=off,quiet,held` and sizes with
+`-Dlab.load.machines`, `mobs`, `grids`, `pipes`, `shop`, `hands`, `warm` and
+`seconds`. `--only cofh_core,thermal_,appliedenergistics2` starts with just
+those mods, which is quicker while developing. Results are in `load.json`. The
+run fails if a limit is missed, an item is unaccounted for or a mixin did not
+apply. The `off` phase must take more than 50 ms per tick, or the world was too
+small to prove anything.
+
 ## Operator diagnostics
 
 In a test world use the bundled production jar, not the smoke jar.

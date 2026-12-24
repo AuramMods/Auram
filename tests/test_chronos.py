@@ -13,7 +13,7 @@ from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos import ARTIFACTS, demo, launch_slot, sha, stage, stage_mods, verify_loaded
+from chronos import ARTIFACTS, demo, launch_slot, load_costs, load_faults, load_table, sha, stage, stage_mods, verify_loaded
 from chronos_engine import operation_ledger, vanilla_ledger
 from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, outer_visits, paired_owner, poi_proof, save_screen, section_screen,
@@ -2230,3 +2230,33 @@ class ChronosTest(unittest.TestCase):
             candidate.write_text('20,328,0\n')
             with self.assertRaisesRegex(ValueError, 'row 2: missing observation'):
                 compare(reference, candidate)
+
+
+class LoadReportTest(unittest.TestCase):
+    @staticmethod
+    def row(tick=60, dig=450, ack=60, route=90, thermal=1.0, lane=0.0, kernels=None, **other):
+        spread = lambda value: dict(count=100, mean=value, p50=value, p99=value, max=value)
+        return dict(tick=spread(tick), tickCpu=spread(tick), dig=spread(dig), ack=spread(ack), waits=dict(decision=spread(route)),
+                    server=dict(thermal=dict(millisPerTick=thermal, calls=10)), lane={'thermal-process.lane': lane}, kernels=kernels or {},
+                    notes={}, reappeared=0, blocksWalked=10, crafts=100, moved=0, sorted=0, slowestGroup=5, oldestQuestion=3, imbalance=[]) | other
+
+    def test_a_family_pays_for_its_share_of_the_lane(self):
+        self.assertEqual({'thermal': 1.5}, load_costs(self.row(lane=.5)))
+        report = dict(off=self.row(), quiet=self.row(), busy=self.row(thermal=.6, lane=.5))
+        self.assertEqual(['busy: thermal cost the server 1.10 ms/tick against 1.00 off'], load_faults(report))
+        self.assertIn('thermal', load_table(report))
+
+    def test_each_limit_is_compared_with_the_quiet_run(self):
+        calm = dict(off=self.row(), quiet=self.row(), busy=self.row(thermal=.5))
+        self.assertEqual([], load_faults(calm | dict(held=self.row(dig=499, ack=109, route=189))))
+        slow = load_faults(calm | dict(held=self.row(dig=501, ack=111, route=191, reappeared=2, slowestGroup=0,
+                                                      kernels={'thermal.server': 3, 'thermal.worker': 9, 'recipe-short.server': 4})))
+        self.assertEqual(6, len(slow), slow)
+
+    def test_a_world_that_never_fell_behind_proves_nothing(self):
+        self.assertIn('never fell behind', load_faults(dict(off=self.row(tick=49)))[0])
+
+    def test_more_workers_must_finish_more(self):
+        few, many = self.row(moved=10), self.row(moved=11)
+        self.assertEqual([], load_faults(dict(held2=few, held8=many)))
+        self.assertEqual(1, len(load_faults(dict(held2=many, held8=few))))

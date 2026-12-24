@@ -183,6 +183,66 @@ machine parks. `Catalysts` also instruments the host's internal cursor list.
 Retire subscriptions when the list is replaced. This observes structural
 changes and replacements, not mutations inside a list element.
 
+## Move a heavy decision to workers
+
+Do this for anything that searches: recipes, slots, routes, candidates. Cheap
+arithmetic can stay where it is.
+
+**For a machine**, declare the family patient and tell the engine which part of
+a turn needs an answer:
+
+```java
+new Operations.Family<>("example-press", Question.class, Plan.class, TRAITS, Press::plan, Operations.Pace.PATIENT);
+```
+
+* `Fields.read` copies the inputs into `Question`. Copy stacks and tags. Take
+  recipes and other immutable data by reference.
+* `Press::plan` runs on a worker. It must not reach a level, block entity,
+  capability or event through anything in the question.
+* `Fields.step` handles turns that need no search and returns null when the
+  machine has to ask.
+* `Fields.holds(live, asked, untouched)` decides whether an answer still
+  applies. Check what the plan relied on, not everything. A machine that is
+  being fed would otherwise never get an answer it can use.
+* `Fields.commit` applies the plan once. Roll chances here.
+
+With workers, the engine never calls the kernel on the server thread. With
+`/chronos workers 0` it runs the same family inline. See `ThermalStep`.
+
+**For anything else**, ask the lane directly:
+
+```java
+lane.request(priority, now, MyDecision::compute, () -> copyInputs(), answer -> {
+    if (answer.failure() == null && stillMatches()) apply(answer.value());
+});
+```
+
+The copy runs when there is room for the question, so it reads the inputs as
+they are then. Return null from it to try again next turn. `Purpose.PLAY` is for
+players and mobs near them. Factories and distant mobs use `Purpose.LIVE`.
+
+What goes wrong most often:
+
+* **The caller has no word for "waiting".** `MoveToTargetSink` reads a null path
+  as unreachable and gives up on the target. `DeferredPath` is a real path that
+  continues the old route until the answer fills it in.
+* **A search that ends a turn early throws progress away.** Read the original
+  ticker first. `Lookups` stops only machines whose ticker was checked for this.
+* **Copying costs more than searching.** `Buses` keeps a key per slot and
+  replaces it only when that slot changes. `Freight` copies a pipe network once
+  and keeps every route it found until the network changes.
+* **The question leaves too late.** A question asked during a turn is copied when
+  that turn ends. On a server that is behind, the next turn starts at once and
+  finds no answer. Ask at the start of the turn before the one that needs it.
+* **The answer is trusted.** A full slot normally refuses more. A voiding drawer
+  does not. When a worker cannot be sure, let the server try.
+* **Commit repeats the search.** Count kernels where they run, on both threads,
+  before believing the port worked.
+
+Check a port with the [loaded world](CHRONOS_LAB.md#run-the-loaded-world). The
+family's server time, including its copies and applies, must be lower than with
+Chronos off, and no kernel may run on the server thread while workers are held.
+
 ## Connect a resource or a game event
 
 `Networks.alias` maps a proxy to a `GlobalPos`, or null when unbound. It must
@@ -196,10 +256,8 @@ Use the real transaction at its ordered slot. See `Entangled`, `Quantum`,
 
 Use `Machines.Event` and `Inputs.dispatch` at a host-selected boundary such
 as a scheduled button release. Only run the old path when dispatch returns
-false. `Machines.Product` and `EntityModels` show how typed candidates and
-terrain results integrate with live AI. The host decides whether an entity
-ticks and which scheduled or random event was selected. Do not synthesize a
-second selection, run a live mob on a worker or consume shared RNG there.
+false. The host decides which scheduled or random event was selected. Do not
+synthesize a second selection or consume shared RNG on a worker.
 
 [Relay.java](https://github.com/AuramMods/AuramChronos/blob/main/examples/Relay.java)
 shows a typed `Machines.Event.of` with a live input, detached sample and owner
@@ -276,12 +334,9 @@ still move items through AE2, but that does not exercise the planner.
 
 ## Choose the next port
 
-Use the mod filter in **Coverage** to find a native or unobserved operation.
-Thermal's crafter has its own loop, not the metered processor contract. For a
-new AE2 device, follow one actual service call through a disconnect before
-adding a plan. For mobs, extend one nearest-item sensor with a known candidate
-order. Keep eligibility, visibility and target changes on the owner and test a
-moving target, a removed target and a cancelled decision.
+Run the loaded world and read the server-time ranking it prints. Convert from
+the top. Prefer a hook that many mods pass through, such as a shared base class
+or `RecipeManager`, over one that covers a single block.
 
 ## Check a port
 
@@ -358,13 +413,8 @@ Paths below are relative to `src/main/java/art/arcane/auramchronos/` in AuramChr
 | `MachineReads.java`, `mixin/minecraft/ChronosHopper.java`, `ChronosBottles.java` | Two local read checks at different native call sites. Neither schedules a job or owns a future tick. |
 | `IdleTickers.java`, `ChronosCampfireTicker.java`, `ChronosStandTicker.java`, `ChronosShulkerTicker.java` | `Sleep<State>` guards for cooking, cooldown, standby and lid animation. A quiet body alone does not permit skipping the next visit. |
 | `MachineDispatch.java`, `TickOrder.java`, `ChronosCampfire.java`, `ChronosShulker.java` | Two audited sources of wake events. Both park in the original list and reuse its cursor, invalidation and timing rules. |
-| `api/DistanceOrder.java`, `SensorBinding.java` | A detached input, stable permutation with private storage and validation against the actual comparator. |
-| `ForageOrders.java` | Refresh the moving observer one tick before expected use. Reuse an unchanged order before considering a worker. |
 | `ExplorerCorners.java`, `ExplorerBands.java`, `ExplorerPreview.java`, `mixin/minecraft/ChronosExplorer.java` | Split one synchronous request into independent pure bands. Poll at the first use of each band. Never copy a biome source. |
-| `api/GroundHazards.java`, `GroundBinding.java` | A many-use product. A worker derives one table from an immutable patch. The owner checks each requested answer against the live region. |
-| `GroundProducts.java`, `GroundEngine.java`, `mixin/minecraft/ChronosWalk.java` | Demand admission, retirement, per-use checks, cursor effect, native fallback and trace receipts. |
 | `PoiColumns.java`, `mixin/minecraft/ChronosAcquirePoi.java`, `ChronosPoiQuery.java`, `ChronosPoiStorage.java` | Owner-only negative index. Prove absence before skipping a read, not after a callback. |
-| `Chronos.java`, `mixin/minecraft/ChronosSensors.java` | Owner entry, fallback and one commit. Look at `ChronosFurnace` for reentrant frame handling. |
 | `api/PredictionLane.java`, `CookingForecast.java` | Admission, result lifetime, area priority and a shadow-only machine batch. |
 | `api/Topology.java` | Owner-side dependency graph. The graph is tested independently; the current vanilla operations need no network. |
 
@@ -506,69 +556,6 @@ Leave `auramchronos.range` off on an unaudited pack. No rule here permits
 delaying a transfer, sleeping a productive machine or running a ticker on
 a worker.
 
-### Villager item scans
-
-The optional `forage` path takes precedence over `items` at the same call.
-Only exact vanilla villagers with 256–2,048 exact untagged carrot drops in an
-`ArrayList` qualify. The owner keeps weak observer references and at most 96
-scans totaling at most 131,072 candidate slots. A previous demand suggests a slot 20 ticks later;
-it never authorizes an effect. At the original call, check dimension, owner,
-slot, input order, lifetimes, coordinates and stable comparator ties. A moved
-observer or changed list invalidates the prediction. Compute an exact order
-inline on a miss. Unsupported inputs and failed comparator checks use the
-original sort. Shadow applies only the original and disables on divergence.
-See [the real-AI replay](CHRONOS_LAB.md#moving-item-sensors).
-
-For overlapping scans, the owner can share one immutable position list. Check
-every lifetime in order before refreshing the shared coordinates. A scan can
-hold both its original list and one equally sized refresh, so the point bound
-is twice the slot bound, plus admitted tickets. The last-group hint is weak.
-Never send that mutable group or the observer to the pool. A ticket captures
-one list and one origin. Only the live scan can confirm that they still match.
-The trace input hash covers order, not coordinates. It is not validation.
-
-`PredictionLane.dispatch()` ranks staged jobs across kernels before batching.
-Combine at most four **adjacent** jobs with the same kernel, source, area,
-deadline and inherited priority. Never pull later jobs forward to fill a batch.
-At equal urgency, two chunks with four and two jobs get turns A1, B1, A2,
-B2, A3, A4. The last two can share a batch. This orders dispatch, not
-completion. A running batch does not preempt itself for a later arrival.
-
-Each job keeps its own receipt and memory charge. Retiring an unclaimed job
-frees its slot and bytes immediately, even behind a running batch member.
-If the head of a queued batch retires, the next member supplies its priority.
-A worker that already claimed a job keeps its reservation until it returns,
-but the owner cannot use the retired result. Batch counts exclude singletons.
-Consume only a ready answer at the original use, not a whole batch.
-
-From the AuramChronos root, run the executable example and its conformance checks:
-
-```sh
-./gradlew test --tests 'art.arcane.auramchronos.*'
-```
-
-Copy `src/test/java/art/arcane/auramchronos/OperationsTest.java` first. Its
-`Buffer` implements `Binding<Buffer, Integer, Integer>`. The owner checks that
-at least 10 units remain, captures the amount, checks that it has not changed
-and writes the result. Only the integer and the subtraction go to the kernel.
-The registration in `additiveVariantAndInterruptibleBuffer` has this shape:
-
-```java
-var base = new Traits(Clock.ELIGIBLE_CALL,
-        Set.of(new Port("FE", Direction.BOTH, Scope.LOCAL)), Set.of("handler"),
-        Set.of(Effect.WRITE_COUNTER), Set.of(Wake.INPUT), Set.of(Stop.FUEL));
-var family = new Family<>("consume-ten", Integer.class, Integer.class, base, current -> current - 10);
-var extra = new Traits(Clock.ELIGIBLE_CALL, Set.of(), Set.of("screen"),
-        Set.of(), Set.of(Wake.OBSERVE), Set.of());
-var key = new Key(Kind.MACHINE, "fixture:example", "consume");
-var operation = catalog.register(1, key, family, extra, buffer, traits -> traits.stops().contains(Stop.FUEL));
-```
-
-After three calls the buffer has 70. A simulated offer of 40 accepts 30 without
-changing it. The fourth call leaves 60, so a real offer now accepts 40. A result
-calculated against 70 is invalid. The machine cannot borrow from a cable, count
-wall time or assume the supplier will run next. This fixture has no real FE API.
-
 ## Remove a repeated read first
 
 Use `MachineReads.register` for a read that can prove equivalence **at the
@@ -592,62 +579,6 @@ private array. A cold or changed stand builds a new array normally. No recipe,
 fuel, cancellation, menu, comparator or block update is moved. An unchanged
 bottle mask says nothing about the ingredient or contents. See the
 [mixed replay](CHRONOS_LAB.md#mixed-workshop-replay) for the interruption cases.
-
-## Reuse one result at different calls
-
-`GroundBinding.register` declares an eligible-call clock, a read-only neighbor
-port, the walk evaluator, `MOVE_CURSOR`, and explicit wakes and stops. A port
-does not make callbacks safe. `reject` checks the actual receiver, coordinate
-frame, loaded region and current providers on the owner. Everything not proved
-plain goes to the original operation. No worker receives a `View`.
-
-Keep the choice of algorithm separate from pool size. A worker for an item
-scan should not make navigation build a terrain table. Ordinary ground
-navigation in source builds uses the prefix scan at every pool size.
-The table experiments require `ground-memo` or `ground-burst`. Each retained
-table charges a job and 3,072 bytes until retirement, even after its first
-use. Ranking new work cannot reclaim that slot. Test each new binding with
-[other sites at the smallest budget](CHRONOS_LAB.md#share-workers-with-indexed-navigation).
-
-In table mode the server offers a `(dimension, chunk X, chunk Z, center Y)` tile on demand.
-The lane reserves space before invoking the copy supplier **on the owner**.
-`Patch` packs three 16×16 layers with a private byte array. The kernel receives
-only that patch, and creates a private table of short answers. Indexing a
-14×14 interior leaves a one-cell halo. A border request stays native in the
-original strategy. The opt-in burst strategy resolves up to four exact loaded
-chunks from the existing reader and scans the seam **on the owner**. It never
-uses a one-chunk product there. Never silently pad a missing neighbor.
-
-For bursts, accumulate demand per tick. On the eighth eligible touch, try
-one capture, then dispatch only this operation's staged jobs at search exit.
-Do not flush unrelated predictions or change the triggering search to wait
-for its own answer. A tile that never qualified for speculation can still use
-the exact inline algorithm. Once a prediction fails, use the original at that
-slot. Count useful work by submission tick, use tick, request and product,
-not by queue submissions. [Run the same-tick comparison](CHRONOS_LAB.md#same-tick-demand).
-
-At the next request, distinguish three things:
-
-1. **Execution.** One lane job computes one immutable table. `consume` accounts
-   its CPU once. A hit on another center is not another execution.
-2. **Source.** The session owns the cache. Check the chunk and both bounding
-   section lifetimes, resource generation, deadline and current policy. An edit
-   retires all three affected center heights. An unload or reload retires a
-   wider set. These notifications alone do not cover direct section writes.
-3. **Use.** The current mob and request own this particular decision slot.
-   `Table.current` rechecks the ordered prefix through the first fire hit, or
-   all 24 neighbors for a clear answer. Unknown cells before the stop fail.
-   A match authorizes only this result and its exact final mutable cursor.
-   Recheck other centers independently, even within the same search.
-
-For a new family, first write a differential test like `GroundReplay` against
-the transformed native result **and** side effects. Then exercise real callers
-like `ChronosVillage`. `GroundRoutes` is an exact scripted regression, not
-evidence of natural demand. Test an independent area surviving edits, and
-late completion after area replacement, as in `GroundProductsTest`. Compare
-against a demand-only owner calculation before adding speculative workers.
-If a read can call external code, an equal value does not prove equal effects.
-Keep it native. See the [lab commands](CHRONOS_LAB.md#ground-navigation).
 
 ## Skip proven empty POI columns
 
@@ -740,93 +671,6 @@ resource revision. Record every dependency revision, check `current(group)`
 so an unrelated relink can invalidate a prediction. Missing endpoints, replaced
 lifetimes and exhausted traversal budgets mean native, never a lookup that loads
 a chunk. The graph only knows about nodes supplied by the owner.
-
-## Schedule work for a future call
-
-Use `DeadlineQueue<Key, Notice>` on the server thread when a real call
-reveals its next use tick. `ForageOrders` uses a sensor period. `RouteTrials`
-uses the next retry time that vanilla has already chosen. Both feed the
-existing `PredictionLane`. Neither schedules or skips the mob's turn.
-
-1. At the normal call, `remove(key)` to claim any previous notice. Verify
-   the live identity, exact use tick and inputs. Poll once. If the notice
-   or answer is missing or stale, run the synchronous path now. Retire
-   the claimed ticket even on failure.
-2. Call `schedule(key, due, notice)` with the next **server tick**. Keep
-   world references out of the kernel. A duplicate key, full queue or
-   already prepared deadline returns `false`. Do not retry in a loop.
-3. At server END, take `due = queue.endTick(now, expire)`. The queue expires
-   unclaimed notices through `now`, then returns the `now + 1` bucket once,
-   in insertion order. `expire` releases the ticket and retained inputs.
-   Do not change the queue inside that callback. Returning a bucket does
-   not claim its notices. The live caller still removes its own key.
-4. Call `lane.collectDue(due, rank, submit)` once per bounded producer.
-   `rank` runs now on the owner. Return `null` for ineligible or cached work.
-   Otherwise return a `Priority` with a `Source(site, purpose)`. Use `LIVE`
-   only when the answer can replace work. Use `SHADOW` for comparisons.
-   The lane retains the notice until dispatch. Do not reuse or mutate it.
-5. Let `Chronos` call `lane.dispatch()` once after **all** producers have
-   retired spent tickets and collected notices. Only then does `submit` run
-   on the owner. Call `lane.offerForecast` with the supplied priority and
-   copy only inside its supplier. Keep the returned `Forecast` with the
-   notice and return that handle or `null` to the group. A decline still
-   gets the normal synchronous turn.
-6. Call `clear(expire)` on invalidation or session shutdown. A missed
-   deadline never creates a backlog of gameplay to replay.
-
-`DeadlineQueue` picks **when** to prepare. `PredictionLane` decides **which
-requests get a chance to reserve capacity**. The shared group contains at
-most 96 villager scans, 256 route notices and 32 cooking batches. Live work
-goes before comparisons. Within each class use earliest deadline, chunk turn,
-higher inherited priority, repeated losses, shorter player distance and original arrival.
-A chunk with held tickets starts that many turns later. Ranking a group
-does not displace existing reservations. A direct request due now has a
-separate [pressure rule](#disposable-comparisons). Running jobs keep their
-memory charge even if the owner retires them.
-See the [mixed replay](CHRONOS_LAB.md#live-work-versus-forecasts).
-
-The lane counts a loss when a live request in round zero hits the job,
-byte or copy budget. Requests from the same dimension and chunk earn at
-most one loss per deadline. Any successful live reservation in the group
-resets the count, even without competition. After three losses, the chunk
-with more losses wins before distance breaks ties. A gap of more than 20
-ticks between deadlines resets priority. The lane remembers at most 256
-areas and evicts the oldest loss first. Shadow requests neither earn nor
-spend priority. A failed capture earns nothing.
-
-This history belongs to the lane, not the binding. It affects admission
-only. It contains no job, snapshot or promise to run a chunk later.
-Closing the lane clears it. See [repeated budget losses](CHRONOS_WORKSHOP.md#repeated-budget-losses).
-
-Count `lane.arbitrationNanos` once per window. It includes shared sorting,
-reservation, capture and submission. Do not add `copiedNanos` again.
-`forage.dispatchNanos` and route `prepareNanos` now measure the separate
-owner preparation before shared dispatch. `lane.batches(source)` counts
-multi-ticket batches, not the number of predictions in a cooking snapshot.
-
-### Disposable comparisons
-
-Every `collectDue` producer returns the same kind of handle. The request's
-purpose decides whether it can yield. `LIVE` predictions are protected.
-`SHADOW` comparisons can yield because the normal call still runs. Only
-the latter count toward `forecastHeld` and `forecastBytes`.
-
-Read `forecast.ticket()` at use time. Do not keep another reference to the
-ticket or its snapshot. `RouteTrials` checks the copied terrain and section
-lifetimes through the ticket so releasing it also releases the snapshot.
-Retirement, expiry and shutdown clear the handle. If the ticket is gone,
-skip the comparison or use the normal synchronous path for live work.
-
-Tag direct requests with their actual purpose, including shadow map reads.
-A `LIVE` offer due this tick can reclaim **one** finished, unconsumed
-forecast if it solves the job, byte and area limits together. The owner
-checks at most 32 handles and prefers the lowest priority eligible ticket.
-The worker must already have released its share. Queued jobs, running jobs,
-ordinary tickets and consumed results are ineligible. A duplicate, late
-request, invalid size or exhausted capture budget cannot trigger a reclaim.
-If the new capture fails, use the synchronous path. Do not rerun the lost
-comparison. Test this with [cooking](CHRONOS_LAB.md#competing-forecasts)
-or [villager routes](CHRONOS_LAB.md#route-comparisons-and-live-previews).
 
 ## Submit a prediction
 
