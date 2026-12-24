@@ -1,10 +1,10 @@
 # Auram Chronos: parallel simulation without changing tick order
 
-## Simulation engine, December 20, 2026
+## Simulation engine, AuramChronos 1.0.2
 
 The current [AuramChronos source](https://github.com/AuramMods/AuramChronos)
-owns server block entity dispatch in opt-in games. The bundled jar has not
-changed. Start with the [paired demo](CHRONOS_LAB.md#run-the-engine-demo),
+owns server block entity dispatch in opt-in games. The engine is off by
+default. Start with the [paired demo](CHRONOS_LAB.md#run-the-engine-demo),
 open the [recorded example](chronos-engine-example.html) locally, or
 [write a machine](CHRONOS_PORTING.md#author-a-machine). The runtime's
 [progress matrix](https://github.com/AuramMods/AuramChronos/blob/main/ENGINE.md)
@@ -32,10 +32,14 @@ still performs observable callbacks, energy exchange, movement, path selection
 and changes to the world. A reduction in visits is not a measured TPS gain.
 
 Coverage is per operation. It separates engine, hybrid, topology, legacy and
-unobserved rows. Registration alone does not count as a conversion. The demo
-exercises two productive Thermal machines and twelve other idle siblings, not
-every recipe. Unknown tickers retain host behavior. Keep the engine off in
-normal saves pending separate rollout approval.
+unobserved rows. The [linked factory](CHRONOS_LAB.md#inspect-the-linked-factory)
+exercises all 14 metered Thermal processors, an AE2 charger and item and
+fluid routes in both directions. Chronos reuses the import filter's key types
+and the occupied export slots. AE2 chooses when to act and checks live
+permissions, storage, power and transfer results. Registration alone does not
+count as a conversion. Other machines and unrecognized subclasses retain
+host behavior. Keep the engine off in normal saves pending separate rollout
+approval.
 
 ## Earlier design and experiments
 

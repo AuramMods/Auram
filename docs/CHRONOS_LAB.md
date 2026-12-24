@@ -85,6 +85,13 @@ completed a recipe. The paired line returned six dye, 500 mB of syrup and
 enumerations from 47 to 18. Request counts, effects and transaction order
 matched. These counts are for the fixtures, not a server speedup.
 
+The four-worker release run on pack `25881194` (production SHA-256 prefix
+`7b7c114aff71`, smoke `1c391ae90d62`) matched all 19 inline operation
+witnesses. The server consumed 511 centrifuge advances, with 12 overlapping
+pairs of Thermal-only batches on distinct workers and chunks. One stale
+production result across the entire workload ran inline. No records dropped.
+Worker counts and overlaps can vary, unlike the expected products and costs.
+
 Select `thermal` or `ae2` in **Coverage**. Read `ownership` separately from
 `proof`. A registered hybrid may have no witness. A bridge attachment only
 shows topology. A `decision` is not evidence of a completed product. Use the
@@ -261,8 +268,8 @@ engine pass. Those calls are not reflected in the visit bars.
 
 ## Try the engine manually
 
-In a separate game copy replace the Chronos jar with `$jar` only. Do not add
-the smoke jar. Start with `-Dauramchronos.engine=true`. For a quick check,
+In a test world use the bundled production jar, not the smoke jar.
+Start with `-Dauramchronos.engine=true`. For a quick check,
 run `/chronos capture 8192`, fuel a furnace, inspect it while burning, take
 the output and refill it through a hopper. Leave an empty machine next to it.
 The empty machine should wait for input. The running one should show intervals
@@ -275,6 +282,8 @@ and precisely timed output. A single furnace need not generate a worker job.
 | `/chronos workers 0` | Inline. Try `1` or `4` for workers. Limit 32. |
 | `/chronos jobs 128` | Outstanding job limit, 1 to 4096. |
 | `/chronos family` | List exact names. `/chronos family smelting false` hands ovens back. Use `true` to restore. |
+| `/chronos family thermal-process false` | Return metered processors to Thermal. Use `true` to restore. |
+| `/chronos family grid-automation false` | Return filter traversal to AE2. The charger has its own `grid-charge` switch. |
 | `/chronos capture 8192` | Start a fresh trace. Use 0 to stop or up to 65536. Default off. |
 | `/chronos reset` | Replace the runtime and clear its counters and capture. |
 | `/chronos export` | Wait for `Saved` in status before quitting. The file is under `chronos/` in the game directory. |
