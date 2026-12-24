@@ -1,10 +1,98 @@
-# Auram Chronos: parallel simulation without changing tick order
+# Auram Chronos
 
-## Simulation engine, AuramChronos 1.0.2
+## Keep gameplay responsive under load
+
+**Give factory simulation more cores while keeping digging and mob decisions
+responsive.** A port can use more total CPU and still succeed. Judge it by
+which expensive decisions workers actually complete, how much work still runs
+on the server thread and what happens to gameplay when demand exceeds capacity.
+Aggregate TPS and CPU efficiency are secondary. This section is the plan.
+[1.0.3 behavior](#current-engine) is documented separately below.
+
+### Change the shared execution model first
+
+In 1.0.3 [`Machines.Port.transition`](https://github.com/AuramMods/AuramChronos/blob/v1.0.3/src/main/java/art/arcane/auramchronos/api/Machines.java#L66-L75)
+reads, computes and commits on the caller. For production batches,
+[`EventOrder`](https://github.com/AuramMods/AuramChronos/blob/v1.0.3/src/main/java/art/arcane/auramchronos/EventOrder.java#L276-L298)
+requests the last quiet span one eligible turn before its deadline.
+[A missing answer runs inline](https://github.com/AuramMods/AuramChronos/blob/v1.0.3/src/main/java/art/arcane/auramchronos/EventOrder.java#L162-L173).
+Adding workers alone leaves the main decision synchronous and can return work
+to the server precisely when it is busiest.
+
+1. **Separate decisions from effects in the existing API.** Let a family
+   declare the data its decision needs, what invalidates it, when the answer
+   is due and whether it may arrive later. Feed workers immutable changes as
+   inputs change. Share terrain, recipe and network indexes across consumers.
+   Avoid scanning a factory or copying a whole chunk every turn.
+2. **Give workers sustained work.** Extend `PredictionLane` to run batches of
+   independent decisions across turns. Partition by the state each job needs.
+   A chunk is useful for locality. A connected network may cross dimensions.
+   Record the last applied input sequence and the eligible time processed per
+   dependency. A missing dependency suspends its consumer without holding a
+   worker. Unrelated tasks continue. Never wait for all chunks to finish.
+3. **Protect interactive work at both ends.** Reserve worker capacity and
+   server time for player requests and nearby AI. Limit factory batch length,
+   input capture and result application per turn. Propagate urgent demand
+   across links. Age queued background work so distant factories progress.
+   Bound outstanding work and combine superseded requests only when doing so
+   preserves every required effect.
+4. **Apply validated results once.** Check object lifetime, input versions,
+   topology, eligibility and order. Reject obsolete results before mutation.
+   The server applies changes to the live world, resolves competing transfers
+   and runs ordered callbacks. A worker never calls arbitrary Forge tickers.
+
+### Decide what a missed deadline means
+
+| Operation | Behavior under pressure |
+| --- | --- |
+| Player breaks a machine | Settle only the affected state through the earned turn, invalidate that lifetime and produce drops once. A late result cannot change its replacement. Avoid draining the network or waiting for a worker. |
+| Nearby mob requests a route | Reserve capacity for search. Follow an existing path only while valid, or use a bounded safe action while replanning where the behavior allows it. Recheck collision, target and terrain before applying a route. |
+| Independent factory planning | Keep pending work on workers. Affected consumers see committed output only. A delayed plan cannot spend future deliveries or replay a backlog of effects in one tick. |
+| Exact same-turn interaction | Use an exact bounded projection or a previously validated answer. If neither is possible, keep that operation synchronous and account for it. Never silently change transfer timing, redstone order or recipe outcomes. |
+
+The existing inline fallback remains appropriate for cheap exact work.
+Converting a heavy operation requires defining its overload behavior. Moving
+an expensive search back to the server on every miss defeats isolation.
+
+### First implementation block
+
+Use two consumers of the same execution model in one loaded world.
+
+- **Factory processing and automation.** Start with the shared Thermal
+  processor family and AE2 item and fluid automation. Move compatible recipe
+  candidate search, capacity planning and transfer selection to workers.
+  Preserve the live mod's transaction checks, permissions, energy and RNG.
+  Count the searches displaced, including any search repeated during commit.
+- **Mob navigation.** Run actual route expansion and candidate scoring over
+  shared terrain snapshots for compatible ground mobs. Consume the route
+  in gameplay. Terrain preparation alone leaves the search on the server.
+  Report custom navigation and live mod callbacks separately.
+
+Exercise both together. Saturate the factory queue, deliberately delay a
+worker, cut a network link, break and replace a working machine and obstruct
+a nearby mob's path. Record server receipt to block acknowledgement, time from
+AI request to a valid movement decision, queue depth and oldest job age,
+worker results used, expensive inline retries and server time spent capturing
+and applying changes. Compare the same actions with the factory quiet and
+busy. Include slow responses and missed decisions so averages cannot hide
+stalls. Check progress, item and energy balance, unload and restart.
+
+Move on once both families consume real worker decisions, unrelated actions
+continue during the delay, queues remain bounded and the factory recovers
+correctly. Show how adding workers changes completed background work under
+demand. Investigate a failed interaction or a shared bottleneck directly.
+Skip per-block timing contests and worker-count sweeps. A lower average tick
+time is not required. Report any synchronous work that can still stall play.
+
+## Current engine
+
+AuramChronos 1.0.3 starts off by default. Run **`/chronos on`** once per
+world or **`/chronos off`** to restore normal ticking. The optional
+`/chronos workers 4` sets the pool size. Both settings persist.
 
 The current [AuramChronos source](https://github.com/AuramMods/AuramChronos)
-owns server block entity dispatch in opt-in games. The engine is off by
-default. Start with the [paired demo](CHRONOS_LAB.md#run-the-engine-demo),
+owns server block entity dispatch in opt-in games. Start with the
+[paired demo](CHRONOS_LAB.md#run-the-engine-demo),
 open the [recorded example](chronos-engine-example.html) locally, or
 [write a machine](CHRONOS_PORTING.md#author-a-machine). The runtime's
 [progress matrix](https://github.com/AuramMods/AuramChronos/blob/main/ENGINE.md)
@@ -38,8 +126,7 @@ fluid routes in both directions. Chronos reuses the import filter's key types
 and the occupied export slots. AE2 chooses when to act and checks live
 permissions, storage, power and transfer results. Registration alone does not
 count as a conversion. Other machines and unrecognized subclasses retain
-host behavior. Keep the engine off in normal saves pending separate rollout
-approval.
+host behavior.
 
 ## Earlier design and experiments
 
@@ -78,8 +165,8 @@ than the 1.0.0 release. All of these experiments require explicit opt-in.
 
 ## What runs today?
 
-This section describes the December 19 build. For the current engine see
-[the December 20 update](#simulation-engine-december-20-2026).
+This section describes the December 19 build. See the
+[current engine](#current-engine) for the shipped behavior.
 
 **The pack and the lab are different.** Auram 2133's bundled Chronos 1.0.0
 has the worker pool, but it lacks `TickOrder`, the `sleep` and `dispatch`

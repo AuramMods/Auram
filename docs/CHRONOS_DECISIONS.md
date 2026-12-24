@@ -1,9 +1,18 @@
 # Chronos decisions
 
-Keep Chronos off in the pack. A skipped call, a correct forecast and a
-faster server are three different results. Reopen a closed experiment only
-with new measured headroom **and** a change to the cost or correctness
-mechanism. Another worker count, larger fixture or fresh session is not one.
+## Current priority
+
+The [next phase](CHRONOS.md#keep-gameplay-responsive-under-load)
+prioritizes moving heavy decisions off the server thread and keeping player
+interactions and mob decisions responsive under load. Higher total CPU use is
+acceptable. A port can proceed without showing an average TPS improvement.
+Verify that gameplay uses the worker result and that saturation does not
+force the same heavy calculation back onto the server thread. Keep timing
+and correctness limits explicit for each family.
+
+Chronos remains opt-in. The decisions below concern earlier builds and their
+specific trials. Their profitability and reopening criteria apply to those
+trials only.
 
 On December 19, 2026, Auram `23a9a0c8` bundled `AuramChronos-1.0.0.jar`
 with SHA-256 `821db595089d4cfd5dfedf87e3d845882d4fe2daf132aa6f8d06ada4ed4cc781`.
@@ -74,7 +83,7 @@ Reopen only if a representative base shows recurring removable save work
 above matched noise **and** a different mechanism reduces the mandatory
 lookup or copy cost. Do not rerun this cache with different settings.
 
-## Later simulation work, not approved here
+## Historical proposal for machine simulation
 
 [Advance](CHRONOS.md#time-visibility-and-interruption) would settle only
 eligible elapsed turns under the **old** inputs before any read or write,
@@ -84,7 +93,5 @@ Vapor retries depend on shared level capacity, even far away. Transformed
 recipe cache hits can draw shared RNG and update use counts. Local inventory
 events alone cannot protect any of these.
 
-After separate approval, prove the contract on one profiled cooperating
-machine, then demonstrate reuse on a second family before FE aliases, AE2
-[bridges](CHRONOS.md#bridges-and-shared-resources) or bigger entity jobs.
-Player distance can rank optional preparation, never starve gameplay.
+The [current engine](CHRONOS.md#current-engine) has since implemented
+eligible intervals, shared machine families and links across dimensions.
