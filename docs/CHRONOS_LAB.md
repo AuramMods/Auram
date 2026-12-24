@@ -1,5 +1,10 @@
 # Chronos lab
 
+For regular play run **`/chronos on`** once. **`/chronos off`** restores normal
+ticking. No JVM options or extra jars are needed. The world remembers both
+the switch and the optional `/chronos workers 4` setting. Use `/chronos`
+to see the current state and click the switch. The rest of this page is for QA.
+
 ## Run the engine demo
 
 Use a disposable checkout of this pack with AuramCore 1.0.426 or later,
@@ -266,34 +271,36 @@ The Thermal fixtures went from 5,656 visits to 32, including twelve idle
 machines. The host still performed 73,544 recurring services across the
 engine pass. Those calls are not reflected in the visit bars.
 
-## Try the engine manually
+## Operator diagnostics
 
 In a test world use the bundled production jar, not the smoke jar.
-Start with `-Dauramchronos.engine=true`. For a quick check,
-run `/chronos capture 8192`, fuel a furnace, inspect it while burning, take
+Start with `/chronos on`. For a quick check,
+run `/chronosdebug capture 8192`, fuel a furnace, inspect it while burning, take
 the output and refill it through a hopper. Leave an empty machine next to it.
 The empty machine should wait for input. The running one should show intervals
 and precisely timed output. A single furnace need not generate a worker job.
 
 | Operator command, permission level 2 | What to check |
 | --- | --- |
-| `/chronos status` | Dimension clocks, worker limits, pressure, dropped records and last export. |
-| `/chronos inspect 20 0` | Captured activity in chunk X 20, Z 0. Substitute your chunk coordinates. |
+| `/chronosdebug status` | Dimension clocks, worker limits, pressure, dropped records and last export. |
+| `/chronosdebug inspect 20 0` | Captured activity in chunk X 20, Z 0. Substitute your chunk coordinates. |
 | `/chronos workers 0` | Inline. Try `1` or `4` for workers. Limit 32. |
-| `/chronos jobs 128` | Outstanding job limit, 1 to 4096. |
-| `/chronos family` | List exact names. `/chronos family smelting false` hands ovens back. Use `true` to restore. |
-| `/chronos family thermal-process false` | Return metered processors to Thermal. Use `true` to restore. |
-| `/chronos family grid-automation false` | Return filter traversal to AE2. The charger has its own `grid-charge` switch. |
-| `/chronos capture 8192` | Start a fresh trace. Use 0 to stop or up to 65536. Default off. |
-| `/chronos reset` | Replace the runtime and clear its counters and capture. |
-| `/chronos export` | Wait for `Saved` in status before quitting. The file is under `chronos/` in the game directory. |
-| `/chronos off` | Settle earned progress and disable across dimensions. `/chronos engine true` resumes. |
+| `/chronosdebug jobs 128` | Outstanding job limit, 1 to 4096. |
+| `/chronosdebug family` | List exact names. `/chronosdebug family smelting false` hands ovens back. Use `true` to restore. |
+| `/chronosdebug family thermal-process false` | Return metered processors to Thermal. Use `true` to restore. |
+| `/chronosdebug family grid-automation false` | Return filter traversal to AE2. The charger has its own `grid-charge` switch. |
+| `/chronosdebug capture 8192` | Start a fresh trace. Use 0 to stop or up to 65536. Default off. |
+| `/chronosdebug reset` | Replace the runtime and clear its counters and capture. |
+| `/chronosdebug export` | Wait for `Saved` in status before quitting. The file is under `chronos/` in the game directory. |
+| `/chronos off` | Settle earned progress and disable across dimensions. `/chronos on` resumes. |
 
 Export before changing settings. Reconfiguration discards the previous trace.
 Render with `python3 scripts/chronos_report.py /path/to/export.json report.html`.
 For a full replay, keep the inventory and visits files next to `engine-trace.json`.
-For cold rollback save and stop, remove the JVM flag and restart. Keep the API
-jar for any authored content. No pending job is required to load a save.
+For a cold restart with adapters bypassed, save, stop and use
+`-Dauramchronos.engine=false`. Remove that override to resume the saved
+setting and restore live switching. An old `-Dauramchronos.engine=true` flag
+sets the initial default only. Keep the API jar for authored content.
 
 To check player interaction and independent server lifetimes on macOS with
 the AuramLauncherDev runtime installed, use the same `jar` variable:
@@ -316,8 +323,10 @@ live save.
 
 ## Earlier operation labs
 
-The sections below document previous builds. Do not combine the old site
-commands with the engine flag. Idle, range and run probes require a historical
+The sections below document previous builds. From 1.0.3 onward the legacy
+site controls use `/chronosdebug` on the explicitly disabled startup path
+(`-Dauramchronos.engine=false`). The old command names below apply to the
+original versions only. Idle, range and run probes require a historical
 runtime and matching smoke jar, for example revision `1a73b90`.
 
 **Off by default.** Chronos can replace a vanilla villager's item-distance sort with

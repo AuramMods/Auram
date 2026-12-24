@@ -387,7 +387,10 @@ class EngineReportTest(unittest.TestCase):
                 options.world, options.terrain = world, terrain
                 options.smoke = directory / 'smoke.jar' if smoke else None
                 options.jvm = ['-Dlab.engine=true'] if engine else []
-                properties = (stage(options) / 'server.properties').read_text().splitlines()
+                lab = stage(options)
+                command = json.loads((lab / 'lab.json').read_text())['command']
+                self.assertEqual(smoke and not engine, '-Dauramchronos.engine=false' in command)
+                properties = (lab / 'server.properties').read_text().splitlines()
                 self.assertIn('server-ip=127.0.0.1', properties)
                 self.assertIn('enable-command-block=' + str(enabled).lower(), properties)
 

@@ -55,6 +55,8 @@ def launch_args(args, game):
     flags = [f'-Xms{args.xms}', f'-Xmx{args.xmx}', '-XX:+UseG1GC', '-XX:NativeMemoryTracking=summary',
              '-Xlog:gc*:file=gc.log:uptimemillis,tags', '-Dauram.smoke.hiddenWindow=true',
              '-Dauram.smoke=chronos', *['-D' + pair for pair in args.property]]
+    if 'lab.engineSwitch=true' not in args.property and not any(pair.startswith('auramchronos.engine=') for pair in args.property):
+        flags.append('-Dauramchronos.engine=false')
     if args.world:
         flags.append('-Dauram.smoke.worldTemplate=true')
     if args.processors:

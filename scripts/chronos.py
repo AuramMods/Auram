@@ -104,6 +104,9 @@ def stage(args):
     command = [args.java, '-Xms2G', '-Xmx12G', '-Djava.awt.headless=true', *args.jvm]
     if args.smoke:
         command.append('-Dauram.smoke=chronos')
+        # Historical site replays need the original ticker hooks and diagnostic commands.
+        if '-Dlab.engine=true' not in args.jvm and not any(flag.startswith('-Dauramchronos.engine=') for flag in args.jvm):
+            command.append('-Dauramchronos.engine=false')
         if args.minimal:
             command.append('-Dlab.standalone=true')
     forge = root / 'libraries/net/minecraftforge/forge/1.20.1-47.4.10/unix_args.txt'
