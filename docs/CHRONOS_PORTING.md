@@ -234,8 +234,17 @@ What goes wrong most often:
 * **The question leaves too late.** A question asked during a turn is copied when
   that turn ends. On a server that is behind, the next turn starts at once and
   finds no answer. Ask at the start of the turn before the one that needs it.
+* **An answer is filed under the wrong question.** A pipe or a mod can write to a
+  slot without telling the machine. `untouched` is then still true. Compare what
+  the machine holds with what was asked. File an answer that others will share
+  under the question, never under what the machine holds when it arrives. One
+  mistake here once stopped every machine of a type.
 * **The answer is trusted.** A full slot normally refuses more. A voiding drawer
   does not. When a worker cannot be sure, let the server try.
+* **The server waits after all.** A `join`, a disk read or a lock shared with a
+  worker stops the whole server when that thread loses its core. The loaded
+  world writes down every wait inside its longest ticks under `slowest`. See
+  `Roads` for ending a method before its wait and entering it again later.
 * **Commit repeats the search.** Count kernels where they run, on both threads,
   before believing the port worked.
 

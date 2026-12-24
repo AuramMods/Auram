@@ -307,8 +307,9 @@ Choose phases with `--jvm=-Dlab.load.phases=off,quiet,held` and sizes with
 `-Dlab.load.machines`, `mobs`, `grids`, `pipes`, `shop`, `hands`, `warm` and
 `seconds`. `--only cofh_core,thermal_,appliedenergistics2` starts with just
 those mods, which is quicker while developing. Results are in `load.json`. The
-run fails if a limit is missed, an item is unaccounted for or a mixin did not
-apply. The `off` phase must take more than 50 ms per tick, or the world was too
+run fails if a limit is missed, an item is unaccounted for, a machine with work
+and power stands still, a dig is never answered or a mixin did not apply. Recipe
+reloads stop the whole server, so digs during one are listed but not counted. The `off` phase must take more than 50 ms per tick, or the world was too
 small to prove anything.
 
 ## Operator diagnostics

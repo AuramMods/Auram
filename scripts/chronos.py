@@ -239,7 +239,7 @@ def load_faults(report):
     faults += [f'{name}: the server never fell behind with Chronos off' for name, row in report.items()
                if name == 'off' and row['tick']['mean'] <= 50]
     quiet = report.get('quiet')
-    for name in ('held', 'recover'):
+    for name in ('busy', 'held', 'recover'):
         row = report.get(name)
         if not row or not quiet:
             continue
@@ -254,6 +254,10 @@ def load_faults(report):
         if row['slowestGroup'] == 0:
             faults.append(f'{name}: a factory group made nothing')
         faults += [f'{name}: {count} {kernel} kernels ran' for kernel, count in row['kernels'].items() if kernel.endswith('.server') and count and not kernel.startswith('recipe-short')]
+    faults += [f"{name}: {row['failedDigs']} digs were never answered or came back" for name, row in report.items()
+               if name not in ('off', 'held', 'recover') and row.get('failedDigs')]
+    faults += [f"{name}: {row['missedDigs']} digs were never answered" for name, row in report.items()
+               if name in ('held', 'recover') and row.get('missedDigs')]
     off, busy = report.get('off'), report.get('busy')
     if off and busy:
         native = load_costs(off)

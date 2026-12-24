@@ -43,6 +43,7 @@ A question with no answer never falls back to the server. That machine waits.
 | AE2 import and export buses | Which slots to take from and which can accept | When a bus runs, permissions, power, every transfer |
 | Mekanism item transporters | Every way from an entrance to an inventory, nearest first | Asking inventories for room, moving the items |
 | NuclearCraft and Ender IO machines | The search through a recipe type | Everything after the recipe is known |
+| RoadArchitect's road planning | Nothing new. It had its own threads, but the server waited for them and for the disk. | Storing the roads |
 | Natural spawning | Finding places where something could stand | Which mob, every chance roll, every spawn rule |
 
 A mob confirms the target it already has ten times a second, and some mods scan
