@@ -64,6 +64,9 @@ def verify_loaded(directory, loaded, jars, artifacts=ARTIFACTS):
     for mod, jar in artifacts.items():
         if not jars.get(jar) or loaded.get(mod, {}).get('sha256') != jars[jar]:
             raise ValueError(f'{directory}: loaded {mod} differs from {jar}')
+    for mod in ('ae2', 'thermal_expansion'):
+        if mod in loaded and loaded[mod]['sha256'] not in jars.values():
+            raise ValueError(f'{directory}: loaded {mod} differs from the staged jars')
 
 
 def stage(args):
@@ -125,6 +128,7 @@ def stage(args):
             manifest['runtime'] = runtime = json.loads(loaded.read_text())
             manifest['evidence'] = {source.name: sha(source) for source in root.glob('engine-*')
                                     if source.suffix in ('.json', '.txt')}
+            manifest['evidence'][loaded.name] = sha(loaded)
             (root / 'lab.json').write_text(json.dumps(manifest, indent=2))
             verify_loaded(root, runtime, manifest['jars'], STANDALONE if args.minimal else ARTIFACTS)
     return root
@@ -135,20 +139,25 @@ def demo(args):
     if not args.smoke:
         args.smoke = args.jar.with_name(args.jar.stem + '-smoke-test.jar')
     original = args.jvm
-    args.jvm = [*original, '-Dauramchronos.engine=true', '-Dauramchronos.capture=16384', '-Dlab.engine=true']
+    args.jvm = [*original, '-Dauramchronos.engine=true', '-Dauramchronos.capture=32768', '-Dlab.engine=true']
     if not args.minimal:
         args.jvm.append('-Dlab.callbacks=true')
     replay = stage(args)
     args.world = replay / 'world'
+    args.jar = replay / 'mods' / ARTIFACTS['auramchronos']
+    args.smoke = replay / 'mods' / ARTIFACTS['auramchronos_smoke']
     args.jvm = [*original, '-Dauramchronos.engine=false', f'-Dlab.verifyEngine={replay / "engine-checkpoint.nbt"}']
     restart = stage(args)
     print((restart / 'chronos-pass.txt').read_text().strip())
-    from chronos_engine import vanilla_ledger
+    from chronos_engine import operation_ledger, vanilla_ledger
     from chronos_report import render
 
     ledger = replay / 'vanilla.json'
     ledger.write_text(json.dumps(vanilla_ledger(replay), indent=2) + '\n')
     print(f'Vanilla ledger: {ledger}')
+    operations = replay / 'operations.json'
+    operations.write_text(json.dumps(operation_ledger(replay), indent=2) + '\n')
+    print(f'All operations: {operations}')
     report = replay / 'engine.html'
     render(replay / 'engine-trace.json', None, report, False)
     print(f'Inspector: {report}')

@@ -13,8 +13,8 @@ from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos import ARTIFACTS, demo, launch_slot, sha, stage, stage_mods
-from chronos_engine import vanilla_ledger
+from chronos import ARTIFACTS, demo, launch_slot, sha, stage, stage_mods, verify_loaded
+from chronos_engine import operation_ledger, vanilla_ledger
 from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, outer_visits, paired_owner, poi_proof, save_screen, section_screen,
                              shared_control, sleep_activity, trapped_schedule, trapped_wake, verify_goals, verify_ground, verify_routes, verify_visits, verify_workshop)
@@ -74,6 +74,72 @@ class EngineReportTest(unittest.TestCase):
         self.assertEqual({'ARRIVALS': 1}, self.report()['sameSitePairs'])
         self.trace['lane']['workers'] = 0
         self.assertEqual([], self.report()['jobs'])
+
+    def test_only_consumed_single_mod_batches_prove_parallelism(self):
+        first = dict(sample('one', 20, 10, 40), site='PRODUCTION', input='thermal:machine_centrifuge')
+        second = dict(sample('two', 21, 18, 30), site='PRODUCTION', input=first['input'])
+        self.trace['spans'] = [first, second, dict(first, slot=4), dict(second, input='minecraft:furnace')]
+        self.assertEqual({}, self.report()['parallel'])
+        self.trace['spans'][-1]['reason'] = 'stale'
+        report = self.report()
+        self.assertEqual({first['input']: 3}, report['consumed'])
+        self.assertEqual(1, report['parallel']['thermal']['pairs'])
+        self.assertEqual(12, report['parallel']['thermal']['overlapNanos'])
+        self.trace['lane']['workers'] = 0
+        self.assertEqual({}, self.report()['consumed'])
+
+    def test_service_proof_requires_matching_part_and_variant_without_copying_totals(self):
+        root = self.path.parent
+        target = 'ae2:import_bus'
+        self.engine['coverage'] = [dict(key=dict(kind='SERVICE', target=target, operation='filter-types'),
+                                        source='ADAPTED', family='grid-automation', applied=15, fallback=0)]
+        (root / 'engine-inventory.json').write_text('[]')
+        source = root / 'engine-witness.json'
+        source.write_text(json.dumps([dict(key=dict(type=owner, target=target, operation='filter-types:' + variant),
+                                           mode='SERVICE', engine=dict(effects=dict(worked=2))) for owner, variant in
+                                      [('appeng.parts.automation.ImportBusPart', 'fluid'), ('other.Bus', 'item')]]))
+        self.report()
+        manifest = dict(pack='factory', evidence={item.name: sha(item) for item in root.glob('engine-*.json')})
+        (root / 'lab.json').write_text(json.dumps(manifest))
+        ledger = operation_ledger(root)
+        rows = {row['variant']: row for row in ledger['operations']}
+        self.assertEqual('integration', rows['fluid']['proof'])
+        self.assertNotIn('applied', rows['fluid'])
+        self.assertEqual('unobserved', rows['item']['proof'])
+        self.assertEqual(15, rows['aggregate']['applied'])
+        self.assertEqual({'hybrid': 2}, ledger['mods']['ae2']['ownership'])
+        self.assertEqual({'integration': 1, 'unobserved': 1}, ledger['mods']['ae2']['proof'])
+        self.engine['coverage'][0].update(source='REJECTED', applied=0, reason='incompatible parent')
+        self.report()
+        manifest['evidence'][self.path.name] = sha(self.path)
+        (root / 'lab.json').write_text(json.dumps(manifest))
+        rejected = operation_ledger(root)
+        self.assertEqual({'native': 2}, rejected['mods']['ae2']['ownership'])
+        self.assertEqual({'unobserved': 2}, rejected['mods']['ae2']['proof'])
+        self.assertTrue(all('incompatible parent' in row['note'] for row in rejected['operations']))
+        source.unlink()
+        ledger = operation_ledger(root)
+        self.assertEqual('stale', ledger['evidence'])
+        self.assertEqual({'unknown': 2}, ledger['mods']['ae2']['proof'])
+
+    def test_loaded_mod_builds_must_match_staging_and_witness_manifest(self):
+        root = self.path.parent
+        runtime = {'ae2': {'sha256': 'grid'}, 'thermal_expansion': {'sha256': 'processor'}}
+        jars = {'installed-ae2.jar': 'grid', 'installed-thermal.jar': 'processor'}
+        verify_loaded(root, runtime, jars, {})
+        with self.assertRaisesRegex(ValueError, 'thermal_expansion'):
+            verify_loaded(root, runtime, {'installed-ae2.jar': 'grid'}, {})
+        self.report()
+        loaded = root / 'chronos-loaded.json'
+        loaded.write_text(json.dumps(runtime))
+        inventory = root / 'engine-inventory.json'
+        inventory.write_text('[]')
+        run = dict(pack='factory', runtime=runtime, evidence={item.name: sha(item) for item in (self.path, loaded, inventory)})
+        (root / 'lab.json').write_text(json.dumps(run))
+        self.assertEqual('matched', operation_ledger(root)['evidence'])
+        runtime['ae2']['sha256'] = 'different'
+        (root / 'lab.json').write_text(json.dumps(run))
+        self.assertEqual([loaded.name], operation_ledger(root)['changed'])
 
     def test_paired_evidence_and_registration_are_optional_not_zero(self):
         report = self.report()
@@ -345,7 +411,7 @@ class EngineReportTest(unittest.TestCase):
         options = SimpleNamespace(jar=root / 'runtime.jar', jvm=['-Xcheck:jni'], smoke=None, world=None, minimal=False)
         runs = []
         def record(args):
-            runs.append((args.run, args.world, args.smoke, args.jvm))
+            runs.append((args.run, args.world, args.smoke, args.jvm, args.jar))
             return root
         with patch('chronos.stage', side_effect=record), patch('chronos_report.render') as renderer, redirect_stdout(StringIO()):
             demo(options)
@@ -354,6 +420,8 @@ class EngineReportTest(unittest.TestCase):
         self.assertIn('-Dlab.callbacks=true', runs[0][3])
         self.assertIn('-Dauramchronos.engine=true', runs[0][3])
         self.assertEqual(root / 'world', runs[1][1])
+        self.assertEqual(root / 'mods' / ARTIFACTS['auramchronos'], runs[1][4])
+        self.assertEqual(root / 'mods' / ARTIFACTS['auramchronos_smoke'], runs[1][2])
         self.assertEqual(['-Xcheck:jni', '-Dauramchronos.engine=false', f'-Dlab.verifyEngine={root / "engine-checkpoint.nbt"}'], runs[1][3])
         renderer.assert_called_once_with(self.path, None, root / 'engine.html', False)
         ledger = json.loads((root / 'vanilla.json').read_text())

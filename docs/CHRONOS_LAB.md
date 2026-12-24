@@ -10,7 +10,8 @@ if it isn't in the standard macOS Prism library. Start at the pack root:
 ```sh
 runtime="$HOME/development/workspace/AuramMods/AuramChronos"
 (cd "$runtime" && ./gradlew clean build --no-daemon)
-jar="$runtime/build/libs/AuramChronos-1.0.1.jar"
+version=$(sed -n 's/^mod_version=//p' "$runtime/gradle.properties")
+jar="$runtime/build/libs/AuramChronos-$version.jar"
 python3 scripts/chronos.py "$jar" --demo
 ```
 
@@ -26,17 +27,19 @@ for the slot does not count against `--timeout`.
    The fixture compares observations and effects, including a denied operation,
    FE stall and refill, remote transfers, AE2 disconnection and reconnection,
    villager decisions, terrain edits and live worker consumption. It exercises
-   mode and family changes, unloads and reloads a playing jukebox, saves and
+   mode and family changes, unloads and reloads a playing jukebox and, in the
+   full pack, a working centrifuge and configured multipart export bus, saves and
    stops. Only the fresh flat engine fixture enables command blocks, for local
    time queries. Copied saves keep them disabled. Look in `chronos-pass.txt`,
    `engine-visits.txt`, `engine-trace.json` and `engine-inventory.json`.
 2. A second server starts from a copy of that save without the event engine.
+   It reuses the staged Chronos and smoke jars even if Gradle rebuilds them.
    It checks raw chunk data as well as the host's own load and save behavior.
    Normal cooking should resume at 41 and an authored machine should still
    run once per eligible turn. The runner checks the loaded jar hashes against
    `lab.json` in each directory. On failure inspect that directory's `console.log`.
-3. Open the printed `engine.html` locally. The demo also writes `vanilla.json`
-   next to the report and prints its path. You can also open the smaller
+3. Open the printed `engine.html` locally. The demo writes `vanilla.json`
+   and `operations.json` next to the report. You can also open the smaller
    [checked-in example](chronos-engine-example.html) without starting Minecraft.
    It samples machine histories, links and registry rows, not the totals.
 
@@ -72,6 +75,51 @@ dispatches, original body entries and named effects. These counts describe
 the fixture window, not every instance in the trace. A shared type or sibling
 operation does not inherit the evidence. The inspector withholds these counts
 if the manifest cannot verify the capture.
+
+### Inspect the linked factory
+
+For 1.0.2, the [runtime evidence](https://github.com/AuramMods/AuramChronos/blob/17efbbe8314f0548d90e925c1bddff623d1c2d43/ENGINE.md)
+records the inline run on pack `0a1e0e1e`: all 14 metered Thermal processors
+completed a recipe. The paired line returned six dye, 500 mB of syrup and
+500 mB of water. Export key reads fell from 528 to 52 and import filter
+enumerations from 47 to 18. Request counts, effects and transaction order
+matched. These counts are for the fixtures, not a server speedup.
+
+Select `thermal` or `ae2` in **Coverage**. Read `ownership` separately from
+`proof`. A registered hybrid may have no witness. A bridge attachment only
+shows topology. A `decision` is not evidence of a completed product. Use the
+individual item and fluid rows for service evidence, and their aggregate row
+for plan compilations and fallback reasons. The mod totals exclude aggregates.
+
+```sh
+python3 scripts/chronos_engine.py "$full" --all-mods > "$full/operations.json"
+jq '{evidence, changed, droppedBySource, runtime, mods: (.mods | {thermal,ae2})}' "$full/operations.json"
+jq '.operations[] | select(.witness and (.mod == "thermal" or .mod == "ae2")) | {target,operation,proof,witness}' "$full/operations.json"
+jq '.workload | {consumed, thermal: .parallel.thermal, owner}' "$full/operations.json"
+```
+
+For Thermal, `bound` counts dispatches, `bodies` counts original `tickServer`
+entries and `effects` counts recipe checks, starts, finishes and selected RNG
+draws. The four-chunk batch checks 256 more centrifuges, including a replacement.
+`workload.consumed` counts applied results by target. `parallel.thermal` requires
+overlap on distinct workers and chunks between batches whose consumed results
+are all Thermal. A missing pair is not proof of overlap. Neither metric is TPS.
+
+For AE2, `bound` counts actual requests. `bodies` counts charger `doWork`,
+import filter enumerations or export key reads, **not** skipped transactions.
+Import counts include filter compilation. Each default export compilation
+also scans the raw configuration array once up to the current slot capacity;
+those array reads are not calls to `getKey`. Check the aggregate `applied`
+count for compilation cost and `reasons` for native order fallbacks.
+Compare the elapsed/modulation histogram, attempts, successful calls, progression
+hooks and storage simulations and commits. The real Overworld drive serves the
+Nether centrifuge and refinery through two quantum rings. Disconnect at turn
+170, introduce demand while isolated and relink at 245. Check `engine-visits.txt`
+for locally spent FE during isolation, returned dye, tagged items and AE costs.
+The speed-card export has room for only two of nine ingots until a barrel slot
+opens while disconnected. The remaining seven must stay remote until relink.
+The pack uses infinite channels. Loss of the link tests a disconnected,
+unpowered branch, not finite-channel exhaustion or an autocrafting CPU.
 
 Check `comparison.artifacts` before comparing runs. Both the production and
 smoke digests should match. `summary.unresolved` lists missing proof or missing
@@ -249,8 +297,9 @@ python3 scripts/chronos_client.py --output "$(mktemp -d)" --run \
 ```
 
 On shared hosts add `--qa-lock /tmp/auram-fps-qa.lock` to this command too.
-The hidden client checks lit furnace progress, turns a lectern page and
-quick-moves a crafting result in two worlds. Inspect `minecraft/chronos-pass.txt` and
+The hidden client checks lit furnace progress, turns a lectern page,
+quick-moves a crafting result and opens the Thermal centrifuge in the full pack
+in two worlds. Inspect `minecraft/chronos-pass.txt` and
 `run.json` in the printed directory. Render `minecraft/engine-world-1.json`
 or `minecraft/engine-world-2.json` with `scripts/chronos_report.py` for the
 player distance and observed projections in each world. Neither runner uses a

@@ -38,7 +38,7 @@ label{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:13px;colo
 <div class="row"><label>Relation <select id="relation"><option value="">All links</option></select></label><label><input type="checkbox" id="local">Selected chunk only</label></div><div id="edges"></div></section>
 <section id="visits"><h2>Matched replay</h2><p>Independent bound ticker visits for the same fixtures over 404 eligible test turns per pass. Counts include initial and boundary calls, not every owner effect. These are not tick-time estimates.</p><div id="comparison"></div></section>
 <section id="coverage"><h2>Operation coverage</h2><div class="summary" id="counts"></div><p id="inventory"></p>
-<div class="row"><input type="search" id="search" placeholder="Filter by ID, family, class or base" aria-label="Filter coverage"><select id="kind" aria-label="Coverage class"><option value="">All classifications</option></select></div><div id="registry"></div></section>
+<div class="row"><select id="mod" aria-label="Mod namespace"><option value="">All mods</option></select><input type="search" id="search" placeholder="Filter by ID, family, class or base" aria-label="Filter coverage"><select id="kind" aria-label="Coverage class"><option value="">All classifications</option></select></div><p id="modSummary" aria-live="polite"></p><div id="registry"></div></section>
 <script>
 const data = "CHRONOS_TRACE_PAYLOAD";
 const get = id => document.getElementById(id);
@@ -285,26 +285,31 @@ facts('counts',data.coverage.counts);
 get('inventory').textContent = `${data.coverage.registrations==null?'No installed registry supplied.':fmt(data.coverage.registrations)+' installed block/type mappings examined.'} Ticking states count server factories, not observed execution. Engine and hybrid require live activity. Unobserved does not mean inactive. Services count released intervals only. Worker and inline count recorded projections. Missing observations appear as dashes.`;
 get('inventory').textContent += ` Evidence: ${data.coverage.evidence}. Paired counts show original → engine for the named fixture only.`;
 for (const kind of Object.keys(data.coverage.counts)) get('kind').add(new Option(kind,kind));
+for (const mod of Object.keys(data.coverage.mods).sort()) get('mod').add(new Option(mod,mod));
 function exercise(row) {
     if (!row.witness) return row.exercise;
     const {fixture,cases,original,engine} = row.witness;
     const effects = new Set([...Object.keys(original.effects),...Object.keys(engine.effects)]);
     const {mode} = row.witness;
-    const visits = mode === 'SCHEDULED' || mode === 'EVENT' ? 'scheduled selections' : 'visits';
-    const bodies = mode === 'EVENT' ? 'native decisions' : 'bodies';
+    const visits = mode === 'SERVICE' ? 'requests' : mode === 'SCHEDULED' || mode === 'EVENT' ? 'scheduled selections' : 'visits';
+    const bodies = mode === 'SERVICE' && row.operation !== 'charge' ? 'candidate reads' : mode === 'EVENT' ? 'native decisions' : 'bodies';
     const counts = mode === 'MENU' ? [] : [`${visits} ${original.bound} → ${engine.bound}`,`${bodies} ${original.bodies} → ${engine.bodies}`];
     for (const name of effects) counts.push(`${name} ${original.effects[name] || 0} → ${engine.effects[name] || 0}`);
-    return described(counts.join(' · '),`${fixture}: ${cases.join(', ')}`);
+    return described(`${row.proof} · ${counts.join(' · ')}`,`${fixture}: ${cases.join(', ')}`);
 }
 function registry() {
     const needle = get('search').value.toLowerCase().trim(), filter = get('kind').value;
-    const rows = data.coverage.rows.filter(row=>(!filter || row.status===filter) && Object.values(row).join(' ').toLowerCase().includes(needle));
+    const mod = get('mod').value, summary = data.coverage.mods[mod];
+    const totals = counts => Object.entries(counts).map(([name,count])=>`${name}: ${fmt(count)}`).join(' · ');
+    get('modSummary').textContent = summary ? [`Ownership: ${totals(summary.ownership)}`, `Evidence: ${totals(summary.proof)}`, summary.limits,
+        data.parallel[mod] && `${fmt(data.parallel[mod].pairs)} overlapping pairs of consumed ${mod}-only production batches.`].filter(Boolean).join(' / ') : 'Select a mod to see ownership, exercised operations and limits. Group counters are not split across variants.';
+    const rows = data.coverage.rows.filter(row=>(!mod || row.mod===mod) && (!filter || row.status===filter) && Object.values(row).join(' ').toLowerCase().includes(needle));
     table('registry',['Operation','Family','Status','Exercise','Applied','Host','Ticking states','Services','Worker / inline','Implementation / base','Boundary'],rows,row=>[
-        described(row.target,row.operation),described(row.family || '—',row.clock),row.status,exercise(row),fmt(row.applied),fmt(row.fallback),
+        described(row.target,row.operation),described(row.family || '—',row.clock),described(row.status,row.ownership),exercise(row),fmt(row.applied),fmt(row.fallback),
         row.states==null?'—':`${fmt(row.tickingStates)} / ${fmt(row.states)}`,fmt(row.services),`${fmt(row.worker)} / ${fmt(row.inline)}`,
         described(row.type || '—',[row.implementation,row.base].filter(Boolean).join(' / ')),row.note]);
 }
-get('kind').onchange=get('search').oninput=registry;
+get('mod').onchange=get('kind').onchange=get('search').oninput=registry;
 registry();
 </script>
 </html>

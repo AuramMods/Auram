@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-from chronos import ARTIFACTS, MC, PACK, launch_slot, sha, stage_mods, verify_loaded
+from chronos import MC, PACK, launch_slot, sha, stage_mods, verify_loaded
 
 RUNTIME = Path.home() / 'Library/Application Support/AuramLauncherDev'
 
@@ -90,7 +90,7 @@ def main():
     argfile = output / 'client.args'
     argfile.write_text('\n'.join(json.dumps(value) for value in launch_args(args, game)) + '\n')
     summary = dict(pack=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=PACK, text=True).strip(),
-                   jars={name: sha(game / 'mods' / name) for name in ARTIFACTS.values()})
+                   jars={jar.name: sha(jar) for jar in sorted((game / 'mods').glob('*.jar'))})
     report = output / 'run.json'
     report.write_text(json.dumps(summary, indent=2) + '\n')
     print(output, flush=True)

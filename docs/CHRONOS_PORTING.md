@@ -8,8 +8,10 @@ is the registration version. Start with [Press.java](https://github.com/AuramMod
 Run it from the runtime root with Java 17 after building:
 
 ```sh
-java -cp build/libs/AuramChronos-1.0.1.jar examples/Press.java
-java -cp build/libs/AuramChronos-1.0.1.jar examples/Relay.java
+jar="build/libs/AuramChronos-$(sed -n 's/^mod_version=//p' gradle.properties).jar"
+java -cp "$jar" examples/Press.java
+java -cp "$jar" examples/Relay.java
+java -cp "$jar" examples/Bus.java
 ```
 
 `Press` registers two variants, consumes local energy and produces one
@@ -207,13 +209,77 @@ would publish a second signal. Use a separate key for an independently selected
 operation. For example, a command chain checks its predecessor without granting
 itself permission to execute a command.
 
+## Bind a buffered processor
+
+Start with the live transition, not the worker. In `Thermal`, the owner checks
+the exact machine, redstone mode, output space, recipe, augments and local FE.
+It starts the recipe and pays the current turn. Only then can it describe a
+quiet interval with the **remaining** work and buffer:
+
+```java
+var run = new Buffered(workLeft, costPerTurn, storedFE);
+return run.untilBoundary(spent -> {
+    cell.debit(spent);
+    machine.advance(spent);
+});
+```
+
+The callback is an owner-side commit. Use internal field updates there, not a
+capability call that recursively invalidates its own interval. The detached
+calculation sees three integers. For 100 work left, a rate of 10 and 35 FE,
+the third future turn is the boundary. Only the first two can be coalesced.
+The owner pays the third and handles exhaustion. Do not include promised FE,
+spend the last 5 FE as a full turn, or use an old interval after a refill.
+
+Bind the energy cell, slots, tanks and their current mutable stacks in
+`subscribe`. Observe before simulation, packet reads and saving. Invalidate
+on real changes, including an in-place count edit, a rate change, a recipe
+reload or a control change. A rejected recipe need not be retried on every
+CoFH pulse. After a change, wait for the next eligible start check (10 turns
+per cycle). Configured auto-transfer still needs its own 40-turn opportunity.
+Keep charge callbacks, active-state updates, chance rolls, remainders and
+completion transfers in native order. Non-metered supplies need a different
+model. See `EngineThermalReplay`, `EngineThermalMatrix` and `EngineThermalLine`.
+
+## Cache a multipart service plan
+
+`Networks.shared` says who is connected. It does not run a bus. Follow
+[Bus.java](https://github.com/AuramMods/AuramChronos/blob/main/examples/Bus.java)
+and `BusPlans` for a device invoked by the host's own service clock:
+
+Register `filter-types` and `export-slots` separately with the same family
+and planner. `Machines.variants` requires the same operation name for every
+sibling. Check both keys in the resolved catalog: a rejected export can
+still move items through AE2, but that does not exercise the planner.
+
+1. Keep one `Networks.PartPlan` per part. At the existing request, confirm
+   that the live host still has this part on this side. Construct a
+   `Networks.Seat` from host, side, part, node, controller, configuration,
+   session, controller generation and config revision. The first six compare
+   by reference. Position or grid name alone cannot identify a replacement.
+2. Reuse `plans.lookup(seat)` only on a match. On a miss, dispatch the
+   registered `Kind.SERVICE` event. Read the live configuration on the owner,
+   compile the selection and install it for that seat. Bump the revision on
+   edits, the generation on membership changes and the session on handoff.
+   Invalidate on removal, upgrade, neighbor or settings changes. Never cache
+   the neighbor's offer, an item balance or a capability across requests.
+3. For default export order, `Networks.Slots.next(cursor)` returns the next
+   configured slot or the limit. It does not wrap. Leave wider-than-64 or
+   non-default ordering to the host before changing the cursor. For import,
+   cache only the immutable set of allowed key **types**. AE2 still matches
+   the actual keys, tags and inverted/fuzzy filters and chooses the provider.
+4. Return control to the original transaction. Preserve its simulated and
+   committed operations, energy cost, permission check, elapsed units and
+   modulation. A missing endpoint is not permission to load a chunk. A
+   sleeping node gets no extra Chronos poll. `EngineBusReplay` tests both
+   directions, including two parts on one host and a replaced endpoint.
+
 ## Choose the next port
 
-Start with a Thermal sibling that already binds to `Buffered` but lacks a
-productive witness. Check its real recipe, output stall and refill before
-sharing the existing model. For a linked consumer, follow an AE2 device's
-actual service call across a bridge disconnect instead of ticking the grid a
-second time. For mobs, extend one nearest-item sensor with a known candidate
+Use the mod filter in **Coverage** to find a native or unobserved operation.
+Thermal's crafter has its own loop, not the metered processor contract. For a
+new AE2 device, follow one actual service call through a disconnect before
+adding a plan. For mobs, extend one nearest-item sensor with a known candidate
 order. Keep eligibility, visibility and target changes on the owner and test a
 moving target, a removed target and a cancelled decision.
 
