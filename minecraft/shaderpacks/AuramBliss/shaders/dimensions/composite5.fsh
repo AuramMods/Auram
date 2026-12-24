@@ -117,6 +117,7 @@ uniform int hideGUI;
 #include "/lib/util.glsl"
 #include "/lib/projections.glsl"
 #include "/lib/auram_cube_field.glsl"
+#include "/lib/auram_glass_motion.glsl"
 
 
 uniform int framemod8;
@@ -397,11 +398,23 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
         vec3 currentFrame = texture2D(colortex3, texcoord).rgb;
     #endif
 
-	bool noNearSurface = texture2D(depthtex0, adjTC).x >= 1.0;
+	bool glass = !hand && owner <= 0 && auramThroughGlass(adjTC);
+    // The pane still colors this pixel. Its distance would move the landscape
+    // with the window when strafing, especially within a block of the glass.
+    float motionDepth = glass ? texture2D(depthtex1, adjTC).x : texture2D(depthtex0, adjTC).x;
+    bool noNearSurface = motionDepth >= 1.0;
 	bool sky = noNearSurface;
+    float lodDepth = 1.0;
 	#ifdef AURAM_LOD_DEPTH
 		if (noNearSurface) {
-			float lodDepth = sampleLodDepth(dhDepthTex, adjTC).x;
+			lodDepth = sampleLodDepth(dhDepthTex, adjTC).x;
+            #if defined AURAM_VOXY_DEPTH && defined BLISS_PACKED_GBUFFER
+                if (glass) {
+                    vec2 pair = texelFetch(colortex12, ivec2(adjTC / texelSize), 0).gb;
+                    if (pair.y > 0.0 && pair.y < 1.0) lodDepth = pair.y;
+                    else if (pair.x > 0.0 && pair.x < 1.0) lodDepth = pair.x;
+                }
+            #endif
 			sky = lodDepth <= 0.0 || lodDepth >= 1.0;
 		}
 	#endif
@@ -426,16 +439,18 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
 		if (previousClip.w <= 0.0) return vec4(currentFrame, 1.0);
 		previousUV = previousClip.xy / previousClip.w * 0.5 + 0.5;
 	} else {
-		// Keep the nearest-surface velocity at geometry edges.
-		#ifdef AURAM_LOD_DEPTH
-			vec3 closestToCamera = noNearSurface
-				? closestToCamera5taps(adjTC, dhDepthTex, hand, lastCenter, AURAM_LOD_UV_SCALE, owner)
-				: closestToCamera5taps(adjTC, depthtex0, hand, lastCenter, vec2(1.0), owner);
-			vec3 viewPos = toScreenSpace_DH_special(closestToCamera, noNearSurface);
-		#else
-			vec3 closestToCamera = closestToCamera5taps(adjTC, depthtex0, hand, lastCenter, vec2(1.0), owner);
-			vec3 viewPos = toScreenSpace(closestToCamera);
-		#endif
+        // Do not pull a pane or its frame back into the background velocity.
+        vec3 closestToCamera;
+        if (glass) closestToCamera = vec3(texcoord, noNearSurface ? lodDepth : motionDepth);
+        #ifdef AURAM_LOD_DEPTH
+            else if (noNearSurface) closestToCamera = closestToCamera5taps(adjTC, dhDepthTex, hand, lastCenter, AURAM_LOD_UV_SCALE, owner);
+        #endif
+        else closestToCamera = closestToCamera5taps(adjTC, depthtex0, hand, lastCenter, vec2(1.0), owner);
+        #ifdef AURAM_LOD_DEPTH
+            vec3 viewPos = toScreenSpace_DH_special(closestToCamera, noNearSurface);
+        #else
+            vec3 viewPos = toScreenSpace(closestToCamera);
+        #endif
 		vec3 playerPos = mat3(gbufferModelViewInverse) * viewPos + gbufferModelViewInverse[3].xyz;
 		playerPos = auramPreviousPlayerPosition(playerPos, cameraPosition - previousCameraPosition);
 		vec3 previousPosition = mat3(gbufferPreviousModelView) * playerPos + gbufferPreviousModelView[3].xyz;
@@ -451,7 +466,7 @@ vec4 computeTAA(vec2 texcoord, vec2 adjTC, vec2 lastCenter, bool hand){
     #endif
     vec2 velocity = previousUV - texcoord;
     #if defined AURAM_FLOW_V1 && (defined TAA || defined AURAM_FLOW_CAMERA_V1)
-        auramFlowSurfaceV1 = auramFlowSample(texcoord, adjTC, velocity, hand, owner);
+        auramFlowSurfaceV1 = auramFlowSample(texcoord, adjTC, velocity, hand, owner, glass, motionDepth, lodDepth);
     #endif
     #ifndef TAA
         return vec4(currentFrame, 1.0);

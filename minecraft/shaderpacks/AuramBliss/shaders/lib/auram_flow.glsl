@@ -1,8 +1,7 @@
 uniform sampler2D colortex2;
-uniform sampler2D colortex11;
 vec4 auramFlowSurfaceV1 = vec4(0.0);
 
-vec4 auramFlowSample(vec2 screen, vec2 scaled, vec2 backward, bool hand, int owner) {
+vec4 auramFlowSample(vec2 screen, vec2 scaled, vec2 backward, bool hand, int owner, bool glass, float front, float distant) {
     #ifdef AURAM_OPTICS_PORTALS
         if (owner > 0) {
             vec2 prior = screen + backward;
@@ -21,7 +20,6 @@ vec4 auramFlowSample(vec2 screen, vec2 scaled, vec2 backward, bool hand, int own
     if (!all(lessThan(abs(backward), vec2(0.5)))) return vec4(0.0);
 
     ivec2 pixel = ivec2(scaled / texelSize);
-    float front = texelFetch2D(depthtex0, pixel, 0).r;
     float opaque = texelFetch2D(depthtex1, pixel, 0).r;
     float material = decodeVec2(texelFetch2D(colortex1, pixel, 0).a).y;
     float particles = texelFetch2D(colortex2, pixel, 0).a;
@@ -31,7 +29,6 @@ vec4 auramFlowSample(vec2 screen, vec2 scaled, vec2 backward, bool hand, int own
         surface = 2.0;
         eyeDepth = 65000.0;
         #ifdef AURAM_LOD_DEPTH
-            float distant = sampleLodDepth(dhDepthTex, scaled).r;
             #if defined AURAM_VOXY_DEPTH && defined BLISS_PACKED_GBUFFER
                 vec2 lodPair = texelFetch2D(colortex12, pixel, 0).gb;
                 if (lodPair.y > 0.0 && lodPair.y < 1.0) distant = lodPair.y;
@@ -47,7 +44,7 @@ vec4 auramFlowSample(vec2 screen, vec2 scaled, vec2 backward, bool hand, int own
     } else if (material > 0.78 && material < 0.87) {
         surface = 5.0;
     }
-    if (front < opaque || particles > 0.005) {
+    if (!glass && (front < opaque || particles > 0.005)) {
         float translucent = texelFetch2D(colortex11, pixel, 0).a;
         surface = particles > 0.005 && translucent < 0.5 ? 7.0 : 6.0;
     }

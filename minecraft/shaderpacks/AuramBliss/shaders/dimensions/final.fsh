@@ -3,6 +3,7 @@
 uniform sampler2D colortex7;
 uniform sampler2D colortex14;
 uniform sampler2D depthtex0;
+uniform sampler2D depthtex1;
 uniform sampler2D noisetex;
 
 varying vec2 texcoord;
@@ -18,6 +19,7 @@ uniform int hideGUI;
 #include "/lib/color_dither.glsl"
 #include "/lib/res_params.glsl"
 #include "/lib/auram_motion.glsl"
+#include "/lib/auram_glass_motion.glsl"
 
 
 #include "/lib/auram_camera.glsl"
@@ -130,6 +132,7 @@ void main() {
   float noise = interleaved_gradientNoise();
 
   #ifdef MOTION_BLUR
+    if (auramThroughGlass(texcoord * RENDER_SCALE)) depth = texture2D(depthtex1, texcoord * RENDER_SCALE).r;
     vec3 COLOR = doMotionBlur(texcoord, depth, noise);
   #else
     vec3 COLOR = texture2D(colortex7,texcoord).rgb;
