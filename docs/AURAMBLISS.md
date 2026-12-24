@@ -64,6 +64,14 @@ Oculus 1.8.0 also occupies unit 0 for the default color target even if the linke
 
 Native hidden Overworld launches with translucent colored shadows, resource-pack sky mode 1, DH shadows, 65% TAA upscaling and DOF mode 5 entered the world with and without DH. The packed lighting program linked with 13 active samplers in both cases. The initial duplicate-uniform experiment also hit a HotSpot C2 compiler crash after Oculus had fallen back. The successful repeat used native Temurin Java 17. The raster LPV extends that combination with colored block and entity lights.
 
+## Work spread over several frames
+
+Three passes used to redo work that changes far more slowly than the frame rate.
+
+- **Coloured light.** Terrain is voxelized at most 20 times per second, which is as often as blocks can change. Each flood now runs two propagation steps, so new light spreads about as fast as before. The volume stays anchored where it was flooded, and `auramLightShift` tells every lookup how many blocks the camera has moved since. A camera crossing blocks no longer forces a flood.
+- **Sky images.** `deferred` renders one 8x8 block in four of the sky and cloud images per frame and keeps history for the rest. The history weight rises from 0.06 to 0.14 to match. After a dimension or time change, the images refresh in full until they settle.
+- **Distant shadows.** Voxy holds its shadow depths for up to 150 ms. See `voxyShadowUnwarp` in `world0/voxy_shadow.glsl`. It must stay the exact inverse of `blissShadowClipPosition`.
+
 ## Raster LPV terrain
 
 For compatibility rendering the Forge companion replays Embeddium's shadow terrain into a 16-bit voxel-ID target. Layered fragment draws propagate Bliss's original RGB and sky attenuation through its integer material palette into a pair of RGBA8 volumes. The extra slice stores the handheld colors, allowing all lighting readers to use one sampler. The default Windows compute stages keep their image-backed material and transport path.

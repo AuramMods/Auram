@@ -5,6 +5,22 @@ vec4 voxyShadowPosition(vec4 position) {
     return blissShadowClipPosition(position);
 }
 
+// Invert the warp in blissShadowClipPosition. Newton's method starts above the root of a convex function.
+vec2 voxyShadowUnwarp(vec2 warped) {
+    #ifdef DISTORT_SHADOWMAP
+        float radius = length(warped);
+        if (radius < 1e-6) return warped;
+        float linear = radius * k * log(1.5 * b + a);
+        for (int i = 0; i < 4; i++) {
+            float inner = linear * b + a;
+            linear -= (linear - radius * k * log(inner)) / (1.0 - radius * k * b / inner);
+        }
+        return warped * (linear / radius);
+    #else
+        return warped;
+    #endif
+}
+
 // Return conservative XY bounds in the same warped clip space as the casters.
 vec4 voxyShadowBounds(vec4 bounds) {
     #ifdef DISTORT_SHADOWMAP

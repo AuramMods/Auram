@@ -235,6 +235,30 @@ float mixhistory = 0.06;
 
 float accumuteSpeed = texelFetch2D(colortex4, ivec2(5,5), 0).r/150.0;
 
+ivec2 historyTexel = ivec2(gl_FragCoord.xy);
+#ifdef OVERWORLD_SHADER
+// Both sky images are indexed by storage direction, which turns at a planet seam. Read the
+// previous frame at the same physical direction instead of fading out a turned sky.
+if (auramCubeViewFace != 0 && auramCubeHistoryFace != 0 && auramCubeHistoryFace != auramCubeViewFace
+	&& gl_FragCoord.x > 18. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+257.) {
+	vec2 origin = vec2(gl_FragCoord.x > 18.+257. ? 18.+257. : 18., 1.);
+	vec3 direction = cartToSphere(floor(gl_FragCoord.xy - origin) / 256.);
+	vec2 previous = sphereToCarte(previousFaceDirection(cubeFieldDirection(direction)));
+	historyTexel = ivec2(floor(clamp(previous, 0.0, 1.0) * 256. + origin + 0.5));
+}
+// Each frame renders one 8x8 block in four of the sky images and keeps the history of the others.
+bool skyImage = gl_FragCoord.x > 18. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+257.;
+if (skyImage && accumuteSpeed >= 1.0) {
+	ivec2 block = ivec2(gl_FragCoord.xy) / 8;
+	int phase = frameCounter & 3;
+	if ((block.x & 1) + 2 * ((block.x + block.y) & 1) != phase) {
+		gl_FragData[0] = vec4(texelFetch2D(colortex4, historyTexel, 0).rgb, 1.0);
+		return;
+	}
+	mixhistory = 0.14;
+}
+#endif
+
 vec2 pixelPos6 = vec2(5,5);
 
 if (gl_FragCoord.x > pixelPos6.x && gl_FragCoord.x < pixelPos6.x + 1 && gl_FragCoord.y > pixelPos6.y && gl_FragCoord.y < pixelPos6.y + 1){
@@ -483,18 +507,6 @@ if (gl_FragCoord.x > 18.+257. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+
 
 
 //Temporally accumulate sky and light values
-ivec2 historyTexel = ivec2(gl_FragCoord.xy);
-#ifdef OVERWORLD_SHADER
-// Both sky images are indexed by storage direction, which turns at a planet seam. Read the
-// previous frame at the same physical direction instead of fading out a turned sky.
-if (auramCubeViewFace != 0 && auramCubeHistoryFace != 0 && auramCubeHistoryFace != auramCubeViewFace
-	&& gl_FragCoord.x > 18. && gl_FragCoord.y > 1. && gl_FragCoord.x < 18+257+257.) {
-	vec2 origin = vec2(gl_FragCoord.x > 18.+257. ? 18.+257. : 18., 1.);
-	vec3 direction = cartToSphere(floor(gl_FragCoord.xy - origin) / 256.);
-	vec2 previous = sphereToCarte(previousFaceDirection(cubeFieldDirection(direction)));
-	historyTexel = ivec2(floor(clamp(previous, 0.0, 1.0) * 256. + origin + 0.5));
-}
-#endif
 vec3 temp = texelFetch2D(colortex4,historyTexel,0).rgb;
 vec3 curr = gl_FragData[0].rgb*150.;
 

@@ -8,6 +8,8 @@ import me.jellysquid.mods.sodium.client.render.chunk.data.SectionRenderDataStora
 import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.gl.program.ProgramSamplers;
 import net.irisshaders.iris.gl.program.ProgramUniforms;
+import net.irisshaders.iris.gl.uniform.UniformHolder;
+import net.irisshaders.iris.gl.uniform.UniformUpdateFrequency;
 import net.irisshaders.iris.layer.GbufferPrograms;
 import net.irisshaders.iris.pipeline.IrisRenderingPipeline;
 import net.irisshaders.iris.samplers.IrisSamplers;
@@ -19,9 +21,12 @@ import net.irisshaders.iris.uniforms.CameraUniforms;
 import net.irisshaders.iris.uniforms.CommonUniforms;
 import net.irisshaders.iris.uniforms.MatrixUniforms;
 import net.irisshaders.iris.uniforms.SystemTimeUniforms;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Vector3f;
+import org.joml.Vector3i;
 
 import org.lwjgl.opengl.GL;
 import org.lwjgl.system.MemoryUtil;
@@ -86,6 +91,18 @@ public final class RasterLightVolume implements AutoCloseable {
     private ProgramSamplers transportSamplers;
     private int transportSamplerCount;
     private int published;
+    // World changes arrive at the tick rate, so capturing the voxels more often finds nothing new.
+    private static final long FLOOD_INTERVAL = 50_000_000L;
+    // Two steps at the tick rate spread light about as fast as one step did on every frame.
+    private static final int FLOOD_STEPS = 2;
+    private static final Vector3i cameraCell = new Vector3i();
+    private static final Vector3i shift = new Vector3i();
+    private final Vector3i floodCell = new Vector3i();
+    private final Vector3i movement = new Vector3i();
+    private ClientLevel floodLevel;
+    private boolean floodFolded;
+    private int transportShiftLocation;
+    private long lastFlood = System.nanoTime() - FLOOD_INTERVAL;
     private boolean capturing;
     private boolean capturedTerrain;
     private float terrainRegionX;
@@ -191,6 +208,7 @@ public final class RasterLightVolume implements AutoCloseable {
         }
         transportCameraLocation = glGetUniformLocation(transportProgram, "cameraPosition");
         transportViewInverseLocation = glGetUniformLocation(transportProgram, "gbufferModelViewInverse");
+        transportShiftLocation = glGetUniformLocation(transportProgram, "auramLightShift");
 
         ProgramUniforms.Builder builder = ProgramUniforms.builder("AuramPhoton LPV transport", transportProgram);
         CameraUniforms.addCameraUniforms(builder, pipeline.getFrameUpdateNotifier());
@@ -335,7 +353,33 @@ public final class RasterLightVolume implements AutoCloseable {
     }
 
     public static void beginShadowCapture() {
-        if (active != null) active.begin();
+        if (active != null && active.needsUpdate()) active.begin();
+    }
+
+    public static void addUniforms(UniformHolder uniforms) {
+        uniforms.uniform3i(UniformUpdateFrequency.PER_FRAME, "auramLightShift", () -> {
+            if (active == null || !active.bliss) return shift.zero();
+            return active.updateShift();
+        });
+    }
+
+    /** Blocks the camera has moved since the last flood. Shaders use it to keep the published volume in place. */
+    private Vector3i updateShift() {
+        boolean folded = PlanetFieldView.cameraCell(cameraCell);
+        if (Minecraft.m_91087_().f_91073_ != floodLevel || folded != floodFolded) return shift.zero();
+        return cameraCell.sub(floodCell, shift);
+    }
+
+    private boolean needsUpdate() {
+        if (!bliss) return true;
+        ClientLevel level = Minecraft.m_91087_().f_91073_;
+        long now = System.nanoTime();
+        if (level == floodLevel && now - lastFlood < FLOOD_INTERVAL) return false;
+        movement.set(updateShift());
+        floodFolded = PlanetFieldView.cameraCell(floodCell);
+        floodLevel = level;
+        lastFlood = now;
+        return true;
     }
 
     public static void finishShadowCapture() {
@@ -390,7 +434,9 @@ public final class RasterLightVolume implements AutoCloseable {
     }
 
     public static void captureBlissEntityBatch(boolean capture) {
-        if (active != null && active.entityVoxelSource != null) active.capturingBlissEntityBatch = capture;
+        if (active != null && active.entityVoxelSource != null) {
+            active.capturingBlissEntityBatch = capture && active.capturing;
+        }
     }
 
     public static boolean isCapturingBlissEntities() {
@@ -593,8 +639,8 @@ public final class RasterLightVolume implements AutoCloseable {
 
     private void propagate() {
         capturing = false;
-        int next = published ^ 1;
         if (metal != null) {
+            int next = published ^ 1;
             try (DrawState draw = new DrawState(fullscreenVao, false)) {
                 draw.bind(metal.reprojection().framebuffer(), transportProgram, 4, 1);
                 glDrawArrays(GL_TRIANGLES, 0, 3);
@@ -603,6 +649,14 @@ public final class RasterLightVolume implements AutoCloseable {
             published = next;
             return;
         }
+        glProgramUniform3i(transportProgram, transportShiftLocation, movement.x, movement.y, movement.z);
+        for (int step = 0; step < (bliss ? FLOOD_STEPS : 1); step++) {
+            if (step == 1) glProgramUniform3i(transportProgram, transportShiftLocation, 0, 0, 0);
+            flood(published ^ 1);
+        }
+    }
+
+    private void flood(int next) {
         int activeUnit = glGetInteger(GL_ACTIVE_TEXTURE);
         try (TextureBinding previous = TextureBinding.bind(0, GL_TEXTURE_3D, GL_TEXTURE_BINDING_3D, lights[published].texture());
                 TextureBinding blocks = TextureBinding.bind(1, GL_TEXTURE_2D, GL_TEXTURE_BINDING_2D, occupancy.texture());
