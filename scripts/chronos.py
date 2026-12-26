@@ -12,6 +12,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 import tomllib
 import zipfile
 
@@ -33,6 +34,30 @@ def launch_slot(path):
         fcntl.flock(lock, fcntl.LOCK_EX)
         print('Server starting', flush=True)
         yield
+
+
+def run_server(command, root, log, timeout):
+    """Runs the server to its end. When mods fail to load, some of their threads keep the dead process alive."""
+    with subprocess.Popen(command, cwd=root, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL) as server:
+        try:
+            end, read = time.monotonic() + timeout, 0
+            while True:
+                try:
+                    code = server.wait(5)
+                    break
+                except subprocess.TimeoutExpired:
+                    with (root / 'console.log').open(errors='replace') as console:
+                        console.seek(read)
+                        if 'Failed to start the minecraft server' in console.read():
+                            raise SystemExit(f'The server failed to load. Inspect {root}/crash-reports')
+                        read = max(0, console.tell() - 100)
+                    if time.monotonic() > end:
+                        raise
+        except BaseException:
+            server.kill()
+            raise
+    if code:
+        raise subprocess.CalledProcessError(code, command)
 
 
 def sha(path):
@@ -183,8 +208,7 @@ def stage(args):
     (root / 'lab.json').write_text(json.dumps(manifest, indent=2))
     if args.run:
         with launch_slot(args.qa_lock), (root / 'console.log').open('w') as log:
-            subprocess.run(command, cwd=root, stdout=log, stderr=subprocess.STDOUT,
-                           stdin=subprocess.DEVNULL, check=True, timeout=args.timeout)
+            run_server(command, root, log, args.timeout)
         if args.smoke and not (root / 'chronos-pass.txt').exists():
             raise SystemExit(f'Fixture did not finish. Inspect {root}/console.log')
         loaded = root / 'chronos-loaded.json'
@@ -347,7 +371,7 @@ def load(args):
 
 
 # What each patched mod is called on disk, for a server with just those mods.
-SCENE_MODS = 'royal-variations,guardvillagers-,amendments-,dreamtinker-'
+SCENE_MODS = 'royal-variations,guardvillagers-,amendments-,dreamtinker-,twilightforest-,occultism-,ars_nouveau-1,terramity-,astral_dimension-'
 
 
 def patch_table(patches, ticks=None):
@@ -374,6 +398,12 @@ def scenes(args):
         broken = Counter(re.findall(r'^Entity Type: (\S+)', (root / 'console.log').read_text(errors='replace'), re.M))
         for kind, count in broken.most_common():
             print(f'  {kind} failed while ticking and was removed, {count} times')
+    for what in ('mobCosts', 'machineCosts'):
+        rows = list(report.get(what, {}).items())
+        if rows:
+            print(f"\n{len(rows)} kinds in {what}, dearest first. Microseconds per turn.\n{'':44} {'mean':>9} {'median':>9} {'worst':>10} {'turns':>6}")
+            for name, row in rows[:45]:
+                print(f"{name[:44]:44} {row['mean']:9.1f} {row['median']:9.1f} {row['worst']:10.0f} {row['turns']:6.0f}")
     faults = hook_errors((root / 'console.log').read_text(errors='replace')) + report['faults']
     faults += [f'{name} ended another way with Chronos on' for name in report['off'] if report['off'][name] != report['on'][name]]
     faults += [f'{name} disagreed with the original {row["differences"]} times' for name, row in report['patches'].items() if row['differences']]

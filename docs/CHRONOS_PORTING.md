@@ -358,6 +358,13 @@ Look for these, in this order:
   answers nobody when none of them is in range. Whoever gets it later that turn
   is on the next list. Making the list looks at everybody, so its test has to be
   quick. Dreamtinker's list still costs about as much as it saves.
+* **A box is searched block by block.** A spirit read up to a million blocks to
+  find a few logs. `Ground.none` says that a box holds no such block, and
+  `Ground.all` lists the ones that match, in the order of
+  `BlockPos.betweenClosed`. Both read which kinds of block a chunk section has at
+  all and skip the sections without a match. `Ground.holders` lists the places
+  with a block entity. All three answer "cannot tell" near an unloaded chunk.
+  Then run the original.
 * **The same failure is worked out again.** `Cauldrons` remembers contents that
   made nothing. Keep the whole input, compare all of it, and try again now and
   then in case something else matters.
@@ -386,6 +393,8 @@ name turns up in `/chronosdebug family`.
 * Call `patch.on()` first and run the original when it is false.
 * When `patch.checking()` is true, run both, call `patch.compare` with both times
   and `patch.wrong` if they disagree. Return the original's answer.
+  `Sure.answer` does all of that for a quick answer that may be "cannot tell", and
+  `Sure.unless` for a search that is sometimes pointless.
 * Say nobody only when that is certain. If someone might be there, run the original.
 * Do not change what the mod does when it finds something, or the order it does it in.
 * A search for a certain target must still notice one that appears this turn or the next.

@@ -328,6 +328,11 @@ for the mods that have scenes. Without `--only` the whole pack starts.
 `--jvm=-Dlab.zoo=true` then also puts every kind of mob in the pack in a pen,
 24 at a time, so the shared searches meet whatever those mobs look for.
 
+Add `--jvm=-Dlab.machines=true` to also place every ticking block in the pack.
+Both then print what each kind of mob and machine costs per turn, dearest first.
+Use `--jvm=-Dauramchronos.check=0` for that, or the checks count as the mob's own
+work. That is how to choose the next thing to patch.
+
 `-Dauramchronos.check=1` is set for you. It runs the original beside every
 patched call. The table shows both costs per call, without the slowest one in a
 hundred, because another program can take the core away in the middle of one.
