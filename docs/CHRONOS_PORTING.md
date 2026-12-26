@@ -226,6 +226,10 @@ What goes wrong most often:
 * **The caller has no word for "waiting".** `MoveToTargetSink` reads a null path
   as unreachable and gives up on the target. `DeferredPath` is a real path that
   continues the old route until the answer fills it in.
+* **The caller loops until the answer moves.** An answer lands between ticks, so a
+  loop on the server thread never sees it. A Naga steps along its path until the
+  next point is far enough away, and froze the server. A placeholder has to let
+  such a loop end within the tick.
 * **A search that ends a turn early throws progress away.** Read the original
   ticker first. `Lookups` stops only machines whose ticker was checked for this.
 * **Copying costs more than searching.** `Buses` keeps a key per slot and
@@ -357,7 +361,20 @@ Look for these, in this order:
   has a certain effect or piece of gear, as soon as enough mobs ask. `Rare.find`
   answers nobody when none of them is in range. Whoever gets it later that turn
   is on the next list. Making the list looks at everybody, so its test has to be
-  quick. Dreamtinker's list still costs about as much as it saves.
+  quick. The list for Dreamtinker cost what it saved, and the patch was dropped.
+* **A search tries everything on a list.** A recipe search went through 30,715
+  recipes. `Shelf` hands it the ones that take one of the items, in the same
+  order, and lets the game and other mods search as before. Shortening the list
+  keeps their choices intact. Answering for them does not.
+* **A search looks farther than it says.** Looking for a trough within ten blocks
+  read every height of nine chunks. `Reach` leaves out what is too far away to count.
+* **A box is searched block by block.** A spirit read up to a million blocks to
+  find a few logs. `Ground.none` says that a box holds no such block, and
+  `Ground.all` lists the ones that match, in the order of
+  `BlockPos.betweenClosed`. Both read which kinds of block a chunk section has at
+  all and skip the sections without a match. `Ground.holders` lists the places
+  with a block entity. All three answer "cannot tell" near an unloaded chunk.
+  Then run the original.
 * **The same failure is worked out again.** `Cauldrons` remembers contents that
   made nothing. Keep the whole input, compare all of it, and try again now and
   then in case something else matters.
@@ -386,6 +403,12 @@ name turns up in `/chronosdebug family`.
 * Call `patch.on()` first and run the original when it is false.
 * When `patch.checking()` is true, run both, call `patch.compare` with both times
   and `patch.wrong` if they disagree. Return the original's answer.
+  `Sure.answer` does all of that for a quick answer that may be "cannot tell", and
+  `Sure.unless` for a search that is sometimes pointless.
+* Look for your patch in the table the test prints. One that is missing never ran,
+  and its scene passed because the original was still there. A hook inside another
+  mod's own mixin is silently left out when its selector could match several
+  methods. `mods/Bewitchment.java` shows a way around that.
 * Say nobody only when that is certain. If someone might be there, run the original.
 * Do not change what the mod does when it finds something, or the order it does it in.
 * A search for a certain target must still notice one that appears this turn or the next.
