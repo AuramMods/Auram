@@ -333,6 +333,20 @@ Both then print what each kind of mob and machine costs per turn, dearest first.
 Use `--jvm=-Dauramchronos.check=0` for that, or the checks count as the mob's own
 work. That is how to choose the next thing to patch.
 
+A cost alone does not say why. `lab.focus` puts 36 of one kind down, one kind
+after another, while a profiler looks on:
+
+```sh
+python3 scripts/chronos.py "$jar" --scenes --jvm=-Dauramchronos.check=0 \
+  --jvm=-Dlab.focus=minecraft:furnace,minecraft:zombie \
+  '--jvm=-XX:StartFlightRecording:filename=focus.jfr,settings=profile,maxsize=4g,jdk.ExecutionSample#period=1ms'
+java scripts/ChronosFocus.java "$lab"
+```
+
+It prints which code each kind spends its turns in. The first numbers for 880
+kinds of mob and 3,300 machines pointed at four places that together touched
+nearly all of them, and none of those was on the list made from reading code.
+
 `-Dauramchronos.check=1` is set for you. It runs the original beside every
 patched call. The table shows both costs per call, without the slowest one in a
 hundred, because another program can take the core away in the middle of one.

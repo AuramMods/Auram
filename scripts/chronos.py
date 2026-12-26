@@ -371,7 +371,7 @@ def load(args):
 
 
 # What each patched mod is called on disk, for a server with just those mods.
-SCENE_MODS = 'royal-variations,guardvillagers-,amendments-,dreamtinker-,twilightforest-,occultism-,ars_nouveau-1,terramity-,astral_dimension-'
+SCENE_MODS = 'royal-variations,guardvillagers-,amendments-,twilightforest-,occultism-,ars_nouveau-1,terramity-,astral_dimension-'
 
 
 def patch_table(patches, ticks=None):
