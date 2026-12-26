@@ -1,16 +1,17 @@
 # Chronos: what is next
 
-Paused on December 26, 2026 to move the laptop. Nothing below is released. The
-pack still has Chronos 1.0.6, AuramCore 1.0.444 and Witchery 1.0.6.
+The pack has Chronos 1.0.7, AuramCore 1.0.444 and Witchery 1.0.6. Chronos 1.0.7
+is 1.0.6 plus one fix: with 1.0.6 a Twilight Forest Naga going after something
+froze the server. The new searches below are in 1.0.8, which is not released.
 
 ## Finished code waiting for tests
 
 | What | Branch | State |
 | --- | --- | --- |
-| Chronos 1.0.7: cheaper searches in Occultism, Astral Dimension, Ars Nouveau, Terramity and Twilight Forest | [AuramChronos `work/wave-2`](https://github.com/AuramMods/AuramChronos/tree/work/wave-2) | 135 unit tests passed. 11 of 12 scenes passed on a small server with no wrong answers. The twelfth had a mistake in the scene. A review found one bug, fairy jars on a Sable ship. Both are fixed since, but not tested again. |
+| Chronos 1.0.8: cheaper searches in Occultism, Astral Dimension, Ars Nouveau, Terramity and Twilight Forest | [AuramChronos `work/wave-2`](https://github.com/AuramMods/AuramChronos/tree/work/wave-2) | 137 unit tests and all 12 scenes on a small server passed, with no wrong answers. The full pack is next. |
 | AuramCore 1.0.445: mods can no longer crash startup by registering at the same time | [AuramCore `fix/registry-setup-race`](https://github.com/AuramMods/AuramCore/tree/fix/registry-setup-race) | Unit tests passed. No game has started with it yet. |
 | Witchery 1.0.7: an altar is checked once per search, not once per block | [Witchery `perf/altar-single-check`](https://github.com/AuramMods/Witchery/tree/perf/altar-single-check) | 730 of 731 game tests passed. The other is about banshees. |
-| Test script: prints what each mob and machine costs, and stops when mods fail to load | [Auram `work/chronos-wave-2`](https://github.com/AuramMods/Auram/tree/work/chronos-wave-2) | Script tests passed. It lands together with Chronos 1.0.7. |
+| Test script: prints what each mob and machine costs, and stops when mods fail to load | [Auram `work/chronos-wave-2`](https://github.com/AuramMods/Auram/tree/work/chronos-wave-2) | Script tests passed. It lands together with Chronos 1.0.8. |
 
 The startup crash is real for players too. Deep Aether registers its placement
 modifiers while other mods may be writing to the same registry. It stopped one
@@ -18,26 +19,12 @@ full pack start today. It has nothing to do with Chronos.
 
 ## Do these first
 
-1. Run the scenes on the small server with the current 1.0.7 jar.
-2. Run the banshee test on Witchery's main. If it fails there too, the altar
-   change is not to blame.
-3. Find out why the Naga hung the server. In the full pack census, Twilight
-   Forest's Naga stayed in its block breaking loop (`Naga.m_8024_`) for over half
-   an hour, in a pen with other mobs. The loop goes through every block inside the
-   Naga's own hitbox, so the hitbox was probably enormous. Nobody looked at its
-   size. If a potion, a size mod or another mob can do that in a normal world, it
-   freezes a real server.
-4. Fix three scenes for the full pack. `BossPedestal` and `AstralChecks` had no
-   player in their first pass, and `ArsHelpers` counted two source jars where it
-   expects one. All three failed with Chronos off, so the scenes are the likely
-   cause.
-5. Get the census of what every mob and machine costs. The first try died in the
-   startup crash and the second in the Naga, so there are no numbers yet. Leave
-   the Naga out if step 3 takes long.
-6. Start the full pack with all three new jars: scenes, every mob, and each
-   patched call checked against the original. Then the loaded world, the minimal
-   demo and two worlds in a hidden client.
-7. Merge, release and install the three mods, then land the script.
+1. Get the census of what every mob and machine costs, in the full pack with all
+   three new jars. The first try died in the startup crash and the second in the
+   Naga, so there are no numbers yet.
+2. Start the full pack again with each patched call checked against the original.
+   Then the loaded world, the minimal demo and two worlds in a hidden client.
+3. Merge, release and install the three mods, then land the script.
 
 ## Ideas, not started
 
@@ -60,7 +47,6 @@ going through mods one by one: 718 scouted places gave about 30 worth touching.
 Each run needs a computer to itself, because only one game may run at a time on
 each. These do not depend on each other, so they can go to different machines:
 
-* scenes on the small server
 * the full pack census
 * the full pack with every patched call checked
 * the loaded world, which gives useful times only on a quiet machine

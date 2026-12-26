@@ -226,6 +226,10 @@ What goes wrong most often:
 * **The caller has no word for "waiting".** `MoveToTargetSink` reads a null path
   as unreachable and gives up on the target. `DeferredPath` is a real path that
   continues the old route until the answer fills it in.
+* **The caller loops until the answer moves.** An answer lands between ticks, so a
+  loop on the server thread never sees it. A Naga steps along its path until the
+  next point is far enough away, and froze the server. A placeholder has to let
+  such a loop end within the tick.
 * **A search that ends a turn early throws progress away.** Read the original
   ticker first. `Lookups` stops only machines whose ticker was checked for this.
 * **Copying costs more than searching.** `Buses` keeps a key per slot and
