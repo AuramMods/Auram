@@ -13,7 +13,7 @@ from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from chronos import ARTIFACTS, demo, launch_slot, load_costs, load_faults, load_table, sha, stage, stage_mods, verify_loaded
+from chronos import ARTIFACTS, closure, demo, launch_slot, load_costs, load_faults, load_table, sha, stage, stage_mods, verify_loaded
 from chronos_engine import operation_ledger, vanilla_ledger
 from chronos_compare import (SINK, WALK, admission_proof, compare, export_csv, forage_proof, ground_proof, overlaps, paired_closures, summary, table, verify,
                              cadence_window, contact_screen, inlet_screen, lab_options, machine_proof, measured_work, mixed_sleep, outer_visits, paired_owner, poi_proof, save_screen, section_screen,
@@ -374,6 +374,24 @@ class EngineReportTest(unittest.TestCase):
         self.assertNotIn('CHRONOS_TRACE_PAYLOAD', html)
         self.assertEqual(1, html.count('</script>'))
         self.assertIn('\\u003c/script>', html)
+
+    def test_a_few_mods_bring_along_what_they_need(self):
+        def jar(name, mod, needs=(), inside=None):
+            with zipfile.ZipFile(folder / name, 'w') as archive:
+                archive.writestr('META-INF/mods.toml', f'[[mods]]\nmodId="{mod}"\n' + ''.join(
+                    f'[[dependencies.{mod}]]\nmodId="{need}"\nmandatory={str(must).lower()}\nside="{side}"\n' for need, must, side in needs))
+                if inside:
+                    archive.write(folder / inside, f'META-INF/jarjar/{inside}')
+
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            jar('packed.jar', 'library')
+            jar('Holder-1.jar', 'holder', inside='packed.jar')
+            (folder / 'packed.jar').unlink()
+            jar('Guards-2.jar', 'guards', [('forge', True, 'BOTH'), ('library', True, 'BOTH'), ('screens', True, 'CLIENT'), ('extras', False, 'BOTH')])
+            jar('Screens-1.jar', 'screens')
+            jar('Extras-1.jar', 'extras')
+            self.assertEqual({'guards-2.jar', 'holder-1.jar'}, closure(folder, ['guards-']))
 
     def test_only_new_flat_engine_smoke_world_enables_local_command_fixture(self):
         directory = self.path.parent

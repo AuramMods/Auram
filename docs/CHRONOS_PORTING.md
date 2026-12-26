@@ -341,6 +341,69 @@ still move items through AE2, but that does not exercise the planner.
    sleeping node gets no extra Chronos poll. `EngineBusReplay` tests both
    directions, including two parts on one host and a replaced endpoint.
 
+## Patch a search in another mod
+
+Many mods look for something rare in an expensive way: every mob asks everyone
+around it, every turn. Most of that needs no worker. It needs the cheap question
+first. A patch is a mixin on that mod plus a class that answers early when the
+answer is certain.
+
+Look for these, in this order:
+
+* **The deciding test comes last.** Guard Villagers made every villager go
+  through everyone it could see, and only then asked whether that villager's
+  trade can heal. Ask what is cheap and usually false first.
+* **Everyone looks for the same rare thing.** `Bearers` lists once a turn who
+  has a certain effect or piece of gear, as soon as enough mobs ask. `Rare.find`
+  answers nobody when none of them is in range. Whoever gets it later that turn
+  is on the next list. Making the list looks at everybody, so its test has to be
+  quick. Dreamtinker's list still costs about as much as it saves.
+* **The same failure is worked out again.** `Cauldrons` remembers contents that
+  made nothing. Keep the whole input, compare all of it, and try again now and
+  then in case something else matters.
+* **A real search is left.** Move it to a worker as described above.
+
+Selectors with a tag or a score are already quick in every datapack. Do not put
+an index in front of searches within an area. Walking the sections around
+somebody takes the game about a microsecond, and asking an index first took
+longer. What a mod does with everyone it finds is what costs. `Roster.nobody`
+helps when a mod goes through every mob but only wants one or two rare types.
+
+### Files
+
+| File, under `src/main/java/art/arcane/auramchronos` | What goes in |
+| --- | --- |
+| `patch/<mod id>/*.java` | Only mixins. Use `@Pseudo`, string targets and `remap = false` for the mod's own names. The build writes this folder its own mixin config, which the game can start without. |
+| `patch/<mod id>/jars.txt` | Jars to compile against, one `name:commit` a line. The commit is the pack commit that last changed the jar. Leave the file out if string targets are enough. |
+| `mods/<Mod>.java` | The logic, and `Patch.named("<mod id>")`. |
+| `smoke/scenes/<Scene>.java` in `src/smokeTest` | The mod doing the thing the patch could break. Add it to `Scenes`. |
+
+Nothing else needs a change, so several people can work on different mods. The
+name turns up in `/chronosdebug family`.
+
+### Rules
+
+* Call `patch.on()` first and run the original when it is false.
+* When `patch.checking()` is true, run both, call `patch.compare` with both times
+  and `patch.wrong` if they disagree. Return the original's answer.
+* Say nobody only when that is certain. If someone might be there, run the original.
+* Do not change what the mod does when it finds something, or the order it does it in.
+* A search for a certain target must still notice one that appears this turn or the next.
+
+### Check it
+
+```sh
+python3 scripts/chronos.py "$jar" --scenes --only patched
+python3 scripts/chronos.py "$jar" --scenes --jvm=-Dlab.zoo=true
+```
+
+The first starts a server with just the patched mods and is done in about two
+minutes. The second is the full pack and also lets every kind of mob live among
+others for a while. Each scene runs with Chronos off and on and must end the same
+way. Every patched call also runs the original. A patch that disagrees is named,
+switched off and reported, and the rest carry on. See the
+[lab guide](CHRONOS_LAB.md#check-the-patches).
+
 ## Choose the next port
 
 Run the loaded world and read the server-time ranking it prints. Convert from
