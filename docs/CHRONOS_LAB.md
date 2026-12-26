@@ -312,6 +312,35 @@ and power stands still, a dig is never answered or a mixin did not apply. Recipe
 reloads stop the whole server, so digs during one are listed but not counted. The `off` phase must take more than 50 ms per tick, or the world was too
 small to prove anything.
 
+## Check the patches
+
+```sh
+python3 scripts/chronos.py "$jar" --scenes --only patched
+```
+
+Scenes are short stories with a known end, one per thing a
+[patch for another mod](CHRONOS_PORTING.md#patch-a-search-in-another-mod) could
+break. A cleric has to heal a guard, and a farmer must not. They run with Chronos
+off, then on, and must end the same way.
+
+`--only` takes jar name prefixes and adds every mod those need. `patched` stands
+for the mods that have scenes. Without `--only` the whole pack starts.
+`--jvm=-Dlab.zoo=true` then also puts every kind of mob in the pack in a pen,
+24 at a time, so the shared searches meet whatever those mobs look for.
+
+`-Dauramchronos.check=1` is set for you. It runs the original beside every
+patched call. The table shows both costs per call, without the slowest one in a
+hundred, because another program can take the core away in the middle of one.
+Where the search has to run either way, only the patch's own time counts, so a
+patch that rarely helps shows up as slower than the original. A small server is
+barely warmed up. Read costs from the loaded world instead:
+
+```sh
+python3 scripts/chronos.py "$jar" --load --jvm=-Dauramchronos.check=8 --jvm=-Dlab.load.phases=off,busy
+```
+
+That checks one call in eight and adds up what each patch saves per tick.
+
 ## Operator diagnostics
 
 In a test world use the bundled production jar, not the smoke jar.

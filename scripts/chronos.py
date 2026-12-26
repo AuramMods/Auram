@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Stage a private, loopback-only Chronos lab. Requires Python 3.11+."""
 import argparse
+from collections import Counter
 from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -47,6 +49,44 @@ def mod_ids(jar):
         return {mod['modId'] for mod in metadata.get('mods', [])}
 
 
+def requirements(jar):
+    """Mods a jar holds, including those packed inside it, and the ones it refuses to start without."""
+    held, needed = set(), set()
+    def read(archive, outer):
+        names = archive.namelist()
+        if 'META-INF/mods.toml' in names:
+            try:
+                metadata = tomllib.loads(archive.read('META-INF/mods.toml').decode())
+            except tomllib.TOMLDecodeError:
+                metadata = {}
+            held.update(mod['modId'] for mod in metadata.get('mods', []))
+            listed = metadata.get('dependencies', {})
+            groups = listed.values() if isinstance(listed, dict) else [listed]
+            if outer:
+                needed.update(need['modId'] for needs in groups if isinstance(needs, list) for need in needs
+                              if need.get('mandatory') and str(need.get('side', 'BOTH')).upper() != 'CLIENT')
+        for name in names:
+            if name.startswith('META-INF/jarjar/') and name.endswith('.jar'):
+                with archive.open(name) as inner, zipfile.ZipFile(inner) as nested:
+                    read(nested, False)
+    with zipfile.ZipFile(jar) as archive:
+        read(archive, True)
+    return held, needed - held - {'forge', 'minecraft', 'java'}
+
+
+def closure(source, prefixes):
+    """Names of the jars that start with one of the prefixes, and of every jar they need."""
+    jars = {jar.name: requirements(jar) for jar in sorted(source.glob('*.jar'))}
+    chosen, waiting = set(), [name for name in jars if name.lower().startswith(tuple(prefix.lower() for prefix in prefixes))]
+    while waiting:
+        name = waiting.pop()
+        if name in chosen:
+            continue
+        chosen.add(name)
+        waiting += [other for other, (held, _) in jars.items() if held & jars[name][1]]
+    return {name.lower() for name in chosen}
+
+
 def stage_mods(source, mods, candidate, smoke, *, include=None, copy=shutil.copy2, standalone=False):
     mods.mkdir()
     for jar in sorted(source.glob('*.jar')):
@@ -83,9 +123,10 @@ def stage(args):
             source = MC / include['source']
             if source.name != 'mods' and source.is_dir():
                 shutil.copytree(source, root / source.name)
+    only = () if args.minimal or not args.only else closure(MC / 'mods', (SCENE_MODS if args.only == 'patched' else args.only).split(','))
     def include_mod(name):
         if args.only:
-            return name.startswith(tuple(args.only.split(',')))
+            return name in only
         if args.minimal:
             return name.startswith(('projecte-1.', 'ftb-essentials-', 'ftb-library-', 'architectury-'))
         return not name.startswith((*clients, *DIST_FAILURES)) or name.startswith((*keep, 'guideme-'))
@@ -101,6 +142,14 @@ def stage(args):
         'generator-settings={"layers":[{"block":"minecraft:bedrock","height":1},'
         '{"block":"minecraft:stone","height":71},{"block":"minecraft:grass_block","height":1}],'
         '"biome":"minecraft:plains"}\n')
+    if '-Dlab.scenes=true' in args.jvm:
+        # The zoo meets mobs that crash the server by themselves. Forge can remove and log them instead.
+        # The pack keeps this file with the rest of its settings, and a server without the pack in the world.
+        for folder in ('config/serverconfig', 'world/serverconfig'):
+            rules = root / folder / 'forge-server.toml'
+            rules.parent.mkdir(parents=True, exist_ok=True)
+            text = rules.read_text() if rules.exists() else '[server]\n\tremoveErroringEntities = false\n\tremoveErroringBlockEntities = false\n'
+            rules.write_text(re.sub(r'(removeErroring\w+) = false', r'\1 = true', text))
     loaded = '-Dlab.load=true' in args.jvm
     if loaded:
         # The same surface with three dark caves under it, one flooded, so natural spawning has somewhere to look.
@@ -117,7 +166,7 @@ def stage(args):
     if args.smoke:
         command.append('-Dauram.smoke=chronos')
         # Historical site replays need the original ticker hooks and diagnostic commands.
-        if not {'-Dlab.engine=true', '-Dlab.load=true'}.intersection(args.jvm) and not any(flag.startswith('-Dauramchronos.engine=') for flag in args.jvm):
+        if not {'-Dlab.engine=true', '-Dlab.load=true', '-Dlab.scenes=true'}.intersection(args.jvm) and not any(flag.startswith('-Dauramchronos.engine=') for flag in args.jvm):
             command.append('-Dauramchronos.engine=false')
         if args.minimal or args.only:
             command.append('-Dlab.standalone=true')
@@ -283,6 +332,10 @@ def load(args):
     report.pop('shop', None)
     faults = hook_errors((root / 'console.log').read_text(errors='replace')) + load_faults(report)
     print(load_table(report))
+    for name, row in report.items():
+        if row.get('patches'):
+            print(f'\n{name}:' + patch_table(row['patches'], row['tick']['count']))
+            faults += [f'{name}: {patch} disagreed with the original {what["differences"]} times' for patch, what in row['patches'].items() if what['differences']]
     if 'trouble' in report:
         print('\nWith jobs in flight: ' + ', '.join(report['trouble']['events']))
         # The world has to open the same way without Chronos, so nothing it was doing can have been saved.
@@ -290,6 +343,41 @@ def load(args):
         args.jvm = ['-Dauramchronos.engine=false', f"-Dlab.load.verify={root / 'load-machines.nbt'}"]
         print((stage(args) / 'chronos-pass.txt').read_text().strip())
     print('\n'.join(['', *(f'FAULT {fault}' for fault in faults)]) if faults else '\nEvery limit holds.')
+    return faults
+
+
+# What each patched mod is called on disk, for a server with just those mods.
+SCENE_MODS = 'royal-variations,guardvillagers-,amendments-,dreamtinker-'
+
+
+def patch_table(patches, ticks=None):
+    """What each patch did to the calls it handles. With a tick count, also what that adds up to."""
+    lines = [f"\n{'patch':20} {'calls':>9} {'original':>11} {'patched':>11}  wrong" + ('  saved, ms/tick' if ticks else '')]
+    for name, row in patches.items():
+        saved = ((row['originalNanos'] - row['patchedNanos']) * row['calls'] - row['sharedNanos']) / 1e6 / ticks if ticks else 0
+        lines.append(f"{name:20} {row['calls']:9} {row['originalNanos'] / 1000:8.2f} us {row['patchedNanos'] / 1000:8.2f} us  {row['differences']:5}" + (f'  {saved:14.3f}' if ticks else ''))
+    return '\n'.join(lines)
+
+
+def scenes(args):
+    args.run = True
+    args.smoke = args.smoke or args.jar.with_name(args.jar.stem + '-smoke-test.jar')
+    args.jvm = ['-Dlab.scenes=true', '-Dauramchronos.check=1', *args.jvm]
+    root = stage(args)
+    report = json.loads((root / 'scenes.json').read_text())
+    for name in report['off']:
+        print(f"{name:20} off: {report['off'][name]}\n{'':20}  on: {report['on'][name]}")
+    print(patch_table(report['patches']))
+    if report['zoo']['kinds']:
+        print(f"\n{report['zoo']['lived']} kinds of mob lived among others. {len(report['zoo']['unmade'])} could not be made.")
+        # These are for the mods concerned. A patch is only to blame when its name is in the stack.
+        broken = Counter(re.findall(r'^Entity Type: (\S+)', (root / 'console.log').read_text(errors='replace'), re.M))
+        for kind, count in broken.most_common():
+            print(f'  {kind} failed while ticking and was removed, {count} times')
+    faults = hook_errors((root / 'console.log').read_text(errors='replace')) + report['faults']
+    faults += [f'{name} ended another way with Chronos on' for name in report['off'] if report['off'][name] != report['on'][name]]
+    faults += [f'{name} disagreed with the original {row["differences"]} times' for name, row in report['patches'].items() if row['differences']]
+    print('\n'.join(['', *(f'FAULT {fault}' for fault in faults)]) if faults else '\nEvery patch agrees with the original.')
     return faults
 
 
@@ -308,7 +396,8 @@ if __name__ == '__main__':
     world.add_argument('--terrain', action='store_true', help='Generate normal terrain instead of the flat fixture')
     world.add_argument('--demo', action='store_true', help='Run the paired engine replay, verify a disabled restart and render the inspector')
     world.add_argument('--load', action='store_true', help='Run the loaded world: machines, networks, mobs and players digging under saturation')
-    parser.add_argument('--only', help='Stage just the pack jars with these comma-separated name prefixes, for a faster start')
+    world.add_argument('--scenes', action='store_true', help='Check every patch for another mod against the original. Add --jvm=-Dlab.zoo=true for every mob in the pack')
+    parser.add_argument('--only', help='Stage just the pack jars with these comma-separated name prefixes and whatever they need, for a faster start. "patched" means the mods with scenes')
     parser.add_argument('--jvm', action='append', default=[])
     parser.add_argument('--timeout', type=int, default=1800)
     options = parser.parse_args()
@@ -318,5 +407,7 @@ if __name__ == '__main__':
         demo(options)
     elif options.load:
         raise SystemExit(1 if load(options) else 0)
+    elif options.scenes:
+        raise SystemExit(1 if scenes(options) else 0)
     else:
         stage(options)
