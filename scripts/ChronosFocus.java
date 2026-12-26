@@ -30,8 +30,8 @@ public class ChronosFocus {
                     boolean machine = false;
                     for (int i = 0; i < frames.size(); i++) {
                         var name = name(frames.get(i), names);
-                        if (name.endsWith("BoundTickingBlockEntity.tick")) { top = i; machine = true; break; }
-                        if (name.endsWith("ServerLevel.tickNonPassenger")) { top = i; break; }
+                        if (name.matches(".*BoundTickingBlockEntity\\.(tick|m_142224_)")) { top = i; machine = true; break; }
+                        if (name.matches(".*ServerLevel\\.(tickNonPassenger|m_8647_)")) { top = i; break; }
                     }
                     if (top < 0) break;
                     window.kinds[machine ? 1 : 0]++;
