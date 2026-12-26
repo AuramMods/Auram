@@ -32,6 +32,12 @@ of its time went to pushing and collisions.
 | Witchery: finding the connected part of an occupied home, and the door of a shelter | A real search that a worker could do | The other scouted worker jobs became cheap enough on the server thread |
 | Movement and collision, 13% of a loaded tick. Melee hooks, 12% before Bewitchment's share was fixed. Block breaking hooks, 7%. | The largest shares left | They have to see the live world in order, so look for wasted work inside them first |
 
+## Open questions
+
+* `AstralChecks` failed twice in the full pack with Chronos off, while the Mac was
+  swamped, and passed every other time. The scene now says what the player and the
+  husk had on them when it fails.
+
 ## More machines
 
 Each run needs a computer to itself, because only one game may run at a time on
@@ -44,9 +50,10 @@ each. These do not depend on each other, so they can go to different machines:
 
 `scripts/chronos.py` builds a whole server folder. Another machine needs Java 17,
 this repository with its jars, and `server/libraries`. Compare Chronos on and off
-on the same machine, never across two. The Mac was 76 to 88% busy with other
-programs during the last timed runs, and strict response times could not be
-confirmed. A quiet machine would settle that.
+on the same machine, never across two. Other programs used 42 to 85% of
+the Mac during the last timed runs, and strict response times could not be
+confirmed. In the slowest moment they held 15.4 of 16 cores. A quiet machine
+would settle that.
 
 ## Where things are
 
