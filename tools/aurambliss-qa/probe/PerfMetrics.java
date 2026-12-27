@@ -13,6 +13,7 @@ import static org.lwjgl.opengl.GL41C.*;
 
 public final class PerfMetrics {
     static final int FRAME_COUNT = Math.max(2, Integer.getInteger("auram.bliss.qa.frames", 90));
+    private static final boolean RAW = Boolean.getBoolean("auram.bliss.qa.rawFrames");
     private static final ThreadMXBean THREADS = ManagementFactory.getThreadMXBean();
     private static final boolean CPU_TIME_SUPPORTED = THREADS.isCurrentThreadCpuTimeSupported();
     private static final ArrayDeque<Integer> pending = new ArrayDeque<>();
@@ -39,7 +40,10 @@ public final class PerfMetrics {
             previousFrame = now;
             if (CPU_TIME_SUPPORTED) previousCpu = THREADS.getCurrentThreadCpuTime();
             heapHighWater = 0;
-            for (int i = 0; i < 8; i++) idle.add(glGenQueries());
+            // For paired frame runs avoid even the LPV timer queries. Pass profiling remains explicit.
+            if (!RAW) {
+                for (int i = 0; i < 8; i++) idle.add(glGenQueries());
+            }
             Path requested = Path.of("bliss-perf-motion");
             if (Files.isRegularFile(requested)) {
                 motion = CameraMotion.start(Files.readString(requested));
@@ -62,9 +66,10 @@ public final class PerfMetrics {
         Runtime heap = Runtime.getRuntime();
         heapHighWater = Math.max(heapHighWater, heap.totalMemory() - heap.freeMemory());
         if (frameTimes.size() >= FRAME_COUNT) {
+            String raw = RAW ? ",\"frameNs\":" + frameTimes + ",\"renderThreadCpuNs\":" + cpuTimes : "";
             System.out.printf(java.util.Locale.ROOT,
-                    "QA_EVT {\"event\":\"frame_timing\",\"status\":\"info\",\"context\":{\"frame\":%s,\"renderThreadCpu\":%s,\"lpvGpu\":%s,\"heapHighWaterBytes\":%d,\"movingCamera\":%b,\"gl\":%d}}%n",
-                    quantiles(frameTimes), quantiles(cpuTimes), quantiles(volumeTimes), heapHighWater, motion != null, glGetError());
+                    "QA_EVT {\"event\":\"frame_timing\",\"status\":\"info\",\"context\":{\"frame\":%s,\"renderThreadCpu\":%s,\"lpvGpu\":%s,\"heapHighWaterBytes\":%d,\"movingCamera\":%b,\"gl\":%d%s}}%n",
+                    quantiles(frameTimes), quantiles(cpuTimes), quantiles(volumeTimes), heapHighWater, motion != null, glGetError(), raw);
             measuring = false;
             motion = null;
             while (!idle.isEmpty()) glDeleteQueries(idle.remove());

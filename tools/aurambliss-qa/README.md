@@ -196,3 +196,55 @@ Generate the control inventory with `python3 tools/aurambliss-qa/inventory.py mi
 Use a disposable Overworld with a flat staging area. First run a lifecycle file with `server-batch /absolute/path/to/weather-terrain.txt` from the fixtures directory. Save that copy and use it as the input to `--lifecycle tools/aurambliss-qa/fixtures/weather.txt`. The fixture builds nine blocks of grass-topped terrain with a desert strip, forest, a river, and jungle, plus foliage and two depth landmarks. The replay adds a roof and bed.
 
 Add the AuramCore runtime jar with `--mod` along with the dependencies needed by the tested build. Run with `--no-dh`. Repeat with Neo-Voxy, GLA and its loader dependencies on macOS, and pass `--near-distance 3`. The river and raised landmarks cross the three-chunk boundary. The probe obtains the weather line from the real F3 overlay and records it as `QA_WEATHER` in the client log. Check the matched captures for rainfall, denser clouds, reversed streak direction, local clear, and rain outside the roof.
+
+## Dense grass replay
+
+See the [measurements and limitations](grass-results.md) for the matched local runs.
+
+Use a fresh creative, cheats-enabled Java 1.20.1 superflat save with seed 104729, structures off and the preset below. Spawn near the origin and save. The runner copies the save before editing it. The fixture expects the top grass blocks at Y=63 and moves the real player at ground level. Use a new work directory for every run.
+
+```text
+minecraft:bedrock,125*minecraft:stone,minecraft:dirt,minecraft:grass_block;minecraft:plains
+```
+
+For an RTX comparison, run the following in PowerShell from the pack root with JDK 17, Python 3 and the GitHub CLI on PATH. Set the first two paths to the local Prism instance and the disposable save. Keep the same driver, power mode and resolution throughout. The two Render releases can be tested without replacing anything in Prism.
+
+```powershell
+$instance = (Get-Location).Path
+$world = "$instance/minecraft/saves/GrassTest"
+$lab = Join-Path $env:TEMP ("grass-" + [guid]::NewGuid())
+New-Item -ItemType Directory $lab
+python tools/aurambliss-qa/build_probe.py $instance "$lab/probe.jar"
+foreach ($v in @("1.0.7","1.0.10")) {
+  gh release download "v$v" --repo AuramMods/AuramRender --pattern "AuramRender-$v.jar" --dir $lab
+}
+$i = 0
+foreach ($v in @("1.0.7","1.0.10","1.0.10","1.0.7","1.0.7","1.0.10")) {
+  $i++
+  $params = @($instance, $world, "--java", (Get-Command java).Source,
+    "--no-dh", "--shader", "minecraft/shaderpacks/AuramBliss",
+    "--options", "minecraft/shaderpacks/AuramBliss.txt", "--probe", "$lab/probe.jar",
+    "--mod", "$lab/AuramRender-$v.jar", "--lifecycle", "tools/aurambliss-qa/fixtures/grass.txt",
+    "--resource-pack", "minecraft/oresourcepacks/Os' Colorful Grasses (Mix).zip",
+    "--size", "1280x720", "--max-fps", "260", "--near-distance", "5",
+    "--heap", "10g", "--timeout", "600", "--command-gap", "0.5",
+    "--java-option=-Dauram.bliss.qa.frames=320", "--java-option=-Dauram.bliss.qa.rawFrames=true",
+    "--work", "$lab/$i-$v")
+  foreach ($pattern in @("mc2_interactivefoliage-*","sway-*","AsyncParticles-*","AuramAtmos-*","auramphoton-compat-*","lucent-*")) {
+    $params += @("--mod", (Get-Item "minecraft/mods/$pattern.jar").FullName)
+  }
+  foreach ($f in @("sway.json","mc2_interactivefoliage.json","lucent-client.toml")) {
+    $params += @("--config", "minecraft/config/$f")
+  }
+  python tools/aurambliss-qa/run.py @params
+  if ($LASTEXITCODE) { throw "Replay failed in $lab/$i-$v" }
+}
+```
+
+For the reverse-order repeat, run the second loop again with 1.0.7 and 1.0.10 swapped in its array and keep the same counter. Keep the work directories.
+
+Confirm the resource reload log includes Os’ Colorful Grasses and the mod list includes AsyncParticles. Omitting either changes which lighting path is exercised. Check the two screenshots, player teleports, both tall-grass half checks and the generated MC2 terrain and shadow programs.
+
+In each profiles.json, compare the same label across all runs. frameNs contains wall intervals measured at the end of world rendering and renderThreadCpuNs contains current-thread CPU intervals. Compute the 1% low as 1e9 divided by the mean of the slowest 1% of wall intervals. For a separate GPU attribution run use profile in place of measure and omit the rawFrames option.
+
+On macOS include the pack's GLA jar. The minimal comparison omits Flow. For a full-pack smoke test, use a separate flat save with an origin already selected for the QA user AuramShaderLab and an Overworld spawn. A fresh profile enters the Origin screen in auram:zero. That screen invalidates gameplay measurements. Repeat with the installed version and --full, omitting the explicit mod, config and resource pack arguments. The pack loads the grass models automatically. Repeat at the affected display resolution and view distance before drawing hardware-specific conclusions.
