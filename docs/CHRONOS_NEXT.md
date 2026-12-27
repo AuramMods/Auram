@@ -1,42 +1,59 @@
 # Chronos: what is next
 
-Wave 2 is done: Chronos 1.0.8, AuramCore 1.0.445 and Witchery 1.0.7. The
-releases say what changed. This is what is left.
+Wave 3 is Chronos 1.0.9, AuramAdapt 3.0.16, Witchery 1.0.8 and a fix to the pack's
+Incendium override. The releases say what changed. This is what is left.
+
+## What wave 3 taught
+
+A profile of the loaded world picked the targets. The plan before it was the small
+listeners that about 60 mods run for every mob, every turn. In pens of idle mobs they took
+22% of all mob time. In the loaded world the ones a mob's kind rules out came to 0.4%
+of the server thread, and that idea was dropped. The profile showed our own Adapt
+instead, with 18%.
+
+Share of the server thread in the loaded world, from one run each on a busy Mac:
+
+| What | 1.0.8 | Wave 3 |
+| --- | --- | --- |
+| Adapt | 18.2% | 10.8% |
+| ... when somebody is hit | 5.7% | 1.2% |
+| ... when a block is dug | 9.7% | 6.5% |
+| Dreamtinker looking for a golden face | 3.9% | 0.2% |
+| Incendium rolling armour and swords for every dropped item | 2.0% | 0.1% |
+| Witchery looking up a scrying camera | 1.1% | 0% |
+| Bosses' Rises looking around every player | 0.8% | 0.1% |
+
+Tried and dropped: a shortcut for Pehkui's sizes in area searches. It was right and
+saved nothing.
 
 ## Ideas, not started
 
-Let the census decide the order. Picking targets from a measured world has beaten
-going through mods one by one: 718 scouted places gave about 30 worth touching,
-and one profile of 34 kinds gave three fixes for the whole pack.
-
-These come from the census and the profiles of December 26, 2026.
+Take a new profile first, with `lab.load` and a flight recording, and let it decide.
 
 | Idea | Why it might pay | What to know first |
 | --- | --- | --- |
-| Titanium's `RecipeUtil`, used by six Industrial Foregoing machines. The stonework factory takes 0.3 ms a turn, the resourceful furnace shows up in the loaded world too. | It copies every recipe of a type on each call, and goes through the copy for a smelting result | Small and safe. `Shelf` already has the short list. |
-| Listeners for "a living thing ticked" | 22% of the time all mobs take goes to about 60 mods that each ask a small question about every mob, every turn. No single one is above 2%. | Many only want players and leave at once. Something could read that from their code and not call them for a cow. Every listener has to be proven, not guessed. |
-| Spiders, 0.2 ms each | Half of it is the climbing mod, which works out the collision boxes around a spider twice a turn | Real work, so look for what can be kept from one half to the other |
+| Adapt, what is left of digging | 3.5% is skills giving experience, the rest is dropped items entering the world | Mostly real work |
+| Pehkui in area searches, 3 to 5% | Every entity in every searched section is asked for its scaled box | Pehkui forgets its answer every turn, so remembering its answer does not help. Asking only for entities near the edge of the box might. |
+| Incendium's main clock, about 1% | It runs a command as every mob, every turn, before it asks whether the mob has a number | Needs another marker for mobs that have one |
+| Listeners with a rule about gear, effects or blocks, 4% | Astral Dimension, Draconic Evolution, Malum, Aether Redux and Curios lead | `Idle.java` on AuramChronos branch `work/idle-listeners` proves from bytecode which kinds of mob a listener ignores. It agreed with 84 listeners read by hand, but only knows kinds. |
 | Primal's snakes, crocodiles and lions, 0.25 to 0.6 ms each | Snakes look for eggs block by block and every part of the body pushes for itself | Rare outside their biomes |
 | Hullabaloo's vacuum hopper, 0.6 ms | Searches its whole range for items every turn | Ask less often, or only after an item moved |
 | Clibano, vanilla shulker boxes, block activators and ender watchers, 0.2 to 0.5 ms | From the census only | Profile them first |
-
-These come from reading code. The census put only the Sculptor near the top, and most
-of its time went to pushing and collisions.
-
-| Idea | Why it might pay | What to know first |
-| --- | --- | --- |
-| Naturalist: every snake looks for players, and only then asks whether it is a rattlesnake | Cheap question last | Not checked by hand |
-| Mowzie's Mobs: the Sculptor reads a 26 by 26 layer every idle turn. Frostmaw, Baby Foliaath and flying boulders search before asking whether it matters. | Five small fixes | Rare mobs, so probably little gain |
-| Ice and Fire: sirens test sight to every water block near them. Three smaller ones. | One siren does up to 1,000 cells a time | Only while swimming |
-| Our own mods: `QuantumControls` reads both platforms before the cheap checks, and `TrainWorkMixin` scans for soil before testing for water | Easy, our source | Only runs with the unlock active |
+| Movement and collision, melee hooks, block breaking hooks | The largest shares left | They have to see the live world in order, so look for wasted work inside them first |
 | Witchery: finding the connected part of an occupied home, and the door of a shelter | A real search that a worker could do | The other scouted worker jobs became cheap enough on the server thread |
-| Movement and collision, 13% of a loaded tick. Melee hooks, 12% before Bewitchment's share was fixed. Block breaking hooks, 7%. | The largest shares left | They have to see the live world in order, so look for wasted work inside them first |
+
+Looked at and left alone: Nyf's Spiders. Of its 4.9%, at most 0.5% is wasted.
 
 ## Open questions
 
-* `AstralChecks` failed twice in the full pack with Chronos off, while the Mac was
-  swamped, and passed every other time. The scene now says what the player and the
-  husk had on them when it fails.
+* Response times under load are still not confirmed on a quiet machine. The last run took
+  64 ms a tick with Chronos and 138 without. The slowest 1% of digging confirmations
+  took 137 ms with factories running and 77 without, while other programs used 39 to
+  48% of the Mac. With 1.0.8 it was 263 against 165.
+
+`AstralChecks` used to fail now and then on a swamped Mac. TT20 lets effects run by
+the clock when the server lags, so a five second effect is gone after four slow turns.
+A scene that waits for an effect has to look every turn.
 
 ## More machines
 
@@ -47,19 +64,20 @@ each. These do not depend on each other, so they can go to different machines:
 * the full pack with every patched call checked
 * the loaded world, which gives useful times only on a quiet machine
 * Witchery's 731 game tests, 11 minutes here with the Mac busy
+* AuramAdapt's core and content tests, more than 40 minutes with the Mac busy
 
 `scripts/chronos.py` builds a whole server folder. Another machine needs Java 17,
 this repository with its jars, and `server/libraries`. Compare Chronos on and off
-on the same machine, never across two. Other programs used 42 to 85% of
-the Mac during the last timed runs, and strict response times could not be
-confirmed. In the slowest moment they held 15.4 of 16 cores. A quiet machine
-would settle that.
+on the same machine, never across two. When other programs use more than half of
+the Mac, only the shares of a profile mean something, not the times.
 
 ## Where things are
 
 Scripts, jars, logs and the scouting reports are on the laptop in
 `~/development/chronos-evidence`. `wave2-build/run.sh` starts any test run,
 `wave2-build/closing.sh` the checks before a release and `wave2-build/costs.py`
-ranks a census. The startup crash is in `zoo-crash/deep-aether-startup-race.txt`.
+ranks a census. `tools/shares.sh` says what the server thread did in part of a flight
+recording and `tools/Versus.java` compares two. `wave3/jobs` has a report for
+every job, `wave3/adapt` the verdict on each of Adapt's 1,861 busiest handlers.
 How to write a patch is in
 [CHRONOS_PORTING.md](CHRONOS_PORTING.md#patch-a-search-in-another-mod).
