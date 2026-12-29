@@ -18,11 +18,13 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 | Adaptation ID | Personal proof | Rank I | Rank II | Rank III |
 | --- | --- | --- | --- | --- |
-| `auram:earthling/trail_rations` · Storm Sense | Reach a village. `village` | Hear and see a lightning warning within 32 blocks, 3 seconds before impact | Locate a reachable roof within 8 blocks | Ground the strike in an exposed lightning rod within 16 blocks |
+| `auram:earthling/trail_rations` · Storm Sense | Reach an inhabited Overworld settlement. `village` | Hear and see a lightning warning within 32 blocks, 3 seconds before impact | Locate a reachable roof within 8 blocks | Ground the strike in an exposed lightning rod within 16 blocks |
 | `auram:earthling/deep_delver` · Sounding Pick | Recover a diamond in the Overworld. `diamonds` | Sound stone for the nearest opening up to 16 blocks below | Distinguish water, lava and empty caves | Trace the roof and find a shaft away from lava |
 | `auram:earthling/blast_cover` · Hold the Door | Defeat a creeper in the Overworld. `creeper` | Face a creeper with a raised shield to protect blocks behind you | Brace a door against one blast | Protect a 7-block cube from one blast while someone is inside |
 
 For Storm Sense, aim at the rod during the warning and tap **Adapt action**. For Sounding Pick, aim a pick at stone and tap the same key. The pick takes no wear. Cooldown: 2 seconds.
+
+The pack-owned `auram:dimensions/earthling/village` advancement keeps its five vanilla witnesses and one OR row. It also accepts the active Integrated Villages settlements, Trek village replacements, Atmospheric scrubland, inhabited BYG villages, both Moogs Missing Villages variants and Underground Villages. Empty or unrelated structures remain excluded.
 
 For Hold the Door, tap **Adapt action** on a door or crouch and tap it on a shelter block. One mark lasts 60 seconds or until it stops a blast. Storm Sense and Hold the Door have no cooldown.
 
