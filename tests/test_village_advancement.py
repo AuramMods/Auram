@@ -30,6 +30,7 @@ EVIDENCED_INHABITED = {
     "integrated_villages:quark/minka_village",
     "integrated_villages:marketstead_village",
     "integrated_villages:clockwork_village",
+    "integrated_villages:sunken_village",
     "trek:village/plains",
     "trek:village/desert",
     "trek:village/savanna",
@@ -37,6 +38,10 @@ EVIDENCED_INHABITED = {
     "trek:village/taiga",
     "trek:village/swamp_vanilla",
     "trek:village/cherry",
+    "trek:overworld/medium/igloo_village",
+    "trek:overworld/rare/island_village_1",
+    "trek:overworld/rare/villager_island",
+    "trek:overworld/medium/buried_village",
     "atmospheric:village_scrubland",
     "biomeswevegone:village/skyris",
     "biomeswevegone:village/salem",
@@ -47,12 +52,11 @@ EVIDENCED_INHABITED = {
     "underground_villages:underground_village",
 }
 
-# These are present in the wider census but are deliberately not accepted.
-# Sunken Village has no villager pool, BYG's forgotten and pumpkin entries are
-# empty sites in the captured resource census, and the missing IV swamp key is
-# not a member of the active regular_villages set.
+# These are present in the wider census or pack resources but are deliberately
+# not accepted. The missing IV swamp key is not a registered structure, BYG's
+# forgotten and pumpkin entries are empty sites, and the Trek ruins/manor are
+# unrelated structures.
 NEGATIVE_CONTROLS = {
-    "integrated_villages:sunken_village",
     "integrated_villages:swamp_village",
     "biomeswevegone:village/forgotten",
     "biomeswevegone:village/pumpkin_patch",
@@ -95,7 +99,7 @@ class VillageAdvancementTests(unittest.TestCase):
         added = self.structures() - ORIGINAL_VANILLA
         self.assertEqual(added, EVIDENCED_INHABITED)
         self.assertTrue(added.isdisjoint(NEGATIVE_CONTROLS))
-        self.assertEqual(len(added), 26)
+        self.assertEqual(len(added), 31)
         for key in added:
             self.assertRegex(key, re.compile(r"^[a-z0-9_.-]+:[a-z0-9_./-]+$"))
 

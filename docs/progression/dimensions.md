@@ -24,7 +24,7 @@ Defeating the Ender Dragon, defeating the Pharaoh and reaching the Final Plateau
 
 For Storm Sense, aim at the rod during the warning and tap **Adapt action**. For Sounding Pick, aim a pick at stone and tap the same key. The pick takes no wear. Cooldown: 2 seconds.
 
-The pack-owned `auram:dimensions/earthling/village` advancement keeps its five vanilla witnesses and one OR row. It also accepts the active Integrated Villages settlements, Trek village replacements, Atmospheric scrubland, inhabited BYG villages, both Moogs Missing Villages variants and Underground Villages. Empty or unrelated structures remain excluded.
+The pack-owned `auram:dimensions/earthling/village` advancement keeps its five vanilla witnesses and one OR row. It also accepts active Integrated Villages settlements, Trek village replacements and inhabited medium or rare Trek settlements, Atmospheric scrubland, inhabited BYG villages, both Moogs Missing Villages variants and Underground Villages. Empty or unrelated structures remain excluded.
 
 For Hold the Door, tap **Adapt action** on a door or crouch and tap it on a shelter block. One mark lasts 60 seconds or until it stops a blast. Storm Sense and Hold the Door have no cooldown.
 

@@ -340,6 +340,61 @@
           }
         }
       }
+    },
+    "witness_integrated_villages_sunken_village": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "integrated_villages:sunken_village",
+            "dimension": "minecraft:overworld"
+          }
+        }
+      }
+    },
+    "witness_trek_overworld_medium_igloo_village": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "trek:overworld/medium/igloo_village",
+            "dimension": "minecraft:overworld"
+          }
+        }
+      }
+    },
+    "witness_trek_overworld_rare_island_village_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "trek:overworld/rare/island_village_1",
+            "dimension": "minecraft:overworld"
+          }
+        }
+      }
+    },
+    "witness_trek_overworld_rare_villager_island": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "trek:overworld/rare/villager_island",
+            "dimension": "minecraft:overworld"
+          }
+        }
+      }
+    },
+    "witness_trek_overworld_medium_buried_village": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "trek:overworld/medium/buried_village",
+            "dimension": "minecraft:overworld"
+          }
+        }
+      }
     }
   },
   "requirements": [
@@ -374,7 +429,12 @@
       "witness_biomeswevegone_village_swamp",
       "witness_mmv_village_swamp",
       "witness_mmv_village_jungle",
-      "witness_underground_villages_underground_village"
+      "witness_underground_villages_underground_village",
+      "witness_integrated_villages_sunken_village",
+      "witness_trek_overworld_medium_igloo_village",
+      "witness_trek_overworld_rare_island_village_1",
+      "witness_trek_overworld_rare_villager_island",
+      "witness_trek_overworld_medium_buried_village"
     ]
   ]
 }
